@@ -28,6 +28,7 @@ PACKAGES = {
     "xgboost": "xgboost", "lightgbm": "lightgbm", "umap": "umap-learn",
     "gymnasium": "gymnasium", "transformers": "transformers", "datasets": "datasets", "diffusers": "diffusers",
     "shap": "shap", "fastapi": "fastapi", "uvicorn": "uvicorn", "pydantic": "pydantic", "pytest": "pytest", "nbformat": "nbformat", "nbclient": "nbclient",
+    "ipywidgets": "ipywidgets",
 }
 CRITICAL = {"numpy", "pandas", "matplotlib", "sklearn", "pytest"}
 NEEDED_FROM = {  # when a package becomes necessary
@@ -35,6 +36,7 @@ NEEDED_FROM = {  # when a package becomes necessary
     "umap": "ch. 12", "gymnasium": "ch. 26", "transformers": "bonus B2-B4",
     "datasets": "bonus B2-B4", "diffusers": "bonus B5", "shap": "bonus B6", "fastapi": "bonus B7", "uvicorn": "bonus B7", "pydantic": "bonus B7", "nbformat": "outils", "nbclient": "outils",
     "scipy": "ch. 2",
+    "ipywidgets": "manipulations interactives des notebooks (facultatif : une grille statique les remplace)",
 }
 DATA_FILES = [
     "data/penguins.csv", "data/penguins_raw.csv", "data/california_housing.csv",
@@ -85,7 +87,9 @@ def check_packages() -> dict:
             mod = importlib.import_module(module)
         except Exception:
             status = "fail" if module in CRITICAL else "warn"
-            when = f" (nécessaire à partir du {NEEDED_FROM[module]})" if module in NEEDED_FROM else ""
+            text = NEEDED_FROM.get(module, "")
+            when = (f" (nécessaire à partir du {text})" if text.startswith(("ch.", "bonus", "outils"))
+                    else f" ({text})" if text else "")
             report(status, f"{dist} manquant{when}")
             continue
         version = getattr(mod, "__version__", "?")

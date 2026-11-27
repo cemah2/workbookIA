@@ -93,6 +93,7 @@ def _authored_notebooks():
     paths += list((ROOT / "chapitres").glob("*/*.ipynb"))
     paths += list((ROOT / "checkpoints").glob("*/*.ipynb"))
     paths += list((ROOT / "projets").glob("*/*/*.ipynb"))      # mini-projects: depart/ and solution/
+    paths += list((ROOT / "docs" / "visuels_demo").glob("*.ipynb"))   # the model notebook of docs/VISUELS.md
     return paths
 
 
@@ -214,3 +215,47 @@ def test_notebook_pytest_groups_cover_every_test_of_their_file():
             missed = [n for n in names if not any(_keyword_selects(k, n) for k in keywords)]
             assert not missed, (f"expected the -k groups of {path.parent.name} to select every test of {test_file}, "
                                 f"{len(missed)} left out: {missed[:5]} (name each test after the function it tests)")
+
+
+def _markdown_images():
+    """Every local image a Markdown file of the workbook shows: (file, link target)."""
+    import re
+
+    files = []
+    for pattern in ("README.md", "00_setup/*.md", "docs/*.md", "docs/**/*.md", "annexes/**/*.md", "chapitres/*/*.md",
+                    "checkpoints/*/*.md", "projets/**/*.md", "suivi/*.md"):
+        files += ROOT.glob(pattern)
+    found = []
+    for path in sorted(set(files)):
+        if "mon_travail" in path.parts or "depart" in path.parts:   # a starter kit's README names the figures
+            continue                                                  # the learner will produce
+        text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)   # not the examples
+        for target in re.findall(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", text):
+            if "://" not in target:
+                found.append((path, target.split("#")[0]))
+    return found
+
+
+def test_images_referenced_by_the_markdown_exist_and_every_gif_has_its_still_twin():
+    """A sheet never shows a missing image; an animation (GIF) always comes with the PNG of its last frame,
+    linked as « version fixe » next to it (docs/VISUELS.md)."""
+    import re
+
+    images = _markdown_images()
+    assert len(images) > 200, "expected the figures of the sheets to be found"
+    missing, twins, unlinked = [], [], []
+    for md, target in images:
+        image = (md.parent / target).resolve()
+        rel = f"{md.relative_to(ROOT)} -> {target}"
+        if not image.exists():
+            missing.append(rel)
+            continue
+        if image.suffix.lower() == ".gif":
+            still = image.with_suffix(".png")
+            if not still.exists():
+                twins.append(rel)
+            elif target[:-4] + ".png" not in md.read_text(encoding="utf-8"):
+                unlinked.append(rel)
+    assert not missing, f"expected every image shown by a Markdown file to exist, missing: {missing}"
+    assert not twins, f"expected a PNG of the last frame next to every GIF, missing: {twins}"
+    assert not unlinked, f"expected a link « (version fixe) » to the PNG twin of every GIF, missing: {unlinked}"

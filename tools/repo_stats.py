@@ -10,7 +10,7 @@ How each figure is obtained:
 - automatic checks: the answers of ``src/wb/answers.json`` (one per checked value, sub-ids included);
 - flashcards: the cards of every ``flashcards.csv`` that ``export_flashcards.py --check`` accepts;
 - tests: ``python -m pytest --collect-only -q --impl=ref`` in ``tests/`` (``tests/infra/`` = the tooling);
-- notebooks: the ``.ipynb`` files of the repository, outside ``mon_travail/``, ``data/`` and the caches;
+- notebooks: the ``.ipynb`` files of the repository, outside ``mon_travail/``, ``data/``, ``docs/`` and the caches;
 - mylearn: the stub files of ``templates/mylearn_stubs/MANIFEST.json`` and their public functions and classes;
 - index: the notions and cross-references of ``annexes/index_notions.md``, the terms of the glossary.
 The block is not rewritten by ``syllabus.py build`` (counting the tests takes a while):
@@ -34,7 +34,8 @@ import syllabus  # noqa: E402
 
 ROOT = syllabus.ROOT
 BEGIN, END = "<!-- wb:readme chiffres -->", "<!-- wb:end chiffres -->"
-SKIP_PARTS = {"mon_travail", "data", ".ipynb_checkpoints", "exports", ".git", "__pycache__"}
+SKIP_PARTS = {"mon_travail", "data", ".ipynb_checkpoints", "exports", ".git", "__pycache__",
+              "docs"}   # docs/visuels_demo: a model for the authors, not a notebook of the course
 
 
 def count_exercises(chapters: dict) -> dict:

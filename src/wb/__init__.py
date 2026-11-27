@@ -11,12 +11,14 @@
 >>> from wb import exams                 # oracles of part B of the exam notebooks (CP4 on), out of sight
 >>> bb = wb.transfer.load_backbone("resnet18")   # frozen pre-trained backbones and cached embeddings (B1)
 >>> tok = wb.text.load_tokenizer("gpt2")         # texts, frozen splits and real tokenizers (B2)
+>>> wb.anim.gif(path, draw, frames=12)           # deterministic GIF + still PNG for a sheet (docs/VISUELS.md)
+>>> wb.widgets.explore(draw, T=(0.1, 10.0))      # sliders in a live notebook, a static grid otherwise
 
 Importing ``wb`` is light: PyTorch is only imported by ``setup()`` (if
 installed) and by the functions that need it.
 """
 
-from wb import datasets, plot, synth, text, transfer
+from wb import anim, datasets, plot, synth, text, transfer, widgets
 from wb._versions import __version__
 from wb.checker import attempt, check, record
 from wb.core import Config, by_mode, ensure, environment_report, get_device, is_colab, repo_root, seed_everything, setup, timer
@@ -47,4 +49,6 @@ __all__ = [
     "nbtools",
     "transfer",
     "text",
+    "anim",
+    "widgets",
 ]

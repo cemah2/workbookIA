@@ -76,3 +76,5 @@ nbclient==0.10.4
 # --- Local notebook interface (not needed on Colab) -------------------
 jupyterlab==4.5.4
 ipykernel
+ipywidgets==8.1.9      # sliders of wb.widgets (docs/VISUELS.md); Colab ships 7.7.1, whose controls are the
+                       # same, and 7.x cannot live with JupyterLab 4: latest 8.x here, never reinstalled on Colab
