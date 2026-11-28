@@ -10,6 +10,9 @@ normal initialisation, and the spread of the activations through a deep LINEAR n
 weight scales. None of them uses the numbers of an exercise: the exercises draw U(-0.05, 0.05) and
 N(0, (0.05/3)**2) (the figure draws U(-0.2, 0.2) and N(0, 0.1**2)), use ReLU and tanh networks (the
 figure has no activation), and other graphs (the figure's graph has nodes named i1, i2, h1...).
+
+Session 80 (V5, audit A4): the animation ``anim_passe_avant.gif`` (A4-12), the figure ``variance_fan_in.png``
+(A4-27) and three Anki images, drawn by ``anim_ch16.py`` (same rules, deterministic).
 """
 
 from __future__ import annotations
@@ -31,6 +34,9 @@ sys.path.insert(0, str(ROOT / "solutions"))
 
 from mylearn_ref.nn import layers as ml  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import anim_ch16  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch16_feedforward" / "figures"
 C = wbplot.CATEGORICAL
@@ -201,6 +207,9 @@ def main() -> int:
     fig_shapes()
     fig_laws()
     fig_depth()
+    anim_ch16.fig_variance_fan_in(save)
+    anim_ch16.anki_images(save)
+    anim_ch16.anim_passe_avant(OUT)
     return 0
 
 
