@@ -221,7 +221,7 @@ PART_C = Part("C", "Le transfert de style (📦 28.18 au parcours, puis l'atelie
               given=C.GIVEN_C, exercises=[
     Ex("28.18", "📦", 1, 15, "La matrice de Gram en PyTorch, vérifiée contre NumPy",
        "écrire la matrice de Gram normalisée et la variation totale en PyTorch, et les vérifier contre NumPy.",
-       "✏️ 28.2, 28.4 · fiche §28.4.1, §28.4.5 (encadrés 🧮)", tracks="R, M, C",
+       "✏️ 28.2, 28.4 · fiche §28.4.1 (encadré 🧮), §28.4.5 (annexe du §28.4)", tracks="R, M, C",
        body=r"""**Contrat**
 - `gram_matrix_18(A)` : pour un tenseur `(C, H, W)`, la matrice `(C, C)` $G = \frac{1}{CHW} F F^\top$ ($F$ : les cartes mises à plat en lignes) ; pour un batch `(N, C, H, W)`, une matrice par image, `(N, C, C)` ; sans NumPy, pour que le gradient passe ;
 - `tv_loss_18(x)` : pour un batch d'images `(N, 3, H, W)`, la somme des carrés des écarts entre pixels voisins, verticalement et horizontalement, sur tous les canaux et toutes les images.
@@ -331,7 +331,7 @@ Dans tes notes : les deux images se ressemblent-elles ? La loss de statistiques 
 
     Ex("28.26", "🛠️", 3, 30, "Crédits, licences et paramètres : documenter une galerie générée",
        "publier une galerie d'images générées qu'un autre peut refaire et réutiliser légalement : crédits, licences, réglages, versions.",
-       "Ex 28.23 · ⚖️ 28.9 · fiche (encadré ⚠️ du §28.4.5 et 🕰️ sur le droit d'auteur)", tracks="C",
+       "Ex 28.23 · ⚖️ 28.9 · fiche §28.6 (🕰️ sur le droit d'auteur) et annexe du §28.4", tracks="C",
        body=r"""Une image générée hérite de questions : d'où viennent la photo et le tableau ? sous quelle licence ? comment la refaire ? **Contrat** de `write_gallery_26(folder, entries)` : la docstring de la cellule suivante. Pour chaque entrée, un PNG (`plt.imsave`) et, dans un `README.md` : le nom du fichier (une image Markdown), les lignes de crédit de la photo et du tableau (`wb.datasets.image_credit`), chaque réglage de `params` sous la forme `clé: valeur` ; puis, une fois, le réseau et ses poids (« SqueezeNet 1.1, IMAGENET1K_V1 »), les versions de torch et de torchvision, la date (AAAA-MM-JJ), et une phrase qui dit que les images sont **générées**.
 
 La cellule de vérification fait deux petits transferts, appelle ta fonction et passe le dossier à `validate_gallery_26`, qui liste ce qui manque (et refuse toute œuvre encore protégée).

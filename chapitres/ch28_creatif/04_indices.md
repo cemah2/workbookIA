@@ -12,7 +12,7 @@
 
 <details><summary>Indice 1</summary>
 
-Relis le §28.2.1 de la fiche et son encadré ⚠️ sur la taille d'ImageNet.
+Relis le §28.2.1 de la fiche (la taille d'ImageNet).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -120,7 +120,7 @@ a) **C** : on optimise l'image générée ; la photo et le tableau restent fixes
 
 <details><summary>Indice 1</summary>
 
-Relis le §28.4.1 de la fiche, son encadré 🧮 et la figure des cartes mélangées ; pour e), l'encadré ⚠️ du §28.4.6.
+Relis le §28.4.1 de la fiche, son encadré 🧮 et la figure des cartes mélangées ; pour e), la fin du §28.4.1 (Li et coll.).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -402,7 +402,7 @@ Commence par « Imagine des détecteurs qui parcourent le tableau, chacun cherch
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré ⚠️ du §28.4.5 et l'encadré 🕰️ sur le droit d'auteur, à la fin de la fiche.
+Relis l'encadré 🕰️ sur le droit d'auteur (§28.6) et, dans l'annexe du §28.4, le paragraphe « Des tableaux encore protégés ».
 
 </details>
 <details><summary>Indice 2</summary>
