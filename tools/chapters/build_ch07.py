@@ -452,7 +452,7 @@ from sklearn.metrics import silhouette_score as sklearn_silhouette_score
 from sklearn.neighbors import NearestCentroid as SklearnNearestCentroid
 
 
-from wb.nbtools import verdict, returned, fitted   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
+from wb.nbtools import verdict, returned, fitted, said   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 from wb.nbtools import run_pytest_group             # the tests, then the reason of each failure; counted in your log
 
 TEST_CLUSTER = "tests/test_ch07_cluster.py"         # the tests of mylearn.cluster (run_pytest_group(TEST_CLUSTER, keyword))
@@ -603,7 +603,7 @@ CHECK_14 = r'''with wb.attempt("7.14"):
     if "mort" in classes_14:
         wb.check("7.14b", np.asarray(model_14.centroids_)[classes_14.index("mort")], computed=True)
     else:
-        print("❌ Ex 7.14 : classes_ doit contenir les labels eux-mêmes, triés : ['clair', 'mort', 'viable'].")
+        said("7.14", "wrong", "❌ Ex 7.14 : classes_ doit contenir les labels eux-mêmes, triés : ['clair', 'mort', 'viable'].")
     same_14 = np.array_equal(np.asarray(model_14.predict(X_new_14)),
                              SklearnNearestCentroid().fit(X_14, y_14).predict(X_new_14))
     verdict("7.14", same_14, "les mêmes prédictions que NearestCentroid de scikit-learn.",
@@ -1034,7 +1034,7 @@ CHECK_18 = r'''with wb.attempt("7.18"):
                 "l'ARI de summary_18 ne compare pas les bons points : seulement ceux qui ne sont PAS du bruit dans "
                 "group_18 (le bruit des algorithmes, lui, reste compté).")
     if toy_ok_18 and not (scan_18 is ... or isinstance(scan_18, dict)):
-        print("❌ Ex 7.18 : scan_18 doit être un dictionnaire {eps: summary_18(labels)}, une entrée par valeur de EPS_18.")
+        said("7.18", "wrong", "❌ Ex 7.18 : scan_18 doit être un dictionnaire {eps: summary_18(labels)}, une entrée par valeur de EPS_18.")
         toy_ok_18 = False
     if not toy_ok_18:
         pass
@@ -1101,7 +1101,7 @@ with wb.attempt("7.20"):
     rng_20 = np.random.default_rng(7201)
     pairs_20 = {d: nn_and_mean_20(rng_20.random((500, d))) for d in [2, 10, 50, 200]}
     if returned("7.20", "nn_and_mean_20", pairs_20[2]) and np.size(pairs_20[2]) != 2:
-        print("❌ Ex 7.20 : nn_and_mean_20 doit renvoyer deux nombres : (plus proche voisin, distance moyenne).")
+        said("7.20", "wrong", "❌ Ex 7.20 : nn_and_mean_20 doit renvoyer deux nombres : (plus proche voisin, distance moyenne).")
     elif pairs_20[2] is not None:
         ratios_20 = {d: pair[0] / pair[1] for d, pair in pairs_20.items()}
         print("nearest / mean:", {d: round(float(r), 3) for d, r in ratios_20.items()})
@@ -1111,7 +1111,7 @@ with wb.attempt("7.20"):
     random_20 = np.random.default_rng(7202).random((500, 784))
     contrasts_20 = [contrast_20(random_20), contrast_20(digits_20.astype(float))]
     if returned("7.20", "contrast_20", contrasts_20[0]) and np.size(contrasts_20[0]) != 1:
-        print("❌ Ex 7.20 : contrast_20 doit renvoyer un seul nombre, la moyenne des contrastes des 500 points.")
+        said("7.20", "wrong", "❌ Ex 7.20 : contrast_20 doit renvoyer un seul nombre, la moyenne des contrastes des 500 points.")
     elif contrasts_20[0] is not None:
         print(f"contrast: uniform points in [0, 1]^784 {float(contrasts_20[0]):.3f} · "
               f"MNIST {float(contrasts_20[1]):.3f}")
@@ -1548,7 +1548,7 @@ CHECK_24 = r'''with wb.attempt("7.24"):
     tables_24["MNIST"] = compare_24(X_mnist_24, y_mnist_24, X_mnist_test_24, y_mnist_test_24)
     problems_24 = [table_problem_24(table) for table in tables_24.values()]
     if any(problems_24):
-        print("❌ Ex 7.24 :", next(problem for problem in problems_24 if problem))
+        said("7.24", "wrong", "❌ Ex 7.24 : " + next(problem for problem in problems_24 if problem))
     else:
         for name, table in tables_24.items():
             print(f"--- {name}\n{table.round(4)}")
@@ -1590,7 +1590,7 @@ CHECK_25 = r'''with wb.attempt("7.25"):
     X_doc_25 = np.array([[0.0, 0.0], [0.1, 0.0], [10.0, 0.0], [10.1, 0.0]])
     doc_25 = mylearn.cluster.kmeans_plusplus(X_doc_25, 2, rng=np.random.default_rng(0))
     if returned("7.25", "kmeans_plusplus", doc_25) and np.shape(doc_25) != (2, 2):
-        print(f"❌ Ex 7.25 : kmeans_plusplus doit renvoyer les lignes de X choisies, un tableau de forme "
+        said("7.25", "wrong", f"❌ Ex 7.25 : kmeans_plusplus doit renvoyer les lignes de X choisies, un tableau de forme "
               f"(n_clusters, n_features) ; sur l'exemple de la docstring, j'attends (2, 2), j'obtiens {np.shape(doc_25)}.")
     elif doc_25 is not None:
         print("docstring example:", np.asarray(doc_25).tolist())
@@ -1677,7 +1677,7 @@ CHECK_27 = r'''with wb.attempt("7.27"):
     result_27 = kmeans_fixed_27(Z_peng, received_27)
     if returned("7.27", "kmeans_fixed_27", result_27) and (not isinstance(result_27, (tuple, list))
                                                           or len(result_27) != 4):
-        print("❌ Ex 7.27 : kmeans_fixed_27 doit renvoyer quatre valeurs : (centres, labels, inertia, n_iter).")
+        said("7.27", "wrong", "❌ Ex 7.27 : kmeans_fixed_27 doit renvoyer quatre valeurs : (centres, labels, inertia, n_iter).")
         result_27 = None
     if result_27 is not None:
         centres_27, labels_27, inertia_27, n_iter_27 = result_27
@@ -1713,7 +1713,7 @@ CHECK_28 = r'''with wb.attempt("7.28"):
     score3_28 = mylearn.cluster.silhouette_score(Z_peng, labels3_28)
     score2_28 = mylearn.cluster.silhouette_score(Z_peng, labels2_28)
     if returned("7.28", "silhouette_score", score3_28) and np.size(score3_28) != 1:
-        print("❌ Ex 7.28 : silhouette_score doit renvoyer un seul nombre, la moyenne des silhouettes.")
+        said("7.28", "wrong", "❌ Ex 7.28 : silhouette_score doit renvoyer un seul nombre, la moyenne des silhouettes.")
     elif score3_28 is not None:
         wb.check("7.28a", score3_28, computed=True)
         wb.check("7.28b", score2_28, computed=True)
@@ -1759,7 +1759,7 @@ CHECK_29 = r'''with wb.attempt("7.29"):
     if returned("7.29", "scan_29", scan_result_29) and not (
             isinstance(scan_result_29, (tuple, list)) and len(scan_result_29) == 2
             and all(isinstance(part, dict) for part in scan_result_29)):
-        print("❌ Ex 7.29 : scan_29 doit renvoyer deux dictionnaires {k: valeur} : (inerties, silhouettes).")
+        said("7.29", "wrong", "❌ Ex 7.29 : scan_29 doit renvoyer deux dictionnaires {k: valeur} : (inerties, silhouettes).")
     elif scan_result_29 is not None:
         inertias_29, silhouettes_29 = scan_result_29
         wb.check("7.29a", inertias_29[3], computed=True)
@@ -1781,7 +1781,7 @@ def features_30(n_real, n_noise):
 CHECK_30 = r'''with wb.attempt("7.30"):
     curve_30 = {config: hughes_30(*config) for config in CONFIGS_30}
     if returned("7.30", "hughes_30", curve_30[(1, 0)]) and np.size(curve_30[(1, 0)]) != 2:
-        print("❌ Ex 7.30 : hughes_30 doit renvoyer deux accuracies : [centroïde le plus proche, 1-NN].")
+        said("7.30", "wrong", "❌ Ex 7.30 : hughes_30 doit renvoyer deux accuracies : [centroïde le plus proche, 1-NN].")
     elif curve_30[(1, 0)] is not None:
         curve_30 = {config: [float(v) for v in np.ravel(pair)] for config, pair in curve_30.items()}
         wb.check("7.30a", curve_30[(2, 0)], computed=True)
@@ -1829,7 +1829,7 @@ def grade_31(cluster):
 CHECK_31 = r'''with wb.attempt("7.31"):
     scores_31, message_31 = grade_31(cluster_31)
     if scores_31 is None:
-        print("❌ Ex 7.31 :", message_31)
+        said("7.31", "wrong", f"❌ Ex 7.31 : {message_31}")
     else:
         print({name: round(value, 3) for name, value in scores_31.items()})
         verdict("7.31", scores_31["all years"] >= 0.95,

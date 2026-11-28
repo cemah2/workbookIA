@@ -566,7 +566,6 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, �
 # Part A: k nearest neighbours (13.12 to 13.15)
 # ---------------------------------------------------------------------------
 PART_A_GIVEN = r'''# Tools for the notebook exercises (parts A to F), and the penguins
-import contextlib
 import io
 import re
 import time
@@ -582,101 +581,16 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from wb.errors import MylearnMissingError
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import (challenge_report, checked, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, said, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
 
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    try:
-        shown = np.round(np.asarray(value, dtype=float), 4).tolist() if isinstance(value, (np.ndarray, list, tuple)) else value
-    except (TypeError, ValueError):     # a list of names
-        shown = list(value)
-    print(f"{ex_id}:", shown)
-
-
-def fitted(model, X, y=None, **fit_params):
-    """The model after model.fit(X, y): no chained call, so that a fit that forgets `return self` (the tests report
-    it) does not stop the check cells."""
-    if y is None:
-        model.fit(X, **fit_params)
-    else:
-        model.fit(X, y, **fit_params)
-    return model
-
-
-@contextlib.contextmanager
-def checked(ex_id):
-    """Like wb.attempt (⏳ while the code is not written yet), but any other error raised by YOUR code becomes one ❌
-    line instead of stopping the cell, so that the tests run after it can say more."""
-    with wb.attempt(ex_id):
-        try:
-            yield
-        except (NotImplementedError, ImportError, MylearnMissingError):
-            raise
-        except Exception as exc:                              # a bug in the learner's code: report it, go on
-            if isinstance(exc, TypeError) and "NoneType" in str(exc):
-                raise                                         # wb.attempt explains the forgotten return
-            hint = " ; une fonction ou une méthode oublie-t-elle son return ?" if "NoneType" in str(exc) else ""
-            print(f"❌ Ex {ex_id} : ton code lève {type(exc).__name__} : {str(exc)[:300]}{hint}")
-
-
-def written(probe):
-    """False while probe() stops on code not written yet (NotImplementedError, or no mylearn at all); True otherwise,
-    even when it raises another error (the tests then say which)."""
-    try:
-        probe()
-    except (NotImplementedError, ImportError, MylearnMissingError):
-        return False
-    except Exception:
-        return True
-    return True
-
-
-TEST_FILES = {module: f"tests/test_ch13_{module}.py" for module in ["neighbors", "tree", "naive_bayes", "logistic"]}
-
-
-def run_mylearn_tests(module, keyword, impl="learner"):
-    """Run the tests of mylearn.<module> selected by `keyword` (on YOUR code by default)."""
-    test_file = TEST_FILES[module]
-    command = [sys.executable, "-m", "pytest", test_file, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une méthode oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {test_file}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+# the test files of your library for this chapter (each check cell runs one group of tests of one file)
+TEST_NEIGHBORS = "tests/test_ch13_neighbors.py"
+TEST_TREE = "tests/test_ch13_tree.py"
+TEST_NAIVE_BAYES = "tests/test_ch13_naive_bayes.py"
+TEST_LOGISTIC = "tests/test_ch13_logistic.py"
 
 
 PENGUINS = wb.datasets.load_penguins(dropna=True).reset_index(drop=True)   # the 333 complete penguins
@@ -700,7 +614,7 @@ def mylearn_howto(file: str) -> str:
 def ref_check(check: str, ex_id: str) -> str:
     """The solutions version of a 🔨 check cell: no wb.attempt, and the tests run on the reference."""
     return (check.replace(f'with wb.attempt("{ex_id}"):\n', "if True:\n")
-            .replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", module="'))
+            .replace(', "test_', ', impl="ref", keyword="test_'))
 
 
 def as_printed(check: str, ex_id: str) -> str:
@@ -782,20 +696,20 @@ with checked("13.14"):
             continue
         proba_14, predicted_14 = np.asarray(proba_14), np.asarray(predicted_14)
         if proba_14.shape != (len(Z_test_14), 3):
-            print(f"❌ Ex 13.14 : {setting_14} : predict_proba devrait rendre un tableau (100, 3), une colonne par "
+            said("13.14", "wrong", f"❌ Ex 13.14 : {setting_14} : predict_proba devrait rendre un tableau (100, 3), une colonne par "
                   f"espèce de classes_, pas un tableau de forme {proba_14.shape}.")
         elif not np.allclose(proba_14, oracle_14.predict_proba(Z_test_14)):
-            print(f"❌ Ex 13.14 : {setting_14} : tes probabilités diffèrent de celles de scikit-learn ; les tests "
+            said("13.14", "wrong", f"❌ Ex 13.14 : {setting_14} : tes probabilités diffèrent de celles de scikit-learn ; les tests "
                   "ci-dessous disent où.")
         elif not np.array_equal(predicted_14, oracle_14.predict(Z_test_14)):
-            print(f"❌ Ex 13.14 : {setting_14} : tes probabilités sont justes, mais predict rend autre chose que les "
+            said("13.14", "wrong", f"❌ Ex 13.14 : {setting_14} : tes probabilités sont justes, mais predict rend autre chose que les "
                   f"labels de scikit-learn (par exemple {predicted_14[:3].tolist()} au lieu de "
                   f"{oracle_14.predict(Z_test_14)[:3].tolist()}).")
         else:
-            print(f"✅ Ex 13.14 : {setting_14} : mêmes probabilités et mêmes prédictions que scikit-learn sur les 100 "
+            said("13.14", "correct", f"✅ Ex 13.14 : {setting_14} : mêmes probabilités et mêmes prédictions que scikit-learn sur les 100 "
                   f"manchots de test (accuracy {fr(oracle_14.score(Z_test_14, y_test_14))}).")
 if written(lambda: mylearn.neighbors.pairwise_distances([[0.0]], [[1.0]])):
-    run_mylearn_tests("neighbors", keyword="test_pairwise_distances_ or test_kneighbors_classifier_")
+    run_pytest_group(TEST_NEIGHBORS, "test_pairwise_distances_ or test_kneighbors_classifier_")
 else:
     print("⏳ Ex 13.14 : les tests attendent ton pairwise_distances.")'''
 
@@ -1410,7 +1324,7 @@ with checked("13.20"):
         if not (returned("13.20", f"{criterion}_impurity", root_20) and returned("13.20", "split_gain", gain_20)):
             continue
         if not all(isinstance(value, (int, float, np.floating)) for value in (root_20, gain_20)):
-            print(f"❌ Ex 13.20 : {criterion}_impurity et split_gain doivent rendre un nombre (un float), pas "
+            said("13.20", "wrong", f"❌ Ex 13.20 : {criterion}_impurity et split_gain doivent rendre un nombre (un float), pas "
                   f"{type(root_20).__name__} et {type(gain_20).__name__}.")
         else:
             verdict("13.20", np.isclose(root_20, t_20.impurity[0]) and np.isclose(gain_20, sk_gain_20),
@@ -1419,7 +1333,7 @@ with checked("13.20"):
                     f"{criterion} : scikit-learn trouve une impureté de {fr(t_20.impurity[0])} à la racine et un gain "
                     f"de {fr(sk_gain_20)} pour son premier split ; les tests ci-dessous disent où est l'écart.")
 if written(lambda: mylearn.tree.gini_impurity([0, 1])):
-    run_mylearn_tests("tree", keyword="test_gini_impurity_ or test_entropy_impurity_ or test_variance_impurity_ or test_split_gain_")
+    run_pytest_group(TEST_TREE, "test_gini_impurity_ or test_entropy_impurity_ or test_variance_impurity_ or test_split_gain_")
 else:
     print("⏳ Ex 13.20 : les tests attendent ton gini_impurity.")'''
 
@@ -1476,7 +1390,7 @@ with checked("13.22"):
                 f"{criterion} : best_split rend {mine_22} ; scikit-learn coupe la feature {t_22.feature[0]} "
                 f"({MEASURES[t_22.feature[0]]}) en {t_22.threshold[0]:.4f}, avec un gain de {sk_gain_22:.6f}.")
 if written(lambda: mylearn.tree.best_split(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("tree", keyword="test_best_split_")
+    run_pytest_group(TEST_TREE, "test_best_split_")
 else:
     print("⏳ Ex 13.22 : les tests attendent ton best_split.")'''
 
@@ -1535,7 +1449,7 @@ with checked("13.24"):
         oracle_24 = DecisionTreeClassifier(random_state=0, **params).fit(X_24, Y_24)
         shape_24 = (mine_24.get_depth(), mine_24.get_n_leaves())
         if shape_24 != (oracle_24.get_depth(), oracle_24.get_n_leaves()):
-            print(f"❌ Ex 13.24 : {params} : scikit-learn a une profondeur de {oracle_24.get_depth()} et "
+            said("13.24", "wrong", f"❌ Ex 13.24 : {params} : scikit-learn a une profondeur de {oracle_24.get_depth()} et "
                   f"{oracle_24.get_n_leaves()} feuilles, ton arbre {shape_24[0]} et {shape_24[1]} ; les tests "
                   "ci-dessous disent où.")
             continue
@@ -1544,13 +1458,13 @@ with checked("13.24"):
             continue
         pred_24 = np.asarray(pred_24)
         if pred_24.shape != (len(grid_24),):
-            print(f"❌ Ex 13.24 : {params} : predict doit rendre un tableau ({len(grid_24)},), un label par ligne ; "
+            said("13.24", "wrong", f"❌ Ex 13.24 : {params} : predict doit rendre un tableau ({len(grid_24)},), un label par ligne ; "
                   f"reçu la forme {pred_24.shape}.")
         elif not np.array_equal(pred_24, oracle_24.predict(grid_24)):
-            print(f"❌ Ex 13.24 : {params} : même profondeur et mêmes feuilles que scikit-learn, mais d'autres "
+            said("13.24", "wrong", f"❌ Ex 13.24 : {params} : même profondeur et mêmes feuilles que scikit-learn, mais d'autres "
                   "prédictions sur la grille : un seuil ou une feature diffère ; les tests ci-dessous disent où.")
         else:
-            print(f"✅ Ex 13.24 : {params} : même profondeur ({shape_24[0]}), même nombre de feuilles ({shape_24[1]}) "
+            said("13.24", "correct", f"✅ Ex 13.24 : {params} : même profondeur ({shape_24[0]}), même nombre de feuilles ({shape_24[1]}) "
                   "et mêmes prédictions que scikit-learn.")
 with checked("13.24"):
     penguin_tree_24 = fitted(mylearn.tree.DecisionTreeClassifier(max_depth=2), P_TRAIN[MEASURES].to_numpy(),
@@ -1558,7 +1472,7 @@ with checked("13.24"):
     print("\n".join(tree_rules(penguin_tree_24.root_, MEASURES, penguin_tree_24.classes_)))
     print("test accuracy of this depth-2 tree:", fr(penguin_tree_24.score(P_TEST[MEASURES].to_numpy(), P_TEST["species"].to_numpy())))
 if written(lambda: mylearn.tree.DecisionTreeClassifier().fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("tree", keyword="test_decision_tree_classifier_ and not ensemble")
+    run_pytest_group(TEST_TREE, "test_decision_tree_classifier_ and not ensemble")
 else:
     print("⏳ Ex 13.24 : les tests attendent le fit de ton DecisionTreeClassifier.")'''
 
@@ -1594,7 +1508,7 @@ with checked("13.25"):
             "max_features=\"sqrt\" : un second fit avec le même random_state doit redonner le même arbre (le "
             "générateur est créé dans fit, pas dans __init__), et un autre random_state un autre arbre.")
 if written(lambda: mylearn.tree.DecisionTreeClassifier(max_features=1, random_state=0).fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("tree", keyword="test_decision_tree_classifier_ensemble_")
+    run_pytest_group(TEST_TREE, "test_decision_tree_classifier_ensemble_")
 else:
     print("⏳ Ex 13.25 : les tests attendent le fit de ton DecisionTreeClassifier.")'''
 
@@ -1628,7 +1542,7 @@ with checked("13.26"):
     small_26 = fitted(mylearn.tree.DecisionTreeRegressor(max_depth=2), X_TRAIN_26, Y_TRAIN_26)
     print("\n".join(tree_rules(small_26.root_, CAL_FEATURES_26)))
 if written(lambda: mylearn.tree.DecisionTreeRegressor().fit(np.array([[0.0], [1.0]]), np.array([0.0, 1.0]))):
-    run_mylearn_tests("tree", keyword="test_decision_tree_regressor_ and not ensemble")
+    run_pytest_group(TEST_TREE, "test_decision_tree_regressor_ and not ensemble")
 else:
     print("⏳ Ex 13.26 : les tests attendent le fit de ton DecisionTreeRegressor.")'''
 
@@ -1915,7 +1829,7 @@ with checked("13.28"):
                 "tes posteriors contiennent des nan ou ne somment pas à 1 : normalise les log-probabilités jointes "
                 "avec logsumexp avant de prendre l'exponentielle.")
 if written(lambda: mylearn.naive_bayes.log_gaussian_pdf(0.0, 0.0, 1.0)):
-    run_mylearn_tests("naive_bayes", keyword="test_log_gaussian_pdf_ or test_logsumexp_ or test_gaussian_nb_")
+    run_pytest_group(TEST_NAIVE_BAYES, "test_log_gaussian_pdf_ or test_logsumexp_ or test_gaussian_nb_")
 else:
     print("⏳ Ex 13.28 : les tests attendent ton log_gaussian_pdf.")'''
 
@@ -1958,7 +1872,7 @@ with checked("13.29"):
         model = fitted(mylearn.naive_bayes.MultinomialNB(), X_tr, y_tr)
         print(f"chunks of {size:3d} characters: test accuracy {model.score(X_te, y_te):.4f} ({len(X_te)} test chunks)")
 if written(lambda: mylearn.naive_bayes.MultinomialNB().fit(np.array([[1, 0], [0, 1]]), np.array([0, 1]))):
-    run_mylearn_tests("naive_bayes", keyword="test_multinomial_nb_")
+    run_pytest_group(TEST_NAIVE_BAYES, "test_multinomial_nb_")
 else:
     print("⏳ Ex 13.29 : les tests attendent le fit de ton MultinomialNB.")'''
 
@@ -2243,7 +2157,7 @@ with checked("13.32"):
     plt.legend()
     plt.show()
 if written(lambda: mylearn.logistic.LogisticRegression().fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("logistic", keyword="test_logistic_regression_")
+    run_pytest_group(TEST_LOGISTIC, "test_logistic_regression_")
 else:
     print("⏳ Ex 13.32 : les tests attendent le fit de ta LogisticRegression.")'''
 
@@ -2403,10 +2317,10 @@ CHECK_34 = r'''def as_matrix_34(name, D, shape):
     try:
         D = np.asarray(D, dtype=float)
     except (TypeError, ValueError):
-        print(f"❌ Ex 13.34 : {name} doit rendre un tableau de nombres, pas un {type(D).__name__}.")
+        said("13.34", "wrong", f"❌ Ex 13.34 : {name} doit rendre un tableau de nombres, pas un {type(D).__name__}.")
         return None
     if D.shape != shape:
-        print(f"❌ Ex 13.34 : {name} doit rendre une matrice de forme {shape} (une ligne par ligne de A, une colonne "
+        said("13.34", "wrong", f"❌ Ex 13.34 : {name} doit rendre une matrice de forme {shape} (une ligne par ligne de A, une colonne "
               f"par ligne de B), pas {D.shape}.")
         return None
     return D
@@ -2435,7 +2349,7 @@ with checked("13.34"):
     probe_34 = timed_34(slow_first_34, repeat=3)
     if returned("13.34", "timed_34", probe_34):
         if not isinstance(probe_34, (int, float, np.floating)):
-            print(f"❌ Ex 13.34 : timed_34 doit rendre UNE durée (un nombre de secondes), pas un {type(probe_34).__name__}.")
+            said("13.34", "wrong", f"❌ Ex 13.34 : timed_34 doit rendre UNE durée (un nombre de secondes), pas un {type(probe_34).__name__}.")
         else:
             verdict("13.34", 0.009 < probe_34 < 0.02,
                     "timed_34 rend bien la plus petite des durées, en secondes.",
@@ -2500,12 +2414,12 @@ CHECK_35 = r'''def measured_35(result):
     if not returned("13.35", "timed_fit_score_35", result):
         return None
     if not isinstance(result, tuple) or len(result) != 3:
-        print("❌ Ex 13.35 : timed_fit_score_35 doit rendre un tuple de trois nombres (accuracy, durée du fit, durée "
+        said("13.35", "wrong", "❌ Ex 13.35 : timed_fit_score_35 doit rendre un tuple de trois nombres (accuracy, durée du fit, durée "
               f"du score), pas {type(result).__name__} {result!r}.")
         return None
     accuracy, fit_seconds, score_seconds = (float(value) for value in result)
     if not 0 <= accuracy <= 1:
-        print(f"❌ Ex 13.35 : une accuracy de {accuracy} : elle est entre 0 et 1, en première position du tuple.")
+        said("13.35", "wrong", f"❌ Ex 13.35 : une accuracy de {accuracy} : elle est entre 0 et 1, en première position du tuple.")
         return None
     return accuracy, fit_seconds, score_seconds
 
@@ -2527,7 +2441,7 @@ with checked("13.35"):
             except AttributeError as exc:
                 if "NoneType" not in str(exc):
                     raise
-                print(f"❌ Ex 13.35 : {name_35} ({library_35}) : {exc} : n'enchaîne pas fit(...).score(...) (un fit "
+                said("13.35", "wrong", f"❌ Ex 13.35 : {name_35} ({library_35}) : {exc} : n'enchaîne pas fit(...).score(...) (un fit "
                       "sans return self rend None), appelle fit, puis score.")
                 result_35 = None
             if result_35 is None:
@@ -2571,7 +2485,7 @@ CHECK_36 = r'''with wb.attempt("13.36"):
     if not filled(N_TRAIN_36):
         raise NotImplementedError("N_TRAIN_36")
     if not 1 <= int(N_TRAIN_36) <= 20_000:
-        print(f"❌ Ex 13.36 : {N_TRAIN_36} images d'entraînement : le défi en demande de 1 à 20 000.")
+        said("13.36", "wrong", f"❌ Ex 13.36 : {N_TRAIN_36} images d'entraînement : le défi en demande de 1 à 20 000.")
     else:
         X_train_36, y_train_36 = wb.datasets.load_mnist("train", n=int(N_TRAIN_36), flatten=True, seed=1336)
         model_36 = build_model_36()

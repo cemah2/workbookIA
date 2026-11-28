@@ -1492,7 +1492,7 @@ CHECK_23 = r'''with wb.attempt("10.23"):
     errors_probe_23 = learned(small_23, "errors_")
     stops_23 = errors_probe_23 is not None and errors_probe_23[-1] == 0 and len(errors_probe_23) < 1000
     if not stops_23:
-        print("❌ Ex 10.23 : ton Perceptron (10.21) ne s'arrête pas après la première epoch sans erreur sur un petit "
+        said("10.23", "wrong", "❌ Ex 10.23 : ton Perceptron (10.21) ne s'arrête pas après la première epoch sans erreur sur un petit "
               "jeu séparable (200 points, γ = 0,1) : corrige-le d'abord (ses tests, en 10.21), sinon les 50 "
               "perceptrons de l'expérience tourneraient pendant des heures.")
     probe_23 = updates_23(X_probe_23, y_probe_23, 0) if stops_23 else None
@@ -1739,7 +1739,7 @@ with wb.attempt("10.25"):
         wb.check("10.25b", baseline_25, computed=True)
         result_25, reason_25 = grade_25(train_mark1_25, READY_25)
         if result_25 is None:
-            print(f"❌ Ex 10.25 : {reason_25}.")
+            said("10.25", "wrong", f"❌ Ex 10.25 : {reason_25}.")
         elif abs(result_25["cv"] - baseline_25) < 1e-12:
             print("⏳ Ex 10.25 : c'est encore le point de départ : à toi de faire mieux ; le test ne se révèle que pour "
                   "ta propre méthode.")

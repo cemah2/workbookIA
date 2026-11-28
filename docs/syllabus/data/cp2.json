@@ -15,7 +15,7 @@
   "Concevoir un protocole d'évaluation sans fuite et en estimer les coûts",
   "Diagnostiquer l'underfitting et l'overfitting et raisonner sur la régularisation et le compromis biais-variance",
   "Calculer et entraîner un perceptron à la main, expliquer sa limite (XOR)",
-  "Juger un raisonnement (validité, sophismes) et coder une stratégie d'exploration de bandit",
+  "Calculer le regret d'un bandit, coder une stratégie d'exploration, et distinguer déduction et induction (échantillon biaisé)",
   "Réactiver les notions de la partie I (matrice de confusion, Bayes, entropie)"
  ],
  "exercises": [
@@ -96,7 +96,7 @@
   {
    "id": "CP2.4",
    "type": "✏️",
-   "title": "Densité d'échantillons et hyper-orange en dimension d",
+   "title": "Densité d'échantillons et écorce en dimension d",
    "stars": 1,
    "minutes": 6,
    "points": 1.0,
@@ -206,7 +206,7 @@
   {
    "id": "CP2.9",
    "type": "✏️",
-   "title": "Syllogismes et sophismes : valide, solide, nommer l'erreur",
+   "title": "Bandits et induction : regret, exploration, échantillon biaisé",
    "stars": 1,
    "minutes": 5,
    "points": 1.0,

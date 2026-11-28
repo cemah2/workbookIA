@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "solutions"))
 
 from mylearn_ref import preprocessing as pp  # noqa: E402
+from wb import anim  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch12_preparation" / "figures"
@@ -375,9 +376,243 @@ def fig_embeddings() -> None:
     save(fig, "pca_tsne_umap.png")
 
 
+# ---------------------------------------------------------------------------- one-hot = the vertices of a triangle
+def fig_onehot() -> None:
+    """(a) three categories coded 0, 1, 2 on an axis; (b) their one-hot vectors, the vertices of an equilateral
+    triangle of side √2 (the weather of the mini-example of §12.3.1, not the data of an exercise)."""
+    names = ["neige", "pluie", "soleil"]                   # sorted, as OrdinalEncoder and OneHotEncoder sort them
+    fig = plt.figure(figsize=(11.5, 4.2))
+    ax = fig.add_subplot(1, 2, 1)
+    ax.axhline(0, color=GREY, lw=1.2, zorder=1)
+    for code_, (name, color) in enumerate(zip(names, C[:3])):
+        ax.scatter([code_], [0], s=260, color=color, edgecolor=INK, zorder=3)
+        ax.text(code_, 0.17, f"{name}\ncode {code_}", ha="center", va="bottom", fontsize=10)
+    for (a, b), y, label in (((0, 1), -0.2, "distance 1"), ((1, 2), -0.2, "distance 1"),
+                             ((0, 2), -0.5, "distance 2 : « soleil » deux fois plus loin de « neige » que « pluie »")):
+        ax.add_patch(FancyArrowPatch((a, y), (b, y), arrowstyle="<|-|>", mutation_scale=11, lw=1.2, color=INK))
+        ax.text((a + b) / 2, y - 0.07, label, ha="center", va="top", fontsize=9, color=INK)
+    ax.set_xlim(-0.6, 2.6)
+    ax.set_ylim(-0.85, 0.75)
+    ax.axis("off")
+    ax.set_title("(a) Un code entier : un ordre et des distances inventés\n« pluie » se retrouve entre les deux autres",
+                 fontsize=10.5)
+    ax3 = fig.add_subplot(1, 2, 2, projection="3d")
+    vertices = np.eye(3)
+    loop = np.vstack([vertices, vertices[:1]])
+    ax3.plot(loop[:, 0], loop[:, 1], loop[:, 2], color=INK, lw=1.4)
+    for k in range(3):                                      # the three columns of the one-hot, as axes
+        end = np.zeros(3)
+        end[k] = 1.25
+        ax3.plot([0, end[0]], [0, end[1]], [0, end[2]], color=GREY, lw=0.9, ls=":")
+    offsets = [np.array([0.25, -0.15, -0.22]), np.array([0.1, 0.02, -0.3]), np.array([0.0, 0.0, 0.16])]
+    for v, name, color, off in zip(vertices, names, C[:3], offsets):
+        ax3.scatter(*v, s=200, color=color, edgecolor=INK, depthshade=False)
+        ax3.text(*(v + off), f"{name}\n({int(v[0])}, {int(v[1])}, {int(v[2])})", fontsize=9.5, ha="center")
+    for a, b in ((0, 1), (1, 2), (0, 2)):
+        mid = (vertices[a] + vertices[b]) / 2
+        ax3.text(*(mid + 0.06), "√2", fontsize=10.5, color=C[1], weight="bold", ha="center")
+    ax3.set_xlim(0, 1.1)
+    ax3.set_ylim(0, 1.1)
+    ax3.set_zlim(0, 1.1)
+    ax3.set_axis_off()
+    ax3.view_init(elev=24, azim=40)
+    ax3.set_title("(b) Le one-hot : trois sommets d'un triangle équilatéral\ntoutes les catégories à la même distance √2",
+                  fontsize=10.5)
+    fig.tight_layout()
+    save(fig, "onehot_sommets.png")
+
+
+# ---------------------------------------------------------------------------- PCA: the line that turns (GIF)
+def turning_cloud(seed=1206, n=70, angle_deg=35.0):
+    """A centred elongated cloud whose long axis makes angle_deg with the horizontal axis (not the cloud of 12.22)."""
+    rng = np.random.default_rng(seed)
+    raw = rng.normal(size=(n, 2)) * np.array([1.9, 0.6])
+    a = np.radians(angle_deg)
+    rot = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    X = raw @ rot.T
+    return X - X.mean(axis=0)
+
+
+def projection_variance(X, degrees):
+    """Variance (n − 1) of the projections of the centred cloud X on the unit vector of each angle."""
+    sigma = np.cov(X, rowvar=False)
+    rad = np.radians(np.asarray(degrees, dtype=float))
+    u = np.stack([np.cos(rad), np.sin(rad)], axis=-1)
+    return np.einsum("...i,ij,...j->...", u, sigma, u)
+
+
+def anim_turning_line() -> None:
+    """The line turns from 0° to 180° around the centre of the cloud; the variance of the projections is traced on the
+    right; it peaks along the first principal component and is smallest 90° further (the second one)."""
+    X = turning_cloud()
+    grid = np.linspace(0, 180, 361)
+    curve = projection_variance(X, grid)
+    values, vectors = np.linalg.eigh(np.cov(X, rowvar=False))
+    top = float(np.degrees(np.arctan2(vectors[1, -1], vectors[0, -1])) % 180)
+    low = (top + 90) % 180
+    steps = list(np.arange(0, 181, 9.0))                     # 21 frames, then the summary frame
+    frames = steps + ["summary"]
+    ymax = values[-1] * 1.22
+
+    def setup(fig):
+        fig.set_layout_engine(None)
+        ax_left = fig.add_axes((0.035, 0.1, 0.36, 0.78))
+        ax_right = fig.add_axes((0.5, 0.17, 0.46, 0.66))
+        return ax_left, ax_right
+
+    def draw_line(ax, degrees, color, ls="-", lw=1.8, feet=True):
+        u = np.array([np.cos(np.radians(degrees)), np.sin(np.radians(degrees))])
+        ax.plot(*np.outer([-5, 5], u).T, color=color, lw=lw, ls=ls, zorder=2)
+        if feet:
+            t = X @ u
+            foot = np.outer(t, u)
+            for p, f in zip(X, foot):
+                ax.plot([p[0], f[0]], [p[1], f[1]], color=GREY, lw=0.55, zorder=1)
+            ax.scatter(foot[:, 0], foot[:, 1], s=9, color=color, zorder=3)
+        return u
+
+    def draw(axes, t):
+        ax, bx = axes
+        summary = t == "summary"
+        degrees = top if summary else float(t)
+        ax.scatter(X[:, 0], X[:, 1], s=13, color=C[0], edgecolor="none", zorder=2)
+        draw_line(ax, degrees, C[1])
+        if summary:
+            draw_line(ax, low, wbplot.TEXT_MUTED, ls="--", lw=1.5, feet=False)
+            ax.text(*(-3.0 * np.array([np.cos(np.radians(top)), np.sin(np.radians(top))]) + [0.2, -0.75]),
+                    "composante 1", color=C[1], fontsize=9, weight="bold", ha="center",
+                    bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
+            ax.text(*(-3.0 * np.array([np.cos(np.radians(low)), np.sin(np.radians(low))]) + [0.25, 0.0]),
+                    "composante 2", color=wbplot.TEXT_MUTED, fontsize=9, weight="bold", ha="left",
+                    bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
+        ax.set_xlim(-4.2, 4.2)
+        ax.set_ylim(-4.2, 4.2)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(f"angle de la droite : {fr(degrees, 1):>5} °", fontsize=10, family="monospace")
+        # right: the variance of the projections, traced up to the current angle
+        bx.plot(grid, curve, color="#e4e3df", lw=1.2, zorder=1)          # the fixed reference, very light
+        shown = grid <= (180 if summary else degrees) + 1e-9
+        bx.plot(grid[shown], curve[shown], color=C[1], lw=2.2, zorder=2)
+        current = float(projection_variance(X, [degrees])[0])
+        bx.scatter([degrees], [current], s=40, color=C[1], edgecolor=INK, zorder=3)
+        if summary or degrees >= top:
+            bx.axvline(top, color=C[1], lw=1, ls=":")
+            bx.text(top, ymax * 0.97, "maximum :\ncomposante 1", ha="center", va="top", fontsize=8.5, color=C[1])
+        if summary or degrees >= low:
+            bx.axvline(low, color=wbplot.TEXT_MUTED, lw=1, ls=":")
+            bx.text(low, ymax * 0.97, "minimum (+ 90 °) :\ncomposante 2", ha="center", va="top", fontsize=8.5,
+                    color=wbplot.TEXT_MUTED)
+        bx.set_xlim(0, 180)
+        bx.set_ylim(0, ymax)
+        bx.set_xticks([0, 45, 90, 135, 180])
+        bx.set_xlabel("angle de la droite (degrés)", fontsize=9)
+        bx.set_ylabel("variance des projections", fontsize=9)
+        bx.tick_params(labelsize=8)
+        bx.yaxis.set_major_formatter(FuncFormatter(french_number))
+        bx.set_title(f"variance des projections : {fr(current, 2)}", fontsize=10, family="monospace")
+        if summary:
+            ax.figure.text(0.5, 0.02, f"la PCA choisit l'angle du maximum ({fr(top, 0)} °) ; la composante 2 lui est "
+                           "perpendiculaire", fontsize=9, ha="center")
+
+    anim.gif(OUT / "anim_droite_tourne.gif", draw, frames=frames, fps=5, hold_last=2.5, size=(720, 330),
+             setup=setup, colors=64)
+    print(f"    maximum at {top:.1f} degrees (variance {values[-1]:.2f}), minimum at {low:.1f} ({values[0]:.2f})")
+
+
+# ---------------------------------------------------------------------------- Anki images (no caption, a question)
+def anki_projections() -> None:
+    """Two projections of the same cloud, unlabeled: which one keeps more variance?"""
+    X = turning_cloud(seed=1207, angle_deg=120.0)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6))
+    for ax, degrees, name in zip(axes, (20.0, 120.0), ("A", "B")):
+        u = np.array([np.cos(np.radians(degrees)), np.sin(np.radians(degrees))])
+        foot = np.outer(X @ u, u)
+        ax.scatter(X[:, 0], X[:, 1], s=12, color=C[0], edgecolor="none", zorder=2)
+        ax.plot(*np.outer([-5, 5], u).T, color=C[1], lw=1.8)
+        for p, f in zip(X, foot):
+            ax.plot([p[0], f[0]], [p[1], f[1]], color=GREY, lw=0.5, zorder=1)
+        ax.scatter(foot[:, 0], foot[:, 1], s=8, color=C[1], zorder=3)
+        ax.set_xlim(-4, 4)
+        ax.set_ylim(-4, 4)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(name, fontsize=13, weight="bold")
+    fig.tight_layout()
+    save(fig, "anki_projections.png")
+
+
+def anki_scalers() -> None:
+    """The three scalings of point_aberrant.png, unlabeled rows: which row is which scaler?"""
+    rng = np.random.default_rng(1202)
+    x = np.append(rng.normal(50, 5, 40), 400.0)
+    q1, med, q3 = np.percentile(x, [25, 50, 75])
+    rows = [("1", (x - med) / (q3 - q1)), ("2", pp.MinMaxScaler().fit_transform(x.reshape(-1, 1)).ravel()),
+            ("3", pp.StandardScaler().fit_transform(x.reshape(-1, 1)).ravel())]
+    fig, axes = plt.subplots(3, 1, figsize=(8, 3.2))
+    for ax, (name, z) in zip(axes, rows):
+        ax.scatter(z[:-1], np.zeros(40), s=20, color=C[0], alpha=0.7, edgecolor="none")
+        ax.scatter([z[-1]], [0], s=55, color=C[1], marker="D")
+        ax.set_yticks([])
+        ax.spines[["left", "top", "right"]].set_visible(False)
+        ax.set_title(f"ligne {name}", fontsize=10, loc="left")
+    fig.tight_layout(h_pad=1.0)
+    save(fig, "anki_scalers.png")
+
+
+def anki_onehot() -> None:
+    """Two codings of three categories, unlabeled: which one invents an order?"""
+    fig = plt.figure(figsize=(7.6, 3.2))
+    ax = fig.add_subplot(1, 2, 1)
+    ax.axhline(0, color=GREY, lw=1.2)
+    for k, color in enumerate(C[:3]):
+        ax.scatter([k], [0], s=200, color=color, edgecolor=INK, zorder=3)
+        ax.text(k, 0.15, str(k), ha="center", fontsize=11)
+    ax.set_xlim(-0.6, 2.6)
+    ax.set_ylim(-0.5, 0.5)
+    ax.axis("off")
+    ax.set_title("A", fontsize=13, weight="bold")
+    ax3 = fig.add_subplot(1, 2, 2, projection="3d")
+    vertices = np.eye(3)
+    loop = np.vstack([vertices, vertices[:1]])
+    ax3.plot(loop[:, 0], loop[:, 1], loop[:, 2], color=INK, lw=1.2)
+    for v, color in zip(vertices, C[:3]):
+        ax3.scatter(*v, s=150, color=color, edgecolor=INK, depthshade=False)
+    ax3.set_xticks([0, 1])
+    ax3.set_yticks([0, 1])
+    ax3.set_zticks([0, 1])
+    ax3.view_init(elev=24, azim=40)
+    ax3.set_title("B", fontsize=13, weight="bold")
+    fig.tight_layout()
+    save(fig, "anki_onehot.png")
+
+
+def anki_turning() -> None:
+    """The variance of the projections against the angle, without the marks: where are the two components?"""
+    X = turning_cloud()
+    grid = np.linspace(0, 180, 361)
+    fig, ax = plt.subplots(figsize=(6.4, 3.0))
+    ax.plot(grid, projection_variance(X, grid), color=C[1], lw=2.2)
+    ax.set_xlim(0, 180)
+    ax.set_ylim(0, None)
+    ax.set_xticks([0, 30, 60, 90, 120, 150, 180])
+    ax.set_xlabel("angle de la droite (degrés)")
+    ax.set_ylabel("variance des projections")
+    fig.tight_layout()
+    save(fig, "anki_variance_angle.png")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures of chapter 12 -> {OUT.relative_to(ROOT)}")
+    fig_onehot()
+    anim_turning_line()
+    anki_projections()
+    anki_scalers()
+    anki_onehot()
+    anki_turning()
     fig_golden_rule()
     fig_scaling()
     fig_outlier()

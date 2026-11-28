@@ -4,7 +4,7 @@ Le checkpoint clôt la partie II. Il vérifie que les concepts tiennent avant la
 
 | Fichier | Contenu | Quand |
 |---|---|---|
-| [`05_synthese.md`](05_synthese.md) | carte mentale, les 22 formules clés et leurs fonctions `mylearn`, les pièges de la partie, ce qui resservira, le vocabulaire à dire à l'oral | **avant** l'examen |
+| [`05_synthese.md`](05_synthese.md) | carte mentale, les 22 formules clés et leurs fonctions `mylearn`, l'arbre de diagnostic du ch. 9, les pièges de la partie, ce qui resservira, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 13 questions, 117 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : les deux questions de code (CP2.10, CP2.11) ; partie B : la vérification automatique, après l'examen | pendant, puis après |
 | [`04_mes_reponses.md`](04_mes_reponses.md) | ta copie : une section par question, et le tableau de ta note | pendant, puis après |

@@ -21,12 +21,12 @@
 | CP2.1 | 🧠 | Vrai ou faux justifiés : huit affirmations sur la partie II | 2,5 | 10 min |
 | CP2.2 | ✏️ | Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote | 1 | 5 min |
 | CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | 2 | 15 min |
-| CP2.4 | ✏️ | Densité d'échantillons et hyper-orange en dimension $d$ | 1 | 6 min |
+| CP2.4 | ✏️ | Densité d'échantillons et écorce en dimension $d$ | 1 | 6 min |
 | CP2.5 | ✏️ | Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites | 1,5 | 8 min |
 | CP2.6 | ∂ | Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ | 2 | 15 min |
 | CP2.7 | 📈 | Diagnostiquer trois paires de courbes d'apprentissage | 1,5 | 6 min |
 | CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | 2 | 15 min |
-| CP2.9 | ✏️ | Syllogismes et sophismes : valide, solide, nommer l'erreur | 1 | 5 min |
+| CP2.9 | ✏️ | Bandits et induction : regret, exploration, échantillon biaisé | 1 | 5 min |
 | CP2.10 | 🐛 | La fuite cachée d'une validation croisée (notebook) | 1,5 | 9 min |
 | CP2.11 | 🔨 | Coder `epsilon_greedy_action` et une moyenne incrémentale (notebook) | 1 | 9 min |
 | CP2.12 | 💼 | Entretien : « comment savez-vous que votre modèle ne surapprend pas ? » | 1 | 5 min |
@@ -46,7 +46,7 @@ d) Pour obtenir l'erreur type du score moyen d'une validation croisée à $k$ fo
 e) Dans une régression Ridge, augmenter $\lambda$ ne peut pas faire baisser l'erreur d'entraînement (la somme des carrés des résidus, sans la pénalité). **[0,3]**
 f) Le $R^2$ d'un modèle de régression, mesuré sur un jeu de validation, est toujours compris entre 0 et 1. **[0,3]**
 g) Un perceptron part de poids et d'un biais nuls, et voit les exemples dans le même ordre. Si l'on multiplie son learning rate $\eta$ par 10, alors, à chaque étape, ses poids et son biais valent 10 fois ceux du perceptron d'origine, et ses prédictions ne changent pas. **[0,35]**
-h) Un syllogisme valide dont la conclusion est fausse a au moins une prémisse fausse. **[0,3]**
+h) Un raisonnement déductif valide dont la conclusion est fausse a au moins une prémisse fausse. **[0,3]**
 
 ### CP2.2 — Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote ✏️ ★ ⏱️ 5 min · 1 point
 
@@ -87,7 +87,7 @@ h) Vrai ou faux : une troisième affectation change encore au moins un point de 
 i) Avec k-means++, le premier centre tiré est $P_1$. Quelle est la probabilité que le deuxième centre soit l'un des points $P_4$, $P_5$, $P_6$ (3 décimales) ? **[0,3]**
 j) Pourquoi le départ $c_1 = P_2$, $c_2 = P_3$ était-il mauvais ? En quoi k-means++ protège-t-il de ce genre de départ ? **[0,2]**
 
-### CP2.4 — Densité d'échantillons et hyper-orange en dimension $d$ ✏️ ★ ⏱️ 6 min · 1 point
+### CP2.4 — Densité d'échantillons et écorce en dimension $d$ ✏️ ★ ⏱️ 6 min · 1 point
 
 On dispose de 2 000 échantillons. Chaque feature est ramenée à $[0 ; 1]$, et chaque axe est découpé en 4 cases.
 
@@ -95,10 +95,10 @@ a) La densité d'échantillons (le nombre moyen d'échantillons par case) en dim
 b) Le nombre d'échantillons qu'il faudrait pour une densité de 2 en dimension 8, toujours avec 4 cases par axe. **[0,15]**
 c) La plus petite dimension où la densité de ces 2 000 échantillons passe sous 0,01. **[0,2]**
 
-Une variante de l'hyper-orange. La boîte est le cube de côté 6 centré à l'origine (toutes les coordonnées entre −3 et 3). Dans chacun de ses $2^d$ coins, un ballon de rayon 1 est centré au point dont toutes les coordonnées valent +2 ou −2. Au centre, l'orange est la plus grosse boule centrée à l'origine qui ne chevauche aucun ballon : elle les touche.
+Une boule de rayon 1 en dimension $d$ ; sa « peau » d'épaisseur $\varepsilon$ est la couronne comprise entre les rayons $1 - \varepsilon$ et 1 (le volume d'une boule de rayon $r$ est proportionnel à $r^d$).
 
-d) Le rayon de l'orange en dimension 9. **[0,15]**
-e) La plus petite dimension où l'orange sort de la boîte. **[0,15]**
+d) En dimension 9, la part du volume de la boule située dans sa peau d'épaisseur 10 % du rayon (3 décimales). **[0,15]**
+e) La plus petite dimension où cette peau de 10 % contient plus de 90 % du volume. **[0,15]**
 f) En dimension 30, la part du volume d'une boule située dans sa « peau » d'épaisseur 5 % du rayon (3 décimales). **[0,15]**
 
 ### CP2.5 — Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites ✏️ ★ ⏱️ 8 min · 1,5 point
@@ -160,18 +160,15 @@ e) $[w_1, w_2, b]$ à la fin de la deuxième epoch. **[0,3]**
 f) Montre qu'aucun perceptron ne calcule XOR (version 0/1 : la sortie vaut 1 si $w_1 x_1 + w_2 x_2 + b > 0$, et 0 sinon ; XOR vaut 1 pour $(0, 1)$ et $(1, 0)$, 0 pour $(0, 0)$ et $(1, 1)$) : écris les quatre inégalités, puis trouve la contradiction. **[0,6]**
 g) Quelle feature ajouter aux deux entrées pour qu'un seul perceptron calcule XOR ? Donne des poids et un biais qui marchent, et vérifie-les sur les quatre entrées. **[0,2]**
 
-### CP2.9 — Syllogismes et sophismes : valide, solide, nommer l'erreur ✏️ ★ ⏱️ 5 min · 1 point
+### CP2.9 — Bandits et induction : regret, exploration, échantillon biaisé ✏️ ★ ⏱️ 5 min · 1 point
 
-1. Tous les modèles Ridge sont régularisés. Tous les modèles Lasso sont régularisés. Donc tous les modèles Lasso sont des modèles Ridge.
-2. Tout estimateur sans biais a une erreur systématique nulle. La moyenne d'un échantillon est un estimateur sans biais de la moyenne de la population. Donc la moyenne d'un échantillon a une erreur systématique nulle.
-3. Si un modèle surapprend, son erreur de validation dépasse nettement son erreur d'entraînement. Ce modèle ne surapprend pas. Donc son erreur de validation ne dépasse pas nettement son erreur d'entraînement.
-4. Tout modèle qui atteint une erreur d'entraînement nulle généralise parfaitement. Ce modèle atteint une erreur d'entraînement nulle. Donc il généralise parfaitement.
-5. Tout réseau profond a beaucoup de paramètres. Aucune régression linéaire n'est un réseau profond. Donc aucune régression linéaire n'a beaucoup de paramètres.
-6. Si les features ne sont pas standardisées, k-means donne trop de poids à la feature de plus grande échelle. Dans ce découpage, k-means donne trop de poids à la masse en grammes, la feature de plus grande échelle. Donc les features n'étaient pas standardisées.
+Un bandit à trois bras, numérotés 0, 1 et 2, donne des récompenses de Bernoulli de moyennes vraies 0,3, 0,5 et 0,8, que l'agent ne connaît pas.
 
-a) Pour chaque raisonnement, écris S s'il est solide (valide, avec des prémisses vraies), V s'il est valide mais pas solide, N s'il n'est pas valide. Six lettres dans l'ordre. **[0,45]**
-b) Pour chaque raisonnement **non valide**, dans l'ordre, le nom de son sophisme : (A) affirmer le conséquent ; (B) nier l'antécédent ; (C) majeur illicite ; (D) mineur illicite ; (E) moyen terme non distribué ; (F) prémisses exclusives. A et B nomment les erreurs des raisonnements conditionnels (« si … alors … ») ; C à F, celles des syllogismes (« tout … », « aucun … »). **[0,4]**
-c) Vrai ou faux : une induction dont les observations sont toutes exactes, et très nombreuses, ne peut pas aboutir à une conclusion fausse. **[0,15]**
+a) Un agent joue, dans l'ordre, les bras 0, 2, 1, 2, 2. Son regret cumulé après ces cinq tirages, calculé avec les moyennes vraies (1 décimale). **[0,25]**
+b) Un agent ε-greedy avec ε = 0,2 (en exploration, il tire un bras au hasard parmi les trois) dont les estimations désignent bien le bras 2 comme le meilleur. La probabilité qu'il joue le bras 2 à un pas donné (3 décimales). **[0,2]**
+c) Le regret moyen de cet agent sur 1 000 pas, s'il garde ε = 0,2 et les mêmes estimations (1 décimale). **[0,25]**
+d) Vrai ou faux : une induction dont les observations sont toutes exactes, et très nombreuses, ne peut pas aboutir à une conclusion fausse. **[0,15]**
+e) Une banque entraîne un modèle de risque de crédit sur ses anciens clients, c'est-à-dire sur les seuls dossiers qu'elle avait acceptés. Vrai ou faux : avec dix fois plus de dossiers acceptés, ce modèle jugerait correctement les demandeurs qu'elle refusait. Nomme le biais en une ligne, sur ta feuille. **[0,15]**
 
 ### CP2.10 — La fuite cachée d'une validation croisée 🐛 ★ ⏱️ 9 min · 1,5 point
 

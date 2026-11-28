@@ -10,6 +10,30 @@
 | **Prérequis** | chapitres 7 à 9 : `mylearn.cluster` (k-means, silhouette), `mylearn.model_selection` (folds, `clone`), `mylearn.linear` (moindres carrés, Ridge, Lasso), et `mylearn.stats` (ch. 2) pour le bootstrap : dix fonctions en tout, listées plus bas dans « Ta librairie » (un module que tu n'as pas copié du tout est remplacé par celui de la référence, une fonction manquante d'un module copié ne l'est pas) |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+## Ce que tu auras à la fin
+
+![À gauche, les 256 zones géographiques trouvées par k-means sur la latitude et la longitude des districts de Californie ; à droite, les résidus hors fold du modèle retenu, en rouge les districts surestimés, en bleu les sous-estimés, concentrés sur la côte](solution/figures/carte_zones_residus.png)
+
+*À regarder : la carte de droite (MP2.5) ; les points bleu foncé, sous-estimés, s'alignent sur la côte de la baie de San Francisco et de Los Angeles : ce que le modèle dessert mal se voit sur une carte, pas dans un score moyen.*
+
+**La destination en dix lignes.** Voilà ce que font ton `housing.py` et ta librairie une fois écrits (ici la solution de référence, lancée depuis la racine du dépôt, en quelques secondes) :
+
+```python
+import sys; sys.path.insert(0, "projets/partie_2_california_validation/solution")
+import numpy as np
+import wb; mylearn = wb.load_mylearn("ref")                    # à la fin du projet : ton mylearn et ton housing.py
+from data import load_housing
+from housing import HousingModel, make_test_indices, cross_validate
+X, y = load_housing()                                          # 20 640 districts, prix en centaines de milliers de $
+train = np.setdiff1d(np.arange(len(y)), make_test_indices(len(y)))   # 20 % gelés avant tout (graine 2026)
+folds = mylearn.model_selection.kfold_indices(len(train), 5, shuffle=True, rng=np.random.default_rng(0))
+for model in [HousingModel(), HousingModel(degree=3, penalty="ridge", alpha=300, n_zones=256)]:
+    rmse = cross_validate(model, X[train], y[train], folds)["val_rmse"]   # un clone neuf par fold
+    print(f"{rmse.mean():.3f} ± {rmse.std(ddof=1):.3f}")       # 0.662 ± 0.015, puis 0.498 ± 0.010
+```
+
+Une droite, puis le modèle retenu (degré 3, Ridge, 256 zones) : un quart d'erreur en moins, mesuré sans jamais toucher au test. Tout le travail du projet est dans la **façon de le prouver** : un test gelé et ouvert une seule fois, des choix faits par validation croisée avec leur incertitude, et un diagnostic qui dit qui le modèle dessert mal.
+
 ## Le contexte
 
 Un bureau d'études urbaines veut une première estimation de la valeur médiane des logements de chaque district, à partir des données du recensement, pour repérer les quartiers dont les prix s'écartent de ce qu'annoncent leurs caractéristiques. Ce qu'on te demande avant tout, c'est **un chiffre d'erreur auquel on peut se fier**. Un score trop beau parce que le jeu de test a servi à régler le modèle, ou parce que le prétraitement a vu les districts de validation, ne vaut rien : c'est la leçon centrale des chapitres 8 et 9, et ce projet la met en pratique de bout en bout.

@@ -39,13 +39,13 @@
 - i) probabilité (k-means++) :
 - j)
 
-## CP2.4 — Densité et hyper-orange
+## CP2.4 — Densité et écorce
 
 - a) densités en dimension 3 et 6 :
 - b) nombre d'échantillons :
 - c) plus petite dimension :
-- d) rayon de l'orange en dimension 9 :
-- e) plus petite dimension où l'orange sort :
+- d) part du volume dans la peau de 10 % en dimension 9 :
+- e) plus petite dimension où cette peau dépasse 90 % :
 - f) part du volume dans la peau :
 
 ## CP2.5 — Plan d'évaluation
@@ -94,11 +94,13 @@
 - f)
 - g)
 
-## CP2.9 — Syllogismes et sophismes
+## CP2.9 — Bandits et induction
 
-- a) six lettres (S, V ou N) :
-- b) sophismes des raisonnements non valides :
-- c) Vrai / Faux
+- a) regret cumulé :
+- b) probabilité de jouer le bras 2 :
+- c) regret moyen sur 1 000 pas :
+- d) Vrai / Faux
+- e) Vrai / Faux — le biais :
 
 ## CP2.10 — La fuite cachée d'une validation croisée (code dans le notebook)
 

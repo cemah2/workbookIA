@@ -30,10 +30,10 @@ Chaque affirmation : **[0,1]** pour le verdict ; **[0,2]** pour une justificatio
 
 **g) Vrai** (ch. 10). Par récurrence : au départ, $(\mathbf{w}, b) = (0, 0)$ dans les deux cas. Si, avant un exemple, les poids avec $\eta = 10$ valent 10 fois ceux avec $\eta = 1$, alors $z$ est multiplié par 10, son signe ne change pas (une somme nulle reste nulle), et le test $y\,z \le 0$ donne la même réponse ; la correction éventuelle, $\eta\,y\,\mathbf{x}$, est elle aussi multipliée par 10. Mêmes erreurs aux mêmes moments, donc mêmes prédictions (0,25 pour ce raisonnement). Attention : c'est faux avec un départ aléatoire (10.17).
 
-**h) Vrai** (ch. 11). Un syllogisme valide garantit que, si les prémisses sont vraies, la conclusion l'est aussi. Si la conclusion est fausse, les prémisses ne peuvent donc pas être toutes vraies (c'est un *modus tollens*). Exemple : « tous les nombres premiers sont impairs ; 2 est premier ; donc 2 est impair » est valide, sa conclusion est fausse, et sa majeure aussi.
+**h) Vrai** (ch. 11). Un raisonnement déductif valide garantit que, si les prémisses sont vraies, la conclusion l'est aussi. Si la conclusion est fausse, les prémisses ne peuvent donc pas être toutes vraies (c'est un *modus tollens*). Exemple : « tous les nombres premiers sont impairs ; 2 est premier ; donc 2 est impair » est valide, sa conclusion est fausse, et sa majeure aussi.
 
 **Erreurs fréquentes** : en b), répondre à l'intuition du dessin en 2D ou en 3D ; en c), confondre « le modèle n'a pas appris sur la validation » et « le score de validation est honnête » ; en f), croire qu'un $R^2$, parce qu'il porte un carré dans son nom, ne peut pas être négatif ; en g), oublier que la règle compte une somme nulle comme une erreur (avec $\eta$, le seuil 0 ne bouge pas).
-**Remédiation** : a) fiche du ch. 7, §7.5 (« Quand k-means échoue »), 7.17, 7.E2 ; b) 7.Q11, 7.21 ; c) 8.6, 8.Q8, 8.17 ; d) 8.5, fiche du ch. 8, §8.5.1 ; e) 9.3, 9.Q7 ; f) 9.1, 9.14, fiche du ch. 9, §9.2 (encadré sur la MSE, la RMSE, la MAE et le $R^2$) ; g) 10.17, 10.6 ; h) 11.Q7, 11.3.
+**Remédiation** : a) fiche du ch. 7, §7.5 (« Quand k-means échoue »), 7.17, 7.E2 ; b) 7.Q11, 7.20 ; c) 8.6, 8.Q8, 8.17 ; d) 8.5, fiche du ch. 8, §8.5.1 ; e) 9.3, 9.Q7 ; f) 9.1, 9.14, fiche du ch. 9, §9.2 (encadré sur la MSE, la RMSE, la MAE et le $R^2$) ; g) 10.17, 10.6 ; h) 11.Q6, 11.4, fiche du ch. 11, §11.3 et §11.4.
 
 ## CP2.2 — Un-contre-tous, un-contre-un ✏️ · 1 point
 
@@ -75,17 +75,17 @@ j) **[0,2]** « Mauvais » parce que les deux centres de départ sont dans le m�
 **Erreurs fréquentes** : des distances sans le carré pour l'inertie ; les centres de départ réutilisés au lieu des nouveaux ; en i), un tirage uniforme (3 chances sur 5) ou $P_1$ compté parmi les candidats.
 **Remédiation** : 7.3, 7.25, 7.26, 7.Q8 ; fiche du ch. 7, §7.5 (encadrés sur Lloyd et k-means++).
 
-## CP2.4 — Densité et hyper-orange ✏️ · 1 point
+## CP2.4 — Densité et écorce ✏️ · 1 point
 
 a) **[0,2]** $\frac{2\,000}{4^3} =$ **31,25** et $\frac{2\,000}{4^6} = \frac{2\,000}{4\,096} \approx$ **0,488** : en dimension 6, il y a deux fois plus de cases que d'échantillons, donc plus de la moitié des cases sont forcément vides (environ 61 % pour des points tirés uniformément, puisque $(1 - 1/4\,096)^{2\,000} \approx 0{,}61$). Une densité est une moyenne, pas une probabilité.
 b) **[0,15]** $n = \rho\,b^d = 2 \times 4^8 = 2 \times 65\,536 =$ **131 072**.
 c) **[0,2]** $\frac{2\,000}{4^8} \approx 0{,}031$ et $\frac{2\,000}{4^9} \approx 0{,}0076$ : **9**.
-d) **[0,15]** Le centre d'un ballon a ses 9 coordonnées égales à ±2 : il est à $\sqrt{9 \times 2^2} = 2\sqrt{9} = 6$ de l'origine. L'orange s'arrête au bord du ballon : $r = 6 - 1 =$ **5**. En général, $r(d) = 2\sqrt{d} - 1$.
-e) **[0,15]** L'orange sort quand son rayon dépasse la demi-largeur de la boîte : $2\sqrt{d} - 1 > 3 \iff \sqrt{d} > 2 \iff d > 4$. En dimension 4, elle touche les faces ($r = 3$) ; elle sort en dimension **5**.
+d) **[0,15]** La boule intérieure, de rayon 0,9, garde $0{,}9^9 \approx 0{,}387$ du volume ; la peau a le reste : $1 - 0{,}9^9 \approx$ **0,613**.
+e) **[0,15]** Il faut $0{,}9^d < 0{,}1$, soit $d > \frac{\ln 0{,}1}{\ln 0{,}9} \approx 21{,}9$ : en dimension 21, la boule intérieure garde encore $0{,}9^{21} \approx 0{,}109$ du volume ; en dimension **22**, $0{,}9^{22} \approx 0{,}098$.
 f) **[0,15]** $1 - 0{,}95^{30} \approx 1 - 0{,}215 =$ **0,785** : plus des trois quarts du volume sont dans une peau de 5 % du rayon.
 
-**Erreurs fréquentes** : $b \times d$ cases au lieu de $b^d$ ; la formule $\sqrt{d} - 1$ de la fiche appliquée telle quelle (elle vaut pour des ballons centrés en ±1) ; « sort » confondu avec « touche » en e) ; $0{,}95^{30}$, la part du volume à l'intérieur, donnée pour la peau.
-**Remédiation** : 7.4, 7.5, 7.Q9, 7.Q11, 7.21.
+**Erreurs fréquentes** : $b \times d$ cases au lieu de $b^d$ ; $0{,}9^d$ ou $0{,}95^{30}$, la part du volume à l'intérieur, donnée pour la peau ; $1 - 0{,}1\,d$ au lieu de $1 - 0{,}9^d$ (les rayons se multiplient, ils ne s'additionnent pas) ; en e), la dimension 21, où la peau n'a pas encore 90 % du volume.
+**Remédiation** : 7.4, 7.Q9, 7.Q11, 7.20 ; fiche du ch. 7, §7.6.1 (« tout est dans l'écorce »).
 
 ## CP2.5 — Plan d'évaluation ✏️ · 1,5 point
 
@@ -162,22 +162,20 @@ g) **[0,2]** Ajouter le produit $x_3 = x_1 x_2$ (0,1). Par exemple $\mathbf{w} =
 **Erreurs fréquentes** : calculer tous les $z$ avec les poids de départ ; ne pas compter $z = 0$ comme une erreur ; coder la sortie 0 par $y = 0$ (l'exemple (1, 1) ne corrige alors rien) ; oublier de corriger le biais ; en d), prédire +1 pour $z = 0$.
 **Remédiation** : 10.3, 10.4, 10.6, 10.21, 11.R1.
 
-## CP2.9 — Syllogismes et sophismes ✏️ · 1 point
+## CP2.9 — Bandits et induction ✏️ · 1 point
 
-a) **[0,45]** (0,075 par lettre) **N S N V N N**.
-1. « Tout $P$ est $M$ ; tout $S$ est $M$ ; donc tout $S$ est $P$ » ($M$ : « régularisé ») : le moyen terme n'est jamais distribué. Non valide.
-2. Barbara, avec une mineure qui porte sur un individu ; les deux prémisses sont vraies (un estimateur sans biais a, par définition, une erreur systématique nulle, et la moyenne d'un échantillon en est un) : solide.
-3. « Si $X$, alors $Y$ ; non $X$ ; donc non $Y$ » : non valide. Un modèle qui ne surapprend pas peut avoir un grand écart pour une autre raison (un jeu de validation d'une autre distribution que l'entraînement, par exemple).
-4. Forme valide (*modus ponens*), mais majeure fausse : un modèle qui apprend par cœur atteint une erreur d'entraînement nulle et généralise mal. Valide, pas solide.
-5. « Tout $M$ est $P$ ; aucun $S$ n'est $M$ ; donc aucun $S$ n'est $P$ » : non valide. Sa conclusion est d'ailleurs fausse : une régression linéaire sur 10 000 features a 10 000 poids.
-6. « Si $X$, alors $Y$ ; $Y$ ; donc $X$ » : non valide. D'autres causes produisent le même effet (la masse présente deux fois parmi les features, une standardisation faite sur le mauvais axe).
+a) **[0,25]** Chaque tirage coûte l'écart entre la moyenne du meilleur bras (0,8) et celle du bras joué : $0{,}5 + 0 + 0{,}3 + 0 + 0 =$ **0,8**. Le regret ne dépend pas des récompenses reçues, seulement des bras choisis.
 
-b) **[0,4]** (0,1 par lettre) **E B C A** : 1, moyen terme non distribué ; 3, nier l'antécédent ; 5, majeur illicite (le prédicat « avoir beaucoup de paramètres » est distribué dans la conclusion, une proposition E, mais pas dans la majeure, une proposition A) ; 6, affirmer le conséquent.
+b) **[0,2]** Le bras 2 est joué en exploitation (probabilité $1 - \varepsilon = 0{,}8$) et aussi une fois sur trois en exploration ($\varepsilon / 3 \approx 0{,}067$) : $0{,}8 + 0{,}2 / 3 \approx$ **0,867**.
 
-c) **[0,15]** **Faux** : une induction peut échouer avec des observations exactes et nombreuses (des siècles de cygnes blancs, puis des cygnes noirs en Australie) ; sa conclusion n'est que probable.
+c) **[0,25]** À chaque pas, l'agent joue le bras 0 avec la probabilité $0{,}2 / 3$ (coût 0,5) et le bras 1 avec la même probabilité (coût 0,3) : regret moyen par pas $\frac{0{,}2}{3} \times (0{,}5 + 0{,}3) \approx 0{,}0533$, soit **53,3** sur 1 000 pas. Avec ε fixe, le regret croît **linéairement** : c'est le prix d'une exploration qui ne s'arrête jamais, et la raison des stratégies qui explorent de moins en moins (UCB, Thompson, ε décroissant).
 
-**Erreurs fréquentes** : juger la validité d'après la vérité de la conclusion ; confondre nier l'antécédent et affirmer le conséquent ; confondre majeur et mineur illicite (regarde quel terme de la conclusion est distribué sans l'être dans sa prémisse : le prédicat, c'est le majeur).
-**Remédiation** : 11.3, 11.4, 11.Q7, 11.Q8 ; fiche du ch. 11, §11.4 et §11.4.1.
+d) **[0,15]** **Faux** : une induction peut échouer avec des observations exactes et nombreuses (des siècles de cygnes blancs, puis des cygnes noirs en Australie) ; sa conclusion n'est que probable.
+
+e) **[0,15]** **Faux** (0,1) : tous les dossiers d'entraînement ont passé le filtre de la banque ; les demandeurs refusés n'y figurent jamais, quel que soit leur nombre. C'est un **biais de sélection** (on dit aussi biais du survivant) (0,05) : plus de données rendent l'estimation plus stable, pas plus représentative ; la parade est de collecter des cas hors du filtre (accepter au hasard une petite part des dossiers limites, par exemple).
+
+**Erreurs fréquentes** : en a), compter les mauvais choix (2) au lieu d'additionner leurs écarts ; en b), oublier qu'en explorant l'agent retombe aussi sur le meilleur bras ; en c), compter tout tirage d'exploration comme une perte (80) ; en e), croire que la taille de l'échantillon corrige un biais de collecte.
+**Remédiation** : 11.8, 11.10, 11.17, 11.R2 ; fiche du ch. 11, §11.7 (regret) et §11.5.2 (échantillon biaisé).
 
 ## CP2.10 — La fuite cachée d'une validation croisée 🐛 · 1,5 point
 
@@ -275,12 +273,12 @@ f) **[0,35]** $p = (0{,}5 ; 0{,}25 ; 0{,}25)$ : $H = 0{,}5 \times 1 + 0{,}25 \ti
 | CP2.1 | 2,5 | 7 à 11 | les quiz et exercices cités au CP2.1, puis les flashcards des chapitres concernés |
 | CP2.2 | 1 | 7 | 7.1, 7.2, 7.Q7 |
 | CP2.3 | 2 | 7 | 7.3, 7.25, 7.26 |
-| CP2.4 | 1 | 7 | 7.4, 7.5, 7.21 |
+| CP2.4 | 1 | 7 | 7.4, 7.20, 7.Q11 |
 | CP2.5 | 1,5 | 8 | 8.1, 8.2, 8.3, 8.4 |
 | CP2.6 | 2 | 9 | 9.2, 9.3, 9.17 |
 | CP2.7 | 1,5 | 9 | 9.9, 9.21, 9.Q1 |
 | CP2.8 | 2 | 10 | 10.3, 10.4, 10.6 |
-| CP2.9 | 1 | 11 | 11.3, 11.4, 11.Q8 |
+| CP2.9 | 1 | 11 | 11.8, 11.10, 11.17 |
 | CP2.10 | 1,5 | 8, 9 | 8.24, 8.25, 9.28 |
 | CP2.11 | 1 | 11 | 11.2, 11.8, 11.20 |
 | CP2.12 | 1 | 8, 9 | 9.E4, 8.E1, 8.E4 |

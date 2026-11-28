@@ -316,15 +316,6 @@ def code_check(ex_id, value, reminder=""):
     return result
 
 
-def as_letters(value):
-    """Letters typed as "ABCD", "A, B, C, D" or ["A", "B", "C", "D"] -> "ABCD" (`...` stays `...`)."""
-    if value is ... or value is None:
-        return value
-    if isinstance(value, (list, tuple)):
-        value = "".join(str(v) for v in value)
-    return "".join(ch for ch in str(value) if ch.isalpha()).upper()
-
-
 def as_float(value):
     """A number returned by a function, as a float (None when it is not one)."""
     try:
@@ -531,10 +522,6 @@ LABELS3_3, D2_2_3 = assign_3(CENTRES2_3)
 D2_PP_3 = ((POINTS_3 - POINTS_3[0]) ** 2).sum(axis=1)             # k-means++ from P1
 
 
-def r_orange(d):
-    return 2 * math.sqrt(d) - 1                                   # balloons centred at (±2, ..., ±2), radius 1
-
-
 N_5 = 333
 N_TEST_5 = math.ceil(0.2 * N_5)
 REST_5 = N_5 - N_TEST_5
@@ -637,7 +624,7 @@ PAPER = [
                      "le premier centre, P1, a D(P1) = 0 : il ne peut pas être tiré une seconde fois": 0.5,
                      "la question porte sur l'un des TROIS points P4, P5, P6": float(D2_PP_3[4] / D2_PP_3.sum())}'''),
     ]),
-    Paper("CP2.4", "Densité d'échantillons et hyper-orange", [
+    Paper("CP2.4", "Densité d'échantillons et écorce", [
         ("a", "[density in dimension 3, in dimension 6], 3 decimals", "[2000 / 4 ** 3, 2000 / 4 ** 6]",
          r'''decimals=3, mistakes={"en dimension d, il y a b^d cases (b par axe), pas b × d": [2000 / 12, 2000 / 24]}'''),
         ("b", "number of samples for a density of 2 in dimension 8", "2 * 4 ** 8",
@@ -645,12 +632,13 @@ PAPER = [
                      "le nombre de cases est b^d : la base est le nombre de cases par axe, l'exposant la dimension": 2 * 8 ** 4}'''),
         ("c", "the smallest dimension where the density falls below 0.01", "min(d for d in range(1, 30) if 2000 / 4 ** d < 0.01)",
          r'''mistakes={"calcule la densité dans cette dimension : elle n'est pas encore sous 0,01": 8}'''),
-        ("d", "radius of the orange in dimension 9", "r_orange(9)",
-         r'''decimals=3, mistakes={"le centre d'un ballon a toutes ses coordonnées égales à ±2 : sa distance à l'origine vaut 2√d, pas √d": math.sqrt(9) - 1,
-                     "l'orange touche les ballons : son rayon est la distance au centre d'un ballon MOINS le rayon du ballon": 2 * math.sqrt(9)}'''),
-        ("e", "the smallest dimension where the orange leaves the box", "min(d for d in range(1, 30) if r_orange(d) > 3)",
-         r'''mistakes={"dans cette dimension, l'orange touche les faces de la boîte sans en sortir : elle sort quand son rayon DÉPASSE la demi-largeur 3": 4,
-                     "c'est la dimension où sortait l'orange de la fiche (boîte de côté 4, ballons centrés en ±1) : ici, la boîte a pour côté 6 et les ballons sont centrés en ±2": 10}'''),
+        ("d", "share of the volume in the 10 % skin in dimension 9, 3 decimals", "1 - 0.9 ** 9",
+         r'''decimals=3, mistakes={"c'est la part du volume à l'INTÉRIEUR de la boule de rayon 0,9 : la peau, c'est le reste": 0.9 ** 9,
+                     "les volumes se multiplient : la boule intérieure garde 0,9^d du volume, pas 1 − 0,1 × d": 0.1 * 9}'''),
+        ("e", "the smallest dimension where the 10 % skin holds more than 90 % of the volume",
+         "min(d for d in range(1, 60) if 1 - 0.9 ** d > 0.9)",
+         r'''mistakes={"dans cette dimension, la boule intérieure garde encore plus de 10 % du volume (0,9^21 ≈ 0,109) : la peau n'en a pas encore 90 %": 21,
+                     "la peau dépasse 90 % quand 0,9^d passe sous 0,1 : résous d > ln 0,1 / ln 0,9": 9}'''),
         ("f", "share of the volume in the 5 % skin in dimension 30, 3 decimals", "1 - 0.95 ** 30",
          r'''decimals=3, mistakes={"c'est la part du volume à l'INTÉRIEUR de la boule de rayon 0,95 : la peau, c'est le reste": 0.95 ** 30,
                      "une peau de 5 % du rayon laisse une boule intérieure de rayon 0,95": 1 - 0.9 ** 30}'''),
@@ -728,20 +716,19 @@ PAPER = [
          r'''mistakes={"une somme nulle compte comme une erreur (y z ≤ 0) : avec y z < 0, partis de zéro, les poids ne bougeraient jamais": [0, 0, 0],
                      "la deuxième epoch repart des poids de b) et passe sur les QUATRE exemples": [-1, 0, 2]}'''),
     ]),
-    Paper("CP2.9", "Syllogismes et sophismes", [
-        ("a", "six letters S, V or N, in order (for example \"SSSSSS\")", '"NSNVNN"',
-         r'''mistakes={"relis le raisonnement 2 : ses deux prémisses sont-elles vraies ?": "NVNVNN",
-                     "relis le raisonnement 4 : une forme valide ne suffit pas, vérifie ses prémisses": "NSNSNN",
-                     "relis le raisonnement 3 : écris sa forme avec des lettres (si … alors …)": "NSVVNN",
-                     "relis le raisonnement 6 : écris sa forme avec des lettres (si … alors …)": "NSNVNV",
-                     "relis le raisonnement 1 : la conclusion découle-t-elle vraiment des deux prémisses ?": "VSNVNN"}'''),
-        ("b", "the letters of the fallacies of the non-valid arguments, in order", '"EBCA"',
-         r'''mistakes={"relis le raisonnement 1 : il n'a pas la forme « si … alors … »": "ABCA",
-                     "relis le raisonnement 3 : sa deuxième prémisse nie-t-elle la condition, ou affirme-t-elle la conséquence ?": "EACA",
-                     "relis le raisonnement 5 : quel terme est distribué dans la conclusion sans l'être dans sa prémisse ?": "EBDA",
-                     "relis le raisonnement 6 : sa deuxième prémisse nie-t-elle la condition, ou affirme-t-elle la conséquence ?": "EBCB",
-                     "relis les raisonnements 3 et 6 : lequel nie la condition, lequel affirme la conséquence ?": "EACB"}'''),
-        ("c", 'True / False (ou "vrai" / "faux")', "False", ""),
+    Paper("CP2.9", "Bandits et induction", [
+        ("a", "cumulative regret after the five pulls, 1 decimal", "0.5 + 0 + 0.3 + 0 + 0",
+         r'''decimals=1, mistakes={"le regret additionne les écarts de moyenne au meilleur bras, pas le nombre de mauvais choix": 2,
+                     "c'est la récompense moyenne totale de l'agent ; le regret est ce qui lui manque face au meilleur bras joué cinq fois (5 × 0,8)": 3.2}'''),
+        ("b", "probability of pulling arm 2 at a given step, 3 decimals", "0.8 + 0.2 / 3",
+         r'''decimals=3, mistakes={"en explorant, l'agent tombe aussi sur le bras 2 une fois sur trois": 0.8,
+                     "c'est la probabilité de jouer le bras 2 en explorant seulement : ajoute l'exploitation (1 − ε)": 0.2 / 3}'''),
+        ("c", "average regret over 1,000 steps, 1 decimal", "1000 * (0.2 / 3) * ((0.8 - 0.3) + (0.8 - 0.5))",
+         r'''decimals=1, mistakes={"en explorant, l'agent tombe aussi sur le bras 2 une fois sur trois : ce tirage-là ne coûte rien": 1000 * 0.2 * 0.4,
+                     "c'est le nombre moyen de tirages sous-optimaux ; chacun coûte son écart de moyenne (0,5 ou 0,3)": 1000 * 0.2 * 2 / 3,
+                     "c) demande le regret de 1 000 pas, pas celui d'un seul pas": (0.2 / 3) * 0.8}'''),
+        ("d", 'True / False (ou "vrai" / "faux")', "False", ""),
+        ("e", 'True / False (ou "vrai" / "faux")', "False", ""),
     ]),
     Paper("CP2.13", "Parties antérieures : matrice de confusion, Bayes et entropie", [
         ("a", "[TP, FP, FN, TN]", "[TP_13, FP_13, FN_13, TN_13]",
@@ -791,7 +778,7 @@ if exam_over():
           "des justifications et des questions rédigées, que cette vérification ne voit pas.")'''
 
 
-WRAP = {"CP2.9a": "as_letters", "CP2.9b": "as_letters"}   # letters typed with separators or as a list
+WRAP = {}   # sub-id -> wrapper of the typed answer (none in this exam since CP2.9 became numeric)
 
 
 def paper_cell(kind: str, paper: Paper) -> list:

@@ -52,7 +52,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 5 | k-means++ | $P(\mathbf{x}) = \frac{D(\mathbf{x})^2}{\sum_{\mathbf{x}'} D(\mathbf{x}')^2}$ | les centres de départ s'écartent les uns des autres | 7 | `cluster.kmeans_plusplus` |
 | 6 | Silhouette | $s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))} \in [-1, 1]$ | négative : le point serait mieux dans le cluster voisin | 7 | `cluster.silhouette_samples`, `silhouette_score` |
 | 7 | Densité d'échantillons | $\rho = \frac{n}{b^d}$, donc $n = \rho\,b^d$ | un nombre moyen par case, pas une probabilité | 7 | |
-| 8 | Grande dimension | hyper-orange $r(d) = \sqrt{d} - 1$ ; écorce $1 - (1 - \varepsilon)^d$ | au-delà de la 3D, calculer plutôt que dessiner | 7 | |
+| 8 | Grande dimension | écorce : $1 - (1 - \varepsilon)^d$ du volume d'une boule dans sa peau d'épaisseur $\varepsilon$ ; distances qui se ressemblent | au-delà de la 3D, calculer plutôt que dessiner | 7 | |
 | 9 | Tailles des jeux | $n_{\text{test}} = \lceil t \cdot n \rceil$ ; les $n \bmod k$ premiers folds ont un exemple de plus | mélanger avant de découper, stratifier si les classes sont déséquilibrées | 8 | `model_selection.train_test_split`, `kfold_indices`, `stratified_kfold_indices` |
 | 10 | Erreur type d'une accuracy | $\mathrm{SE} = \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}$, intervalle $\hat{p} \pm 1{,}96\,\mathrm{SE}$ | diviser l'incertitude par 2 demande un test 4 fois plus grand | 8 | |
 | 11 | Optimisme de la sélection | $P(\max_j S_j \ge s) = 1 - \big(1 - P(S \ge s)\big)^K$ | plus on essaie de réglages, plus le meilleur score de validation flatte | 8 | |
@@ -68,7 +68,21 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 21 | Moyenne incrémentale | $Q \leftarrow Q + \frac{1}{n}(R - Q)$ ; pas constant $\alpha$ : oubli exponentiel | aucune somme à garder en mémoire | 11 | `bandit.incremental_update` |
 | 22 | Explorer | ε-greedy : le meilleur bras avec $1 - \varepsilon + \frac{\varepsilon}{K}$ ; UCB : $\arg\max_a\, Q(a) + c\sqrt{\frac{\ln t}{N(a)}}$ ; Thompson : $\mathrm{Beta}(1 + s, 1 + f)$ ; regret $\sum_t (q_* - q_*(A_t))$ | ε-greedy a un regret linéaire, UCB1 et Thompson un regret en $\ln T$ | 11 | `bandit.epsilon_greedy_action`, `ucb_action`, `thompson_action`, `run_bandit` |
 
-## 3. Les pièges de la partie
+## 3. L'arbre de diagnostic (ch. 9)
+
+Devant un modèle décevant, trois questions, **dans cet ordre**, avant de demander plus de données ou un modèle plus gros :
+
+![L'arbre de diagnostic en trois questions : les données et le protocole sont-ils sains (sinon, les réparer) ; l'erreur d'entraînement est-elle haute face à une référence (si oui, underfitting) ; l'écart entre validation et entraînement est-il grand (si oui, overfitting ; sinon, bon compromis)](../../chapitres/ch09_overfitting/figures/arbre_diagnostic.png)
+
+*À regarder : la première question n'est pas un score ; une fuite ou des labels faux faussent tous les chiffres qui suivent, et c'est le **niveau** de l'erreur d'entraînement, face à une référence, qui dit l'underfitting.*
+
+1. **Données et protocole sains ?** Une fuite (ch. 8), des labels faux, un test déjà consulté : réparer d'abord, aucun score n'a de sens avant.
+2. **Erreur d'entraînement haute face à une référence** (un humain, un modèle simple, le bruit) ? Underfitting : plus de capacité, de meilleures features, moins de régularisation, entraîner plus longtemps. Plus de données n'y change rien.
+3. **Écart validation − entraînement grand, et qui se creuse ?** Overfitting : plus de données, plus de régularisation (Ridge, Lasso), un modèle plus simple, l'early stopping. Sinon : bon compromis, évaluer **une** fois sur le test.
+
+Le même arbre est une carte du paquet de flashcards du ch. 9 (cases vides à remplir) : refais-le de mémoire, puis vérifie sur la figure.
+
+## 4. Les pièges de la partie
 
 | Piège | Comment il se voit | Le réflexe |
 |---|---|---|
@@ -86,7 +100,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | **Les ex aequo d'un bandit** | `np.argmax` joue toujours le premier bras | tirer au hasard parmi les maxima ; l'exploration inclut le meilleur bras |
 | **Juger un raisonnement à sa conclusion** | « la conclusion est vraie, donc l'argument tient » | la validité est une affaire de forme ; une induction n'est jamais certaine |
 
-## 4. Qui sert à quoi plus tard
+## 5. Qui sert à quoi plus tard
 
 | Module (chapitre) | Ce que tu y as écrit | Où il revient |
 |---|---|---|
@@ -97,7 +111,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | `perceptron` (ch. 10) | le seuil, l'astuce du biais, un neurone sur tout un batch, la règle du perceptron | le perceptron multicouche (ch. 16), les fonctions d'activation (ch. 17), la rétropropagation (ch. 18) |
 | `bandit` (ch. 11) | estimations incrémentales, ε-greedy, UCB, Thompson, la boucle d'un agent | le Q-learning du ch. 26 réutilise `epsilon_greedy_action` et la mise à jour `incremental_update` vers une cible |
 
-## 5. Vocabulaire à maîtriser à l'oral
+## 6. Vocabulaire à maîtriser à l'oral
 
 Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la réponse.
 
@@ -120,8 +134,8 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
 2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
-3. **15 min** : pour chaque piège de la section 3, retrouve l'exercice où tu l'as rencontré.
-4. **15 min** : le vocabulaire de la section 5, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 7 à 11.
+3. **15 min** : redessine l'arbre de diagnostic de la section 3, de mémoire ; puis, pour chaque piège de la section 4, retrouve l'exercice où tu l'as rencontré.
+4. **15 min** : le vocabulaire de la section 6, à voix haute.
+5. **15 min** : les flashcards en retard des chapitres 7 à 11, ou le paquet de synthèse de la partie (`python tools/export_flashcards.py --checkpoint 2` : les cartes clés des cinq chapitres, dont l'arbre de diagnostic).
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_2_california_validation/`).

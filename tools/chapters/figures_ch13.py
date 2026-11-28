@@ -315,9 +315,319 @@ def fig_sigmoid() -> None:
     save(fig, "sigmoide_logloss.png")
 
 
+# ---------------------------------------------------------------------------- V4: the map of the chapter
+def map_models():
+    """Five classifiers of the chapter, in the order of the sheet (fitted on the three blobs of knn_k.png)."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.naive_bayes import GaussianNB
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.svm import SVC
+    from sklearn.tree import DecisionTreeClassifier
+
+    return [("régression logistique", LogisticRegression()),
+            ("kNN, k = 15", KNeighborsClassifier(n_neighbors=15)),
+            ("SVM, noyau RBF", SVC(gamma=1.0)),
+            ("arbre, profondeur 4", DecisionTreeClassifier(max_depth=4, random_state=0)),
+            ("Naïve Bayes gaussien", GaussianNB())]
+
+
+def _regions(ax, model, X, y, xx, yy, G, title=None):
+    pred = model.fit(X, y).predict(G).reshape(xx.shape)
+    ax.contourf(xx, yy, pred, levels=[-0.5, 0.5, 1.5, 2.5], cmap=light(C[:3]))
+    ax.contour(xx, yy, pred, levels=[0.5, 1.5], colors=[INK], linewidths=0.7)
+    for c, marker in zip(range(3), "os^"):
+        ax.scatter(*X[y == c].T, s=10, color=C[c], marker=marker, edgecolor="white", linewidth=0.3)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_aspect("equal")
+    if title:
+        ax.set_title(title, fontsize=10)
+
+
+def fig_map() -> None:
+    """The « carte du chapitre »: the same data, five classifiers, five kinds of boundaries."""
+    X, y = three_blobs()
+    xx, yy, G = grid_of(X, n=200)
+    fig, axes = plt.subplots(2, 3, figsize=(10.5, 7.0))
+    ax = axes[0, 0]
+    for c, marker in zip(range(3), "os^"):
+        ax.scatter(*X[y == c].T, s=12, color=C[c], marker=marker, edgecolor="white", linewidth=0.3,
+                   label=f"classe {c}")
+    ax.set_xlim(xx.min(), xx.max())
+    ax.set_ylim(yy.min(), yy.max())
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_aspect("equal")
+    ax.set_title("les données : trois classes qui se chevauchent", fontsize=10)
+    ax.legend(loc="lower right", fontsize=8)
+    for ax, (name, model) in zip(axes.ravel()[1:], map_models()):
+        _regions(ax, model, X, y, xx, yy, G)
+        ax.set_title(f"{name}\naccuracy d'entraînement {fr(model.score(X, y), 2)}", fontsize=10)
+    fig.tight_layout()
+    save(fig, "carte_classifieurs.png")
+
+
+def fig_anki_boundaries() -> None:
+    """Flashcard image: the five boundaries of the map, numbered in a shuffled order, without names."""
+    X, y = three_blobs()
+    xx, yy, G = grid_of(X, n=160)
+    models = map_models()
+    order = [3, 0, 4, 1, 2]          # panel 1 = tree, 2 = logistic, 3 = naive Bayes, 4 = kNN, 5 = SVM
+    fig, axes = plt.subplots(1, 5, figsize=(10.5, 2.6))
+    for k, (ax, i) in enumerate(zip(axes, order), start=1):
+        _regions(ax, models[i][1], X, y, xx, yy, G, title=f"panneau {k}")
+    fig.tight_layout()
+    save(fig, "anki_frontieres.png")
+
+
+def fig_anki_margin() -> None:
+    """Flashcard image: a soft-margin SVM, circled points and dashed band, no legend and no title."""
+    from sklearn.svm import SVC
+
+    rng = np.random.default_rng(1306)
+    X = np.vstack([rng.normal([0, 0], 0.9, (30, 2)), rng.normal([2.6, 2.0], 0.9, (30, 2))])
+    y = np.repeat([0, 1], 30)
+    svm = SVC(kernel="linear", C=0.5).fit(X, y)
+    xx, yy, G = grid_of(X, pad=0.8, n=200)
+    f = svm.decision_function(G).reshape(xx.shape)
+    fig, ax = plt.subplots(figsize=(4.6, 4.0))
+    ax.contourf(xx, yy, (f > 0).astype(int), levels=[-0.5, 0.5, 1.5], cmap=light(C[:2]))
+    ax.contour(xx, yy, f, levels=[-1, 0, 1], colors=[INK], linestyles=["--", "-", "--"], linewidths=[1, 1.6, 1])
+    for c, marker in zip(range(2), "os"):
+        ax.scatter(*X[y == c].T, s=18, color=C[c], marker=marker, edgecolor="white", linewidth=0.3)
+    ax.scatter(*svm.support_vectors_.T, s=110, facecolor="none", edgecolor=INK, linewidth=1.1)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_aspect("equal")
+    fig.tight_layout()
+    save(fig, "anki_marge.png")
+
+
+# ---------------------------------------------------------------------------- V4: animations
+def _segments(node, box, depth, max_depth, out):
+    """The split segments of a mylearn tree inside box = (x0, x1, y0, y1), down to max_depth."""
+    if node.left is None or depth >= max_depth:
+        return
+    x0, x1, y0, y1 = box
+    s = node.threshold
+    if node.feature == 0:
+        out.append(((s, s), (y0, y1), depth))
+        _segments(node.left, (x0, s, y0, y1), depth + 1, max_depth, out)
+        _segments(node.right, (s, x1, y0, y1), depth + 1, max_depth, out)
+    else:
+        out.append(((x0, x1), (s, s), depth))
+        _segments(node.left, (x0, x1, y0, s), depth + 1, max_depth, out)
+        _segments(node.right, (x0, x1, s, y1), depth + 1, max_depth, out)
+
+
+def _leaf_boxes(node, box, depth, max_depth, out):
+    """The rectangles (box, class proportions) of the tree cut at max_depth."""
+    if node.left is None or depth >= max_depth:
+        out.append((box, np.asarray(node.value, dtype=float)))
+        return
+    x0, x1, y0, y1 = box
+    s = node.threshold
+    if node.feature == 0:
+        _leaf_boxes(node.left, (x0, s, y0, y1), depth + 1, max_depth, out)
+        _leaf_boxes(node.right, (s, x1, y0, y1), depth + 1, max_depth, out)
+    else:
+        _leaf_boxes(node.left, (x0, x1, y0, s), depth + 1, max_depth, out)
+        _leaf_boxes(node.right, (x0, x1, s, y1), depth + 1, max_depth, out)
+
+
+def anim_tree_grows() -> None:
+    """GIF « l'arbre pousse » (A3-06): candidate cuts at the root, the best one, one level per frame, then the
+    unlimited tree that isolates the noisy points while the validation accuracy drops."""
+    from matplotlib.colors import to_rgb
+
+    from wb import anim
+
+    X, y = diagonal_data()
+    rng = np.random.default_rng(1307)                      # validation points: the same process, other draws
+    Xv = rng.uniform(0, 10, (1000, 2))
+    yv = (Xv[:, 1] > 0.8 * Xv[:, 0] + 1.0).astype(int)
+    flip = rng.random(1000) < 0.06
+    yv[flip] = 1 - yv[flip]
+    full = mt.DecisionTreeClassifier().fit(X, y)
+    depth_max = full.get_depth()
+    depths = [1, 2, 3, 4, 5, 6, 8, depth_max]
+    curve = {}
+    for d in range(1, depth_max + 1):
+        tree = mt.DecisionTreeClassifier(max_depth=d).fit(X, y)
+        curve[d] = (tree.score(X, y), tree.score(Xv, yv), tree.get_n_leaves())
+
+    def best_cut(idx):
+        """(feature, threshold, gain) of the best Gini split of the samples idx (mylearn reference)."""
+        return mt.best_split(X[idx], y[idx], criterion="gini")
+
+    root_cut = best_cut(np.arange(len(y)))
+    xs1 = np.unique(X[:, 0])
+    xs2 = np.unique(X[:, 1])
+    cand1 = ((xs1[:-1] + xs1[1:]) / 2)[::6]
+    cand2 = ((xs2[:-1] + xs2[1:]) / 2)[::6]
+    left_idx = np.flatnonzero(X[:, root_cut[0]] <= root_cut[1])
+    right_idx = np.flatnonzero(X[:, root_cut[0]] > root_cut[1])
+    child_cuts = [best_cut(left_idx), best_cut(right_idx)]
+    # frames: 0 root candidates, 1 depth 1, 2 the best cuts of the two children, 3.. depths 2, 3, 4, 5, 6, 8, max
+    frames = [("candidates", 0), ("depth", 1), ("children", 1)] + [("depth", d) for d in depths[1:]]
+    pale = [tuple(0.75 + 0.25 * c for c in to_rgb(col)) for col in C[:2]]
+
+    def setup(fig):
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.05])
+        return fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+
+    def draw(axes, t):
+        ax, bx = axes
+        kind, d = frames[t]
+        boxes = []
+        _leaf_boxes(full.root_, (0, 10, 0, 10), 0, d, boxes)
+        for (x0, x1, y0, y1), value in boxes:
+            c = int(np.argmax(value))
+            purity = float(value.max())
+            colour = tuple(1 - (1 - p) * (0.35 + 0.65 * (purity - 0.5) / 0.5) for p in pale[c])
+            ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=colour, edgecolor="none"))
+        segs = []
+        _segments(full.root_, (0, 10, 0, 10), 0, d, segs)
+        for sx, sy, _ in segs:
+            ax.plot(sx, sy, color=INK, lw=0.9)
+        if kind == "candidates":
+            for s in cand1:
+                ax.plot([s, s], [0, 10], color=GREY, lw=0.5, alpha=0.6)
+            for s in cand2:
+                ax.plot([0, 10], [s, s], color=GREY, lw=0.5, alpha=0.6)
+        if kind in ("candidates", "children"):
+            cuts = [(root_cut, (0, 10, 0, 10))] if kind == "candidates" else list(zip(child_cuts, [
+                (0, root_cut[1], 0, 10) if root_cut[0] == 0 else (0, 10, 0, root_cut[1]),
+                (root_cut[1], 10, 0, 10) if root_cut[0] == 0 else (0, 10, root_cut[1], 10)]))
+            for (feature, s, gain), (x0, x1, y0, y1) in cuts:
+                if feature == 0:
+                    ax.plot([s, s], [y0, y1], color=INK, lw=2.8, ls="--")
+                    ax.text(s + 0.15, y0 + 0.4, f"gain {fr(gain, 3)}", color=INK, fontsize=8.5,
+                            fontweight="bold", family="monospace",
+                            bbox=dict(facecolor="white", edgecolor="none", pad=1), zorder=4)
+                else:
+                    ax.plot([x0, x1], [s, s], color=INK, lw=2.8, ls="--")
+                    ax.text(x0 + 0.2, s + 0.25, f"gain {fr(gain, 3)}", color=INK, fontsize=8.5,
+                            fontweight="bold", family="monospace",
+                            bbox=dict(facecolor="white", edgecolor="none", pad=1), zorder=4)
+        for c, marker in zip(range(2), "os"):
+            ax.scatter(*X[y == c].T, s=9, color=C[c], marker=marker, edgecolor="white", linewidth=0.3, zorder=3)
+        ax.plot([0, 10], [1, 9], color=wbplot.TEXT_MUTED, lw=0.8, ls="--")
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 10)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        if kind == "candidates":
+            caption = "racine : les coupes candidates (gris) ; la meilleure (tiretée) a le plus grand gain de Gini"
+        elif kind == "children":
+            caption = "chaque enfant cherche à son tour sa meilleure coupe, sur ses seuls points"
+        elif d == depth_max:
+            caption = f"sans limite (profondeur {d}, {curve[d][2]} feuilles) : des rectangles fins autour des points bruités"
+        else:
+            caption = f"profondeur {d} : {curve[d][2]} feuilles, l'escalier s'affine"
+        ax.figure.suptitle(caption, fontsize=10, x=0.01, ha="left", fontweight="bold")
+        # right: the training and validation accuracies, revealed level by level
+        shown = [k for k in range(1, depth_max + 1) if k <= d] if kind != "candidates" else []
+        all_d = list(range(1, depth_max + 1))
+        bx.plot(all_d, [curve[k][0] for k in all_d], color=C[0], lw=0.6, alpha=0.0)   # fixed limits only
+        if shown:
+            bx.plot(shown, [curve[k][0] for k in shown], "o-", color=C[0], ms=4, label="entraînement")
+            bx.plot(shown, [curve[k][1] for k in shown], "s-", color=C[2], ms=4, label="validation")
+            bx.legend(loc="lower right", fontsize=8.5)
+        bx.set_xlim(0.5, depth_max + 0.5)
+        bx.set_ylim(0.72, 1.01)
+        bx.set_xlabel("profondeur maximale")
+        bx.set_ylabel("accuracy")
+        bx.yaxis.set_major_formatter(FuncFormatter(lambda v, _p: fr(v, 2)))
+        if shown:
+            tr, va, _ = curve[d]
+            colour = wbplot.BAD if d == depth_max else INK
+            bx.set_title(f"train {fr(tr, 2)} · validation {fr(va, 2)}", fontsize=9.5, color=colour,
+                         family="monospace")
+        else:
+            bx.set_title("accuracy selon la profondeur", fontsize=9.5)
+
+    anim.gif(OUT / "anim_arbre_pousse.gif", draw, frames=len(frames), fps=1.6, hold_last=1.5, size=(720, 350),
+             setup=setup)
+    best = max(curve, key=lambda k: curve[k][1])
+    print(f"    root cut {root_cut}, depth max {depth_max}, best validation depth {best} {curve[best]}, "
+          f"unlimited {curve[depth_max]}")
+
+
+def anim_lifting() -> None:
+    """GIF of the lifting (A3-47): a disc inside a ring, seen from above; the points rise on z = x² + y² while the
+    camera tilts, a horizontal plane separates them, then the camera comes back above: the plane cuts a circle."""
+    from wb import anim
+
+    rng = np.random.default_rng(1308)
+    inner = rng.normal(0, 0.45, (60, 2))
+    angle = rng.uniform(0, 2 * np.pi, 70)
+    radius = rng.normal(1.7, 0.18, 70)
+    ring = np.column_stack([radius * np.cos(angle), radius * np.sin(angle)])
+    level = 1.1                      # the plane z = 1.1 cuts the paraboloid along a circle of radius 1.05
+    n_lift, n_plane, n_back = 9, 3, 5
+    frames = 2 + n_lift + n_plane + n_back
+
+    def setup(fig):
+        return fig.add_subplot(111, projection="3d")
+
+    def draw(ax, t):
+        if t < 2:
+            s, elev, plane, circle = 0.0, 89.0, False, False
+        elif t < 2 + n_lift:
+            u = (t - 1) / n_lift
+            s, elev, plane, circle = u, 89.0 - 64.0 * u, False, False
+        elif t < 2 + n_lift + n_plane:
+            s, elev, plane, circle = 1.0, 25.0, True, False
+        else:
+            u = (t - (2 + n_lift + n_plane) + 1) / n_back
+            s, elev, plane, circle = 1.0, 25.0 + 64.0 * u, True, True
+        ax.view_init(elev=elev, azim=-60)
+        for pts, colour, marker, label in [(inner, C[0], "o", "classe 0 (le disque)"),
+                                           (ring, C[1], "s", "classe 1 (l'anneau)")]:
+            z = s * (pts ** 2).sum(axis=1)
+            ax.scatter(pts[:, 0], pts[:, 1], z, color=colour, marker=marker, s=14, depthshade=False, label=label)
+        if plane:
+            g = np.linspace(-2.3, 2.3, 2)
+            gx, gy = np.meshgrid(g, g)
+            ax.plot_surface(gx, gy, np.full_like(gx, level), color=C[3], alpha=0.25, linewidth=0)
+        if circle:
+            a = np.linspace(0, 2 * np.pi, 120)
+            r = np.sqrt(level)
+            ax.plot(r * np.cos(a), r * np.sin(a), np.full_like(a, level), color=INK, lw=2)
+        ax.set_xlim(-2.3, 2.3)
+        ax.set_ylim(-2.3, 2.3)
+        ax.set_zlim(0, 4.2)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_zticks([])
+        ax.set_xlabel("$x_1$", labelpad=-12)
+        ax.set_ylabel("$x_2$", labelpad=-12)
+        ax.set_zlabel("$z = x_1^2 + x_2^2$", labelpad=-10)
+        if t < 2:
+            caption = "vu d'en haut : aucune droite ne sépare le disque de l'anneau"
+        elif not plane:
+            caption = "on ajoute z = x₁² + x₂² : l'anneau monte, le disque reste en bas"
+        elif not circle:
+            caption = "en 3D, un plan horizontal les sépare"
+        else:
+            caption = "revenu au-dessus : le plan coupe le bol selon un cercle, la frontière courbe"
+        ax.set_title(caption, fontsize=10)
+        ax.legend(loc="upper left", fontsize=8)
+
+    anim.gif(OUT / "anim_relevement.gif", draw, frames=frames, fps=3.5, hold_last=2.0, size=(640, 420),
+             setup=setup)
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures of chapter 13 -> {OUT.relative_to(ROOT)}")
+    fig_map()
+    fig_anki_boundaries()
+    fig_anki_margin()
+    anim_tree_grows()
+    anim_lifting()
     fig_knn()
     fig_svm()
     fig_lift()

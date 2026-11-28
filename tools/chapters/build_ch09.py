@@ -625,12 +625,12 @@ wb.check("9.12b", day2_mse_12)
 curves_12, hours_12 = None, np.linspace(9, 16.5, 400)
 if filled(models_12):
     if not (isinstance(models_12, dict) and all(hasattr(models_12.get(d), "predict") for d in (1, 4, 15))):
-        print("❌ Ex 9.12 : models_12 doit être un dictionnaire {1: modèle, 4: modèle, 15: modèle} de modèles entraînés.")
+        said("9.12", "wrong", "❌ Ex 9.12 : models_12 doit être un dictionnaire {1: modèle, 4: modèle, 15: modèle} de modèles entraînés.")
     else:
         try:
             curves_12 = {d: models_12[d].predict(to_unit(hours_12).reshape(-1, 1)) for d in (1, 4, 15)}
         except NotFittedError:
-            print("❌ Ex 9.12 : un modèle de models_12 n'est pas entraîné : appelle fit sur la première journée.")
+            said("9.12", "wrong", "❌ Ex 9.12 : un modèle de models_12 n'est pas entraîné : appelle fit sur la première journée.")
 if curves_12 is not None:
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
     for ax, degree_12 in zip(axes, (1, 4, 15)):
@@ -732,7 +732,7 @@ CHECK_14 = r'''with wb.attempt("9.14"):
             mine_values_14.append(mine_14(tempo_day2, pred_14))
             oracle_values_14.append(oracle_14(tempo_day2, pred_14))
         if any(value is None for value in mine_values_14):
-            print(f"❌ Ex 9.14 : {name_14} renvoie None : as-tu oublié le return ?")
+            said("9.14", "wrong", f"❌ Ex 9.14 : {name_14} renvoie None : as-tu oublié le return ?")
             continue
         print(f"{name_14} on day 2, degrees 1, 4 and 15:", [round(float(value), 5) for value in mine_values_14])
         verdict("9.14", np.allclose(np.asarray(mine_values_14, dtype=float), oracle_values_14, rtol=1e-9, atol=1e-12),
@@ -1106,7 +1106,7 @@ CHECK_18 = r'''with wb.attempt("9.18"):
             good_18 = False
         elif not (isinstance(result_18, (tuple, list)) and len(result_18) == 2
                   and all(np.shape(part) == (size_18,) for part in result_18)):
-            print(f"❌ Ex 9.18 : validation_curve_18 doit renvoyer deux listes (train_mse, val_mse) de {size_18} nombres, "
+            said("9.18", "wrong", f"❌ Ex 9.18 : validation_curve_18 doit renvoyer deux listes (train_mse, val_mse) de {size_18} nombres, "
                   f"un par {what_18}.")
             good_18 = False
     if good_18:
@@ -1286,7 +1286,7 @@ CHECK_20 = r'''with wb.attempt("9.20"):
         if not returned("9.20", "early_stopping_20", result_20):
             break
         if not (isinstance(result_20, (tuple, list)) and len(result_20) == 4):
-            print("❌ Ex 9.20 : early_stopping_20 doit renvoyer (stop_epoch, kept_epoch, kept_theta, val_losses).")
+            said("9.20", "wrong", "❌ Ex 9.20 : early_stopping_20 doit renvoyer (stop_epoch, kept_epoch, kept_theta, val_losses).")
             break
         runs_20[letter_20] = result_20
         print(f"{options_20}: stop at epoch {result_20[0]}, weights of epoch {result_20[1]} kept")
@@ -1294,7 +1294,7 @@ CHECK_20 = r'''with wb.attempt("9.20"):
         if letter_20 == "b":
             theta_check_20 = None if result_20[2] is None else np.asarray(result_20[2], dtype=float)
             if theta_check_20 is None or theta_check_20.shape != (Z_tr_20.shape[1],):
-                print(f"❌ Ex 9.20 : kept_theta doit être une copie des {Z_tr_20.shape[1]} poids gardés ; reçu "
+                said("9.20", "wrong", f"❌ Ex 9.20 : kept_theta doit être une copie des {Z_tr_20.shape[1]} poids gardés ; reçu "
                       f"{None if theta_check_20 is None else theta_check_20.shape}.")
             else:
                 wb.check("9.20c", val_mse_20(theta_check_20, Z_val_20, y_val_20), computed=True)
@@ -1469,7 +1469,7 @@ wb.check("9.22b", n_nonzero_22)
 wb.check("9.22c", last_feature_22)
 if filled(ridge_path_22, lasso_path_22):
     if np.shape(ridge_path_22) != (33, 8) or np.shape(lasso_path_22) != (41, 8):
-        print(f"❌ Ex 9.22 : attendu deux tableaux de formes (33, 8) et (41, 8) ; reçu {np.shape(ridge_path_22)} et "
+        said("9.22", "wrong", f"❌ Ex 9.22 : attendu deux tableaux de formes (33, 8) et (41, 8) ; reçu {np.shape(ridge_path_22)} et "
               f"{np.shape(lasso_path_22)}.")
     else:
         fig, axes = plt.subplots(1, 2, figsize=(14, 4.3))
@@ -1819,7 +1819,7 @@ CHECK_24 = r'''with wb.attempt("9.24"):
             break
         preds_24 = np.asarray(preds_24, dtype=float)
         if preds_24.shape != (50, 365):
-            print(f"❌ Ex 9.24 : family_24 doit renvoyer un tableau (50, 365) : un modèle par ligne, un jour par colonne ; "
+            said("9.24", "wrong", f"❌ Ex 9.24 : family_24 doit renvoyer un tableau (50, 365) : un modèle par ligne, un jour par colonne ; "
                   f"reçu une forme {preds_24.shape}.")
             break
         decomposition_24 = mylearn.linear.bias_variance_decomposition(preds_24, f_year)
@@ -1933,7 +1933,7 @@ CHECK_26 = r'''with wb.attempt("9.26"):
     if returned("9.26", "bayes_line_posterior", post_26):
         post_26 = np.asarray(post_26, dtype=float)
         if post_26.shape != (len(INTERCEPTS), len(SLOPES)):
-            print(f"❌ Ex 9.26 : attendu un tableau ({len(INTERCEPTS)}, {len(SLOPES)}) : une ligne par ordonnée à "
+            said("9.26", "wrong", f"❌ Ex 9.26 : attendu un tableau ({len(INTERCEPTS)}, {len(SLOPES)}) : une ligne par ordonnée à "
                   f"l'origine, une colonne par pente ; reçu une forme {post_26.shape}.")
         else:
             S_26, B_26 = np.meshgrid(SLOPES, INTERCEPTS)
@@ -2244,7 +2244,7 @@ with wb.attempt("9.28"):
     result_28 = honest_28()
     if returned("9.28", "honest_28", result_28):
         if not (isinstance(result_28, (tuple, list)) and len(result_28) == 2):
-            print("❌ Ex 9.28 : honest_28 doit renvoyer un couple (alpha, test_rmse).")
+            said("9.28", "wrong", "❌ Ex 9.28 : honest_28 doit renvoyer un couple (alpha, test_rmse).")
         else:
             reported_28 = colleague_28()
             print(f"the colleague: alpha = {reported_28[0]:g}, test RMSE announced {reported_28[1]:.4f}")
@@ -2476,7 +2476,7 @@ CHECK_29 = r'''with wb.attempt("9.29"):
     if returned("9.29", "bias_variance_study", result_29):
         if not (isinstance(result_29, (tuple, list, np.ndarray)) and len(result_29) == 2
                 and all(np.shape(part) == (3,) for part in result_29)):
-            print("❌ Ex 9.29 : bias_variance_study doit renvoyer un tuple de deux tableaux (bias2, variance), un nombre "
+            said("9.29", "wrong", "❌ Ex 9.29 : bias_variance_study doit renvoyer un tuple de deux tableaux (bias2, variance), un nombre "
                   "par valeur de params (ici 3).")
         else:
             table_29 = [np.asarray(part, dtype=float).tolist() for part in result_29]
@@ -2490,16 +2490,16 @@ CHECK_29 = r'''with wb.attempt("9.29"):
     names_29 = [getattr(test, "__name__", repr(test)) for test in tests_29]
     good_29 = None
     if len(tests_29) < 4:
-        print(f"❌ Ex 9.29 : écris au moins quatre tests ; TESTS_29 n'en contient que {len(tests_29)}.")
+        said("9.29", "wrong", f"❌ Ex 9.29 : écris au moins quatre tests ; TESTS_29 n'en contient que {len(tests_29)}.")
     if not all(callable(test) for test in tests_29):
-        print("❌ Ex 9.29 : TESTS_29 doit être une liste de fonctions de test, pas de leurs noms ni de leurs résultats.")
+        said("9.29", "wrong", "❌ Ex 9.29 : TESTS_29 doit être une liste de fonctions de test, pas de leurs noms ni de leurs résultats.")
     elif not all(name.startswith("test_") for name in names_29):
-        print(f"❌ Ex 9.29 : pytest ne lance que les fonctions dont le nom commence par test_ : renomme "
+        said("9.29", "wrong", f"❌ Ex 9.29 : pytest ne lance que les fonctions dont le nom commence par test_ : renomme "
               f"{[name for name in names_29 if not name.startswith('test_')]}.")
     else:
         good_29 = wb.run_pytest(tests_29, subject=bias_variance_study, name="bias_variance_study", quiet=True)
         if "NameError" in good_29.output:
-            print("❌ Ex 9.29 : un nom est inconnu dans le fichier de test : il ne contient que math, numpy (np), pytest, "
+            said("9.29", "wrong", "❌ Ex 9.29 : un nom est inconnu dans le fichier de test : il ne contient que math, numpy (np), pytest, "
                   "ta fonction et tes tests ; ta fonction ne doit lire aucune variable du notebook.")
         verdict("9.29", good_29.ok, f"tes {good_29.passed} tests passent sur ta fonction." if good_29.passed > 1 else
                 "ton test passe sur ta fonction.",
@@ -2601,7 +2601,7 @@ CHECK_30 = r'''with wb.attempt("9.30"):
     if returned("9.30", "double_descent_30", result_30):
         test_30, train_30 = (np.asarray(part, dtype=float) for part in result_30)
         if test_30.shape != (20, len(P_GRID_30)) or train_30.shape != test_30.shape:
-            print(f"❌ Ex 9.30 : attendu deux tableaux (20, {len(P_GRID_30)}) ; reçu {test_30.shape} et {train_30.shape}.")
+            said("9.30", "wrong", f"❌ Ex 9.30 : attendu deux tableaux (20, {len(P_GRID_30)}) ; reçu {test_30.shape} et {train_30.shape}.")
         else:
             median_30, median_train_30 = np.median(test_30, axis=0), np.median(train_30, axis=0)
             peak_30 = P_GRID_30[int(np.argmax(median_30))]
@@ -2751,7 +2751,7 @@ CHECK_31 = r'''with wb.attempt("9.31"):
     start_31 = time.time()
     result_31, reason_31 = grade_31(build_31, READY_31)
     if result_31 is None:
-        print(f"❌ Ex 9.31 : {reason_31}.")
+        said("9.31", "wrong", f"❌ Ex 9.31 : {reason_31}.")
     else:
         print(f"RMSE of your method in cross-validation: {result_31['cv']:.4f} ({time.time() - start_31:.0f} s)")
     if result_31 is not None and abs(result_31["cv"] - BASELINE_31) < 1e-9:
