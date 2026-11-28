@@ -8,7 +8,8 @@ the reference mylearn.nn.activations (never copied from the book): the collapse 
 network and what one ReLU changes, the ReLU family (leaky, shifted, maxout, noisy), the smooth
 functions next to the ReLU they round off, the saturation of the sigmoid and tanh, a gallery of the
 ten activations of the module with their derivatives, the softmax at three temperatures, and the
-unlabelled gallery of quiz 17.Q10. None of them uses the numbers of an exercise: the networks,
+unlabelled gallery of quiz 17.Q10; the visuals of the pedagogical pass (two animations, the Jacobian, the
+decision tree, three Anki images) are drawn by ``anim_ch17.py``. None of them uses the numbers of an exercise: the networks,
 lines, scores and slopes of the figures are not those of 17.1, 17.5, 17.6, 17.19 or the quizzes.
 """
 
@@ -30,6 +31,9 @@ sys.path.insert(0, str(ROOT / "solutions"))
 
 from mylearn_ref.nn import activations as act  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import anim_ch17  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch17_activations" / "figures"
 C = wbplot.CATEGORICAL
@@ -264,6 +268,11 @@ def main() -> int:
     fig_gallery()
     fig_temperature()
     fig_mystery()
+    anim_ch17.fig_jacobian(save)        # session 80, V5 (A4-28, A4-48, A4-14, A4-05, AMÉLIORATIONS §2.8)
+    anim_ch17.fig_tree(save)
+    anim_ch17.anki_images(save)
+    anim_ch17.anim_coudes(OUT)
+    anim_ch17.anim_saturation(OUT)
     return 0
 
 
