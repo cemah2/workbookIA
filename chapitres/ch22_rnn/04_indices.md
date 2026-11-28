@@ -138,7 +138,7 @@ a) 20 : $0{,}25 \times 80$. Pour b), cherche la fonction dont les valeurs sont e
 
 <details><summary>Indice 1</summary>
 
-Relis la fin du §22.7.1 de la fiche (les noms du livre et ceux de PyTorch), puis le paragraphe « Ce que permettent les portes » du §22.7.2.
+Relis la fin du §22.7.1 de la fiche (oublier, se souvenir, sélectionner, puis les noms de PyTorch), puis le paragraphe « Ce que permettent les portes » du §22.7.2.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -210,7 +210,7 @@ a) Faux : en temps réel, on n'a pas encore les mots à venir quand il faut rép
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré 🕰️ du §22.1 et la section « Au-delà du livre : après les RNN, Transformers et modèles à espace d'états ».
+Relis le §22.11 de la fiche (Transformers et modèles à espace d'états) et ses deux encadrés 🕰️.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -268,7 +268,7 @@ a) 5 : $\sqrt{3^2 + 4^2}$. Pour b), divise la composante par la norme ; pour c),
 
 <details><summary>Indice 1</summary>
 
-Relis la fuite de données (ch. 15) et le min-max scaler (ch. 12), puis la section « Au-delà du livre : prévoir une série temporelle » de la fiche.
+Relis la fuite de données (ch. 15) et le min-max scaler (ch. 12), puis le §22.10 de la fiche (prévoir une série temporelle).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -322,7 +322,7 @@ a) $h_1 = \tanh(1 \times 2 + 0{,}5 \times 0) = \tanh 2$. Pour b) et c), applique
 
 </details>
 
-### Ex 22.3 — Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM ✏️
+### Ex 22.3 — Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -331,12 +331,12 @@ Relis le §22.4.1 de la fiche, paragraphe « Compter les paramètres », et le p
 </details>
 <details><summary>Indice 2</summary>
 
-Un neurone sans biais qui lit $n$ valeurs a $n$ poids ; une couche de $m$ tels neurones en a $n\,m$. PyTorch compte $k\,(D\,H + H^2 + 2H)$ avec $k = 1$ (RNN), 4 (LSTM) ou 3 (GRU). Pour h), la deuxième couche LSTM reçoit les 128 valeurs d'état de la première.
+Un neurone sans biais qui lit $n$ valeurs a $n$ poids ; une couche de $m$ tels neurones en a $n\,m$. PyTorch compte $k\,(D\,H + H^2 + 2H)$ avec $k = 1$ (RNN), 4 (LSTM) ou 3 (GRU).
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Chaque valeur d'état est calculée par un neurone A qui lit les 10 entrées : $8 \times 10 = 80$. Pour b), un neurone B lit les 8 valeurs d'état ; pour c), 3 neurones qui lisent 8 valeurs, plus leurs biais ; pour d), additionne en n'oubliant pas les 8 biais de l'état ; pour e) à h), applique la formule de PyTorch couche par couche (la deuxième couche du générateur a $D = 128$) ; pour i), compte les vecteurs de biais en trop.
+a) Chaque valeur d'état est calculée par un neurone A qui lit les 10 entrées : $8 \times 10 = 80$. Pour b), un neurone B lit les 8 valeurs d'état ; pour c), 3 neurones qui lisent 8 valeurs, plus leurs biais ; pour d), additionne en n'oubliant pas les 8 biais de l'état ; pour e) à g), applique la formule de PyTorch, puis compare f) à d) : quel vecteur de biais PyTorch ajoute-t-il ?
 
 </details>
 
@@ -398,7 +398,7 @@ Relis le §22.6 de la fiche, paragraphe « Le gradient qui s'évanouit », et la
 
 <details><summary>Indice 1</summary>
 
-Relis le §22.7.2 de la fiche, paragraphe « Le chemin additif », et l'encadré « Le livre, corrigé » qui le suit.
+Relis le §22.7.2 de la fiche, paragraphe « Le chemin additif », et l'encadré ⚠️ « pourquoi le LSTM résiste » qui le suit.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -496,7 +496,7 @@ Pour 3., écris le facteur d'un pas d'une unité reliée à elle-même : $f'(a)\
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré 🕰️ du §22.1 et la section « Au-delà du livre : après les RNN ».
+Relis le §22.1 et le §22.11 de la fiche, avec son encadré 🕰️ « les Transformers ont pris le relais ».
 
 </details>
 <details><summary>Indice 2</summary>
@@ -550,7 +550,7 @@ Commence par : « Les deux ajoutent des portes à un RNN pour garder l'informati
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : prévoir une série temporelle » de la fiche, et 22.R3.
+Relis le §22.10 de la fiche (prévoir une série temporelle), et 22.R3.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -765,10 +765,14 @@ def best_time_18(fn, *args, repeat=5):
 
 Pour obtenir un gradient par rapport aux **entrées**, il faut que l'entrée soit une feuille du graphe qui demande son gradient (ch. 20). Le contrat interdit de toucher à `x` : travaille sur une copie.
 
+Pour tes prédictions a) et b) : relis le ✋ du §22.6 et le paragraphe « Le chemin additif » du §22.7.2 ; ce qui compte, c'est la taille du facteur par lequel le gradient est multiplié à chaque pas.
+
 </details>
 <details><summary>Indice 2</summary>
 
 Une copie détachée qui demande son gradient (`x.detach().clone().requires_grad_(True)`), un appel du modèle, la somme des sorties du dernier pas, `backward()`, puis le `.grad` de la copie, de forme `(N, T, D)` : sa norme sur les axes 0 et 2 donne une valeur par pas. Les modules récurrents rendent `(output, état)` : seul `output` sert.
+
+a) Si chaque pas multiplie par $q$, le gradient a perdu $10^6$ après $6 / \log_{10}(1/q)$ pas : calcule-le pour $q$ = 0,25 et $q$ = 0,7, puis demande-toi si une $W_{hh}$ tirée au hasard, petite (uniforme entre $\pm 1/\sqrt{H}$), allonge les vecteurs autant qu'une matrice orthogonale. b) Au départ, quand tous les biais sont petits, que vaut à peu près une porte d'oubli ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -779,6 +783,8 @@ def input_grad_norms_19(model, x):
     # forward pass, then backward of L = the sum of the outputs of the last step
     # inputs.grad has the shape (N, T, D): one norm per step, over the axes 0 and 2
 ```
+
+Pour b), compare $f^{40}$ à $10^{-6}$ avec la valeur de $f$ trouvée à l'indice 2, en gardant en tête que d'autres chemins (par $h_{t-1}$ et les portes) s'ajoutent à celui de la mémoire.
 
 </details>
 
@@ -976,10 +982,14 @@ def bits_per_char_27(model, X, y, batch_size=2000):
 
 Compte les paramètres couche par couche avant d'écrire la classe : la convolution (ch. 21), le LSTM (✏️ 22.3, avec deux biais par porte dans PyTorch), la couche dense. Puis le schéma de `forward` : toutes les images à plat, la convolution, retour aux vidéos, le LSTM, le dernier pas.
 
+Pour tes prédictions b) et c) : qu'est-ce qui distingue une balle qui monte d'une balle qui descend, si l'on ne regarde qu'une seule image ?
+
 </details>
 <details><summary>Indice 2</summary>
 
 Convolution : $8 \times 1 \times 5 \times 5$ poids et 8 biais. LSTM : $4(DH + H^2 + 2H)$ avec $D = 128$ et $H = 32$. Couche dense : $32 \times 3 + 3$. Dans `forward`, `videos.reshape(N * T, 1, 32, 32)` donne un mini-batch d'images ; après la convolution, la ReLU, le pooling et un `nn.Flatten()`, on obtient `(N T, 128)`, à remettre en `(N, T, 128)` par `reshape(N, T, -1)` (l'ordre des images de chaque vidéo est conservé).
+
+b) Le mélange est le même pour toutes les vidéos : chaque vidéo garde ses images, dans le désordre ; que reste-t-il au LSTM pour lire une pente ? c) Passe en pensée une vidéo « monte » à l'envers : de quel côté part la balle, et quelle pente le réseau voit-il ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -998,7 +1008,7 @@ def forward(self, videos):
 
 <details><summary>Indice 1</summary>
 
-Pars de ce que tu as : le LSTM de 22.23 réglé sur la période publique ne tient pas forcément sur la période cachée. Garde la dernière partie de `train` comme validation pour tes essais, et méfie-toi de ce qui ne marche que sur 1986-2005.
+Pars de ce que tu as : le LSTM de 22.23 réglé sur la période publique ne tient pas forcément sur la période cachée. Garde la dernière partie de `train` comme validation pour tes essais, et méfie-toi de ce qui ne marche que sur 1986-2005. Si la vérification affiche un bilan, commence par la phase du cycle où ton rapport à la persistance est le plus mauvais.
 
 </details>
 <details><summary>Indice 2</summary>

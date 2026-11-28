@@ -2727,8 +2727,9 @@ def draw_patience(ax, patience=3, min_delta=0.0):
     if stop:
         ax.axvline(stop, color=wb.plot.TEXT, lw=1, ls="--")
     lost = 100 * (VAL_ACC_W.max() - VAL_ACC_W[best - 1])
-    ax.set_title(f"arrêt : {stop or 'jamais'} · rechargée : {best}\n{end - best} epochs pour rien · "
-                 f"{lost:.1f} pt sous la meilleure".replace(".", ","), fontsize=9)
+    ax.set_title(f"arrêt {stop or 'jamais'}, rechargée {best}\n{end - best} pour rien, "
+                 f"−{lost:.1f} pt".replace(".", ","), fontsize=9)
+    ax.yaxis.set_major_formatter(lambda v, _pos: f"{v:.2f}".replace(".", ","))
     ax.set_xlim(0, 31)
     ax.set_ylim(0.27, 0.40)
     ax.set_xlabel("epoch")
@@ -2743,7 +2744,7 @@ _EX27.after += [
     ("md", "#### 🎛️ Manipulation : patience et `min_delta` (fournie, rien à écrire)\n\n"
            "La loss de validation de `HISTORY_19` rejouée sous deux curseurs. En orange, les epochs réellement "
            "entraînées ; le carré bleu, l'epoch rechargée ; en vert, les epochs payées pour rien ; le titre donne "
-           "l'arrêt et ce que coûte le modèle rechargé en points d'accuracy de validation. Sans curseurs (ou sur "
+           "l'arrêt, l'epoch rechargée, les epochs payées pour rien et ce que coûte le modèle rechargé, en points d'accuracy de validation sous la meilleure epoch. Sans curseurs (ou sur "
            "GitHub), quatre patiences fixes.\n\n"
            "*Fais monter la patience de 1 à 15 : à partir de quand le modèle rechargé ne change-t-il plus, et "
            "que coûte chaque cran de plus ? Puis pousse `min_delta` : quelle amélioration cesse de compter ?*"),
@@ -2869,7 +2870,7 @@ else:
     fig = plt.figure(figsize=(11, 3.2))
     ax_t = fig.add_axes([0.05, 0.18, 0.27, 0.7])
     ax_t.plot(losses_t, color=wb.plot.CATEGORICAL[0], lw=1)
-    ax_t.set_title(f"loss des mini-batches · validation : {acc_t:.0%}".replace(".", ","), fontsize=9)
+    ax_t.set_title(f"loss des mini-batches · validation : {100 * acc_t:.0f} %", fontsize=9)
     ax_t.set_xlabel("mise à jour")
     for i in range(8):
         ax = fig.add_axes([0.36 + 0.08 * i, 0.25, 0.07, 0.6])
@@ -2877,7 +2878,7 @@ else:
         guess, sure = int(probs_t[i].argmax()), float(probs_t[i].max())
         ax.imshow(images_t[k], cmap="gray_r")
         ok = guess == int(labels_t[k])
-        ax.set_title(f"{wb.datasets.FASHION_CLASSES[guess]}\n{sure:.0%} {'✓' if ok else '✗'}".replace(".", ","),
+        ax.set_title(f"{wb.datasets.FASHION_CLASSES[guess]}\n{100 * sure:.0f} % {'✓' if ok else '✗'}",
                      fontsize=7.5, color=wb.plot.GOOD if ok else wb.plot.BAD)
         ax.axis("off")
     plt.show()'''

@@ -5,19 +5,19 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 23 « Keras Part 1 », p. 1090-1208 (§23.1 à §23.10) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 16,5 h : la fiche ≈ 1 h 05 (ses ✋ et ses animations compris), exercices ≈ 14,8 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 7,6 h |
+| **Temps total estimé** | ≈ 15,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 13,8 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9,2 h |
 | **Prérequis** | 0A (`pathlib`, `json`, `pickle`, `lambda`) · ch. 2 (moyenne, écart-type) · ch. 3 (accuracy, matrice de confusion) · ch. 6 (cross-entropy) · ch. 8 (train, validation, test ; stratification ; fuite) · ch. 9 (overfitting) · ch. 12 (normalisation apprise sur le train) · ch. 16 et 17 (couche dense, ReLU, softmax) · ch. 19 (Adam, SGD, plannings) · ch. 20 (tenseurs, autograd, `nn.Module`, `DataLoader`, `EarlyStopping` de `mylearn`) · ch. 21 et 22 (formes `(N, C, H, W)` et `(N, T, D)`) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` · l'annexe `annexes/keras_vers_pytorch.md` |
 | **mylearn** | aucun nouveau module : c'est un chapitre de pratique ; le notebook réutilise ta `mylearn.metrics.confusion_matrix` (ch. 3) et ton `mylearn.nn.regularization.EarlyStopping` (ch. 20) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** écrire, une fois pour toutes, le pipeline complet d'un entraînement PyTorch, et le comprendre au point de le déboguer. **Temps :** ≈ 16,5 h ; parcours rapide ≈ 7,6 h.
+**Objectif en une phrase :** écrire, une fois pour toutes, le pipeline complet d'un entraînement PyTorch, et le comprendre au point de le déboguer. **Temps :** ≈ 15,5 h ; parcours rapide ≈ 9,2 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche, un MLP entraîné sous tes yeux en quelques secondes (2 minutes, rien à écrire).
 2. ☐ **Lis** §23.1 à §23.4.1 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q5, Q7, Q8, rappel R1.
-3. ☐ **Lis** §23.5 (regarde l'animation `reshape` contre `permute`) → quiz Q6, Q9, rappel R3 → papier ✏️ 23.1, 23.2 → **notebook** partie A.
-4. ☐ **Lis** §23.6 à §23.8 (regarde l'animation de la boucle) → quiz Q10, rappel R2 → papier ✏️ 23.3, 23.4, 23.5, 🧮 23.8 a) et b) → **notebook** partie B.
+3. ☐ **Lis** §23.5 (regarde l'animation `reshape` contre `permute`) → quiz Q6, Q9 → papier ✏️ 23.1, 23.2 → **notebook** partie A.
+4. ☐ **Lis** §23.6 à §23.8 (regarde l'animation de la boucle) → quiz Q10, rappels R2 et R3 → papier ✏️ 23.3, 23.4, 23.5, 🧮 23.8 a) et b) → **notebook** partie B.
 5. ☐ **Lis** §23.9 à §23.11 → quiz Q11, Q12 → ✏️ 23.6, 23.7, fin de 🧮 23.8, 🗣️ 23.9, ⚖️ 23.10, 📄 23.11 → **notebook** parties C et D, puis la **partie 0** en fin de notebook.
 6. ☐ **Entretien** 23.E1 à 23.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
 
@@ -31,7 +31,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 | 23.1 et 23.2 Pourquoi, bibliothèques, débogage | Q1, Q2, Q3 | | 23.12 | E5 |
 | 23.3 Modèle, tenseurs, formes d'images, devices | Q4, Q5, Q6, Q7, Q12, R1 | 23.2, 23.8, 23.11 | 23.12 | E1, E5 |
 | 23.4 Lire la documentation, les « hello world » | Q8 | | 23.13, 23.30 | |
-| 23.5 Préparer les données | Q5, Q6, Q9, R3 | 23.1, 23.2, 23.4 | 23.12 à 23.15 | |
+| 23.5 Préparer les données | Q5, Q6, Q9 | 23.1, 23.2, 23.4 | 23.12 à 23.15 | |
 | 23.6 Construire le modèle | Q9, Q10, R3 | 23.3, 23.4 | 23.16, 23.30 | |
 | 23.7 Entraîner | Q10, R2 | 23.5 | 23.18 | E1 |
 | 23.8 Utiliser le modèle | Q10 | 23.5, 23.6 | 23.17, 23.19 à 23.22, 23.29 | E2, E4 |

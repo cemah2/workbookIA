@@ -5,7 +5,8 @@
 
 Writes small PNG files into chapitres/ch24_pytorch_2/figures/. Every figure is computed or drawn here (never
 copied from the book): the max-norm projection, a grid search against a random search when only one
-hyperparameter matters, the positions computed by a stride against a pooling, an augmented CIFAR-10 photo,
+hyperparameter matters, the positions computed by a stride against a pooling (kept for the record: the sheet
+now points to the copy of chapter 21, §21.4.2), an augmented CIFAR-10 photo,
 a sum of sines cut into windows, the outputs of a two-layer LSTM and a residual block. None of them uses the
 numbers of an exercise: the series, the shapes and the networks differ from those of 02_exercices.md.
 """
@@ -25,6 +26,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -312,6 +314,8 @@ def main() -> int:
     figure_sines()
     figure_lstm_outputs()
     figure_residual()
+    import anim_ch24                      # V6 (session 80): two animations, the map of the chapter, flashcard images
+    anim_ch24.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 

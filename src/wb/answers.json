@@ -41766,30 +41766,6 @@
       "sign": 1,
       "source": "chapitres/ch22_rnn/05_solutions.ipynb"
     },
-    "22.3h": {
-      "hash": "c0a86cdd383c90f6ed0d54cf9f2e3529337887e98aa599f07312d290339535da",
-      "kind": "int",
-      "magnitude": 5,
-      "mistakes": {
-        "786d36c3f36ec5137894e1ec9541cc720d756b65955223546a440cb584f425dd": "compte comme PyTorch : deux vecteurs de biais par couche LSTM",
-        "95a6533641fdd73d03f49259571fe6490f4afd286cedeb97a42831cdc012888e": "la deuxième couche LSTM reçoit 128 valeurs, pas 89",
-        "c502c13ad505d94dd75fe8d9b3647b4d5b9c977082337576325fa83faddeb64e": "n'oublie pas la couche dense"
-      },
-      "sign": 1,
-      "source": "chapitres/ch22_rnn/05_solutions.ipynb"
-    },
-    "22.3i": {
-      "hash": "9285c9e3d492c53345737459922832ea8425b16589011316d01a4f3594c9412b",
-      "kind": "int",
-      "magnitude": 3,
-      "mistakes": {
-        "b24830b04b5a92b29af723058792a301da4e7733118bf2b788cea95e9a651543": "il y a deux couches LSTM",
-        "c256b79ebcf398c4065aeffbd1794a27662088b99eee64e2868a2d336c8d9a5a": "l'écart entre les deux décomptes exacts, pas avec 250 000",
-        "f939cc2e5736e4cff942303cb56cc7a6fb4700fddd405bba4cd28983252215fe": "un vecteur de biais d'un LSTM a une tranche par bloc de portes"
-      },
-      "sign": 1,
-      "source": "chapitres/ch22_rnn/05_solutions.ipynb"
-    },
     "22.4a": {
       "decimals": 4,
       "hash": "e806cd9bdba8a37943e4e4ac57ef6d73cf7a41eb2b0da754c2186a313eade49d",
@@ -42149,6 +42125,23 @@
       },
       "source": "chapitres/ch22_rnn/05_solutions.ipynb"
     },
+    "22.19a": {
+      "hash": "4cb70103d9b52a2d40a8cd314456bc3997206807467eb1970867dde4681c06ec",
+      "kind": "str",
+      "mistakes": {
+        "33de3e4f80994215f761881ae6769a6738020b6ff8881533147fba519a9e7503": "plus de 30 pas demanderait des facteurs d'au moins 0,63, comme les 0,7 de la fiche : à l'initialisation par défaut, ils sont plus petits ; regarde la pente de la courbe",
+        "81ba07d41c9e5314d1bdb8e3426f6e89e3e0de9ff7abace009061b909b1e5bd2": "moins de 10 pas demanderait des facteurs de 0,25 ou moins à chaque pas : regarde la pente de la courbe du RNN par défaut"
+      },
+      "source": "chapitres/ch22_rnn/05_solutions.ipynb"
+    },
+    "22.19b": {
+      "hash": "c1d6de8a30256f85142030a442da623c0451249b3fae38b1fba116668cdbc349",
+      "kind": "bool",
+      "mistakes": {
+        "da97028b0d6316e4c7e9537590460c0c2871ee7987909987c550ca8b47a41eed": "à l'initialisation, la porte d'oubli vaut environ σ(0) = 0,5 : son chemin additif divise le gradient par deux à chaque pas"
+      },
+      "source": "chapitres/ch22_rnn/05_solutions.ipynb"
+    },
     "22.22a": {
       "hash": "3cc99911f6776c261b3eec0d0446d26bc5819d312b0b590bcac67c094f2dcc67",
       "kind": "str",
@@ -42327,6 +42320,22 @@
         "7579e3c001b252a90df20138b643c36c93274c421415d3a7c4f7d14b590b2bf7": "le LSTM reçoit toute la carte aplatie de chaque image, pas une valeur par filtre"
       },
       "sign": 1,
+      "source": "chapitres/ch22_rnn/05_solutions.ipynb"
+    },
+    "22.28b": {
+      "hash": "9242eba520c0147c17aa5b2b96fb346e31b48a8f6c9c3af8ab1997e8dab0521c",
+      "kind": "bool",
+      "mistakes": {
+        "0f05e58d0c4b96c6285b747b4da5c4116f9b8453a9d2bfcac33f589a0dce49a7": "chaque image est intacte, mais c'est leur ordre qui porte le mouvement : sans lui, monter et descendre se ressemblent"
+      },
+      "source": "chapitres/ch22_rnn/05_solutions.ipynb"
+    },
+    "22.28c": {
+      "hash": "ac01db52297b68e1ae9bba9290aaed1372b228428a58b591a4904a190999bf4f",
+      "kind": "bool",
+      "mistakes": {
+        "8215143b8834bb1b02ad00ef23b464570e749e89a4acf4a8f82320ad82514f07": "à l'envers, une balle qui monte devient une balle qui descend : le réseau donne la mauvaise pente avec assurance, et fait pire que le hasard"
+      },
       "source": "chapitres/ch22_rnn/05_solutions.ipynb"
     },
     "22.Q1a": {
@@ -42871,7 +42880,7 @@
       "mistakes": {
         "0c221720094164bc58b61342904000327e4fc9de22d37e208a3cae44266f4058": "un modèle à espace d'états a, par définition, un état",
         "1a19c4ef0c5133942d73116b28fefef73097f8925338f5581778ddbae4730b0a": "un SSM est un réseau de neurones",
-        "78074acb44ffac53fc90cb09f3011f7e565b88f91663274ebbf0ad75c398601d": "un SSM est défini par sa récurrence linéaire sur un état, pas par des convolutions : relis la section « Au-delà du livre : après les RNN »"
+        "78074acb44ffac53fc90cb09f3011f7e565b88f91663274ebbf0ad75c398601d": "un SSM est défini par sa récurrence linéaire sur un état, pas par des convolutions : relis le §22.11 de la fiche"
       },
       "source": "chapitres/ch22_rnn/05_solutions.ipynb"
     },
@@ -43919,6 +43928,34 @@
       "sign": 1,
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
+    "23.30a": {
+      "hash": "db6b1d377dabd3e7e7b78ea7ce67f4be8766a58eb7ca83312e8f12213e7e74d6",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "a10f06858bffb70a86be1fafb79263763d0cec333626793aec1bbe167da0f7ad": "64 est la taille la plus courante dans les exemples, pas la valeur par défaut : lis la signature en tête de la page",
+        "a860c4916c4274506780094c8115fba21e66b84eb03450a7d8396c67c2da755e": "32 est la valeur par défaut du fit() de Keras ; celle du DataLoader est dans sa signature"
+      },
+      "sign": 1,
+      "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
+    },
+    "23.30b": {
+      "hash": "cda7507463ac9fcd9c8209d8f58215a1cef1b210b235e6035447168bcda8a959",
+      "kind": "str",
+      "mistakes": {
+        "c4099ae1ae18597bb8195538bf299b4ab46fb91e8a09902e2d6a8348cc37e459": "padding donne la LARGEUR de la bordure ; l'argument qui dit avec quoi la remplir vient plus loin dans la signature"
+      },
+      "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
+    },
+    "23.30c": {
+      "hash": "037c5f035045a88c3a6866718e162f698b6af97277aff1703da70cb0fa34cc0e",
+      "kind": "str",
+      "mistakes": {
+        "548c89798e8d681f2f60cc149dabbdd50e3c9d070a1cf71820480c37afbfc216": "avec reduction=\"none\", la loss n'est plus moyennée : une valeur par exemple (section Shape, « Output »)",
+        "85f9c40ef5888778ecd5ddf030d7010528fb501a1a06a592e57cdace0b7f36eb": "une loss par exemple, pas une par classe : la section Shape dit (N)"
+      },
+      "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
+    },
     "23.Q1a": {
       "hash": "461fc674c4ff4b3994c35eb9605e4e79fb4b9990497725ac571103906a49db60",
       "kind": "bool",
@@ -43985,7 +44022,7 @@
       "hash": "9ec5aa995ad1cdb6f23b0d3b5f5eb7927e4acb88932c4fdc4c34aafb65826230",
       "kind": "bool",
       "mistakes": {
-        "cdf39689f10e0b2edd9762a013679078b3c11f1d4adbd6cbcab959bb010fd7a7": "relis les encadrés 🕰️ : des méthodes et des arguments du livre ont disparu"
+        "cdf39689f10e0b2edd9762a013679078b3c11f1d4adbd6cbcab959bb010fd7a7": "relis les encadrés 🕰️ : des méthodes et des arguments de Keras 2 ont disparu"
       },
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
@@ -44561,58 +44598,54 @@
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
     "23.R3a": {
-      "decimals": 3,
-      "hash": "433e2d691ffc1b93ec5137443a49f1a1c79ea7dd22fb70f709377b73f19e0c2c",
-      "hash_coarse": "c69db681f1c3c0f6ca35517d0e79a313e067da3af399c3e516304c1f93915ecb",
-      "kind": "float",
-      "magnitude": -1,
+      "hash": "46bf57236b719f5dcdd243e80f8432d784475d1038065a6ff4df2cfef8bd7568",
+      "kind": "int",
+      "magnitude": 1,
       "mistakes": {
-        "912a5e3d97a5c1e748bbcdcef89ecbdcbe8dde9b3e9d68e55d0eb2777e8f0c0f": "divise par 5, le nombre de pixels"
+        "1311b5fbc4952a0200f3909d4b5c0c37131ee7d71cd6ad1026cfeb9fbe2b2286": "sans padding, un noyau 3 × 3 perd une rangée de chaque côté",
+        "e2798c81e9fae9ef7f6868560d9a59a20661d4013e7526aad0b4ab3c635cafe6": "H - k + 1, pas H - k"
       },
       "sign": 1,
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
     "23.R3b": {
-      "decimals": 3,
-      "hash": "df31609b605834aff746f0e6a110b62c78a765bccc130838e0884b844e271b57",
-      "hash_coarse": "54b5fe52efd5c96395aa39c29b530e384747cd6877d9626abc03a22f7eaa0326",
-      "kind": "float",
-      "magnitude": -1,
+      "hash": "3ac86088f6befcc2f50f6e921d39444682fa82a71f2465e4fa94559eaa7b4de4",
+      "kind": "int",
+      "magnitude": 1,
       "mistakes": {
-        "81ba1b497cc150a7e2a30353f108d3dbb2dec17ae780cb37ac263754dec13175": "prends la racine de la variance",
-        "c6f85ff1b69b69afecb6a58d9e554bffbe21fd417c1d549545d9598e2b588f26": "avec le diviseur n (ddof=0), pas n − 1"
+        "dde56e726b4e197666a78b72dab806b7bab152c06e2515ac943d405854322923": "un pooling 2 × 2 de stride 2 divise la hauteur par 2"
       },
       "sign": 1,
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
     "23.R3c": {
-      "decimals": 3,
-      "hash": "35ffb1c3933d211e8918a4282252640ab477043321ab33f6912d1b9d0541cb7e",
-      "hash_coarse": "e804ad795a982ddb738d94c567cdc30298a5c538b172daf439847f036fe12992",
-      "kind": "float",
+      "hash": "8622c4ca53040e90c860ed5f1cd042d183a90bfc3133d5313c13e3a471fdee3d",
+      "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "4d144c079ff1b7017ee0e0bc3d6b58c0037c518ce334ccdec06ea3009afa50f3": "soustrais d'abord la moyenne",
-        "a1b77a37e31d0b9b666b08908ae65931c6773601f8df0cc547938a92246674df": "σ se calcule avec le diviseur n"
+        "650cba2dcb0f7d30a6b9e540bfb148db1ac5d3c9b49b0d48a200d605d8304946": "la deuxième convolution a un padding de 1 : elle garde la hauteur 13",
+        "826989f310cc923ddac0717dd8553f3cadaedd32b1605258b9c717f3a6943294": "13 / 2 = 6,5 : la partie entière, la dernière rangée est perdue"
       },
       "sign": 1,
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
     "23.R3d": {
-      "hash": "73fde7c282016b9e4f2b73679862837e3d078a5e3e5b9cce4b15b4af6810dc32",
-      "kind": "bool",
+      "hash": "428c1c204e30b57c55d8a5ea0fb4bb500afe1a6dae503cf3c07165be14e9f478",
+      "kind": "int",
+      "magnitude": 3,
       "mistakes": {
-        "893d851d6b11fb8b9f891094ce9671a8ed0fb39957bbeb484d81c9bd08cb4e76": "les statistiques de normalisation s'apprennent sur le train seul"
+        "2f1144088bf206c72382fb4bd3b418936c213da86a224a6f49fbac8ff7d53f1b": "32 canaux, ceux de la DERNIÈRE convolution, pas 16",
+        "8f991838a58d28418f14b740a0dd8852ffd157c5a62b1f7683197f1cac591e69": "les canaux comptent aussi : 32 cartes de 6 × 6",
+        "d38c0986851be530e3ec3833873b6d97c67b06a7622cadaf3cd52fe25caceabf": "la hauteur après le second pooling est 6, pas 7"
       },
+      "sign": 1,
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },
     "23.R3e": {
-      "hash": "235658254220bf976c21f1782a2a579df8b656e46af6335165b431a58639be4f",
-      "kind": "str",
+      "hash": "ea5ec2b970e6f5db61ea756f4e1c2c44805d01f09a90f6807ce18b00a2a0c8ac",
+      "kind": "bool",
       "mistakes": {
-        "3567c4811d5b9c5a0d9d0d74785d4c4d718ebf44418452a9c689da1217fd7f53": "c'est l'inverse de la normalisation",
-        "5023561c3bfc116c0a514459490c276ac3a8162c7672b688b79cd41374d82637": "c'est une remise à l'échelle par le minimum et le maximum",
-        "c66c9a6fc1166db989b99b6fffc3f4587d14d336e414084e8b21f43b26a65de0": "c'est seulement la division par 255"
+        "b0ae2de018883a8e7d421cd9d2c6635b23ac1c3908dc9c1f593d7117f09fcf85": "nn.LazyLinear découvre sa taille d'entrée au premier passage des données (fiche §23.6.2)"
       },
       "source": "chapitres/ch23_pytorch_1/05_solutions.ipynb"
     },

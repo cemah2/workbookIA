@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 22 « Recurrent Neural Networks », p. 1023-1089 (§22.1 à §22.9) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 18,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 16 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 7,1 h |
+| **Temps total estimé** | ≈ 18,2 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 16,4 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 8,2 h |
 | **Prérequis** | 0A (tableaux NumPy, `reshape`, tranches) · 0B (produit élément par élément $\odot$, suite géométrique) · ch. 6 (cross-entropy, perplexité) · ch. 8 (découpage train/test) · ch. 9 (MAE, RMSE) · ch. 12 (one-hot, scalers) · ch. 15 (ajuster le prétraitement sur le train seulement) · ch. 16 (couche dense, compter les paramètres) · ch. 17 (sigmoïde, tanh, softmax) · ch. 18 (rétropropagation, règle de la chaîne) · ch. 19 (RMSprop, Adam, gradient clipping) · ch. 20 (`nn.Module`, `DataLoader`, boucle d'entraînement) · ch. 21 (convolution 1D) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `sequences.py` : `build_vocab`, `encode` et `decode` (22.12), `make_windows` et `make_sequence_pairs` (22.13), `temperature_softmax` et `sample_from_logits` (22.20) · `rnn.py` : `rnn_cell_forward` et `rnn_forward` (22.15), `lstm_cell_forward` et `lstm_forward` (22.16), `gru_cell_forward` (22.17), au format `(N, T, D)` de PyTorch avec `batch_first=True` |
 
 ## Feuille de route
 
-**Objectif en une phrase :** comprendre une cellule récurrente au point de l'écrire, de compter ses poids et d'expliquer son gradient, puis s'en servir pour prévoir et pour générer. **Temps :** ≈ 18,5 h ; parcours rapide ≈ 7,1 h.
+**Objectif en une phrase :** comprendre une cellule récurrente au point de l'écrire, de compter ses poids et d'expliquer son gradient, puis s'en servir pour prévoir et pour générer. **Temps :** ≈ 18,2 h ; parcours rapide ≈ 8,2 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche, un réseau qui continue une onde tout seul (2 minutes, rien à écrire).
 2. ☐ **Lis** §22.1 à §22.4.2 (réponds à chaque ✋ avant de déplier ; regarde l'animation de la cellule) → quiz Q1 à Q4, rappel R1 → papier ✏️ 22.1, 22.2, 22.3 → 🗣️ 22.9.
@@ -163,7 +163,7 @@ Personne ne décide ce que contient la 17ᵉ valeur de l'état : c'est l'entraî
 
 ## 22.5 · Organiser les entrées ⏩
 
-Un dataset de séquences a **trois** axes : les exemples, les pas de temps et les features. On range un bloc de données en `(échantillons, pas de temps, features)`, et ce piège guette : un tenseur mal rangé ne provoque aucune erreur, car seules les formes comptent pour la bibliothèque, alors que le sens des axes compte pour l'apprentissage. Exemple : 8 températures horaires prises au sommet d'une montagne forment **un** exemple de **8 pas** et **une** feature, `(1, 8, 1)` ; rangées en `(1, 1, 8)`, elles deviennent un seul pas de 8 features différentes, et en `(8, 1, 1)`, huit exemples d'un seul pas, dont le réseau ne peut rien apprendre de séquentiel. Un RNN de PyTorch lit des séquences de n'importe quelle longueur ; pour un batch de séquences de longueurs différentes, on complète les plus courtes par des zéros (*padding*) et l'on indique leurs vraies longueurs avec `nn.utils.rnn.pack_padded_sequence`, pour que les pas ajoutés ne comptent pas.
+Un dataset de séquences a **trois** axes, rangés en `(échantillons, pas de temps, features)`. Un tenseur mal rangé ne provoque aucune erreur : seules les formes comptent pour la bibliothèque, le sens des axes compte pour l'apprentissage. Exemple : 8 températures horaires prises au sommet d'une montagne forment **un** exemple de **8 pas** et **une** feature, `(1, 8, 1)` ; rangées en `(1, 1, 8)`, elles deviennent un seul pas de 8 features différentes, et en `(8, 1, 1)`, huit exemples d'un seul pas, dont le réseau ne peut rien apprendre de séquentiel. Pour un batch de séquences de longueurs différentes, on complète les plus courtes par des zéros (*padding*) et l'on indique leurs vraies longueurs avec `nn.utils.rnn.pack_padded_sequence`, pour que les pas ajoutés ne comptent pas.
 
 > 🕰️ **Mise à jour (2026) — l'ordre des axes dans PyTorch** — **En 2018 :** `(échantillons, pas de temps, features)`, la convention de Keras. · **Aujourd'hui :** `nn.RNN`, `nn.LSTM` et `nn.GRU` attendent par défaut `(T, N, D)`, le temps d'abord ; avec `batch_first=True`, `(N, T, D)`. Les états finaux `h_n` (et `c_n`) gardent toujours la forme `(couches × directions, N, H)`. · **Faut-il quand même l'apprendre ?** Oui : c'est l'erreur la plus fréquente avec les RNN de PyTorch, et elle ne lève souvent aucune erreur. · *Source :* [documentation de `torch.nn.LSTM`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.LSTM.html).
 
@@ -173,7 +173,7 @@ Un dataset de séquences a **trois** axes : les exemples, les pas de temps et le
 
 *À regarder : la colonne de droite ; sa ligne [1] contient le dernier pas de la séquence 0 et le premier de la séquence 1, un « pas de temps » qui n'existe pas. Le ch. 23 (§23.5.1) anime le même piège.*
 
-**Séquences et temps.** Les « pas de temps » ne sont pas forcément du temps : des mesures successives le long d'un tronc d'arbre, ou les caractères d'un texte, sont aussi des séquences. Ce qui compte est l'ordre. Mais avec des séries **temporelles**, l'ordre impose aussi des règles de validation (§22.10).
+**Séquences et temps.** Les « pas de temps » ne sont pas forcément du temps : les caractères d'un texte forment aussi une séquence. Avec des séries **temporelles**, l'ordre impose en plus des règles de validation (§22.10).
 
 ## 22.6 · Entraîner un RNN ⏩
 

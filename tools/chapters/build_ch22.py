@@ -2380,12 +2380,12 @@ _EX19.body = _swap(_EX19.body, "\n\nDans tes notes : à quelle distance le gradi
                    r"""
 
 **Avant l'expérience** : écris ton hypothèse dans la cellule 📝, puis deux prédictions dans la cellule à compléter (la vérification les compare à la mesure) :
-a) `dist_pred_19` : à quelle distance du dernier pas le gradient du RNN tanh **par défaut** a-t-il perdu un facteur $10^6$ (sa courbe passe sous −6) : `"A"` moins de 20 pas, `"B"` de 20 à 50 pas, `"C"` plus de 50 pas ?
+a) `dist_pred_19` : à quelle distance du dernier pas le gradient du RNN tanh **par défaut** a-t-il perdu un facteur $10^6$ (sa courbe passe sous −6) : `"A"` moins de 10 pas, `"B"` de 10 à 30 pas, `"C"` plus de 30 pas ?
 b) `lstm_pred_19` : à la distance 40, le LSTM **par défaut** garde-t-il plus d'un millionième du gradient du dernier pas (`True` ou `False`) ?
 
 Dans tes notes, après l'expérience : explique ta prédiction b) avec la valeur de $f$ au départ (fiche §22.7.2). Que change le biais d'oubli ?""", "22.19")
 _EX19.hypothesis = True
-_EX19.todo = ('dist_pred_19 = ...   # a) where has the gradient of the default RNN lost 10**6: "A" < 20 steps, "B" 20 to 50, "C" > 50\n'
+_EX19.todo = ('dist_pred_19 = ...   # a) where has the gradient of the default RNN lost 10**6: "A" < 10 steps, "B" 10 to 30, "C" > 30\n'
               "lstm_pred_19 = ...   # b) at distance 40, does the default LSTM keep more than a millionth? True or False\n\n\n"
               + TODO_19)
 _EX19.solution = 'dist_pred_19, lstm_pred_19 = "B", False\n\n\n' + SOLUTION_19 + "\n\n\n" + CHECK_19
@@ -2398,7 +2398,7 @@ EXPERIMENT_19_V6 = _swap(EXPERIMENT_19, '''        print(f"{name_19:38s} distanc
 _EX19.after = [
     ("code", guarded(EXPERIMENT_19_V6, ["dist_pred_19", "lstm_pred_19"],
                      "⏳ Ex 22.19 : écris d'abord tes deux prédictions (dist_pred_19, lstm_pred_19), puis relance cette cellule.",
-                     measured={"dist_pred_19": ("dist_19", 'lambda v: "A" if v < 20 else "B" if v <= 50 else "C"',
+                     measured={"dist_pred_19": ("dist_19", 'lambda v: "A" if v < 10 else "B" if v <= 30 else "C"',
                                                 'label="distance (en pas) où le RNN par défaut a perdu 10⁶"'),
                                "lstm_pred_19": ('decay_19["LSTM, initialisation par défaut"][40]',
                                                 'lambda v: "vrai" if v > -6 else "faux"',
@@ -2406,13 +2406,13 @@ _EX19.after = [
     ("md", "#### 🎛️ Manipulation : la frontière entre fondre et exploser (fournie, rien à écrire)\n\n"
            "Deux curseurs : le **gain** de la matrice $W_{hh}$ d'un RNN tanh (une matrice orthogonale multipliée par ce "
            "nombre : toutes ses valeurs singulières valent le gain) et le **biais d'oubli** d'un LSTM ; les courbes sont "
-           "celles de ton expérience, sur 100 pas, pour des réseaux non entraînés. La longueur de la séquence reste fixe "
-           "(la règle des deux curseurs). Sans curseurs, quatre réglages fixes.\n\n"
+           "celles de ton expérience, sur 100 pas, pour des réseaux non entraînés. "
+           "Sans curseurs, quatre réglages fixes.\n\n"
            "*Cherche le gain où la courbe bleue reste à peu près plate : la zone est-elle large ? Puis le biais d'oubli "
            "qui garde la courbe verte au-dessus d'un millionième sur 100 pas.*"),
     ("code", v6_cell("gradient"))]
-_EX19.record = '''wb.record("22.19a", "B", mistakes={"moins de 20 pas demanderait des facteurs de 0,5 ou moins à chaque pas : regarde la pente de la courbe du RNN par défaut": "A",
-          "plus de 50 pas demanderait des facteurs proches de 0,75 : regarde la pente de la courbe du RNN par défaut": "C"})
+_EX19.record = '''wb.record("22.19a", "B", mistakes={"moins de 10 pas demanderait des facteurs de 0,25 ou moins à chaque pas : regarde la pente de la courbe du RNN par défaut": "A",
+          "plus de 30 pas demanderait des facteurs d'au moins 0,63, comme les 0,7 de la fiche : à l'initialisation par défaut, ils sont plus petits ; regarde la pente de la courbe": "C"})
 wb.record("22.19b", False, mistakes={"à l'initialisation, la porte d'oubli vaut environ σ(0) = 0,5 : son chemin additif divise le gradient par deux à chaque pas": True})'''
 
 # ---- 22.28: predictions before the training (A5-08) -------------------------------

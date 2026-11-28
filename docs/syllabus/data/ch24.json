@@ -763,7 +763,7 @@
   {
    "id": "24.2",
    "type": "✏️",
-   "title": "Formes et paramètres du CNN à pooling du livre",
+   "title": "Formes et paramètres d'un CNN à pooling",
    "stars": 2,
    "minutes": 20,
    "gpu": false,
@@ -852,7 +852,7 @@
    "type": "∂",
    "title": "Dropout inversé et max-norm : espérance et projection",
    "stars": 2,
-   "minutes": 25,
+   "minutes": 15,
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -1012,10 +1012,11 @@
     "24.2.6"
    ],
    "tracks": [
-    "rapide",
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "max-norm, technique de 2014 que PyTorch n'a pas : pour lire les articles d'époque"
   },
   {
    "id": "24.14",
@@ -1027,7 +1028,7 @@
    "thread": "Fashion-MNIST",
    "file": "03",
    "prereq": [
-    "24.13"
+    "24.12"
    ],
    "covers": [
     "24.2.6",
@@ -1071,7 +1072,7 @@
    "file": "03",
    "prereq": [
     "15",
-    "24.13"
+    "24.12"
    ],
    "covers": [
     "24.3",
@@ -1264,7 +1265,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "un flux d'images à la volée : utile pour expérimenter, sans aval dans le chapitre ni le mini-projet"
   },
   {
    "id": "24.25",
@@ -1379,7 +1382,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "sur CPU, la mesure est presque toujours non concluante : à refaire sur un GPU"
   },
   {
    "id": "24.30",
@@ -1532,7 +1537,7 @@
   "Connexion résiduelle : ce que c'est et pourquoi elle permet des réseaux très profonds"
  ],
  "pro_skill": "Tenir un journal d'expériences reproductible (hyperparamètres, métriques, durée, graine, commit)",
- "flashcards": 25,
+ "flashcards": 18,
  "reading_minutes": 400,
  "generation_sessions": 2,
  "notes": "Traduction Keras → PyTorch : chaque section a son équivalent (KerasClassifier → estimateur maison compatible scikit-learn ; ImageDataGenerator → transforms.v2 ; stateful/return_sequences/TimeDistributed → sorties de nn.LSTM, état porté et detach, nn.Linear sur la dernière dimension ; API fonctionnelle → forward()). Composition : 🔨/📦 = 12 (> 10), justifié par le chapitre le plus long du livre (171 pages, 38 sections) qui couvre à la fois amélioration de modèles, scikit-learn, CNN, RNN et API fonctionnelle ; aucun 🔨 (pas de module, conforme à l'esquisse) ; mylearn.sequences (ch. 22) est réutilisé pour les fenêtres, le vocabulaire et l'échantillonnage, mylearn.preprocessing (ch. 12) pour le MinMaxScaler. Fils rouges : Fashion-MNIST prolonge le ch. 23 pour §24.2–24.3 (continuité du MLP) ; CIFAR-10 remplace MNIST pour les CNN (§24.4), plus réaliste et exigé par la BIBLE ; sommes de sinus du livre (générées dans le notebook) et taches solaires pour les RNN ; Holmes pour la génération. Le 📦 de génération complète le ch. 22 sans le répéter : ici entraînement many-to-many avec nn.Embedding, génération par mots avec token inconnu, comparaison des losses et de la perplexité. Budget CPU (FAST_MODE) estimé ≈ 9 min : 6 000 images Fashion-MNIST, grille de 4 candidats × 3 plis × 3 epochs, CIFAR-10 réduit à 5 000 images et 2 epochs, sinus de 200 à 2 000 points (20 000 seulement en mode complet), génération sur 150 000 caractères. Marqués 🚀 (plus de 15 min sur CPU en mode complet) : recherche d'hyperparamètres, CNN CIFAR-10, comparaison pooling/stride/batchnorm, augmentation, génération de texte et défi. Le 🏆 vise ≥ 85 % en mode complet sur GPU Colab (≈ 20 min, blocs résiduels + augmentation) ; en FAST_MODE l'objectif affiché est ≈ 60 % sur le sous-ensemble. torch.compile peut échouer sur CPU sans compilateur C++ (Windows) : l'exercice le rend optionnel et mesure d'abord la précision mixte (bfloat16 sur CPU, float16 sur GPU). Bibliothèques absentes de requirements.txt (skorch, SciKeras, Optuna) : non utilisées, citées dans les encadrés 🕰️. Point à vérifier sur le notebook de l'auteur : tel qu'imprimé (§24.5.2), le return de samples_and_targets_from_sequence semble indenté dans la boucle, ce qui ne renverrait qu'une fenêtre (peut-être un artefact d'extraction) ; l'idée nourrit le 🐛 du ch. 22 et la vérification systématique des formes. Incohérences du livre exploitées : « un peu plus de 28 heures » pour 100 epochs de 5 s chacune (§24.5.7), reprise dans l'✏️ sur les fenêtres et la durée ; le dropout décrit tantôt « à chaque epoch », tantôt « après chaque batch » alors qu'un nouveau masque est tiré à chaque passage avant (🧠 et ∂). Parcours rapide ≈ 40 %. Lecture ramenée à 6 h 40 (listings Keras survolés). Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 24.1, 24.9, 24.21, 24.31, 24.E5 ; encadré local nn.Embedding avant 24.30."

@@ -179,7 +179,7 @@ Mes calculs :
 Dans ta copie :
 
 
-### Ex 22.3 — Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM
+### Ex 22.3 — Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM
 
 Mes calculs :
 
@@ -191,8 +191,6 @@ Mes calculs :
 - e) :
 - f) :
 - g) :
-- h) :
-- i) :
 
 
 Dans ta copie :

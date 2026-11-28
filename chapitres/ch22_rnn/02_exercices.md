@@ -16,7 +16,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 22.Q1 — Pourquoi un réseau dense ignore l'ordre 🧠 ⏱️ 3 min
-*Fiche §22.1, §22.2 · livre §22.1, §22.2 · parcours R*
+*Fiche §22.1, §22.2 · parcours R*
 
 On entraîne une petite couche dense à prédire une valeur d'une série à partir des 4 valeurs qui la précèdent, découpées en fenêtres.
 
@@ -27,7 +27,7 @@ d) Ce qui fait d'un texte, d'un film ou de la hauteur de la marée chaque jour u
 e) Vrai ou faux : quand une fenêtre de 4 valeurs glisse d'un pas, deux exemples consécutifs ont 3 valeurs en commun.
 
 ### 22.Q2 — État ou poids : qu'est-ce qui change en production ? 🧠 ⏱️ 3 min
-*Fiche §22.3, §22.3.1 · livre §22.3, §22.3.1 · parcours R*
+*Fiche §22.3, §22.3.1 · parcours R*
 
 a) Vrai ou faux : après l'entraînement, les poids d'un RNN changent à chaque nouvelle entrée.
 b) Vrai ou faux : après l'entraînement, l'état d'un RNN change à chaque nouvelle entrée.
@@ -36,16 +36,16 @@ d) On lui donne la phrase B juste après la phrase A sans remettre l'état à z�
 e) Ce qu'un RNN emporte d'une entrée à la suivante : (A) ses poids ; (B) son état ; (C) ses gradients ; (D) son learning rate.
 
 ### 22.Q3 — Délai, déroulement et pas de temps 🧠 ⏱️ 3 min
-*Fiche §22.4 · livre §22.4 · parcours R*
+*Fiche §22.4 · parcours R*
 
-a) Dans le schéma enroulé du livre, le petit carré noir placé après l'état représente : (A) une activation ; (B) un délai d'un pas : l'état calculé maintenant ne servira qu'à l'entrée suivante ; (C) un biais ; (D) un dropout.
+a) Dans le schéma enroulé de la fiche (la carte du chapitre), le petit carré noir placé après l'état représente : (A) une activation ; (B) un délai d'un pas : l'état calculé maintenant ne servira qu'à l'entrée suivante ; (C) un biais ; (D) un dropout.
 b) Une séquence de 12 pas de temps traverse une couche RNN. Combien de jeux de poids différents le schéma déroulé contient-il ?
 c) Combien de fois la cellule est-elle appliquée ?
 d) Vrai ou faux : dans le schéma déroulé, chaque copie de la cellule a ses propres poids.
 e) Le nombre de matrices de poids d'une cellule `nn.RNNCell` de PyTorch (sans compter les biais).
 
 ### 22.Q4 — Entrée one-hot, taille de l'état et sens de ses valeurs 🧠 ⏱️ 3 min
-*Fiche §22.4.1, §22.4.2 · livre §22.4.1, §22.4.2*
+*Fiche §22.4.1, §22.4.2*
 
 a) Un vocabulaire de 3 000 mots codés en one-hot : la longueur du vecteur d'entrée d'un mot.
 b) Combien de valeurs non nulles contient ce vecteur ?
@@ -54,7 +54,7 @@ d) Une entrée one-hot de 30 caractères et un état de 64 valeurs : le nombre d
 e) Ce que représente la 17ᵉ valeur de l'état d'un RNN entraîné : (A) une information fixée à l'avance par le programmeur ; (B) ce que l'entraînement a appris à y mettre, qu'on ne sait interpréter que parfois ; (C) le 17ᵉ caractère lu ; (D) la loss au 17ᵉ pas.
 
 ### 22.Q5 — (échantillons, pas de temps, features) : la bonne organisation 🧠 ★★ ⏱️ 3 min
-*Fiche §22.5 · livre §22.5 · parcours R*
+*Fiche §22.5 · parcours R*
 
 Une station météo prend, chaque jour pendant 10 jours, 6 mesures (une toutes les deux heures, de 8 h à 18 h) de deux grandeurs : la température et la pression. Les nuits ne sont pas mesurées.
 
@@ -65,7 +65,7 @@ d) Comment ranger les données ? (A) un seul exemple de 60 pas ; (B) 10 exemples
 e) Les 6 températures d'une seule journée, rangées par erreur en un tenseur de forme `(1, 1, 6)` : combien de pas de temps le RNN voit-il ?
 
 ### 22.Q6 — BPTT, gradients évanescents et explosifs, dépendances longues 🧠 ★★ ⏱️ 3 min
-*Fiche §22.6 · livre §22.6 · parcours R, M*
+*Fiche §22.6 · parcours R, M*
 
 a) La rétropropagation dans le temps (BPTT), c'est : (A) un optimiseur ; (B) la rétropropagation appliquée au réseau déroulé, les contributions d'un même poids s'ajoutant sur tous les pas ; (C) une initialisation ; (D) un dropout appliqué dans le temps.
 b) Le gradient qui remonte de 50 pas est multiplié par 50 facteurs d'environ 0,9 chacun. Son ordre de grandeur : (A) 0,5 ; (B) 0,05 ; (C) 0,005 ; (D) 0,0005.
@@ -74,7 +74,7 @@ d) Vrai ou faux : le gradient clipping résout le problème du gradient évanesc
 e) Une dépendance à long terme, c'est : (A) un poids qui dépend d'un autre ; (B) une sortie qui dépend d'une entrée lointaine dans la séquence, que la descente de gradient a du mal à relier ; (C) une loss qui baisse lentement ; (D) un état trop petit.
 
 ### 22.Q7 — Une porte, c'est une multiplication 🧠 ⏱️ 3 min
-*Fiche §22.7, §22.7.1 · livre §22.7, §22.7.1*
+*Fiche §22.7, §22.7.1*
 
 a) Une porte vaut 0,25 et la valeur qui la traverse 80 : la valeur en sortie.
 b) La fonction qui calcule les valeurs d'une porte dans un LSTM : (A) tanh ; (B) sigmoïde ; (C) ReLU ; (D) softmax.
@@ -83,16 +83,16 @@ d) Vrai ou faux : une porte peut augmenter la valeur absolue de la valeur qui la
 e) Les valeurs des portes se calculent à chaque pas à partir de : (A) l'entrée courante et l'état caché précédent ; (B) le learning rate ; (C) la loss ; (D) un tirage au hasard.
 
 ### 22.Q8 — Oublier, se souvenir, sélectionner 🧠 ★★ ⏱️ 3 min
-*Fiche §22.7.2 · livre §22.7.2 · parcours R*
+*Fiche §22.7.2 · parcours R*
 
-a) La porte « se souvenir » (*remember*) du livre s'appelle dans PyTorch : (A) la porte d'oubli $f$ ; (B) la porte d'entrée $i$ ; (C) la porte de sortie $o$ ; (D) le candidat $g$.
+a) La porte « se souvenir » (*remember*) du §22.7.1 s'appelle dans PyTorch : (A) la porte d'oubli $f$ ; (B) la porte d'entrée $i$ ; (C) la porte de sortie $o$ ; (D) le candidat $g$.
 b) Et la porte « sélectionner » (*select*) ? Mêmes choix.
 c) Vrai ou faux : la porte d'oubli faisait partie du LSTM de 1997.
 d) Pour garder une valeur de la mémoire de cellule intacte pendant 100 pas, il faut : (A) $f \approx 0$ et $i \approx 1$ ; (B) $f \approx 1$ et $i \approx 0$ ; (C) $f \approx 1$ et $i \approx 1$ ; (D) $o \approx 0$.
 e) Dans `nn.LSTM`, on découpe les colonnes de `weight_ih_l0.T` en 4 blocs de $H$ colonnes, numérotés à partir de 0. Le bloc n° 2 est celui de : (A) $i$ ; (B) $f$ ; (C) $g$ ; (D) $o$.
 
 ### 22.Q9 — LSTM ou GRU ? 🧠 ⏱️ 2 min
-*Fiche §22.7.2 · livre §22.7.2*
+*Fiche §22.7.2*
 
 a) Le nombre de blocs de $H$ colonnes de la matrice $W_{ih}$ d'un GRU.
 b) Vrai ou faux : un GRU a une mémoire de cellule $c_t$ distincte de son état $h_t$.
@@ -100,7 +100,7 @@ c) À tailles égales, lequel a le moins de paramètres ? (A) le LSTM ; (B) le G
 d) Vrai ou faux : le GRU est presque toujours nettement meilleur que le LSTM.
 
 ### 22.Q10 — One-to-many, many-to-one, many-to-many 🧠 ⏱️ 3 min
-*Fiche §22.8, §22.8.1 · livre §22.8, §22.8.1 · parcours R*
+*Fiche §22.8, §22.8.1 · parcours R*
 
 Pour chaque tâche, la structure : (A) one-to-many ; (B) many-to-one ; (C) many-to-many synchronisé (une sortie par entrée) ; (D) many-to-many décalé (on lit toute l'entrée, puis on produit la sortie).
 
@@ -108,10 +108,10 @@ a) Classer une critique de film en positive ou négative.
 b) Composer une mélodie à partir d'une seule note.
 c) Traduire une phrase de l'anglais vers le français.
 d) Étiqueter chaque image d'une vidéo (la balle monte, descend, vole à plat).
-e) Le générateur de Holmes du livre (§22.9), qui lit 40 caractères pour prédire le suivant.
+e) Le générateur de Holmes du §22.9, qui lit 40 caractères pour prédire le suivant.
 
 ### 22.Q11 — RNN profond et bidirectionnel : quand et à quel prix ? 🧠 ★★ ⏱️ 3 min
-*Fiche §22.8.2 à §22.8.4 · livre §22.8.2 à §22.8.4*
+*Fiche §22.8.2 à §22.8.4*
 
 a) Vrai ou faux : un RNN bidirectionnel convient à la reconnaissance de commandes vocales en temps réel, mot après mot.
 b) Dans un RNN profond, la deuxième couche reçoit de la première : (A) seulement son dernier état ; (B) toute sa séquence d'états ; (C) ses poids ; (D) rien.
@@ -120,7 +120,7 @@ d) Vrai ou faux : le sens « arrière » d'une couche bidirectionnelle a ses pro
 e) Le prix d'un RNN profond et bidirectionnel : (A) moins de poids ; (B) plus de poids, et plus de données pour les apprendre ; (C) il ne s'entraîne plus par BPTT ; (D) il ne peut traiter que des séquences courtes.
 
 ### 22.Q12 — 🕰️ Transformers, RNN légers et modèles à espace d'états 🧠 ⏱️ 3 min
-*Fiche §22.1, §22.9, sections « Au-delà du livre » · livre §22.1, §22.9 · parcours R*
+*Fiche §22.1, §22.9, §22.10, §22.11 · parcours R*
 
 a) L'année de l'article « Attention Is All You Need », qui introduit les Transformers.
 b) Vrai ou faux : pendant l'entraînement, un Transformer calcule tous les pas d'une séquence en parallèle, un RNN doit les calculer l'un après l'autre.
@@ -151,7 +151,7 @@ d) RMSprop divise le pas de chaque poids par : (A) la racine d'une moyenne gliss
 e) Vrai ou faux : avec Adam, un gradient multiplié par 1 000 donne presque le même premier pas.
 
 ### 22.R3 — Ch. 15 : ajuster le scaler sur le train seulement 🔁 ★ ⏱️ 5 min
-*Ch. 15, ch. 12 · fiche §22.5, section « Au-delà du livre : prévoir une série temporelle » · parcours R*
+*Ch. 15, ch. 12 · fiche §22.5, §22.10 · parcours R*
 
 Une série de 100 valeurs mensuelles : les 80 premières servent à l'entraînement, les 20 dernières au test.
 
@@ -169,7 +169,7 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 
 ### Ex 22.1 — Combien de fenêtres ? Températures, taches solaires et Holmes ✏️ ★ ⏱️ 10 min
 **Objectif :** calculer le nombre d'exemples d'un dataset fenêtré, et préparer un découpage sans fuite.
-**Prérequis :** 0A (tranches) · fiche §22.2, section « Au-delà du livre : prévoir une série temporelle » · **Fil rouge :** taches solaires · **Parcours :** R, M
+**Prérequis :** 0A (tranches) · fiche §22.2, §22.10 · **Fil rouge :** taches solaires · **Parcours :** R, M
 
 Une série de $T$ valeurs (positions $0$ à $T - 1$) donne des fenêtres de $w$ valeurs ; la cible d'une fenêtre est la valeur placée $h$ pas après sa dernière valeur ; deux fenêtres consécutives démarrent à $s$ positions d'écart.
 
@@ -179,7 +179,7 @@ c) La série mensuelle des taches solaires de janvier 1749 à décembre 2024 : s
 d) Sur cette série, des fenêtres de 120 mois (10 ans) pour prédire la valeur 6 mois après la fin de la fenêtre ($h = 6$), $s = 1$ : le nombre de fenêtres.
 e) On garde les 600 derniers mois pour le test. Les fenêtres d'entraînement ne doivent contenir aucune valeur de test, ni comme entrée ni comme cible : elles sont prises dans les $T - 600$ premiers mois seulement. Leur nombre.
 f) Un texte de 575 000 caractères, des fenêtres de 40 caractères pour prédire le suivant, $s = 3$ : le nombre de fenêtres.
-g) Le livre (§22.9) annonce « environ un demi-million » de fenêtres de 40 caractères, une tous les 3 caractères, sur trois recueils de Holmes. Combien de caractères cela suppose-t-il, environ ? (A) 170 000 ; (B) 500 000 ; (C) 1,5 million ; (D) 15 millions.
+g) La fiche (§22.9) annonce « environ un demi-million » de fenêtres de 40 caractères, une tous les 3 caractères, sur trois recueils de Holmes. Combien de caractères cela suppose-t-il, environ ? (A) 170 000 ; (B) 500 000 ; (C) 1,5 million ; (D) 15 millions.
 
 Dans ta copie : pourquoi prendre une fenêtre tous les 3 caractères plutôt qu'à chaque caractère ? Que perd-on ?
 
@@ -198,11 +198,11 @@ f) Sans activation (la tanh remplacée par l'identité), $h_3$ s'écrit $\alpha_
 
 Dans ta copie : pourquoi la cellule utilise-t-elle les mêmes $u$, $w$ et $b$ à chaque pas ? Que deviendrait le coefficient $\alpha_1$ de f) pour une séquence de 20 pas, et qu'est-ce que cela annonce pour l'apprentissage ?
 
-### Ex 22.3 — Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM ✏️ ★★ ⏱️ 20 min
-**Objectif :** compter les paramètres d'une cellule récurrente, à la manière du livre puis de PyTorch.
+### Ex 22.3 — Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM ✏️ ★★ ⏱️ 20 min
+**Objectif :** compter les paramètres d'une cellule récurrente organisée en groupes de neurones, puis ceux des couches de PyTorch.
 **Prérequis :** ch. 16 (paramètres d'une couche dense) · Ex 22.2 · fiche §22.4.1, §22.7.2 · **Parcours :** R, M
 
-La cellule de la figure 22.18 du livre a 69 poids : des neurones A (de l'entrée vers l'état, sans biais), des neurones B (de l'état vers l'état, sans biais), un biais par valeur d'état, et des neurones C (de l'état vers la sortie, avec biais). On garde la même organisation avec une entrée de 10 valeurs, un état de 8 valeurs et une sortie de 3 valeurs.
+Une cellule à 3 entrées, un état de 5 valeurs et 4 sorties a 69 poids, organisés ainsi : des neurones A (de l'entrée vers l'état, sans biais), des neurones B (de l'état vers l'état, sans biais), un biais par valeur d'état, et des neurones C (de l'état vers la sortie, avec biais). On garde la même organisation avec une entrée de 10 valeurs, un état de 8 valeurs et une sortie de 3 valeurs.
 
 a) Le nombre de poids des neurones A.
 b) Le nombre de poids des neurones B.
@@ -211,8 +211,6 @@ d) Le nombre total de poids de cette cellule (biais de l'état compris).
 e) Le nombre de paramètres de `nn.RNN(input_size=10, hidden_size=8)`.
 f) Le nombre de paramètres de `nn.RNN(10, 8)` suivi de `nn.Linear(8, 3)` ; puis l'écart avec d) (un seul nombre : l'écart).
 g) Le nombre de paramètres de `nn.LSTM(input_size=10, hidden_size=8)`.
-h) Le générateur du livre (§22.9) : une entrée one-hot de 89 caractères, deux couches LSTM de 128 valeurs d'état empilées, puis `nn.Linear(128, 89)`. Son nombre de paramètres, compté comme PyTorch (deux vecteurs de biais par couche).
-i) Le livre en annonce « un peu plus de 250 000 », compté comme Keras, avec un seul vecteur de biais par couche LSTM. L'écart entre les deux décomptes.
 
 Dans ta copie : pourquoi le nombre de paramètres d'une couche récurrente ne dépend-il pas de la longueur des séquences ?
 
@@ -262,7 +260,7 @@ On prend une cellule scalaire $h_k = \tanh(a_k)$, $a_k = w\,h_{k-1} + u\,x_k + b
 4. Avec $|w| > 1$, la borne de 3. ne dit plus rien. Montre que si les $h_k$ restent proches de 0, le produit vaut environ $|w|^{T-t}$, et calcule cette valeur pour $w = 1{,}5$ et $T - t = 20$. Pourquoi l'explosion est-elle souvent suivie d'une saturation, puis d'une disparition ?
 5. Cas vectoriel : avec $h_k = \tanh(x_k W_{ih} + h_{k-1} W_{hh} + b)$, les états en lignes, admets que la jacobienne d'un pas est $J_k = \operatorname{diag}(1 - h_k^2)\,W_{hh}^\top$. En utilisant $\lVert A B \rVert \le \lVert A \rVert\,\lVert B \rVert$ et $\lVert \operatorname{diag}(1 - h_k^2) \rVert \le 1$ (la norme spectrale, la plus grande valeur singulière), montre que $\lVert \partial h_T / \partial h_t \rVert \le \sigma_{\max}(W_{hh})^{T - t}$. Que conclure si $\sigma_{\max}(W_{hh}) < 1$ ?
 6. Le poids $w$ est partagé par tous les pas. Écris $\dfrac{\partial L}{\partial w}$ comme une somme de $T$ termes, en notant $\delta_k = \dfrac{\partial L}{\partial h_k}$. Explique pourquoi, quand le gradient s'évanouit, cette somme est dominée par les pas proches de $T$, et ce que cela veut dire pour les dépendances lointaines.
-7. Le livre explique la disparition par la composition de tanh avec elle-même. Montre que la fonction $\tanh \circ \tanh \circ \dots \circ \tanh$ ($n$ fois) a une pente égale à 1 en 0, quel que soit $n$. Qu'est-ce que cela dit de son explication ?
+7. On lit parfois que le gradient disparaît parce que tanh, composée avec elle-même, s'aplatit. Montre que la fonction $\tanh \circ \tanh \circ \dots \circ \tanh$ ($n$ fois) a une pente égale à 1 en 0, quel que soit $n$. Qu'est-ce que cela dit de cette explication ?
 
 ### Ex 22.7 — Le chemin additif de la cellule LSTM ∂ ★★★ ⏱️ 30 min
 **Objectif :** démontrer que la mémoire d'un LSTM offre au gradient un chemin sans poids ni tanh, et en mesurer la portée.
@@ -274,14 +272,14 @@ On reprend les équations du LSTM de la fiche, avec $c_t = f_t \odot c_{t-1} + i
 2. En déduire, le long de ce chemin, $\dfrac{\partial c_T}{\partial c_t} = \operatorname{diag}\Big(\displaystyle\prod_{k=t+1}^{T} f_k\Big)$. Calcule ce facteur pour des portes d'oubli toutes égales à 0,99 sur 100 pas, et compare au facteur $0{,}9^{100}$ d'un RNN simple aux facteurs de 0,9.
 3. Au début de l'entraînement, les pré-activations des portes sont proches de leur biais. Compare le facteur de 2. sur 20 pas avec un biais d'oubli de 0 (donc $f \approx \sigma(0)$) et avec un biais de 1 (donc $f \approx \sigma(1)$). Pourquoi Jozefowicz et coll. (2015) recommandent-ils un biais positif ?
 4. En vrai, $c_{t-1}$ agit aussi sur $c_t$ par un autre chemin : par $h_{t-1} = o_{t-1} \odot \tanh(c_{t-1})$, qui entre dans le calcul de $f_t$, $i_t$ et $g_t$. Écris ce chemin en mots (quelles dérivées, quelles matrices de poids) et explique pourquoi il se comporte comme le gradient d'un RNN simple.
-5. Le livre dit que le LSTM échappe au gradient évanescent parce que l'activation qu'il « présente au monde » est linéaire. Confronte cette phrase à l'équation de $h_t$. Quelle est la bonne explication ?
+5. On lit parfois que le LSTM échappe au gradient évanescent parce que l'activation qu'il « présente au monde » est linéaire. Confronte cette phrase à l'équation de $h_t$. Quelle est la bonne explication ?
 6. Le GRU : avec $h_t = (1 - z_t) \odot n_t + z_t \odot h_{t-1}$, donne la dérivée de $h_t$ par rapport à $h_{t-1}$ le long du chemin direct (en traitant $z_t$ et $n_t$ comme des constantes). Quelle porte joue le rôle de $f_t$ ?
 
 ### Ex 22.8 — Fermi : les 17 millions de poids du CNN-LSTM et le prix d'une epoch 🧮 ★★ ⏱️ 20 min
 **Objectif :** estimer le nombre de poids et le coût de calcul d'un CNN-LSTM, et voir où se trouve l'essentiel.
 **Prérequis :** Ex 22.3 · ch. 21 (paramètres d'une convolution) · fiche §22.8.1 · **Parcours :** R, M
 
-Le CNN-LSTM du livre (§22.8.1) : des images en niveaux de gris de 128 × 128 pixels ; une convolution de 8 filtres 5 × 5, de stride 2 et de padding 2 ; sa sortie aplatie, à chaque image, entre dans une couche LSTM de 128 valeurs d'état ; une couche dense de 9 classes lit le dernier état. Compte comme PyTorch (deux vecteurs de biais pour le LSTM).
+Un CNN-LSTM (§22.8.1) : des images en niveaux de gris de 128 × 128 pixels ; une convolution de 8 filtres 5 × 5, de stride 2 et de padding 2 ; sa sortie aplatie, à chaque image, entre dans une couche LSTM de 128 valeurs d'état ; une couche dense de 9 classes lit le dernier état. Compte comme PyTorch (deux vecteurs de biais pour le LSTM).
 
 a) Le nombre de valeurs de la sortie de la convolution pour une image (ce que reçoit le LSTM à chaque pas).
 b) Le nombre de paramètres de la convolution.
@@ -302,13 +300,13 @@ Dans ta copie : sur un ordinateur qui fait environ $10^{10}$ multiplications-add
 **Objectif :** expliquer ce qu'est l'état d'un RNN à quelqu'un qui n'en a jamais vu.
 **Prérequis :** fiche §22.3, §22.3.1 · **Parcours :** R
 
-Dans ta copie, en 5 lignes au plus et sans formule, explique à un ami ce qu'est l'« état caché » d'un réseau récurrent, et en quoi il diffère des poids. Utilise une image du quotidien de ton choix (autre que la boîte de pièces du livre). Puis relis-toi : as-tu dit que l'état change à chaque entrée, même après l'entraînement ? Que sa taille est fixe ? Que c'est le réseau qui apprend quoi y garder ? Où ton image s'arrête-t-elle ?
+Dans ta copie, en 5 lignes au plus et sans formule, explique à un ami ce qu'est l'« état caché » d'un réseau récurrent, et en quoi il diffère des poids. Utilise une image du quotidien de ton choix (autre que le carnet du comptable de la fiche). Puis relis-toi : as-tu dit que l'état change à chaque entrée, même après l'entraînement ? Que sa taille est fixe ? Que c'est le réseau qui apprend quoi y garder ? Où ton image s'arrête-t-elle ?
 
 ### Ex 22.10 — Écrire « à la manière de », imiter une voix : usages et abus ⚖️ ★★ ⏱️ 20 min
 **Objectif :** analyser les usages légitimes et les risques des modèles qui imitent un style ou une voix.
 **Prérequis :** fiche §22.1, §22.8.1, §22.9 · **Fil rouge :** Holmes/Verne
 
-Le livre présente comme des succès des textes générés « dans la voix » d'un écrivain célèbre, des épisodes de série écrits par un réseau, et la transformation d'une voix en celle de quelqu'un d'autre (p. 1026, p. 1068). Réponds dans ta copie.
+Les réseaux récurrents ont été présentés comme des succès pour des textes générés « dans la voix » d'un écrivain célèbre, des épisodes de série écrits par un réseau, et la transformation d'une voix en celle de quelqu'un d'autre. Réponds dans ta copie.
 
 1. Ton générateur écrit « à la manière » de Conan Doyle et de Jules Verne. Pourquoi est-ce sans risque juridique pour ces deux auteurs (pense au domaine public), et pourquoi la question serait-elle différente pour un auteur vivant ? Qu'est-ce qui distingue un pastiche, que les écrivains pratiquent depuis toujours, d'une copie ?
 2. Les modèles de langue ont été entraînés sur des textes dont les auteurs n'ont pas été consultés. Quels arguments avancent les auteurs et les éditeurs, et quels arguments avancent les entreprises ? Cite un débat ou une affaire que tu connais, en le vérifiant.
@@ -337,7 +335,7 @@ Lis S. Hochreiter et J. Schmidhuber, « Long Short-Term Memory », *Neural Compu
 Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis compare avec la « réponse modèle en 60 secondes » de `05_solutions.md`.
 
 ### 22.E1 — Pourquoi les Transformers ont-ils remplacé les RNN pour le texte ? Quand garderais-tu un LSTM ? 💼 ★★ ⏱️ 10 min
-*Fiche §22.1 (encadré 🕰️), section « Au-delà du livre : après les RNN » · parcours R*
+*Fiche §22.1, §22.11 (encadrés 🕰️) · parcours R*
 
 « Pourquoi les Transformers ont-ils remplacé les RNN pour le texte ? Est-ce qu'il vous arrive encore d'utiliser un LSTM, et pour quoi ? »
 
@@ -352,7 +350,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Quelle différence entre un LSTM et un GRU ? Comment choisissez-vous ? »
 
 ### 22.E4 — Comment valider un modèle de série temporelle sans fuite de données ? 💼 ★★ ⏱️ 10 min
-*Fiche §22.5, section « Au-delà du livre : prévoir une série temporelle » · parcours R*
+*Fiche §22.5, §22.10 · parcours R*
 
 « Vous devez prévoir les ventes hebdomadaires d'un magasin avec un LSTM. Comment validez-vous votre modèle sans fuite de données, et à quoi le comparez-vous ? »
 
