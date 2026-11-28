@@ -1,9 +1,10 @@
 # Checkpoint I — Fondations (chapitres 1 à 6)
 
-Le checkpoint clôt la partie I. Il vérifie que les fondations tiennent avant la partie II, où l'on construit les premiers vrais modèles : statistiques, probabilités et mesure de la qualité, règle de Bayes, gradient, théorie de l'information. Compte environ **11 h 30** : la synthèse (1 h 30), l'examen blanc (2 h), le mini-projet (8 h), sans compter la correction et la remédiation.
+Le checkpoint clôt la partie I. Il vérifie que les fondations tiennent avant la partie II, où l'on construit les premiers vrais modèles : statistiques, probabilités et mesure de la qualité, règle de Bayes, gradient, théorie de l'information. Compte environ **12 h** : la révision cumulative (40 min), la synthèse (1 h 30), l'examen blanc (2 h), le mini-projet (8 h), sans compter la correction et la remédiation.
 
 | Fichier | Contenu | Quand |
 |---|---|---|
+| [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des quiz (ch. 1 à 6, 0A, 0B), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le ch. 6, avant la synthèse (40 min) |
 | [`05_synthese.md`](05_synthese.md) | carte mentale, les 20 formules clés, les pièges de la partie, ce qui resservira, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 14 questions, 117 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : les deux questions de code (CP1.3, CP1.5) ; partie B : la vérification automatique, après l'examen | pendant, puis après |
@@ -15,7 +16,7 @@ Le checkpoint clôt la partie I. Il vérifie que les fondations tiennent avant l
 ## Déroulé conseillé
 
 1. **Prépare** : `python tools/start_chapter.py CP1` copie dans `mon_travail/` le notebook de l'examen, ta copie (`04_mes_reponses.md`) et le kit de départ du mini-projet. Ce sont ces copies que tu remplis : les fichiers de ce dossier sont mis à jour par Claude.
-2. **Révise** avec la synthèse (environ 90 minutes), un autre jour que l'examen si possible.
+2. **Révise** : d'abord la révision cumulative (ta copie `mon_travail/checkpoints/partie_1/06_revision.ipynb`, fiches fermées, 40 minutes ; relis les sections qu'elle te signale), puis la synthèse (environ 90 minutes), un autre jour que l'examen si possible.
 3. **Passe l'examen en conditions réelles** : 117 minutes d'une traite, livre, fiches et corrigés fermés, sans assistant IA (les règles sont en tête du sujet). Les deux questions de code se font dans la partie A de ta copie du notebook ; le reste, dans `04_mes_reponses.md` ou sur papier.
 4. **Vérifie** : passe `EXAM_OVER` à `True` dans la partie B du notebook. Elle vérifie ton code et les réponses chiffrées de ta copie (✅ ou ❌ avec une piste).
 5. **Note ta copie** avec le barème du corrigé : il donne aussi les points des démarches, des justifications et des questions rédigées. Remplis le tableau en fin de copie, avec le temps réellement passé sur chaque question : ces temps aideront à calibrer les examens suivants.
