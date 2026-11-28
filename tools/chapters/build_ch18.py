@@ -2685,7 +2685,7 @@ def draw_g(ax, lr=0.3, bug="aucun"):
     losses = curve_g(lr, bug)
     ax.plot(losses, color="#2a78d6", lw=2, label=f"η = {lr:.3g}, bug : {bug}".replace(".", ","))
     if len(losses) < 100:
-        ax.text(len(losses), 1.15, "  explose", color="#c62828", fontsize=9, va="top")
+        ax.text(len(losses) + 2, 0.75, "explose", color="#c62828", fontsize=9, va="top")
     ax.set_xlim(0, 100), ax.set_ylim(0, 1.2)
     ax.set_xlabel("epoch"), ax.set_ylabel("loss d'entraînement")
     ax.legend(fontsize=8, loc="upper right")
@@ -2709,7 +2709,7 @@ EX22.after = EX22.after + [
 
 # ---- 18.23: the LR range test, at the end of the exercise (A4-40) -------------
 RANGE_TEST = r'''# LR range test (provided): ONE short training whose learning rate grows by the same factor at every step
-lrs_rt = np.geomspace(1e-3, 30.0, 150)                     # from 0.001 to 30: x 1.07 per step
+lrs_rt = np.geomspace(1e-3, 10.0, 120)                     # from 0.001 to 10: x 1.08 per step
 params_rt = init_13(SMALL_13, seed=1823)                   # the 2-4-4-1 network of 18.13 (gradient_13 is provided)
 losses_rt = []
 for lr_rt in lrs_rt:
@@ -2717,26 +2717,29 @@ for lr_rt in lrs_rt:
     grads_rt = gradient_13(params_rt)
     params_rt = [[W - lr_rt * dW, b - lr_rt * db] for (W, b), (dW, db) in zip(params_rt, grads_rt)]
 losses_rt = np.array(losses_rt)
-smooth_rt = np.convolve(losses_rt, np.ones(5) / 5, mode="same")
-steepest_rt = lrs_rt[5 + int(np.argmin(np.diff(smooth_rt[5:-5])))]
-blowup_rt = lrs_rt[int(np.argmax(losses_rt > 2 * losses_rt[0]))] if np.any(losses_rt > 2 * losses_rt[0]) else lrs_rt[-1]
+best_so_far_rt = np.minimum.accumulate(losses_rt)
+blown_rt = np.flatnonzero((np.arange(len(lrs_rt)) > 10) & (losses_rt > 1.5 * best_so_far_rt))
+end_rt = int(blown_rt[0]) if blown_rt.size else len(lrs_rt) - 1          # the first step where the loss jumps
+slope_rt = np.gradient(np.convolve(losses_rt, np.ones(7) / 7, mode="same"), np.log(lrs_rt))
+steepest_rt = lrs_rt[5 + int(np.argmin(slope_rt[5:end_rt - 3]))]       # steepest fall, before the jump
 fig_rt, ax_rt = plt.subplots(figsize=(7, 3.4))
-ax_rt.plot(lrs_rt, np.minimum(losses_rt, 3 * losses_rt[0]), color="#2a78d6", lw=1.8)
-ax_rt.axvline(steepest_rt, color="#1baf7a", ls="--", lw=1.2, label=f"pente la plus forte : η ≈ {steepest_rt:.2g}")
-ax_rt.axvline(blowup_rt, color="#c62828", ls=":", lw=1.2, label=f"la loss double : η ≈ {blowup_rt:.2g}")
+ax_rt.plot(lrs_rt, losses_rt, color="#2a78d6", lw=1.8)
+ax_rt.axvline(steepest_rt, color="#1baf7a", ls="--", lw=1.2, label=f"pente la plus forte : η ≈ {steepest_rt:.2g}".replace(".", ","))
+ax_rt.axvline(lrs_rt[end_rt], color="#c62828", ls=":", lw=1.2, label=f"la loss saute : η ≈ {lrs_rt[end_rt]:.2g}".replace(".", ","))
 ax_rt.set_xscale("log"), ax_rt.set_xlabel("learning rate η (croissant à chaque pas)"), ax_rt.set_ylabel("loss")
+ax_rt.set_ylim(0, 1.05 * losses_rt[0])
 ax_rt.legend(fontsize=8)
 plt.show()
-print(f"steepest descent near lr = {steepest_rt:.3g}; the loss doubles near lr = {blowup_rt:.3g}")'''
+print(f"steepest fall near lr = {steepest_rt:.3g}; the loss jumps near lr = {lrs_rt[end_rt]:.3g}")'''
 
 EX23 = _BY_ID["18.23"]
 EX23.after = EX23.after + [
     ("md", "### Pour finir : le *LR range test* (cellule fournie, rien à vérifier)\n\n"
            "Ton balayage a coûté 30 entraînements. Le geste moderne n'en coûte qu'**un** : on augmente $\\eta$ à "
-           "chaque pas, d'un facteur constant (de $10^{-3}$ à 30 en 150 pas), et l'on trace la loss en fonction de "
+           "chaque pas, d'un facteur constant (de $10^{-3}$ à 10 en 120 pas), et l'on trace la loss en fonction de "
            "$\\eta$ (L. N. Smith ; c'est le *LR finder* de fastai). La loss ne bouge pas tant que $\\eta$ est trop "
-           "petit, chute dans la plage utile, puis explose. On retient en général un $\\eta$ un peu avant la pente "
-           "la plus forte, nettement avant l'explosion.\n\n"
+           "petit, chute dans la plage utile, puis saute. On retient en général un $\\eta$ proche de la pente la "
+           "plus forte, nettement avant le saut.\n\n"
            "Dans tes notes : la plage que lit cette courbe recouvre-t-elle le meilleur $\\eta$ de ton balayage ? "
            "Pourquoi ce test ne remplace-t-il pas une vérification sur plusieurs graines ? (Attention : ici les pas "
            "portent sur tout le batch, en 18.23 sur un exemple à la fois ; les $\\eta$ ne se comparent pas un pour un.)"),
