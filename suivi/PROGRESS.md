@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vague V1 (fondations) faite en session 80. **Prochaine étape : vague V2, parties 0 et I** (0A, 0B, ch. 1 à 6, CP1, MP1) : animations et widgets, ✋ arrêts actifs, 🎯 en tête, annexe « Si tu lis Glassner », budget 9 000 mots, flashcards 15-20, paliers découpés ; puis V3 à V8.
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 (fondations) et V2 (parties 0 et I) faites en session 80. **Prochaine étape : vague V3, partie II** (ch. 7 à 11, CP2, MP2 ; ch. 7 et 9 en cours), puis V4 à V8.
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,15 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (suite) : vague V2, parties 0 et I ✅
+
+**Fait** : huit chapitres (0A, 0B, 1 à 6) transformés par un constructeur chacun, puis un relecteur et un apprenant simulé débutant (voir BIBLE §22, deux lignes du 2026-11-28). Chiffres : 10 GIF, ≈ 20 widgets, 63 ✋, fiches 7 000-9 000 mots visibles (0A : 15 855 → 8 880), 10 exercices `optional`, flashcards 15-20 partout, CP1 avec révision cumulative, MP1 avec figure finale et démo.
+
+**Leçons** :
+- l'apprenant simulé trouve ce que le relecteur ne voit pas : un helper local de vérification rendait 36 exercices invisibles au journal ; règle : la cellule d'outils importe tout de `wb.nbtools` ;
+- les légendes « À regarder » coûtent des mots : on les compte dans le budget et on replie un exemple en échange ;
+- quatre constructeurs de chapitre en parallèle suffisent à faire redémarrer le conteneur (noyaux + pytest) : trois au plus, flock + prlimit partout, au premier plan.
 
 ## Session 80 (2026-11-28) : passe pédagogique, audits, plan et vague V1 (fondations) ✅
 

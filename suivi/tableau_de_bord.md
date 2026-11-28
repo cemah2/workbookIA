@@ -408,7 +408,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP1 -->
 
 <!-- wb:section 7 -->
-## 7 — Classification ⏱️ 21 h
+## 7 — Classification ⏱️ 20 h
 
 - [ ] 7.Q1–Q11 🧠 Quiz (11 questions, 34 min)
 - [ ] 7.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -416,8 +416,8 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 7.2 ✏️ Dépouiller les votes d'un un-contre-un à quatre classes ★★ 15 min
 - [ ] 7.3 ✏️ Une itération de k-means à la main ★★ 20 min
 - [ ] 7.4 ✏️ Densité d'échantillons et nombre d'œufs nécessaires ★★ 15 min
-- [ ] 7.5 ∂ Le rayon de l'hyper-orange : r(d) = √d − 1 ★★ 25 min
-- [ ] 7.6 ∂ Boule dans un cube : rapport des volumes par récurrence ★★★ 35 min
+- [ ] 7.5 ∂ Le rayon de l'hyper-orange : r(d) = √d − 1 (facultatif) ★★ 25 min
+- [ ] 7.6 ∂ Boule dans un cube : rapport des volumes par récurrence (facultatif) ★★★ 35 min
 - [ ] 7.7 ∂ La frontière du centroïde le plus proche est une droite ★★★ 30 min
 - [ ] 7.8 🗣️ La malédiction de la dimension en cinq lignes ★ 10 min
 - [ ] 7.9 🛠️ Lire la documentation officielle de KMeans (scikit-learn) ★ 15 min
@@ -432,7 +432,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 7.18 📦 Formes arbitraires et bruit : DBSCAN et HDBSCAN ★★ 25 min
 - [ ] 7.19 🔮 Distance au plus proche voisin quand la dimension grimpe ★★ 15 min
 - [ ] 7.20 🔬 Densité, plus proche voisin et concentration des distances ★★ 30 min
-- [ ] 7.21 🎨 Reproduire les figures 7.27 et 7.30 (boule/cube, hyper-orange) ★★ 25 min
+- [ ] 7.21 🎨 Tracer le rapport boule/cube et le rayon de l'hyper-orange (facultatif) ★★ 25 min
 - [ ] 7.22 🔨 Un-contre-tous générique : OneVsRestClassifier ★★★ 40 min
 - [ ] 7.23 🔨 Un-contre-un générique : OneVsOneClassifier ★★★ 45 min
 - [ ] 7.24 🔬 OvR, OvO ou multi-classe natif : accuracy, nombre de modèles, temps ★★★ 35 min
@@ -444,7 +444,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 7.30 🔬 Phénomène de Hughes : des features de bruit qui font chuter l'accuracy ★★★ 40 min
 - [ ] 7.31 🏆 Défi : retrouver les espèces de manchots sans labels ★★★ 60 min
 - [ ] 7.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 7 -->
 
 <!-- wb:section 8 -->
@@ -484,7 +484,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 8 -->
 
 <!-- wb:section 9 -->
-## 9 — Overfitting et underfitting ⏱️ 22 h
+## 9 — Overfitting et underfitting ⏱️ 17 h
 
 - [ ] 9.Q1–Q11 🧠 Quiz (11 questions, 34 min)
 - [ ] 9.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -493,8 +493,8 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 9.3 ∂ Ridge en dimension 1 : w* = Σxy / (Σx² + λ) ★★ 20 min
 - [ ] 9.4 ✏️ Biais² et variance à partir d'un tableau de prédictions ★★ 20 min
 - [ ] 9.5 ✏️ Early stopping avec patience sur une courbe de loss ★★ 15 min
-- [ ] 9.6 ∂ Lasso en dimension 1 : le seuillage doux et les zéros exacts ★★★ 35 min
-- [ ] 9.7 ✏️ Mise à jour bayésienne d'une droite sur une grille 3 × 3 ★★★ 30 min
+- [ ] 9.6 ∂ Lasso en dimension 1 : le seuillage doux et les zéros exacts (facultatif) ★★★ 35 min
+- [ ] 9.7 ✏️ Mise à jour bayésienne d'une droite sur une grille 3 × 3 (facultatif) ★★★ 30 min
 - [ ] 9.8 🗣️ Le compromis biais-variance raconté avec le tempo de la boutique ★ 10 min
 - [ ] 9.9 📈 Diagnostiquer quatre paires de courbes d'entraînement et de validation ★★ 20 min
 - [ ] 9.10 ⚖️ Écarter un point aberrant : nettoyage ou manipulation ? ★★ 20 min
@@ -510,17 +510,17 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 9.20 🔨 Early stopping d'une descente de gradient sur un polynôme de degré 12 ★★ 30 min
 - [ ] 9.21 📦 Courbes d'apprentissage sur California avec learning_curve ★★ 30 min
 - [ ] 9.22 📦 Ridge contre Lasso sur California : chemins de régularisation ★★ 30 min
-- [ ] 9.23 🔨 Lasso par descente de coordonnées et soft_threshold ★★★ 90 min
+- [ ] 9.23 🔨 Lasso par descente de coordonnées et soft_threshold ★★★ 60 min
 - [ ] 9.24 🔨 Biais et variance mesurés : 50 sous-échantillons de 30 points ★★★ 45 min
-- [ ] 9.25 🎨 Reproduire les figures 9.13 et 9.15, puis la courbe en U ★★★ 40 min
-- [ ] 9.26 🔨 Le posterior des droites sur une grille pente-ordonnée ★★★ 45 min
-- [ ] 9.27 🎨 Reproduire la figure 9.20 : prior, vraisemblances, posteriors et droites tirées ★★★ 40 min
+- [ ] 9.25 🎨 Reproduire les deux familles de courbes, puis la courbe en U (facultatif) ★★★ 40 min
+- [ ] 9.26 🔨 Le posterior des droites sur une grille pente-ordonnée (facultatif) ★★★ 45 min
+- [ ] 9.27 🎨 Reproduire la suite prior, vraisemblances, posteriors et droites tirées (facultatif) ★★★ 40 min
 - [ ] 9.28 🐛 Régularisation piégée : quatre erreurs qui faussent Ridge ★★★ 30 min
 - [ ] 9.29 🛠️ Refactoriser l'expérience biais-variance en fonction testée ★★★ 30 min
 - [ ] 9.30 🔬 Double descente avec des features aléatoires ★★★ 45 min
-- [ ] 9.31 🏆 Défi California : le meilleur modèle linéaire régularisé ★★★ 90 min
+- [ ] 9.31 🏆 Défi California : le meilleur modèle linéaire régularisé ★★★ 45 min
 - [ ] 9.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 9 -->
 
 <!-- wb:section 10 -->
