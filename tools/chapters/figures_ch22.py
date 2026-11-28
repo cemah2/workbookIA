@@ -4,8 +4,7 @@
     python tools/chapters/figures_ch22.py
 
 Writes small PNG files into chapitres/ch22_rnn/figures/. Every figure is computed or drawn here (never
-copied from the book): the windows of a short series, a recurrent cell rolled and unrolled, the size of a
-product of gradient factors, the LSTM cell, the five input/output structures and a softmax at four
+copied from the book): the windows of a short series, a recurrent cell rolled and unrolled, the five input/output structures and a softmax at four
 temperatures. None of them uses the numbers of an exercise: the series, the sizes and the logits differ
 from those of 02_exercices.md (the windows are those of the example of the sheet: T = 10, w = 3, h = 2).
 The animations and the figures added in V6 (session 80) are drawn by anim_ch22.py, called at the end.
@@ -133,72 +132,6 @@ def figure_unrolled() -> None:
     save(fig, "deroulement.png")
 
 
-def figure_gradient() -> None:
-    """|q|^n for three factor sizes: the product of gradient factors along n steps back in time."""
-    n = np.arange(0, 31)
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    for q, color, label in [(0.7, C[0], "facteurs ≈ 0,7 : le gradient s'évanouit"),
-                            (1.0, C[3], "facteurs = 1"),
-                            (1.2, C[1], "facteurs ≈ 1,2 : le gradient explose")]:
-        ax.semilogy(n, q ** n, color=color, lw=2, label=label)
-    ax.set_xlabel("nombre de pas remontés dans le temps")
-    ax.set_ylabel("taille du produit (échelle log)")
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"$10^{{{int(round(np.log10(v)))}}}$"))
-    ax.set_ylim(1e-5, 1e3)
-    ax.legend(fontsize=9, loc="lower left")
-    ax.grid(alpha=0.3, which="major")
-    save(fig, "gradient.png")
-
-
-def figure_lstm() -> None:
-    """The LSTM cell: the memory line at the top, the gates f, i, o and the candidate g below."""
-    fig, ax = plt.subplots(figsize=(8.6, 4.4))
-    ax.add_patch(FancyBboxPatch((0.6, 0.2), 7.0, 3.6, boxstyle="round,pad=0.02,rounding_size=0.2", fc="#f7f7f7",
-                                ec=GREY, lw=1))
-    # memory line
-    arrow(ax, (0.0, 3.2), (2.05, 3.2), color=C[2], lw=2.2)
-    ax.text(0.05, 3.42, "$c_{t-1}$", fontsize=12, color=C[2])
-    for xc, sym in [(2.3, "×"), (4.3, "+")]:
-        ax.add_patch(plt.Circle((xc, 3.2), 0.24, fc="white", ec=INK, lw=1.2))
-        ax.text(xc, 3.2, sym, ha="center", va="center", fontsize=13)
-    arrow(ax, (2.55, 3.2), (4.05, 3.2), color=C[2], lw=2.2)
-    arrow(ax, (4.55, 3.2), (8.3, 3.2), color=C[2], lw=2.2)
-    ax.text(7.95, 3.42, "$c_t$", fontsize=12, color=C[2])
-    # gates
-    gates = [(1.8, "σ", "$f_t$", "oubli"), (3.0, "σ", "$i_t$", "entrée"), (3.9, "tanh", "$g_t$", "candidat"),
-             (5.3, "σ", "$o_t$", "sortie")]
-    for x, fn, name, role in gates:
-        box(ax, (x, 1.0), 0.9 if fn == "tanh" else 0.7, 0.5, fn, C[0], fontsize=10)
-        ax.text(x + 0.35, 0.75, f"{name} ({role})", ha="left" if fn == "tanh" else "center", va="top", fontsize=8,
-                color=INK)
-    arrow(ax, (2.15, 1.52), (2.3, 2.95))                  # f -> x
-    ax.add_patch(plt.Circle((3.75, 2.25), 0.22, fc="white", ec=INK, lw=1.2))
-    ax.text(3.75, 2.25, "×", ha="center", va="center", fontsize=12)
-    arrow(ax, (3.35, 1.52), (3.62, 2.08))                 # i -> x
-    arrow(ax, (4.3, 1.52), (3.9, 2.08))                   # g -> x
-    arrow(ax, (3.95, 2.38), (4.25, 2.96))                 # i*g -> +
-    # output
-    box(ax, (6.15, 2.45), 0.8, 0.42, "tanh", C[4] if len(C) > 4 else C[3], fontsize=9)
-    arrow(ax, (6.55, 3.18), (6.55, 2.9))
-    ax.add_patch(plt.Circle((6.55, 1.75), 0.22, fc="white", ec=INK, lw=1.2))
-    ax.text(6.55, 1.75, "×", ha="center", va="center", fontsize=12)
-    arrow(ax, (6.55, 2.43), (6.55, 1.98))
-    arrow(ax, (6.0, 1.3), (6.33, 1.68))                   # o -> x
-    arrow(ax, (6.78, 1.75), (8.3, 1.75), lw=2.0)
-    ax.text(7.95, 1.95, "$h_t$", fontsize=12)
-    # inputs
-    ax.plot([0.0, 5.65], [0.45, 0.45], color=INK, lw=1.2)
-    for x, fn, _n, _r in gates:
-        arrow(ax, (x + 0.35 if fn != "tanh" else x + 0.45, 0.45), (x + 0.35 if fn != "tanh" else x + 0.45, 0.98))
-    ax.text(0.05, 0.6, "$h_{t-1}$, $x_t$", fontsize=11)
-    ax.text(4.2, 3.55, "$c_t = f_t \\odot c_{t-1} + i_t \\odot g_t$", fontsize=10, ha="center", color=INK)
-    ax.text(7.45, 1.25, "$h_t = o_t \\odot \\tanh(c_t)$", fontsize=10, ha="center", color=INK)
-    ax.set_xlim(-0.1, 8.5)
-    ax.set_ylim(0.0, 3.9)
-    ax.axis("off")
-    save(fig, "lstm.png")
-
-
 def figure_structures() -> None:
     """One-to-one, one-to-many, many-to-one, many-to-many (delayed and synchronised)."""
     specs = [("one-to-one", [0], [0], 1), ("one-to-many", [0], [0, 1, 2], 3),
@@ -253,8 +186,6 @@ def main() -> int:
     wbplot.set_style()
     figure_windows()
     figure_unrolled()
-    figure_gradient()
-    figure_lstm()
     figure_structures()
     figure_temperature()
     import anim_ch22                     # V6 (session 80): the GIFs and the new figures

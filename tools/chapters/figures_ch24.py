@@ -5,8 +5,7 @@
 
 Writes small PNG files into chapitres/ch24_pytorch_2/figures/. Every figure is computed or drawn here (never
 copied from the book): the max-norm projection, a grid search against a random search when only one
-hyperparameter matters, the positions computed by a stride against a pooling (kept for the record: the sheet
-now points to the copy of chapter 21, §21.4.2), an augmented CIFAR-10 photo,
+hyperparameter matters (stride against pooling now lives in chapter 21, §21.4.2), an augmented CIFAR-10 photo,
 a sum of sines cut into windows, the outputs of a two-layer LSTM and a residual block. None of them uses the
 numbers of an exercise: the series, the shapes and the networks differ from those of 02_exercices.md.
 """
@@ -21,7 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch  # noqa: E402
 from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -128,42 +127,6 @@ def figure_search() -> None:
                 color=INK, bbox=dict(fc="white", ec="none", alpha=0.8))
     fig.tight_layout()
     save(fig, "recherche.png")
-
-
-def figure_stride_pooling() -> None:
-    """Positions computed by a stride-1 convolution then a 2 x 2 max pooling, and by a stride-2 convolution."""
-    n = 8
-    fig, axes = plt.subplots(1, 3, figsize=(10.0, 3.6), gridspec_kw={"width_ratios": [1, 0.55, 1]})
-    ax = axes[0]
-    for i in range(n):
-        for j in range(n):
-            kept = i % 2 == 0 and j % 2 == 0
-            ax.add_patch(Rectangle((j, n - 1 - i), 1, 1, fc=C[0] if True else "white", ec="white", lw=1.2,
-                                   alpha=0.9 if kept else 0.45))
-    for i in range(0, n, 2):
-        for j in range(0, n, 2):
-            ax.add_patch(Rectangle((j, n - 2 - i), 2, 2, fill=False, ec=INK, lw=1.4))
-    ax.set_title("stride 1 : 64 positions calculées,\npuis un max pooling 2 × 2 en garde 16", fontsize=9.5,
-                 color=INK)
-    ax.set_xlim(0, n)
-    ax.set_ylim(0, n)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    axes[1].axis("off")
-    axes[1].text(0.5, 0.5, "même sortie\n4 × 4,\nquatre fois moins\nde positions\ncalculées à droite",
-                 ha="center", va="center", fontsize=9.5, color=INK)
-    ax = axes[2]
-    for i in range(n):
-        for j in range(n):
-            computed = i % 2 == 0 and j % 2 == 0
-            ax.add_patch(Rectangle((j, n - 1 - i), 1, 1, fc=C[1] if computed else "#f2f2f0", ec="white",
-                                   lw=1.2))
-    ax.set_title("stride 2 : seules 16 positions\nsont calculées", fontsize=9.5, color=INK)
-    ax.set_xlim(0, n)
-    ax.set_ylim(0, n)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    save(fig, "stride_pooling.png")
 
 
 def figure_augmentation() -> None:
@@ -309,7 +272,6 @@ def figure_residual() -> None:
 def main() -> int:
     figure_max_norm()
     figure_search()
-    figure_stride_pooling()
     figure_augmentation()
     figure_sines()
     figure_lstm_outputs()

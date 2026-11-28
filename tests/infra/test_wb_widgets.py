@@ -412,6 +412,15 @@ def test_decoding_explorer_grids_and_precomputed_samples():
     assert calls == [(0.5, None, 1.0), (2.0, None, 1.0)]
 
 
+def test_decoding_explorer_names_its_unit():
+    fig = wbw.decoding_explorer(LOGITS, VOCAB, grid={"T": [1.0]}, unit="caractère")
+    texts = " ".join(t.get_text() for ax in fig.axes for t in ax.texts)
+    labels = " ".join(ax.get_xlabel() for ax in fig.axes)
+    assert "caractère(s) retenu(s)" in texts and "tirages du caractère suivant" in texts
+    assert "caractères triés" in labels and "mot" not in texts + labels
+    default = wbw.decoding_explorer(LOGITS, VOCAB, grid={"T": [1.0]})
+    assert "mot(s) retenu(s)" in " ".join(t.get_text() for ax in default.axes for t in ax.texts)
+
 def test_confusion_rates_and_the_threshold_of_least_cost():
     r = wbw.confusion_rates(tpr=0.8, fpr=0.1, prevalence=0.5)
     assert r["tp"] == pytest.approx(0.4) and r["fp"] == pytest.approx(0.05) and r["fn"] == pytest.approx(0.1)

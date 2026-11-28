@@ -465,6 +465,40 @@ def figure_anki_vannes() -> None:
     save(fig, "anki_vannes.png")
 
 
+# ------------------------------------------------------------------ 8. two more flashcard images (V6 review)
+def figure_anki_deroule() -> None:
+    """A recurrent cell unrolled over four steps: the same box each time, the state passed along (no answer)."""
+    fig, ax = plt.subplots(figsize=(7.2, 2.6))
+    ax.set_xlim(-0.6, 9.4)
+    ax.set_ylim(-0.3, 3.4)
+    ax.axis("off")
+    for s in range(4):
+        x = 0.6 + 2.2 * s
+        rounded(ax, (x, 1.2), 1.3, 0.7, BLUE)
+        ax.text(x + 0.65, 1.55, "cellule", ha="center", va="center", fontsize=9, color="white")
+        ax.text(x + 0.65, 0.15, f"x{s + 1}", ha="center", va="center", fontsize=10, color=INK)
+        arrow(ax, (x + 0.65, 0.4), (x + 0.65, 1.18))
+        ax.text(x + 0.65, 3.0, f"h{s + 1}", ha="center", va="center", fontsize=10, color=TEAL, fontweight="bold")
+        arrow(ax, (x + 0.65, 1.92), (x + 0.65, 2.75), color=TEAL)
+        arrow(ax, (x - 0.9, 1.55), (x - 0.02, 1.55), color=TEAL)
+    ax.text(-0.35, 1.55, "h0", ha="center", va="center", fontsize=10, color=TEAL, fontweight="bold")
+    save(fig, "anki_deroule.png")
+
+
+def figure_anki_gradient() -> None:
+    """Two gradients going back 30 steps, log scale, lettered: factors 0,7 (A) and 0,95 (B), no labels."""
+    steps = np.arange(0, 31)
+    fig, ax = plt.subplots(figsize=(6.0, 2.8))
+    for factor, letter, colour, style in ((0.7, "A", BLUE, "-"), (0.95, "B", ORANGE, "--")):
+        ax.semilogy(steps, factor ** steps, color=colour, lw=2.2, ls=style)
+        ax.text(30.6, factor ** 30, letter, va="center", fontsize=12, fontweight="bold", color=colour)
+    ax.set_xlim(0, 32)
+    ax.set_ylim(1e-6, 2)
+    ax.set_xlabel("pas remontés depuis la sortie")
+    ax.set_ylabel("taille du gradient")
+    save(fig, "anki_gradient.png")
+
+
 def main() -> int:
     wbplot.set_style()
     for make in (anim_cellule_scalaire, anim_lstm_portes, anim_gradient_fond):
@@ -474,6 +508,8 @@ def main() -> int:
     figure_permute_reshape()
     figure_anki_vannes()
     figure_anki_fuite()
+    figure_anki_deroule()
+    figure_anki_gradient()
     return 0
 
 

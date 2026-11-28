@@ -1036,7 +1036,7 @@ MODEL_CARD_28 = f"""# Fiche modèle : MLP Fashion-MNIST
 
 <details><summary>Indice 1</summary>
 
-Relis le §23.11 (la reproductibilité) de la fiche, et regarde l'effet des plannings en 23.26. Deux choses à obtenir : une bonne accuracy, et des résultats qui ne dépendent presque pas de la graine. Mesure d'abord le point de départ (le MLP du livre, Adam constant) sur la validation.
+Relis le §23.11 (la reproductibilité) de la fiche, et regarde l'effet des plannings en 23.26. Deux choses à obtenir : une bonne accuracy, et des résultats qui ne dépendent presque pas de la graine. Mesure d'abord le point de départ (le MLP de référence de la fiche, Adam constant) sur la validation.
 
 </details>
 <details><summary>Indice 2</summary>

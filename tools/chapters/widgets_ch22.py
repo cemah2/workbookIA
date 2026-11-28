@@ -135,7 +135,7 @@ from wb import widgets as wbw
 
 LETTERS_D = ["e", "a", "i", "o", "u", "y"]
 LOGITS_D = [2.0, 1.2, 0.5, 0.0, -0.5, -1.0]           # the logits of the figure of the sheet (§22.9)
-wbw.decoding_explorer(LOGITS_D, LETTERS_D, T=1.0, vary="T", grid={"T": [0.25, 0.5, 1.0, 2.0]}, n_samples=8,
+wbw.decoding_explorer(LOGITS_D, LETTERS_D, T=1.0, vary="T", grid={"T": [0.25, 0.5, 1.0, 2.0]}, n_samples=8, unit="caractère",
                       title="La voyelle suivante : la température aplatit ou creuse, top-k coupe la queue")
 plt.show()
 # === cell: gradient ===

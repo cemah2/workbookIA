@@ -710,7 +710,7 @@ def decode_distribution(logits, T: float = 1.0, top_k: int | None = None, top_p:
             "p_max": float(q.max())}
 
 
-def _draw_decoding(axes, logits, vocab, T, top_k, top_p, samples, n_samples, seed, max_bars) -> None:
+def _draw_decoding(axes, logits, vocab, T, top_k, top_p, samples, n_samples, seed, max_bars, unit="mot") -> None:
     P = _palette()
     d = decode_distribution(logits, T, top_k, top_p)
     ax, ax_text = axes
@@ -727,13 +727,13 @@ def _draw_decoding(axes, logits, vocab, T, top_k, top_p, samples, n_samples, see
             ax.text(j, h + 0.015, _frn(h, 2), ha="center", fontsize=7.5)
     n_kept = int(d["kept"].sum())
     ax.text(0.98, 0.97, f"H = {_frn(d['entropy_bits'], 2)} bits\np(max) = {_frn(d['p_max'], 2)}\n"
-                        f"{n_kept} mot(s) retenu(s)", transform=ax.transAxes, va="top", ha="right",
+                        f"{n_kept} {unit}(s) retenu(s)", transform=ax.transAxes, va="top", ha="right",
             family="monospace", fontsize=8.5)
-    ax.set_xlabel("mots triés par probabilité décroissante" + (" (gris : exclus)" if n_kept < len(order) else ""))
+    ax.set_xlabel(f"{unit}s triés par probabilité décroissante" + (" (gris : exclus)" if n_kept < len(order) else ""))
     if samples is None:
         rng = np.random.default_rng(seed)
         draws = [str(vocab[i]) for i in rng.choice(len(d["p"]), size=n_samples, p=d["p"])]
-        lines = ["tirages du mot suivant :"] + [f"  {j + 1}. {w}" for j, w in enumerate(draws)]
+        lines = [f"tirages du {unit} suivant :"] + [f"  {j + 1}. {w}" for j, w in enumerate(draws)]
     else:
         got = samples(T, top_k, top_p) if callable(samples) else samples.get((T, top_k, top_p), [])
         lines = ["continuations avec ces réglages :"] + [f"  {j + 1}. {str(w)[:60]}" for j, w in
@@ -747,7 +747,8 @@ def _draw_decoding(axes, logits, vocab, T, top_k, top_p, samples, n_samples, see
 
 def decoding_explorer(logits, vocab, samples=None, *, T: float = 1.0, top_k: int | None = None,
                       top_p: float = 1.0, vary: str = "T", grid: dict | None = None, n_samples: int = 5,
-                      seed: int = 0, max_bars: int = 12, static: bool | None = None, title: str | None = None):
+                      seed: int = 0, max_bars: int = 12, static: bool | None = None, title: str | None = None,
+                      unit: str = "mot"):
     """Temperature (log slider), top-k and top-p on the next-token ``logits`` of a vocabulary ``vocab``.
 
     Left: the bars sorted by probability (grey = excluded), the entropy in bits, p(max) and the number of tokens
@@ -756,6 +757,8 @@ def decoding_explorer(logits, vocab, samples=None, *, T: float = 1.0, top_k: int
     next tokens are drawn from the filtered distribution (fixed ``seed``). Static: one row per value of ``vary``
     (``"T"``, ``"top_k"`` or ``"top_p"``; values in ``grid``). Reused in 17.19, 22.20, 28.5, B3, B4; the
     « score → sigmoïde » of 0B is ``decoding_explorer([score, 0.0], ["positif", "négatif"])`` (a two-class softmax).
+    ``unit`` names one item of the vocabulary in the labels (« mot », or « caractère » for a character model;
+    a masculine noun: « 3 caractère(s) retenu(s) »).
     """
     logits = np.asarray(logits, dtype=float).ravel()
     vocab = list(vocab)
@@ -778,7 +781,7 @@ def decoding_explorer(logits, vocab, samples=None, *, T: float = 1.0, top_k: int
 
     def row(axes, **setting):
         s = {**defaults, **setting}
-        _draw_decoding(axes, logits, vocab, s["T"], s["top_k"], s["top_p"], samples, n_samples, seed, max_bars)
+        _draw_decoding(axes, logits, vocab, s["T"], s["top_k"], s["top_p"], samples, n_samples, seed, max_bars, unit)
 
     label = {"T": "T", "top_k": "top-k", "top_p": "top-p"}[vary]
     if _static_now(static):
@@ -806,7 +809,7 @@ def decoding_explorer(logits, vocab, samples=None, *, T: float = 1.0, top_k: int
     def make_figure(v):
         fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), gridspec_kw={"width_ratios": [1.5, 1]},
                                  layout="constrained")
-        _draw_decoding(axes, logits, vocab, v["T"], v["top_k"], v["top_p"], samples, n_samples, seed, max_bars)
+        _draw_decoding(axes, logits, vocab, v["T"], v["top_k"], v["top_p"], samples, n_samples, seed, max_bars, unit)
         return fig
 
     return _interactive(make_figure, controls, title=title)

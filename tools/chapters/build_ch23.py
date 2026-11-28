@@ -2729,6 +2729,7 @@ def draw_patience(ax, patience=3, min_delta=0.0):
     lost = 100 * (VAL_ACC_W.max() - VAL_ACC_W[best - 1])
     ax.set_title(f"arrêt {stop or 'jamais'}, rechargée {best}\n{end - best} pour rien, "
                  f"−{lost:.1f} pt".replace(".", ","), fontsize=9)
+    ax.set_yticks(np.arange(0.28, 0.401, 0.02))
     ax.yaxis.set_major_formatter(lambda v, _pos: f"{v:.2f}".replace(".", ","))
     ax.set_xlim(0, 31)
     ax.set_ylim(0.27, 0.40)
@@ -2736,8 +2737,12 @@ def draw_patience(ax, patience=3, min_delta=0.0):
     ax.set_ylabel("loss de validation")
 
 
-wbw.explore(draw_patience, vary="patience", grid={"patience": [1, 2, 5, 10]},
-            patience=(1, 15), min_delta=(0.0, 0.02, 0.002))
+SLIDERS_W = dict(patience=(1, 15), min_delta=(0.0, 0.02, 0.002))
+if wbw.is_interactive():
+    wbw.explore(draw_patience, **SLIDERS_W)
+else:                                   # without sliders: four patiences, then four min_delta at patience 3
+    wbw.explore(draw_patience, vary="patience", grid={"patience": [1, 2, 5, 10]}, **SLIDERS_W)
+    wbw.explore(draw_patience, vary="min_delta", grid={"min_delta": [0.0, 0.005, 0.01, 0.02]}, **SLIDERS_W)
 plt.show()'''
 _EX27 = _BY_ID["23.27"]
 _EX27.after += [
@@ -2745,7 +2750,7 @@ _EX27.after += [
            "La loss de validation de `HISTORY_19` rejouée sous deux curseurs. En orange, les epochs réellement "
            "entraînées ; le carré bleu, l'epoch rechargée ; en vert, les epochs payées pour rien ; le titre donne "
            "l'arrêt, l'epoch rechargée, les epochs payées pour rien et ce que coûte le modèle rechargé, en points d'accuracy de validation sous la meilleure epoch. Sans curseurs (ou sur "
-           "GitHub), quatre patiences fixes.\n\n"
+           "GitHub), deux grilles fixes : quatre patiences, puis quatre `min_delta` à patience 3.\n\n"
            "*Fais monter la patience de 1 à 15 : à partir de quand le modèle rechargé ne change-t-il plus, et "
            "que coûte chaque cran de plus ? Puis pousse `min_delta` : quelle amélioration cesse de compter ?*"),
     ("code", PATIENCE_CELL)]

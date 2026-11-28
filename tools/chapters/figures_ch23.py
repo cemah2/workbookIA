@@ -4,10 +4,9 @@
     python tools/chapters/figures_ch23.py
 
 Writes small PNG files into chapitres/ch23_pytorch_1/figures/. Every figure is computed or drawn here (never
-copied from the book): the two memory layouts of a colour image, a tensor of twelve values seen through
-several shapes, a sample of Fashion-MNIST, the pipeline of a PyTorch training, four learning-rate schedules
+copied from the book): the two memory layouts of a colour image, a sample of Fashion-MNIST, the pipeline of a PyTorch training, four learning-rate schedules
 and an early stopping. None of them uses the numbers of an exercise: the shapes, schedules and losses differ
-from those of 02_exercices.md. The animations (reshape against permute, the token in the loop of fit()) and the
+from those of 02_exercices.md. The animations (reshape against permute, the pellet in the loop of fit()) and the
 images of the flashcards come from anim_ch23.py (V6, session 80).
 """
 
@@ -99,62 +98,6 @@ def figure_channels() -> None:
         ax.axis("off")
     axes[2].text(12.3, 0.5, "position\nen mémoire", fontsize=8, va="center", color=INK)
     save(fig, "canaux_nchw_nhwc.png")
-
-
-def figure_reshape() -> None:
-    """Twelve values seen as a list, a 2 x 6 grid, a 3 x 2 x 2 block, and the transposed grid."""
-    fig = plt.figure(figsize=(9.2, 5.0))
-    shade = [plt.cm.viridis(0.12 + 0.07 * v) for v in range(12)]
-    ax = fig.add_axes([0.02, 0.80, 0.96, 0.16])
-    for v in range(12):
-        cell(ax, v, 0, str(v), shade[v])
-    ax.set_title("t = torch.arange(12) : la mémoire, une liste de 12 valeurs", fontsize=10, loc="left", color=INK)
-    ax.set_xlim(-0.2, 12.2)
-    ax.set_ylim(-0.1, 1.1)
-    ax.axis("off")
-
-    ax = fig.add_axes([0.02, 0.36, 0.40, 0.34])
-    for v in range(12):
-        i, j = divmod(v, 6)
-        cell(ax, j, 1 - i, str(v), shade[v])
-    ax.set_title("t.reshape(2, 6) : une vue, même ordre", fontsize=10, loc="left", color=INK)
-    ax.set_xlim(-0.2, 6.2)
-    ax.set_ylim(-0.1, 2.1)
-    ax.set_aspect("equal")
-    ax.axis("off")
-
-    ax = fig.add_axes([0.47, 0.30, 0.51, 0.42])
-    for v in range(12):
-        a, rest = divmod(v, 4)
-        i, j = divmod(rest, 2)
-        cell(ax, 2.6 * a + j, 1 - i, str(v), shade[v])
-    for a in range(3):
-        ax.text(2.6 * a + 1, 2.2, f"[{a}]", ha="center", fontsize=9, color=INK)
-    ax.set_title("t.reshape(3, 2, 2) : 3 « pages » de 2 × 2", fontsize=10, loc="left", color=INK)
-    ax.set_xlim(-0.2, 7.6)
-    ax.set_ylim(-0.1, 2.6)
-    ax.set_aspect("equal")
-    ax.axis("off")
-
-    ax = fig.add_axes([0.02, -0.42, 0.30, 0.62])
-    grid = np.arange(12).reshape(2, 6).T                 # 6 x 2, read row by row
-    for i in range(6):
-        for j in range(2):
-            v = int(grid[i, j])
-            cell(ax, j, 5 - i, str(v), shade[v])
-    ax.set_xlim(-0.2, 4.2)
-    ax.set_ylim(-0.1, 6.1)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax = fig.add_axes([0.22, -0.42, 0.76, 0.62])
-    order = grid.reshape(12)
-    ax.text(0.0, 0.5, "t.reshape(2, 6).T : forme (6, 2), une vue non contiguë.\n"
-                      "Lue ligne par ligne, elle donne " + ", ".join(str(v) for v in order[:6]) + ", …,\n"
-                      "un autre ordre que celui de la mémoire :\n"
-                      "view(12) refuse, reshape(12) fait une copie dans ce nouvel ordre.",
-            fontsize=9.5, va="center", color=INK, transform=ax.transAxes)
-    ax.axis("off")
-    save(fig, "remodeler.png")
 
 
 def figure_fashion() -> None:
@@ -281,7 +224,6 @@ def figure_early_stopping() -> None:
 
 def main() -> int:
     figure_channels()
-    figure_reshape()
     figure_fashion()
     figure_pipeline()
     figure_schedules()

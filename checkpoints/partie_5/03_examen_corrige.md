@@ -131,7 +131,7 @@ a) **[1,6]** Un seul optimiseur, créé avant la boucle, avec le `lr` reçu (0,2
 b) **[0,4]** **[9 ; 0,4819]** : la loss de validation descend jusqu'à 0,4819 à l'epoch 9, puis vaut 0,5105, 0,4886 et 0,4827 ; l'entraînement s'arrête après l'epoch 12. Avec un code faux, recopier fidèlement les valeurs de son code rapporte 0,1.
 
 **Erreurs fréquentes** : oublier `model.eval()` (le dropout reste actif pendant la mesure : [12 ; 0,5124]) ; faire la moyenne des moyennes des mini-batches de validation, qui donne au dernier (124 images) le poids d'un mini-batch de 300 ([9 ; 0,4709]) ; s'arrêter une epoch trop tard (`waited > patience` : [23 ; 0,4351]) ; un progrès au sens large (`<=`), qui sauvegarde aussi les égalités ; recréer l'optimiseur à chaque epoch (Adam perd ses moments) ; oublier de recharger les meilleurs poids (le modèle rendu est celui de la dernière epoch) ; rendre des tenseurs au lieu de `loss.item()` ; compter les epochs à partir de 0.
-**Remédiation** : 23.6, 23.18, 23.25, 23.27, 23.23, 24.13.
+**Remédiation** : 23.6, 23.18, 23.25, 23.27, 23.23.
 
 ## CP5.7 — Diagnostiquer quatre paires de courbes 📈 · 1 point
 
@@ -145,7 +145,7 @@ d) **E**, un learning rate beaucoup trop petit : les deux losses partent de $\ln
 (D) et (F) ne servent pas : avec des labels au hasard, la loss d'entraînement baisserait lentement (le réseau mémorise) pendant que la validation resterait vers 2,3 ou remonterait ; `model.eval()` oublié laisserait le dropout ou la batchnorm en mode entraînement pendant la validation, ce qui la rapprocherait de l'entraînement, sans ces formes-là.
 
 **Erreurs fréquentes** : prendre ① pour une fuite ou pour `eval()` oublié (mais `eval()` oublié **remonterait** la validation au niveau de l'entraînement) ; prendre ② pour des labels au hasard (lire la première epoch : 11, ce n'est pas un réseau qui mémorise) ; prendre ③ pour `eval()` oublié à cause des dents de scie (c'est l'écart qui se creuse qui compte) ; prendre ④ pour un entraînement sain qui débute (lire l'échelle : 2,3, c'est le hasard sur dix classes).
-**Remédiation** : 24.14, 24.13, 23.19, 21.23, 24.21.
+**Remédiation** : 24.14, 24.13 (facultatif), 23.19, 21.23, 24.21.
 
 ## CP5.8 — Fermi : un générateur de texte LSTM 🧮 · 1 point
 
@@ -227,23 +227,23 @@ d) **[0,2]** Chaque $x_k$ sert aux positions qui le lisent : $\frac{\partial L}{
 
 ## Barème récapitulatif et remédiation
 
-| Question | Points | Ch. | Si tu as moins de la moitié des points, refais… |
-|---|---|---|---|
-| CP5.1 | 2 | 21 à 24 | 21.3, 21.20, 21.24, 22.22, 24.4, 23.Q6 |
-| CP5.2 | 2,5 | 21, 24 | 21.3, 21.4, 21.5, 21.8, 24.2, 24.3 |
-| CP5.3 | 2 | 22 | 22.4, 22.3, 22.7, 22.16, 22.Q8 |
-| CP5.4 | 2 | 21 à 24 | 21.24, 22.21, 22.22, 24.4, 24.19, 23.Q6 |
-| CP5.5 | 1,5 | 22 | 22.2, 22.15, 22.16, 23.R1 |
-| CP5.6 | 2 | 23, 24 | 23.6, 23.18, 23.25, 23.27, 23.23, 24.13 |
-| CP5.7 | 1 | 21, 23, 24 | 24.14, 24.13, 23.19, 21.23, 24.21 |
-| CP5.8 | 1 | 21 à 23 | 22.3, 22.8, 23.8, 21.8 |
-| CP5.9 | 1 | 21 à 24 | 21.E5, 22.E1, 22.E4, 23.24, 24.E2 |
-| CP5.10 | 2 | 15, 18 | 15.17, 15.18, 15.1, 24.17, 18.7, 18.15 |
-| CP5.11 | 1 | 21, 22, 24 | 21.4, 21.6, 21.20, 22.3, 24.30, fiche du ch. 24 (§24.5.11) |
-| CP5.12 | 1 | 21 | 21.7, 21.R2, 21.31, 18.6, 18.7 |
-| CP5.13 | 0,5 | 23, 24 | 23.E2, 23.17, 23.22, 24.E5 |
-| CP5.14 | 0,5 | 24 | 24.9, 24.11, 24.15, 23.29 |
-| **Total** | **20** | | |
+| Question | Points | Ch. | Relis dans les fiches | Si tu as moins de la moitié des points, refais… |
+|---|---|---|---|---|
+| CP5.1 | 2 | 21 à 24 | §21.3.4, §21.3.5, §21.4.1, §22.5, §24.5.8 | 21.3, 21.20, 21.24, 22.22, 24.4, 23.Q6 |
+| CP5.2 | 2,5 | 21, 24 | §21.3.3, §21.3.5, §21.4.1, §21.4.2 | 21.3, 21.4, 21.5, 21.8, 24.2, 24.3 |
+| CP5.3 | 2 | 22 | §22.7.1, §22.7.2 | 22.4, 22.3, 22.7, 22.16, 22.Q8 |
+| CP5.4 | 2 | 21 à 24 | §21.4, §22.5, §23.3.4, §24.5.8 | 21.24, 22.21, 22.22, 24.4, 24.19, 23.Q6 |
+| CP5.5 | 1,5 | 22 | §22.4, §22.4.1 | 22.2, 22.15, 22.16, 23.R1 |
+| CP5.6 | 2 | 23, 24 | §23.7, §23.9.2, §23.10.1, §23.10.3 | 23.6, 23.18, 23.25, 23.27, 23.23 |
+| CP5.7 | 1 | 21, 23, 24 | §23.8.3, §24.2.3 à 24.2.6 | 24.14, 24.13 (facultatif), 23.19, 21.23, 24.21 |
+| CP5.8 | 1 | 21 à 23 | §22.7.2, §24.5.11 | 22.3, 22.8, 23.8, 21.8 |
+| CP5.9 | 1 | 21 à 24 | §21.9.1, §22.10, §22.11, §23.9.4 | 21.E5, 22.E1, 22.E4, 23.24, 24.E2 |
+| CP5.10 | 2 | 15, 18 | §15.9.1, §15.9.3, §15.9.5, §18.12.10 | 15.17, 15.18, 15.1, 24.17, 18.7, 18.15 |
+| CP5.11 | 1 | 21, 22, 24 | §21.5, §21.8, §22.7, §24.5.11 | 21.4, 21.6, 21.20, 22.3, 24.30, fiche du ch. 24 (§24.5.11) |
+| CP5.12 | 1 | 21 | §21.7.2, §18.7 | 21.7, 21.R2, 21.31, 18.6, 18.7 |
+| CP5.13 | 0,5 | 23, 24 | §23.7, §23.8.2 | 23.E2, 23.17, 23.22, 24.E5 |
+| CP5.14 | 0,5 | 24 | §23.11, §24.2.2 | 24.9, 24.11, 24.15, 23.29 |
+| **Total** | **20** | | | |
 
 **Lire ta note**
 - **16 à 20** : la partie V est solide. Passe au mini-projet MP5 ; garde les flashcards des chapitres 21 à 24 dans tes révisions.

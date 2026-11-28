@@ -3,7 +3,7 @@
 - ``anim_noyau_glisse.gif`` (A5-01): a 3 × 3 kernel (+1 on its middle row, −1 on the two others: a short horizontal
   white line on black) slides over a 7 × 7 binary image; at each position its nine products are written in the
   window (+1 in blue, −1 in orange, 0 in grey) and their sum fills the next cell of the 5 × 5 output map;
-- ``anim_champ_recepteur.gif`` (A5-03): the 1-D stack of ``champ_recepteur.png`` (input 16, conv 5, pool 2/2,
+- ``anim_champ_recepteur.gif`` (A5-03): the 1-D stack of the former static figure (input 16, conv 5, pool 2/2,
   conv 3); one cell of the last layer, then the cells it depends on light up one layer at a time (1 → 3 → 6 → 10),
   then its right-hand neighbour: the same 10 cells, shifted by the jump (1 × 2 = 2 input cells);
 - ``anim_tampon.gif`` (A5-14): a transposed convolution of stride 2 seen as stamps: each pixel of a 3 × 3 input,
@@ -18,7 +18,7 @@
 - ``fgsm_trois.png`` (A5-26): one image, three versions (x, the perturbation ε·sign(∇ₓL) magnified, x + perturbation)
   with the ten probabilities of the small CNN under each; no panel of random noise (it would give away the 🔮 of
   21.29);
-- ``stride_pooling.png`` (A5-48): the figure of chapter 24 (stride 1 then pooling against stride 2), drawn here so
+- ``stride_pooling.png`` (A5-48): the former figure of chapter 24 (stride 1 then pooling against stride 2), drawn here so
   that the question is answered where it is asked;
 - ``anki_*.png``: the images of the « image » flashcards, without the answer written on them.
 

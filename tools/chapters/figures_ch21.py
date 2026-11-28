@@ -6,8 +6,8 @@
 Writes small PNG files into chapitres/ch21_cnn/figures/. Every figure is computed or drawn here (never
 copied from the book): three hand-made filters on a synthetic image, the "fly's-eye view" (im2col) of a
 4 x 4 image, the positions of a 3 x 3 window with or without padding and stride, a multi-channel
-convolution layer, the growth of the receptive field along a stack of layers, and the uneven overlaps of
-a transposed convolution (the cause of checkerboard artifacts). None of them uses the numbers of an
+convolution layer. The static receptive-field and transposed-convolution figures were replaced in V6 by
+their animations (their PNG twins are the fixed versions). None of them uses the numbers of an
 exercise: the images, filters and sizes differ from those of 02_exercices.md. The animations (the kernel that
 slides, the receptive field, the stamps of the transposed convolution, the filters that learn), the schemas
 « du neurone à la couche », FGSM and stride / pooling, and the flashcard images come from anim_ch21.py (V6).
@@ -208,80 +208,12 @@ def fig_canaux() -> None:
     save(fig, "canaux.png")
 
 
-# ------------------------------------------------------------------ 5. receptive field growth
-def fig_champ_recepteur() -> None:
-    layers = [("entrée", None, None), ("conv 5, stride 1", 5, 1), ("pool 2, stride 2", 2, 2),
-              ("conv 3, stride 1", 3, 1)]
-    width = 16
-    fig, ax = plt.subplots(figsize=(11, 3.9))
-    # walk backwards: the cells of each level seen by the output cell
-    spans = []
-    lo, hi = 1, 1                       # one output cell, index in the last level
-    sizes = [width]
-    for _, k, s in layers[1:]:
-        sizes.append((sizes[-1] - k) // s + 1)
-    for level in range(len(layers) - 1, 0, -1):
-        spans.append((level, lo, hi))
-        _, k, s = layers[level]
-        lo, hi = lo * s, hi * s + k - 1
-    spans.append((0, lo, hi))
-    seen = {level: (a, b) for level, a, b in spans}
-    for level, (name, k, s) in enumerate(layers):
-        n = sizes[level]
-        y = level * 1.2
-        offset = (width - n) / 2
-        a, b = seen[level]
-        for i in range(n):
-            on = a <= i <= b
-            ax.add_patch(Rectangle((offset + i, y), 0.9, 0.9, facecolor=C[1] if on else "white", edgecolor=INK,
-                                   lw=0.6))
-        ax.text(-0.6, y + 0.45, name, ha="right", va="center", fontsize=9)
-        ax.text(width + 0.4, y + 0.45, f"{b - a + 1} case(s)", ha="left", va="center", fontsize=9)
-    ax.set_xlim(-5.2, width + 3.2)
-    ax.set_ylim(-0.4, len(layers) * 1.2 + 0.2)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.set_title("En orange, ce que « voit » une seule case de la dernière couche, niveau par niveau (une dimension)",
-                 fontsize=10)
-    save(fig, "champ_recepteur.png")
-
-
-# ------------------------------------------------------------------ 6. transposed convolution: uneven overlaps
-def overlaps(n_in: int, k: int, s: int) -> np.ndarray:
-    size = (n_in - 1) * s + k
-    count = np.zeros((size, size), int)
-    for i in range(n_in):
-        for j in range(n_in):
-            count[i * s:i * s + k, j * s:j * s + k] += 1
-    return count
-
-
-def fig_transposee() -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6))
-    for ax, k in zip(axes, (3, 4)):
-        count = overlaps(5, k, 2)
-        ax.imshow(count, cmap=wbplot.sequential_cmap(), vmin=0, vmax=4)
-        for i in range(count.shape[0]):
-            for j in range(count.shape[1]):
-                ax.text(j, i, str(count[i, j]), ha="center", va="center", fontsize=7, color=INK)
-        ax.set_title(f"noyau {k} × {k}, stride 2 : sortie {count.shape[0]} × {count.shape[1]}\n"
-                     f"{'chevauchements inégaux : un damier' if k % 2 else 'chevauchements réguliers à l intérieur'}"
-                     .replace("l intérieur", "l'intérieur"), fontsize=9.5)
-        ax.set_xticks([])
-        ax.set_yticks([])
-    fig.suptitle("Convolution transposée d'une entrée 5 × 5 : combien de pixels d'entrée contribuent à chaque "
-                 "case de sortie", fontsize=10, y=1.04)
-    save(fig, "transposee.png")
-
-
 def main() -> int:
     wbplot.set_style()
     fig_filtres()
     fig_im2col()
     fig_padding_stride()
     fig_canaux()
-    fig_champ_recepteur()
-    fig_transposee()
     import anim_ch21                      # V6 (session 80): the four animations, the new schemas, the flashcard images
     anim_ch21.main()
     for path in sorted(OUT.glob("*.png")):

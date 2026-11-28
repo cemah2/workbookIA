@@ -141,7 +141,7 @@ workbookIA/
 │                        06_mes_reponses, flashcards.csv, figures/
 ├── checkpoints/         partie_1 … partie_6 : examen blanc (sujet, notebook, corrigé, copie) et synthèse
 ├── projets/             les six mini-projets (depart/, solution/) et le projet final (cahier des charges, grille, indices, soutenance, exemple/, depart/)
-├── annexes/             glossaire, index des notions, formulaire, cheatsheets, erreurs fréquentes, Anki, ressources, métiers
+├── annexes/             glossaire, index des notions, formulaire, cheatsheets, erreurs fréquentes, Keras → PyTorch, Anki, ressources, métiers
 ├── src/wb/              utilitaires du workbook : setup, wb.check, datasets, données synthétiques, graphiques…
 ├── templates/mylearn_stubs/   squelettes de mylearn (figés, MANIFEST.json)
 ├── solutions/mylearn_ref/     implémentation de référence de mylearn
@@ -177,6 +177,7 @@ workbookIA/
 | [Formulaire](annexes/formulaire.md) | toutes les formules, par chapitre, et les conventions des bibliothèques |
 | [Cheatsheets](annexes/cheatsheets/) | NumPy, pandas, scikit-learn, PyTorch, git |
 | [Erreurs fréquentes](annexes/erreurs_frequentes.md) | les messages d'erreur et les bugs classiques, avec leur cause et leur remède |
+| [De Keras 2 à PyTorch](annexes/keras_vers_pytorch.md) | lire du vieux code Keras 2 (livres, tutoriels, dépôts de 2017-2019) : chaque appel, son équivalent PyTorch, ce qu'il est devenu dans Keras 3 et la section de fiche qui l'enseigne (ch. 23, 24) |
 | [Errata du livre](annexes/errata_livre.md) | si tu lis Glassner en parallèle : les coquilles et les corrections du livre, chapitre par chapitre |
 | [Anki](annexes/anki.md) | importer le deck global ou un chapitre, les rappels `--due`, la synthèse d'une partie, le contrat Anki du workbook |
 | [Ressources](annexes/ressources.md) | documentation officielle, cours et livres vérifiés |

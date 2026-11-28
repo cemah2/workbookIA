@@ -265,6 +265,23 @@ def anki_block() -> None:
     plt.close(fig)
 
 
+def anki_lstm_outputs() -> None:
+    """The last frame of anim_sorties_lstm without the shapes: the flashcard asks for them."""
+    fig, ax = plt.subplots(figsize=(720 / DPI, 380 / DPI))
+    _draw_lstm(ax, 11)
+    x_panel = T * CELL_W + 0.3
+    for text in list(ax.texts):
+        if any(key in text.get_text() for key in ("(N, T", "h_n et c_n", "output double", "chaque couche", "c. ")):
+            text.remove()
+    for patch in list(ax.patches):
+        if patch.get_x() > x_panel if hasattr(patch, "get_x") else False:
+            patch.remove()
+    ax.text(T * CELL_W / 2, 3.2, "output : ?", ha="center", fontsize=10, color=INK)
+    ax.text(x_panel + 1.9, 2.2, "h_n : ?", ha="center", fontsize=10, color=INK)
+    fig.savefig(OUT / "anki_sorties_lstm.png", dpi=DPI, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     wbplot.set_style()
     anim_residual()
@@ -273,6 +290,7 @@ def main() -> None:
     figure_map()
     anki_augmentation()
     anki_block()
+    anki_lstm_outputs()
 
 
 if __name__ == "__main__":
