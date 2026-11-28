@@ -1163,17 +1163,17 @@ CHECK_29 = r'''with checked("28.29"):
         verdict("28.29", False, "", "make_29 doit rendre une image (3, H, W) de la taille du contenu, dans [0, 1].")
     elif r_29["seconds"] > LIMIT_SECONDS_29:       # the first criterion that fails gets the report
         challenge_report("28.29", "temps de calcul", r_29["seconds"], LIMIT_SECONDS_29, higher_is_better=False,
-                         unit="s", digits=1, see="🧮 28.6, 🔬 28.24",
+                         unit="s", digits=1, see="28.6, 28.24",
                          hints=["moins de pas, ou des images plus petites pendant le réglage (garde la taille finale)",
                                 "une passe par pas pour toutes les couches : extract_11 une seule fois"])
     elif r_29["style_factor"] < 10:
         challenge_report("28.29", "distance de style divisée par", r_29["style_factor"], 10, digits=1,
-                         see="📈 28.20, 🔬 28.24",
+                         see="28.20, 28.24",
                          hints=["augmente beta, ou le nombre de pas, en regardant la valeur du terme de style",
                                 "des couches de style précoces (conv1, fire2) portent les couleurs et les touches"])
     else:
         challenge_report("28.29", "distance de contenu", r_29["content"], CONTENT_GOAL_29, higher_is_better=False,
-                         digits=1, see="🔬 28.24",
+                         digits=1, see="28.24",
                          hints=["le style n'a qu'à être divisé par 10 : baisse beta jusqu'à ce que ce critère passe tout juste",
                                 "pars de la photo (init=\"content\") et baisse le learning rate : l'image s'en éloigne moins"])'''
 

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 28 « Creative Applications », p. 1603-1647 (§28.1 à §28.5) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 8,5 h : la fiche ≈ 35 min (ses ✋ et son animation compris), exercices ≈ 7,3 h, 18 flashcards ≈ 0,6 h ; atelier facultatif ≈ 8 h de plus ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 4,4 h |
+| **Temps total estimé** | ≈ 8,5 h : la fiche ≈ 35 min (ses ✋ et son animation compris), exercices ≈ 7,3 h, 18 flashcards ≈ 0,6 h ; atelier facultatif ≈ 8 h de plus ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 5,3 h |
 | **Prérequis** | 0B (produit matriciel) · ch. 6 (perplexité) · ch. 12 (normalisation) · ch. 18 (règle de la chaîne) · ch. 20 (autograd, optimiseurs) · ch. 21 (VGG16, montée de gradient sur un petit CNN) · ch. 22 (LSTM, température) · ch. 23 (modèles de torchvision) ; pour l'atelier, ch. 24 (mot à mot sur Holmes) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module : la matrice de Gram et les losses tiennent en une ligne ; tu les écris à la main (✏️ 28.2, 28.4) puis en PyTorch (📦 28.18) |
@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** dériver par rapport à l'image d'un réseau gelé pour voir ce qu'il a appris, et résumer un style par des statistiques de ses activations. **Temps :** ≈ 8,5 h ; parcours rapide ≈ 4,4 h ; l'atelier facultatif ≈ 8 h de plus.
+**Objectif en une phrase :** dériver par rapport à l'image d'un réseau gelé pour voir ce qu'il a appris, et résumer un style par des statistiques de ses activations. **Temps :** ≈ 8,5 h ; parcours rapide ≈ 5,3 h ; l'atelier facultatif ≈ 8 h de plus.
 
 1. ☐ **Notebook d'abord** : la mise en bouche (1 minute, rien à écrire : un bruit qui devient une photo peinte).
 2. ☐ **Lis** §28.1 à §28.3 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q5, rappel R3 → ✏️ 28.1 → **notebook** partie A (28.11 à 28.15).
