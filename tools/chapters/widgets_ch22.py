@@ -108,21 +108,23 @@ w_m = {name: p.detach().numpy() for name, p in lstm_m.named_parameters()}
 try:
     mine_m, (h_mine_m, c_mine_m) = mylearn.rnn.lstm_forward(
         x_m.numpy(), w_m["weight_ih_l0"].T, w_m["weight_hh_l0"].T, w_m["bias_ih_l0"], w_m["bias_hh_l0"])
-except (NotImplementedError, MylearnMissingError, TypeError, ValueError):
+except (NotImplementedError, MylearnMissingError):
     mine_m = None
     print("⏳ 🪞 : écris d'abord ta fonction lstm_forward (22.16).")
+except Exception as error_m:                                           # a bug of the learner's function: say it
+    mine_m = None
+    print(f"⏳ 🪞 : ta lstm_forward lève {type(error_m).__name__} ({error_m}) : fais d'abord passer le cœur de 22.16.")
 if mine_m is not None:
     with torch.no_grad():
         theirs_m, (h_n_m, c_n_m) = lstm_m(x_m)
-    print(f"{'':26}{'ta lstm_forward (NumPy)':>28}{'nn.LSTM (PyTorch)':>26}")
-    print(f"{'poids d entrée':26}{'W_ih ' + str(w_m['weight_ih_l0'].T.shape):>28}"
-          f"{'weight_ih_l0 ' + str(w_m['weight_ih_l0'].shape):>26}".replace("d entrée", "d'entrée"))
-    print(f"{'forme de outputs':26}{str(np.shape(mine_m)):>28}{str(tuple(theirs_m.shape)):>26}")
-    print(f"{'forme de l état final':26}{str(np.shape(h_mine_m)):>28}{str(tuple(h_n_m.shape)):>26}"
-          .replace("l état", "l'état"))
-    mine_row = " ".join(f"{v:6.3f}" for v in np.asarray(mine_m)[0, -1])
-    theirs_row = " ".join(f"{v:6.3f}" for v in theirs_m[0, -1].numpy())
-    print(f"{'outputs[0, -1]':26}{mine_row:>28}{theirs_row:>26}")
+    rows_m = [("poids d'entrée", f"W_ih {w_m['weight_ih_l0'].T.shape}", f"weight_ih_l0 {w_m['weight_ih_l0'].shape}"),
+              ("forme de outputs", str(np.shape(mine_m)), str(tuple(theirs_m.shape))),
+              ("état final : h_T / h_n", str(np.shape(h_mine_m)), str(tuple(h_n_m.shape))),
+              ("outputs[0, -1, :3]", " ".join(f"{v:6.3f}" for v in np.asarray(mine_m)[0, -1, :3]),
+               " ".join(f"{v:6.3f}" for v in theirs_m[0, -1, :3].numpy()))]
+    print(f"{'':24}{'ta lstm_forward (NumPy)':>27}{'nn.LSTM (PyTorch)':>27}")
+    for label_m, left_m, right_m in rows_m:
+        print(f"{label_m:24}{left_m:>27}{right_m:>27}")
     gap_m = max(np.abs(np.asarray(mine_m) - theirs_m.numpy()).max(), np.abs(np.asarray(c_mine_m) - c_n_m[0].numpy()).max())
     print(f"plus grand écart (outputs et c_T) : {gap_m:.1e}")
     print("Les mêmes poids, rangés dans l'autre sens (W_ih = weight_ih_l0.T), les mêmes quatre blocs i, f, g, o.")
