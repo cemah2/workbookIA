@@ -49,6 +49,7 @@ pynndescent==0.6.0
 
 # --- Reinforcement learning (ch. 26, B8) ------------------------------
 gymnasium==1.4.0
+pygame==2.6.1                   # images of the environments (gymnasium[classic-control], as on Colab: wb.plot.show_env)
 
 # --- Hugging Face (bonus chapters B2-B5) ------------------------------
 transformers==5.21.0

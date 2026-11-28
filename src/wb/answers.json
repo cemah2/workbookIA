@@ -47130,7 +47130,7 @@
       "kind": "str",
       "mistakes": {
         "390fd91e983b237953fa085e6257d836d477acb6532648507394abda0be5f154": "dater une image n'est pas un usage d'autoencodeur",
-        "b3aabb5cba92caeda4e00f1a5e6e0cd2988a680fcd2d19c29800da1518b7f2c7": "un seul usage : le livre en donne deux, relis le §25.1",
+        "b3aabb5cba92caeda4e00f1a5e6e0cd2988a680fcd2d19c29800da1518b7f2c7": "un seul usage : la fiche en donne deux, relis le §25.1",
         "f288b38367765495d9305444f7911dddc82495f3d8ddb41ba7fe4ce94a04fe8d": "chiffrer n'est pas comprimer : un autoencodeur ne cache rien",
         "fe82d88168aa2899dbc5945871ff21bf1ffb86d0358fde367d1be34617992ff4": "il manque un des deux usages : relis le §25.1"
       },
@@ -47171,7 +47171,7 @@
       "hash": "46129e4e3a4a9ded624e7bb6df208f3cfe591d3c62f885cd9076b8be49cd36db",
       "kind": "bool",
       "mistakes": {
-        "6fca7e2541852f86c35a598cc279c138adc05c9e7c106763eea0ba6bbea90ecc": "relis ce que donne le mélange des deux noms de fruits du livre"
+        "6fca7e2541852f86c35a598cc279c138adc05c9e7c106763eea0ba6bbea90ecc": "relis ce que donne le mélange des deux noms de fruits lettre à lettre (§25.2.3)"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },
@@ -47213,7 +47213,7 @@
       "hash": "946c5b8be96dc1e74fbe8a9dc099d847d3453c0f9d62ea46ce53004f3c8ec367",
       "kind": "str",
       "mistakes": {
-        "053aab7aaa5e300de1e0346d022ff721c58adf02674594208a86d453509be18c": "c'est le terme du livre, corrigé dans la fiche",
+        "053aab7aaa5e300de1e0346d022ff721c58adf02674594208a86d453509be18c": "« semi-supervisé » désigne autre chose : relis le ⚠️ du §25.3",
         "b95317932e193934355cffc1ff18fd7f374ceefde2dcc406f53608e20355cbcf": "il n'y a aucun label à fournir",
         "c85de66fcbc99df6579fe2cd9d7e0661874adc3b858f02919b92e61c60b353c1": "il n'y a ni agent ni récompense"
       },
@@ -47281,7 +47281,7 @@
       "hash": "8540cf30729880fba28cf09a9fda90e68698d682972cc96f4db7a9294ccf97b1",
       "kind": "str",
       "mistakes": {
-        "0f5f92f29f11a71116605e8ace6b6fb8d3284aad88c1dc00aa4f6bd840ecb5f3": "relis les figures 25.18 à 25.20",
+        "0f5f92f29f11a71116605e8ace6b6fb8d3284aad88c1dc00aa4f6bd840ecb5f3": "relis le §25.4 : que deviennent les chiffres avec 3 latents ?",
         "d50f049d168686f95b32bfbeaca3da0282f314a2b0a41fadcdd4687fca3a704c": "moins de latents, c'est moins d'information dans le code"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
@@ -47291,7 +47291,7 @@
       "kind": "str",
       "mistakes": {
         "0b7644ea9f41d664b32ceda62e9eefa2fc9bce123fcd48c12aac24f6b7b5052f": "plus de couches, c'est plus de capacité pour calculer et décoder le code",
-        "435e26cbc0f727f36499eb59da7314e6345e5f2e5b3220131b25bf35a9c6e6a5": "relis la figure 25.22"
+        "435e26cbc0f727f36499eb59da7314e6345e5f2e5b3220131b25bf35a9c6e6a5": "relis le §25.4 : que change l'autoencodeur profond ?"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },
@@ -47300,7 +47300,7 @@
       "kind": "str",
       "mistakes": {
         "245843ed74cffda130f6a120798ee9ffc4959ff5f8df21b2435553786c0f0343": "un autoencodeur n'a pas de labels",
-        "3ddb9a9e824a55b8a881dbdc058c941ce01d19db01215eef953f30cbe5c6c271": "il manque une des deux conditions du livre",
+        "3ddb9a9e824a55b8a881dbdc058c941ce01d19db01215eef953f30cbe5c6c271": "il manque une des deux conditions du §25.4",
         "5ee4370638426bc918c18c41ea4bec80252939d2a0c4df0fa145f1c8458fb9ec": "une condition manque",
         "e81b9539944b4fcaa8dc57d5f63e9b56b9280e7c810bc6781b96aa742f0880c4": "avec un learning rate nul, rien n'est appris"
       },
@@ -47310,7 +47310,7 @@
       "hash": "92708217333f3a14492cc9c2e6bbddd9c371c7ca3091de9050580138c6df5e46",
       "kind": "bool",
       "mistakes": {
-        "a26679918618ee67281df9b7fe60ebd23620dcff44f10736d6366001bbe95566": "le livre parle d'une habitude, pas d'une obligation"
+        "a26679918618ee67281df9b7fe60ebd23620dcff44f10736d6366001bbe95566": "le §25.4 parle d'une habitude, pas d'une obligation"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },
@@ -47360,7 +47360,7 @@
       "hash": "a5588d3e09d1ae54ac6d6c340145d0edd320749a8fb58a3ed79be2c1b32d73a1",
       "kind": "str",
       "mistakes": {
-        "b86af30fbcb3536dde4805d80504179b8e0e5a76ffca860904ae08fffc58a86f": "relis la figure 25.28"
+        "b86af30fbcb3536dde4805d80504179b8e0e5a76ffca860904ae08fffc58a86f": "relis la fin du §25.5.1 : des latents tirés au hasard"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },
@@ -47423,7 +47423,7 @@
       "hash": "3cc94dec977edad55d1000368ca8e88a4c7a269041d2818cfd1d2263c8210eb3",
       "kind": "bool",
       "mistakes": {
-        "fd43e73ee0839c857721ccd1a6be8a787d84b405711d0c4faafa613554a8834d": "relis l'encadré « Le livre, corrigé » du §25.6"
+        "fd43e73ee0839c857721ccd1a6be8a787d84b405711d0c4faafa613554a8834d": "relis le ⚠️ du §25.6 : un autoencodeur profond n'est pas une ACP"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },
@@ -47473,7 +47473,7 @@
       "hash": "5485a3ef780c2dd893a5443a26feb68bfd9f6e1581b8aaf8e019d2abecf1a27c",
       "kind": "bool",
       "mistakes": {
-        "1363ea7803f173229bcfe969311ecaf7f3ec3946c23e57006b64e953f0c38851": "relis ce que le livre dit du code de son débruiteur"
+        "1363ea7803f173229bcfe969311ecaf7f3ec3946c23e57006b64e953f0c38851": "relis le §25.8 : combien de valeurs a le code du débruiteur ?"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },
@@ -47559,7 +47559,7 @@
         "a30d6646b67b7b8afc6c84a2966df906cac8c1b477aab54ff3af4fc4f35a0064": "il manque une exigence",
         "a4784646afc6174873b3f9c35360ce9b167dfc8484e73b2dfa64516947927fb0": "il manque une des trois exigences",
         "b410644eb96d4629c2b52d5daf788ff3b07f1ea7fc27cf0c3db45b89004529a1": "il manque une exigence : relis le §25.9.1",
-        "dcf1ded13db3fba8b31d5d226576c7ccb43ec767133ed5c0ca28157aaa5d49da": "le livre veut des codes proches pour des entrées proches, pas un code par classe"
+        "dcf1ded13db3fba8b31d5d226576c7ccb43ec767133ed5c0ca28157aaa5d49da": "le §25.9.1 veut des codes proches pour des entrées proches, pas un code par classe"
       },
       "source": "chapitres/ch25_autoencodeurs/05_solutions.ipynb"
     },

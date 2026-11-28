@@ -5,8 +5,9 @@
 
 Writes small PNG files into chapitres/ch26_rl/figures/. Every figure is computed or drawn here (never copied from
 the book): the agent-environment loop with the names of the Gymnasium API, the weights gamma**k of four discount
-factors, a Flippers board, a move and the six winning boards, one Q-learning update on a small table, and the
-action probabilities of epsilon-greedy and softmax for one row of a table. None of them uses the numbers of an
+factors, a Flippers board, a move and the six winning boards, and the action probabilities of epsilon-greedy and
+softmax for one row of a table. anim_ch26.py adds the animations (the values that climb back a corridor, SARSA and
+Q-learning at the cliff), one Q-learning update on a small table and the images of the flashcards. None of them uses the numbers of an
 exercise: the gammas, the table values, epsilon and the temperatures differ from those of 02_exercices.md.
 """
 
@@ -25,6 +26,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -136,41 +138,6 @@ def figure_flippers() -> None:
     save(fig, "flippers.png")
 
 
-def figure_q_update() -> None:
-    fig, ax = plt.subplots(figsize=(9.0, 3.6))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 4.4)
-    ax.axis("off")
-    q_s = [0.30, 0.55, 0.20, 0.10]
-    q_next = [0.25, 0.70, 0.40, 0.05]
-    a = 1
-    alpha, gamma, r = 0.25, 0.9, 0.2
-    target = r + gamma * max(q_next)
-    new = q_s[a] + alpha * (target - q_s[a])
-
-    def row(y, values, label, mark=None, color=C[0]):
-        ax.text(0.3, y + 0.3, label, ha="left", va="center", fontsize=10, color=INK)
-        for j, v in enumerate(values):
-            fc = color if j == mark else "#f4f4f4"
-            ax.add_patch(Rectangle((1.6 + j * 1.0, y), 1.0, 0.6, fc=fc, ec=INK, lw=0.8))
-            ax.text(2.1 + j * 1.0, y + 0.3, french_number(v), ha="center", va="center", fontsize=10,
-                    color="white" if j == mark else INK)
-        for j in range(len(values)):
-            ax.text(2.1 + j * 1.0, 4.15, f"$a_{j}$", ha="center", fontsize=9, color=MUTED)
-
-    row(3.2, q_s, "ligne de $s$", mark=a, color=C[3])
-    row(1.6, q_next, "ligne de $s'$", mark=int(np.argmax(q_next)), color=C[0])
-    text = (f"cible $y = r + \\gamma \\max_{{a'}} Q(s', a')$ = {french_number(r)} + {french_number(gamma)} × "
-            f"{french_number(max(q_next))} = {french_number(round(target, 3))}\n"
-            f"$Q(s, a_1) \\leftarrow$ {french_number(q_s[a])} + {french_number(alpha)} × "
-            f"({french_number(round(target, 3))} − {french_number(q_s[a])}) = {french_number(round(new, 4))}")
-    ax.text(6.1, 2.55, text, ha="left", va="center", fontsize=9.5, color=INK)
-    ax.text(6.1, 1.3, f"récompense $r$ = {french_number(r)}, $\\alpha$ = {french_number(alpha)}, "
-            f"$\\gamma$ = {french_number(gamma)}", ha="left", va="center", fontsize=9, color=MUTED)
-    arrow(ax, (2.6, 2.25), (2.6, 3.15), color=C[0], rad=0.0)
-    save(fig, "mise_a_jour_q.png")
-
-
 def figure_policies() -> None:
     q = np.array([0.6, 1.0, 0.2, 0.9, 0.4])
     n = len(q)
@@ -199,8 +166,10 @@ def main() -> int:
     figure_loop()
     figure_gamma_weights()
     figure_flippers()
-    figure_q_update()
     figure_policies()
+    import anim_ch26                               # the animations and the figures of V7 (mise_a_jour_q.png too)
+
+    anim_ch26.main()
     print(f"Figures -> {OUT.relative_to(ROOT)}: {sorted(p.name for p in OUT.glob('*.png'))}")
     return 0
 

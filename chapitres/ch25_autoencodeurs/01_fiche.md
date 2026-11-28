@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 25 « Autoencoders », p. 1380-1457 (§25.1 à §25.10) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 23 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 21,5 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 10 h |
+| **Temps total estimé** | ≈ 23,5 h : la fiche ≈ 1 h 05 (ses ✋ et son animation compris), exercices ≈ 22 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 11,3 h |
 | **Prérequis** | ch. 2 (loi normale, règle des 68 %) · ch. 3 (ROC-AUC) · ch. 6 (divergence KL, nats) · ch. 12 (ACP, vecteurs propres) · ch. 16 à 19 (couches denses, ReLU et sigmoïde, cross-entropy binaire, rétropropagation, Adam) · ch. 20 (PyTorch, `nn.Module`) · ch. 21 (convolution, pooling, stride, convolution transposée) · ch. 23 et 24 (`DataLoader`, `state_dict`) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `vae.py` : la reparamétrisation (passes avant et arrière), la divergence KL gaussienne et son gradient, l'interpolation linéaire et sphérique entre deux codes ; resservira au ch. 27 (les GAN), au MP6 et en B5 |
@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de « un réseau qui recopie son entrée » à « un générateur dont je sais d'où viennent les codes ». **Temps :** ≈ 23 h ; parcours rapide ≈ 10 h.
+**Objectif en une phrase :** passer de « un réseau qui recopie son entrée » à « un générateur dont je sais d'où viennent les codes ». **Temps :** ≈ 23,5 h ; parcours rapide ≈ 11,3 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche (2 minutes, rien à écrire).
 2. ☐ **Lis** §25.1 à §25.4 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q6, rappel R1 → ✏️ 25.1, 25.2, 🧮 25.9 → **notebook** 25.14 à 25.16.
@@ -121,20 +121,22 @@ Pour comprimer, il suffit de forcer les données à passer par un endroit du ré
 
 $$\mathbf{z} = f_\theta(\mathbf{x}), \qquad \hat{\mathbf{x}} = g_\phi(\mathbf{z}), \qquad L_{\text{rec}} = \frac{1}{n}\sum_{i=1}^{n} \lVert \mathbf{x}_i - \hat{\mathbf{x}}_i \rVert^2$$
 
-L'erreur quadratique (la MSE, ch. 9) est le choix le plus simple. Pour des pixels dans $[0, 1]$, on emploie souvent la **cross-entropy binaire** pixel par pixel (ch. 18), qui traite chaque pixel comme une probabilité d'être allumé :
+L'erreur quadratique (la MSE, ch. 9) est le choix le plus simple. Pour des pixels dans $[0, 1]$, on emploie souvent la **cross-entropy binaire** pixel par pixel (ch. 18), qui traite chaque pixel comme une probabilité d'être allumé.
 
-$$L_{\text{BCE}} = -\sum_{j=1}^{p} \left[x_j \ln \hat{x}_j + (1 - x_j) \ln (1 - \hat{x}_j)\right]$$
-
-> 🕰️ **Mise à jour (2026) — l'apprentissage auto-supervisé** — **En 2018 :** l'autoencodeur passait pour un cas un peu à part, qualifié de « semi-supervisé » (un terme qui désigne en fait un mélange de données étiquetées et non étiquetées). · **Aujourd'hui :** l'auto-supervision est la façon normale de pré-entraîner les grands modèles : prédire le mot suivant pour un LLM, reconstruire les morceaux masqués d'une image pour un *masked autoencoder*. · **Faut-il quand même l'apprendre ?** Oui : l'autoencodeur en est l'ancêtre le plus simple. · *Sources :* [LeCun et Misra, Meta AI, 2021](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) ; [He et coll., CVPR 2022](https://arxiv.org/abs/2111.06377).
-
-> ✋ **Arrête-toi — où ranger une image ?** — Un autoencodeur à deux couches denses va de 1 000 pixels à 10 latents puis revient à 1 000 pixels. Combien de nombres porte le code ? Combien de biais a la couche de sortie, et que pourraient-ils ranger à eux seuls ?
+> ✋ **Arrête-toi — un pixel blanc rendu gris clair** — Un pixel vaut 1 et le réseau rend 0,9. Que vaut l'erreur quadratique de ce pixel ? Et sa cross-entropy binaire, $-\ln 0{,}9$ ? Laquelle punit le plus ce petit écart ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> 10 nombres dans le code, mais 1 000 biais en sortie : un par pixel, de quoi stocker une image entière sans passer par le code. Un réseau entraîné sur une seule image peut donc la mémoriser sans rien comprimer.
+> Erreur quadratique : $(1 - 0{,}9)^2 = 0{,}01$. Cross-entropy : $-\ln 0{,}9 \approx 0{,}105$, dix fois plus : elle punit davantage un pixel « sûr » mal rendu, et son gradient ne s'écrase pas près de 0 ou de 1.
 >
 > </details>
+
+La cross-entropy binaire d'une image s'écrit :
+
+$$L_{\text{BCE}} = -\sum_{j=1}^{p} \left[x_j \ln \hat{x}_j + (1 - x_j) \ln (1 - \hat{x}_j)\right]$$
+
+> 🕰️ **Mise à jour (2026) — l'apprentissage auto-supervisé** — **En 2018 :** l'autoencodeur passait pour un cas un peu à part, qualifié de « semi-supervisé » (un terme qui désigne en fait un mélange de données étiquetées et non étiquetées). · **Aujourd'hui :** l'auto-supervision est la façon normale de pré-entraîner les grands modèles : prédire le mot suivant pour un LLM, reconstruire les morceaux masqués d'une image pour un *masked autoencoder*. · **Faut-il quand même l'apprendre ?** Oui : l'autoencodeur en est l'ancêtre le plus simple. · *Sources :* [LeCun et Misra, Meta AI, 2021](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) ; [He et coll., CVPR 2022](https://arxiv.org/abs/2111.06377).
 
 **L'autoencodeur qui ne savait redessiner qu'une image.** Entraîné longtemps sur une seule photo (un tigre), le réseau la reconstruit presque parfaitement, moustaches comprises : 20 nombres suffiraient-ils pour $10\,000$ pixels ? Non : il l'a **mémorisée**. On l'explique d'ordinaire par les **biais** des $10\,000$ neurones de sortie, qui suffisent à ranger toute l'image, et l'on montre qu'une image entièrement noire, où seuls les biais agissent, redonne encore un tigre reconnaissable. Où un réseau range-t-il vraiment une image ? Le 🔮 25.14 te le fera chercher. Quoi qu'il en soit, un réseau de plusieurs centaines de milliers de paramètres pour ranger $10\,000$ nombres n'a rien comprimé du tout.
 
@@ -319,9 +321,9 @@ Autre différence : un autoencodeur entraîné est **déterministe** (la même e
 
 ### 25.9.1 · La distribution des variables latentes ⏩
 
-![En haut, la carte à 2 latents d'un autoencodeur : des traînées colorées par chiffre, un coin où tout se mêle, des croix rouges sur les points de la grille loin de tout code, et la grille décodée où ces cases sont encadrées de rouge ; en bas, celle d'un VAE : un disque dense autour de 0, de −3 à 3, avec très peu de croix, et une grille décodée faite de chiffres presque partout](figures/carte_latente_ae_vae.png)
+![En haut, la carte à 2 latents d'un autoencodeur : des traînées colorées par chiffre autour d'un coin où tout se mêle, des axes de −8 à 14, et douze croix rouges, des tirages de N(0, I), toutes dans ce coin ; en bas, celle d'un VAE : un disque dense de −3 à 3 où les douze mêmes croix se répartissent ; à droite de chaque carte, sa grille décodée ; sous chaque carte, les douze tirages décodés](figures/carte_latente_ae_vae.png)
 
-*À regarder : les croix rouges ; pour l'autoencodeur (en haut), une case sur cinq de la grille tombe dans un trou, et l'échelle des axes est arbitraire ; pour le VAE (en bas), les codes remplissent le disque où $\mathcal{N}(\mathbf{0}, \mathbf{I})$ est dense, et presque toute la grille se décode en chiffres.*
+*À regarder : les croix rouges. Chez l'autoencodeur, les douze tirages de $\mathcal{N}(\mathbf{0}, \mathbf{I})$ tombent tous dans le coin mêlé (son échelle est arbitraire : rien ne dit où tirer) et se décodent surtout en 9 ; chez le VAE, ils couvrent tout le disque et donnent des chiffres variés.*
 
 La carte de l'autoencodeur classique a deux défauts pour générer : des **zones vides**, où un code tiré au hasard ne correspond à rien, et des **zones mêlées**, où plusieurs chiffres se partagent les mêmes codes. Un espace latent dont on puisse tirer des codes doit remplir trois exigences :
 1. tous les codes sont **rassemblés dans une région connue**, pour savoir où tirer ;
@@ -406,7 +408,7 @@ Reprends l'autoencodeur dense profond à 20 latents, ajoute le tirage au bout de
 
 Avec 2 latents seulement, le nuage des codes remplit à peu près le disque où la gaussienne est dense, et une grille de codes de −3 à 3 sur chaque axe se décode en chiffres presque partout (la moitié basse de la figure du §25.9.1). Puis on retire l'encodeur et l'on donne au décodeur des codes tirés de $\mathcal{N}(\mathbf{0}, \mathbf{I})$ : la plupart sont des chiffres reconnaissables, un peu flous ; un VAE plus profond, à 50 latents, donne des chiffres plus nets. Une fois entraîné, on peut jeter l'encodeur et ne garder que le décodeur : c'est un **générateur**.
 
-> 🕰️ **Mise à jour (2026) — le VAE dans les générateurs d'images** — **En 2018 :** le VAE était présenté comme un générateur d'images. · **Aujourd'hui :** ses images restent floues, d'autres modèles génèrent bien mieux (les GAN au ch. 27, la diffusion en B5) ; mais le VAE est devenu un **composant** : la diffusion latente (Stable Diffusion et ses successeurs) commence par un autoencodeur régularisé par une petite KL, qui transforme une image de $512 \times 512 \times 3$ en un latent de $64 \times 64 \times 4$, diffuse dans cet espace, puis décode ; les modèles récents ont des latents à 16 canaux. · **Faut-il quand même l'apprendre ?** Oui : sans le VAE, on ne comprend pas d'où viennent les latents d'un générateur d'images (🧮 25.10). · *Sources :* [Rombach et coll., CVPR 2022](https://arxiv.org/abs/2112.10752) ; [AutoencoderKL](https://huggingface.co/docs/diffusers/api/models/autoencoderkl).
+> 🕰️ **Mise à jour (2026) — le VAE dans les générateurs d'images** — **En 2018 :** le VAE était présenté comme un générateur d'images. · **Aujourd'hui :** ses images restent floues (les GAN et la diffusion font mieux), mais il est devenu un **composant** : la diffusion latente (Stable Diffusion et ses successeurs) encode une image de $512 \times 512 \times 3$ en un latent de $64 \times 64 \times 4$ avec un autoencodeur régularisé par une petite KL, diffuse dans cet espace, puis décode. · **Faut-il quand même l'apprendre ?** Oui : c'est de là que viennent les latents d'un générateur d'images (🧮 25.10). · *Sources :* [Rombach et coll., CVPR 2022](https://arxiv.org/abs/2112.10752) ; [AutoencoderKL](https://huggingface.co/docs/diffusers/api/models/autoencoderkl).
 
 ![Trois façons de générer : le VAE décode un code tiré de N(0, I) en une passe, le GAN fait de même avec un générateur jugé par un discriminateur, la diffusion part du bruit pur et applique T fois un débruiteur ; à droite, trois pastilles par critère : le VAE est fort en diversité et en vitesse mais flou, le GAN fort en fidélité et en vitesse mais menacé d'effondrement des modes, la diffusion forte en fidélité et en diversité mais lente](../../annexes/figures/trois_facons_de_generer.png)
 

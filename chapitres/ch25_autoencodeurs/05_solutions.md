@@ -13,7 +13,7 @@ a) **« AC »** : le binaire et le ZIP se défont exactement ; arrondir (B), gar
 **À retenir** : sans perte = inversible ; la taille n'y est pour rien. Un compresseur sans perte gagne sur les fichiers fréquents, jamais sur tous.
 
 ### 25.Q2 — Pourquoi JPEG et MP3 battent un autoencodeur généraliste
-a) **C** : JPEG n'apprend rien ; ses règles viennent de l'étude des images et de la vision. b) **C** : le code de l'autoencodeur est adapté aux radios ; un paysage tombe hors de ce qu'il sait représenter. c) **Faux** : le livre dit l'inverse dès la première page ; JPEG et MP3 « n'ont rien à craindre ». d) **« AC »** : débruiter et réduire la dimension. e) **2,88** : $128\,000 \times 180 = 23\,040\,000$ bits, divisés par 8, soit $2\,880\,000$ octets.
+a) **C** : JPEG n'apprend rien ; ses règles viennent de l'étude des images et de la vision. b) **C** : le code de l'autoencodeur est adapté aux radios ; un paysage tombe hors de ce qu'il sait représenter. c) **Faux** : la fiche dit l'inverse dès le §25.1 : l'autoencodeur n'est pas un concurrent des formats de compression. d) **« AC »** : débruiter et réduire la dimension. e) **2,88** : $128\,000 \times 180 = 23\,040\,000$ bits, divisés par 8, soit $2\,880\,000$ octets.
 **À retenir** : un algorithme conçu pour un domaine bat un autoencodeur généraliste sur ce domaine ; l'autoencodeur s'adapte aux données pour lesquelles personne n'a conçu d'algorithme.
 
 ### 25.Q3 — Mélange de contenu ou mélange de paramètres ?
@@ -21,7 +21,7 @@ a) **A** : on mélange les pixels eux-mêmes. b) **« ORKK »** : L (12) et S (1
 **À retenir** : le mélange paramétrique n'a de sens que si l'espace des paramètres est bien rangé ; c'est ce qu'on attendra d'un espace latent.
 
 ### 25.Q4 — Goulot, code, variables latentes : vrai ou faux
-a) **Faux** : la cible est l'entrée elle-même. b) **Vrai**. c) **Vrai** : le goulot est la couche la plus étroite ; ses sorties sont le code. d) **C** : auto-supervisé ; « semi-supervisé », le mot du livre, désigne un mélange de données avec et sans labels. e) **Vrai** : il lui suffit d'apprendre l'identité, sans rien résumer ; c'est pour cela qu'on force un goulot (ou une autre contrainte : du bruit, de la parcimonie).
+a) **Faux** : la cible est l'entrée elle-même. b) **Vrai**. c) **Vrai** : le goulot est la couche la plus étroite ; ses sorties sont le code. d) **C** : auto-supervisé ; « semi-supervisé », un mot qu'on lit parfois, désigne un mélange de données avec et sans labels. e) **Vrai** : il lui suffit d'apprendre l'identité, sans rien résumer ; c'est pour cela qu'on force un goulot (ou une autre contrainte : du bruit, de la parcimonie).
 **À retenir** : un autoencodeur se définit par sa cible (l'entrée) et par sa contrainte (le goulot) ; sans contrainte, il n'apprend rien d'utile.
 
 ### 25.Q5 — Le réseau qui ne savait redessiner qu'une image
@@ -37,7 +37,7 @@ a) **B** : un bruit de ±1 est minuscule devant des latents de plusieurs centain
 **À retenir** : un bruit se juge en proportion de l'échelle des latents ; un autoencodeur classique ne dit pas où sont les codes valides.
 
 ### 25.Q8 — Lire une carte latente à deux dimensions
-a) **A**. b) **B** : aucun exemple n'a de code dans cette zone ; le décodeur produit quelque chose, mais sans garantie de sens. c) **B** : c'est un mélange paramétrique, avec les latents pour paramètres. d) **Faux** : la ligne droite peut traverser des zones vides ou mêlées ; le livre trouve des formes sans signification. e) **« (5, 3) »** : $((2 + 8)/2,\ (6 + 0)/2)$.
+a) **A**. b) **B** : aucun exemple n'a de code dans cette zone ; le décodeur produit quelque chose, mais sans garantie de sens. c) **B** : c'est un mélange paramétrique, avec les latents pour paramètres. d) **Faux** : la ligne droite peut traverser des zones vides ou mêlées, et l'on y trouve des formes sans signification (§25.5.3). e) **« (5, 3) »** : $((2 + 8)/2,\ (6 + 0)/2)$.
 **À retenir** : une carte latente montre des régions, des chevauchements et des trous ; ce sont les trous qui empêchent de générer.
 
 ### 25.Q9 — Autoencodeur linéaire et ACP
@@ -45,7 +45,7 @@ a) **B** : le sous-espace, pas les axes (∂ 25.8). b) **Faux** : seul l'autoenc
 **À retenir** : autoencodeur linéaire + erreur quadratique = sous-espace de l'ACP ; la non-linéarité est ce qui le rend plus puissant.
 
 ### 25.Q10 — Autoencodeurs convolutifs et débruiteurs
-a) **B**. b) **Faux** : le code du débruiteur du livre a plus de valeurs que l'image ; le but n'est pas de comprimer mais de retirer le bruit. c) **A** : une image a des pixels dans $[0, 1]$, et la sortie sigmoïde du réseau aussi ; un pixel bruité à 1,3 serait une cible impossible. d) **B**. e) **Faux** : il a appris ce qu'est un chiffre plausible, pas une photo.
+a) **B**. b) **Faux** : le code du débruiteur classique (§25.8) a plus de valeurs que l'image ; le but n'est pas de comprimer mais de retirer le bruit. c) **A** : une image a des pixels dans $[0, 1]$, et la sortie sigmoïde du réseau aussi ; un pixel bruité à 1,3 serait une cible impossible. d) **B**. e) **Faux** : il a appris ce qu'est un chiffre plausible, pas une photo.
 **À retenir** : débruiteur = entrée bruitée, cible propre, bruit neuf à chaque mini-batch, écrêtage.
 
 ### 25.Q11 — Une entrée jamais vue : un tigre chez les chiffres
@@ -79,7 +79,7 @@ a) **0,21** : $0{,}5\log_2(0{,}5/0{,}25) + 0{,}5\log_2(0{,}5/0{,}75) = 0{,}5 - 0
 ### Ex 25.1 — Compter les paramètres d'un autoencodeur à goulot ✏️
 **Réponses** : a) **15 700** ; b) **16 464** ; c) **32 164** ; d) **568 724** ; e) **1 138 212** ; f) **39,2** ; g) **410 020**.
 **Démarche** : une couche dense de $n_{in}$ vers $n_{out}$ a $(n_{in} + 1)\,n_{out}$ paramètres (ch. 16). a) $785 \times 20 = 15\,700$. b) $21 \times 784 = 16\,464$. c) leur somme. d) $785 \times 512 + 513 \times 256 + 257 \times 128 + 129 \times 20 = 401\,920 + 131\,328 + 32\,896 + 2\,580 = 568\,724$. e) Le décodeur a les mêmes poids, mais d'autres biais (sur 128, 256, 512 et 784 neurones) : $21 \times 128 + 129 \times 256 + 257 \times 512 + 513 \times 784 = 2\,688 + 33\,024 + 131\,584 + 402\,192 = 569\,488$, et $568\,724 + 569\,488 = 1\,138\,212$. f) $784 / 20 = 39{,}2$. g) $10\,001 \times 20 + 21 \times 10\,000 = 200\,020 + 210\,000 = 410\,020$.
-**Dans ta copie** : le livre compte les poids seuls, $2 \times 20 \times 10\,000 = 400\,000$ ; les biais en ajoutent $10\,020$. Avec $10\,000$ biais de sortie, un par pixel, le réseau peut ranger l'image entière dans ces biais : il la ressort quelle que soit l'entrée, sans rien comprimer.
+**Dans ta copie** : le chiffre de 400 000 compte les poids seuls, $2 \times 20 \times 10\,000 = 400\,000$ ; les biais en ajoutent $10\,020$. Avec $10\,000$ biais de sortie, un par pixel, le réseau peut ranger l'image entière dans ces biais : il la ressort quelle que soit l'entrée, sans rien comprimer.
 **Erreurs fréquentes** : oublier les biais ; donner au décodeur les biais de l'encodeur (20 au lieu de 784) ; doubler l'encodeur pour l'autoencodeur profond (les biais diffèrent) ; diviser 28 par 20 en f).
 **Variante** : avec un goulot de 32 au lieu de 20 dans l'autoencodeur profond, l'encodeur aurait $401\,920 + 131\,328 + 32\,896 + 129 \times 32 =$ **570 272** paramètres.
 
@@ -94,7 +94,7 @@ a) **0,21** : $0{,}5\log_2(0{,}5/0{,}25) + 0{,}5\log_2(0{,}5/0{,}75) = 0{,}5 - 0
 **Réponses** : a) **« (64, 16, 14, 14) »** ; b) **« (64, 8, 7, 7) »** ; c) **« (64, 3, 7, 7) »** ; d) **1 539** ; e) **593** ; f) **2 132** ; g) **5,33** ; h) **1 568**.
 **Démarche** : une convolution $3 \times 3$ avec `padding=1` garde la taille ; un pooling $2 \times 2$ la divise par 2 et garde les canaux. a) 16 canaux, $28/2 = 14$. b) 8 canaux (ceux de la deuxième convolution), $14/2 = 7$. c) 3 canaux, pas de pooling. d) $16 \times (1 \times 9 + 1) + 8 \times (16 \times 9 + 1) + 3 \times (8 \times 9 + 1) = 160 + 1\,160 + 219$. e) Les suréchantillonnages n'ont pas de paramètres : $16 \times (3 \times 9 + 1) + 1 \times (16 \times 9 + 1) = 448 + 145$. f) $1\,539 + 593$. g) $784 / (3 \times 7 \times 7) = 784/147 = 5{,}33$. h) Deux poolings : $32 \times 7 \times 7 = 1\,568$.
 **Dans ta copie** : $1\,568 = 2 \times 784$, deux fois plus de valeurs que l'image. Pour un débruiteur, ce n'est pas un problème : on ne cherche pas à comprimer, on cherche une sortie propre ; un code plus grand garde plus de détails. L'autoencodeur à 20 latents de l'Ex 25.1 a $32\,164$ paramètres, quinze fois plus que le convolutif : le convolutif partage ses poids à toutes les positions (ch. 21), exploite la structure locale des images, et dispose d'un code plus grand (147 valeurs).
-**Erreurs fréquentes** : mettre les canaux à la fin (format du livre) ; reprendre les « 7 par 7 par 7 » du livre ; compter des paramètres au pooling ou au suréchantillonnage ; oublier les biais ; oublier l'axe des exemples.
+**Erreurs fréquentes** : mettre les canaux à la fin (format de Keras) ; écrire « 7 par 7 par 7 » (un pooling ne change pas le nombre de canaux) ; compter des paramètres au pooling ou au suréchantillonnage ; oublier les biais ; oublier l'axe des exemples.
 **Variante** : avec 4 filtres au lieu de 3 dans la dernière convolution de l'encodeur, le code aurait **196** valeurs (facteur **4**), et l'encodeur $160 + 1\,160 + 292 =$ **1 612** paramètres.
 
 ### Ex 25.4 — Retrouver 28×28 : padding et output_padding d'une convolution transposée ✏️
@@ -194,7 +194,7 @@ Valeurs : a) $\tfrac{1}{2}(4 + 1 - 1 - 0) = 2$. b) $\tfrac{1}{2}(e - 2) = 0{,}35
 3. $\mathcal{L} = -\mathrm{KL}(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p_\theta(\mathbf{z})) + \mathbb{E}_{q_\phi}[\log p_\theta(\mathbf{x} \mid \mathbf{z})]$ : les auteurs la **maximisent** ; la loss de la fiche est $-\mathcal{L}$, la KL en régularisation et la reconstruction en moins log-vraisemblance.
 4. Ils écrivent $\tilde{\mathbf{z}} = g_\phi(\boldsymbol{\epsilon}, \mathbf{x})$ avec $\boldsymbol{\epsilon} \sim p(\boldsymbol{\epsilon})$, et, pour une gaussienne, $\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}$ : exactement la fiche et l'Ex 25.5, où le hasard est une entrée et le code une fonction dérivable de $\boldsymbol{\mu}$ et $\boldsymbol{\sigma}$.
 5. L'annexe B donne $-\mathrm{KL} = \tfrac{1}{2}\sum_j(1 + \log\sigma_j^2 - \mu_j^2 - \sigma_j^2)$ : au signe près, la formule de l'Ex 25.7, sommée sur les latents.
-6. Un seul tirage par exemple ($L = 1$) suffit si le mini-batch est assez grand (de l'ordre de 100 exemples). Ils comparent AEVB à l'algorithme *wake-sleep* sur MNIST et sur le dataset de visages Frey Face ; la figure 2 montre la borne inférieure en fonction du nombre d'exemples vus, pour plusieurs dimensions de l'espace latent : AEVB monte plus vite et plus haut. L'annexe A montre, pour des modèles à deux latents, la grille de chiffres et de visages décodés en parcourant l'espace latent (l'équivalent de la figure 25.68 du livre), et des tirages au hasard pour plusieurs dimensions (l'équivalent de la figure 25.70) : le livre refait ces figures, sans les maths.
+6. Un seul tirage par exemple ($L = 1$) suffit si le mini-batch est assez grand (de l'ordre de 100 exemples). Ils comparent AEVB à l'algorithme *wake-sleep* sur MNIST et sur le dataset de visages Frey Face ; la figure 2 montre la borne inférieure en fonction du nombre d'exemples vus, pour plusieurs dimensions de l'espace latent : AEVB monte plus vite et plus haut. L'annexe A montre, pour des modèles à deux latents, la grille de chiffres et de visages décodés en parcourant l'espace latent (l'équivalent de la grille du VAE de la figure du §25.9.1), et des tirages au hasard pour plusieurs dimensions (l'équivalent du 🔮 25.31).
 **Erreurs fréquentes** : confondre le prior et le posterior ; prendre $q_\phi$ pour le décodeur ; oublier le signe de la KL ; croire que l'article est d'abord sur la génération d'images (il est d'abord sur l'inférence et l'apprentissage).
 **Variante** : lis ensuite l'introduction de Kingma et Welling (2019, [arXiv:1906.02691](https://arxiv.org/abs/1906.02691)), chapitre 2 : la même dérivation en plus détaillé, avec la démonstration de l'ELBO par l'inégalité de Jensen.
 
@@ -241,7 +241,7 @@ Les solutions complètes, exécutées, sont dans `05_solutions.ipynb` ; voici, p
 | avec biais | 0,00000 | 0,170 | 0,015 | 0,086 | 0,179 |
 | sans biais | 0,00000 | 0,192 | 0,016 | 0,085 | 0,192 |
 
-**Démarche** : les deux réseaux reconstruisent la botte sans erreur visible : 20 latents pour une seule image, c'est beaucoup trop. Mais ils l'ont rangée **dans les poids du décodeur**, pas dans ses biais : la sortie vaut $\sigma(\mathbf{W}_2\mathbf{h} + \mathbf{b}_2)$, et l'entraînement a appris à envoyer **le** code de la botte, $\mathbf{h}_{\text{botte}}$, sur la botte. Une image noire donne un code presque nul ($\text{ReLU}(\mathbf{b}_1)$, de petits biais) : il ne reste que $\sigma(\mathbf{b}_2)$, une image grise sans rapport (colonne « code nul »). Un T-shirt, lui, a des pixels positifs comme la botte : son code est presque colinéaire à $\mathbf{h}_{\text{botte}}$, et le décodeur rend… la botte (MSE de 0,015 avec elle, de 0,086 avec le T-shirt). Sans aucun biais, rien ne change pour la botte : la mémoire est dans $\mathbf{W}_2$. Le livre, lui, obtient le tigre à partir d'une image noire : après un entraînement beaucoup plus long sur 10 000 pixels, ses biais de sortie ont fini par porter l'image. Les deux chemins mènent à la même tricherie (le réseau n'a rien comprimé), et seule une évaluation sur d'autres images la révèle. Les trois réponses sont les mêmes sur cinq graines (`calib`, entrée `p14`).
+**Démarche** : les deux réseaux reconstruisent la botte sans erreur visible : 20 latents pour une seule image, c'est beaucoup trop. Mais ils l'ont rangée **dans les poids du décodeur**, pas dans ses biais : la sortie vaut $\sigma(\mathbf{W}_2\mathbf{h} + \mathbf{b}_2)$, et l'entraînement a appris à envoyer **le** code de la botte, $\mathbf{h}_{\text{botte}}$, sur la botte. Une image noire donne un code presque nul ($\text{ReLU}(\mathbf{b}_1)$, de petits biais) : il ne reste que $\sigma(\mathbf{b}_2)$, une image grise sans rapport (colonne « code nul »). Un T-shirt, lui, a des pixels positifs comme la botte : son code est presque colinéaire à $\mathbf{h}_{\text{botte}}$, et le décodeur rend… la botte (MSE de 0,015 avec elle, de 0,086 avec le T-shirt). Sans aucun biais, rien ne change pour la botte : la mémoire est dans $\mathbf{W}_2$. L'expérience du tigre de la fiche (§25.3) obtient le tigre à partir d'une image noire : après un entraînement beaucoup plus long sur 10 000 pixels, ses biais de sortie ont fini par porter l'image. Les deux chemins mènent à la même tricherie (le réseau n'a rien comprimé), et seule une évaluation sur d'autres images la révèle. Les trois réponses sont les mêmes sur cinq graines (`calib`, entrée `p14`).
 
 **Erreurs fréquentes** : croire que « mémorisé » veut dire « dans les biais » (ici, les biais ne portent presque rien) ; lire la colonne « botte → botte » pour répondre à a) ; oublier que $\text{ReLU}(\mathbf{W}_1\mathbf{x})$ d'une image aux pixels positifs reste presque colinéaire au code de la botte, quand le réseau n'a appris qu'elle.
 
@@ -275,7 +275,7 @@ def fit_ae_15(model, x, epochs, lr=1e-3, batch_size=128, seed=0):
         losses.append(total / len(x))
     return losses
 ```
-**Démarche** : la boucle est celle du ch. 23 ; seule la cible change. Après 5 epochs sur 10 000 images, la MSE de test vaut 0,043 avec 20 latents, 0,061 avec 10 et 0,069 avec 3 : les chiffres à 20 latents sont flous mais lisibles, ceux à 10 se déforment, ceux à 3 sont des taches qui rappellent vaguement des chiffres, comme dans le livre. La sigmoïde ramène chaque sortie dans $[0, 1]$, comme un pixel ; la cross-entropy binaire accepte une cible qui n'est pas 0 ou 1 : elle est minimale quand la sortie égale la cible, et sa pente ne s'écrase pas comme celle d'une MSE après une sigmoïde (ch. 17).
+**Démarche** : la boucle est celle du ch. 23 ; seule la cible change. Après 5 epochs sur 10 000 images, la MSE de test vaut 0,043 avec 20 latents, 0,061 avec 10 et 0,069 avec 3 : les chiffres à 20 latents sont flous mais lisibles, ceux à 10 se déforment, ceux à 3 sont des taches qui rappellent vaguement des chiffres, comme dans la fiche (§25.4). La sigmoïde ramène chaque sortie dans $[0, 1]$, comme un pixel ; la cross-entropy binaire accepte une cible qui n'est pas 0 ou 1 : elle est minimale quand la sortie égale la cible, et sa pente ne s'écrase pas comme celle d'une MSE après une sigmoïde (ch. 17).
 
 **Erreurs fréquentes** : comparer la sortie à `y` (les labels) au lieu de `xb` ; créer le générateur dans la boucle des epochs (le même ordre à chaque epoch) ; moyenner les losses des batches sans les pondérer (le dernier batch est plus petit) ; appeler `torch.manual_seed` dans `fit_ae_15` (le contrat le laisse à l'appelant).
 
@@ -312,7 +312,7 @@ def make_deep_ae_16(n_latent=20, hidden=(512, 256, 128)):
 
 **Variante** : donne à `AE_DEEP` des chiffres retournés de haut en bas (`XM_TEST.reshape(-1, 28, 28)[:, ::-1].reshape(-1, 784)`). Réponse : l'erreur moyenne passe de 0,027 à 0,050, moins que pour les vêtements (0,092) : les traits restent des traits, et certains chiffres (0, 1, 8) restent presque des chiffres une fois retournés.
 
-### Ex 25.18 — Reproduire la carte latente 2D et sa grille décodée (fig. 25.29-25.30) 🎨
+### Ex 25.18 — Reproduire la carte latente 2D et sa grille décodée 🎨
 **Réponse** :
 ```python
 def grid_codes_18(lims, n):
@@ -365,7 +365,7 @@ def noise_mse_19(model, x, scales, seed=0, column=None):
     return [float(mse_per_image(decode(model, add_noise_19(codes, s, np.random.default_rng(seed), column)), x).mean())
             for s in scales]
 ```
-**Démarche** : les latents de `AE_DEEP` ont un écart-type de 3,5 et vont de −12,6 à 11,3. Un bruit de ±0,1 écart-type ne change presque rien (MSE 0,0275 contre 0,0271) ; ±0,3 σ commence à abîmer les traits (0,031) ; ±1 σ double l'erreur (0,054), les chiffres changent parfois d'identité ; ±3 σ donne des formes illisibles (0,103), comme le bruit ±100 du livre. Bruités seuls, les latents ne comptent pas tout à fait autant : dans le diagramme en barres, le latent le plus sensible coûte environ 1,3 fois plus que le moins sensible ; aucun ne porte à lui seul l'identité du chiffre, l'information est répartie entre eux. Des codes tirés au hasard entre le min et le max de chaque latent se décodent en taches : chaque latent pris seul reste dans sa plage, mais leur **combinaison** tombe dans une zone vide de l'espace latent (25.18).
+**Démarche** : les latents de `AE_DEEP` ont un écart-type de 3,5 et vont de −12,6 à 11,3. Un bruit de ±0,1 écart-type ne change presque rien (MSE 0,0275 contre 0,0271) ; ±0,3 σ commence à abîmer les traits (0,031) ; ±1 σ double l'erreur (0,054), les chiffres changent parfois d'identité ; ±3 σ donne des formes illisibles (0,103), comme le bruit ±100 du §25.5.1. Bruités seuls, les latents ne comptent pas tout à fait autant : dans le diagramme en barres, le latent le plus sensible coûte environ 1,3 fois plus que le moins sensible ; aucun ne porte à lui seul l'identité du chiffre, l'information est répartie entre eux. Des codes tirés au hasard entre le min et le max de chaque latent se décodent en taches : chaque latent pris seul reste dans sa plage, mais leur **combinaison** tombe dans une zone vide de l'espace latent (25.18).
 
 **Erreurs fréquentes** : bruiter `codes` sur place (la ligne suivante de l'expérience part de codes déjà bruités) ; réutiliser le même générateur d'une échelle à l'autre (les courbes ne se comparent plus, le bruit change en plus de l'échelle) ; un bruit en valeur absolue (±1) sans regarder l'échelle des latents.
 
@@ -480,7 +480,7 @@ def make_conv_ae_24(relu_code=False):
                             nn.Flatten())
     return AutoEncoder(encoder, decoder)
 ```
-**Démarche** : les couches sont celles du ✏️ 25.3 ; `nn.Unflatten` et `nn.Flatten` font le lien avec les lignes de 784 pixels du notebook. Le modèle n'a que 2 132 paramètres (500 fois moins que `AE_DEEP`) pour un code de 147 valeurs (7 fois plus que ses 20 latents). Sans activation sur le code, il atteint en 3 epochs une MSE de test de 0,017, bien meilleure que les 0,027 de `AE_DEEP` : les filtres locaux et partagés conviennent aux images, et un code plus grand porte plus d'information. Avec la ReLU du livre sur le code, l'entraînement reste bloqué sur une image floue (0,100 après 3 epochs) : **toutes** les valeurs du code sont nulles. Les 147 sorties de la dernière convolution sont devenues négatives au début de l'entraînement, la ReLU les a mises à zéro, et sa pente nulle en dessous de 0 empêche tout gradient de les ramener : le décodeur ne reçoit plus rien et rend l'image moyenne. Le livre, avec d'autres poids de départ et 50 epochs, s'en est sorti ; ici, c'est le cas typique du neurone ReLU mort (ch. 17), en pire, puisque tout le goulot meurt. La ligne droite entre les codes d'un 1 et d'un 0 donne un fondu, le 1 s'efface pendant que le 0 apparaît : avec 147 valeurs qui gardent une organisation spatiale, le code ressemble encore à une petite image, et le mélanger revient presque à mélanger des pixels (fiche §25.7.1).
+**Démarche** : les couches sont celles du ✏️ 25.3 ; `nn.Unflatten` et `nn.Flatten` font le lien avec les lignes de 784 pixels du notebook. Le modèle n'a que 2 132 paramètres (500 fois moins que `AE_DEEP`) pour un code de 147 valeurs (7 fois plus que ses 20 latents). Sans activation sur le code, il atteint en 3 epochs une MSE de test de 0,017, bien meilleure que les 0,027 de `AE_DEEP` : les filtres locaux et partagés conviennent aux images, et un code plus grand porte plus d'information. Avec la ReLU classique sur le code, l'entraînement reste bloqué sur une image floue (0,100 après 3 epochs) : **toutes** les valeurs du code sont nulles. Les 147 sorties de la dernière convolution sont devenues négatives au début de l'entraînement, la ReLU les a mises à zéro, et sa pente nulle en dessous de 0 empêche tout gradient de les ramener : le décodeur ne reçoit plus rien et rend l'image moyenne. La version classique, avec d'autres poids de départ et 50 epochs, s'en sort ; ici, c'est le cas typique du neurone ReLU mort (ch. 17), en pire, puisque tout le goulot meurt. La ligne droite entre les codes d'un 1 et d'un 0 donne un fondu, le 1 s'efface pendant que le 0 apparaît : avec 147 valeurs qui gardent une organisation spatiale, le code ressemble encore à une petite image, et le mélanger revient presque à mélanger des pixels (fiche §25.7.1).
 
 **Erreurs fréquentes** : oublier `nn.Unflatten` (une `Conv2d` refuse une entrée 2-D de 784 colonnes, ou la lit comme une image d'une seule ligne) ; oublier `nn.Flatten` à la fin (la sortie `(N, 1, 28, 28)` ne se compare plus aux lignes de pixels) ; `padding=0` (chaque convolution perd deux pixels et les tailles ne retombent plus sur 28).
 
@@ -563,7 +563,7 @@ def compare_27(makers, epochs, seed=2527):
                          "psnr": psnr(VAL_CLEAN_B, reconstruct(model, VAL_NOISY_B))}
     return results
 ```
-**Démarche** : les deux modèles ont exactement le même nombre de paramètres (28 353 : un `ConvTranspose2d` de $c$ vers $c$ canaux a autant de poids qu'un `Conv2d`). La version à convolutions de stride 2 va plus vite (environ 6 s par epoch contre 8 à 9 s ici, selon les exécutions) : son encodeur calcule à des résolutions deux fois plus petites (sa seconde convolution, la plus coûteuse, travaille sur $7 \times 7$ positions au lieu de $14 \times 14$), sans pooling ni suréchantillonnage ; les deux décodeurs coûtent à peu près autant. En 2 epochs, les deux débruitent presque aussi bien (17,6 dB contre 17,5 dB) : le livre, lui, attribue le temps le plus court au mauvais modèle (l'encadré ⚠️ de la fiche). Une convolution transposée de stride 2 et de noyau 3 ne donne pas le même nombre de contributions à tous les pixels de sortie (1, 2 ou 4 selon leur position) : elle peut laisser un motif en damier, visible surtout au début de l'entraînement ou sur des fonds unis ; ici, il est à peine perceptible.
+**Démarche** : les deux modèles ont exactement le même nombre de paramètres (28 353 : un `ConvTranspose2d` de $c$ vers $c$ canaux a autant de poids qu'un `Conv2d`). La version à convolutions de stride 2 va plus vite (environ 6 s par epoch contre 8 à 9 s ici, selon les exécutions) : son encodeur calcule à des résolutions deux fois plus petites (sa seconde convolution, la plus coûteuse, travaille sur $7 \times 7$ positions au lieu de $14 \times 14$), sans pooling ni suréchantillonnage ; les deux décodeurs coûtent à peu près autant. En 2 epochs, les deux débruitent presque aussi bien (17,6 dB contre 17,5 dB) : c'est bien la version à stride qui est la plus rapide. Une convolution transposée de stride 2 et de noyau 3 ne donne pas le même nombre de contributions à tous les pixels de sortie (1, 2 ou 4 selon leur position) : elle peut laisser un motif en damier, visible surtout au début de l'entraînement ou sur des fonds unis ; ici, il est à peine perceptible.
 
 **Erreurs fréquentes** : oublier `output_padding=1` (des sorties de 13 puis 25 pixels, ✏️ 25.4) ; mesurer la première epoch seule (elle compte des temps de démarrage) au lieu de la médiane ; conclure sur la qualité après 2 epochs (il faudrait entraîner chacun jusqu'au bout, ou à temps égal).
 
@@ -683,7 +683,7 @@ def relative_noise_32(model, mu, frac, seed=0):
 
 **Variante** : décode $\boldsymbol{\mu}$ seul, sans tirage, et compare à la moyenne des huit sorties. Réponse : les deux images sont très proches mais pas égales, car le décodeur n'est pas linéaire : la moyenne des sorties n'est pas la sortie de la moyenne ; la sortie de $\boldsymbol{\mu}$ est un peu plus nette.
 
-### Ex 25.33 — Reproduire le nuage latent d'un VAE 2D et la grille −3…3 (fig. 25.67-25.68) 🎨
+### Ex 25.33 — Reproduire le nuage latent d'un VAE 2D et la grille −3…3 🎨
 **Réponse** :
 ```python
 def plot_vae_map_33(vae, x, labels, lim=3.0, n=15):
@@ -843,7 +843,7 @@ def auc_37(normal, anomalies):
 **Variante** : normalise le score par l'intensité de l'image (la MSE divisée par la moyenne des pixels au carré). Réponse : les chiffres pâles sont tous repérés (ROC-AUC de 1,0), et les 7 mieux qu'avant (0,82 au lieu de 0,68) ; mais les vêtements le sont un peu moins (0,87 au lieu de 0,91), car leurs grandes surfaces claires gonflent le dénominateur. Chaque correction d'un score a ses propres angles morts, d'où l'intérêt de tester un détecteur sur plusieurs familles d'anomalies.
 
 ### Ex 25.38 — Un VAE entièrement en NumPy avec mylearn 🔨
-**Réponse** :
+**Réponse** (les quatre marches, dans l'ordre des cellules du notebook) :
 ```python
 def _relu_38(z):
     return np.maximum(z, 0.0)
@@ -853,26 +853,40 @@ def _relu_derivative_38(z):
     return (z > 0).astype(float)
 
 
-def init_numpy_vae_38(n_latent=8, hidden=128, seed=0):
+def init_numpy_vae_38(n_latent=8, hidden=128, seed=0):                 # step 1: the encoder
     rng = np.random.default_rng(seed)
     return {"enc": mylearn.nn.layers.init_mlp([784, hidden, 2 * n_latent], rng=rng),
             "dec": mylearn.nn.layers.init_mlp([n_latent, hidden, 784], rng=rng)}
 
 
-def numpy_vae_loss_38(params, x, eps):
-    layers, backward, vae = mylearn.nn.layers, mylearn.nn.backward, mylearn.vae
-    n, d = eps.shape
-    h, cache_enc = layers.mlp_forward(x, params["enc"], activation=_relu_38, return_cache=True)
-    mu, log_var = h[:, :d], h[:, d:]
-    z = mu + np.exp(0.5 * log_var) * eps                                   # reparameterize, with eps given
-    logits, cache_dec = layers.mlp_forward(z, params["dec"], activation=_relu_38, return_cache=True)
-    mean_bce, dlogits = backward.binary_cross_entropy_with_logits(logits, x)
-    rec, dlogits = 784 * mean_bce, 784 * dlogits                            # summed over pixels, mean over batch
-    kl = float(np.mean(vae.gaussian_kl(mu, log_var)))
+def encode_38(params, x):
+    h, cache = mylearn.nn.layers.mlp_forward(x, params["enc"], activation=_relu_38, return_cache=True)
+    d = h.shape[1] // 2
+    return h[:, :d], h[:, d:], cache
+
+
+def sample_and_kl_38(mu, log_var, eps):                                 # step 2: reparameterization and KL
+    z = mu + np.exp(0.5 * log_var) * eps
+    return z, float(np.mean(mylearn.vae.gaussian_kl(mu, log_var)))
+
+
+def decode_rec_38(params, z, x):                                        # step 3: decoder and reconstruction
+    logits, cache = mylearn.nn.layers.mlp_forward(z, params["dec"], activation=_relu_38, return_cache=True)
+    mean_bce, dlogits = mylearn.nn.backward.binary_cross_entropy_with_logits(logits, x)
+    p = logits.shape[1]                                   # a mean over n * p values -> a sum over p, a mean over n
+    return p * mean_bce, p * dlogits, cache
+
+
+def numpy_vae_loss_38(params, x, eps):                                  # step 4: the backward pass
+    backward, vae = mylearn.nn.backward, mylearn.vae
+    n = len(x)
+    mu, log_var, cache_enc = encode_38(params, x)
+    z, kl = sample_and_kl_38(mu, log_var, eps)
+    rec, dlogits, cache_dec = decode_rec_38(params, z, x)
     grads_dec, dz = backward.mlp_backward(dlogits, cache_dec, params["dec"], activation_derivative=_relu_derivative_38,
                                           return_input_grad=True)
-    dmu, dlog_var = vae.reparameterize_backward(dz, eps, log_var)           # through z
-    gmu, glog_var = vae.gaussian_kl_grad(mu, log_var)                       # through the KL, averaged over the batch
+    dmu, dlog_var = vae.reparameterize_backward(dz, eps, log_var)           # first path: through z
+    gmu, glog_var = vae.gaussian_kl_grad(mu, log_var)                       # second path: the KL (a sum: / n)
     dh = np.concatenate([dmu + gmu / n, dlog_var + glog_var / n], axis=1)
     grads_enc = backward.mlp_backward(dh, cache_enc, params["enc"], activation_derivative=_relu_derivative_38)
     return rec + kl, rec, kl, {"enc": grads_enc, "dec": grads_dec}
@@ -896,7 +910,7 @@ def train_numpy_vae_38(params, x, epochs, lr=1e-3, batch_size=128, seed=0):
         losses.append(total / len(x))
     return losses
 ```
-**Démarche** : le gradient arrive sur $\boldsymbol{\mu}$ et $\log\boldsymbol{\sigma}^2$ par deux chemins : la reconstruction (à travers le décodeur, puis $\mathbf{z}$, avec `reparameterize_backward`) et la KL (`gaussian_kl_grad`, divisé par $n$ parce que la KL est moyennée sur le batch) ; on additionne les deux avant de remonter dans l'encodeur. La vérification contre `torch.autograd` vient **avant** l'entraînement : une erreur de gradient (un facteur 784 oublié, un $1/n$ en trop) donne un VAE qui apprend quand même un peu, et rien ne la signalerait ; comparée à un oracle sur un petit cas, elle se voit tout de suite, et à la bonne couche. Entraîné 5 epochs sur 5 000 chiffres (3 s), ton VAE NumPy fait passer sa loss de 414 à 173 nats, et décode des taches qui commencent à ressembler à des chiffres. Le VAE PyTorch de 25.30, plus grand, prend environ 1,2 s par epoch sur 10 000 images, ton VAE NumPy environ 0,6 s sur 5 000 : pour de petites couches denses sur un CPU, NumPy n'est pas plus lent, mais on y écrit soi-même chaque gradient.
+**Démarche** : les quatre marches suivent le graphe de calcul, chacune vérifiée contre le même calcul fait par PyTorch : une erreur se voit à la marche où elle se produit (un écart-type pris pour une variance à la marche 2, un facteur 784 oublié à la marche 3). À la marche 4, le gradient arrive sur $\boldsymbol{\mu}$ et $\log\boldsymbol{\sigma}^2$ par deux chemins : la reconstruction (à travers le décodeur, puis $\mathbf{z}$, avec `reparameterize_backward`) et la KL (`gaussian_kl_grad`, divisé par $n$ parce que la KL est moyennée sur le batch) ; on additionne les deux avant de remonter dans l'encodeur. La vérification contre `torch.autograd` vient **avant** l'entraînement : une erreur de gradient (un facteur 784 oublié, un $1/n$ en trop) donne un VAE qui apprend quand même un peu, et rien ne la signalerait ; comparée à un oracle sur un petit cas, elle se voit tout de suite, et à la bonne couche. Entraîné 5 epochs sur 5 000 chiffres (3 s), ton VAE NumPy fait passer sa loss de 414 à 173 nats, et décode des taches qui commencent à ressembler à des chiffres. Le VAE PyTorch de 25.30, plus grand, prend environ 1,2 s par epoch sur 10 000 images, ton VAE NumPy environ 0,6 s sur 5 000 : pour de petites couches denses sur un CPU, NumPy n'est pas plus lent, mais on y écrit soi-même chaque gradient.
 
 **Erreurs fréquentes** : oublier le facteur 784 sur le gradient de la reconstruction (la loss est sommée sur les pixels, la fonction de `mylearn` rend une moyenne) ; ne pas diviser le gradient de la KL par $n$ ; oublier `return_input_grad=True` sur le décodeur (pas de $\partial L/\partial \mathbf{z}$) ; donner à Adam les gradients dans un autre ordre que les paramètres.
 

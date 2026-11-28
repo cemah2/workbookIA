@@ -9,7 +9,7 @@ notebook's family (``make_deep_ae``, ``VAE``), trained on the first 10 000 train
 
 - ``latent_maps.npz``: an autoencoder and a VAE with 2 latents (12 epochs each): the codes of 2 000 test images and
   their digits, and the images that each decoder draws on a 9 × 9 grid of codes (the box of the AE codes; −3 … 3 for
-  the VAE); also 12 codes drawn from N(0, I), decoded by the AE;
+  the VAE); also 12 codes drawn from N(0, I), decoded by each decoder;
 - ``slerp.npz``: a VAE with 20 latents (12 epochs) and two codes drawn from N(0, I) (of 64 draws, the pair with the
   widest angle): the decoded images of the linear
   and spherical interpolations at t = 0, 0.1, …, 1, and the norm of the interpolated code at 101 values of t;
@@ -168,7 +168,8 @@ def main() -> int:
     np.savez_compressed(OUT / "latent_maps.npz", labels=yt.astype(np.uint8),
                         ae_codes=ae_codes.astype(np.float32), vae_codes=vae_codes.astype(np.float32),
                         ae_box=ae_box.astype(np.float32), ae_grid=to_u8(ae_grid), vae_grid=to_u8(vae_grid),
-                        prior_draws=prior_draws, ae_prior=to_u8(ae_prior), grid_n=np.array(n))
+                        prior_draws=prior_draws, ae_prior=to_u8(ae_prior),
+                        vae_prior=to_u8(vae_decode(vae2, prior_draws)), grid_n=np.array(n))
 
     # --- slerp: a VAE with 20 latents, two codes of the prior ---------------------------------------------------------
     vae20 = VAE(20)

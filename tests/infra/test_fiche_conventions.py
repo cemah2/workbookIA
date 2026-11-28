@@ -47,7 +47,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import syllabus  # noqa: E402
 
 # --- the list that grows with each wave (chapter ids of the contract: "0A", "8", "B3") -------------------------------
-CONVERTED: list[str] = ["1", "2", "0B", "0A", "3", "5", "4", "6", "9", "7", "8", "10", "11", "13", "12", "14", "15", "18", "16", "19", "17", "20", "21", "23", "22", "24"]
+CONVERTED: list[str] = ["1", "2", "0B", "0A", "3", "5", "4", "6", "9", "7", "8", "10", "11", "13", "12", "14", "15", "18", "16", "19", "17", "20", "21", "23", "22", "24", "25"]
 
 ANIM_EXEMPT = {"1", "11", "29", "B7"}      # no animation required (AMÉLIORATIONS §2.7, rule 1)
 WIDGET_EXEMPT = {"B7"}                     # no widget required

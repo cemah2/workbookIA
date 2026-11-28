@@ -9,6 +9,7 @@
 | [Quel regroupement ?](#regroupement) | ch. 7 | un algorithme de clustering, ou pas de clustering du tout |
 | [Quel modèle supervisé ?](#supervise) | ch. 15 (partie III) | le premier classifieur à essayer, avant de comparer en validation croisée |
 | [Quelle activation ?](#activation) | ch. 17 (partie IV) | l'activation de la sortie d'après la tâche, celle des couches cachées d'après le réseau |
+| [Trois façons de générer](#generer) | ch. 25 (partie VI), repris au ch. 27 et en B5 | la famille de générateur d'après ce qui compte le plus : la fidélité, la diversité ou la vitesse |
 
 <a id="regroupement"></a>
 
@@ -57,3 +58,19 @@
 **Toujours** : la loss va avec la sortie (erreur quadratique, cross-entropy binaire, cross-entropy) ; l'arbre dit quoi essayer en premier, la validation tranche (📦 17.20 compare les quatre activations de scikit-learn sur deux problèmes).
 
 **Les pièges qui font mentir l'arbre** : une softmax en plus devant `nn.CrossEntropyLoss` (l'entraînement traîne sans erreur) ; une softmax sur une tâche multi-étiquette ; des sigmoïdes empilées dans les couches cachées d'un réseau profond (saturation, 🔬 17.23) ; ReLU avec l'initialisation de Glorot sur beaucoup de couches.
+
+<a id="generer"></a>
+
+## 4. Trois façons de générer (ch. 25, 27 et B5)
+
+![Trois façons de générer : le VAE décode un code tiré de N(0, I) en une passe, le GAN fait de même avec un générateur appris contre un discriminateur, la diffusion part du bruit pur et applique T fois un débruiteur ; trois pastilles par critère (fidélité, diversité, vitesse) : le VAE perd la fidélité, le GAN la diversité, la diffusion la vitesse](figures/trois_facons_de_generer.png)
+
+*À regarder : chaque ligne perd un des trois critères ; c'est le « trilemme » génératif (Xiao, Kreis et Vahdat, ICLR 2022, [arXiv:2112.07804](https://arxiv.org/abs/2112.07804)).*
+
+1. **Il faut des images nettes, variées, et le temps de calcul n'est pas la contrainte ?** Une **diffusion** (B5) : la qualité de référence en 2026, au prix de 20 à 1 000 passes du débruiteur par image (moins avec DDIM ou la distillation).
+2. **Il faut générer en une passe, vite (temps réel, petit matériel) ?** Un **GAN** (ch. 27) : net et rapide, mais l'entraînement est instable et il peut ne produire qu'une partie des modes des données (effondrement des modes : compte les classes générées).
+3. **Il faut aussi un encodeur (compresser, mesurer une distance dans un espace latent, détecter des anomalies, servir de premier étage) ?** Un **VAE** (ch. 25) : un espace latent rangé et des tirages variés, des images floues ; c'est le rôle qu'il tient dans la diffusion latente, où il fournit l'espace dans lequel on diffuse.
+
+**Toujours** : juger un générateur par un protocole écrit avant les expériences (distance de Fréchet sur plusieurs graines, classes générées, plus proches voisins pour la mémorisation : MP6), jamais sur quelques images choisies.
+
+**Les pièges qui font mentir l'arbre** : comparer des modèles de tailles ou de budgets d'entraînement très différents ; régler β (VAE) ou le nombre de pas (diffusion) sur le test ; croire qu'une image nette est une image nouvelle (vérifie les plus proches voisins du dataset).

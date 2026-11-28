@@ -4,8 +4,8 @@
   from frame to frame, and the cloud z = μ + σ ⊙ ε (middle) moves and stretches with them; one draw is followed in
   orange in both panels. Right: the graph, where the gradient goes back from z to μ and σ, never to ε;
 - ``carte_latente_ae_vae.png`` (A6-28): the 2-latent codes of 2 000 test digits for an autoencoder and for a VAE,
-  each next to the images that its decoder draws on a 9 × 9 grid of codes; a red cross marks a grid point far from
-  every code (a hole), and the same point is framed in red in the decoded grid;
+  each next to the images that its decoder draws on a 9 × 9 grid of codes; 12 codes drawn from N(0, I) are red
+  crosses on both maps, and their decoded images run under each one (for the AE they all land in one small corner);
 - ``vignette_debruiteur_diffusion.png`` (A6-32): three lines, the denoiser of the chapter (one noise level, one
   pass), diffusion (every level, the same denoiser applied T times) and latent diffusion (the same, in the latent
   space of an autoencoder, then the decoder). Stable name: bonus B5 shows it too;
@@ -28,6 +28,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
+from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -139,50 +140,48 @@ def anim_reparam() -> None:
 
 
 # --- carte_latente_ae_vae.png -------------------------------------------------------------------------------------
-def _holes(codes: np.ndarray, grid_codes: np.ndarray, span: float, frac: float = 0.07) -> np.ndarray:
-    """The grid points farther than frac × span from every code: holes of the map."""
-    d = np.linalg.norm(codes[None, :, :] - grid_codes[:, None, :], axis=2).min(axis=1)
-    return d > frac * span
-
-
-def _latent_panels(ax_map, ax_grid, codes, labels, grid_imgs, lo, hi, n, title, name):
+def _latent_row(fig, spec, codes, labels, grid_imgs, prior, draws, lo, hi, n, title, name):
+    """One model: its map with the grid points and the N(0, I) draws (red crosses), its decoded grid, and the
+    images that its decoder draws from those N(0, I) codes."""
+    sub = spec.subgridspec(2, 2, width_ratios=[1.15, 1], height_ratios=[1, 0.13], hspace=0.38, wspace=0.12)
+    ax_map, ax_grid, ax_strip = fig.add_subplot(sub[0, 0]), fig.add_subplot(sub[0, 1]), fig.add_subplot(sub[1, :])
     gx, gy = np.linspace(lo[0], hi[0], n), np.linspace(lo[1], hi[1], n)
     grid_codes = np.array([[a, b] for b in gy[::-1] for a in gx])
-    span = float(np.hypot(*(np.asarray(hi) - np.asarray(lo))))
-    holes = _holes(codes, grid_codes, span)
     cmap = plt.get_cmap("tab10")
     for digit in range(10):
         pts = codes[labels == digit]
         ax_map.scatter(pts[:, 0], pts[:, 1], s=4, color=cmap(digit), alpha=0.75, label=str(digit), rasterized=True)
     ax_map.scatter(grid_codes[:, 0], grid_codes[:, 1], s=5, color=MUTED, marker=".")
-    ax_map.scatter(grid_codes[holes, 0], grid_codes[holes, 1], s=60, color=BAD, marker="x", lw=2, zorder=4)
+    ax_map.scatter(draws[:, 0], draws[:, 1], s=55, color=BAD, marker="x", lw=2, zorder=4)
     ax_map.set_xlim(lo[0], hi[0]), ax_map.set_ylim(lo[1], hi[1])
     ax_map.set_title(title, fontsize=10)
     ax_map.set_xlabel("latent 1", fontsize=9), ax_map.set_ylabel("latent 2", fontsize=9)
     ax_map.tick_params(labelsize=8)
+    for axis in (ax_map.xaxis, ax_map.yaxis):
+        axis.set_major_formatter(FuncFormatter(lambda v, _pos: f"{v:g}".replace(".", ",").replace("-", "−")))
     ax_grid.imshow(mosaic(grid_imgs, n), cmap="gray", vmin=0, vmax=1)
-    for k in np.flatnonzero(holes):
-        i, j = divmod(k, n)
-        ax_grid.add_patch(Rectangle((j * 29 + 0.5, i * 29 + 0.5), 28, 28, fill=False, ec=BAD, lw=1.6))
     ax_grid.set_xticks([]), ax_grid.set_yticks([])
-    ax_grid.set_title(f"{name} : la grille de la carte, décodée\n({int(holes.sum())} cases sur {n * n} dans un trou)",
-                      fontsize=9.5)
-    return int(holes.sum())
+    ax_grid.set_title(f"{name} : la grille grise de la carte, décodée", fontsize=9.5)
+    ax_strip.imshow(np.hstack([img.reshape(28, 28) for img in prior]) / 255, cmap="gray", vmin=0, vmax=1)
+    ax_strip.set_xticks([]), ax_strip.set_yticks([])
+    ax_strip.set_title(f"les 12 croix rouges (12 tirages de N(0, I)), décodées par le {name}", fontsize=9, color=BAD)
 
 
 def figure_latent_maps(name: str = "carte_latente_ae_vae.png", titles: bool = True) -> None:
     d = np.load(PRE / "latent_maps.npz")
     n = int(d["grid_n"])
-    fig, axes = plt.subplots(2, 2, figsize=(9.6, 9.4), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig = plt.figure(figsize=(9.6, 12.0))
+    outer = fig.add_gridspec(2, 1, hspace=0.22, left=0.07, right=0.98, top=0.96, bottom=0.08)
     lo, hi = d["ae_box"]
-    _latent_panels(axes[0, 0], axes[0, 1], d["ae_codes"], d["labels"], d["ae_grid"], lo, hi, n,
-                   "Autoencodeur (2 latents) : traînées, trous" if titles else "A", "AE" if titles else "A")
-    _latent_panels(axes[1, 0], axes[1, 1], d["vae_codes"], d["labels"], d["vae_grid"], (-3, -3), (3, 3), n,
-                   "VAE (2 latents) : un disque autour de 0, de −3 à 3" if titles else "B", "VAE" if titles else "B")
-    handles, labs = axes[1, 0].get_legend_handles_labels()
+    _latent_row(fig, outer[0], d["ae_codes"], d["labels"], d["ae_grid"], d["ae_prior"], d["prior_draws"], lo, hi, n,
+                "Autoencodeur (2 latents) : traînées, coin mêlé, échelle arbitraire" if titles else "A",
+                "AE" if titles else "décodeur A")
+    _latent_row(fig, outer[1], d["vae_codes"], d["labels"], d["vae_grid"], d["vae_prior"], d["prior_draws"],
+                (-3, -3), (3, 3), n, "VAE (2 latents) : un disque autour de 0, de −3 à 3" if titles else "B",
+                "VAE" if titles else "décodeur B")
+    handles, labs = fig.axes[0].get_legend_handles_labels()
     fig.legend(handles, labs, ncol=10, loc="lower center", fontsize=8.5, markerscale=3, frameon=False,
                title="chiffre (couleur des points)", title_fontsize=8.5)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(OUT / name, dpi=DPI)
     plt.close(fig)
 

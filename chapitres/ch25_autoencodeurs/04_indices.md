@@ -40,7 +40,7 @@ Demande-toi d'où vient chaque algorithme : de règles écrites à partir de la 
 </details>
 <details><summary>Indice 3</summary>
 
-a) JPEG n'est entraîné sur rien : (A) est faux. Cherche, parmi (B), (C) et (D), ce qui décrit des règles conçues d'après la vision humaine. Pour b), demande-toi sur quoi le code a été appris ; pour c), relis ce que le livre dit des « JPG et MP3 » dès la première page ; pour d), relis les deux usages du §25.1 ; pour e), calcule $128\,000 \times 180 / 8$, puis exprime-le en millions.
+a) JPEG n'est entraîné sur rien : (A) est faux. Cherche, parmi (B), (C) et (D), ce qui décrit des règles conçues d'après la vision humaine. Pour b), demande-toi sur quoi le code a été appris ; pour c), relis la fin du §25.1 (l'autoencodeur n'est pas un concurrent des formats de compression) ; pour d), relis les deux usages du §25.1 ; pour e), calcule $128\,000 \times 180 / 8$, puis exprime-le en millions.
 
 </details>
 
@@ -58,7 +58,7 @@ Le mélange de contenu combine les données elles-mêmes, le mélange paramétri
 </details>
 <details><summary>Indice 3</summary>
 
-a) On combine les pixels eux-mêmes : demande-toi lequel des deux types de mélange cela décrit. b) Première lettre : L = 12 et S = 19, le milieu vaut 15,5, entre O (15) et P (16) ; la règle donne O. Fais de même pour U et O, N et I, E et R. Pour c), relis ce que donne le mélange des noms de fruits du livre ; pour d), demande-toi ce qui fait qu'un milieu de deux codes « ressemble » aux deux objets.
+a) On combine les pixels eux-mêmes : demande-toi lequel des deux types de mélange cela décrit. b) Première lettre : L = 12 et S = 19, le milieu vaut 15,5, entre O (15) et P (16) ; la règle donne O. Fais de même pour U et O, N et I, E et R. Pour c), relis ce que donne le mélange de deux noms de fruits lettre à lettre (§25.2.3) ; pour d), demande-toi ce qui fait qu'un milieu de deux codes « ressemble » aux deux objets.
 
 </details>
 
@@ -66,7 +66,7 @@ a) On combine les pixels eux-mêmes : demande-toi lequel des deux types de méla
 
 <details><summary>Indice 1</summary>
 
-Relis le §25.3 de la fiche et son encadré « Le livre, corrigé ».
+Relis le §25.3 de la fiche et son encadré 🕰️ sur l'apprentissage auto-supervisé.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -107,12 +107,12 @@ Relis le §25.4 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Le livre fait varier séparément le nombre de latents (20, 10, 3) et la profondeur (deux couches ou plusieurs) ; il en tire deux conditions.
+Le §25.4 fait varier séparément le nombre de latents (20, 10, 3) et la profondeur (deux couches ou plusieurs) ; il en tire deux conditions.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Avec 3 latents, le code ne peut porter presque rien : les reconstructions se dégradent, ce n'est donc pas (A) ni (B). Pour b), relis ce que la profondeur change à 20 latents ; pour c), relis les deux conditions de la fin du §25.4 ; pour d), relis comment le livre présente la division par deux ; pour e), demande-toi ce qu'on peut faire de deux nombres qu'on ne peut pas faire de vingt.
+a) Avec 3 latents, le code ne peut porter presque rien : les reconstructions se dégradent, ce n'est donc pas (A) ni (B). Pour b), relis ce que la profondeur change à 20 latents ; pour c), relis les deux conditions de la fin du §25.4 ; pour d), relis comment le §25.4 présente la division par deux ; pour e), demande-toi ce qu'on peut faire de deux nombres qu'on ne peut pas faire de vingt.
 
 </details>
 
@@ -130,7 +130,7 @@ Compare chaque bruit à l'échelle des latents (quelques centaines). Pour c), un
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un bruit de ±1 sur des latents de plusieurs centaines est minuscule : on ne voit presque rien, (B). Pour b), compare ±100 à l'échelle des latents ; pour c), demande-toi si tous les chiffres utilisent le premier latent de la même façon ; pour d) et e), relis la figure 25.28.
+a) Un bruit de ±1 sur des latents de plusieurs centaines est minuscule : on ne voit presque rien, (B). Pour b), compare ±100 à l'échelle des latents ; pour c), demande-toi si tous les chiffres utilisent le premier latent de la même façon ; pour d) et e), relis la fin du §25.5.1 (des latents tirés au hasard).
 
 </details>
 
@@ -166,7 +166,7 @@ Distingue le sous-espace (la droite, le plan) et les axes (une base particulièr
 </details>
 <details><summary>Indice 3</summary>
 
-a) Une rotation du code, compensée par le décodeur, donne la même reconstruction : l'autoencodeur ne peut pas retrouver des axes précis, ce n'est donc pas (A). Pour b), relis l'encadré « Le livre, corrigé » ; pour c), demande-toi qui centre les données ; pour d), pense aux surfaces courbes ; pour e), calcule $0{,}6 \times 5 + 0{,}8 \times 0$.
+a) Une rotation du code, compensée par le décodeur, donne la même reconstruction : l'autoencodeur ne peut pas retrouver des axes précis, ce n'est donc pas (A). Pour b), relis le ⚠️ du §25.6 ; pour c), demande-toi qui centre les données ; pour d), pense aux surfaces courbes ; pour e), calcule $0{,}6 \times 5 + 0{,}8 \times 0$.
 
 </details>
 
@@ -179,12 +179,12 @@ Relis les §25.7 et §25.8 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Un débruiteur doit apprendre à retirer le bruit : demande-toi ce qu'il reçoit et ce qu'il doit rendre. Relis ce que le livre dit de la taille de son code, et ce que la fiche dit de l'écrêtage et des convolutions de stride 2.
+Un débruiteur doit apprendre à retirer le bruit : demande-toi ce qu'il reçoit et ce qu'il doit rendre. Relis ce que le §25.8 dit de la taille du code du débruiteur, et ce que la fiche dit de l'écrêtage et des convolutions de stride 2.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Pour apprendre à retirer le bruit, le réseau doit recevoir l'image bruitée et viser l'image propre : (B). Pour b), relis la taille du code du débruiteur ; pour c), pense à l'intervalle des pixels et des sorties sigmoïdes ; pour d), relis la seconde version du débruiteur du livre ; pour e), demande-toi ce que le réseau a vu pendant l'entraînement.
+a) Pour apprendre à retirer le bruit, le réseau doit recevoir l'image bruitée et viser l'image propre : (B). Pour b), relis la taille du code du débruiteur ; pour c), pense à l'intervalle des pixels et des sorties sigmoïdes ; pour d), relis la seconde version du débruiteur (§25.8) ; pour e), demande-toi ce que le réseau a vu pendant l'entraînement.
 
 </details>
 
@@ -192,7 +192,7 @@ a) Pour apprendre à retirer le bruit, le réseau doit recevoir l'image bruitée
 
 <details><summary>Indice 1</summary>
 
-Relis les §25.5.4 et §25.7.2 de la fiche, puis le paragraphe sur les anomalies de la section « au-delà du livre ».
+Relis les §25.5.4 et §25.7.2 de la fiche, puis le paragraphe sur les anomalies du §25.11.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -215,7 +215,7 @@ Relis les §25.9.1 et §25.9.2 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Le livre liste trois propriétés pour pouvoir tirer des codes au hasard. Relis ce que l'encodeur d'un VAE produit pour chaque latent. Le code s'écrit $z = \mu + \sigma\varepsilon$.
+Le §25.9.1 liste trois exigences pour pouvoir tirer des codes au hasard. Relis ce que l'encodeur d'un VAE produit pour chaque latent. Le code s'écrit $z = \mu + \sigma\varepsilon$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -492,7 +492,7 @@ Plan en cinq lignes : (1) l'image du quotidien et ce qu'elle résume ; (2) qui r
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré ⚖️ de la section « au-delà du livre » de la fiche, et le rôle du code dans un autoencodeur (§25.3).
+Relis l'encadré ⚖️ du §25.11 de la fiche, et le rôle du code dans un autoencodeur (§25.3).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -586,7 +586,7 @@ Commence par « un nombre tiré au hasard n'est pas une fonction de la moyenne �
 
 <details><summary>Indice 1</summary>
 
-Relis le paragraphe sur les anomalies de la section « au-delà du livre » de la fiche, et la ROC-AUC (ch. 3).
+Relis le paragraphe sur les anomalies du §25.11 de la fiche, et la ROC-AUC (ch. 3).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -713,7 +713,7 @@ Pour a), compare l'ordre de grandeur des erreurs : un chiffre bien reconstruit s
 
 </details>
 
-### Ex 25.18 — Reproduire la carte latente 2D et sa grille décodée (fig. 25.29-25.30) 🎨
+### Ex 25.18 — Reproduire la carte latente 2D et sa grille décodée 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -1072,7 +1072,7 @@ with torch.inference_mode():
 
 </details>
 
-### Ex 25.33 — Reproduire le nuage latent d'un VAE 2D et la grille −3…3 (fig. 25.67-25.68) 🎨
+### Ex 25.33 — Reproduire le nuage latent d'un VAE 2D et la grille −3…3 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -1099,7 +1099,7 @@ mosaic = images.transpose(0, 2, 1, 3).reshape(28 * n, 28 * n)
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre » de la fiche : le $\beta$-VAE et l'effondrement du posterior, et ses signes.
+Relis le §25.11 de la fiche : le $\beta$-VAE et l'effondrement du posterior, et ses signes.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1190,23 +1190,25 @@ Relis la section « anomalies » de la fiche et ta `roc_auc` du ch. 3 : elle pre
 
 <details><summary>Indice 1</summary>
 
-Dessine le graphe de calcul : $\mathbf{x} \to$ encodeur $\to [\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2] \to \mathbf{z} \to$ décodeur $\to$ logits $\to$ reconstruction, et une seconde branche $[\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2] \to$ KL. La passe arrière remonte ce graphe ; $\boldsymbol{\mu}$ et $\log\boldsymbol{\sigma}^2$ reçoivent deux gradients qui s'additionnent.
+Dessine le graphe de calcul, il suit les quatre marches : (1) $\mathbf{x} \to$ encodeur $\to [\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2]$ ; (2) $[\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2] \to \mathbf{z}$, et une seconde branche $[\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2] \to$ KL ; (3) $\mathbf{z} \to$ décodeur $\to$ logits $\to$ reconstruction ; (4) la passe arrière remonte ce graphe, et $\boldsymbol{\mu}$ et $\log\boldsymbol{\sigma}^2$ reçoivent deux gradients qui s'additionnent. Chaque marche a sa vérification : avance d'une marche seulement quand la précédente est verte.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Passe avant : `mlp_forward(..., activation=_relu_38, return_cache=True)` pour l'encodeur, les $d$ premières colonnes de sa sortie sont $\boldsymbol{\mu}$ ; puis $\mathbf{z}$, puis le décodeur. La loss de reconstruction sommée sur les pixels vaut 784 fois la moyenne que rend `binary_cross_entropy_with_logits`, et son gradient aussi. Passe arrière : `mlp_backward` du décodeur **avec** `return_input_grad=True` donne $\partial L / \partial \mathbf{z}$ ; `reparameterize_backward` le ramène sur $\boldsymbol{\mu}$ et $\log\boldsymbol{\sigma}^2$ ; ajoute `gaussian_kl_grad` divisé par $n$ (la KL est moyennée sur le batch) ; concatène, et `mlp_backward` de l'encodeur. Pour l'entraînement, Adam reçoit la liste à plat des paramètres, et `step` la liste à plat des gradients, dans le même ordre.
+Marche 1 : `mlp_forward(..., activation=_relu_38, return_cache=True)` ; les $d$ premières colonnes de sa sortie sont $\boldsymbol{\mu}$, les $d$ suivantes $\log\boldsymbol{\sigma}^2$, avec $d$ = la moitié du nombre de colonnes. Marche 2 : le tirage avec l'**écart-type** $e^{\frac{1}{2}\log\sigma^2}$, et la KL de ta `gaussian_kl` moyennée sur le batch. Marche 3 : `binary_cross_entropy_with_logits` rend la moyenne sur **toutes** les valeurs ; la reconstruction sommée sur les pixels et moyennée sur le batch vaut 784 fois cette moyenne, et son gradient aussi. Marche 4 : `mlp_backward` du décodeur **avec** `return_input_grad=True` donne $\partial L / \partial \mathbf{z}$ ; `reparameterize_backward` le ramène sur $\boldsymbol{\mu}$ et $\log\boldsymbol{\sigma}^2$ ; ajoute `gaussian_kl_grad` divisé par $n$ (la KL est moyennée sur le batch) ; concatène, et `mlp_backward` de l'encodeur. Pour l'entraînement, Adam reçoit la liste à plat des paramètres, et `step` la liste à plat des gradients, dans le même ordre.
 
 </details>
 <details><summary>Indice 3</summary>
 
+Les lignes clés des marches 3 et 4 (les marches 1 et 2 tiennent en deux ou trois lignes chacune) :
+
 ```python
 mean_bce, dlogits = backward.binary_cross_entropy_with_logits(logits, x)
-rec, dlogits = 784 * mean_bce, 784 * dlogits
+rec, dlogits = 784 * mean_bce, 784 * dlogits                     # step 3
 grads_dec, dz = backward.mlp_backward(dlogits, cache_dec, params["dec"],
                                       activation_derivative=_relu_derivative_38, return_input_grad=True)
-dmu, dlog_var = vae.reparameterize_backward(dz, eps, log_var)
-# ...add the gradient of the mean KL, concatenate [dmu, dlog_var] on axis 1, then the encoder's mlp_backward
+dmu, dlog_var = vae.reparameterize_backward(dz, eps, log_var)  # step 4, first path
+# ...add the gradient of the mean KL (second path), concatenate [dmu, dlog_var] on axis 1, then the encoder's mlp_backward
 ```
 
 </details>

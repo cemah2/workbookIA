@@ -440,3 +440,227 @@ def plot_confusion_matrix(cm, class_names=None, *, normalize: bool = False, ax=N
     if title:
         ax.set_title(title)
     return ax
+
+
+# --- Reinforcement-learning environments (V7, ch. 26 and B8): the image of an environment, the GIF of an episode ---
+def _grid_shape(env):
+    """(rows, cols) of a grid environment of gymnasium's toy_text family (FrozenLake, CliffWalking), else None."""
+    base = getattr(env, "unwrapped", env)
+    desc = getattr(base, "desc", None)
+    if desc is not None and np.ndim(desc) == 2:
+        return tuple(int(n) for n in np.shape(desc))
+    shape = getattr(base, "shape", None)
+    if type(base).__name__.startswith("CliffWalking") and shape is not None:
+        return tuple(int(n) for n in shape)
+    return None
+
+
+def _env_image(env):
+    """The ``rgb_array`` image of ``env`` (an (H, W, 3) uint8 array), or None when it has none: other render mode,
+    pygame missing (``gymnasium[classic-control]``), or a text-only environment."""
+    if getattr(env, "render_mode", None) != "rgb_array":
+        return None
+    try:
+        import warnings
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            frame = env.render()
+    except Exception:                               # pygame absent or no display: the drawing takes over
+        return None
+    frame = np.asarray(frame) if frame is not None else None
+    return frame if frame is not None and frame.ndim == 3 else None
+
+
+def _draw_grid(ax, env, rows: int, cols: int) -> None:
+    """A drawing of FrozenLake or CliffWalking when gymnasium gives no image: S start, G goal, holes, cliff."""
+    from matplotlib.patches import Rectangle
+
+    base = getattr(env, "unwrapped", env)
+    desc = getattr(base, "desc", None)
+    if desc is None:                                 # CliffWalking: the cliff between the start and the goal
+        desc = np.full((rows, cols), b"F")
+        desc[rows - 1, 1:cols - 1] = b"C"
+        desc[rows - 1, 0], desc[rows - 1, cols - 1] = b"S", b"G"
+    colours = {b"S": "#eef3fb", b"F": "#eef3fb", b"G": "#d7f0e5", b"H": "#3b3a37", b"C": "#8a6a4a"}
+    for r in range(rows):
+        for c in range(cols):
+            key = desc[r, c] if isinstance(desc[r, c], bytes) else str(desc[r, c]).encode()
+            ax.add_patch(Rectangle((c, r), 1, 1, fc=colours.get(key, "#eef3fb"), ec=GRID, lw=1))
+            if key in (b"S", b"G"):
+                ax.text(c + 0.5, r + 0.5, key.decode(), ha="center", va="center", fontsize=10, color=TEXT,
+                        fontweight="bold")
+    position = getattr(base, "s", None)
+    if position is not None:
+        r, c = divmod(int(position), cols)
+        ax.add_patch(_circle((c + 0.5, r + 0.5), 0.22, CATEGORICAL[3]))
+
+
+def _circle(center, radius, colour):
+    from matplotlib.patches import Circle
+
+    return Circle(center, radius, fc=colour, ec=TEXT, lw=0.8, zorder=4)
+
+
+def _draw_cartpole(ax, env) -> None:
+    """A drawing of CartPole from its state (x, ẋ, θ, θ̇) when gymnasium gives no image."""
+    from matplotlib.patches import Rectangle
+
+    base = getattr(env, "unwrapped", env)
+    state = getattr(base, "state", None)
+    x, theta = (float(state[0]), float(state[2])) if state is not None else (0.0, 0.0)
+    limit = float(getattr(base, "x_threshold", 2.4))
+    ax.set_xlim(-limit * 1.25, limit * 1.25)
+    ax.set_ylim(-0.4, 1.6)
+    ax.plot([-limit * 1.25, limit * 1.25], [0, 0], color=TEXT_MUTED, lw=1)
+    ax.add_patch(Rectangle((x - 0.25, -0.08), 0.5, 0.2, fc=TEXT, ec=TEXT))
+    length = 1.0
+    ax.plot([x, x + length * np.sin(theta)], [0.1, 0.1 + length * np.cos(theta)], color=CATEGORICAL[1], lw=5,
+            solid_capstyle="round")
+    ax.set_aspect("equal")
+
+
+def _draw_tictactoe(ax, env) -> None:
+    """The board of ``wb.envs.TicTacToe`` (X blue, O orange)."""
+    base = getattr(env, "unwrapped", env)
+    from wb.envs import ttt_decode
+
+    board = ttt_decode(int(base.state if base.state is not None else 0))
+    for k in (1, 2):
+        ax.plot([k, k], [0, 3], color=TEXT, lw=2)
+        ax.plot([0, 3], [k, k], color=TEXT, lw=2)
+    for cell, mark in enumerate(board):
+        r, c = divmod(cell, 3)
+        if mark:
+            ax.text(c + 0.5, r + 0.5, "X" if mark == 1 else "O", ha="center", va="center", fontsize=26,
+                    fontweight="bold", color=CATEGORICAL[0] if mark == 1 else CATEGORICAL[1])
+    ax.set_xlim(0, 3)
+    ax.set_ylim(3, 0)
+    ax.set_aspect("equal")
+
+
+def show_env(env, path=None, *, ax=None, title: str | None = None, colors=None, legend: bool = True):
+    """Draw an environment as an image, and optionally one or more paths of states on it.
+
+    - Made with ``render_mode="rgb_array"`` (``gym.make("CliffWalking-v1", render_mode="rgb_array")``), the
+      environment is shown as gymnasium draws it (pygame, installed by ``gymnasium[classic-control]``); otherwise,
+      or when that image fails, as a drawing: FrozenLake and CliffWalking (start S, goal G, holes, cliff),
+      CartPole (cart and pole from its state), ``wb.envs.TicTacToe`` (the board); any other environment shows the
+      text of its ``render()``.
+    - ``path``: for a grid environment, a sequence of states (integers, row by row) drawn as a line through the
+      cells, or a dict ``{label: states}`` for several paths (one colour, marker and line style each, in the
+      order of ``colors``, by default the four accessible colours of ``CATEGORICAL``).
+
+    Returns the ``Axes``; draws on ``ax`` when given. Never calls ``plt.show()``.
+    """
+    plt = _plt()
+    if ax is None:
+        _, ax = plt.subplots(figsize=(7.2, 2.8) if _grid_shape(env) and _grid_shape(env)[1] > 6 else (3.6, 3.0))
+    shape = _grid_shape(env)
+    image = _env_image(env)
+    base = getattr(env, "unwrapped", env)
+    ax.grid(False)
+    if shape is not None:
+        rows, cols = shape
+        if image is not None:
+            ax.imshow(image, extent=(0, cols, rows, 0), interpolation="nearest")
+        else:
+            _draw_grid(ax, env, rows, cols)
+        ax.set_xlim(0, cols)
+        ax.set_ylim(rows, 0)
+        ax.set_aspect("equal")
+        if path is not None:
+            paths = path if isinstance(path, dict) else {None: path}
+            palette = list(colors) if colors is not None else CATEGORICAL[:4]
+            styles = [("-", "o"), ("--", "s"), (":", "^"), ("-.", "D")]
+            for k, (label, states) in enumerate(paths.items()):
+                states = [int(s) for s in states]
+                if not states:
+                    continue
+                offset = (k - (len(paths) - 1) / 2) * 0.12      # side by side when two paths share a cell
+                xs = [s % cols + 0.5 + offset for s in states]
+                ys = [s // cols + 0.5 + offset for s in states]
+                line, marker = styles[k % len(styles)]
+                ax.plot(xs, ys, line, marker=marker, ms=4, lw=2.4, color=palette[k % len(palette)],
+                        label=label, zorder=5)
+            if legend and any(label is not None for label in paths):
+                ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=len(paths),
+                          frameon=False)
+    elif image is not None:
+        ax.imshow(image, interpolation="nearest")
+    elif type(base).__name__.startswith("CartPole"):
+        _draw_cartpole(ax, env)
+    elif type(base).__name__ == "TicTacToe":
+        _draw_tictactoe(ax, env)
+    else:
+        text = env.render() if getattr(env, "render_mode", None) in (None, "ansi") else None
+        ax.text(0.5, 0.5, str(text) if text is not None else type(base).__name__, ha="center", va="center",
+                family="monospace", fontsize=11, transform=ax.transAxes)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    if title:
+        ax.set_title(title, fontsize=10)
+    return ax
+
+
+def episode_gif(env, policy, path, *, seed: int | None = 0, max_steps: int = 500, max_frames: int = 60,
+                size: tuple[int, int] = (360, 260), fps: float = 8, hold_last: float = 1.5, title: str = "",
+                colors: int = 64) -> dict:
+    """Play one episode of ``policy`` in ``env`` and write it as a looping GIF (+ the PNG of its last image).
+
+    ``policy(state) -> action`` (a greedy table policy, a function of the observation); the episode starts with
+    ``env.reset(seed=seed)`` and stops at ``terminated``, ``truncated`` or ``max_steps`` steps. The episode is
+    played once, then replayed from the same seed to draw it (the environment must be deterministic given its
+    seed and the actions, as gymnasium's are): one image every few steps, so that the GIF has at most
+    ``max_frames`` images; the first and the last steps are always shown, with the step and the return so far in
+    the title, and the end of the episode (« gagné », « perdu » or « nul » for ``info["result"]``, « coupé » for
+    ``truncated``) in the last one. Images come from :func:`show_env`
+    (gymnasium's ``rgb_array`` image when the environment has one). Deterministic for a given seed and policy.
+
+    Returns ``{"path", "steps", "return", "terminated", "truncated", "frames"}``; display the GIF in a notebook
+    with ``IPython.display.Image(filename=result["path"])``.
+    """
+    from pathlib import Path
+
+    from wb import anim
+
+    plt = _plt()
+    path = Path(path)
+
+    def snap(step, total, note=""):
+        fig = anim.new_figure(size)
+        ax = fig.add_subplot(111)
+        show_env(env, ax=ax)
+        label = f"pas {step} · retour {total:g}".replace(".", ",") + (f" · {note}" if note else "")
+        ax.set_title(f"{title}\n{label}" if title else label, fontsize=9, family="monospace")
+        image = anim.figure_to_image(fig)
+        plt.close(fig)
+        return image
+
+    # first pass: play the episode and keep its actions; the second replays them from the same seed and draws
+    state, _ = env.reset(seed=seed)
+    actions, totals, info = [], [], {}
+    total, terminated, truncated = 0.0, False, False
+    while not (terminated or truncated) and len(actions) < max_steps:
+        action = policy(state)
+        actions.append(action)
+        state, reward, terminated, truncated, info = env.step(action)
+        total += float(reward)
+        totals.append(total)
+    steps = len(actions)
+    every = max(1, int(np.ceil(steps / max(1, max_frames - 2))))
+    keep = set(range(every, steps, every)) | {steps}
+    results = {"win": "gagné", "loss": "perdu", "draw": "nul", "illegal": "coup interdit"}
+    end = (results.get((info or {}).get("result"), "terminé") if terminated
+           else "coupé (limite de temps)" if truncated else f"arrêté à {max_steps} pas")
+    env.reset(seed=seed)
+    images = [snap(0, 0.0)]
+    for k, action in enumerate(actions, start=1):
+        env.step(action)
+        if k in keep:
+            images.append(snap(k, totals[k - 1], end if k == steps else ""))
+    anim.write_gif(path, images, fps=fps, hold_last=hold_last, colors=colors, quiet=True)
+    return {"path": path, "steps": steps, "return": total, "terminated": bool(terminated),
+            "truncated": bool(truncated), "frames": len(images)}
