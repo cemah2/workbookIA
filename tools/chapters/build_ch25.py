@@ -465,6 +465,8 @@ for _paper in PAPER:                      # a dict literal with a repeated messa
         check_unique_keys(f"f({_sub[3]})", f"{_paper.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 25.1 à 25.4 et 25.6, ∂ 25.7)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -494,8 +496,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.linalg import subspace_angles
 from sklearn.decomposition import PCA
-from wb.nbtools import (StopCheck, as_numpy, checked, filled, fr, refuses, returned, run_pytest_group, same,
-                        shape_text, verdict, written)
+from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, refuses, returned,  # noqa: F401
+                        run_pytest_group, same, shape_text, untouched, verdict, written)
 
 try:
     import torch
@@ -696,10 +698,14 @@ EXPERIMENT_14 = r'''with checked("25.14"):
     models_14 = {"avec biais": train_one_image_14(BOOT_14), "sans biais": train_one_image_14(BOOT_14, bias=False)}
     print(f"{'':12s} {'botte → botte':>14s} {'noir → botte':>13s} {'T-shirt → botte':>16s} {'T-shirt → T-shirt':>18s} "
           f"{'code nul → botte':>17s}")
-    rows_14, titles_14 = [], []
+    rows_14, titles_14, mse_14 = [], [], {}
     for name_14, model_14 in models_14.items():
         out_14 = reconstruct(model_14, np.stack([BOOT_14, BLACK_14, SHIRT_14]))
         zero_code_14 = decode(model_14, np.zeros((1, 20), dtype=np.float32))[0]   # the decoder alone, code = 0
+        mse_14[name_14] = {"boot": mse_per_image(out_14[:1], BOOT_14[None])[0],
+                           "black": mse_per_image(out_14[1:2], BOOT_14[None])[0],
+                           "shirt_boot": mse_per_image(out_14[2:], BOOT_14[None])[0],
+                           "shirt_self": mse_per_image(out_14[2:], SHIRT_14[None])[0]}
         print(f"{name_14:12s} {mse_per_image(out_14[:1], BOOT_14[None])[0]:14.5f} "
               f"{mse_per_image(out_14[1:2], BOOT_14[None])[0]:13.4f} {mse_per_image(out_14[2:], BOOT_14[None])[0]:16.4f} "
               f"{mse_per_image(out_14[2:], SHIRT_14[None])[0]:18.4f} {mse_per_image(zero_code_14[None], BOOT_14[None])[0]:17.4f}")
@@ -954,8 +960,13 @@ EXPERIMENT_17 = r'''with checked("25.17"):
     mse_black_17 = mse_per_image(np.zeros_like(XF_TEST), XF_TEST)
     print(f"MSE moyenne · chiffres {mse_digits_17.mean():.4f} · vêtements {mse_clothes_17.mean():.4f} "
           f"(rapport {mse_clothes_17.mean() / mse_digits_17.mean():.2f}) · image noire sur les vêtements {mse_black_17.mean():.4f}")
-    for c_17 in np.argsort([mse_clothes_17[YF_TEST == c].mean() for c in range(10)]):
+    order_17 = np.argsort([mse_clothes_17[YF_TEST == c].mean() for c in range(10)])
+    for c_17 in order_17:
         print(f"  {FASHION_CLASSES[c_17]:12s} {mse_clothes_17[YF_TEST == c_17].mean():.4f}")
+    ratio_value_17 = mse_clothes_17.mean() / mse_digits_17.mean()
+    pairs_17 = {"A": {1, 3}, "B": {5, 7}, "C": {8, 9}, "D": {0, 2}}          # the four answers of b), as classes
+    best_value_17 = " et ".join(FASHION_CLASSES[c] for c in order_17[:2])
+    best_letter_17 = next((k for k, v in pairs_17.items() if v == set(order_17[:2].tolist())), "aucune des quatre")
     first_17 = [np.flatnonzero(YF_TEST == c)[0] for c in range(10)]
     show_rows([XF_TEST[first_17], out_clothes_17[first_17]], ["vêtements", "reconstruits"],
               "un vêtement de chaque classe, à travers l'autoencodeur de chiffres", size=1.1)
@@ -1326,6 +1337,135 @@ EXPERIMENT_23 = r'''with checked("25.23"):
                unit_23.T[:8] / np.abs(unit_23.T[:8]).max(axis=1, keepdims=True) / 2 + 0.5],
               ["axes de l'ACP", "colonnes du décodeur"], "les 8 premières directions (gris = 0)", size=1.1)'''
 
+# ---------------------------------------------------------------------------
+# V7 (session 80): the opening, the two manipulations, the midway review
+# ---------------------------------------------------------------------------
+TEASER = r'''# Opening (provided, nothing to write): a VAE trained in advance draws digits that nobody wrote. Its codes come
+# from N(0, I), the decoder does the rest (data/precomputed/ch25/, written by tools/chapters/precompute_ch25.py:
+# a few seconds of a CPU, never trained in this cell).
+import matplotlib.pyplot as plt
+import numpy as np
+
+_pre = wb.repo_root() / "data" / "precomputed" / "ch25"
+_beta, _path = np.load(_pre / "beta.npz"), np.load(_pre / "slerp.npz")
+_rows = [_beta["samples"][int(np.flatnonzero(_beta["betas"] == 1.0)[0])], _path["slerp"][::2][:8]]
+fig, axes = plt.subplots(2, 8, figsize=(8.8, 2.6))
+for i, (row, name) in enumerate(zip(_rows, ["8 codes tirés de N(0, I)", "d'un code à l'autre"])):
+    for j, ax in enumerate(axes[i]):
+        ax.imshow(row[j].reshape(28, 28), cmap="gray", vmin=0, vmax=255)
+        ax.axis("off")
+    axes[i, 0].set_title(name, fontsize=9, loc="left")
+fig.suptitle("des chiffres inventés par le décodeur d'un VAE", fontsize=10)
+plt.tight_layout()
+plt.show()'''
+
+SLERP_MD = ("#### 🎛️ Manipulation : la ligne droite ou le grand cercle (rien à écrire)\n\n"
+            "Deux codes tirés de $\\mathcal{N}(\\mathbf{0}, \\mathbf{I})$ dans l'espace à 20 latents d'un **VAE** "
+            "(entraîné à l'avance ; tu écriras le tien en partie C), et les deux chemins de ta fonction "
+            "`interpolate_latents`. *Fais glisser $t$ et regarde la courbe du bas : sur la ligne droite, la norme du "
+            "code passe sous $\\sqrt{20}$ au milieu, là où presque aucun code du prior ne tombe, et l'image décodée "
+            "pâlit ; sur le grand cercle, elle reste à la hauteur des deux extrémités.*")
+
+SLERP_CELL = r'''# 🎛️ Provided manipulation: the linear path and slerp between two codes of a VAE (20 latents, precomputed)
+from wb import widgets as wbw
+
+_SL = np.load(wb.repo_root() / "data" / "precomputed" / "ch25" / "slerp.npz")
+
+
+def draw_interpolation(ax, t=0.5):
+    """Left: the image decoded from the straight line at t; right: from slerp; below: the norm of the code."""
+    k = int(round(t * 10))
+    ax.axis("off")
+    for j, (name, key) in enumerate((("ligne droite", "linear"), ("slerp", "slerp"))):
+        sub = ax.inset_axes([0.04 + 0.5 * j, 0.40, 0.42, 0.54])
+        sub.imshow(_SL[key][k].reshape(28, 28), cmap="gray", vmin=0, vmax=255)
+        sub.set_xticks([]), sub.set_yticks([])
+        sub.set_title(name, fontsize=8.5)
+    curve = ax.inset_axes([0.16, 0.06, 0.8, 0.26])
+    curve.plot(_SL["t_norms"], _SL["norm_linear"], color=wb.plot.CATEGORICAL[1], label="ligne droite")
+    curve.plot(_SL["t_norms"], _SL["norm_slerp"], color=wb.plot.CATEGORICAL[0], ls="--", label="slerp")
+    curve.axhline(np.sqrt(int(_SL["d"])), color=wb.plot.TEXT_MUTED, lw=1, ls=":")
+    curve.axvline(t, color=wb.plot.TEXT, lw=1)
+    curve.set_ylim(0, 6), curve.set_xlim(0, 1)
+    curve.set_ylabel("‖z‖", fontsize=8), curve.tick_params(labelsize=7)
+    curve.legend(fontsize=6.5, loc="lower left", frameon=False)
+
+
+wbw.explore(draw_interpolation, grid={"t": [0.0, 0.3, 0.5, 0.8]}, t=(0.0, 1.0, 0.1))
+plt.show()'''
+
+BETA_MD = ("#### 🎛️ Manipulation : régler β et regarder les latents s'éteindre (rien à écrire)\n\n"
+           "Six VAE à 20 latents entraînés à l'avance sur MNIST (5 epochs chacun), qui ne diffèrent que par leur "
+           "$\\beta$ : 0,1 ; 0,5 ; 1 ; 4 ; 10 ; 20. En haut, huit chiffres de test reconstruits (décodés depuis "
+           "$\\boldsymbol{\\mu}$) ; au milieu, huit codes tirés de $\\mathcal{N}(\\mathbf{0}, \\mathbf{I})$, les mêmes "
+           "pour les six modèles ; en bas, la KL moyenne de chaque latent. *Fais monter $\\beta$ et regarde les barres "
+           "du bas : un latent dont la KL tombe sous 0,05 nat ne porte plus rien de l'entrée ; quand il n'en reste "
+           "aucun, toutes les images se ressemblent, quelle que soit l'entrée : c'est l'effondrement du posterior.*")
+
+BETA_CELL = r'''# 🎛️ Provided manipulation: six VAEs that differ only by beta (precomputed, data/precomputed/ch25/beta.npz)
+from wb import widgets as wbw
+
+_B = np.load(wb.repo_root() / "data" / "precomputed" / "ch25" / "beta.npz")
+
+
+def _strip(images):
+    """Eight 28 x 28 images side by side, as one array."""
+    return np.hstack([img.reshape(28, 28) for img in images]) / 255
+
+
+def draw_beta(ax, β=1.0):
+    """Reconstructions, images from N(0, I) codes and the KL of each latent, for the VAE trained with this β."""
+    k = int(np.argmin(np.abs(_B["betas"] - β)))
+    kl = _B["kl_per_latent"][k]
+    ax.axis("off")
+    for row, (images, name) in enumerate(((_B["recons"][k], "reconstruits"), (_B["samples"][k], "tirés de N(0, I)"))):
+        sub = ax.inset_axes([0.0, 0.70 - 0.27 * row, 1.0, 0.23])
+        sub.imshow(_strip(images), cmap="gray", vmin=0, vmax=1)
+        sub.set_xticks([]), sub.set_yticks([])
+        sub.set_ylabel(name, fontsize=7, rotation=0, ha="right", va="center")
+    bars = ax.inset_axes([0.08, 0.02, 0.9, 0.32])
+    bars.bar(np.arange(1, 21), kl, color=wb.plot.CATEGORICAL[0])
+    bars.axhline(0.05, color=wb.plot.TEXT_MUTED, ls=":", lw=1)
+    bars.set_ylim(0, 3.0), bars.set_xticks([1, 10, 20]), bars.tick_params(labelsize=7)
+    bars.set_ylabel("KL", fontsize=7)
+    active = int((kl > 0.05).sum())
+    ax.set_title(f"{active} latents actifs sur 20 · rec. {fr(float(_B['rec'][k]), 0)} · KL {fr(float(kl.sum()), 1)}",
+                 fontsize=8.5)
+
+
+wbw.explore(draw_beta, grid={"β": [0.1, 1.0, 4.0, 20.0]}, β=[0.1, 0.5, 1.0, 4.0, 10.0, 20.0])
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un réseau qui n'a jamais vu de label, à qui l'on a seulement demandé de recopier des chiffres à travers "
+               "un passage étroit, sait maintenant en **inventer** : on lui donne des nombres tirés au hasard, il "
+               "rend des chiffres que personne n'a écrits. En bas, il passe en douceur d'un chiffre inventé à un "
+               "autre. Les poids ont été calculés à l'avance (quelques secondes sur un CPU).\n\n"
+               "*Regarde la première ligne : huit tirages au hasard, huit chiffres que personne n'a écrits.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : le VAE en PyTorch (25.30), le générateur "
+               "exporté (25.35), l'interpolation de ta librairie (25.20), et le même VAE entièrement en NumPy (25.38)."),
+            code(TEASER)]
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Tes autoencodeurs denses, convolutifs et débruiteurs tournent ; reste le VAE. Avant la partie C : "
+               "1) un commit de `mon_travail/` (« ch25 : autoencodeurs et débruiteurs ») ; 2) les flashcards du jour ; "
+               "3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin de notebook.")]
+
+
+def part0_cells(kind: str) -> list:
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 25.", "**25.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 PART_A = Part("A", "Autoencodeurs denses",
               "Tu fais apprendre une seule image à un autoencodeur (25.14), tu entraînes le premier autoencodeur du "
               "livre puis sa version profonde (25.15, 25.16), tu lui montres des vêtements (25.17), tu dessines son "
@@ -1351,10 +1491,21 @@ a) l'image **noire**, donnée à l'autoencodeur qui a appris la botte, ressort-e
 b) le **T-shirt**, donné au même autoencodeur, ressort-il plus proche de la botte que de lui-même (MSE avec la botte plus petite qu'avec le T-shirt) ?
 c) **sans aucun biais**, l'autoencodeur reconstruit-il encore la botte (MSE < 0,001) ?
 
+**Pour raisonner au lieu de parier**, complète au brouillon le schéma du réseau qui a appris la botte (couche 1 : $\mathbf{h} = \mathrm{ReLU}(W_1\mathbf{x} + \mathbf{b}_1)$ ; couche 2 : $\hat{\mathbf{x}} = \sigma(W_2\mathbf{h} + \mathbf{b}_2)$) :
+- pour $\mathbf{x} = \mathbf{0}$ (l'image noire) : $\mathbf{h} = \mathrm{ReLU}(\;\cdots\;)$, puis $\hat{\mathbf{x}} = \sigma(W_2 \cdots + \cdots)$ : que reste-t-il de l'entrée ?
+- sans aucun biais, pour $\mathbf{x}$ = la botte : $\hat{\mathbf{x}} = \sigma(W_2\,\mathrm{ReLU}(W_1\mathbf{x}))$ : quels nombres du réseau peuvent encore porter l'image de la botte ?
+
 La cellule d'expérience n'entraîne rien tant que tes trois prédictions ne sont pas écrites (deux secondes ensuite). Elle affiche aussi ce que rend le décodeur seul pour un code nul : la part de l'image que portent ses biais.""",
        given=GIVEN_14, todo=TODO_14, solution=SOLUTION_14, hypothesis=True, record=RECORD_14,
        after=[("code", guarded(EXPERIMENT_14, ["black_14", "shirt_14", "no_bias_14"],
-                               "⏳ Ex 25.14 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex 25.14 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured={"black_14": ('mse_14["avec biais"]["black"]',
+                                                      'lambda v: "vrai" if v < 0.01 else "faux"', "digits=4"),
+                                         "shirt_14": ('mse_14["avec biais"]["shirt_boot"]',
+                                                      '"vrai" if mse_14["avec biais"]["shirt_boot"] < '
+                                                      'mse_14["avec biais"]["shirt_self"] else "faux"', "digits=4"),
+                                         "no_bias_14": ('mse_14["sans biais"]["boot"]',
+                                                        'lambda v: "vrai" if v < 0.001 else "faux"', "digits=5")})),
               ("md", "Dans tes notes : lesquelles de tes prédictions étaient justes ? Pourquoi le T-shirt donne-t-il la "
                      "botte alors que l'image noire ne la donne pas (regarde ce que la première couche fait d'une "
                      "entrée nulle, puis la colonne « code nul ») ? Où ce réseau a-t-il rangé la botte : dans les biais "
@@ -1402,7 +1553,13 @@ b) les **deux** classes de vêtements les mieux reconstruites (MSE moyennes les 
 c) la MSE moyenne des vêtements est-elle plus petite que celle d'une réponse toute noire (0 partout) ? (`True` ou `False`)""",
        todo=TODO_17, solution=SOLUTION_17, hypothesis=True, record=RECORD_17,
        after=[("code", guarded(EXPERIMENT_17, ["ratio_17", "best_17", "black_17"],
-                               "⏳ Ex 25.17 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex 25.17 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured={"ratio_17": ("ratio_value_17",
+                                                      'lambda v: "A" if v < 2 else "B" if v <= 5 else "C"', "digits=2"),
+                                         "best_17": ("best_value_17", "best_letter_17"),
+                                         "black_17": ("float(mse_clothes_17.mean())",
+                                                      '"vrai" if mse_clothes_17.mean() < mse_black_17.mean() else "faux"',
+                                                      "digits=4")})),
               ("md", "Dans tes notes : qu'ont en commun les vêtements les mieux reconstruits, et à quels chiffres "
                      "ressemblent leurs reconstructions ? Que t'apprend c) sur ce que l'autoencodeur a quand même "
                      "appris des images en général ? Quel usage pratique tire-t-on de cet écart d'erreur (25.37) ?")]),
@@ -1449,7 +1606,8 @@ La cellule ci-dessous prend les codes d'un 1 et d'un 0 dans l'espace latent de `
 
 Dans tes notes : la norme des codes reste-t-elle constante le long du slerp, et le long de la ligne droite ? Ici, les images des deux chemins se ressemblent-elles ? Dans quel espace latent la différence devrait-elle compter le plus (fiche, et ✏️ 25.6) ?""",
        todo=TODO_20, check=RELOAD + CHECK_20, solution=TODO_20 + "\n\n" + CHECK_20,
-       after=tests_after("25.20", "mylearn.vae.interpolate_latents([0.0], [1.0], 2)", "test_interpolate_latents_")),
+       after=tests_after("25.20", "mylearn.vae.interpolate_latents([0.0], [1.0], 2)", "test_interpolate_latents_")
+       + [("md", SLERP_MD), ("code", SLERP_CELL)]),
 
     Ex("25.21", "🔬", 2, 25, "Mélanger dans l'espace des pixels ou dans l'espace latent",
        "comparer un fondu de pixels à une interpolation de codes, et mesurer à quel point chaque étape est « un chiffre ».",
@@ -2291,9 +2449,11 @@ SOLUTION_31 = r'''ae_top_31, vae_top_31, vae_conf_31 = True, False, False'''
 
 EXPERIMENT_31 = r'''with checked("25.31"):
     images_31 = {"AE_DEEP": decode(AE_DEEP, Z_31), "VAE_C": vae_images(VAE_C, Z_31)}
+    top_31, confident_31 = {}, {}
     for name_31, imgs_31 in images_31.items():
         pred_31, conf_31 = classify_31(imgs_31)
         counts_31 = np.bincount(pred_31, minlength=10) / len(pred_31)
+        top_31[name_31], confident_31[name_31] = float(counts_31.max()), float(np.mean(conf_31 > 0.9))
         print(f"{name_31:8s} chiffre le plus prédit : {counts_31.argmax()} ({counts_31.max():.0%} des tirages) · "
               f"reconnus avec confiance (p > 0,9) : {np.mean(conf_31 > 0.9):.0%} · répartition : "
               + " ".join(f"{c:.0%}" for c in counts_31))
@@ -2780,25 +2940,56 @@ EXPERIMENT_37 = r'''with checked("25.37"):
     ax.legend()
     plt.show()'''
 
-TODO_38 = r'''def init_numpy_vae_38(n_latent=8, hidden=128, seed=0):
+GIVEN_38 = r'''# The reference of the four checks of 25.38: the same small VAE in PyTorch (float64, copies of your weights), whose
+# torch.autograd gives every value and every gradient. It never calls your code.
+def torch_vae_38(params, x, eps):
+    """The PyTorch twin of the NumPy VAE: a dict with the leaves (copies of the weights, requires_grad=True) and the
+    tensors mu, log_var, z, logits, rec (summed over the pixels, averaged over the batch) and kl (averaged)."""
+    leaves = {part: [(torch.tensor(W, requires_grad=True), torch.tensor(b, requires_grad=True)) for W, b in layers]
+              for part, layers in params.items()}
+
+    def mlp(a, layers):
+        for i, (W, b) in enumerate(layers):
+            a = a @ W + b
+            if i < len(layers) - 1:
+                a = torch.relu(a)
+        return a
+
+    d = eps.shape[1]
+    xt = torch.tensor(np.asarray(x, dtype=np.float64))
+    h = mlp(xt, leaves["enc"])
+    mu, log_var = h[:, :d], h[:, d:]
+    z = mu + torch.exp(0.5 * log_var) * torch.tensor(eps)
+    logits = mlp(z, leaves["dec"])
+    rec = F.binary_cross_entropy_with_logits(logits, xt, reduction="sum") / len(xt)
+    kl = (0.5 * (mu ** 2 + torch.exp(log_var) - 1 - log_var)).sum(dim=1).mean()
+    return {"leaves": leaves, "mu": mu, "log_var": log_var, "z": z, "logits": logits, "rec": rec, "kl": kl}
+
+
+X_38 = X_MNIST[:5].astype(np.float64)                    # five digits, and the noise of the checks (d = 3)
+EPS_38 = np.random.default_rng(2).standard_normal((5, 3))'''
+
+TODO_38A = r'''def _relu_38(z):
+    return np.maximum(z, 0.0)
+
+
+def _relu_derivative_38(z):
+    return (z > 0).astype(float)
+
+
+def init_numpy_vae_38(n_latent=8, hidden=128, seed=0):
     """{"enc": init_mlp([784, hidden, 2 * n_latent], rng=rng), "dec": init_mlp([n_latent, hidden, 784], rng=rng)},
     with ONE rng = np.random.default_rng(seed), the encoder first (mylearn.nn.layers.init_mlp)."""
     raise NotImplementedError("init_numpy_vae_38")
 
 
-def numpy_vae_loss_38(params, x, eps):
-    """One forward and backward pass of the NumPy VAE on the batch x (n, 784), with the noise eps (n, d) given.
-    Returns (loss, rec, kl, grads), grads = {"enc": [(dW, db), ...], "dec": [(dW, db), ...]} like params."""
-    raise NotImplementedError("numpy_vae_loss_38")
+def encode_38(params, x):
+    """The encoder on the batch x (n, 784): h, cache = mlp_forward(x, params["enc"], activation=_relu_38,
+    return_cache=True), h of shape (n, 2d). Returns (mu, log_var, cache): mu = the d first columns of h, log_var
+    the d last ones, cache the one of mlp_forward (for the backward pass of step 4)."""
+    raise NotImplementedError("encode_38")'''
 
-
-def train_numpy_vae_38(params, x, epochs, lr=1e-3, batch_size=128, seed=0):
-    """Train params in place with mylearn.optim.Adam on the flat list [W1, b1, W2, b2, ...] of the encoder then the
-    decoder; rng = np.random.default_rng(seed): each epoch, rng.permutation(N), then for each mini-batch
-    eps = rng.standard_normal((n, d)). Returns the list of the mean losses of each epoch."""
-    raise NotImplementedError("train_numpy_vae_38")'''
-
-SOLUTION_38 = r'''def _relu_38(z):
+SOLUTION_38A = r'''def _relu_38(z):
     return np.maximum(z, 0.0)
 
 
@@ -2814,22 +3005,119 @@ def init_numpy_vae_38(n_latent=8, hidden=128, seed=0):
             "dec": mylearn.nn.layers.init_mlp([n_latent, hidden, 784], rng=rng)}
 
 
-def numpy_vae_loss_38(params, x, eps):
-    """One forward and backward pass of the NumPy VAE on the batch x (n, 784), with the noise eps (n, d) given.
-    Returns (loss, rec, kl, grads), grads = {"enc": [(dW, db), ...], "dec": [(dW, db), ...]} like params."""
-    layers, backward, vae = mylearn.nn.layers, mylearn.nn.backward, mylearn.vae
-    n, d = eps.shape
-    h, cache_enc = layers.mlp_forward(x, params["enc"], activation=_relu_38, return_cache=True)
-    mu, log_var = h[:, :d], h[:, d:]
-    z = mu + np.exp(0.5 * log_var) * eps                                   # reparameterize, with eps given
-    logits, cache_dec = layers.mlp_forward(z, params["dec"], activation=_relu_38, return_cache=True)
-    mean_bce, dlogits = backward.binary_cross_entropy_with_logits(logits, x)
-    rec, dlogits = 784 * mean_bce, 784 * dlogits                            # summed over pixels, mean over batch
-    kl = float(np.mean(vae.gaussian_kl(mu, log_var)))
+def encode_38(params, x):
+    """The encoder on the batch x (n, 784): h, cache = mlp_forward(x, params["enc"], activation=_relu_38,
+    return_cache=True), h of shape (n, 2d). Returns (mu, log_var, cache): mu = the d first columns of h, log_var
+    the d last ones, cache the one of mlp_forward (for the backward pass of step 4)."""
+    h, cache = mylearn.nn.layers.mlp_forward(x, params["enc"], activation=_relu_38, return_cache=True)
+    d = h.shape[1] // 2
+    return h[:, :d], h[:, d:], cache'''
+
+CHECK_38A = r'''with checked("25.38"):                     # step 1 of 4: the encoder
+    params_38 = init_numpy_vae_38(n_latent=3, hidden=16, seed=1)
+    if returned("25.38", "init_numpy_vae_38", params_38):
+        shapes_38 = {k: [(W.shape, b.shape) for W, b in v] for k, v in params_38.items()}
+        verdict("25.38", shapes_38 == {"enc": [((784, 16), (16,)), ((16, 6), (6,))], "dec": [((3, 16), (16,)), ((16, 784), (784,))]},
+                "marche 1 : init_numpy_vae_38(3, 16) donne les formes attendues.",
+                f"marche 1 : formes attendues enc [(784, 16), (16, 6)] et dec [(3, 16), (16, 784)], reçu {shapes_38}.")
+        encoded_38 = encode_38(params_38, X_38)
+        if returned("25.38", "encode_38", encoded_38):
+            mu_38, log_var_38, cache_38 = encoded_38
+            twin_38 = torch_vae_38(params_38, X_38, EPS_38)
+            same("25.38", "marche 1 : mu de encode_38 contre le même encodeur en PyTorch", mu_38,
+                 twin_38["mu"].detach().numpy(), rtol=1e-10)
+            same("25.38", "marche 1 : log_var de encode_38 (les d dernières colonnes)", log_var_38,
+                 twin_38["log_var"].detach().numpy(), rtol=1e-10)
+            verdict("25.38", isinstance(cache_38, (list, tuple)) and len(cache_38) == 2,
+                    "marche 1 : encode_38 rend aussi le cache de mlp_forward (un élément par couche).",
+                    "marche 1 : le troisième élément doit être le cache de mlp_forward(..., return_cache=True), une "
+                    "liste d'un élément par couche.")'''
+
+TODO_38B = r'''def sample_and_kl_38(mu, log_var, eps):
+    """The reparameterization and the KL, with the noise eps (n, d) given: z = mu + exp(0.5 log_var) * eps, and
+    kl = the mean over the batch of mylearn.vae.gaussian_kl(mu, log_var) (a float). Returns (z, kl)."""
+    raise NotImplementedError("sample_and_kl_38")'''
+
+SOLUTION_38B = r'''def sample_and_kl_38(mu, log_var, eps):
+    """The reparameterization and the KL, with the noise eps (n, d) given: z = mu + exp(0.5 log_var) * eps, and
+    kl = the mean over the batch of mylearn.vae.gaussian_kl(mu, log_var) (a float). Returns (z, kl)."""
+    z = mu + np.exp(0.5 * log_var) * eps
+    return z, float(np.mean(mylearn.vae.gaussian_kl(mu, log_var)))'''
+
+CHECK_38B = r'''with checked("25.38"):                     # step 2 of 4: the reparameterization and the KL
+    rng_38b = np.random.default_rng(5)
+    mu_38b, log_var_38b = rng_38b.normal(size=(5, 3)), rng_38b.normal(scale=0.5, size=(5, 3))
+    sampled_38 = sample_and_kl_38(mu_38b, log_var_38b, EPS_38)
+    if returned("25.38", "sample_and_kl_38", sampled_38):
+        z_38b, kl_38b = sampled_38
+        mu_t38b, lv_t38b = torch.tensor(mu_38b), torch.tensor(log_var_38b)
+        same("25.38", "marche 2 : z = mu + exp(0,5 log_var) · eps (l'écart-type, pas la variance)", z_38b,
+             (mu_t38b + torch.exp(0.5 * lv_t38b) * torch.tensor(EPS_38)).numpy(), rtol=1e-10)
+        same("25.38", "marche 2 : la KL moyenne sur le batch (sommée sur les latents)", kl_38b,
+             (0.5 * (mu_t38b ** 2 + torch.exp(lv_t38b) - 1 - lv_t38b)).sum(dim=1).mean().item(), rtol=1e-10)'''
+
+TODO_38C = r'''def decode_rec_38(params, z, x):
+    """The decoder and the reconstruction term: logits, cache = mlp_forward(z, params["dec"], activation=_relu_38,
+    return_cache=True); rec = the binary cross-entropy of the logits against x, SUMMED over the 784 pixels and
+    averaged over the batch; dlogits = the gradient of rec with respect to the logits
+    (mylearn.nn.backward.binary_cross_entropy_with_logits gives the MEAN over all the values, and its gradient).
+    Returns (rec, dlogits, cache)."""
+    raise NotImplementedError("decode_rec_38")'''
+
+SOLUTION_38C = r'''def decode_rec_38(params, z, x):
+    """The decoder and the reconstruction term: logits, cache = mlp_forward(z, params["dec"], activation=_relu_38,
+    return_cache=True); rec = the binary cross-entropy of the logits against x, SUMMED over the 784 pixels and
+    averaged over the batch; dlogits = the gradient of rec with respect to the logits
+    (mylearn.nn.backward.binary_cross_entropy_with_logits gives the MEAN over all the values, and its gradient).
+    Returns (rec, dlogits, cache)."""
+    logits, cache = mylearn.nn.layers.mlp_forward(z, params["dec"], activation=_relu_38, return_cache=True)
+    mean_bce, dlogits = mylearn.nn.backward.binary_cross_entropy_with_logits(logits, x)
+    p = logits.shape[1]                                   # a mean over n * p values -> a sum over p, a mean over n
+    return p * mean_bce, p * dlogits, cache'''
+
+CHECK_38C = r'''with checked("25.38"):                     # step 3 of 4: the decoder and the reconstruction
+    rng_38c = np.random.default_rng(6)                    # a decoder 3 -> 16 -> 784 of its own, and five codes
+    dec_38c = {"dec": [(rng_38c.normal(scale=0.3, size=(3, 16)), rng_38c.normal(scale=0.1, size=16)),
+                       (rng_38c.normal(scale=0.3, size=(16, 784)), rng_38c.normal(scale=0.1, size=784))]}
+    z_38c = rng_38c.normal(size=(5, 3))
+    decoded_38 = decode_rec_38(dec_38c, z_38c, X_38)
+    if returned("25.38", "decode_rec_38", decoded_38):
+        rec_38c, dlogits_38c, _ = decoded_38
+        (W1_38c, b1_38c), (W2_38c, b2_38c) = [(torch.tensor(W), torch.tensor(b)) for W, b in dec_38c["dec"]]
+        logits_t38c = (torch.relu(torch.tensor(z_38c) @ W1_38c + b1_38c) @ W2_38c + b2_38c).requires_grad_(True)
+        rec_t38c = F.binary_cross_entropy_with_logits(logits_t38c, torch.tensor(X_38), reduction="sum") / 5
+        rec_t38c.backward()
+        same("25.38", "marche 3 : rec, la cross-entropy binaire sommée sur les 784 pixels puis moyennée sur le batch "
+             "(une moyenne sur tous les pixels serait 784 fois trop petite)", rec_38c, rec_t38c.item(), rtol=1e-8)
+        same("25.38", "marche 3 : dlogits, le gradient de rec par rapport aux logits", dlogits_38c,
+             logits_t38c.grad.numpy(), rtol=1e-8, atol=1e-12)'''
+
+TODO_38D = r'''def numpy_vae_loss_38(params, x, eps):
+    """One forward and backward pass of the NumPy VAE on the batch x (n, 784), with the noise eps (n, d) given,
+    built on encode_38, sample_and_kl_38 and decode_rec_38; loss = rec + kl. Returns (loss, rec, kl, grads),
+    grads = {"enc": [(dW, db), ...], "dec": [(dW, db), ...]} like params."""
+    raise NotImplementedError("numpy_vae_loss_38")
+
+
+def train_numpy_vae_38(params, x, epochs, lr=1e-3, batch_size=128, seed=0):
+    """Train params in place with mylearn.optim.Adam on the flat list [W1, b1, W2, b2, ...] of the encoder then the
+    decoder; rng = np.random.default_rng(seed): each epoch, rng.permutation(N), then for each mini-batch
+    eps = rng.standard_normal((n, d)). Returns the list of the mean losses of each epoch."""
+    raise NotImplementedError("train_numpy_vae_38")'''
+
+SOLUTION_38D = r'''def numpy_vae_loss_38(params, x, eps):
+    """One forward and backward pass of the NumPy VAE on the batch x (n, 784), with the noise eps (n, d) given,
+    built on encode_38, sample_and_kl_38 and decode_rec_38; loss = rec + kl. Returns (loss, rec, kl, grads),
+    grads = {"enc": [(dW, db), ...], "dec": [(dW, db), ...]} like params."""
+    backward, vae = mylearn.nn.backward, mylearn.vae
+    n = len(x)
+    mu, log_var, cache_enc = encode_38(params, x)
+    z, kl = sample_and_kl_38(mu, log_var, eps)
+    rec, dlogits, cache_dec = decode_rec_38(params, z, x)
     grads_dec, dz = backward.mlp_backward(dlogits, cache_dec, params["dec"], activation_derivative=_relu_derivative_38,
                                           return_input_grad=True)
-    dmu, dlog_var = vae.reparameterize_backward(dz, eps, log_var)           # through z
-    gmu, glog_var = vae.gaussian_kl_grad(mu, log_var)                       # through the KL, averaged over the batch
+    dmu, dlog_var = vae.reparameterize_backward(dz, eps, log_var)           # first path: through z
+    gmu, glog_var = vae.gaussian_kl_grad(mu, log_var)                       # second path: the KL (a sum: / n)
     dh = np.concatenate([dmu + gmu / n, dlog_var + glog_var / n], axis=1)
     grads_enc = backward.mlp_backward(dh, cache_enc, params["enc"], activation_derivative=_relu_derivative_38)
     return rec + kl, rec, kl, {"enc": grads_enc, "dec": grads_dec}
@@ -2856,51 +3144,21 @@ def train_numpy_vae_38(params, x, epochs, lr=1e-3, batch_size=128, seed=0):
         losses.append(total / len(x))
     return losses'''
 
-TODO_38 = r'''def _relu_38(z):
-    return np.maximum(z, 0.0)
-
-
-def _relu_derivative_38(z):
-    return (z > 0).astype(float)
-
-
-''' + TODO_38
-
-CHECK_38 = r'''with checked("25.38"):
+CHECK_38D = r'''with checked("25.38"):                     # step 4 of 4: the backward pass and the loop
     params_38 = init_numpy_vae_38(n_latent=3, hidden=16, seed=1)
-    if returned("25.38", "init_numpy_vae_38", params_38):
-        shapes_38 = {k: [(W.shape, b.shape) for W, b in v] for k, v in params_38.items()}
-        verdict("25.38", shapes_38 == {"enc": [((784, 16), (16,)), ((16, 6), (6,))], "dec": [((3, 16), (16,)), ((16, 784), (784,))]},
-                "init_numpy_vae_38(3, 16) : les formes attendues.", f"formes reçues : {shapes_38}.")
-        x_38 = X_MNIST[:5].astype(np.float64)
-        eps_38 = np.random.default_rng(2).standard_normal((5, 3))
-        result_38 = numpy_vae_loss_38(params_38, x_38, eps_38)
-        if returned("25.38", "numpy_vae_loss_38", result_38):
-            loss_38, rec_38, kl_38, grads_38 = result_38
-            # the same VAE in PyTorch, float64, with copies of the weights: its autograd gives the reference
-            tp_38 = {k: [(torch.tensor(W, requires_grad=True), torch.tensor(b, requires_grad=True)) for W, b in v]
-                     for k, v in params_38.items()}
-            def _mlp_38(a, layers):
-                for i, (W, b) in enumerate(layers):
-                    a = a @ W + b
-                    if i < len(layers) - 1:
-                        a = torch.relu(a)
-                return a
-            xt_38 = torch.tensor(x_38)
-            h_38 = _mlp_38(xt_38, tp_38["enc"])
-            mu_t38, lv_t38 = h_38[:, :3], h_38[:, 3:]
-            logits_t38 = _mlp_38(mu_t38 + torch.exp(0.5 * lv_t38) * torch.tensor(eps_38), tp_38["dec"])
-            rec_t38 = F.binary_cross_entropy_with_logits(logits_t38, xt_38, reduction="sum") / 5
-            kl_t38 = (0.5 * (mu_t38 ** 2 + torch.exp(lv_t38) - 1 - lv_t38)).sum(dim=1).mean()
-            (rec_t38 + kl_t38).backward()
-            same("25.38", "(loss, rec, kl) contre le même VAE en PyTorch", [loss_38, rec_38, kl_38],
-                 [(rec_t38 + kl_t38).item(), rec_t38.item(), kl_t38.item()], rtol=1e-8)
-            for part_38 in ("enc", "dec"):
-                for i_38, ((dW_38, db_38), (W_t, b_t)) in enumerate(zip(grads_38[part_38], tp_38[part_38])):
-                    same("25.38", f"dW de la couche {i_38} de {part_38} contre torch.autograd", dW_38, W_t.grad.numpy(),
-                         rtol=1e-6, atol=1e-10)
-                    same("25.38", f"db de la couche {i_38} de {part_38} contre torch.autograd", db_38, b_t.grad.numpy(),
-                         rtol=1e-6, atol=1e-10)
+    result_38 = numpy_vae_loss_38(params_38, X_38, EPS_38)
+    if returned("25.38", "numpy_vae_loss_38", result_38):
+        loss_38, rec_38, kl_38, grads_38 = result_38
+        twin_38 = torch_vae_38(params_38, X_38, EPS_38)
+        (twin_38["rec"] + twin_38["kl"]).backward()
+        same("25.38", "marche 4 : (loss, rec, kl) contre le même VAE en PyTorch", [loss_38, rec_38, kl_38],
+             [(twin_38["rec"] + twin_38["kl"]).item(), twin_38["rec"].item(), twin_38["kl"].item()], rtol=1e-8)
+        for part_38 in ("dec", "enc"):                    # the decoder first: its gradients come before dz
+            for i_38, ((dW_38, db_38), (W_t, b_t)) in enumerate(zip(grads_38[part_38], twin_38["leaves"][part_38])):
+                same("25.38", f"marche 4 : dW de la couche {i_38} de {part_38} contre torch.autograd", dW_38,
+                     W_t.grad.numpy(), rtol=1e-6, atol=1e-10)
+                same("25.38", f"marche 4 : db de la couche {i_38} de {part_38} contre torch.autograd", db_38,
+                     b_t.grad.numpy(), rtol=1e-6, atol=1e-10)
     # the training loop, against its contract: one epoch on 300 images, mini-batches of 100
     mine_38 = init_numpy_vae_38(n_latent=3, hidden=16, seed=1)
     got_38 = train_numpy_vae_38(mine_38, X_MNIST[:300], 1, batch_size=100, seed=4)
@@ -2916,10 +3174,28 @@ CHECK_38 = r'''with checked("25.38"):
             loss_r38, _, _, grads_r38 = numpy_vae_loss_38(ref_38, xb_38, rng_38.standard_normal((100, 3)))
             opt_38.step([g for part in ("enc", "dec") for layer in grads_r38[part] for g in layer])
             total_38 += loss_r38 * 100
-        same("25.38", "train_numpy_vae_38 : la loss de l'epoch (rng.permutation, puis un eps par mini-batch)", got_38,
-             [total_38 / 300], rtol=1e-8)
-        same("25.38", "train_numpy_vae_38 : les poids du décodeur après une epoch, mis à jour sur place", mine_38["dec"][1][0],
-             ref_38["dec"][1][0], rtol=1e-8, atol=1e-12)'''
+        same("25.38", "marche 4 : train_numpy_vae_38, la loss de l'epoch (rng.permutation, puis un eps par mini-batch)",
+             got_38, [total_38 / 300], rtol=1e-8)
+        same("25.38", "marche 4 : train_numpy_vae_38, les poids du décodeur après une epoch, mis à jour sur place",
+             mine_38["dec"][1][0], ref_38["dec"][1][0], rtol=1e-8, atol=1e-12)'''
+
+STEP_38B_MD = (r"#### 25.38 · marche 2 sur 4 : la reparamétrisation et la KL" "\n\n"
+               r"`sample_and_kl_38(mu, log_var, eps)` : le tirage $\mathbf{z} = \boldsymbol{\mu} + "
+               r"e^{\frac{1}{2}\log\boldsymbol{\sigma}^2} \odot \boldsymbol{\varepsilon}$ avec le bruit **donné**, et "
+               r"la KL moyenne sur le batch par ta `mylearn.vae.gaussian_kl` (25.29). La vérification la compare à "
+               r"PyTorch sur des $\boldsymbol{\mu}$ et des $\log\boldsymbol{\sigma}^2$ à elle : elle ne dépend pas de "
+               r"la marche 1.")
+STEP_38C_MD = (r"#### 25.38 · marche 3 sur 4 : le décodeur et la reconstruction" "\n\n"
+               r"`decode_rec_38(params, z, x)` : les logits du décodeur, le terme de reconstruction (cross-entropy "
+               r"binaire **sommée** sur les pixels, moyennée sur le batch) et son gradient par rapport aux logits. La "
+               r"vérification utilise un décodeur à elle : elle ne dépend pas des marches 1 et 2.")
+STEP_38D_MD = (r"#### 25.38 · marche 4 sur 4 : la passe arrière et la boucle" "\n\n"
+               r"`numpy_vae_loss_38` enchaîne tes trois marches, puis remonte le gradient : le décodeur "
+               r"(`mlp_backward(..., return_input_grad=True)` rend aussi le gradient de $\mathbf{z}$), la "
+               r"reparamétrisation (`reparameterize_backward`, 25.28), la KL (`gaussian_kl_grad`, 25.29 : le gradient "
+               r"d'une somme sur le batch, à diviser par $n$), puis l'encodeur. `train_numpy_vae_38` est la boucle "
+               r"Adam du contrat. La vérification compare ta loss et **tous** tes gradients à `torch.autograd`, puis "
+               r"ta boucle à une epoch refaite pas à pas.")
 
 EXPERIMENT_38 = r'''with checked("25.38"):
     EPOCHS_38 = 5 if FAST_MODE else 30
@@ -2973,8 +3249,11 @@ CHECK_39 = r'''with checked("25.39"):
     model_39 = make_denoiser_39()
     if returned("25.39", "make_denoiser_39", model_39):
         count_39 = n_params(model_39)
+        layers_39 = {name: sum(p.numel() for p in m.parameters(recurse=False)) for name, m in model_39.named_modules()
+                     if any(True for _ in m.parameters(recurse=False))}
         if count_39 > MAX_PARAMS_39:
-            print(f"❌ Ex 25.39 : {count_39:,d} paramètres, plus que les {MAX_PARAMS_39:,d} permis.")
+            challenge_report("25.39", "nombre de paramètres", count_39, MAX_PARAMS_39, higher_is_better=False,
+                             params=layers_39, see="25.27 (les convolutions à stride, sans couche dense)")
             raise StopCheck
         start_39 = time.perf_counter()
         train_39(model_39.to(DEVICE), X_FASHION)
@@ -2983,9 +3262,19 @@ CHECK_39 = r'''with checked("25.39"):
         print(f"{count_39:,d} paramètres · entraînement {seconds_39:.0f} s · PSNR de validation {val_39:.2f} dB "
               f"(images bruitées : {psnr(VAL_CLEAN_B, VAL_NOISY_B):.2f} dB)")
         if seconds_39 > MAX_SECONDS_39:
-            print(f"❌ Ex 25.39 : l'entraînement a duré plus de {MAX_SECONDS_39} s.")
+            challenge_report("25.39", "durée d'entraînement", seconds_39, MAX_SECONDS_39, higher_is_better=False,
+                             unit="s", digits=0, hints=["moins d'epochs, ou une partie de X_FASHION seulement : mesure "
+                                                        "d'abord une epoch, puis multiplie"])
         elif val_39 < GOAL_39:
-            print(f"❌ Ex 25.39 : il faut au moins {GOAL_39} dB sur la validation avant de révéler le test.")
+            challenge_report("25.39", "PSNR de validation", val_39, GOAL_39, unit="dB", digits=2, params=layers_39,
+                             hints=[(count_39 < MAX_PARAMS_39 / 3, "tu utilises moins d'un tiers du budget de "
+                                     "paramètres : des couches plus larges ont de la marge"),
+                                    (seconds_39 < MAX_SECONDS_39 / 3, f"ton entraînement a pris {seconds_39:.0f} s sur "
+                                     f"{MAX_SECONDS_39} : plus d'images ou d'epochs tiennent dans le budget"),
+                                    "un pooling jette la moitié de la résolution à chaque étage : un débruiteur n'a "
+                                    "pas besoin de comprimer"],
+                             see="25.26, 25.27")
+            print("Le test caché ne se révèle qu'une fois la validation au-dessus de l'objectif.")
         else:
             REVEALED_39 = globals().setdefault("REVEALED_39", psnr(TEST_CLEAN_39, reconstruct(model_39, TEST_NOISY_39)))
             print(f"test (révélé une fois par session ; un nouvel essai affiche la même valeur) : {REVEALED_39:.2f} dB")
@@ -3063,7 +3352,13 @@ b) pour `VAE_C`, la même question ;
 c) **plus de la moitié** des images de `VAE_C` sont-elles reconnues avec confiance (probabilité > 0,9) ?""",
        given=GIVEN_31, todo=TODO_31, solution=SOLUTION_31, hypothesis=True, record=RECORD_31,
        after=[("code", guarded(EXPERIMENT_31, ["ae_top_31", "vae_top_31", "vae_conf_31"],
-                               "⏳ Ex 25.31 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex 25.31 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured={"ae_top_31": ('top_31["AE_DEEP"]', 'lambda v: "vrai" if v > 0.2 else "faux"',
+                                                       'unit="%"'),
+                                         "vae_top_31": ('top_31["VAE_C"]', 'lambda v: "vrai" if v > 0.2 else "faux"',
+                                                        'unit="%"'),
+                                         "vae_conf_31": ('confident_31["VAE_C"]',
+                                                         'lambda v: "vrai" if v > 0.5 else "faux"', 'unit="%"')})),
               ("md", "Dans tes notes : que t'apprend la répartition des chiffres prédits sur ce que les tirages "
                      "rencontrent dans l'espace latent de `AE_DEEP` (compare les normes affichées) ? Pourquoi un "
                      "classifieur peut-il être « sûr de lui » sur une tache ? Qu'est-ce qui limite la netteté des "
@@ -3140,7 +3435,8 @@ Dans tes notes : que faudrait-il encore livrer avec ce fichier pour qu'une autre
 La vérification compare ta fonction à un entraînement fait à la main sur un cas d'essai. La cellule suivante lance les quatre entraînements (4 epochs en mode rapide, une trentaine de secondes), trace la reconstruction en fonction de la KL, et montre les reconstructions et des tirages pour chaque $\beta$.
 
 Dans tes notes : comment la reconstruction et la KL évoluent-elles avec $\beta$ ? Que deviennent les images générées, et les reconstructions ? Combien de latents restent actifs à $\beta = 16$, et qu'est-ce que cela dit du code ? Quel $\beta$ choisirais-tu pour un générateur, et pour un détecteur d'anomalies ?""",
-       todo=TODO_36, check=CHECK_36, solution=SOLUTION_36 + "\n\n\n" + CHECK_36, after=[("code", EXPERIMENT_36)]),
+       todo=TODO_36, check=CHECK_36, solution=SOLUTION_36 + "\n\n\n" + CHECK_36,
+       after=[("code", EXPERIMENT_36), ("md", BETA_MD), ("code", BETA_CELL)]),
 
     Ex("25.37", "🔬", 3, 45, "Détecter des anomalies par l'erreur de reconstruction",
        "utiliser l'erreur de reconstruction comme score d'anomalie, la mesurer par la ROC-AUC, et en voir la limite.",
@@ -3159,20 +3455,30 @@ Dans tes notes : les 7 sont-ils faciles à repérer, et les vêtements ? Que se 
        todo=TODO_37, check=CHECK_37, solution=SOLUTION_37 + "\n\n\n" + CHECK_37, after=[("code", EXPERIMENT_37)]),
 
     Ex("25.38", "🔨", 4, 150, "Un VAE entièrement en NumPy avec mylearn",
-       "assembler un VAE complet avec ta librairie (couches, passe arrière, Adam, `vae.py`) et vérifier sa passe arrière.",
+       "assembler un VAE complet avec ta librairie (couches, passe arrière, Adam, `vae.py`) et vérifier sa passe arrière, en quatre marches.",
        "Ex 25.28 · Ex 25.29 · ch. 18 (Ex 18.14, `mlp_backward`) · ch. 19 (Adam) · fiche §25.9.2", thread="MNIST",
        tracks="M, C", mylearn="vae.py, nn/layers.py, nn/backward.py, optim.py",
        body=r"""Tout ce qu'il faut pour un VAE est déjà dans ta librairie : `init_mlp` et `mlp_forward` (ch. 16), `binary_cross_entropy_with_logits` et `mlp_backward` (ch. 18), `Adam` (ch. 19), et `vae.py`. Tu l'assembles **sans nouvelle fonction de librairie** : un encodeur `784 → hidden → 2d` (ReLU au milieu ; les $d$ premières sorties sont $\boldsymbol{\mu}$, les $d$ suivantes $\log\boldsymbol{\sigma}^2$), un décodeur `d → hidden → 784` (des logits).
 
-**Contrat**
+Le travail se fait en **quatre marches**, chacune avec sa vérification : 1) l'encodeur, 2) la reparamétrisation et la KL, 3) le décodeur et la reconstruction, 4) la passe arrière complète et la boucle. Chaque vérification compare ta marche au même calcul fait par PyTorch (`torch_vae_38`, cellule ci-dessous, `float64`, mêmes poids, même `eps`) : un blocage se voit à la marche où il se produit. Les marches 2 et 3 se vérifient sans les précédentes.
+
+**Contrat** (les docstrings des cellules disent le reste)
 - `init_numpy_vae_38(n_latent=8, hidden=128, seed=0)` rend `{"enc": init_mlp([784, hidden, 2 * n_latent], rng=rng), "dec": init_mlp([n_latent, hidden, 784], rng=rng)}`, avec **un seul** `rng = np.random.default_rng(seed)`, l'encodeur d'abord ;
-- `numpy_vae_loss_38(params, x, eps)` fait une passe avant et une passe arrière sur le batch `x` `(n, 784)`, avec le bruit `eps` `(n, d)` **donné** : `z = mu + exp(0.5 log_var) * eps` ; `rec` = la cross-entropy binaire des logits **sommée** sur les pixels et moyennée sur le batch ; `kl` = la moyenne sur le batch de `gaussian_kl` ; `loss = rec + kl` ; elle rend `(loss, rec, kl, grads)`, avec `grads = {"enc": [(dW, db), ...], "dec": [(dW, db), ...]}` comme `params` ; la ReLU et sa dérivée sont `_relu_38` et `_relu_derivative_38` (données dans la cellule) ;
+- `numpy_vae_loss_38(params, x, eps)` fait une passe avant et une passe arrière sur le batch `x` `(n, 784)`, avec le bruit `eps` `(n, d)` **donné** : `rec` = la cross-entropy binaire des logits **sommée** sur les pixels et moyennée sur le batch ; `kl` = la moyenne sur le batch de `gaussian_kl` ; `loss = rec + kl` ; elle rend `(loss, rec, kl, grads)`, avec `grads = {"enc": [(dW, db), ...], "dec": [(dW, db), ...]}` comme `params` ; la ReLU et sa dérivée sont `_relu_38` et `_relu_derivative_38` (données) ;
 - `train_numpy_vae_38(params, x, epochs, lr=1e-3, batch_size=128, seed=0)` entraîne `params` sur place avec `mylearn.optim.Adam` sur la liste à plat `[W1, b1, W2, b2, ...]` de l'encodeur puis du décodeur ; `rng = np.random.default_rng(seed)` : à chaque epoch `rng.permutation(N)`, puis pour chaque mini-batch `eps = rng.standard_normal((n, d))` ; elle rend la liste des losses moyennes de chaque epoch.
 
-La vérification construit le même petit VAE en PyTorch (`float64`, poids copiés, même `eps`) et compare ta loss et **tous** tes gradients à `torch.autograd`, avant tout entraînement. La cellule suivante entraîne ton VAE NumPy (5 epochs sur 5 000 chiffres en mode rapide) et décode des codes tirés de $\mathcal{N}(\mathbf{0}, \mathbf{I})$.
+#### 25.38 · marche 1 sur 4 : l'encodeur
+
+`init_numpy_vae_38`, puis `encode_38(params, x)` : $\boldsymbol{\mu}$, $\log\boldsymbol{\sigma}^2$ et le cache de `mlp_forward`, qui servira à la marche 4.
+
+Après la marche 4, la dernière cellule entraîne ton VAE NumPy (5 epochs sur 5 000 chiffres en mode rapide) et décode des codes tirés de $\mathcal{N}(\mathbf{0}, \mathbf{I})$.
 
 Dans tes notes : par où le gradient arrive-t-il sur $\boldsymbol{\mu}$ et sur $\log\boldsymbol{\sigma}^2$ (deux chemins) ? Pourquoi la vérification contre `torch.autograd` passe-t-elle **avant** l'entraînement ? Combien de temps prend une epoch, face au VAE PyTorch ?""",
-       todo=TODO_38, check=CHECK_38, solution=SOLUTION_38 + "\n\n\n" + CHECK_38, after=[("code", EXPERIMENT_38)]),
+       given=GIVEN_38, todo=TODO_38A, check=CHECK_38A, solution=SOLUTION_38A + "\n\n\n" + CHECK_38A,
+       after=[("md", STEP_38B_MD), ("todo", TODO_38B), ("check", CHECK_38B), ("solution", SOLUTION_38B + "\n\n\n" + CHECK_38B),
+              ("md", STEP_38C_MD), ("todo", TODO_38C), ("check", CHECK_38C), ("solution", SOLUTION_38C + "\n\n\n" + CHECK_38C),
+              ("md", STEP_38D_MD), ("todo", TODO_38D), ("check", CHECK_38D), ("solution", SOLUTION_38D + "\n\n\n" + CHECK_38D),
+              ("code", EXPERIMENT_38)]),
 
     Ex("25.39", "🏆", 4, 120, "Défi débruitage Fashion-MNIST : le meilleur PSNR sous contrainte",
        "concevoir et entraîner un débruiteur de vêtements qui atteint un PSNR fixé, sous contraintes de taille et de temps.",
@@ -3199,20 +3505,20 @@ NEXT_SESSION: list = []
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 25.Q1 à 25.Q12, 25.R1 à 25.R3, 25.1 à 25.4, 25.6, 25.7 | vérifier tes réponses courtes | "
-            "🧠 🔁 ✏️ ∂ | ★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 25.Q1 à 25.Q12, 25.R1 à 25.R3, 25.1 à 25.4, 25.6, 25.7 | tes réponses courtes (en fin de "
+                "notebook) | 🧠 🔁 ✏️ ∂ | ★ à ★★★ | |")
     if not PARTS:
         rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
                  for key, ids, title in NEXT_SESSION]
     if kind == "exercise":
         title = "# 25 · Autoencodeurs et VAE — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La mise en bouche montre la destination, sans rien écrire ; les deux manipulations 🎛️ (parties A et "
+               "C) aussi. La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux "
+               "exercices papier. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
@@ -3265,9 +3571,12 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

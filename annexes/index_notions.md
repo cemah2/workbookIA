@@ -1339,7 +1339,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *grid* → voir [grille (d'hypothèses)](#g)
 - *grid search* → voir [recherche en grille](#r)
 - **GridSearchCV** — enseignée : [ch. 15, 15.9.3 · La recherche en grille][s338] · exercices : 13.18, 15.1, 15.8, 15.18, 15.22, 15.24, 15.28, 15.31, 15.Q10, CP3.1 (+ 7) · réutilisée : ch. 24
-- **grille (d'hypothèses)** (*grid*) — enseignée : [ch. 0A, 100.6.6 · `itertools` et `heapq` (aperçu)][s223] ; [ch. 4, Compléments (2) : la limite continue, la loi Beta][s222] · exercices : 0A.46, 4.19, 9.7, 9.26, 15.1, 15.20, 15.E2, 15.Q10, CP3.14, 18.R2 (+ 60) · réutilisée : ch. 19
+- **grille (d'hypothèses)** (*grid*) — enseignée : [ch. 0A, 100.6.6 · `itertools` et `heapq` (aperçu)][s223] ; [ch. 4, Compléments (2) : la limite continue, la loi Beta][s222] · exercices : 0A.46, 4.19, 9.7, 9.26, 15.1, 15.20, 15.E2, 15.Q10, CP3.14, 18.R2 (+ 61) · réutilisée : ch. 19
 - *ground truth* → voir [vérité terrain](#v)
 - *group k-fold* → voir [découpage par groupes](#d)
 - **group norm** (*group normalization*) — enseignée : [ch. B5, Un bloc résiduel conditionné par le pas][s629] · exercices : B5.21, B5.Q6
