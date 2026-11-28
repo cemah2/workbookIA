@@ -754,7 +754,7 @@ Le **bloc résiduel** de He et coll. (2016) est l'architecture à branches la pl
 
 $$\mathbf{y} = F(\mathbf{x}) + \mathbf{x}, \qquad \frac{\partial \mathbf{y}}{\partial \mathbf{x}} = \frac{\partial F}{\partial \mathbf{x}} + \mathbf{I}.$$
 
-Dans un réseau de vingt blocs, le gradient qui remonte de la sortie vers l'entrée est un produit de vingt facteurs. Sans raccourci, chaque facteur est souvent plus petit que 1 et le produit fond (le gradient qui s'évanouit du ch. 22) ; avec raccourcis, chaque facteur vaut $1 + \partial F / \partial x$, proche de 1, et le gradient arrive encore à l'entrée. C'est le même « chemin additif » que la mémoire $c_t$ du LSTM (ch. 22).
+Dans un réseau de vingt blocs, le gradient qui remonte de la sortie vers l'entrée est un produit de vingt facteurs. Sans raccourci, chaque facteur est souvent plus petit que 1 et le produit fond (le gradient qui s'évanouit du ch. 22) ; avec raccourcis, chaque facteur vaut $1 + \partial F / \partial x$ ; quand $\partial F / \partial x$ est petit, positif ou négatif (ici entre −0,1 et +0,08), le facteur reste proche de 1, un peu au-dessus ou un peu au-dessous, et le produit des vingt (0,76 dans l'animation) ne fond pas : le gradient arrive encore à l'entrée. C'est le même « chemin additif » que la mémoire $c_t$ du LSTM (ch. 22).
 
 ![Deux réseaux de vingt blocs ; le gradient remonte de la sortie vers l'entrée, une barre par bloc : sans raccourcis, il est multiplié à chaque bloc par un facteur plus petit que 1 et vaut 1,4 millième à l'entrée ; avec raccourcis, chaque facteur est proche de 1 et il vaut encore 0,76 à l'entrée](figures/anim_residuel.gif)
 

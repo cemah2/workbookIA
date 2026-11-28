@@ -461,7 +461,7 @@ Une fonction `fit()` réunit les deux et garde l'historique, un dictionnaire de 
 >
 > </details>
 
-> ⚠️ **Piège classique — `model.eval()` ne coupe pas les gradients** — `model.eval()` change seulement le comportement de certaines couches (le dropout ne coupe plus rien, la batchnorm utilise ses statistiques glissantes, ch. 20). Les gradients sont coupés par `torch.no_grad()` ou `torch.inference_mode()`. Oublier le premier fausse les prédictions d'un modèle qui a du dropout ou de la batchnorm ; oublier le second gaspille de la mémoire et du temps. À l'inférence, on fait les deux ; et l'on revient à `model.train()` avant l'epoch suivante.
+> ⚠️ **Piège classique — `model.eval()` ne coupe pas les gradients** — Oublier `model.eval()` fausse les prédictions d'un modèle qui a du dropout ou de la batchnorm ; oublier `torch.no_grad()` ou `torch.inference_mode()`, seuls à couper les gradients, gaspille de la mémoire et du temps. À l'inférence, on fait les deux ; et l'on revient à `model.train()` avant l'epoch suivante.
 
 ## 23.8 · Entraîner et utiliser un modèle ⏩
 

@@ -1026,7 +1026,11 @@
     "maths",
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "predictions": [
+    "22.19a",
+    "22.19b"
+   ]
   },
   {
    "id": "22.20",

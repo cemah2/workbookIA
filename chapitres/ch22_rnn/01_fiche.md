@@ -138,12 +138,12 @@ La cellule travaille en deux temps : l'entrée et l'état courant sont **combin�
 >
 > </details>
 
-$$h_t = \tanh\!\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\big), \qquad t = 1, \dots, T,$$
-avec un état de départ $h_0$ (des zéros, le plus souvent) ; vecteurs lignes et formes des matrices : voir l'encadré des conventions au §22.4.1. La sortie de la cellule au pas $t$ est $h_t$ lui-même ; si l'on veut autre chose (une prédiction, des probabilités), on ajoute une couche dense **après** la cellule. La tanh compte : sans elle, la cellule serait un simple filtre linéaire, une somme des entrées passées multipliées par des puissances de $W_{hh}$.
-
 ![Une cellule h_t = tanh(0,7 x_t + 0,3 h_t−1) déroulée sur trois pas : les entrées 1, 1, −1 donnent h3 = −0,45 ; les mêmes valeurs dans l'ordre −1, 1, 1 donnent h3 = 0,69](figures/anim_cellule_scalaire.gif)
 
 *Suis l'état vert d'une case à l'autre : chaque pas réutilise le précédent, la formule se remplit de ses nombres ; puis les mêmes trois valeurs dans un autre ordre donnent un autre état final. — [version fixe](figures/anim_cellule_scalaire.png)*
+
+$$h_t = \tanh\!\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\big), \qquad t = 1, \dots, T,$$
+avec un état de départ $h_0$ (des zéros, le plus souvent) ; vecteurs lignes et formes des matrices : voir l'encadré des conventions au §22.4.1. La sortie de la cellule au pas $t$ est $h_t$ lui-même ; si l'on veut autre chose (une prédiction, des probabilités), on ajoute une couche dense **après** la cellule. La tanh compte : sans elle, la cellule serait un simple filtre linéaire, une somme des entrées passées multipliées par des puissances de $W_{hh}$.
 
 **Enroulé et déroulé.** Le schéma **enroulé** (*rolled*) montre la cellule une fois, avec sa boucle ; le schéma **déroulé** (*unrolled*) dessine une copie par **pas de temps** (*time step*) : les valeurs successives d'une feature (la carte du chapitre, après « L'essentiel »). Ces copies sont **la même cellule**, avec **les mêmes poids** : déroulé, un RNN est un réseau profond de $T$ couches qui partagent leurs poids, ce qui lui permet de lire une séquence de n'importe quelle longueur avec un nombre fixe de paramètres.
 
@@ -195,8 +195,9 @@ $$\frac{\partial L}{\partial W_{hh}} = \sum_{t=1}^{T} \frac{\partial L}{\partial
 
 **Le gradient qui s'évanouit.** Le problème vient de la façon dont le gradient remonte d'un pas à l'autre. Avec $h_k = \tanh(a_k)$ et $a_k = x_k W_{ih} + h_{k-1} W_{hh} + b$, la règle de la chaîne donne, d'un pas au précédent, la jacobienne (ch. 17) $J_k = \frac{\partial h_k}{\partial h_{k-1}} = \operatorname{diag}(1 - h_k^2)\,W_{hh}^\top$ (ses lignes sont les composantes de $h_k$, ses colonnes celles de $h_{k-1}$) ; d'un pas $t$ au pas $T$, on multiplie $T - t$ de ces matrices, dans l'ordre :
 $$\frac{\partial h_T}{\partial h_t} = J_T\,J_{T-1} \cdots J_{t+1}, \qquad J_k = \operatorname{diag}\!\big(1 - h_k^2\big)\, W_{hh}^\top .$$
+Avec une seule valeur d'état, $J_k = (1 - h_k^2)\,w_{hh}$ est un simple nombre : pour $w_{hh} = 0{,}8$ et $h_k \approx 0{,}5$, $J_k = 0{,}75 \times 0{,}8 = 0{,}6$ à chaque pas, et $0{,}6^{20} \approx 4 \times 10^{-5}$.
 Le gradient de la loss, un vecteur ligne, remonte d'un pas en se multipliant à droite : $\frac{\partial L}{\partial h_{k-1}} = \frac{\partial L}{\partial h_k} J_k$, plus ce que la loss doit directement à $h_{k-1}$.
-Chaque facteur $1 - h_k^2$ est entre 0 et 1 (la dérivée de tanh, ch. 17), plus petit encore quand la cellule sature. Avec des facteurs d'environ 0,7, ce que la sortie au pas $T$ doit à une entrée lointaine ne laisse plus qu'une trace infime dans le gradient : c'est le **gradient évanescent** (*vanishing gradient*). À l'inverse, des facteurs d'environ 1,2 donnent $1{,}2^{20} \approx 38$ : le gradient **explose** (*exploding gradient*), et un seul pas de descente peut projeter les poids très loin.
+Chaque facteur $1 - h_k^2$ est entre 0 et 1 (la dérivée de tanh, ch. 17), plus petit encore quand la cellule sature. Avec des facteurs d'environ 0,7, ce que la sortie au pas $T$ doit à une entrée lointaine ne laisse plus qu'une trace infime dans le gradient : c'est le **gradient évanescent** (*vanishing gradient*). À l'inverse, des facteurs d'environ 1,2 donnent, du pas 20 au pas 1 (19 facteurs), $1{,}2^{19} \approx 32$ : le gradient **explose** (*exploding gradient*), et un seul pas de descente peut projeter les poids très loin.
 
 > 🧮 **Rappel maths — un produit de nombreux facteurs** — Si chaque facteur vaut $q$, le produit de $n$ facteurs vaut $q^n$ (0B, suites géométriques) : il tend vers 0 si $|q| < 1$, il explose si $|q| > 1$, et la frontière est très étroite (0,95 et 1,05 donnent, après 100 pas, environ 0,006 et 131). Pour des matrices, le rôle de $|q|$ est tenu par la plus grande **valeur singulière** de $W_{hh}$ (le facteur par lequel la matrice peut le plus allonger un vecteur) : si elle est inférieure à 1, une tanh ne pouvant que réduire, le gradient s'évanouit sûrement (R. Pascanu, T. Mikolov et Y. Bengio, 2013).
 
@@ -371,8 +372,6 @@ Depuis 2017, trois familles se partagent les séquences.
 - Les **Transformers** remplacent la récurrence par l'**attention** : chaque position regarde directement toutes les autres ; leur coût grandit comme le carré de la longueur, et ils gardent en mémoire tout le contexte pour générer.
 - Les **modèles à espace d'états** (*state space models*, SSM), de S4 (A. Gu, K. Goel et C. Ré, 2022) à **Mamba** (A. Gu et T. Dao, 2023), reprennent une **récurrence**, mais **linéaire** : elle se calcule en parallèle pendant l'entraînement (par un balayage, *scan*, ou une convolution), et pas à pas avec une mémoire de taille fixe pour générer ; leur coût est linéaire en la longueur de la séquence.
 - Des **RNN modernisés** : xLSTM (M. Beck et coll., 2024), minLSTM et minGRU (L. Feng et coll., 2024) changent les portes ou leur dépendance à $h_{t-1}$ pour se calculer, eux aussi, par un balayage parallèle.
-
-> 🕰️ **Mise à jour (2026) — les modèles à espace d'états** — **En 2018 :** ils n'existaient pas sous cette forme. · **Aujourd'hui :** S4 puis Mamba montrent qu'une récurrence linéaire, à portes dépendantes de l'entrée dans Mamba, rivalise avec les Transformers sur de très longues séquences, en temps linéaire. · **Faut-il quand même l'apprendre ?** Non, pas dans ce chapitre : une mention pour situer les RNN ; l'idée d'un état qui résume le passé est la même. · *Source :* [Gu et Dao, 2023](https://arxiv.org/abs/2312.00752).
 
 ## Les pièges classiques ⚠️ (récapitulatif)
 

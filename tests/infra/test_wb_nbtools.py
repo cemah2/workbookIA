@@ -832,6 +832,12 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     text = out(capsys)
     assert "l'entraînement est déjà parfait, l'écart vient de la variance ; baisse γ ou C." in text
     assert "n'apprend pas assez" not in text and "epochs" not in text
+    # VR V6 (24.31): a small model that lacks capacity is never told to shrink its biggest layer
+    challenge_report("24.31", "accuracy de validation", 0.2248, 0.70, unit="%", train=0.2266, val=0.2248,
+                     params={"3 Conv2d": 4_640, "7 Linear": 778})
+    text = out(capsys)
+    assert "il n'apprend pas assez" in text and "ne réduis aucune couche" in text
+    assert "plus étroite" not in text and "pooling moyen global" not in text
 
 
 def test_untouched_answers_pending_while_the_given_function_is_unchanged(capsys, monkeypatch):

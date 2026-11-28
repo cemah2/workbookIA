@@ -333,6 +333,9 @@ def main(argv=None) -> int:
     os.environ.setdefault("WB_HEADLESS", "1")
     # the verdicts of these runs are nobody's progress: never written to mon_travail/suivi/checks.jsonl (wb.progress)
     os.environ.setdefault("WB_CHECKS_LOG", "0")
+    # one malloc arena per process: under a cap of the address space (prlimit --as), the arenas of glibc that torch
+    # threads open would otherwise reserve hundreds of MB each and end in a MemoryError (VL V6); inherited by the kernel
+    os.environ.setdefault("MALLOC_ARENA_MAX", "1")
     os.environ.setdefault("WB_ROOT", str(ROOT))
     engine = pick_engine(args.engine)
     runner = run_nbclient if engine == "nbclient" else run_inprocess

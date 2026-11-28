@@ -1194,7 +1194,11 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "predictions": [
+    "21.25a",
+    "21.25b"
+   ]
   },
   {
    "id": "21.26",
@@ -1215,7 +1219,11 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "predictions": [
+    "21.26a",
+    "21.26b"
+   ]
   },
   {
    "id": "21.27",

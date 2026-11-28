@@ -383,3 +383,16 @@ def test_a_missed_prediction_still_counts_as_done():
     rows[-1]["status"] = "wrong"
     assert progress.done_exercises("8", rows)["8.17"] is True
     assert progress.done_exercises("8", rows[:-1])["8.17"] is False          # one prediction not checked yet
+
+
+def test_the_predictions_of_an_experiment_count_once_checked():
+    """VL V6: 21.13 (🔮, two wrong predictions) was ticked, 21.26 (🔬, one wrong prediction, the code ✅) was not.
+    The answers that a contract lists in « predictions » count once checked, right or wrong, as those of a 🔮;
+    the other answers of a 🔬 must still be ✅."""
+    def row(ex_id, status):
+        return {"id": ex_id, "status": status, "t": "2026-11-28T10:00:00", "chapter": "21", "attempt": 1}
+    assert progress.chapter_data("21") and any(ex.get("predictions") == ["21.26a", "21.26b"]
+                                               for ex in progress.chapter_data("21")["exercises"])
+    done = progress.done_exercises("21", [row("21.26a", "correct"), row("21.26b", "wrong")])
+    assert done["21.26"] is True
+    assert progress.done_exercises("21", [row("21.26a", "correct")])["21.26"] is False      # one not made yet

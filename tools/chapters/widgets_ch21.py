@@ -7,7 +7,7 @@ checked) cell of both notebooks:
 - ``sizes`` (A5-02): the manipulation before 21.12, kernel size, stride, padding and dilation on a 9 × 9 image,
   the formula of the sizes recomputed in the title, the pixels that no window reads crossed out (four controls,
   beyond the rule of two sliders, because the storyboard asks for the four settings of the formula; the static
-  grid shows four fixed scenarios, one per lesson);
+  grid shows five fixed scenarios, one per lesson);
 - ``filter`` (A5-24): « dessine ton filtre » before 21.19, nine sliders, the sum of the weights and its sentence,
   the kernel applied to a photo and to a synthetic image (static: three fixed kernels);
 - ``learn`` (A5-15): « voir les filtres apprendre » after 21.22 (optional), the first convolution of a fresh
@@ -155,12 +155,13 @@ def draw_sizes(ax, k=3, stride=1, padding=0, dilation=1):
 
 SCENARIOS_EX = [dict(k=3, stride=1, padding=0, dilation=1),   # the output shrinks by k - 1
                 dict(k=3, stride=1, padding=1, dilation=1),   # p = (k - 1) / 2 keeps the size
+                dict(k=5, stride=1, padding=2, dilation=1),   # the same rule with k = 5 (question 1 b)
                 dict(k=5, stride=3, padding=0, dilation=1),   # the floor: the last row and column are never read
                 dict(k=3, stride=1, padding=0, dilation=2)]   # a dilated kernel covers 5 cells with 9 weights
 if wbw.is_interactive():
     wbw.explore(draw_sizes, k=[1, 3, 5, 7], stride=[1, 2, 3], padding=(0, 3), dilation=[1, 2, 3], size=(6.4, 6.4))
 else:
-    fig, axes = plt.subplots(1, 4, figsize=(15, 4.6), layout="constrained")
+    fig, axes = plt.subplots(1, 5, figsize=(18, 4.6), layout="constrained")
     for ax, setting in zip(axes, SCENARIOS_EX):
         draw_sizes(ax, **setting)
     plt.show()

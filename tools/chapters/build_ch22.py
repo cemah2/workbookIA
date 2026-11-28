@@ -2189,7 +2189,9 @@ PART_A.intro = (
     "core -q`.\n>\n"
     "> **Contrat commun** (vérifié par les tests de robustesse) : tes fonctions acceptent des listes comme des "
     "tableaux et ne modifient **jamais** leurs entrées ; un argument « entier » refuse un `bool` (`True` n'est pas un "
-    "nombre de pas) et toute valeur < 1, avec `ValueError`. Dans `rnn.py`, en plus : les résultats sont de "
+    "nombre de pas), un réel (`2.5`, et même `2.0`) et toute valeur < 1, avec `ValueError`. Dans `sequences.py`, en "
+    "plus : `decode` refuse des ids réels, booléens ou à deux axes ; `build_vocab` refuse un texte vide et un mot vide "
+    "`''` ; une série a un ou deux axes. Dans `rnn.py`, en plus : les résultats sont de "
     "**nouveaux** tableaux `float64` (même pour des entrées entières ou `float32`), jamais une vue d'un autre "
     "résultat ; les poids sont dans la disposition de `mylearn`, `W_ih` de forme `(D, kH)` et `W_hh` de forme "
     "`(H, kH)` (les `weight_ih.T` et `weight_hh.T` de PyTorch, $k$ = 1, 4 ou 3 blocs de $H$ colonnes, dans l'ordre de "
@@ -2502,7 +2504,10 @@ _NEW_29_PUBLIC = '''    elif public_29 > GOAL_29:
         ratios_29 = phase_report_29(preds_29, I86, I06)
         print("Le test caché n'est pas révélé tant que la période publique n'atteint pas l'objectif.")
         challenge_report("22.29", "rapport à la persistance sur la période publique", public_29, GOAL_29,
-                         higher_is_better=False, hints=phase_hints_29(ratios_29), see="22.23, 22.21")
+                         higher_is_better=False, see="22.23 (un LSTM sur 60 mois bat la persistance), 22.21 (découpage chronologique)",
+                         hints=[(public_29 > 1, "un rapport au-dessus de 1 : ta méthode fait pire que la persistance ; pars "
+                                 "d'elle (prévision = dernière valeur connue) et apprends seulement la correction à lui ajouter")]
+                         + phase_hints_29(ratios_29))
     else:
         phase_report_29(preds_29, I86, I06)'''
 _OLD_29_HIDDEN = '''        verdict("22.29", hidden_29 <= GOAL_29,

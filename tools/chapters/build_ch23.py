@@ -1235,7 +1235,8 @@ with checked("23.17"):
             refused_17 = False
         except Exception as error_17:                               # the safe loader refuses the unknown object
             refused_17 = True
-            print("   chargement refusé :", type(error_17).__name__, "-", str(error_17).splitlines()[0][:120])
+            print(f"   chargement refusé : {type(error_17).__name__} (le fichier contient autre chose que des tenseurs : "
+                  "c'est ce qu'on voulait)")
         good_17 = load_weights_17(WORK_DIR / "mlp_17.pt")
         ok_17 = point_17(3, refused_17 and not TRAP_17["ran"] and isinstance(good_17, dict)
                          and all(torch.equal(good_17[k], v) for k, v in model_17.state_dict().items()),

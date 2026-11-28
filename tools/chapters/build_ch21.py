@@ -2902,9 +2902,9 @@ _NEW_32_TEST = '''            if test_32 >= GOAL_32:
                                  params=params_32, hints=hints_32, see="21.23, 21.26")'''
 _OLD_32_COUNT = '''        count_32 = n_params(model_32)'''
 _NEW_32_COUNT = '''        count_32 = n_params(model_32)
-        params_32 = {name or type(m).__name__: sum(p.numel() for p in m.parameters(recurse=False))
+        params_32 = {f"{name} {type(m).__name__}".strip(): sum(p.numel() for p in m.parameters(recurse=False))
                      for name, m in model_32.named_modules() if any(True for _ in m.parameters(recurse=False))}
-        hints_32 = [(seconds_32 > 0.8 * TIME_LIMIT_32, "tu frôles le budget de temps : un réseau plus étroit ou moins d'epochs"),
+        hints_32 = [(seconds_32 > 0.8 * TIME_LIMIT_32, "plus de 80 % du budget de temps : c'est permis ; pour gagner en accuracy, une batchnorm ou un planning du learning rate valent mieux qu'une epoch de plus"),
                     (count_32 > 0.9 * MAX_PARAMS_32, "presque 100 000 paramètres : un pooling de plus avant la couche dense en libère")]'''
 _EX32 = _BY_ID["21.32"]
 for _old, _new in [(_OLD_32_TRAIN, _NEW_32_TRAIN), (_OLD_32_TEST, _NEW_32_TEST), (_OLD_32_COUNT, _NEW_32_COUNT)]:
@@ -2935,7 +2935,7 @@ def sizes_cells() -> list:
                "en gris, la bordure de zéros du padding ; une croix rouge, un pixel qu'**aucune** fenêtre ne lit. Le "
                "titre recalcule la formule des tailles avec les nombres en place. Quatre réglages, et non un ou deux, "
                "parce que ce sont les quatre lettres de la formule : touche-les **un à la fois**. "
-               "Dans un notebook exécuté sans curseurs (ou sur GitHub), tu vois quatre scénarios fixes.\n\n"
+               "Dans un notebook exécuté sans curseurs (ou sur GitHub), tu vois cinq scénarios fixes.\n\n"
                "1. Passe le padding de 0 à 1 avec k = 3 : que devient H_out ? Et avec k = 5, quel padding garde 9 ?\n"
                "2. Mets k = 5 et un stride de 3 : quelle rangée n'est jamais lue, et quelle partie de la formule le dit ?\n"
                "3. Mets k = 3 et une dilatation de 2 : combien de cases couvre le noyau, avec combien de poids ?"),
@@ -2964,7 +2964,10 @@ def teaser_cells() -> list:
                "*Regarde la crinière et les pattes : elles répondent au noyau des bords verticaux (rouge d'un côté, bleu "
                "de l'autre), le dos au noyau des bords horizontaux.*\n\n"
                "> À la fin du chapitre, tu auras écrit ceci toi-même : la convolution en NumPy (21.15), ces filtres "
-               "(21.19), puis des réseaux qui **apprennent** leurs noyaux (21.22)."),
+               "(21.19), puis des réseaux qui **apprennent** leurs noyaux (21.22).\n\n"
+               "*Au tout premier lancement, cette cellule télécharge CIFAR-10 (≈ 150 Mo : quelques secondes sur Colab, "
+               "jusqu'à dix minutes sur une connexion lente) : lance-la, puis lis l'essentiel de la fiche pendant le "
+               "téléchargement.*"),
             code(v6_cell("teaser"))]
 
 

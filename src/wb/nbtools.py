@@ -929,7 +929,8 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
       a score to maximise), means the model learns by heart (variance: regularise, augment); both low means it
       lacks capacity or epochs. ``advice_overfit`` / ``advice_underfit`` replace the default advice, written for a
       network (a SVM has no epochs: « baisse γ ou C, augmente k » for chapter 13, V4);
-    - ``params`` (``{"conv1": 1_234, "fc": 1_180_160}``): the layer that holds more than half of the parameters;
+    - ``params`` (``{"conv1": 1_234, "fc": 1_180_160}``): the layer that holds more than half of the parameters
+      (never advised to shrink when ``train`` / ``val`` say the model lacks capacity);
     - ``seconds_per_epoch`` and ``budget_seconds``: how many epochs the budget allows;
     - ``hints``: texts, or ``(condition, text)`` pairs printed when the condition (a bool or a callable) holds;
     - ``see``: the exercises that showed the way out (« 21.23, 21.26 »).
@@ -946,6 +947,7 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
     gap = _shown_value(abs(target_f - measured_f), digits, unit)
     said(ex_id, "wrong", f"❌ Ex {ex_id} : {criterion} {shown}, objectif {sign} {goal} (écart {gap}). Bilan :")
     lines = []
+    lacks_capacity = False                       # VR V6: then no layer is « the one to shrink »
     if train is not None and val is not None:
         scale = _share_scale(train, val) if unit != "%" else 1.0
         tr, va = float(train) / scale, float(val) / scale
@@ -960,6 +962,7 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
             lines.append(f"train / validation : {tr_s} / {va_s} : l'entraînement est déjà parfait, l'écart vient de "
                          f"la variance ; {overfit}.")
         else:
+            lacks_capacity = True
             lines.append(f"train / validation : {tr_s} / {va_s} : il n'apprend pas assez ; {underfit}.")
     if params:
         total = sum(int(v) for v in params.values())
@@ -967,8 +970,10 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
             name, count = max(params.items(), key=lambda kv: int(kv[1]))
             share = int(count) / total
             where = f"paramètres : {fr(100 * share, 0)} % dans « {name} » ({int(count):,} sur {total:,})".replace(",", " ")
-            if share > 0.5:
-                where += " : c'est là qu'il faut regarder (une couche plus étroite, un pooling moyen global)."
+            if lacks_capacity:
+                where += " : le réseau manque de capacité, ne réduis aucune couche."
+            elif share > 0.5:
+                where += " : c'est là qu'il faut regarder (une couche plus étroite, un pooling moyen global si tu n'en as pas)."
             else:
                 where += " : répartis sans couche dominante."
             lines.append(where)

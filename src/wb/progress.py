@@ -459,7 +459,8 @@ def verdict_done(ex_id: str, rows: list[dict]) -> bool:
 
 def done_exercises(chapter: str, rows: list[dict] | None = None) -> dict[str, bool]:
     """``{exercise id: done}``: an exercise is done when every one of its answers has ✅ as last verdict; a 🔮,
-    when every one of its predictions has been checked (✅ or ❌: a prediction is not made again).
+    when every one of its predictions has been checked (✅ or ❌: a prediction is not made again), and so are the
+    answers that a contract lists in ``"predictions"`` (the hypotheses written before the experiment of a 🔬).
 
     An exercise of the contract without an answer in ``answers.json`` is judged by ``verdict_done``: always when
     its contract says it is checked by its tests (``"check": "pytest"``, a 🔨 of ``mylearn``, so that the count of
@@ -468,12 +469,14 @@ def done_exercises(chapter: str, rows: list[dict] | None = None) -> dict[str, bo
     rows = read_log() if rows is None else rows
     correct = correct_ids(rows)
     status = last_status(rows)
+    predictions = {aid for ex in (chapter_data(chapter) or {}).get("exercises", []) for aid in ex.get("predictions", [])}
     out = {}
     for base, sub in verifiable(chapter).items():
         if is_prediction(base):     # a 🔮 is done once every prediction is checked, right or wrong: it is made once
             out[base] = all(status.get(aid) in ("correct", "wrong") for aid in sub)
-        else:
-            out[base] = all(aid in correct for aid in sub)
+        else:                       # the predictions of a 🔬 (contract field « predictions », VL V6) count the same way
+            out[base] = all(status.get(aid) in ("correct", "wrong") if aid in predictions else aid in correct
+                            for aid in sub)
     logged = {r["id"] for r in checks(rows)}
     for ex in (chapter_data(chapter) or {}).get("exercises", []):
         if ex["id"] in out or ex.get("optional"):
@@ -519,7 +522,8 @@ def after_check(ex_id: str, status: str) -> list[str]:
                          "dans ton journal.")
     elif status == "correct":
         if info["first_of_chapter"]:
-            lines.append(f"🎉 Premier ✅ du ch. {chapter} !")
+            where = f"du checkpoint {str(chapter)[2:]}" if str(chapter).upper().startswith("CP") else f"du ch. {chapter}"
+            lines.append(f"🎉 Premier ✅ {where} !")      # VL V6: « du ch. CP5 » read oddly
         if info["recovered_after"] >= 2:
             lines.append(f"✍️ ✅ au {_ordinal(info['attempt'])} essai : note dans ton journal ce qui t'a débloqué.")
     return lines

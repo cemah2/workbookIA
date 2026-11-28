@@ -16,7 +16,7 @@
 
 1. ☐ **Notebook d'abord** : la mise en bouche, trois noyaux faits main sur une photo (2 minutes, rien à écrire).
 2. ☐ **Lis** §21.1 à §21.2.5 (réponds à chaque ✋ avant de déplier) → quiz Q1, Q2, rappel R2 → papier ✏️ 21.1.
-3. ☐ **Lis** §21.3 à §21.3.5 (regarde l'animation du noyau **avant** sa formule) → quiz Q3 à Q5 → papier ✏️ 21.2, 21.3, 21.5 → **notebook** partie A (ta librairie `conv.py`).
+3. ☐ **Lis** §21.3 à §21.3.5 (regarde l'animation du noyau **avant** sa formule) → quiz Q3 à Q5, **reportés tout de suite dans la partie 0 du notebook** (ton premier ✅ en 2 minutes) → papier ✏️ 21.2, 21.3, 21.5 → **notebook** partie A (ta librairie `conv.py`).
 4. ☐ **Lis** §21.4 à §21.7.2 → quiz Q6 à Q8, rappel R3 → papier ✏️ 21.4, preuve ∂ 21.7 → **notebook** parties B et C (filtres faits main, le convnet sur Fashion-MNIST).
 5. ☐ **Lis** §21.8 à §21.10.1 → quiz Q9 à Q12, rappel R1 → ✏️ 21.6, 🧮 21.8, 🗣️ 21.9, ⚖️ 21.10, 📄 21.11 → **notebook** partie D, puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
 6. ☐ **Entretien** 21.E1 à 21.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
@@ -147,7 +147,7 @@ Avec des filtres plus grands et des valeurs plus fines que $\pm 1$, on cherche d
 
 ![Douze filtres 7 × 7 d'un petit CNN pendant l'entraînement sur Fashion-MNIST : du bruit aléatoire, puis des bords, des taches et des rayures ; à droite, la loss qui descend](figures/anim_filtres_apprennent.gif)
 
-*Regarde les douze petits carrés pendant les cent premières mises à jour : le bruit du départ s'organise en bords et en rayures pendant que la loss chute, puis plus rien ne bouge beaucoup (chaque filtre est affiché à sa propre échelle). — [version fixe](figures/anim_filtres_apprennent.png)*
+*Regarde les douze petits carrés : pendant la première centaine de mises à jour, le bruit du départ s'organise en bords et en rayures pendant que la loss chute ; ensuite, jusqu'à la 564ᵉ, plus rien ne bouge beaucoup (chaque filtre est affiché à sa propre échelle). — [version fixe](figures/anim_filtres_apprennent.png)*
 
 ### 21.3.2 · La vue « œil de mouche »
 
@@ -210,7 +210,7 @@ Rien n'oblige le filtre à avancer d'un pixel à la fois : on peut sauter des po
 >
 > </details>
 
-**La formule des tailles.** Avec une entrée de longueur $H$, un noyau $k$, un padding $p$ de chaque côté, un stride $s$ et une dilatation $d$ (les poids du noyau espacés, §21.8 ; $d = 1$ sinon), la longueur de sortie est
+**La formule des tailles.** Avec une entrée de longueur $H$, un noyau $k$, un padding $p$ de chaque côté, un stride $s$ et une dilatation $d$ (on saute $d - 1$ pixels entre deux poids du noyau : un 3 × 3 de dilatation 2 couvre 5 × 5 pixels ; $d = 1$ sinon), la longueur de sortie est
 
 $$H_{out} = \left\lfloor \frac{H + 2p - d\,(k-1) - 1}{s} \right\rfloor + 1 .$$
 
@@ -312,6 +312,15 @@ Deux filtres identiques n'apportent rien de plus qu'un seul. Pire, si **tous** l
 Comment les filtres s'apprennent-ils ? Par la même rétropropagation qu'au ch. 18, avec une seule idée nouvelle : un poids **partagé** sert à toutes les positions. Prenons une dimension, sans padding ni stride : $y_i = b + \sum_u w_u\,x_{i+u}$, et notons $g_i = \partial L/\partial y_i$ le gradient qui arrive de la couche suivante.
 - **Le gradient d'un poids.** Le poids $w_u$ intervient dans **chaque** sortie $y_i$, avec le coefficient $x_{i+u}$. Comme au ch. 18 pour un nœud utilisé plusieurs fois, les contributions s'**additionnent** : $\frac{\partial L}{\partial w_u} = \sum_i g_i\,x_{i+u}$, une corrélation de l'entrée par le gradient de sortie. Sur un mini-batch, on additionne aussi sur les exemples. Le biais reçoit $\sum_i g_i$.
 - **Le gradient par rapport à l'entrée.** Un pixel $x_j$ intervient dans toutes les fenêtres qui le recouvrent, avec le poids $w_{j-i}$ dans la fenêtre $i$ : $\frac{\partial L}{\partial x_j} = \sum_i g_i\,w_{j-i}$. C'est une convolution « pleine » (*full*, padding de $k - 1$) de $g$ par le noyau **retourné**, et exactement une **convolution transposée** de $g$ par $w$ (§21.8) : la passe arrière d'une convolution est une convolution transposée, et inversement.
+
+> ✋ **Arrête-toi — trois positions** — $\mathbf{x} = (2, 0, 1, 3)$, $\mathbf{w} = (1, -1)$, et le gradient de sortie $\mathbf{g} = (1, 0, -1)$. Que valent $\partial L/\partial w_0$ et $\partial L/\partial w_1$ ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> $\sum_i g_i\,x_i = 2 + 0 - 1 = 1$ et $\sum_i g_i\,x_{i+1} = 0 + 0 - 3 = -3$. Et $\partial L/\partial \mathbf{x} = (1, -1, -1, 1)$ : chaque $g_i$ repose une copie de $\mathbf{w}$ à sa place, la vue « tampon » du §21.8.
+>
+> </details>
 
 Avec un stride, le gradient de sortie s'étale comme dans une convolution transposée (des zéros entre ses valeurs) ; avec un padding, on calcule le gradient de l'entrée complétée, puis on retire la bordure. ∂ 21.7 te fait dériver ces formules en une dimension, et 🔨 21.31 les programmer en deux dimensions, vérifiées contre l'autograd de PyTorch (et par `gradient_check` du ch. 18, le premier réflexe pour toute passe arrière écrite à la main).
 
