@@ -228,21 +228,21 @@ Question 1 : la moyenne ordinaire vaut $\frac{0{,}9 + 0{,}1}{2} = 0{,}5$ et le F
 
 ## 🔁 Rappels
 
-### 3.R1 — Ch. 2 : deux cartes rouges de suite, avec ou sans remise
+### 3.R1 — Ch. 2 : `ddof`, `np.std` et le piège qu'on oublie
 
 <details><summary>Indice 1</summary>
 
-Avec remise, le paquet est le même au second tirage ; sans remise, il manque une carte, et elle était rouge.
+La variance est la moyenne des carrés des écarts à la moyenne… à ceci près que « moyenne » peut vouloir dire « divisé par $n$ » ou « divisé par $n - 1$ ». C'est le paramètre `ddof` (*delta degrees of freedom*) du ch. 2 : le diviseur est $n - \text{ddof}$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Sans remise : après une rouge, combien reste-t-il de cartes dans le paquet, et combien de rouges ? La probabilité de deux rouges est le produit des deux étapes (règle du produit, §3.5).
+Calcule d'abord les quatre écarts à la moyenne, puis leurs carrés et leur somme ; divise cette somme une fois par 4, une fois par 3. NumPy et pandas n'ont **pas** la même valeur par défaut de `ddof` : relis la fiche du ch. 2 (§2.3, « Mesurer la dispersion ») ou `help(np.std)` et `help(pd.Series.std)`.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : 16 cartes rouges sur 32, $\frac{16}{32} = 0{,}5$. Pour les autres : 2 : avec remise, le second tirage se fait dans le même paquet : multiplie les probabilités des deux étapes ; 3 : sans remise, après une rouge, il reste 31 cartes, dont 15 rouges ; la probabilité de deux rouges est (probabilité de la 1ʳᵉ rouge) × (probabilité de la 2ᵉ rouge sachant la 1ʳᵉ) ; 4 : dans quel cas le premier tirage change-t-il le paquet du second ? 5 : relis le ch. 2 (§2.5) : la méthode `choice` d'un générateur, avec `size=5` et l'argument qui interdit de tirer deux fois la même carte (vérifie sa valeur par défaut avec `help(rng.choice)`).
+Question 1 : la moyenne vaut $\frac{2 + 4 + 4 + 6}{4} = 4$ ; les écarts sont $-2, 0, 0, 2$, leurs carrés $4, 0, 0, 4$, de somme 8 ; divisée par $n = 4$, la variance vaut 2. Pour les autres : 2 : divise la même somme par $n - 1$, puis prends les racines ; 3 : l'une des deux bibliothèques divise par $n$ par défaut (`ddof=0`), l'autre par $n - 1$ (`ddof=1`) : laquelle fait quoi ? 4 : le nom de l'argument est dans l'indice 1 ; 5 : compare $\frac{1}{n}$ et $\frac{1}{n - 1}$ pour $n = 4$, puis pour $n = 10\,000$.
 
 </details>
 

@@ -676,7 +676,7 @@
     "maths",
     "code"
    ],
-   "check": "manual"
+   "check": "wb.check"
   },
   {
    "id": "5.13",
@@ -874,12 +874,14 @@
     "rapide",
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "aperçu d'autograd avant le ch. 20 ; le gradient numérique de 5.15 suffit ici"
   },
   {
    "id": "5.22",
    "type": "🎨",
-   "title": "L'eau qui descend la surface (figure 5.18)",
+   "title": "L'eau qui descend la surface",
    "stars": 2,
    "minutes": 30,
    "gpu": false,

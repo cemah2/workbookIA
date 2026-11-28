@@ -453,15 +453,15 @@ def draw_discs(ax, radius_a=0.5, distance=0.7):
     ax.add_patch(plt.Circle((1.6 + distance, 2.3), radius_a, facecolor="C0", alpha=0.3, edgecolor="C0", lw=2))
     ax.text(0.7, 3.15, "B", color="C1", fontsize=13, weight="bold")
     ax.text(1.6 + distance, 2.3 + radius_a + 0.12, "A", color="C0", fontsize=13, weight="bold", ha="center")
-    independent = abs(p_ab - p_a * p_b) < 0.0015
-    verdict_txt = "indépendants (P(A,B) ≈ P(A)·P(B))" if independent else ("disjoints" if p_ab == 0 else "dépendants")
-    ax.text(0.12, 0.75, f"P(A) = {p_a:.3f}  P(B) = {p_b:.3f}  P(A,B) = {p_ab:.3f}\n"
-                        f"P(A|B) = {p_ab / p_b:.3f}   P(B|A) = {p_ab / p_a:.3f}\n→ {verdict_txt}",
-            fontsize=8, family="monospace", va="top")
+    independent = abs(p_ab - p_a * p_b) < 0.1 * p_a * p_b           # within 10 % of the product: independent
+    verdict_txt = "≈ indépendants : P(A,B) ≈ P(A)·P(B)" if independent else ("disjoints" if p_ab == 0 else "dépendants")
+    ax.text(0.1, 0.72, f"P(A)={p_a:.3f} P(B)={p_b:.3f} P(A,B)={p_ab:.3f}\n"
+                       f"P(A|B)={p_ab / p_b:.3f}  P(B|A)={p_ab / p_a:.3f}\n→ {verdict_txt}",
+            fontsize=7.5, family="monospace", va="top")
     ax.set(xlim=(0, WALL_W), ylim=(0, WALL_W), xticks=[], yticks=[], aspect="equal")
 
 
-wbw.explore(draw_discs, radius_a=(0.2, 1.4, 0.05), distance=(0.0, 2.6, 0.05), vary="distance",
+wbw.explore(draw_discs, radius_a=(0.2, 1.4, 0.05), distance=(0.0, 2.6, 0.01), vary="distance",
             grid={"distance": [0.3, 0.9, 1.3, 1.8]})
 plt.show()'''
 

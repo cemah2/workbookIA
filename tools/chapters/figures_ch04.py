@@ -279,58 +279,66 @@ def fig_screening() -> None:
 # ---------------------------------------------------------------------------
 def fig_underflow() -> None:
     """The log scale of the underflow (A1-43): probabilities vanish, log-probabilities stay quiet."""
-    fig, axes = plt.subplots(2, 1, figsize=(10.5, 4.3), gridspec_kw={"height_ratios": [1.25, 1]})
-    marks = [(100, "100 lancers à 0,5"), (1000, "1 000 lancers"), (1100, "1 100 lancers")]
+    fig, axes = plt.subplots(2, 1, figsize=(10.5, 5.0), layout="constrained",
+                             gridspec_kw={"height_ratios": [1.2, 1], "hspace": 0.12})
+    marks = [(100, "100 lancers"), (1000, "1 000 lancers"), (1100, "1 100 lancers")]
+    normal_edge, zero_edge = 307.65, 323.3                      # 2,2e-308 and 4,9e-324
     ax = axes[0]
-    ax.set_xlim(0, 340)
-    ax.set_ylim(-1.1, 1.6)
+    ax.set_xlim(0, 345)
+    ax.set_ylim(-1.35, 1.7)
     ax.set_yticks([])
     ax.grid(False)
     for side in ("left", "top", "right"):
         ax.spines[side].set_visible(False)
-    ticks = [0, 50, 100, 150, 200, 250, 300, 324]
+    ticks = [0, 50, 100, 150, 200, 250, 300]
     ax.set_xticks(ticks)
-    ax.set_xticklabels([f"$10^{{-{t}}}$" if t else "$10^{0}$" for t in ticks], fontsize=9)
-    ax.axvspan(0, 307.65, color=C[0], alpha=0.10)
-    ax.axvspan(307.65, 323.3, color=C[3], alpha=0.18)
-    ax.axvspan(323.3, 340, color=wbplot.BAD, alpha=0.14)
-    ax.text(150, 1.25, "nombres « normaux » du float64", ha="center", fontsize=9, color=wbplot.TEXT_MUTED)
-    ax.text(315.5, 1.25, "dénormalisés\n(chiffres perdus)", ha="center", fontsize=8, color=wbplot.TEXT_MUTED)
-    ax.text(332, 1.25, "arrondi\nà 0", ha="center", fontsize=8, color=wbplot.BAD)
-    ax.plot([0, 340], [0, 0], color=wbplot.TEXT_MUTED, lw=1.2)
+    ax.set_xticklabels([f"$10^{{-{t}}}$" if t else "$10^{0}$ = 1" for t in ticks], fontsize=9)
+    ax.axvspan(0, normal_edge, color=C[0], alpha=0.10)
+    ax.axvspan(normal_edge, zero_edge, color=C[3], alpha=0.22)
+    ax.axvspan(zero_edge, 345, color=wbplot.BAD, alpha=0.14)
+    ax.text(150, 1.3, "nombres « normaux » du float64 (jusqu'à 2,2 × 10⁻³⁰⁸)", ha="center", fontsize=9,
+            color=wbplot.TEXT_MUTED)
+    ax.annotate("dénormalisés : des chiffres\nse perdent (jusqu'à 5 × 10⁻³²⁴)", xy=(315, 0.75), xytext=(268, 1.05),
+                ha="right", va="center", fontsize=8.3, color=wbplot.TEXT_MUTED,
+                arrowprops=dict(arrowstyle="->", lw=0.8, color=wbplot.TEXT_MUTED))
+    ax.text(334, 1.3, "puis 0", ha="center", fontsize=9, color=wbplot.BAD, weight="bold")
+    ax.plot([0, 345], [0, 0], color=wbplot.TEXT_MUTED, lw=1.2)
+    positions = {100: ("left", -0.3), 1000: ("right", -0.3)}
     for n, label in marks:
         exponent = -n * np.log10(0.5)                         # 0.5^n = 10^-exponent
-        if exponent < 323.3:
+        if exponent < zero_edge:
+            ha, dy = positions[n]
             ax.plot([exponent], [0], "o", color=C[1], ms=9)
-            ax.annotate(f"{label}\n0,5$^{{{n}}}$ ≈ 10$^{{−{exponent:.0f}}}$", xy=(exponent, 0), xytext=(exponent, -0.55),
-                        ha="center", va="top", fontsize=9)
+            ax.text(exponent + (3 if ha == "left" else -3), dy, f"{label} à 0,5 :\n0,5$^{{{n}}}$ ≈ 10$^{{−{exponent:.0f}}}$",
+                    ha=ha, va="top", fontsize=9)
         else:
-            ax.plot([332], [0], "x", color=wbplot.BAD, ms=11, mew=2.5)
-            ax.annotate(f"{label}\n0,5$^{{{n}}}$ → 0.0", xy=(332, 0), xytext=(326, -0.55), ha="center", va="top",
-                        fontsize=9, color=wbplot.BAD)
-    ax.set_title("en probabilités (échelle logarithmique) : le produit glisse vers la droite… et tombe à 0 sans un mot",
-                 fontsize=10, weight="normal", loc="left")
+            ax.plot([334], [0], "x", color=wbplot.BAD, ms=11, mew=2.5)
+            ax.text(337, -0.3, f"{label} :\n0,5$^{{{n}}}$ → 0.0\n(sans erreur)", ha="left", va="top", fontsize=9,
+                    color=wbplot.BAD)
+    ax.set_title("en probabilités (échelle logarithmique) : le produit glisse vers la droite… et tombe à 0 "
+                 "sans un mot", fontsize=10, weight="normal", loc="left")
     ax = axes[1]
-    ax.set_xlim(0, -800)
-    ax.set_ylim(-1.1, 1.0)
+    ax.set_xlim(0, -820)
+    ax.set_ylim(-1.35, 1.3)
     ax.set_yticks([])
     ax.grid(False)
     for side in ("left", "top", "right"):
         ax.spines[side].set_visible(False)
     ax.set_xticks([0, -100, -200, -300, -400, -500, -600, -700, -800])
-    ax.axvspan(0, -800, color=C[2], alpha=0.10)
-    ax.plot([0, -800], [0, 0], color=wbplot.TEXT_MUTED, lw=1.2)
+    ax.axvspan(0, -820, color=C[2], alpha=0.10)
+    ax.plot([0, -820], [0, 0], color=wbplot.TEXT_MUTED, lw=1.2)
     for n, label in marks:
         value = n * np.log(0.5)
         ax.plot([value], [0], "o", color=C[1], ms=9)
-        ax.annotate(f"{label}\n{n} × ln 0,5 = {fr(value, 0)}", xy=(value, 0), xytext=(value, -0.45), ha="center",
-                    va="top", fontsize=9)
-    ax.text(-400, 0.62, "tranquille : −762 se représente aussi bien que −69 (et il y a de la place jusqu'à −10³⁰⁸)",
+        above = n == 1100
+        ax.text(value, 0.3 if above else -0.3, f"{label} :\n{n} × ln 0,5 = {fr(value, 0)}", ha="center",
+                va="bottom" if above else "top", fontsize=9)
+    ax.text(-300, 0.75, "tranquille : −762 se représente aussi bien que −69, et il reste de la place jusqu'à −10³⁰⁸",
             ha="center", fontsize=9, color=wbplot.TEXT_MUTED)
-    ax.set_title("en log-probabilités (échelle linéaire) : la même chose, additionnée", fontsize=10, weight="normal",
-                 loc="left")
-    fig.suptitle("Pourquoi on vit en log-probabilités : le produit de n vraisemblances 0,5, en float64",
-                 fontsize=10.5, y=1.0)
+    ax.set_title("en log-probabilités (échelle linéaire) : la même chose, additionnée au lieu d'être multipliée",
+                 fontsize=10, weight="normal", loc="left")
+    fig.suptitle("Pourquoi on vit en log-probabilités : le produit de n vraisemblances de 0,5, en float64",
+                 fontsize=10.5)
     save(fig, "underflow_log.png")
 
 
@@ -438,13 +446,14 @@ def fig_anki_concentration() -> None:
     fig, ax = plt.subplots(figsize=(4.8, 3.0))
     for colour, n, name in ((C[1], 20, "A"), (C[0], 2000, "B")):
         post = _grid_posterior(grid, flips[:n].sum(), n)
+        post = post / post.max()                             # same height: only the widths are compared
         ax.plot(grid, post, color=colour, lw=1.8)
-        ax.text(grid[np.argmax(post)], post.max() * 1.04, name, ha="center", va="bottom", fontsize=12,
-                color=colour, weight="bold")
-    ax.set_ylim(0, 0.045)
+        ax.text(grid[np.argmax(post)], 1.04, name, ha="center", va="bottom", fontsize=12, color=colour,
+                weight="bold")
+    ax.set_ylim(0, 1.25)
     ax.set_yticks([])
     ax.set_xlabel("biais θ (500 hypothèses, prior uniforme)")
-    ax.set_title("deux posteriors de la même pièce", fontsize=10, weight="normal")
+    ax.set_title("deux posteriors de la même pièce (hauteurs ramenées à 1)", fontsize=10, weight="normal")
     save(fig, "anki_concentration.png")
 
 

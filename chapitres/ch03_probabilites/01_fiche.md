@@ -28,7 +28,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 
 | Section | Quiz 🧠 et rappels 🔁 | Papier ✏️ ∂ et réflexion | Notebook | Entretien 💼 |
 |---|---|---|---|---|
-| 3.1 Pourquoi ce chapitre | Q1 | | 3.28 | E5 |
+| 3.1 Pourquoi ce chapitre | Q1, R1 | | 3.28 | E5 |
 | 3.2 et 3.3 Fléchettes, probabilité simple | Q2 | 3.1 | 3.12 | |
 | 3.4 Probabilité conditionnelle | Q3 | 3.1, 3.3 | 3.13, 3.14 | |
 | 3.5 Probabilité jointe | Q4, R2 | 3.3, 3.4 | 3.14 | |
@@ -40,7 +40,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 | 3.7.10 Precision et recall ensemble | Q11 | 3.11 | 3.18, 3.20, 3.22 | |
 | 3.7.11 Score F1 | Q12 | 3.2, 3.8 | 3.16 | E4 |
 | 3.7.12 Plusieurs classes | | 3.6 | 3.25 | E4 |
-| 3.8 La prévalence | Q12, R1 | 3.7, 3.10 | 3.21 | E1 |
+| 3.8 La prévalence | Q12 | 3.7, 3.10 | 3.21 | E1 |
 | 3.9 à 3.11 ROC, PR, calibration | | 3.11 | 3.24, 3.26 à 3.29 | E3, E5 |
 
 </details>

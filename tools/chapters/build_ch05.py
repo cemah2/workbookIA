@@ -6,11 +6,17 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/ch05_courbes/03_notebook.ipynb
 
-Part 0 checks the ✏️ paper exercises (5.1 to 5.5). Parts A to D are the notebook
-exercises 5.11 to 5.25: numerical derivatives, the step h and the extrema of the solar
-cycles (A), numerical gradients, a bug and level lines (B), gradient descent, the
-learning rate, a saddle point and torch.autograd (C), a figure, parametrized tests,
-critical points and the Rosenbrock challenge (D).
+Parts A to D are the notebook exercises 5.11 to 5.25: numerical derivatives, the step h
+and the extrema of the solar cycles (A), numerical gradients, a bug and level lines (B),
+gradient descent, the learning rate, a saddle point and torch.autograd (C), a figure,
+parametrized tests, critical points and the Rosenbrock challenge (D). Part 0 (the ✏️
+paper exercises 5.1 to 5.5) comes AFTER them (BIBLE §12, point 9).
+
+Session 80 (wave V2, A1-44 to A1-47): the two 🔮 (5.12, 5.20) are checked inside their
+experiment and print the measured value (``guarded(..., measured=)``); three provided
+manipulations (``wb.widgets``): the step h after the experiment of 5.12 (guarded by its
+predictions, so that « Run all » reveals nothing), ``lr_explorer`` 1D then 2D before 5.19;
+the 🏆 5.25 reports through ``challenge_report``; 5.21 is optional (contract).
 """
 
 from __future__ import annotations
@@ -207,9 +213,12 @@ PAPER = [
     ]),
 ]
 
+N_PAPER = sum(len(paper.subs) for paper in PAPER)
+
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ 5.1 à 5.5)\n\n"
-               "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
-               "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
+               f"**{N_PAPER} réponses courtes à reporter**, à la fin du notebook pour ne pas retarder le code : "
+               "fais les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
+               "`06_mes_reponses.md`, au fil des sections de la fiche. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
                "(par exemple `42`, `0.125`, `[1, 2, 3]` ou `True`), pas l'expression Python, sinon tu ne vérifies "
                "rien. En Python, le séparateur décimal est un **point** (`0.125`) ; `0,125` sans guillemets "
                "serait un couple de deux nombres. Arrondis comme l'énoncé le demande, et seulement à la fin du "
@@ -320,8 +329,47 @@ ax.invert_xaxis()                                       # h decreases from left 
 ax.set(xlabel="step h (log scale, decreasing)", ylabel="error |estimate - f'(2.2)| (log scale)")
 ax.legend()
 plt.show()
-print(f"your predictions: a) k = {prediction_5_12a}   b) k = {prediction_5_12b}   "
-      f"c) {prediction_5_12c}   d) {prediction_5_12d}")'''
+best_central_12 = int(KS_12[np.argmin(central_12)])          # what the experiment measured
+best_forward_12 = int(KS_12[np.argmin(forward_12)])
+tiny_is_worse_12 = bool(central_12[-1] > central_12[0])      # h = 1e-15 against h = 1e-1
+central_wins_12 = bool(min(central_12) < min(forward_12))    # each at its best step
+print(f"measured: a) k = {best_central_12}   b) k = {best_forward_12}   c) {tiny_is_worse_12}   d) {central_wins_12}")
+wb.check("5.12a", prediction_5_12a)
+wb.check("5.12b", prediction_5_12b)
+wb.check("5.12c", prediction_5_12c)
+wb.check("5.12d", prediction_5_12d)'''
+
+MEASURED_12 = {"prediction_5_12a": "best_central_12", "prediction_5_12b": "best_forward_12",
+               "prediction_5_12c": "tiny_is_worse_12", "prediction_5_12d": "central_wins_12"}
+
+WIDGET_H = r'''from wb import widgets as wbw
+
+EPS_H = np.finfo(float).eps
+
+
+def draw_step_error(ax, log10_h=-5.0):
+    """Error of the central difference of sin at x = 1, measured, against the two terms of the model."""
+    hs = 10.0 ** np.arange(-14.0, -0.5, 0.25)
+    measured = np.abs((np.sin(1 + hs) - np.sin(1 - hs)) / (2 * hs) - np.cos(1))
+    truncation = hs ** 2 * abs(np.cos(1)) / 6                 # |f'''(1)| h² / 6 for a central difference
+    rounding = EPS_H * abs(np.sin(1)) / hs                    # ε |f(1)| / h
+    h = 10.0 ** log10_h
+    error_h = abs((np.sin(1 + h) - np.sin(1 - h)) / (2 * h) - np.cos(1))
+    ax.loglog(hs, truncation, "--", color="C2", label="troncature ≈ h² |f‴| / 6 (baisse avec h)")
+    ax.loglog(hs, rounding, "--", color="C3", label="arrondi ≈ ε |f| / h (monte quand h baisse)")
+    ax.loglog(hs, measured, ".-", color="C0", ms=4, lw=1, label="erreur mesurée (sin, en x = 1)")
+    ax.axvline(h, color="C1", lw=1, alpha=0.5)
+    ax.loglog([h], [error_h], "o", color="C1", ms=11)
+    ax.set_xlim(0.5, 1e-15)                                   # h decreases from left to right
+    ax.set_ylim(1e-13, 1)
+    ax.set(xlabel="pas h (décroissant vers la droite)", ylabel="erreur (échelle log)")
+    ax.set_title(f"h = 1e{log10_h:g} : troncature {h ** 2 * abs(np.cos(1)) / 6:.0e}, "
+                 f"arrondi {EPS_H * abs(np.sin(1)) / h:.0e}, mesurée {error_h:.0e}", fontsize=9)
+    ax.legend(fontsize=7.5, loc="upper center")
+
+
+wbw.explore(draw_step_error, log10_h=(-14.0, -1.0, 0.25), grid={"log10_h": [-2.0, -5.0, -8.0, -12.0]})
+plt.show()'''
 
 PLOT_13 = r'''fig, ax = plt.subplots(figsize=(7.5, 4.2))
 steps_13 = 10.0 ** -KS_12
@@ -423,19 +471,37 @@ b) `prediction_5_12b` : le même, pour la différence **avant** ;
 c) `prediction_5_12c` : pour la différence centrée, l'erreur avec $h = 10^{-15}$ est-elle plus grande qu'avec $h = 10^{-1}$ ? (`True` ou `False`) ;
 d) `prediction_5_12d` : chacune à son meilleur pas, la différence centrée est-elle plus précise que la différence avant ? (`True` ou `False`).
 
-Écris ton hypothèse (cellule 📝), puis tes quatre prédictions. Ensuite seulement, exécute l'**Expérience**, qui trace les deux courbes d'erreur. Rien n'est vérifié automatiquement ici : compare toi-même, puis note ce que tu retiens ; l'exercice suivant mesure la même courbe avec ta fonction.""",
+Écris ton hypothèse (cellule 📝), puis tes quatre prédictions. Ensuite seulement, exécute l'**Expérience**, qui trace les deux courbes d'erreur, vérifie tes quatre prédictions et affiche ce qu'elle a mesuré ; note ce que tu retiens. L'exercice suivant mesure la même courbe avec ta fonction.""",
        given=F_12,
        todo=r'''prediction_5_12a = ...   # an integer from 1 to 15
 prediction_5_12b = ...   # an integer from 1 to 15
 prediction_5_12c = ...   # True or False
 prediction_5_12d = ...   # True or False''',
        solution=r'''prediction_5_12a, prediction_5_12b, prediction_5_12c, prediction_5_12d = 5, 8, True, True''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
+       record=r'''wb.record("5.12a", prediction_5_12a, mistakes={"le pas le plus petit n'est pas le meilleur : en dessous d'un certain h, l'erreur d'arrondi ε/h domine et grandit": 15,
+                                                     "trop grand : l'erreur de troncature, en h², baisse encore beaucoup entre h = 0,1 et h = 0,001": 1,
+                                                     "c'est le meilleur pas de la différence AVANT : la centrée, dont la troncature baisse en h², s'arrête plus tôt": 8})
+wb.record("5.12b", prediction_5_12b, mistakes={"le pas le plus petit n'est pas le meilleur : en dessous d'un certain h, l'erreur d'arrondi ε/h domine": 15,
+                                                     "c'est le meilleur pas de la différence CENTRÉE : la troncature de la différence avant baisse plus lentement (en h), elle reste plus longtemps la plus grande des deux erreurs": 5})
+wb.record("5.12c", prediction_5_12c, mistakes={"avec h = 1e-15, le numérateur f(x + h) − f(x − h) n'a plus que un ou deux chiffres justes, divisés par 2e-15 : l'erreur dépasse celle du pas 0,1": False})
+wb.record("5.12d", prediction_5_12d, mistakes={"à son meilleur pas, la différence centrée garde une erreur de troncature en h² : elle est bien plus précise que la différence avant à son meilleur pas": False})''',
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle mesure."),
               ("code", guarded(EXPERIMENT_12, ["prediction_5_12a", "prediction_5_12b", "prediction_5_12c",
                                                "prediction_5_12d"],
-                               "⏳ Ex 5.12 : écris d'abord tes quatre prédictions, puis relance cette cellule.")),
+                               "⏳ Ex 5.12 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+                               measured=MEASURED_12)),
               ("todo_md", "📝 **Ce que je retiens** (comparaison avec mes prédictions ; pourquoi la courbe "
                           "remonte-t-elle à droite ? pourquoi pas au même endroit pour les deux différences ?) : …"),
+              ("md", "**🎛️ Manipulation (fournie, rien à écrire)** : le pas $h$ dans la main. Un curseur "
+                     "$\\log_{10} h$, de $-14$ à $-1$ ; la courbe bleue est l'erreur mesurée de la différence "
+                     "centrée sur une autre fonction ($\\sin$ en $x = 1$), les deux tiretés sont les deux termes du "
+                     "modèle de l'erreur : la **troncature** (verte), qui baisse comme $h^2$, et l'**arrondi** (rouge), "
+                     "qui monte comme $\\varepsilon / h$. Regarde où le point orange est le plus bas : juste là où "
+                     "les deux tiretés se croisent. Sans curseur (notebook exécuté, GitHub), quatre pas côte à côte. "
+                     "La cellule attend tes prédictions de 5.12."),
+              ("code", guarded(WIDGET_H, ["prediction_5_12a", "prediction_5_12b", "prediction_5_12c",
+                                          "prediction_5_12d"],
+                               "⏳ Ex 5.12 : la manipulation s'affiche une fois tes quatre prédictions écrites.")),
               ("solution_md", "**Ce qu'il faut retenir.** Les deux courbes descendent d'abord en ligne droite : "
                               "c'est l'erreur de troncature, en $h^2$ pour la différence centrée (pente 2 en échelle "
                               "log-log) et en $h$ pour la différence avant (pente 1). Puis elles remontent, de façon "
@@ -889,7 +955,25 @@ ax_s.set(xlabel="step", ylabel="height s(x, y)")
 ax_y.legend(fontsize=8)
 ax_s.legend(fontsize=8)
 plt.show()
-print(f"your predictions: a) {prediction_5_20a}   b) {prediction_5_20b}   c) {prediction_5_20c}")'''
+stays_20 = bool(np.all(descend_20((0.0, 0.0))[-1] == 0.0))                 # a) what the experiment measured
+path_b_20 = descend_20((0.5, 1e-6))
+ends_at_20 = int(np.sign(path_b_20[-1, 1])) if abs(path_b_20[-1, 1]) > 0.5 else 0   # b) 1, -1 or 0
+steps_20 = int(np.flatnonzero(np.abs(path_b_20[:, 1]) > 0.5)[0])            # c) first step with |y| > 0.5
+order_20 = lambda n: min((10, 100, 1000, 10000), key=lambda c: abs(np.log10(c) - np.log10(n)))   # noqa: E731
+print(f"measured: a) {stays_20}   b) {ends_at_20}   c) {steps_20} steps, order of magnitude {order_20(steps_20)}")
+wb.check("5.20a", prediction_5_20a)
+wb.check("5.20b", prediction_5_20b)
+try:                                                        # c) is one of four proposed orders of magnitude
+    off_scale_20 = float(str(prediction_5_20c).replace(",", ".")) not in (10, 100, 1000, 10000)
+except ValueError:
+    off_scale_20 = False
+if off_scale_20:
+    print("❌ Ex 5.20c : réponds par l'un des quatre ordres de grandeur proposés : 10, 100, 1000 ou 10000.")
+else:
+    wb.check("5.20c", prediction_5_20c)'''
+
+MEASURED_20 = {"prediction_5_20a": "stays_20", "prediction_5_20b": "ends_at_20",
+               "prediction_5_20c": ("steps_20", "order_20")}
 
 TORCH_21 = r'''def torch_gradient(f, x):
     """Gradient of f at x by automatic differentiation, in float64 (to compare with a numerical gradient)."""
@@ -980,6 +1064,19 @@ wb.record("5.18a", end_18, decimals=4, mistakes={"tu es monté : pour descendre,
 wb.record("5.18b", n_done_18, mistakes={"ta descente fait un pas de trop : teste tol AVANT de bouger, au point courant": n_done_18 + 1,
                                         "tol n'est pas pris en compte : avant chaque pas, arrête-toi si la norme du gradient est < tol": 1000})
 wb.record("5.18c", top_18, decimals=4, mistakes={"tu es descendu : avec maximize=True, on AJOUTE lr × gradient": mylearn.calculus.gradient_descent(grad_m_18, [0.0, 0.0], lr=0.2, n_steps=3)[0]})''',
+       after=[("md", "**🎛️ Manipulation (fournie, rien à écrire)** : le learning rate sur le plus simple des bols, "
+                     "$L = \\tfrac{a}{2}\\,x^2$ avec $a = 2$ (donc $L = x^2$ et $L' = 2x$). Curseurs $\\eta$ et "
+                     "$x_0$, bouton « ▶ un pas » : chaque pas multiplie l'écart au minimum par $1 - \\eta a$, écrit "
+                     "en haut avec le verdict. Cherche les deux frontières : celle où la bille cesse de glisser et "
+                     "se met à sauter d'un côté à l'autre, et celle où elle s'envole. Sans curseurs (notebook "
+                     "exécuté, GitHub), quatre valeurs de $\\eta$ côte à côte."),
+              ("code", "from wb import widgets as wbw\n\nwbw.lr_explorer(\"1d\", a=2.0)\nplt.show()"),
+              ("md", "**🎛️ La même chose dans une vallée**, $x^2 + 10\\,y^2$, dix fois plus courbée selon $y$ que "
+                     "selon $x$ : deux facteurs, $1 - 2\\eta$ et $1 - 20\\eta$, mais un seul $\\eta$ pour les "
+                     "deux. Monte $\\eta$ doucement : à partir de quelle valeur la trajectoire zigzague-t-elle en "
+                     "$y$ ? à partir de laquelle s'envole-t-elle ? et pendant ce temps, que fait $x$ ? C'est "
+                     "l'expérience que 5.19 mesure avec **ta** fonction."),
+              ("code", "wbw.lr_explorer(\"2d\")\nplt.show()")],
        note="En a), l'écart de $v_0$ au minimum est multiplié par $1 - 2\\eta = 0{,}8$ à chaque pas, celui de $v_1$ par "
             "$1 - 8\\eta = 0{,}2$ : après 15 pas, $0{,}8^{15} \\approx 0{,}035$, mais $0{,}2^{15} \\approx 3 \\times "
             "10^{-11}$. La direction la plus courbée converge le plus vite (fiche, « un learning rate pour plusieurs "
@@ -1053,21 +1150,11 @@ a) `prediction_5_20a` : partie **exactement** de $(0, 0)$, la descente y reste-t
 b) `prediction_5_20b` : partie de $(0{,}5 ;\ 10^{-6})$, un millionième au-dessus de l'axe des $x$, où finit-elle ? `1` pour $(0, 1)$, `-1` pour $(0, -1)$, `0` si elle reste près de $(0, 0)$ ;
 c) `prediction_5_20c` : depuis ce même départ, combien de pas faut-il pour que $|y|$ dépasse 0,5 ? Choisis l'ordre de grandeur : `10`, `100`, `1000` ou `10000`.
 
-Écris ton hypothèse (cellule 📝), puis tes trois prédictions ; la vérification ne regarde que tes prédictions. Ensuite seulement, exécute l'**Expérience** : quatre départs, dont $(0{,}5 ;\ -10^{-6})$ et $(0{,}5 ;\ 10^{-12})$.""",
+Écris ton hypothèse (cellule 📝), puis tes trois prédictions. Ensuite seulement, exécute l'**Expérience** : quatre départs, dont $(0{,}5 ;\ -10^{-6})$ et $(0{,}5 ;\ 10^{-12})$ ; elle vérifie tes trois prédictions et dit ce qu'elle a mesuré.""",
        given=S_20,
        todo=r'''prediction_5_20a = ...   # True or False
 prediction_5_20b = ...   # 1, -1 or 0
 prediction_5_20c = ...   # 10, 100, 1000 or 10000''',
-       check=r'''wb.check("5.20a", prediction_5_20a)
-wb.check("5.20b", prediction_5_20b)
-try:                                                        # c) is one of four proposed orders of magnitude
-    off_scale_20 = filled(prediction_5_20c) and float(str(prediction_5_20c).replace(",", ".")) not in (10, 100, 1000, 10000)
-except ValueError:
-    off_scale_20 = False
-if off_scale_20:
-    print("❌ Ex 5.20c : réponds par l'un des quatre ordres de grandeur proposés : 10, 100, 1000 ou 10000.")
-else:
-    wb.check("5.20c", prediction_5_20c)''',
        solution=r'''prediction_5_20a, prediction_5_20b, prediction_5_20c = True, 1, 100''',
        record=r'''wb.record("5.20a", prediction_5_20a, mistakes={"en (0, 0), le gradient est exactement nul : chaque pas retranche 0, et rien ne bouge": False})
 wb.record("5.20b", prediction_5_20b, mistakes={"le départ est au-dessus de l'axe (y > 0) : rien ne fait changer y de signe": -1,
@@ -1075,9 +1162,10 @@ wb.record("5.20b", prediction_5_20b, mistakes={"le départ est au-dessus de l'ax
 wb.record("5.20c", prediction_5_20c, mistakes={"trop tôt : près du point selle, y n'est multiplié que par 1,1 environ à chaque pas, et il doit passer de 0,000001 à 0,5": 10,
                                                 "trop tard : y est multiplié par 1,1 environ à chaque pas ; combien de fois faut-il multiplier par 1,1 pour gagner un facteur 500 000 ?": 1000,
                                                 "beaucoup trop tard : y grandit de 10 % environ à chaque pas, c'est une croissance exponentielle": 10000})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle mesure."),
               ("code", guarded(EXPERIMENT_20, ["prediction_5_20a", "prediction_5_20b", "prediction_5_20c"],
-                               "⏳ Ex 5.20 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+                               "⏳ Ex 5.20 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured=MEASURED_20)),
               ("md", "Près du point selle, $|y|$ est petit et $y^3$ est négligeable devant $y$ : un pas fait alors "
                      "$y \\leftarrow y - \\eta\\,(y^3 - y) \\approx (1 + \\eta)\\,y = 1{,}1\\,y$.\n\n"
                      "d) `extra_steps_5_20d` : avec ce facteur, combien de pas de plus faut-il pour que $|y|$ dépasse "
@@ -1252,7 +1340,9 @@ else:
             verdict("5.23", result.failed + result.errors > 0, f"{bug.__name__} est attrapé ({result.failed} cas en échec).",
                     f"tes tests passent sur {bug.__name__}, qui est faux : ajoute un test qui le fait échouer.")'''
 
-CHALLENGE_25 = r'''START_25 = (-1.5, 2.0)                   # a tuple: nothing can change it
+CHALLENGE_25 = r'''from wb.nbtools import challenge_report
+
+START_25 = (-1.5, 2.0)                   # a tuple: nothing can change it
 TARGET_25 = np.array([1.0, 1.0])
 
 
@@ -1285,10 +1375,24 @@ GRADE_25 = r'''    schedule_value_25 = schedule_25()
             total_25, final_25, worst_25, end_25 = grade_25(phases_25)
         print(f"{len(phases_25)} phase(s), {total_25} steps: final distance {final_25:.2e}; during the next 10,000 "
               f"steps: worst distance {worst_25:.2e}, distance at the end {end_25:.2e}")
-        verdict("5.25", total_25 <= 10_000 and final_25 < 1e-3 and worst_25 < 1e-3 and end_25 < 1e-4,
-                f"défi réussi : (1, 1) atteint à {final_25:.1e} près en {total_25} pas, et tenu.",
-                "il faut au plus 10 000 pas et une distance finale inférieure à 1e-3 ; puis, pendant les 10 000 pas "
-                "suivants, ne jamais s'éloigner à 1e-3 ou plus, et finir à moins de 1e-4.")'''
+        if total_25 > 10_000:
+            verdict("5.25", False, "", f"{total_25} pas : le budget est de 10 000 au total. Un learning rate plus "
+                    "grand va plus vite le long du fond de la vallée, jusqu'à la limite fixée par la courbure la "
+                    "plus forte (∂ 5.7, 🔬 5.19).")
+        else:                                              # the worst distance after arrival, the end counted ×10
+            challenge_report("5.25", "pire distance à (1, 1) après l'arrivée (la distance de fin comptée × 10)",
+                             max(worst_25, 10 * end_25), 1e-3, higher_is_better=False, digits=5, hints=[
+                                 (final_25 >= 1e-3, f"à l'arrivée, le point est encore à {final_25:.1e} de (1, 1) : "
+                                  "mesure d'abord combien de pas il faut avec un seul learning rate (0,001, 0,0015, "
+                                  "0,002), puis rapproche-toi de la limite"),
+                                 (final_25 < 1e-3 and worst_25 >= 1e-3, f"arrivé, mais le point s'éloigne ensuite "
+                                  f"jusqu'à {worst_25:.1e} : le dernier learning rate fait grandir une oscillation en "
+                                  "travers de la vallée (le facteur 1 − η × 1 000 passe sous −1, comme 0,11 sur le "
+                                  "bol de 5.19) ; une dernière phase un peu plus prudente l'amortit"),
+                                 (worst_25 < 1e-3 and end_25 >= 1e-4, f"tenu à {worst_25:.1e}, mais encore à "
+                                  f"{end_25:.1e} de (1, 1) après 10 000 pas de plus : la dernière phase n'avance "
+                                  "plus assez le long du fond ; un learning rate un peu moins timide, ou plus de pas "
+                                  "avant elle")], see="5.19, ∂ 5.7")'''
 
 PART_D = Part("D", "Dessiner, tester, classer, et un défi",
               "Fiche §5.4 et les pièges classiques. Tu dessines la goutte d'eau du livre sur la vallée de Rosenbrock, "
@@ -1533,20 +1637,19 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 5.1 à 5.5 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")          # a "|" in a title must not split the table row
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 5.1 à 5.5 | vérifier tes exercices papier ✏️ (en fin de notebook) | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 5 · Courbes et surfaces — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
+        how = ("Chaque exercice de code : un énoncé, une cellule à "
                "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
                "(`wb.check`, ou les tests de ta librairie `mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de "
                "cellule 📝 se notent dans la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. "
-               "Bloqué 15 minutes ? `04_indices.md`.\n\n"
+               "Bloqué 15 minutes ? `04_indices.md`. La **partie 0**, en fin de notebook, vérifie tes exercices papier.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch05_courbes/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 5`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -1589,13 +1692,24 @@ def footer_cells(kind: str) -> list:
                "Rosenbrock et `gradient_descent` serviront à comparer les optimiseurs.")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the paper answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith("**Ex 5.") and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

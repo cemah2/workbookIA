@@ -501,7 +501,7 @@
   {
    "id": "3.R1",
    "type": "🔁",
-   "title": "Deux cartes rouges de suite : avec ou sans remise",
+   "title": "ddof, np.std et le piège qu'on oublie",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -511,7 +511,7 @@
     "2"
    ],
    "covers": [
-    "3.4"
+    "3.1"
    ],
    "tracks": [
     "rapide",

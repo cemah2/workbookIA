@@ -58,7 +58,7 @@ La tache B couvre 40 % du mur, et la tache A couvre le quart de la tache B (en p
 ### 3.Q5 — D'où vient le mot « marginale » 🧠 ⏱️ 3 min
 *Fiche §3.6 · livre §3.6*
 
-1. D'où vient le mot « marginale », d'après le livre ?
+1. D'où vient le mot « marginale » ?
 2. Dans une table de contingence de deux variables, où lit-on les probabilités marginales ?
 3. Que vaut la somme de toutes les probabilités jointes d'une table ? Et la somme des probabilités marginales d'une même variable ?
 4. Donne une formule qui relie $P(A)$ aux probabilités jointes $P(A, B = b)$.
@@ -137,7 +137,7 @@ On reprend 20 points, dont 10 positifs.
 3. Le F1 utilise-t-il le nombre de vrais négatifs ?
 4. « Ce test détecte 99 % des malades. » Quelle mesure est donnée ? Que faut-il savoir en plus pour dire à une personne positive si elle est probablement malade ?
 5. Pourquoi une maladie rare donne-t-elle beaucoup de faux positifs, même avec un bon test ?
-6. Que doit-on faire après un test de dépistage positif, d'après le livre ?
+6. Que doit-on faire après un test de dépistage positif (fiche §3.8) ?
 
 <a id="rappels"></a>
 
@@ -145,15 +145,15 @@ On reprend 20 points, dont 10 positifs.
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 3.R1 — Ch. 2 : deux cartes rouges de suite, avec ou sans remise 🔁 ★ ⏱️ 5 min
-*Ch. 2 (§2.5, tirages) · parcours R, M*
+### 3.R1 — Ch. 2 : `ddof`, `np.std` et le piège qu'on oublie 🔁 ★ ⏱️ 5 min
+*Ch. 2 (§2.3, variance et écart-type, `ddof`) · parcours R, M*
 
-Un jeu de 32 cartes contient 16 cartes rouges. On tire deux cartes.
-1. Quelle est la probabilité que la première carte soit rouge ?
-2. Avec remise (on remet la première carte et on mélange), quelle est la probabilité de tirer deux rouges ?
-3. Sans remise, quelle est la probabilité que la seconde soit rouge, sachant que la première l'était ? Déduis-en la probabilité de tirer deux rouges (3 décimales).
-4. Dans lequel des deux cas les deux tirages sont-ils indépendants ?
-5. Quelle instruction NumPy tire 5 cartes distinctes parmi 32 (ch. 2) ?
+Quatre temps de réponse d'un serveur, en ms : 2, 4, 4, 6.
+1. Calcule la moyenne, puis la variance **en divisant par $n$** (la variance « de la population »).
+2. Calcule la variance **en divisant par $n - 1$** (la variance « corrigée », celle d'un échantillon), puis les deux écarts-types correspondants (2 décimales).
+3. Sans exécuter de code : que renvoie `np.std([2, 4, 4, 6])` ? Et `pd.Series([2, 4, 4, 6]).std()` ? Lequel des deux diviseurs chacun utilise-t-il par défaut ?
+4. Quel argument écrit-on pour que `np.std` utilise l'autre diviseur ?
+5. Avec 10 000 valeurs au lieu de 4, le choix du diviseur change-t-il beaucoup le résultat ? Pourquoi ce piège mord-il surtout sur les petits échantillons (un intervalle bootstrap à partir de 20 valeurs, par exemple) ?
 
 ### 3.R2 — 0B : ensembles, intersection, union, complémentaire 🔁 ★ ⏱️ 5 min
 *0B (ensembles et probabilités) · parcours R, M*
@@ -370,7 +370,7 @@ Une ville propose, par une application, un autotest gratuit d'une maladie rare :
 
 ### Ex 3.11 — Fawcett (2006) : une introduction à l'analyse ROC 📄 ★★ ⏱️ 30 min
 **Objectif :** lire un article de référence sur les courbes ROC et en retenir l'essentiel.
-**Prérequis :** Ex 3.5 · fiche, section « au-delà du livre (1) : la courbe ROC et l'AUC » · **Parcours :** complet seulement (lecture conseillée à tous)
+**Prérequis :** Ex 3.5 · fiche §3.9 (la courbe ROC et l'AUC) · **Parcours :** complet seulement (lecture conseillée à tous)
 
 L'article : T. Fawcett, « An introduction to ROC analysis », *Pattern Recognition Letters*, vol. 27, n° 8, 2006, p. 861-874 ([DOI 10.1016/j.patrec.2005.10.010](https://doi.org/10.1016/j.patrec.2005.10.010)). L'accès est payant chez l'éditeur ; une bibliothèque universitaire y donne souvent accès, et une version de travail de l'auteur circule (cherche le titre sur un moteur de recherche académique). Lis au moins les sections 1 à 5, 7 et 9.
 
@@ -399,7 +399,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Pour un filtre anti-spam, un dépistage médical et la modération automatique de commentaires, vous privilégiez la precision ou le recall ? Pourquoi ? »
 
 ### 3.E3 — Expliquer la courbe ROC et l'AUC 💼 ★★ ⏱️ 10 min
-*Fiche, au-delà du livre (1) · prérequis 3.24 · parcours R*
+*Fiche §3.9 · prérequis 3.24 · parcours R*
 
 « Expliquez-moi la courbe ROC et l'AUC. Une AUC de 0,5, ça veut dire quoi ? Quand préférez-vous une autre courbe ? »
 
@@ -409,7 +409,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Sur un problème à plusieurs classes déséquilibrées, vous rapportez le F1 macro, micro ou pondéré ? Pourquoi ? »
 
 ### 3.E5 — Qu'est-ce qu'un modèle bien calibré ? 💼 ★★ ⏱️ 10 min
-*Fiche §3.1, au-delà du livre (3) · parcours R*
+*Fiche §3.1, §3.11 · parcours R*
 
 « Qu'est-ce qu'un modèle bien calibré ? Comment le vérifiez-vous, et comment corrigez-vous un modèle mal calibré ? »
 

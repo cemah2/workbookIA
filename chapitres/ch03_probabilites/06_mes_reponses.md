@@ -115,7 +115,7 @@
 
 ## 🔁 Rappels
 
-### 3.R1 — Ch. 2 : deux cartes rouges de suite, avec ou sans remise
+### 3.R1 — Ch. 2 : `ddof`, `np.std` et le piège qu'on oublie
 
 - 1 :
 - 2 :

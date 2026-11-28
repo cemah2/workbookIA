@@ -54,8 +54,8 @@
 
 ## 🔁 Rappels
 
-### 3.R1 — Ch. 2 : deux cartes rouges de suite, avec ou sans remise
-1. $\frac{16}{32} = $ **0,5**. 2. $0{,}5 \times 0{,}5 = $ **0,25**. 3. Il reste 15 rouges sur 31 cartes : $\frac{15}{31} \approx $ **0,484** ; $P(\text{deux rouges}) = \frac{16}{32} \times \frac{15}{31} = \frac{15}{62} \approx $ **0,242** (règle du produit, §3.5). 4. **Avec remise** : le second tirage ne dépend pas du premier. 5. `rng.choice(32, size=5, replace=False)` (ou `rng.permutation(32)[:5]`), avec `rng = np.random.default_rng(seed)`.
+### 3.R1 — Ch. 2 : `ddof`, `np.std` et le piège qu'on oublie
+1. Moyenne **4** ; écarts $-2, 0, 0, 2$, carrés $4, 0, 0, 4$, somme 8 ; variance avec $n$ : $\frac{8}{4} = $ **2**. 2. Avec $n - 1$ : $\frac{8}{3} \approx $ **2,667** ; écarts-types $\sqrt{2} \approx $ **1,41** et $\sqrt{8/3} \approx $ **1,63**. 3. `np.std([2, 4, 4, 6])` renvoie **1,414…** (NumPy divise par $n$ : `ddof=0` par défaut) ; `pd.Series([2, 4, 4, 6]).std()` renvoie **1,633…** (pandas divise par $n - 1$ : `ddof=1` par défaut). Deux outils, deux réponses pour les mêmes nombres : c'est le piège. 4. `np.std(x, ddof=1)` (et, symétriquement, `s.std(ddof=0)` en pandas). 5. **Non** : le rapport des deux variances vaut $\frac{n}{n - 1}$, soit $\frac{4}{3} \approx 1{,}33$ pour $n = 4$ mais $1{,}0001$ pour $n = 10\,000$. Le piège mord sur les petits échantillons, exactement ceux du bootstrap du ch. 2 ou d'un jeu de test de quelques dizaines d'exemples : écris toujours `ddof=` explicitement.
 
 ### 3.R2 — 0B : ensembles, intersection, union, complémentaire
 1. $|S \cap M| = $ **12** ; $|S \cup M| = 40 + 30 - 12 = $ **58**. 2. $100 - 58 = $ **42**. 3. $P(S) = $ **0,4** ; $P(S \cap M) = $ **0,12** ; $P(S \cup M) = $ **0,58**. 4. $1 - 0{,}4 = $ **0,6**. 5. **Oui** : $P(S) \times P(M) = 0{,}4 \times 0{,}3 = 0{,}12 = P(S \cap M)$. Savoir qu'un élève fait du sport ne change pas la probabilité qu'il fasse de la musique : $P(M \mid S) = \frac{12}{40} = 0{,}3 = P(M)$. 6. Les 12 élèves qui font les deux sont comptés une fois dans S et une fois dans M : on les retire une fois pour ne les compter qu'une seule fois.
