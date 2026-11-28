@@ -26,6 +26,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -269,6 +270,8 @@ def main() -> int:
     figure_gaussian_norms()
     figure_reparameterization()
     figure_slerp()
+    import anim_ch25                      # V7 (session 80): the animation, the latent maps, the bridge to diffusion,
+    anim_ch25.main()                      # the shared figure « trois façons de générer », flashcard images
     print(f"Figures -> {OUT.relative_to(ROOT)}: {sorted(p.name for p in OUT.glob('*.png'))}")
     return 0
 

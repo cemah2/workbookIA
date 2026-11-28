@@ -477,7 +477,7 @@ CIFAR10_HF_REVISION = "0b2714987fa478483af9968de7c934580d0bb9a2"
 def _cifar_from_huggingface():
     from datasets import load_dataset
 
-    print("ℹ️ Premier chargement de CIFAR-10 (≈ 145 Mo depuis Hugging Face) : une seule fois, le cache sert ensuite.")
+    print("ℹ️ Premier chargement de CIFAR-10 (≈ 150 Mo depuis Hugging Face, sinon le serveur de Toronto, plus lent) : une seule fois, le cache sert ensuite.")
     with _quiet_huggingface():
         ds = load_dataset("uoft-cs/cifar10", revision=CIFAR10_HF_REVISION, cache_dir=str(cache_dir() / "hf"))
     out = []

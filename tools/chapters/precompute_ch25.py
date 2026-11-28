@@ -7,16 +7,17 @@ Nothing here is trained in a notebook cell: the figures of the sheet (figures_ch
 the notebook read these files (FAST_MODE budget, AMÉLIORATIONS §2.7). Every model is a dense MNIST model of the
 notebook's family (``make_deep_ae``, ``VAE``), trained on the first 10 000 training images of a fixed order:
 
-- ``latent_maps.npz``: an autoencoder and a VAE with 2 latents (10 epochs each): the codes of 2 000 test images and
+- ``latent_maps.npz``: an autoencoder and a VAE with 2 latents (12 epochs each): the codes of 2 000 test images and
   their digits, and the images that each decoder draws on a 9 × 9 grid of codes (the box of the AE codes; −3 … 3 for
   the VAE); also 12 codes drawn from N(0, I), decoded by the AE;
-- ``slerp.npz``: a VAE with 20 latents (10 epochs) and two codes drawn from N(0, I): the decoded images of the linear
+- ``slerp.npz``: a VAE with 20 latents (12 epochs) and two codes drawn from N(0, I): the decoded images of the linear
   and spherical interpolations at t = 0, 0.1, …, 1, and the norm of the interpolated code at 101 values of t;
 - ``beta.npz``: six VAEs with 20 latents (5 epochs each), β ∈ {0.1, 0.5, 1, 4, 10, 20}: 8 reconstructions of fixed
   test digits, 8 images decoded from fixed N(0, I) codes, the mean KL of each latent, the reconstruction and the KL.
 
 Images are stored as uint8 (0-255). None of these numbers is an exercise's: 25.36 sweeps β ∈ {0.5, 1, 4, 16} with
-16 latents on Fashion-MNIST, 25.18 and 25.33 train their own 2-latent models in the notebook.
+16 latents on Fashion-MNIST; 25.18 and 25.33 train their own 2-latent models in the notebook, and the seeds
+here (2591 to 2597) are none of the notebook's.
 """
 
 from __future__ import annotations
@@ -142,7 +143,7 @@ def main() -> int:
 
     # --- the latent maps: AE and VAE with 2 latents ----------------------------------------------------------------
     enc, dec = make_deep_ae(2)
-    train_ae(enc, dec, x, 10, seed=2518)
+    train_ae(enc, dec, x, 12, seed=2591)
     with torch.no_grad():
         ae_codes = enc(xt).numpy()
     lo, hi = np.percentile(ae_codes, 1, axis=0), np.percentile(ae_codes, 99, axis=0)
@@ -157,7 +158,7 @@ def main() -> int:
         ae_prior = dec(torch.as_tensor(prior_draws)).numpy()
 
     vae2 = VAE(2)
-    train_vae(vae2, x, 10, 1.0, seed=2533)
+    train_vae(vae2, x, 12, 1.0, seed=2593)
     with torch.no_grad():
         vae_codes = vae2.encode(xt)[0].numpy()
     v = np.linspace(-3, 3, n)
@@ -170,7 +171,7 @@ def main() -> int:
 
     # --- slerp: a VAE with 20 latents, two codes of the prior ---------------------------------------------------------
     vae20 = VAE(20)
-    train_vae(vae20, x, 10, 1.0, seed=2530)
+    train_vae(vae20, x, 12, 1.0, seed=2594)
     z0, z1 = np.random.default_rng(2529).standard_normal((2, 20))
     lin = np.array([(1 - t) * z0 + t * z1 for t in T_IMAGES])
     sph = np.array([slerp(z0, z1, t) for t in T_IMAGES])
@@ -182,11 +183,11 @@ def main() -> int:
 
     # --- beta: six VAEs with 20 latents --------------------------------------------------------------------------------
     shown = xt[:8]
-    z_fixed = np.random.default_rng(2536).standard_normal((8, 20)).astype(np.float32)
+    z_fixed = np.random.default_rng(2597).standard_normal((8, 20)).astype(np.float32)
     recons, samples, kls, recs = [], [], [], []
     for beta in BETAS:
         model = VAE(20)
-        train_vae(model, x, 5, beta, seed=2536)
+        train_vae(model, x, 5, beta, seed=2596)
         rec, per_latent, _ = vae_stats(model, xt)
         _, _, rec_images = vae_stats(model, shown)
         recons.append(to_u8(rec_images))
