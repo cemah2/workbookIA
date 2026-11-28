@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Temps total estimé** | ≈ 20 h, soit **8 séances de 2 h 30** : lecture de la fiche ≈ 1 h 15, exercices ≈ 17 h, flashcards ≈ 1 h |
+| **Temps total estimé** | ≈ 19 h, soit **8 séances de 2 h 30** : lecture de la fiche ≈ 1 h 15, exercices ≈ 16 h 30, flashcards ≈ 1 h |
 | **Prérequis** | les maths du lycée (calcul, fonctions, un peu de géométrie) et le chapitre 0A (Python, NumPy, matplotlib) |
 | **mylearn** | `linalg_basics.py` : l'algèbre linéaire en Python pur (0B.38, 0B.39, 0B.42, 0B.43) |
 
@@ -400,7 +400,7 @@ Deux autres usages : la théorie de l'information (ch. 6) compte en **bits** ave
 
 </details>
 
-### 101.2.5 · Sigmoïde (et tanh en une ligne)
+### 101.2.5 · Sigmoïde et tangente hyperbolique : définitions et allure
 
 > ✋ **Arrête-toi — un score devient une probabilité** — Un modèle sort un score de $-2$ ; la sigmoïde en fait une probabilité : plutôt au-dessus ou en dessous de 0,5 ? Et vers quoi tend $\sigma(x)$ quand le score devient très grand ?
 > Écris ta réponse avant de lire la suite.

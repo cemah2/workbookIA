@@ -105,7 +105,7 @@
 
 ## ✏️ Papier-crayon
 
-Reporte ensuite chaque réponse dans la partie 0 du notebook (`answer_0A_1a = ...`) pour la vérifier.
+Reporte ensuite chaque réponse dans le bloc « Partie 0 » du notebook qui suit la partie concernée (`answer_0A_1a = ...`) pour la vérifier.
 
 ### Ex 0A.1 — Évaluer des expressions à la main : //, %, **, conversions
 

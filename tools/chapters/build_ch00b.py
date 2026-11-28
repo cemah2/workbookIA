@@ -380,9 +380,9 @@ def geometric_signal(ax, q=0.9):
     ax.set_ylabel("q^k (échelle log)")
     left = q ** 100
     verdict = "le signal a fondu" if left < 1e-2 else ("le signal explose" if left > 1e2 else "le signal survit")
-    ax.text(0.98, 0.04, f"après 100 étapes : × {left:.3g}\n{verdict}".replace(".", ","), transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=9, family="monospace", color="C1")
-    ax.legend(loc="upper left", fontsize=8)
+    ax.text(0.98, 0.96, f"après 100 étapes : × {left:.3g}\n{verdict}".replace(".", ","), transform=ax.transAxes,
+            ha="right", va="top", fontsize=9, family="monospace", color="C1")
+    ax.legend(loc="lower left", fontsize=8)
 
 
 wbw.explore(geometric_signal, q=(0.5, 1.05, 0.01), grid={"q": [0.8, 0.95, 0.99, 1.02]})

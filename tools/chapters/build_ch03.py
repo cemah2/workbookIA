@@ -394,8 +394,19 @@ in_a = ((darts_13 - [1.5, 2.0]) ** 2).sum(axis=1) <= 0.5 ** 2      # disc A: cen
 in_b = ((darts_13 - [2.2, 2.0]) ** 2).sum(axis=1) <= 1.0 ** 2      # disc B: centre (2.2, 2), radius 1
 p_a_given_b = np.sum(in_a & in_b) / np.sum(in_b)
 p_b_given_a = np.sum(in_a & in_b) / np.sum(in_a)
+in_a_big = ((darts_13 - [1.5, 2.0]) ** 2).sum(axis=1) <= 1.0 ** 2  # question b: A enlarged to the radius of B
+p_ab_big = np.sum(in_a_big & in_b) / np.sum(in_b)
+p_ba_big = np.sum(in_a_big & in_b) / np.sum(in_a_big)
 print(f"darts in A: {in_a.sum()} · in B: {in_b.sum()} · in A and B: {np.sum(in_a & in_b)}")
 print(f"P(A | B) ≈ {p_a_given_b:.3f}   P(B | A) ≈ {p_b_given_a:.3f}")
+print(f"A enlarged to radius 1: P(A | B) ≈ {p_ab_big:.3f}   P(B | A) ≈ {p_ba_big:.3f}")
+measured_13a = f"P(A|B) ≈ {p_a_given_b:.3f} et P(B|A) ≈ {p_b_given_a:.3f}"
+measured_13b = f"P(A|B) ≈ {p_ab_big:.3f} et P(B|A) ≈ {p_ba_big:.3f}"
+sign_13a = int(np.sign(round(p_a_given_b - p_b_given_a, 2)))        # 1, -1 or 0, as the statement codes them
+sign_13b = int(np.sign(round(p_ab_big - p_ba_big, 2)))
+wb.check("3.13a", prediction_3_13a)
+wb.check("3.13b", prediction_3_13b)
+wb.check("3.13c", prediction_3_13c)
 
 shown = slice(0, 4000)                                              # 4 000 darts are enough for the picture
 colour = np.where(in_a & in_b, "C2", np.where(in_a, "C0", np.where(in_b, "C1", "0.8")))[shown]
@@ -410,6 +421,46 @@ ax.set_ylim(0, 4)
 ax.set_aspect("equal")
 ax.set_title("4 000 of the 100 000 darts")
 plt.show()'''
+
+WIDGET_DISCS = r\'\'\'from wb import widgets as wbw
+
+WALL_W = 4.0                                                        # the 4 m x 4 m wall of 3.13
+
+
+def lens_area(r1, r2, d):
+    """Area of the intersection of two discs of radii r1, r2 whose centres are d apart (exact formula)."""
+    if d >= r1 + r2:
+        return 0.0
+    if d <= abs(r1 - r2):
+        return np.pi * min(r1, r2) ** 2
+    a1 = r1 ** 2 * np.arccos((d ** 2 + r1 ** 2 - r2 ** 2) / (2 * d * r1))
+    a2 = r2 ** 2 * np.arccos((d ** 2 + r2 ** 2 - r1 ** 2) / (2 * d * r2))
+    k = 0.5 * np.sqrt((-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2))
+    return a1 + a2 - k
+
+
+def draw_discs(ax, radius_a=0.5, distance=0.7):
+    """Disc B (radius 1) at the centre of the wall, disc A at `distance` on its right; the five probabilities."""
+    wall = WALL_W ** 2
+    p_a, p_b = np.pi * radius_a ** 2 / wall, np.pi / wall
+    p_ab = lens_area(radius_a, 1.0, distance) / wall
+    ax.add_patch(plt.Rectangle((0, 0), WALL_W, WALL_W, facecolor="0.96", edgecolor="0.5"))
+    ax.add_patch(plt.Circle((2.0, 2.0), 1.0, facecolor="C1", alpha=0.3, edgecolor="C1", lw=2))
+    ax.add_patch(plt.Circle((2.0 + distance, 2.0), radius_a, facecolor="C0", alpha=0.3, edgecolor="C0", lw=2))
+    ax.text(1.1, 2.85, "B", color="C1", fontsize=13, weight="bold")
+    ax.text(2.0 + distance, 2.0 + radius_a + 0.12, "A", color="C0", fontsize=13, weight="bold", ha="center")
+    independent = abs(p_ab - p_a * p_b) < 0.0015
+    verdict_txt = "indépendants (P(A,B) ≈ P(A)·P(B))" if independent else ("disjoints" if p_ab == 0 else "dépendants")
+    ax.set(xlim=(0, WALL_W), ylim=(0, WALL_W), xticks=[], yticks=[], aspect="equal",
+           title=f"P(A) = {p_a:.3f}   P(B) = {p_b:.3f}   P(A,B) = {p_ab:.3f}\n"
+                 f"P(A|B) = {p_ab / p_b:.3f}   P(B|A) = {p_ab / p_a if p_a > 0 else 0:.3f}   → {verdict_txt}")
+    ax.title.set_fontsize(9)
+
+
+wbw.explore(draw_discs, radius_a=(0.2, 1.4, 0.05), distance=(0.0, 2.6, 0.05), vary="distance",
+            grid={"distance": [0.3, 0.9, 1.3, 1.8]})
+plt.show()\'\'\'
+
 
 PART_A = Part("A", "Probabilités par les aires et par les tables",
               "Fiche §3.2 à §3.6. Tu estimes une aire en lançant des fléchettes simulées, tu vérifies quand "
@@ -499,13 +550,16 @@ a) `prediction_3_13a` : laquelle est la plus grande, $P(A \mid B)$ ou $P(B \mid 
 b) `prediction_3_13b` : même question si l'on agrandit $A$ jusqu'au rayon de $B$, les deux disques se chevauchant toujours en partie ;
 c) `prediction_3_13c` : dans la situation de départ, le rapport $\frac{P(A \mid B)}{P(B \mid A)}$ (2 décimales). Écris les deux probabilités comme des rapports d'aires (fiche §3.4) : l'aire de la partie commune, difficile à calculer, n'est pas nécessaire.
 
-Écris ton hypothèse (cellule 📝), puis tes trois prédictions ; la vérification ne regarde que tes prédictions. Ensuite seulement, exécute l'**Expérience** : 100 000 fléchettes.""",
+Écris ton hypothèse (cellule 📝), puis tes trois prédictions. La cellule de vérification lance alors l'**expérience** (100 000 fléchettes, puis A agrandi) et te dit, pour chaque prédiction, ce qu'elle a mesuré ; elle ne tourne pas tant qu'une prédiction manque.""",
        todo=r'''prediction_3_13a = ...   # 1, -1 or 0
 prediction_3_13b = ...   # 1, -1 or 0
 prediction_3_13c = ...   # a number''',
-       check=r'''wb.check("3.13a", prediction_3_13a)
-wb.check("3.13b", prediction_3_13b)
-wb.check("3.13c", prediction_3_13c)''',
+       check=guarded(DISCS_13, ["prediction_3_13a", "prediction_3_13b", "prediction_3_13c"],
+                     "⏳ Ex 3.13 : écris d'abord tes trois prédictions, puis relance cette cellule : elle lance "
+                     "alors l'expérience (100 000 fléchettes) et compare.",
+                     measured={"prediction_3_13a": ("measured_13a", "sign_13a"),
+                               "prediction_3_13b": ("measured_13b", "sign_13b"),
+                               "prediction_3_13c": ("p_a_given_b / p_b_given_a", None, "digits=2")}),
        solution=r'''prediction_3_13a, prediction_3_13b, prediction_3_13c = -1, 0, 0.25''',
        record=r'''wb.record("3.13a", prediction_3_13a, mistakes={"les deux probabilités ont le même numérateur, l'aire de la partie commune : compare leurs dénominateurs": 1,
                                                 "elles ne sont égales que si leurs dénominateurs le sont : A et B ont-ils la même aire ?": 0})
@@ -513,16 +567,22 @@ wb.record("3.13b", prediction_3_13b, mistakes={"deux disques de même rayon ont 
                                                 "même numérateur (la partie commune) et, maintenant, même dénominateur : l'aire de A est devenue celle de B": -1})
 wb.record("3.13c", prediction_3_13c, decimals=2, mistakes={"c'est le rapport des rayons : une aire varie comme le CARRÉ du rayon": 0.5,
                                                             "c'est l'inverse : P(B | A) / P(A | B)": 4})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", guarded(DISCS_13, ["prediction_3_13a", "prediction_3_13b", "prediction_3_13c"],
-                               "⏳ Ex 3.13 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+       after=[("solution_md", "**Expérience** : 100 000 fléchettes, les deux disques, puis A agrandi."),
+              ("solution", DISCS_13),
               ("md", "d) `ratio_13` : le rapport mesuré $\\frac{P(A \\mid B)}{P(B \\mid A)}$, calculé avec les "
                      "variables de l'expérience (2 décimales). Compare-le à ta prédiction c. Dans tes notes : ce "
                      "rapport d'estimations est exactement un rapport de deux comptages de fléchettes ; lesquels ?"),
               ("todo", "ratio_13 = ...   # d)"),
               ("check", 'wb.check("3.13d", ratio_13)'),
               ("solution", "ratio_13 = p_a_given_b / p_b_given_a\nprint(ratio_13, in_a.sum() / in_b.sum())"),
-              ("record", 'wb.record("3.13d", ratio_13, decimals=2, mistakes={"c\'est P(B | A) / P(A | B) : inverse le rapport": 1 / ratio_13})')],
+              ("record", 'wb.record("3.13d", ratio_13, decimals=2, mistakes={"c\'est P(B | A) / P(A | B) : inverse le rapport": 1 / ratio_13})'),
+              ("md", "🎛️ **À manipuler** (cellule fournie, non notée). Deux disques sur le même mur de 4 m × 4 m : "
+                     "le rayon de $A$ et la distance entre les centres se règlent ($B$ garde son rayon de 1 m). "
+                     "Regarde les cinq nombres : $P(A, B)$ est le même pour les deux conditionnelles, seul le "
+                     "**dénominateur** change ; cherche un réglage où $P(A \\mid B) = P(B \\mid A)$, puis un "
+                     "réglage où les deux disques sont **indépendants** ($P(A, B) = P(A)\\,P(B)$ : il existe, "
+                     "sans que les disques soient disjoints)."),
+              ("code", WIDGET_DISCS)],
        note="$P(A \\mid B) = \\frac{\\text{aire}(A \\cap B)}{\\text{aire}(B)}$ et $P(B \\mid A) = "
             "\\frac{\\text{aire}(A \\cap B)}{\\text{aire}(A)}$ : même numérateur, donc le rapport vaut "
             "$\\frac{\\text{aire}(A)}{\\text{aire}(B)} = \\frac{P(A)}{P(B)} = \\left(\\frac{0{,}5}{1}\\right)^2$, quelle "
@@ -643,7 +703,16 @@ one_positive[0] = 1
 for name, pred in [("1: all positive", all_positive), ("2: one positive", one_positive)]:
     print(f"{name:<16} accuracy {skm.accuracy_score(y_18, pred):.3f} · F1 {skm.f1_score(y_18, pred):.3f} · "
           f"balanced accuracy {skm.balanced_accuracy_score(y_18, pred):.4f} · "
-          f"precision {skm.precision_score(y_18, pred):.3f} · recall {skm.recall_score(y_18, pred):.3f}")'''
+          f"precision {skm.precision_score(y_18, pred):.3f} · recall {skm.recall_score(y_18, pred):.3f}")
+acc_1, f1_1 = skm.accuracy_score(y_18, all_positive), skm.f1_score(y_18, all_positive)
+acc_2, f1_2 = skm.accuracy_score(y_18, one_positive), skm.f1_score(y_18, one_positive)
+bal_1, bal_2 = skm.balanced_accuracy_score(y_18, all_positive), skm.balanced_accuracy_score(y_18, one_positive)
+best_balanced_18 = 1 if bal_1 > bal_2 else 2
+wb.check("3.18a", prediction_3_18a)
+wb.check("3.18b", prediction_3_18b)
+wb.check("3.18c", prediction_3_18c)
+wb.check("3.18d", prediction_3_18d)
+wb.check("3.18e", prediction_3_18e)'''
 
 KEYS_19 = ('["accuracy", "balanced_accuracy", "precision", "recall", "specificity", "npv", "fpr", "fnr", "fdr", '
            '"false_omission_rate", "prevalence", "f1", "mcc"]')
@@ -836,15 +905,18 @@ c) `prediction_3_18c` : l'accuracy du classifieur 2 (3 décimales) ;
 d) `prediction_3_18d` : son F1 (3 décimales) ;
 e) `prediction_3_18e` : lequel a la meilleure balanced accuracy (fiche §3.7.9) : `1` ou `2` ?
 
-Écris ton hypothèse (cellule 📝), puis tes cinq prédictions ; la vérification ne regarde que tes prédictions. Ensuite seulement, exécute l'**Expérience**.""",
+Écris ton hypothèse (cellule 📝), puis tes cinq prédictions. La cellule de vérification lance alors l'**expérience** et te dit, pour chaque prédiction, ce qu'elle a mesuré ; elle ne tourne pas tant qu'une prédiction manque.""",
        todo=r'''prediction_3_18a = ...   # the accuracy of classifier 1
 prediction_3_18b = ...   # its F1
 prediction_3_18c = ...   # the accuracy of classifier 2
 prediction_3_18d = ...   # its F1
 prediction_3_18e = ...   # 1 or 2''',
-       check=r'''for letter, prediction in zip("abcde", [prediction_3_18a, prediction_3_18b, prediction_3_18c,
-                                        prediction_3_18d, prediction_3_18e]):
-    wb.check(f"3.18{letter}", prediction)''',
+       check=guarded(EXTREMES_18, [f"prediction_3_18{letter}" for letter in "abcde"],
+                     "⏳ Ex 3.18 : écris d'abord tes cinq prédictions, puis relance cette cellule : elle lance alors "
+                     "l'expérience et compare.",
+                     measured={"prediction_3_18a": ("acc_1", None, "digits=2"), "prediction_3_18b": ("f1_1", None, "digits=3"),
+                               "prediction_3_18c": ("acc_2", None, "digits=3"), "prediction_3_18d": ("f1_2", None, "digits=3"),
+                               "prediction_3_18e": ("f'balanced accuracy {bal_1:.4f} contre {bal_2:.4f}'", "best_balanced_18")}),
        solution=r'''prediction_3_18a, prediction_3_18b = 8 / 40, 2 * 8 / (2 * 8 + 32 + 0)        # TP = 8, FP = 32, FN = 0
 prediction_3_18c, prediction_3_18d = 33 / 40, 2 * 1 / (2 * 1 + 0 + 7)       # TP = 1, FP = 0, FN = 7, TN = 32
 prediction_3_18e = 2                                                        # (1/8 + 1) / 2 against (1 + 0) / 2''',
@@ -857,9 +929,8 @@ wb.record("3.18d", prediction_3_18d, decimals=3, mistakes={"c'est la moyenne ord
                                                             "c'est la moyenne ordinaire (arrondie) de la precision et du recall : le F1 est leur moyenne HARMONIQUE": 0.563,
                                                             "c'est son recall : le F1 combine precision ET recall": 0.125})
 wb.record("3.18e", prediction_3_18e, mistakes={"la balanced accuracy fait la moyenne du recall ET de la spécificité : que vaut la spécificité du classifieur 1 ?": 1})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", guarded(EXTREMES_18, [f"prediction_3_18{letter}" for letter in "abcde"],
-                               "⏳ Ex 3.18 : écris d'abord tes cinq prédictions, puis relance cette cellule."))],
+       after=[("solution_md", "**Expérience** : les deux classifieurs, mesurés."),
+              ("solution", EXTREMES_18)],
        note="L'accuracy préfère largement le classifieur 2 (0,825 contre 0,2), le F1 préfère le 1 (0,333 contre "
             "0,222), et la balanced accuracy les trouve presque aussi mauvais l'un que l'autre (0,5 et 0,5625, près "
             "de 0,5, le score du hasard). Aucun n'est utile : le 1 ne distingue rien, le 2 rate 7 positifs sur 8. "

@@ -402,9 +402,9 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 2.20 | Le pelage des animaux : une variable qui dépend d'une autre | 🔮 | ★★ | 15 |
 | 2.21 | Tirer avec ou sans remise | 🔨 | ★★ | 20 |
 | 2.22 | Bootstrap : distribution et intervalle de confiance | 🔨 | ★★ | 30 |
-| 2.23 | Bootstraps de 20 (livre) ou de n (aujourd'hui) ? | 🔬 | ★★ | 30 |
+| 2.23 | Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ? | 🔬 | ★★ | 30 |
 | 2.24 | Comparer avec scipy.stats.bootstrap | 📦 | ★★ | 15 |
-| 2.25 | Distances entre chiffres dans l'espace à 784 dimensions | 📦 | ★★ | 25 |
+| 2.25 | Distances entre chiffres dans l'espace à 784 dimensions (facultatif) | 📦 | ★★ | 25 |
 | 2.26 | Covariance et corrélation | 🔨 | ★★ | 25 |
 | 2.27 | Deviner la corrélation d'un nuage de points | 📈 | ★★ | 20 |
 | 2.28 | Matrices de covariance et de corrélation des manchots | 🔨 | ★★ | 25 |

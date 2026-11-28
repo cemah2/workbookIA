@@ -815,7 +815,7 @@ e) l'écart-type (ta fonction `std`) de `bootstrap_distribution(chinstrap_mass, 
 
 </details>
 
-### Ex 2.23 — Bootstraps de 20 (livre) ou de n (aujourd'hui) ? 🔬
+### Ex 2.23 — Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ? 🔬
 
 <details><summary>Indice 1</summary>
 

@@ -3312,25 +3312,26 @@ def draw_axis(ax, axis="aucun", op="sum"):
     """Draw M_demo and the result of M_demo.op(axis=...) where the chosen axis disappears."""
     reduce = getattr(np, op)
     n_rows, n_cols = M_demo.shape
-    ax.set_xlim(-1.5, n_cols + 2.5)
-    ax.set_ylim(-2.5, n_rows + 0.8)
+    ax.set_xlim(-1.0, n_cols + 2.6)
+    ax.set_ylim(-2.6, n_rows + 1.3)
     ax.set_aspect("equal")
     ax.axis("off")
     for i in range(n_rows):
         for j in range(n_cols):
             ax.add_patch(plt.Rectangle((j, n_rows - 1 - i), 1, 1, facecolor="#d6e6f8", edgecolor="#2a78d6"))
-            ax.text(j + 0.5, n_rows - 0.5 - i, str(M_demo[i, j]), ha="center", va="center", fontsize=12)
+            ax.text(j + 0.5, n_rows - 0.5 - i, str(M_demo[i, j]), ha="center", va="center", fontsize=11)
     if axis == "aucun":
         value = reduce(M_demo)
-        ax.text(n_cols / 2, -1.2, f"M.{op}() = {value:g}   (un seul nombre)", ha="center", fontsize=11, color="#eb6834")
+        ax.text(n_cols / 2, -1.2, f"M.{op}() = {value:g}", ha="center", fontsize=11, color="#eb6834")
+        ax.text(n_cols / 2, -1.9, "un seul nombre", ha="center", fontsize=8.5, color="#52514e")
         shape = "()"
     elif axis == 0:
         values = reduce(M_demo, axis=0)
         for j in range(n_cols):
             ax.annotate("", (j + 0.5, -0.6), (j + 0.5, -0.1), arrowprops=dict(arrowstyle="-|>", color="#eb6834", lw=2))
             ax.add_patch(plt.Rectangle((j, -1.7), 1, 1, facecolor="#fbe0d4", edgecolor="#eb6834"))
-            ax.text(j + 0.5, -1.2, f"{values[j]:g}", ha="center", va="center", fontsize=12)
-        ax.text(n_cols / 2, -2.2, "l'axe 0 (les lignes) disparaît : une valeur par colonne", ha="center", fontsize=9.5)
+            ax.text(j + 0.5, -1.2, f"{values[j]:g}", ha="center", va="center", fontsize=11)
+        ax.text(n_cols / 2, -2.2, "axe 0 écrasé : une valeur par colonne", ha="center", fontsize=8.5, color="#52514e")
         shape = f"({n_cols},)"
     else:
         values = reduce(M_demo, axis=1)
@@ -3338,19 +3339,20 @@ def draw_axis(ax, axis="aucun", op="sum"):
             y = n_rows - 0.5 - i
             ax.annotate("", (n_cols + 0.6, y), (n_cols + 0.1, y), arrowprops=dict(arrowstyle="-|>", color="#1baf7a", lw=2))
             ax.add_patch(plt.Rectangle((n_cols + 0.7, y - 0.5), 1, 1, facecolor="#d2f1e5", edgecolor="#1baf7a"))
-            ax.text(n_cols + 1.2, y, f"{values[i]:g}", ha="center", va="center", fontsize=12)
-        ax.text(n_cols / 2, -1.2, "l'axe 1 (les colonnes) disparaît : une valeur par ligne", ha="center", fontsize=9.5)
+            ax.text(n_cols + 1.2, y, f"{values[i]:g}", ha="center", va="center", fontsize=11)
+        ax.text(n_cols / 2, -1.2, "axe 1 écrasé : une valeur par ligne", ha="center", fontsize=8.5, color="#52514e")
         shape = f"({n_rows},)"
-    ax.set_title(f"M.{op}(axis={axis})  →  forme {shape}", fontsize=11)
+    call = f"M.{op}()" if axis == "aucun" else f"M.{op}(axis={axis})"
+    ax.text(n_cols / 2 + 0.8, n_rows + 0.6, f"{call} → forme {shape}", ha="center", fontsize=10, fontweight="bold")
 
 
 wbw.explore(draw_axis, axis=["aucun", 0, 1], op=["sum", "mean", "max"])
 plt.show()'''
 
 WIDGET_BROADCAST_MD = """🎛️ **Manipulation (cellule fournie) : le broadcasting, case par case.** `A` a la forme `(4, 3)`.
-Choisis la forme de `B` : les cases en pointillé sont les copies virtuelles que NumPy fait, et le titre donne la forme
-du résultat, ou l'erreur. Cherche le réglage qui **échoue** et celui qui recopie `B` vers la droite plutôt que vers le
-bas ; puis fais 0A.52 (standardiser `X` : `(333, 4)` moins `(4,)`)."""
+Choisis la forme de `B` : les cases en pointillé sont les copies virtuelles que NumPy fait, et la ligne du haut donne
+la forme du résultat, ou l'erreur. Cherche le réglage qui **échoue** et celui qui recopie `B` vers la droite plutôt
+que vers le bas ; puis fais 0A.52 (standardiser `X` : `(333, 4)` moins `(4,)`)."""
 
 WIDGET_BROADCAST = '''A_demo = np.arange(1, 13).reshape(4, 3)          # (4, 3)
 B_CHOICES = {"(3,)": np.array([10, 20, 30]), "(4, 1)": np.array([[10], [20], [30], [40]]),
@@ -3363,41 +3365,41 @@ def _cells(ax, x0, values, ghost, face, edge):
         for j in range(m):
             style = dict(facecolor="white", edgecolor=edge, linestyle=":") if ghost[i, j] else dict(facecolor=face, edgecolor=edge)
             ax.add_patch(plt.Rectangle((x0 + j, n - 1 - i), 1, 1, **style))
-            ax.text(x0 + j + 0.5, n - 0.5 - i, str(values[i, j]), ha="center", va="center", fontsize=10,
+            ax.text(x0 + j + 0.5, n - 0.5 - i, str(values[i, j]), ha="center", va="center", fontsize=8.5,
                     color="#52514e" if ghost[i, j] else "black")
 
 
 def draw_broadcast(ax, shape_b="(3,)"):
     """A_demo + B for the chosen shape of B: ghost cells show the virtual copies, or the error."""
     B = B_CHOICES[shape_b]
-    ax.set_xlim(-0.5, 13.5)
-    ax.set_ylim(-1.2, 5.2)
+    ax.set_xlim(-0.3, 12.3)
+    ax.set_ylim(-1.3, 5.6)
     ax.set_aspect("equal")
     ax.axis("off")
     _cells(ax, 0, A_demo, np.zeros(A_demo.shape, bool), "#d6e6f8", "#2a78d6")
-    ax.text(1.5, 4.4, "A (4, 3)", ha="center", fontsize=10, color="#2a78d6")
-    ax.text(3.5, 2, "+", ha="center", va="center", fontsize=16)
+    ax.text(1.5, 4.25, "A (4, 3)", ha="center", fontsize=8.5, color="#2a78d6")
+    ax.text(3.5, 2, "+", ha="center", va="center", fontsize=14)
     try:
         out = np.broadcast_shapes(A_demo.shape, B.shape)
     except ValueError:
         B2 = np.atleast_2d(B)
         _cells(ax, 4.5, B2, np.zeros(B2.shape, bool), "#fbe0d4", "#eb6834")
-        ax.text(4.5 + B2.shape[1] / 2, 4.4, f"B {shape_b}", ha="center", fontsize=10, color="#eb6834")
-        ax.text(10.5, 2, "✗", ha="center", va="center", fontsize=26, color="#c62828")
-        ax.text(6.5, -0.7, f"(4, 3) et {shape_b} alignées à droite : 3 ≠ 4 → ValueError", ha="center", fontsize=9.5, color="#c62828")
-        ax.set_title(f"A + B avec B {shape_b} : erreur", fontsize=11, color="#c62828")
+        ax.text(4.5 + B2.shape[1] / 2, 4.25, f"B {shape_b}", ha="center", fontsize=8.5, color="#eb6834")
+        ax.text(10, 2, "✗", ha="center", va="center", fontsize=24, color="#c62828")
+        ax.text(6, -0.8, "à droite : 3 ≠ 4 → ValueError", ha="center", fontsize=8.5, color="#c62828")
+        ax.text(6, 5.1, f"A + B, B {shape_b} : erreur", ha="center", fontsize=10, fontweight="bold", color="#c62828")
         return
     B_full = np.broadcast_to(np.atleast_2d(B) if B.ndim == 1 else B, out)
     ghost = np.ones(out, bool)
     b2 = np.atleast_2d(B)
     ghost[:b2.shape[0], :b2.shape[1]] = False
     _cells(ax, 4.5, B_full, ghost, "#fbe0d4", "#eb6834")
-    ax.text(6, 4.4, f"B {shape_b}", ha="center", fontsize=10, color="#eb6834")
-    ax.text(8, 2, "=", ha="center", va="center", fontsize=16)
-    _cells(ax, 9, A_demo + B, np.zeros(out, bool), "#f4f3ef", "black")
-    ax.text(10.5, 4.4, f"résultat {out}", ha="center", fontsize=10)
-    ax.text(6.5, -0.7, "pointillés : les copies virtuelles de B (rien n'est recopié en mémoire)", ha="center", fontsize=9, color="#52514e")
-    ax.set_title(f"A + B avec B {shape_b}  →  {out}", fontsize=11)
+    ax.text(6, 4.25, f"B {shape_b}", ha="center", fontsize=8.5, color="#eb6834")
+    ax.text(8, 2, "=", ha="center", va="center", fontsize=14)
+    _cells(ax, 8.7, A_demo + B, np.zeros(out, bool), "#f4f3ef", "black")
+    ax.text(10.2, 4.25, f"résultat {out}", ha="center", fontsize=8.5)
+    ax.text(6, -0.8, "pointillés : copies virtuelles de B", ha="center", fontsize=8.5, color="#52514e")
+    ax.text(6, 5.1, f"A + B, B {shape_b}  →  {out}", ha="center", fontsize=10, fontweight="bold")
 
 
 wbw.explore(draw_broadcast, shape_b=list(B_CHOICES))

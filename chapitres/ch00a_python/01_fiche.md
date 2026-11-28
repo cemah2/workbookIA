@@ -393,7 +393,7 @@ Une **liste** range des valeurs dans l'ordre. Les **indices** commencent à **0*
 >
 > </details>
 
-![La liste [181, 186, 195, 193, 190] dessinée en cases, indices 0 à 4 au-dessus, −5 à −1 en dessous, frontières 0 à 5 entre les cases ; trois tranches surlignées : [1:3], [:2] et [::-1]](figures/tranches_frontieres.png)
+![La liste de cinq nageoires 181, 186, 195, 193, 190 dessinée en cases, indices 0 à 4 au-dessus, −5 à −1 en dessous, frontières 0 à 5 entre les cases ; trois tranches surlignées : de 1 à 3, les deux premières, et tout à l'envers](figures/tranches_frontieres.png)
 
 *À regarder : un indice désigne une case, une tranche désigne deux **frontières** entre les cases ; c'est pour cela que la fin est « exclue » et que `[a:b]` a `b − a` éléments.*
 
@@ -455,7 +455,7 @@ Une **tranche** (*slice*) `liste[début:fin:pas]` prend les éléments de `débu
 >
 > </details>
 
-![À gauche, une boîte [1, 2, 3, 4] portant deux post-it a et b, et une boîte neuve c = a.copy() ; à droite, la liste par défaut de def add(x, seen=[]) dessinée à côté de la définition, qui grossit à chaque appel](figures/etiquettes_boites.png)
+![À gauche, une boîte contenant 1, 2, 3, 4 et portant deux post-it a et b, et une boîte neuve c = a.copy() ; à droite, la liste par défaut de def add avec une liste vide par défaut, dessinée à côté de la définition, qui grossit à chaque appel](figures/etiquettes_boites.png)
 
 *À regarder : un nom est un post-it collé sur une boîte ; deux post-it sur la même boîte voient les mêmes changements (le panneau de droite sert au §100.5.1).*
 
@@ -1205,7 +1205,7 @@ array([[ 39.1, 181. ],
 >
 > </details>
 
-![Cinq cases mémoire du tableau b ; view = b[1:3] est une fenêtre orange posée sur les cases 1 et 2, dans laquelle view[0] = 99 a écrit 99 ; c = b[b > 2] est deux cases neuves à côté](figures/vue_copie.png)
+![Cinq cases mémoire du tableau b ; la vue (tranche de 1 à 3) est une fenêtre orange posée sur les cases 1 et 2, où l'écriture de 99 a modifié b ; la copie par masque est deux cases neuves à côté](figures/vue_copie.png)
 
 *À regarder : la fenêtre orange n'a pas de cases à elle ; les cases vertes de la copie, si.*
 
@@ -1284,7 +1284,7 @@ ValueError: operands could not be broadcast together with shapes (4,2) (4,)
 
 `X.mean(axis=0)` a la forme `(2,)` (une moyenne par colonne) : la soustraction **centre** chaque colonne d'un coup. `np.newaxis` (ou `None`) ajoute un axe de taille 1 : `np.arange(3)[:, np.newaxis]` a la forme `(3, 1)`.
 
-![Un vecteur a de forme (4,) dessiné en ligne, a[:, None] en colonne ; la ligne se recopie vers le bas, la colonne vers la droite, et le résultat (4, 4) de a − a[:, None] se remplit case par case](figures/anim_broadcasting.gif)
+![Un vecteur a de forme (4,) dessiné en ligne, sa version colonne de forme (4, 1) ; la ligne se recopie vers le bas, la colonne vers la droite, et le résultat (4, 4) de la soustraction se remplit case par case](figures/anim_broadcasting.gif)
 
 *Regarde les copies en pointillé : la ligne descend, la colonne glisse vers la droite, et seize différences apparaissent là où tu attendais quatre zéros. — [version fixe](figures/anim_broadcasting.png)*
 
@@ -1303,7 +1303,7 @@ Une **réduction** résume un tableau par un nombre : `sum`, `mean`, `std`, `min
 >
 > </details>
 
-![Une matrice M de forme (2, 3) ; des flèches verticales écrasent ses lignes vers un vecteur (3,) étiqueté axis=0, des flèches horizontales écrasent ses colonnes vers un vecteur (2,) étiqueté axis=1](figures/axis_disparait.png)
+![Une matrice M de forme (2, 3) ; des flèches verticales écrasent ses lignes vers un vecteur (3,) marqué axis=0, des flèches horizontales écrasent ses colonnes vers un vecteur (2,) marqué axis=1](figures/axis_disparait.png)
 
 *À regarder : les flèches écrasent l'axe nommé ; ce qui reste a une valeur par colonne (`axis=0`) ou par ligne (`axis=1`).*
 
@@ -1495,7 +1495,7 @@ max                222.0       5550.0
 >
 > </details>
 
-![Un DataFrame de quatre lignes indexées 10 à 13 ; loc[11, "island"] désigne une case par ses labels (index et nom de colonne), iloc[1, 1] la même case par ses positions, et un masque booléen est une colonne de ✓ et ✗ à gauche des lignes](figures/loc_iloc.png)
+![Un DataFrame de quatre lignes indexées 10 à 13 ; loc désigne une case par ses labels (index 11 et colonne island), iloc la même case par ses positions (1, 1), et un masque booléen est une colonne de ✓ et ✗ à gauche des lignes](figures/loc_iloc.png)
 
 *À regarder : `loc` lit les noms (bleu), `iloc` compte les positions (orange) ; le masque garde les lignes cochées ✓.*
 

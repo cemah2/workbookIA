@@ -1578,6 +1578,7 @@ Côté apprenant : **l'audit des parties V et VI est fait.** Rien ne change dans
 
 | Session | Chapitre | Écart | Raison |
 |---|---|---|---|
+| 80 (V2) | 0B | 0B.7 et 0B.46 `optional` (`optional_why` dans `ch0B.json`) ; `prereq` de 🏆 0B.54 `["0B.30", "0B.46"]` → `["0B.30", "0B.43"]` (il n'appelle aucun code de 0B.46 ; un facultatif ne peut pas être prérequis de code d'un obligatoire) ; ID, types, titres et durées inchangés | AMÉLIORATIONS V2 (A1 §4 : exercices facultatifs à la première lecture) |
 | 3 | 0A | aucun écart d'exercice (ID, titres, types, parcours et durées conformes à `ch0A.json`) ; la référence et les tests de `utils` (prévus en session 4) sont faits en avance | les tests fixent le contrat avant d'écrire les exercices 0A.63–0A.66 |
 | 4 | 0A | 0A.64 (`utils.argmax`) passe de ★★ / 26 min à ★★★ / 35 min (`ch0A.json` corrigé, `syllabus.py build`) ; titres mis en forme (code entre accents graves, « transposée ») sans changement de sens | la relecture indépendante a jugé 0A.64 plus difficile que 0A.66 (quatre cas d'axe, cinq erreurs, types de retour) |
 | 5 | 0B | aucun écart d'exercice (ID, titres, types, parcours et durées conformes à `ch0B.json`) ; la référence et les tests de `linalg_basics` (prévus en session 6) sont faits en avance ; énoncés précisés après vérification (0B.Q4 : q = −1 au lieu de −2, pour que la catégorie « oscille » soit sans ambiguïté) | même méthode qu'en 0A |

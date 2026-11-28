@@ -436,7 +436,7 @@ def bootstrap_ci(x, statistic=np.mean, *, confidence=0.95, n_boot=1000, sample_s
 **Remarque** : un seul `rng.integers(0, n, size=(n_boot, n))` donne exactement les mêmes indices que la boucle (la suite d'un générateur ne dépend pas ici du découpage des tirages, 2.14 e) : c'est une version vectorisée tout aussi juste.
 **Variante** : l'intervalle de la **corrélation** nageoire–masse, en gardant les lignes appariées : `bootstrap_ci(np.column_stack([flipper, mass]), lambda d: np.corrcoef(d[:, 0], d[:, 1])[0, 1], rng=np.random.default_rng(0))` donne environ [0,847 ; 0,893].
 
-### Ex 2.23 — Bootstraps de 20 (livre) ou de n (aujourd'hui) ? 🔬
+### Ex 2.23 — Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ? 🔬
 Largeurs de l'intervalle à 80 % selon la taille des rééchantillons : **339** (5), **223** (10), **166** (20), **102** (50), **74** (100), **53** (200) et **35** (500) ; rapport 20 contre 500 : **4,74**. Couverture sur 100 enquêtes : **1,00** avec des rééchantillons de 20, **0,84** avec des rééchantillons de 500 (en mode complet, sur 400 enquêtes : **1,00** et **0,80**, en quelques secondes). Largeurs pour 100, 1 000 et 10 000 rééchantillons de 500 : **30,3**, **34,9** et **33,5**.
 **Démarche** : `ci_width` appelle `bootstrap_ci(sample_23, confidence=0.8, n_boot=n_boot, sample_size=sample_size, rng=rng)` et renvoie `high - low` ; `coverage` : voir l'indice 2.
 **Réponses 📝** :

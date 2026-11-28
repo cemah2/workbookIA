@@ -1179,7 +1179,7 @@ wb.record("2.22e", st.std(boot_22), decimals=1, mistakes={"c'est l'écart-type d
             "$\\sqrt{n}$, soit 46,3 g. Il retrouve ce résultat sans formule, et marche aussi pour une médiane ou une "
             "corrélation."),
 
-    Ex("2.23", "🔬", 2, 30, "Bootstraps de 20 (livre) ou de n (aujourd'hui) ?",
+    Ex("2.23", "🔬", 2, 30, "Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ?",
        "mesurer l'effet de la taille des rééchantillons sur l'intervalle, et vérifier lequel tient sa promesse.",
        "Ex 2.22 · fiche §2.6 (🕰️ taille des rééchantillons, 🧮 intervalle de confiance) · livre §2.6",
        thread="synthétique", tracks="M, C",

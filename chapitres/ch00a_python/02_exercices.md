@@ -1,7 +1,7 @@
 # 0A · Python, notebooks et outils — exercices papier, quiz et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch00a_python/06_mes_reponses.md` (créée par `python tools/start_chapter.py 0A`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses des exercices ✏️ se vérifient dans la **partie 0** du notebook (`wb.check`) ; les quiz, les exercices 🛠️ et 🗣️ et les questions d'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
+> Les réponses des exercices ✏️ se vérifient dans le notebook, dans les blocs **« Partie 0 »** placés à la fin de la partie qui étudie la section (B : 0A.1 à 0A.3 · C : 0A.6 · E : 0A.4 · G : 0A.5, 0A.7, 0A.8) ; les quiz, les exercices 🛠️ et 🗣️ et les questions d'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
 
 **Sommaire** : [🧠 Quiz](#quiz) · [✏️ Papier-crayon](#papier) · [🗣️🛠️ Réflexion et outils](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -433,7 +433,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch00a_python/03_notebook.ipynb`). La partie 0 du notebook vérifie tes réponses aux exercices ✏️ ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch00a_python/03_notebook.ipynb`). Les blocs « Partie 0 » du notebook, à la fin des parties B, C, E et G, vérifient tes réponses aux exercices ✏️ ci-dessus. Les exercices marqués *(facultatif)* se font quand un chapitre te l'indique (fermetures, regex, `itertools`, méthodes spéciales, générateurs : 🔭 en fin de fiche).
 
 | Partie | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|---|
@@ -466,15 +466,15 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 |  | 0A.39 | Sauvegarder et recharger des résultats : `json` et `pickle` | 🔨 | ★★ | 20 |
 |  | 0A.40 | Arguments variables : `*args`, `**kwargs` et keyword-only | 🔨 | ★★ | 26 |
 |  | 0A.41 | Fonctions en argument : `lambda`, `key=` et `Callable` | 🔨 | ★★ | 20 |
-|  | 0A.42 | Fermetures : une fabrique de fonctions | 🔨 | ★★ | 26 |
-|  | 0A.43 | Le piège des lambdas créées dans une boucle | 🔮 | ★★ | 15 |
+|  | 0A.42 | Fermetures : une fabrique de fonctions (facultatif) | 🔨 | ★★ | 26 |
+|  | 0A.43 | Le piège des lambdas créées dans une boucle (facultatif) | 🔮 | ★★ | 15 |
 |  | 0A.44 | Fonctions récursives : parcourir un arbre de dictionnaires (profondeur, nombre de feuilles) | 🔨 | ★★ | 25 |
-|  | 0A.45 | Expressions régulières : identifiants et dates de Penguins brut | 🔨 | ★★ | 26 |
-|  | 0A.46 | `itertools` et `heapq` : paires de features, grille, top-k | 🔨 | ★★ | 26 |
+|  | 0A.45 | Expressions régulières : identifiants et dates de Penguins brut (facultatif) | 🔨 | ★★ | 26 |
+|  | 0A.46 | `itertools` et `heapq` : paires de features, grille, top-k (facultatif) | 🔨 | ★★ | 26 |
 |  | 0A.47 | Une classe `RunningStats` : `__init__`, attributs, méthodes, puis la même en `@dataclass` | 🔨 | ★★ | 26 |
-|  | 0A.48 | Méthodes spéciales : une classe `Vector2D` qui s'additionne | 🔨 | ★★ | 30 |
+|  | 0A.48 | Méthodes spéciales : une classe `Vector2D` qui s'additionne (facultatif) | 🔨 | ★★ | 30 |
 |  | 0A.49 | Héritage et `super()` : un mini-estimateur `fit`/`predict` appelable | 🔨 | ★★ | 30 |
-|  | 0A.50 | Générateurs et itérables : un mini-Dataset de manchots | 🔨 | ★★ | 30 |
+|  | 0A.50 | Générateurs et itérables : un mini-Dataset de manchots (facultatif) | 🔨 | ★★ | 30 |
 | G · NumPy, pandas et matplotlib : aller plus loin | 0A.51 | Réductions par axe, tri, `argmax` et `unique` | 📦 | ★★ | 26 |
 |  | 0A.52 | Broadcasting : standardiser toutes les colonnes d'un coup | 📦 | ★★ | 26 |
 |  | 0A.53 | `reshape`, transposée et empilement | 📦 | ★★ | 20 |
