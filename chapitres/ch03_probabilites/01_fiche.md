@@ -507,6 +507,9 @@ On part de $(0, 0)$ et on descend la liste : chaque positif fait monter d'un cra
 
 L'aire sous la courbe ROC, l'**AUC** (*area under the curve*, ou ROC-AUC), a une interprétation simple. C'est la probabilité qu'un positif tiré au hasard ait un score plus élevé qu'un négatif tiré au hasard, un ex-æquo comptant pour moitié. Une AUC de 0,5 correspond au hasard, 1 à un classement parfait, et une AUC inférieure à 0,5 à un classement pire que le hasard : inverser les scores donnerait $1 - \text{AUC}$. Comme la ROC n'utilise que des taux (divisés par les totaux des lignes), l'AUC ne dépend ni du seuil ni de la prévalence. C'est une force pour comparer des modèles, et une faiblesse quand les positifs sont rares (section suivante).
 
+<details>
+<summary>Exemple : l'AUC en Python</summary>
+
 ```python
 >>> from sklearn.metrics import roc_curve, roc_auc_score
 >>> y = [1, 0, 1, 1, 0, 0]
@@ -519,6 +522,8 @@ array([inf, 0.9, 0.8, 0.7, 0.4, 0.3, 0.1])
 >>> print(round(roc_auc_score(y, scores), 4))
 0.7778
 ```
+
+</details>
 
 > 🕰️ **Mise à jour (2026) — la courbe ROC et l'AUC** — **En 2018 :** un classifieur était une frontière fixe : un seul point, une seule matrice ; ni courbe ROC ni AUC. · **Aujourd'hui :** les modèles donnent des scores et l'on évalue tous les seuils avec la courbe ROC et son aire, mesure standard de la classification binaire. Dans scikit-learn : `roc_curve` (premier seuil `np.inf` : rien n'est déclaré positif ; `drop_intermediate=True` par défaut retire des points inutiles au dessin), `roc_auc_score`, `RocCurveDisplay`. · **Faut-il quand même l'apprendre ?** Oui : incontournable en entretien, et le calcul à la main (3.24) fait comprendre ce que mesure l'AUC.
 > <details><summary>Sources</summary>

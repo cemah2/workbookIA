@@ -8,8 +8,11 @@ Writes small PNG files into chapitres/ch07_classification/figures/. Every figure
 of the probability of a class with three thresholds, one-versus-rest and one-versus-one with
 linear binary classifiers on four classes, the regions of the nearest-centroid classifier,
 Lloyd's algorithm step by step, three ways k-means fails, the silhouette of a point and of a
-whole clustering, and the density of a fixed sample as the dimension grows. None of them uses
-the data or the settings of an exercise (no two moons, no DBSCAN result, no ball-in-cube or
+whole clustering, and the density of a fixed sample as the dimension grows. Session 80 (wave V3)
+adds Lloyd's algorithm animated half-step by half-step (anim_lloyd.gif + PNG), the decision tree
+« quel regroupement ? » (also shown by annexes/quel_modele_quand.md), the share of a ball in its
+shell, two flashcard images (anki_*.png) and a blurred thumbnail of the MP2 zone map. None of them
+uses the data or the settings of an exercise (no two moons, no DBSCAN result, no ball-in-cube or
 hyperorange curve, no nearest-neighbour distance: those are exercises 7.12, 7.18, 7.19 to 7.21).
 """
 

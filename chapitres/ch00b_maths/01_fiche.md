@@ -184,7 +184,7 @@ Pour la série $3, 5, 4, 8, 6$ et $k = 3$ : $m_3 = 4$, $m_4 \approx 5{,}67$, $m_
 
 ![Une série bruitée et ses moyennes mobiles d'ordre 3 et 9](figures/moyenne_mobile.png)
 
-*À regarder : la courbe orange (k = 9) est plus lisse que la bleue (k = 3), mais elle commence plus tard et suit les creux et les pics avec environ quatre points de retard : lisser, c'est aussi retarder.*
+*À regarder : k = 9 (orange) est plus lisse que k = 3, mais en retard d'environ quatre points sur les pics.*
 
 <details>
 <summary>En Python</summary>
@@ -318,7 +318,7 @@ Une poignée de fonctions revient sans cesse en ML ; voici leurs allures, à rec
 
 ![Allure des fonctions usuelles : affine, parabole, exponentielle, logarithme, sigmoïde, tanh, cosinus, valeur absolue](figures/fonctions_usuelles.png)
 
-*À regarder : trois familles. Celles qui montent sans limite (affine, parabole, exponentielle, |x|), celles qui saturent entre deux paliers en pointillés (sigmoïde entre 0 et 1, tanh entre −1 et 1), celle qui oscille (cos) ; le logarithme n'existe que pour x > 0.*
+*À regarder : celles qui explosent, celles qui saturent (σ, tanh), celle qui oscille (cos).*
 
 ### 101.2.1 · Fonction, graphe, fonction affine
 
@@ -386,7 +386,7 @@ $$\log_b x = \frac{\ln x}{\ln b}$$
 
 ![exp et ln, symétriques par rapport à y = x ; log₂, ln et log₁₀](figures/exp_log.png)
 
-*À regarder : à gauche, ln est le reflet de eˣ dans le miroir y = x, d'où ln x → −∞ quand x approche 0 ; à droite, les trois logarithmes ont la même forme et passent tous par (1, 0) : ils ne diffèrent que d'un facteur.*
+*À regarder : ln est le reflet de eˣ dans le miroir y = x ; les trois logarithmes passent par (1, 0).*
 
 Deux autres usages : la théorie de l'information (ch. 6) compte en **bits** avec $\log_2$ ou en **nats** avec $\ln$ ($1 \text{ nat} = \frac{1}{\ln 2} \approx 1{,}443$ bit) ; et l'on compte des étapes, $q^k = \frac{1}{2} \iff k = \frac{\ln 0{,}5}{\ln q}$, soit $k \approx 69$ pour $q = 0{,}99$ (101.1.5).
 
@@ -409,7 +409,7 @@ Deux autres usages : la théorie de l'information (ch. 6) compte en **bits** ave
 ### 101.2.5 · Sigmoïde et tangente hyperbolique : définitions et allure
 
 > ✋ **Arrête-toi — un score devient une probabilité** — Un modèle sort un score de $-2$ ; la sigmoïde en fait une probabilité : plutôt au-dessus ou en dessous de 0,5 ? Et vers quoi tend $\sigma(x)$ quand le score devient très grand ?
-> Réponds avec la courbe en S de la sigmoïde (figure des fonctions usuelles, au début du §101.2) ; la formule arrive juste après.
+> Réponds avec la courbe en S de la figure du §101.2 ; la formule suit.
 >
 > <details><summary>Réponse</summary>
 >
@@ -444,7 +444,7 @@ Pair : $\cos(-\theta) = \cos\theta$ ; périodique : $\cos(\theta + 2\pi) = \cos\
 
 ![Le cosinus sur le cercle trigonométrique, et un planning en cosinus](figures/cosinus.png)
 
-*À regarder : à gauche, cos θ est l'ombre du rayon sur l'axe horizontal (0,5 pour θ = π/3) ; à droite, les trois points orange : le facteur vaut 1, ½ puis 0, et la courbe est plate au début et à la fin.*
+*À regarder : cos θ est l'ombre du rayon sur l'axe horizontal ; le planning vaut 1, ½ puis 0 (points orange).*
 
 Le facteur du planning vaut 1 en $t = 0$, $\frac{1}{2}$ en $t = \frac{T}{2}$ et 0 en $t = T$ : le learning rate décroît lentement au début, vite au milieu, lentement à la fin.
 
@@ -476,7 +476,7 @@ Exemple : $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ donnent $\mathbf{a} + \
 
 ![Somme de deux vecteurs : on met les flèches bout à bout](figures/vecteurs.png)
 
-*À regarder : la flèche b, recopiée en pointillés, part du bout de a ; la flèche verte va du départ à l'arrivée : c'est a + b = (4, 3).*
+*À regarder : b recopiée au bout de a ; la flèche verte est a + b = (4, 3).*
 
 ⚠️ Avec des **listes** Python, `+` **colle** : `[3, 1] + [1, 2]` vaut `[3, 1, 1, 2]` ; avec des arrays NumPy, `array([4, 3])`. C'est tout l'intérêt de NumPy… et de `mylearn.linalg_basics.vector_add` (0B.38), que tu écriras en Python pur.
 
@@ -517,11 +517,18 @@ Il est positif quand les vecteurs vont dans des directions proches, nul quand il
 
 $$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}$$
 
-Ici $\cos(\mathbf{a}, \mathbf{b}) = \frac{5}{\sqrt{10}\,\sqrt{5}} \approx 0{,}707$ : l'angle vaut 45°. La similarité cosinus est comprise entre $-1$ et $1$, donc $|\mathbf{a}\cdot\mathbf{b}| \le \lVert \mathbf{a} \rVert\,\lVert \mathbf{b} \rVert$ (l'**inégalité de Cauchy-Schwarz**, avec égalité quand les vecteurs sont alignés). Elle **ne change pas si l'on allonge un vecteur** : elle compare des directions, pas des longueurs (0B.41). Dans le notebook (avant 0B.39), tu feras tourner l'angle au curseur et tu verras la **projection** de $\mathbf{b}$ sur $\mathbf{a}$, l'ombre de longueur $\|\mathbf{b}\|\cos\theta$ : le produit scalaire, c'est cette ombre multipliée par $\|\mathbf{a}\|$.
+Ici $\cos(\mathbf{a}, \mathbf{b}) = \frac{5}{\sqrt{10}\,\sqrt{5}} \approx 0{,}707$ : l'angle vaut 45°. La similarité cosinus est comprise entre $-1$ et $1$, donc $|\mathbf{a}\cdot\mathbf{b}| \le \lVert \mathbf{a} \rVert\,\lVert \mathbf{b} \rVert$ (l'**inégalité de Cauchy-Schwarz**, avec égalité quand les vecteurs sont alignés). Elle **ne change pas si l'on allonge un vecteur** : elle compare des directions, pas des longueurs (0B.41).
+
+<details>
+<summary>Le produit scalaire comme une ombre (le curseur du notebook, avant 0B.39)</summary>
+
+Dans le notebook (avant 0B.39), tu feras tourner l'angle au curseur et tu verras la **projection** de $\mathbf{b}$ sur $\mathbf{a}$, l'ombre de longueur $\|\mathbf{b}\|\cos\theta$ : le produit scalaire, c'est cette ombre multipliée par $\|\mathbf{a}\|$.
+
+</details>
 
 ![Les vecteurs a et b de l'exemple : leur produit scalaire et l'angle de 45° entre eux](figures/produit_scalaire.png)
 
-*À regarder : l'arc entre les deux flèches, l'angle θ = 45° ; le produit scalaire ne dépend que des longueurs et de cet angle.*
+*À regarder : l'arc θ = 45° entre a et b.*
 
 **En ML** : le calcul d'un neurone est un produit scalaire, $z = \mathbf{w} \cdot \mathbf{x} + b$ (101.1.4) ; la recherche par **embeddings** (moteurs de recherche, génération augmentée par recherche de documents ou RAG, B2 et B4) classe les documents par similarité cosinus avec la question. En NumPy : `a @ b` ou `np.dot(a, b)`.
 
@@ -605,7 +612,7 @@ Trois propriétés à retenir :
 
 **Coût** : un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications ($n$ par élément, $m \times p$ éléments). **En ML**, une couche dense calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ sur un batch, $(64, 784) \times (784, 128) \to (64, 128)$, soit $6{,}4 \times 10^6$ multiplications : les GPU sont faits pour ces produits.
 
-⚠️ En NumPy, `A * B` est le produit **élément par élément** (Hadamard, 101.3.4), pas le produit matriciel : c'est `A @ B` (0B.45). Des formes incompatibles lèvent `ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0`. Et `.T` ne change rien à un vecteur de forme `(n,)` (il n'a qu'un axe) : pour une colonne `(n, 1)`, écris `v[:, None]`.
+⚠️ En NumPy, `A * B` est le produit **élément par élément** (Hadamard, 101.3.4), pas le produit matriciel : c'est `A @ B` (0B.45). Des formes incompatibles lèvent `ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0`. `.T` ne change rien à un vecteur `(n,)` ; pour une colonne, `v[:, None]`.
 
 <details>
 <summary>Un exemple à la main, et en Python</summary>
@@ -896,7 +903,12 @@ Deux événements $A$ et $B$ sont **indépendants** quand savoir que l'un s'est 
 
 $$P(A \cap B) = P(A)\,P(B)$$
 
+<details>
+<summary>Exemple : une pièce et un dé (indépendants), puis un seul dé (pas indépendants)</summary>
+
 Une pièce et un dé : « pile » et « le dé donne 6 » sont indépendants, $P(A \cap B) = \frac{1}{12} = \frac{1}{2} \times \frac{1}{6}$. Mais sur **un seul** dé, $A$ = « pair » $= \{2, 4, 6\}$ et $B$ = « au moins 4 » $= \{4, 5, 6\}$ : $A \cap B = \{4, 6\}$, donc $P(A \cap B) = \frac{1}{3}$, alors que $P(A)\,P(B) = \frac{1}{4}$. **Pas** indépendants : savoir que le résultat est au moins 4 rend « pair » plus probable.
+
+</details>
 
 ⚠️ Indépendants ne veut pas dire incompatibles : deux événements incompatibles de probabilités non nulles ne sont **jamais** indépendants (si l'un arrive, l'autre ne peut plus arriver).
 
@@ -943,7 +955,7 @@ Quand on répète une expérience $n$ fois, la **fréquence** observée d'un év
 
 ![Fréquence des 6 dans trois séries de lancers de dé : elle se rapproche de 1/6](figures/grands_nombres.png)
 
-*À regarder : sur les dix premiers lancers, les trois séries vont de 0 à 0,4 ; après mille lancers, elles se serrent toutes autour de la droite 1/6 (l'axe horizontal est en échelle log).*
+*À regarder : après mille lancers, les trois séries se serrent autour de 1/6.*
 
 Simuler est donc un excellent moyen de **vérifier un calcul** de probabilité, d'espérance ou de variance (0B.52, 0B.53), et une méthode à part entière (Monte-Carlo) quand le calcul exact est trop difficile. **En ML**, un score de test est une fréquence : il fluctue d'autant moins que le jeu de test est grand (ch. 2 et 8).
 

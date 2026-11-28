@@ -521,7 +521,7 @@ def mse(y_true, y_pred):
     return float(np.mean((y_true - y_pred) ** 2))
 
 
-TEST_FILE = "tests/test_ch09_linear.py"   # run_pytest_group(TEST_FILE, "<-k keyword>"): the tests of mylearn.linear
+TEST_FILE = "tests/test_ch09_linear.py"   # the tests of mylearn.linear, run by run_pytest_group(TEST_FILE, keyword)
 
 
 # The shop: the tempo of the music, set by the owner during the day
@@ -887,8 +887,13 @@ Puis exécute l'expérience ; les questions à noter viennent après elle.""",
 prediction_13b = ...   # b) "A", "B", "C" or "D": the slice of the degree with the smallest MSE on day 2
 prediction_13c = ...   # c) the smallest degree whose MSE on day 2 is larger than that of the constant (1 to 15)""",
        solution=r"""prediction_13a, prediction_13b, prediction_13c = 10, "B", 14   # the answers, for the record""",
-       record=r"""wb.record("9.13a", prediction_13a, fractional="un nombre de degrés est entier", mistakes={
-    "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui": 11})
+       record=r"""wider_13 = {f"le fond de la vallée est plus large que tu ne le pensais ({v} degré(s)) : compte, dans le tableau, "
+            f"tous les degrés dont la MSE du lendemain est sous celle du degré 1": v for v in range(10)}
+narrower_13 = {f"les degrés 12 à 15 suivent les hésitations du premier jour ({v} degré(s), c'est trop) : relis leur "
+               f"MSE du lendemain dans le tableau": v for v in range(12, 16)}
+wb.record("9.13a", prediction_13a, fractional="un nombre de degrés est entier", mistakes={
+    "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui": 11,
+    **wider_13, **narrower_13})
 wb.record("9.13b", prediction_13b, mistakes={
     "les degrés 2 et 3 font presque aussi bien, mais le minimum est un peu plus loin : relis le tableau de l'expérience": "A",
     "au-delà du degré 6, la MSE du lendemain remonte : relis le tableau de l'expérience": "C",

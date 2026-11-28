@@ -57,7 +57,7 @@ $K$ est le nombre de classes, $k$ le nombre de clusters de k-means (`n_clusters`
 - **calculer** une densité d'échantillons en dimension $d$, et **expliquer** la malédiction de la dimension et ses parades.
 
 > 🎯 **Où tu vas t'en servir**
-> - **Mini-projet :** MP2.4 : ton `KMeans` (7.26) découpe la Californie en zones géographiques, et ta silhouette (7.28) entre dans le choix de leur nombre ; la carte floutée ci-dessous est ce que tu produiras.
+> - **Mini-projet :** MP2.4 : ton `KMeans` (7.26) découpe la Californie en zones géographiques, ta silhouette (7.28) éclaire le choix de leur nombre, que la validation croisée tranche ; la carte floutée ci-dessous est ce que tu produiras.
 > - **Entretien :** « un-contre-tous ou un-contre-un ? » (💼 7.E1), « explique k-means, ses hypothèses, ses échecs » (7.E2), « combien de clusters sans labels ? » (7.E3), « la malédiction de la dimension » (7.E4).
 > - **Métier :** segmenter des clients ou des zones, fixer un seuil avec ceux qui paient les erreurs, et savoir dire quand un clustering ne veut rien dire.
 > - **Ce que tu sauras montrer :** `mylearn.cluster`, un k-means complet (Lloyd, k-means++, silhouette) et des méta-estimateurs un-contre-tous et un-contre-un, testés contre scikit-learn.
@@ -65,7 +65,7 @@ $K$ est le nombre de classes, $k$ le nombre de clusters de k-means (`n_clusters`
 
 ![Vignette floutée du mini-projet 2 : à gauche, la Californie découpée en 256 zones colorées par un k-means ; à droite, les erreurs du modèle de prix, district par district](figures/vignette_mp2.png)
 
-*À regarder : à gauche, chaque couleur est une zone trouvée par k-means sur la latitude et la longitude ; c'est le clustering de ce chapitre, appliqué à 16 000 districts dans le mini-projet 2.*
+*À regarder : à gauche, chaque couleur est une zone trouvée par k-means sur la latitude et la longitude ; c'est le clustering de ce chapitre, appliqué à plus de 16 000 districts dans le mini-projet 2.*
 
 ## L'essentiel en 10 lignes
 
