@@ -352,6 +352,8 @@
    "title": "Valide, solide, ou ni l'un ni l'autre ?",
    "stars": 1,
    "minutes": 3,
+   "optional": true,
+   "optional_why": "porte sur la validité des syllogismes catégoriques, repliée dans « Logique pour curieux » ; valide/solide reste dans Q6 et 11.4",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -370,6 +372,8 @@
    "title": "Nommer le sophisme syllogistique",
    "stars": 1,
    "minutes": 3,
+   "optional": true,
+   "optional_why": "noms des sophismes syllogistiques, repliés dans « Logique pour curieux »",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -425,6 +429,8 @@
    "title": "Prémisses rationnelles, empiriques, et la fourche de Hume",
    "stars": 1,
    "minutes": 3,
+   "optional": true,
+   "optional_why": "fourche de Hume, repliée dans « Logique pour curieux »",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -443,6 +449,8 @@
    "title": "Holmes déduit-il vraiment ?",
    "stars": 1,
    "minutes": 3,
+   "optional": true,
+   "optional_why": "Holmes et l'abduction, repliés dans « Logique pour curieux »",
    "gpu": false,
    "thread": "Holmes",
    "file": "02",
@@ -478,7 +486,7 @@
   {
    "id": "11.R2",
    "type": "🔁",
-   "title": "Représentativité du jeu d'entraînement et fuite de données",
+   "title": "Représentativité, fuite de données, stratifier ou grouper",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -563,6 +571,8 @@
    "title": "Syllogismes : valides ? solides ?",
    "stars": 2,
    "minutes": 20,
+   "optional": true,
+   "optional_why": "règles de distribution et syllogismes catégoriques, repliés dans « Logique pour curieux »",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -585,9 +595,7 @@
    "gpu": false,
    "thread": "—",
    "file": "02",
-   "prereq": [
-    "11.3"
-   ],
+   "prereq": [],
    "covers": [
     "11.4.1"
    ],
@@ -602,6 +610,8 @@
    "title": "Enquête au phare : réduire le domaine du discours",
    "stars": 2,
    "minutes": 20,
+   "optional": true,
+   "optional_why": "énigme d'élimination : culture logique, hors du besoin du métier",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -769,7 +779,7 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "wb.check"
   },
   {
    "id": "11.14",
@@ -777,6 +787,8 @@
    "title": "Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement",
    "stars": 2,
    "minutes": 25,
+   "optional": true,
+   "optional_why": "gadget de corpus (regex sur Holmes et Verne), hors du recentrage sur l'induction et les bandits",
    "gpu": false,
    "thread": "Holmes/Verne",
    "file": "03",
@@ -798,6 +810,8 @@
    "title": "Valider un syllogisme par force brute : 256 mondes de Venn",
    "stars": 2,
    "minutes": 30,
+   "optional": true,
+   "optional_why": "256 mondes de Venn : logique formelle repliée dans « Logique pour curieux »",
    "gpu": false,
    "thread": "—",
    "file": "03",
@@ -818,9 +832,11 @@
   {
    "id": "11.16",
    "type": "🎨",
-   "title": "Reproduire la figure 11.5 : les cinq sophismes en diagrammes",
+   "title": "Les cinq sophismes syllogistiques en diagrammes",
    "stars": 2,
    "minutes": 25,
+   "optional": true,
+   "optional_why": "diagrammes des sophismes syllogistiques : logique formelle repliée",
    "gpu": false,
    "thread": "—",
    "file": "03",
@@ -967,7 +983,7 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "wb.check"
   },
   {
    "id": "11.23",
@@ -1289,7 +1305,7 @@
   "Biais d'échantillonnage et généralisation"
  ],
  "pro_skill": "Journaliser une expérience de façon reproductible (graines, hyperparamètres, versions, résultats en JSON)",
- "flashcards": 25,
+ "flashcards": 18,
  "reading_minutes": 170,
  "generation_sessions": 1,
  "notes": "Chapitre conceptuel (logique, philosophie des sciences, behaviorisme) : composition adaptée. 12 🧠 (maximum) et 8 ✏️/∂ (maximum) pour couvrir des sections surtout textuelles ; 6 🔨 dont 2 hors bandit (force brute sur les syllogismes, corpus Holmes/Verne) et aucun 📦 (aucune bibliothèque de référence pertinente pour ce contenu, et scikit-learn n'a pas de bandits). Les bandits ne sont pas dans le livre : la section 11.7 (conditionnement opérant, renvoi explicite au ch. 26) motive la simulation, conformément à la bible (§8). Signatures pensées pour rl.py (ch. 26) : epsilon_greedy_action(q_values, epsilon, rng) prend une ligne Q[state] ; argmax_random_tie sert de politique gloutonne ; incremental_update(estimate, target, step_size) est exactement la forme d'une mise à jour TD ; run_bandit utilise un callback (q_values, counts, t, rng) -> action. Thompson exige la loi Beta (hors 0B) : présentée localement comme la forme fermée du posterior d'une pièce du ch. 4. Les citations de Holmes du livre viennent de The Sign of the Four et de The Cardboard Box, absents du corpus du workbook (Adventures) : l'exercice 11.14 travaille sur Adventures (13 « deduce », 6 « deduction », la citation « capital mistake to theorise before one has data » de A Scandal in Bohemia, vérifiée) et montre les faux positifs (« deductible » de la licence, « infernal ») ; Verne ne contient aucun « déduction » mais des « observ* » : comparaison instructive. L'énigme du ✏️ 11.5 est originale (pas le manoir du livre). L'interprétation du livre (entraîner un perceptron = punition positive) est discutable : à présenter comme un point de vue dans le corrigé de ✏️ 11.7. Seuil du 🏆 (regret moyen sur 500 bandits × 1000 pas, en FAST_MODE 100 bandits) à calibrer à la génération. GÉNÉRATION (session 22) : « deductible » n'apparaît pas dans le corpus (load_holmes retire la licence Gutenberg) : le faux positif de 11.14 est « infernal » ; le corpus contient aussi la maxime de l'impossible, sous la forme « excluded the impossible » (« The Beryl Coronet »). 🔬 11.26 : banc de 100 bandits de Bernoulli à 10 bras (moyennes uniformes, graine 2613), récompenses écrites d'avance (TapeBandit) ; regrets moyens après 1 000 pas : Thompson 28,1, optimiste 40,7, ε-greedy 67,9, UCB1 129,1, UCB c = 2 178,0 (vérifiés à l'entier près, robustes aux variantes de calcul). 🏆 11.27 calibré : banc public de 100 bandits (graine 2701), banc caché de 500 bandits (graine 2799), dans les deux modes (environ 15 s) ; objectif : regret moyen au plus 25 % de celui d'UCB1 (132,27, soit 33,1), palier 🌟 au plus 20 % ; Thompson à prior uniforme : 29,2 (22 %) ; UCB avec c ≈ 0,3 : 24,9 (19 %) ; ε-greedy : 71 (54 %). Vérification wb.check de 11.27 : le regret attendu d'un agent au hasard sur le banc public (421,97), calculé à partir des moyennes. Après les vérifications indépendantes : 11.14 e porte sur la famille « infér » de Verne (2 mots, « inférieurs » et « inférieures », deux faux positifs ; un découpage limité aux lettres a à z en trouve 0), au lieu de « déduc » et « dédui » (toujours 0) ; ✏️ 11.6 b et c se donnent à 5 décimales (avec et sans remise ne diffèrent qu'à la cinquième) et g précise « avec remise » ; les bras des bandits sont numérotés à partir de 0 partout (fiche, figure de Thompson, exercices)."

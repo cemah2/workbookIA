@@ -216,11 +216,164 @@ def fig_epsilon() -> None:
           + "; ".join(f"{eps}: {r:.3f} {o:.3f} {r20:.3f} {o10:.3f}" for eps, (r, o, r20, o10) in summary.items()) + ")")
 
 
+# ---------------------------------------------------------------------------- 4. Thompson sampling, animated (A2-31)
+# Three Bernoulli arms that no exercise uses (0.25, 0.45, 0.70: not the arms of 11.8, 11.13, 11.24 or the
+# Thompson check of 11.23). Each frame shows ONE step t: the posteriors before the step, one draw per arm
+# (dashed), the largest one played, the reward; on the right, the pulls of each arm so far.
+THOMPSON_MEANS = np.array([0.25, 0.45, 0.70])
+THOMPSON_SHOWN = [1, 2, 3, 4, 5, 6, 8, 10, 13, 16, 20, 25, 30, 40, 50, 60, 80, 100, 130, 160, 200]
+
+
+def _thompson_run(means=THOMPSON_MEANS, n_steps=200, seed=31):
+    """One game of Thompson sampling with the uniform prior: for each step, the successes and failures BEFORE
+    it, the three draws, the arm played and the reward."""
+    rng = np.random.default_rng(seed)
+    s, f = np.zeros(len(means), dtype=int), np.zeros(len(means), dtype=int)
+    steps = []
+    for _ in range(n_steps):
+        draws = rng.beta(1 + s, 1 + f)
+        arm = int(np.argmax(draws))
+        reward = int(rng.random() < means[arm])
+        steps.append((s.copy(), f.copy(), draws, arm, reward))
+        s[arm] += reward
+        f[arm] += 1 - reward
+    return steps
+
+
+def anim_thompson() -> None:
+    from wb import anim
+
+    steps = _thompson_run()
+    theta = np.linspace(0.0, 1.0, 401)
+    names = [f"bras {k}" for k in range(3)]
+
+    def setup(fig):
+        return fig.subplots(1, 2, gridspec_kw={"width_ratios": [2.3, 1]})
+
+    def draw(axes, t):
+        s, f, draws, arm, reward = steps[t - 1]
+        ax, bx = axes
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 12.5)
+        for k in range(3):
+            density = stats.beta(1 + s[k], 1 + f[k]).pdf(theta)
+            ax.plot(theta, np.minimum(density, 12.4), color=C[k], lw=2,
+                    label=f"{names[k]} : Beta({1 + s[k]}, {1 + f[k]})")
+            ax.axvline(draws[k], color=C[k], ls="--", lw=2.6 if k == arm else 1.1)
+            ax.plot([THOMPSON_MEANS[k]], [0.25], marker="^", ms=8, color=C[k], markeredgecolor="black",
+                    clip_on=False)
+        ax.annotate(f"le plus grand tirage :\n{names[arm]} est joué", xy=(draws[arm], 9.6),
+                    xytext=(0.03 if draws[arm] > 0.5 else 0.62, 10.6), fontsize=9.5, color=C[arm],
+                    fontweight="bold", arrowprops=dict(arrowstyle="->", color=C[arm], lw=1.4))
+        ax.set_xlabel("probabilité de succès θ (▲ : la vraie valeur, cachée à l'agent)", fontsize=9.5)
+        ax.set_ylabel("densité du posterior", fontsize=9.5)
+        ax.plot([], [], ls="--", lw=1.1, color=wbplot.TEXT_MUTED, label="tirets : le tirage de chaque bras")
+        ax.legend(fontsize=8, loc="center left", framealpha=0.95)
+        ax.set_title(f"pas {t:3d} · récompense {reward} " + ("✓" if reward else "✗"), fontsize=10.5,
+                     family="monospace")
+        counts = s + f + (np.arange(3) == arm)              # the pulls once step t is played
+        bx.bar(range(3), counts, color=[C[k] for k in range(3)], edgecolor="black")
+        for k in range(3):
+            bx.text(k, counts[k] + 3, str(int(counts[k])), ha="center", fontsize=9.5, family="monospace")
+        bx.set_xlim(-0.6, 2.6)
+        bx.set_ylim(0, 215)
+        bx.set_xticks(range(3))
+        bx.set_xticklabels(names, fontsize=9)
+        bx.set_title("tirages de chaque bras", fontsize=10.5)
+
+    anim.gif(OUT / "anim_thompson.gif", draw, frames=THOMPSON_SHOWN, fps=3.5, hold_last=1.8, size=(720, 360),
+             setup=setup, colors=96)
+    s, f, *_ = steps[-1]
+    print(f"    (Thompson GIF: pulls before step 200 {(s + f).tolist()}, successes {s.tolist()})")
+
+
+# ---------------------------------------------------------------------------- 5. the map of the chapter
+def _box(ax, xy, w, h, title, lines, color):
+    from matplotlib.patches import FancyBboxPatch
+
+    x, y = xy
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.03", fc=color, ec="#424242",
+                                lw=1.3, alpha=0.9))
+    ax.text(x + w / 2, y + h - 0.04, title, ha="center", va="top", fontsize=10, fontweight="bold")
+    ax.text(x + w / 2, y + h - 0.14, "\n".join(lines), ha="center", va="top", fontsize=8.8, linespacing=1.45)
+
+
+def fig_carte() -> None:
+    fig, ax = plt.subplots(figsize=(10.5, 2.3))
+    ax.set(xlim=(0, 3.3), ylim=(0, 0.72))
+    ax.axis("off")
+    _box(ax, (0.02, 0.04), 1.04, 0.64, "1. Ce qu'un modèle peut apprendre",
+         ["représentation : ce qu'il peut écrire", "évaluation : loss, métrique, objectif",
+          "optimisation : améliorer ≠ optimal", "No Free Lunch : pas de gagnant partout"], "#dbe9f6")
+    _box(ax, (1.14, 0.04), 1.02, 0.64, "2. Apprendre par essais",
+         ["une action, une récompense", "explorer ou exploiter ?", "ε-greedy, UCB, Thompson",
+          "regret : le manque à gagner"], "#fde3d3")
+    _box(ax, (2.26, 0.04), 1.02, 0.64, "3. Juger une conclusion",
+         ["déduction : nécessaire", "induction : seulement probable", "échantillon représentatif ?",
+          "biais de collecte, dérive"], "#d6f1e6")
+    for x in (1.06, 2.16):
+        ax.annotate("", xy=(x + 0.08, 0.36), xytext=(x, 0.36),
+                    arrowprops=dict(arrowstyle="-|>", color="#424242", lw=1.6))
+    save(fig, "carte_ch11.png")
+
+
+# ---------------------------------------------------------------------------- 6. objective -> metric -> loss (A2-32)
+def fig_chaine() -> None:
+    fig, ax = plt.subplots(figsize=(10.5, 2.4))
+    ax.set(xlim=(0, 3.3), ylim=(0, 0.75))
+    ax.axis("off")
+    _box(ax, (0.02, 0.04), 0.95, 0.66, "Objectif du projet",
+         ["ce que veut le métier,", "en euros ou en minutes", "", "fraude : perdre moins", "de 20 000 € par mois"],
+         "#fff1c9")
+    _box(ax, (1.17, 0.04), 0.95, 0.66, "Métrique",
+         ["juge le modèle en", "validation et en test", "", "recall des fraudes ≥ 0,9", "à precision ≥ 0,5"],
+         "#d6f1e6")
+    _box(ax, (2.32, 0.04), 0.95, 0.66, "Loss",
+         ["ce que l'optimiseur fait", "baisser à l'entraînement", "", "cross-entropy, avec un poids", "×10 sur les fraudes"],
+         "#dbe9f6")
+    for x, word in ((0.99, "traduit"), (2.14, "substitue")):
+        ax.annotate("", xy=(x + 0.16, 0.36), xytext=(x, 0.36),
+                    arrowprops=dict(arrowstyle="-|>", color="#424242", lw=1.6))
+        ax.text(x + 0.08, 0.41, word, ha="center", fontsize=9, style="italic", color="#424242")
+    save(fig, "objectif_metrique_loss.png")
+
+
+# ---------------------------------------------------------------------------- 7. the images of two flashcards
+def fig_anki() -> None:
+    # (a) three cumulative regret curves: which one is epsilon-greedy with a fixed epsilon?
+    t = np.arange(1, 2001)
+    fig, ax = plt.subplots(figsize=(5.4, 3.4))
+    curves = {"A": 0.05 * t, "B": 9.0 * np.log(t), "C": 5.0 * np.log(t)}
+    for (name, y), color in zip(curves.items(), C):
+        ax.plot(t, y, color=color, lw=2)
+        ax.text(2010, y[-1], name, va="center", fontsize=11, fontweight="bold", color=color)
+    ax.set(xlabel="pas", ylabel="regret cumulé", xlim=(0, 2150), ylim=(0, 105))
+    ax.grid(alpha=0.3)
+    save(fig, "anki_regret.png")
+    # (b) a sample that covers only a small arc of the population
+    rng = np.random.default_rng(1102)
+    angles = rng.uniform(2.2, 2.9, size=25)
+    fig, ax = plt.subplots(figsize=(4.0, 4.0))
+    ring = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(ring), np.sin(ring), color="#bdbdbd", lw=5, label="population")
+    ax.scatter(np.cos(angles), np.sin(angles), color=C[0], edgecolor="black", s=30, zorder=3, label="échantillon")
+    slope, intercept = np.polyfit(np.cos(angles), np.sin(angles), 1)     # the straight line the sample suggests
+    xs = np.array([-1.35, 0.35])
+    ax.plot(xs, slope * xs + intercept, color=C[1], lw=2, label="règle induite")
+    ax.set(xlim=(-1.4, 1.4), ylim=(-1.4, 1.4), aspect="equal", xticks=[], yticks=[])
+    ax.legend(fontsize=8, loc="lower right")
+    save(fig, "anki_biais.png")
+
+
 def main() -> int:
     print(f"Figures of chapter 11 -> {OUT.relative_to(ROOT)}")
     fig_venn()
     fig_thompson()
     fig_epsilon()
+    anim_thompson()
+    fig_carte()
+    fig_chaine()
+    fig_anki()
     return 0
 
 

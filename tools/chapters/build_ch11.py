@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
 
 CHAPTER = "11"
 FOLDER = "chapitres/ch11_raisonnement"
@@ -222,7 +222,7 @@ PAPER = [
         ("d", "True or False", "False",
          r'''mistakes={"XOR n'est pas linéairement séparable : la règle corrige sans fin, sans jamais tout classer": True}'''),
     ]),
-    Paper("11.R2", "Ch. 8 : représentativité du jeu d'entraînement et fuite de données", [
+    Paper("11.R2", "Ch. 8 : représentativité, fuite de données, stratifier ou grouper", [
         ("a", 'the letter of your choice', '"B"',
          r'''mistakes={"le test est tiré de 2015-2019 : il dit comment le modèle se comporte sur cette population, pas sur celle de 2026": "A",
           "rien ne dit dans quel sens l'erreur bougera ; on sait seulement que l'estimation n'est plus fiable": "C",
@@ -236,6 +236,12 @@ PAPER = [
          r'''mistakes={"le montant est connu au moment de la transaction : aucune fuite": "A",
           "l'heure est connue au moment de la transaction : aucune fuite": "B",
           "le pays du marchand est connu au moment de la transaction : aucune fuite": "D"}'''),
+        ("e", 'the letter of your choice', '"B"',
+         r'''mistakes={"stratifier garde la part de malades dans chaque jeu, mais laisse les dossiers d'un même patient des deux côtés : le test reconnaît des patients déjà vus": "A",
+          "au hasard, les quatre dossiers d'un patient se répartissent des deux côtés : le test surestime la performance sur des patients nouveaux": "C",
+          "un test plus grand réduit le hasard du tirage, pas le passage d'un même patient d'un jeu à l'autre": "D"}'''),
+        ("f", "True or False", "False",
+         r'''mistakes={"stratifier équilibre les labels, pas les patients : seul un découpage groupé (GroupKFold, ch. 8) met tous les dossiers d'un patient du même côté": True}'''),
     ]),
     Paper("11.R3", "Ch. 4 : mettre à jour sa croyance sur une pièce avec Bayes", [
         ("a", "a list of two numbers [a, b]", "[1 + 7, 1 + 3]",
@@ -455,55 +461,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import filled, fr, print_answer, returned, run_pytest_group, verdict  # noqa: F401
+# ✅ / ❌ counted in your log (mon_travail/suivi/checks.jsonl)
 
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    print(f"{ex_id}:", np.round(value, 4).tolist() if isinstance(value, (np.ndarray, list)) else value)
-
-
-TEST_FILE = "tests/test_ch11_bandit.py"
-
-
-def run_mylearn_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.bandit selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", TEST_FILE, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une fonction oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {TEST_FILE}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+TEST_FILE = "tests/test_ch11_bandit.py"   # the tests of mylearn.bandit (run by run_pytest_group with a keyword)
 
 
 MEANS_13 = np.array([0.2, 0.5, 0.7])     # three Bernoulli arms: arm 2 is the best
@@ -535,7 +496,7 @@ def solved(check: str, ex_id: str) -> str:
     (print_answer), and the tests run on the reference."""
     return (check.replace(f'with wb.attempt("{ex_id}"):\n', "if True:\n")
             .replace("wb.check(", "print_answer(")
-            .replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'))
+            .replace('run_pytest_group(TEST_FILE, "', 'run_pytest_group(TEST_FILE, impl="ref", keyword="'))
 
 
 EXPERIMENT_13 = r'''arms_13, rewards_13 = greedy_runs_13(MEANS_13)
@@ -554,6 +515,63 @@ axes[0].set(xscale="log", xlabel="step", ylabel="share of the games", title="Arm
 axes[0].legend()
 axes[1].bar(range(3), share_13, color=["C0", "C1", "C2"], edgecolor="black")   # the colours of the left panel
 axes[1].set(xticks=range(3), xlabel="arm", ylabel="share of the games", title="Most played arm of each game")
+plt.show()
+# what was measured, compared with your three predictions
+best_seen_13 = float(share_13[2])
+switched_13 = bool(switch_13.any())
+last_seen_13 = float(rewards_13[:, -100:].mean())
+wb.check("11.13a", best_share_13)
+wb.check("11.13b", switches_13)
+wb.check("11.13c", last_reward_13)'''
+
+WIDGET_EPS_MD = ("**Manipulation (fournie, rien à rendre) : ε et 500 pas.** Le bandit à trois bras de la mise en bouche, "
+                 "joué cette fois par un agent ε-greedy, 500 pas, en moyenne sur 400 parties. Choisis ε : la courbe "
+                 "orange est le regret cumulé de ton réglage, les trois courbes grises les repères ε = 0, 0,01 et 0,1. "
+                 "Regarde la **forme** des courbes : à ε fixe, l'agent explore pour toujours, et son regret finit par "
+                 "monter en ligne droite ; le glouton (ε = 0) monte en ligne droite dès le début, parce qu'une partie "
+                 "sur deux reste bloquée sur un mauvais bras. Sans curseurs (GitHub, notebook de solutions), la grille "
+                 "montre ε = 0, 0,01, 0,1 et 0,3.")
+
+WIDGET_EPS = r'''from wb import widgets as wbw
+
+
+def eps_regret_curves(means, epsilons, n_runs=400, n_steps=500, seed=2):
+    """Mean pseudo-regret after each step of epsilon-greedy (sample averages, random ties) on Bernoulli arms."""
+    rng = np.random.default_rng(seed)
+    means = np.asarray(means, dtype=float)
+    curves, rows = {}, np.arange(n_runs)
+    for epsilon in epsilons:
+        q, n = np.zeros((n_runs, len(means))), np.zeros((n_runs, len(means)))
+        regret = np.zeros(n_steps)
+        for t in range(n_steps):
+            ties = q == q.max(axis=1, keepdims=True)
+            greedy = np.argmax(ties * rng.random(q.shape), axis=1)
+            a = np.where(rng.random(n_runs) < epsilon, rng.integers(len(means), size=n_runs), greedy)
+            r = (rng.random(n_runs) < means[a]).astype(float)
+            n[rows, a] += 1
+            q[rows, a] += (r - q[rows, a]) / n[rows, a]
+            regret[t] = np.mean(means.max() - means[a])
+        curves[epsilon] = np.cumsum(regret)
+    return curves
+
+
+HAND_MEANS = np.random.default_rng(95).uniform(0.25, 0.75, 3).round(2)   # the hidden arms of the mise en bouche
+EPSILONS = [0.0, 0.01, 0.03, 0.1, 0.2, 0.3, 0.5]
+EPS_CURVES = eps_regret_curves(HAND_MEANS, EPSILONS)        # computed once: the slider only draws
+
+
+def draw_epsilon(ax, epsilon=0.1):
+    steps = np.arange(1, 501)
+    for ref, style in ((0.0, ":"), (0.01, "-."), (0.1, "--")):
+        ax.plot(steps, EPS_CURVES[ref], color="#52514e", ls=style, lw=1.3, label=f"ε = {ref:g}")
+    ax.plot(steps, EPS_CURVES[epsilon], color="#eb6834", lw=2.6, label=f"ton réglage : ε = {epsilon:g}")
+    ax.set(xlim=(0, 500), ylim=(0, 1.05 * max(c[-1] for c in EPS_CURVES.values())), xlabel="pas",
+           ylabel="regret cumulé moyen")
+    ax.legend(fontsize=8, loc="upper left")
+    ax.set_title(f"regret après 500 pas : {EPS_CURVES[epsilon][-1]:.1f}".replace(".", ","), fontsize=10)
+
+
+wbw.explore(draw_epsilon, epsilon=EPSILONS, grid={"epsilon": [0.0, 0.01, 0.1, 0.3]})
 plt.show()'''
 
 PART_A = Part("A", "Prédire avant de coder : un agent glouton",
@@ -576,10 +594,27 @@ Puis exécute l'expérience.""",
 switches_13 = ...      # b) True or False
 last_reward_13 = ...   # c) 0.47, 0.56, 0.63 or 0.70''',
        solution=r'''best_share_13, switches_13, last_reward_13 = "C", False, 0.56   # the answers, for the record''',
-       after=[("code", guarded(EXPERIMENT_13, ["best_share_13", "switches_13", "last_reward_13"],
-                               "⏳ Ex 11.13 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+       record=r'''wb.record("11.13a", best_share_13, mistakes={
+    "le glouton garde le premier bras qui lui rapporte 1 : le meilleur ne gagne cette course que dans environ une partie sur deux": "A",
+    "le glouton garde le premier bras qui lui rapporte 1 : le meilleur bras gagne cette course plus souvent que les autres, mais pas trois fois sur quatre": "B",
+    "le meilleur bras a la plus grande chance de rapporter le premier succès : il est le plus joué dans bien plus d'un quart des parties": "D"})
+wb.record("11.13b", switches_13, mistakes={
+    "une estimation qui a reçu un 1 reste positive, les autres restent à 0 : après le premier succès, le glouton ne change plus jamais de bras": True})
+wb.record("11.13c", last_reward_13, decimals=2, choices=[0.47, 0.56, 0.63, 0.70], mistakes={
+    "0,70 supposerait que chaque partie joue le meilleur bras ; une partie sur deux reste bloquée sur un bras moins bon": 0.70,
+    "c'est la moyenne des trois bras, celle d'un agent qui joue au hasard : le premier succès tombe plus souvent sur un bon bras": 0.47,
+    "le premier succès tombe sur un bras avec une probabilité proportionnelle à sa moyenne : pondère chaque moyenne par cette probabilité": 0.63})''',
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle a mesuré."),
+              ("code", guarded(EXPERIMENT_13, ["best_share_13", "switches_13", "last_reward_13"],
+                               "⏳ Ex 11.13 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"best_share_13": ("best_seen_13", "lambda v: 'A' if v > 0.9 else 'B' if v > 0.62 else 'C' if v > 0.37 else 'D'", 'unit="%"'),
+                                         "switches_13": "switched_13",
+                                         "last_reward_13": "last_seen_13"})),
               ("md", "Dans tes notes : compare avec tes prédictions. Explique chacun des trois résultats à partir de la "
-                     "règle du glouton. Peux-tu retrouver par le calcul les parts de a) et la valeur de c) ?")],
+                     "règle du glouton. Peux-tu retrouver par le calcul les parts de a) et la valeur de c) ?"),
+              ("md", WIDGET_EPS_MD),
+              ("code", guarded(WIDGET_EPS, ["best_share_13", "switches_13", "last_reward_13"],
+                               "⏳ Ex 11.13 : la manipulation s'affiche une fois tes trois prédictions écrites."))],
        note="Le meilleur bras n'est le plus joué que dans environ la moitié des parties (C), et une partie ne change "
             "**jamais** de bras après les premiers pas (b : `False`). Tout se joue au premier succès. Tant qu'aucun "
             "bras n'a rapporté 1, les trois estimations valent 0 et l'agent tire au sort ; dès qu'un bras rapporte "
@@ -1254,7 +1289,7 @@ CHECK_19 = r'''with wb.attempt("11.19"):
             "les moyennes des tirages s'approchent des vraies valeurs (loi des grands nombres, ch. 2).",
             "les moyennes des tirages s'éloignent trop des vraies valeurs : un bras de Bernoulli de paramètre p rapporte 1 "
             "avec la probabilité p, un bras gaussien N(mean, std²).")
-    run_mylearn_tests("test_bernoulli_bandit_ or test_gaussian_bandit_")'''
+    run_pytest_group(TEST_FILE, "test_bernoulli_bandit_ or test_gaussian_bandit_")'''
 
 CHECK_20 = r'''with wb.attempt("11.20"):
     rng_20 = np.random.default_rng(0)
@@ -1273,14 +1308,14 @@ CHECK_20 = r'''with wb.attempt("11.20"):
             "égalités tirées au sort, meilleur bras choisi 85 % du temps (1 − ε + ε/K), moyenne courante juste.",
             "un des trois résultats est faux : égalités réparties entre 1, 2 et 4 ? meilleur bras environ 85 % du "
             "temps ? moyenne courante de 4, 2, 6 égale à 4 ?")
-    run_mylearn_tests("test_argmax_random_tie_ or test_epsilon_greedy_action_ or test_incremental_update_")'''
+    run_pytest_group(TEST_FILE, "test_argmax_random_tie_ or test_epsilon_greedy_action_ or test_incremental_update_")'''
 
 CHECK_21 = r'''with wb.attempt("11.21"):
     history_21 = mylearn.bandit.run_bandit(mylearn.bandit.BernoulliBandit([0.25, 0.75], random_state=0),
                                            lambda q, n, t, g: 0, n_steps=4)
     if returned("11.21", "run_bandit", history_21):
         print("docstring example: counts", history_21["counts"], "· regret", history_21["regret"])
-    run_mylearn_tests("test_run_bandit_")'''
+    run_pytest_group(TEST_FILE, "test_run_bandit_")'''
 
 TODO_21 = r'''N_RUNS_21 = wb.by_mode(fast=200, full=2000)
 
@@ -1393,7 +1428,7 @@ CHECK_23 = r'''with wb.attempt("11.23"):
             "(0,54, 0,36, 0,10).",
             "les fréquences s'éloignent de celles de la figure de la fiche (0,54, 0,36, 0,10) : le posterior d'un bras "
             "est Beta(1 + succès, 1 + échecs), et l'on joue le plus grand tirage.")
-    run_mylearn_tests("test_ucb_action_ or test_thompson_action_")'''
+    run_pytest_group(TEST_FILE, "test_ucb_action_ or test_thompson_action_")'''
 
 DEMO_23 = r'''with wb.attempt("11.23"):
     demo_bandit_23 = lambda: mylearn.bandit.BernoulliBandit([0.45, 0.5, 0.55, 0.6], random_state=2323)
@@ -2126,21 +2161,22 @@ PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 11.Q1 à 11.Q12, 11.R1 à 11.R3, 11.1, 11.3, 11.5 à 11.8, 11.10 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 📈 | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 11.Q1 à 11.Q12, 11.R1 à 11.R3, 11.1, 11.3, 11.5 à 11.8, 11.10 | vérifier tes réponses courtes "
+                "(en fin de notebook ; Q7, Q8, Q11, Q12, 11.3 et 11.5 facultatifs) | 🧠 🔁 ✏️ 📈 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 11 · Apprentissage et raisonnement — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("Commence par la **mise en bouche** : un bandit à trois bras que tu joues toi-même. Puis, chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait "
                "affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section "
                "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
+               "`04_indices.md`. La **partie 0**, en fin de notebook, vérifie tes réponses courtes aux quiz, aux "
+               "rappels et aux exercices papier ; la partie E (logique, 11.14 à 11.16) est facultative.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch11_raisonnement/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 11`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -2150,6 +2186,153 @@ def header_cells(kind: str) -> list:
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
                "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+TEASER = r"""# Mise en bouche (provided, not graded): play a 3-armed bandit by hand
+import matplotlib.pyplot as plt
+import numpy as np
+from wb import widgets as wbw
+
+HAND_MEANS = np.random.default_rng(95).uniform(0.25, 0.75, 3).round(2)   # hidden: do not print them before playing
+HAND_TAPE = np.random.default_rng(11).random((3, 1000)) < HAND_MEANS[:, None]   # pull k of arm a pays HAND_TAPE[a, k]
+COLORS = ["#2a78d6", "#eb6834", "#1baf7a"]
+
+
+def hand_rewards(pulls):
+    # The reward of each pull of the sequence (the same sequence always gives the same rewards).
+    seen, rewards = [0, 0, 0], []
+    for arm in pulls:
+        rewards.append(int(HAND_TAPE[arm, seen[arm]]))
+        seen[arm] += 1
+    return rewards
+
+
+def agent_regret(epsilon, n_steps=100, n_runs=1000, seed=3):
+    # Mean pseudo-regret after each step of an epsilon-greedy agent (sample averages) on the same three arms.
+    rng, rows = np.random.default_rng(seed), np.arange(n_runs)
+    q, n, regret = np.zeros((n_runs, 3)), np.zeros((n_runs, 3)), np.zeros(n_steps)
+    for t in range(n_steps):
+        ties = q == q.max(axis=1, keepdims=True)
+        greedy = np.argmax(ties * rng.random(q.shape), axis=1)
+        a = np.where(rng.random(n_runs) < epsilon, rng.integers(3, size=n_runs), greedy)
+        r = (rng.random(n_runs) < HAND_MEANS[a]).astype(float)
+        n[rows, a] += 1
+        q[rows, a] += (r - q[rows, a]) / n[rows, a]
+        regret[t] = np.mean(HAND_MEANS.max() - HAND_MEANS[a])
+    return np.cumsum(regret)
+
+
+AGENT_REGRET = agent_regret(0.1)
+
+
+def hand_figure(pulls, reveal=False):
+    # Left: what you know (Q and N of each arm). Right: your cumulative regret, after 30 pulls or once revealed.
+    rewards = hand_rewards(pulls)
+    n = np.bincount(pulls, minlength=3).astype(int)
+    q = np.divide(np.bincount(pulls, weights=rewards, minlength=3), n, out=np.zeros(3), where=n > 0)
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 3.8), layout="constrained")
+    ax.bar(range(3), q, color=COLORS, edgecolor="black")
+    for a in range(3):
+        ax.text(a, q[a] + 0.03, f"Q = {q[a]:.2f}\nN = {n[a]}".replace(".", ","), ha="center", fontsize=9)
+        if reveal:
+            ax.plot([a - 0.4, a + 0.4], [HAND_MEANS[a]] * 2, color="black", ls="--", lw=1.6,
+                    label="vraie valeur" if a == 0 else None)
+    ax.set(xticks=range(3), xticklabels=["bras 0", "bras 1", "bras 2"], ylim=(0, 1.3),
+           ylabel="moyenne de tes récompenses (Q)")
+    if reveal:
+        ax.legend(fontsize=8, loc="upper right")
+    last = (f"dernier : bras {pulls[-1]} → {'1 ✓' if rewards[-1] else '0 ✗'}" if pulls
+            else "clique sur un bras pour commencer")
+    ax.set_title(f"{len(pulls)} tirages · {sum(rewards)} points · {last}", fontsize=10)
+    explored, qs, ns = 0, np.zeros(3), np.zeros(3)
+    for arm, r in zip(pulls, rewards):       # an exploration: an arm whose estimate was below the best one
+        explored += int(ns.sum() > 0 and qs[arm] < qs.max())
+        ns[arm] += 1
+        qs[arm] += (r - qs[arm]) / ns[arm]
+    if reveal or len(pulls) >= 30:
+        regret = np.cumsum(HAND_MEANS.max() - HAND_MEANS[np.asarray(pulls, dtype=int)])
+        horizon = max(len(pulls), 30)
+        bx.step(np.arange(1, len(pulls) + 1), regret, where="post", color=COLORS[1], lw=2.4,
+                label=f"toi (tu as exploré {explored} fois)")
+        bx.plot(np.arange(1, horizon + 1), AGENT_REGRET[:horizon], color="#52514e", ls="--", lw=1.5,
+                label="un agent ε = 0,1 (moyenne de 1 000 parties)")
+        bx.set(xlim=(0, horizon + 1), xlabel="tirage", ylabel="regret cumulé (manque à gagner)")
+        bx.legend(fontsize=8, loc="upper left")
+        bx.set_title(f"vraies valeurs : {', '.join(f'{m:.2f}' for m in HAND_MEANS)}".replace(".", ",")
+                     if reveal else "chaque marche : un tirage d'un bras moins bon que le meilleur", fontsize=10)
+    else:
+        bx.axis("off")
+        bx.text(0.5, 0.5, "ton regret cumulé s'affiche après 30 tirages\n(ou quand tu révèles les vraies valeurs)",
+                ha="center", va="center", fontsize=10, color="#52514e")
+    return fig
+
+
+def hand_bandit():
+    # Buttons in a live notebook; elsewhere (GitHub, solutions), the game of a fictitious player, then revealed.
+    if not wbw.is_interactive():
+        played = [0, 1, 2, 0, 1, 2, 0, 0, 1, 1, 0, 1, 1, 1, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
+        hand_figure(played, reveal=True)
+        plt.show()
+        return
+    import ipywidgets as W
+    from IPython.display import display
+
+    pulls, state, out = [], {"reveal": False}, W.Output()
+
+    def redraw():
+        with out:
+            out.clear_output(wait=True)
+            fig = hand_figure(pulls, reveal=state["reveal"])
+            plt.show()
+            plt.close(fig)
+
+    def on(action):
+        return lambda _button: (action(), redraw())
+
+    buttons = [W.Button(description=f"tirer le bras {a}") for a in range(3)]
+    for a, button in enumerate(buttons):
+        button.on_click(on(lambda a=a: pulls.append(a)))
+    reveal = W.Button(description="révéler les vraies valeurs")
+    reveal.on_click(on(lambda: state.update(reveal=True)))
+    again = W.Button(description="↺ recommencer")
+    again.on_click(on(lambda: (pulls.clear(), state.update(reveal=False))))
+    display(W.VBox([W.HBox(buttons + [reveal, again]), out]))
+    redraw()
+
+
+hand_bandit()"""
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12, A2-02): the bandit played by hand, first thing of the chapter."""
+    return [md("## Mise en bouche : joue toi-même (15 minutes, rien à écrire)\n\n"
+               "Trois machines à sous, trois bras. Chaque tirage d'un bras rapporte 1 point ou 0, avec une "
+               "probabilité propre au bras, que **tu ne connais pas**. Ton but : le plus de points possible en "
+               "30 tirages. Exécute la cellule, puis clique toi-même sur les boutons. Sous les barres, `Q` est la "
+               "moyenne de tes récompenses sur ce bras et `N` le nombre de fois que tu l'as tiré. Après 30 tirages "
+               "s'affiche ton **regret** : ce que tu as perdu, en moyenne, à ne pas jouer toujours le meilleur "
+               "bras. Chaque marche de l'escalier est un tirage d'un bras moins bon. La courbe en tirets est celle "
+               "d'un agent qui joue le meilleur bras connu 9 fois sur 10 et un bras au hasard 1 fois sur 10 "
+               "(ε = 0,1). Ensuite seulement, révèle les vraies valeurs.\n\n"
+               "Pendant que tu joues, observe-toi : à quel moment as-tu cessé d'essayer les autres bras ? Un bras "
+               "qui t'a donné 0 deux fois de suite est-il forcément mauvais ? C'est le dilemme du chapitre, "
+               "**explorer ou exploiter**. Sans boutons (GitHub, notebook de solutions), la figure montre la partie "
+               "d'un joueur fictif, révélée.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la boucle `run_bandit` (11.21) et les "
+               "stratégies ε-greedy, UCB et Thompson (11.20, 11.23) dans `mylearn/bandit.py`, puis un agent qui fait "
+               "quatre fois moins de regret qu'UCB1 (le défi 11.27)."),
+            code(TEASER)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (AMÉLIORATIONS §2.12)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 11.", "**11.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def objectives_cell() -> list:
@@ -2189,9 +2372,10 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
