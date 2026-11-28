@@ -320,12 +320,12 @@ Le mode inverse est écrit sous sa forme moderne par S. Linnainmaa dans son mém
 
 Pour lire une présentation mathématique : relever la notation, fixer les indices et réécrire l'équation pour **un** poids, dessiner les objets, reconnaître la règle de la chaîne. Le workbook suit cet ordre : ✏️ 18.4 et ∂ 18.6 neurone par neurone, puis ∂ 18.7 en matrices. Pour retrouver une formule matricielle, une astuce sûre : **les formes**.
 
-> ✋ **Arrête-toi — la forme d'un gradient** — Une couche reçoit $\mathbf{A}_{\text{prev}}$ de forme $(32, 64)$ et ses deltas $\boldsymbol{\Delta}$ ont la forme $(32, 10)$. Quelle forme doit avoir $d\mathbf{W}$, et quel est le seul produit des deux tableaux qui la donne ?
+> ✋ **Arrête-toi — la forme d'un gradient** — Une couche reçoit $\mathbf{A}_{\text{prev}}$ de forme $(16, 128)$ et ses deltas $\boldsymbol{\Delta}$ ont la forme $(16, 5)$. Quelle forme doit avoir $d\mathbf{W}$, et quel est le seul produit des deux tableaux qui la donne ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $d\mathbf{W}$ a la forme de $\mathbf{W}$, $(64, 10)$ ; le seul produit possible est $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$, $(64, 32) \times (32, 10)$. Le batch disparaît dans la somme.
+> $d\mathbf{W}$ a la forme de $\mathbf{W}$, $(128, 5)$ ; le seul produit possible est $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$, $(128, 16) \times (16, 5)$. Le batch disparaît dans la somme.
 >
 > </details>
 

@@ -131,7 +131,7 @@ b) Vrai ou faux : dans AdamW, le weight decay passe par les moyennes mobiles $m$
 c) Le petit $\epsilon$ qui évite une division par zéro : où `torch.optim.Adam` l'ajoute-t-il, et où `nn.BatchNorm1d` ? (A) Adam hors de la racine, $\sqrt{\hat v} + \epsilon$, la batchnorm sous la racine, $\sqrt{\sigma^2 + \epsilon}$ ; (B) les deux sous la racine ; (C) les deux hors de la racine ; (D) Adam sous la racine, la batchnorm hors.
 
 ### 20.R2 — Ch. 17 : la loss sur les logits, et la dérivée d'une sigmoïde 🔁 ★ ⏱️ 5 min
-*Ch. 17 (fiche, softmax stable) et ch. 18 (fiche, la loss d'un classifieur) · parcours R*
+*Ch. 17 (fiche §17.6 et §17.9) et ch. 18 (fiche §18.13) · parcours R*
 
 a) Vrai ou faux : `nn.CrossEntropyLoss` attend des probabilités.
 b) Pour les logits $(1000, 0)$, la deuxième composante de `log_softmax` (arrondie à l'entier).

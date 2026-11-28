@@ -1137,7 +1137,7 @@
   "Différence entre réseau feed-forward et récurrent"
  ],
  "pro_skill": "Rendre un calcul aléatoire reproductible (générateur injecté, graine) et le tester avec pytest",
- "flashcards": 18,
+ "flashcards": 19,
  "reading_minutes": 85,
  "generation_sessions": 1,
  "notes": "Chapitre court dans le livre (16 p.) : le workbook l'enrichit (passe avant matricielle, comptage, conservation de la variance), indispensable aux ch. 17-20. Composition standard respectée ; ⚖️ non pertinent. Les activations n'arrivent qu'au ch. 17 : ici on utilise np.tanh ou np.maximum(0, z) comme « pliage » boîte noire (encadré dans la fiche), et mlp_forward prend des callables (compatibles avec nn/activations.py du ch. 17). Le cache (a_prev, z) de mlp_forward est figé ici pour mlp_backward (ch. 18). nn/__init__.py ne contient aucun import pour ne jamais devoir être modifié. Ajout justifié : topological_order (pont vers Value.backward du ch. 18, oracle graphlib de la bibliothèque standard). Convention W (n_in, n_out) identique à coefs_ de scikit-learn, exploitée en 16.18 ; dans les oracles PyTorch, transposer (nn.Linear stocke (out, in)). 🕰️ à nuancer par rapport à la liste indicative de la bible : PyTorch n'initialise PAS nn.Linear en He par défaut (vérifié sur torch 2.11 : kaiming_uniform_(a=√5) = U(±1/√n_in)). 16.19 réutilise le gradient numérique du ch. 5 (mylearn.calculus) sans dépendre de sa signature exacte. 16.5 reste court (notion conceptuelle). Seuils du 🏆 à calibrer lors de la génération."

@@ -35862,7 +35862,7 @@
       "hash": "0e9abd58ca3a45c78709c4949bf8623d9b08ed1da2f11cac3804c890f1b57610",
       "kind": "bool",
       "mistakes": {
-        "b30124470482a2b96c3ff58e10d66eac5954692c5c22e6e89f6ef853c0109832": "relis le §18.2 : un poids sert à tous les exemples"
+        "b30124470482a2b96c3ff58e10d66eac5954692c5c22e6e89f6ef853c0109832": "relis le §18.1 à 18.3 : un poids sert à tous les exemples"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
@@ -35871,7 +35871,7 @@
       "kind": "str",
       "mistakes": {
         "07967413bf888a014d692bd0754135a56ececb185a7b79a2b07c884f1e48e33c": "c'est l'entrée du biais qui vaut 1, pas le biais lui-même",
-        "3d24c0529ca0a6d82b1d8dadefd7c6dc22dd6468ae00ad8e2d0f6a3d4df7ff66": "relis la fin du §18.2.1 : l'astuce du biais du ch. 10",
+        "3d24c0529ca0a6d82b1d8dadefd7c6dc22dd6468ae00ad8e2d0f6a3d4df7ff66": "relis la fin du deuxième paragraphe du §18.1 à 18.3 : l'astuce du biais du ch. 10",
         "ebb3034a286002b189aea2fec4669119219026899eae6adbd3b2456adb98020d": "le biais aussi doit être appris"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
@@ -35902,7 +35902,7 @@
       "hash": "188d958c6179f96d2e02111e44c08f17da5550163396499efa7b37426c9aea4f",
       "kind": "bool",
       "mistakes": {
-        "2bb4c0f6a0200aa32c59ebc7da98a62fc5a983ed23a712707bdd518fb01b66ed": "relis la fin du §18.2.2 : c'est justement le pari de la descente de gradient, à petits pas"
+        "2bb4c0f6a0200aa32c59ebc7da98a62fc5a983ed23a712707bdd518fb01b66ed": "relis le troisième paragraphe du §18.1 à 18.3 : c'est justement le pari de la descente de gradient, à petits pas"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },

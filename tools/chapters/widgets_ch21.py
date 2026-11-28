@@ -283,11 +283,13 @@ else:
     torch.set_rng_state(state_l)
 # === cell: mirror ===
 # 🪞 The same computation, two writings (provided, nothing to write): your conv2d (NumPy) and F.conv2d (PyTorch)
+from wb.errors import MylearnMissingError
+
 rng_m = np.random.default_rng(2115)
 x_m, w_m, b_m = rng_m.normal(size=(2, 3, 9, 9)), rng_m.normal(size=(4, 3, 3, 3)), rng_m.normal(size=4)
 try:
     mine_m = mylearn.conv.conv2d(x_m, w_m, b_m, stride=2, padding=1)
-except NotImplementedError:
+except (NotImplementedError, MylearnMissingError):
     mine_m = None
     print("⏳ 🪞 : écris d'abord ta fonction conv2d (21.15).")
 if mine_m is not None:

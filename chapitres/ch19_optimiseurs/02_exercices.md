@@ -151,7 +151,7 @@ c) Pour un mini-batch, $d\mathbf{W} = \mathbf{A}_{\text{prev}}^\top\boldsymbol{\
 d) Une sortie sans activation vaut $\hat y = 0{,}3$ pour une cible $y = 1$, avec la loss $\frac12(\hat y - y)^2$. Son delta $\delta = \partial L / \partial \hat y$ (avec son signe).
 
 ### 19.R2 — Ch. 16 : pourquoi l'initialisation He garde la variance stable 🔁 ★ ⏱️ 5 min
-*Ch. 16 (fiche, les initialisations) · parcours R*
+*Ch. 16 (fiche §16.4.1, les initialisations) · parcours R*
 
 a) L'initialisation de He tire les poids d'une couche de $n_{in} = 200$ entrées selon une loi normale de variance $2/n_{in}$. Cette variance.
 b) L'écart-type correspondant.

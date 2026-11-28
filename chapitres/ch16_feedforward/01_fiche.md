@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 16 « Feed-Forward Networks », p. 655-671 (§16.1 à §16.4.1) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 12 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 10,3 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 5,5 h |
+| **Temps total estimé** | ≈ 12 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 10,3 h, 19 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 5,5 h |
 | **Prérequis** | 0A (arrays NumPy, broadcasting, `np.random.default_rng`, fonctions récursives) · 0B (produit matriciel, transposée, formes compatibles) · ch. 2 (lois uniforme et normale, variance, écart-type) · ch. 5 (dérivée, gradient numérique) · ch. 10 (neurone artificiel, biais, couche $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$) · ch. 13 (arbres de décision) · ch. 15 (API de scikit-learn, attributs appris suffixés par `_`) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `nn/layers.py`, le premier module du sous-package `mylearn.nn` : `count_parameters` (16.12), `dense_forward` (16.13), `init_weights` (16.14), `topological_order` (16.16), `init_mlp` et `mlp_forward` (16.17). La convention $\mathbf{W}$ de forme $(n_{in}, n_{out})$ et le cache de `mlp_forward` serviront tels quels à la rétropropagation du ch. 18 |

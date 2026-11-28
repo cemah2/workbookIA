@@ -126,7 +126,7 @@ e) En forme matricielle, le gradient qui repart vers la couche d'avant est la ma
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
 ### 18.R1 — Ch. 17 : la dérivée de la sigmoïde à partir de sa sortie 🔁 ★ ⏱️ 5 min
-*Ch. 17 (fiche, la sigmoïde et ses dérivées) · parcours R, M*
+*Ch. 17 (fiche §17.6, la sigmoïde et ses dérivées) · parcours R, M*
 
 a) Un neurone sigmoïde sort $a = \sigma(z) = 0{,}8$. La valeur de $\sigma'(z)$.
 b) Même question pour $a = 0{,}5$.
@@ -145,7 +145,7 @@ c) Après `fit`, où lire la valeur retenue ? (A) `best_params_` ; (B) `best_est
 d) Ouvre la [documentation de `MLPClassifier`](https://scikit-learn.org/1.6/modules/generated/sklearn.neural_network.MLPClassifier.html) (scikit-learn 1.6) et lis la ligne du paramètre `learning_rate_init`. Vrai ou faux : `learning_rate_init` ne sert qu'avec les solveurs `"sgd"` et `"adam"`.
 
 ### 18.R3 — Ch. 16 : les formes de la passe avant 🔁 ★ ⏱️ 5 min
-*Ch. 16 (fiche, la passe avant en matrices) · parcours R*
+*Ch. 16 (fiche §16.4, la passe avant en matrices) · parcours R*
 
 Une couche dense de 784 entrées et 128 neurones reçoit un mini-batch de 32 images aplaties, $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$, avec la convention du ch. 16 (une ligne par exemple).
 

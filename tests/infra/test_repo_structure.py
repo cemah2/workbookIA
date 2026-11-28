@@ -209,7 +209,9 @@ def test_notebook_pytest_groups_cover_every_test_of_their_file():
         nb = json.loads(path.read_text(encoding="utf-8"))
         source = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
         files = dict(re.findall(r'(TEST_\w*)\s*=\s*"(tests/[^"]+\.py)"', source))
-        for var, keyword in re.findall(r'run_pytest_group\((TEST_\w*),\s*"([^"]+)"', source):
+        # run_pytest_group(TEST_X, "kw") or tests_if_written(lambda: …, TEST_X, "kw") (V5, A4-46)
+        for var, keyword in re.findall(r'(?:run_pytest_group\(|tests_if_written\([^\n]*?,\s*)(TEST_\w*),\s*"([^"]+)"',
+                                       source):
             assert var in files, f"{path.parent.name}: run_pytest_group({var}, …) without {var} = \"tests/…\""
             groups.setdefault(files[var], []).append(keyword)
             if path.parent.name not in runners.setdefault(files[var], []):

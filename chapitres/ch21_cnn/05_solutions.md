@@ -673,7 +673,7 @@ C'est l'entraînement à l'envers : les poids sont fixes, l'image est le paramè
 **Variante** : maximiser la **somme** au lieu de la moyenne donne presque la même image (le gradient est multiplié par le nombre de positions, $24 \times 24 = 576$, et Adam divise chaque pas par la taille de ses gradients récents) ; maximiser une seule position, `part(x)[0, channel, 12, 12]`, ne change que les pixels de son champ récepteur, une zone de **5 × 5** pixels (deux convolutions 3 × 3 sans pooling : $3 + 2$).
 
 ### Ex 21.29 — Attaque FGSM contre ton CNN Fashion-MNIST 📦
-**Réponses** : la formule contre la fiche, `x` inchangé, les gradients des poids inchangés et `eps = 0` passent ; sur 1 000 images de validation, l'accuracy passe de 0,861 ($\varepsilon = 0$) à 0,766, 0,587, **0,279** et 0,045 pour $\varepsilon$ = 0,02, 0,05, 0,1 et 0,2, contre 0,858, 0,853, **0,849** et 0,823 pour du bruit de signes aléatoires de même taille. Prédictions : a) **Faux** (le bruit coûte à peine plus d'un point à $\varepsilon = 0{,}1$) ; b) **Vrai** (FGSM en coûte près de 60).
+**Réponses** : la formule contre la fiche, `x` inchangé, les gradients des poids inchangés et `eps = 0` passent ; sur 1 000 images de validation, l'accuracy passe de 0,855 ($\varepsilon = 0$) à 0,752, 0,590, **0,310** et 0,050 pour $\varepsilon$ = 0,02, 0,05, 0,1 et 0,2, contre 0,858, 0,853, **0,839** et 0,809 pour du bruit de signes aléatoires de même taille. Prédictions : a) **Faux** (le bruit coûte moins de deux points à $\varepsilon = 0{,}1$) ; b) **Vrai** (FGSM en coûte plus de 50).
 **Démarche** :
 ```python
 def fgsm_29(model, x, y, eps):

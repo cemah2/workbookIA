@@ -2088,7 +2088,7 @@ SOLUTION_32 = r'''def train_32(X, y):
         nn.Conv2d(1, 16, 3, padding=1), nn.BatchNorm2d(16), nn.ReLU(), nn.MaxPool2d(2),     # 28 -> 14
         nn.Conv2d(16, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(), nn.MaxPool2d(2),    # 14 -> 7
         nn.Flatten(), nn.Dropout(0.3), nn.Linear(32 * 7 * 7, 48), nn.ReLU(), nn.Linear(48, 10)).to(DEVICE)
-    epochs, batch = (8, 128) if FAST_MODE else (25, 128)
+    epochs, batch = (7, 128) if FAST_MODE else (25, 128)
     optimizer = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=3e-3, total_steps=epochs * math.ceil(len(X) / batch))
     generator = torch.Generator().manual_seed(32)
@@ -2554,7 +2554,7 @@ Dans tes notes : ta démarche (ce que tu as essayé, dans quel ordre, avec quell
        solution=SOLUTION_32 + "\n\n\n" + CHECK_32.replace('with checked("21.32"):\n', "if True:\n"),
        note="La référence : deux blocs convolution 3 × 3 + batchnorm + ReLU + max pooling (16 puis 32 filtres), un "
             "dropout de 0,3, une couche dense de 48 neurones, 80 698 paramètres (dont 75 312 dans la première couche "
-            "dense) ; AdamW et un planning *one-cycle*, 8 epochs en mode rapide, 25 en mode complet. Les chiffres (temps, "
+            "dense) ; AdamW et un planning *one-cycle*, 7 epochs en mode rapide, 25 en mode complet. Les chiffres (temps, "
             "test) et les essais de calibrage sont dans `05_solutions.md`."),
 ])
 
