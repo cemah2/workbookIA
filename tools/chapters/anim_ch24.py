@@ -267,7 +267,7 @@ def anki_block() -> None:
 
 def anki_lstm_outputs() -> None:
     """The last frame of anim_sorties_lstm without the shapes: the flashcard asks for them."""
-    fig, ax = plt.subplots(figsize=(720 / DPI, 380 / DPI))
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))          # the size of the GIF (720 x 380 px at 100 dpi)
     _draw_lstm(ax, 11)
     x_panel = T * CELL_W + 0.3
     for text in list(ax.texts):
@@ -278,7 +278,7 @@ def anki_lstm_outputs() -> None:
             patch.remove()
     ax.text(T * CELL_W / 2, 3.2, "output : ?", ha="center", fontsize=10, color=INK)
     ax.text(x_panel + 1.9, 2.2, "h_n : ?", ha="center", fontsize=10, color=INK)
-    fig.savefig(OUT / "anki_sorties_lstm.png", dpi=DPI, bbox_inches="tight")
+    fig.savefig(OUT / "anki_sorties_lstm.png", dpi=100, bbox_inches="tight")
     plt.close(fig)
 
 
