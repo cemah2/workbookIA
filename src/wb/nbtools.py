@@ -734,22 +734,28 @@ def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", 
     """
     from wb.checker import check
 
+    # ``check`` already counts the attempt in the learner's log (and computes the hint after two ❌): the lines are
+    # printed from ``result.extra``, never counted a second time through ``said``.
     result = check(ex_id, prediction, quiet=True)
     if result.status not in ("correct", "wrong"):
         if result.status == "pending":
-            said(ex_id, "pending", f"⏳ Ex {ex_id} : {result.message}")
+            print(f"⏳ Ex {ex_id} : {result.message}")
         else:                                            # unknown id, wrong type: not an attempt to count
             print(f"❓ Ex {ex_id} : {result.message}")
+        for line in result.extra:
+            print(line)
         return result
     shown = _shown_value(measured, digits, unit)
     if callable(choice):
         choice = choice(measured)
     if result.passed:
-        said(ex_id, "correct", f"✅ Ex {ex_id} : {result.message.rstrip('.')} ({label} : {shown}).")
+        print(f"✅ Ex {ex_id} : {result.message.rstrip('.')} ({label} : {shown}).")
     else:
         mine = _shown_value(prediction, digits, unit) if not isinstance(prediction, str) else prediction
         also = f", soit {choice}" if choice is not None else ""
-        said(ex_id, "wrong", f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {result.message}")
+        print(f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {result.message}")
+    for line in result.extra:
+        print(line)
     return result
 
 

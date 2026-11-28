@@ -78,11 +78,12 @@ class CheckResult:
     print ``True``/``False``.
     """
 
-    def __init__(self, ex_id: str, passed: bool, status: str, message: str):
+    def __init__(self, ex_id: str, passed: bool, status: str, message: str, extra: tuple = ()):
         self.ex_id = ex_id
         self.passed = passed
         self.status = status  # "correct", "wrong", "pending", "unknown", "type"
         self.message = message
+        self.extra = tuple(extra)   # the lines the learner's log adds after the verdict (hint after two ❌, first ✅)
 
     def __bool__(self) -> bool:
         return self.passed
@@ -1069,7 +1070,7 @@ def check(ex_id, value, decimals: int | None = None, *, quiet: bool = False, com
             print(f"{icon} {label} : {message}")
             for line in extra:
                 print(line)
-        return CheckResult(ex_id, passed, status, message)
+        return CheckResult(ex_id, passed, status, message, extra)
 
     if value is None and computed:   # the value comes from the learner's function, which returned nothing
         return done(False, "wrong", "ta fonction a renvoyé None : as-tu oublié le `return` ?", "❌")

@@ -679,6 +679,19 @@ def test_predicted_tells_what_was_measured(capsys, monkeypatch):
     assert out(capsys).startswith("❓ Ex 99.99")
 
 
+def test_predicted_counts_one_attempt_per_call(capsys, monkeypatch, tmp_path):
+    """A wrong prediction is one ❌ in the learner's log, not two (the hint « Deux ❌ de suite » comes at the second
+    call, as with ``wb.check``); session 80, V2 (found by the simulated learner of 0A.29)."""
+    log = tmp_path / "checks.jsonl"
+    monkeypatch.setenv("WB_CHECKS_LOG", str(log))
+    predicted("19.14a", "B", 309, "C")
+    first = out(capsys)
+    assert "❌ Ex 19.14a" in first and "Deux ❌" not in first, first
+    assert sum(1 for line in log.read_text(encoding="utf-8").splitlines() if '"19.14a"' in line) == 1
+    predicted("19.14a", "B", 309, "C")
+    assert "Deux ❌ de suite" in out(capsys)
+
+
 def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     monkeypatch.setenv("WB_CHECKS_LOG", "0")
     ok = challenge_report("21.32", "accuracy de validation", 0.874, 0.90, unit="%", train=0.99, val=0.874,

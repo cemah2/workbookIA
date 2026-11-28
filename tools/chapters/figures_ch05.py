@@ -3,12 +3,15 @@
 
     python tools/chapters/figures_ch05.py
 
-Writes small PNG files into chapitres/ch05_courbes/figures/. Every figure is computed
-from the examples of the sheet (never copied from the book): curves that break the
-book's three rules, local and global extrema with their zones of influence, symmetric
-secants of exp, steps along a curve (fixed steps versus gradient descent), the four
-kinds of critical points, a map with gradient arrows, and gradient descent in the
-Rosenbrock valley. None of them uses the functions or the numbers of an exercise.
+Writes small PNG files (and one animated GIF with its PNG twin) into chapitres/ch05_courbes/figures/.
+Every figure is computed from the examples of the sheet (never copied from the book): the chapter map,
+curves that break the regularity rules, local and global extrema with their zones of influence, symmetric
+secants of exp, steps along a curve (fixed steps versus gradient descent), the four kinds of critical
+points, a map with gradient arrows, gradient descent in the Rosenbrock valley, the computation graph of
+Rosenbrock (the sum over paths, A1-47), the saddle animation ``anim_point_selle.gif`` (A1-46) and the two
+flashcard images ``anki_*.png``. None of them uses the functions or the numbers of an exercise, and the
+animation does not reveal the outcome of 🔮 5.20 (another surface, another start, another learning rate).
+Session 80 (wave V2): helpers from ``wb.figures`` (A0-47), deterministic (no seeds needed, no timestamps).
 """
 
 from __future__ import annotations
@@ -27,25 +30,21 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from wb import anim  # noqa: E402
+from wb import figures as wbf  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
 from wb import synth  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch05_courbes" / "figures"
 C = wbplot.CATEGORICAL
-DPI = 110
-
-
-def french_number(value: float, _pos=None) -> str:
-    """Tick label with a French decimal comma, a thin space for thousands and a true minus sign."""
-    return f"{value:,.10g}".replace(",", " ").replace(".", ",").replace("-", "−")
-
-
-def fr(value: float, decimals: int) -> str:
-    """A number written the French way, for titles and legends."""
-    return f"{value:,.{decimals}f}".replace(",", " ").replace(".", ",").replace("-", "−")
+INK, MUTED = wbplot.TEXT, wbplot.TEXT_MUTED
+DPI = wbf.DPI
+french_number = wbf.french_number
+fr = wbf.fr
 
 
 def save(fig, name: str) -> None:
+    """``wb.figures.save`` with one difference: the 3-D axes of ``points_critiques.png`` keep their formatters."""
     OUT.mkdir(parents=True, exist_ok=True)
     for ax in fig.axes:  # decimal commas on every numeric linear axis (not on 3-D axes or named ticks)
         if getattr(ax, "name", "") == "3d":
@@ -57,7 +56,7 @@ def save(fig, name: str) -> None:
     fig.savefig(OUT / name, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
     path = OUT / name
-    if path.stat().st_size > 115_000:   # many shades (contour maps, 3-D surfaces): a 256-colour palette is enough
+    if path.stat().st_size > wbf.QUANTIZE_ABOVE:   # many shades (contour maps, 3-D surfaces): 256 colours suffice
         from PIL import Image
 
         with Image.open(path) as image:
@@ -319,9 +318,213 @@ def fig_rosenbrock() -> None:
     save(fig, "rosenbrock.png")
 
 
+# ---------------------------------------------------------------------------
+# Session 80 (wave V2): the chapter map, the computation graph, the saddle animation, the flashcard images
+# ---------------------------------------------------------------------------
+def fig_chapter_map() -> None:
+    """The map of the chapter, before any formula: a slope on a curve (derivative), a gradient on a map,
+    a descent step by step (learning rate). Three panels, one idea each, no numbers of an exercise."""
+    fig, axes = plt.subplots(1, 3, figsize=(wbf.WIDTHS[2], 3.9), layout="constrained")
+    # (1) the derivative: a tangent, its sign says where the curve goes up
+    ax = axes[0]
+    xs = np.linspace(-2.2, 2.4, 300)
+    g = lambda x: 0.25 * x ** 3 - x + 1.6      # noqa: E731
+    dg = lambda x: 0.75 * x ** 2 - 1            # noqa: E731
+    ax.plot(xs, g(xs), color=INK, lw=2)
+    for x0, colour, label, offset, align in [(-1.7, C[1], "f′ > 0 : ça monte", (34, -4), "left"),
+                                             (0.3, C[0], "f′ < 0 : ça descend", (-14, -30), "right")]:
+        t = np.linspace(x0 - 0.45, x0 + 0.45, 2)
+        ax.plot(t, g(x0) + dg(x0) * (t - x0), color=colour, lw=2.4)
+        ax.plot([x0], [g(x0)], "o", color=colour, ms=8)
+        ax.annotate(label, (x0, g(x0)), xytext=offset, textcoords="offset points", ha=align, fontsize=9,
+                    color=colour)
+    x_min = 2 / np.sqrt(3)
+    ax.plot([x_min - 0.45, x_min + 0.45], [g(x_min)] * 2, color=C[2], lw=2.4)
+    ax.plot([x_min], [g(x_min)], "s", color=C[2], ms=8)
+    ax.annotate("f′ = 0 : un creux", (x_min, g(x_min)), xytext=(0, -18), textcoords="offset points",
+                ha="center", fontsize=9, color=C[2])
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_ylim(-0.6, 3.6)
+    ax.set_title("1. une courbe :\nla pente, c'est la dérivée", fontsize=10.5)
+    # (2) the gradient: arrows on level lines, perpendicular, longer where lines are close
+    ax = axes[1]
+    gx, gy = np.meshgrid(np.linspace(-2, 2, 160), np.linspace(-2, 2, 160))
+    z = gx ** 2 + 3 * gy ** 2
+    ax.contour(gx, gy, z, levels=[0.5, 1.5, 3, 5, 8, 12], colors=[MUTED], linewidths=1)
+    px, py = np.meshgrid(np.linspace(-1.5, 1.5, 5), np.linspace(-1.5, 1.5, 5))
+    ax.quiver(px, py, 2 * px, 6 * py, color=C[0], angles="xy", scale=95, width=0.006)
+    ax.plot([0], [0], "+", color=INK, ms=10, mew=1.6)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title("2. une surface : le gradient\npointe vers la plus grande montée", fontsize=10.5)
+    # (3) the descent: steps against the gradient on the same bowl, shrinking as the slope flattens
+    ax = axes[2]
+    ax.contour(gx, gy, z, levels=[0.5, 1.5, 3, 5, 8, 12], colors=[MUTED], linewidths=1)
+    point = np.array([-1.7, 1.3])
+    path = [point]
+    for _ in range(12):
+        point = point - 0.12 * np.array([2 * point[0], 6 * point[1]])
+        path.append(point)
+    path = np.array(path)
+    ax.plot(path[:, 0], path[:, 1], "-", color=C[1], lw=1.4, alpha=0.6)
+    ax.plot(path[:, 0], path[:, 1], "o", color=C[1], ms=5)
+    ax.plot([path[0, 0]], [path[0, 1]], "o", mfc="white", mec=C[1], ms=10, mew=2)
+    ax.plot([0], [0], "+", color=INK, ms=10, mew=1.6)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title("3. descendre : un pas contre\nle gradient, de longueur η × pente", fontsize=10.5)
+    fig.suptitle("La carte du chapitre : de la pente d'une courbe à la descente d'une surface", fontsize=11.5)
+    save(fig, "carte_chapitre.png")
+
+
+def fig_rosenbrock_graph() -> None:
+    """The computation graph of Rosenbrock, drawn like the « sum over paths » of 0B: the local derivatives on the
+    edges, the backward pass in orange and green, the two paths from x to f added at the end (A1-47). Point (2, 3)."""
+    fig, ax = plt.subplots(figsize=(wbf.WIDTHS[2], 6.2))
+    ax.axis("off")
+    ax.set_aspect("equal")
+    nodes = {"x": (0.8, 1.2), "y": (0.8, 3.6), "u": (3.3, 0.3), "v": (3.3, 2.1), "p": (5.8, 0.3), "w": (5.8, 3.0),
+             "q": (8.3, 3.0), "f": (10.8, 1.6)}
+    labels = {"x": "x = 2", "y": "y = 3", "u": "u = a − x\n= −1", "v": "v = x²\n= 4", "w": "w = y − v\n= −1",
+              "p": "p = u²\n= 1", "q": "q = w²\n= 1", "f": "f = p + b·q\n= 101"}
+    for name, (nx, ny) in nodes.items():
+        ax.add_patch(plt.Circle((nx, ny), 0.55, facecolor=wbplot.SURFACE, edgecolor=C[0], lw=2))
+        ax.text(nx, ny, labels[name], ha="center", va="center", fontsize=9.5)
+    bbox = dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor="none", alpha=0.9)
+    edges = [("x", "u", "∂u/∂x = −1", (0.0, -0.3)), ("x", "v", "∂v/∂x = 2x = 4", (-0.1, 0.32)),
+             ("y", "w", "∂w/∂y = 1", (0.0, 0.3)), ("v", "w", "∂w/∂v = −1", (0.1, -0.32)),
+             ("u", "p", "∂p/∂u = 2u = −2", (0.0, -0.4)), ("w", "q", "∂q/∂w = 2w = −2", (0.0, 0.4)),
+             ("p", "f", "∂f/∂p = 1", (0.0, -0.4)), ("q", "f", "∂f/∂q = b = 100", (0.1, 0.4))]
+    for src, dst, label, (dx, dy) in edges:
+        (x0, y0), (x1, y1) = nodes[src], nodes[dst]
+        d = np.array([x1 - x0, y1 - y0])
+        d = d / np.linalg.norm(d) * 0.6
+        ax.annotate("", xy=(x1 - d[0], y1 - d[1]), xytext=(x0 + d[0], y0 + d[1]),
+                    arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.6))
+        ax.text((x0 + x1) / 2 + dx, (y0 + y1) / 2 + dy, label, color=INK, ha="center", va="center", fontsize=9,
+                bbox=bbox)
+    # the backward pass: the two paths from f back to x, in orange (ROLE["backward"]) and green
+    for path, colour, shift in [(["f", "p", "u", "x"], C[1], 0.13), (["f", "q", "w", "v", "x"], C[2], 0.13)]:
+        for src, dst in zip(path[:-1], path[1:]):
+            (x0, y0), (x1, y1) = nodes[src], nodes[dst]
+            d = np.array([x1 - x0, y1 - y0])
+            n = np.array([-d[1], d[0]]) / np.linalg.norm(d) * shift
+            d = d / np.linalg.norm(d) * 0.65
+            ax.annotate("", xy=(x1 - d[0] + n[0], y1 - d[1] + n[1]), xytext=(x0 + d[0] + n[0], y0 + d[1] + n[1]),
+                        arrowprops=dict(arrowstyle="-|>", color=colour, lw=2.2, alpha=0.9))
+    ax.text(5.8, -1.0, "chemin orange : 1 × (−2) × (−1) = 2        chemin vert : 100 × (−2) × (−1) × 4 = 800",
+            ha="center", fontsize=10.5)
+    ax.text(5.8, -1.65, "∂f/∂x = 2 + 800 = 802 : un terme par chemin, le produit des dérivées le long du chemin ;"
+                        "   ∂f/∂y = 100 × (−2) × 1 = −200", ha="center", fontsize=10.5, color=INK)
+    ax.set_xlim(-0.1, 11.7)
+    ax.set_ylim(-2.0, 4.4)
+    ax.set_title("f(x, y) = (a − x)² + b (y − x²)² en (2, 3), a = 1, b = 100 :\nla passe avant (gris) calcule f, "
+                 "la passe arrière (couleur) remonte les dérivées de f vers x et y", fontsize=10.5)
+    save(fig, "graphe_rosenbrock.png")
+
+
+def anim_saddle() -> anim.GifInfo:
+    """A ball dropped a little off the ridge of the saddle x² − y² (lr = 0.1, start (1.5 ; 0.02)): x shrinks by
+    0.8 per step (the saddle attracts), y grows by 1.2 per step (it repels), the ball seems to settle then
+    slides away. Right panel: |x| and |y| step by step in log scale (A1-46). Not the surface, start or η of 🔮 5.20."""
+    lr, start, n_steps = 0.1, np.array([1.5, 0.02]), 24
+    path = [start]
+    for _ in range(n_steps):
+        p = path[-1]
+        path.append(p - lr * np.array([2 * p[0], -2 * p[1]]))
+    path = np.array(path)
+    gx, gy = np.meshgrid(np.linspace(-2, 2, 161), np.linspace(-2, 2, 161))
+    z = gx ** 2 - gy ** 2
+    shown = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24]
+
+    def setup(fig):
+        axes = fig.subplots(1, 2, width_ratios=[1.15, 1])
+        fig.suptitle("Point selle de x² − y² : la descente est attirée le long de x, puis repoussée le long de y",
+                     fontsize=10.5)
+        return axes
+
+    def draw(axes, t):
+        a_map, a_log = axes
+        k = shown[t]
+        pts = path[:k + 1]
+        a_map.contour(gx, gy, z, levels=[-3, -2, -1, -0.5, -0.2, 0, 0.2, 0.5, 1, 2, 3], colors=[MUTED],
+                      linewidths=0.8, alpha=0.8)
+        a_map.plot([-2, 2], [0, 0], color=MUTED, lw=0.6, ls=":")
+        a_map.plot([0], [0], "+", color=INK, ms=11, mew=1.8)
+        a_map.text(-1.9, -0.55, "+ : le point selle\n(gradient nul)", fontsize=8.5, color=INK)
+        a_map.plot(pts[:, 0], pts[:, 1], "-", color=C[1], lw=1.3, alpha=0.5)
+        a_map.plot(pts[:, 0], pts[:, 1], "o", color=C[1], ms=4, alpha=0.75)
+        a_map.plot([pts[-1, 0]], [pts[-1, 1]], "o", color=C[1], ms=10)
+        a_map.plot([pts[0, 0]], [pts[0, 1]], "o", mfc="white", mec=C[1], ms=9, mew=1.8)
+        a_map.set_xlim(-2, 2)
+        a_map.set_ylim(-2, 2)
+        a_map.set_aspect("equal")
+        a_map.set_xlabel("x (la surface monte : x² attire vers 0)")
+        a_map.set_ylabel("y (la surface descend : −y² repousse)")
+        a_map.set_title(f"pas {k:2d} : x = {fr(pts[-1, 0], 3):>7}   y = {fr(pts[-1, 1], 3):>7}", fontsize=9.5,
+                        family="monospace")
+        steps = np.arange(k + 1)
+        a_log.semilogy(steps, np.abs(pts[:, 0]), "o-", color=C[0], ms=3.5, lw=1.3, label="|x| : × 0,8 par pas")
+        a_log.semilogy(steps, np.abs(pts[:, 1]), "s-", color=C[1], ms=3.5, lw=1.3, label="|y| : × 1,2 par pas")
+        a_log.set_xlim(0, n_steps)
+        a_log.set_ylim(1e-3, 10)
+        a_log.set_xlabel("pas (η = 0,1)")
+        a_log.set_ylabel("distance à la crête (échelle log)")
+        a_log.legend(loc="lower left", fontsize=8.5)
+        if k >= 18:
+            a_log.set_title("x ≈ 0 mais y dévale : pas un minimum", fontsize=9.5, color=C[1])
+        elif k >= 8:
+            a_log.set_title("x s'écrase : on croit converger", fontsize=9.5, color=C[0])
+        else:
+            a_log.set_title("les deux coordonnées, pas à pas", fontsize=9.5)
+
+    return anim.gif(OUT / "anim_point_selle.gif", draw, frames=len(shown), fps=4, hold_last=2.0, size=(720, 340),
+                    setup=setup)
+
+
+def fig_anki() -> None:
+    """The two flashcard images: a curve with three marked points (sign of the derivative at each?), and a
+    contour map with a point and four candidate arrows (which one is the gradient?)."""
+    xs = np.linspace(-2.2, 2.4, 300)
+    g = lambda x: 0.25 * x ** 3 - x + 1.6      # noqa: E731
+    fig, ax = plt.subplots(figsize=(5, 2.6))
+    ax.plot(xs, g(xs), color=INK, lw=2)
+    for x0, letter in [(-1.6, "A"), (0.2, "B"), (2 / np.sqrt(3), "C")]:
+        ax.plot([x0], [g(x0)], "o", color=C[1], ms=8)
+        ax.annotate(letter, (x0, g(x0)), xytext=(0, 10), textcoords="offset points", ha="center", fontsize=12,
+                    fontweight="bold", color=C[1])
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_ylim(-0.4, 3.4)
+    save(fig, "anki_signe_derivee.png")
+    gx, gy = np.meshgrid(np.linspace(-2, 2, 160), np.linspace(-2, 2, 160))
+    fig, ax = plt.subplots(figsize=(4.2, 4.0))
+    cs = ax.contour(gx, gy, gx ** 2 + 3 * gy ** 2, levels=[0.5, 1.5, 3, 5, 8, 12], colors=[MUTED], linewidths=1)
+    ax.clabel(cs, fontsize=7.5, fmt=lambda v: fr(v, 1))
+    p = np.array([1.2, 0.8])
+    ax.plot([p[0]], [p[1]], "o", color=INK, ms=7)
+    grad = np.array([2 * p[0], 6 * p[1]])
+    unit = grad / np.linalg.norm(grad)
+    perp = np.array([-unit[1], unit[0]])
+    for vec, letter in [(unit, "A"), (-unit, "B"), (perp, "C"), (-perp, "D")]:
+        tip = p + 0.75 * vec
+        ax.annotate("", xy=tip, xytext=p, arrowprops=dict(arrowstyle="->", color=C[1], lw=2))
+        ax.text(*(p + 0.95 * vec), letter, ha="center", va="center", fontsize=12, fontweight="bold", color=C[1])
+    ax.set_aspect("equal")
+    ax.set_xlim(-2, 2)
+    ax.set_ylim(-2, 2)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    save(fig, "anki_fleche_gradient.png")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_chapter_map()
     fig_rules()
     fig_extrema()
     fig_secants()
@@ -329,6 +532,9 @@ def main() -> int:
     fig_critical()
     fig_map()
     fig_rosenbrock()
+    fig_rosenbrock_graph()
+    anim_saddle()
+    fig_anki()
     return 0
 
 

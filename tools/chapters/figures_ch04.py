@@ -3,11 +3,14 @@
 
     python tools/chapters/figures_ch04.py
 
-Writes small PNG files into chapitres/ch04_bayes/figures/. Every figure is computed
-from the running examples of the sheet (never copied from the book): the fair coin and
-the coin of bias 0.9, the posterior-prior loop, a run of 40 flips, five then 500
-hypotheses on the bias of a coin, and the Beta posterior with its credible interval.
-None of them uses the numbers of an exercise.
+Writes small PNG files (and one animated GIF with its PNG twin) into chapitres/ch04_bayes/figures/. Every
+figure is computed from the running examples of the sheet (never copied from the book): the fair coin and the
+coin of bias 0.9, the posterior-prior loop, a run of 40 flips, five then 500 hypotheses on the bias of a coin,
+the Beta posterior with its credible interval. Session 80 (V2, A1-40 to A1-43) adds the animation of the wall
+(``anim_mur_bayes.gif``: exclude, renormalise, again), the screening in natural frequencies
+(``depistage_10000.png``), the log scale of the underflow (``underflow_log.png``) and two pictures for the
+flashcards (``anki_mur.png``, ``anki_concentration.png``). None of them uses the numbers of an exercise.
+Deterministic: running the script twice gives the same bytes (docs/VISUELS.md §2).
 """
 
 from __future__ import annotations
@@ -21,40 +24,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
-from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 from scipy import stats  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from wb import anim  # noqa: E402
+from wb import figures as wbf  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch04_bayes" / "figures"
 C = wbplot.CATEGORICAL
-DPI = 110
 FAIR, RIGGED = C[0], C[1]          # blue for the fair coin, orange for the rigged one
-
-
-def french_number(value: float, _pos=None) -> str:
-    """Tick label with a French decimal comma, a thin space for thousands and a true minus sign."""
-    return f"{value:,.10g}".replace(",", " ").replace(".", ",").replace("-", "−")
-
-
-def fr(value: float, decimals: int) -> str:
-    """A number written the French way, for titles and legends."""
-    return f"{value:,.{decimals}f}".replace(",", " ").replace(".", ",").replace("-", "−")
-
-
-def save(fig, name: str) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for ax in fig.axes:  # decimal commas on every numeric linear axis (not on named ticks)
-        for axis in (ax.xaxis, ax.yaxis):
-            if (axis.get_scale() == "linear" and axis.get_visible()
-                    and isinstance(axis.get_major_formatter(), ScalarFormatter)):
-                axis.set_major_formatter(FuncFormatter(french_number))
-    fig.savefig(OUT / name, dpi=DPI, bbox_inches="tight")
-    plt.close(fig)
-    print(f"  {name}")
+FADED = "#efeeea"                  # an excluded zone of the wall
+fr = wbf.fr
+save = wbf.saver(OUT)
 
 
 def _bare(ax) -> None:
@@ -85,7 +69,7 @@ def fig_wall() -> None:
         ]
         for x, y, w, h, colour, label, heads in zones:
             faded = k == 2 and heads is False
-            ax.add_patch(Rectangle((x, y), w, h, facecolor="#efeeea" if faded else colour,
+            ax.add_patch(Rectangle((x, y), w, h, facecolor=FADED if faded else colour,
                                    alpha=1 if faded else (0.30 if heads is not False else 0.16),
                                    edgecolor="white", lw=3))
             ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=9.5,
@@ -106,8 +90,116 @@ def fig_wall() -> None:
     save(fig, "mur_bayes.png")
 
 
+# ---------------------------------------------------------------------------
+# The animation of the wall (A1-40): exclude the « pile » zones, renormalise, flip again.
+WALL_LIKELIHOODS = (0.5, 0.9)              # P(heads | fair), P(heads | rigged): the sheet's example
+WALL_FLIPS = ("face", "face", "face")      # three heads: the rigged zone takes over the wall
+STRETCH_STEPS = 3                          # intermediate frames of the renormalisation
+
+
+def _wall_frames() -> list[dict]:
+    """The state of every frame of the animation: widths of the two columns, phase, round, caption."""
+    frames = []
+    widths = np.array([0.5, 0.5])
+    frames.append(dict(phase="prior", widths=widths, heights=np.ones(2), round=0, stretch=1.0))
+    for k, flip in enumerate(WALL_FLIPS, start=1):
+        lik = np.array(WALL_LIKELIHOODS) if flip == "face" else 1 - np.array(WALL_LIKELIHOODS)
+        frames.append(dict(phase="split", widths=widths, heights=lik, round=k, stretch=0.0))
+        frames.append(dict(phase="exclude", widths=widths, heights=lik, round=k, stretch=0.0))
+        new_widths = widths * lik / np.sum(widths * lik)
+        for s in np.linspace(0, 1, STRETCH_STEPS + 1)[1:]:
+            frames.append(dict(phase="stretch", widths=widths, new_widths=new_widths, heights=lik, round=k,
+                               stretch=float(s)))
+        widths = new_widths
+    return frames
+
+
+def _wall_axes(fig):
+    """A fixed square for the wall (no automatic layout: the landmark must not move between frames)."""
+    fig.set_layout_engine("none")
+    return fig.add_axes([0.22, 0.17, 0.56, 0.66])
+
+
+def _draw_wall_state(ax, state: dict, *, caption: bool = True) -> None:
+    """Draw one frame of the wall: the fixed square, the two coins, the heads / tails split, the exclusion."""
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_aspect("equal")
+    _bare(ax)
+    phase, widths, heights = state["phase"], state["widths"], state["heights"]
+    s = state["stretch"]
+    if phase == "stretch":
+        widths = (1 - s) * widths + s * state["new_widths"]
+        heights = (1 - s) * heights + s * np.ones(2)
+    x0 = 0.0
+    names = ("équilibrée", "truquée")
+    for w, h, colour, name, lik in zip(widths, heights, (FAIR, RIGGED), names, WALL_LIKELIHOODS):
+        if phase in ("split", "exclude"):
+            ax.add_patch(Rectangle((x0, 0), w, 1 - h, facecolor=FADED if phase == "exclude" else colour,
+                                   alpha=1 if phase == "exclude" else 0.16, edgecolor="white", lw=3))
+            if w > 0.14 and 1 - h > 0.09:
+                ax.text(x0 + w / 2, (1 - h) / 2, f"pile {fr(1 - lik, 1)}", ha="center", va="center", fontsize=9,
+                        color=wbplot.TEXT_MUTED if phase == "exclude" else wbplot.TEXT)
+        ax.add_patch(Rectangle((x0, 1 - h), w, h, facecolor=colour, alpha=0.30, edgecolor="white", lw=3))
+        if w > 0.2:
+            label = name if phase == "prior" or (phase == "stretch" and s == 1.0) else f"{name}\nface {fr(lik, 1)}"
+            ax.text(x0 + w / 2, 1 - h / 2, label, ha="center", va="center", fontsize=9.5)
+        elif w > 0.1:
+            ax.text(x0 + w / 2, 1 - h / 2, name[:3] + ".", ha="center", va="center", fontsize=9)
+        x0 += w
+    ax.add_patch(Rectangle((0, 0), 1, 1, fill=False, edgecolor=wbplot.TEXT_MUTED, lw=1.2))
+    k = state["round"]
+    if phase == "prior":
+        title = "Avant tout lancer : le mur est partagé selon le prior"
+    elif phase == "split":
+        title = f"Lancer {k} : chaque zone est découpée en face / pile\n(les vraisemblances)"
+    elif phase == "exclude":
+        title = f"Lancer {k} : face ! Les zones « pile » sont exclues"
+    elif s < 1.0:
+        title = f"Lancer {k} : les zones restantes s'étirent pour remplir\nle mur (renormalisation)"
+    else:
+        title = f"Après {k} lancer{'s' if k > 1 else ''} : le nouveau mur est le prior\ndu lancer suivant"
+    fig = ax.figure
+    fig.text(0.5, 0.975, title, ha="center", va="top", fontsize=10.5)
+    if caption:
+        shown = widths if phase != "stretch" or s == 1.0 else state["widths"]
+        if phase == "exclude":
+            areas = shown * heights
+            text = (f"aires restantes : {fr(areas[0], 2)} + {fr(areas[1], 2)} = {fr(areas.sum(), 2)}"
+                    " (l'évidence)")
+        else:
+            text = f"P(équilibrée) = {fr(shown[0], 2)}    P(truquée) = {fr(shown[1], 2)}"
+        fig.text(0.5, 0.115, text, ha="center", va="top", fontsize=10, family="monospace")
+        fig.text(0.5, 0.045, "une pièce équilibrée ou une pièce de biais 0,9, prior 0,5 chacune · lancers : "
+                 f"{', '.join(WALL_FLIPS)}", ha="center", va="top", fontsize=8.5, color=wbplot.TEXT_MUTED)
+
+
+def anim_wall() -> anim.GifInfo:
+    frames = _wall_frames()
+
+    def draw(ax, t):
+        _draw_wall_state(ax, frames[t])
+
+    return anim.gif(OUT / "anim_mur_bayes.gif", draw, frames=len(frames), fps=2.5, hold_last=1.5,
+                    size=(640, 460), colors=64, setup=_wall_axes)
+
+
+def fig_anki_wall() -> None:
+    """Flashcard picture: the wall after « face », tails zones excluded, no numbers of the posterior."""
+    state = _wall_frames()[2]                                   # round 1, phase « exclude »
+    fig = plt.figure(figsize=(4.6, 3.9))
+    ax = fig.add_axes([0.12, 0.05, 0.76, 0.76])
+    _draw_wall_state(ax, state, caption=False)
+    for text in list(fig.texts):
+        text.remove()
+    fig.text(0.5, 0.95, "une pièce équilibrée ou une pièce de biais 0,9\n(prior 0,5 chacune) : on a vu face",
+             ha="center", va="top", fontsize=9.5)
+    save(fig, "anki_mur.png")
+
+
+# ---------------------------------------------------------------------------
 def fig_loop() -> None:
-    """The posterior-prior loop as a diagram."""
+    """The posterior-prior loop as a diagram (the map of the chapter)."""
     fig, ax = plt.subplots(figsize=(10.5, 4.0))
     _bare(ax)
     ax.set_xlim(0, 10.5)
@@ -135,6 +227,114 @@ def fig_loop() -> None:
     save(fig, "boucle.png")
 
 
+# ---------------------------------------------------------------------------
+def fig_screening() -> None:
+    """The screening test in natural frequencies (A1-42): 10 000 people, the precision is a posterior."""
+    n, prevalence, sensitivity, specificity = 10_000, 0.02, 0.90, 0.95
+    sick = round(n * prevalence)
+    healthy = n - sick
+    tp, fn = round(sick * sensitivity), sick - round(sick * sensitivity)
+    tn = round(healthy * specificity)
+    fp = healthy - tn
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    _bare(ax)
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(0, 5.2)
+
+    def box(x, y, text, colour, w=2.3, h=0.78, fontsize=10.5, bold=False):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.06", facecolor=colour,
+                                    alpha=0.18, edgecolor=colour, lw=1.6))
+        ax.text(x, y, text, ha="center", va="center", fontsize=fontsize, weight="bold" if bold else "normal")
+
+    def link(x1, y1, x2, y2, label):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=14,
+                                     color=wbplot.TEXT_MUTED, lw=1.3, shrinkA=14, shrinkB=14))
+        ax.text((x1 + x2) / 2 + (0.28 if x2 > x1 else -0.28), (y1 + y2) / 2, label, ha="left" if x2 > x1 else "right",
+                va="center", fontsize=8.8, color=wbplot.TEXT_MUTED)
+
+    muted = wbplot.TEXT_MUTED
+    box(5.25, 4.6, f"{fr(n, 0)} personnes", muted, w=2.6)
+    box(2.4, 3.1, f"{sick} malades", RIGGED)
+    box(8.1, 3.1, f"{fr(healthy, 0)} saines", FAIR)
+    link(5.25, 4.6, 2.4, 3.1, "2 % (le prior :\nla prévalence)")
+    link(5.25, 4.6, 8.1, 3.1, "98 %")
+    box(1.1, 1.5, f"{fn} négatifs", RIGGED, w=2.0)
+    box(3.7, 1.5, f"{tp} positifs", RIGGED, w=2.0)
+    box(6.8, 1.5, f"{fp} positifs", FAIR, w=2.0)
+    box(9.4, 1.5, f"{fr(tn, 0)} négatifs", FAIR, w=2.0)
+    link(2.4, 3.1, 1.1, 1.5, "10 % manqués")
+    link(2.4, 3.1, 3.7, 1.5, "90 % détectés\n(sensibilité)")
+    link(8.1, 3.1, 6.8, 1.5, "5 % de\nfausses alertes")
+    link(8.1, 3.1, 9.4, 1.5, "95 %\n(spécificité)")
+    ax.add_patch(Rectangle((2.55, 1.02), 5.4, 0.96, fill=False, edgecolor=C[3], lw=2.2, ls="--"))
+    ax.text(5.25, 0.45, f"les {tp + fp} positifs : {tp} malades seulement, soit {tp} / {tp + fp} ≈ "
+            f"{fr(100 * tp / (tp + fp), 0)} % · P(malade | positif) est un posterior, son prior est la prévalence",
+            ha="center", va="center", fontsize=10, color=wbplot.TEXT,
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor=C[3], lw=1.4))
+    fig.suptitle("Un dépistage lu en effectifs : sur 10 000 personnes, un test qui détecte 90 % des malades "
+                 "et se trompe sur 5 % des sains", fontsize=10.5, y=0.99)
+    save(fig, "depistage_10000.png")
+
+
+# ---------------------------------------------------------------------------
+def fig_underflow() -> None:
+    """The log scale of the underflow (A1-43): probabilities vanish, log-probabilities stay quiet."""
+    fig, axes = plt.subplots(2, 1, figsize=(10.5, 4.3), gridspec_kw={"height_ratios": [1.25, 1]})
+    marks = [(100, "100 lancers à 0,5"), (1000, "1 000 lancers"), (1100, "1 100 lancers")]
+    ax = axes[0]
+    ax.set_xlim(0, 340)
+    ax.set_ylim(-1.1, 1.6)
+    ax.set_yticks([])
+    ax.grid(False)
+    for side in ("left", "top", "right"):
+        ax.spines[side].set_visible(False)
+    ticks = [0, 50, 100, 150, 200, 250, 300, 324]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"$10^{{-{t}}}$" if t else "$10^{0}$" for t in ticks], fontsize=9)
+    ax.axvspan(0, 307.65, color=C[0], alpha=0.10)
+    ax.axvspan(307.65, 323.3, color=C[3], alpha=0.18)
+    ax.axvspan(323.3, 340, color=wbplot.BAD, alpha=0.14)
+    ax.text(150, 1.25, "nombres « normaux » du float64", ha="center", fontsize=9, color=wbplot.TEXT_MUTED)
+    ax.text(315.5, 1.25, "dénormalisés\n(chiffres perdus)", ha="center", fontsize=8, color=wbplot.TEXT_MUTED)
+    ax.text(332, 1.25, "arrondi\nà 0", ha="center", fontsize=8, color=wbplot.BAD)
+    ax.plot([0, 340], [0, 0], color=wbplot.TEXT_MUTED, lw=1.2)
+    for n, label in marks:
+        exponent = -n * np.log10(0.5)                         # 0.5^n = 10^-exponent
+        if exponent < 323.3:
+            ax.plot([exponent], [0], "o", color=C[1], ms=9)
+            ax.annotate(f"{label}\n0,5$^{{{n}}}$ ≈ 10$^{{−{exponent:.0f}}}$", xy=(exponent, 0), xytext=(exponent, -0.55),
+                        ha="center", va="top", fontsize=9)
+        else:
+            ax.plot([332], [0], "x", color=wbplot.BAD, ms=11, mew=2.5)
+            ax.annotate(f"{label}\n0,5$^{{{n}}}$ → 0.0", xy=(332, 0), xytext=(326, -0.55), ha="center", va="top",
+                        fontsize=9, color=wbplot.BAD)
+    ax.set_title("en probabilités (échelle logarithmique) : le produit glisse vers la droite… et tombe à 0 sans un mot",
+                 fontsize=10, weight="normal", loc="left")
+    ax = axes[1]
+    ax.set_xlim(0, -800)
+    ax.set_ylim(-1.1, 1.0)
+    ax.set_yticks([])
+    ax.grid(False)
+    for side in ("left", "top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.set_xticks([0, -100, -200, -300, -400, -500, -600, -700, -800])
+    ax.axvspan(0, -800, color=C[2], alpha=0.10)
+    ax.plot([0, -800], [0, 0], color=wbplot.TEXT_MUTED, lw=1.2)
+    for n, label in marks:
+        value = n * np.log(0.5)
+        ax.plot([value], [0], "o", color=C[1], ms=9)
+        ax.annotate(f"{label}\n{n} × ln 0,5 = {fr(value, 0)}", xy=(value, 0), xytext=(value, -0.45), ha="center",
+                    va="top", fontsize=9)
+    ax.text(-400, 0.62, "tranquille : −762 se représente aussi bien que −69 (et il y a de la place jusqu'à −10³⁰⁸)",
+            ha="center", fontsize=9, color=wbplot.TEXT_MUTED)
+    ax.set_title("en log-probabilités (échelle linéaire) : la même chose, additionnée", fontsize=10, weight="normal",
+                 loc="left")
+    fig.suptitle("Pourquoi on vit en log-probabilités : le produit de n vraisemblances 0,5, en float64",
+                 fontsize=10.5, y=1.0)
+    save(fig, "underflow_log.png")
+
+
+# ---------------------------------------------------------------------------
 def _sequential(prior, table, observations):
     posterior = np.asarray(prior, dtype=float)
     rows = [posterior]
@@ -195,6 +395,13 @@ def fig_five() -> None:
     save(fig, "cinq_hypotheses.png")
 
 
+def _grid_posterior(grid, h, n):
+    with np.errstate(divide="ignore"):
+        log_post = h * np.log(grid) + (n - h) * np.log1p(-grid) if n else np.zeros(len(grid))
+    post = np.exp(log_post - log_post.max())
+    return post / post.sum()
+
+
 def fig_concentration() -> None:
     """500 hypotheses, uniform prior, coin of bias 0.6: the posterior narrows like 1/sqrt(n)."""
     grid = np.linspace(0, 1, 500)
@@ -203,12 +410,8 @@ def fig_concentration() -> None:
     ax = axes[0]
     shades = [C[3], C[1], C[4], C[6], C[0]]
     for colour, n in zip(shades, [0, 10, 50, 300, 2000]):
-        h = flips[:n].sum()
-        with np.errstate(divide="ignore"):
-            log_post = h * np.log(grid) + (n - h) * np.log1p(-grid) if n else np.zeros(500)
-        post = np.exp(log_post - log_post.max())
-        post /= post.sum()
-        ax.plot(grid, post, color=colour, lw=1.6, label=f"{n} lancers" if n else "prior uniforme")
+        ax.plot(grid, _grid_posterior(grid, flips[:n].sum(), n), color=colour, lw=1.6,
+                label=f"{n} lancers" if n else "prior uniforme")
     ax.set_xlabel("biais θ (500 hypothèses)")
     ax.set_ylabel("probabilité de chaque hypothèse")
     ax.legend(fontsize=8.5)
@@ -226,6 +429,23 @@ def fig_concentration() -> None:
     ax.set_title("sa largeur diminue comme 1/√n (ch. 2)", fontsize=10, weight="normal")
     fig.suptitle("500 hypothèses sur le biais, prior uniforme, une pièce de biais 0,6", fontsize=10.5, y=1.03)
     save(fig, "concentration.png")
+
+
+def fig_anki_concentration() -> None:
+    """Flashcard picture: two posteriors of the same coin, A after 20 flips and B after 2 000 (unlabelled)."""
+    grid = np.linspace(0, 1, 500)
+    flips = (np.random.default_rng(600).random(2000) < 0.6).astype(int)
+    fig, ax = plt.subplots(figsize=(4.8, 3.0))
+    for colour, n, name in ((C[1], 20, "A"), (C[0], 2000, "B")):
+        post = _grid_posterior(grid, flips[:n].sum(), n)
+        ax.plot(grid, post, color=colour, lw=1.8)
+        ax.text(grid[np.argmax(post)], post.max() * 1.04, name, ha="center", va="bottom", fontsize=12,
+                color=colour, weight="bold")
+    ax.set_ylim(0, 0.045)
+    ax.set_yticks([])
+    ax.set_xlabel("biais θ (500 hypothèses, prior uniforme)")
+    ax.set_title("deux posteriors de la même pièce", fontsize=10, weight="normal")
+    save(fig, "anki_concentration.png")
 
 
 def fig_beta() -> None:
@@ -265,10 +485,15 @@ def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
     fig_wall()
+    anim_wall()
+    fig_anki_wall()
     fig_loop()
+    fig_screening()
+    fig_underflow()
     fig_bars()
     fig_five()
     fig_concentration()
+    fig_anki_concentration()
     fig_beta()
     return 0
 

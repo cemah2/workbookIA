@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, guarded, md, paper_cells,  # noqa: E402
+from chapter_kit import (Ex, Paper, Part, badge, guarded, md, paper_cells,  # noqa: E402
                          part_cells, setup_cell, write_notebook)
 
 CHAPTER = "3"
@@ -306,7 +306,7 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ 3.1, 3.2, 3.3, 3.5, 3.6 et 3.7)\n\n"
-               "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
+               "**60 réponses courtes à reporter.** Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
                "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
                "(par exemple `42`, `0.125`, `[1, 2, 3]` ou `True`), pas l'expression Python, sinon tu ne vérifies "
                "rien. Arrondis comme l'énoncé le demande, et seulement à la fin du calcul. Les réponses pas encore "
@@ -402,8 +402,12 @@ print(f"P(A | B) ≈ {p_a_given_b:.3f}   P(B | A) ≈ {p_b_given_a:.3f}")
 print(f"A enlarged to radius 1: P(A | B) ≈ {p_ab_big:.3f}   P(B | A) ≈ {p_ba_big:.3f}")
 measured_13a = f"P(A|B) ≈ {p_a_given_b:.3f} et P(B|A) ≈ {p_b_given_a:.3f}"
 measured_13b = f"P(A|B) ≈ {p_ab_big:.3f} et P(B|A) ≈ {p_ba_big:.3f}"
-sign_13a = int(np.sign(round(p_a_given_b - p_b_given_a, 2)))        # 1, -1 or 0, as the statement codes them
-sign_13b = int(np.sign(round(p_ab_big - p_ba_big, 2)))
+def which_is_bigger(p_ab, p_ba):
+    """1, -1 or 0, as the statement codes them; two estimates within 0.02 count as equal (sampling noise)."""
+    return 0 if abs(p_ab - p_ba) <= 0.02 else int(np.sign(p_ab - p_ba))
+
+
+sign_13a, sign_13b = which_is_bigger(p_a_given_b, p_b_given_a), which_is_bigger(p_ab_big, p_ba_big)
 wb.check("3.13a", prediction_3_13a)
 wb.check("3.13b", prediction_3_13b)
 wb.check("3.13c", prediction_3_13c)
@@ -422,7 +426,7 @@ ax.set_aspect("equal")
 ax.set_title("4 000 of the 100 000 darts")
 plt.show()'''
 
-WIDGET_DISCS = r\'\'\'from wb import widgets as wbw
+WIDGET_DISCS = r'''from wb import widgets as wbw
 
 WALL_W = 4.0                                                        # the 4 m x 4 m wall of 3.13
 
@@ -440,26 +444,26 @@ def lens_area(r1, r2, d):
 
 
 def draw_discs(ax, radius_a=0.5, distance=0.7):
-    """Disc B (radius 1) at the centre of the wall, disc A at `distance` on its right; the five probabilities."""
+    """Disc B (radius 1) on the wall, disc A at `distance` on its right; the five probabilities, written on the wall."""
     wall = WALL_W ** 2
     p_a, p_b = np.pi * radius_a ** 2 / wall, np.pi / wall
     p_ab = lens_area(radius_a, 1.0, distance) / wall
     ax.add_patch(plt.Rectangle((0, 0), WALL_W, WALL_W, facecolor="0.96", edgecolor="0.5"))
-    ax.add_patch(plt.Circle((2.0, 2.0), 1.0, facecolor="C1", alpha=0.3, edgecolor="C1", lw=2))
-    ax.add_patch(plt.Circle((2.0 + distance, 2.0), radius_a, facecolor="C0", alpha=0.3, edgecolor="C0", lw=2))
-    ax.text(1.1, 2.85, "B", color="C1", fontsize=13, weight="bold")
-    ax.text(2.0 + distance, 2.0 + radius_a + 0.12, "A", color="C0", fontsize=13, weight="bold", ha="center")
+    ax.add_patch(plt.Circle((1.6, 2.3), 1.0, facecolor="C1", alpha=0.3, edgecolor="C1", lw=2))
+    ax.add_patch(plt.Circle((1.6 + distance, 2.3), radius_a, facecolor="C0", alpha=0.3, edgecolor="C0", lw=2))
+    ax.text(0.7, 3.15, "B", color="C1", fontsize=13, weight="bold")
+    ax.text(1.6 + distance, 2.3 + radius_a + 0.12, "A", color="C0", fontsize=13, weight="bold", ha="center")
     independent = abs(p_ab - p_a * p_b) < 0.0015
     verdict_txt = "indépendants (P(A,B) ≈ P(A)·P(B))" if independent else ("disjoints" if p_ab == 0 else "dépendants")
-    ax.set(xlim=(0, WALL_W), ylim=(0, WALL_W), xticks=[], yticks=[], aspect="equal",
-           title=f"P(A) = {p_a:.3f}   P(B) = {p_b:.3f}   P(A,B) = {p_ab:.3f}\n"
-                 f"P(A|B) = {p_ab / p_b:.3f}   P(B|A) = {p_ab / p_a if p_a > 0 else 0:.3f}   → {verdict_txt}")
-    ax.title.set_fontsize(9)
+    ax.text(0.12, 0.75, f"P(A) = {p_a:.3f}  P(B) = {p_b:.3f}  P(A,B) = {p_ab:.3f}\n"
+                        f"P(A|B) = {p_ab / p_b:.3f}   P(B|A) = {p_ab / p_a:.3f}\n→ {verdict_txt}",
+            fontsize=8, family="monospace", va="top")
+    ax.set(xlim=(0, WALL_W), ylim=(0, WALL_W), xticks=[], yticks=[], aspect="equal")
 
 
 wbw.explore(draw_discs, radius_a=(0.2, 1.4, 0.05), distance=(0.0, 2.6, 0.05), vary="distance",
             grid={"distance": [0.3, 0.9, 1.3, 1.8]})
-plt.show()\'\'\'
+plt.show()'''
 
 
 PART_A = Part("A", "Probabilités par les aires et par les tables",
@@ -471,7 +475,7 @@ PART_A = Part("A", "Probabilités par les aires et par les tables",
     Ex("3.12", "🔬", 1, 15, "Dix mille fléchettes : estimer des aires (et π)",
        "estimer une aire en comptant des fléchettes simulées, et mesurer comment l'erreur diminue avec le nombre "
        "de lancers.",
-       "ch. 2 (loi uniforme, graine, écart-type, vitesse en $1/\\sqrt{n}$) · fiche §3.2, §3.3 · livre §3.2, §3.3",
+       "ch. 2 (loi uniforme, graine, écart-type, vitesse en $1/\\sqrt{n}$) · fiche §3.2, §3.3",
        thread="synthétique", tracks="M, C",
        body=r"""Le mur est un carré de 2 m de côté, avec un disque de rayon 1 m peint en son centre. Une fléchette tombe en un point $(x, y)$ tiré uniformément sur le mur (fiche §3.2) ; elle touche le disque si $(x - 1)^2 + (y - 1)^2 \le 1$. D'après la fiche, la probabilité de toucher le disque est le rapport de son aire, $\pi$, à celle du mur, 4 : compter les fléchettes dans le disque **estime** donc $\pi$.
 
@@ -544,7 +548,7 @@ wb.record("3.12c", factor_12, mistakes={"10 fois plus de fléchettes ne divisent
 
     Ex("3.13", "🔮", 1, 10, "Deux disques : P(A|B) = P(B|A) ?",
        "prévoir quand $P(A \\mid B)$ et $P(B \\mid A)$ sont égales, puis le vérifier avec des fléchettes.",
-       "Ex 3.12, Ex 3.1 · fiche §3.4 · livre §3.4", thread="synthétique", tracks="M, C", hypothesis=True,
+       "Ex 3.12, Ex 3.1 · fiche §3.4", thread="synthétique", tracks="M, C", hypothesis=True,
        body=r"""Un mur carré de 4 m de côté porte deux disques qui se chevauchent en partie : $A$, de rayon 0,5 m, et $B$, de rayon 1 m. **Sans rien exécuter**, prévois :
 a) `prediction_3_13a` : laquelle est la plus grande, $P(A \mid B)$ ou $P(B \mid A)$ ? Réponds `1` si c'est $P(A \mid B)$, `-1` si c'est $P(B \mid A)$, `0` si elles sont égales ;
 b) `prediction_3_13b` : même question si l'on agrandit $A$ jusqu'au rayon de $B$, les deux disques se chevauchant toujours en partie ;
@@ -1055,12 +1059,31 @@ compare_23("d", answer_23d, sums_23, "normalize")
 compare_23("e", answer_23e, skm.accuracy_score([1, 0, 1], [1, 1, 1], sample_weight=[1, 1, 2]), "sample_weight")
 compare_23("f", answer_23f, skm.precision_score(["b", "a", "c", "a"], ["b", "a", "a", "c"], average=None).tolist(), "average=None")'''
 
+WIDGET_THRESHOLD = r'''from wb import widgets as wbw
+
+# Negatives ~ N(0, 1) and 10 % of positives ~ N(2, 1); every number is a share of the population.
+wbw.threshold_explorer(t=1.0, prevalence=0.1, separation=2.0)
+plt.show()'''
+
+WIDGET_FLIPPER = r'''wbw.threshold_explorer(scores=flipper, labels=is_gentoo, t=205.0, prevalence=float(is_gentoo.mean()),
+                       grid={"t": [200, 205, 210]}, title="La nageoire comme score : 124 Gentoo sur 342 manchots")
+plt.show()'''
+
 PART_C = Part("C", "Seuil, prévalence et outils de scikit-learn",
               "Fiche §3.7.4, §3.7.10 et §3.8. Un classifieur donne souvent un **score** ; le seuil qui en fait une "
               "décision se choisit selon le coût des erreurs (3.20). La precision dépend de la prévalence : tu le "
               "vérifies par la simulation (3.21). Enfin, tu contrôles tes résultats avec les outils de scikit-learn "
-              "et tu apprends à lire leur documentation (3.22, 3.23).",
-              exercises=[
+              "et tu apprends à lire leur documentation (3.22, 3.23).\n\n"
+              "🎛️ **À manipuler avant 3.20** (cellule fournie, non notée) : **le** widget de la partie I. Deux "
+              "classes de scores, un seuil $t$ : les quatre aires TP, FP, FN, TN, la matrice de confusion, "
+              "precision, rappel et F1, et **le même seuil** vu comme un point sur la courbe ROC et sur la courbe "
+              "precision-recall (la fiche §3.9 et §3.10 les détaille ; ici, regarde seulement le point glisser). "
+              "Dans l'ordre : (1) monte $t$ : la precision monte, le rappel baisse ; (2) le point ne fait que "
+              "**glisser sur** la courbe ROC : la courbe, c'est l'ensemble des seuils ; (3) baisse la prévalence de "
+              "10 % à 1 % : la courbe ROC ne bouge pas, la precision et la courbe PR s'écrasent ; (4) mets "
+              "$C_{FN} = 10$ : le seuil de moindre coût $t^*$ (l'étoile) descend. Sans curseurs (notebook lu sur "
+              "GitHub ou exécuté en bloc), la cellule affiche trois seuils côte à côte.",
+              given=WIDGET_THRESHOLD, exercises=[
     Ex("3.20", "🔬", 2, 25, "Un seuil sur la nageoire : precision et recall en balance",
        "balayer les seuils d'un score, puis choisir un seuil selon le F1 ou selon le coût des erreurs.",
        "Ex 3.16 · fiche §3.7.4, §3.7.10 (🧮 score et seuil), §3.7.11", thread="Penguins", tracks="R, M, C",
@@ -1121,6 +1144,11 @@ wb.record("3.20c", best_cost_t, mistakes={"on prédit Gentoo quand flipper >= t 
                                            "c'est le seuil du meilleur F1 : ici, on minimise le coût 10 × FN + FP": best_f1_t,
                                            IDX_20: best_cost_t - 190,
                                            "un FN coûte 10 et un FP coûte 1, pas l'inverse": int(table_20.loc[(table_20["fn"] + 10 * table_20["fp"]).idxmin(), "threshold"])})''',
+       after=[("md", "🎛️ **À manipuler** (cellule fournie, non notée) : le même widget, avec tes vraies données : le "
+                     "score est la nageoire, la classe positive « Gentoo ». Retrouve ton tableau : glisse $t$ et lis "
+                     "precision et rappel ; mets $C_{FN} = 10$ et regarde où se pose l'étoile $t^*$ ; puis baisse "
+                     "la prévalence à 5 % : les Gentoo deviennent rares, et la precision du même seuil s'effondre."),
+              ("code", WIDGET_FLIPPER)],
        note="Au seuil 205 mm, un seul Gentoo est manqué, mais 11 manchots d'autres espèces sont pris pour des "
             "Gentoo. En montant le seuil, la precision monte et le recall baisse ; le F1 est maximal à 207 mm, où il "
             "reste un FN et 7 FP. Si rater un Gentoo coûte 10 fois plus cher qu'une fausse alerte, le meilleur seuil "
@@ -1133,7 +1161,7 @@ wb.record("3.20c", best_cost_t, mistakes={"on prédit Gentoo quand flipper >= t 
        "vérifier par la simulation que la precision d'un test dépend de la prévalence, et trouver la prévalence à "
        "partir de laquelle un positif est plus souvent malade que sain.",
        "Ex 3.7, Ex 3.19 · ch. 2 (tirages de Bernoulli, graine) · fiche §3.8", thread="synthétique", tracks="M, C",
-       body=r"""Le test du livre (§3.8) a une sensibilité de 0,99 et une spécificité de 0,98 ; 1 % de la population est malade. Tu as calculé ses mesures sur papier (3.7, 2ᵉ partie) ; ici, tu mesures sa precision sur une population simulée.
+       body=r"""Un test de dépistage a une sensibilité de 0,99 et une spécificité de 0,98 ; 1 % de la population est malade. Tu as calculé ses mesures sur papier (3.7, 2ᵉ partie) ; ici, tu mesures sa precision sur une population simulée.
 
 Écris `simulate_screening(n, prevalence, sensitivity, specificity, rng)`, qui renvoie deux tableaux de booléens `(sick, positive)` de longueur $n$, tirés **exactement** ainsi (pour que tout le monde obtienne les mêmes nombres) :
 1. `sick = rng.random(n) < prevalence` ;
@@ -1225,7 +1253,7 @@ wb.record("3.21d", double_21, decimals=3, mistakes={"c'est la valeur THÉORIQUE 
 
     Ex("3.22", "📦", 2, 20, "Vérifier avec scikit-learn : classification_report et affichages",
        "lire un rapport de classification et une matrice de confusion normalisée de scikit-learn.",
-       "Ex 3.16, Ex 3.15 · fiche « Au-delà du livre : plusieurs classes », §3.7.9 (🕰️)", thread="Penguins", tracks="R, C",
+       "Ex 3.16, Ex 3.15 · fiche §3.7.12, §3.7.9 (🕰️)", thread="Penguins", tracks="R, C",
        body=r"""scikit-learn résume tout en un tableau : `classification_report`. Applique-le aux règles de la biologiste (`species` contre `expert_pred`), avec `digits=3`, et affiche aussi leur matrice de confusion avec `skm.ConfusionMatrixDisplay.from_predictions(...)`, suivi de `plt.show()`.
 
 a) `recall_gentoo_22` : le recall des Gentoo, lu dans le rapport (3 décimales) ;
@@ -1425,15 +1453,15 @@ GRADE_29 = r'''    choice_29 = choose_29(val_29)
               f"{sum(r >= 0.99 for r, _, _ in held_29)}, precision ≥ 0.10 in {sum(p >= 0.10 for _, p, _ in held_29)}, "
               f"both in {sum(r >= 0.99 and p >= 0.10 for r, p, _ in held_29)}")'''
 
-PART_D = Part("D", "Au-delà du livre : courbes, moyennes, calibration, défi",
-              "Sections « au-delà du livre » de la fiche. Tu programmes la courbe ROC et son aire (3.24), les moyennes "
+PART_D = Part("D", "Courbes, moyennes, calibration, défi",
+              "Fiche §3.7.12 et §3.9 à §3.11. Tu programmes la courbe ROC et son aire (3.24), les moyennes "
               "sur plusieurs classes (3.25), la courbe precision-recall et l'average precision (3.26), puis la "
               "calibration (3.28) ; tu apprends à lire ces courbes quand la classe positive est rare (3.27), et tu "
               "finis par un défi : bloquer 99 % des fraudes avec le moins de fausses alertes possible (3.29).",
               exercises=[
     Ex("3.24", "🔨", 3, 40, "Courbe ROC et AUC",
        "programmer la courbe ROC et l'aire sous la courbe, et s'en servir pour comparer des scores.",
-       "Ex 3.20 · fiche « Au-delà du livre (1) » (🧮 méthode des trapèzes)", thread="Penguins", tracks="R, M, C", mylearn="metrics.py",
+       "Ex 3.20 · fiche §3.9 (🧮 méthode des trapèzes)", thread="Penguins", tracks="R, M, C", mylearn="metrics.py",
        body=MYLEARN_SHORT + r"""
 
 Écris trois fonctions (lis leurs docstrings) :
@@ -1499,7 +1527,7 @@ wb.record("3.24c", auc_minus_depth_24, decimals=4, mistakes={UNTIED_24: untied_a
     Ex("3.25", "🔨", 3, 35, "Moyennes macro, micro et pondérée",
        "étendre precision, recall, F-beta et F1 à plusieurs classes, et voir quelle moyenne remarque une classe "
        "oubliée.",
-       "Ex 3.16, Ex 3.6, Ex 3.15 · Ex 1.15 · fiche « Au-delà du livre : plusieurs classes »", thread="Penguins",
+       "Ex 3.16, Ex 3.6, Ex 3.15 · Ex 1.15 · fiche §3.7.12", thread="Penguins",
        tracks="M, C", mylearn="metrics.py",
        body=MYLEARN_SHORT + r"""
 
@@ -1557,7 +1585,7 @@ wb.record("3.25d", most_sensitive_25, mistakes={"compare les baisses des trois m
     Ex("3.26", "🔨", 3, 40, "Courbe precision-recall et average precision",
        "programmer la courbe precision-recall et l'average precision, puis comparer deux modèles selon le nombre "
        "d'alertes qu'on peut traiter.",
-       "Ex 3.24 · fiche « Au-delà du livre (2) »", thread="synthétique", tracks="M, C", mylearn="metrics.py",
+       "Ex 3.24 · fiche §3.10", thread="synthétique", tracks="M, C", mylearn="metrics.py",
        body=MYLEARN_SHORT + r"""
 
 Écris `precision_recall_curve(y_true, y_score, pos_label=1)` et `average_precision(y_true, y_score, pos_label=1)` (docstrings). Tu peux reprendre le cœur de ta `roc_curve` (tri par score décroissant, cumuls, un point par score distinct) : une fonction d'aide commune évite de l'écrire deux fois. Attention aux conventions de scikit-learn : les seuils sont rangés par ordre **croissant**, et un dernier point (precision 1, recall 0), sans seuil, ferme la courbe. L'AP est une somme **en escalier** (fiche), pas des trapèzes.
@@ -1625,7 +1653,7 @@ wb.record("3.26e", auc_26, decimals=2, mistakes={"ce sont les AP : on demande le
     Ex("3.27", "📈", 2, 25, "ROC ou PR ? Lire les courbes d'un problème déséquilibré",
        "lire des courbes ROC et precision-recall quand la classe positive est rare, et traduire un taux de faux "
        "positifs en nombre de fausses alertes.",
-       "Ex 3.24 · fiche « Au-delà du livre (1) et (2) » (🕰️ PR et AP)", thread="synthétique", tracks="R, M",
+       "Ex 3.24 · fiche §3.9 et §3.10 (🕰️ PR et AP)", thread="synthétique", tracks="R, M",
        body=r"""Un même modèle (les mêmes lois de scores pour les positifs et pour les négatifs) est évalué sur deux populations de 200 000 cas : l'une compte 2 % de positifs, l'autre 0,5 %. La cellule ci-dessous trace, avec scikit-learn, les courbes ROC (à gauche, puis un zoom sur les petits taux de faux positifs) et precision-recall (à droite). Lis les graphiques, sans recalculer :
 
 a) `same_roc_27` : les deux courbes ROC sont-elles presque confondues ? (`True` ou `False`)
@@ -1668,7 +1696,7 @@ wb.record("3.27e", curve_27, mistakes={"sur la ROC, les deux populations donnent
     Ex("3.28", "🔨", 3, 35, "Calibration : quand la météo annonce 70 %",
        "programmer le diagramme de fiabilité et le score de Brier, et distinguer calibration et qualité du "
        "classement.",
-       "Ex 3.16, Ex 2.21 · fiche §3.1 et « Au-delà du livre (3) »", thread="synthétique", tracks="R, M, C", mylearn="metrics.py",
+       "Ex 3.16, Ex 2.21 · fiche §3.1 et §3.11", thread="synthétique", tracks="R, M, C", mylearn="metrics.py",
        body=MYLEARN_SHORT + r"""
 
 Écris `calibration_curve(y_true, y_prob, n_bins=10)` et `brier_score(y_true, y_prob)` (docstrings). Pour trouver l'intervalle de chaque probabilité, **compare-la aux bords** `edges = np.linspace(0, 1, n_bins + 1)` : `np.searchsorted(edges[1:-1], p)` (ou `np.digitize(p, edges[1:-1], right=True)`) donne le numéro de l'intervalle, une valeur posée sur un bord intérieur allant dans l'intervalle du bas. Ne calcule pas ce numéro par `int(p * n_bins)` : une probabilité posée sur un bord intérieur (0,4 avec 10 intervalles) irait dans l'intervalle du haut au lieu de celui du bas, et $p = 1$ tomberait hors des intervalles ; un test le vérifie. `np.bincount(..., weights=..., minlength=n_bins)` fait ensuite les sommes par intervalle ; ne garde que les intervalles non vides.
@@ -1715,7 +1743,7 @@ wb.record("3.28c", auc_28, decimals=3, mistakes={"ce sont les scores de Brier : 
     Ex("3.29", "🏆", 3, 45, "Recall ≥ 0,99 au meilleur prix",
        "choisir, sur un jeu de validation seulement, un modèle et un seuil qui bloquent 99 % des fraudes du jeu de "
        "test avec le moins de fausses alertes possible.",
-       "Ex 3.26, Ex 3.20 · ch. 2 (percentiles, bootstrap) · fiche §3.7.4, « Au-delà du livre (2) », pièges",
+       "Ex 3.26, Ex 3.20 · ch. 2 (percentiles, bootstrap) · fiche §3.7.4, §3.10, pièges",
        thread="synthétique", tracks="C",
        body=r"""**Défi.** Une banque exige que son système bloque **au moins 99 %** des fraudes (recall ≥ 0,99). Chaque alerte coûte un appel au client : elle veut aussi **au moins une vraie fraude pour 10 alertes** (precision ≥ 0,10).
 
@@ -1772,20 +1800,21 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 3.1, 3.2, 3.3, 3.5, 3.6, 3.7 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")          # "P(A|B)" must not split the table row
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))     # escapes the « | » of « P(A|B) »
+    rows.append("| 0 | 3.1, 3.2, 3.3, 3.5, 3.6, 3.7 | vérifier tes exercices papier ✏️ (en fin de notebook) | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 3 · Probabilités et mesure de la qualité — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
+        how = ("Chaque exercice de code : un énoncé, une cellule à "
                "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
                "(`wb.check`, ou les tests de ta librairie `mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « pourquoi ? » qui n'ont pas de "
                "cellule 📝 se notent dans la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. "
-               "Bloqué 15 minutes ? `04_indices.md`.\n\n"
+               "Bloqué 15 minutes ? `04_indices.md`. La **partie 0** (tes réponses papier à reporter) est en fin de "
+               "notebook. Trois cellules **à manipuler** (curseurs : après 3.13, avant et après 3.20) ne sont pas "
+               "notées.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch03_probabilites/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 3`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -1830,13 +1859,24 @@ def footer_cells(kind: str) -> list:
                "dès le ch. 7 (classification) et le ch. 8 (choisir un seuil sur un jeu de validation).")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the paper answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith("**Ex 3.") and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

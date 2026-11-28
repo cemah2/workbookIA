@@ -5,24 +5,26 @@
 | | |
 |---|---|
 | **Sections** | 100.1 à 100.11 (numérotation interne du workbook : 100 = chapitre 0A) |
-| **Temps total estimé** | ≈ 27 h : lecture et essais de la fiche ≈ 4 h, exercices ≈ 22 h, flashcards ≈ 1 h ; soit **12 séances de 2 h 15** |
+| **Temps total estimé** | ≈ 26 h : lecture et essais de la fiche ≈ 5 h, exercices ≈ 20 h (hors facultatifs), flashcards ≈ 40 min ; soit **12 séances de 2 h 10** |
 | **Prérequis** | aucun, à part le calcul du collège (rappels 🧮 dans la fiche) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, papier, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `_example.py` (`mean`, 0A.26) et `utils.py` (`count_values`, `argmax`, `one_hot`, `iterate_minibatches`, 0A.63 à 0A.66) |
 
-## Comment utiliser ce chapitre
+## Feuille de route
 
 **Objectif en une phrase :** à la fin, tu lis et écris le Python des data scientists (listes, fonctions, NumPy, pandas) et tu travailles comme eux (notebook reproductible, git, tests). **Tu n'as pas à tout retenir** : tu dois savoir que chaque outil existe et où le retrouver (cette fiche, `annexes/cheatsheets/`, la documentation officielle).
 
-- ☐ **Lance** `python tools/start_chapter.py 0A` (sur Colab : `00_setup/COLAB.md` §2) et ouvre ta copie `mon_travail/ch00a_python/03_notebook.ipynb`.
-- ☐ **Lis** la section du jour (plan ci-dessous) en **tapant** les exemples dans une cellule : modifie-les, casse-les, lis les messages d'erreur. Un ✋ te demande de répondre avant de lire la suite.
-- ☐ **Quiz** 🧠 de la section (`02_exercices.md`), sans regarder la fiche.
-- ☐ **Papier** ✏️ dans `06_mes_reponses.md`, puis vérification dans le notebook, à la fin de la partie concernée.
-- ☐ **Notebook** : les exercices de la section ; bloqué 15 minutes ? `04_indices.md`, indice 1 puis 2.
-- ☐ **Entretien** 💼 et git 🛠️ en fin de partie ; **flashcards** 10 minutes et une ligne de journal en fin de séance.
+**Ordre conseillé** (six étapes, à chaque séance) :
+
+1. ☐ **Lance** `python tools/start_chapter.py 0A` (sur Colab : `00_setup/COLAB.md` §2), ouvre ta copie `mon_travail/ch00a_python/03_notebook.ipynb` ; lis §100.1 et fais 0A.13.
+2. ☐ **Lis** la section du jour (plan ci-dessous) en **tapant** les exemples dans une cellule : modifie-les, casse-les, lis les messages d'erreur. Un ✋ te demande de répondre avant de lire la suite.
+3. ☐ **Quiz** 🧠 de la section (`02_exercices.md`), sans regarder la fiche.
+4. ☐ **Papier** ✏️ dans `06_mes_reponses.md`, puis vérification dans le notebook, à la fin de la partie concernée.
+5. ☐ **Notebook** : les exercices de la section ; bloqué 15 minutes ? `04_indices.md`, indice 1 puis 2.
+6. ☐ **Entretien** 💼 et git 🛠️ en fin de partie ; **flashcards** 10 minutes et une ligne de journal en fin de séance.
 
 <details>
-<summary>📅 Plan en 12 séances (≈ 2 h 15 chacune) et exercices par section</summary>
+<summary>📅 Plan en 12 séances (≈ 2 h 10 chacune) et exercices par section</summary>
 
 | Séance | Fiche | Quiz 🧠 | Papier ✏️ | Notebook | Entretien 💼 |
 |---|---|---|---|---|---|
