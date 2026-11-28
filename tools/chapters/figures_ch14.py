@@ -309,8 +309,7 @@ def anim_adaboost() -> None:
     def frame(ax):
         ax.set_xlim(-0.2, 4.2)
         ax.set_ylim(-0.2, 4.2)
-        ax.set_aspect("equal")
-        ax.set_xticks([])
+        ax.set_xticks([])                             # no set_aspect("equal"): constrained layout would clip the titles
         ax.set_yticks([])
 
     def draw(axes, t):

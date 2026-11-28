@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir ce que chaque étape de préparation apprend des données, donc où faire son `fit`, et le prouver par le code. **Temps :** ≈ 22 h, soit 8 à 9 séances de 2 h 30 ; parcours rapide ≈ 13 h.
+**Objectif en une phrase :** savoir ce que chaque étape de préparation apprend des données, donc où faire son `fit`, et le prouver par le code. **Temps :** ≈ 18 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 10 h.
 
 1. ☐ **Lis** §12.1 à §12.3.1 → quiz Q1 à Q3, rappel R1 → papier ✏️ 12.1 → **notebook** : la mise en bouche, puis la partie A (12.11 à 12.15 : un fichier brut, pandas et SQL).
 2. ☐ **Lis** §12.4 et §12.5 → quiz Q4 à Q7, rappels R2 et R3 → papier ✏️ 12.2 à 12.4, ∂ 12.6 → notebook partie B (12.16 à 12.21 : tes scalers et ton imputer).

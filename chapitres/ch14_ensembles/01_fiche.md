@@ -237,7 +237,7 @@ Ton arbre du ch. 13 sait déjà le faire (`max_features` et `random_state`, 🔨
 5. on **grossit** les exemples qu'elle a mal classés, et l'on recommence au point 2 ;
 6. pour prédire, chaque souche vote pour sa classe avec son poids $\alpha$.
 
-> ✋ **Arrête-toi — combien pèsent les erreurs après un tour ?** — Vingt exemples de poids égaux ; une souche en classe mal 3. On multiplie le poids de ces trois exemples par $(1 - \varepsilon)/\varepsilon$, où $\varepsilon$ est l'erreur pondérée, puis on normalise. Quelle part du poids total portent alors les trois exemples mal classés ?
+> ✋ **Arrête-toi — combien pèsent les erreurs après un tour ?** — Vingt exemples de poids égaux ; une souche en classe mal 3 d'entre eux. On multiplie le poids de ces trois exemples par $(1 - \varepsilon)/\varepsilon$, où $\varepsilon$ est l'erreur pondérée, puis on normalise. Quelle part du poids total portent alors les trois exemples mal classés ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -334,7 +334,7 @@ Tous ont la même logique (un learning rate, un nombre d'arbres réglé par earl
 | bruit des labels | robuste | AdaBoost sensible ; gradient boosting plus robuste avec une loss adaptée |
 | validation gratuite | score out-of-bag | non (sauf sous-échantillonnage) : un jeu de validation |
 
-Quelques règles de départ, celles de la carte du chapitre : une **forêt aléatoire** quand on veut un bon modèle vite, sans réglage ; un **gradient boosting** (HistGradientBoosting, XGBoost, LightGBM) quand on vise le meilleur score sur des données tabulaires et qu'on a le temps de régler le learning rate, le nombre d'arbres et la profondeur par validation. Dans les deux cas, on compare à une baseline simple (ch. 13) sur les mêmes folds. L'arbre de décision « quel modèle quand ? » est dans `annexes/quel_modele_quand.md`.
+Quelques règles de départ, celles de la carte du chapitre : une **forêt aléatoire** quand on veut un bon modèle vite, sans réglage ; un **gradient boosting** (HistGradientBoosting, XGBoost, LightGBM) quand on vise le meilleur score sur des données tabulaires et qu'on a le temps de régler le learning rate, le nombre d'arbres et la profondeur par validation. Dans les deux cas, on compare à une baseline simple (ch. 13) sur les mêmes folds. L'arbre « quel modèle supervisé ? » est dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md#supervise).
 
 ## Les pièges classiques ⚠️ (récapitulatif)
 

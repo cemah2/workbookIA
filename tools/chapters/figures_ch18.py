@@ -11,6 +11,9 @@ with the cross-entropy, next to the pre-activations of a living and a dead ReLU 
 computation graph with its values and gradients (the micro-autograd). None of them uses the numbers
 of an exercise: the labels, points, curvatures and expressions are not those of 18.1 to 18.9, of the
 quizzes or of the notebook.
+
+V5 (session 80): ``anim_ch18.py`` adds the animations (the gradient that climbs back up the tiny network, small steps
+on the bowl, the computation graph), the shapes cheat-sheet and the images of the « image » flashcards.
 """
 
 from __future__ import annotations
@@ -29,6 +32,7 @@ from scipy.special import expit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -258,6 +262,9 @@ def main() -> int:
     fig_parabola()
     fig_saturation()
     fig_graph()
+    import anim_ch18                    # V5 (session 80): the animations, the shapes cheat-sheet, the Anki images
+
+    anim_ch18.main()
     return 0
 
 

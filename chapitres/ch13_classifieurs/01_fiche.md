@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir entraîner, régler par validation croisée et comparer cinq classifieurs classiques, dont quatre que tu écris toi-même. **Temps :** ≈ 27 h, soit 11 séances de 2 h 30 ; parcours rapide ≈ 12 h.
+**Objectif en une phrase :** savoir entraîner, régler par validation croisée et comparer cinq classifieurs classiques, dont quatre que tu écris toi-même. **Temps :** ≈ 24 h, soit 10 séances de 2 h 30 ; parcours rapide ≈ 9 h.
 
 1. ☐ **Lis** §13.1, §13.2 et §13.2.1 (la régression logistique) → quiz Q1 et Q2, rappel R2 → papier ∂ 13.8 → **notebook**, partie A (le 🔮 13.12, puis 13.31 et 13.32).
 2. ☐ **Lis** §13.3 → quiz Q3 et Q4, rappel R1 → papier ✏️ 13.1, 🧮 13.9 → notebook, partie B (13.13 à 13.15).
@@ -450,7 +450,7 @@ Le tableau compare les cinq classifieurs du chapitre, pour $n$ exemples de $p$ f
 | probabilités | parts de votes, grossières | par calibration seulement | proportions des feuilles, grossières | souvent trop sûres d'elles | souvent bien calibrées |
 | explicabilité | « ces exemples-là te ressemblent » | faible | forte (pour un petit arbre) | moyenne | forte (un poids par feature) |
 
-**Comment choisir.** On en essaie plusieurs, bien réglés, en **validation croisée** sur les mêmes folds (ch. 8), et l'on garde le meilleur compromis entre score, coûts et contraintes. Quelques règles de départ : sur des données tabulaires, commencer par une régression logistique et un arbre peu profond, puis passer aux ensembles d'arbres (ch. 14) ; sur des textes, Naïve Bayes et la régression logistique sur TF-IDF ; sur des données de taille moyenne avec une frontière complexe, un SVM RBF ou un kNN, après standardisation. Un SVM **à noyau** n'est pas léger : il garde tous ses vecteurs de support, une part importante du jeu d'entraînement quand les classes se chevauchent. Quand chaque décision doit être expliquée à la personne concernée, choisis un modèle **lisible** (petit arbre, régression logistique), quitte à perdre un peu d'accuracy ; le bonus B6 traite l'explicabilité et le droit (🗣️ 13.10 et ⚖️ 13.11 te font peser ce choix). L'annexe `annexes/quel_modele_quand.md` rassemble ces arbres de choix.
+**Comment choisir.** On en essaie plusieurs, bien réglés, en **validation croisée** sur les mêmes folds (ch. 8), et l'on garde le meilleur compromis entre score, coûts et contraintes. Quelques règles de départ : sur des données tabulaires, commencer par une régression logistique et un arbre peu profond, puis passer aux ensembles d'arbres (ch. 14) ; sur des textes, Naïve Bayes et la régression logistique sur TF-IDF ; sur des données de taille moyenne avec une frontière complexe, un SVM RBF ou un kNN, après standardisation. Un SVM **à noyau** n'est pas léger : il garde tous ses vecteurs de support, une part importante du jeu d'entraînement quand les classes se chevauchent. Quand chaque décision doit être expliquée à la personne concernée, choisis un modèle **lisible** (petit arbre, régression logistique), quitte à perdre un peu d'accuracy ; le bonus B6 traite l'explicabilité et le droit (🗣️ 13.10 et ⚖️ 13.11 te font peser ce choix). L'arbre « quel modèle supervisé ? » de [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md#supervise) résume ces règles (le ch. 15 le dessine).
 
 <details>
 <summary>📚 Pour aller plus loin — expliquer une décision : le droit et les outils (≈ 2 min)</summary>

@@ -202,7 +202,7 @@ Le nom d'un hyperparamètre dans une grille sur un pipeline s'écrit : le nom de
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'étape du SVC s'appelle `"clf"` dans ce pipeline : le nom de l'étape, deux tirets bas, `C`, soit `"clf__C"`, l'option **D**. b) Que fait `cross_val_score` d'un pipeline à chaque tour ? c) Le fold de validation doit-il servir à apprendre la transformation ? d) Relis comment `make_pipeline` nomme ses étapes. e) Le pipeline du livre finit-il par un transformateur ?
+a) L'étape du SVC s'appelle `"clf"` dans ce pipeline : le nom de l'étape, deux tirets bas, `C`, soit `"clf__C"`, l'option **D**. b) Que fait `cross_val_score` d'un pipeline à chaque tour ? c) Le fold de validation doit-il servir à apprendre la transformation ? d) Relis comment `make_pipeline` nomme ses étapes. e) Le `pipe` de l'énoncé finit-il par un transformateur ?
 
 </details>
 

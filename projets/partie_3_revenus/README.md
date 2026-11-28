@@ -11,6 +11,12 @@
 | **Prérequis** | chapitres 12 à 15 ; de `mylearn` : `metrics.confusion_matrix`, `metrics.roc_auc` (ch. 3) et `stats.bootstrap_ci` (ch. 2), listées plus bas dans « Ta librairie » |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+## Ce que tu auras à la fin
+
+![L'audit du modèle retenu sur le jeu de test, au seuil 0,361 : par sexe à gauche, par tranche d'âge à droite, quatre barres par groupe (taux de revenus élevés, taux de sélection, rappel, taux de faux positifs)](solution/figures/audit_sous_groupes.png)
+
+*À regarder : le rappel (barres vertes), 0,69 pour les femmes contre 0,80 pour les hommes, et 0,24 seulement avant 25 ans : un seul score global (PR-AUC 0,83, ROC-AUC 0,93 sur le test) cache pour qui le modèle se trompe. C'est la figure de MP3.7, et la question à laquelle ton pitch (MP3.8) doit répondre.*
+
 ## Le contexte
 
 Un institut de statistique publie chaque année la part des personnes dont le revenu dépasse un seuil, par région, par métier, par sexe et par âge. Une partie des personnes interrogées ne répond pas à la question du revenu, mais répond aux autres. L'institut veut **compléter leur tranche de revenu** (au-dessus ou au-dessous de 50 000 dollars) à partir de leurs autres réponses : c'est une imputation, une pratique courante des enquêtes. La prédiction ne décide rien pour une personne ; elle entre dans des statistiques publiées. D'où deux exigences : un score honnête, et des erreurs qui ne faussent pas les statistiques d'un groupe. Une erreur qui pèse plus sur les femmes que sur les hommes fausse justement la statistique « part des femmes au-dessus du seuil ».

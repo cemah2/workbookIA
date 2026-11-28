@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 15 « Scikit-learn », p. 563-654 (§15.1 à §15.12) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 15,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 13,7 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9,4 h |
+| **Temps total estimé** | ≈ 15,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 13,7 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9,3 h |
 | **Prérequis** | 0A (héritage) · ch. 3 (precision, recall, calibration) · ch. 7 · ch. 8 (validation croisée, fuite, `clone`) · ch. 9 (Ridge, features polynomiales) · ch. 12 (transformateurs, `Pipeline`) · ch. 13 · ch. 14 |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module nouveau : tu compares ta librairie à scikit-learn, et tu répares dans le notebook un adaptateur qui la branche sur `cross_val_score` (🐛 15.29) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir où se fait chaque `fit` quand on enchaîne, évalue et règle des modèles avec scikit-learn, et le prouver par le code. **Temps :** ≈ 15,5 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 9,4 h.
+**Objectif en une phrase :** savoir où se fait chaque `fit` quand on enchaîne, évalue et règle des modèles avec scikit-learn, et le prouver par le code. **Temps :** ≈ 15,5 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 9,3 h.
 
 1. ☐ **Lis** §15.1 à §15.4 → quiz Q1 à Q5 → papier ✏️ 15.2 → **notebook** : la mise en bouche, puis la partie A (15.9 à 15.12 : un estimateur, ses trois sorties, les datasets, le code de 2018).
 2. ☐ **Lis** §15.5 et §15.6 → quiz Q6 à Q9, rappel R1 → papier ✏️ 15.3 → notebook partie B (15.13 à 15.16, facultatifs sauf 15.14 : ce que tu as déjà codé, côté scikit-learn).
@@ -431,7 +431,7 @@ Le **guide utilisateur** explique chaque méthode avec ses maths et ses pièges,
 
 Les données réelles mêlent des nombres et des catégories, avec des valeurs manquantes : les manchots bruts du ch. 12 en sont un bon exemple. Chaque type de colonne demande sa préparation (imputer puis standardiser les nombres, encoder les catégories), et tout doit rester dans un pipeline pour la validation croisée. C'est le rôle de `ColumnTransformer` : il applique à chaque groupe de colonnes son propre transformateur, puis met les résultats côte à côte.
 
-> ✋ **Arrête-toi — combien de colonnes en sortie ?** — Un `ColumnTransformer` standardise 3 colonnes numériques, encode en one-hot une colonne catégorielle à 4 valeurs, et ne cite pas une sixième colonne. Combien de colonnes produit-il ?
+> ✋ **Arrête-toi — combien de colonnes en sortie ?** — Un `ColumnTransformer` standardise 3 colonnes numériques, encode en one-hot une colonne catégorielle à 4 valeurs, et ne cite pas une cinquième colonne. Combien de colonnes produit-il ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -533,7 +533,7 @@ L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class Mo
 | décider à un autre seuil | `TunedThresholdClassifierCV`, `FixedThresholdClassifier` | comme un classifieur |
 | garder le modèle | `joblib` | `dump`, `load`, avec les versions |
 
-**Quel modèle essayer en premier ?** L'arbre ci-dessous (repris dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md), avec celui des regroupements du ch. 7) dit quoi essayer d'abord ; la validation croisée sur les mêmes folds tranche ensuite.
+**Quel modèle essayer en premier ?** L'arbre ci-dessous (repris dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md#supervise), avec celui des regroupements du ch. 7) dit quoi essayer d'abord ; la validation croisée sur les mêmes folds tranche ensuite.
 
 ![Arbre « quel modèle supervisé ? » : tabulaire ou non, explicable ou non, peu d'exemples à frontière courbe ou non](figures/arbre_modele.png)
 

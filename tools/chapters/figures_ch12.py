@@ -419,7 +419,7 @@ def fig_onehot() -> None:
     ax3.set_zlim(0, 1.1)
     ax3.set_axis_off()
     ax3.view_init(elev=24, azim=40)
-    ax3.set_title("(b) Le one-hot : trois sommets d'un triangle équilatéral\ntoutes les catégories à la même distance √2",
+    ax3.set_title("(b) Le one-hot : un triangle équilatéral\ntoutes les catégories à la même distance √2",
                   fontsize=10.5)
     fig.tight_layout()
     save(fig, "onehot_sommets.png")
