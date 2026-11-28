@@ -455,8 +455,8 @@ from sklearn.neighbors import NearestCentroid as SklearnNearestCentroid
 from wb.nbtools import verdict, returned, fitted   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 from wb.nbtools import run_pytest_group             # the tests, then the reason of each failure; counted in your log
 
-TEST_CLUSTER = "tests/test_ch07_cluster.py"         # run_pytest_group(TEST_CLUSTER, "<-k keyword>"): mylearn.cluster
-TEST_MULTICLASS = "tests/test_ch07_multiclass.py"   # run_pytest_group(TEST_MULTICLASS, "<-k keyword>"): mylearn.multiclass
+TEST_CLUSTER = "tests/test_ch07_cluster.py"         # the tests of mylearn.cluster (run_pytest_group(TEST_CLUSTER, keyword))
+TEST_MULTICLASS = "tests/test_ch07_multiclass.py"   # the tests of mylearn.multiclass (same call)
 
 
 def filled(*values):

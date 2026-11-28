@@ -40,7 +40,7 @@ Pose deux questions à chaque tâche : combien de classes possibles ? Un même e
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un e-mail est un spam ou ne l'est pas : deux classes possibles, une seule par e-mail, c'est un problème **binaire** (`"B"`). Pour b) à e), pose les deux questions de l'indice 2 : combien de classes possibles, et un même exemple peut-il en recevoir plusieurs à la fois ? Le critère du multi-étiquette est le nombre de classes **par exemple**, pas le nombre de classes en tout. Pour f), relis au §7.3 de la fiche ce que désignent *yolker* et *quitter* : les deux peuvent-ils être vrais du même œuf ?
+a) Un e-mail est un spam ou ne l'est pas : deux classes possibles, une seule par e-mail, c'est un problème **binaire** (`"B"`). Pour b) à e), pose les deux questions de l'indice 2 : combien de classes possibles, et un même exemple peut-il en recevoir plusieurs à la fois ? Le critère du multi-étiquette est le nombre de classes **par exemple**, pas le nombre de classes en tout. Pour f), relis au §7.3 de la fiche ce que désignent l'œuf clair et l'œuf à embryon mort : les deux peuvent-ils être vrais du même œuf ?
 
 </details>
 
@@ -58,7 +58,7 @@ Pour b), une classe que le classifieur peut prédire peut-elle n'occuper aucun m
 </details>
 <details><summary>Indice 3</summary>
 
-a) Regarde le panneau (b) de la figure des trois situations de la fiche (ou la figure 7.3 du livre) : la frontière y est une courbe, et un seul contre-exemple suffit à contredire « toujours une droite » : **faux**. Pour b), une classe que le classifieur peut prédire occupe au moins un morceau du plan : compte les classes. Pour c), imagine deux paquets d'œufs viables séparés par une bande de *quitters*. Pour d), combien de classes `predict` rend-il pour un point, même sur la frontière ? Pour e), fais tourner très légèrement une droite qui sépare deux nuages bien écartés : sépare-t-elle encore les deux classes ? Pour f), demande-toi ce qu'une frontière très tortueuse apprend des exemples d'entraînement, y compris de leurs erreurs.
+a) Regarde le panneau (b) de la figure des trois situations de la fiche : la frontière y est une courbe, et un seul contre-exemple suffit à contredire « toujours une droite » : **faux**. Pour b), une classe que le classifieur peut prédire occupe au moins un morceau du plan : compte les classes. Pour c), imagine deux paquets d'œufs viables séparés par une bande d'œufs à embryon mort. Pour d), combien de classes `predict` rend-il pour un point, même sur la frontière ? Pour e), fais tourner très légèrement une droite qui sépare deux nuages bien écartés : sépare-t-elle encore les deux classes ? Pour f), demande-toi ce qu'une frontière très tortueuse apprend des exemples d'entraînement, y compris de leurs erreurs.
 
 </details>
 
@@ -112,7 +112,7 @@ Pour a), à quelle question répond chacun des classifieurs, et combien de quest
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un-contre-tous : un classifieur par classe, qui répond à « cette classe, ou une autre ? » ; 7 classes, donc **7** modèles. Pour b), la règle prend la classe du plus grand score : range les quatre probabilités, en regardant bien les deux plus grandes, qui sont proches. Pour c), additionne les quatre probabilités de b) : obtiens-tu 1 ? Pour d), même règle qu'en b), même si tous les scores sont négatifs : le plus grand de quatre nombres négatifs est le plus proche de 0. Pour e), relis l'encadré ⚠️ sur *binary relevance* : en multi-étiquette, combien de labels garde-t-on pour un exemple ?
+a) Un-contre-tous : un classifieur par classe, qui répond à « cette classe, ou une autre ? » ; 7 classes, donc **7** modèles. Pour b), la règle prend la classe du plus grand score : range les quatre probabilités, en regardant bien les deux plus grandes, qui sont proches. Pour c), additionne les quatre probabilités de b) : obtiens-tu 1 ? Pour d), même règle qu'en b), même si tous les scores sont négatifs : le plus grand de quatre nombres négatifs est le plus proche de 0. Pour e), relis la fin du §7.4.1 de la fiche sur *binary relevance* : en multi-étiquette, combien de labels garde-t-on pour un exemple ?
 
 </details>
 
@@ -179,12 +179,12 @@ Relis la fin du §7.6 de la fiche (la bénédiction de la non-uniformité) et la
 </details>
 <details><summary>Indice 2</summary>
 
-Pour 2, combien d'images en noir et blanc de 784 pixels existe-t-il ? Combien ressemblent à un chiffre ? Pour 3, le livre emploie un mot précis pour la malédiction et la bénédiction.
+Pour 2, combien d'images en noir et blanc de 784 pixels existe-t-il ? Combien ressemblent à un chiffre ? Pour 3, relis le mot que la fiche emploie pour la malédiction et la bénédiction (§7.6).
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : regarde où sont les chiffres manuscrits, les visages ou les manchots dans l'espace de leurs features : partout à la fois, ou dans de petites régions, près de surfaces de faible dimension (fiche §7.6) ? Ils se concentrent : l'affirmation est **fausse**. Pour 2, compte les images possibles ($2^{784}$ en noir et blanc), puis demande-toi quelle part d'entre elles ressemble à un chiffre. Pour 3, un théorème se démontre : le livre démontre-t-il la bénédiction de la structure, ou la constate-t-il sur des données réelles ? Pour 4, que devient la densité quand on retire une feature qui n'apporte que du bruit (7.30) ? Pour 5, regarde la figure 7.23 du livre : où la densité compte-t-elle ?
+1 : regarde où sont les chiffres manuscrits, les visages ou les manchots dans l'espace de leurs features : partout à la fois, ou dans de petites régions, près de surfaces de faible dimension (fiche §7.6) ? Ils se concentrent : l'affirmation est **fausse**. Pour 2, compte les images possibles ($2^{784}$ en noir et blanc), puis demande-toi quelle part d'entre elles ressemble à un chiffre. Pour 3, un théorème se démontre : la bénédiction de la structure est-elle démontrée, ou constatée sur des données réelles ? Pour 4, que devient la densité quand on retire une feature qui n'apporte que du bruit (7.30) ? Pour 5 : où la densité compte-t-elle, partout ou là où tombent les données ?
 
 </details>
 
@@ -192,17 +192,17 @@ Pour 2, combien d'images en noir et blanc de 784 pixels existe-t-il ? Combien re
 
 <details><summary>Indice 1</summary>
 
-Relis le §7.6.1 de la fiche : la peau de l'orange, l'hyper-orange et l'encadré ⚠️ sur la sphère hérissée.
+Relis le §7.6.1 de la fiche : la concentration des distances et « tout est dans l'écorce ».
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour a), applique $1 - (1 - \varepsilon)^d$. Pour c), le coin du cube de côté 1 centré en 0 a toutes ses coordonnées égales à $\pm \frac{1}{2}$. Pour d), relis la concentration des distances.
+Pour a), applique $1 - (1 - \varepsilon)^d$. Pour b), relis la concentration des distances. Pour c), le coin du cube de côté 1 centré en 0 a toutes ses coordonnées égales à $\pm \frac{1}{2}$. Pour d), relis la concentration des distances.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le volume d'une boule est proportionnel à $r^d$ : la boule intérieure, de rayon 0,97, garde $0{,}97^{100} \approx 0{,}048$ du volume, et la peau en contient $1 - 0{,}048 \approx 0{,}952$, environ 95 %. C'est moins de 99 % : **faux**. Pour b), calcule $r(10) = \sqrt{10} - 1$ et compare-le à 2 (∂ 7.5). Pour c), le coin du cube de côté 1 centré en 0 a toutes ses coordonnées égales à $\pm\frac{1}{2}$ : écris sa distance au centre en fonction de $d$. Pour d), relis la concentration des distances au §7.6.1 de la fiche : que devient l'écart entre la distance au plus proche voisin et la distance moyenne quand $d$ grandit ? Pour e), suis, quand $d$ grandit, la distance du centre au milieu d'une face de la boîte, puis celle du centre à un coin : laquelle change ?
+a) Le volume d'une boule est proportionnel à $r^d$ : la boule intérieure, de rayon 0,97, garde $0{,}97^{100} \approx 0{,}048$ du volume, et la peau en contient $1 - 0{,}048 \approx 0{,}952$, environ 95 %. C'est moins de 99 % : **faux**. Pour b), relis la concentration des distances : que devient le rapport entre le plus lointain et le plus proche quand $d$ grandit ? Pour c), le coin du cube de côté 1 centré en 0 a toutes ses coordonnées égales à $\pm\frac{1}{2}$ : écris sa distance au centre en fonction de $d$. Pour d), relis la concentration des distances au §7.6.1 de la fiche : que devient l'écart entre la distance au plus proche voisin et la distance moyenne quand $d$ grandit ? Pour e), la probabilité d'une région est sa densité multipliée par son volume : compare le volume près du centre et le volume loin du centre.
 
 </details>
 
@@ -362,7 +362,7 @@ Toutes les coordonnées du centre d'un ballon valent $\pm 1$. Deux boules qui se
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré 🧮 sur le volume de la boule (§7.6.1 de la fiche) : il n'y a qu'à appliquer la récurrence, deux dimensions à la fois.
+Relis l'encadré 🧮 sur le volume de la boule (§7.6.1 de la fiche, dans « Pour aller plus loin ») : il n'y a qu'à appliquer la récurrence, deux dimensions à la fois.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -402,7 +402,7 @@ Une équation $\mathbf{w} \cdot \mathbf{x} = c$ avec $\mathbf{w} \ne \mathbf{0}$
 
 <details><summary>Indice 1</summary>
 
-Relis le §7.6 de la fiche : la densité, la figure 7.17 du livre et les parades.
+Relis le §7.6 de la fiche : la densité, les régions vides et les parades.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -782,7 +782,7 @@ def nn_and_mean_20(X):
 
 </details>
 
-### Ex 7.21 — Reproduire les figures 7.27 et 7.30 (boule/cube, hyper-orange) 🎨
+### Ex 7.21 — Tracer le rapport boule/cube et le rayon de l'hyper-orange 🎨
 
 <details><summary>Indice 1</summary>
 

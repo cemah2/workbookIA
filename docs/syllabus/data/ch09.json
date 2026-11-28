@@ -423,7 +423,7 @@
   {
    "id": "9.R1",
    "type": "🔁",
-   "title": "Pourquoi le score de validation du modèle retenu est optimiste",
+   "title": "Stratifier ou grouper les folds ?",
    "stars": 1,
    "minutes": 5,
    "gpu": false,

@@ -12,7 +12,7 @@
 - [Chapitre 4 — Règle de Bayes](#ch4) (4)
 - [Chapitre 5 — Courbes et surfaces](#ch5) (4)
 - [Chapitre 6 — Théorie de l'information](#ch6) (6)
-- [Chapitre 7 — Classification](#ch7) (8)
+- [Chapitre 7 — Classification](#ch7) (10)
 - [Chapitre 8 — Entraînement et test](#ch8) (6)
 - [Chapitre 9 — Overfitting et underfitting](#ch9) (9)
 - [Chapitre 10 — Neurones](#ch10) (2)
@@ -116,6 +116,8 @@ Aucune coquille relevée pour l'instant.
 | fig. 7.25 | *que montre la figure 7.25 ?* | Sa légende parle de la distance au **plus proche voisin**, la phrase qui la précède de la **distance moyenne entre deux points**. Ses valeurs (environ 0,33 en dimension 1, 0,52 en dimension 2) sont celles de la seconde : sur un segment de longueur 1, deux points pris au hasard sont en moyenne à $\frac{1}{3}$ l'un de l'autre, alors qu'avec des centaines de points, le plus proche voisin serait tout près. Les deux quantités n'évoluent pas du tout de la même façon : 7.19 et 7.20 te les font mesurer. | ch. 7, « 7.6.1 · Bizarreries de la grande dimension » |
 | fig. 7.27 | *les points de la figure 7.27* | Ils sont en dessous des valeurs exactes : un peu en 2D (le point est vers 0,75 au lieu de $\frac{\pi}{4} \approx 0{,}785$), nettement dès la dimension 3 (vers 0,47 au lieu de $\frac{\pi}{6} \approx 0{,}524$). Le texte, lui, donne les bons ordres de grandeur. Fie-toi au calcul : tu traceras les valeurs exactes en 🎨 7.21. | ch. 7, « 7.6.1 · Bizarreries de la grande dimension » |
 | — | *la « sphère hérissée » est une mauvaise image* | Pour expliquer ce paradoxe, le livre reprend une image répandue : l'hyper-orange enverrait des piquants entre les ballons. Pourtant, l'orange reste une boule parfaitement ronde : tous ses points sont à moins de $r$ de son centre. C'est la **boîte** qui défie l'intuition. Ses coins s'éloignent du centre comme $\sqrt{d}$, et les ballons, qui y sont logés, s'éloignent avec eux ; le milieu de chaque face, lui, reste à la même distance du centre, et aucun ballon ne le protège. L'orange grossit donc en restant ronde et finit par traverser les faces en leur milieu. Les notes de cours de T. Strohmer, que cite le livre, dessinent d'ailleurs en solide hérissé le **cube** de grande dimension, et non la boule. | ch. 7, « 7.6.1 · Bizarreries de la grande dimension » |
+| §7.3 | « *weight and volume* » pour les deux premières mesures des œufs | Lis « poids et longueur » (*weight and length*). | ch. 7, « 7.3 · Plusieurs classes, plusieurs dimensions » |
+| §7.6.1 | « *in 9 directions* » à propos du rayon de l'hyper-orange | Lis « en dimension 9 ». | ch. 7, « 7.6.1 · Bizarreries de la grande dimension » (encadré replié) |
 
 <a id="ch8"></a>
 

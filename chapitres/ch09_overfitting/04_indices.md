@@ -26,7 +26,7 @@ a) Modèle 1 : 0,5 % d'erreur sur ses propres exemples, mais 18 % sur des exempl
 
 </details>
 
-### 9.Q2 — Walter et sa moustache : qu'est-ce qui a été mal appris ?
+### 9.Q2 — La moustache de Walter : qu'est-ce qui a été mal appris ?
 
 <details><summary>Indice 1</summary>
 
@@ -35,12 +35,12 @@ Sépare deux moments : pendant le mariage, avec les invités qu'on venait de ren
 </details>
 <details><summary>Indice 2</summary>
 
-Distingue ce qu'on a retenu (des prénoms) et la façon dont on les a reliés à l'apparence. Le §9.5 du livre revient sur ce que l'on aurait pu remarquer d'autre chez Walter.
+Distingue ce qu'on a retenu (des prénoms) et la façon dont on les a reliés à l'apparence. La section 9.5 de la fiche explique pourquoi plusieurs indices valent mieux qu'un seul.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Les prénoms ont bien été retenus (on les ressortait sans hésiter), et l'apparence des invités aussi : ce qui a trompé, c'est le **lien** entre chaque prénom et un seul détail, qu'un autre invité pouvait partager. C'est C. b) Pendant le mariage, les invités déjà rencontrés jouent le rôle des exemples d'entraînement : les reconnaissait-on ? c) Relis ce que le §9.5 du livre dit de ce qu'on aurait pu remarquer d'autre chez Walter : un inconnu partage-t-il aussi facilement plusieurs détails à la fois qu'un seul ? d) Dans l'histoire, la moustache est ce que l'on regardait pour retrouver un prénom : à quoi correspond-elle chez un modèle, et à quoi correspond le prénom ? Le lien entre les deux tenait-il hors du mariage ? Cherche la proposition qui décrit ce genre de lien (pense au décor des photos du ch. 8).
+a) Les prénoms ont bien été retenus (on les ressortait sans hésiter), et l'apparence des invités aussi : ce qui a trompé, c'est le **lien** entre chaque prénom et un seul détail, qu'un autre invité pouvait partager. C'est C. b) Pendant le mariage, les invités déjà rencontrés jouent le rôle des exemples d'entraînement : les reconnaissait-on ? c) Relis pourquoi la section 9.5 de la fiche préfère de petits poids répartis sur plusieurs indices : un inconnu partage-t-il aussi facilement plusieurs détails à la fois qu'un seul ? d) Dans l'histoire, la moustache est ce que l'on regardait pour retrouver un prénom : à quoi correspond-elle chez un modèle, et à quoi correspond le prénom ? Le lien entre les deux tenait-il hors du mariage ? Cherche la proposition qui décrit ce genre de lien (pense au décor des photos du ch. 8).
 
 </details>
 
@@ -58,7 +58,7 @@ Pour chaque remède, demande-toi s'il rend le modèle plus **souple** (plus de c
 </details>
 <details><summary>Indice 3</summary>
 
-a) Les deux $R^2$ sont presque égaux (0,45 et 0,44) : pas d'écart, donc pas le symptôme de l'overfitting. Mais ils sont bas, alors qu'un modèle plus souple atteint 0,80 sur la même validation : la régression linéaire est trop rigide pour ces données, c'est D. b) Range chaque remède selon son effet (plus de capacité, moins de variance, ou moins de capacité), puis garde ceux qui soignent le diagnostic de a). c) Plus d'exemples du même genre referme un écart entre entraînement et validation : regarde celui de l'énoncé, et le panneau (a) de la figure des courbes d'apprentissage de la fiche. d) L'encadré ⚠️ de la fiche §9.2.2 corrige le livre sur ce point, et dit dans quel cas plus de données aide vraiment.
+a) Les deux $R^2$ sont presque égaux (0,45 et 0,44) : pas d'écart, donc pas le symptôme de l'overfitting. Mais ils sont bas, alors qu'un modèle plus souple atteint 0,80 sur la même validation : la régression linéaire est trop rigide pour ces données, c'est D. b) Range chaque remède selon son effet (plus de capacité, moins de variance, ou moins de capacité), puis garde ceux qui soignent le diagnostic de a). c) Plus d'exemples du même genre referme un écart entre entraînement et validation : regarde celui de l'énoncé, et le panneau (a) de la figure des courbes d'apprentissage de la fiche. d) L'encadré ⚠️ de la fiche §9.2.2 traite ce piège, et dit dans quel cas plus de données aide vraiment.
 
 </details>
 
@@ -76,7 +76,7 @@ Repère le minimum de la ligne « validation ». Après lui, que fait la ligne �
 </details>
 <details><summary>Indice 3</summary>
 
-a) La plus petite valeur de la ligne « validation » est 0,46 : c'est l'epoch 20. b) Regarde la ligne « entraînement » après l'epoch 20 : que fait-elle, et qu'est-ce que cela dit de ce que le modèle tire encore de ses exemples ? c) À l'epoch 35, compare le sens des deux lignes : une erreur d'entraînement qui baisse pendant que la validation remonte, c'est le signe de la figure 9.1 du livre. A-t-on besoin du test pour le voir ? d) L'erreur de validation est une mesure sur un échantillon de données nouvelles : l'encadré ⚠️ de la fiche §9.3 dit ce qu'elle est par rapport à l'erreur de généralisation.
+a) La plus petite valeur de la ligne « validation » est 0,46 : c'est l'epoch 20. b) Regarde la ligne « entraînement » après l'epoch 20 : que fait-elle, et qu'est-ce que cela dit de ce que le modèle tire encore de ses exemples ? c) À l'epoch 35, compare le sens des deux lignes : une erreur d'entraînement qui baisse pendant que la validation remonte, c'est le signe des courbes d'erreur de la fiche §9.3. A-t-on besoin du test pour le voir ? d) L'erreur de validation est une mesure sur un échantillon de données nouvelles : l'encadré ⚠️ de la fiche §9.3 dit ce qu'elle est par rapport à l'erreur de généralisation.
 
 </details>
 
@@ -84,7 +84,7 @@ a) La plus petite valeur de la ligne « validation » est 0,46 : c'est l'epoch 2
 
 <details><summary>Indice 1</summary>
 
-Relis la figure 9.6 du livre et le paragraphe « Le point isolé » de la fiche §9.3.
+Relis le paragraphe « Le point isolé » de la fiche §9.3.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -156,7 +156,7 @@ a) Une pénalité L2 sur les poids (A) n'a qu'un but : empêcher les poids de gr
 
 <details><summary>Indice 1</summary>
 
-Relis les deux encadrés 🧮 du début de la fiche §9.6.
+Relis l'encadré 🧮 de la fiche §9.6, et regarde son animation.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -174,7 +174,7 @@ a) Le biais compare le modèle **moyen** à la courbe idéale, et la variance me
 
 <details><summary>Indice 1</summary>
 
-Regarde la figure `biais_variance.png` de la fiche, panneaux (a) et (b), et les figures 9.13 et 9.15 du livre.
+Regarde l'animation des deux faisceaux de la fiche §9.6 et la figure `biais_variance.png`, panneaux (a) et (b).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -184,7 +184,7 @@ Une droite peut-elle suivre une courbe ondulée ? Un polynôme de degré 15 sur 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Une droite ne peut pas suivre une courbe ondulée : les 50 droites ratent la forme de la même façon, et leur modèle moyen aussi. Le biais le plus élevé est celui des droites : A. b) La variance mesure combien les courbes changent d'un jeu à l'autre : sans pénalité, un polynôme à 16 coefficients ajusté sur 30 points bruités dépend-il plus ou moins des points tirés qu'une droite ? c) Où les points qui retiennent un polynôme sont-ils les plus rares : au milieu de l'intervalle, ou à ses bords ? Pense à la figure 9.15 du livre. d) Avec plus de points par jeu, chaque polynôme dépend-il autant des points tirés ? Relis le panneau (b) des courbes d'apprentissage de la fiche §9.3.
+a) Une droite ne peut pas suivre une courbe ondulée : les 50 droites ratent la forme de la même façon, et leur modèle moyen aussi. Le biais le plus élevé est celui des droites : A. b) La variance mesure combien les courbes changent d'un jeu à l'autre : sans pénalité, un polynôme à 16 coefficients ajusté sur 30 points bruités dépend-il plus ou moins des points tirés qu'une droite ? c) Où les points qui retiennent un polynôme sont-ils les plus rares : au milieu de l'intervalle, ou à ses bords ? Pense au faisceau de droite de l'animation de la fiche §9.6. d) Avec plus de points par jeu, chaque polynôme dépend-il autant des points tirés ? Relis le panneau (b) des courbes d'apprentissage de la fiche §9.3.
 
 </details>
 
@@ -210,21 +210,21 @@ La dispersion des droites tirées mesure l'incertitude qui reste sur la bonne dr
 
 ## 🔁 Rappels
 
-### 9.R1 — Ch. 8 : pourquoi le score de validation du modèle retenu est optimiste
+### 9.R1 — Ch. 8 : stratifier ou grouper les folds ?
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré 🧮 « la loi du maximum » de la fiche du ch. 8 (§8.4).
+Deux questions indépendantes, à poser pour chaque jeu : une classe est-elle **rare** (stratifier) ? Plusieurs lignes viennent-elles d'une **même** personne, qu'on retrouvera ensemble dans la vraie vie (grouper) ? Relis, dans la fiche du ch. 8, la stratification et les données dépendantes.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Le degré retenu a été choisi **parce que** son erreur de validation était la plus basse. Une erreur mesurée sur un échantillon fini contient une part de chance.
+Grouper répond à la question « sur quoi le modèle sera-t-il jugé demain ? » : sur de nouveaux patients, ou sur de nouvelles radiographies de patients déjà vus ? Stratifier répond à « chaque fold contient-il assez d'exemples de la classe rare pour que son score veuille dire quelque chose ? ». Les deux se combinent (`StratifiedGroupKFold` dans scikit-learn).
 
 </details>
 <details><summary>Indice 3</summary>
 
-Première question : on garde le degré dont l'erreur de validation est la plus basse, chance comprise. Cette erreur est donc le minimum de 25 mesures bruitées, et le minimum de plusieurs mesures bruitées est en moyenne plus bas que la vraie erreur du degré retenu (∂ 8.6). Deuxième question : le choix du degré est lui aussi un apprentissage. Sur quelles données s'est-il fait, et à quoi s'est-il donc adapté ? Fais le parallèle avec un modèle et ses exemples d'entraînement. Troisième question : pour une estimation honnête, de quelles données as-tu besoin, et combien de fois as-tu le droit de t'en servir (ch. 8) ?
+a), modèle : 8 % de malades, une classe rare : il faut **stratifier** ; et 5 radiographies par patient, jugées sur de nouveaux patients : il faut aussi **grouper** par patient, donc les deux. Pour b), pose les deux mêmes questions : la classe est-elle rare ? Une même personne a-t-elle plusieurs lignes ? Pour c), demande-toi ce qu'un fold de validation contient alors du patient, et ce que le modèle peut reconnaître sans rien savoir de la maladie.
 
 </details>
 
@@ -710,7 +710,7 @@ N'ajoute pas de colonne de 1 à `X` : quand des colonnes sont redondantes, la so
 
 <details><summary>Indice 1</summary>
 
-C'est ta `LinearRegression` avec deux différences : la vérification de `alpha`, et la résolution, qui utilise le système de l'encadré 🧮 « Ridge en forme fermée » au lieu de `lstsq`. Le centrage fait le reste : sur des données centrées, l'ordonnée à l'origine sort du problème, donc de la pénalité.
+C'est ta `LinearRegression` avec deux différences : la vérification de `alpha`, et la résolution, qui utilise le système de « Ridge en forme fermée » (annexe « 📚 Pour aller plus loin » de la fiche) au lieu de `lstsq`. Le centrage fait le reste : sur des données centrées, l'ordonnée à l'origine sort du problème, donc de la pénalité.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -876,7 +876,7 @@ a) Les colonnes de `Z_train_22` sont déjà centrées : centre `y_train_22`, pre
 
 <details><summary>Indice 1</summary>
 
-`soft_threshold` tient en une ligne de NumPy. Pour `Lasso.fit`, suis le pseudo-code de l'encadré 🧮 de la fiche (§9.5) ligne à ligne : une boucle sur les passes, une boucle sur les features, et le résidu `r = y - X w` mis à jour à chaque changement d'un poids.
+`soft_threshold` tient en une ligne de NumPy. Pour `Lasso.fit`, suis le pseudo-code de l'énoncé ligne à ligne : une boucle sur les passes, une boucle sur les features, et le résidu `r = y - X w` mis à jour à chaque changement d'un poids.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -886,7 +886,7 @@ a) Les colonnes de `Z_train_22` sont déjà centrées : centre `y_train_22`, pre
 </details>
 <details><summary>Indice 3</summary>
 
-`soft_threshold` : refuse `gamma < 0`, puis applique la ligne de l'indice 2 à `np.asarray(z, dtype=float)`. Pour `Lasso.fit`, le squelette du pseudo-code de la fiche et ses lignes clés :
+`soft_threshold` : refuse `gamma < 0`, puis applique la ligne de l'indice 2 à `np.asarray(z, dtype=float)`. Pour `Lasso.fit`, le squelette du pseudo-code de l'énoncé et ses lignes clés :
 
 ```python
     def fit(self, X, y):                        # in the class Lasso; predict and score as in Ridge
@@ -939,7 +939,7 @@ def family_24(alpha, n_sets=50, n_points=30, seed=924):
 
 </details>
 
-### Ex 9.25 — Reproduire les figures 9.13 et 9.15, puis la courbe en U 🎨
+### Ex 9.25 — Reproduire les deux familles de courbes, puis la courbe en U 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -997,7 +997,7 @@ Sans aucun point, la boucle ne fait rien, et il reste le prior normalisé. Atten
 
 </details>
 
-### Ex 9.27 — Reproduire la figure 9.20 : prior, vraisemblances, posteriors et droites tirées 🎨
+### Ex 9.27 — Reproduire la suite prior, vraisemblances, posteriors et droites tirées 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -1154,7 +1154,7 @@ Le point de départ est un modèle linéaire sur les 8 mesures brutes : il sous-
 </details>
 <details><summary>Indice 2</summary>
 
-Une petite classe avec `fit` et `predict` : les features polynomiales des 8 mesures (compare les degrés 2 et 3), le z-score de chaque colonne avec les statistiques des lignes reçues par `fit`, puis ta `Ridge`. Dans `build_31` : une validation croisée à 5 folds sur `X_train` seul, la MSE de validation moyenne pour quelques valeurs de `alpha` (de 0,01 à 100), puis le meilleur modèle réentraîné sur tout `X_train`. Pour le palier 🌟 : la valeur d'un logement dépend de la distance aux grandes villes.
+Une petite classe avec `fit` et `predict` : les features polynomiales des 8 mesures (compare les degrés 2 et 3), le z-score de chaque colonne avec les statistiques des lignes reçues par `fit`, puis ta `Ridge`. Dans `build_31` : une validation croisée à 5 folds sur `X_train` seul, la MSE de validation moyenne pour quelques valeurs de `alpha` (de 0,01 à 100), puis le meilleur modèle réentraîné sur tout `X_train`. Pour le palier 🌟, facultatif (c'est le terrain du MP2) : la valeur d'un logement dépend de la distance aux grandes villes.
 
 </details>
 <details><summary>Indice 3</summary>

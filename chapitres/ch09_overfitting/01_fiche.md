@@ -1,6 +1,6 @@
 # 9 · Overfitting et underfitting — fiche de cours
 
-> **Ce que tu sauras faire.** Lire deux courbes d'erreur et dire si un modèle sous-apprend ou surapprend, choisir le bon remède (plus de données, plus de capacité, une pénalité, un arrêt anticipé), écrire toi-même la régression linéaire, Ridge et le Lasso, et expliquer ce que veulent dire **biais** et **variance**, et pourquoi leur compromis n'est pas une loi.
+> **Ce que tu sauras faire.** Lire deux courbes d'erreur et dire si un modèle sous-apprend ou surapprend, choisir le bon remède (plus de données, plus de capacité, une pénalité, l'early stopping), écrire toi-même la régression linéaire, Ridge et le Lasso, et expliquer ce que veulent dire **biais** et **variance**, et pourquoi leur compromis n'est pas une loi.
 
 | | |
 |---|---|

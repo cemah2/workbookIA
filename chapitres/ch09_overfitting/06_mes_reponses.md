@@ -13,7 +13,7 @@
 - d) :
 
 
-### 9.Q2 — Walter et sa moustache : qu'est-ce qui a été mal appris ?
+### 9.Q2 — La moustache de Walter : qu'est-ce qui a été mal appris ?
 
 - a) :
 - b) :
@@ -94,7 +94,7 @@ Réponse rédigée :
 
 ## 🔁 Rappels
 
-### 9.R1 — Ch. 8 : pourquoi le score de validation du modèle retenu est optimiste
+### 9.R1 — Ch. 8 : stratifier ou grouper les folds ?
 
 Réponse rédigée :
 

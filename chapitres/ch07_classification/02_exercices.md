@@ -1,7 +1,7 @@
 # 7 · Classification — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch07_classification/06_mes_reponses.md` (créée par `python tools/start_chapter.py 7`), jamais dans ce fichier : il est mis à jour par Claude.
-> Nouveauté de la partie II : les réponses courtes des **quiz** (sauf Q10), des **rappels** et des exercices ✏️ et ∂ 7.5 et 7.6 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », le quiz Q10, ∂ 7.7, la réflexion (🗣️ 🛠️ ⚖️) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Nouveauté de la partie II : les réponses courtes des **quiz** (sauf Q10), des **rappels** et des exercices ✏️ et ∂ 7.5 et 7.6 se vérifient dans la **partie 0**, en fin de notebook (`wb.check`) ; ∂ 7.5 et 7.6 sont facultatifs. Les questions marquées « dans ta copie », le quiz Q10, ∂ 7.7, la réflexion (🗣️ 🛠️ ⚖️) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"D"`), une liste pour plusieurs nombres (`[2, 5]`).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ Papier-crayon](#papier) · [🗣️ 🛠️ ⚖️ Réflexion et outils](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 7.Q1 — Label, prédiction, vérité terrain : le vocabulaire 🧠 ⏱️ 3 min
-*Fiche §7.1 · livre §7.1 · parcours R*
+*Fiche §7.1 · parcours R*
 
 a) Parmi ces expressions, laquelle ne désigne **pas** la classe fixée par l'expert ? (A) le label (*étiquette*) ; (B) la vérité terrain ; (C) la valeur prédite ; (D) la valeur réelle.
 b) Vrai ou faux : les labels obtenus en mirant les œufs peuvent eux-mêmes contenir des erreurs.
@@ -23,7 +23,7 @@ c) Vrai ou faux : un modèle qui retrouve sans erreur les labels de tous ses exe
 d) Pour un filtre anti-spam, qui fournit le label d'un e-mail, et qu'est-ce que la valeur prédite ? (dans ta copie)
 
 ### 7.Q2 — Binaire, multi-classe ou multi-étiquette ? Cinq situations 🧠 ⏱️ 3 min
-*Fiche §7.1, §7.3 · livre §7.1 à §7.3 · parcours R*
+*Fiche §7.1, §7.3 · parcours R*
 
 Pour chaque tâche, réponds `"B"` (binaire), `"C"` (multi-classe) ou `"E"` (multi-étiquette).
 
@@ -32,20 +32,20 @@ b) Reconnaître l'espèce d'un manchot : Adélie, Chinstrap ou Gentoo.
 c) Choisir, pour une photo de vacances, ses mots-clés dans une liste de 200 (« plage », « chien », « coucher de soleil »…).
 d) Reconnaître le chiffre manuscrit d'une image de MNIST.
 e) Décider si un œuf est fécondé.
-f) Un œuf peut-il être à la fois *yolker* et *quitter* ? Quel type de problème est celui des trois classes d'œufs du §7.3 ? (dans ta copie)
+f) Un œuf peut-il être à la fois clair et à embryon mort ? Quel type de problème est celui des trois classes d'œufs du §7.3 ? (dans ta copie)
 
 ### 7.Q3 — Régions et frontières de décision 🧠 ⏱️ 3 min
-*Fiche §7.2.1, §7.3 · livre §7.2.1 · parcours R*
+*Fiche §7.2.1, §7.3 · parcours R*
 
 a) Vrai ou faux : une frontière de décision est toujours une droite.
 b) Un classifieur à 3 classes, capable de prédire chacune d'elles, découpe le plan en au moins combien de régions de décision ?
 c) Vrai ou faux : une même classe peut occuper plusieurs régions séparées les unes des autres.
 d) Vrai ou faux : un classifieur attribue les deux classes à la fois à un point situé exactement sur la frontière.
 e) Vrai ou faux : quand une droite sépare parfaitement deux classes, cette droite est unique.
-f) Pourquoi le livre cherche-t-il la frontière **la plus simple** qui sépare bien les groupes ? (dans ta copie)
+f) Pourquoi préférer la frontière **la plus simple** qui sépare bien les groupes ? (dans ta copie)
 
 ### 7.Q4 — Classes qui se recouvrent : probabilités et politique de seuil 🧠 ⏱️ 3 min
-*Fiche §7.2.1 · livre §7.2.1 · parcours R*
+*Fiche §7.2.1 · parcours R*
 
 On dispose d'une carte de $P(\text{fécondé} \mid \mathbf{x})$, et l'on déclarait « fécondé » dès que cette probabilité atteignait 0,5. On baisse le seuil à 0,2, sans toucher au modèle.
 
@@ -53,10 +53,10 @@ a) Vrai ou faux : le recall des œufs fécondés ne peut pas baisser.
 b) Vrai ou faux : le nombre de faux positifs ne peut pas baisser.
 c) La région « fécondé » : (A) grandit ou reste la même ; (B) rétrécit ou reste la même ; (C) peut grandir à un endroit et rétrécir ailleurs.
 d) Jeter un œuf fécondé (un faux négatif) coûte 7 fois plus cher que garder un œuf non fécondé (un faux positif). Quel seuil minimise le coût moyen, si les probabilités sont calibrées ? (3 décimales)
-e) D'après le livre, la place de la frontière ne dépend pas seulement des données et de l'algorithme. De quoi d'autre, et qui en décide ? (dans ta copie)
+e) La place de la frontière ne dépend pas seulement des données et de l'algorithme. De quoi d'autre, et qui en décide ? (dans ta copie)
 
 ### 7.Q5 — Cinq mesures par œuf : ce que change (ou non) la dimension 🧠 ⏱️ 3 min
-*Fiche §7.3 · livre §7.3 · parcours R*
+*Fiche §7.3 · parcours R*
 
 On mesure cinq choses sur chaque œuf : poids, longueur, couleur, circonférence moyenne et heure de ponte.
 
@@ -67,16 +67,16 @@ d) Quelle est la dimension d'une frontière de décision dans cet espace ?
 e) On ne peut plus dessiner les données. Comment les « regarder » quand même ? (dans ta copie)
 
 ### 7.Q6 — Un-contre-tous : combien de modèles, quelle décision ? 🧠 ⏱️ 3 min
-*Fiche §7.4.1 · livre §7.4.1 · parcours R*
+*Fiche §7.4.1 · parcours R*
 
 a) Combien de classifieurs binaires un un-contre-tous entraîne-t-il pour 7 classes ?
 b) Avec quatre classes A, B, C et D, les quatre classifieurs donnent, pour un point, les probabilités 0,30 (A), 0,55 (B), 0,52 (C) et 0,10 (D). Quelle classe est prédite ?
 c) Vrai ou faux : dans un un-contre-tous, les scores des $K$ classifieurs somment toujours à 1.
 d) Pour un autre point, les scores de décision (positifs pour « oui ») valent −1,2 (A), −0,4 (B), −2,0 (C) et −0,9 (D) : aucun classifieur ne dit « oui ». Quelle classe est prédite ?
-e) Le livre range *binary relevance* parmi les noms de l'un-contre-tous. Qu'est-ce qui change dans la décision quand on l'utilise en multi-étiquette ? (dans ta copie)
+e) On croise *binary relevance* comme un autre nom de l'un-contre-tous. Qu'est-ce qui change dans la décision quand on l'utilise en multi-étiquette ? (dans ta copie)
 
 ### 7.Q7 — Un-contre-un : duels, votes et coût 🧠 ⏱️ 3 min
-*Fiche §7.4.2 · livre §7.4.2 · parcours R*
+*Fiche §7.4.2 · parcours R*
 
 a) Combien de duels un un-contre-un organise-t-il pour 6 classes ?
 b) Vrai ou faux : le duel A contre B est entraîné sur tous les échantillons, ceux des autres classes formant une troisième catégorie.
@@ -86,7 +86,7 @@ e) Vrai ou faux : pour tout $K \ge 2$, le nombre de duels dépasse la moitié de
 f) Un duel vote même pour un point qui n'appartient à aucune de ses deux classes. Pourquoi ces voix « hors sujet » ne faussent-elles pas, en général, le résultat ? (dans ta copie)
 
 ### 7.Q8 — Ce que k-means ne peut pas deviner tout seul 🧠 ⏱️ 3 min
-*Fiche §7.5 · livre §7.5 · parcours R*
+*Fiche §7.5 · parcours R*
 
 a) Vrai ou faux : k-means a besoin des labels des exemples.
 b) Le nombre $k$, choisi avant l'entraînement, est : (A) un paramètre appris ; (B) un hyperparamètre ; (C) un label.
@@ -96,7 +96,7 @@ e) Vrai ou faux : le $k$ qui donne l'inertie la plus basse est le meilleur.
 f) Sans labels, sur quoi peux-tu t'appuyer pour choisir $k$ ? Cite trois pistes. (dans ta copie)
 
 ### 7.Q9 — Densité d'échantillons quand les features s'accumulent 🧠 ⏱️ 3 min
-*Fiche §7.6 · livre §7.6 · parcours R, M*
+*Fiche §7.6 · parcours R, M*
 
 On dispose de 20 échantillons. Chaque feature est ramenée à $[0, 1]$, puis chaque axe est découpé en 4 cases de même largeur.
 
@@ -108,7 +108,7 @@ e) Vrai ou faux : ici, chaque feature ajoutée divise la densité par 4.
 f) Pourquoi une densité très inférieure à 1 oblige-t-elle le classifieur à « deviner » ? (dans ta copie)
 
 ### 7.Q10 — Bénédiction de la structure : vrai ou faux justifié 🧠 ⏱️ 4 min
-*Fiche §7.6 · livre §7.6 · parcours R*
+*Fiche §7.6 · parcours R*
 
 Pour chaque affirmation, réponds vrai ou faux **et justifie en une phrase** (dans ta copie ; correction avec `05_solutions.md`).
 
@@ -119,13 +119,13 @@ Pour chaque affirmation, réponds vrai ou faux **et justifie en une phrase** (da
 5. Même si presque tout l'espace est vide, la densité peut être élevée là où se trouvent les données.
 
 ### 7.Q11 — Géométrie déroutante en grande dimension 🧠 ⏱️ 3 min
-*Fiche §7.6.1 · livre §7.6.1 · parcours R, M*
+*Fiche §7.6.1 · parcours R, M*
 
 a) Vrai ou faux : en dimension 100, la « peau » de 3 % d'une boule (la couche comprise entre 0,97 et 1 fois le rayon) contient plus de 99 % de son volume.
-b) Vrai ou faux : d'après le livre, le rayon de l'hyper-orange dépasse 2 à partir de la dimension 10.
+b) Vrai ou faux : pour des points tirés uniformément, le contraste $\frac{d_{\max} - d_{\min}}{d_{\min}}$ des distances est plus petit en dimension 50 qu'en dimension 2.
 c) Vrai ou faux : dans un cube de côté 1, la distance du centre à un coin grandit avec la dimension.
 d) On répartit uniformément un nombre fixé de points, et la dimension grandit. La distance au plus proche voisin : (A) reste petite devant la distance moyenne entre deux points ; (B) grandit et se rapproche de la distance moyenne entre deux points ; (C) diminue.
-e) Dans le paradoxe de l'hyper-orange, qu'est-ce qui défie vraiment l'intuition : l'orange ou la boîte ? (dans ta copie)
+e) En grande dimension, les tirages d'une loi normale tombent presque tous loin de son centre, alors que sa densité y est la plus forte. Pourquoi n'est-ce pas une contradiction ? (dans ta copie)
 
 <a id="rappels"></a>
 
@@ -248,15 +248,15 @@ c) La même chose en dimension 6.
 d) Toujours en dimension 6 et pour une densité de 2, mais avec 10 cases par axe.
 e) Un million d'œufs, 6 cases par axe : à partir de quelle dimension la densité passe-t-elle sous 1 ?
 
-Reviens à l'exemple du livre : 10 œufs placés au hasard, uniformément et indépendamment, dans un cube découpé en $5 \times 5 \times 5 = 125$ petits cubes.
+Reviens à l'exemple de la fiche (§7.6) : 10 œufs placés au hasard, uniformément et indépendamment, dans un cube découpé en $5 \times 5 \times 5 = 125$ petits cubes.
 
 f) La probabilité qu'un petit cube donné ne contienne **aucun** œuf (3 décimales).
 g) Le nombre moyen de petits cubes qui contiennent au moins un œuf (2 décimales).
-h) Le livre traduit la densité de 0,08 par « 8 % de chances qu'un petit cube contienne un échantillon ». Compare avec f), et explique pourquoi une densité et une probabilité sont deux choses différentes, même quand elles sont proches. (dans ta copie)
+h) Un collègue traduit la densité de 0,08 par « 8 % de chances qu'un petit cube contienne un échantillon ». Compare avec f), et explique pourquoi une densité et une probabilité sont deux choses différentes, même quand elles sont proches. (dans ta copie)
 
-### Ex 7.5 — Le rayon de l'hyper-orange : r(d) = √d − 1 ∂ ★★ ⏱️ 25 min
-**Objectif :** démontrer la formule du rayon de l'hyper-orange et en tirer les surprises du livre.
-**Prérequis :** 0B (distance en dimension $d$) · fiche §7.6.1 · **Parcours :** M
+### Ex 7.5 — Le rayon de l'hyper-orange : r(d) = √d − 1 ∂ ★★ ⏱️ 25 min · *facultatif : géométrie de la grande dimension (hyper-orange) : une curiosité, aucune décision de métier n'en dépend*
+**Objectif :** démontrer la formule du rayon de l'hyper-orange et en tirer deux surprises de la grande dimension.
+**Prérequis :** 0B (distance en dimension $d$) · fiche §7.6.1 (encadré replié « Pour aller plus loin ») · **Parcours :** M
 
 On place le centre de la boîte à l'origine. La boîte, de côté 4, est l'ensemble des points dont toutes les coordonnées sont comprises entre −2 et 2. Les ballons, de rayon 1, sont centrés aux points dont **toutes** les coordonnées valent +1 ou −1. L'orange est centrée à l'origine et touche les ballons.
 
@@ -272,9 +272,9 @@ e) La plus petite dimension où $r > 2{,}5$.
 f) $r(50)$ (3 décimales).
 g) Le milieu de la face « première coordonnée = 2 » est à la distance 2 de l'origine. À quelle distance est-il du centre du ballon le plus proche ? Pourquoi l'orange peut-elle sortir de la boîte par ce point sans jamais traverser un ballon ? (dans ta copie)
 
-### Ex 7.6 — Boule dans un cube : rapport des volumes par récurrence ∂ ★★★ ⏱️ 35 min
+### Ex 7.6 — Boule dans un cube : rapport des volumes par récurrence ∂ ★★★ ⏱️ 35 min · *facultatif : volume de la boule par récurrence : une curiosité de la grande dimension, hors du besoin du MP2*
 **Objectif :** calculer le volume de la boule en dimension $d$ par récurrence, et voir le rapport boule/cube s'effondrer.
-**Prérequis :** Ex 7.5 · fiche §7.6.1 (encadré 🧮 sur le volume de la boule) · **Parcours :** M
+**Prérequis :** Ex 7.5 · fiche §7.6.1 (encadré 🧮 sur le volume de la boule, dans « Pour aller plus loin ») · **Parcours :** M
 
 On note $V_d$ le volume de la boule de rayon 1 en dimension $d$, avec $V_d = \frac{2\pi}{d} V_{d-2}$, $V_1 = 2$ et $V_2 = \pi$. Le rapport de la boule au cube de côté 2 qui la contient est $q_d = \frac{V_d}{2^d}$.
 
@@ -368,7 +368,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch07_classification/03_notebook.ipynb`) ; ceux marqués 🔨 complètent ta librairie `mylearn/cluster.py` ou `mylearn/multiclass.py`. La partie 0 du notebook vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et ∂ ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch07_classification/03_notebook.ipynb`) ; ceux marqués 🔨 complètent ta librairie `mylearn/cluster.py` ou `mylearn/multiclass.py`. La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et ∂ ci-dessus.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
@@ -382,7 +382,7 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 7.18 | Formes arbitraires et bruit : DBSCAN et HDBSCAN | 📦 | ★★ | 25 |
 | 7.19 | Distance au plus proche voisin quand la dimension grimpe | 🔮 | ★★ | 15 |
 | 7.20 | Densité, plus proche voisin et concentration des distances | 🔬 | ★★ | 30 |
-| 7.21 | Reproduire les figures 7.27 et 7.30 (boule/cube, hyper-orange) | 🎨 | ★★ | 25 |
+| 7.21 | Tracer le rapport boule/cube et le rayon de l'hyper-orange (facultatif) | 🎨 | ★★ | 25 |
 | 7.22 | Un-contre-tous générique : OneVsRestClassifier | 🔨 | ★★★ | 40 |
 | 7.23 | Un-contre-un générique : OneVsOneClassifier | 🔨 | ★★★ | 45 |
 | 7.24 | OvR, OvO ou multi-classe natif : accuracy, nombre de modèles, temps | 🔬 | ★★★ | 35 |

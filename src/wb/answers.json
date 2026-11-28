@@ -1027,6 +1027,10 @@
       "hash": "c78e2d201dde2deba1e6cc23da19155140242981331e8197cad6762807296557",
       "kind": "int",
       "magnitude": 2,
+      "mistakes": {
+        "940bf2eaeab714a4c2bb0759e832d357386cb1aac6c3a2cb21df6a69c65eb33e": "tu as supposé que b = a[2:5] est une copie : une tranche est une vue, a[2] vaut bien 100",
+        "b1336e0d95d7df48aa5162922073c2e080e718d630ac4738cee81547f5aef92a": "tu as supposé que c = a[[0, 1]] modifie a : une liste d'indices crée une copie, a[0] reste 0"
+      },
       "sign": 1,
       "source": "chapitres/ch00a_python/05_solutions.ipynb"
     },
@@ -4568,6 +4572,7 @@
       "hash": "0347a4da604b021ef7fc8c1af2afd1cea5f6b65bffbe383a2ccb0e87332aab1a",
       "kind": "str",
       "mistakes": {
+        "45753334500858514207d48d17e1de5516b611ceac00a8d9cbcef529c7523cd6": "cent fois « moins 1 % », ce n'est pas « moins 1 % » : 0,99^100 = e^(100 ln 0,99) ≈ e^(−1) ≈ 0,37",
         "a5492f67d86032fdf7b033acb98e7f9a5fb6987830a462be49135de9f3b64883": "100 fois −1 % : on perd bien plus que 1 %, mais on ne tombe pas à 0"
       },
       "source": "chapitres/ch00b_maths/05_solutions.ipynb"
@@ -4576,6 +4581,7 @@
       "hash": "006c1c8de2707b1d7142704d79d3724ef2ea25bb50f0299440567860423aa4b2",
       "kind": "str",
       "mistakes": {
+        "8bef01a44dbe9445fa262bb2da22eba2bf0a6090542b9d36384b3b33d3eb2720": "mille fois « moins 1 % » : 0,99^1000 ≈ e^(−10) ≈ 4·10^(−5), bien sous 0,01",
         "cd8a855cc1970c3cc6b1e6093c7bc6bcc7a1b2b417c45862d55710eafc1134ba": "0,99 est proche de 1, mais 1000 multiplications font fondre le résultat (101.1.5)"
       },
       "source": "chapitres/ch00b_maths/05_solutions.ipynb"
@@ -13614,6 +13620,9 @@
     "6.14b": {
       "hash": "f923a44fb0fb1eacfffe4261172ce2f1402c0676eae5640017c66a1c9a6b56c5",
       "kind": "bool",
+      "mistakes": {
+        "a2a38d138669f55873003348e0ec924deab9a97e1e5f477f694ba30f1578a50b": "sur 42 lettres, les accents de Verne deviennent des symboles à part : sa distribution s'étale et son entropie monte, alors que celle de Holmes, presque sans accents, ne bouge pas"
+      },
       "source": "chapitres/ch06_information/05_solutions.ipynb"
     },
     "6.14c": {
@@ -14048,6 +14057,9 @@
     "6.25b": {
       "hash": "d485469a94aa92a88ad7d9cd6daa1ea5112ffe03af46eddb58d8cd11596e2523",
       "kind": "bool",
+      "mistakes": {
+        "b27cdd1c3133bca29e25115be31e39deed907421ef20d058d19d47674cf07b94": "le code de Holmes reste fait pour un alphabet proche : les lettres fréquentes du français (e, a, s) y ont aussi des mots courts ; le surcoût se compte en dixièmes de bit, pas en bits"
+      },
       "source": "chapitres/ch06_information/05_solutions.ipynb"
     },
     "6.25c": {
@@ -18497,7 +18509,7 @@
       "hash": "37be688c5945951dbe2bcca2f73e0101be0a516b2eefe29b135a3e5ca965ae69",
       "kind": "bool",
       "mistakes": {
-        "b1c6cab0371ed34c6e4cbd35cca9625c86211deb83ee1c5445d1f70ad31e8b04": "relis le §9.5 du livre : ce qu'on aurait pu remarquer d'autre chez Walter"
+        "b1c6cab0371ed34c6e4cbd35cca9625c86211deb83ee1c5445d1f70ad31e8b04": "relis la section 9.5 de la fiche : pourquoi de petits poids, répartis sur plusieurs indices, résistent mieux"
       },
       "source": "chapitres/ch09_overfitting/05_solutions.ipynb"
     },
@@ -18626,7 +18638,7 @@
       "hash": "990fa93a4183142876a140477a00f0d159ce96c84e2646b558d6dcad02b7945a",
       "kind": "str",
       "mistakes": {
-        "55a444d3210a163d3ec9457ea2e6c4ab8c1e86d74b371e7969e05ec8262feed0": "28 epochs est la valeur d'une figure du livre, pas une règle",
+        "55a444d3210a163d3ec9457ea2e6c4ab8c1e86d74b371e7969e05ec8262feed0": "28 epochs n'est qu'un exemple, pas une règle : l'overfitting commence quand la validation remonte durablement",
         "8a0aaffa6c5d739dc5d3864991b15d4f76fcb672c09ffdf793751079928babf4": "l'erreur d'entraînement continue en général de baisser",
         "b579b72bb01e59653f0896a1622f6892d0bfaafb9cab5bb1024b465ee4142403": "le test n'est pas consulté pendant l'entraînement"
       },
@@ -63444,6 +63456,7 @@
       "kind": "array",
       "mistakes": {
         "01bbc14aea42cc6ac8bbc42e844b311f9ba33967a30265595e789df3e9fae2d3": "tu as oublié le prior : multiplie chaque vraisemblance par son prior avant de normaliser",
+        "140cbbcf93e3a2c96b49aff04cd8b017bc72ce82e4b54445e1ea4a96d3d64b8f": "c'est le posterior après UNE face : pour le second lancer, le prior est le posterior de a), pas le prior de départ",
         "694f54f9c4f3b42f58f005829cb87deaf61e43512f2760abd9e6e52205d0c308": "tu n'as pas divisé par l'évidence : un posterior somme à 1",
         "8fb893163516d6881f4519b3dfcb5650f30be9298b581736a41f80cff4860c4a": "prior × θ² est juste, mais il faut encore diviser par leur somme : un posterior somme à 1"
       },

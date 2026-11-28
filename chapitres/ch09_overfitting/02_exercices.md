@@ -1,7 +1,7 @@
 # 9 · Overfitting et underfitting — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch09_overfitting/06_mes_reponses.md` (créée par `python tools/start_chapter.py 9`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz** (sauf Q11), des **rappels** (sauf R1), des exercices ✏️ 9.1, 9.4, 9.5 et 9.7, de ∂ 9.2, 9.3 et 9.6 et de la lecture de graphique 📈 9.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », le quiz Q11, le rappel R1, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Les réponses courtes des **quiz** (sauf Q11), des **rappels** (sauf R1), des exercices ✏️ 9.1, 9.4, 9.5 et 9.7, de ∂ 9.2, 9.3 et 9.6 et de la lecture de graphique 📈 9.9 se vérifient dans la **partie 0** du notebook, en fin de notebook (`wb.check`). Facultatifs : Q11, 9.6 et 9.7. Les questions marquées « dans ta copie », le quiz Q11, le rappel R1, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.3` ou `"0,3"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"BD"`), une liste pour plusieurs nombres (`[4, 7]`).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 📈 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 9.Q1 — Overfitting ou underfitting ? Définitions et symptômes 🧠 ⏱️ 3 min
-*Fiche §9.1, §9.2 · livre §9.1, §9.2 · parcours R*
+*Fiche §9.1, §9.2 · parcours R*
 
 On met au point un classifieur d'images. Un humain se trompe sur environ 2 % de ces images. Pour chacun des trois modèles, choisis le diagnostic : (A) bon compromis ; (B) overfitting ; (C) underfitting.
 
@@ -24,10 +24,10 @@ b) Modèle 2 : 31 % sur l'entraînement, 33 % sur la validation.
 c) Modèle 3 : 3 % sur l'entraînement, 4 % sur la validation.
 d) Vrai ou faux : un petit écart entre l'erreur d'entraînement et l'erreur de validation suffit à écarter l'underfitting.
 
-### 9.Q2 — Walter et sa moustache : qu'est-ce qui a été mal appris ? 🧠 ⏱️ 3 min
-*Fiche §9.2.1 · livre §9.2.1 · parcours R*
+### 9.Q2 — La moustache de Walter : qu'est-ce qui a été mal appris ? 🧠 ⏱️ 3 min
+*Fiche §9.2.1 · parcours R*
 
-Relis l'histoire du mariage (fiche §9.2.1, ou livre §9.2.1, p. 340-341).
+Relis l'histoire du mariage (fiche §9.2.1) : à la soirée, tu retiens chaque prénom grâce à un seul détail, la moustache de Walter par exemple.
 
 a) Qu'est-ce qui a été mal appris ? (A) les prénoms eux-mêmes ; (B) l'apparence des invités ; (C) un lien entre chaque prénom et un seul détail, que d'autres personnes peuvent partager ; (D) rien : la mémoire a simplement flanché.
 b) Pendant le mariage, avec les invités déjà rencontrés, l'erreur de reconnaissance était : (A) élevée ; (B) faible.
@@ -35,17 +35,17 @@ c) Vrai ou faux : associer chaque prénom à plusieurs détails à la fois (la t
 d) Quel est l'équivalent de ce détail en machine learning ? (A) un learning rate trop grand ; (B) un jeu de test trop petit ; (C) une loss mal choisie ; (D) une feature qui suffit à reconnaître les exemples d'entraînement, mais n'a pas de lien stable avec le label.
 
 ### 9.Q3 — Underfitting : les vrais remèdes 🧠 ⏱️ 3 min
-*Fiche §9.2.2 · livre §9.2.2 · parcours R*
+*Fiche §9.2.2 · parcours R*
 
 Une régression linéaire légèrement régularisée (Ridge) prédit le prix de maisons à partir de 5 features : $R^2 = 0{,}45$ sur l'entraînement et $0{,}44$ sur la validation. Un modèle plus souple atteint $0{,}80$ sur la même validation.
 
 a) Diagnostic de la régression linéaire : (A) fuite de données ; (B) overfitting ; (C) bon compromis ; (D) underfitting.
 b) Lesquels de ces remèdes ont des chances de l'améliorer ? (A) ajouter des features (produits de features, puissances) ; (B) collecter dix fois plus d'exemples du même genre ; (C) diminuer la régularisation ; (D) augmenter la régularisation ; (E) passer à un modèle plus souple. Réponds par les lettres collées, dans l'ordre alphabétique.
 c) Vrai ou faux : doubler le nombre d'exemples d'entraînement fera nettement monter le $R^2$ de validation de cette régression linéaire.
-d) Le livre affirme qu'on soigne souvent l'underfitting avec plus de données d'entraînement. Pourquoi est-ce faux en général, et dans quel cas plus de données aide-t-il vraiment ? (dans ta copie)
+d) On entend souvent qu'on soigne l'underfitting avec plus de données d'entraînement. Pourquoi est-ce faux en général, et dans quel cas plus de données aide-t-il vraiment ? (dans ta copie)
 
 ### 9.Q4 — Courbes d'erreur : où commence l'overfitting ? 🧠 ⏱️ 3 min
-*Fiche §9.3 · livre §9.3 · parcours R*
+*Fiche §9.3 · parcours R*
 
 Un réseau est entraîné 40 epochs ; on relève ses erreurs toutes les 5 epochs.
 
@@ -60,7 +60,7 @@ c) Dans quel régime le modèle est-il à l'epoch 35 ? (A) overfitting ; (B) und
 d) Vrai ou faux : l'erreur de validation à l'epoch 20 est l'erreur de généralisation du modèle.
 
 ### 9.Q5 — Un point isolé : frontière tordue ou frontière simple ? 🧠 ⏱️ 3 min
-*Fiche §9.3 · livre §9.3 (figure 9.6) · parcours R*
+*Fiche §9.3 · parcours R*
 
 Deux classes de points dans le plan, des ronds en haut et des carrés en bas. Un seul rond se trouve au milieu des carrés.
 
@@ -70,7 +70,7 @@ c) Un nouveau point tombe juste à côté du rond isolé. Quelle classe la front
 d) Vrai ou faux : il faut toujours supprimer un point aberrant avant d'entraîner un modèle.
 
 ### 9.Q6 — Early stopping : quand s'arrêter, et pourquoi c'est délicat 🧠 ⏱️ 3 min
-*Fiche §9.4 · livre §9.4 · parcours R*
+*Fiche §9.4 · parcours R*
 
 a) Sur quelle courbe décide-t-on de s'arrêter ? (A) l'erreur de test ; (B) l'erreur d'entraînement ; (C) le learning rate ; (D) l'erreur de validation.
 b) Pourquoi ne s'arrête-t-on pas à la première hausse de l'erreur de validation ? (A) parce que l'erreur d'entraînement monte aussi ; (B) parce que la courbe est bruitée : une hausse passagère n'annonce pas forcément l'overfitting ; (C) parce que le jeu de test l'interdit ; (D) parce que l'overfitting ne commence jamais avant 28 epochs.
@@ -78,7 +78,7 @@ c) Avec une patience de 5 et `min_delta = 0` (la règle de la fiche), combien d'
 d) À l'arrêt, quels poids faut-il garder ? (A) ceux de la meilleure epoch de validation ; (B) ceux de la dernière epoch ; (C) la moyenne des poids des dernières epochs ; (D) ceux de la première epoch.
 
 ### 9.Q7 — Régularisation : ce que change λ 🧠 ⏱️ 3 min
-*Fiche §9.5 · livre §9.5 · parcours R, M*
+*Fiche §9.5 · parcours R, M*
 
 a) Quand $\lambda$ augmente, la taille des poids appris, mesurée par la pénalité elle-même ($\lVert \mathbf{w} \rVert^2$ pour Ridge, $\lVert \mathbf{w} \rVert_1$ pour le Lasso) : (A) augmente ; (B) ne change pas ; (C) diminue ; (D) devient la même pour tous les poids.
 b) Quand $\lambda$ augmente, l'erreur d'entraînement : (A) monte ou reste égale ; (B) baisse ou reste égale.
@@ -87,7 +87,7 @@ d) Dans `LogisticRegression` de scikit-learn, la régularisation se règle avec 
 e) Vrai ou faux : avec un $\lambda$ immense, une régression Ridge sur les features polynomiales de degré 10 d'une variable $x$ donne une courbe presque horizontale.
 
 ### 9.Q8 — Pénalité sur les poids, dropout, batchnorm : même objectif ? 🧠 ⏱️ 3 min
-*Fiche §9.5 · livre §9.5 · parcours R*
+*Fiche §9.5 · parcours R*
 
 a) Lesquelles de ces techniques visent d'abord à réduire l'overfitting ? (A) une pénalité L2 sur les poids ; (B) le dropout ; (C) l'early stopping ; (D) un learning rate plus grand ; (E) l'augmentation de données. Réponds par les lettres collées, dans l'ordre alphabétique.
 b) Vrai ou faux : la batchnorm a d'abord été proposée pour accélérer et stabiliser l'entraînement ; son effet régularisant est venu en plus.
@@ -95,7 +95,7 @@ c) Pendant l'entraînement, le dropout : (A) retire des exemples du jeu d'entra�
 d) Vrai ou faux : la pénalité L1 (Lasso) répartit l'importance entre toutes les features, pour qu'aucun poids ne domine.
 
 ### 9.Q9 — Biais et variance : des propriétés d'une famille de courbes 🧠 ⏱️ 3 min
-*Fiche §9.6, §9.6.1, §9.6.4 · livre §9.6, §9.6.1, §9.6.4 · parcours R*
+*Fiche §9.6, §9.6.1, §9.6.4 · parcours R*
 
 a) Vrai ou faux : on peut mesurer le biais et la variance d'une seule courbe, ajustée sur un seul dataset.
 b) Le biais d'une famille de modèles se mesure par rapport à : (A) la courbe idéale, sans bruit ; (B) les points bruités du jeu d'entraînement ; (C) le jeu de test ; (D) la courbe moyenne de la famille.
@@ -103,7 +103,7 @@ c) La variance d'une famille de modèles mesure : (A) l'écart entre la courbe m
 d) Un modèle a un biais nul et une variance nulle. Son erreur quadratique attendue sur de nouvelles mesures bruitées vaut : (A) 0 ; (B) $\sigma^2$, la variance du bruit ; (C) le biais au carré ; (D) 1.
 
 ### 9.Q10 — Courbes raides ou souples : qui a quel biais, quelle variance ? 🧠 ⏱️ 3 min
-*Fiche §9.6.2, §9.6.3 · livre §9.6.2, §9.6.3 · parcours R*
+*Fiche §9.6.2, §9.6.3 · parcours R*
 
 Sur une courbe idéale ondulée, on ajuste à 50 jeux de 30 points bruités deux familles de modèles : (A) des droites ; (B) des polynômes de degré 15, sans pénalité.
 
@@ -113,9 +113,9 @@ c) Vrai ou faux : les courbes de la famille (B) s'écartent surtout les unes des
 d) Vrai ou faux : on peut faire baisser la variance de la famille (B) sans changer de modèle, en entraînant chaque courbe sur plus de points.
 
 ### 9.Q11 — Droites a posteriori : a-t-on le droit de parler de variance ? 🧠 ⏱️ 4 min
-*Fiche §9.7 · livre §9.7 · parcours R*
+*Fiche §9.7 (facultative) · parcours R · facultatif*
 
-À la fin du §9.7, le livre affirme qu'on pourrait calculer le biais et la variance des droites tirées au hasard dans le posterior, mais que ce calcul n'aurait pas de sens pour un bayésien. En quatre phrases au plus : que mesure la dispersion de ces droites ? Est-ce la même chose que la variance de la fiche §9.6 ? Que lui arrive-t-il quand on ajoute des points ? (dans ta copie)
+On pourrait calculer le biais et la variance des droites tirées au hasard dans le posterior (fiche §9.7) ; un bayésien dirait pourtant que ce calcul n'a pas de sens. En quatre phrases au plus : que mesure la dispersion de ces droites ? Est-ce la même chose que la variance de la fiche §9.6 ? Que lui arrive-t-il quand on ajoute des points ? (dans ta copie)
 
 <a id="rappels"></a>
 
@@ -123,10 +123,14 @@ d) Vrai ou faux : on peut faire baisser la variance de la famille (B) sans chang
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 9.R1 — Ch. 8 : pourquoi le score de validation du modèle retenu est optimiste 🔁 ★ ⏱️ 5 min
-*Ch. 8 (§8.4) · parcours R*
+### 9.R1 — Ch. 8 : stratifier ou grouper les folds ? 🔁 ★ ⏱️ 5 min
+*Ch. 8 (stratifier un découpage ; les données dépendantes) · parcours R*
 
-Une équipe essaie 25 degrés de polynôme et garde celui qui a la meilleure erreur de validation. En trois phrases au plus : pourquoi cette erreur de validation est-elle trop optimiste ? En quoi est-ce une forme d'overfitting, et de quoi ? Comment obtenir une estimation honnête ? (dans ta copie)
+Deux confusions fréquentes : **stratifier** (garder la proportion de chaque classe dans chaque fold) et **grouper** (garder ensemble, dans un même fold, tous les exemples d'un même patient ou d'un même client). Réponds dans ta copie, une phrase par question.
+
+a) 2 000 radiographies de 400 patients (5 par patient), 8 % de malades ; on veut prédire la maladie chez de **nouveaux** patients. Faut-il stratifier, grouper, ou les deux ?
+b) 10 000 transactions bancaires, une seule par client, 0,5 % de fraudes. Stratifier, grouper, ou les deux ?
+c) Dans le cas a), on stratifie sans grouper. Quel score devient trop optimiste, et pourquoi ? Quel lien avec l'overfitting de ce chapitre ?
 
 ### 9.R2 — Ch. 6 : ce que mesure une cross-entropy utilisée comme loss 🔁 ★ ⏱️ 5 min
 *Ch. 6 (§6.8 ; « bits, nats, log loss et perplexité ») · parcours R, M*
@@ -178,7 +182,7 @@ h) Par combien la MSE a-t-elle été multipliée, et la MAE ? Laquelle de ces de
 
 ### Ex 9.2 — Moindres carrés : la meilleure droite par dérivées partielles ∂ ★★ ⏱️ 25 min
 **Objectif :** démontrer les formules de la droite des moindres carrés, puis les appliquer.
-**Prérequis :** 0B (dérivées partielles, minimum, produit matriciel) · fiche §9.3 (encadré sur les moindres carrés) · **Parcours :** M
+**Prérequis :** 0B (dérivées partielles, minimum, produit matriciel) · fiche §9.3 (« Les moindres carrés », et l'annexe « 📚 Pour aller plus loin ») · **Parcours :** M
 
 On ajuste une droite $\hat{y} = a\,x + b$ à $n$ points $(x_i, y_i)$ en minimisant $L(a, b) = \sum_{i=1}^{n} (y_i - a\,x_i - b)^2$.
 
@@ -198,7 +202,7 @@ f) Sous forme matricielle, avec une colonne de 1 dans $\mathbf{X}$ (première co
 
 ### Ex 9.3 — Ridge en dimension 1 : w* = Σxy / (Σx² + λ) ∂ ★★ ⏱️ 20 min
 **Objectif :** dériver la solution de Ridge en dimension 1 et observer le rétrécissement du poids.
-**Prérequis :** Ex 9.2 · fiche §9.5 (encadré sur Ridge) · **Parcours :** M
+**Prérequis :** Ex 9.2 · fiche §9.5 (la pénalité L2 : Ridge) · **Parcours :** M
 
 Modèle sans ordonnée à l'origine, $\hat{y} = w\,x$, et loss régularisée $L(w) = \sum_i (y_i - w\,x_i)^2 + \lambda\,w^2$ avec $\lambda \geq 0$.
 
@@ -216,7 +220,7 @@ f) Vrai ou faux : sur ces données, la somme des carrés des résidus augmente q
 
 ### Ex 9.4 — Biais² et variance à partir d'un tableau de prédictions ✏️ ★★ ⏱️ 20 min
 **Objectif :** calculer à la main le biais² et la variance d'une famille de modèles, et vérifier la décomposition de l'erreur.
-**Prérequis :** Rappel 9.R3 · fiche §9.6 (encadrés sur le biais, la variance et la décomposition) · **Parcours :** M
+**Prérequis :** Rappel 9.R3 · fiche §9.6 (l'encadré sur le biais, la variance et la décomposition) · **Parcours :** M
 
 Quatre modèles, entraînés sur quatre datasets tirés de la même source, prédisent en trois points $x_1, x_2, x_3$ ; la courbe idéale $f$ y vaut 1, 2 et 3.
 
@@ -261,7 +265,7 @@ h) Quel risque prend-on avec une patience trop petite ? Et trop grande ? (dans t
 
 ### Ex 9.6 — Lasso en dimension 1 : le seuillage doux et les zéros exacts ∂ ★★★ ⏱️ 35 min
 **Objectif :** dériver le seuillage doux, et comprendre pourquoi la pénalité L1 met des poids exactement à zéro.
-**Prérequis :** Ex 9.3 · 0B (valeur absolue) · fiche §9.5 (encadré sur le Lasso) · **Parcours :** M
+**Prérequis :** Ex 9.3 · 0B (valeur absolue) · fiche §9.5 (le Lasso et le seuillage doux) · **Parcours :** M · *facultatif : démonstration (étude par cas) ; la formule du seuillage doux est donnée en 9.23, qui n'en dépend pas*
 
 On minimise $g(w) = \frac{1}{2}(w - z)^2 + \gamma\,|w|$, avec $\gamma > 0$.
 
@@ -282,7 +286,7 @@ h) Vrai ou faux : sur ces données, aucune valeur finie de $\lambda$ ne donne $w
 
 ### Ex 9.7 — Mise à jour bayésienne d'une droite sur une grille 3 × 3 ✏️ ★★★ ⏱️ 30 min
 **Objectif :** appliquer à la main la règle de Bayes à des droites : prior, vraisemblance, posterior, puis un second point.
-**Prérequis :** ch. 4 (règle de Bayes, posterior et prior) · Ex 9.2 · fiche §9.7 · **Parcours :** M
+**Prérequis :** ch. 4 (règle de Bayes, posterior et prior) · Ex 9.2 · fiche §9.7 · **Parcours :** M · *facultatif : l'ajustement bayésien d'une droite est replié en « Pour aller plus loin » ; rien n'en dépend avant le ch. 25*
 
 On ne considère que neuf droites $y = a\,x + b$, avec une pente $a$ et une ordonnée $b$ dans $\{-1, 0, 1\}$. Le prior donne le poids 4 à la droite $(a, b) = (0, 0)$, le poids 2 aux quatre droites où une seule des deux valeurs est nulle, et le poids 1 aux quatre droites restantes ; on normalise pour que la somme fasse 1. Pour simplifier les calculs, la vraisemblance d'une droite pour un point $(x_0, y_0)$ ne dépend que de l'écart $r = y_0 - (a\,x_0 + b)$ : elle vaut 1 si $r = 0$, 0,5 si $|r| = 1$, 0,1 si $|r| = 2$ et 0 au-delà.
 
@@ -318,9 +322,9 @@ f) Pour chacun des quatre panneaux, que ferais-tu ensuite ? (dans ta copie)
 
 ### Ex 9.8 — Le compromis biais-variance raconté avec le tempo de la boutique 🗣️ ★ ⏱️ 10 min
 **Objectif :** expliquer le compromis biais-variance à quelqu'un qui n'a jamais fait de statistiques.
-**Prérequis :** fiche §9.3, §9.6 · livre §9.3 · **Parcours :** R
+**Prérequis :** fiche §9.3, §9.6 · Ex 9.12 · **Parcours :** R
 
-La propriétaire de la boutique du §9.3 du livre te demande : « Pourquoi ta première courbe changeait-elle de tempo sans arrêt, et pourquoi la deuxième ne suivait-elle même pas mes envies du matin et de l'après-midi ? » Réponds-lui en **cinq lignes au plus**. Contraintes :
+La propriétaire de la boutique de 9.12 et 9.13, qui règle le tempo de sa musique au fil de la journée, te demande : « Pourquoi ta première courbe changeait-elle de tempo sans arrêt, et pourquoi la deuxième ne suivait-elle même pas mes envies du matin et de l'après-midi ? » Réponds-lui en **cinq lignes au plus**. Contraintes :
 - les mots « biais », « variance » et « une autre journée » ;
 - un exemple de la vie courante, autre que la musique, qui montre les deux erreurs ;
 - aucune formule.
@@ -343,7 +347,7 @@ Relis-toi à voix haute, puis compare avec la réponse modèle de `05_solutions.
 
 ### Ex 9.11 — Belkin et coll. (2019) : la double descente 📄 ★★ ⏱️ 30 min
 **Objectif :** lire un article de recherche qui nuance le compromis biais-variance, et relier ses expériences au chapitre.
-**Prérequis :** Ex 9.4 · fiche §9.6.4 (encadré 🕰️ et encadré sur la solution de norme minimale) · **Parcours :** M
+**Prérequis :** Ex 9.4 · fiche §9.6.4 (encadré 🕰️ ; la solution de norme minimale dans l'annexe « 📚 Pour aller plus loin ») · **Parcours :** M
 
 Lis le résumé, l'introduction et la section sur les features de Fourier aléatoires (*random Fourier features*) de M. Belkin, D. Hsu, S. Ma et S. Mandal, « Reconciling modern machine-learning practice and the classical bias–variance trade-off », *PNAS* 116 (32), 2019 ([lien DOI](https://doi.org/10.1073/pnas.1903070116) ; une version en accès libre est sur [arXiv, 1812.11118](https://arxiv.org/abs/1812.11118)). Réponds dans ta copie.
 
@@ -389,7 +393,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch09_overfitting/03_notebook.ipynb`) ; ceux marqués 🔨 et accompagnés de « mylearn » complètent ta librairie `mylearn/linear.py`. La partie 0 du notebook vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️, ∂ et 📈 ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch09_overfitting/03_notebook.ipynb`) ; ceux marqués 🔨 et accompagnés de « mylearn » complètent ta librairie `mylearn/linear.py`. La partie 0 du notebook (en fin de notebook) vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️, ∂ et 📈 ci-dessus.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
@@ -404,12 +408,12 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 9.20 | Early stopping d'une descente de gradient sur un polynôme de degré 12 | 🔨 | ★★ | 30 |
 | 9.21 | Courbes d'apprentissage sur California avec learning_curve | 📦 | ★★ | 30 |
 | 9.22 | Ridge contre Lasso sur California : chemins de régularisation | 📦 | ★★ | 30 |
-| 9.23 | Lasso par descente de coordonnées et soft_threshold | 🔨 | ★★★ | 90 |
+| 9.23 | Lasso par descente de coordonnées et soft_threshold | 🔨 | ★★★ | 60 |
 | 9.24 | Biais et variance mesurés : 50 sous-échantillons de 30 points | 🔨 | ★★★ | 45 |
-| 9.25 | Reproduire les figures 9.13 et 9.15, puis la courbe en U | 🎨 | ★★★ | 40 |
-| 9.26 | Le posterior des droites sur une grille pente-ordonnée | 🔨 | ★★★ | 45 |
-| 9.27 | Reproduire la figure 9.20 : prior, vraisemblances, posteriors et droites tirées | 🎨 | ★★★ | 40 |
+| 9.25 | Reproduire les deux familles de courbes, puis la courbe en U (facultatif) | 🎨 | ★★★ | 40 |
+| 9.26 | Le posterior des droites sur une grille pente-ordonnée (facultatif) | 🔨 | ★★★ | 45 |
+| 9.27 | Reproduire la suite prior, vraisemblances, posteriors et droites tirées (facultatif) | 🎨 | ★★★ | 40 |
 | 9.28 | Régularisation piégée : quatre erreurs qui faussent Ridge | 🐛 | ★★★ | 30 |
 | 9.29 | Refactoriser l'expérience biais-variance en fonction testée | 🛠️ | ★★★ | 30 |
 | 9.30 | Double descente avec des features aléatoires | 🔬 | ★★★ | 45 |
-| 9.31 | Défi California : le meilleur modèle linéaire régularisé | 🏆 | ★★★ | 90 |
+| 9.31 | Défi California : le meilleur modèle linéaire régularisé | 🏆 | ★★★ | 45 |

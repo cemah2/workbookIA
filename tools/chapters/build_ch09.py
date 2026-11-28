@@ -739,7 +739,7 @@ CHECK_14 = r'''with wb.attempt("9.14"):
                 f"{name_14} donne les valeurs de scikit-learn sur les trois polynômes.",
                 f"{name_14} diffère de scikit-learn ({np.round(oracle_values_14, 5).tolist()}) : relis sa formule dans "
                 "l'encadré 🧮 de la fiche (§9.2).")
-    run_pytest_group(TEST_FILE, " or ".join(f"test_{name_14}_" for name_14 in written_14))'''
+    run_pytest_group(TEST_FILE, "test_mean_squared_error_ or test_mean_absolute_error_ or test_r2_score_")'''
 
 CHECK_15 = r'''wb.check("9.15", n_columns_15)
 with wb.attempt("9.15"):
@@ -1207,8 +1207,7 @@ def draw_paths(ax, log10_lambda=-1.0):
     ax.axhline(0, color="black", lw=0.8)
     zeros = {name: int(np.sum(np.abs(path[i]) < 1e-10)) for name, path in PATHS.items()}
     ax.set(xscale="log", xlim=(10 ** -3, 10), ylim=(-2, 3), xlabel="λ (log scale)", ylabel="weight")
-    ax.set_title(f"λ = {10 ** LOG_LAMBDAS[i]:.3g} · zero weights: Ridge {zeros['Ridge (L2)']}/8, "
-                 f"Lasso {zeros['Lasso (L1)']}/8", fontsize=10)
+    ax.set_title(f"zero weights: Ridge {zeros['Ridge (L2)']}/8, Lasso {zeros['Lasso (L1)']}/8", fontsize=9.5)
     ax.legend(fontsize=8, loc="upper right")
 
 
@@ -1371,12 +1370,12 @@ def draw_learning(ax, n=20):
         ax.plot(SIZES_LC[:k], train, "-", color=colour, lw=2, label=f"{name}: training")
         ax.plot(SIZES_LC[:k], val, "--", color=colour, lw=2, label=f"{name}: validation")
         ax.plot([SIZES_LC[k - 1]] * 2, [train[-1], val[-1]], "o", color=colour, ms=6)
-        words.append(f"{name}: more data helps? {verdict_lc(train[-1], val[-1])}")
+        words.append(f"{name}: {verdict_lc(train[-1], val[-1])}")
     ax.axhline(0.16, color=wbplot.TEXT_MUTED, ls=":", lw=1.2)
-    ax.set(xscale="log", yscale="log", xlim=(18, 500), ylim=(0.04, 3), xlabel="training examples n (log scale)",
+    ax.set(xscale="log", yscale="log", xlim=(18, 500), ylim=(0.04, 8), xlabel="training examples n (log scale)",
            ylabel="MSE (median, log scale)")
-    ax.set_title(f"n = {SIZES_LC[k - 1]} · " + " · ".join(words), fontsize=9.5)
-    ax.legend(fontsize=7, loc="upper right", ncol=2)
+    ax.set_title("more data would help?\n" + " · ".join(words), fontsize=9.5)
+    ax.legend(fontsize=6.5, loc="upper right", ncol=2)
 
 
 wbw.explore(draw_learning, n=(20, 450), grid={"n": [20, 50, 150, 450]})
@@ -2661,8 +2660,7 @@ def draw_double_descent(ax, p=10):
     ax.text(N_DD * 1.04, 30, "p = n", fontsize=9, color=wbplot.TEXT_MUTED)
     ax.set(yscale="log", xlim=(0, P_MAX_DD), ylim=(1e-4, 100), xlabel="number of random features p",
            ylabel="MSE (median of 10 draws, log)")
-    ax.set_title(f"p = {p}, p/n = {p / N_DD:.2f} · test MSE {TEST_DD[p - 1]:.2f} · norm of w {NORM_DD[p - 1]:.1f}",
-                 fontsize=9.5)
+    ax.set_title(f"p/n = {p / N_DD:.2f} · test MSE {TEST_DD[p - 1]:.2f}\nnorm of w {NORM_DD[p - 1]:.1f}", fontsize=9.5)
     ax.legend(fontsize=8, loc="lower left")
 
 
