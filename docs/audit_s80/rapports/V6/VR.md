@@ -18,3 +18,4 @@ Journal tenu au fil de l'eau (survit à un redémarrage).
 - Ch. 21, `05_solutions.md` (21.32) : « la session 80 (V6) est passée à 7 epochs » (jargon de fabrication) → « la solution s'arrête à 7 epochs ».
   Test : `WORKSHOP_JARGON` reconnaît aussi « session NN » (`test_fiche_conventions.py`).
 - Tiers core / robust : un apprenant qui passe le cœur voyait encore une ligne ❌ par test de robustesse raté (sous un verdict 🔸 « facultative ») ; `run_pytest_group(tiers=…)` marque désormais 🔸 chaque échec d'un niveau facultatif (`_fail_mark`, `src/wb/nbtools.py`), test `test_run_pytest_group_tiers_core_then_robust` adapté (aucune ligne ❌).
+- Chaîne : 05 du ch. 22 ré-exécuté en 407 s, mais la cellule de 🔨 22.25 (le générateur LSTM) prend 298 s sur ce conteneur (2 cœurs, OMP_NUM_THREADS=2), au-delà des 3 min par cellule (le constructeur mesurait 80-133 s) : à surveiller sur machine calme.
