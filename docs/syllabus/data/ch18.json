@@ -1540,7 +1540,7 @@
   "Losses calculées sur les logits"
  ],
  "pro_skill": "Écrire un test unitaire de gradient (pytest + différences finies)",
- "flashcards": 28,
+ "flashcards": 20,
  "reading_minutes": 440,
  "generation_sessions": 2,
  "notes": "Chapitre dense (≈ 100 p.) : ✏️/∂ = 8 (maximum) et 🔨/📦 = 9 ; deux sessions de génération (notebook from scratch + micro-autograd). ⚖️ non pertinent. Signe du delta : le livre écrit « label − sortie » (fig. 18.20) puis soustrait a·δ, ce qui est l'opposé du gradient ∂L/∂ŷ = ŷ − y ; l'exercice 18.2 fait vérifier le signe avec la pente de la parabole, sans dénigrer le livre. Coquille fig. 18.46 : « learning rate δ » pour η. Le livre renvoie la régularisation aux ch. 23-24 : ici on s'en tient au terme ajouté à la loss (ch. 9), le reste au ch. 20. mlp_backward consomme le cache figé au ch. 16 ; return_input_grad prévu pour les exemples adverses (ch. 21) et le MP4. gradient_check est autonome (ne dépend pas de la signature de calculus.numerical_gradient, fixée par une autre session). autograd_mini.py : Value + MiniMLP.to_params() pour comparer avec mlp_forward (18.27). Notions Python absentes de 0A à introduire localement (encadré) : surcharge d'opérateurs et fermetures. PyTorch n'apparaît que comme oracle des tests (bases au ch. 20). Budget CPU : MiniMLP en Python pur est lent → FAST_MODE ≈ 100 points et 50 pas ; les losses du ch. 18 utilisent le logarithme népérien (nats, comme PyTorch) alors que info.cross_entropy du ch. 6 est en bits par défaut : à signaler dans la fiche ; le 🏆 MNIST (≥ 97 %) tient en quelques minutes en mode complet (MLP 784-256-128-10, SGD mini-batch), seuil FAST_MODE à calibrer."

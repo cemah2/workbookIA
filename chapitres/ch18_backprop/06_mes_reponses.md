@@ -114,7 +114,7 @@ Dans ta copie :
 - c) :
 - d) :
 
-### 18.R3 — Ch. 11 : représentation, évaluation, optimisation dans un MLP
+### 18.R3 — Ch. 16 : les formes de la passe avant
 
 - a) :
 - b) :
@@ -170,6 +170,20 @@ Mes calculs :
 - f) :
 - g) :
 - h) :
+
+Dans ta copie :
+
+
+
+### Ex 18.30 — Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite
+
+Mes calculs :
+
+
+- a) :
+- b) :
+- c) :
+- d) :
 
 Dans ta copie :
 

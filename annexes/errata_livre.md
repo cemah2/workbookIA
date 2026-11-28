@@ -23,7 +23,7 @@
 - [Chapitre 15 — scikit-learn](#ch15) (7)
 - [Chapitre 16 — Réseaux feed-forward](#ch16) (3)
 - [Chapitre 17 — Fonctions d'activation](#ch17) (3)
-- [Chapitre 18 — Rétropropagation](#ch18) (8)
+- [Chapitre 18 — Rétropropagation](#ch18) (10)
 - [Chapitre 19 — Optimiseurs](#ch19) (4)
 - [Chapitre 20 — Deep learning et premiers pas en PyTorch](#ch20) (4)
 - [Chapitre 21 — Réseaux convolutifs (CNN)](#ch21) (10)
@@ -268,6 +268,8 @@ Aucune coquille relevée pour l'instant.
 | p. 775 | Le livre présente le learning rate comme un nombre entre 0 et 1, la fraction de la correction qu'on applique (p. 775). | Ce n'est pas une règle : ✏️ 18.3 te fera voir de quoi dépend la limite au-delà de laquelle la descente diverge. Il est vrai qu'avec les réseaux et les losses usuels, les bonnes valeurs sont en général bien plus petites que 1. | ch. 18, « 18.11 · Le learning rate » |
 | p. 795 | Le livre propose de moyenner les « deltas » du mini-batch, puis de faire la mise à jour avec ces moyennes (p. 795). | La phrase est ambiguë, parce que le livre appelle aussi « delta » la correction d'un poids (p. 725, 744). Moyenner ces corrections, c'est exactement ce qu'on fait : le gradient d'un poids est la **moyenne des produits** $a_i\,\delta_j$ sur les exemples, $\frac{1}{n}\sum_{\text{ex.}} a_i\,\delta_j$. Moyenner les deltas des **neurones**, puis les multiplier par la moyenne des sorties, ne donne pas en général le même nombre. La matrice $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$ fait le bon calcul toute seule ; tu compareras les deux dans ∂ 18.7. | ch. 18, « 18.12.5 · Les mini-batches » |
 | p. 797 | Le livre dit que calculer tous les deltas prend à peu près le temps d'une passe avant (p. 797, en renvoyant à la figure 18.43). | C'est juste pour les **deltas** seuls : à chaque couche, une somme pondérée par fil, comme à l'aller. Mais le gradient demande aussi les gradients des poids, $\mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$, un second produit matriciel de la même taille par couche : la passe arrière coûte environ **deux** passes avant, et un pas complet d'entraînement environ trois. C'est le principe du « gradient bon marché » de la différentiation automatique en mode inverse, que rappelle A. Griewank (2012) : le gradient coûte un **petit multiple**, indépendant du nombre de poids, du coût de la fonction ; une constante, et non $P$, c'est le point essentiel. Tu le compteras dans ∂ 18.7. | ch. 18, « 18.12.7 · Pourquoi la rétropropagation séduit » |
+| p. 753 | Pour le chemin par $D$, le livre écrit « $AC \times D_\delta$ ». | $AD \times D_\delta$ : le poids du fil qui va de $A$ à $D$. | ch. 18, « 18.8 · Étape 3 : les deltas des autres neurones » |
+| p. 774–776 | La légende de la figure 18.46 nomme le learning rate $\delta$. | $\eta$ (le symbole du learning rate partout ailleurs ; $\delta$ est le delta d'un neurone). | ch. 18, « 18.11 · Le learning rate » |
 
 <a id="ch19"></a>
 

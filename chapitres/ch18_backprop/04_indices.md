@@ -12,17 +12,17 @@
 
 <details><summary>Indice 1</summary>
 
-Relis le §18.1 de la fiche : ce que font les bibliothèques, et les raisons du livre.
+Relis le §18.1 à 18.3 de la fiche : ce que font les bibliothèques, et les quatre raisons de connaître la rétropropagation.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Le livre donne quatre raisons ; pour b), cherche celle qui ne s'y trouve pas. Pour c), compare un réseau aux classifieurs du ch. 13 : qui apporte la méthode d'apprentissage ?
+La fiche donne quatre raisons ; pour b), cherche celle qui ne s'y trouve pas. Pour c), compare un réseau aux classifieurs du ch. 13 : qui apporte la méthode d'apprentissage ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : dans un projet, ce sont PyTorch ou JAX qui calculent les gradients. b) Élimine les options que le §18.1 de la fiche cite parmi les raisons du livre : il en reste une. c) Un réseau est-il autre chose qu'un assemblage de petits calculs ?
+a) Faux : dans un projet, ce sont PyTorch ou JAX qui calculent les gradients. b) Élimine les options que le §18.1 à 18.3 de la fiche cite parmi les quatre raisons : il en reste une. c) Un réseau est-il autre chose qu'un assemblage de petits calculs ?
 
 </details>
 
@@ -58,7 +58,7 @@ Une dérivée négative : l'erreur baisse quand le poids augmente ; une dérivé
 </details>
 <details><summary>Indice 3</summary>
 
-a) La dérivée vaut $-2$ : augmenter le poids fait baisser l'erreur, donc `+1`. b) Même raisonnement avec une dérivée positive. c) Que dit le livre du pari de déplacer tous les poids à la fois, à petits pas ? d) Le livre remet-il les activations plus loin ?
+a) La dérivée vaut $-2$ : augmenter le poids fait baisser l'erreur, donc `+1`. b) Même raisonnement avec une dérivée positive. c) Que dit la fiche du pari de déplacer tous les poids à la fois, à petits pas ? d) La fiche remet-elle les activations plus loin ?
 
 </details>
 
@@ -71,7 +71,7 @@ Relis le §18.4.1 de la fiche : $\Delta L \approx \delta\,\Delta a$.
 </details>
 <details><summary>Indice 2</summary>
 
-Le signe d'un produit dit si l'erreur monte ou baisse. Pour d), calcule d'abord le changement de la sortie. Pour c), relis l'exemple des sorties 3 et 3 000 (p. 731).
+Le signe d'un produit dit si l'erreur monte ou baisse. Pour d), calcule d'abord le changement de la sortie. Pour c), relis l'exemple des sorties 7 et 700 du §18.4.1.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -220,7 +220,7 @@ Comparer avec le perceptron du ch. 10, qui a une preuve. L'histoire : Linnainmaa
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : la rétropropagation n'a pas la garantie du perceptron. b) Le livre conseille-t-il de calmer les choses ou de les accélérer ? c) Le mémoire de master de Linnainmaa : relis le §18.12.9. d) L'article dans *Nature* : même section. e) Quel produit de $\boldsymbol{\Delta}$ $(n, n_{out})$ par une matrice de poids donne $(n, n_{in})$ ?
+a) Faux : la rétropropagation n'a pas la garantie du perceptron. b) La fiche conseille-t-elle de calmer les choses ou de les accélérer ? c) Le mémoire de master de Linnainmaa : relis le §18.12.9. d) L'article dans *Nature* : même section. e) Quel produit de $\boldsymbol{\Delta}$ $(n, n_{out})$ par une matrice de poids donne $(n, n_{in})$ ?
 
 </details>
 
@@ -264,21 +264,21 @@ a) 4 valeurs × 5 folds = 20 entraînements, plus 1 réentraînement final : 21.
 
 </details>
 
-### 18.R3 — Ch. 11 : représentation, évaluation, optimisation dans un MLP
+### 18.R3 — Ch. 16 : les formes de la passe avant
 
 <details><summary>Indice 1</summary>
 
-Revois la fiche du ch. 11 : les trois composantes de Domingos.
+Revois la passe avant en matrices du ch. 16 : une ligne par exemple, une colonne par neurone.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Représentation : ce que le modèle peut exprimer. Évaluation : la mesure qui juge une solution. Optimisation : la méthode qui cherche une bonne solution.
+$\mathbf{W}$ relie les entrées aux neurones : (nombre d'entrées, nombre de neurones). $\mathbf{Z}$ a autant de lignes que d'exemples et une colonne par neurone. Un biais par neurone.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) La loss juge une solution : c'est l'évaluation, B. b) La descente de gradient cherche-t-elle, juge-t-elle, ou fixe-t-elle ce qui est possible ? c) Même question pour l'architecture. d) Une meilleure recherche peut-elle trouver ce que le modèle ne peut pas exprimer ?
+a) Une ligne par entrée, une colonne par neurone : $[784, 128]$. b) Combien de lignes (d'exemples), combien de colonnes (de neurones) ? c) Un biais par quoi ? d) Comment une matrice $(32, 128)$ et un vecteur $(128,)$ s'additionnent-ils en NumPy ?
 
 </details>
 
@@ -337,6 +337,24 @@ $w_{t+1} - w^\star = (1 - \eta a)(w_t - w^\star)$, donc $w_t = w^\star + (1 - \e
 <details><summary>Indice 3</summary>
 
 a) $1 - 0{,}1 \times 4 = 0{,}6$. b) $w_1 = 1 + 0{,}6 \times (3 - 1)$. c) Même formule avec $0{,}6^3$. d) Pour quel $\eta$ le facteur vaut-il 0 ? e) Résous $|1 - 4\eta| < 1$ ; quelle borne correspond à « diverge » ? f) Calcule le facteur pour $\eta = 0{,}4$, puis élève-le au carré. g) La même condition avec $a = 0{,}1$. h) Cherche le plus petit entier $t$ tel que $2 \times 0{,}6^t < 0{,}01$ (prends le logarithme).
+
+</details>
+
+### Ex 18.30 — Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite ✏️
+
+<details><summary>Indice 1</summary>
+
+Relis les §18.6 à §18.8 de la fiche et suis l'animation : deltas de sortie, puis deltas cachés, puis gradients.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Delta de sortie : prédiction moins cible. Delta caché : la somme, sur les fils qui **partent** du neurone, de (poids × delta d'arrivée). Gradient d'un poids : (sortie de départ) × (delta d'arrivée).
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) $\delta_C = C_o - 0 = 1{,}625$, et $\delta_D = D_o - 1$. b) $\delta_A = AC\,\delta_C + AD\,\delta_D$, $\delta_B = BC\,\delta_C + BD\,\delta_D$. c) $A_o \times \delta_C$. d) Le fil $XB$ part de $X$ et arrive en $B$ : quelle sortie, quel delta ?
 
 </details>
 
@@ -614,17 +632,17 @@ def mse_loss(y_pred, y_true):
 
 <details><summary>Indice 1</summary>
 
-Relis le §18.2.1 de la fiche : chaque essai change **un** paramètre d'une petite quantité tirée au hasard, et ne le garde que si la loss baisse. Que faut-il pour qu'un essai soit accepté ?
+Relis le §18.1 à 18.3 de la fiche et son ✋ : chaque essai change **un** paramètre d'une petite quantité tirée au hasard, et coûte une passe avant ; un pas de gradient coûte environ trois passes avant.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour a) : un essai tire un sens **et** une taille ; le sens suffit-il à décider si l'essai est accepté, ou la taille du pas compte-t-elle aussi ? Pour b) : 37 paramètres et 3 000 essais, combien d'essais par paramètre ? Pour c) : le coût d'un pas de gradient dépend-il du nombre de paramètres ? et celui d'un « tour » de la méthode lente ?
+Le coût d'un pas de gradient dépend-il du nombre de paramètres ? Et le nombre d'essais nécessaires pour toucher chaque paramètre au moins une fois ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un essai réunit deux tirages : un sens et une taille, $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$. La remarque du livre (« la moitié des essais dans le mauvais sens ») ne parle que du premier : le sens suffit-il, ou la taille du pas compte-t-elle aussi ? b) Compte les essais par paramètre (3 000 / 37) et compare à 30 pas, chacun déplaçant les 37 paramètres à la fois. c) Pour 1 185 paramètres : combien de fois chacun est-il touché en 3 000 essais, et combien de pas de gradient complets fait-on pour le même coût ?
+Pour 1 185 paramètres : combien de fois chacun est-il touché en 3 000 essais ? Combien de pas de gradient complets, chacun déplaçant les 1 185 paramètres à la fois, fait-on pour le même coût ? Le rapport demandé est une loss divisée par une autre : sur l'échelle logarithmique du graphique, une décade est un facteur 10.
 
 </details>
 
@@ -810,7 +828,7 @@ model = MLPClassifier(hidden_layer_sizes=(4, 4), activation="relu", solver="sgd"
 
 </details>
 
-### Ex 18.21 — Reproduire les figures 18.49 à 18.57 (η = 0,5 ; 0,05 ; 0,01) 🎨
+### Ex 18.21 — Trois learning rates en images (η = 0,5 ; 0,05 ; 0,01) 🎨
 
 <details><summary>Indice 1</summary>
 

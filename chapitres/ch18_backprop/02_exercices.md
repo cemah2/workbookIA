@@ -1,7 +1,7 @@
 # 18 · Rétropropagation — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch18_backprop/06_mes_reponses.md` (créée par `python tools/start_chapter.py 18`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 18.1 à 18.5 et de l'estimation 🧮 18.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les preuves ∂ 18.6 à 18.8, la réflexion (🗣️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 18.1 à 18.5 et 18.30 et de l'estimation 🧮 18.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les preuves ∂ 18.6 à 18.8, la réflexion (🗣️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"BD"`), une suite de lettres dans l'ordre demandé (`"CADB"`), une liste pour plusieurs nombres (`[2, 5]`), `+1` ou `-1` pour un sens (monter ou baisser).
 > Convention du chapitre : le **delta** d'un neurone est $\delta = \partial L / \partial z$, la dérivée de la loss par rapport à sa pré-activation (sans activation, c'est aussi la dérivée par rapport à sa sortie), et l'on met à jour un poids par $w \leftarrow w - \eta\,\partial L / \partial w$.
 
@@ -16,32 +16,32 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 18.Q1 — Pourquoi apprendre la rétropropagation si PyTorch la fait pour toi ? 🧠 ⏱️ 3 min
-*Fiche §18.1, §18.1.1 · livre §18.1, §18.1.1 · parcours R*
+*Fiche §18.1 à 18.3 · parcours R*
 
 a) Vrai ou faux : dans un projet de deep learning, on écrit d'habitude soi-même le code de la rétropropagation de son réseau.
-b) Laquelle de ces raisons de connaître la rétropropagation **n'est pas** donnée par le livre ? (A) lire la littérature et en parler avec d'autres ; (B) comprendre pourquoi un réseau apprend mal ; (C) comprendre les idées nouvelles qui s'appuient sur elle ; (D) obtenir des gradients plus précis que ceux de la bibliothèque.
+b) Laquelle de ces raisons de connaître la rétropropagation **n'est pas** donnée par la fiche (§18.1 à 18.3) ? (A) lire la littérature et en parler avec d'autres ; (B) comprendre pourquoi un réseau apprend mal ; (C) comprendre les idées nouvelles qui s'appuient sur elle ; (D) obtenir des gradients plus précis que ceux de la bibliothèque.
 c) Vrai ou faux : comme un arbre de décision, un réseau de neurones contient d'origine une méthode d'apprentissage qui lui est propre.
 
 Dans ta copie : décris une situation où comprendre la rétropropagation t'aiderait à déboguer un entraînement.
 
 ### 18.Q2 — Perturber un poids au hasard : pourquoi est-ce si lent ? 🧠 ⏱️ 3 min
-*Fiche §18.2, §18.2.1 · livre §18.2, §18.2.1 · parcours R*
+*Fiche §18.1 à 18.3 · parcours R*
 
-a) Un réseau a 1 000 000 de poids. Avec la méthode lente du livre, un essai consiste à changer un seul poids, puis à refaire une passe avant pour mesurer la nouvelle erreur. Combien de passes avant faut-il, au moins, pour essayer **une fois chaque** poids ?
+a) Un réseau a 1 000 000 de poids. Avec la méthode lente de la fiche, un essai consiste à changer un seul poids, puis à refaire une passe avant pour mesurer la nouvelle erreur. Combien de passes avant faut-il, au moins, pour essayer **une fois chaque** poids ?
 b) Le sens du changement est tiré au hasard. Pour un poids dont l'erreur varie dans un seul sens autour de sa valeur actuelle, quelle part des essais part, en moyenne, dans le mauvais sens ?
 c) Vrai ou faux : dans la méthode lente, un changement qui améliore la prédiction d'un exemple peut dégrader celle d'autres exemples.
 d) Comment la méthode traite-t-elle le biais des neurones ? (A) par une règle à part ; (B) comme un poids de plus, grâce à l'astuce du biais du ch. 10 ; (C) elle ne le change jamais ; (D) elle le fixe à 1.
 
 ### 18.Q3 — Ce que le gradient dit à chaque poids, et le cas du biais 🧠 ⏱️ 3 min
-*Fiche §18.2.2, §18.3 · livre §18.2.2, §18.3 · parcours R*
+*Fiche §18.1 à 18.3 · parcours R*
 
 a) La dérivée de l'erreur par rapport à un poids vaut $-2$ au point actuel. Pour faire baisser l'erreur, faut-il augmenter ce poids (`+1`) ou le diminuer (`-1`) ?
 b) Même question pour une dérivée de $+0{,}5$.
 c) Vrai ou faux : avec le gradient, on peut déplacer tous les poids en même temps, à condition de faire de petits pas.
-d) Pourquoi le livre retire-t-il d'abord les fonctions d'activation ? (A) parce qu'elles n'ont pas de dérivée ; (B) pour simplifier l'explication, avant de les remettre ; (C) parce que la rétropropagation ne marche que sans elles ; (D) parce qu'un réseau sans activation est aussi puissant.
+d) Pourquoi la fiche retire-t-elle d'abord les fonctions d'activation ? (A) parce qu'elles n'ont pas de dérivée ; (B) pour simplifier l'explication, avant de les remettre ; (C) parce que la rétropropagation ne marche que sans elles ; (D) parce qu'un réseau sans activation est aussi puissant.
 
 ### 18.Q4 — Le delta d'un neurone : signe et effet sur l'erreur 🧠 ⏱️ 3 min
-*Fiche §18.4, §18.4.1 · livre §18.4, §18.4.1 · parcours R*
+*Fiche §18.4, §18.4.1 · parcours R*
 
 a) Le delta d'un neurone et le changement de sa sortie ont le même signe. L'erreur : (A) monte ; (B) baisse ; (C) ne change pas.
 b) Un neurone a un delta de $-2$. Pour faire baisser l'erreur, sa sortie doit-elle monter (`+1`) ou baisser (`-1`) ?
@@ -50,16 +50,16 @@ d) La sortie d'un neurone passe de 1 000 à 1 000,4, et son delta vaut $-2{,}5$.
 e) Vrai ou faux : la rétropropagation, au sens strict, calcule les deltas ; la mise à jour des poids est une étape à part.
 
 ### 18.Q5 — Le réseau minuscule : couches, poids et leurs noms 🧠 ⏱️ 3 min
-*Fiche §18.5, §18.6 · livre §18.5, §18.6*
+*Fiche §18.5, §18.6*
 
-a) Le réseau minuscule du livre ($X, Y \to A, B \to C, D$, sans biais) : son nombre de poids.
+a) Le réseau minuscule de la fiche ($X, Y \to A, B \to C, D$, sans biais) : son nombre de poids.
 b) Le poids qui relie le neurone $B$ au neurone $C$ s'appelle : (A) $BC$ ; (B) $CB$ ; (C) $B_\delta$ ; (D) $C_o$.
-c) Le nombre de couches de ce réseau, selon la convention du livre (la couche d'entrée ne compte pas).
+c) Le nombre de couches de ce réseau, selon la convention du ch. 16 (la couche d'entrée ne compte pas).
 d) Pour un exemple, les sorties valent $P_1 = 0{,}3$ et $P_2 = 0{,}8$. Quelle classe le réseau prédit-il ? (A) celle de $P_1$ ; (B) celle de $P_2$ ; (C) aucune, car $P_1 + P_2 \ne 1$.
 e) Le label one-hot d'un exemple de la classe d'indice 2, pour quatre classes d'indices 0 à 3 (une liste).
 
 ### 18.Q6 — Delta de sortie, delta caché, mise à jour d'un poids 🧠 ⏱️ 3 min
-*Fiche §18.7, §18.8 · livre §18.7, §18.8 · parcours R*
+*Fiche §18.7, §18.8 · parcours R*
 
 a) Sans activation, un poids part d'un neurone dont la sortie vaut $a$ et arrive à un neurone de delta $\delta$. Son gradient $\partial L / \partial w$ vaut : (A) $a\,\delta$ ; (B) $a + \delta$ ; (C) $\delta / a$ ; (D) $w\,\delta$.
 b) Avec $a = 2$, $\delta = -0{,}5$, $\eta = 0{,}1$ et un poids qui vaut 1, le poids après la mise à jour.
@@ -67,27 +67,27 @@ c) Un neurone caché, sans activation, alimente deux neurones par des poids $0{,
 d) Vrai ou faux : pour calculer les deltas d'une couche cachée, il suffit des deltas de la couche suivante et des poids qui y mènent.
 
 ### 18.Q7 — Rétropropager couche par couche, puis avec une activation 🧠 ⏱️ 3 min
-*Fiche §18.9, §18.10 · livre §18.9, §18.10 · parcours R*
+*Fiche §18.9, §18.10 · parcours R*
 
-a) Dans le réseau 2 → 2 → 4 → 3 → 2 du livre, quelle couche reçoit ses deltas en premier ? (A) celle de 2 neurones cachés ; (B) celle de 4 ; (C) celle de 3 ; (D) la couche de sortie.
+a) Dans le réseau 2 → 2 → 4 → 3 → 2 de la fiche (§18.9), quelle couche reçoit ses deltas en premier ? (A) celle de 2 neurones cachés ; (B) celle de 4 ; (C) celle de 3 ; (D) la couche de sortie.
 b) Le nombre de neurones de la couche dont on calcule les deltas juste après.
 c) Avec une activation $f$, la somme pondérée des deltas qui arrive à un neurone caché est multipliée par : (A) $f(z)$ ; (B) $f'(z)$ ; (C) $f'(a)$ ; (D) $1/f'(z)$.
 d) Ce facteur, pour un neurone sigmoïde de pré-activation $z = 0$.
 e) Vrai ou faux : avec l'activation identité, la rétropropagation est exactement celle des §18.4 à §18.9 (sans activation).
 
 ### 18.Q8 — Learning rate trop grand ou trop petit : reconnaître les symptômes 🧠 ⏱️ 3 min
-*Fiche §18.11, §18.11.1 · livre §18.11, §18.11.1 · parcours R*
+*Fiche §18.11, §18.11.1 · parcours R*
 
 Pour a) et b), choisis parmi : (A) learning rate trop grand ; (B) learning rate trop petit ; (C) learning rate bien choisi ; (D) un bug dans les données.
 
 a) La loss oscille sans jamais baisser, et un poids saute d'une valeur à une autre à chaque pas.
 b) La loss baisse régulièrement, mais très lentement.
 c) Vrai ou faux : une accuracy bloquée à 0,5 sur deux classes équilibrées peut venir d'un réseau qui prédit toujours la même classe.
-d) Une loss reste longtemps sur un plateau, puis chute rapidement. Selon le livre, l'explication la plus fréquente : (A) un minimum local ; (B) une région presque plate, comme un point selle ; (C) un bug ; (D) le hasard des exemples.
+d) Une loss reste longtemps sur un plateau, puis chute rapidement. Selon la fiche (§18.11.1), l'explication la plus fréquente : (A) un minimum local ; (B) une région presque plate, comme un point selle ; (C) un bug ; (D) le hasard des exemples.
 e) Vrai ou faux : avec un learning rate nul, le réseau n'apprend rien.
 
 ### 18.Q9 — Ce que la rétropropagation propage vraiment 🧠 ⏱️ 3 min
-*Fiche §18.12, §18.12.1 à §18.12.3 · livre §18.12, §18.12.1 à §18.12.3 · parcours R*
+*Fiche §18.12, §18.12.1 à §18.12.3 · parcours R*
 
 a) Vrai ou faux : la rétropropagation fait remonter l'erreur de la sortie vers l'entrée.
 b) Le delta d'un neurone $C$ représente : (A) l'erreur commise par $C$ ; (B) la dérivée de la loss par rapport à la sortie (ou à la pré-activation) de $C$ ; (C) le poids qui arrive à $C$ ; (D) la sortie de $C$.
@@ -95,7 +95,7 @@ c) Range ces étapes dans l'ordre d'un pas d'apprentissage, en lettres collées 
 d) Vrai ou faux : la rétropropagation choisit elle-même la taille du pas de la descente de gradient.
 
 ### 18.Q10 — Neurones saturés et ReLU mortes 🧠 ⏱️ 3 min
-*Fiche §18.12.4 · livre §18.12.4 · parcours R*
+*Fiche §18.12.4 · parcours R*
 
 a) Vrai ou faux : pour une pré-activation $z = 15$, la dérivée de la sigmoïde est plus petite que $10^{-6}$.
 b) Un neurone ReLU a une pré-activation négative pour tous les exemples : la valeur de sa dérivée.
@@ -103,7 +103,7 @@ c) Lesquels de ces gestes aident contre la saturation (lettres collées, dans l'
 d) Vrai ou faux : une ReLU ne sature pas pour les pré-activations positives.
 
 ### 18.Q11 — Mini-batches, mises à jour parallèles et coût de la passe arrière 🧠 ⏱️ 3 min
-*Fiche §18.12.5 à §18.12.7 · livre §18.12.5 à §18.12.7 · parcours R*
+*Fiche §18.12.5 à §18.12.7 · parcours R*
 
 a) Avec des mini-batches de 32 exemples, le nombre de mises à jour des poids pour une epoch de 6 400 exemples.
 b) Vrai ou faux : avec des mini-batches, on met à jour les poids après chaque exemple.
@@ -111,10 +111,10 @@ c) Le coût d'une passe arrière complète (deltas **et** gradients des poids) v
 d) Vrai ou faux : toutes les mises à jour d'un pas peuvent se faire en même temps, parce que celle d'un poids ne dépend que des valeurs à ses deux bouts.
 
 ### 18.Q12 — Aucune garantie, une longue histoire, des équations à apprivoiser 🧠 ⏱️ 3 min
-*Fiche §18.12.8 à §18.12.10 · livre §18.12.8 à §18.12.10*
+*Fiche §18.12.8 à §18.12.10*
 
 a) Vrai ou faux : comme pour le perceptron du ch. 10, on sait prouver que la rétropropagation finit toujours par trouver de bons poids.
-b) Selon le livre, le premier réflexe quand un réseau n'apprend pas : (A) augmenter le learning rate ; (B) le baisser fortement ; (C) ajouter des couches ; (D) changer de données.
+b) Selon la fiche (§18.12.8), le premier réflexe quand un réseau n'apprend pas : (A) augmenter le learning rate ; (B) le baisser fortement ; (C) ajouter des couches ; (D) changer de données.
 c) L'année du mémoire de master de S. Linnainmaa sur le mode inverse.
 d) L'année de l'article de Rumelhart, Hinton et Williams dans *Nature*.
 e) En forme matricielle, le gradient qui repart vers la couche d'avant est la matrice des deltas multipliée par : (A) $\mathbf{W}$ ; (B) $\mathbf{W}^\top$ ; (C) $\mathbf{W}^{-1}$ ; (D) $\mathbf{W}^2$.
@@ -144,15 +144,15 @@ b) Pourquoi une grille logarithmique pour le learning rate ? (A) son effet se ju
 c) Après `fit`, où lire la valeur retenue ? (A) `best_params_` ; (B) `best_estimator_.coefs_` ; (C) `cv_results_["params"][0]` ; (D) `score`.
 d) Ouvre la [documentation de `MLPClassifier`](https://scikit-learn.org/1.6/modules/generated/sklearn.neural_network.MLPClassifier.html) (scikit-learn 1.6) et lis la ligne du paramètre `learning_rate_init`. Vrai ou faux : `learning_rate_init` ne sert qu'avec les solveurs `"sgd"` et `"adam"`.
 
-### 18.R3 — Ch. 11 : représentation, évaluation, optimisation dans un MLP 🔁 ★ ⏱️ 5 min
-*Ch. 11 (fiche, les trois étapes de l'apprentissage) · parcours R*
+### 18.R3 — Ch. 16 : les formes de la passe avant 🔁 ★ ⏱️ 5 min
+*Ch. 16 (fiche, la passe avant en matrices) · parcours R*
 
-Selon Domingos (ch. 11), un algorithme d'apprentissage combine une représentation, une évaluation et une optimisation. Pour un MLP entraîné par rétropropagation, choisis pour chaque élément : (A) représentation ; (B) évaluation ; (C) optimisation.
+Une couche dense de 784 entrées et 128 neurones reçoit un mini-batch de 32 images aplaties, $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$, avec la convention du ch. 16 (une ligne par exemple).
 
-a) La loss (par exemple la cross-entropy).
-b) La descente de gradient, avec les gradients de la rétropropagation.
-c) L'architecture : le nombre de couches, de neurones, les activations.
-d) Vrai ou faux : si la représentation ne peut pas exprimer la bonne frontière, une meilleure optimisation n'y changera rien.
+a) La forme de $\mathbf{W}$ (une liste de deux nombres).
+b) La forme de $\mathbf{Z}$.
+c) Le nombre de biais de la couche.
+d) Vrai ou faux : $\mathbf{b}$ est ajouté à chaque ligne de $\mathbf{X}\mathbf{W}$, par diffusion (*broadcasting*).
 
 <a id="papier"></a>
 
@@ -185,10 +185,10 @@ b) Le delta $\delta_1 = \partial L / \partial \hat{y}_1$.
 c) Le delta $\delta_2$.
 d) Si $\hat{y}_2$ augmente de $0{,}01$, le changement de $L$ prévu par $\delta_2$.
 e) On déplace directement les deux sorties d'un pas $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5\,\boldsymbol{\delta}$. La nouvelle loss (valeur exacte).
-f) Même pas, mais avec la convention de la figure 18.20 du livre, $\boldsymbol{\delta}' = \mathbf{y} - \hat{\mathbf{y}}$ : $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5\,\boldsymbol{\delta}'$. La nouvelle loss (valeur exacte).
+f) Même pas, mais avec la convention « cible moins sortie » qu'on lit parfois, $\boldsymbol{\delta}' = \mathbf{y} - \hat{\mathbf{y}}$ : $\hat{\mathbf{y}} \leftarrow \hat{\mathbf{y}} - 0{,}5\,\boldsymbol{\delta}'$. La nouvelle loss (valeur exacte).
 g) Sans le $\frac12$ : pour $E = \sum_k (\hat{y}_k - y_k)^2$, la valeur de $\partial E / \partial \hat{y}_1$.
 
-Dans ta copie : comment le livre peut-il trouver une pente négative sur sa figure 18.16 et un delta « label moins sortie » positif pour la même situation ?
+Dans ta copie : un même dessin montre la tangente de la loss en $\hat{y}_2$, de pente négative, et annonce un delta « cible moins sortie » positif. Comment les deux peuvent-ils décrire la même situation, et lequel est le delta ?
 
 ### Ex 18.3 — Descente sur une parabole : quel learning rate ? ✏️ ★★ ⏱️ 15 min
 **Objectif :** relier le learning rate à la courbure de la loss, et trouver les seuils de convergence.
@@ -205,13 +205,26 @@ f) Avec $\eta = 0{,}4$, la valeur de $w_2$.
 g) Pour une loss beaucoup plus plate, $L(w) = 0{,}05\,(w - 1)^2$ (soit $a = 0{,}1$), la même valeur limite qu'en e).
 h) Avec $\eta = 0{,}1$ et la loss de départ, le nombre de pas nécessaires pour que $|w_t - w^\star| < 0{,}01$.
 
-Dans ta copie : que dit g) de l'affirmation du livre selon laquelle le learning rate est « un nombre entre 0 et 1 » ?
+Dans ta copie : que dit g) de l'idée, qu'on lit parfois, que le learning rate est « un nombre entre 0 et 1 » ?
+
+### Ex 18.30 — Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite ✏️ ★ ⏱️ 10 min
+**Objectif :** un palier avant 18.4 : calculer les deltas et deux gradients du réseau minuscule quand la passe avant est déjà faite.
+**Prérequis :** Ex 18.2 · fiche §18.6 à §18.8 (et son animation) · **Parcours :** R, M
+
+Le réseau minuscule de la fiche (§18.5), sans biais et sans activation, avec les poids de l'exercice 18.4 ci-dessous ($XA = 0{,}5$, $XB = 1$, $YA = -0{,}5$, $YB = 0{,}25$, $AC = 1$, $AD = -1$, $BC = 0{,}5$, $BD = 0{,}5$), reçoit l'exemple $(X ;\ Y) = (2 ;\ 1)$ de label $(0 ;\ 1)$. La passe avant est faite : $A_o = 0{,}5$, $B_o = 2{,}25$, $C_o = 1{,}625$, $D_o = 0{,}625$.
+
+a) Les deltas de sortie $[\delta_C, \delta_D]$.
+b) Les deltas cachés $[\delta_A, \delta_B]$.
+c) Le gradient $\partial L / \partial AC$.
+d) Le gradient $\partial L / \partial XB$.
+
+Dans ta copie : dessine le réseau et écris chaque delta sous son neurone, comme sur l'animation de la fiche ; puis passe à 18.4, qui demande aussi la passe avant et un pas de mise à jour.
 
 ### Ex 18.4 — Rétropropagation complète du réseau minuscule, sans activation ✏️ ★★ ⏱️ 30 min
 **Objectif :** faire à la main une passe avant, une passe arrière et un pas de mise à jour du réseau minuscule.
 **Prérequis :** Ex 18.2 · fiche §18.5 à §18.9 · **Parcours :** R, M
 
-Le réseau du livre, $X, Y \to A, B \to C, D$, sans biais et sans activation, reçoit l'exemple $(X ;\ Y) = (1 ;\ 2)$ de label $(1 ;\ 0)$. Ses poids, rangés comme au ch. 16 (une ligne par neurone de départ) :
+Le réseau minuscule de la fiche (§18.5), $X, Y \to A, B \to C, D$, sans biais et sans activation, reçoit l'exemple $(X ;\ Y) = (1 ;\ 2)$ de label $(1 ;\ 0)$. Ses poids, rangés comme au ch. 16 (une ligne par neurone de départ) :
 
 $$\mathbf{W}_1 = \begin{pmatrix} XA & XB \\ YA & YB \end{pmatrix} = \begin{pmatrix} 0{,}5 & 1 \\ -0{,}5 & 0{,}25 \end{pmatrix}, \qquad \mathbf{W}_2 = \begin{pmatrix} AC & AD \\ BC & BD \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 0{,}5 & 0{,}5 \end{pmatrix}.$$
 
@@ -253,9 +266,9 @@ Un neurone $j$ a la pré-activation $z_j = \sum_i a_i\,w_{ij} + b_j$ et la sorti
 1. Montre que $\partial L / \partial w_{ij} = a_i\,\delta_j$ et que $\partial L / \partial b_j = \delta_j$.
 2. Avec la règle de la chaîne à plusieurs chemins, montre que $\delta_j = f'(z_j) \sum_k w_{jk}\,\delta_k$. D'où vient la somme ?
 3. Pour un neurone de sortie et $L = \frac12 \sum_k (a_k - y_k)^2$, montre que $\delta_k = (a_k - y_k)\,f'(z_k)$. Que devient-il sans activation ?
-4. Le livre appelle « delta » la dérivée $\partial L / \partial a_j$ par rapport à la sortie. Exprime-la avec $\delta_j$. Pourquoi les deux coïncident-elles sans activation ?
-5. Une couche de $m$ neurones reçoit $n$ entrées. Compte les multiplications pour calculer ses $m$ pré-activations à partir des $n$ entrées, puis les $n$ sommes $\sum_k w_{jk}\,\delta_k$ de la couche d'avant à partir des $m$ deltas. Que retrouves-tu (figure 18.31) ?
-6. On change un seul poids $w_{ij}$ de $\Delta w$. Montre que $\Delta L \approx a_i\,\delta_j\,\Delta w$, et que le pas $\Delta w = -\eta\,a_i\,\delta_j$ fait baisser $L$ d'environ $\eta\,(a_i\,\delta_j)^2$. Le livre affirme qu'en retirant $a_i\,\delta_j$ au poids, on fait baisser l'erreur de 1 (p. 747) : est-ce vrai ? Quel changement fait baisser l'erreur de 1, au premier ordre ?
+4. Certains textes appellent « delta » la dérivée $\partial L / \partial a_j$ par rapport à la sortie. Exprime-la avec $\delta_j$. Pourquoi les deux coïncident-elles sans activation ?
+5. Une couche de $m$ neurones reçoit $n$ entrées. Compte les multiplications pour calculer ses $m$ pré-activations à partir des $n$ entrées, puis les $n$ sommes $\sum_k w_{jk}\,\delta_k$ de la couche d'avant à partir des $m$ deltas. Que retrouves-tu (la carte du chapitre) ?
+6. On change un seul poids $w_{ij}$ de $\Delta w$. Montre que $\Delta L \approx a_i\,\delta_j\,\Delta w$, et que le pas $\Delta w = -\eta\,a_i\,\delta_j$ fait baisser $L$ d'environ $\eta\,(a_i\,\delta_j)^2$. On lit parfois qu'en retirant $a_i\,\delta_j$ au poids, on fait baisser l'erreur de 1 : est-ce vrai ? Quel changement fait baisser l'erreur de 1, au premier ordre ?
 
 ### Ex 18.7 — Forme matricielle : XᵀΔ, ΔWᵀ et somme des lignes ∂ ★★★ ⏱️ 35 min
 **Objectif :** établir les gradients d'une couche dense pour un mini-batch, et en tirer le coût de la passe arrière.
@@ -267,7 +280,7 @@ Une couche dense reçoit un batch $\mathbf{X}$ de forme $(n, n_{in})$ et calcule
 2. Montre que $\partial L / \partial \mathbf{X} = \boldsymbol{\Delta}\mathbf{W}^\top$ et que $\partial L / \partial \mathbf{b}$ est la somme des lignes de $\boldsymbol{\Delta}$.
 3. La couche est suivie d'une activation $\mathbf{A} = f(\mathbf{Z})$, case par case. On connaît $\mathbf{G} = \partial L / \partial \mathbf{A}$. Montre que $\boldsymbol{\Delta} = \mathbf{G} \odot f'(\mathbf{Z})$.
 4. La loss du batch est la moyenne $L = \frac{1}{n}\sum_i \ell_i$ des losses des exemples. Où se trouve le facteur $\frac{1}{n}$ dans ces formules ? Montre que $\partial L / \partial \mathbf{W}$ est la moyenne des gradients de chaque exemple.
-5. Le livre propose de moyenner les deltas d'un mini-batch, puis de mettre à jour les poids avec ces moyennes (§18.12.5). Pour un poids $w_{jk}$, compare $\frac{1}{n}\sum_i X_{ij}\,\Delta_{ik}$ et $\big(\frac{1}{n}\sum_i X_{ij}\big)\big(\frac{1}{n}\sum_i \Delta_{ik}\big)$. Donne un contre-exemple avec $n = 2$, et un cas où les deux coïncident.
+5. Une recette qu'on lit parfois : moyenner les deltas d'un mini-batch, puis mettre à jour les poids avec ces moyennes (§18.12.5). Pour un poids $w_{jk}$, compare $\frac{1}{n}\sum_i X_{ij}\,\Delta_{ik}$ et $\big(\frac{1}{n}\sum_i X_{ij}\big)\big(\frac{1}{n}\sum_i \Delta_{ik}\big)$. Donne un contre-exemple avec $n = 2$, et un cas où les deux coïncident.
 6. Compte les multiplications de la passe avant ($\mathbf{X}\mathbf{W}$) et de la passe arrière ($\boldsymbol{\Delta}\mathbf{W}^\top$ et $\mathbf{X}^\top\boldsymbol{\Delta}$). Quel rapport ? Que penser de « la passe arrière prend à peu près le temps d'une passe avant » (§18.12.7) ?
 
 ### Ex 18.8 — Softmax et cross-entropy : le gradient vaut p − y ∂ ★★★ ⏱️ 35 min
@@ -296,7 +309,7 @@ d) Le rapport entre le coût de ce gradient numérique et celui de la rétroprop
 e) La durée d'une epoch de 60 000 images par rétropropagation, en millisecondes (arrondie à l'entier).
 f) La durée de la même epoch avec le gradient par différences finies, en heures (1 décimale).
 
-Dans ta copie : et la méthode « très lente » du livre (un essai = un poids perturbé et une passe avant) ? Pourquoi n'est-elle même pas comparable aux différences finies ?
+Dans ta copie : et la méthode « très lente » du §18.1 à 18.3 (un essai = un poids perturbé et une passe avant) ? Pourquoi n'est-elle même pas comparable aux différences finies ?
 
 <a id="reflexion"></a>
 
@@ -364,7 +377,7 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
 | 18.12 | mse_loss : la loss et son gradient | 🔨 | ★ | 10 |
-| 18.13 | La méthode très lente : combien d'essais pour progresser ? | 🔮 | ★★ | 20 |
+| 18.13 | La méthode très lente : combien d'essais pour progresser ? | 🔮 | ★★ | 15 |
 | 18.14 | Cross-entropies calculées sur les logits (binaire et softmax) | 🔨 | ★★ | 30 |
 | 18.15 | dense_backward : les trois gradients d'une couche | 🔨 | ★★ | 25 |
 | 18.16 | gradient_check : vérifier un gradient par différences finies | 🔨 | ★★ | 25 |
@@ -372,7 +385,7 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 18.18 | mlp_backward : rétropropager à travers tout le réseau | 🔨 | ★★★ | 45 |
 | 18.19 | Entraîner le réseau 2-4-4-1 à 37 poids sur les lunes | 🔨 | ★★★ | 45 |
 | 18.20 | La même expérience avec MLPClassifier(solver='sgd') | 📦 | ★★ | 20 |
-| 18.21 | Reproduire les figures 18.49 à 18.57 (η = 0,5 ; 0,05 ; 0,01) | 🎨 | ★★ | 30 |
+| 18.21 | Trois learning rates en images (η = 0,5 ; 0,05 ; 0,01) | 🎨 | ★★ | 30 |
 | 18.22 | Lire des courbes de loss : divergence, lenteur, plateau, bug | 📈 | ★★ | 20 |
 | 18.23 | Balayage du learning rate sur cinq graines | 🔬 | ★★★ | 40 |
 | 18.24 | Neurones saturés et ReLU mortes pendant l'entraînement | 🔬 | ★★★ | 45 |

@@ -35461,24 +35461,6 @@
       "sign": 1,
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
-    "18.13a": {
-      "hash": "868f1d1e5b7dd4e251e9fc113e28297871cb9efbbae20c318f5cd14b7a82568e",
-      "kind": "str",
-      "mistakes": {
-        "0c8a7d9a7317c0a14727fe53e741741cd0190b6e48e5b361c6c5ee230d5b73a8": "plus d'un essai sur deux accepté : c'est plus que ce que permet le hasard du sens",
-        "584e5195d1c0e7e02a299bb9621b086eafed808c7f7b8f5e6a00598506f347cd": "un sens tiré au hasard : la moitié des essais, si la loss ne dépendait que du sens. Mais la taille du pas compte aussi : regarde la part affichée",
-        "9da5ec3dd370b95dd4af289f6877cefa2e63736ca3742de9ce758e7261511dd8": "une part sous 25 % voudrait dire qu'un essai sur quatre à peine aide : relis les nombres affichés"
-      },
-      "source": "chapitres/ch18_backprop/05_solutions.ipynb"
-    },
-    "18.13b": {
-      "hash": "aabf152b3dad342af7b70fdb4acd698efc917daecfd51dbdf6ecff7c0a115b83",
-      "kind": "bool",
-      "mistakes": {
-        "7b7f0a1f4f6d61156b453ffe757efafa23f815278034367bd9483a7dc8b9042d": "compare les deux nombres affichés : 3 000 passes avant contre 30 pas, soit environ 90 passes"
-      },
-      "source": "chapitres/ch18_backprop/05_solutions.ipynb"
-    },
     "18.13c": {
       "hash": "74ab3d3063694bc8fe939527d084412c2c43d7cd98e702623c0c0d2572234800",
       "kind": "str",
@@ -35733,6 +35715,88 @@
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
+    "18.30a": {
+      "decimals": 4,
+      "element_coarse": [
+        [
+          "750a967f3b59becfe392fbcb66848d506b87885ae953c1a063b22b28c0ba4221"
+        ],
+        [
+          "56312786e7c4265e7cf80a32c6300d3546e92fd875829cf69b9cbbffec5952a3"
+        ]
+      ],
+      "element_hashes": [
+        "a95d679ca2a0c5ba6d22c68d0911edc65e5c05839412bbe5b5e23ed697808c5e",
+        "cdfdca7498a9417c0d6f9fc85bcc1c781bbca5370d8cda93686d06572a5bacef"
+      ],
+      "hash": "c05d238e13368e4b73d9939bde212a081c5aed3d3170e55d2bcaa8c94cf5606d",
+      "kind": "array",
+      "mistakes": {
+        "551ff4cbb817b331c57a2e2fa23c8291d88a270b566c5f8c4671fa3c230b1d0a": "le delta de sortie est la prédiction moins la cible : retire la cible",
+        "e437ddea808e0e19e4a4d93a7f62318d32d93e3d5759831c5b592f2c26d889f6": "le delta de sortie est la prédiction MOINS la cible, pas l'inverse"
+      },
+      "shape": [
+        2
+      ],
+      "source": "chapitres/ch18_backprop/05_solutions.ipynb"
+    },
+    "18.30b": {
+      "decimals": 4,
+      "element_coarse": [
+        [
+          "5c721f004a773bb34744406db7b6d4ec8f2d4c8e2a5461a31108bc917ab32511"
+        ],
+        [
+          "b8ea7199964212032e5d0e38fff326003bfc00997ff538a50cba8289afbf1d6f"
+        ]
+      ],
+      "element_hashes": [
+        "2189402c9382a387ddccf06a364eb5a74420bcdd971b064ec9efbce32bd2ce57",
+        "2ce4bd4f2045aa3d21f8fd3f406e4e519235f80d8d49640a85f4d083b2da7bc6"
+      ],
+      "hash": "7306db046776e86be9f7b699b45f9ffeb54bcc4ab7543c209c76fe916265461e",
+      "kind": "array",
+      "mistakes": {
+        "1e3ca1eaf97547a19887917175e5b01708cda867b6e2bd85b569a65bc0c461fd": "le signe des deltas de sortie : prédiction moins cible",
+        "5616f70f6d01c7db9150fc5b20036bf370fbbae3ab1dae2b6fafe0dc699b13af": "δ_A somme les deux chemins qui partent de A : AC·δ_C + AD·δ_D, pas un seul",
+        "d039b683326a29a4935925919a36af77ac47ecacc413776721dedaea7b7cd4ae": "δ_A suit les poids qui PARTENT de A (AC, AD), pas ceux qui arrivent en C (AC, BC)"
+      },
+      "shape": [
+        2
+      ],
+      "source": "chapitres/ch18_backprop/05_solutions.ipynb"
+    },
+    "18.30c": {
+      "alt_coarse": [
+        "b124780e1ea95a9bf40c3d98aee7e4da5e62cbf02a2132c4f0466caf8e2ded52"
+      ],
+      "decimals": 4,
+      "hash": "4c0dc2caee91799d592fb5c664e3c8d3f641949be39920849a0875e42ef50ae3",
+      "hash_coarse": "d6331e8ce93031fab17cfe9ea547dc2ebf057fe9e9226b4d499fefaf9a65b015",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "45ed3173325607a998e882dc050f3959036426105af5a2b5d6067e90ee22c13c": "c'est un produit, pas une somme : A_o × δ_C",
+        "9a21379f93de329edb4592811a06bfa0908d2f02ec7926e609a8b2b5b6c5e9d1": "le delta d'arrivée est celui de C (δ_C), pas celui de A",
+        "baa6039bc9e09b84e9e1cb2375213be1c786ee345c66204659cafaa479107ee6": "le gradient d'un poids : la sortie de DÉPART (A_o) fois le delta d'ARRIVÉE (δ_C)"
+      },
+      "sign": 1,
+      "source": "chapitres/ch18_backprop/05_solutions.ipynb"
+    },
+    "18.30d": {
+      "decimals": 4,
+      "hash": "3ab9243f7975bd994fbdf56f881bb17e3ac8918ca0d7132a8ba83c2b20ed9471",
+      "hash_coarse": "08a14c7f81ca54edf209053bf6e57c6d04ca959060a7f1e49df892e9dda97013",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "1d5eafac25108017be4fd9cb784e088343adf7d336ecdca1518d8388d4a71e8a": "la sortie de départ est celle de X, pas celle de B",
+        "56854770aebee6cc327b6a6d43f172912dcf06499e36c5eaefce81f5d4cb0828": "XB arrive en B : X fois δ_B, pas δ_A",
+        "a2c0d47e7f6cd9333a5cb90adb7de8466f3396c00456512c8281ab79f20300a9": "XB part de X : X (= 2) fois δ_B, pas Y fois δ_B"
+      },
+      "sign": 1,
+      "source": "chapitres/ch18_backprop/05_solutions.ipynb"
+    },
     "18.Q1a": {
       "hash": "9b7f7c47efaa74b5b98ca4629b5e0996f562d0417676bd724e5e471443397f8c",
       "kind": "bool",
@@ -35745,9 +35809,9 @@
       "hash": "f3f8d71b1c00a47424ec67f66cc84c3187e26853e2acafc21999654eb92d93bc",
       "kind": "str",
       "mistakes": {
-        "1af49ad69063de92d16743b72efe2d6e4d85040c46f17742fe6f4807fd503088": "relis les quatre raisons du livre : la littérature et les échanges en font partie",
-        "8e467704b2c46aeaac027edb2312bdf86c5924c0ed43324117de89cc8f0b388b": "relis les quatre raisons du livre : les idées qui s'appuient sur elle en font partie",
-        "f752469192d4550de2e75be04d525519661f22615f838289cf21b8cfa1a596f9": "relis les quatre raisons du livre : le diagnostic d'un réseau qui apprend mal en fait partie"
+        "1af49ad69063de92d16743b72efe2d6e4d85040c46f17742fe6f4807fd503088": "relis les quatre raisons du §18.1 : la littérature et les échanges en font partie",
+        "8e467704b2c46aeaac027edb2312bdf86c5924c0ed43324117de89cc8f0b388b": "relis les quatre raisons du §18.1 : les idées qui s'appuient sur elle en font partie",
+        "f752469192d4550de2e75be04d525519661f22615f838289cf21b8cfa1a596f9": "relis les quatre raisons du §18.1 : le diagnostic d'un réseau qui apprend mal en fait partie"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
@@ -35788,7 +35852,7 @@
       "hash": "0e9abd58ca3a45c78709c4949bf8623d9b08ed1da2f11cac3804c890f1b57610",
       "kind": "bool",
       "mistakes": {
-        "b30124470482a2b96c3ff58e10d66eac5954692c5c22e6e89f6ef853c0109832": "relis la p. 714 : un poids sert à tous les exemples"
+        "b30124470482a2b96c3ff58e10d66eac5954692c5c22e6e89f6ef853c0109832": "relis le §18.2 : un poids sert à tous les exemples"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
@@ -35828,7 +35892,7 @@
       "hash": "188d958c6179f96d2e02111e44c08f17da5550163396499efa7b37426c9aea4f",
       "kind": "bool",
       "mistakes": {
-        "2bb4c0f6a0200aa32c59ebc7da98a62fc5a983ed23a712707bdd518fb01b66ed": "relis la fin du §18.2.2 : c'est justement le pari du livre, à petits pas"
+        "2bb4c0f6a0200aa32c59ebc7da98a62fc5a983ed23a712707bdd518fb01b66ed": "relis la fin du §18.2.2 : c'est justement le pari de la descente de gradient, à petits pas"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
@@ -35838,7 +35902,7 @@
       "mistakes": {
         "2911695cbfdfa56a12f4fe236c2c70192e72037a5e5e41b5581607f63d8cc668": "relis le ch. 17 : un réseau sans activation s'effondre",
         "788aa57311c8f663950c83a4e293ac1f0a5496a71efd61e6cf96b85ce93e2a57": "les activations usuelles ont une dérivée (presque) partout",
-        "df3e1b08f84588a150151c47e7873e72f6977856c8552938954aedca172716d9": "le livre remet les activations au §18.10"
+        "df3e1b08f84588a150151c47e7873e72f6977856c8552938954aedca172716d9": "les activations reviennent au §18.10"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
@@ -36088,7 +36152,7 @@
       "mistakes": {
         "63a4c7935b28ca133cf8aeae62c6e32656da298f63fd360e0adfc010108f5d3d": "le réseau finit par repartir : rien n'est cassé",
         "8ee30ff7f41556d74d46170246ceaa33dd093c050c5c85c3b9dba9d59ca3c604": "c'est un comportement de la surface de la loss",
-        "94b8c6ea02a219fd4c2d96b65d8b360fd99a6c72a7b80427072ecffc12404c87": "relis la p. 785 : le livre, d'après Dauphin et coll., penche pour une autre explication"
+        "94b8c6ea02a219fd4c2d96b65d8b360fd99a6c72a7b80427072ecffc12404c87": "relis le §18.11.1 : d'après Dauphin et coll., une autre explication est bien plus fréquente"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
@@ -36164,8 +36228,7 @@
       "kind": "str",
       "mistakes": {
         "2084dd3de6df8e932ed238109709537f5ff05ec573e6d14e489330e8dbe01f26": "plus de sigmoïdes, c'est plus de neurones qui peuvent saturer",
-        "30b7beece2ad7d2d4c95e7524b820c061c225a8e52678b87c906e05ebf6d7a1d": "il en manque une : relis les remèdes du §18.12.4",
-        "803d91a9435121e32f78c3317c4ed78a920c7ab2c4bcb76d80a8e050c9dd970c": "il en manque une : relis les remèdes proposés par le livre et par la fiche",
+        "803d91a9435121e32f78c3317c4ed78a920c7ab2c4bcb76d80a8e050c9dd970c": "il en manque une : relis les remèdes du §18.12.4",
         "9d6504862abeea3a8ddb16cf9b96a4864bd3d8217b10338d44f7f6805adcfa81": "il en manque une : relis la fin du §18.12.4",
         "ee95ae694657b54fe69348232465360d5ed6a3460de929a53226b816ccd04918": "un grand learning rate pousse les poids loin de 0"
       },
@@ -36375,37 +36438,57 @@
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
     "18.R3a": {
-      "hash": "aca4d921d75ce082019e9efc7d8e70a0fa95f29c6c72a6a2b9e9bc9121d6894f",
-      "kind": "str",
+      "decimals": 0,
+      "element_hashes": [
+        "b2ed9603a48501ace257d4bb5412454896d5e91ea93d6a7777b10644c5e7e28c",
+        "2cc62cb9a99e97f78686af9b3facf725cc732c006f578db46549141614f40d49"
+      ],
+      "hash": "0fb0af990df613ab8504c509f06e1e7a302504f4f72dc4d3ee8a73fec287dc6f",
+      "integer": true,
+      "kind": "array",
       "mistakes": {
-        "2dd9c86ca35e7f472a60e7860f16dd1c53399281ec6f5c15eef19f124869c246": "la loss ne dit pas ce que le modèle peut exprimer",
-        "a66585a2c3ec56689992a2a54c721d411846d01a8143ee7cf228ef702cab27b0": "la loss est ce qu'on minimise, pas la méthode"
+        "b4661f51a1fb98b7195482300332dcbee3c8e7c45d3f9d6d8ade7af0ec7e2a40": "les poids d'une couche relient ses entrées à ses neurones : le batch n'y apparaît pas",
+        "e4b47f78444573170b2567709067641f123ff723f72b91818f09dfd225d497e2": "une ligne par neurone de départ, une colonne par neurone d'arrivée : (n_in, n_out), pas l'inverse"
       },
+      "shape": [
+        2
+      ],
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
     "18.R3b": {
-      "hash": "c9fde66a4062922049058f59d3292d6f4bb4972cd83e57e6b1c2aa13e1b5e4e4",
-      "kind": "str",
+      "decimals": 0,
+      "element_hashes": [
+        "425c76112d88cb546e6b900d3c20338e4a0768093a2fdd9e3fac468f410932d0",
+        "98d97143e98f7d5de43e9d88e4840a5ba8bd6655e87ae06ef7ebac809d2f0f9f"
+      ],
+      "hash": "ef6159bf92c458d380077e29c52e757bad6e24d8816e9ab876295858e5deec95",
+      "integer": true,
+      "kind": "array",
       "mistakes": {
-        "08dcca68c819b30f9b4be0abf32511e198c9ca77508861163a48c958903f5914": "elle ne juge pas une solution, elle en cherche une",
-        "43de19e08e95a0fed00416f2f083f14673d4a5e2e213ce7525627dd8b9c35db6": "la descente ne change pas ce que le modèle peut exprimer"
+        "0785185cbeb5dedda027669ae94aa5b205a50865d682e83aab7d44843259897f": "Z a une colonne par neurone de la couche, pas par entrée",
+        "3e7ab36d87c392df99a1e73b9f53bf8f8e14710d609528aadd7c0e08b83afda8": "une ligne par exemple, une colonne par neurone : (n, n_out)"
       },
+      "shape": [
+        2
+      ],
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
     "18.R3c": {
-      "hash": "186b442ce85adb0f31f31c1203a8312e0d93c062caade87c13fe3c07b38b1bba",
-      "kind": "str",
+      "hash": "8157576d3c6ae580895ce10066e3395e84e2384a47092fd507232c5420b3ba5b",
+      "kind": "int",
+      "magnitude": 2,
       "mistakes": {
-        "2452ed617b63289fe472ceffb002a3ad5112a6592dc926376189a2f6cb0e81b9": "l'architecture ne juge pas une solution",
-        "f64dded9ede2afe7e561c5bf88369e4977ea98142e7b20536a99193773b987b2": "l'architecture ne cherche rien : elle fixe ce qui est possible"
+        "2e6d7ddd0d5947cf5c9afd325fb520dc62a60c0efa3326d09635fabcba8310ff": "le biais ne dépend pas du batch : un par neurone",
+        "b1ff580d30722d7b75041c967abdf5ba07adf6cad32d28a6703345bb2cd386d3": "un biais par neurone de la couche, pas par entrée"
       },
+      "sign": 1,
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
     "18.R3d": {
       "hash": "186dbe8e9e2a0278703c69ca1ba3c08f03593e15163d1f20052c4a73ef982ade",
       "kind": "bool",
       "mistakes": {
-        "0809438233f724e63f8a869cbd4efd4cc700ae2999cb8065b0d24668e64791a2": "ce qu'une représentation ne peut pas exprimer peut-il s'apprendre ? (ch. 11)"
+        "0809438233f724e63f8a869cbd4efd4cc700ae2999cb8065b0d24668e64791a2": "relis le ch. 16 : b, de forme (n_out,), est recopié sur chaque ligne de XW (la diffusion)"
       },
       "source": "chapitres/ch18_backprop/05_solutions.ipynb"
     },
