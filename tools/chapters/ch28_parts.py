@@ -271,7 +271,7 @@ Dans tes notes : qu'a-t-on changé dans chacun des deux autres essais ? Pourquoi
 
     Ex("28.21", "🐛", 2, 25, "Le transfert de style qui ne produisait que du gris",
        "trouver et corriger les quatre erreurs d'un script de transfert de style, guidé par des diagnostics enchaînés.",
-       "Ex 28.18, 28.11 · fiche §28.4.5, pièges ⚠️", tracks="C",
+       "Ex 28.18, 28.11 · fiche §28.4.5, tableau des pièges classiques", tracks="C",
        body=r"""Le script `style_transfer_buggy_21` part d'une image grise (c'est voulu) et devrait la transformer en une photo peinte. Il ne rend que du gris. La cellule suivante le définit et lance `diagnose_21`, quatre diagnostics enchaînés, chacun ne s'exécutant que si le précédent passe (une erreur peut en cacher une autre) : les pixels bougent-ils ? que reçoit la première couche ? quel est le rapport entre le terme de style et le terme de contenu au premier pas ? dans quelle plage finissent les pixels ?
 
 1. Écris dans `faulty_21` les lettres des lignes fautives (dans n'importe quel ordre). Il y en a **quatre**.

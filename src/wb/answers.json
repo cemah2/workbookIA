@@ -50504,7 +50504,7 @@
       "kind": "str",
       "mistakes": {
         "041cf01ea3ffd270a7700774756ef01d56fd8d3a4695962bed7ea54a6a88e0cc": "14 millions est la taille de la base ImageNet complète, pas du jeu d'entraînement d'ILSVRC",
-        "f76f05e204e4517dca70026de942c2afc3a97a9429abd722b374799d4273daed": "c'est le chiffre du livre, corrigé par la fiche (§28.2.1)"
+        "f76f05e204e4517dca70026de942c2afc3a97a9429abd722b374799d4273daed": "un demi-million est un chiffre faux qui circule : relis le §28.2.1"
       },
       "source": "chapitres/ch28_creatif/05_solutions.ipynb"
     },
@@ -50539,7 +50539,7 @@
       "hash": "7c321cc355c7fb3fdb3af448b394fd38e96fec750d550a458ad9d2cb88f5d500",
       "kind": "str",
       "mistakes": {
-        "4152ef56eae0ab47f591196d221a58fea00ff1df949b63d6b8a3555b03b9250c": "relis le §28.2.2 : des valeurs tirées au hasard entre −1 et 1",
+        "4152ef56eae0ab47f591196d221a58fea00ff1df949b63d6b8a3555b03b9250c": "une image noire allume peu de filtres, et une ReLU éteinte ne laisse pas passer de gradient",
         "9a1dcc79d466ddd564e2f2ca393d67581a6c13400a508ade98f15d1383a4539e": "c'est le deep dream qui part d'une photo, pas la visualisation d'un filtre"
       },
       "source": "chapitres/ch28_creatif/05_solutions.ipynb"
@@ -50776,7 +50776,7 @@
       "hash": "c3b2866b982b65aa0f38a3885865670f55c922f62481e9969b69d12e7c381f20",
       "kind": "bool",
       "mistakes": {
-        "744444bcbf1ee478cb08629ec77303f517977e98195671ca463f0c51f6427d6d": "relis l'encadré ⚠️ « personne ne sait vraiment » du §28.4.6 : Li et coll. nomment cette mesure"
+        "744444bcbf1ee478cb08629ec77303f517977e98195671ca463f0c51f6427d6d": "relis la fin du §28.4.1 : Li et coll. nomment cette mesure"
       },
       "source": "chapitres/ch28_creatif/05_solutions.ipynb"
     },
@@ -50800,8 +50800,8 @@
       "hash": "9f960359bb7c9d875216d6f559456592ab04643618372789e4bc4026aa2e05c7",
       "kind": "str",
       "mistakes": {
-        "394ba23579e6364406aaf7767c97ccae960beb309521456cd695f3e0f72d33d0": "toutes les couches, c'est le choix du livre pour le style",
-        "a0a3b5657c2f4192762c86be2d975ceec982672caad2f3f99d2fc399e59e987b": "c'est le choix du code de Chollet, pas celui du livre"
+        "394ba23579e6364406aaf7767c97ccae960beb309521456cd695f3e0f72d33d0": "toutes les couches, c'est un choix de couches de style, pas de contenu",
+        "a0a3b5657c2f4192762c86be2d975ceec982672caad2f3f99d2fc399e59e987b": "bloc 5, conv 2 est une couche profonde : elle ne garde que la disposition"
       },
       "source": "chapitres/ch28_creatif/05_solutions.ipynb"
     },
@@ -50826,7 +50826,7 @@
       "hash": "37e608d47ad2c1d21fa8cc2953e8d56966b16253dd4c6ca77df9e9c1d6b46da2",
       "kind": "str",
       "mistakes": {
-        "8bb06dcbddc6f80f9f4406792848a72de398f7a394ffc7e691b1db76517f6336": "relis le §28.4.5 : le livre prend le style sur toutes les convolutions"
+        "8bb06dcbddc6f80f9f4406792848a72de398f7a394ffc7e691b1db76517f6336": "une seule couche ne capte que les motifs de la taille de son champ récepteur"
       },
       "source": "chapitres/ch28_creatif/05_solutions.ipynb"
     },
@@ -50869,7 +50869,7 @@
       "hash": "0ac416a7410ca42f63a48bb0f4eff319674184d02058b06912b0b0ad19d35941",
       "kind": "str",
       "mistakes": {
-        "be6bf61f4dbe88916c53c98665de69e43fa15035c01bf698b1bd3e2c9ab01154": "relis le §28.5 : « le mot suivant le plus probable »"
+        "be6bf61f4dbe88916c53c98665de69e43fa15035c01bf698b1bd3e2c9ab01154": "tirer au hasard, c'est échantillonner ; le glouton prend le maximum"
       },
       "source": "chapitres/ch28_creatif/05_solutions.ipynb"
     },

@@ -22,7 +22,7 @@ Dans tout le chapitre, le réseau sert d'instrument de mesure : demande-toi ce q
 </details>
 <details><summary>Indice 3</summary>
 
-a) **Faux** : seuls les pixels de l'image changent, les poids sont gelés. Pour b), additionne les convolutions des cinq blocs (2, 2, 3, 3, 3) et les couches denses. Pour c), qu'est-ce qu'un réseau entraîné sur des photos a appris ? Pour d) et e), l'encadré ⚠️ du §28.2.1 donne les chiffres.
+a) **Faux** : seuls les pixels de l'image changent, les poids sont gelés. Pour b), additionne les convolutions des cinq blocs (2, 2, 3, 3, 3) et les couches denses. Pour c), qu'est-ce qu'un réseau entraîné sur des photos a appris ? Pour d) et e), le §28.2.1 donne le chiffre.
 
 </details>
 
@@ -138,7 +138,7 @@ a) **A** : $i$ et $j$ parcourent les filtres, d'où une matrice $C \times C$. Po
 
 <details><summary>Indice 1</summary>
 
-Relis le §28.4.3 de la fiche et ses deux encadrés ⚠️.
+Relis le §28.4.3 (annexe du §28.4) : pourquoi des carrés, et ce que fait `F.mse_loss`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -174,7 +174,7 @@ a) **B** : toutes les convolutions de VGG16. Pour b), divise le poids du style p
 
 <details><summary>Indice 1</summary>
 
-Relis le §28.5 de la fiche, ses encadrés ⚠️ et l'encadré 🧮 sur la température.
+Relis le §28.5 de la fiche (le glouton) et l'encadré 🧮 sur la température.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -715,7 +715,7 @@ Une erreur pixel moyenne d'environ 0,005 correspond à une image presque identiq
 
 <details><summary>Indice 1</summary>
 
-Relis le §28.4.5 de la fiche (le point de départ, les poids) et ✏️ 28.4.
+Relis le §28.4.5 et « Le transfert de style en pratique » (annexe du §28.4 : le point de départ, les poids) et ✏️ 28.4.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -733,7 +733,7 @@ a) **A** : c'est le seul essai dont la courbe de contenu existe dès le pas 0 (l
 
 <details><summary>Indice 1</summary>
 
-Relis les pièges ⚠️ de la fiche : ils listent les erreurs classiques d'une optimisation d'image.
+Relis le tableau des pièges classiques de la fiche : il liste les erreurs d'une optimisation d'image.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -797,7 +797,7 @@ for step in range(steps + 1):
 
 <details><summary>Indice 1</summary>
 
-Relis le §28.4.5 de la fiche (les quatre remarques pratiques).
+Relis le §28.4.5 et « Le transfert de style en pratique » (annexe du §28.4).
 
 </details>
 <details><summary>Indice 2</summary>

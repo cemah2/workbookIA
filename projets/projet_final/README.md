@@ -33,7 +33,7 @@ Le score brut compte peu. Ce qui compte, c'est la démarche, et qu'on puisse la 
 
 ## Choisir ton dataset
 
-Tu l'as préparé au ch. 29 : le pitch de cinq lignes (🗣️ 29.4) et la data card avec son téléchargement vérifié (🛠️ 29.15). Si tu ne l'as pas fait, fais-le d'abord : PF.1 et PF.2 en partent. La fiche du ch. 29 (§29.1, « Au-delà du livre : auditer un dataset », « documenter et télécharger ») et ⚖️ 29.5 donnent la liste de vérifications.
+Tu l'as préparé au ch. 29 : le pitch de cinq lignes (🗣️ 29.4) et la data card avec son téléchargement vérifié (🛠️ 29.15). Si tu ne l'as pas fait, fais-le d'abord : PF.1 et PF.2 en partent. La fiche du ch. 29 (§29.1, §29.6 « Auditer un dataset », §29.8 « Documenter et télécharger », et sa check-list `chapitres/ch29_datasets/figures/checklist_dataset.png`) et ⚖️ 29.5 donnent la liste de vérifications.
 
 **Les règles**
 
