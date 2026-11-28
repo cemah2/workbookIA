@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "src")]
 OUT = ROOT / "data" / "precomputed" / "chB1"
 
-PER_CLASS, SIZE, BATCH, LR, STEPS, CHECKPOINT, SEED = 100, 96, 32, 3e-4, 128, 8, 7
+PER_CLASS, SIZE, BATCH, LR, STEPS, CHECKPOINT, SEED = 100, 96, 32, 2e-5, 160, 10, 7
 PHOTOS = ("flower", "china")
 
 
