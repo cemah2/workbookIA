@@ -167,9 +167,13 @@ df.nunique()                    # and: 1 distinct value = a constant column (§1
 ```
 
 **1. Formats.** Des nombres lus comme du texte trahissent une virgule décimale, une unité collée (« 12 kg ») ou une marque d'absence inconnue (« ? ») : `read_csv` accepte `decimal` et `na_values`.
+
 **2. Orthographes.** `"Adelie"` et `"Adelie "` sont deux catégories pour un ordinateur : on uniformise, puis on recompte avec `value_counts()`.
+
 **3. Doublons.** Une ligne copiée pèse deux fois ; on compare sur ce qui identifie un exemple (dans les manchots bruts, la paire identifiant-saison).
+
 **4. Valeurs manquantes.** Une case vide, un « ? » ou une **valeur sentinelle** (*sentinel value* : −999, 0 pour une masse) ; et `x == np.nan` est toujours faux, d'où `isna()`.
+
 **5. Points aberrants.** Un **point aberrant** (ch. 9) est une valeur très loin des autres : on le repère, puis on cherche sa cause.
 
 <details>
@@ -192,7 +196,7 @@ Deux règles les repèrent : un $|z|$ supérieur à 3 (ch. 2), pour des données
 
 Repérer n'est pas supprimer : une virgule perdue (un bec de 395 mm au lieu de 39,5) se corrige ; une valeur rare mais vraie (un district très riche) se garde, avec des outils qui la supportent (une mise à l'échelle robuste, §12.5 ; une loss de Huber, ch. 9).
 
-**Les valeurs manquantes : supprimer ou imputer ?** Trois options :
+**Les valeurs manquantes : supprimer ou imputer ?**
 - **supprimer les lignes** incomplètes (`dropna()`), ou la **colonne** si elle manque presque partout : simple, mais on perd des exemples, et pas au hasard si les valeurs manquent plus souvent dans certains groupes (⚖️ 12.10) ;
 - **imputer** (*imputation*) : remplacer chaque valeur manquante par la **moyenne** de la colonne, sa **médiane** (plus robuste), sa valeur la **plus fréquente** ou une **constante**. La statistique s'apprend sur l'**entraînement** (`SimpleImputer`, 🔨 12.18) ; imputer avec la moyenne de tout le dataset est une fuite. *Mini-exemple :* une colonne vaut 2, NaN, 4, 9 et NaN sur l'entraînement ; la moyenne des valeurs observées vaut 5, leur médiane 4. Avec la médiane, les deux NaN deviennent 4, et toute valeur manquante du test deviendra 4 aussi.
 
@@ -307,7 +311,7 @@ Une sélection se rejoue comme toute préparation, et celle qui regarde la **cib
 
 ## 12.7 · La réduction de dimension ⏩
 
-La **réduction de dimension** (*dimensionality reduction*) fabrique de **nouvelles** features, moins nombreuses, en combinant les anciennes, comme l'indice de masse corporelle résume une taille et une masse. Sauf redondance exacte, on perd un peu d'information, ce que mesure l'erreur de reconstruction du §12.7.1.
+La **réduction de dimension** (*dimensionality reduction*) fabrique de **nouvelles** features, moins nombreuses, en combinant les anciennes, comme l'indice de masse corporelle (IMC) résume une taille et une masse. Sauf redondance exacte, on perd un peu d'information, ce que mesure l'erreur de reconstruction du §12.7.1.
 
 ### 12.7.1 · L'analyse en composantes principales (PCA) ⏩
 
@@ -530,7 +534,7 @@ Avant de nettoyer, il faut souvent **assembler** plusieurs tables (des ventes et
 
 ## 12.13 · Fabriquer des features
 
-Nettoyer et mettre à l'échelle ne crée aucune information. **Fabriquer** des features (*feature engineering*) en crée, à partir de ce qu'on sait du problème, et aide souvent plus qu'un modèle plus gros. Cinq gestes couvrent l'essentiel :
+Nettoyer et mettre à l'échelle ne crée aucune information. Fabriquer des features, le **feature engineering** (ch. 1), en crée à partir de ce qu'on sait du problème, et aide souvent plus qu'un modèle plus gros. Cinq gestes couvrent l'essentiel :
 
 - **le logarithme d'une variable asymétrique** (un prix, un revenu, une population) : $\log(1 + x)$ ramène une longue traîne vers une forme plus symétrique, et un écart de 10 % pèse pareil en bas et en haut de l'échelle ;
 - **un rapport** : la masse divisée par la longueur, un revenu par personne, des pièces par logement. Un modèle linéaire ne fabrique pas seul un rapport ; un arbre en a besoin de nombreuses séparations ;

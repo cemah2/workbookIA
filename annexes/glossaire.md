@@ -553,6 +553,8 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | erreur de reconstruction | reconstruction error | la moyenne des distances au carré entre un exemple et sa reconstruction à partir de $k$ composantes | 12 |
 | whitening | blanchiment | diviser les coordonnées d'une PCA par la racine de leur variance : features non corrélées et de variance 1 | 12 |
 | t-SNE, UMAP | t-distributed stochastic neighbor embedding, uniform manifold approximation and projection | deux méthodes non linéaires pour voir des données de grande dimension en 2D, en gardant les voisinages ; les distances entre groupes n'y ont pas de sens | 12 |
+| trustworthiness | fiabilité des voisinages | score de 0 à 1 d'une carte en 2D : à peu près la part des voisins d'un point sur la carte qui étaient déjà ses voisins dans l'espace d'origine (`sklearn.manifold.trustworthiness`) | 12 |
+| découpage en classes | binning | remplacer une feature numérique par sa tranche (un âge en classes) ; des seuils fixés d'avance ne demandent pas de `fit`, des quantiles appris sur l'entraînement si (`KBinsDiscretizer`) | 12 |
 | cross fitting | ajustement croisé | encoder chaque ligne avec des statistiques calculées sur les autres folds (`TargetEncoder`), pour qu'elle n'entre pas dans son propre encodage | 12 |
 | jointure | join, merge | associer les lignes de deux tables qui partagent une clé (`merge`, `JOIN`) ; interne par défaut, à gauche avec `how="left"` | 12 |
 | tableau croisé | pivot table | une ligne par valeur d'une clé, une colonne par valeur d'une autre, une statistique dans chaque case (`pivot_table`) | 12 |

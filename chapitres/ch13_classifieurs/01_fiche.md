@@ -482,7 +482,7 @@ Le tableau compare les cinq classifieurs du chapitre, pour $n$ exemples de $p$ f
 
 ## Guide de lecture et de travail
 
-**Lecture.** Toutes les sections numérotées sont marquées ⏩ : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
+**Lecture.** Toutes les sections sont marquées ⏩ (la 13.2.1 comprise) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
 
 **Parcours rapide.** Les quiz, les rappels, 13.1, 13.2, 13.10, 13.11, puis dans le notebook 13.12, 13.31, 13.13, 13.14, 13.16, 13.19, 13.23, 13.30 et 13.33, et l'entretien. Les autres parcours : `docs/PARCOURS.md`.
 

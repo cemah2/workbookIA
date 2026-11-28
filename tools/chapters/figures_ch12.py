@@ -9,7 +9,10 @@ cloud before and after min-max scaling and standardisation, one outlier against 
 univariate and the multivariate min-max of three feature ranges, the projection of a correlated
 cloud on the horizontal axis and on its principal axis, the explained variance of a synthetic
 dataset, whitening, the "eigen-digits" of scikit-learn's small 8x8 digits (load_digits, shipped with
-scikit-learn) and their reconstructions, and the same digits seen by PCA, t-SNE and UMAP. None of them
+scikit-learn) and their reconstructions, and the same digits seen by PCA, t-SNE and UMAP. V4 (session 80) adds
+the one-hot vectors at the vertices of a triangle (onehot_sommets.png), the GIF of the line that turns around a
+cloud while the variance of the projections is traced (anim_droite_tourne.gif and its PNG twin), and five Anki
+images without captions (anki_*.png). None of them
 uses the data of an exercise (no penguins, no California, no MNIST, no traffic): the notebook
 exercises 12.11 to 12.33 and the paper exercises use other data and other numbers.
 """
