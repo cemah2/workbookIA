@@ -320,7 +320,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Qu'est-ce qu'un neurone ReLU “mort” ? Comment le détecter, et comment l'éviter ? »
 
 ### 17.E3 — Softmax ou sigmoïde en sortie : multi-classe contre multi-étiquette 💼 ★★ ⏱️ 10 min
-*Fiche §17.8, section sur le choix d'une activation · parcours R*
+*Fiche §17.8, §17.10 · parcours R*
 
 « Votre modèle doit attribuer des sujets à des articles de presse ; un article peut avoir plusieurs sujets. Softmax ou sigmoïde en sortie ? Et pour reconnaître un chiffre manuscrit ? Où se calcule la softmax dans PyTorch ? »
 

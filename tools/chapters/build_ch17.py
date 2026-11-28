@@ -1830,6 +1830,12 @@ for _part in PARTS:
         assert "run_mylearn_tests" not in _ex.check + _ex.solution, _ex.id
         assert "livre" not in (_ex.body + _ex.title + _ex.prereq + _ex.record).lower(), _ex.id
 _BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+_FAMILY_14 = (
+    '\nif written(lambda: mylearn.nn.activations.gelu([1.0])) and written(lambda: mylearn.nn.activations.relu([1.0])):\n'
+    '    print("Bilan de 17.12 à 17.14 : les tests de propriétés de toute la famille élément par élément")\n'
+    '    run_pytest_group(TEST_ACTIVATIONS, "elementwise"{impl})')
+_BY_ID["17.14"].check += _FAMILY_14.format(impl="")
+_BY_ID["17.14"].solution += _FAMILY_14.format(impl=', impl="ref"')
 
 # ---- mise en bouche (A4-18) -------------------------------------------------
 TEASER = r'''# Mise en bouche (provided, not graded): one small network, three activations
@@ -1871,8 +1877,8 @@ def teaser_cells() -> list:
 # ---- « combien de coudes ? » after 🔮 17.11 (A4-14) -------------------------
 KINKS_MD = ("### 🎛️ Combien de coudes ? (manipulation, rien à écrire)\n\n"
             "Un réseau 1-n-1 : une entrée $x$, $n$ neurones ReLU cachés, une sortie sans activation, aux poids tirés "
-            "au hasard. Le curseur `n_neurons` règle $n$ (1 à 8), `seed` tire d'autres poids, la case "
-            "`no_activation` retire les ReLU. Chaque coude de la sortie porte le numéro du neurone qui le crée : "
+            "au hasard (le biais de sortie est réglé pour que la sortie vaille 0 en $x = 0$). Le curseur "
+            "`n_neurons` règle $n$ (1 à 8), `seed` tire d'autres poids, la case `no_activation` retire les ReLU. Chaque coude de la sortie porte le numéro du neurone qui le crée : "
             "là où **sa** pré-activation $w_k x + b_k$ change de signe. Cherche combien de coudes peut avoir la "
             "sortie de $n$ neurones (et pourquoi parfois moins), puis coche `no_activation` et fais varier $n$. "
             "Trois réglages, au-delà de la règle des deux curseurs : le storyboard (audit A4-14) les réunit pour "
@@ -1881,24 +1887,23 @@ KINKS_MD = ("### 🎛️ Combien de coudes ? (manipulation, rien à écrire)\n\n
             "poids ; sans activation, une droite, quel que soit $n$.*")
 KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
     """Output of a 1-n-1 ReLU network with random weights; each kink is labelled with the neuron that makes it."""
-    rng = np.random.default_rng(1714 + seed)
+    rng = np.random.default_rng(1788 + seed)
     w = rng.choice([-1.0, 1.0], 8) * rng.uniform(0.5, 1.5, 8)
     kinks = rng.permutation(np.linspace(-2.5, 2.5, 8)) + rng.uniform(-0.2, 0.2, 8)   # where w x + b changes sign
     b, v = -w * kinks, rng.choice([-1.0, 1.0], 8) * rng.uniform(0.4, 1.2, 8)
+    w, b, v = w[:n_neurons], b[:n_neurons], v[:n_neurons]
+    act = (lambda z: z) if no_activation else (lambda z: np.maximum(z, 0.0))
+    c = -float(act(b) @ v)                               # the output bias: the output is 0 at x = 0
     x = np.linspace(-3, 3, 601)
-    z = np.outer(x, w[:n_neurons]) + b[:n_neurons]      # (601, n) pre-activations
-    a = z if no_activation else np.maximum(z, 0.0)
-    y = a @ v[:n_neurons]
-    ax.plot(x, y, color="#2a78d6", lw=2.4)
+    ax.plot(x, act(np.outer(x, w) + b) @ v + c, color="#2a78d6", lw=2.4)
     if not no_activation:
         for k in range(n_neurons):
-            yk = float(np.maximum(kinks[k] * w[:n_neurons] + b[:n_neurons], 0.0) @ v[:n_neurons])
+            yk = float(act(kinks[k] * w + b) @ v + c)
             ax.plot([kinks[k]], [yk], "o", ms=12, mfc="white", mec="#2a78d6", mew=1.5, zorder=4)
             ax.text(kinks[k], yk, str(k + 1), ha="center", va="center", fontsize=8.5, color="#2a78d6", zorder=5)
     ax.set_xlim(-3, 3)
-    ax.set_ylim(-5, 5)
+    ax.set_ylim(-5.5, 5.5)
     ax.axhline(0, color="#c9c8c4", lw=0.8)
-    ax.set_title("sans activation : une droite" if no_activation else f"{n_neurons} neurone(s) ReLU", fontsize=10)
     ax.set_xlabel("x")
 
 
@@ -1952,8 +1957,7 @@ def draw_saturation(ax, spread=1.0, activation="sigmoid", layers=10):
     ax.set_xlim(-20, 20)
     ax.set_ylim(0, 1.75)
     ax.set_yticks([])
-    ax.set_xlabel("pré-activation z")
-    ax.set_title(f"{activation} (courbe noire)", fontsize=10)
+    ax.set_xlabel("pré-activation z (courbe noire : l'activation)")
     mean = float(slope.mean())
     ax.text(0.02, 0.97, f"pentes < 0,05 : {100 * np.mean(slope < 0.05):.0f} %\npente moyenne : {mean:.3f}\n"
                         f"sur {layers} couches : {mean ** layers:.1e}".replace(".", ","),

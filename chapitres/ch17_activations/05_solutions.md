@@ -17,7 +17,7 @@ a) **"(32, 10)"** : une activation élément par élément garde la forme. b) **
 **À retenir** : `f(Z)` a la forme de `Z` ; une activation est une fonction de $\mathbb{R}$ dans $\mathbb{R}$, appliquée case par case.
 
 ### 17.Q3 — Linéaire ou non linéaire ? Classer six courbes
-**"LLNNNL"** : $-2z$ et $z/3 + 4$ sont des droites (la seconde est « affine » pour un mathématicien, « linéaire » au sens du livre) ; l'escalier a des sauts, $|z|$ et ReLU un coude ; la sixième fonction est écrite en deux morceaux, mais les deux suivent la même formule $0{,}5z$ : c'est une seule droite.
+**"LLNNNL"** : $-2z$ et $z/3 + 4$ sont des droites (la seconde est « affine » pour un mathématicien, « linéaire » au sens de la fiche) ; l'escalier a des sauts, $|z|$ et ReLU un coude ; la sixième fonction est écrite en deux morceaux, mais les deux suivent la même formule $0{,}5z$ : c'est une seule droite.
 **À retenir** : on juge la **courbe**, pas l'écriture ; une droite qui ne passe pas par l'origine fait s'effondrer le réseau comme une autre.
 
 ### 17.Q4 — Pourquoi une activation doit-elle donner une seule valeur par entrée ?
@@ -25,14 +25,14 @@ a) **Faux** : la verticale $z = 0$ coupe le cercle en deux points ; le neurone n
 **À retenir** : une activation doit être une fonction (une valeur par entrée) ; elle n'a pas besoin d'être continue.
 
 ### 17.Q5 — Marche unité, Heaviside, signe : les distinguer
-a) **0** : à gauche du seuil 0. b) **1** : au seuil, le livre et ta librairie prennent la valeur de droite. c) **0** : `np.sign` suit la variante des mathématiciens, $\mathrm{sign}(0) = 0$. d) **1** : `step(z, low=-1)` suit la convention de la marche unité, et rend `high` dès que $z \ge 0$ ; ce n'est pas la variante de `np.sign`. e) **Vrai** : une marche est plate de chaque côté du seuil, et n'a pas de dérivée au seuil.
+a) **0** : à gauche du seuil 0. b) **1** : au seuil, ta librairie prend la valeur de droite. c) **0** : `np.sign` suit la variante des mathématiciens, $\mathrm{sign}(0) = 0$. d) **1** : `step(z, low=-1)` suit la convention de la marche unité, et rend `high` dès que $z \ge 0$ ; ce n'est pas la variante de `np.sign`. e) **Vrai** : une marche est plate de chaque côté du seuil, et n'a pas de dérivée au seuil.
 **À retenir** : Heaviside = marche unité de seuil 0 ; la fonction signe a deux variantes en 0, et il faut savoir laquelle on utilise.
 
 ### 17.Q6 — ReLU, leaky, paramétrique, décalée : qui fait quoi ?
 a) **−0,3** : $0{,}1 \times (-3)$. b) **A** : la pente des entrées négatives est un paramètre appris par rétropropagation (He et coll., 2015). c) **−2** : $\max(-3, -2)$. d) **Faux** : une pente 1 des deux côtés donne l'identité, qui s'effondre dans la couche suivante. e) **0** : PyTorch prend $\mathrm{ReLU}'(0) = 0$.
 **À retenir** : leaky = pente fixe, PReLU = pente apprise, décalée = coude déplacé ; jamais une pente 1.
 
-### 17.Q7 — Maxout et ReLU bruitée
+### 17.Q7 — Maxout et ReLU bruitée (facultatif)
 a) **1** : en $z = -3$, les trois droites valent $-1{,}5$, $-7$ et $1$. b) **3** : en $z = 2$, elles valent $1$, $3$ et $-4$. c) **2** : $\max(0, z)$, le maximum de la droite nulle et de l'identité. d) **Faux** : le bruit est tiré à chaque passe.
 **À retenir** : un maxout garde, en chaque point, la plus haute de ses droites ; deux droites suffisent pour ReLU ou $|z|$.
 
@@ -44,7 +44,7 @@ a) **"22G0G0"** : la sigmoïde et tanh deviennent plates des deux côtés ; ReLU
 a) **−0,1888** : $-0{,}5 \times \sigma(-0{,}5) = -0{,}5 \times 0{,}3775$. b) **Faux** : SiLU descend sous 0 pour $z$ négatif (jusqu'à environ $-0{,}28$), puis remonte vers 0. c) **0,8413** : $1 \times \Phi(1)$. d) **A** : pour $\beta$ très grand, $\sigma(\beta z)$ devient une marche, et $z\,\sigma(\beta z)$ tend vers $\max(0, z)$. e) **D** : $\sigma(0) = 1/2$, et $\mathrm{swish}_0(z) = z/2$, une droite.
 **À retenir** : swish$_\beta$ interpole entre $z/2$ ($\beta = 0$) et ReLU ($\beta \to \infty$) ; SiLU est le cas $\beta = 1$, GELU remplace $\sigma$ par $\Phi$.
 
-### 17.Q10 — Reconnaître les courbes de la figure 17.22
+### 17.Q10 — Reconnaître six courbes de la galerie
 **"BEFDAC"** : courbe 1, une courbe en S de $-1$ à 1 : tanh (B) ; courbe 2, qui descend sous 0 puis remonte vers 0 : SiLU (E) ; courbe 3, un coude net et une pente faible à gauche : la leaky ReLU de pente 0,2 (F) ; courbe 4, qui tend vers $-1$ sans coude : ELU (D) ; courbe 5, une courbe en S de 0 à 1 : la sigmoïde (A) ; courbe 6, toujours positive : softplus (C).
 **À retenir** : regarde d'abord ce que fait la courbe pour $z$ négatif : 0, $-1$, une pente, ou un creux.
 
@@ -112,7 +112,7 @@ a) **0** : $z = 0{,}3$ est sur un palier. b) **Faux** : la règle du perceptron 
 **Erreurs fréquentes** : oublier le facteur $-1$ de la dérivée de $e^{-z}$ (un signe faux) ; écrire $\tanh' = 1 - \tanh$ ; confondre $\mathrm{softplus}' = \sigma$ et $\sigma'$ ; dans 4, dériver $\sigma(1 - \sigma)$ comme si $\sigma$ était une constante.
 **Variante** : $\sigma'(\ln 4) = \frac45 \cdot \frac15 = $ **0,16**, et $\tanh'(\ln 3) = 1 - (\frac{3 - 1/3}{3 + 1/3})^2 = 1 - 0{,}8^2 = $ **0,36** ; on vérifie $\tanh'(\ln 3) = 4\sigma'(2\ln 3) = 4 \cdot \frac{9}{10} \cdot \frac{1}{10} = 0{,}36$.
 
-### Ex 17.5 — Maxout et ReLU : construire |x|, une cuvette et une bosse ✏️
+### Ex 17.5 — Maxout et ReLU : construire |x|, une cuvette et une bosse (facultatif) ✏️
 **Réponses** : a) **[−0,2 ; 1,4]** ; b) **−0,6** ; c) **[1 ; −2 ; 1]** ; d) **Faux**.
 **Démarche** : les intersections deux à deux : $-2z - 1 = 0{,}5z - 0{,}5$ en $z = -0{,}2$ (valeur $-0{,}6$, la troisième droite y vaut $-4{,}6$ : coude) ; $0{,}5z - 0{,}5 = 3z - 4$ en $z = 1{,}4$ (valeur $0{,}2$, la première y vaut $-3{,}8$ : coude) ; $-2z - 1 = 3z - 4$ en $z = 0{,}6$ (valeur $-2{,}2$), mais la deuxième droite y vaut $-0{,}2$, au-dessus : ce n'est pas un point de l'enveloppe. La cuvette suit $-2z - 1$ jusqu'à $-0{,}2$, puis $0{,}5z - 0{,}5$ jusqu'à $1{,}4$, puis $3z - 4$ ; elle est croissante après le premier coude, donc son minimum est $-0{,}6$, au premier coude. Pour c), le chapeau a la pente 0, puis $+1$ sur $[-1, 0]$, $-1$ sur $[0, 1]$, et 0 après : il faut ajouter $+1$ de pente en $-1$, $-2$ en 0, $+1$ en 1.
 **Dans ta copie** : 1. $|z| = \max(z, -z) = \mathrm{ReLU}(z) + \mathrm{ReLU}(-z)$. 3. Si $f = \max_k g_k$ avec $g_k$ affines, pour $0 \le t \le 1$ : $g_k(tu + (1 - t)v) = t\,g_k(u) + (1 - t)\,g_k(v) \le t\,f(u) + (1 - t)\,f(v)$ pour chaque $k$, donc aussi pour leur maximum : $f$ est convexe. Une bosse n'est pas convexe ($h(0) = 1 > \frac12(h(-1) + h(1)) = 0$), donc aucun maximum de droites ne la donne. 4. Avec plusieurs neurones : une **différence** de deux maxouts, ou une combinaison de ReLU à coefficients de signes différents (c)) ; c'est ce que fait une couche de sortie qui combine des neurones cachés.
@@ -122,7 +122,7 @@ a) **0** : $z = 0{,}3$ est sur un palier. b) **Faux** : la règle du perceptron 
 ### Ex 17.6 — Softmax à la main : translation, température, rapports ✏️
 **Réponses** : a) **2,01** ; b) **0,241** ; c) **0,241** ; d) **0,859** ; e) **0,167** ; f) **4,06**.
 **Démarche** : a) $e^{0{,}8 - 0{,}1} = e^{0{,}7} = 2{,}0138$. b) Les six exponentielles : $1{,}3499$ ; $1{,}1052$ ; $2{,}2255$ ; $1{,}4918$ ; $1{,}2214$ ; $1{,}8221$, de somme $9{,}2159$ : $p_C = 2{,}2255 / 9{,}2159 = 0{,}2415$. c) Un décalage commun ne change rien. d) Les scores divisés par 0,1 : $3, 1, 8, 4, 2, 6$ ; $e^{8} = 2\,981$ sur une somme de $3\,469$ : $0{,}859$. e) Quand $T \to \infty$, tous les $z_j/T$ tendent vers 0 et la distribution vers l'uniforme : $1/6$. f) $e^{2 \times 0{,}7} = e^{1{,}4} = 4{,}055$ : le carré de a).
-**Dans ta copie** : le rapport vaut 2,01, un peu **plus** de 2, alors que le livre écrit « un peu moins de 2 fois » (p. 701). Les grands scores semblent « beaucoup réduits » parce que la softmax les compare à la somme de **toutes** les exponentielles : $0{,}8$ devient $0{,}24$ ; les petits scores sont à peine changés parce que leurs exponentielles, proches de 1, sont divisées par une somme proche de 9, qui ramène tout autour de $1/6 \approx 0{,}17$ : $0{,}1$ devient $0{,}12$. Les écarts entre classes, eux, sont écrasés, car les scores sont tous proches les uns des autres.
+**Dans ta copie** : le rapport vaut 2,01, un peu **plus** de 2, et non « un peu moins de 2 fois », comme on l'estimerait à l'œil sur des barres. Les grands scores semblent « beaucoup réduits » parce que la softmax les compare à la somme de **toutes** les exponentielles : $0{,}8$ devient $0{,}24$ ; les petits scores sont à peine changés parce que leurs exponentielles, proches de 1, sont divisées par une somme proche de 9, qui ramène tout autour de $1/6 \approx 0{,}17$ : $0{,}1$ devient $0{,}12$. Les écarts entre classes, eux, sont écrasés, car les scores sont tous proches les uns des autres.
 **Erreurs fréquentes** : comparer les scores bruts ($0{,}8 / 0{,}1 = 8$) ; normaliser les scores sans exponentielle ($0{,}8 / 2{,}4 = 0{,}33$) ; multiplier par $T$ au lieu de diviser ($0{,}173$) ; doubler le rapport au lieu de l'élever au carré ($4{,}03$).
 **Variante** : pour trois scores $1, 0, -1$, $p_1 = e / (e + 1 + e^{-1}) = $ **0,665** ; à $T = 2$, $p_1 = e^{0{,}5} / (e^{0{,}5} + 1 + e^{-0{,}5}) = $ **0,506**.
 
@@ -239,7 +239,7 @@ a) **0** : $z = 0{,}3$ est sur un palier. b) **Faux** : la règle du perceptron 
 **Erreurs fréquentes** : corriger (1) en écrêtant les logits avec `np.clip` (on perd l'information) ; corriger (3) avec `np.log(proba + 1e-12)` (la loss est finie mais fausse : elle plafonne à 27,6 au lieu de suivre l'écart réel) ; appliquer `tanh_derivative` de ta librairie à `h` (la même erreur que (4)).
 **Variante** : avec des logits de l'ordre de 50 au lieu de 1 000, les erreurs (1) et (3) **disparaissent** ($e^{50}$ ne déborde pas, et aucune probabilité ne s'arrondit à 0) : seules (2) et (4) restent visibles, ce qui montre pourquoi un test de stabilité doit utiliser des valeurs extrêmes.
 
-### Ex 17.18 — Reproduire la galerie de la figure 17.22, dérivées comprises 🎨
+### Ex 17.18 — Reproduire la galerie, dérivées comprises 🎨
 **Réponses** : a) **−1,28** ; b) **−0,170** ; c) **1,129** ; d) **2,40**.
 **Démarche** : une grille de 2 × 5 graphiques, `f` et `f′` de `get_activation` pour chaque nom ; puis une grille fine de $-4$ à $4$ au pas de $10^{-5}$, `np.argmin` et `np.min` pour le minimum de SiLU et celui de GELU, `np.max` pour la dérivée de GELU, `np.argmax` sur la partie $z > 0$ pour la dérivée de SiLU. Les valeurs exactes : SiLU atteint $-0{,}2785$ en $z = -1{,}2785$ ; GELU $-0{,}1700$ en $z = -0{,}7518$ ; la dérivée de GELU culmine à $1{,}1289$ en $z = \sqrt{2}$, celle de SiLU à $1{,}0998$ en $z = 2{,}3994$.
 **Dans tes notes** : SiLU et GELU ont une dérivée qui dépasse 1 (de 10 % et 13 % au plus) ; les autres restent sous 1 (ReLU, leaky, ELU avec $\alpha \le 1$, l'identité et tanh, en 0, l'atteignent). Un gradient qui traverse des neurones actifs n'est donc pas réduit par leurs pentes, alors que celle de la sigmoïde apporte un facteur d'au plus 1/4 à chaque couche.

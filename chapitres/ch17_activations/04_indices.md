@@ -35,12 +35,12 @@ Relis le §17.2.1 de la fiche : un nombre en entrée, un nombre en sortie, appli
 </details>
 <details><summary>Indice 2</summary>
 
-« Élément par élément » veut dire que chaque case du résultat ne dépend que de la case correspondante de l'entrée. Pour c), le livre donne un synonyme dès la première phrase du §17.2.1.
+« Élément par élément » veut dire que chaque case du résultat ne dépend que de la case correspondante de l'entrée. Pour c), la fiche donne un synonyme dès la première phrase du §17.2.1.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) `np.tanh` d'un tableau `(32, 10)` rend un tableau de la même forme : l'activation ne réduit aucun axe ; écris cette forme entre guillemets. b) Le livre dit ce qu'on fait « en pratique » pour une couche. c) Cherche le nom que le livre met entre parenthèses. d) Compare avec la softmax du §17.8, qui, elle, regarde toute la ligne.
+a) `np.tanh` d'un tableau `(32, 10)` rend un tableau de la même forme : l'activation ne réduit aucun axe ; écris cette forme entre guillemets. b) La fiche dit ce qu'on fait « en pratique » pour une couche (§17.2.1, « Une par couche »). c) Cherche le nom que la fiche donne au début du §17.2.1. d) Compare avec la softmax du §17.8, qui, elle, regarde toute la ligne.
 
 </details>
 
@@ -48,7 +48,7 @@ a) `np.tanh` d'un tableau `(32, 10)` rend un tableau de la même forme : l'activ
 
 <details><summary>Indice 1</summary>
 
-Relis le §17.3.1 de la fiche : au sens du livre, « linéaire » veut dire « une seule droite », qu'elle passe ou non par l'origine.
+Relis le §17.3.1 de la fiche : ici, « linéaire » veut dire « une seule droite », qu'elle passe ou non par l'origine.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -66,7 +66,7 @@ Pour chaque fonction, demande-toi si sa courbe a un coude, une courbure, un saut
 
 <details><summary>Indice 1</summary>
 
-Relis le §17.3.1 de la fiche (« Une seule valeur par entrée ») et le §17.3.2 (l'escalier).
+Relis le §17.3.1 de la fiche (« Une seule valeur par entrée ») et le début du §17.4 (l'escalier).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -89,7 +89,7 @@ Relis le §17.4 de la fiche et ses trois noms à connaître.
 </details>
 <details><summary>Indice 2</summary>
 
-La marche unité vaut 0 à gauche du seuil et 1 à droite ; au seuil, le livre et ta librairie prennent la valeur de **droite**. Heaviside est la marche unité de seuil 0. La fonction signe a deux variantes en 0 : regarde laquelle suit NumPy, et laquelle suit `step(z, low=-1)`.
+La marche unité vaut 0 à gauche du seuil et 1 à droite ; au seuil, ta librairie prend la valeur de **droite** (encadré replié du §17.4). Heaviside est la marche unité de seuil 0. La fonction signe a deux variantes en 0 : regarde laquelle suit NumPy, et laquelle suit `step(z, low=-1)`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -102,7 +102,7 @@ a) $-0{,}5$ est à gauche du seuil 0 : la marche de Heaviside y vaut 0. b) $z = 
 
 <details><summary>Indice 1</summary>
 
-Relis le §17.5 de la fiche, son encadré « Le livre, corrigé » sur la PReLU, et l'encadré sur la dérivée en un point anguleux.
+Relis le §17.5 de la fiche, son ⚠️ sur la pente de la PReLU, et l'encadré sur la dérivée en un point anguleux.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -116,11 +116,11 @@ a) $z = -3 < 0$ : la leaky ReLU de pente $0{,}1$ rend $0{,}1 \times (-3) = -0{,}
 
 </details>
 
-### 17.Q7 — Maxout et ReLU bruitée
+### 17.Q7 — Maxout et ReLU bruitée (facultatif)
 
 <details><summary>Indice 1</summary>
 
-Relis le paragraphe sur le maxout (§17.5 de la fiche) : en chaque $z$, la sortie est la plus haute des droites.
+Relis l'annexe repliée sur le maxout, en fin de fiche : en chaque $z$, la sortie est la plus haute des droites.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -170,11 +170,11 @@ a) $\sigma(-0{,}5) = 1/(1 + e^{0{,}5}) \approx 0{,}3775$, et $\mathrm{SiLU}(-0{,
 
 </details>
 
-### 17.Q10 — Reconnaître les courbes de la figure 17.22
+### 17.Q10 — Reconnaître six courbes de la galerie
 
 <details><summary>Indice 1</summary>
 
-Compare la figure avec la galerie de la fiche (§17.7) : regarde surtout ce que fait chaque courbe pour $z$ négatif.
+Compare la figure avec la galerie de la fiche (la carte du chapitre, §17.7) : regarde surtout ce que fait chaque courbe pour $z$ négatif.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -210,7 +210,7 @@ a) Si $z_i > z_j$, alors $e^{z_i} > e^{z_j}$, et les deux sont divisés par la m
 
 <details><summary>Indice 1</summary>
 
-Relis le §17.8 de la fiche, « Des scores aux probabilités », et le premier encadré « Le livre, corrigé » de cette section.
+Relis le §17.8 de la fiche, « Des scores aux probabilités », et son ⚠️ sur les rapports.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -358,7 +358,7 @@ Pour 1 et 2, développe comme dans l'encadré de la fiche (§17.2). Pour 3, une 
 
 </details>
 
-### Ex 17.5 — Maxout et ReLU : construire |x|, une cuvette et une bosse ✏️
+### Ex 17.5 — Maxout et ReLU : construire |x|, une cuvette et une bosse (facultatif) ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -514,7 +514,7 @@ Une trame : « Un neurone ReLU est mort quand… ; il ne reçoit alors… ; cela
 
 <details><summary>Indice 1</summary>
 
-Relis « Deux classes : la sigmoïde » au §17.8 et le tableau de la couche de sortie dans la dernière section de la fiche.
+Relis « Deux classes : la sigmoïde » au §17.8 et l'arbre de choix du §17.10 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -596,7 +596,7 @@ Les sept autres suivent le même squelette : la conversion, puis une seule expre
 
 <details><summary>Indice 1</summary>
 
-Relis les principes 1 et 2 de la section « Calculer sans débordement » de la fiche : l'exponentielle d'un nombre négatif ou nul, et `np.where` qui calcule ses deux branches.
+Relis les principes 1 et 2 du §17.9 de la fiche (« Calculer sans débordement ») : l'exponentielle d'un nombre négatif ou nul, et `np.where` qui calcule ses deux branches.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -650,7 +650,7 @@ def get_activation(name):
 
 <details><summary>Indice 1</summary>
 
-Relis les principes 3 et 4 de la section « Calculer sans débordement » de la fiche, et ton `logsumexp` du ch. 13.
+Relis les principes 3 et 4 du §17.9 de la fiche (« Calculer sans débordement »), et ton `logsumexp` du ch. 13.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -712,7 +712,7 @@ Le point 1 vient de `np.exp(logits)` : soustrais d'abord le maximum de chaque li
 
 </details>
 
-### Ex 17.18 — Reproduire la galerie de la figure 17.22, dérivées comprises 🎨
+### Ex 17.18 — Reproduire la galerie, dérivées comprises 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -787,7 +787,7 @@ def mean_accuracy_20(dataset, activation):
 
 <details><summary>Indice 1</summary>
 
-Pour a) et b), regarde où est **centrée** chaque distribution et quelle **largeur** elle a, par rapport à la courbe de $\sigma'$ (figure de la saturation, §17.6).
+Pour a) et b), regarde où est **centrée** chaque distribution et quelle **largeur** elle a, par rapport à la courbe de $\sigma'$ (l'animation et la manipulation de la saturation, §17.6).
 
 </details>
 <details><summary>Indice 2</summary>

@@ -45,7 +45,7 @@
 - d) :
 - e) :
 
-### 17.Q7 — Maxout et ReLU bruitée
+### 17.Q7 — Maxout et ReLU bruitée (facultatif)
 
 - a) :
 - b) :
@@ -67,7 +67,7 @@
 - d) :
 - e) :
 
-### 17.Q10 — Reconnaître les courbes de la figure 17.22
+### 17.Q10 — Reconnaître six courbes de la galerie
 
 - a) :
 
@@ -188,7 +188,7 @@ Vérifications numériques :
 - e) :
 - f) :
 
-### Ex 17.5 — Maxout et ReLU : construire |x|, une cuvette et une bosse
+### Ex 17.5 — Maxout et ReLU : construire |x|, une cuvette et une bosse (facultatif)
 
 Mes calculs :
 

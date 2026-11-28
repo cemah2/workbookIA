@@ -7,7 +7,8 @@ Writes small PNG files into chapitres/ch20_deep_learning/figures/. Every figure 
 (never copied from the book): a dropout mask drawn again at each forward pass, the axes over which batch
 normalization and layer normalization compute their statistics, the product of the derivatives along a
 deep chain with and without residual connections, and the PyTorch training loop. None of them uses the
-numbers of an exercise (the residual figure draws random derivatives, not those of ✏️ 20.7).
+numbers of an exercise (the residual figure draws random derivatives, not those of ✏️ 20.7). The animations
+(dropout, the direct path of a residual connection) and the flashcard images come from anim_ch20.py (V5).
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -170,6 +172,8 @@ def main() -> int:
     fig_normalisations()
     fig_residual()
     fig_loop()
+    import anim_ch20                      # V5 (session 80): the two animations and the flashcard images
+    anim_ch20.main()
     for p in sorted(OUT.glob("*.png")):
         print(f"{p.relative_to(ROOT)}  {p.stat().st_size // 1024} ko")
     return 0
