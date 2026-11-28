@@ -144,8 +144,8 @@ PART_A = Part("A", "Les quatre fils rouges du workbook",
               given=PART_A_GIVEN, exercises=[
     Ex("1.9", "📦", 1, 10, "Penguins : échantillons, features et labels",
        "décrire un dataset tabulaire avec le vocabulaire du machine learning.",
-       "0A (pandas) · fiche §1.2.2 · livre §1.2.2, §1.3.1", thread="Penguins", tracks="R, C",
-       body=r"""Le dataset Palmer Penguins (déjà vu en 0A) décrit des manchots de trois espèces. Avec le vocabulaire du livre (§1.2.2) : chaque **ligne** est un **échantillon**, chaque **colonne** une **feature**, et la colonne que l'on cherche à prédire est le **label**. Ici, le label est l'espèce (`species`).
+       "0A (pandas) · fiche §1.2.2", thread="Penguins", tracks="R, C",
+       body=r"""Le dataset Palmer Penguins (déjà vu en 0A) décrit des manchots de trois espèces. Avec le vocabulaire de la fiche (§1.2.2) : chaque **ligne** est un **échantillon**, chaque **colonne** une **feature**, et la colonne que l'on cherche à prédire est le **label**. Ici, le label est l'espèce (`species`).
 
 a) `n_samples` : le nombre d'échantillons de `penguins_all`.
 b) `n_features` : le nombre de features qui décrivent chaque manchot quand le label est `species` (toutes les **autres** colonnes).
@@ -188,9 +188,9 @@ wb.record("1.9f", label_for_mass, mistakes={"le label est ce que l'on veut PRÉD
 
     Ex("1.10", "📦", 1, 10, "MNIST : une image, 784 nombres",
        "voir qu'une image n'est, pour un ordinateur, qu'un tableau de nombres.",
-       "0A (NumPy, `wb.plot.show_images`) · fiche « Les quatre fils rouges » · livre §1.1.1, §1.7", thread="MNIST",
+       "0A (NumPy, `wb.plot.show_images`) · fiche « Les quatre fils rouges »", thread="MNIST",
        tracks="R, C",
-       body=r"""MNIST contient 70 000 chiffres écrits à la main (60 000 pour l'entraînement, 10 000 pour le test), en niveaux de gris : chaque pixel est un entier, d'autant plus grand que l'encre est foncée. Le livre y revient souvent (§1.7), le workbook aussi.
+       body=r"""MNIST contient 70 000 chiffres écrits à la main (60 000 pour l'entraînement, 10 000 pour le test), en niveaux de gris : chaque pixel est un entier, d'autant plus grand que l'encre est foncée. Le workbook y revient souvent (fiche §1.7).
 
 a) `shape_mnist` : la forme de `X_mnist` (un tuple).
 b) `n_pixels` : le nombre de pixels d'**une** image.
@@ -239,7 +239,7 @@ wb.record("1.10f", most_common_digit)''',
 
     Ex("1.11", "📦", 2, 15, "Holmes et Verne : le texte devient des nombres",
        "transformer un texte en nombres (codes des caractères, fréquences des lettres) et comparer deux textes avec une distance.",
-       "0A (chaînes, `Counter`) · 0B (distance entre vecteurs) · fiche « Les quatre fils rouges » · livre §1.1.1",
+       "0A (chaînes, `Counter`) · 0B (distance entre vecteurs) · fiche « Les quatre fils rouges »",
        thread="Holmes/Verne", tracks="R, M, C",
        body=r"""Deux romans du domaine public servent de fils rouges « texte » : *The Adventures of Sherlock Holmes* (anglais) et *Le Tour du monde en quatre-vingts jours* (français). Pour un ordinateur, un texte est une suite de caractères, et chaque caractère a un numéro (son code Unicode, `ord`).
 
@@ -319,9 +319,9 @@ wb.record("1.11f", distances, decimals=4, mistakes={"garde l'ordre demandé : d'
 
     Ex("1.12", "📦", 2, 20, "Taches solaires : tracer, lisser, repérer le cycle",
        "explorer une série temporelle réelle, la débruiter par une moyenne mobile et mesurer son cycle.",
-       "0A (pandas) · 0B.4 (moyenne mobile) · fiche §1.3.2, §1.4.2 · livre §1.3.2, §1.4.2",
+       "0A (pandas) · 0B.4 (moyenne mobile) · fiche §1.3.2, §1.4.2",
        thread="taches solaires", tracks="C",
-       body=r"""Le nombre mensuel de taches solaires a été reconstitué depuis 1749 et il est tenu à jour par le SILSO, à l'observatoire royal de Belgique. La série est très bruitée, mais cache un cycle célèbre. Deux idées du livre s'y rencontrent : le **débruitage** (§1.4.2) et la **régression** (§1.3.2 : prévoir la valeur du mois suivant, que tu feras au ch. 22).
+       body=r"""Le nombre mensuel de taches solaires a été reconstitué depuis 1749 et il est tenu à jour par le SILSO, à l'observatoire royal de Belgique. La série est très bruitée, mais cache un cycle célèbre. Deux idées de la fiche s'y rencontrent : le **débruitage** (§1.4.2) et la **régression** (§1.3.2 : prévoir la valeur du mois suivant, que tu feras au ch. 22).
 
 a) `n_months` : le nombre de mois de la série `sun` (déjà limitée aux mois définitifs).
 b) `record_year` : l'année du mois qui compte le plus de taches (`idxmax`, puis la colonne `year`).
@@ -397,7 +397,7 @@ wb.record("1.12f", mean_period, decimals=1, mistakes={"entre 24 sommets, il y a 
 
     Ex("1.13", "🛠️", 2, 15, "Lire les data cards des quatre fils rouges",
        "lire la fiche d'un dataset (provenance, licence, biais, limites) avant de s'en servir.",
-       "Ex 1.9 à 1.12 · `data/cards/` · livre §1.8", tracks="C",
+       "Ex 1.9 à 1.12 · `data/cards/`", tracks="C",
        body=r"""Un professionnel ne se sert jamais d'un dataset sans lire sa **data card** (*fiche de données*) : d'où viennent les données, sous quelle licence, quels biais et quelles limites. Le workbook en a une par dataset, dans `data/cards/`. La cellule suivante affiche le catalogue et les fiches des quatre fils rouges.
 
 Réponds dans la cellule **📝 Mes réponses** :
@@ -518,8 +518,8 @@ PART_B = Part("B", "Apprendre à partir d'exemples étiquetés",
               given=PART_B_GIVEN, exercises=[
     Ex("1.14", "🔮", 2, 15, "Mémoriser n'est pas apprendre",
        "voir qu'un score parfait sur les exemples appris ne dit rien de la généralisation.",
-       "Ex 1.9 · fiche §1.2.1, §1.2.3 · livre §1.2.1 à §1.2.3", thread="Penguins", tracks="R, C", hypothesis=True,
-       body=r"""Le `Memorizer` ci-dessous apprend « par cœur », comme l'école absurde du livre (§1.2.1) : pendant l'entraînement (`fit`), il range chaque manchot dans une table (ses 4 mesures → son espèce). Pour prédire (`predict`), il cherche les mesures du manchot dans sa table ; s'il ne les trouve pas, il répond l'espèce la plus fréquente de l'entraînement. Il a la même interface que les modèles de scikit-learn : `fit`, puis `predict` (encadré 🧮 de la fiche).
+       "Ex 1.9 · fiche §1.2.1, §1.2.3", thread="Penguins", tracks="R, C", hypothesis=True,
+       body=r"""Le `Memorizer` ci-dessous apprend « par cœur », comme l'école absurde de la fiche (§1.2.1) : pendant l'entraînement (`fit`), il range chaque manchot dans une table (ses 4 mesures → son espèce). Pour prédire (`predict`), il cherche les mesures du manchot dans sa table ; s'il ne les trouve pas, il répond l'espèce la plus fréquente de l'entraînement. Il a la même interface que les modèles de scikit-learn : `fit`, puis `predict` (encadré 🧮 de la fiche).
 
 **Sans rien exécuter**, classe l'accuracy qu'il obtiendra dans une catégorie : `"parfaite"` (100 %), `"bonne"` (de 80 % à 100 % exclu), `"moyenne"` (de 50 % à 80 % exclu) ou `"mauvaise"` (moins de 50 %).
 
@@ -571,7 +571,7 @@ wb.record("1.14d", default_species)''')],
 
     Ex("1.15", "🔨", 2, 20, "Un système expert pour les manchots",
        "programmer des règles d'expert, mesurer leur accuracy et repérer les cas qu'elles ratent.",
-       "Ex 1.9 · 0A (`if`/`elif`) · fiche §1.1.2 · livre §1.1.2", thread="Penguins", tracks="C",
+       "Ex 1.9 · 0A (`if`/`elif`) · fiche §1.1.2", thread="Penguins", tracks="C",
        body=r"""Une biologiste te donne ses règles pour reconnaître l'espèce d'un manchot :
 1. « Un manchot de plus de 4 700 g est un Gentoo. »
 2. « Sinon, un bec de plus de 45 mm de long signe un Chinstrap. »
@@ -641,7 +641,7 @@ wb.record("1.15c", worst_species, mistakes={"regarde les LIGNES du tableau (les 
 
     Ex("1.16", "🔨", 2, 30, "La boucle d'entraînement à la main",
        "coder une boucle d'entraînement complète (prédire, mesurer l'erreur, corriger) pour une droite.",
-       "0B (fonction affine, loss, 101.5.3) · Rappel 1.R3 · fiche §1.2.2 · livre §1.2.2, §1.2.4 (fig. 1.8)",
+       "0B (fonction affine, loss, 101.5.3) · Rappel 1.R3 · fiche §1.2.2",
        thread="synthétique", tracks="R, M, C",
        body=r"""Les points `(x_line, y_line)` suivent à peu près une droite. Le modèle est une droite $\hat{y} = w\,x + b$ : ses deux **paramètres** sont $w$ et $b$. Pour l'entraîner, on part de $w = b = 0$, puis on montre les 50 échantillons **un par un, dans l'ordre** ; pour chacun, on fait l'étape de la figure 1.8 du livre :
 1. **prédire** $\hat{y} = w\,x + b$ ;
@@ -767,14 +767,14 @@ wb.record("1.16e", losses_16[-1], decimals=4)''')],
 
     Ex("1.17", "🔬", 2, 20, "Learning rate : trop prudent, trop pressé",
        "observer l'effet du learning rate sur la vitesse et la stabilité de l'entraînement.",
-       "Ex 1.16 · fiche §1.2.2 · livre §1.2.2, §1.2.4", thread="synthétique", tracks="C",
+       "Ex 1.16 · fiche §1.2.2", thread="synthétique", tracks="C",
        body=r"""Reprends `train_line` de 1.16 et entraîne la droite pendant 20 epochs avec quatre learning rates : $\eta = 0{,}001$, $0{,}01$, $0{,}1$ et $0{,}5$.
 
 Écris `losses_by_eta()`, qui renvoie le dictionnaire `{eta: liste des losses}` pour les quatre valeurs de `ETAS_17` (une ligne de compréhension suffit). La vérification trace la loss epoch par epoch : à gauche les quatre courbes (échelle logarithmique), à droite les trois premières seules, pour les voir de près ; elle affiche aussi, pour chaque $\eta$, la loss après 1 et après 20 epochs, et la valeur finale de $w$. Réponds ensuite dans la cellule **📝 Mes réponses** :
 1. Quel learning rate est « trop prudent » ? À quoi le vois-tu ?
 2. Que se passe-t-il avec $\eta = 0{,}5$ ? Que vaut $w$ après 20 epochs ?
 3. Entre $0{,}01$ et $0{,}1$, lequel fait baisser la loss le plus vite au début ? Lequel finit le plus bas ?
-4. Le livre propose de réduire le learning rate au fil de l'entraînement (§1.2.2). Pourquoi est-ce une bonne idée, d'après tes courbes ?""",
+4. On conseille souvent de réduire le learning rate au fil de l'entraînement (fiche §1.2.2). Pourquoi est-ce une bonne idée, d'après tes courbes ?""",
        given=r'''ETAS_17 = [0.001, 0.01, 0.1, 0.5]
 
 
@@ -843,7 +843,7 @@ for eta in ETAS_17:
 
     Ex("1.18", "📦", 2, 20, "Un arbre de décision apprend les règles à ta place",
        "entraîner un modèle de scikit-learn en boîte noire, l'évaluer sur le jeu de test et lire les règles qu'il a apprises.",
-       "Ex 1.9, Ex 1.14 · fiche 🧮 « scikit-learn en boîte noire » · livre §1.1.2, §1.2.3, §1.3.1",
+       "Ex 1.9, Ex 1.14 · fiche 🧮 « scikit-learn en boîte noire »",
        thread="Penguins", tracks="R, C",
        body=r"""Au lieu d'écrire des règles, laissons un algorithme les **apprendre** à partir des exemples d'entraînement. Un **arbre de décision** (détaillé au ch. 13) pose des questions du type « bec ≤ 40 mm ? » et les choisit lui-même. Les trois lignes de scikit-learn sont fournies : on crée le modèle en fixant ses **hyperparamètres** (ici, au plus deux questions à la suite : `max_depth=2`), puis `fit` apprend ses **paramètres** (les questions et les seuils) sur le jeu d'entraînement.
 
@@ -886,7 +886,7 @@ wb.record("1.18e", gain_vs_expert)''',
 
     Ex("1.19", "🔮", 2, 15, "Un manchot d'une espèce jamais vue",
        "prévoir, en lisant ses règles, ce que répond un classifieur face à un cas hors de ses classes.",
-       "Ex 1.18 · fiche §1.3.1 · livre §1.3.1 (fig. 1.10)", thread="Penguins", tracks="C", hypothesis=True,
+       "Ex 1.18 · fiche §1.3.1", thread="Penguins", tracks="C", hypothesis=True,
        body=r"""L'arbre de 1.18 ne connaît que trois espèces. Deux visiteurs se présentent :
 - un **manchot empereur**, la plus grande espèce (jusqu'à environ 40 kg, un bec d'environ 8 cm) : on prend un bec de 80 mm de long, une masse de 30 000 g, et, pour les deux mesures que personne n'a relevées ici, des valeurs **imaginées** pour l'exercice : 22 mm d'épaisseur de bec et 340 mm de nageoire ;
 - un **poussin imaginaire**, minuscule : bec de 20 mm sur 9 mm, nageoire de 90 mm, 900 g.
@@ -920,14 +920,14 @@ wb.record("1.19b", prediction_1_19b, mistakes={"un classifieur ne peut répondre
 print(proba_emperor)'''),
               ("record", r'''wb.record("1.19c", proba_emperor, decimals=2)''')],
        note="L'arbre ne peut pas dire « je ne sais pas » : il répond toujours l'une des classes qu'il connaît, comme "
-            "le classifieur du livre qui prend une cuillère pour autre chose (§1.3.1). L'empereur devient un "
+            "un classifieur qui n'a jamais vu de cuillère et la prend pour autre chose (fiche §1.3.1). L'empereur devient un "
             "Chinstrap « à 67 % », le poussin un Adélie « à 96 % » : ces probabilités ne sont que les proportions "
             "d'espèces dans la feuille de l'arbre, pas une vraie mesure de confiance. Repérer une entrée qui ne "
             "ressemble à rien de connu est un problème à part (détection d'anomalies, hors distribution)."),
 
     Ex("1.20", "🐛", 2, 20, "Le score trop beau pour être vrai",
        "repérer et corriger deux erreurs qui faussent une évaluation : une fuite du label et un test vu à l'entraînement.",
-       "Ex 1.18 · fiche §1.2.3, ⚠️ pièges · livre §1.2.3", thread="Penguins", tracks="C",
+       "Ex 1.18 · fiche §1.2.3, ⚠️ pièges", thread="Penguins", tracks="C",
        body=r"""Un collègue annonce fièrement 100 % d'accuracy sur le jeu de test avec un arbre de décision. Voici son code (cellule suivante). Ce score parfait cache **deux** erreurs. Trouve-les (indice : relis la fiche, §1.2.3 et les pièges ⚠️), puis écris `train_and_evaluate_20()`, qui fait **correctement** la même chose : un `DecisionTreeClassifier(random_state=0)` entraîné **seulement** sur le jeu d'entraînement, avec des features honnêtes (`features_20`), et évalué sur le jeu de test. Elle renvoie `(model, test_accuracy)`.
 
 Réponds ensuite dans la cellule **📝 Mes réponses** : quelles sont les deux erreurs ? Suffit-il d'en corriger une seule ? Quelle accuracy obtiens-tu après correction (une proportion entre 0 et 1), et pourquoi est-ce une meilleure nouvelle que 100 % ?""",
@@ -1012,7 +1012,7 @@ PART_C = Part("C", "Au-delà du supervisé : regrouper, récompenser, empiler, g
               "de texte.", exercises=[
     Ex("1.21", "📦", 2, 20, "Regrouper les manchots sans leurs labels",
        "faire tourner un clustering sans labels et comparer les groupes trouvés aux espèces.",
-       "Ex 1.9 · 0A.52 (standardisation) · fiche §1.4.1 · livre §1.4, §1.4.1 (fig. 1.13)", thread="Penguins", tracks="C",
+       "Ex 1.9 · 0A.52 (standardisation) · fiche §1.4.1", thread="Penguins", tracks="C",
        body=r"""Oublions les espèces : l'algorithme **k-means** (détaillé au ch. 7) ne reçoit que les 4 mesures des 333 manchots et cherche 3 groupes de manchots proches les uns des autres (proches au sens de la distance entre vecteurs, 0B). On ne regarde les espèces **qu'après**, pour juger les groupes. Les trois lignes de scikit-learn sont dans l'outil fourni `cluster(X)`.
 
 1. Écris `purity(groups, labels)` : pour chaque groupe, on compte les manchots de l'espèce la plus représentée dans ce groupe ; la pureté est la somme de ces nombres divisée par le nombre total de manchots (1 si chaque groupe ne contient qu'une espèce). Indice : `pd.crosstab(groups, labels)`, puis `.max(axis=1)`.
@@ -1072,8 +1072,8 @@ print(f"purity with the scaled measures: {purity(groups_scaled, penguins['specie
 
     Ex("1.22", "🔬", 2, 30, "L'agent cuisinier : apprendre par la récompense",
        "simuler un agent qui apprend par essais et récompenses, et mesurer l'effet de la part d'exploration.",
-       "0A (boucles, `np.random.default_rng`) · fiche §1.6 · livre §1.6 (fig. 1.20)", thread="bandit", tracks="C",
-       body=r"""Comme dans l'histoire du livre (§1.6), un cuisinier doit nourrir un enfant pendant un an, sans savoir ce qu'il aime. Chaque soir, il choisit une recette parmi cinq ; la seule information qu'il reçoit est si l'enfant mange (récompense 1) ou non (récompense 0). Les goûts de l'enfant sont des probabilités **cachées** (`LIKES`) : le cuisinier ne les connaît pas, il doit les découvrir en cuisinant.
+       "0A (boucles, `np.random.default_rng`) · fiche §1.6", thread="bandit", tracks="C",
+       body=r"""Un cuisinier (le cas de la fiche, §1.6) doit nourrir un enfant pendant un an, sans savoir ce qu'il aime. Chaque soir, il choisit une recette parmi cinq ; la seule information qu'il reçoit est si l'enfant mange (récompense 1) ou non (récompense 0). Les goûts de l'enfant sont des probabilités **cachées** (`LIKES`) : le cuisinier ne les connaît pas, il doit les découvrir en cuisinant.
 
 Stratégie du cuisinier :
 - les soirs 0 à 4 : il essaie chaque recette une fois, dans l'ordre ;
@@ -1169,12 +1169,12 @@ plt.show()''',
 
     Ex("1.23", "📦", 2, 25, "Un réseau de neurones en boîte noire sur MNIST",
        "entraîner un petit réseau de neurones avec scikit-learn, compter ses paramètres et examiner ses erreurs.",
-       "Ex 1.10 · Quiz 1.Q10 · fiche §1.7 · livre §1.7 (fig. 1.21 et 1.23)", thread="MNIST", tracks="R, C",
+       "Ex 1.10 · Quiz 1.Q10 · fiche §1.7", thread="MNIST", tracks="R, C",
        body=r"""Voici un vrai réseau de neurones (détaillé aux ch. 10 et 16) : 784 entrées (les pixels), une couche cachée de 128 neurones, 10 sorties (une par chiffre). Les trois lignes de scikit-learn sont fournies ; l'entraînement fait 30 passages (epochs) sur 5 000 images en `FAST_MODE` (60 000 sinon) et prend quelques secondes. Un avertissement `ConvergenceWarning` peut s'afficher : l'entraînement a été arrêté exprès au bout de 30 passages pour aller vite. On le laisse s'afficher : un avertissement se lit toujours (0B.37).
 
 a) `n_params` : le nombre total de paramètres du réseau, poids et biais. Les poids sont dans la liste de matrices `mlp.coefs_`, les biais dans la liste de vecteurs `mlp.intercepts_` (additionne les `.size`). Si tu as fait l'exercice papier 1.3, compare avec ta réponse à 1.3 c.
 b) `n_layers` : le nombre de couches que compte scikit-learn (`mlp.n_layers_`) ; lesquelles compte-t-il ?
-c) `test_accuracy` : l'accuracy sur les 10 000 images de test (`mlp.score`, une proportion entre 0 et 1) ; et `n_errors`, le nombre d'images de test mal classées. Compare avec les 95 erreurs du petit réseau du livre (§1.7).
+c) `test_accuracy` : l'accuracy sur les 10 000 images de test (`mlp.score`, une proportion entre 0 et 1) ; et `n_errors`, le nombre d'images de test mal classées. Compare avec les 95 erreurs du petit réseau de l'exercice papier 1.1 (fiche §1.7).
 
 La vérification affiche des images de test mal classées, titrées « ✗ prédiction (vrai label) » : les aurais-tu reconnues ?""",
        given=r'''from sklearn.neural_network import MLPClassifier
@@ -1213,15 +1213,15 @@ wb.record("1.23b", n_layers, mistakes={"scikit-learn compte aussi la couche d'EN
        note="101 770 paramètres, exactement le calcul de 1.3 c : $784 \\times 128 + 128 + 128 \\times 10 + 10$. "
             "scikit-learn compte 3 couches : l'entrée, la couche cachée et la sortie. Avec 5 000 images, le "
             "réseau fait environ 93,6 % (644 erreurs ici ; un peu plus ou un peu moins selon la machine) ; avec les 60 000 images (`FAST_MODE = False`, "
-            "environ 30 s), environ 97,8 %. Pour passer les 99 % du petit réseau du livre (95 erreurs), il faut "
+            "environ 30 s), environ 97,8 %. Pour passer les 99 % du petit réseau de 1.1 (95 erreurs), il faut "
             "plus d'entraînement ou des réseaux convolutifs, conçus pour les images (ch. 21). Beaucoup d'images "
             "mal classées sont réellement ambiguës."),
 
     Ex("1.24", "🔨", 3, 35, "Fabriquer du faux Holmes et du faux Verne",
        "écrire un petit générateur de texte (bigrammes de caractères) et le relier aux modèles de langage actuels.",
-       "Ex 1.11 · 0A (`dict`, `Counter`) · fiche §1.5, 🕰️ panorama 2026 · livre §1.5", thread="Holmes/Verne",
+       "Ex 1.11 · 0A (`dict`, `Counter`) · fiche §1.5, 🕰️ panorama 2026", thread="Holmes/Verne",
        tracks="C",
-       body=r"""Un **générateur** (§1.5) produit de nouvelles données qui ressemblent aux exemples. Le plus simple des générateurs de texte : pour chaque caractère, on compte quels caractères le suivent dans le livre (les **bigrammes**, paires de caractères consécutifs), puis on écrit un faux texte caractère par caractère, en tirant chaque caractère suivant au hasard, avec des probabilités proportionnelles à ces comptes.
+       body=r"""Un **générateur** (§1.5) produit de nouvelles données qui ressemblent aux exemples. Le plus simple des générateurs de texte : pour chaque caractère, on compte quels caractères le suivent dans le roman (les **bigrammes**, paires de caractères consécutifs), puis on écrit un faux texte caractère par caractère, en tirant chaque caractère suivant au hasard, avec des probabilités proportionnelles à ces comptes.
 
 1. `bigram_counts(text)` : un dictionnaire `{caractère: Counter des caractères qui le suivent}`. Par exemple, dans `"abab"`, `"a"` est suivi 2 fois de `"b"`, et `"b"` 1 fois de `"a"`.
 2. `generate(counts, start, length, rng)` : un texte de `length` caractères qui commence par le caractère `start`. À chaque pas, les candidats sont les caractères qui suivent le caractère courant, **triés** (`sorted(counts[current])`), avec les poids `counts[current][c]` ; on tire le suivant avec `rng.choice(followers, p=weights / weights.sum())`.
@@ -1286,7 +1286,7 @@ print(fake_verne)''',
                "modèle ne voit qu'**un** caractère en arrière. Un LLM fait la même chose, prédire la suite, mais avec "
                "des **tokens** (des morceaux de mots) au lieu de caractères, un **contexte** de milliers de tokens "
                "au lieu d'un seul caractère, et des **milliards de paramètres** appris sur une grande partie du web "
-               "au lieu d'un tableau de comptes tiré d'un seul livre ; il est ensuite aligné sur des préférences "
+               "au lieu d'un tableau de comptes tiré d'un seul roman ; il est ensuite aligné sur des préférences "
                "humaines (fiche, 🕰️ panorama 2026). Pour aller plus loin : un contexte de 2 ou 3 caractères "
                "(trigrammes) donne déjà beaucoup plus de vrais mots.")],
        note="Ce générateur n'a besoin d'aucun label : le texte lui-même fournit la « bonne réponse » (le caractère "

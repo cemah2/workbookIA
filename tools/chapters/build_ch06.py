@@ -541,7 +541,7 @@ else:
     print("⏳ Ex 6.18 : remplis d'abord c) et d) ; la figure des contributions s'affichera ici.")'''
 
 PART_B = Part("B", "Coder avec le mauvais code : cross-entropy, KL et compression",
-              "Fiche §6.8 et §6.9, puis « au-delà du livre » (2). Tu écris la cross-entropy et les divergences, tu "
+              "Fiche §6.8 et §6.9, puis §6.11. Tu écris la cross-entropy et les divergences, tu "
               "répares une cross-entropy infinie, tu mesures ce que coûte d'envoyer le français avec le code de "
               "l'anglais, et tu compares l'entropie à un vrai compresseur.", exercises=[
     Ex("6.16", "🔨", 2, 25, "cross_entropy, kl_divergence et js_divergence",
@@ -690,7 +690,7 @@ wb.record("6.18f", kl_halves_18, decimals=5, mistakes={"c'est KL(seconde moitié
 
     Ex("6.19", "📦", 2, 20, "scipy.stats.entropy et un vrai compresseur (zlib)",
        "utiliser `scipy.stats.entropy` et un compresseur de la bibliothèque standard, et voir qu'un compresseur exploite le contexte.",
-       "Ex 6.13 · fiche §6.7, au-delà du livre (2) (🧮 compression)", thread="Holmes", tracks="C",
+       "Ex 6.13 · fiche §6.7, §6.11 (🧮 compression)", thread="Holmes", tracks="C",
        body=r"""1. `scipy.stats.entropy(pk, qk=None, base=None)` calcule l'entropie, et la KL si on lui donne `qk`. Lis sa documentation (`help(scipy.stats.entropy)`) : accepte-t-elle des **comptes** au lieu de probabilités ? Quelle base utilise-t-elle par défaut ?
 a) `h_chars_19` : l'entropie, en bits par caractère, de la distribution de **tous** les caractères de Holmes, tels quels (majuscules, espaces, ponctuation, retours à la ligne, sans passer en minuscules), avec `scipy.stats.entropy` appliquée aux comptes de `collections.Counter(holmes)` (4 décimales).
 
@@ -777,12 +777,12 @@ if done_21:
         print(f"{name_21:18s} {1000 * seconds_21:8.2f} ms   ({seconds_21 / fastest_21:5.1f} × the fastest)")'''
 
 PART_C = Part("C", "Bits, nats et perplexité : la loss des modèles de langage",
-              "Fiche, au-delà du livre (1). Tu lis une courbe de loss en nats, tu mesures la vitesse de plusieurs "
+              "Fiche, §6.10. Tu lis une courbe de loss en nats, tu mesures la vitesse de plusieurs "
               "façons de compter des lettres, puis tu écris la perplexité et la log loss, la loss de presque tous les "
               "classifieurs.", exercises=[
     Ex("6.20", "📈", 2, 20, "Lire une courbe de loss : nats, bits et perplexité",
        "lire une courbe de loss en nats, la convertir en bits et en perplexité, et repérer le pas où la loss de validation remonte.",
-       "Ex 6.16 · fiche, au-delà du livre (1)", thread="synthétique", tracks="R, M",
+       "Ex 6.16 · fiche, §6.10", thread="synthétique", tracks="R, M",
        body=r"""Un modèle de langage au niveau des caractères (il prédit le caractère suivant) a été entraîné pendant 3 000 pas. On a noté sa loss, la cross-entropy en **nats** comme dans PyTorch, sur les données d'entraînement (`train_20`) et sur des données de validation (`val_20`), tous les 25 pas (`steps_20`). Lis la figure, puis réponds avec les tableaux :
 a) `vocab_20` : au pas 0, le modèle n'a rien appris et répartit ses probabilités uniformément entre tous les caractères possibles. Combien de caractères y a-t-il ? (un entier)
 b) `best_step_20` : le pas où la loss de **validation** est la plus basse ;
@@ -904,12 +904,12 @@ def count_numpy_21(text):
 
     Ex("6.22", "🔨", 2, 30, "perplexity et log_loss",
        "écrire la perplexité d'un modèle et la log loss d'un classifieur, et les appliquer à un modèle de lettres.",
-       "Ex 6.16 · ch. 3 (probabilités prédites, calibration) · fiche, au-delà du livre (1)", thread="Holmes",
+       "Ex 6.16 · ch. 3 (probabilités prédites, calibration) · fiche, §6.10", thread="Holmes",
        tracks="R, M, C", mylearn="info.py",
        body=MYLEARN_SHORT + r"""
 
 Écris `perplexity(token_probs)` et `log_loss(y_true, y_prob, base=np.e)` (lis leurs docstrings) :
-- `perplexity` : l'exponentielle de la moyenne des $-\ln p_i$, où $p_i$ est la probabilité que le modèle donnait au token réellement observé ; elle ne dépend pas de la base (fiche, au-delà du livre (1)) ;
+- `perplexity` : l'exponentielle de la moyenne des $-\ln p_i$, où $p_i$ est la probabilité que le modèle donnait au token réellement observé ; elle ne dépend pas de la base (fiche, §6.10) ;
 - `log_loss` : pour chaque exemple, la probabilité que le modèle a donnée à la **vraie** classe (en binaire, `y_prob` est la probabilité de la classe 1, donc celle de la classe 0 vaut `1 - y_prob`), coupée (`np.clip`, sur une copie) dans $[\varepsilon ; 1 - \varepsilon]$ avec $\varepsilon$ = `np.finfo(float).eps`, puis la moyenne des $-\log$ dans la base demandée (des **nats** par défaut, comme scikit-learn) ;
 - valide les entrées comme le disent les docstrings : longueurs, labels entiers dans le bon intervalle, probabilités dans $[0 ; 1]$ (ce qui exclut `NaN`), lignes de somme 1.
 
@@ -1078,7 +1078,7 @@ CHECK_27 = r'''with wb.attempt("6.27"):
         print(f"❌ Ex 6.27 : {rate_27:.4f} bits par lettre : il faut descendre sous 3,80.")'''
 
 PART_D = Part("D", "Huffman, compression et contexte",
-              "Fiche §6.6, §6.7, puis « au-delà du livre » (2). Tu écris le code de Huffman, tu compresses Holmes de "
+              "Fiche §6.6, §6.7, puis §6.11. Tu écris le code de Huffman, tu compresses Holmes de "
               "plusieurs façons, tu prévois le coût d'un code fait pour une autre langue, puis tu mesures ce que le "
               "contexte local fait gagner, jusqu'à battre le code de Huffman lettre à lettre.", exercises=[
     Ex("6.23", "🔨", 3, 70, "Huffman : construire, encoder, décoder",
@@ -1202,7 +1202,7 @@ wb.record("6.25f", rates_25[("Verne", "Holmes")] - rates_25[("Verne", "Verne")],
 
     Ex("6.26", "🔬", 3, 40, "Le contexte local réduit la surprise : les bigrammes",
        "mesurer combien de bits par lettre fait gagner la connaissance de la lettre précédente, sur des données non vues.",
-       "Ex 6.22 · fiche §6.2, au-delà du livre (2) (🧮 entropie conditionnelle)", thread="Holmes/Verne",
+       "Ex 6.22 · fiche §6.2, §6.11 (🧮 entropie conditionnelle)", thread="Holmes/Verne",
        tracks="M, C",
        body=r"""Un modèle **unigramme** donne à chaque lettre sa fréquence, la même quelle que soit la lettre d'avant. Un modèle **bigramme** prédit une lettre **sachant la précédente** : c'est le contexte local du §6.2.2 (fiche, 🧮 entropie conditionnelle). On apprend les deux sur la première moitié des lettres de Holmes (`train_26`) et on les juge sur la seconde (`test_26`), comme on évalue un modèle sur des données qu'il n'a pas vues (ch. 8).
 1. Le modèle unigramme : la distribution `char_distribution(train_26, alphabet=LETTERS, smoothing=1)`.
@@ -1263,7 +1263,7 @@ wb.record("6.26d", bi_verne_26, decimals=4, mistakes={"c'est le modèle UNIGRAMM
 
     Ex("6.27", "🏆", 3, 60, "Passer sous la barre de Huffman lettre à lettre",
        "dépasser le code de Huffman des lettres en codant des blocs de lettres, sur des données que le code n'a pas vues.",
-       "Ex 6.24 · Ex 6.26 · fiche §6.6, au-delà du livre (2)", thread="Holmes", tracks="C",
+       "Ex 6.24 · Ex 6.26 · fiche §6.6, §6.11", thread="Holmes", tracks="C",
        body=r"""Le code de Huffman des **lettres** n'est pas la fin de l'histoire. Le contexte local (6.26) permet de faire mieux : coder des **blocs** de lettres. Les règles :
 - le code est construit sur la première moitié des lettres de Holmes (`TRAIN_27`), et l'on envoie la seconde (`TEST_27`) : l'émetteur et le récepteur partagent la première moitié, comme un contexte global ;
 - tu écris `split_27(letters)`, qui découpe une chaîne de lettres en une liste de blocs de 1 à 8 lettres dont la concaténation redonne exactement la chaîne, et `model_27(train_blocks)`, qui renvoie `(symbols, probs)` : la distribution à partir de laquelle `huffman_code` construit le code. `model_27` ne reçoit **que** les blocs de la première moitié ; ni `model_27` ni `split_27` ne lisent `TEST_27` (ou le texte de Holmes) ;

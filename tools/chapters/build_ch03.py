@@ -125,7 +125,7 @@ PAPER = [
          '"ça, c\'est le nombre de vrais positifs : un vrai négatif est négatif ET prédit négatif": TP_32}'),
         ("e", "the confusion matrix as scikit-learn returns it, a list of 2 rows",
          "[[TN_32, FP_32], [FN_32, TP_32]]",
-         'mistakes={"c\'est la disposition du livre (TP en haut à gauche) ; scikit-learn trie les labels, '
+         'mistakes={"c\'est l\'autre disposition (TP en haut à gauche) ; scikit-learn trie les labels, '
          '0 puis 1, donc la ligne de la vérité 0 vient d\'abord": [[TP_32, FN_32], [FP_32, TN_32]], '
          '"vérité en LIGNES, prédiction en COLONNES : ta matrice est transposée": [[TN_32, FN_32], [FP_32, TP_32]]}'),
         ("f", "the accuracy, 2 decimals", "(TP_32 + TN_32) / 20",
@@ -297,7 +297,7 @@ PAPER = [
         ("k", "the book's specificity TN / (TN + FP), 2 decimals", "BOOK[3] / (BOOK[3] + BOOK[2])",
          'decimals=2, mistakes={"c\'est la NPV : la spécificité divise TN par le nombre de personnes SAINES, '
          'TN + FP": BOOK[3] / (BOOK[3] + BOOK[1]), "ce test n\'est pas celui de la partie 1 : calcule TN / (TN + FP) '
-         'avec les comptages du livre": 0.99, "tu as divisé TN par toute la ville : la spécificité divise par les '
+         'avec les comptages de la partie 2": 0.99, "tu as divisé TN par toute la ville : la spécificité divise par les '
          'personnes SAINES, TN + FP": BOOK[3] / 10_000}'),
         ("l", "the book's NPV TN / (TN + FN), 4 decimals", "BOOK[3] / (BOOK[3] + BOOK[1])",
          'decimals=4, mistakes={"c\'est la spécificité : la NPV divise TN par le nombre de résultats NÉGATIFS, '

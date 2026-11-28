@@ -14,7 +14,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, puis vérifie dans `05_solutions.md`.
 
 ### 2.Q1 — Moyenne, médiane, mode : laquelle résiste aux valeurs extrêmes ? 🧠 ⏱️ 3 min
-*Fiche §2.1, §2.2 · livre §2.1, §2.2 · parcours R*
+*Fiche §2.1, §2.2 · parcours R*
 
 Voici sept valeurs : 3, 5, 5, 6, 8, 9, 40.
 1. Calcule la moyenne (2 décimales), la médiane et le mode.
@@ -25,7 +25,7 @@ Voici sept valeurs : 3, 5, 5, 6, 8, 9, 40.
 6. Pourquoi regarde-t-on ces statistiques **avant** de choisir un modèle ?
 
 ### 2.Q2 — Quand a-t-on le droit de parler de probabilités ? 🧠 ⏱️ 3 min
-*Fiche §2.2 · livre §2.2 · parcours R, M*
+*Fiche §2.2 · parcours R, M*
 
 Vrai ou faux ?
 1. Les comptages 12, 30 et 8 forment une distribution de probabilité.
@@ -36,7 +36,7 @@ Vrai ou faux ?
 6. L'aire totale sous une densité vaut 1.
 
 ### 2.Q3 — Graine et pseudo-aléatoire : vrai ou faux 🧠 ⏱️ 3 min
-*Fiche §2.2.1 · livre §2.2.1 · parcours R*
+*Fiche §2.2.1 · parcours R*
 
 1. Un générateur pseudo-aléatoire est déterministe.
 2. Avec la même version de NumPy, `np.random.default_rng(7).random(3)` renvoie toujours les trois mêmes nombres.
@@ -46,7 +46,7 @@ Vrai ou faux ?
 6. Pour générer un mot de passe, `np.random` est l'outil adapté.
 
 ### 2.Q4 — Loi uniforme sur [0, 1] : questions pièges 🧠 ⏱️ 3 min
-*Fiche §2.3.1 · livre §2.3, §2.3.1 · parcours M*
+*Fiche §2.3.1 · parcours M*
 
 $X$ suit la loi uniforme sur $[0, 1]$.
 1. Que vaut $P(X \le 0{,}3)$ ?
@@ -57,7 +57,7 @@ $X$ suit la loi uniforme sur $[0, 1]$.
 6. `rng.random()` peut-il renvoyer 1 ? `rng.integers(1, 7)` peut-il renvoyer 7 ?
 
 ### 2.Q5 — La règle 68-95-99,7 🧠 ⏱️ 3 min
-*Fiche §2.3.2 · livre §2.3.2 · parcours R, M*
+*Fiche §2.3.2 · parcours R, M*
 
 La taille des adultes d'un pays suit à peu près une loi normale de moyenne 170 cm et d'écart-type 7 cm.
 1. Quelle part des adultes mesure entre 163 et 177 cm ?
@@ -68,7 +68,7 @@ La taille des adultes d'un pays suit à peu près une loi normale de moyenne 170
 6. Dans quelle unité s'exprime l'écart-type ici ? Et la variance ?
 
 ### 2.Q6 — Bernoulli ou multinoulli ? 🧠 ⏱️ 3 min
-*Fiche §2.3.3, §2.3.4 · livre §2.3.3, §2.3.4 · parcours R*
+*Fiche §2.3.3, §2.3.4 · parcours R*
 
 Pour chaque grandeur, dis si elle suit une loi de **Bernoulli**, une loi **catégorielle** (multinoulli) à plus de deux issues, ou **aucune des deux**.
 1. Pile ou face.
@@ -80,7 +80,7 @@ Pour chaque grandeur, dis si elle suit une loi de **Bernoulli**, une loi **caté
 7. Combien de nombres faut-il connaître pour décrire complètement une loi catégorielle à $K$ classes ?
 
 ### 2.Q7 — Une espérance qu'on ne tire jamais 🧠 ⏱️ 3 min
-*Fiche §2.3.5 · livre §2.3.5 · parcours M*
+*Fiche §2.3.5 · parcours M*
 
 1. Un dé équilibré à 4 faces porte les nombres 2, 4, 6 et 8. Quelle est son espérance ? Peut-on la tirer ?
 2. Quelle est l'espérance d'une variable de Bernoulli de paramètre 0,3 ? Peut-on la tirer ?
@@ -89,7 +89,7 @@ Pour chaque grandeur, dis si elle suit une loi de **Bernoulli**, une loi **caté
 5. On tire 10 000 fois la même variable et on fait la moyenne des tirages. De quoi cette moyenne se rapproche-t-elle, et comment s'appelle ce résultat ?
 
 ### 2.Q8 — Dépendant, indépendant, i.i.d. 🧠 ⏱️ 3 min
-*Fiche §2.4, §2.4.1 · livre §2.4, §2.4.1 · parcours R*
+*Fiche §2.4, §2.4.1 · parcours R*
 
 Pour chaque situation, dis si les grandeurs sont indépendantes. Pour les situations 1, 2, 5 et 6, qui décrivent une suite de valeurs de même nature, dis aussi si l'on peut les considérer comme i.i.d.
 1. Deux lancers successifs d'un même dé.
@@ -100,7 +100,7 @@ Pour chaque situation, dis si les grandeurs sont indépendantes. Pour les situat
 6. Un jeu de test qui contient d'autres photos des personnes du jeu d'entraînement.
 
 ### 2.Q9 — Avec ou sans remise ? 🧠 ⏱️ 3 min
-*Fiche §2.5 · livre §2.5 à §2.5.3 · parcours R*
+*Fiche §2.5 · parcours R*
 
 Avec ou sans remise ?
 1. Le tirage d'une loterie.
@@ -112,7 +112,7 @@ Avec ou sans remise ?
 7. Vrai ou faux : sans remise, on peut tirer plus d'éléments qu'il n'y en a.
 
 ### 2.Q10 — Ce que le bootstrap estime, et ce qu'il n'invente pas 🧠 ⏱️ 3 min
-*Fiche §2.6 · livre §2.6 · parcours R*
+*Fiche §2.6 · parcours R*
 
 Vrai ou faux ?
 1. Le bootstrap crée de nouvelles données.
@@ -123,7 +123,7 @@ Vrai ou faux ?
 6. Un rééchantillon de taille $n$ contient en moyenne environ 63 % d'éléments distincts.
 
 ### 2.Q11 — Une image est un point dans un espace à 784 dimensions 🧠 ⏱️ 3 min
-*Fiche §2.7 · livre §2.7 · parcours M*
+*Fiche §2.7 · parcours M*
 
 1. Combien de coordonnées décrivent une image de 28 × 28 pixels en niveaux de gris ?
 2. Et une image couleur de 64 × 64 pixels (trois nombres par pixel) ?
@@ -133,7 +133,7 @@ Vrai ou faux ?
 6. Pourquoi dit-on que des données sont « clairsemées » en grande dimension ?
 
 ### 2.Q12 — Covariance, corrélation et quartet d'Anscombe 🧠 ⏱️ 4 min
-*Fiche §2.8, §2.9 · livre §2.8 à §2.9 · parcours R*
+*Fiche §2.8, §2.9 · parcours R*
 
 1. Quelle est l'unité de la covariance entre la longueur d'une nageoire (mm) et une masse (g) ?
 2. Et celle de leur corrélation ?
@@ -157,14 +157,14 @@ Pour chaque tâche, dis si elle relève de l'apprentissage supervisé ou non sup
 3. Former des groupes de manchots sans utiliser leur espèce.
 4. Résumer les quatre mesures de chaque manchot par deux nombres, pour pouvoir les dessiner.
 
-### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de ddof 🔁 ★ ⏱️ 5 min
-*0A (NumPy, réductions par axe ; pandas) · fiche, encadré 🕰️ « diviser par n ou par n − 1 » · parcours R, C*
+### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de `(n,)` contre `(n, 1)` 🔁 ★ ⏱️ 5 min
+*0A (NumPy : réductions par axe, broadcasting ; pandas) · parcours R, C*
 
 Soit `X = np.array([[1, 10], [2, 20], [6, 60]])` et `df = pd.DataFrame(X)`. Sans exécuter de code :
 1. Que vaut `X.shape` ?
 2. Que renvoie `X.mean(axis=0)` ? Et `df.mean()` ?
 3. Que renvoie `X.mean(axis=1)` ?
-4. `X.std(axis=0)` et `df.std()` donnent-ils les mêmes nombres ? Calcule les deux pour la **première** colonne (2 décimales) et dis lequel divise par $n - 1$. C'est le piège qu'on oublie le plus vite de ce chapitre.
+4. Soit `m = X.mean(axis=1)`. Quelle est sa forme ? `X - m` lève-t-il une erreur, et pourquoi ? Écris l'expression qui retire à chaque **ligne** sa propre moyenne, et donne le tableau obtenu. C'est le piège qu'on oublie le plus vite de 0A : `(n,)` n'est pas `(n, 1)`.
 5. Dans un dataset où chaque ligne est un échantillon, quel `axis` donne la moyenne de chaque feature ?
 
 ### 2.R3 — 0B : espérance et variance d'un dé équilibré 🔁 ★ ⏱️ 5 min
@@ -198,13 +198,13 @@ g) Un candidat demande : « Combien gagne-t-on ici, en général ? » Quel chiff
 
 ### Ex 2.2 — De la casse de voitures à la distribution de probabilité ✏️ ★ ⏱️ 10 min
 **Objectif :** transformer des comptages en distribution de probabilité, puis s'en servir pour tirer au hasard.
-**Prérequis :** fiche §2.2 · livre §2.2 (figures 2.2 à 2.4) · **Parcours :** M
+**Prérequis :** fiche §2.2 · **Parcours :** M
 
 Une casse compte 800 voitures : 176 berlines, 144 pick-up, 224 monospaces, 96 SUV et 160 breaks. Une roue choisit une voiture au hasard, chacune avec la même chance ; après la photo, la voiture reprend sa place.
 
 a) La probabilité de tirer un monospace.
 b) Les probabilités des cinq types, dans l'ordre de l'énoncé, sous forme de liste.
-c) Sur une roue simplifiée à cinq parts (comme la figure 2.4 du livre), l'angle de la part « monospace », en degrés (1 décimale).
+c) Sur une roue de loterie à cinq parts (fiche §2.2), l'angle de la part « monospace », en degrés (1 décimale).
 d) La probabilité de **ne pas** tirer un SUV.
 e) Sur 50 tirages, combien de pick-up obtient-on en moyenne ?
 f) Les sommes cumulées des probabilités, dans l'ordre de l'énoncé, sous forme de liste.
@@ -258,7 +258,7 @@ i) Combien l'organisateur gagne-t-il en moyenne sur 400 parties ?
 **Objectif :** dénombrer les résultats possibles d'un tirage et calculer la part d'éléments absents d'un rééchantillon bootstrap.
 **Prérequis :** fiche §2.5.3, §2.6 · 0B (dénombrement, 101.1.7) · **Parcours :** M
 
-Un dataset compte cinq exemples A, B, C, D et E (le livre fait le même calcul avec trois, §2.5.3). On en tire deux pour former un nouveau jeu.
+Un dataset compte cinq exemples A, B, C, D et E. On en tire deux pour former un nouveau jeu.
 
 a) Sans remise, sans tenir compte de l'ordre : combien de nouveaux jeux sont possibles ?
 b) Avec remise, sans tenir compte de l'ordre (AB et BA sont le même jeu ; AA est permis) ?
@@ -297,7 +297,7 @@ On a $n$ couples $(x_i, y_i)$ et deux changements d'unité : $u_i = a\,x_i + b$ 
 3. Montre que $\mathrm{Cov}(u, v) = a\,c\,\mathrm{Cov}(x, y)$.
 4. Montre que $\sigma_u = |a|\,\sigma_x$ (pars de $\mathrm{Var}(u) = \mathrm{Cov}(u, u)$).
 5. Déduis-en $r(u, v)$ en fonction de $r(x, y)$. Que se passe-t-il si $a$ et $c$ sont positifs ? Si $a$ est négatif et $c$ positif ?
-6. Application : on passe la masse des manchots des grammes aux kilogrammes, et leur nageoire des millimètres aux centimètres. Par quel nombre la covariance (masse, nageoire) est-elle multipliée ? Et la corrélation ? Le livre (§2.8.2) prend l'exemple de mesures sur une guitare : que permet la corrélation que la covariance ne permet pas ?
+6. Application : on passe la masse des manchots des grammes aux kilogrammes, et leur nageoire des millimètres aux centimètres. Par quel nombre la covariance (masse, nageoire) est-elle multipliée ? Et la corrélation ? Sur une guitare, on mesure des longueurs en millimètres, des durées en secondes et des tensions en newtons : que permet la corrélation que la covariance ne permet pas ?
 7. Pour aller plus loin : on note $\mathbf{d}_x$ le vecteur des écarts $(x_1 - \bar{x}, \ldots, x_n - \bar{x})$ et $\mathbf{d}_y$ celui des $(y_i - \bar{y})$. Montre que $r = \frac{\mathbf{d}_x \cdot \mathbf{d}_y}{\lVert \mathbf{d}_x \rVert\,\lVert \mathbf{d}_y \rVert}$, le cosinus de l'angle entre ces deux vecteurs (0B). Pourquoi cela prouve-t-il que $-1 \le r \le 1$ ? (On admet l'inégalité de Cauchy-Schwarz : $|\mathbf{p} \cdot \mathbf{q}| \le \lVert \mathbf{p} \rVert\,\lVert \mathbf{q} \rVert$.)
 
 <a id="reflexion"></a>
@@ -343,12 +343,12 @@ Pas de calcul exact : des puissances de 10 et des hypothèses raisonnables. Rapp
 
 ### Ex 2.12 — Anscombe (1973) : regarder avant de calculer 📄 ★★ ⏱️ 25 min
 **Objectif :** lire un article court et fondateur, retrouver ses chiffres et en tirer une règle de travail.
-**Prérequis :** Ex 2.7 · fiche §2.9 · livre §2.9 · **Parcours :** complet seulement (lecture conseillée à tous)
+**Prérequis :** Ex 2.7 · fiche §2.9 · **Parcours :** complet seulement (lecture conseillée à tous)
 
 L'article : F. J. Anscombe, « Graphs in Statistical Analysis », *The American Statistician*, vol. 27, n° 1, 1973, p. 17-21 ([DOI 10.1080/00031305.1973.10478966](https://doi.org/10.1080/00031305.1973.10478966)). Il fait cinq pages ; l'accès est payant chez l'éditeur, mais une bibliothèque universitaire y donne souvent accès. Sans accès, la page Wikipédia en anglais « [Anscombe's quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet) » résume son propos et donne les données ; la figure de la fiche (§2.9) montre les quatre nuages.
 
 1. Quelle croyance sur les graphiques et les calculs Anscombe veut-il combattre ?
-2. Les valeurs de $x$ des jeux I, II et III sont 10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5. Calcule leur moyenne, la somme des carrés des écarts, puis leur variance avec ddof = 0 et avec ddof = 1. Laquelle correspond au « 11 » des tableaux habituels ? Laquelle à l'écart-type de 3,16 cité par le livre ?
+2. Les valeurs de $x$ des jeux I, II et III sont 10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5. Calcule leur moyenne, la somme des carrés des écarts, puis leur variance avec ddof = 0 et avec ddof = 1. Laquelle correspond au « 11 » des tableaux habituels ? Laquelle à l'écart-type de 3,16 que donnent certains exposés ?
 3. Pour chacun des quatre nuages, décris en une phrase ce que tu vois. Pour lequel la droite de régression est-elle un bon résumé ?
 4. Dans le jeu IV, toutes les valeurs de $x$ valent 8, sauf une (19). Que deviendrait la corrélation si l'on retirait ce point ? Explique.
 5. Quelle règle de travail en tires-tu pour tes propres analyses ? Quel est son équivalent moderne (fiche, 🕰️ de la §2.9) ?

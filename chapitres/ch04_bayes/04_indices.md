@@ -30,17 +30,17 @@ Une définition parle de ce qui arrive quand on répète une expérience un trè
 
 <details><summary>Indice 1</summary>
 
-Relis le §4.2 de la fiche, en particulier l'encadré ⚠️ sur les raccourcis du livre.
+Relis le §4.2 de la fiche, en particulier l'encadré ⚠️ sur les trois raccourcis.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour les questions 1 et 2, pour le fréquentiste du livre, existe-t-il une valeur exacte ? Que représente alors chaque mesure par rapport à elle ? Pour la question 3, cherche le mot « fréquence » dans la définition fréquentiste de la probabilité (Q1). Pour la question 5, un fréquentiste strict donne-t-il une probabilité à une grandeur fixe ? Pour la question 6, l'erreur typique d'une moyenne varie comme $\frac{1}{\sqrt{n}}$ (ch. 2).
+Pour les questions 1 et 2, pour le fréquentiste du portrait, existe-t-il une valeur exacte ? Que représente alors chaque mesure par rapport à elle ? Pour la question 3, cherche le mot « fréquence » dans la définition fréquentiste de la probabilité (Q1). Pour la question 5, un fréquentiste strict donne-t-il une probabilité à une grandeur fixe ? Pour la question 6, l'erreur typique d'une moyenne varie comme $\frac{1}{\sqrt{n}}$ (ch. 2).
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : pour le fréquentiste du livre, la montagne a une hauteur **exacte**, et chaque mesure la manque un peu, à cause du bruit de mesure. 2 : que deviennent ces petites erreurs quand on combine beaucoup de mesures ? 3 : compare l'explication du livre (§4.2.1) à la définition fréquentiste de la probabilité : dans laquelle le mot « fréquence » parle-t-il d'expériences répétées ? 4 : cherche au ch. 2 la statistique qui combine des mesures bruitées et dont l'erreur typique diminue comme $\frac{1}{\sqrt{n}}$. 5 : relis à quoi un fréquentiste strict attache des probabilités : à une grandeur fixe, ou à une procédure qu'on peut répéter ? 6 : pose le rapport $\frac{1/\sqrt{100\,n}}{1/\sqrt{n}}$.
+1 : pour le fréquentiste du portrait, la montagne a une hauteur **exacte**, et chaque mesure la manque un peu, à cause du bruit de mesure. 2 : que deviennent ces petites erreurs quand on combine beaucoup de mesures ? 3 : compare l'explication courante (« la valeur la plus fréquente parmi les mesures ») à la définition fréquentiste de la probabilité : dans laquelle le mot « fréquence » parle-t-il d'expériences répétées ? 4 : cherche au ch. 2 la statistique qui combine des mesures bruitées et dont l'erreur typique diminue comme $\frac{1}{\sqrt{n}}$. 5 : relis à quoi un fréquentiste strict attache des probabilités : à une grandeur fixe, ou à une procédure qu'on peut répéter ? 6 : pose le rapport $\frac{1/\sqrt{100\,n}}{1/\sqrt{n}}$.
 
 </details>
 
@@ -48,7 +48,7 @@ Pour les questions 1 et 2, pour le fréquentiste du livre, existe-t-il une valeu
 
 <details><summary>Indice 1</summary>
 
-Relis le §4.2 de la fiche : le portrait du bayésien que donne le livre, puis sa correction dans l'encadré ⚠️.
+Relis le §4.2 de la fiche : le portrait caricatural du bayésien, puis sa correction dans l'encadré ⚠️.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -143,12 +143,12 @@ Une hypothèse de biais $\theta$ donne face avec quelle probabilité ? Et pile ?
 </details>
 <details><summary>Indice 2</summary>
 
-La règle de Bayes passe de $P(\text{détecté} \mid \text{vie})$ à $P(\text{vie} \mid \text{détecté})$ grâce au prior. Pour la question 4, la probabilité du livre est-elle « sachant la vie » ou « sachant rien détecté » ? Pour la question 5, compare deux nombres d'erreurs : les planètes stériles qui déclenchent la sonde, et les planètes habitées qu'elle rate.
+La règle de Bayes passe de $P(\text{détecté} \mid \text{vie})$ à $P(\text{vie} \mid \text{détecté})$ grâce au prior. Pour la question 4, la probabilité donnée est-elle « sachant la vie » ou « sachant rien détecté » ? Pour la question 5, compare deux nombres d'erreurs : les planètes stériles qui déclenchent la sonde, et les planètes habitées qu'elle rate.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : $P(\text{détecté} \mid \text{vie}) = \frac{100}{101}$, car la sonde a vu la vie sur 100 des 101 planètes habitées du test ; au ch. 3, c'est le **recall** (la sensibilité). 2 : écris la condition inverse et cherche-la dans le tableau du §4.5 de la fiche. 3 : regarde ce que la règle de Bayes ajoute à la vraisemblance pour la retourner. 4 : écris le FNR avec la barre, $P(\text{rien} \mid \text{vie})$, et calcule-le avec le test du livre (101 planètes habitées, dont 1 ratée) ; compare l'ordre de ses deux événements à celui de $P(\text{vie} \mid \text{rien})$, puis cherche le nom de cette dernière dans le même tableau. 5 : le test compte aussi 899 planètes stériles, dont 30 déclenchent la sonde : compare ces fausses alertes aux planètes habitées ratées. 6 : refais le calcul de la precision avec un prior de 0,001 : que deviennent les vrais positifs face aux fausses alertes ?
+1 : $P(\text{détecté} \mid \text{vie}) = \frac{100}{101}$, car la sonde a vu la vie sur 100 des 101 planètes habitées du test ; au ch. 3, c'est le **recall** (la sensibilité). 2 : écris la condition inverse et cherche-la dans le tableau du §4.5 de la fiche. 3 : regarde ce que la règle de Bayes ajoute à la vraisemblance pour la retourner. 4 : écris le FNR avec la barre, $P(\text{rien} \mid \text{vie})$, et calcule-le avec le test de la sonde (101 planètes habitées, dont 1 ratée) ; compare l'ordre de ses deux événements à celui de $P(\text{vie} \mid \text{rien})$, puis cherche le nom de cette dernière dans le même tableau. 5 : le test compte aussi 899 planètes stériles, dont 30 déclenchent la sonde : compare ces fausses alertes aux planètes habitées ratées. 6 : refais le calcul de la precision avec un prior de 0,001 : que deviennent les vrais positifs face aux fausses alertes ?
 
 </details>
 

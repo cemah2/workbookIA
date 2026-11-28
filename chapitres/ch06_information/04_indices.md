@@ -184,7 +184,7 @@ Dans $H(p, q) = -\sum_i p_i \log_2 q_i$, les fréquences viennent de $p$, les lo
 </details>
 <details><summary>Indice 3</summary>
 
-1. $H(p, q) = -\sum_i p_i \log_2 q_i$ est le nombre moyen de bits par symbole quand les données suivent $p$ et que le code est idéal pour $q$ : $p$ décrit les fréquences réelles des données, $q$ celles qu'a prévues le code (ou le modèle). C'est le modèle de réponse. 2. Écris $H(p, q) - H(p)$ : quelle quantité du §6.9 est-ce ? Ce que ∂ 6.7 démontre sur son signe, et sur le cas où elle s'annule, répond aux deux questions. 3. Relis la définition du taux au §6.8 de la fiche (« Mélanger les codes ») : quel nombre de bits est au numérateur ? Plus on comprime, que devient-il ? Et un taux égal à 1, que dirait-il ? 4. Calcule le coût de ce mot avec un code idéal pour $q$, $-\log_2 q_i$, quand $q_i = 0$ ; pour le contournement, relis « Deux codes adaptatifs » (§6.8) : qu'ajoute le livre à chaque code ? 5. Pour un exemple de classe $y$, quelle distribution est connue d'avance (la bonne réponse), et laquelle sort du modèle ?
+1. $H(p, q) = -\sum_i p_i \log_2 q_i$ est le nombre moyen de bits par symbole quand les données suivent $p$ et que le code est idéal pour $q$ : $p$ décrit les fréquences réelles des données, $q$ celles qu'a prévues le code (ou le modèle). C'est le modèle de réponse. 2. Écris $H(p, q) - H(p)$ : quelle quantité du §6.9 est-ce ? Ce que ∂ 6.7 démontre sur son signe, et sur le cas où elle s'annule, répond aux deux questions. 3. Relis la définition du taux au §6.8 de la fiche (« Mélanger les codes ») : quel nombre de bits est au numérateur ? Plus on comprime, que devient-il ? Et un taux égal à 1, que dirait-il ? 4. Calcule le coût de ce mot avec un code idéal pour $q$, $-\log_2 q_i$, quand $q_i = 0$ ; pour le contournement, relis « Deux codes adaptatifs » (§6.8) : qu'ajoute-t-on à chaque code ? 5. Pour un exemple de classe $y$, quelle distribution est connue d'avance (la bonne réponse), et laquelle sort du modèle ?
 
 </details>
 
@@ -202,7 +202,7 @@ $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$. Chaque écart entre $p_i$ et $q_i$ e
 </details>
 <details><summary>Indice 3</summary>
 
-1. $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$ : le surcoût, en bits par symbole, d'un code fait pour $q$ quand les données suivent $p$. C'est le modèle de réponse. 2. Relis ∂ 6.7, question 5 : ce qui y est démontré sur le signe de la KL, et le cas d'égalité, répondent aux deux questions. 3. Dans $\sum_i p_i \log_2 \frac{p_i}{q_i}$, chaque écart est pondéré par $p_i$. Suis un mot fréquent dans un livre A et rare dans un livre B : combien pèse-t-il quand on envoie A avec le code de B, et quand on envoie B avec le code de A ? Compare aussi les deux chiffres que trouve le livre (fin du mini-exemple du §6.9 de la fiche). 4. Écris la propriété qu'on exige de toute distance, puis confronte-la à ta réponse à 3. 5. Écris cet envoi comme une cross-entropy $H(p, q)$, avec la convention de la fiche (« Lire les formules ») : $p$ décrit les données, $q$ le code. Quel livre prend la place de $p$ ? Garde le même ordre pour la KL, puis compare aux deux notations du livre. 6. Pour obtenir une divergence symétrique, on compare $p$ et $q$ à une même troisième distribution, construite à partir des deux : laquelle ? Cherche le nom de cette divergence au §6.9 de la fiche.
+1. $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$ : le surcoût, en bits par symbole, d'un code fait pour $q$ quand les données suivent $p$. C'est le modèle de réponse. 2. Relis ∂ 6.7, question 5 : ce qui y est démontré sur le signe de la KL, et le cas d'égalité, répondent aux deux questions. 3. Dans $\sum_i p_i \log_2 \frac{p_i}{q_i}$, chaque écart est pondéré par $p_i$. Suis un mot fréquent dans un livre A et rare dans un livre B : combien pèse-t-il quand on envoie A avec le code de B, et quand on envoie B avec le code de A ? Compare aussi les deux surcoûts des deux villes (le ✋ « dans quel sens coûte-t-il le plus ? » du §6.9 de la fiche). 4. Écris la propriété qu'on exige de toute distance, puis confronte-la à ta réponse à 3. 5. Écris cet envoi comme une cross-entropy $H(p, q)$, avec la convention de la fiche (« Lire les formules ») : $p$ décrit les données, $q$ le code. Quel livre prend la place de $p$ ? Garde le même ordre pour la KL, puis compare aux deux notations du texte. 6. Pour obtenir une divergence symétrique, on compare $p$ et $q$ à une même troisième distribution, construite à partir des deux : laquelle ? Cherche le nom de cette divergence au §6.9 de la fiche.
 
 </details>
 
@@ -210,7 +210,7 @@ $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$. Chaque écart entre $p_i$ et $q_i$ e
 
 <details><summary>Indice 1</summary>
 
-Relis « Au-delà du livre (1) » de la fiche et ses deux encadrés 🕰️.
+Relis §6.10 de la fiche et ses deux encadrés 🕰️.
 
 </details>
 <details><summary>Indice 2</summary>

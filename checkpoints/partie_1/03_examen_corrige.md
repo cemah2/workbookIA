@@ -136,7 +136,7 @@ e) **[0,2]** **0,01** : un modèle qui répond au hasard a une precision égale 
 f) **[0,3]** La courbe **precision-recall** (ou au moins la precision à côté du recall). À 1 % de fraudes, la courbe ROC reste flatteuse (AUC ≈ 0,96), alors qu'au recall 0,8 environ six alertes sur sept sont fausses. C'est la precision qui dit la charge de l'équipe : environ 5 750 alertes par jour pour 800 fraudes. Idéalement, on traduit chaque seuil en nombres par jour (fraudes trouvées, fausses alertes), et on le choisit selon les coûts.
 
 **Erreurs fréquentes** : croire que la courbe ROC change avec la prévalence ; confondre le taux de faux positifs avec la part de fausses alertes (1 − precision) ; placer la ligne de base PR à 0,5.
-**Remédiation** : 3.24, 3.26, 3.27 ; fiche du ch. 3, « Au-delà du livre » (ROC et precision-recall).
+**Remédiation** : 3.24, 3.26, 3.27 ; fiche du ch. 3, §3.9 et §3.10 (ROC et precision-recall).
 
 ## CP1.8 — Trois hypothèses, deux lancers ✏️ · 2 points
 

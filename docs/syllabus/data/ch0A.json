@@ -27,11 +27,11 @@
   },
   {
    "ref": "100.1.1",
-   "title": "Cellules de code et Markdown, noyau, ordre d'exécution, « Tout exécuter »"
+   "title": "Cellules, noyau, ordre d'exécution et « Tout exécuter »"
   },
   {
    "ref": "100.1.2",
-   "title": "Le workbook : setup, wb.check, wb.attempt, start_chapter.py, mon_travail, métiers visés"
+   "title": "Le workbook : setup, wb.check, wb.attempt, start_chapter.py, mon_travail"
   },
   {
    "ref": "100.1.3",
@@ -103,11 +103,11 @@
   },
   {
    "ref": "100.5.2",
-   "title": "Arguments positionnels et nommés, *args, **kwargs, arguments keyword-only"
+   "title": "Arguments positionnels et nommés, args, kwargs, arguments keyword-only"
   },
   {
    "ref": "100.5.3",
-   "title": "Fonctions comme valeurs : lambda, key=, fonctions en argument, Callable"
+   "title": "Fonctions comme valeurs : lambda, key=, Callable"
   },
   {
    "ref": "100.5.4",
@@ -119,7 +119,7 @@
   },
   {
    "ref": "100.5.6",
-   "title": "Fonctions récursives : cas de base, appel récursif, profondeur"
+   "title": "Fonctions récursives"
   },
   {
    "ref": "100.6",
@@ -159,7 +159,7 @@
   },
   {
    "ref": "100.7.2",
-   "title": "Méthodes spéciales : __repr__, __len__, __getitem__, __call__, opérateurs (__add__, __mul__…)"
+   "title": "Méthodes spéciales : __repr__, __len__, __getitem__, __call__, opérateurs"
   },
   {
    "ref": "100.7.3",
@@ -199,7 +199,7 @@
   },
   {
    "ref": "100.8.7",
-   "title": "Aléatoire reproductible (np.random.default_rng) et mini-batches"
+   "title": "Aléatoire reproductible et mini-batches"
   },
   {
    "ref": "100.8.8",
@@ -239,7 +239,7 @@
   },
   {
    "ref": "100.10.2",
-   "title": "Figures à plusieurs panneaux et images (subplots, imshow, show_images)"
+   "title": "Figures à plusieurs panneaux et images : subplots, imshow, show_images"
   },
   {
    "ref": "100.11",
@@ -255,7 +255,7 @@
   },
   {
    "ref": "100.11.3",
-   "title": "pytest : lancer, lire et écrire des tests (assert, approx, raises, parametrize)"
+   "title": "pytest : lancer, lire et écrire des tests"
   },
   {
    "ref": "100.11.4",

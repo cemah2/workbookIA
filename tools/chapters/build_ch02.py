@@ -437,7 +437,7 @@ wb.record("2.13f", increases_13, decimals=1, mistakes={"ce sont les nouvelles va
 
     Ex("2.14", "🔮", 1, 10, "Graine fixée ou graine libre ?",
        "prévoir quand deux tirages pseudo-aléatoires redonnent les mêmes nombres.",
-       "0A (`np.random.default_rng`) · fiche §2.2.1 · livre §2.2.1", thread="synthétique", tracks="C",
+       "0A (`np.random.default_rng`) · fiche §2.2.1", thread="synthétique", tracks="C",
        hypothesis=True,
        body=r"""Chaque cas ci-dessous affiche deux lignes de tirages. **Sans rien exécuter**, prévois pour chacun si les deux lignes seront identiques : `True` (oui, identiques) ou `False` (non, différentes).
 
@@ -638,11 +638,11 @@ run_stats_tests("test_histogram_", impl="ref")''',
 
     Ex("2.17", "🎨", 2, 20, "Galerie des lois usuelles",
        "tracer les densités et des tirages des lois uniforme, normale, de Bernoulli et catégorielle.",
-       "Ex 2.16 · fiche §2.3.1 à §2.3.4 · livre §2.3 (figures 2.6 à 2.12)", thread="synthétique", tracks="C",
-       body=r"""Le livre montre chaque loi par sa courbe, puis par des tirages : sur sa figure 2.8, chaque tirage est un point posé sous la courbe, décalé verticalement au hasard pour qu'on distingue les points. Reproduis cette idée en une figure de quatre panneaux (2 × 2) :
+       "Ex 2.16 · fiche §2.3.1 à §2.3.4", thread="synthétique", tracks="C",
+       body=r"""Une loi se montre par sa courbe, puis par des tirages : chaque tirage est un point posé sous la courbe, décalé verticalement au hasard pour qu'on distingue les points. Dessine cette idée en une figure de quatre panneaux (2 × 2) :
 1. **uniforme** : les densités des lois uniformes sur $[0, 1]$ et sur $[-1, 1]$ ;
-2. **normale** : les densités de quatre lois inspirées de la figure 2.7 du livre (qui ne chiffre pas leurs écarts-types), données dans `NORMALS_17` sous la forme $(\mu, \sigma)$ : $\mathcal{N}(0, 1)$, $\mathcal{N}(1, 1)$, $\mathcal{N}(-1, 0{,}5^2)$ et $\mathcal{N}(-1, 2^2)$, avec **30 tirages** de chacune, dessinés comme des points sous les courbes (une couleur par loi) ;
-3. **Bernoulli** : pour une pièce équilibrée ($p = 0{,}5$) et la pièce truquée du livre ($p = 0{,}3$), des bâtons pour les probabilités de 0 et de 1, et à côté les fréquences observées sur 1 000 lancers (figure 2.12) ;
+2. **normale** : les densités de quatre lois normales, données dans `NORMALS_17` sous la forme $(\mu, \sigma)$ : $\mathcal{N}(0, 1)$, $\mathcal{N}(1, 1)$, $\mathcal{N}(-1, 0{,}5^2)$ et $\mathcal{N}(-1, 2^2)$, avec **30 tirages** de chacune, dessinés comme des points sous les courbes (une couleur par loi) ;
+3. **Bernoulli** : pour une pièce équilibrée ($p = 0{,}5$) et une pièce truquée ($p = 0{,}3$), des bâtons pour les probabilités de 0 et de 1, et à côté les fréquences observées sur 1 000 lancers ;
 4. **catégorielle** : les probabilités des cinq types de voitures de 2.2 (`P_CARS`, `CAR_TYPES`) et les fréquences observées sur 1 000 tirages (ici, `rng.choice(5, size=1000, p=P_CARS)` ; tu écriras ton propre tirage en 2.19).
 
 Écris d'abord deux fonctions de densité, qui acceptent un array `x` :
@@ -747,13 +747,13 @@ plt.show()''',
             "$\\mathcal{N}(-1, 0{,}5^2)$ monte jusqu'à 0,8 ; une normale d'écart-type inférieur à 0,4 environ "
             "dépasserait 1, et c'est permis, puisque seule l'aire compte. Les fréquences sur 1 000 tirages s'écartent un peu des "
             "probabilités : de l'ordre de $\\sqrt{p(1 - p)/1\\,000}$, soit 1 à 2 points (0B). Aux bornes $a$ et $b$ "
-            "d'une loi uniforme, la valeur de la densité est une convention (le livre le signale) : la "
+            "d'une loi uniforme, la valeur de la densité est une convention : la "
             "vérification évite ces deux points."),
 
     Ex("2.18", "🔬", 2, 20, "68-95-99,7 : la théorie face aux tirages et aux manchots",
        "mesurer la part des valeurs à moins de 1, 2 et 3 écarts-types de la moyenne, sur des tirages normaux "
        "puis sur de vraies mesures.",
-       "Ex 2.15, Ex 2.3 · fiche §2.3.2 · livre §2.3.2 (figures 2.10 et 2.11)", thread="Penguins", tracks="M, C",
+       "Ex 2.15, Ex 2.3 · fiche §2.3.2", thread="Penguins", tracks="M, C",
        body=r"""Écris `share_within(x, k)` : la proportion des valeurs de `x` à **strictement moins** de `k` écarts-types de leur moyenne, $|x_i - \bar{x}| < k\,\sigma$, avec l'écart-type de ddof = 0 (tu peux utiliser NumPy ici). Puis :
 a) `shares_normal` : la liste des trois proportions, pour $k = 1, 2, 3$, sur 100 000 tirages `np.random.default_rng(0).standard_normal(100_000)` (3 décimales) ;
 b) `shares_adelie` : les mêmes proportions pour les nageoires des 151 Adélie (`adelie_flipper`) : le modèle normal de 2.3 tient-il ?
@@ -873,7 +873,7 @@ PART_B = Part("B", "Tirer au hasard : roue, dépendance, avec ou sans remise",
     Ex("2.19", "🔨", 2, 25, "La roue de la fortune : tirer dans une distribution discrète",
        "tirer dans une loi catégorielle en inversant les sommes cumulées, et comparer les fréquences obtenues "
        "aux probabilités.",
-       "Ex 2.2, Ex 2.16 · fiche §2.3.4 · livre §2.2 (figures 2.2 à 2.4)", thread="synthétique", tracks="M, C", mylearn="stats.py",
+       "Ex 2.2, Ex 2.16 · fiche §2.3.4", thread="synthétique", tracks="M, C", mylearn="stats.py",
        body=MYLEARN_SHORT + r"""
 
 Écris `sample_categorical(p, size=None, rng=None)` en suivant **exactement** l'algorithme de sa docstring : c'est la roue de la fiche (§2.3.4) et le calcul de 2.2 f et g.
@@ -925,8 +925,8 @@ run_stats_tests("test_sample_categorical_", impl="ref")''',
 
     Ex("2.20", "🔮", 2, 15, "Le pelage des animaux : une variable qui dépend d'une autre",
        "prévoir puis simuler une variable dont la loi dépend d'une autre, et voir ce que change l'indépendance.",
-       "Ex 2.19 · fiche §2.3.5, §2.4, §2.4.1 · livre §2.4", thread="synthétique", tracks="C", hypothesis=True,
-       body=r"""Le livre (§2.4) tire d'abord un animal, puis la longueur de son pelage dans la loi propre à cet animal. Voici le modèle :
+       "Ex 2.19 · fiche §2.3.5, §2.4, §2.4.1", thread="synthétique", tracks="C", hypothesis=True,
+       body=r"""On tire d'abord un animal, puis la longueur de son pelage dans la loi propre à cet animal (fiche §2.4). Voici le modèle :
 
 | Animal | Probabilité | Pelage (cm) |
 |---|---|---|
@@ -990,7 +990,7 @@ wb.record("2.20d", pred_above_7_dog, decimals=2, mistakes={"sachant que c'est un
 
     Ex("2.21", "🔨", 2, 20, "Tirer avec ou sans remise",
        "écrire les tirages avec et sans remise, et les reconnaître dans les usages du ML (mini-batches, bootstrap).",
-       "Quiz 2.Q9 · 0A (mini-batches) · fiche §2.5 · livre §2.5 (figures 2.13 et 2.14)", thread="synthétique",
+       "Quiz 2.Q9 · 0A (mini-batches) · fiche §2.5", thread="synthétique",
        tracks="R, M, C", mylearn="stats.py",
        body=MYLEARN_SHORT + r"""
 
@@ -1000,7 +1000,7 @@ wb.record("2.20d", pred_above_7_dog, decimals=2, mistakes={"sachant que c'est un
 
 et renvoie `population[indices]`. Refuse une taille négative, une population vide, ou plus de tirages que d'éléments sans remise (`ValueError`). Si `rng` vaut `None`, crée `np.random.default_rng()`.
 
-Vérifications, avec les huit lettres `LETTERS` (les huit objets des figures 2.13 et 2.14 du livre) ; la cellule de vérification les calcule avec ta fonction :
+Vérifications, avec les huit lettres `LETTERS` ; la cellule de vérification les calcule avec ta fonction :
 a) `"".join(sample(LETTERS, 8, rng=np.random.default_rng(1)))` : huit tirages **avec** remise ;
 b) le nombre de lettres **distinctes** dans ce tirage ;
 c) `"".join(sample(LETTERS, 8, replace=False, rng=np.random.default_rng(1)))` : la même chose **sans** remise ;
@@ -1122,12 +1122,11 @@ def check_n_boot_23(widths):
 
 PART_C = Part("C", "Le bootstrap et son intervalle de confiance",
               "Fiche §2.6. Tu programmes le bootstrap et tu l'appliques à la masse des manchots Chinstrap ; puis tu "
-              "mets à l'épreuve la recette du livre (des rééchantillons de 20) et tu compares tes intervalles avec "
+              "mets à l'épreuve la recette de 2018 (des rééchantillons de 20) et tu compares tes intervalles avec "
               "l'outil professionnel, `scipy.stats.bootstrap`.", given=PART_C_GIVEN, exercises=[
     Ex("2.22", "🔨", 2, 30, "Bootstrap : distribution et intervalle de confiance",
        "programmer le bootstrap et en tirer un intervalle de confiance percentile.",
-       "Ex 2.21, Ex 2.15 · 0A (`Callable`, arguments après `*`) · fiche §2.6 (🧮 intervalle de confiance) · "
-       "livre §2.6 (figures 2.17 et 2.18)", thread="Penguins", tracks="R, M, C", mylearn="stats.py",
+       "Ex 2.21, Ex 2.15 · 0A (`Callable`, arguments après `*`) · fiche §2.6 (🧮 intervalle de confiance)", thread="Penguins", tracks="R, M, C", mylearn="stats.py",
        body=MYLEARN_SHORT + r"""
 
 Écris les deux fonctions du bootstrap.
@@ -1137,11 +1136,11 @@ PART_C = Part("C", "Le bootstrap et son intervalle de confiance",
 Vérifications, sur la masse des 68 manchots Chinstrap (`chinstrap_mass`), chaque appel avec **son** générateur `rng=np.random.default_rng(0)` (la cellule de vérification les calcule avec tes fonctions) :
 a) la masse moyenne de l'échantillon (1 décimale) ;
 b) l'intervalle de confiance à 95 % de la moyenne, `[bas, haut]` (1 décimale) ;
-c) l'intervalle à 80 %, comme dans le livre (figure 2.18) ;
+c) l'intervalle à 80 % ;
 d) l'intervalle à 95 % de la **médiane** (`statistic=np.median`) ;
 e) l'écart-type (ddof = 0) de la distribution bootstrap de la moyenne (1 décimale) : c'est l'**erreur type** (*standard error*), la dispersion de la moyenne d'un échantillon à l'autre.
 
-La vérification trace ensuite l'histogramme des 1 000 moyennes, avec la moyenne de l'échantillon et l'intervalle à 95 % (l'équivalent des figures 2.17 et 2.18 du livre), puis lance les tests.""",
+La vérification trace ensuite l'histogramme des 1 000 moyennes, avec la moyenne de l'échantillon et l'intervalle à 95 % (la figure de la fiche, §2.6), puis lance les tests.""",
        check=RELOAD + r'''with wb.attempt("2.22"):
     st = mylearn.stats
     wb.check("2.22a", st.mean(chinstrap_mass))
@@ -1181,9 +1180,9 @@ wb.record("2.22e", st.std(boot_22), decimals=1, mistakes={"c'est l'écart-type d
 
     Ex("2.23", "🔬", 2, 30, "Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ?",
        "mesurer l'effet de la taille des rééchantillons sur l'intervalle, et vérifier lequel tient sa promesse.",
-       "Ex 2.22 · fiche §2.6 (🕰️ taille des rééchantillons, 🧮 intervalle de confiance) · livre §2.6",
+       "Ex 2.22 · fiche §2.6 (🕰️ taille des rééchantillons, 🧮 intervalle de confiance)",
        thread="synthétique", tracks="M, C",
-       body=r"""Le livre (§2.6) part d'une population de 5 000 entiers de 0 à 1 000, en tire un échantillon de 500, puis fait 1 000 rééchantillons de **20** éléments seulement, et lit un intervalle à 80 %. La pratique actuelle prend des rééchantillons de la taille de l'échantillon, ici 500. Refais l'expérience avec la `population` et l'échantillon `sample_23` fournis : on connaît donc la vraie moyenne, `population.mean()`, ce qui n'arrive jamais en vrai.
+       body=r"""Une recette de 2018 (fiche, 🕰️ « la taille des rééchantillons ») part d'une population de 5 000 entiers de 0 à 1 000, en tire un échantillon de 500, puis fait 1 000 rééchantillons de **20** éléments seulement, et lit un intervalle à 80 %. La pratique actuelle prend des rééchantillons de la taille de l'échantillon, ici 500. Refais l'expérience avec la `population` et l'échantillon `sample_23` fournis : on connaît donc la vraie moyenne, `population.mean()`, ce qui n'arrive jamais en vrai.
 
 Écris, avec tes fonctions de `mylearn.stats` :
 1. `ci_width(sample_size, rng, n_boot=1000)` : la largeur (haut − bas) de l'intervalle à 80 % de la moyenne de `sample_23`, avec `n_boot` rééchantillons de taille `sample_size` ;
@@ -1191,7 +1190,7 @@ wb.record("2.22e", st.std(boot_22), decimals=1, mistakes={"c'est l'écart-type d
 3. `coverage(sample_size, n_repeats, rng)` : la proportion d'intervalles à 80 % qui contiennent la vraie moyenne quand on refait **toute** l'enquête `n_repeats` fois. À chaque fois : un nouvel échantillon de 500 valeurs tiré **sans** remise dans `population` (ton `sample`, 2.21), puis son intervalle bootstrap à 80 %, avec 500 rééchantillons de taille `sample_size` ; le même générateur `rng` sert à tout. Un intervalle « à 80 % » honnête doit contenir la vraie valeur environ 80 fois sur 100 (fiche, 🧮) : cette proportion s'appelle la **couverture** (*coverage*) de la méthode.
 
 La vérification affiche les largeurs et le rapport des largeurs (20 contre 500), trace la largeur selon la taille en échelle logarithmique, mesure la couverture des deux recettes, puis compare 100, 1 000 et 10 000 rééchantillons de taille 500. Réponds dans la cellule 📝 :
-- De combien l'intervalle du livre est-il trop large ? Comment la largeur varie-t-elle avec la taille des rééchantillons (quand la taille est multipliée par 4) ?
+- De combien l'intervalle des rééchantillons de 20 est-il trop large ? Comment la largeur varie-t-elle avec la taille des rééchantillons (quand la taille est multipliée par 4) ?
 - Laquelle des deux recettes tient sa promesse de 80 % ?
 - Augmenter le **nombre** de rééchantillons rétrécit-il l'intervalle ? Que change-t-il ?""",
        given=r'''rng_23 = np.random.default_rng(2023)
@@ -1275,14 +1274,14 @@ print("width for 100, 1 000 and 10 000 resamples:", [round(ci_width(500, np.rand
                "multipliée par 4, la largeur est divisée par 2. La largeur varie comme $\\frac{1}{\\sqrt{\\text{taille}}}$ "
                "(le produit largeur × $\\sqrt{\\text{taille}}$ reste vers 700-800). Un rééchantillon de 20 imite un "
                "échantillon de 20 : il mesure l'incertitude qu'on aurait avec 20 valeurs, pas avec 500.\n"
-               "2. L'intervalle du livre contient la vraie moyenne **à chaque fois** (100 %) : il promet 80 % et "
+               "2. L'intervalle des rééchantillons de 20 contient la vraie moyenne **à chaque fois** (100 %) : il promet 80 % et "
                "donne beaucoup plus, parce qu'il est bien trop large. Avec des rééchantillons de 500, la couverture "
                "est proche de 80 % (84 % ici, sur 100 enquêtes, 80 % en mode complet sur 400 ; l'aléa est de ± 4 "
                "points sur 100 enquêtes) : la promesse est tenue.\n"
                "3. Non : 100, 1 000 et 10 000 rééchantillons donnent des largeurs voisines. Le **nombre** de "
                "rééchantillons rend les bornes plus **stables** d'une exécution à l'autre (moins de bruit dans les "
                "percentiles) ; c'est la **taille** de l'échantillon, et donc des rééchantillons, qui fixe la largeur.")],
-       note="Le livre présente la petite taille des rééchantillons comme un avantage (plus rapides à calculer). "
+       note="La recette de 2018 présentait la petite taille des rééchantillons comme un avantage (plus rapides à calculer). "
             "L'expérience montre le prix : un intervalle quelque 5 fois trop large, qui annonce une incertitude "
             "qu'on n'a pas. Aujourd'hui : des rééchantillons de taille $n$, de 1 000 à 10 000 fois (fiche, 🕰️)."),
 
@@ -1442,7 +1441,7 @@ PART_D = Part("D", "Grande dimension, covariance et corrélation, ddof, Anscombe
     Ex("2.25", "📦", 2, 25, "Distances entre chiffres dans l'espace à 784 dimensions",
        "calculer des distances entre images vues comme des points à 784 dimensions, et constater qu'en grande "
        "dimension, des points au hasard sont tous à peu près à la même distance.",
-       "0B (distance, 101.3.2) · Ex 2.11 · fiche §2.7 · livre §2.7", thread="MNIST", tracks="M, C",
+       "0B (distance, 101.3.2) · Ex 2.11 · fiche §2.7", thread="MNIST", tracks="M, C",
        body=r"""`X_digits` contient 2 000 images de MNIST aplaties en vecteurs de 784 pixels, entre 0 et 1, et `y_digits` leurs labels. La distance entre deux images est la distance euclidienne de 0B, avec 784 termes : `np.linalg.norm(a - b)`.
 
 a) `dist_01` : la distance entre les images 0 et 1 (2 décimales).
@@ -1587,7 +1586,7 @@ wb.record("2.26d", st.correlation(bill_length, bill_depth), decimals=3, mistakes
 
     Ex("2.27", "📈", 2, 20, "Deviner la corrélation d'un nuage de points",
        "estimer une corrélation à l'œil, et repérer les nuages où elle trompe.",
-       "Ex 2.26 · fiche §2.8.2 (⚠️ deux contresens) · livre §2.8.2 (figures 2.25 à 2.29)", thread="synthétique",
+       "Ex 2.26 · fiche §2.8.2 (⚠️ deux contresens)", thread="synthétique",
        tracks="R, M",
        body=r"""Les six nuages A à F ci-dessous ont chacun 60 points, et leurs corrélations sont affichées sous la figure, **dans l'ordre croissant**, pas dans l'ordre des nuages. **Sans rien calculer**, attribue à chaque nuage sa corrélation.
 
@@ -1820,10 +1819,10 @@ wb.record("2.29c", std_after_29, decimals=4, mistakes={"mesure avec ddof = 0 (np
     Ex("2.30", "🎨", 2, 25, "Le quartet d'Anscombe",
        "redessiner le quartet d'Anscombe avec ses droites de régression, et voir que ses statistiques coïncident… "
        "pas toutes.",
-       "Ex 2.26, Ex 2.12 · fiche §2.9 · livre §2.9 (figures 2.31 et 2.32)", thread="—", tracks="M, C",
+       "Ex 2.26, Ex 2.12 · fiche §2.9", thread="—", tracks="M, C",
        body=r"""Les quatre jeux d'Anscombe sont dans `ANSCOMBE`, un dictionnaire `{"I": (x, y), …}`. Écris :
 - `fit_line(x, y)` : la **droite de régression** de $y$ en $x$, sous la forme `(intercept, slope)`. Sa pente est $a = \frac{\mathrm{Cov}(x, y)}{\mathrm{Var}(x)}$ et son ordonnée à l'origine $b = \bar{y} - a\,\bar{x}$ (formules admises ici, démontrées au ch. 9), avec tes fonctions de `mylearn.stats` ou avec NumPy ;
-- `draw_quartet()` : la figure du livre (figure 2.31) : quatre panneaux (2 × 2), chaque nuage avec sa droite, les **mêmes axes** pour les quatre (`sharex=True, sharey=True`), et un titre par panneau.
+- `draw_quartet()` : le quartet en une figure : quatre panneaux (2 × 2), chaque nuage avec sa droite, les **mêmes axes** pour les quatre (`sharex=True, sharey=True`), et un titre par panneau.
 
 La vérification contrôle que les quatre jeux ont bien, à 0,01 près, la même moyenne et la même variance de $x$ et de $y$, la même corrélation et la même droite ; puis :
 a) `medians_y` : la médiane de $y$ dans chacun des quatre jeux (liste, 2 décimales). Toutes les statistiques sont-elles égales ?

@@ -264,7 +264,7 @@ def chapter_test_files(chapter_id: str, root: Path = ROOT) -> list[str]:
     return files
 
 
-PLAN_STEPS = 3            # steps of the fiche's « Ordre conseillé » shown by the plan
+PLAN_STEPS = 3            # steps of the fiche's « Feuille de route » (or « Ordre conseillé ») shown by the plan
 PLAN_WIDTH = 110          # characters per line of the plan
 
 
@@ -285,9 +285,11 @@ def chapter_plan(chapter_dir: Path) -> list[str]:
         plan.append(f"   ⏱️ {time.group(1).strip()}")
     steps = []
     start = next((i for i, line in enumerate(lines) if line.startswith("**Ordre conseillé")), None)
+    if start is None:                                      # a converted fiche: the six ☐ steps of the road map
+        start = next((i for i, line in enumerate(lines) if line.startswith("## Feuille de route")), None)
     if start is not None:
         for line in lines[start + 1:]:
-            m = re.match(r"\s*(\d+)\. (.*)", line)
+            m = re.match(r"\s*(\d+)\. (?:☐ )?(.*)", line)
             if m and len(steps) < PLAN_STEPS:
                 step = re.sub(r"\*\*|`", "", m.group(2)).strip()
                 if len(step) > PLAN_WIDTH:
@@ -298,6 +300,14 @@ def chapter_plan(chapter_dir: Path) -> list[str]:
     plan += steps
     plan.append("   📍 Premier geste : « L'essentiel en 10 lignes » de la fiche, puis le premier exercice du notebook.")
     return plan[:6]
+
+
+def road_map_label(chapter_dir: Path) -> str:
+    """« Feuille de route » for a converted fiche (session 80), « Ordre conseillé » for the others."""
+    fiche = chapter_dir / "01_fiche.md"
+    if fiche.exists() and "\n## Feuille de route" in fiche.read_text(encoding="utf-8"):
+        return "« Feuille de route »"
+    return "« Ordre conseillé »"
 
 
 def colab_path(rel: str) -> str:
@@ -428,7 +438,7 @@ def start_chapter(chapter: str | None, *, root: Path = ROOT, dry_run: bool = Fal
         if any(status == "later" for _, status in results):
             out(f"👉 Lis chapitres/{folder}/01_fiche.md et écris tes réponses dans mon_travail/{folder}/06_mes_reponses.md")
         else:
-            out(f"👉 Commence par chapitres/{folder}/01_fiche.md (« Ordre conseillé »), puis ta copie "
+            out(f"👉 Commence par chapitres/{folder}/01_fiche.md ({road_map_label(chapters / folder)}), puis ta copie "
                 f"mon_travail/{folder}/03_notebook.ipynb")
             if _on_colab():
                 out(f"   Sur Colab, ta copie s'ouvre depuis Google Drive : {colab_path(f'mon_travail/{folder}/03_notebook.ipynb')}")

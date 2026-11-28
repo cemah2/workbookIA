@@ -1488,7 +1488,7 @@ max                222.0       5550.0
 
 ### 100.9.2 · Sélectionner : colonnes, `loc`, `iloc`, filtres
 
-> ✋ **Arrête-toi — `loc` ou `iloc`** — Après `heavy = df[df["body_mass_g"] > 5000]`, `heavy.loc[0]` et `heavy.iloc[0]` donnent-ils la même ligne ?
+> ✋ **Arrête-toi — `loc` ou `iloc`** — Avec le DataFrame `df` des six manchots ci-dessus (deux dépassent 5 000 g : les lignes 1 et 4), après `heavy = df[df["body_mass_g"] > 5000]`, `heavy.loc[0]` et `heavy.iloc[0]` donnent-ils la même ligne ?
 > Écris ta réponse avant de regarder la figure.
 >
 > <details><summary>Réponse</summary>

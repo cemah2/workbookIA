@@ -288,7 +288,7 @@ def fig_map() -> None:
     _box(ax, 3.2, yb, 5.6, 1.2, "un code préfixe (Morse, Huffman) coûte\nentre H(p) et H(p) + 1 bit par symbole\n"
          "(§6.6, ton code de Huffman en 6.23)", "white", size=9)
     _box(ax, 8.95, yb, 5.6, 1.2, "en machine learning : la log loss d'un classifieur\nest une cross-entropy ; "
-         "la perplexité d'un modèle\nde langage vaut 2^(bits) (« au-delà du livre » (1))", "white", size=9)
+         "la perplexité d'un modèle\nde langage vaut 2^(bits) (§6.10)", "white", size=9)
     _arrow(ax, xs[2], y - 0.57, 3.6, yb + 0.62)
     _arrow(ax, xs[3], y - 0.57, 8.8, yb + 0.62)
     ax.set_title("La carte du chapitre : de la surprise d'un événement à la loss d'un modèle", fontsize=11)

@@ -14,7 +14,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, puis vérifie dans `05_solutions.md`.
 
 ### 1.Q1 — Règles écrites ou règles apprises ? 🧠 ⏱️ 3 min
-*Fiche §1.1 · livre §1.1, §1.1.1 · parcours R*
+*Fiche §1.1 · parcours R*
 
 Pour chaque programme, dis s'il applique des règles **écrites** par un humain (É) ou des règles **apprises** à partir d'exemples (A).
 1. Un tableur calcule la TVA de chaque facture.
@@ -24,7 +24,7 @@ Pour chaque programme, dis s'il applique des règles **écrites** par un humain 
 5. Un correcteur orthographique signale tout mot absent de son dictionnaire.
 
 ### 1.Q2 — Pourquoi les systèmes experts ont calé 🧠 ⏱️ 3 min
-*Fiche §1.1.2 · livre §1.1.2 · parcours R*
+*Fiche §1.1.2 · parcours R*
 
 Vrai ou faux ?
 1. Un système expert apprend ses règles à partir d'exemples étiquetés.
@@ -34,7 +34,7 @@ Vrai ou faux ?
 5. Le machine learning évite d'écrire les règles, mais il demande beaucoup de données.
 
 ### 1.Q3 — Échantillon, feature ou label ? 🧠 ⏱️ 3 min
-*Fiche §1.2.2 · livre §1.2, §1.2.2 · parcours R*
+*Fiche §1.2.2 · parcours R*
 
 Un site d'annonces veut prédire le **loyer** d'un appartement. Son tableau contient une ligne par appartement, avec les colonnes : surface (m²), nombre de pièces, étage, quartier, loyer (€).
 1. Qu'est-ce qu'un échantillon, ici ?
@@ -44,15 +44,15 @@ Un site d'annonces veut prédire le **loyer** d'un appartement. Son tableau cont
 5. Si l'on voulait plutôt prédire le **quartier** d'un appartement à partir des autres colonnes, qu'est-ce qui changerait ?
 
 ### 1.Q4 — L'école absurde : ce qui marche pour une machine 🧠 ⏱️ 3 min
-*Fiche §1.2.1 · livre §1.2.1 · parcours R*
+*Fiche §1.2.1 · parcours R*
 
-1. Dans l'école imaginée par le livre, que mesure le premier test du vendredi ? Et le second ?
+1. Dans l'école absurde de la fiche (§1.2.1 : on récite toujours les mêmes faits, deux tests par semaine), que mesure le premier test ? Et le second ?
 2. Pourquoi cette méthode serait-elle mauvaise pour des enfants, mais convient-elle à un ordinateur ?
 3. Vrai ou faux : un modèle qui a 100 % de bonnes réponses sur les exemples qu'il a appris généralisera bien.
 4. À quoi correspondent, en machine learning, le premier et le second test ?
 
 ### 1.Q5 — Paramètre ou hyperparamètre ? 🧠 ⏱️ 3 min
-*Fiche §1.2.4 · livre §1.2.4 · parcours R*
+*Fiche §1.2.4 · parcours R*
 
 Pour chaque nombre, dis s'il est un **paramètre** (appris par l'algorithme) ou un **hyperparamètre** (choisi par toi).
 1. Les poids d'un réseau de neurones.
@@ -63,7 +63,7 @@ Pour chaque nombre, dis s'il est un **paramètre** (appris par l'algorithme) ou 
 6. La pente $w$ d'une droite de régression entraînée.
 
 ### 1.Q6 — À quoi sert le jeu de test 🧠 ⏱️ 3 min
-*Fiche §1.2.3 · livre §1.2.3 · parcours R*
+*Fiche §1.2.3 · parcours R*
 
 1. Pourquoi met-on le jeu de test de côté **avant** d'entraîner le modèle ?
 2. Pendant l'évaluation sur le jeu de test, le modèle modifie-t-il ses paramètres ?
@@ -72,7 +72,7 @@ Pour chaque nombre, dis s'il est un **paramètre** (appris par l'algorithme) ou 
 5. Vrai ou faux : on peut essayer plusieurs learning rates, garder celui qui donne le meilleur score **sur le jeu de test**, puis annoncer ce score comme la performance du modèle.
 
 ### 1.Q7 — Classification ou régression : six situations 🧠 ⏱️ 4 min
-*Fiche §1.3 · livre §1.3, §1.3.1, §1.3.2 · parcours R*
+*Fiche §1.3 · parcours R*
 
 Classification (C) ou régression (R) ?
 1. Prédire le prix de vente d'une maison.
@@ -83,7 +83,7 @@ Classification (C) ou régression (R) ?
 6. Lire le code postal manuscrit d'une enveloppe.
 
 ### 1.Q8 — Clustering, débruitage ou réduction de dimension ? 🧠 ⏱️ 4 min
-*Fiche §1.4 · livre §1.4 à §1.4.3 · parcours R*
+*Fiche §1.4 · parcours R*
 
 Pour chaque tâche : clustering, débruitage ou réduction de dimension ?
 1. Regrouper les clients d'un magasin selon leurs achats, sans catégories fixées à l'avance.
@@ -94,16 +94,16 @@ Pour chaque tâche : clustering, débruitage ou réduction de dimension ?
 6. Pourquoi ces trois tâches sont-elles dites **non supervisées** ?
 
 ### 1.Q9 — Générateurs et renforcement : sans labels, mais pas sans retour 🧠 ⏱️ 3 min
-*Fiche §1.5, §1.6 · livre §1.5, §1.6 · parcours R*
+*Fiche §1.5, §1.6 · parcours R*
 
 1. Que produit un générateur ?
-2. Pourquoi le livre range-t-il les générateurs dans le « semi-supervisé » ? Comment le dirait-on aujourd'hui (fiche, 🕰️) ?
+2. En 2018, on rangeait souvent les générateurs dans le « semi-supervisé » : quel raisonnement y menait ? Comment le dit-on aujourd'hui (fiche, 🕰️ « les familles d'apprentissage ») ?
 3. Un thermostat intelligent apprend à régler le chauffage selon tes réactions (tu montes ou baisses la consigne, ou tu ne touches à rien). Qui est l'agent ? l'environnement ? l'action ? la récompense ?
 4. Quelle différence y a-t-il entre une récompense et un label ?
 5. Pourquoi un agent doit-il parfois essayer une action qui n'est pas la meilleure qu'il connaisse ?
 
 ### 1.Q10 — Profond, capacité et GPU 🧠 ⏱️ 3 min
-*Fiche §1.7, §1.2.4 · livre §1.7 · parcours R*
+*Fiche §1.7, §1.2.4 · parcours R*
 
 1. Qu'est-ce qui rend un réseau de neurones « profond » ?
 2. Que calcule un neurone artificiel, en une phrase ?
@@ -112,7 +112,7 @@ Pour chaque tâche : clustering, débruitage ou réduction de dimension ?
 5. Pourquoi les GPU accélèrent-ils l'entraînement des réseaux ?
 
 ### 1.Q11 — Panorama 2026 : où ranger ChatGPT et Stable Diffusion ? 🧠 ⏱️ 4 min
-*Fiche §1.5, §1.7, « Panorama 2026 » · livre §1.5, §1.7, §1.8 · parcours R*
+*Fiche §1.5, §1.7, « Panorama 2026 » · parcours R*
 
 1. Pendant son pré-entraînement, un grand modèle de langage (LLM) apprend à prédire le token suivant d'un texte. Est-ce supervisé, non supervisé, auto-supervisé ou par renforcement ?
 2. À quelle famille du chapitre appartient Stable Diffusion, qui produit des images à partir d'une phrase ?
@@ -163,7 +163,7 @@ Fais-les **à la main** (calculatrice autorisée), en écrivant chaque étape da
 **Objectif :** passer d'une accuracy à des nombres d'erreurs concrets, pour un chiffre puis pour un code entier.
 **Prérequis :** fiche §1.2.3 · 0B (indépendance, 101.7.2) · **Fil rouge :** MNIST · **Parcours :** R, M
 
-Le petit réseau du livre (§1.7) reconnaît correctement 9 905 des 10 000 chiffres du jeu de test de MNIST.
+Un petit réseau de neurones (fiche §1.7) reconnaît correctement 9 905 des 10 000 chiffres du jeu de test de MNIST.
 
 a) Son accuracy, sous forme de proportion (4 décimales).
 b) Son taux d'erreur, en pourcentage (2 décimales).
@@ -196,7 +196,7 @@ Laquelle des deux prévisions du 13 mai choisirais-tu ? (réponds dans ta copie)
 
 Dans une couche **dense**, chaque neurone reçoit **toutes** les valeurs de la couche précédente : chaque connexion porte un poids. Chaque neurone a en plus un biais. Les entrées ne sont pas des neurones : elles n'ont pas de biais.
 
-a) Le réseau de la figure 1.21 du livre : 4 entrées, une couche de 3 neurones, puis une couche de 2 neurones (les sorties). Combien de connexions (de poids) ?
+a) Un petit réseau : 4 entrées, une couche de 3 neurones, puis une couche de 2 neurones (les sorties). Combien de connexions (de poids) ?
 b) Combien de paramètres en tout, poids et biais ?
 c) Un réseau pour MNIST : 784 entrées (les pixels), une couche cachée de 128 neurones, 10 sorties. Combien de paramètres ?
 d) Même réseau avec 256 neurones cachés au lieu de 128 ?
@@ -207,8 +207,6 @@ Qu'est-ce qui coûte le plus de paramètres : doubler la largeur de la couche ca
 ### Ex 1.4 — Moins de nombres pour dire la même chose ✏️ ★★ ⏱️ 15 min
 **Objectif :** repérer les features inutiles ou redondantes, et décrire une position avec moins de nombres.
 **Prérequis :** fiche §1.4.3 · 0B (norme, produit scalaire, 101.3) · **Parcours :** M
-
-Toutes les situations de cet exercice reprennent des exemples du livre (§1.4.3).
 
 a) Chaque jour d'été, une station du désert enregistre la vitesse du vent, sa direction et la pluie tombée, qui vaut toujours 0. Combien de features apportent réellement une information ?
 b) Une clinique note le poids de chaque patient en kilogrammes, puis en livres (1 kg = 2,2046 lb). Combien de livres pour un patient de 68 kg (1 décimale) ?
@@ -265,7 +263,7 @@ Deux projets arrivent sur ton bureau :
 
 ### Ex 1.8 — Galton (1886) : l'origine du mot « régression » 📄 ★★ ⏱️ 25 min
 **Objectif :** lire un article fondateur, retrouver sa règle chiffrée et la relier à la régression linéaire.
-**Prérequis :** Ex 1.2 · fiche §1.3.2 · livre §1.3.2 · **Parcours :** complet seulement (lecture conseillée à tous)
+**Prérequis :** Ex 1.2 · fiche §1.3.2 · **Parcours :** complet seulement (lecture conseillée à tous)
 
 Lis l'introduction de l'article de Francis Galton, « Regression Towards Mediocrity in Hereditary Stature » (*Journal of the Anthropological Institute*, vol. 15, 1886, p. 246-263), [disponible gratuitement sur galton.org](https://galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf), et regarde son tableau I (tailles des enfants selon celle des parents). Pas besoin de tout comprendre : l'anglais est ancien et les calculs se font à la main.
 

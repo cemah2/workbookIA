@@ -14,7 +14,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_solutions.md`.
 
 ### 6.Q1 — Information : sens courant, sens de Shannon 🧠 ⏱️ 3 min
-*Fiche §6.1 · livre §6.1 · parcours R*
+*Fiche §6.1 · parcours R*
 
 1. En une phrase : quel problème l'article de Shannon de 1948 cherchait-il à résoudre ?
 2. Au sens courant, une information a un sens, une utilité, parfois une valeur de vérité. La mesure de Shannon tient-elle compte du **sens** d'un message ? De quoi dépend-elle ?
@@ -23,99 +23,99 @@ Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_soluti
 5. Vrai ou faux : la quantité d'information d'un même message peut changer d'un destinataire à l'autre. Justifie.
 
 ### 6.Q2 — Plus c'est rare, plus ça informe 🧠 ⏱️ 3 min
-*Fiche §6.2, §6.4 · livre §6.2, §6.2.1 · parcours R*
+*Fiche §6.2, §6.4 · parcours R*
 
 1. Deux SMS d'un numéro inconnu : le premier commence par « Bonjour », le second par « Ornithorynque ». Lequel apporte le plus d'information au sens de Shannon, et pourquoi ?
 2. Combien d'information apporte un événement certain ?
 3. Et un événement de probabilité $\frac{1}{16}$, en bits ?
-4. L'« échelle de surprise » de 0 à 100 du livre est-elle une mesure ? Par quoi la théorie la remplace-t-elle ?
+4. Une « échelle de surprise » de 0 à 100, où chacun note ce qui l'étonne, est-elle une mesure ? Par quoi la théorie la remplace-t-elle ?
 5. Si la probabilité d'un événement est divisée par deux, de combien sa surprise augmente-t-elle ?
 
 ### 6.Q3 — Contexte global, contexte local 🧠 ⏱️ 3 min
-*Fiche §6.2 · livre §6.2.2 · parcours R*
+*Fiche §6.2 · parcours R*
 
 1. Définis le contexte global et le contexte local d'un mot, avec un exemple de chaque.
 2. Dans « Je bois mon café sans… », pourquoi le mot « sucre » surprend-il peu ? Quel contexte joue ?
 3. Quelle notion du ch. 4 capture une partie du contexte global ?
-4. Le livre propose de transformer les surprises des mots en une pmf, puis de tirer des mots au hasard : « les plus surprenants sortiraient le plus souvent ». Qu'est-ce qui cloche dans cette idée ?
+4. Un camarade propose de transformer les surprises des mots en une pmf, puis de tirer des mots au hasard : « les plus surprenants sortiraient le plus souvent ». Qu'est-ce qui cloche dans cette idée ?
 5. Un numéro de série tiré au hasard, comme « 7QX2LM9C » : le contexte local aide-t-il à deviner le caractère suivant ? Et dans une phrase en français ?
 
 ### 6.Q4 — Le bit est une unité 🧠 ⏱️ 3 min
-*Fiche §6.3 · livre §6.3*
+*Fiche §6.3*
 
 1. Quelle différence fais-tu entre un chiffre binaire (un 0 ou un 1 en mémoire) et un bit d'information ?
 2. Une case mémoire de 8 chiffres binaires qui contient toujours `00000000` : combien de bits d'information t'apprend sa lecture ?
 3. Combien de bits d'information apporte le résultat d'une pièce équilibrée ? Et celui d'une pièce qui tombe sur pile 99 fois sur 100 : plus ou moins, en moyenne ? Pourquoi ?
 4. Cite une autre unité d'information que le bit, et la base de logarithme qui lui correspond.
-5. Pourquoi le livre insiste-t-il : « une mémoire peut **contenir** 1 000 bits » plutôt que « une mémoire **est** de 1 000 bits » ?
+5. Pourquoi dit-on « une mémoire peut **contenir** 1 000 bits » plutôt que « une mémoire **est** de 1 000 bits » ?
 
 ### 6.Q5 — Les quatre propriétés de l'information 🧠 ⏱️ 3 min
-*Fiche §6.4 · livre §6.4 · parcours M*
+*Fiche §6.4 · parcours M*
 
-1. Énonce les quatre propriétés que le livre demande à la mesure de l'information.
+1. Énonce les quatre propriétés qu'on demande à la mesure de l'information (fiche §6.4).
 2. Vérifie-les avec $I(p) = -\log_2 p$ pour $p = 1$, $\frac{1}{2}$ et $\frac{1}{4}$, puis pour deux événements indépendants de probabilités $\frac{1}{2}$ et $\frac{1}{16}$.
 3. Dans « Passe-moi le classeur vert », pourquoi ne peut-on additionner les informations de « classeur » et de « vert » que si les deux mots sont indépendants ?
 4. Dans « Il pleut, n'oublie pas ton parapluie », la somme des surprises des mots pris un par un est-elle plus grande ou plus petite que la surprise de la phrase entière ?
 5. Quelle fonction transforme un produit en somme ? Pourquoi un signe « moins » dans $-\log_2 p$ ?
 
 ### 6.Q6 — Taille du vocabulaire et bits par mot 🧠 ⏱️ 3 min
-*Fiche §6.5 · livre §6.5 · parcours R*
+*Fiche §6.5 · parcours R*
 
 1. Avec un code de longueur fixe, combien de bits faut-il pour numéroter 2 mots ? 3 mots ? 1 000 mots ? 1 024 mots ? 1 025 mots ?
 2. Écris la formule générale. Pourquoi l'arrondi à l'entier supérieur ?
-3. Pourquoi est-il plus économique de numéroter seulement les mots du livre que l'on envoie, plutôt que tous les mots du dictionnaire ?
+3. Pourquoi est-il plus économique de numéroter seulement les mots du roman que l'on envoie, plutôt que tous les mots du dictionnaire ?
 4. Que doivent partager l'émetteur et le récepteur avant l'envoi ? Quel contexte est-ce ?
 5. Entre $\log_2 N$ et $\lceil \log_2 N \rceil$ : lequel est une quantité d'information, lequel une longueur de code ?
 
 ### 6.Q7 — Morse, Vail et les codes adaptatifs 🧠 ⏱️ 3 min
-*Fiche §6.6 · livre §6.6*
+*Fiche §6.6*
 
 1. Pourquoi le E est-il un seul point, et le T un seul trait ?
-2. D'après le livre, comment Alfred Vail a-t-il estimé la fréquence des lettres en anglais ?
+2. D'après la légende rapportée par la fiche (§6.6), comment Alfred Vail aurait-il estimé la fréquence des lettres en anglais ?
 3. Qu'est-ce qu'un code de longueur fixe ? Un code adaptatif (à longueur variable) ?
 4. En Morse, un silence sépare les lettres. Sans ces silences, trouve trois façons de lire `· · · −` (E = `·`, I = `· ·`, S = `· · ·`, T = `−`, A = `· −`, U = `· · −`, V = `· · · −`).
 5. Qu'est-ce qu'un code préfixe ? Le Morse privé de ses silences en est-il un ?
 6. Vrai ou faux : un code adaptatif envoie **n'importe quel** message en moins de symboles qu'un code fixe.
 
 ### 6.Q8 — Entropie nulle, entropie maximale 🧠 ⏱️ 3 min
-*Fiche §6.7 · livre §6.7 · parcours R, M*
+*Fiche §6.7 · parcours R, M*
 
 1. Définis l'entropie d'une distribution en une phrase, puis écris sa formule.
 2. Quand vaut-elle 0 ? Donne deux exemples.
 3. Pour 16 issues, quelle distribution a la plus grande entropie, et combien vaut-elle ?
 4. Range par entropie croissante : $[0{,}5 ; 0{,}5]$, $[0{,}7 ; 0{,}3]$, $[\frac{1}{3} ; \frac{1}{3} ; \frac{1}{3}]$, $[1 ; 0]$.
-5. Le livre écrit que l'entropie dépend « du message et de la distribution ». Corrige cette phrase.
+5. On lit parfois que l'entropie dépend « du message et de la distribution ». Corrige cette phrase.
 6. En quoi l'entropie est-elle une **espérance** (ch. 2) ?
 
 ### 6.Q9 — Entropie et « organisation » : attention au faux ami 🧠 ⏱️ 3 min
-*Fiche §6.7 · livre §6.7*
+*Fiche §6.7*
 
-1. Le livre relie l'entropie à l'organisation d'un système : plus il y a de structure, plus il y aurait d'information. Une source très structurée (prévisible) a-t-elle une entropie élevée ou faible ?
+1. On relie parfois l'entropie à l'organisation d'un système : plus il y a de structure, plus il y aurait d'information. Une source très structurée (prévisible) a-t-elle une entropie élevée ou faible ?
 2. Un texte de lettres tirées au hasard, uniformément, et un texte de Holmes : lequel a la plus grande entropie par lettre ? Lequel est le plus « organisé » ?
 3. En physique, l'entropie mesure le « désordre ». Dans quel sens l'entropie de Shannon va-t-elle avec le désordre ?
 4. Complète correctement : « L'entropie d'une source mesure… ».
 
 ### 6.Q10 — Le mauvais code coûte plus cher 🧠 ⏱️ 3 min
-*Fiche §6.8 · livre §6.8, §6.8.1, §6.8.2 · parcours R*
+*Fiche §6.8 · parcours R*
 
 1. Que mesure la cross-entropy $H(p, q)$, en une phrase ? Que représentent $p$ et $q$ ?
 2. Pourquoi $H(p, q) \ge H(p)$ ? Quand y a-t-il égalité ?
-3. Qu'est-ce que le taux de compression du livre ? Un bon code donne-t-il un taux proche de 0 ou de 1 ?
-4. Que se passe-t-il si le code $q$ n'a rien prévu pour un mot qui apparaît dans le message ? Comment le livre contourne-t-il le problème ?
+3. Qu'est-ce que le taux de compression (fiche §6.8) ? Un bon code donne-t-il un taux proche de 0 ou de 1 ?
+4. Que se passe-t-il si le code $q$ n'a rien prévu pour un mot qui apparaît dans le message ? Comment la fiche contourne-t-elle le problème ?
 5. Dans la loss d'un classifieur, qui joue le rôle de $p$ et qui joue celui de $q$ ?
 
 ### 6.Q11 — KL : positive, asymétrique, nulle quand… ? 🧠 ⏱️ 3 min
-*Fiche §6.9 · livre §6.9 · parcours R, M*
+*Fiche §6.9 · parcours R, M*
 
 1. Écris $\mathrm{KL}(p \,\|\, q)$ comme la différence de deux quantités du chapitre. Que mesure-t-elle ?
 2. Vrai ou faux : $\mathrm{KL}(p \,\|\, q) \ge 0$. Quand vaut-elle 0 ?
 3. Vrai ou faux : $\mathrm{KL}(p \,\|\, q) = \mathrm{KL}(q \,\|\, p)$. Donne l'intuition avec deux livres.
 4. Pourquoi parle-t-on de « divergence » et pas de « distance » ?
-5. Le livre note « KL(Treasure Island‖Huckleberry Finn) » l'envoi de *Treasure Island* avec le code de *Huckleberry Finn*, puis décrit ce même envoi une seconde fois en écrivant « KL(Huckleberry Finn‖Treasure Island) ». Laquelle des deux notations est la bonne pour cet envoi ? À quel envoi correspond l'autre ? Qui est en premier : la distribution des données envoyées, ou celle du code ?
+5. Un texte note « KL(Treasure Island‖Huckleberry Finn) » l'envoi de *Treasure Island* avec le code de *Huckleberry Finn*, puis décrit ce même envoi une seconde fois en écrivant « KL(Huckleberry Finn‖Treasure Island) ». Laquelle des deux notations est la bonne pour cet envoi ? À quel envoi correspond l'autre ? Qui est en premier : la distribution des données envoyées, ou celle du code ?
 6. Cite une divergence symétrique et toujours finie.
 
 ### 6.Q12 — Bits, nats et la loss d'un LLM 🧠 ⏱️ 4 min
-*Fiche §6.3, §6.8, au-delà du livre (1) · parcours R*
+*Fiche §6.3, §6.8, §6.10 · parcours R*
 
 1. Quelle base de logarithme donne des bits ? des nats ? Combien de bits vaut un nat ?
 2. En quelle unité PyTorch et scikit-learn calculent-ils la cross-entropy et la log loss ?
@@ -223,7 +223,7 @@ Le code Morse international des 26 lettres (point `·`, trait `−`) :
 | **J** `·−−−` | **K** `−·−` | **L** `·−··` | **M** `−−` | **N** `−·` | **O** `−−−` | **P** `·−−·` | **Q** `−−·−` | **R** `·−·` |
 | **S** `···` | **T** `−` | **U** `··−` | **V** `···−` | **W** `·−−` | **X** `−··−` | **Y** `−·−−` | **Z** `−−··` | |
 
-Comme le livre, on donne la même durée au point et au trait (deux tons différents), on ignore l'espace entre les mots, et l'on compare avec un **code fixe** qui donne 5 symboles à chaque lettre. Le message : SHERLOCK HOLMES.
+Comme dans la fiche (§6.6), on donne la même durée au point et au trait (deux tons différents), on ignore l'espace entre les mots, et l'on compare avec un **code fixe** qui donne 5 symboles à chaque lettre. Le message : SHERLOCK HOLMES.
 
 a) Combien de symboles avec le code fixe ?
 b) Combien de points et de traits en Morse ?
@@ -232,7 +232,7 @@ d) Pour être lu sans ambiguïté, le Morse a besoin d'un silence entre deux let
 e) Le rapport d) / a) (2 décimales).
 f) Sans aucun silence, en combien de façons peut-on lire `····` (avec E, I, S et H) ?
 g) Le Morse **sans** ses silences est-il un code préfixe ? (`True` ou `False`)
-h) Pourquoi la comparaison « points et traits » du livre (son exemple donne un rapport d'environ 0,5) est-elle trop favorable au Morse ? Le code fixe a-t-il besoin de silences ? (réponds dans ta copie)
+h) Pourquoi une comparaison « points et traits » seuls (elle donne un rapport d'environ 0,5) est-elle trop favorable au Morse ? Le code fixe a-t-il besoin de silences ? (réponds dans ta copie)
 
 ### Ex 6.5 — Cross-entropy et KL dans les deux sens ✏️ ★★ ⏱️ 20 min
 **Objectif :** calculer une cross-entropy et une divergence KL, et constater que la KL n'est pas symétrique.
@@ -310,7 +310,7 @@ Relis-toi à voix haute, puis compare avec la réponse modèle de `05_solutions.
 
 ### Ex 6.10 — Fermi : combien de bits pour envoyer tout Holmes ? 🧮 ★★ ⏱️ 20 min
 **Objectif :** estimer la taille d'un texte selon la façon de le coder, du code fixe à la prédiction.
-**Prérequis :** Ex 6.3 · fiche §6.5, §6.7 et au-delà du livre (2) · **Fil rouge :** Holmes · **Parcours :** M
+**Prérequis :** Ex 6.3 · fiche §6.5, §6.7 et §6.11 · **Fil rouge :** Holmes · **Parcours :** M
 
 Données : Holmes compte environ 560 000 caractères (lettres, espaces, ponctuation, retours à la ligne) et environ 106 000 mots. Donne des ordres de grandeur, en justifiant chaque étape.
 1. En ASCII, un caractère occupe un octet (8 bits). Combien de bits pour tout le texte ? Combien de kilo-octets ?
@@ -324,7 +324,7 @@ Données : Holmes compte environ 560 000 caractères (lettres, espaces, ponctuat
 **Objectif :** lire l'introduction de l'article fondateur de la théorie de l'information, et relier son schéma au machine learning.
 **Prérequis :** Ex 6.1 · fiche §6.1, §6.3, §6.4 · **Parcours :** complet seulement (lecture conseillée à tous)
 
-L'article : C. E. Shannon, « A Mathematical Theory of Communication », *Bell System Technical Journal*, vol. 27, 1948 (le livre écrit à tort *Bell Labs Technical Journal*). Une réimpression est en accès libre : [PDF hébergé par l'université Harvard](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). Lis l'introduction (les deux premières pages) et regarde sa figure 1.
+L'article : C. E. Shannon, « A Mathematical Theory of Communication », *Bell System Technical Journal*, vol. 27, 1948 (on lit parfois, à tort, *Bell Labs Technical Journal*). Une réimpression est en accès libre : [PDF hébergé par l'université Harvard](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). Lis l'introduction (les deux premières pages) et regarde sa figure 1.
 
 1. Nomme les cinq éléments du système de communication de la figure 1, et la source de bruit. Associe-les à l'envoi d'un SMS : qui est la source, l'émetteur, le canal… ?
 2. Pourquoi Shannon écrit-il que les aspects sémantiques (le sens) n'intéressent pas l'ingénieur ? Qu'est-ce qui compte à la place ?
@@ -340,7 +340,7 @@ L'article : C. E. Shannon, « A Mathematical Theory of Communication », *Bell S
 Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis compare avec la « réponse modèle en 60 secondes » de `05_solutions.md`.
 
 ### 6.E1 — Pourquoi la cross-entropy comme loss de classification ? 💼 ★★ ⏱️ 10 min
-*Fiche §6.8, au-delà du livre (1) · prérequis 6.22 · parcours R*
+*Fiche §6.8, §6.10 · prérequis 6.22 · parcours R*
 
 « Pourquoi entraîne-t-on presque tous les classifieurs avec la cross-entropy, plutôt qu'avec l'erreur quadratique ou l'accuracy ? »
 
@@ -350,7 +350,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Expliquez la différence entre entropie, cross-entropy et divergence KL, et comment elles sont liées. »
 
 ### 6.E3 — La perplexité d'un modèle de langage 💼 ★★ ⏱️ 10 min
-*Fiche, au-delà du livre (1) · prérequis 6.22 · parcours R*
+*Fiche, §6.10 · prérequis 6.22 · parcours R*
 
 « Qu'est-ce que la perplexité d'un modèle de langage ? Un modèle de perplexité 20 est-il meilleur qu'un modèle de perplexité 30 ? »
 

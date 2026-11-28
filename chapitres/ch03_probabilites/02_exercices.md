@@ -14,7 +14,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, puis vérifie dans `05_solutions.md`.
 
 ### 3.Q1 — Probabilité, pourcentage, degré de confiance 🧠 ⏱️ 3 min
-*Fiche §3.1 · livre §3.1 · parcours R*
+*Fiche §3.1 · parcours R*
 
 1. Écris 0,35 en pourcentage, et 7 % comme une probabilité.
 2. Vrai ou faux : un événement « très probable » peut avoir une probabilité de 1,2.
@@ -24,7 +24,7 @@ Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, puis vérifie dans `05_s
 6. Pourquoi faut-il connaître un peu de probabilités pour bien utiliser les bibliothèques de machine learning ?
 
 ### 3.Q2 — Fléchettes : pourquoi chaque point du mur doit être aussi probable 🧠 ⏱️ 3 min
-*Fiche §3.2, §3.3 · livre §3.2, §3.3 · parcours R*
+*Fiche §3.2, §3.3 · parcours R*
 
 1. Le mur mesure 4 m² et une tache 1 m². Quelle est la probabilité qu'une fléchette touche la tache ?
 2. Pourquoi l'hypothèse « chaque point du mur a la même chance d'être touché » est-elle indispensable pour dire « probabilité = rapport d'aires » ?
@@ -34,7 +34,7 @@ Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, puis vérifie dans `05_s
 6. Sur 500 fléchettes, 130 tombent dans la tache A. Estime $P(A)$. Pourquoi n'est-ce qu'une estimation ?
 
 ### 3.Q3 — P(A|B) ou P(B|A) ? 🧠 ⏱️ 3 min
-*Fiche §3.4 · livre §3.4 · parcours R*
+*Fiche §3.4 · parcours R*
 
 Pour les phrases 1 à 3, écris la probabilité conditionnelle correspondante sous la forme $P(\ldots \mid \ldots)$.
 1. « La probabilité qu'une personne ait soif, sachant qu'elle boit de l'eau. »
@@ -45,7 +45,7 @@ Pour les phrases 1 à 3, écris la probabilité conditionnelle correspondante so
 6. Vrai ou faux : si $P(A) = P(B)$, alors $P(A \mid B) = P(B \mid A)$.
 
 ### 3.Q4 — Jointe = conditionnelle × simple 🧠 ⏱️ 3 min
-*Fiche §3.5 · livre §3.5 · parcours R, M*
+*Fiche §3.5 · parcours R, M*
 
 La tache B couvre 40 % du mur, et la tache A couvre le quart de la tache B (en plus d'autres parties du mur). On lance 200 fléchettes.
 1. Combien de fléchettes attend-on dans B ? Dans A et B à la fois ?
@@ -56,7 +56,7 @@ La tache B couvre 40 % du mur, et la tache A couvre le quart de la tache B (en p
 6. Deux événements indépendants ont pour probabilités 0,4 et 0,5. Que vaut leur probabilité jointe ?
 
 ### 3.Q5 — D'où vient le mot « marginale » 🧠 ⏱️ 3 min
-*Fiche §3.6 · livre §3.6*
+*Fiche §3.6*
 
 1. D'où vient le mot « marginale » ?
 2. Dans une table de contingence de deux variables, où lit-on les probabilités marginales ?
@@ -66,7 +66,7 @@ La tache B couvre 40 % du mur, et la tache A couvre le quart de la tache B (en p
 6. Quelle commande pandas donne les probabilités marginales de la colonne `species` des manchots ?
 
 ### 3.Q6 — Vérité terrain et prédiction 🧠 ⏱️ 3 min
-*Fiche §3.7, §3.7.1 · livre §3.7, §3.7.1 · parcours R*
+*Fiche §3.7, §3.7.1 · parcours R*
 
 1. Qu'est-ce que la vérité terrain (*ground truth*) d'un échantillon ? Qui la fournit ?
 2. Que représente la frontière de décision d'un classifieur à deux classes ?
@@ -76,29 +76,29 @@ La tache B couvre 40 % du mur, et la tache A couvre le quart de la tache B (en p
 6. La vérité terrain peut-elle être fausse ? Donne un exemple.
 
 ### 3.Q7 — Lire une matrice de confusion (et vérifier ses axes) 🧠 ⏱️ 3 min
-*Fiche §3.7.2 · livre §3.7.2 · parcours R*
+*Fiche §3.7.2 · parcours R*
 
 scikit-learn affiche la matrice de confusion d'un test médical (labels 0 = sain, 1 = malade) : `[[50, 5], [10, 35]]`.
 1. Combien de TP, FP, FN et TN ?
 2. Combien de malades dans les données ? Combien de prédictions « malade » ?
-3. Un collègue lit ce tableau comme dans le livre, avec TP en haut à gauche. Quelles valeurs croit-il lire pour TP et TN ?
+3. Un collègue, habitué à une autre disposition, lit ce tableau avec TP en haut à gauche. Quelles valeurs croit-il lire pour TP et TN ?
 4. Où se trouvent les bonnes réponses dans une matrice de confusion, quelle que soit sa disposition ?
 5. Que vaut la somme de toutes les cases ?
 6. Pourquoi faut-il toujours lire les étiquettes des axes ?
 
 ### 3.Q8 — Faux positif ou faux négatif : lequel coûte le plus ? 🧠 ⏱️ 3 min
-*Fiche §3.7.3, §3.7.4 · livre §3.7.3, §3.7.4 · parcours R*
+*Fiche §3.7.3, §3.7.4 · parcours R*
 
 Pour chaque situation, dis quelle erreur est la plus grave, et s'il faut surtout surveiller la precision ou le recall.
 1. Détecter les fraudes à la carte bancaire (positif = fraude).
 2. Filtre anti-spam (positif = spam).
-3. Retirer de la chaîne de montage toute figurine d'un personnage qu'on n'a plus le droit de vendre (livre §3.7.4, positif = figurine interdite).
-4. Ne laisser partir que les figurines aux yeux bien peints (livre §3.7.4, positif = « yeux présents »).
+3. Retirer de la chaîne de montage toute figurine d'un personnage qu'on n'a plus le droit de vendre (positif = figurine interdite).
+4. Ne laisser partir que les figurines aux yeux bien peints (positif = « yeux présents »).
 5. Premier test de dépistage d'une maladie grave, suivi d'un examen plus précis pour les positifs.
 6. Qu'est-ce qui décide, au fond, qu'une erreur est « acceptable » ?
 
 ### 3.Q9 — L'accuracy face aux classes déséquilibrées 🧠 ⏱️ 3 min
-*Fiche §3.7.5 · livre §3.7.5 · parcours R*
+*Fiche §3.7.5 · parcours R*
 
 1. Sur 1 000 transactions, 10 sont frauduleuses. Un modèle répond toujours « pas de fraude ». Quelle est son accuracy ? Son recall ?
 2. Pourquoi ce chiffre est-il trompeur ?
@@ -108,7 +108,7 @@ Pour chaque situation, dis quelle erreur est la plus grave, et s'il faut surtout
 6. Quelle mesure du tableau de la fiche donne le même poids aux deux classes, quelle que soit leur taille ?
 
 ### 3.Q10 — Precision ou recall : le moteur de recherche du wiki 🧠 ⏱️ 4 min
-*Fiche §3.7.6 à §3.7.8 · livre §3.7.6 à §3.7.8 · parcours R*
+*Fiche §3.7.6 à §3.7.8 · parcours R*
 
 Le wiki d'une entreprise compte 500 pages, dont 40 parlent vraiment de dressage de chiens. Une recherche « dressage de chiens » renvoie 25 pages, dont 20 pertinentes.
 1. Combien de TP, FP, FN et TN ?
@@ -119,7 +119,7 @@ Le wiki d'une entreprise compte 500 pages, dont 40 parlent vraiment de dressage 
 6. Un avocat ne doit manquer aucun document utile d'un dossier. Quelle mesure privilégie-t-il ? Et le moteur de recherche grand public, pour sa première page de résultats ?
 
 ### 3.Q11 — Tricher sur une seule mesure 🧠 ⏱️ 3 min
-*Fiche §3.7.9, §3.7.10 · livre §3.7.9, §3.7.10 · parcours R*
+*Fiche §3.7.9, §3.7.10 · parcours R*
 
 On reprend 20 points, dont 10 positifs.
 1. Comment obtenir un recall de 1 sans rien apprendre ? Que vaut alors la precision ?
@@ -130,7 +130,7 @@ On reprend 20 points, dont 10 positifs.
 6. Quelle mesure vaut $1 - \text{recall}$ ? Et $1 - \text{spécificité}$ ?
 
 ### 3.Q12 — F1 et test « fiable à 99 % » 🧠 ⏱️ 4 min
-*Fiche §3.7.11, §3.8 · livre §3.7.11, §3.8 · parcours R*
+*Fiche §3.7.11, §3.8 · parcours R*
 
 1. Precision 0,9 et recall 0,1 : que vaut leur moyenne ordinaire ? Et le F1 ?
 2. Vrai ou faux : le F1 est toujours compris entre la precision et le recall.
@@ -228,7 +228,7 @@ j) Si les positifs sont des transactions frauduleuses, laquelle des deux erreurs
 
 ### Ex 3.3 — Le glacier : jointes, marginales et conditionnelles ✏️ ★★ ⏱️ 20 min
 **Objectif :** lire probabilités jointes, marginales et conditionnelles dans une table de contingence.
-**Prérequis :** Ex 3.1 · fiche §3.4 à §3.6 · livre §3.5, §3.6 · **Parcours :** M
+**Prérequis :** Ex 3.1 · fiche §3.4 à §3.6 · **Parcours :** M
 
 Hier, un glacier qui ne vend que de la vanille et du chocolat, en cornet ou en pot, a servi 150 clients :
 
@@ -264,7 +264,7 @@ On part de la définition $P(A \mid B) = \frac{P(A, B)}{P(B)}$ quand $P(B) > 0$.
 
 ### Ex 3.5 — Toutes les mesures du tableau récapitulatif ✏️ ★★ ⏱️ 20 min
 **Objectif :** calculer et interpréter toutes les mesures d'une matrice de confusion binaire.
-**Prérequis :** Ex 3.2 · fiche §3.7.9 · livre §3.7.9 (figures 3.32 à 3.34) · **Parcours :** M
+**Prérequis :** Ex 3.2 · fiche §3.7.9 · **Parcours :** M
 
 Un détecteur de fraude est évalué sur 1 000 transactions (positif = fraude) : TP = 40, FN = 10, FP = 60, TN = 890. Donne chaque mesure avec 3 décimales.
 
@@ -308,8 +308,8 @@ h) Le F1 micro.
 i) Pourquoi le F1 micro est-il égal à l'accuracy ? Quelle espèce le classifieur réussit-il le moins bien, et quelle moyenne le montre le mieux ? (réponds dans ta copie)
 
 ### Ex 3.7 — Le test « fiable à 99 % » dans une ville à 1 % de malades ✏️ ★★ ⏱️ 25 min
-**Objectif :** mesurer l'effet de la prévalence sur la precision d'un test, et corriger deux phrases du livre.
-**Prérequis :** Ex 3.2 · fiche §3.7.9, §3.8 · livre §3.8 · **Parcours :** R, M
+**Objectif :** mesurer l'effet de la prévalence sur la precision d'un test, et corriger deux phrases d'un article de vulgarisation.
+**Prérequis :** Ex 3.2 · fiche §3.7.9, §3.8 · **Parcours :** R, M
 
 **Partie 1.** Une ville compte 50 000 habitants, dont 1 % sont malades. Le test est « fiable à 99 % » : sa sensibilité (recall) et sa spécificité valent toutes deux 0,99.
 a) Le nombre de malades.
@@ -323,11 +323,11 @@ h) L'accuracy (2 décimales).
 i) Le même test dans une autre ville de 50 000 habitants, où la prévalence vaut 0,2 % : sa precision (3 décimales) ?
 j) Et dans une ville où la prévalence vaut 10 % (3 décimales) ?
 
-**Partie 2 : les chiffres du livre.** Le livre (§3.8) prend un test de sensibilité 0,99 et de spécificité 0,98, dans une ville de 10 000 habitants dont 1 % sont malades. Construis sa matrice de confusion, puis calcule avec ses **comptages** :
+**Partie 2 : les chiffres d'un article.** Un article de vulgarisation prend un test de sensibilité 0,99 et de spécificité 0,98, dans une ville de 10 000 habitants dont 1 % sont malades. Construis sa matrice de confusion, puis calcule avec ses **comptages** :
 k) la spécificité, $\frac{TN}{TN + FP}$ (2 décimales) ;
 l) la NPV, $\frac{TN}{TN + FN}$ (4 décimales).
 
-m) Le livre affirme d'abord qu'un taux de vrais négatifs de 0,98 signifie que 98 fois sur 100, quand le test déclare une personne non malade, elle l'est vraiment. Plus loin, il juge la spécificité presque égale à 1, parce qu'une seule personne malade a reçu un résultat négatif. Quelle mesure chacune de ces deux phrases décrit-elle vraiment ? Corrige-les. Calcule aussi l'accuracy dans les villes de i et j : pourquoi vaut-elle la même chose qu'en h ? (réponds dans ta copie)
+m) L'article affirme d'abord qu'un taux de vrais négatifs de 0,98 signifie que 98 fois sur 100, quand le test déclare une personne non malade, elle l'est vraiment. Plus loin, il juge la spécificité presque égale à 1, parce qu'une seule personne malade a reçu un résultat négatif. Quelle mesure chacune de ces deux phrases décrit-elle vraiment ? Corrige-les. Calcule aussi l'accuracy dans les villes de i et j : pourquoi vaut-elle la même chose qu'en h ? (réponds dans ta copie)
 
 ### Ex 3.8 — F1, moyenne harmonique : pourquoi elle punit le maillon faible ∂ ★★ ⏱️ 25 min
 **Objectif :** démontrer les propriétés de la moyenne harmonique qui font du F1 une bonne mesure de synthèse.

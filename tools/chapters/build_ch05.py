@@ -365,7 +365,7 @@ def draw_step_error(ax, log10_h=-5.0):
     ax.set(xlabel="pas h (décroissant vers la droite)", ylabel="erreur (échelle log)")
     ax.set_title(f"h = 1e{log10_h:g} : troncature {h ** 2 * abs(np.cos(1)) / 6:.0e}, "
                  f"arrondi {EPS_H * abs(np.sin(1)) / h:.0e}, mesurée {error_h:.0e}", fontsize=9)
-    ax.legend(fontsize=7.5, loc="lower right")
+    ax.legend(fontsize=7.5, loc="upper center")   # the V is at the bottom: the top is free
 
 
 wbw.explore(draw_step_error, log10_h=(-14.0, -1.0, 0.25), grid={"log10_h": [-2.0, -5.0, -8.0, -12.0]})

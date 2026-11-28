@@ -17,7 +17,7 @@
 1. ☐ **Lis** §6.1 à §6.5 (surprise, bit, −log₂ p, codes de longueur fixe) → quiz Q1 à Q6, rappels R1 à R3 → papier ✏️ 6.1 et 6.2.
 2. ☐ **Lis** §6.6 et §6.7 (codes adaptatifs, Huffman, entropie) → quiz Q7 à Q9, papier 6.3, 6.4, 6.6, oral 6.9 → **notebook**, partie A (6.12 à 6.15) : manipule l'entropie d'une pièce avant 6.12.
 3. ☐ **Lis** §6.8 et §6.9 (cross-entropy, KL) → quiz Q10, Q11, papier 6.5, ∂ 6.7 et ∂ 6.8 → notebook, partie B (6.16 à 6.19) : manipule le mauvais code avant 6.16.
-4. ☐ **Lis** « au-delà du livre » (1) et (2) → quiz Q12, estimation 6.10, article 6.11 → notebook, parties C et D (6.20 à 6.27).
+4. ☐ **Lis** §6.10 et §6.11 → quiz Q12, estimation 6.10, article 6.11 → notebook, parties C et D (6.20 à 6.27).
 5. ☐ **Partie 0** du notebook (en fin de notebook) : reporte tes réponses papier, puis compare avec `05_solutions.md`.
 6. ☐ **Entretien** E1 à E4 à voix haute, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
 
@@ -37,7 +37,7 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 | 6.7 L'entropie | Q8, Q9 | 6.3, 6.6, 6.8, 6.9, 6.10 | 6.12, 6.14, 6.19, 6.24, 6.27 | E2 |
 | 6.8 La cross-entropy ; deux codes adaptatifs ; mélanger les codes | Q10, Q12 | 6.5, 6.7 | 6.16, 6.17, 6.18, 6.20, 6.22, 6.25, 6.26 | E1, E2, E3 |
 | 6.9 La divergence KL | Q11 | 6.5, 6.7 | 6.16, 6.18, 6.25 | E2, E4 |
-| Au-delà du livre : nats, log loss, perplexité ; contexte et compression | Q12 | 6.10 | 6.19, 6.20, 6.22, 6.26, 6.27 | E1, E3, E4 |
+| 6.10-6.11 Nats, log loss, perplexité ; contexte et compression | Q12 | 6.10 | 6.19, 6.20, 6.22, 6.26, 6.27 | E1, E3, E4 |
 | Rappels (ch. 0B, 3, 5) | R1, R2, R3 | | | |
 
 </details>
@@ -77,7 +77,7 @@ $P(x)$ est la probabilité d'un événement $x$ ; une **distribution** sur $n$ i
 6. L'**entropie** $H(p) = -\sum_i p_i \log_2 p_i$ est la surprise **moyenne** d'une distribution : 0 si une issue est certaine, $\log_2 n$ au plus, atteint pour la loi uniforme. Aucun code ne fait mieux en moyenne, et Huffman reste à moins d'un bit au-dessus.
 7. La **cross-entropy** $H(p, q)$ est le coût moyen, en bits par symbole, de données tirées de $p$ envoyées avec un code fait pour $q$. Elle vaut au moins $H(p)$, et elle devient infinie si $q$ juge impossible ce qui arrive.
 8. La **divergence KL** $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p)$ est le surcoût du mauvais code : toujours positive ou nulle, nulle seulement si $q = p$, et **pas symétrique**.
-9. Au-delà du livre : les bibliothèques comptent en **nats** ($\ln$) ; la **log loss** d'un classifieur est une cross-entropy, et la **perplexité** d'un modèle de langage vaut $e^{\text{loss}}$, un « nombre de choix équivalent ».
+9. Au-delà des bits : les bibliothèques comptent en **nats** ($\ln$) ; la **log loss** d'un classifieur est une cross-entropy, et la **perplexité** d'un modèle de langage vaut $e^{\text{loss}}$, un « nombre de choix équivalent ».
 10. Le **contexte** réduit la surprise : connaître les lettres précédentes fait baisser le nombre de bits par lettre, et un bon modèle de prédiction fait un bon compresseur.
 
 ![La carte du chapitre : un événement de probabilité p a une surprise −log₂ p ; la surprise moyenne d'une source est son entropie H(p) ; envoyée avec un code fait pour q, elle coûte la cross-entropy H(p, q) ; le surcoût est la KL ; en dessous, les codes préfixes et la loss des modèles](figures/carte_chapitre.png)
@@ -136,7 +136,7 @@ Avec $N$ possibilités équiprobables, il faut $\log_2 N$ questions, et chaque r
 >
 > <details><summary>Réponse</summary>
 >
-> Environ 4 fois : $-\log_2 0{,}12 \approx 3{,}1$ bits pour « e », $-\log_2 0{,}0003 \approx 11{,}5$ bits pour « z ». Le « z » est 350 fois plus rare, mais la surprise croît comme le **logarithme** de la rareté : 350 fois plus rare, c'est $\log_2 350 \approx 8{,}5$ questions de plus, pas 350 fois plus de questions.
+> Environ 4 fois : $-\log_2 0{,}12 \approx 3{,}1$ bits pour « e », $-\log_2 0{,}0003 \approx 11{,}7$ bits pour « z ». Le « z » est 400 fois plus rare, mais la surprise croît comme le **logarithme** de la rareté : 400 fois plus rare, c'est $\log_2 400 \approx 8{,}6$ questions de plus, pas 400 fois plus de questions.
 >
 > </details>
 
@@ -322,7 +322,7 @@ On la trouve aussi sous les noms d'**entropie relative**, de gain d'information 
 >
 > </details>
 
-## Au-delà du livre (1) : bits, nats, log loss et perplexité
+## 6.10 · Bits, nats, log loss et perplexité
 
 **Bits ou nats.** Ce chapitre compte en bits ($\log_2$). Les bibliothèques de machine learning comptent en **nats** ($\ln$), plus commodes à dériver : une cross-entropy de $L$ nats vaut $\frac{L}{\ln 2} \approx 1{,}443\,L$ bits. Rien d'autre ne change : les mêmes formules, une autre unité.
 
@@ -367,7 +367,7 @@ Elle ne dépend pas de la base choisie, et se lit comme un **nombre de choix éq
 >
 > </details>
 
-## Au-delà du livre (2) : le contexte réduit la surprise
+## 6.11 · Le contexte réduit la surprise
 
 Le §6.2 distinguait le contexte global et le contexte local. L'entropie de la distribution des lettres ne voit que le global : elle suppose chaque lettre tirée **indépendamment** des autres. Or, en français, après un « q » vient presque toujours un « u ». Tenir compte du contexte local réduit la surprise, donc le nombre de bits nécessaires.
 

@@ -22,7 +22,7 @@ Pour la question 3, relis le quiz Q2 du ch. 2 : que vaut $P(X = 1{,}5)$ pour une
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : pour passer d'une probabilité à un pourcentage, multiplie par 100 : $0{,}35 \times 100 = 35$, soit 35 % ; pour revenir à une probabilité, divise par 100 : 7 % donne $\frac{7}{100} = 0{,}07$. Pour les autres, un critère chacune. 2 : entre quelles bornes une probabilité est-elle toujours comprise, et de laquelle « très probable » est-il proche ? 3 : pour une variable continue, que vaut $P(X = 1{,}5)$ (ch. 2, Q2) ? Et pourtant, le tirage donne-t-il une valeur ? 4 : si ta confiance de 80 % est juste, combien de fruits mûrs devrais-tu trouver parmi les 200 ? 5 : fais le même contrôle pour le modèle : parmi tous les e-mails notés 0,97, quelle part devrait être des spams, et tous les modèles le garantissent-ils (fiche, au-delà du livre 3) ? 6 : relis la fiche §3.1 : avec quel vocabulaire les documentations décrivent-elles leurs méthodes ?
+Question 1 : pour passer d'une probabilité à un pourcentage, multiplie par 100 : $0{,}35 \times 100 = 35$, soit 35 % ; pour revenir à une probabilité, divise par 100 : 7 % donne $\frac{7}{100} = 0{,}07$. Pour les autres, un critère chacune. 2 : entre quelles bornes une probabilité est-elle toujours comprise, et de laquelle « très probable » est-il proche ? 3 : pour une variable continue, que vaut $P(X = 1{,}5)$ (ch. 2, Q2) ? Et pourtant, le tirage donne-t-il une valeur ? 4 : si ta confiance de 80 % est juste, combien de fruits mûrs devrais-tu trouver parmi les 200 ? 5 : fais le même contrôle pour le modèle : parmi tous les e-mails notés 0,97, quelle part devrait être des spams, et tous les modèles le garantissent-ils (fiche §3.11) ? 6 : relis la fiche §3.1 : avec quel vocabulaire les documentations décrivent-elles leurs méthodes ?
 
 </details>
 
@@ -84,7 +84,7 @@ Question 1 : B reçoit 40 % des 200 fléchettes, $0{,}4 \times 200 = 80$ ; A et 
 
 <details><summary>Indice 1</summary>
 
-Relis le début du §3.6 du livre et l'encadré `pd.crosstab` de la fiche.
+Relis le début du §3.6 de la fiche et son encadré `pd.crosstab`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -94,7 +94,7 @@ Une marge est un total de ligne ou de colonne. Pour la question 5, cherche deux 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : le livre (§3.6) rapporte une légende : les anciens recueils de tables de probabilités reportaient les totaux dans la marge de la page, d'où le mot. Pour les autres, un critère chacune. 2 : où écrit-on les totaux des lignes et des colonnes d'une table, et par quoi les divise-t-on pour obtenir des probabilités ? 3 : dans combien de cases chaque individu est-il compté ? Et combien de valeurs d'une même variable peut-il avoir ? 4 : la marge de $A$ est le total de sa ligne dans la table des probabilités jointes : quelles cases additionne-t-on, et comment l'écrire avec $\sum$ ? 5 : pars de `[[1, 1], [1, 1]]` et applique l'astuce de l'indice 2 : la nouvelle table a-t-elle les mêmes totaux ? Est-elle la même table ? 6 : relis le rappel R3 : quelle méthode d'une colonne compte ses valeurs, et quel argument divise ces comptes par le total ?
+Question 1 : une légende veut que les anciens recueils de tables de probabilités reportaient les totaux dans la marge de la page, d'où le mot. Pour les autres, un critère chacune. 2 : où écrit-on les totaux des lignes et des colonnes d'une table, et par quoi les divise-t-on pour obtenir des probabilités ? 3 : dans combien de cases chaque individu est-il compté ? Et combien de valeurs d'une même variable peut-il avoir ? 4 : la marge de $A$ est le total de sa ligne dans la table des probabilités jointes : quelles cases additionne-t-on, et comment l'écrire avec $\sum$ ? 5 : pars de `[[1, 1], [1, 1]]` et applique l'astuce de l'indice 2 : la nouvelle table a-t-elle les mêmes totaux ? Est-elle la même table ? 6 : relis le rappel R3 : quelle méthode d'une colonne compte ses valeurs, et quel argument divise ces comptes par le total ?
 
 </details>
 
@@ -112,7 +112,7 @@ Pour la question 4, calcule la precision et le recall du filtre anti-spam de la 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : la vérité terrain est le label qu'on tient pour correct ; elle vient d'un humain qui a vérifié, ou d'un test fiable mais coûteux (le test lent du livre). Pour les autres, un critère chacune. 2 : relis la fiche §3.7.1 : dans quel espace la frontière est-elle tracée, et que sépare-t-elle ? 3 : quelle classe le filtre cherche-t-il à repérer ? Un « positif » est-il forcément une bonne nouvelle (pense à une maladie) ? 4 : échange les rôles dans le filtre de la fiche (TP = 8, FN = 4, FP = 2, TN = 36) : les anciens TN deviennent les TP, les anciens FN deviennent les FP, et inversement ; recalcule $\frac{TP}{TP + FP}$ et $\frac{TP}{TP + FN}$, puis compare ; 5 : relis le ch. 1 : quelles données le modèle ne doit-il jamais avoir vues ? 6 : qui pose les labels, et dans quelles situations peut-il se tromper ?
+Question 1 : la vérité terrain est le label qu'on tient pour correct ; elle vient d'un humain qui a vérifié, ou d'un test fiable mais coûteux (le test lent de la fiche, §3.7.3). Pour les autres, un critère chacune. 2 : relis la fiche §3.7.1 : dans quel espace la frontière est-elle tracée, et que sépare-t-elle ? 3 : quelle classe le filtre cherche-t-il à repérer ? Un « positif » est-il forcément une bonne nouvelle (pense à une maladie) ? 4 : échange les rôles dans le filtre de la fiche (TP = 8, FN = 4, FP = 2, TN = 36) : les anciens TN deviennent les TP, les anciens FN deviennent les FP, et inversement ; recalcule $\frac{TP}{TP + FP}$ et $\frac{TP}{TP + FN}$, puis compare ; 5 : relis le ch. 1 : quelles données le modèle ne doit-il jamais avoir vues ? 6 : qui pose les labels, et dans quelles situations peut-il se tromper ?
 
 </details>
 
@@ -130,7 +130,7 @@ La case en haut à gauche est donc (vérité 0, prédiction 0), celle en bas à 
 </details>
 <details><summary>Indice 3</summary>
 
-Question 1 : scikit-learn range `[[TN, FP], [FN, TP]]`, donc TN = 50, FP = 5, FN = 10 et TP = 35. Pour les autres : 2 : les malades sont la ligne du bas, les prédictions « malade » la colonne de droite : additionne leurs cases ; 3 : le collègue lit le tableau à la manière du livre, TP en haut à gauche et TN en bas à droite : quels nombres y trouve-t-il ? 4 : où sont les cases « vérité = prédiction » quand les lignes et les colonnes rangent les classes dans le même ordre ? 5 : dans combien de cases chaque échantillon est-il compté ? 6 : relis l'encadré 🕰️ de la fiche §3.7.2 : la disposition est-elle la même d'un outil à l'autre ?
+Question 1 : scikit-learn range `[[TN, FP], [FN, TP]]`, donc TN = 50, FP = 5, FN = 10 et TP = 35. Pour les autres : 2 : les malades sont la ligne du bas, les prédictions « malade » la colonne de droite : additionne leurs cases ; 3 : le collègue lit le tableau avec TP en haut à gauche et TN en bas à droite : quels nombres y trouve-t-il ? 4 : où sont les cases « vérité = prédiction » quand les lignes et les colonnes rangent les classes dans le même ordre ? 5 : dans combien de cases chaque échantillon est-il compté ? 6 : relis l'encadré 🕰️ de la fiche §3.7.2 : la disposition est-elle la même d'un outil à l'autre ?
 
 </details>
 
@@ -192,7 +192,7 @@ Question 1 : les 20 pages renvoyées et pertinentes sont les TP ; FP = 25 − 20
 
 <details><summary>Indice 1</summary>
 
-Relis le §3.7.10 du livre (figures 3.35 à 3.38) : deux frontières extrêmes.
+Relis le §3.7.10 de la fiche : deux frontières extrêmes (tout positif, un seul positif).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -408,7 +408,7 @@ Les TP et FN viennent des malades (99 % et 1 % de ce groupe) ; les TN et FP vien
 </details>
 <details><summary>Indice 3</summary>
 
-a) 1 % de 50 000 habitants : 500 malades, et donc 49 500 personnes saines. Pour les autres : b) et c) 99 % et 1 % des 500 malades ; d) et e) 1 % et 99 % des 49 500 personnes **saines**, pas de toute la ville ; f) $\frac{TP}{TP + FP}$ ; g) $\frac{TN}{TN + FN}$ ; h) $\frac{TP + TN}{50\,000}$ ; i) et j) refais l'arbre avec 0,2 % puis 10 % de malades (les personnes saines sont tous les autres habitants), puis $\frac{TP}{TP + FP}$ ; k) et l) construis la matrice du livre : 1 % de 10 000 habitants sont malades ; applique la sensibilité 0,99 aux malades et la spécificité 0,98 aux personnes saines, puis compare les dénominateurs : $TN + FP$ pour la spécificité, $TN + FN$ pour la NPV ; m) pour chaque phrase du livre, quelles cases de la matrice entrent dans le calcul qu'elle décrit ?
+a) 1 % de 50 000 habitants : 500 malades, et donc 49 500 personnes saines. Pour les autres : b) et c) 99 % et 1 % des 500 malades ; d) et e) 1 % et 99 % des 49 500 personnes **saines**, pas de toute la ville ; f) $\frac{TP}{TP + FP}$ ; g) $\frac{TN}{TN + FN}$ ; h) $\frac{TP + TN}{50\,000}$ ; i) et j) refais l'arbre avec 0,2 % puis 10 % de malades (les personnes saines sont tous les autres habitants), puis $\frac{TP}{TP + FP}$ ; k) et l) construis la matrice de l'article : 1 % de 10 000 habitants sont malades ; applique la sensibilité 0,99 aux malades et la spécificité 0,98 aux personnes saines, puis compare les dénominateurs : $TN + FP$ pour la spécificité, $TN + FN$ pour la NPV ; m) pour chaque phrase du livre, quelles cases de la matrice entrent dans le calcul qu'elle décrit ?
 
 </details>
 

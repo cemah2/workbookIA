@@ -246,21 +246,21 @@ Tâche 1 : pour chaque manchot d'entraînement, on connaît son espèce (le labe
 
 </details>
 
-### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de ddof
+### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de `(n,)` contre `(n, 1)`
 
 <details><summary>Indice 1</summary>
 
-`axis=0` fait « disparaître » l'axe des lignes : on moyenne **verticalement**, une valeur par colonne ; pandas réduit les colonnes par défaut. Pour la question 4, relis l'encadré 🕰️ « diviser par n ou par n − 1 » de la fiche : NumPy et pandas n'ont pas le même `ddof` par défaut.
+`axis=0` fait « disparaître » l'axe des lignes : on moyenne **verticalement**, une valeur par colonne ; pandas réduit les colonnes par défaut. Pour la question 4, relis le broadcasting de 0A (§100.8.4) : les formes s'alignent **à droite**, et un `(n,)` se comporte comme une ligne, pas comme une colonne.
 
 </details>
 <details><summary>Indice 2</summary>
 
-La forme de `X` est (nombre de lignes, nombre de colonnes). `axis=0` donne un résultat de la longueur d'une ligne, `axis=1` un résultat de la longueur d'une colonne. Pour l'écart-type de la première colonne : la moyenne de 1, 2, 6, les trois écarts, la somme de leurs carrés, puis une division par $n$ d'un côté et par $n - 1$ de l'autre, et la racine.
+La forme de `X` est (nombre de lignes, nombre de colonnes). `axis=0` donne un résultat de la longueur d'une ligne, `axis=1` un résultat de la longueur d'une colonne. Question 4 : aligne `(3, 2)` et `(3,)` à droite : 2 contre 3, sans 1 pour s'étirer. Pour centrer les lignes, il faut une colonne `(3, 1)` : `m[:, None]`, `m.reshape(-1, 1)` ou `keepdims=True` dans le `mean`.
 
 </details>
 <details><summary>Indice 3</summary>
 
-`X.shape` vaut `(3, 2)` ; `X.mean(axis=0)` donne 2 valeurs (la moyenne de 1, 2, 6, puis celle de 10, 20, 60), et `df.mean()` les mêmes, étiquetées 0 et 1 ; `X.mean(axis=1)` donne 3 valeurs. Question 4 : la somme des carrés des écarts de la première colonne vaut 14 ; divise-la par 3 puis par 2, prends les racines, et attribue chacune à NumPy ou à pandas.
+`X.shape` vaut `(3, 2)` ; `X.mean(axis=0)` donne 2 valeurs (la moyenne de 1, 2, 6, puis celle de 10, 20, 60), et `df.mean()` les mêmes, étiquetées 0 et 1 ; `X.mean(axis=1)` donne 3 valeurs. Question 4 : `m` a la forme `(3,)` et vaut (5,5 ; 11 ; 33) ; `X - m` lève `ValueError: operands could not be broadcast together with shapes (3,2) (3,)` ; écris `X - m[:, None]` et calcule la première ligne : 1 − 5,5 et 10 − 5,5.
 
 </details>
 

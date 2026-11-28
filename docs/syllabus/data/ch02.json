@@ -550,7 +550,7 @@
   {
    "id": "2.R2",
    "type": "🔁",
-   "title": "NumPy et pandas : axis, et le piège de ddof",
+   "title": "NumPy et pandas : axis, et le piège de (n,) contre (n, 1)",
    "stars": 1,
    "minutes": 5,
    "gpu": false,

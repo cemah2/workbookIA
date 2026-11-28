@@ -10,6 +10,29 @@
 | **Prérequis** | chapitres 1 à 6 : seize fonctions de `mylearn.stats`, `metrics`, `bayes`, `calculus` et `info`, listées plus bas dans « Ta librairie » (un module que tu n'as pas copié du tout est remplacé par celui de la référence, une fonction manquante d'un module copié ne l'est pas) |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
 
+## Ce que tu auras à la fin
+
+![L'accuracy et la ROC-AUC du détecteur selon la longueur de l'extrait, de 5 à 200 caractères, avec leurs intervalles bootstrap à 95 % : à 5 caractères, 70 % d'accuracy ; à 50, plus de 95 % ; à 100, presque 100 %](solution/figures/accuracy_auc_longueur.png)
+
+*À regarder : la figure principale du projet (MP1.5). Cinq lettres ne suffisent pas, cinquante presque toujours ; les barres sont ce que tu pourras affirmer, pas seulement ce que tu as mesuré.*
+
+**La destination en dix lignes.** Voilà ce que fait ton `langid.py` une fois écrit (ici la solution de référence, lancée depuis la racine du dépôt) :
+
+```python
+import sys; sys.path.insert(0, "projets/partie_1_detecteur_langue/solution")
+import wb; wb.load_mylearn("ref")                            # à la fin du projet : ton mylearn et ton langid.py
+from data import load_chapters
+from langid import LanguageDetector
+chapters = load_chapters()                                   # {"en": 12 nouvelles de Holmes, "fr": 37 chapitres de Verne}
+train = chapters["en"][:8] + chapters["fr"][:24]             # des chapitres entiers pour apprendre, jamais ceux du test
+model = LanguageDetector().fit(train, ["en"] * 8 + ["fr"] * 24)   # une distribution de lettres lissée par langue
+phrases = ["the fog was thick over Baker Street", "le brouillard couvrait la rue", "ok"]
+print(model.predict(phrases))                                # ['en' 'fr' 'en']
+print(model.predict_proba(phrases).round(3))                 # [[1. 0.] [0.029 0.971] [0.919 0.081]] : « ok » reste incertain
+```
+
+Deux lignes pour apprendre, une pour prédire : tout le travail du projet est dans la **qualité** de ces probabilités (lissage, prior, température) et dans la **façon de les mesurer** (découpage sans fuite, scores selon la longueur, intervalles, calibration).
+
 ## Le contexte
 
 Un service client reçoit des messages en anglais et en français, souvent très courts, et veut les envoyer à la bonne équipe. On te demande un premier détecteur, simple et explicable, et surtout **évalué comme un professionnel** : selon la longueur des messages, avec des intervalles de confiance, et avec des probabilités dont on a vérifié qu'elles sont honnêtes. C'est l'occasion de réunir tout ce que la partie I t'a appris : statistiques et bootstrap (ch. 2), mesures de qualité et calibration (ch. 3), règle de Bayes (ch. 4), descente de gradient (ch. 5), entropie et cross-entropy (ch. 6).
