@@ -91,7 +91,9 @@
 
 ## 🔁 Rappels
 
-### 12.R1 — Ch. 11 : représentation, évaluation, optimisation — où placer la préparation ?
+### 12.R1 — Ch. 11 : la moyenne incrémentale, de mémoire, et le scaler qui apprend par morceaux
+
+- la mise à jour, de mémoire :
 
 - a) :
 - b) :
@@ -170,7 +172,7 @@ Démarche (moyenne, écarts, carrés) :
 Les valeurs hors de [0, 1] : un problème pour la transformation ? pour le modèle ?
 
 
-### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément
+### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément (facultatif)
 
 - a) :
 - b) :
@@ -179,6 +181,15 @@ Les valeurs hors de [0, 1] : un problème pour la transformation ? pour le modè
 - e) :
 - f) :
 - g) :
+
+
+### Ex 12.34 — Fabriquer des features : lesquelles demandent un fit ? (facultatif)
+
+- a) :
+- b) :
+- c) :
+- d) :
+- dans ta copie (pourquoi A aide une régression linéaire, et pas un arbre) :
 
 
 ### Ex 12.6 — Montrer que la standardisation donne moyenne 0 et variance 1

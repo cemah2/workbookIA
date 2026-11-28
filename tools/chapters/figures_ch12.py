@@ -604,6 +604,23 @@ def anki_turning() -> None:
     save(fig, "anki_variance_angle.png")
 
 
+def anki_minmax() -> None:
+    """The univariate and the multivariate min-max of three ranges, unlabeled: which one is which?"""
+    ranges = np.array([[2.0, 8.0], [-5.0, 1.0], [10.0, 30.0]])
+    lo, hi = ranges.min(), ranges.max()
+    panels = [("A", np.tile([0.0, 1.0], (3, 1))), ("B", (ranges - lo) / (hi - lo))]
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.4))
+    for ax, (name, bars) in zip(axes, panels):
+        for i, ((a, b), color) in enumerate(zip(bars, C[:3])):
+            ax.barh(i, b - a, left=a, height=0.5, color=color, alpha=0.85)
+        ax.set_yticks(range(3), ["feature 1", "feature 2", "feature 3"])
+        ax.invert_yaxis()
+        ax.set_xlim(-0.1, 1.1)
+        ax.set_title(name, fontsize=13, weight="bold")
+    fig.tight_layout()
+    save(fig, "anki_minmax.png")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures of chapter 12 -> {OUT.relative_to(ROOT)}")
@@ -613,6 +630,7 @@ def main() -> int:
     anki_scalers()
     anki_onehot()
     anki_turning()
+    anki_minmax()
     fig_golden_rule()
     fig_scaling()
     fig_outlier()

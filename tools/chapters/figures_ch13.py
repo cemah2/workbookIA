@@ -316,6 +316,16 @@ def fig_sigmoid() -> None:
 
 
 # ---------------------------------------------------------------------------- V4: the map of the chapter
+def map_blobs(seed=1309, n=70):
+    """Three classes of unequal spreads (so that naive Bayes draws visibly curved boundaries)."""
+    rng = np.random.default_rng(seed)
+    centres = np.array([[0.0, 0.0], [2.4, 0.4], [1.0, 2.4]])
+    spreads = [0.55, 1.15, 0.8]
+    X = np.vstack([rng.normal(c, s, (n, 2)) for c, s in zip(centres, spreads)])
+    y = np.repeat(np.arange(3), n)
+    return X, y
+
+
 def map_models():
     """Five classifiers of the chapter, in the order of the sheet (fitted on the three blobs of knn_k.png)."""
     from sklearn.linear_model import LogisticRegression
@@ -346,7 +356,7 @@ def _regions(ax, model, X, y, xx, yy, G, title=None):
 
 def fig_map() -> None:
     """The « carte du chapitre »: the same data, five classifiers, five kinds of boundaries."""
-    X, y = three_blobs()
+    X, y = map_blobs()
     xx, yy, G = grid_of(X, n=200)
     fig, axes = plt.subplots(2, 3, figsize=(10.5, 7.0))
     ax = axes[0, 0]
@@ -358,7 +368,7 @@ def fig_map() -> None:
     ax.set_xticks([])
     ax.set_yticks([])
     ax.set_aspect("equal")
-    ax.set_title("les données : trois classes qui se chevauchent", fontsize=10)
+    ax.set_title("les données : trois classes d'étalements différents", fontsize=10)
     ax.legend(loc="lower right", fontsize=8)
     for ax, (name, model) in zip(axes.ravel()[1:], map_models()):
         _regions(ax, model, X, y, xx, yy, G)
@@ -369,7 +379,7 @@ def fig_map() -> None:
 
 def fig_anki_boundaries() -> None:
     """Flashcard image: the five boundaries of the map, numbered in a shuffled order, without names."""
-    X, y = three_blobs()
+    X, y = map_blobs()
     xx, yy, G = grid_of(X, n=160)
     models = map_models()
     order = [3, 0, 4, 1, 2]          # panel 1 = tree, 2 = logistic, 3 = naive Bayes, 4 = kNN, 5 = SVM

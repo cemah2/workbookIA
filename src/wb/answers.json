@@ -23398,6 +23398,66 @@
       },
       "source": "chapitres/ch12_preparation/05_solutions.ipynb"
     },
+    "12.34a": {
+      "hash": "861ca851c1145aa804a3159b217820288917b1a99acd45e740a66391184f3945",
+      "kind": "str",
+      "mistakes": {
+        "3ec6394f480c0eeacbc9deb637f97d03b07b0ef0f3511a5a6d75c651cd194dc3": "C se calcule avec les deux dates de la ligne : rien n'est appris des autres lignes",
+        "4a43e8428b579fbd32f879dfe4bc0ca58a19e522138e17cec5c4cabd2ce27491": "D standardise : la moyenne et l'écart-type viennent des autres lignes de l'entraînement",
+        "a918452ea59f9568cdbc717540c59dbc2d08a402c1ef5c5464dca3cfb8c00c44": "F découpe selon des seuils fixés d'avance : rien n'est appris des autres lignes",
+        "e44be820117e8dff83a5e1f5e87a9641ec04383a7288533c58957922da39c7ab": "E découpe selon les quartiles de l'entraînement : ils sont appris des autres lignes, donc demandent un fit"
+      },
+      "source": "chapitres/ch12_preparation/05_solutions.ipynb"
+    },
+    "12.34b": {
+      "decimals": 2,
+      "hash": "23373963bcd79f45459e048e23c918789a129ca240ecdee1931255a9209c426d",
+      "hash_coarse": "d5cb3225df63c7eda7d84c3212ad696c45811765692c0d723dfbdb6039e1e020",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "c960d2ac37f08b1512873be10c1270011d6e163e7f315afbdd0228c184a630e5": "la surface divisée par le nombre de pièces, pas l'inverse"
+      },
+      "sign": 1,
+      "source": "chapitres/ch12_preparation/05_solutions.ipynb"
+    },
+    "12.34c": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "2647a2d1680d2fbeaadceeb3b9bb0d8caec587c42516b3b6adf003c723acacac"
+        ],
+        [
+          "c4adde1977d2a3c911380b17227563209628c06a231ad9ec326bb53cb687203a"
+        ],
+        [
+          "c4eb3a3aacf6aef61ac277292b266d68ab5a9fcc36cd3094cbc9d1e86ef57ee7"
+        ]
+      ],
+      "element_hashes": [
+        "db832af62edb7f05616a81146c6121af45470e8eb6077fd01737d55cc617c213",
+        "87317da5ebad5130a59e06912d146d7505e072355c5ee85621d3728d7b7ead15",
+        "afe241ace4768375cab36842043b64eeb186889be519146b3798cb7bc371fcba"
+      ],
+      "hash": "e8d386140e7f3bd428bfeaac4e6315bae571ce152df03df710455e21d55177c0",
+      "kind": "array",
+      "mistakes": {
+        "485e95d8bccbec273baabf46ba1c9366d6f081d21757a12cb0d4c4e367e3c35e": "log10(1 + revenu) : ajoute 1 avant de prendre le logarithme",
+        "ff0c9d1a48ea570506bedcb536acf28f1d9bfc5fa7f13d22607155e1b43f4f3b": "l'énoncé demande le logarithme décimal (log10), pas le logarithme népérien"
+      },
+      "shape": [
+        3
+      ],
+      "source": "chapitres/ch12_preparation/05_solutions.ipynb"
+    },
+    "12.34d": {
+      "hash": "4b3388101208ffe5e6284f0c6b92c9b9306fd9177c1a28a12e6da52681851a4d",
+      "kind": "bool",
+      "mistakes": {
+        "fdbaffd6524a800f0507949c198efdfc6f7ca7f1fbb29772ee30db3a63dcc508": "ce délai n'est connu qu'une fois le logement vendu : au moment de prédire le prix, il n'existe pas encore"
+      },
+      "source": "chapitres/ch12_preparation/05_solutions.ipynb"
+    },
     "12.Q1a": {
       "hash": "f65c12c1ce14e11df06adbbe67b2498ad5aa426cd49dd7dcec024908679b4f77",
       "kind": "str",
@@ -23793,37 +23853,50 @@
       "source": "chapitres/ch12_preparation/05_solutions.ipynb"
     },
     "12.R1a": {
-      "hash": "213ac3e081ce31afd168f481457c13a931cda6a386c29140872182d4c73244f8",
-      "kind": "str",
+      "decimals": 2,
+      "hash": "5ac97774ffa3d3cd8c5823d57386500b7dbcbc9ddca47d8638f672ef4de5b13b",
+      "hash_coarse": "faba82c194dd9adacafba215c4feba7600e195e3163a1566e4497fbace119982",
+      "kind": "float",
+      "magnitude": 0,
       "mistakes": {
-        "2d49afde6eedbf4866ef05fbaa65ae799bcb4c12a238b4d9ca853fed4d9858bd": "ajouter x₁² change l'ensemble des fonctions que le modèle peut exprimer",
-        "b96b6b0fc55bec5d3d7abcefd25a9af29b4a4f0c400897fe14d0d94581369520": "la mesure de la qualité d'une solution ne change pas"
+        "1ee9be4617d55b0e2f4db117d7b031f02fcabd51d98ca549a7a20f0956280107": "la nouvelle récompense ne remplace pas la moyenne : on ne fait qu'un pas vers elle",
+        "9f6cdcc030702459f1e5be2354dd53e481209aa710bbf5fa12049096a6d5a5b6": "la récompense 8 s'écarte de la moyenne 4 : l'estimation doit bouger",
+        "cfb4a84c7bf610491d3726e858b228df1b60373514f8d7a0e5afb2e7cbb20b83": "(4 + 8) / 2 compte l'ancienne moyenne comme une seule récompense : elle en résume trois, le pas vaut 1 / N avec N = 4"
       },
+      "sign": 1,
       "source": "chapitres/ch12_preparation/05_solutions.ipynb"
     },
     "12.R1b": {
-      "hash": "34c7d8d7a3221403bfbbb4b6642baef3c2d7635a3da7552b8bbe3d7bafae62d7",
-      "kind": "str",
+      "decimals": 2,
+      "hash": "9170c4614cb0969046eb5e4b31c54ecd737e20d6c324c59cbea0bad83e07fbf3",
+      "hash_coarse": "95c0566a4b354c617faf06e0bc83478061523e820296296c4bb9ee06906b6925",
+      "kind": "float",
+      "magnitude": 0,
       "mistakes": {
-        "90aec21c7ffd89c3794156987eab2bdad278ac16b7072a52e70ad9a391f78022": "sans pénalité, une régression sur des features standardisées exprime exactement les mêmes fonctions",
-        "e7535734141f34aee0465f01a6ab6a1b3715c33b06f59f834a31bdc60a60a906": "la loss mesure toujours l'écart aux cibles de la même façon"
+        "4d440f6ad90802d6befebd164caeb2b08eabddd76a352dd0960173d8ba30fcbe": "c'est la cinquième récompense : N = 5, pas 4",
+        "aef139a10d7282b9291c28a9e2eb46654507360282dc94e43543d2bccca16313": "(5 + 0) / 2 compte la moyenne comme une seule récompense : le pas vaut 1 / N avec N = 5"
       },
+      "sign": 1,
       "source": "chapitres/ch12_preparation/05_solutions.ipynb"
     },
     "12.R1c": {
-      "hash": "4e96011da97756967608dcdf54487f1633b45eeda31785c104359bc6135e0d28",
-      "kind": "str",
+      "decimals": 2,
+      "hash": "c1a5003cf546c89d566cf3fb813fdccc25ed44dcd6d4aa00ef16718874c8e6f7",
+      "hash_coarse": "b05eb192d5ee5b0abb9883b228ce045f42af99bee0f53b6ba471bf47b4a45c05",
+      "kind": "float",
+      "magnitude": 0,
       "mistakes": {
-        "203b35270ef8ca44f056f121ed9cb001045950e48273856211e8899dee8c0d46": "le F1-score juge les solutions, il n'en cherche pas",
-        "f2cc669e8f4ac7df0a1e7caaef6578786cecc63c01206555b92f86502d3351e5": "choisir la mesure ne change pas les modèles possibles"
+        "3459e5b30bb38195cc26955a69ccbc0dbf35b39235a433511fee950d3cd51b97": "les poids sont inversés : la moyenne 10 vient de 1 000 lignes, la moyenne 2 de 3 000",
+        "963723015fcef11ec58a1afe6e0a58bcd02aff84a03e5e73b43111e1648c387a": "la moyenne des deux moyennes oublie la taille des morceaux : pondère par 1 000 et 3 000"
       },
+      "sign": 1,
       "source": "chapitres/ch12_preparation/05_solutions.ipynb"
     },
     "12.R1d": {
-      "hash": "c933bf17fc8a50f00bb6991e24be0bd501b15e3b139931e13c9f6f51848afc64",
+      "hash": "cf32a6a3f7e1034ac1d49ee56eaccb6875dfb83ea9e3722f39ed397d2479136a",
       "kind": "bool",
       "mistakes": {
-        "cf32a6a3f7e1034ac1d49ee56eaccb6875dfb83ea9e3722f39ed397d2479136a": "une information absente des features ne peut pas être exprimée, quel que soit l'optimiseur"
+        "c933bf17fc8a50f00bb6991e24be0bd501b15e3b139931e13c9f6f51848afc64": "le modèle a appris sur des nombres transformés avec la moyenne de l'entraînement : si elle bouge en production, un même nombre change de sens"
       },
       "source": "chapitres/ch12_preparation/05_solutions.ipynb"
     },

@@ -174,7 +174,7 @@ d) **[0,15]** **Faux** : une induction peut échouer avec des observations exact
 
 e) **[0,15]** **Faux** (0,1) : tous les dossiers d'entraînement ont passé le filtre de la banque ; les demandeurs refusés n'y figurent jamais, quel que soit leur nombre. C'est un **biais de sélection** (on dit aussi biais du survivant) (0,05) : plus de données rendent l'estimation plus stable, pas plus représentative ; la parade est de collecter des cas hors du filtre (accepter au hasard une petite part des dossiers limites, par exemple).
 
-**Erreurs fréquentes** : en a), compter les mauvais choix (2) au lieu d'additionner leurs écarts ; en b), oublier qu'en explorant l'agent retombe aussi sur le meilleur bras ; en c), compter tout tirage d'exploration comme une perte (80) ; en e), croire que la taille de l'échantillon corrige un biais de collecte.
+**Erreurs fréquentes** : en a), compter les mauvais choix (2) au lieu d'additionner leurs écarts ; en b), oublier qu'en explorant l'agent retombe aussi sur le meilleur bras ; en c), compter tout tirage d'exploration comme un coût (80) ; en e), croire que la taille de l'échantillon corrige un biais de collecte.
 **Remédiation** : 11.8, 11.10, 11.17, 11.R2 ; fiche du ch. 11, §11.7 (regret) et §11.5.2 (échantillon biaisé).
 
 ## CP2.10 — La fuite cachée d'une validation croisée 🐛 · 1,5 point

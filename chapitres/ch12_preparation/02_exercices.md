@@ -1,7 +1,7 @@
 # 12 · Préparation des données — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch12_preparation/06_mes_reponses.md` (créée par `python tools/start_chapter.py 12`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz**, des **rappels** et des exercices ✏️ 12.1, 12.2, 12.3, 12.4, 12.5 et 12.7 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les preuves ∂ 12.6 et 12.8, la réflexion (🗣️ ⚖️) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Les réponses courtes des **quiz**, des **rappels** et des exercices ✏️ 12.1, 12.2, 12.3, 12.4, 12.5, 12.7 et 12.34 se vérifient dans la **partie 0** du notebook, en fin de notebook (`wb.check`) ; 12.5 et 12.34 sont facultatifs. Les questions marquées « dans ta copie », les preuves ∂ 12.6 et 12.8, la réflexion (🗣️ ⚖️) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"AE"`), une suite de codes, une lettre par élément et dans l'ordre (`"XYZ"`), éventuellement séparées par des virgules (`"X, Y, Z"`), une liste pour plusieurs nombres (`[2, 5]`), une liste de listes pour une matrice (`[[1, 0], [0, 1]]`).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ Papier-crayon](#papier) · [🗣️ ⚖️ Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 12.Q1 — La règle d'or de la préparation 🧠 ⏱️ 3 min
-*Fiche §12.1, §12.2 · livre §12.1, §12.2 · parcours R*
+*Fiche §12.1, §12.2 · parcours R*
 
 a) On standardise une feature avant d'entraîner un modèle, qu'on évaluera ensuite sur un jeu de test. Sur quelles données calcule-t-on la moyenne et l'écart-type ? (A) sur tout le dataset, avant le découpage ; (B) sur l'entraînement seulement ; (C) sur le test seulement ; (D) sur l'entraînement pour transformer l'entraînement, et sur le test pour transformer le test.
 b) Le modèle est en production ; une nouvelle mesure arrive. Que fait-on avant de la lui donner ? (A) un `fit` du scaler sur cette seule mesure ; (B) un `transform` avec les paramètres appris à l'entraînement ; (C) rien : le modèle sait lire les données brutes ; (D) on attend cent mesures pour refaire un `fit` sur elles.
@@ -23,7 +23,7 @@ c) Vrai ou faux : un système de reconnaissance vocale est entraîné sur des en
 d) Vrai ou faux : une colonne retirée des données d'entraînement doit aussi être retirée des données de test et de production.
 
 ### 12.Q2 — Numérique, ordinale ou nominale ? 🧠 ⏱️ 3 min
-*Fiche §12.3 · livre §12.3 · parcours R*
+*Fiche §12.3 · parcours R*
 
 a) Classe chaque feature : Q (numérique, ou quantitative), O (ordinale) ou N (nominale). Six lettres, dans l'ordre.
 1. la masse d'un manchot, en grammes ;
@@ -37,7 +37,7 @@ b) `OrdinalEncoder()` de scikit-learn, avec ses réglages par défaut, reçoit d
 c) Vrai ou faux : coder les îles Biscoe, Dream et Torgersen par 0, 1 et 2 en fait une donnée ordinale.
 
 ### 12.Q3 — Pourquoi un one-hot plutôt qu'un entier ? 🧠 ⏱️ 3 min
-*Fiche §12.3, §12.3.1 · livre §12.3.1 · parcours R*
+*Fiche §12.3, §12.3.1 · parcours R*
 
 Une régression linéaire prédit la durée d'un trajet. L'une de ses features, le mode de transport, prend trois valeurs : bus, train et tram.
 
@@ -48,7 +48,7 @@ d) Les catégories étant rangées comme le fait `OneHotEncoder` (ordre alphabé
 e) Vrai ou faux : avec le codage 0, 1, 2, la distance entre bus et tram est le double de la distance entre bus et train.
 
 ### 12.Q4 — Doublons, NaN et points aberrants 🧠 ⏱️ 3 min
-*Fiche §12.4 · livre §12.4 à §12.4.2 · parcours R*
+*Fiche §12.4 · parcours R*
 
 a) Une colonne de masses de manchots Adélie, une espèce qui pèse de 3 à 5 kg, contient 3 800, 4 150, 38 000 et 3 950 grammes. La valeur 38 000 est très probablement : (A) un manchot exceptionnel, à garder tel quel ; (B) une erreur de saisie, à vérifier puis à corriger ; (C) une valeur manquante ; (D) un doublon.
 b) Vrai ou faux : une ligne présente deux fois dans l'entraînement compte deux fois dans une moyenne ou dans une loss.
@@ -57,7 +57,7 @@ d) Que donne `float("0,007")` en Python ? (A) `0.007` ; (B) `7.0` ; (C) une `Val
 e) Vrai ou faux : `df[df["sex"] == np.nan]` sélectionne les lignes où le sexe manque.
 
 ### 12.Q5 — Normaliser ou standardiser ? 🧠 ⏱️ 3 min
-*Fiche §12.5 à §12.5.2 · livre §12.5 à §12.5.2 · parcours R, M*
+*Fiche §12.5 à §12.5.2 · parcours R, M*
 
 a) Une feature vaut 1, 2, 3, 4 et 1 000 sur l'entraînement. Après une normalisation min-max vers $[0, 1]$, où tombent les quatre premières valeurs ? (A) régulièrement réparties entre 0 et 1 ; (B) toutes entre 0 et 0,01 ; (C) toutes à 0,5 ; (D) entre −1 et 1.
 b) Vrai ou faux : après une standardisation, les valeurs de l'entraînement sont toujours comprises entre −3 et 3.
@@ -65,7 +65,7 @@ c) Vrai ou faux : la standardisation rend la distribution d'une feature normale 
 d) Vrai ou faux : une feature très asymétrique, comme des revenus, reste aussi asymétrique après une normalisation min-max ou une standardisation.
 
 ### 12.Q6 — Données de test hors de [0, 1] : bug ou normal ? 🧠 ⏱️ 3 min
-*Fiche §12.5.3, §12.8 · livre §12.5.3, §12.8 · parcours R*
+*Fiche §12.5.3, §12.8 · parcours R*
 
 Un `MinMaxScaler` est appris sur des températures d'entraînement qui vont de −5 °C à 25 °C.
 
@@ -75,7 +75,7 @@ c) Que donne `transform` pour 30 °C avec `MinMaxScaler(clip=True)` ?
 d) Après un `StandardScaler` appris sur l'entraînement, la moyenne des données de test transformées est : (A) exactement 0 ; (B) en général proche de 0, sans être 0, si le test ressemble à l'entraînement ; (C) toujours égale à 1 ; (D) toujours négative.
 
 ### 12.Q7 — Univarié ou multivarié ? 🧠 ⏱️ 3 min
-*Fiche §12.5.4 · livre §12.5.4 · parcours R, M*
+*Fiche §12.5.4 · parcours R, M*
 
 a) Classe chaque transformation : U (univariée) ou M (multivariée). Six lettres, dans l'ordre.
 1. `StandardScaler` (une moyenne et un écart-type par colonne) ;
@@ -88,7 +88,7 @@ a) Classe chaque transformation : U (univariée) ou M (multivariée). Six lettre
 b) Vrai ou faux : dans une transformation univariée apprise sur l'entraînement, changer les valeurs de la colonne 2 de l'entraînement peut changer la transformation de la colonne 1.
 
 ### 12.Q8 — Sélectionner ou réduire la dimension ? 🧠 ⏱️ 3 min
-*Fiche §12.6, §12.7 · livre §12.6, §12.7 · parcours R*
+*Fiche §12.6, §12.7 · parcours R*
 
 a) Classe chaque opération : S (sélection : on garde certaines colonnes telles quelles) ou R (réduction de dimension : on fabrique de nouvelles features). Cinq lettres, dans l'ordre.
 1. retirer une colonne constante ;
@@ -101,7 +101,7 @@ b) Vrai ou faux : choisir les features les plus corrélées à la cible sur tout
 c) Vrai ou faux : après une PCA, chaque nouvelle feature correspond à l'une des colonnes d'origine.
 
 ### 12.Q9 — Ce que fait (et ne fait pas) une PCA 🧠 ⏱️ 4 min
-*Fiche §12.7.1, §12.7.2 · livre §12.7.1, §12.7.2 · parcours R, M*
+*Fiche §12.7.1, §12.7.2 · parcours R, M*
 
 Vrai ou faux ?
 a) La première composante principale est la direction de variance maximale des données centrées.
@@ -112,7 +112,7 @@ e) Si l'on exprime une feature en grammes plutôt qu'en kilogrammes, sans standa
 f) Garder les composantes qui expliquent 95 % de la variance garantit de garder ce qui sert à séparer les classes.
 
 ### 12.Q10 — Quelle découpe pour ces données ? 🧠 ⏱️ 3 min
-*Fiche §12.9 · livre §12.9 à §12.9.3 · parcours R*
+*Fiche §12.9 · parcours R*
 
 a) Classe chaque transformation : L (par échantillon : chaque ligne à partir d'elle-même), C (par feature : chaque colonne, à partir de ses valeurs sur l'entraînement) ou E (par élément : la même formule pour chaque case). Six lettres, dans l'ordre.
 1. diviser chaque pixel d'une image par 255 ;
@@ -125,7 +125,7 @@ a) Classe chaque transformation : L (par échantillon : chaque ligne à partir d
 b) Vrai ou faux : une transformation par échantillon qui n'utilise que la ligne elle-même ne peut pas faire fuiter d'information du test vers l'entraînement.
 
 ### 12.Q11 — Où se cache la fuite ? 🧠 ⏱️ 4 min
-*Fiche §12.10 · livre §12.10 · parcours R*
+*Fiche §12.10 · parcours R*
 
 a) Lesquelles de ces procédures contiennent une fuite de données ? Les lettres, dans l'ordre alphabétique.
 (A) standardiser tout le dataset, puis lancer une validation croisée à 5 folds ;
@@ -143,15 +143,15 @@ b) Vrai ou faux : si l'on a standardisé `X` avant d'appeler `cross_val_score`, 
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 12.R1 — Ch. 11 : représentation, évaluation, optimisation — où placer la préparation ? 🔁 ★ ⏱️ 5 min
-*Ch. 11 (fiche §11.2, les trois ingrédients de l'apprentissage) · parcours R, M, C*
+### 12.R1 — Ch. 11 : la moyenne incrémentale, de mémoire, et le scaler qui apprend par morceaux 🔁 ★ ⏱️ 5 min
+*Ch. 11 (fiche, la moyenne incrémentale des bandits) · parcours R, M, C*
 
-Au ch. 11, un apprentissage combine une **représentation** (ce que le modèle peut exprimer), une **évaluation** (ce qui dit qu'une solution est bonne) et une **optimisation** (la méthode qui cherche une bonne solution).
+Au ch. 11, un agent tenait l'estimation $Q$ de la récompense moyenne d'un bras sans garder l'historique de ses récompenses. **Écris d'abord de mémoire, dans ta copie**, la mise à jour de $Q$ quand arrive la $N$-ième récompense $R$, puis sers-t'en.
 
-a) Ajouter la feature $x_1^2$ à une régression linéaire change surtout : (A) sa représentation ; (B) son évaluation ; (C) son optimisation.
-b) Standardiser les features d'une régression linéaire **sans pénalité**, entraînée par descente de gradient, sans rien changer d'autre, change surtout : (A) sa représentation ; (B) son évaluation ; (C) son optimisation.
-c) Choisir le modèle d'après le F1-score plutôt que d'après l'accuracy change : (A) la représentation ; (B) l'évaluation ; (C) l'optimisation.
-d) Vrai ou faux : retirer une feature à la préparation peut empêcher le modèle d'exprimer la bonne règle, quelle que soit la qualité de l'optimisation.
+a) La moyenne de trois récompenses vaut 4 ; une quatrième récompense vaut 8. La nouvelle moyenne ?
+b) Puis une cinquième récompense vaut 0. La nouvelle moyenne ?
+c) Un `StandardScaler` apprend la moyenne d'une feature en deux morceaux (`partial_fit`) : 1 000 lignes d'entraînement de moyenne 10, puis 3 000 lignes de moyenne 2. Quelle moyenne garde-t-il ?
+d) Vrai ou faux : continuer à mettre à jour la moyenne du scaler avec les mesures reçues en production, sans réentraîner le modèle, respecte la règle d'or.
 
 ### 12.R2 — Ch. 9 : pourquoi la pénalité ridge dépend de l'échelle des features 🔁 ★ ⏱️ 5 min
 *Ch. 9 (fiche §9.5, Ridge) · parcours R, M, C*
@@ -234,7 +234,7 @@ e) Quatre colonnes donnent les ventes quotidiennes d'un même produit, en euros,
 **Objectif :** appliquer une transformation apprise à des données nouvelles, y compris hors de la plage d'entraînement, puis revenir aux unités d'origine.
 **Prérequis :** Ex 12.2 · fiche §12.5.3, §12.8 · **Parcours :** R, M
 
-Une ville prédit le nombre de voitures sur son autoroute, entre 7 h et 8 h, à partir de la température mesurée à minuit (l'idée et les nuits à −10 °C et à −50 °C viennent du §12.8 du livre ; les plages d'entraînement sont à nous). À l'entraînement, les températures vont de −18 °C à 12 °C et les comptages de 120 à 870 voitures ; les deux grandeurs sont ramenées dans $[0, 1]$ par deux `MinMaxScaler`, appris sur ces données.
+Une ville prédit le nombre de voitures sur son autoroute, entre 7 h et 8 h, à partir de la température mesurée à minuit. À l'entraînement, les températures vont de −18 °C à 12 °C et les comptages de 120 à 870 voitures ; les deux grandeurs sont ramenées dans $[0, 1]$ par deux `MinMaxScaler`, appris sur ces données.
 
 a) La valeur transformée de −10 °C (3 décimales).
 b) Le modèle prédit 0,40 (dans l'échelle transformée des comptages). Combien de voitures cela fait-il ?
@@ -248,7 +248,7 @@ i) Vrai ou faux : pour passer de 0,40 à un nombre de voitures (question b), on 
 
 Dans ta copie : la valeur de c) et la prédiction de f) sortent de $[0, 1]$. Est-ce un problème pour la transformation ? Et pour le modèle ?
 
-### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément ✏️ ★★ ⏱️ 15 min
+### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément ✏️ ★★ ⏱️ 15 min · *facultatif : taxinomie réduite à six lignes dans la fiche (§12.9) ; le quiz Q10 garde l'essentiel*
 **Objectif :** appliquer une transformation par feature, par échantillon et par élément, et dire lesquelles s'apprennent.
 **Prérequis :** Ex 12.2 · fiche §12.9 · **Parcours :** M
 
@@ -267,6 +267,19 @@ d) Les valeurs sont des prix en dollars ; on les convertit **par élément** en 
 e) Lesquelles de ces transformations doivent être apprises (`fit`) sur l'entraînement ? (A) le min-max par feature ; (B) le min-max par échantillon ; (C) la normalisation L2 par échantillon ; (D) la conversion par élément. Les lettres, dans l'ordre alphabétique.
 f) Un nouvel exemple $(2, 2, 40)$ arrive. Transformé par le min-max **par feature** appris sur le tableau.
 g) Le même exemple transformé par le min-max **par échantillon**.
+
+### Ex 12.34 — Fabriquer des features : lesquelles demandent un fit ? ✏️ ★ ⏱️ 10 min · *facultatif : ajout de la passe pédagogique (feature engineering, §12.13), hors du temps des parcours*
+**Objectif :** choisir des features fabriquées, les calculer, et dire lesquelles s'apprennent.
+**Prérequis :** Ex 12.2 · fiche §12.13 · **Parcours :** C (facultatif)
+
+Une agence immobilière prédit le prix de vente d'un logement à partir de sa surface (m²), de son nombre de pièces, du revenu médian de son quartier (en k€, une distribution très asymétrique), de sa date de construction et de sa date de mise en vente.
+
+a) Parmi ces features fabriquées, lesquelles se calculent **sans** `fit`, à partir de la seule ligne ? Les lettres, dans l'ordre alphabétique. (A) $\log_{10}(1 + \text{revenu})$ ; (B) la surface divisée par le nombre de pièces ; (C) l'âge du logement à sa mise en vente, en années ; (D) le revenu standardisé ; (E) la tranche de surface selon les quartiles de la surface sur l'entraînement ; (F) la tranche de surface « moins de 50 m², de 50 à 100 m², plus de 100 m² ».
+b) La feature B pour un logement de 84 m² en 3 pièces.
+c) Trois quartiers ont un revenu médian de 9, 99 et 999 k€ : leurs valeurs de la feature A (une liste).
+d) Vrai ou faux : la feature « nombre de jours entre la mise en vente et la vente » est légitime pour prédire le prix de vente.
+
+Dans ta copie : pourquoi la feature A aide-t-elle une régression linéaire, et pas un arbre de décision ?
 
 ### Ex 12.6 — Montrer que la standardisation donne moyenne 0 et variance 1 ∂ ★★ ⏱️ 20 min
 **Objectif :** démontrer les propriétés de la standardisation et de la normalisation min-max, et ce que change la convention de l'écart-type.
@@ -364,25 +377,35 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 « Qu'est-ce qu'une fuite de données ? Donnez deux exemples différents, et dites comment vous les auriez évitées. »
 
+⏱️ Entraîne-toi : réponds à voix haute en 60 secondes, chronomètre en main ; la carte Anki `entretien` du ch. 12 reprend la question.
+
 ### 12.E2 — Standardisation ou normalisation min-max : laquelle, et pourquoi ? 💼 ★★ ⏱️ 10 min
 *Fiche §12.5 · parcours R*
 
 « Standardisation ou normalisation min-max : laquelle utilisez-vous, et quand ? Faut-il toujours mettre les features à l'échelle ? »
+
+⏱️ Entraîne-toi : réponds à voix haute en 60 secondes, chronomètre en main ; la carte Anki `entretien` du ch. 12 reprend la question.
 
 ### 12.E3 — Comment traites-tu les valeurs manquantes ? 💼 ★★ ⏱️ 10 min
 *Fiche §12.4 · prérequis 12.10 · parcours R*
 
 « Votre dataset a 15 % de valeurs manquantes sur une feature importante. Comment les traitez-vous ? »
 
+⏱️ Entraîne-toi : réponds à voix haute en 60 secondes, chronomètre en main ; la carte Anki `entretien` du ch. 12 reprend la question.
+
 ### 12.E4 — À quoi sert une PCA et quelles sont ses limites ? 💼 ★★ ⏱️ 10 min
 *Fiche §12.7 · parcours R*
 
 « Expliquez la PCA à un collègue qui ne la connaît pas. À quoi sert-elle, et quand ne faut-il pas l'utiliser ? »
 
+⏱️ Entraîne-toi : réponds à voix haute en 60 secondes, chronomètre en main ; la carte Anki `entretien` du ch. 12 reprend la question.
+
 ### 12.E5 — Encoder une variable catégorielle à 10 000 modalités 💼 ★★ ⏱️ 10 min
 *Fiche §12.3.1 (encadré 🕰️) · parcours R*
 
 « Une feature a 10 000 catégories possibles, par exemple un identifiant de produit. Comment l'encodez-vous ? »
+
+⏱️ Entraîne-toi : réponds à voix haute en 60 secondes, chronomètre en main ; la carte Anki `entretien` du ch. 12 reprend la question.
 
 <a id="notebook"></a>
 

@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells,  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells,  # noqa: E402
                          setup_cell, write_notebook)
 
 CHAPTER = "12"
@@ -239,18 +239,19 @@ PAPER = [
          r'''mistakes={"cross_val_score reçoit des données déjà transformées : peut-il défaire ce fit ?": True}'''),
     ]),
     # ---------------------------------------------------------------- recalls
-    Paper("12.R1", "Ch. 11 : représentation, évaluation, optimisation — où placer la préparation ?", [
-        ("a", 'the letter of your choice', '"A"',
-         r'''mistakes={"ajouter x₁² change l'ensemble des fonctions que le modèle peut exprimer": "C",
-          "la mesure de la qualité d'une solution ne change pas": "B"}'''),
-        ("b", 'the letter of your choice', '"C"',
-         r'''mistakes={"sans pénalité, une régression sur des features standardisées exprime exactement les mêmes fonctions": "A",
-          "la loss mesure toujours l'écart aux cibles de la même façon": "B"}'''),
-        ("c", 'the letter of your choice', '"B"',
-         r'''mistakes={"le F1-score juge les solutions, il n'en cherche pas": "C",
-          "choisir la mesure ne change pas les modèles possibles": "A"}'''),
-        ("d", "True or False", "True",
-         r'''mistakes={"une information absente des features ne peut pas être exprimée, quel que soit l'optimiseur": False}'''),
+    Paper("12.R1", "Ch. 11 : la moyenne incrémentale, de mémoire, et le scaler qui apprend par morceaux", [
+        ("a", "a number", "4 + (8 - 4) / 4",
+         r'''decimals=2, mistakes={"(4 + 8) / 2 compte l'ancienne moyenne comme une seule récompense : elle en résume trois, le pas vaut 1 / N avec N = 4": 6,
+          "la récompense 8 s'écarte de la moyenne 4 : l'estimation doit bouger": 4,
+          "la nouvelle récompense ne remplace pas la moyenne : on ne fait qu'un pas vers elle": 8}'''),
+        ("b", "a number", "5 + (0 - 5) / 5",
+         r'''decimals=2, mistakes={"(5 + 0) / 2 compte la moyenne comme une seule récompense : le pas vaut 1 / N avec N = 5": 2.5,
+          "c'est la cinquième récompense : N = 5, pas 4": 3.75}'''),
+        ("c", "a number", "(1000 * 10 + 3000 * 2) / 4000",
+         r'''decimals=2, mistakes={"la moyenne des deux moyennes oublie la taille des morceaux : pondère par 1 000 et 3 000": 6,
+          "les poids sont inversés : la moyenne 10 vient de 1 000 lignes, la moyenne 2 de 3 000": 8}'''),
+        ("d", "True or False", "False",
+         r'''mistakes={"le modèle a appris sur des nombres transformés avec la moyenne de l'entraînement : si elle bouge en production, un même nombre change de sens": True}'''),
     ]),
     Paper("12.R2", "Ch. 9 : pourquoi la pénalité ridge dépend de l'échelle des features", [
         ("a", 'the letter of your choice', '"C"',
@@ -450,10 +451,25 @@ PAPER = [
         ("m", "True or False", "False",
          r'''mistakes={"multiplier une feature par 10 multiplie sa variance par 100 : vers où l'axe principal tourne-t-il ?": True}'''),
     ]),
+    Paper("12.34", "Fabriquer des features : lesquelles demandent un fit ? (facultatif)", [
+        ("a", 'the letters, in alphabetical order', '"ABCF"',
+         r'''mistakes={"E découpe selon les quartiles de l'entraînement : ils sont appris des autres lignes, donc demandent un fit": "ABCEF",
+          "F découpe selon des seuils fixés d'avance : rien n'est appris des autres lignes": "ABC",
+          "D standardise : la moyenne et l'écart-type viennent des autres lignes de l'entraînement": "ABCDF",
+          "C se calcule avec les deux dates de la ligne : rien n'est appris des autres lignes": "ABF"}'''),
+        ("b", "a number", "84 / 3",
+         r'''decimals=2, mistakes={"la surface divisée par le nombre de pièces, pas l'inverse": 3 / 84}'''),
+        ("c", "a list of 3 numbers", "[math.log10(1 + r) for r in (9, 99, 999)]",
+         r'''decimals=2, mistakes={"log10(1 + revenu) : ajoute 1 avant de prendre le logarithme": [math.log10(r) for r in (9, 99, 999)],
+          "l'énoncé demande le logarithme décimal (log10), pas le logarithme népérien": [math.log(1 + r) for r in (9, 99, 999)]}'''),
+        ("d", "True or False", "False",
+         r'''mistakes={"ce délai n'est connu qu'une fois le logement vendu : au moment de prédire le prix, il n'existe pas encore": True}'''),
+    ]),
 ]
 
-PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 12.1 à 12.5 et 12.7)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 12.1 à 12.5, 12.7 et 12.34)\n\n"
+               f"**{sum(len(paper.subs) for paper in PAPER)} réponses courtes à reporter**, une cellule par exercice "
+               "(✏️ 12.5 et 12.34 sont facultatifs). Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -782,7 +798,7 @@ wb.record("12.12c", int(reference_12.isna().sum().sum()))''',
             "`errors=\"coerce\"` transforme en silence tout ce qui ne se lit pas en `NaN` : ici « ? » et « n.d. », "
             "à raison, mais il cacherait aussi une vraie erreur de format. `pd.read_csv(..., sep=\";\", "
             "decimal=\",\", na_values=[\"?\", \"n.d.\"])` lit tout correctement, notation scientifique comprise : la "
-            "crainte du livre pour « 7e-3 » ne se vérifie pas, le problème est la virgule."),
+            "crainte qu'on entend souvent pour « 7e-3 » ne se vérifie pas, le problème est la virgule."),
 
     Ex("12.13", "🔮", 1, 10, "Où tombent les données de test après un MinMaxScaler ?",
        "prévoir, avant de le mesurer, comment des données nouvelles se placent par rapport à $[0, 1]$.",
@@ -833,7 +849,7 @@ wb.record("12.13c", "D", mistakes={"le maximum d'AveOccup vient d'un point aberr
 
     Ex("12.14", "📦", 2, 30, "pandas pour préparer : dates (« Date Egg »), jointure merge avec une table des îles, pivot_table",
        "convertir des dates, joindre deux tables en contrôlant les lignes et résumer par un tableau croisé.",
-       "Ex 12.11 · fiche « Au-delà du livre » (encadré 🧮 : dates, jointures et tableaux croisés)",
+       "Ex 12.11 · fiche §12.12 (encadré 🧮 : dates, jointures et tableaux croisés)",
        thread="Penguins", tracks="R, C",
        body=r"""`TEAMS_14` est un carnet de terrain **inventé pour l'exercice** : quelle équipe a mesuré quelle île, chaque saison. Calcule :
 a) `dates_14` : la colonne `Date Egg` de `RAW` convertie en dates, puis `n_december_14`, le nombre de lignes dont l'œuf a été pondu en décembre ;
@@ -860,7 +876,7 @@ wb.record("12.14e", empty_cells_14, mistakes={"compte les cases vides (NaN) du t
 
     Ex("12.15", "📦", 2, 30, "Lire des données dans une base SQL : sqlite3, SELECT, JOIN, GROUP BY et pd.read_sql",
        "écrire des requêtes SQL qui filtrent, joignent et agrègent, et récupérer leur résultat dans pandas.",
-       "Ex 12.14 · fiche « Au-delà du livre » (encadré 🧮 : SQL en six mots-clés)", thread="Penguins",
+       "Ex 12.14 · fiche §12.12 (encadré 🧮 : SQL en six mots-clés)", thread="Penguins",
        tracks="R, C",
        body=r"""La cellule suivante crée une base SQLite en mémoire avec deux tables : `penguins` (colonnes `study`, `species`, `island`, `sex`, `body_mass_g` : une ligne par manchot de `RAW`, l'espèce réduite à son premier mot) et `teams` (le carnet de 12.14, colonnes `island`, `study`, `team`). Écris trois requêtes, sous forme de chaînes de caractères :
 a) `QUERY_15A` : pour chaque île, le nombre de manchots dont le sexe est inconnu ; colonnes `island` et `n`, triées par île ;
@@ -1679,6 +1695,37 @@ with wb.attempt("12.28"):
     plt.tight_layout()
     plt.show()'''
 
+WIDGET_ANGLE_MD = ("**Manipulation (fournie, rien à rendre) : la droite qui tourne, sur `CLOUD_22`.** Fais tourner la "
+                   "droite et regarde $\\mathbf{u}$, la variance des projections $\\mathbf{u}^\\top\\boldsymbol{\\Sigma}"
+                   "\\,\\mathbf{u}$ et la part de la variance totale qu'elle garde ; puis décoche « standardized » : "
+                   "l'angle du maximum change, et la part gardée aussi. Sans curseurs (GitHub, notebook de solutions), "
+                   "la grille montre quatre angles sur le nuage standardisé.")
+
+WIDGET_ANGLE = r'''from wb import widgets as wbw
+
+
+def draw_angle(ax, angle=0.0, standardized=True):
+    """CLOUD_22 centred (and standardized), the line of the given angle, the projected points, u^T Sigma u."""
+    X = CLOUD_22 - CLOUD_22.mean(axis=0)
+    if standardized:
+        X = X / CLOUD_22.std(axis=0)
+    sigma = np.cov(X, rowvar=False)
+    u = np.array([np.cos(np.radians(angle)), np.sin(np.radians(angle))])
+    feet = np.outer(X @ u, u)
+    limit = 1.1 * np.abs(X).max()
+    ax.scatter(X[:, 0], X[:, 1], s=6, color="#2a78d6", alpha=0.35)
+    ax.plot(*np.outer([-limit, limit], u).T, color="#eb6834", lw=2)
+    ax.scatter(feet[:, 0], feet[:, 1], s=5, color="#eb6834")
+    ax.set(xlim=(-limit, limit), ylim=(-limit, limit), aspect="equal", xticks=[], yticks=[])
+    variance = float(u @ sigma @ u)
+    ax.set_title(f"u = ({u[0]:.2f}, {u[1]:.2f}) · u\u1d40\u03a3u = {variance:.2f}\n"
+                 f"{variance / np.trace(sigma):.0%} of the total variance", fontsize=9.5)
+
+
+wbw.explore(draw_angle, angle=(0.0, 180.0, 5.0), standardized=True, vary="angle",
+            grid={"angle": [0.0, 45.0, 90.0, 135.0]})
+plt.show()'''
+
 PART_C = Part("C", "Réduire la dimension, sélectionner et encoder",
               "La PCA d'abord à la main sur un nuage en 2D (12.22), puis sur des chiffres manuscrits (12.23, 12.24, "
               "12.28) ; entre les deux, la sélection de features (12.25) et les deux encodeurs (12.26) et la PCA "
@@ -1688,7 +1735,7 @@ PART_C = Part("C", "Réduire la dimension, sélectionner et encoder",
     Ex("12.22", "🎨", 2, 25, "Projeter un nuage 2D : axe horizontal contre axe de variance maximale",
        "voir et mesurer ce que garde une projection, selon la droite choisie.",
        "Ex 12.7 · fiche §12.7.1 (encadrés 🧮 : projection, vecteurs propres)", thread="synthétique", tracks="R, M, C",
-       body=r"""`CLOUD_22` est un nuage **inventé** de 300 points en deux features, aux unités différentes. Comme le livre avec son nuage en guitare (p. 452-458), standardise-le d'abord, puis compare deux projections. Écris :
+       body=r"""`CLOUD_22` est un nuage **inventé** de 300 points en deux features, aux unités différentes. Standardise-le d'abord, puis compare deux projections, comme le GIF de la fiche (§12.7.1) avec sa droite qui tourne. Écris :
 - `project_22(X, u)` : les coordonnées des lignes de `X` sur la droite passant par l'origine de direction `u` (un vecteur **pas forcément unitaire**) ;
 - `cloud_s_22` : le nuage standardisé (chaque colonne de moyenne 0 et d'écart-type 1) ;
 - `u1_22` : la direction unitaire de variance maximale de `cloud_s_22` (un vecteur propre de sa matrice de covariance, `np.linalg.eigh`), de première coordonnée positive ;
@@ -1700,6 +1747,9 @@ Puis trace la figure en trois panneaux : (a) le nuage, l'axe horizontal et les p
 
 Dans tes notes : a) et c) sont des nombres ronds ; pourquoi ? Pour quels nuages standardisés l'angle de c) serait-il différent ? Que vaudraient a), b) et c) sans standardiser ?""",
        given=GIVEN_22, todo=TODO_22, check=CHECK_22, solution=SOLUTION_22 + "\n\n" + CHECK_22.replace('with wb.attempt("12.22"):\n', "if True:\n").replace("wb.check(", "print_answer("),
+       after=[("md", WIDGET_ANGLE_MD),
+              ("code", guarded(WIDGET_ANGLE, ["angle_22"],
+                               "⏳ Ex 12.22 : la manipulation s'affiche une fois ton angle_22 écrit (question c)."))],
        record=r'''raw_values_22, raw_vectors_22 = np.linalg.eigh(np.cov(CLOUD_22, rowvar=False))
 raw_angle_22 = float(np.degrees(np.arctan2(raw_vectors_22[1, -1], raw_vectors_22[0, -1])) % 180)
 wb.record("12.22a", share_x_22, decimals=4,
@@ -1759,7 +1809,7 @@ wb.record("12.23d", True, mistakes={"lis la fin de la courbe des 1 sur le pannea
 Prédis, **avant** d'exécuter quoi que ce soit :
 a) `k90_24` : le nombre de composantes qu'il faut pour garder plus de 90 % de la variance : `"A"` environ 10 ; `"B"` environ 30 ; `"C"` environ 90 ; `"D"` environ 300 ;
 b) `k99_24` : le nombre de composantes pour plus de 99 % : `"A"` environ 100 ; `"B"` environ 330 ; `"C"` environ 600 ; `"D"` les 784 ;
-c) `standardized_more_24` : si l'on **standardise** chaque pixel avant la PCA, comme le livre, faut-il plus de composantes pour garder 90 % ? (`True` ou `False`)
+c) `standardized_more_24` : si l'on **standardise** chaque pixel avant la PCA, faut-il plus de composantes pour garder 90 % ? (`True` ou `False`)
 
 Puis exécute l'expérience.""",
        todo=r'''k90_24 = ...                 # a) "A", "B", "C" or "D"
@@ -1888,8 +1938,8 @@ Dans tes notes : pourquoi faut-il fixer le signe des composantes ? Avec `n_compo
 
     Ex("12.28", "📦", 3, 40, "Chiffres propres : PCA sur MNIST et reconstructions",
        "voir les composantes d'une PCA d'images, et juger ses reconstructions sur des images qu'elle n'a pas vues.",
-       "Ex 12.23 · fiche §12.7.2 (encadré ⚠️ : les reconstructions du livre)", thread="MNIST", tracks="R, C",
-       body=r"""Le livre juge ses reconstructions de huskies sur les images mêmes qui ont servi à la PCA (fiche §12.7.2). Fais mieux : une PCA (`SkPCA`) apprise sur `TRAIN_28` (5 000 images d'entraînement), jugée aussi sur `TEST_28` (1 000 images de test). Écris :
+       "Ex 12.23 · fiche §12.7.2 (encadré ⚠️ : juger une PCA sur son entraînement)", thread="MNIST", tracks="R, C",
+       body=r"""Juger des reconstructions sur les images mêmes qui ont servi à la PCA ne dit rien d'une image nouvelle (fiche §12.7.2). Fais mieux : une PCA (`SkPCA`) apprise sur `TRAIN_28` (5 000 images d'entraînement), jugée aussi sur `TEST_28` (1 000 images de test). Écris :
 - `errors_28(k)` : le couple (erreur d'entraînement, erreur de test) d'une PCA à $k$ composantes (`SkPCA(n_components=k, svd_solver="full")` : le calcul exact ; le réglage par défaut tire au hasard pour aller plus vite) ajustée sur `TRAIN_28`, l'erreur étant la moyenne, sur les images et les pixels, du carré de l'écart entre une image et sa reconstruction ;
 - `baseline_28()` : l'erreur de test sans aucune composante, chaque image « reconstruite » par l'image moyenne de `TRAIN_28`.
 
@@ -1914,7 +1964,7 @@ wb.record("12.28c", 1 - table_ref_28[50][1] / baseline_28(), decimals=4,
             "généralisent sans peine. À partir de 50 composantes, l'erreur de test dépasse celle d'entraînement, et "
             "l'écart grandit : à 400 composantes, l'erreur de test est environ 27 % plus grande. Les dernières "
             "composantes ont appris des détails des 5 000 images d'entraînement, qui ne se retrouvent pas ailleurs : "
-            "c'est de l'overfitting de la PCA, invisible si l'on ne juge que l'entraînement, comme le livre. Avec "
+            "c'est de l'overfitting de la PCA, invisible si l'on ne juge que l'entraînement. Avec "
             "50 composantes, la PCA supprime environ 83 % de l'erreur de l'image moyenne. La composante 1 oppose "
             "un trait vertical (un 1) à un rond (un 0) ; on reconnaît la plupart des chiffres dès 50 composantes, "
             "sur 784 pixels."),
@@ -2546,7 +2596,7 @@ wb.record("12.29d", same_optimum_29, mistakes={"une standardisation est une tran
 
     Ex("12.30", "📦", 3, 40, "PCA, t-SNE ou UMAP pour voir MNIST en 2D",
        "comparer trois cartes en 2D d'un dataset d'images, et mesurer ce qu'elles gardent des voisinages.",
-       "Ex 12.28 · fiche « Au-delà du livre » (t-SNE et UMAP)", thread="MNIST", tracks="C",
+       "Ex 12.28 · fiche §12.11 (t-SNE et UMAP)", thread="MNIST", tracks="C",
        body=r"""Écris `embed_30(method, X)`, qui rend une carte en 2D (un tableau de forme `(len(X), 2)`) des lignes de `X` :
 - `"PCA"` : les deux premières composantes (`SkPCA`) ;
 - `"t-SNE"` : `TSNE(n_components=2, perplexity=30, init="pca", random_state=0)`, appliqué aux 50 premières composantes d'une PCA (la réduction préalable que conseille scikit-learn) ;
@@ -2660,14 +2710,12 @@ PARTS = [part for part in (globals().get("PART_A"), globals().get("PART_B"), glo
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 12.Q1 à 12.Q11, 12.R1 à 12.R3, 12.1 à 12.5, 12.7 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | "
-            "★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | 12.Q1 à 12.Q11, 12.R1 à 12.R3, 12.1 à 12.5, 12.7, 12.34 | vérifier tes "
+                "réponses courtes (12.5 et 12.34 facultatifs) | 🧠 🔁 ✏️ | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 12 · Préparation des données — notebook d'exercices"
         how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
@@ -2687,6 +2735,147 @@ def header_cells(kind: str) -> list:
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
                "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+TEASER = r'''# Mise en bouche (provided, not graded): the raw file as it arrives, then the prepared matrix a model needs
+from sklearn.compose import make_column_transformer
+from sklearn.impute import SimpleImputer as TeaserImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder as TeaserOneHot, StandardScaler as TeaserScaler
+
+raw_teaser = wb.datasets.load_penguins_raw()
+print(raw_teaser.shape, "· column types:", dict(raw_teaser.dtypes.astype(str).value_counts()),
+      "· missing cells:", int(raw_teaser.isna().sum().sum()))
+print(raw_teaser.head(3).T.to_string())                           # the enemy: texts, gaps, useless columns
+measures_teaser = ["Culmen Length (mm)", "Culmen Depth (mm)", "Flipper Length (mm)", "Body Mass (g)"]
+prepare_teaser = make_column_transformer(
+    (make_pipeline(TeaserImputer(strategy="median"), TeaserScaler()), measures_teaser),
+    (TeaserOneHot(handle_unknown="ignore"), ["Island"]))
+model_teaser = make_pipeline(prepare_teaser, LogisticRegression(max_iter=1000))
+species_teaser = raw_teaser["Species"].str.split().str[0]
+print("\nprepared matrix:", prepare_teaser.fit_transform(raw_teaser).shape,
+      "· species accuracy, 5 folds, preparation refitted in each fold:",
+      round(cross_val_score(model_teaser, raw_teaser, species_teaser, cv=5).mean(), 3))'''
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12): where the chapter goes, in 2 minutes, nothing to write."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Voilà l'ennemi : `penguins_raw.csv` tel qu'il arrive (des textes, des trous, 17 colonnes dont "
+               "plusieurs inutiles). Six lignes de scikit-learn le transforment en une matrice de nombres qu'un "
+               "modèle accepte, et la validation croisée refait la préparation dans chaque fold. Exécute, puis "
+               "regarde les trois premiers manchots : quelles colonnes sont des textes qu'un modèle ne sait pas "
+               "lire ? Lesquelles ne lui serviraient à rien ?\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : l'imputer, le scaler et l'encodeur de ce "
+               "pipeline, dans `mylearn/preprocessing.py` (12.16 à 12.18, 12.26), et une préparation de ce même "
+               "fichier dont un test prouve qu'elle ne fuit pas (12.32, puis le défi 12.33)."),
+            code(TEASER)]
+
+
+WIDGET_OUTLIER_MD = ("**Manipulation (fournie, rien à rendre), avant 12.19 : un point aberrant contre trois mises à "
+                     "l'échelle.** Quarante valeurs ordinaires (inventées, autour de 5) et un point aberrant, que le "
+                     "curseur éloigne de 10 à 1 000. Chaque ligne montre les 41 valeurs après une mise à l'échelle "
+                     "apprise sur elles ; le titre donne l'étendue qu'y occupent les 40 valeurs ordinaires. Laquelle "
+                     "ne bouge presque pas quand le point s'éloigne ? Sans curseur, la grille montre quatre positions "
+                     "du point aberrant.")
+
+WIDGET_OUTLIER = r'''from wb import widgets as wbw
+
+ORDINARY_W = np.random.default_rng(1219).normal(5.0, 1.0, 40)       # 40 ordinary values, invented
+
+
+def draw_outlier(ax, outlier=30.0):
+    """The 40 ordinary values and one outlier, scaled three ways (each scaler learnt on the 41 values)."""
+    x = np.append(ORDINARY_W, outlier)
+    q1, median, q3 = np.percentile(x, [25, 50, 75])
+    rows = [("min-max", (x - x.min()) / (x.max() - x.min())), ("z-score", (x - x.mean()) / x.std()),
+            ("robust", (x - median) / (q3 - q1))]
+    spans = []
+    for k, (name, z) in enumerate(rows):
+        y = 2 - k
+        ax.scatter(z[:-1], np.full(40, y), s=14, color="#2a78d6", alpha=0.6)
+        shown = min(z[-1], 7.6)                                       # beyond the frame: an arrow and the value
+        ax.scatter([shown], [y], s=55, marker="D" if z[-1] <= 7.6 else ">", color="#eb6834", zorder=3)
+        if z[-1] > 7.6:
+            ax.text(7.4, y + 0.22, f"{z[-1]:.0f}", ha="right", fontsize=8, color="#eb6834")
+        spans.append(f"{name} {np.ptp(z[:-1]):.2f}")
+    ax.set(xlim=(-3, 8), ylim=(-0.6, 2.6), yticks=[2, 1, 0], yticklabels=[r[0] for r in rows])
+    ax.axvline(0, color="#52514e", lw=0.6)
+    ax.set_title("spread of the 40 values\n" + " · ".join(spans), fontsize=8.5)
+
+
+wbw.explore(draw_outlier, outlier=(10.0, 1000.0), grid={"outlier": [10.0, 30.0, 100.0, 1000.0]})
+plt.show()'''
+
+WIDGET_TSNE_MD = ("**Manipulation (fournie, rien à rendre), avant 12.30 : la perplexité de t-SNE.** Six cartes t-SNE de "
+                  "1 000 petits chiffres de scikit-learn (`load_digits`, 8 × 8 pixels), calculées une fois (une "
+                  "vingtaine de secondes), puis le curseur ne fait qu'afficher. Le titre donne la *trustworthiness* "
+                  "(de 0 à 1 : la part des voisins d'un point sur la carte qui étaient déjà ses voisins dans "
+                  "l'espace des pixels). Regarde la forme des groupes à petite perplexité, puis à grande : le réglage "
+                  "change le dessin bien plus que la trustworthiness. Sans curseur, la grille montre trois "
+                  "perplexités.")
+
+WIDGET_TSNE = r'''from sklearn.datasets import load_digits
+from sklearn.manifold import TSNE, trustworthiness
+from wb import widgets as wbw
+
+digits_w = load_digits()
+pick_w = np.random.default_rng(1230).choice(len(digits_w.data), 1000, replace=False)
+X_w, y_w = digits_w.data[pick_w] / 16.0, digits_w.target[pick_w]
+PERPLEXITIES_W = [2, 5, 15, 30, 50, 100]
+MAPS_W = {}
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    for perplexity in PERPLEXITIES_W:                                # computed once, then the slider only draws
+        embedding = TSNE(perplexity=perplexity, init="pca", random_state=0).fit_transform(X_w)
+        MAPS_W[perplexity] = (embedding, trustworthiness(X_w, embedding, n_neighbors=10))
+
+
+def draw_tsne(ax, perplexity=30):
+    """The t-SNE map of the 1 000 digits for one perplexity, each digit written at the median of its points."""
+    embedding, trust = MAPS_W[perplexity]
+    ax.scatter(embedding[:, 0], embedding[:, 1], c=y_w, cmap="tab10", s=4)
+    for digit in range(10):
+        ax.text(*np.median(embedding[y_w == digit], axis=0), str(digit), fontsize=11, weight="bold")
+    ax.set(xticks=[], yticks=[])
+    ax.set_title(f"trustworthiness {trust:.3f}", fontsize=9.5)
+
+
+wbw.explore(draw_tsne, perplexity=PERPLEXITIES_W, grid={"perplexity": [2, 30, 100]})
+plt.show()'''
+
+
+def midway_cells() -> list:
+    """The « bilan intermédiaire » of a chapter of more than 20 hours (AMÉLIORATIONS §2.12, A4-47)."""
+    return [md("## ⏸️ Bilan intermédiaire (à mi-chapitre)\n\n"
+               "Tu as diagnostiqué un fichier brut et écrit tes scalers et ton imputer. Avant la PCA :\n"
+               "1. **Commit** : `git add mon_travail && git commit -m \"ch12: scalers et imputer\"`.\n"
+               "2. **Flashcards** : les cartes du ch. 12 sur la règle d'or, le nettoyage et les mises à l'échelle "
+               "(tag `dlwb::ch12`).\n"
+               "3. **Auto-évaluation** (0 à 3) : sais-tu dire, pour chaque étape de préparation, ce qu'elle apprend "
+               "des données ? choisir une mise à l'échelle face à des points aberrants ? expliquer à voix haute, en "
+               "une minute, pourquoi on ne refait pas de `fit` sur le test ?")]
+
+
+def insert_before(cells: list, ex_id: str, new_cells: list) -> list:
+    """The cells with new_cells placed just before the header cell of the exercise ex_id."""
+    for k, cell in enumerate(cells):
+        if cell["cell_type"] == "markdown" and "".join(cell["source"]).startswith(f"### Ex {ex_id} — "):
+            return cells[:k] + new_cells + cells[k:]
+    raise ValueError(f"no header cell for Ex {ex_id}")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 12.", "**12.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def objectives_cell() -> list:
@@ -2727,9 +2916,14 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells = insert_before(cells, "12.19", [md(WIDGET_OUTLIER_MD), code(WIDGET_OUTLIER)])
+    cells = insert_before(cells, "12.30", [md(WIDGET_TSNE_MD), code(WIDGET_TSNE)])
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

@@ -242,7 +242,7 @@ PAPER = [
         ("b", "True or False", "False",
          r'''mistakes={"une question « x_j ≤ s ? » dépend-elle de l'unité de x_j, ou seulement de l'ordre de ses valeurs ?": True}'''),
         ("c", "the letter of your choice", '"B"',
-         r'''mistakes={"relis l'expérience du livre sur deux tirages de 70 % de données bruitées (§13.5.1)": "A",
+         r'''mistakes={"relis l'instabilité d'un arbre : deux tirages de 70 % de données bruitées (§13.5.1)": "A",
           "si la première question change, que devient le reste de l'arbre ?": "C"}'''),
         ("d", "the letter of your choice", '"B"',
          r'''mistakes={"une question ne regarde qu'une feature : peut-elle tracer une droite oblique ?": "A",
@@ -280,7 +280,7 @@ PAPER = [
     ]),
     Paper("13.Q11", "Ce qui est vraiment « naïf » dans Naïve Bayes", [
         ("a", "the letter of your choice", '"B"',
-         r'''mistakes={"c'est l'explication du livre ; relis l'encadré ⚠️ sur ce qui est « naïf »": "A",
+         r'''mistakes={"relis l'encadré ⚠️ sur ce qui est « naïf » (§13.6)": "A",
           "la forme gaussienne est un choix de modèle, il y a d'autres variantes : quelle hypothèse leur est commune ?": "C",
           "les priors sont les fréquences des classes : quelle hypothèse permet le produit des P(x_j | c) ?": "D"}'''),
         ("b", "True or False", "True",
@@ -389,7 +389,7 @@ PAPER = [
         ("c", "a number", "0.1",
          r'''decimals=2, mistakes={"en répondant toujours B, sur quels exemples se trompe-t-on ?": 0.9}'''),
         ("d", "a number", "0.9",
-         r'''decimals=2, mistakes={"en répondant toujours A, sur quels exemples se trompe-t-on ? (Le livre se trompe ici, p. 527.)": 0.1}'''),
+         r'''decimals=2, mistakes={"en répondant toujours A, sur quels exemples se trompe-t-on ?": 0.1}'''),
         ("e", "a number with 3 decimals", "0.1 * 0.9 + 0.9 * 0.1",
          r'''decimals=3, mistakes={"on se trompe de deux façons (vrai A et tiré B, vrai B et tiré A) : additionne-les": 0.09,
           "c'est la probabilité de tomber juste ; on demande celle de se tromper": 0.82}'''),
@@ -2177,14 +2177,14 @@ else:
     print("⏳ Ex 13.32 : les tests attendent le fit de ta LogisticRegression.")'''
 
 PART_E = Part("E", "La régression logistique",
-              "Le classifieur paramétrique de référence, absent du livre à ce chapitre : celui de scikit-learn, ses "
+              "Le classifieur paramétrique de référence : celui de scikit-learn, ses "
               "coefficients et ses probabilités (13.31), puis le tien, dans `mylearn/logistic.py` (13.32). Les deux "
               "exercices séparent les Adélie des Chinstrap ; la cellule suivante garde ces 214 manchots et les "
               "découpe (70/30).",
               given=PART_E_GIVEN, exercises=[
     Ex("13.31", "📦", 2, 25, "Régression logistique scikit-learn : coefficients et probabilités",
        "lire les coefficients d'une régression logistique en odds, et voir l'effet de sa pénalité par défaut.",
-       "Ex 13.12 · ch. 12 (standardisation) · fiche « Au-delà du livre : la régression logistique »",
+       "Ex 13.12 · ch. 12 (standardisation) · fiche §13.2.1 (la régression logistique)",
        thread="Penguins", tracks="R, C",
        body=r"""Les 4 mesures des manchots Adélie et Chinstrap, standardisées sur l'entraînement (`Z_TRAIN_31`). Avec `LogisticRegression` de scikit-learn, calcule :
 - `model_31` : `LogisticRegression()`, avec ses réglages par défaut, entraîné sur `Z_TRAIN_31`, `Y_TRAIN_31` ;
@@ -2221,7 +2221,7 @@ wb.record("13.31d", norms_31, decimals=4, mistakes={"l'ordre demandé est [C = 1
     Ex("13.32", "🔨", 3, 70, "Coder la régression logistique par descente de gradient",
        "écrire la régression logistique et sa descente de gradient, et retrouver exactement scikit-learn.",
        "∂ 13.8 · ch. 5 (descente de gradient) · ch. 6 (log-loss, `info.log_loss`) · ch. 12 (standardisation) · "
-       "fiche « Au-delà du livre : la régression logistique »",
+       "fiche §13.2.1 (la régression logistique)",
        thread="Penguins", tracks="M, C", mylearn="logistic.py",
        body=mylearn_howto("logistic.py") + r"""
 

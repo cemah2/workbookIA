@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 13.Q1 — Pourquoi essayer des classifieurs classiques d'abord ? 🧠 ⏱️ 3 min
-*Fiche §13.1 · livre §13.1 · parcours R*
+*Fiche §13.1 · parcours R*
 
 a) Vrai ou faux : un classifieur classique entraîné en quelques secondes fournit une baseline qu'un réseau de neurones doit battre nettement pour justifier son coût.
 b) Un tableau de 2 000 lignes et 15 features, à classer en deux classes. Que fais-tu en premier ? (A) un réseau de neurones de 50 couches ; (B) une régression logistique et un arbre peu profond, évalués en validation croisée ; (C) rien : on collecte d'abord un million de lignes ; (D) un SVM avec C = 100 000, sans validation.
@@ -23,7 +23,7 @@ c) Vrai ou faux : si un kNN atteint 97 % en validation croisée, un réseau de n
 d) Vrai ou faux : essayer plusieurs classifieurs rapides renseigne sur la structure des données (classes séparables par une droite, régions morcelées, features utiles).
 
 ### 13.Q2 — Paramétrique ou non paramétrique ? 🧠 ⏱️ 3 min
-*Fiche §13.2 · livre §13.2 · parcours R*
+*Fiche §13.2 · parcours R*
 
 a) Classe chaque classifieur : P (paramétrique) ou N (non paramétrique). Six lettres, dans l'ordre.
 1. une régression logistique ;
@@ -38,7 +38,7 @@ c) Vrai ou faux : la mémoire qu'occupe un modèle paramétrique entraîné ne g
 d) Vrai ou faux : un classifieur non paramétrique n'a aucun paramètre.
 
 ### 13.Q3 — kNN n'est pas k-means 🧠 ⏱️ 3 min
-*Fiche §13.3 · livre §13.3 · parcours R*
+*Fiche §13.3 · parcours R*
 
 a) Lequel utilise les labels ? (A) le kNN ; (B) le k-means ; (C) les deux ; (D) aucun des deux.
 b) Que désigne le $k$ du kNN ? (A) le nombre de clusters ; (B) le nombre de voisins qui votent ; (C) le nombre de features ; (D) le nombre de classes.
@@ -46,7 +46,7 @@ c) Vrai ou faux : le `fit` d'un kNN ne fait presque rien d'autre que garder une 
 d) Vrai ou faux : appliqué à un nouveau point, le k-means renvoie un numéro de groupe, qui n'est pas une classe connue d'avance.
 
 ### 13.Q4 — Petit k, grand k 🧠 ⏱️ 3 min
-*Fiche §13.3 · livre §13.3 · parcours R*
+*Fiche §13.3 · parcours R*
 
 a) Un 1-NN est évalué sur son propre jeu d'entraînement, qui ne contient aucun point en double. Quelle accuracy obtient-il ?
 b) Dans un jeu de 400 points, un petit groupe isolé de 6 points de la classe 1 est entouré de points de la classe 0. Avec quel $k$ risque-t-il de disparaître des prédictions ? (A) $k = 1$ ; (B) $k = 3$ ; (C) $k = 50$.
@@ -55,7 +55,7 @@ d) Vrai ou faux : on choisit $k$ d'après l'accuracy d'entraînement.
 e) Vrai ou faux : avec deux classes et des votes uniformes, un $k$ impair évite les égalités de votes.
 
 ### 13.Q5 — Marge, vecteurs de support et C 🧠 ⏱️ 3 min
-*Fiche §13.4 · livre §13.4 · parcours R, M*
+*Fiche §13.4 · parcours R, M*
 
 a) Vrai ou faux : on retire un exemple qui n'est pas un vecteur de support, puis on réentraîne un SVM à marge dure : la frontière ne change pas.
 b) Dans un SVM à marge souple, augmenter C : (A) élargit la bande et tolère plus de points dedans ; (B) rend chaque violation plus chère, d'où d'ordinaire une bande plus étroite et moins de violations ; (C) ne change rien.
@@ -63,7 +63,7 @@ c) Avec une marge souple, quels exemples sont des vecteurs de support ? (A) seul
 d) Vrai ou faux : comme le kNN, un SVM à noyau RBF demande des features standardisées.
 
 ### 13.Q6 — Ce que l'astuce du noyau évite de calculer 🧠 ⏱️ 4 min
-*Fiche §13.4 · livre §13.4 · parcours R, M*
+*Fiche §13.4 · parcours R, M*
 
 a) L'astuce du noyau calcule : (A) la transformation $\varphi(\mathbf{x})$ de chaque exemple ; (B) le produit scalaire $\varphi(\mathbf{x}) \cdot \varphi(\mathbf{z})$, sans calculer $\varphi$ ; (C) seulement les distances dans l'espace de départ ; (D) la meilleure transformation parmi toutes les possibles.
 b) La valeur du noyau polynomial $K(\mathbf{x}, \mathbf{z}) = (\mathbf{x} \cdot \mathbf{z})^2$ pour $\mathbf{x} = (1, 2)$ et $\mathbf{z} = (2, 2)$.
@@ -72,7 +72,7 @@ d) Vrai ou faux : augmenter $\gamma$ rend la frontière d'un SVM RBF plus tortue
 e) Vrai ou faux : une bibliothèque applique d'elle-même le bon noyau ; il n'y a rien à choisir ni à régler.
 
 ### 13.Q7 — Racine, feuilles, profondeur : le vocabulaire des arbres 🧠 ⏱️ 3 min
-*Fiche §13.5 · livre §13.5 · parcours R*
+*Fiche §13.5 · parcours R*
 
 Un arbre binaire : la racine pose une question ; sa branche « non » mène à une feuille ; sa branche « oui » mène à un nœud qui pose une seconde question, dont les deux branches mènent à des feuilles.
 
@@ -83,7 +83,7 @@ d) Le nombre maximal de feuilles d'un arbre binaire de profondeur 3.
 e) Vrai ou faux : un arbre réduit à sa racine (une seule feuille) a une profondeur 0.
 
 ### 13.Q8 — Pourquoi un arbre surapprend-il ? 🧠 ⏱️ 3 min
-*Fiche §13.5, §13.5.1 · livre §13.5.1, §13.5.3 · parcours R*
+*Fiche §13.5, §13.5.1 · parcours R*
 
 a) L'accuracy d'entraînement d'un arbre de scikit-learn sans aucune limite, sur des données sans deux exemples identiques de classes différentes.
 b) Vrai ou faux : un arbre de décision a besoin de features standardisées.
@@ -91,7 +91,7 @@ c) On réentraîne un arbre sans limite sur un autre tirage de 70 % de données 
 d) En dimension 2, la frontière d'un arbre de décision est faite : (A) de droites obliques ; (B) de segments parallèles aux axes ; (C) d'arcs de cercle ; (D) d'une seule droite.
 
 ### 13.Q9 — Gini ou gain d'information ? 🧠 ⏱️ 3 min
-*Fiche §13.5.2 · livre §13.5.2 · parcours R, M*
+*Fiche §13.5.2 · parcours R, M*
 
 a) L'impureté de Gini d'un nœud à deux classes à égalité (50 % et 50 %).
 b) Son entropie, en bits.
@@ -100,7 +100,7 @@ d) Pour calculer le gain d'un split, l'impureté de chaque enfant est : (A) addi
 e) Vrai ou faux : Gini et entropie choisissent le même split dans la grande majorité des cas.
 
 ### 13.Q10 — Limiter la profondeur ou élaguer ? 🧠 ⏱️ 3 min
-*Fiche §13.5.3 · livre §13.5.3 · parcours R*
+*Fiche §13.5.3 · parcours R*
 
 a) Classe chaque réglage : P (on arrête la croissance de l'arbre : pré-élagage) ou E (on coupe après avoir fait pousser l'arbre entier : élagage). Cinq lettres, dans l'ordre.
 1. `max_depth=4` ;
@@ -113,7 +113,7 @@ b) Vrai ou faux : plus `ccp_alpha` est grand, moins l'arbre élagué a de feuill
 c) On choisit `max_depth` : (A) sur le jeu de test ; (B) par validation croisée sur l'entraînement ; (C) toujours le plus grand possible ; (D) d'après l'accuracy d'entraînement.
 
 ### 13.Q11 — Ce qui est vraiment « naïf » dans Naïve Bayes 🧠 ⏱️ 4 min
-*Fiche §13.6 · livre §13.6 · parcours R, M*
+*Fiche §13.6 · parcours R, M*
 
 a) Ce qui est « naïf » dans Naïve Bayes : (A) le prior est fixé sans regarder les données ; (B) les features sont supposées indépendantes sachant la classe ; (C) les features sont supposées gaussiennes ; (D) les classes sont supposées équiprobables.
 b) Vrai ou faux : un Naïve Bayes gaussien apprend une moyenne et une variance par classe et par feature, à partir des données.
@@ -122,7 +122,7 @@ d) Vrai ou faux : les probabilités `predict_proba` de Naïve Bayes sont en gén
 e) Vrai ou faux : sans lissage, un mot absent de tous les messages d'entraînement de la classe « spam » rend impossible la classe « spam » pour tout message qui le contient.
 
 ### 13.Q12 — Quel classifieur pour quelle situation ? 🧠 ⏱️ 4 min
-*Fiche §13.7 · livre §13.7 · parcours R*
+*Fiche §13.7 · parcours R*
 
 a) Associe à chaque situation le classifieur le mieux adapté comme **premier** essai : A (arbre de décision peu profond), N (Naïve Bayes multinomial), K (kNN), L (régression logistique), S (SVM à noyau RBF). Cinq lettres, dans l'ordre ; chaque lettre sert une fois.
 1. Chaque refus doit pouvoir s'expliquer à la personne concernée par trois ou quatre règles simples, du type « si … et … alors … ».
@@ -213,7 +213,7 @@ Dans ta copie : comparer e) et f). Que montre le passage de $k = 5$ à $k = 7$ ?
 **Objectif :** calculer les impuretés d'un nœud et interpréter l'impureté de Gini comme une probabilité d'erreur.
 **Prérequis :** ch. 6 (entropie en bits) · fiche §13.5.2 · **Parcours :** R, M
 
-Une feuille contient 10 exemples de la classe A et 90 de la classe B (l'exemple du livre, p. 527).
+Une feuille contient 10 exemples de la classe A et 90 de la classe B.
 
 a) Son impureté de Gini.
 b) Son entropie, en bits (3 décimales).
@@ -348,7 +348,7 @@ Dans ta copie : pourquoi la nageoire seule, à 205 mm, à peu près entre les de
 
 ### Ex 13.8 — Gradient de la log-loss de la régression logistique ∂ ★★★ ⏱️ 40 min
 **Objectif :** démontrer le gradient de la régression logistique, sa convexité, et pourquoi elle a besoin d'une pénalité sur des données séparables.
-**Prérequis :** 0B (règle de la chaîne, exponentielle, logarithme) · ch. 5 (descente de gradient) · ch. 6 (log-loss) · fiche, section sur la régression logistique · **Parcours :** M
+**Prérequis :** 0B (règle de la chaîne, exponentielle, logarithme) · ch. 5 (descente de gradient) · ch. 6 (log-loss) · fiche §13.2.1 · **Parcours :** M
 
 On note $\sigma(z) = 1/(1 + e^{-z})$ et, pour un exemple $(\mathbf{x}, y)$ avec $y \in \{0, 1\}$, $z = \mathbf{w} \cdot \mathbf{x} + b$, $\hat p = \sigma(z)$ et $\ell = -\big[y \log \hat p + (1 - y) \log(1 - \hat p)\big]$.
 
@@ -363,7 +363,7 @@ On note $\sigma(z) = 1/(1 + e^{-z})$ et, pour un exemple $(\mathbf{x}, y)$ avec 
 
 ### Ex 13.9 — Mémoire et temps d'un kNN sur MNIST complet 🧮 ★★ ⏱️ 15 min
 **Objectif :** estimer la mémoire et le temps de calcul d'un kNN en force brute, et les comparer à un modèle paramétrique.
-**Prérequis :** Ex 13.1 · fiche §13.3 (encadré sur la mémoire et le temps) · **Fil rouge :** MNIST · **Parcours :** M
+**Prérequis :** Ex 13.1 · fiche §13.3 (encadré replié « le coût d'un kNN ») · **Fil rouge :** MNIST · **Parcours :** M
 
 MNIST compte 60 000 images d'entraînement et 10 000 images de test, de $28 \times 28 = 784$ pixels. Un « Mo » vaut $10^6$ octets, un « Go » $10^9$ octets.
 
@@ -396,7 +396,7 @@ Enregistre-toi ou écris ta réponse, puis compare avec la réponse modèle de `
 
 ### Ex 13.11 — Refus de crédit : arbre lisible ou SVM opaque ? ⚖️ ★★ ⏱️ 20 min
 **Objectif :** peser précision, explicabilité et droits des personnes dans le choix d'un classifieur pour une décision qui les concerne.
-**Prérequis :** fiche §13.5, §13.7 (encadré sur l'explicabilité) · **Parcours :** R
+**Prérequis :** fiche §13.5, §13.7 (encadré replié « expliquer une décision ») · **Parcours :** R
 
 Une banque veut automatiser une partie de ses décisions de crédit à la consommation. Sur ses données historiques, deux modèles ont été évalués en validation croisée :
 - un **arbre de décision** de profondeur 4 (16 feuilles au plus), qui atteint une AUC de 0,81 ;
@@ -406,7 +406,7 @@ Les features sont le revenu, l'ancienneté dans l'emploi, les incidents de paiem
 
 1. Un client se voit refuser son crédit. Avec chacun des deux modèles, que peut-on lui dire, concrètement, sur la raison du refus ? Rédige la réponse qu'il recevrait avec l'arbre.
 2. Le code postal et l'âge figurent parmi les features. Quels risques posent-ils, même si le modèle « ne connaît pas » l'origine des clients ? Un arbre rend-il ce risque plus facile ou plus difficile à repérer qu'un SVM ?
-3. D'après l'encadré de la fiche sur l'explicabilité, que change le droit européen à ce choix ? Qui, dans la banque, doit pouvoir répondre à une contestation, et avec quelles informations ?
+3. D'après l'encadré replié de la fiche §13.7 (« expliquer une décision »), que change le droit européen à ce choix ? Qui, dans la banque, doit pouvoir répondre à une contestation, et avec quelles informations ?
 4. Trois points d'AUC séparent les deux modèles. Comment les traduire en conséquences concrètes (crédits mal accordés ou mal refusés) avant de trancher ? De quelles informations aurais-tu besoin ?
 5. Propose une solution qui garde l'essentiel des deux mondes (par exemple : un modèle lisible pour décider et un modèle opaque pour alerter, une régression logistique à la place de l'arbre, une explication post hoc du SVM). Pour chacune, une limite.
 
@@ -421,56 +421,66 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 « Quelles sont les forces et les faiblesses des k plus proches voisins ? Pourquoi faut-il standardiser les données avant ? »
 
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
+
 ### 13.E2 — Comment un arbre de décision choisit-il ses splits ? 💼 ★★ ⏱️ 10 min
 *Fiche §13.5.2 · parcours R*
 
 « Expliquez comment un arbre de décision choisit la question qu'il pose à chaque nœud. Quelle différence entre Gini et l'entropie ? »
+
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
 
 ### 13.E3 — Comment limiter l'overfitting d'un arbre ? 💼 ★★ ⏱️ 10 min
 *Fiche §13.5.1, §13.5.3 · parcours R*
 
 « Votre arbre de décision a 100 % d'accuracy sur l'entraînement et 78 % sur la validation. Que faites-vous ? »
 
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
+
 ### 13.E4 — L'hypothèse de Naïve Bayes, et pourquoi il marche quand même 💼 ★★ ⏱️ 10 min
 *Fiche §13.6 · parcours R*
 
 « Quelle hypothèse fait Naïve Bayes ? Elle est presque toujours fausse : pourquoi le modèle marche-t-il quand même, par exemple pour filtrer le spam ? »
 
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
+
 ### 13.E5 — Quelle baseline : régression logistique, SVM ou arbre ? 💼 ★★ ⏱️ 10 min
-*Fiche §13.1, §13.7, section sur la régression logistique · parcours R*
+*Fiche §13.1, §13.2.1, §13.7 · parcours R*
 
 « Vous recevez un nouveau problème de classification sur des données tabulaires. Quelle baseline entraînez-vous en premier, et pourquoi ? Quand passeriez-vous à un SVM ou à un arbre ? »
+
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
 
 <a id="notebook"></a>
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch13_classifieurs/03_notebook.ipynb`) ; ceux marqués 🔨 complètent ta librairie (`mylearn/neighbors.py`, `tree.py`, `naive_bayes.py` et `logistic.py`). La partie 0 du notebook vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et 🧮 ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch13_classifieurs/03_notebook.ipynb`), dans l'ordre de ses parties ; ceux marqués 🔨 complètent ta librairie (`mylearn/logistic.py`, `neighbors.py`, `tree.py` et `naive_bayes.py`). 13.25 et 13.26, les deux derniers exercices de ton arbre, ouvrent le notebook du ch. 14. La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et 🧮 ci-dessus.
 
-| ID | Titre | Type | ★ | ⏱️ |
-|---|---|---|---|---|
-| 13.12 | Prédire la frontière de cinq classifieurs avant de l'afficher | 🔮 | ★ | 15 |
-| 13.13 | Choisir k : de la frontière en dents de scie à l'érosion | 🔬 | ★★ | 30 |
-| 13.14 | Coder pairwise_distances et KNeighborsClassifier | 🔨 | ★★★ | 45 |
-| 13.15 | kNN et malédiction de la dimension | 🔬 | ★★★ | 35 |
-| 13.16 | SVM linéaire : vecteurs de support et paramètre C | 📦 | ★★ | 25 |
-| 13.17 | Relever les cercles en 3D pour les séparer par un plan | 🎨 | ★★ | 30 |
-| 13.18 | Noyau RBF : régler C et gamma par validation croisée | 📦 | ★★★ | 35 |
-| 13.19 | Instabilité et profondeur d'un arbre | 🔬 | ★★ | 30 |
-| 13.20 | Coder les impuretés et le gain d'un split | 🔨 | ★★ | 25 |
-| 13.21 | L'arbre parfait qui triche : une colonne identifiant | 🐛 | ★★ | 20 |
-| 13.22 | Coder la recherche du meilleur split | 🔨 | ★★★ | 45 |
-| 13.23 | Arbres scikit-learn : plot_tree, export_text et élagage ccp_alpha | 📦 | ★★★ | 35 |
-| 13.24 | Coder un arbre de décision récursif | 🔨 | ★★★★ | 150 |
-| 13.25 | Préparer l'arbre pour les ensembles : poids, features tirées, importances | 🔨 | ★★★ | 50 |
-| 13.26 | Arbre de régression : même squelette, autre critère | 🔨 | ★★ | 30 |
-| 13.27 | Naïve Bayes sur des nuages gaussiens puis sur des lunes | 🔮 | ★ | 10 |
-| 13.28 | Coder GaussianNB avec log-densités et logsumexp | 🔨 | ★★★ | 40 |
-| 13.29 | Coder MultinomialNB avec lissage | 🔨 | ★★ | 30 |
-| 13.30 | Dialogue ou narration ? Classer des phrases de Holmes : sac de mots, TF-IDF et Naïve Bayes | 📦 | ★★★ | 40 |
-| 13.31 | Régression logistique scikit-learn : coefficients et probabilités | 📦 | ★★ | 25 |
-| 13.32 | Coder la régression logistique par descente de gradient | 🔨 | ★★★ | 70 |
-| 13.33 | Associer quatre frontières à leurs classifieurs | 📈 | ★ | 15 |
-| 13.34 | Mesurer et vectoriser : accélérer son kNN | 🛠️ | ★★ | 25 |
-| 13.35 | Comparatif mylearn contre scikit-learn : accuracy et temps | 🔬 | ★★★ | 45 |
-| 13.36 | Défi : 96 % sur MNIST avec un classifieur classique | 🏆 | ★★★★ | 100 |
+| Partie | ID | Titre | Type | ★ | ⏱️ |
+|---|---|---|---|---|---|
+| A | 13.12 | Prédire la frontière de cinq classifieurs avant de l'afficher | 🔮 | ★ | 15 |
+| | 13.31 | Régression logistique scikit-learn : coefficients et probabilités | 📦 | ★★ | 25 |
+| | 13.32 | Coder la régression logistique par descente de gradient | 🔨 | ★★★ | 70 |
+| B | 13.13 | Choisir k : de la frontière en dents de scie à l'érosion | 🔬 | ★★ | 30 |
+| | 13.14 | Coder pairwise_distances et KNeighborsClassifier | 🔨 | ★★★ | 45 |
+| | 13.15 | kNN et malédiction de la dimension | 🔬 | ★★★ | 35 |
+| C | 13.16 | SVM linéaire : vecteurs de support et paramètre C | 📦 | ★★ | 25 |
+| | 13.17 | Relever les cercles en 3D pour les séparer par un plan | 🎨 | ★★ | 30 |
+| | 13.18 | Noyau RBF : régler C et gamma par validation croisée | 📦 | ★★★ | 35 |
+| D | 13.19 | Instabilité et profondeur d'un arbre | 🔬 | ★★ | 30 |
+| | 13.20 | Coder les impuretés et le gain d'un split | 🔨 | ★★ | 25 |
+| | 13.21 | L'arbre parfait qui triche : une colonne identifiant | 🐛 | ★★ | 20 |
+| | 13.22 | Coder la recherche du meilleur split | 🔨 | ★★★ | 45 |
+| | 13.23 | Arbres scikit-learn : plot_tree, export_text et élagage ccp_alpha | 📦 | ★★★ | 35 |
+| | 13.24 | Coder un arbre de décision récursif | 🔨 | ★★★★ | 150 |
+| | 13.25 | Préparer l'arbre pour les ensembles : poids, features tirées, importances (*au ch. 14, en prologue*) | 🔨 | ★★★ | 50 |
+| | 13.26 | Arbre de régression : même squelette, autre critère (*au ch. 14, en prologue*) | 🔨 | ★★ | 30 |
+| E | 13.27 | Naïve Bayes sur des nuages gaussiens puis sur des lunes | 🔮 | ★ | 10 |
+| | 13.28 | Coder GaussianNB avec log-densités et logsumexp | 🔨 | ★★★ | 40 |
+| | 13.29 | Coder MultinomialNB avec lissage | 🔨 | ★★ | 30 |
+| | 13.30 | Dialogue ou narration ? Classer des phrases de Holmes : sac de mots, TF-IDF et Naïve Bayes | 📦 | ★★★ | 40 |
+| F | 13.33 | Associer quatre frontières à leurs classifieurs | 📈 | ★ | 15 |
+| | 13.34 | Mesurer et vectoriser : accélérer son kNN | 🛠️ | ★★ | 25 |
+| | 13.35 | Comparatif mylearn contre scikit-learn : accuracy et temps | 🔬 | ★★★ | 45 |
+| | 13.36 | Défi : 96 % sur MNIST avec un classifieur classique | 🏆 | ★★★★ | 100 |

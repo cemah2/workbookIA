@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 12 « Data Preparation », p. 431-487 (§12.1 à §12.10) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 22 h : lecture ≈ 5 h (fiche ≈ 70 min à 125 mots/min, le reste pour les 57 pages du volume si tu les lis), exercices ≈ 16 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 14 h |
+| **Temps total estimé** | ≈ 22 h : lecture ≈ 4,9 h (fiche ≈ 70 min à 125 mots/min, le reste pour les 57 pages du volume si tu les lis), exercices ≈ 16,4 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 13 h |
 | **Prérequis** | 0A (pandas, classes Python) · 0B (produit scalaire, norme, transposée ; $\mathrm{Var}(aX + b)$) · ch. 2 (moyenne, écart-type, quartiles, z-score, covariance) · ch. 5 (descente de gradient) · ch. 7 (distances) · ch. 8 (validation croisée, fuite de données) · ch. 9 (Ridge) · ch. 11 (moyenne incrémentale) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `preprocessing.py` : `StandardScaler` (12.16), `MinMaxScaler` (12.17), `SimpleImputer` (12.18), `OrdinalEncoder` et `OneHotEncoder` (12.26), `PCA` (12.27). Les ch. 22 à 24 réutiliseront tes scalers (*objets qui mettent à l'échelle*) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir ce que chaque étape de préparation apprend des données, donc où faire son `fit`, et le prouver par le code. **Temps :** ≈ 22 h, soit 8 à 9 séances de 2 h 30 ; parcours rapide ≈ 14 h.
+**Objectif en une phrase :** savoir ce que chaque étape de préparation apprend des données, donc où faire son `fit`, et le prouver par le code. **Temps :** ≈ 22 h, soit 8 à 9 séances de 2 h 30 ; parcours rapide ≈ 13 h.
 
 1. ☐ **Lis** §12.1 à §12.3.1 → quiz Q1 à Q3, rappel R1 → papier ✏️ 12.1 → **notebook** : la mise en bouche, puis la partie A (12.11 à 12.15 : un fichier brut, pandas et SQL).
 2. ☐ **Lis** §12.4 et §12.5 → quiz Q4 à Q7, rappels R2 et R3 → papier ✏️ 12.2 à 12.4, ∂ 12.6 → notebook partie B (12.16 à 12.21 : tes scalers et ton imputer).
@@ -313,12 +313,12 @@ La **réduction de dimension** (*dimensionality reduction*) fabrique de **nouvel
 
 **L'idée.** La PCA (*principal component analysis*, analyse en composantes principales) cherche une **droite** passant par le centre du nuage et **projette** chaque point sur elle : chaque exemple n'est plus décrit que par sa position le long de la droite. Quelle droite ? Celle où les points projetés restent le plus **étalés**, celle qui garde le plus de ce qui distinguait les exemples ; l'étalement se mesure par la **variance** des positions.
 
-> ✋ **Arrête-toi — la droite qui tourne** — Une droite tourne autour du centre d'un nuage allongé. La variance des points projetés est la plus grande quand la droite fait 30° avec l'axe horizontal. À quel angle est-elle la plus petite ?
+> ✋ **Arrête-toi — la droite qui tourne** — Une droite tourne autour du centre d'un nuage allongé. La variance des points projetés est la plus grande quand la droite fait 20° avec l'axe horizontal. À quel angle est-elle la plus petite ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> À 120° (30° + 90°) : la direction perpendiculaire, celle de la largeur du nuage. C'est la deuxième composante principale.
+> À 110° (20° + 90°) : la direction perpendiculaire, celle de la largeur du nuage. C'est la deuxième composante principale.
 >
 > </details>
 

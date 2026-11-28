@@ -143,7 +143,7 @@ Un arbre sans limite continue de couper jusqu'à quand ? Relis le pseudo-code du
 </details>
 <details><summary>Indice 2</summary>
 
-Pour b), une question « $x_j \le s$ ? » dépend-elle de l'unité de $x_j$, ou seulement de l'ordre des valeurs ? Pour c), relis l'expérience du livre sur deux tirages de 70 %. Pour d), dans quelle direction est orientée la frontière d'une question qui ne regarde qu'une feature ?
+Pour b), une question « $x_j \le s$ ? » dépend-elle de l'unité de $x_j$, ou seulement de l'ordre des valeurs ? Pour c), relis l'instabilité d'un arbre (§13.5.1) : deux tirages de 70 % de données bruitées. Pour d), dans quelle direction est orientée la frontière d'une question qui ne regarde qu'une feature ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -880,6 +880,28 @@ cv_23 = np.array([cross_val_score(DecisionTreeClassifier(ccp_alpha=a, random_sta
 
 ### Ex 13.24 — Coder un arbre de décision récursif 🔨
 
+<details><summary>Avant de commencer (facultatif) : le squelette de la récursion, trois trous à remplir</summary>
+
+Pour qui préfère voir la **structure** avant de l'écrire : la récursion est écrite, il reste trois `TODO`. Remplis-les, puis complète `fit`, `predict_proba`, `get_depth` et `get_n_leaves` avec les indices ci-dessous si besoin. (La référence utilise une pile au lieu de la récursion, dans le même ordre : les deux passent les tests.)
+
+```python
+def _build(self, X, codes, rows, depth):
+    """The node of the samples `rows` (and, recursively, its subtree)."""
+    node = Node(feature=None, threshold=None, left=None, right=None,
+                value=np.bincount(codes[rows], minlength=len(self.classes_)) / len(rows),
+                n_samples=len(rows),
+                impurity=(gini_impurity if self.criterion == "gini" else entropy_impurity)(codes[rows]))
+    if ...:                       # TODO 1: the four reasons to stop here (the node stays a leaf)
+        return node
+    split = ...                   # TODO 2: your best_split of 13.22 on these rows (criterion, min_samples_leaf)
+    if split is None:
+        return node
+    node.feature, node.threshold, _ = split
+    ...                           # TODO 3: the rows that go left / right, then node.left and node.right (depth + 1)
+    return node
+```
+
+</details>
 <details><summary>Indice 1</summary>
 
 Le pseudo-code de la fiche (§13.5) est la méthode : une fonction `build(lignes, profondeur)` qui crée le nœud (sa `value`, son `n_samples`, son `impurity`), décide s'il est une feuille (pur, profondeur atteinte, moins de `min_samples_split` exemples, ou `best_split` rend `None`), et sinon le coupe et construit ses deux enfants. Range dans `fit` ce qui ne change pas d'un nœud à l'autre : `X` en flottants, les labels codés 0 à $K - 1$, le critère.
@@ -910,6 +932,8 @@ def _build(self, X, codes, rows, depth):
 
 ### Ex 13.25 — Préparer l'arbre pour les ensembles : poids, features tirées, importances 🔨
 
+*Cet exercice se fait en prologue du notebook du ch. 14 ; ses indices restent ici.*
+
 <details><summary>Indice 1</summary>
 
 Trois ajouts dans ta construction : les poids passent partout où l'on calcule des proportions, des impuretés ou des gains (`value`, `impurity`, `best_split(..., sample_weight=w[rows])`) ; un générateur créé une fois dans `fit` sert à tirer les features à chaque nœud qu'on tente de couper ; chaque split ajoute sa contribution à un tableau d'importances, normalisé à la fin.
@@ -938,6 +962,8 @@ def _n_features(self, p):
 </details>
 
 ### Ex 13.26 — Arbre de régression : même squelette, autre critère 🔨
+
+*Cet exercice se fait en prologue du notebook du ch. 14 ; ses indices restent ici.*
 
 <details><summary>Indice 1</summary>
 

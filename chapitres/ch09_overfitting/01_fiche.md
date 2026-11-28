@@ -98,7 +98,7 @@ La différence entre l'erreur de validation et l'erreur d'entraînement s'appell
 >
 > <details><summary>Réponse</summary>
 >
-> Le premier surapprend : un écart de 13 points. Le second sous-apprend : l'écart est faible, mais le **niveau** est vingt fois celui d'un humain. Pour juger le niveau, il faut une référence.
+> Le premier surapprend : un écart de 13 points. Le second sous-apprend : l'écart est faible, mais le **niveau** est plus de vingt fois celui d'un humain. Pour juger le niveau, il faut une référence.
 >
 > </details>
 

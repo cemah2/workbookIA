@@ -210,21 +210,21 @@ Pour chaque procédure : l'étape apprend-elle quelque chose des données ? Si o
 
 ## 🔁 Rappels
 
-### 12.R1 — Ch. 11 : représentation, évaluation, optimisation — où placer la préparation ?
+### 12.R1 — Ch. 11 : la moyenne incrémentale, de mémoire, et le scaler qui apprend par morceaux
 
 <details><summary>Indice 1</summary>
 
-Relis les trois ingrédients du ch. 11 : ce que le modèle **peut exprimer**, ce qui **juge** une solution, la méthode qui **cherche**.
+Une moyenne se met à jour sans relire l'historique : la nouvelle valeur fait faire à l'estimation un petit pas dans sa direction. Quelle taille de pas pour la $N$-ième récompense ?
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour chaque modification, demande-toi ce qu'elle change : l'ensemble des fonctions possibles, la mesure de leur qualité, ou le chemin pour trouver la meilleure ? Pour b), une régression linéaire sur $(x - \mu)/\sigma$ peut-elle exprimer d'autres fonctions qu'une régression sur $x$ ?
+$Q \leftarrow Q + \frac{1}{N}(R - Q)$, où $N$ compte la nouvelle récompense. Pour c), un morceau de $m$ lignes de moyenne $\bar{x}$ joue le rôle de $m$ récompenses à la fois : le pas vaut $\frac{m}{N}$, avec $N$ le total des lignes vues.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Avec $x_1^2$, la régression peut tracer des paraboles qu'elle ne pouvait pas tracer avant : l'ensemble des fonctions possibles change, c'est la représentation (**A**). b) $w\,\frac{x - \mu}{\sigma} + b$ se réécrit $w' x + b'$ : les fonctions possibles sont-elles différentes ? Qu'est-ce qui change alors pour la descente de gradient (ch. 5) ? c) Le F1-score sert-il à exprimer, à juger ou à chercher ? d) Une information absente de toutes les features peut-elle apparaître dans une prédiction ?
+a) $4 + \frac{8 - 4}{4} = 5$. b) La cinquième récompense : $N = 5$, pose $5 + \frac{0 - 5}{5}$. c) Pose $10 + \frac{3\,000}{4\,000}\,(2 - 10)$, ou la moyenne pondérée des deux morceaux. d) Sur quels nombres le modèle a-t-il appris ? Que devient un même nombre si la moyenne du scaler bouge ?
 
 </details>
 
@@ -340,7 +340,7 @@ a) $\frac{-10 - (-18)}{12 - (-18)} = \frac{8}{30}$, à arrondir à 3 décimales.
 
 </details>
 
-### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément ✏️
+### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément ✏️ (facultatif)
 
 <details><summary>Indice 1</summary>
 
@@ -355,6 +355,24 @@ Note d'abord les minimums et les maximums des trois colonnes, puis ceux des lign
 <details><summary>Indice 3</summary>
 
 a) Colonne f1 : de 1 à 5, donc $\frac{3 - 1}{5 - 1} = 0{,}5$ ; f2 : de 4 à 8, donc $\frac{8 - 4}{4} = 1$ ; f3 : de 10 à 30, donc $\frac{20 - 10}{20} = 0{,}5$ ; l'exemple 2 devient $[0{,}5 ;\ 1 ;\ 0{,}5]$. b) Ligne 1 : de 1 à 10 ; pose $\frac{x - 1}{10 - 1}$ pour chacune de ses trois valeurs. c) Calcule la norme de $(3, 8, 20)$, puis divise 3 par elle. d) Multiplie chaque valeur de l'exemple 3 par 0,9. e) Lesquelles utilisent les valeurs des autres lignes ? f) Applique les minimums et maximums des colonnes de a) à $(2, 2, 40)$, sans borner. g) Le minimum et le maximum de la ligne $(2, 2, 40)$ elle-même.
+
+</details>
+
+### Ex 12.34 — Fabriquer des features : lesquelles demandent un fit ? ✏️ (facultatif)
+
+<details><summary>Indice 1</summary>
+
+Fiche §12.13 : ce qui se calcule à partir d'une seule ligne n'a pas besoin de `fit`.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Pour chaque feature de a), demande-toi si elle lit les **autres** lignes de l'entraînement (une moyenne, des quartiles) ou seulement la sienne (des colonnes de la ligne, des seuils écrits d'avance). Pour d), demande-toi **quand** la valeur est connue.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) A : $\log_{10}(1 + \text{revenu})$ ne lit que le revenu de la ligne, donc pas de `fit` ; applique le même critère à B à F. b) Surface divisée par le nombre de pièces. c) Pose $\log_{10}(1 + 9)$, $\log_{10}(1 + 99)$, $\log_{10}(1 + 999)$. d) Ce délai existe-t-il au moment où l'on doit prédire le prix ?
 
 </details>
 
