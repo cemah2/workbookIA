@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2032 exercices** · **≈ 839 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2033 exercices** · **≈ 821 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -60,9 +60,9 @@
 | [19](#ch-19) | Optimiseurs | V1 ch. 19 | 48 | 16 h | 2 | `optim` |
 | [20](#ch-20) | Deep learning et premiers pas en PyTorch | V2 ch. 20 | 52 | 20 h | 2 | `nn/regularization` |
 | [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 14 | 11 h |  | — |
-| [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 29 h | 2 | `conv` |
-| [22](#ch-22) | Réseaux récurrents (RNN, LSTM, GRU) | V2 ch. 22 | 49 | 23 h | 2 | `rnn`, `sequences` |
-| [23](#ch-23) | PyTorch en pratique 1 : du dataset au modèle sauvegardé | V2 ch. 23 | 49 | 20 h | 2 | — |
+| [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 20 h | 2 | `conv` |
+| [22](#ch-22) | Réseaux récurrents (RNN, LSTM, GRU) | V2 ch. 22 | 49 | 18 h | 2 | `rnn`, `sequences` |
+| [23](#ch-23) | PyTorch en pratique 1 : du dataset au modèle sauvegardé | V2 ch. 23 | 50 | 16 h | 2 | — |
 | [24](#ch-24) | PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | V2 ch. 24 | 51 | 29 h | 2 | — |
 | [CP5](#ch-cp5) | Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | — | 14 | 13 h |  | — |
 | [25](#ch-25) | Autoencodeurs et VAE | V2 ch. 25 | 59 | 29 h | 2 | `vae` |
@@ -92,20 +92,20 @@
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
 | IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **248** | 91 h |
-| V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
+| V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **216** | 97 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2032** | **839 h** |
+| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2033** | **821 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2032 | 652 h | 839 h | 100 % |
-| Rapide | 1313 | 320 h | 502 h | 60 % |
-| Maths | 816 | 307 h | 495 h | 59 % |
-| Code | 893 | 455 h | 661 h | 79 % |
+| Complet | 2033 | 651 h | 821 h | 100 % |
+| Rapide | 1314 | 321 h | 490 h | 60 % |
+| Maths | 816 | 306 h | 476 h | 58 % |
+| Code | 894 | 454 h | 643 h | 78 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -304,28 +304,28 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 36–37 | 7 juin 2027 → 20 juin 2027 | 19 · Optimiseurs | 16 h |
 | 37–39 | 14 juin 2027 → 4 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 20 h |
 | 39–41 | 28 juin 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 41–43 | 12 juil. 2027 → 1 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 43–46 | 26 juil. 2027 → 22 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
-| 46–48 | 16 août 2027 → 5 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
-| 48–51 | 30 août 2027 → 26 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 51–52 | 20 sept. 2027 → 3 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 52–55 | 27 sept. 2027 → 24 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 58–60 | 8 nov. 2027 → 28 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 60–62 | 22 nov. 2027 → 12 déc. 2027 | 28 · Applications créatives | 20 h |
-| 62–63 | 6 déc. 2027 → 19 déc. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 63–64 | 13 déc. 2027 → 26 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 65–66 | 27 déc. 2027 → 9 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 66–68 | 3 janv. 2028 → 23 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 68–70 | 17 janv. 2028 → 6 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 72–75 | 14 févr. 2028 → 12 mars 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 75–76 | 6 mars 2028 → 19 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 76–78 | 13 mars 2028 → 2 avr. 2028 | B7 · Du notebook à la production | 18 h |
-| 78–80 | 27 mars 2028 → 16 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 80–84 | 10 avr. 2028 → 14 mai 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 41–43 | 12 juil. 2027 → 1 août 2027 | 21 · Réseaux convolutifs (CNN) | 20 h |
+| 43–44 | 26 juil. 2027 → 8 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 18 h |
+| 44–46 | 2 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
+| 46–49 | 16 août 2027 → 12 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
+| 49–50 | 6 sept. 2027 → 19 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 50–53 | 13 sept. 2027 → 10 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 53–56 | 4 oct. 2027 → 31 oct. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 56–58 | 25 oct. 2027 → 14 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 58–60 | 8 nov. 2027 → 28 nov. 2027 | 28 · Applications créatives | 20 h |
+| 60–61 | 22 nov. 2027 → 5 déc. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 61–63 | 29 nov. 2027 → 19 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 63–65 | 13 déc. 2027 → 2 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 65–66 | 27 déc. 2027 → 9 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 66–69 | 3 janv. 2028 → 30 janv. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 73–75 | 21 févr. 2028 → 12 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 75–76 | 6 mars 2028 → 19 mars 2028 | B7 · Du notebook à la production | 18 h |
+| 76–79 | 13 mars 2028 → 9 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 79–83 | 3 avr. 2028 → 7 mai 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 84 (14 mai 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 83 (7 mai 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -2784,7 +2784,7 @@ Extensions : CatBoost et ses catégories natives (installation hors environnemen
 | **Livre** | vol. 1, ch. 16 « Feed-Forward Networks », p. 655-671 |
 | **Dossier** | `chapitres/ch16_feedforward/` |
 | **Exercices** | 41 : 🧠 10 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 1 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **12 h** (lecture 1,0 h, exercices 10 h, 18 flashcards 0,6 h) |
+| **Temps d'étude** | **12 h** (lecture 1,0 h, exercices 10 h, 19 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 15, 13, 0B |
 | **Compétence 🛠️** | Rendre un calcul aléatoire reproductible (générateur injecté, graine) et le tester avec pytest |
@@ -3509,9 +3509,9 @@ Extensions : Couche Conv2d par im2col (aperçu du ch. 21) et comparaison avec nn
 | **Livre** | vol. 2, ch. 21 « Convolutional Neural Networks », p. 927-1022 |
 | **Dossier** | `chapitres/ch21_cnn/` |
 | **Exercices** | 52 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 1 · 🔨 6 · 📦 5 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **29 h** (lecture 8,0 h, exercices 20 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **20 h** (lecture 1,2 h, exercices 19 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
-| **Rappels 🔁** | ch. 20, 18, 0B |
+| **Rappels 🔁** | ch. 20, 18, 0A |
 | **Compétence 🛠️** | Écrire des tests pytest paramétrés (formes, cas limites, comparaison à un oracle) |
 
 Un seul petit neurone, promené sur toute l'image avec les mêmes poids, devient un détecteur de motifs : c'est l'idée de la convolution. Tu calcules à la main tailles de sortie, nombres de paramètres et champs récepteurs, tu codes en NumPy la convolution, le pooling, la convolution transposée et leur rétropropagation, puis tu entraînes de vrais CNN en PyTorch sur Fashion-MNIST et CIFAR-10. Tu termines en regardant ce que « voient » les filtres d'un réseau pré-entraîné et en trompant ton propre réseau avec une attaque adversariale.
@@ -3528,7 +3528,7 @@ Un seul petit neurone, promené sur toute l'image avec les mêmes poids, devient
 
 **Sections du livre couvertes** : 26 sections et sous-sections, toutes couvertes (§21.1 à §21.10 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 5,3 h) : 15 sections sur 26 ; sections laissées de côté : §21.2, §21.2.1, §21.2.4, §21.2.5, §21.3.2, §21.3.3, §21.4, §21.5, §21.6, §21.7.1, §21.9.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 15 sections sur 26 ; sections laissées de côté : §21.2, §21.2.1, §21.2.4, §21.2.5, §21.3.2, §21.3.3, §21.4, §21.5, §21.6, §21.7.1, §21.9.2.
 
 **Notions enseignées** : convolution 2D (corrélation croisée) ; padding, stride, dilatation, groupes ; im2col ; max et average pooling ; convolution transposée ; rétropropagation d'une convolution ; champ récepteur ; CNN PyTorch (nn.Conv2d, nn.MaxPool2d) ; visualisation de filtres et de cartes d'activation ; attaque adversariale FGSM
 
@@ -3552,7 +3552,7 @@ Un seul petit neurone, promené sur toute l'image avec les mêmes poids, devient
 | 21.Q12 | 🧠 | 🕰️ Après VGG16 : ResNet, ViT et modèles pré-entraînés | ★ | 3 | — | 02 | — | R | wb.check |
 | 21.R1 | 🔁 | Ce que changent model.train() et model.eval() pour le dropout | ★ | 5 | — | 02 | 20 | R | wb.check |
 | 21.R2 | 🔁 | Le gradient d'un poids utilisé à plusieurs endroits | ★ | 5 | — | 02 | 18 | RM | wb.check |
-| 21.R3 | 🔁 | Le produit scalaire, ce que calcule un filtre en chaque position | ★ | 5 | — | 02 | 0B | R | wb.check |
+| 21.R3 | 🔁 | reshape ou transpose : passer une image de (H, W, C) à (C, H, W) | ★ | 5 | — | 02 | 0A, 20 | R | wb.check |
 | 21.1 | ✏️ | Le détecteur de jaune à la main | ★ | 10 | — | 02 | 0B | RM | wb.check |
 | 21.2 | ✏️ | Une corrélation 5×5 par 3×3 à la main | ★★ | 20 | — | 02 | 0B | RM | wb.check |
 | 21.3 | ✏️ | Tailles de sortie : padding, stride et la hiérarchie 600 → 300 → 100 | ★★ | 20 | — | 02 | 21.2 | RM | wb.check |
@@ -3567,23 +3567,23 @@ Un seul petit neurone, promené sur toute l'image avec les mêmes poids, devient
 | 21.12 | 🔨 | conv_output_size et pad2d | ★★ | 30 | — | 03 | 0A, 21.3 | RMC | pytest |
 | 21.13 | 🔮 | Prédire où une image CIFAR-10 « jaunit » | ★ | 10 | CIFAR-10 | 03 | 21.1 | C | wb.check |
 | 21.14 | 🔨 | im2col : la vue « œil de mouche » | ★★ | 30 | — | 03 | 21.12 | MC | pytest |
-| 21.15 | 🔨 | conv2d : stride, padding, dilatation et groupes | ★★★ | 90 | — | 03 | 21.14, 21.2 | MC | pytest |
+| 21.15 | 🔨 | conv2d : stride, padding, dilatation et groupes | ★★★ | 45 | — | 03 | 21.14, 21.2 | MC | pytest |
 | 21.16 | 🛠️ | Tests pytest paramétrés pour conv2d | ★★ | 20 | — | 03 | 21.15 | C | manual |
-| 21.17 | 🎨 | Reproduire la chasse aux rayures verticales (Fig. 21.14) | ★★ | 20 | synth | 03 | 21.15 | C | wb.check |
+| 21.17 | 🎨 | Reproduire la chasse aux rayures verticales | ★★ | 20 | synth | 03 | 21.15 | C | wb.check |
 | 21.18 | 🔨 | max_pool2d et avg_pool2d | ★★ | 25 | — | 03 | 21.14 | MC | pytest |
 | 21.19 | 📦 | Flou, Sobel, netteté : des filtres faits main avec F.conv2d | ★★ | 20 | CIFAR-10 | 03 | 20, 21.15 | C | manual |
-| 21.20 | 🔮 | Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres | ★★ | 15 | — | 03 | 21.15 | C | wb.check |
-| 21.21 | 🎨 | Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23) | ★★★ | 45 | synth | 03 | 21.15, 21.18, 21.5 | C | wb.check |
-| 21.22 | 📦 | Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST | ★★★ | 45 | Fashion-MNIST | 03 | 20, 21.4 | RMC | wb.check |
+| 21.20 | 🔮 | Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres | ★ | 15 | — | 03 | 21.15 | C | wb.check |
+| 21.21 | 🎨 | Le détecteur de visage hiérarchique | ★★★ | 45 | synth | 03 | 21.15, 21.18, 21.5 | C | wb.check |
+| 21.22 | 📦 | Le convnet MNIST classique en PyTorch, sur Fashion-MNIST | ★★★ | 45 | Fashion-MNIST | 03 | 20, 21.4 | RMC | wb.check |
 | 21.23 | 📈 | Diagnostiquer les courbes et la matrice de confusion du CNN | ★★ | 25 | Fashion-MNIST | 03 | 21.22, 3 | RC | wb.check |
 | 21.24 | 🐛 | Le CNN dont les formes ne passent pas | ★★ | 20 | Fashion-MNIST | 03 | 21.22 | RC | manual |
-| 21.25 | 🔬 | Briser la symétrie : filtres identiques, aléatoires ou He | ★★ | 25 | Fashion-MNIST | 03 | 21.22, 16 | C | manual |
-| 21.26 | 🔬 | Stride ou pooling : accuracy et temps sur CIFAR-10 🚀 | ★★★ | 40 | CIFAR-10 | 03 | 21.22 | C | manual |
+| 21.25 | 🔬 | Briser la symétrie : filtres identiques, aléatoires ou He | ★★ | 25 | Fashion-MNIST | 03 | 21.22, 16 | C | wb.check |
+| 21.26 | 🔬 | Stride ou pooling : accuracy et temps sur CIFAR-10 🚀 | ★★★ | 40 | CIFAR-10 | 03 | 21.22 | C | wb.check |
 | 21.27 | 📦 | Filtres et cartes d'activation d'un ResNet-18 pré-entraîné | ★★ | 30 | CIFAR-10 | 03 | 21.22 | RMC | manual |
 | 21.28 | 📦 | Ce qu'un filtre cherche : montée de gradient sur l'entrée | ★★★ | 45 | Fashion-MNIST | 03 | 21.22, 21.27 | MC | manual |
-| 21.29 | 📦 | Attaque FGSM contre ton CNN Fashion-MNIST | ★★★ | 40 | Fashion-MNIST | 03 | 21.22 | RC | manual |
+| 21.29 | 📦 | Attaque FGSM contre ton CNN Fashion-MNIST | ★★★ | 40 | Fashion-MNIST | 03 | 21.22 | RC | wb.check |
 | 21.30 | 🔨 | conv_transpose2d par insertion de zéros | ★★★ | 50 | — | 03 | 21.15, 21.6 | MC | pytest |
-| 21.31 | 🔨 | conv2d_backward : rétropropager à travers une convolution | ★★★★ | 100 | — | 03 | 21.15, 21.7 | MC | pytest |
+| 21.31 | 🔨 | conv2d_backward : rétropropager à travers une convolution | ★★★★ | 70 | — | 03 | 21.15, 21.7 | MC | pytest |
 | 21.32 | 🏆 | Défi Fashion-MNIST : au moins 92 % avec moins de 100 000 paramètres | ★★★★ | 120 | Fashion-MNIST | 03 | 21.22, 21.23 | C | manual |
 | 21.E1 | 💼 | Pourquoi un CNN plutôt qu'un MLP pour des images ? | ★★ | 10 | — | 02 | — | R | manual |
 | 21.E2 | 💼 | Taille de sortie et paramètres d'une Conv2d(3, 64, 3, stride=2, padding=1) sur une image 224×224 | ★★ | 10 | — | 02 | — | R | manual |
@@ -3637,7 +3637,7 @@ Numérotation : la table des matières et le texte du livre numérotent par erre
 | **Livre** | vol. 2, ch. 22 « Recurrent Neural Networks », p. 1023-1089 |
 | **Dossier** | `chapitres/ch22_rnn/` |
 | **Exercices** | 49 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 6 · 📦 4 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **23 h** (lecture 5,8 h, exercices 16 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **18 h** (lecture 1,2 h, exercices 16 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 21, 19, 15 |
 | **Compétence 🛠️** | Mesurer proprement des performances (benchmark reproductible) |
@@ -3656,7 +3656,7 @@ Un réseau récurrent lit une séquence pas à pas en gardant un état qui résu
 
 **Sections du livre couvertes** : 18 sections et sous-sections, toutes couvertes (§22.1 à §22.9 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,6 h) : 13 sections sur 18 ; sections laissées de côté : §22.1, §22.4.2, §22.7, §22.7.1, §22.8.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 13 sections sur 18 ; sections laissées de côté : §22.1, §22.4.2, §22.7, §22.7.1, §22.8.
 
 **Notions enseignées** : fenêtres de séries temporelles ; vocabulaire caractères/mots, encodage ; cellule RNN et BPTT ; LSTM et GRU (ordre des portes PyTorch) ; gradient évanescent et clipping ; nn.RNN, nn.LSTM, nn.GRU ; prévision de série temporelle avec baseline ; génération de texte avec température ; perplexité ; CNN-LSTM
 
@@ -3683,7 +3683,7 @@ Un réseau récurrent lit une séquence pas à pas en gardant un état qui résu
 | 22.R3 | 🔁 | Ajuster le scaler sur le train seulement | ★ | 5 | — | 02 | 15 | R | wb.check |
 | 22.1 | ✏️ | Combien de fenêtres ? Températures, taches solaires et Holmes | ★ | 10 | taches solaires | 02 | 0A | RM | wb.check |
 | 22.2 | ✏️ | Dérouler à la main une cellule RNN scalaire sur trois pas | ★★ | 15 | — | 02 | 17, 0B | RM | wb.check |
-| 22.3 | ✏️ | Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM | ★★ | 20 | — | 02 | 16, 22.2 | RM | wb.check |
+| 22.3 | ✏️ | Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM | ★★ | 20 | — | 02 | 16, 22.2 | RM | wb.check |
 | 22.4 | ✏️ | Un pas de LSTM à la main | ★★ | 25 | — | 02 | 17, 22.2 | M | wb.check |
 | 22.5 | ✏️ | Softmax avec température à la main | ★ | 10 | Holmes | 02 | 17, 6 | RM | wb.check |
 | 22.6 | ∂ | Pourquoi le gradient s'évanouit : un produit de dérivées de tanh | ★★★ | 35 | — | 02 | 18, 22.2 | M | manual |
@@ -3770,10 +3770,10 @@ Composition standard respectée : 🧠 12, 🔁 3, ✏️/∂ 7, 🔨/📦 10, �
 | **Partie** | V · Architectures |
 | **Livre** | vol. 2, ch. 23 « Keras Part 1 », p. 1090-1208 |
 | **Dossier** | `chapitres/ch23_pytorch_1/` |
-| **Exercices** | 49 : 🧠 12 · 🔁 3 · ✏️ 7 · 📦 10 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **20 h** (lecture 6,1 h, exercices 14 h, 22 flashcards 0,7 h) |
+| **Exercices** | 50 : 🧠 12 · 🔁 3 · ✏️ 7 · 📦 10 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 2 |
+| **Temps d'étude** | **16 h** (lecture 1,2 h, exercices 14 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
-| **Rappels 🔁** | ch. 22, 20, 2 |
+| **Rappels 🔁** | ch. 22, 20, 21 |
 | **Compétence 🛠️** | Rédiger une fiche modèle (*model card*) : données, prétraitement, métriques, limites |
 
 Le livre apprend Keras ; ici, chaque étape devient du PyTorch moderne, sur Fashion-MNIST. Tu suis tout le parcours d'un projet : environnement et tenseurs, chargement et inspection des données, prétraitement unique et reproductible, construction du modèle, choix de la loss et de l'optimiseur, boucle d'entraînement, analyse des erreurs, prédiction, sauvegarde et équivalents des callbacks de Keras (meilleur checkpoint, planning de learning rate, early stopping). Tu repars avec une fonction fit() réutilisable et une fiche modèle.
@@ -3790,7 +3790,7 @@ Le livre apprend Keras ; ici, chaque étape devient du PyTorch moderne, sur Fash
 
 **Sections du livre couvertes** : 44 sections et sous-sections, toutes couvertes (§23.1 à §23.10 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 5,0 h) : 33 sections sur 44 ; sections laissées de côté : §23.1, §23.1.1, §23.1.2, §23.2, §23.2.2, §23.3, §23.3.1, §23.3.4, §23.4, §23.5, §23.9.4.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 34 sections sur 44 ; sections laissées de côté : §23.1, §23.1.1, §23.1.2, §23.2, §23.2.2, §23.3, §23.3.1, §23.3.4, §23.5, §23.9.4.
 
 **Notions enseignées** : workflow PyTorch complet ; Dataset, DataLoader, transforms ; normalisation et découpage stratifié ; nn.Sequential, nn.Flatten, nn.Linear ; CrossEntropyLoss et logits ; fonction fit() avec historique ; analyse d'erreurs ; inférence avec eval et inference_mode ; state_dict et checkpoints ; modèle pré-entraîné torchvision ; schedulers de learning rate ; early stopping et meilleur checkpoint ; fiche modèle
 
@@ -3811,17 +3811,17 @@ Le livre apprend Keras ; ici, chaque étape devient du PyTorch moderne, sur Fash
 | 23.Q9 | 🧠 | Labels entiers, one-hot et logits | ★★ | 3 | — | 02 | — | R | wb.check |
 | 23.Q10 | 🧠 | fit() décortiqué : batch, epoch, validation, train() et eval() | ★ | 3 | — | 02 | — | R | wb.check |
 | 23.Q11 | 🧠 | Sauvegarder tout, les poids ou l'architecture ? | ★★ | 3 | — | 02 | — | R | wb.check |
-| 23.Q12 | 🧠 | 🕰️ Que devient le code Keras du livre en 2026 ? | ★ | 3 | — | 02 | — | R | wb.check |
+| 23.Q12 | 🧠 | 🕰️ Que devient le code Keras 2 en 2026 ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 23.R1 | 🔁 | (N, T, D) et batch_first | ★ | 5 | — | 02 | 22 | R | wb.check |
 | 23.R2 | 🔁 | Les cinq lignes d'une étape d'entraînement | ★ | 5 | — | 02 | 20 | R | wb.check |
-| 23.R3 | 🔁 | Moyenne et écart-type du train pour normaliser les pixels | ★ | 5 | — | 02 | 2 | RM | wb.check |
+| 23.R3 | 🔁 | La taille à aplatir après des convolutions | ★ | 5 | — | 02 | 21 | RM | wb.check |
 | 23.1 | ✏️ | Remodeler 12 éléments : indices et ordre de lecture | ★ | 10 | — | 02 | 0A | RM | wb.check |
 | 23.2 | ✏️ | De NHWC à NCHW : où atterrit chaque pixel ? | ★★ | 15 | — | 02 | 23.1 | M | wb.check |
-| 23.3 | ✏️ | 623 290 paramètres : refaire le compte du livre | ★ | 10 | Fashion-MNIST | 02 | 16 | RM | wb.check |
+| 23.3 | ✏️ | 623 290 paramètres : refaire le compte | ★ | 10 | Fashion-MNIST | 02 | 16 | RM | wb.check |
 | 23.4 | ✏️ | Une cross-entropy à la main : indice de classe ou one-hot | ★★ | 20 | — | 02 | 6, 17 | RM | wb.check |
 | 23.5 | ✏️ | Batches par epoch et nombre de mises à jour | ★ | 10 | Fashion-MNIST | 02 | 0A | – | wb.check |
 | 23.6 | ✏️ | Early stopping à la main : patience et min_delta | ★★ | 15 | — | 02 | 20 | – | wb.check |
-| 23.7 | ✏️ | Plannings de learning rate : le planning du livre avec LambdaLR | ★★ | 20 | — | 02 | 19 | M | wb.check |
+| 23.7 | ✏️ | Plannings de learning rate : un planning de Keras avec LambdaLR | ★★ | 20 | — | 02 | 19 | M | wb.check |
 | 23.8 | 🧮 | Fermi : durée d'une epoch et poids d'un checkpoint | ★★ | 20 | Fashion-MNIST | 02 | 23.3 | M | wb.check |
 | 23.9 | 🗣️ | Pourquoi le prétraitement doit voyager avec le modèle | ★ | 10 | — | 02 | — | R | manual |
 | 23.10 | ⚖️ | Réutiliser un modèle pré-entraîné : licence, données d'origine, biais hérités | ★★ | 20 | — | 02 | — | – | manual |
@@ -3830,7 +3830,7 @@ Le livre apprend Keras ; ici, chaque étape devient du PyTorch moderne, sur Fash
 | 23.13 | 📦 | Charger et regarder Fashion-MNIST | ★★ | 20 | Fashion-MNIST | 03 | 23.12 | RMC | wb.check |
 | 23.14 | 🔮 | Oublier la conversion en float ou la normalisation : erreur ou entraînement lent ? | ★ | 10 | Fashion-MNIST | 03 | 23.13 | C | wb.check |
 | 23.15 | 📦 | Tout le prétraitement au même endroit : découpage stratifié, float32, normalisation, DataLoader | ★★ | 30 | Fashion-MNIST | 03 | 23.13, 8, 12 | RMC | wb.check |
-| 23.16 | 📦 | Le MLP du livre avec nn.Sequential et nn.Flatten | ★ | 15 | Fashion-MNIST | 03 | 23.3, 23.15 | RMC | wb.check |
+| 23.16 | 📦 | Le MLP de référence avec nn.Sequential et nn.Flatten | ★ | 15 | Fashion-MNIST | 03 | 23.3, 23.15 | RMC | wb.check |
 | 23.17 | 🐛 | Trois bugs d'inférence : eval() oublié, gradients calculés pour rien (inference_mode), chargement non sûr (weights_only) | ★★ | 25 | Fashion-MNIST | 03 | 23.16, 23.4 | RC | manual |
 | 23.18 | 📦 | Ta fonction fit() : boucle, validation et historique | ★★★ | 45 | Fashion-MNIST | 03 | 23.16 | RMC | manual |
 | 23.19 | 📈 | Lire l'historique : 3 epochs, puis 50 | ★★ | 20 | Fashion-MNIST | 03 | 23.18 | RC | wb.check |
@@ -3844,6 +3844,7 @@ Le livre apprend Keras ; ici, chaque étape devient du PyTorch moderne, sur Fash
 | 23.27 | 🔬 | Patience de l'early stopping : 1, 3 ou 10 | ★★ | 20 | Fashion-MNIST | 03 | 23.25 | C | wb.check |
 | 23.28 | 🛠️ | Rédiger la fiche modèle | ★★ | 20 | Fashion-MNIST | 03 | 23.23 | C | manual |
 | 23.29 | 🏆 | Défi reproductibilité : un MLP Fashion-MNIST à au moins 88 % dont l'accuracy varie de moins de 0,5 point sur 5 graines, en moins de 3 min de CPU | ★★★★ | 90 | Fashion-MNIST | 03 | 23.25 | C | manual |
+| 23.30 | 🛠️ | Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme | ★ | 15 | — | 03 | 23.16 | RC | wb.check |
 | 23.E1 | 💼 | Ton entraînement PyTorch est deux fois plus lent que prévu : où cherches-tu, et dans quel ordre ? | ★★ | 10 | — | 02 | — | R | manual |
 | 23.E2 | 💼 | Pourquoi appeler model.eval() et torch.no_grad() (ou inference_mode) à l'inférence ? | ★★ | 10 | — | 02 | — | R | manual |
 | 23.E3 | 💼 | Comment sauvegarder un modèle PyTorch pour reprendre l'entraînement plus tard ou le déployer ? | ★★ | 10 | — | 02 | — | R | manual |
@@ -6115,7 +6116,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 21.1 | Why This Chapter Is Here | 21.Q1, 21.10 |
 | 21.2 | Introduction | 21.Q1 |
 | 21.2.1 | &nbsp;&nbsp;The Two Meanings of “Depth” | 21.Q1 |
-| 21.2.2 | &nbsp;&nbsp;Sum of Scaled Values | 21.Q2, 21.R3, 21.1, 21.13 |
+| 21.2.2 | &nbsp;&nbsp;Sum of Scaled Values | 21.Q2, 21.1, 21.13 |
 | 21.2.3 | &nbsp;&nbsp;Weight Sharing | 21.Q2, 21.R2, 21.4, 21.7, 21.31, 21.E1 |
 | 21.2.4 | &nbsp;&nbsp;Local Receptive Field | 21.Q2 |
 | 21.2.5 | &nbsp;&nbsp;The Kernel | 21.Q2 |
@@ -6130,7 +6131,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 21.4.2 | &nbsp;&nbsp;Striding for Hierarchies | 21.Q6, 21.3, 21.5, 21.26 |
 | 21.5 | 1D Convolution | 21.Q7, 21.20 |
 | 21.6 | 1×1 Convolutions | 21.Q7, 21.13, 21.20, 21.E3 |
-| 21.7 | A Convolution Layer | 21.Q8, 21.4, 21.7, 21.22, 21.24, 21.31, 21.E2 |
+| 21.7 | A Convolution Layer | 21.Q8, 21.R3, 21.4, 21.7, 21.22, 21.24, 21.31, 21.E2 |
 | 21.7.1 | &nbsp;&nbsp;Initializing the Filter Weights | 21.Q8, 21.25 |
 | 21.8 | Transposed Convolution | 21.Q9, 21.3, 21.6, 21.30 |
 | 21.9 | An Example Convnet | 21.Q10, 21.R1, 21.4, 21.11, 21.18, 21.22–23, 21.32 |
@@ -6183,7 +6184,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 23.3.3 | &nbsp;&nbsp;Setting Up Keras | 23.Q5, 23.Q12, 23.12, 23.E5 |
 | 23.3.4 | &nbsp;&nbsp;Shapes of Tensors Holding Images | 23.Q6, 23.R1, 23.2 |
 | 23.3.5 | &nbsp;&nbsp;GPUs and Other Accelerators | 23.Q7, 23.8, 23.11–12 |
-| 23.4 | Getting Started | 23.Q8 |
+| 23.4 | Getting Started | 23.Q8, 23.30 |
 | 23.4.1 | &nbsp;&nbsp;Hello, World | 23.Q8, 23.13 |
 | 23.5 | Preparing the Data | 23.Q8 |
 | 23.5.1 | &nbsp;&nbsp;Reshaping | 23.Q6, 23.1, 23.12 |
@@ -6191,12 +6192,12 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 23.5.3 | &nbsp;&nbsp;Looking at the Data | 23.13 |
 | 23.5.4 | &nbsp;&nbsp;Train-test Splitting | 23.15 |
 | 23.5.5 | &nbsp;&nbsp;Fixing the Data Type | 23.Q5, 23.14–15 |
-| 23.5.6 | &nbsp;&nbsp;Normalizing the Data | 23.R3, 23.14–15 |
+| 23.5.6 | &nbsp;&nbsp;Normalizing the Data | 23.14–15 |
 | 23.5.7 | &nbsp;&nbsp;Fixing the Labels | 23.Q9, 23.4 |
 | 23.5.8 | &nbsp;&nbsp;Pre-Processing All in One Place | 23.15 |
 | 23.6 | Making the Model | 23.Q10, 23.16 |
-| 23.6.1 | &nbsp;&nbsp;Turning Grids into Lists | 23.16 |
-| 23.6.2 | &nbsp;&nbsp;Creating the Model | 23.3, 23.8, 23.16, 23.29 |
+| 23.6.1 | &nbsp;&nbsp;Turning Grids into Lists | 23.R3, 23.16 |
+| 23.6.2 | &nbsp;&nbsp;Creating the Model | 23.R3, 23.3, 23.8, 23.16, 23.29 |
 | 23.6.3 | &nbsp;&nbsp;Compiling the Model | 23.Q9, 23.4, 23.18 |
 | 23.6.4 | &nbsp;&nbsp;Model Creation Summary | 23.Q10, 23.18 |
 | 23.7 | Training The Model | 23.Q10, 23.R2, 23.5, 23.18, 23.E1 |

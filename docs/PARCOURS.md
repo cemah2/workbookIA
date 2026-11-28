@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2032 | 652 h | 0 (0,0 h) | 95 h | 92 h | **839 h** |
-| [Parcours rapide](#rapide) | 1313 | 320 h | 58 (7,3 h) | 82 h | 92 h | **502 h** |
-| [Parcours orienté maths](#maths) | 816 | 307 h | 9 (0,4 h) | 95 h | 92 h | **495 h** |
-| [Parcours orienté code](#code) | 893 | 455 h | 186 (19 h) | 95 h | 92 h | **661 h** |
+| [Parcours complet](#complet) | 2033 | 651 h | 0 (0,0 h) | 78 h | 91 h | **821 h** |
+| [Parcours rapide](#rapide) | 1314 | 321 h | 58 (7,3 h) | 71 h | 91 h | **490 h** |
+| [Parcours orienté maths](#maths) | 816 | 306 h | 9 (0,4 h) | 78 h | 91 h | **476 h** |
+| [Parcours orienté code](#code) | 894 | 454 h | 186 (19 h) | 78 h | 91 h | **643 h** |
 
-À 10 h par semaine : complet ≈ 84 semaines, rapide ≈ 50 semaines.
+À 10 h par semaine : complet ≈ 82 semaines, rapide ≈ 49 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2032 exercices, 652 h d'exercices, ≈ 839 h au total.**
+**2033 exercices, 651 h d'exercices, ≈ 821 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -68,9 +68,9 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 ### Partie V · Architectures
 
-- **21** Réseaux convolutifs (CNN) (52 ex., 20 h) : 21.Q1–Q12, 21.R1–R3, 21.1–32, 21.E1–E5
+- **21** Réseaux convolutifs (CNN) (52 ex., 19 h) : 21.Q1–Q12, 21.R1–R3, 21.1–32, 21.E1–E5
 - **22** Réseaux récurrents (RNN, LSTM, GRU) (49 ex., 16 h) : 22.Q1–Q12, 22.R1–R3, 22.1–29, 22.E1–E5
-- **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (49 ex., 14 h) : 23.Q1–Q12, 23.R1–R3, 23.1–29, 23.E1–E5
+- **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (50 ex., 14 h) : 23.Q1–Q12, 23.R1–R3, 23.1–30, 23.E1–E5
 - **24** PyTorch en pratique 2 : améliorer, chercher, CNN et RNN (51 ex., 20 h) : 24.Q1–Q12, 24.R1–R3, 24.1–31, 24.E1–E5
 - **CP5** Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) (14 ex., 2,0 h) : CP5.1–14
 
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1313 exercices, 320 h d'exercices, ≈ 502 h au total.**
+**1314 exercices, 321 h d'exercices, ≈ 490 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -165,7 +165,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 - **21** Réseaux convolutifs (CNN) (29 ex., 6,7 h) : 21.Q1–Q6, 21.Q11–Q12, 21.R1–R3, 21.1–4, 21.8–10, 21.12, 21.22–24, 21.27, 21.29, 21.E1–E5
 - **22** Réseaux récurrents (RNN, LSTM, GRU) (29 ex., 6,4 h) : 22.Q1–Q3, 22.Q5–Q6, 22.Q8, 22.Q10, 22.Q12, 22.R1–R3, 22.1–3, 22.5, 22.8–9, 22.12–13, 22.15, 22.20–23, 22.E1–E5
-- **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (28 ex., 6,9 h) : 23.Q6, 23.Q9–Q12, 23.R1–R3, 23.1, 23.3–4, 23.9, 23.12–13, 23.15–19, 23.21–23, 23.25, 23.E1–E5
+- **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (29 ex., 7,2 h) : 23.Q6, 23.Q9–Q12, 23.R1–R3, 23.1, 23.3–4, 23.9, 23.12–13, 23.15–19, 23.21–23, 23.25, 23.30, 23.E1–E5
   - corrigés à lire : 23.2, 23.6–7
 - **24** PyTorch en pratique 2 : améliorer, chercher, CNN et RNN (34 ex., 9,5 h) : 24.Q1–Q4, 24.Q7–Q8, 24.Q10–Q11, 24.R1–R3, 24.1–2, 24.4, 24.7–9, 24.11–14, 24.16–20, 24.22–23, 24.28, 24.E1–E5
   - corrigés à lire : 24.6
@@ -212,7 +212,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**816 exercices, 307 h d'exercices, ≈ 495 h au total.**
+**816 exercices, 306 h d'exercices, ≈ 476 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -261,7 +261,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 ### Partie V · Architectures
 
-- **21** Réseaux convolutifs (CNN) (21 ex., 11 h) : 21.Q3, 21.Q9, 21.R2, 21.1–8, 21.11–12, 21.14–15, 21.18, 21.22, 21.27–28, 21.30–31
+- **21** Réseaux convolutifs (CNN) (21 ex., 10 h) : 21.Q3, 21.Q9, 21.R2, 21.1–8, 21.11–12, 21.14–15, 21.18, 21.22, 21.27–28, 21.30–31
 - **22** Réseaux récurrents (RNN, LSTM, GRU) (14 ex., 5,8 h) : 22.Q6, 22.1–8, 22.11, 22.13, 22.15–16, 22.19
 - **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (15 ex., 5,8 h) : 23.R3, 23.1–4, 23.7–8, 23.11–13, 23.15–16, 23.18, 23.23, 23.25
   - corrigés à lire : 23.6
@@ -299,7 +299,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**893 exercices, 455 h d'exercices, ≈ 661 h au total.**
+**894 exercices, 454 h d'exercices, ≈ 643 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -366,11 +366,11 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
 
 ### Partie V · Architectures
 
-- **21** Réseaux convolutifs (CNN) (21 ex., 14 h) : 21.12–32
+- **21** Réseaux convolutifs (CNN) (21 ex., 13 h) : 21.12–32
   - corrigés à lire : 21.1–7
 - **22** Réseaux récurrents (RNN, LSTM, GRU) (18 ex., 11 h) : 22.12–29
   - corrigés à lire : 22.1–2, 22.4–6
-- **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (18 ex., 8,7 h) : 23.12–29
+- **23** PyTorch en pratique 1 : du dataset au modèle sauvegardé (19 ex., 8,9 h) : 23.12–30
   - corrigés à lire : 23.2–4, 23.6–7
 - **24** PyTorch en pratique 2 : améliorer, chercher, CNN et RNN (21 ex., 15 h) : 24.11–31
   - corrigés à lire : 24.1–6

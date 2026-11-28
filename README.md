@@ -47,10 +47,10 @@ Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes
 <!-- wb:readme parcours -->
 | Parcours | Pour qui | Exercices | Temps total | À 10 h par semaine |
 |---|---|---|---|---|
-| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2032 | ≈ 839 h | ≈ 84 semaines |
-| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1313 | ≈ 502 h | ≈ 50 semaines |
-| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 816 | ≈ 495 h | ≈ 49 semaines |
-| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 893 | ≈ 661 h | ≈ 66 semaines |
+| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2033 | ≈ 821 h | ≈ 82 semaines |
+| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1314 | ≈ 490 h | ≈ 49 semaines |
+| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 816 | ≈ 476 h | ≈ 48 semaines |
+| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 894 | ≈ 643 h | ≈ 64 semaines |
 
 Les temps comptent la lecture (livre et fiche), les exercices, les corrigés des prérequis hors parcours, les flashcards, les synthèses, les mini-projets et le projet final, communs aux quatre parcours (détail : [`docs/PARCOURS.md`](docs/PARCOURS.md), généré par `python tools/syllabus.py build`).
 <!-- wb:end parcours -->
@@ -119,12 +119,12 @@ Préfère la commande du chapitre (`python -m pytest tests/test_ch18_backward.py
 <!-- wb:readme chiffres -->
 | | |
 |---|---|
-| **Exercices** | **2 032** : 1 937 dans les 39 chapitres (0A, 0B, 1 à 29, B1 à B8), 82 dans les 6 examens blancs, 13 étapes du projet final |
-| **Par type** | 🧠 448 · 🔁 114 · ✏️ 252 · ∂ 71 · 🔨 197 · 📦 191 · 🔬 118 · 🔮 87 · 🐛 50 · 📈 47 · 🧮 37 · 🗣️ 45 · ⚖️ 39 · 📄 34 · 🎨 27 · 🏆 39 · 💼 190 · 🛠️ 46 |
-| **Vérifications automatiques** | 5 736 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
-| **Tests** | **6 193 tests** pytest : 5 003 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 190 pour l'outillage du workbook |
+| **Exercices** | **2 033** : 1 938 dans les 39 chapitres (0A, 0B, 1 à 29, B1 à B8), 82 dans les 6 examens blancs, 13 étapes du projet final |
+| **Par type** | 🧠 448 · 🔁 114 · ✏️ 252 · ∂ 71 · 🔨 197 · 📦 191 · 🔬 118 · 🔮 87 · 🐛 50 · 📈 47 · 🧮 37 · 🗣️ 45 · ⚖️ 39 · 📄 34 · 🎨 27 · 🏆 39 · 💼 190 · 🛠️ 47 |
+| **Vérifications automatiques** | 5 743 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
+| **Tests** | **6 235 tests** pytest : 5 003 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 232 pour l'outillage du workbook |
 | **Notebooks** | 110 : 78 dans les chapitres (exercices et solutions exécutées), 14 pour les examens blancs, 15 pour les mini-projets et le projet final, 3 pour la mise en place |
-| **Flashcards** | 844 cartes en 39 sous-paquets Anki |
+| **Flashcards** | 827 cartes en 39 sous-paquets Anki |
 | **mylearn** | 38 modules, 273 fonctions et classes publiques aux signatures figées |
 | **Index et glossaire** | 1 568 notions et 1 606 renvois, 1 264 termes au glossaire |
 

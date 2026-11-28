@@ -657,7 +657,7 @@
   {
    "id": "22.3",
    "type": "✏️",
-   "title": "Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM",
+   "title": "Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM",
    "stars": 2,
    "minutes": 20,
    "gpu": false,
@@ -1559,7 +1559,7 @@
   "Rôle de la température en génération de texte"
  ],
  "pro_skill": "Mesurer proprement des performances (benchmark reproductible)",
- "flashcards": 25,
+ "flashcards": 18,
  "reading_minutes": 300,
  "generation_sessions": 2,
  "notes": "Composition standard respectée : 🧠 12, 🔁 3, ✏️/∂ 7, 🔨/📦 10, 🔬 2, 🔮 2, 🐛 1, 📈 1, 🧮 1, 🗣️ 1, ⚖️ 1, 📄 1, 🏆 1, 💼 5, 🛠️ 1. mylearn : les poids des cellules suivent la convention mylearn des couches denses (n_in, n_out) et z = x @ W + b, donc W_ih = weight_ih.T de PyTorch ; l'ordre des portes (i, f, g, o pour le LSTM, r, z, n pour le GRU) et les deux vecteurs de biais (b_ih, b_hh) sont ceux de PyTorch, ce qui permet de copier les poids de l'oracle et de retrouver exactement le nombre de paramètres de nn.LSTM (écart avec le décompte du livre à un biais : exploité dans l'✏️ de comptage). Ajouts à l'esquisse : lstm_forward et gru_cell_forward (GRU décrit en §22.7.2, peu coûteux une fois le LSTM écrit), make_sequence_pairs (entraînement many-to-many, réutilisé au ch. 24 pour les séquences retournées et la génération) et temperature_softmax (sert l'✏️ et le 🔮 sur la température). Pas de rétropropagation from scratch : la BPTT est traitée sur papier (∂) et mesurée avec autograd (🔬). sequences.build_vocab accepte des caractères ou des mots (max_size, unk_token) pour la génération mot par mot du ch. 24 (8 000 mots + token inconnu). Séries : taches solaires mensuelles SILSO (≈ 3 300 points) et sinus bruité (wb.synth.noisy_sine) ; normalisation avec mylearn.preprocessing (ch. 12) ajustée sur la partie ancienne de la série. Budget CPU (FAST_MODE) estimé ≈ 8 min : générateur sur 200 000 caractères, 2 epochs, LSTM de 128 ; les versions complètes du générateur et de la comparaison Holmes/Verne dépassent 15 min sur CPU (🚀). Le livre utilise la prédiction du caractère le plus probable : le notebook compare avec l'échantillonnage (température), qui évite les boucles répétitives. Le CNN-LSTM du livre (vidéo d'une balle, 9 classes) est recréé avec des vidéos synthétiques de 16 images 32×32 et 3 classes (monte, descend, palier) pour tenir sur CPU. Point de vigilance pour la fiche : l'explication du livre sur l'efficacité du LSTM (« activation linéaire ») est remplacée par celle du chemin additif (∂ dédié). Parcours rapide ≈ 40 % du temps d'exercices."

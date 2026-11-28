@@ -828,7 +828,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 16.23 🔬 Activations à travers 20 couches selon l'initialisation ★★★ 45 min
 - [ ] 16.24 🏆 Défi : garder vivant un réseau ReLU de 50 couches ★★★ 60 min
 - [ ] 16.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (18 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 16 -->
 
 <!-- wb:section 17 -->
@@ -1002,7 +1002,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP4 -->
 
 <!-- wb:section 21 -->
-## 21 — Réseaux convolutifs (CNN) ⏱️ 29 h
+## 21 — Réseaux convolutifs (CNN) ⏱️ 20 h
 
 - [ ] 21.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 21.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1020,14 +1020,14 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 21.12 🔨 conv_output_size et pad2d ★★ 30 min
 - [ ] 21.13 🔮 Prédire où une image CIFAR-10 « jaunit » ★ 10 min
 - [ ] 21.14 🔨 im2col : la vue « œil de mouche » ★★ 30 min
-- [ ] 21.15 🔨 conv2d : stride, padding, dilatation et groupes ★★★ 90 min
+- [ ] 21.15 🔨 conv2d : stride, padding, dilatation et groupes ★★★ 45 min
 - [ ] 21.16 🛠️ Tests pytest paramétrés pour conv2d ★★ 20 min
-- [ ] 21.17 🎨 Reproduire la chasse aux rayures verticales (Fig. 21.14) ★★ 20 min
+- [ ] 21.17 🎨 Reproduire la chasse aux rayures verticales ★★ 20 min
 - [ ] 21.18 🔨 max_pool2d et avg_pool2d ★★ 25 min
 - [ ] 21.19 📦 Flou, Sobel, netteté : des filtres faits main avec F.conv2d ★★ 20 min
-- [ ] 21.20 🔮 Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres ★★ 15 min
-- [ ] 21.21 🎨 Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23) ★★★ 45 min
-- [ ] 21.22 📦 Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST ★★★ 45 min
+- [ ] 21.20 🔮 Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres ★ 15 min
+- [ ] 21.21 🎨 Le détecteur de visage hiérarchique ★★★ 45 min
+- [ ] 21.22 📦 Le convnet MNIST classique en PyTorch, sur Fashion-MNIST ★★★ 45 min
 - [ ] 21.23 📈 Diagnostiquer les courbes et la matrice de confusion du CNN ★★ 25 min
 - [ ] 21.24 🐛 Le CNN dont les formes ne passent pas ★★ 20 min
 - [ ] 21.25 🔬 Briser la symétrie : filtres identiques, aléatoires ou He ★★ 25 min
@@ -1036,20 +1036,20 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 21.28 📦 Ce qu'un filtre cherche : montée de gradient sur l'entrée ★★★ 45 min
 - [ ] 21.29 📦 Attaque FGSM contre ton CNN Fashion-MNIST ★★★ 40 min
 - [ ] 21.30 🔨 conv_transpose2d par insertion de zéros ★★★ 50 min
-- [ ] 21.31 🔨 conv2d_backward : rétropropager à travers une convolution ★★★★ 100 min
+- [ ] 21.31 🔨 conv2d_backward : rétropropager à travers une convolution ★★★★ 70 min
 - [ ] 21.32 🏆 Défi Fashion-MNIST : au moins 92 % avec moins de 100 000 paramètres ★★★★ 120 min
 - [ ] 21.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 21 -->
 
 <!-- wb:section 22 -->
-## 22 — Réseaux récurrents (RNN, LSTM, GRU) ⏱️ 23 h
+## 22 — Réseaux récurrents (RNN, LSTM, GRU) ⏱️ 18 h
 
 - [ ] 22.Q1–Q12 🧠 Quiz (12 questions, 35 min)
 - [ ] 22.R1–R3 🔁 Rappels (3 questions, 15 min)
 - [ ] 22.1 ✏️ Combien de fenêtres ? Températures, taches solaires et Holmes ★ 10 min
 - [ ] 22.2 ✏️ Dérouler à la main une cellule RNN scalaire sur trois pas ★★ 15 min
-- [ ] 22.3 ✏️ Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM ★★ 20 min
+- [ ] 22.3 ✏️ Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM ★★ 20 min
 - [ ] 22.4 ✏️ Un pas de LSTM à la main ★★ 25 min
 - [ ] 22.5 ✏️ Softmax avec température à la main ★ 10 min
 - [ ] 22.6 ∂ Pourquoi le gradient s'évanouit : un produit de dérivées de tanh ★★★ 35 min
@@ -1077,21 +1077,21 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 22.28 📦 CNN-LSTM : la balle monte-t-elle ou descend-elle ? ★★★ 50 min
 - [ ] 22.29 🏆 Défi taches solaires : battre la persistance de 20 % à six mois ★★★★ 120 min
 - [ ] 22.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 22 -->
 
 <!-- wb:section 23 -->
-## 23 — PyTorch en pratique 1 : du dataset au modèle sauvegardé ⏱️ 20 h
+## 23 — PyTorch en pratique 1 : du dataset au modèle sauvegardé ⏱️ 16 h
 
 - [ ] 23.Q1–Q12 🧠 Quiz (12 questions, 34 min)
 - [ ] 23.R1–R3 🔁 Rappels (3 questions, 15 min)
 - [ ] 23.1 ✏️ Remodeler 12 éléments : indices et ordre de lecture ★ 10 min
 - [ ] 23.2 ✏️ De NHWC à NCHW : où atterrit chaque pixel ? ★★ 15 min
-- [ ] 23.3 ✏️ 623 290 paramètres : refaire le compte du livre ★ 10 min
+- [ ] 23.3 ✏️ 623 290 paramètres : refaire le compte ★ 10 min
 - [ ] 23.4 ✏️ Une cross-entropy à la main : indice de classe ou one-hot ★★ 20 min
 - [ ] 23.5 ✏️ Batches par epoch et nombre de mises à jour ★ 10 min
 - [ ] 23.6 ✏️ Early stopping à la main : patience et min_delta ★★ 15 min
-- [ ] 23.7 ✏️ Plannings de learning rate : le planning du livre avec LambdaLR ★★ 20 min
+- [ ] 23.7 ✏️ Plannings de learning rate : un planning de Keras avec LambdaLR ★★ 20 min
 - [ ] 23.8 🧮 Fermi : durée d'une epoch et poids d'un checkpoint ★★ 20 min
 - [ ] 23.9 🗣️ Pourquoi le prétraitement doit voyager avec le modèle ★ 10 min
 - [ ] 23.10 ⚖️ Réutiliser un modèle pré-entraîné : licence, données d'origine, biais hérités ★★ 20 min
@@ -1100,7 +1100,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 23.13 📦 Charger et regarder Fashion-MNIST ★★ 20 min
 - [ ] 23.14 🔮 Oublier la conversion en float ou la normalisation : erreur ou entraînement lent ? ★ 10 min
 - [ ] 23.15 📦 Tout le prétraitement au même endroit : découpage stratifié, float32, normalisation, DataLoader ★★ 30 min
-- [ ] 23.16 📦 Le MLP du livre avec nn.Sequential et nn.Flatten ★ 15 min
+- [ ] 23.16 📦 Le MLP de référence avec nn.Sequential et nn.Flatten ★ 15 min
 - [ ] 23.17 🐛 Trois bugs d'inférence : eval() oublié, gradients calculés pour rien (inference_mode), chargement non sûr (weights_only) ★★ 25 min
 - [ ] 23.18 📦 Ta fonction fit() : boucle, validation et historique ★★★ 45 min
 - [ ] 23.19 📈 Lire l'historique : 3 epochs, puis 50 ★★ 20 min
@@ -1114,8 +1114,9 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 23.27 🔬 Patience de l'early stopping : 1, 3 ou 10 ★★ 20 min
 - [ ] 23.28 🛠️ Rédiger la fiche modèle ★★ 20 min
 - [ ] 23.29 🏆 Défi reproductibilité : un MLP Fashion-MNIST à au moins 88 % dont l'accuracy varie de moins de 0,5 point sur 5 graines, en moins de 3 min de CPU ★★★★ 90 min
+- [ ] 23.30 🛠️ Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme ★ 15 min
 - [ ] 23.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (22 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 23 -->
 
 <!-- wb:section 24 -->
