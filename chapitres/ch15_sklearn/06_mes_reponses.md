@@ -126,7 +126,7 @@
 - e) :
 
 
-### 15.R2 — Ch. 12 : où ajuster le scaler dans une validation croisée ?
+### 15.R2 — Ch. 13 : le meilleur seuil d'un arbre, de mémoire
 
 - a) :
 - b) :
@@ -236,7 +236,7 @@ Démarche (nombre d'entraînements, minutes, jours ; puis les probabilités) :
 - g) :
 - h) :
 
-Dans ta copie (le calcul du livre, et les hypothèses fragiles) :
+Dans ta copie (l'estimation des « 54 jours », et les hypothèses fragiles) :
 
 
 ### Ex 15.6 — Le Pipeline expliqué en 5 lignes

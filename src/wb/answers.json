@@ -30208,6 +30208,9 @@
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.18g": {
+      "alt_coarse": [
+        "25b17337c93826336d84210514a259b4f05299622c73e132bf706bc0b938e0cb"
+      ],
       "decimals": 4,
       "hash": "997576d344f74461baf31466f54e71f3c50e1d6d12a3d84b51457721288b6914",
       "hash_coarse": "e7ba3ed8ccafece5c063f963ece68efc4c1375eab8ba628911ec88ae9ee90ec3",
@@ -31388,7 +31391,7 @@
       "hash": "864089caf60c119af78b35f86901cae462e28c2083b05956da11600f803f36dc",
       "kind": "bool",
       "mistakes": {
-        "684826c91301e3ea10b72b0f9d59652d62e66be2f9e896950371febb60fc60b2": "relis le §15.1 : quel chemin le livre choisit-il pour ce chapitre ?"
+        "684826c91301e3ea10b72b0f9d59652d62e66be2f9e896950371febb60fc60b2": "relis le §15.1 : de quel côté ce chapitre te fait-il passer, coder ou utiliser la bibliothèque ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31734,7 +31737,7 @@
       "mistakes": {
         "a595ec772b40236b3c5a946c1089f26dd958eeb6256d82cbc41f58b18bd2222e": "la PCA est-elle linéaire ?",
         "f5f93e80c4acf8078b0c1d05c0c08ccdb51592164ef6986a7f48206f230620e1": "diviser une feature par son écart-type, est-ce une PCA ou une standardisation ?",
-        "f84d4d9a4c97e04728b52844087239bf72d04b41b9771676cc9e735a3ac2c5b0": "la PCA garde-t-elle des features d'origine ? Relis l'encadré ⚠️ du §15.7"
+        "f84d4d9a4c97e04728b52844087239bf72d04b41b9771676cc9e735a3ac2c5b0": "la PCA garde-t-elle des features d'origine ? Relis le piège sur la PCA du §15.5"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31742,7 +31745,7 @@
       "hash": "b5fc30cb7af18bc8b845e0808c3843bc67b3d802697aedb3564328d9c83855ef",
       "kind": "bool",
       "mistakes": {
-        "d6e664b24ac02fab3f00316f7e586efe20ed55e585120b852664f5c9afd994ac": "relis l'encadré ⚠️ du §15.7 : la PCA supprime-t-elle des features d'origine ?"
+        "d6e664b24ac02fab3f00316f7e586efe20ed55e585120b852664f5c9afd994ac": "relis le piège sur la PCA du §15.5 : la PCA supprime-t-elle des features d'origine ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31750,7 +31753,7 @@
       "hash": "5cdaddf8cd6f08dcfe7db729bd9cd46dcab75567c855aa15234ed03fcba33a62",
       "kind": "bool",
       "mistakes": {
-        "1fb426f759d0cf4372cacfd3f6ee320e462c60e42d766ac40c73d4f04cd456cd": "relis ce que fait whiten=True dans l'encadré ⚠️ du §15.7"
+        "1fb426f759d0cf4372cacfd3f6ee320e462c60e42d766ac40c73d4f04cd456cd": "relis ce que fait whiten=True dans le piège sur la PCA du §15.5"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31774,7 +31777,7 @@
       "hash": "2e7a17e41a876ef07e1d6ad5fe3985c1976ed48db32b28551c80d2c5163ff328",
       "kind": "bool",
       "mistakes": {
-        "84cab6730dfe86ab797df0c3e3eb37f54dbd4877308af01ec02921f67850c08f": "relis le §15.8 : comment s'utilise un ensemble dans scikit-learn ?"
+        "84cab6730dfe86ab797df0c3e3eb37f54dbd4877308af01ec02921f67850c08f": "relis le §15.5 : comment s'utilise un ensemble dans scikit-learn ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31782,9 +31785,9 @@
       "hash": "e6cde4bd876a9a3a5cc76699e912c3216b460f8a0d7e04cc4d10bf5bf28d7913",
       "kind": "str",
       "mistakes": {
-        "0f2410b08c9d9134134f05aaa818f1afdb0c661e91866bab69ebc1626b08d475": "relis l'encadré 🕰️ du §15.8 : le nom de l'argument du modèle de base",
-        "8fb1e2c604487df43a56410ceb0dba7e72fea47b8329cbc48de55505109958f0": "algorithm choisissait la variante de boosting : relis l'encadré 🕰️ du §15.8",
-        "fe6e8c3a87326350fb10431ee8c1710a2d26034d46808e3b9270a4c1d5daad95": "relis l'encadré 🕰️ du §15.8 : que devient base_estimator en 1.6 ?"
+        "0f2410b08c9d9134134f05aaa818f1afdb0c661e91866bab69ebc1626b08d475": "relis le tableau du §15.5 : le nom de l'argument du modèle de base",
+        "8fb1e2c604487df43a56410ceb0dba7e72fea47b8329cbc48de55505109958f0": "algorithm choisissait la variante de boosting : relis le piège sur n_estimators du §15.5",
+        "fe6e8c3a87326350fb10431ee8c1710a2d26034d46808e3b9270a4c1d5daad95": "relis le piège sur n_estimators du §15.5 : que devient base_estimator en 1.6 ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31793,8 +31796,8 @@
       "kind": "str",
       "mistakes": {
         "1fd7de2848d8f3b0d6dcfa81a9ee5394bd5bf1b884a0b587fa6632ddd3e0d379": "AdaBoost de scikit-learn part-il d'un modèle linéaire par défaut ?",
-        "3db096ce2a21f7fa4943a21c004039e887b84f9f87838ec96a3d6b68dbf821ea": "relis le code du §15.8 : quel est le modèle par défaut ?",
-        "9e69bb8b41c956b5047a10eab96823bc9e4702af77597e2de0bfb2733a2f6eaa": "le livre passe un RidgeClassifier, mais quel est le défaut ?"
+        "3db096ce2a21f7fa4943a21c004039e887b84f9f87838ec96a3d6b68dbf821ea": "relis le tableau du §15.5 : quel est le modèle par défaut ?",
+        "9e69bb8b41c956b5047a10eab96823bc9e4702af77597e2de0bfb2733a2f6eaa": "RidgeClassifier se passe à la main, mais quel est le défaut ? Relis le tableau du §15.5"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31802,7 +31805,7 @@
       "hash": "7f55617e4a00036305b77f2fa8ac8674fe92ec4393905c7787c71b132e54afde",
       "kind": "bool",
       "mistakes": {
-        "af6d0fe23450e062f5a2325f5d8bf7db03a66fb16411e1b3600dc021a9c1976f": "relis l'encadré ⚠️ du §15.8 : n_estimators est-il un nombre exact ?"
+        "af6d0fe23450e062f5a2325f5d8bf7db03a66fb16411e1b3600dc021a9c1976f": "relis le piège sur n_estimators du §15.5 : n_estimators est-il un nombre exact ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31810,7 +31813,7 @@
       "hash": "1eb0e016efe15c536d0baafa5a5338f427711e4b6ff37d02d4290715a06b27ab",
       "kind": "str",
       "mistakes": {
-        "a14c2cac3e064e598429b671e32d90a1ac81d578c2ea6548876f861fd745b848": "relis l'encadré ⚠️ du §15.8 : AdaBoost donne-t-il le même poids à tous ses membres ?",
+        "a14c2cac3e064e598429b671e32d90a1ac81d578c2ea6548876f861fd745b848": "relis le piège sur n_estimators du §15.5 : AdaBoost donne-t-il le même poids à tous ses membres ?",
         "f7776618c563b02925b0e3ef5aabfdd17b69fae44f32811e0b09e683489ec1d4": "moyenner des probabilités à poids égaux, est-ce le vote d'AdaBoost ? Relis le ch. 14"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
@@ -31910,7 +31913,7 @@
       "hash": "9fad94485448dac6b0fc11901b2c4d69d20cc8f50b5d3d21c3b623bf3634567c",
       "kind": "bool",
       "mistakes": {
-        "4c07c37d189333204972a69ff139e5d99c21716bde3a35fa458a4403734b07d0": "relis le §15.9.5 : quel objet termine le pipeline du livre ?"
+        "4c07c37d189333204972a69ff139e5d99c21716bde3a35fa458a4403734b07d0": "relis le §15.9.5 et la carte du chapitre : quel objet termine le pipeline ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -32023,51 +32026,63 @@
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.R2a": {
-      "hash": "863b05c0c95c30eb140cad0eadee7cff98367aa8bfffcae4c5ac26d9b4788892",
-      "kind": "bool",
+      "decimals": 4,
+      "hash": "06aa8dbd07d6acdfcaba16d25bf7bea46b267a4837894dc214b65b57e813447d",
+      "hash_coarse": "8804389cc2aff9e91f4f381a9d9cc13b50a9d755694f3ed1233ed2cf85725ed6",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "2232cd57aea1842baa4374412884f91ff944fabe3c0531e4715bf88ecdf102fb": "relis le §12.10 : les folds de validation ont-ils servi au calcul de la moyenne et de l'écart-type ?"
+        "bc41cf74d19b1f1d5a66f7c460c01372c017e29b99c767c8e164a173b61c4070": "c'est la part de la classe 1 (ou le taux d'erreur de la majorité) : Gini vaut 1 moins la somme des carrés des parts"
       },
+      "sign": 1,
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.R2b": {
-      "hash": "e3361e6a6c2d4bb5a4d500d3289d9f7b394b5d8ac6ce3e3e66f1769ab0b62f3e",
-      "kind": "str",
+      "hash": "c6a772062218295414d453519fada6adb254db5edecf137e9691acce3ebe81f1",
+      "kind": "int",
+      "magnitude": 0,
       "mistakes": {
-        "19f37b54f60474da4f6a76b773bb5073c01df0e94e58a2f276450db163d0e16b": "tout le dataset contient le fold de validation : est-ce permis ?",
-        "93d8297ddf974585bc1c3ae813b99774aafbdfbd5fad72c75f0366f28351b3d7": "apprendre le scaler sur le fold qu'on va noter, est-ce honnête ?",
-        "f9e74ba431053ad557e07edbbc77f4639c4f934cd26637228d1b6b491a088b7d": "le test final sert-il pendant la validation croisée ?"
+        "dea00dcc2db18599b2e54df3d920961506cba5d865fc4b5438574e9d74de71d3": "les seuils tombent ENTRE deux valeurs consécutives : avec six valeurs distinctes, combien d'intervalles ?"
       },
+      "sign": 1,
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.R2c": {
-      "decimals": 2,
-      "hash": "9293a2cb53eceba7989ac21f24aae11fca0985237a04d6a6892c4489e0a19857",
-      "hash_coarse": "1766d436360014516a45e5cef4253a6f7cb378ab76241880c74a8a3ff502e4cc",
+      "decimals": 1,
+      "hash": "8ac3082e2aab23f1dd7f3b4ba8d80f3dac20d7f46e2dc0434805053e4e67cf4a",
+      "hash_coarse": "f6db118181b281014649933ca1a252ae4389f6f11f311d483440d0cab5fabc05",
       "kind": "float",
       "magnitude": 0,
       "mistakes": {
-        "5a11da8185698806b5f7c04106dbc8e1cccafb8bff12d537e141ac4804c53462": "retire la moyenne, puis divise par l'écart-type",
-        "67baffad611d5c235f9e5e5daa56d33dc4b753b613661c7dea14e468408b1ed8": "un z-score se calcule en retirant la moyenne : as-tu retiré 50 ?",
-        "bc0d8e8ff3fd2ab26d2115b09a81416b348644ade01285fb9534f5e3037032d6": "divise par l'écart-type, pas par la variance"
+        "1766d436360014516a45e5cef4253a6f7cb378ab76241880c74a8a3ff502e4cc": "1,5 laisse cinq exemples mélangés à droite : calcule l'impureté pondérée",
+        "41d1b500d078bfaa19f4612f826295ad5755cb101b54a059e7e1728db584504a": "as-tu trié les exemples par x avant de chercher le seuil ?",
+        "f13055323ef792697496b2e1c0bb462f7f8e711c26c255c8d1524af35684756c": "5,5 isole un exemple pur, mais l'autre enfant reste mélangé : compare les impuretés pondérées"
       },
       "sign": 1,
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.R2d": {
-      "hash": "4fd9959dc8fcb4e0238f5f30df25801bfb5f263f66ec8bd26b152953008e5d82",
-      "kind": "bool",
+      "decimals": 4,
+      "hash": "455fa0ddc537139d5fa4b7b6565874c5e7aa62090e886e76a9282a333b75e116",
+      "hash_coarse": "418fbb4bc05d4479a14625fefe82a650f98ee9338e751aeda47a5f79c690a653",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "855b98cc14d2aa193ef8c87394a6a27bba583bb286a2571307d887903fa11d79": "relis la fin du §15.9.7 : qu'a montré l'expérience du ch. 8 sur du bruit pur ?"
+        "1b4503f149d88e8706697b4d7fa7496b4efd864315ee718c2206ef1b14685436": "c'est l'impureté de l'enfant mélangé seul : pondère-la par la part des exemples qu'il reçoit (3 sur 6)"
       },
+      "sign": 1,
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.R2e": {
-      "hash": "57cf781078f7ec0cf3ccbed33eeb15feedc7f63f68baabfc0e3d588655938543",
-      "kind": "str",
+      "decimals": 4,
+      "hash": "94114141433d239c4eafa140d5de3f9c9c1af1dc956752b53444b210bd3a66ea",
+      "hash_coarse": "61354880541e74f50b9fe24c212c99497a034f35eb701a22f34fb3dd074c3edf",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "83a78bcc7982eb0319b91bb5631eacd59f38eafe277d480473a92204e3727948": "le logarithme d'une valeur dépend-il des autres lignes ?"
+        "7bd39ebbeb464a335d7acc72788c2ba1a0917462a756ca73ab99f46e3456c8fc": "le gain est l'impureté de la racine MOINS l'impureté pondérée des enfants"
       },
+      "sign": 1,
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
     "15.R3a": {

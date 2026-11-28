@@ -1694,12 +1694,12 @@ def draw_grid_random(ax, n_iter=16, surface="seul h1 compte"):
     grid_best = score(*np.meshgrid(values, values)).max()
     gains = np.array([score(*np.random.default_rng(seed).random((n_iter, 2)).T).max() - grid_best
                       for seed in range(200)])
-    ax.hist(np.clip(gains, -0.6, 0.6), bins=np.linspace(-0.6, 0.6, 49), color=wb.plot.CATEGORICAL[0])
+    ax.hist(gains, bins=np.linspace(-1, 1, 41), color=wb.plot.CATEGORICAL[0])
     ax.axvline(0, color="black", lw=1.2)
-    ax.set_xlim(-0.6, 0.6)
+    ax.set_xlim(-1, 1)
     ax.set_ylim(0, 200)
     ax.set(xlabel="hasard − grille (meilleur score)", ylabel="recherches (sur 200)",
-           title=f"{surface}, n_iter = {n_iter} : le hasard gagne {100 * np.mean(gains > 0):.0f} %")
+           title=f"le hasard gagne {100 * np.mean(gains > 0):.0f} %")
 
 
 wbw.explore(draw_grid_random, n_iter=[4, 9, 16, 25, 36, 49, 64], surface=list(SURFACES_20W),
@@ -2743,7 +2743,7 @@ Dans tes notes : pourquoi le meilleur seuil est-il si loin de 0,5 ? Compare c) e
                      "scores de `MODEL_25` sur la validation, avec les coûts de l'énoncé (un faux négatif à 10, un faux "
                      "positif à 1). Fais glisser le seuil : regarde la matrice 2 × 2 se remplir, la precision et le "
                      "recall s'échanger, le point courant parcourir les courbes ROC et precision-recall, et le coût "
-                     "moyen passer par son minimum près de la marque t*, loin de 0,5. Elle s'affiche quand ta réponse "
+                     "moyen passer par son minimum vers 0,1 (la marque t*, calculée sur des densités lissées, tombe un peu plus haut), loin de 0,5. Elle s'affiche quand ta réponse "
                      "c) est écrite."),
               ("code", WIDGET_25)],
        note="Au seuil 0,5, le coût de test vaut 1 249 : le modèle ne trouve que 12 % des positifs (recall 0,121), et chaque oubli coûte 10. Sur la validation, le coût est le plus bas au seuil 0,11 (347) ; sur le test, ce seuil coûte 736, avec un recall de 0,730 et une precision de 0,224. La théorie, pour des probabilités calibrées : prédire 1 quand $10\\,p > 1 \\times (1 - p)$, soit $p > 1/11 \\approx 0{,}0909$. Le seuil 0,11 en est proche parce qu'une régression logistique est à peu près calibrée, sans lui être égal (630 exemples de validation, et des probabilités pas tout à fait calibrées). `TunedThresholdClassifierCV` a choisi 0,138 par validation croisée sur les 2 100 exemples, en réentraînant le modèle dans chaque fold, puis l'a réentraîné sur tout : coût de test 759, proche de 736 (quelques erreurs d'écart sur 900 exemples). Variante : avec un faux négatif à 5, le seuil théorique passe à 1/6 et celui de la validation à 0,15."),
@@ -2915,7 +2915,8 @@ joblib.dump(model_0, path_0)                                    # the whole pipe
 again_0 = joblib.load(path_0)
 print(f"test accuracy of the reloaded pipeline: {again_0.score(X_test_0, y_test_0):.3f} · "
       f"same predictions as before saving: {bool((again_0.predict(X_test_0) == model_0.predict(X_test_0)).all())}")
-print(model_0)'''
+print("the pipeline:", " → ".join(model_0.named_steps), "· branches of the ColumnTransformer:",
+      [name for name, *_ in model_0[0].transformers_])'''
 
 
 def teaser_cells() -> list:
@@ -2924,7 +2925,7 @@ def teaser_cells() -> list:
                "Le fichier brut des manchots (du texte, des nombres, des valeurs manquantes), un `ColumnTransformer` qui "
                "prépare chaque type de colonne, une régression logistique au bout, le tout dans **un** pipeline, "
                "entraîné, sauvegardé dans un fichier puis rechargé : une vingtaine de lignes, une seconde. Exécute, "
-               "puis lis l'affichage du pipeline : c'est la carte du chapitre.\n\n"
+               "puis compare les noms des étapes à la carte du chapitre (la figure en tête de fiche).\n\n"
                "> À la fin du chapitre, tu auras écrit ceci toi-même (15.28, 15.30), tu sauras le régler sans fuite "
                "par une recherche évaluée en validation croisée imbriquée (15.24), et choisir son seuil d'après le coût "
                "des erreurs (15.25)."),

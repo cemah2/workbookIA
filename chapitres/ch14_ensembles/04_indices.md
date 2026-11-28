@@ -286,7 +286,7 @@ a) Exemple 0 : la classe 1 est prédite par les votants 1 (poids 1) et 2 (poids 
 
 </details>
 
-### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️ (facultatif)
+### Ex 14.2 — Additionner les voix de trois droites, région par région (facultatif) ✏️
 
 <details><summary>Indice 1</summary>
 
