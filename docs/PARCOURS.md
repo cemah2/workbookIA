@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2028 | 659 h | 0 (0,0 h) | 158 h | 94 h | **912 h** |
-| [Parcours rapide](#rapide) | 1312 | 321 h | 58 (7,4 h) | 127 h | 94 h | **550 h** |
-| [Parcours orienté maths](#maths) | 814 | 311 h | 9 (0,4 h) | 158 h | 94 h | **564 h** |
-| [Parcours orienté code](#code) | 890 | 458 h | 187 (19 h) | 158 h | 94 h | **730 h** |
+| [Parcours complet](#complet) | 2029 | 655 h | 0 (0,0 h) | 155 h | 94 h | **904 h** |
+| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 125 h | 94 h | **547 h** |
+| [Parcours orienté maths](#maths) | 814 | 309 h | 9 (0,4 h) | 155 h | 94 h | **558 h** |
+| [Parcours orienté code](#code) | 891 | 456 h | 186 (19 h) | 155 h | 94 h | **724 h** |
 
-À 10 h par semaine : complet ≈ 91 semaines, rapide ≈ 55 semaines.
+À 10 h par semaine : complet ≈ 90 semaines, rapide ≈ 55 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2028 exercices, 659 h d'exercices, ≈ 912 h au total.**
+**2029 exercices, 655 h d'exercices, ≈ 904 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -43,10 +43,10 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 ### Partie II · Concepts
 
 - **7** Classification (49 ex., 15 h) : 7.Q1–Q11, 7.R1–R3, 7.1–4, 7.7–20, 7.22–31, 7.E1–E4 · 7.5 (facultatif), 7.6 (facultatif), 7.21 (facultatif)
-- **8** Entraînement et test (46 ex., 13 h) : 8.Q1–Q11, 8.R1–R3, 8.1–27, 8.E1–E5
+- **8** Entraînement et test (47 ex., 13 h) : 8.Q1–Q11, 8.R1–R3, 8.1–27, 8.E1–E5 · 8.28 (facultatif)
 - **9** Overfitting et underfitting (50 ex., 13 h) : 9.Q1–Q10, 9.R1–R3, 9.1–5, 9.8–24, 9.28–31, 9.E1–E5 · 9.Q11 (facultatif), 9.6 (facultatif), 9.7 (facultatif), 9.25 (facultatif), 9.26 (facultatif), 9.27 (facultatif)
-- **10** Neurones (41 ex., 11 h) : 10.Q1–Q9, 10.R1–R3, 10.1–25, 10.E1–E4
-- **11** Apprentissage et raisonnement (46 ex., 13 h) : 11.Q1–Q12, 11.R1–R3, 11.1–27, 11.E1–E4
+- **10** Neurones (41 ex., 10 h) : 10.Q1–Q2, 10.Q4–Q9, 10.R1–R3, 10.1–6, 10.8–10, 10.12–25, 10.E1–E4 · 10.Q3 (facultatif), 10.7 (facultatif), 10.11 (facultatif)
+- **11** Apprentissage et raisonnement (46 ex., 11 h) : 11.Q1–Q6, 11.Q9–Q10, 11.R1–R3, 11.1–2, 11.4, 11.6–13, 11.17–27, 11.E1–E4 · 11.Q7 (facultatif), 11.Q8 (facultatif), 11.Q11 (facultatif), 11.Q12 (facultatif), 11.3 (facultatif), 11.5 (facultatif), 11.14 (facultatif), 11.15 (facultatif), 11.16 (facultatif)
 - **CP2** Checkpoint II — Concepts (13 ex., 1,9 h) : CP2.1–13
 
 ### Partie III · ML classique
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1312 exercices, 321 h d'exercices, ≈ 550 h au total.**
+**1312 exercices, 320 h d'exercices, ≈ 547 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -127,13 +127,13 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 - **7** Classification (32 ex., 8,4 h) : 7.Q1–Q11, 7.R1–R3, 7.1, 7.3, 7.8, 7.10–14, 7.17–18, 7.25–26, 7.28–29, 7.E1–E4
   - corrigés à lire : 7.7, 7.20, 7.23
-- **8** Entraînement et test (33 ex., 8,2 h) : 8.Q1–Q11, 8.R1–R3, 8.1, 8.3, 8.7, 8.9, 8.11, 8.13–14, 8.16, 8.18, 8.21–22, 8.24–26, 8.E1–E5
+- **8** Entraînement et test (33 ex., 7,9 h) : 8.Q1–Q11, 8.R1–R3, 8.1, 8.3, 8.7, 8.9, 8.11, 8.13–14, 8.16, 8.18, 8.21–22, 8.24–26, 8.E1–E5
   - corrigés à lire : 8.23
 - **9** Overfitting et underfitting (33 ex., 7,5 h) : 9.Q1–Q10, 9.R1–R3, 9.1, 9.5, 9.8–9, 9.12, 9.14–18, 9.20–23, 9.E1–E5 · 9.Q11 (facultatif)
   - corrigés à lire : 9.2–3, 9.11, 9.24
-- **10** Neurones (26 ex., 4,5 h) : 10.Q1–Q9, 10.R1–R3, 10.1, 10.3–4, 10.8, 10.12–14, 10.18–19, 10.21, 10.E1–E4
+- **10** Neurones (26 ex., 4,4 h) : 10.Q1–Q2, 10.Q4–Q9, 10.R1–R3, 10.1, 10.3–4, 10.8, 10.12–14, 10.18–19, 10.21, 10.E1–E4 · 10.Q3 (facultatif)
   - corrigés à lire : 10.2, 10.6
-- **11** Apprentissage et raisonnement (29 ex., 5,0 h) : 11.Q1–Q12, 11.R1–R3, 11.2–3, 11.7–10, 11.17, 11.19–21, 11.E1–E4
+- **11** Apprentissage et raisonnement (29 ex., 4,5 h) : 11.Q1–Q6, 11.Q9–Q10, 11.R1–R3, 11.2, 11.7–10, 11.17, 11.19–21, 11.E1–E4 · 11.Q7 (facultatif), 11.Q8 (facultatif), 11.Q11 (facultatif), 11.Q12 (facultatif), 11.3 (facultatif)
   - corrigés à lire : 11.6, 11.11, 11.26
 - **CP2** Checkpoint II — Concepts (13 ex., 1,9 h) : CP2.1–13
 
@@ -212,7 +212,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**814 exercices, 311 h d'exercices, ≈ 564 h au total.**
+**814 exercices, 309 h d'exercices, ≈ 558 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -234,10 +234,10 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 ### Partie II · Concepts
 
 - **7** Classification (20 ex., 6,6 h) : 7.Q9, 7.Q11, 7.R1–R3, 7.1–4, 7.7, 7.13, 7.15, 7.19–20, 7.25–26, 7.28 · 7.5 (facultatif), 7.6 (facultatif), 7.21 (facultatif)
-- **8** Entraînement et test (16 ex., 6,0 h) : 8.Q10, 8.R2, 8.1–6, 8.8, 8.11, 8.13–14, 8.21–23, 8.26
+- **8** Entraînement et test (16 ex., 5,8 h) : 8.Q10, 8.R2, 8.1–6, 8.8, 8.11, 8.13–14, 8.21–23, 8.26
 - **9** Overfitting et underfitting (21 ex., 6,8 h) : 9.Q7, 9.R2–R3, 9.1–5, 9.9, 9.11, 9.14–17, 9.23–24, 9.30 · 9.6 (facultatif), 9.7 (facultatif), 9.26 (facultatif), 9.27 (facultatif)
-- **10** Neurones (15 ex., 5,5 h) : 10.R2, 10.1–7, 10.9, 10.12, 10.14–15, 10.17, 10.21, 10.23
-- **11** Apprentissage et raisonnement (14 ex., 5,2 h) : 11.R3, 11.1–8, 11.15, 11.19–21, 11.23
+- **10** Neurones (15 ex., 4,8 h) : 10.R2, 10.1–6, 10.9, 10.12, 10.14–15, 10.17, 10.21, 10.23 · 10.7 (facultatif)
+- **11** Apprentissage et raisonnement (14 ex., 4,0 h) : 11.R3, 11.1–2, 11.4, 11.6–8, 11.19–21, 11.23 · 11.3 (facultatif), 11.5 (facultatif), 11.15 (facultatif)
 - **CP2** Checkpoint II — Concepts (13 ex., 1,9 h) : CP2.1–13
 
 ### Partie III · ML classique
@@ -299,7 +299,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**890 exercices, 458 h d'exercices, ≈ 730 h au total.**
+**891 exercices, 456 h d'exercices, ≈ 724 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -328,13 +328,13 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
 
 - **7** Classification (22 ex., 12 h) : 7.9, 7.11–20, 7.22–31 · 7.21 (facultatif)
   - corrigés à lire : 7.R2–R3, 7.1–7
-- **8** Entraînement et test (17 ex., 8,7 h) : 8.11–27
+- **8** Entraînement et test (18 ex., 8,2 h) : 8.11–27 · 8.28 (facultatif)
   - corrigés à lire : 8.1, 8.3, 8.6
 - **9** Overfitting et underfitting (20 ex., 8,8 h) : 9.12–24, 9.28–31 · 9.25 (facultatif), 9.26 (facultatif), 9.27 (facultatif)
   - corrigés à lire : 9.1–5, 9.7, 9.11
 - **10** Neurones (14 ex., 6,1 h) : 10.12–25
-  - corrigés à lire : 10.4–7
-- **11** Apprentissage et raisonnement (15 ex., 7,7 h) : 11.13–27
+  - corrigés à lire : 10.4–6
+- **11** Apprentissage et raisonnement (15 ex., 6,3 h) : 11.13, 11.17–27 · 11.14 (facultatif), 11.15 (facultatif), 11.16 (facultatif)
   - corrigés à lire : 11.2–4, 11.6, 11.8
 - **CP2** Checkpoint II — Concepts (13 ex., 1,9 h) : CP2.1–13
 

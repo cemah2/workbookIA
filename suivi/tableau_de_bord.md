@@ -448,7 +448,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 7 -->
 
 <!-- wb:section 8 -->
-## 8 — Entraînement et test ⏱️ 17 h
+## 8 — Entraînement et test ⏱️ 16 h
 
 - [ ] 8.Q1–Q11 🧠 Quiz (11 questions, 34 min)
 - [ ] 8.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -466,7 +466,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 8.12 🔮 Le modèle qui apprend par cœur : accuracy d'entraînement et de test ★ 15 min
 - [ ] 8.13 🔨 train_test_split from scratch ★★ 30 min
 - [ ] 8.14 🔨 Les indices de la k-fold : kfold_indices ★★ 25 min
-- [ ] 8.15 🎨 Reproduire la figure 8.13 : la rotation des folds ★★ 20 min
+- [ ] 8.15 🎨 Dessiner la rotation des folds ★★ 20 min
 - [ ] 8.16 🔨 Un estimateur maison à la scikit-learn : PolyFit(degree) ★★ 25 min
 - [ ] 8.17 🔮 Validation ou test : lequel sera le plus optimiste ? ★★ 15 min
 - [ ] 8.18 🔨 Boucle de sélection sur un jeu de validation : le degré du polynôme ★★ 30 min
@@ -474,13 +474,14 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 8.20 🛠️ Écrire tes propres tests pytest pour train_test_split ★★ 25 min
 - [ ] 8.21 🔨 k-fold stratifiée : stratified_kfold_indices ★★★ 40 min
 - [ ] 8.22 🔨 clone et cross_val_score ★★★ 45 min
-- [ ] 8.23 🔬 Variabilité de l'évaluation : hold-out répétés contre k-fold ★★★ 40 min
+- [ ] 8.23 🔬 Variabilité de l'évaluation : hold-out répétés contre k-fold ★★ 25 min
 - [ ] 8.24 🐛 Un notebook trop beau pour être vrai : quatre fuites à corriger ★★★ 35 min
-- [ ] 8.25 🔬 Sélectionner des features avant la validation croisée : 90 % sur du bruit ★★★ 40 min
+- [ ] 8.25 🔬 Sélectionner des features avant la validation croisée : 90 % sur du bruit ★★ 25 min
 - [ ] 8.26 🔬 Comparer deux modèles honnêtement : test par permutation, p-valeur et bootstrap apparié ★★★ 40 min
 - [ ] 8.27 🏆 Défi : la meilleure paire de features, choisie sans toucher au test ★★★ 60 min
+- [ ] 8.28 🔬 Le détective des fuites : six extraits de code (facultatif) ★★ 20 min
 - [ ] 8.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (22 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 8 -->
 
 <!-- wb:section 9 -->
@@ -524,7 +525,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 9 -->
 
 <!-- wb:section 10 -->
-## 10 — Neurones ⏱️ 14 h
+## 10 — Neurones ⏱️ 13 h
 
 - [ ] 10.Q1–Q9 🧠 Quiz (9 questions, 28 min)
 - [ ] 10.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -534,11 +535,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 10.4 ∂ Pourquoi un seul perceptron ne peut pas calculer XOR ★★ 25 min
 - [ ] 10.5 ✏️ XOR en deux couches : câbler et nommer les poids ★★ 25 min
 - [ ] 10.6 ✏️ Une epoch de la règle du perceptron à la main ★★ 25 min
-- [ ] 10.7 ∂ Le théorème de convergence du perceptron, guidé pas à pas ★★★ 45 min
+- [ ] 10.7 ∂ Le théorème de convergence du perceptron, guidé pas à pas (facultatif) ★★★ 45 min
 - [ ] 10.8 🗣️ Pourquoi un neurone artificiel n'est pas un neurone ★ 10 min
 - [ ] 10.9 🧮 Fermi : cerveau humain contre grands modèles ★★ 20 min
 - [ ] 10.10 ⚖️ « Cerveaux électroniques » : hype, hivers de l'IA et responsabilité ★★ 20 min
-- [ ] 10.11 📄 Rosenblatt (1958) : le perceptron dans le texte ★★ 30 min
+- [ ] 10.11 📄 Rosenblatt (1958) : le perceptron dans le texte (facultatif) ★★ 30 min
 - [ ] 10.12 🔨 sign_step et add_bias_column ★ 10 min
 - [ ] 10.13 🔮 AND, OR, XOR : le perceptron va-t-il converger ? ★ 10 min
 - [ ] 10.14 🔨 neuron_forward : un neurone appliqué à tout un batch ★★ 15 min
@@ -554,19 +555,19 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 10.24 🔬 Trois espèces de manchots avec des perceptrons en un-contre-tous ★★★ 35 min
 - [ ] 10.25 🏆 Défi « Mark I » : un perceptron sur des chiffres de 20 × 20 pixels ★★★ 60 min
 - [ ] 10.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (18 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 10 -->
 
 <!-- wb:section 11 -->
-## 11 — Apprentissage et raisonnement ⏱️ 18 h
+## 11 — Apprentissage et raisonnement ⏱️ 12 h
 
 - [ ] 11.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 11.R1–R3 🔁 Rappels (3 questions, 15 min)
 - [ ] 11.1 ✏️ Représentable sur n bits : compter, puis conclure ★ 10 min
 - [ ] 11.2 ∂ Moyenne incrémentale : Qₙ₊₁ = Qₙ + (Rₙ − Qₙ)/n ★ 15 min
-- [ ] 11.3 ✏️ Syllogismes : valides ? solides ? ★★ 20 min
+- [ ] 11.3 ✏️ Syllogismes : valides ? solides ? (facultatif) ★★ 20 min
 - [ ] 11.4 ✏️ Six raisonnements fautifs à diagnostiquer et à réfuter ★★ 25 min
-- [ ] 11.5 ✏️ Enquête au phare : réduire le domaine du discours ★★ 20 min
+- [ ] 11.5 ✏️ Enquête au phare : réduire le domaine du discours (facultatif) ★★ 20 min
 - [ ] 11.6 ✏️ Syllogisme statistique et prédiction : 15 % de pommes mûres ★★ 20 min
 - [ ] 11.7 ✏️ Renforcement ou punition, positif ou négatif : classer huit situations ★★ 15 min
 - [ ] 11.8 ✏️ Un bandit à la main : ε-greedy, moyennes et regret ★★ 25 min
@@ -575,9 +576,9 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 11.11 ⚖️ Explorer sur des humains : essais adaptatifs, recommandation, A/B tests ★★ 25 min
 - [ ] 11.12 📄 Domingos (2012) : représentation, évaluation, optimisation et autres leçons ★★ 30 min
 - [ ] 11.13 🔮 Glouton pur sur trois bras : que va-t-il se passer ? ★ 10 min
-- [ ] 11.14 🔨 Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement ★★ 25 min
-- [ ] 11.15 🔨 Valider un syllogisme par force brute : 256 mondes de Venn ★★ 30 min
-- [ ] 11.16 🎨 Reproduire la figure 11.5 : les cinq sophismes en diagrammes ★★ 25 min
+- [ ] 11.14 🔨 Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement (facultatif) ★★ 25 min
+- [ ] 11.15 🔨 Valider un syllogisme par force brute : 256 mondes de Venn (facultatif) ★★ 30 min
+- [ ] 11.16 🎨 Les cinq sophismes syllogistiques en diagrammes (facultatif) ★★ 25 min
 - [ ] 11.17 🔬 Généralisation hâtive et échantillon biaisé chez les manchots ★★ 25 min
 - [ ] 11.18 🔬 Des points sur un cercle : quand le modèle trahit l'induction ★★ 25 min
 - [ ] 11.19 🔨 BernoulliBandit et GaussianBandit ★★ 20 min
@@ -590,7 +591,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 11.26 🔬 Tournoi : ε-greedy, optimiste, UCB et Thompson ★★★ 45 min
 - [ ] 11.27 🏆 Défi : battre UCB1 sur un banc de bandits de Bernoulli ★★★ 60 min
 - [ ] 11.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 11 -->
 
 <!-- wb:section CP2 -->

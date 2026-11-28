@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2028 exercices** · **≈ 912 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2029 exercices** · **≈ 904 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -44,10 +44,10 @@
 | [6](#ch-6) | Théorie de l'information | V1 ch. 6 | 46 | 17 h | 1 | `info` |
 | [CP1](#ch-cp1) | Checkpoint I — Fondations | — | 14 | 11 h |  | — |
 | [7](#ch-7) | Classification | V1 ch. 7 | 49 | 20 h | 2 | `cluster`, `multiclass` |
-| [8](#ch-8) | Entraînement et test | V1 ch. 8 | 46 | 17 h | 1 | `model_selection` |
+| [8](#ch-8) | Entraînement et test | V1 ch. 8 | 47 | 16 h | 1 | `model_selection` |
 | [9](#ch-9) | Overfitting et underfitting | V1 ch. 9 | 50 | 17 h | 2 | `linear` |
-| [10](#ch-10) | Neurones | V1 ch. 10 | 41 | 14 h | 1 | `perceptron` |
-| [11](#ch-11) | Apprentissage et raisonnement | V1 ch. 11 | 46 | 18 h | 1 | `bandit` |
+| [10](#ch-10) | Neurones | V1 ch. 10 | 41 | 13 h | 1 | `perceptron` |
+| [11](#ch-11) | Apprentissage et raisonnement | V1 ch. 11 | 46 | 12 h | 1 | `bandit` |
 | [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 13 h |  | — |
 | [12](#ch-12) | Préparation des données | V1 ch. 12 | 52 | 23 h | 2 | `preprocessing` |
 | [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 29 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
@@ -89,23 +89,23 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 46 h |
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 110 h |
-| II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 14 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **245** | 99 h |
+| II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 92 h |
 | III · ML classique | 47 | 12 | 27 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **220** | 106 h |
 | IV · Réseaux | 59 | 15 | 30 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **246** | 113 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **250** | **71** | **197** | **191** | **116** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2028** | **912 h** |
+| **Total** | **448** | **114** | **250** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2029** | **904 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2028 | 659 h | 912 h | 100 % |
-| Rapide | 1312 | 321 h | 550 h | 60 % |
-| Maths | 814 | 311 h | 564 h | 62 % |
-| Code | 890 | 458 h | 730 h | 80 % |
+| Complet | 2029 | 655 h | 904 h | 100 % |
+| Rapide | 1312 | 320 h | 547 h | 60 % |
+| Maths | 814 | 309 h | 558 h | 62 % |
+| Code | 891 | 456 h | 724 h | 80 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -288,44 +288,44 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 13–15 | 28 déc. 2026 → 17 janv. 2027 | 6 · Théorie de l'information | 17 h |
 | 15–16 | 11 janv. 2027 → 24 janv. 2027 | CP1 · Checkpoint I — Fondations | 11 h |
 | 16–18 | 18 janv. 2027 → 7 févr. 2027 | 7 · Classification | 20 h |
-| 18–20 | 1 févr. 2027 → 21 févr. 2027 | 8 · Entraînement et test | 17 h |
+| 18–20 | 1 févr. 2027 → 21 févr. 2027 | 8 · Entraînement et test | 16 h |
 | 20–21 | 15 févr. 2027 → 28 févr. 2027 | 9 · Overfitting et underfitting | 17 h |
-| 21–23 | 22 févr. 2027 → 14 mars 2027 | 10 · Neurones | 14 h |
-| 23–25 | 8 mars 2027 → 28 mars 2027 | 11 · Apprentissage et raisonnement | 18 h |
-| 25–26 | 22 mars 2027 → 4 avr. 2027 | CP2 · Checkpoint II — Concepts | 13 h |
-| 26–28 | 29 mars 2027 → 18 avr. 2027 | 12 · Préparation des données | 23 h |
-| 28–31 | 12 avr. 2027 → 9 mai 2027 | 13 · Classifieurs | 29 h |
-| 31–33 | 3 mai 2027 → 23 mai 2027 | 14 · Ensembles | 20 h |
-| 33–35 | 17 mai 2027 → 6 juin 2027 | 15 · scikit-learn | 22 h |
-| 35–37 | 31 mai 2027 → 20 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
-| 37–38 | 14 juin 2027 → 27 juin 2027 | 16 · Réseaux feed-forward | 13 h |
-| 38–39 | 21 juin 2027 → 4 juil. 2027 | 17 · Fonctions d'activation | 15 h |
-| 39–42 | 28 juin 2027 → 25 juil. 2027 | 18 · Rétropropagation | 27 h |
-| 42–44 | 19 juil. 2027 → 8 août 2027 | 19 · Optimiseurs | 21 h |
-| 44–47 | 2 août 2027 → 29 août 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
-| 47–48 | 23 août 2027 → 5 sept. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 48–51 | 30 août 2027 → 26 sept. 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 51–53 | 20 sept. 2027 → 10 oct. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
-| 53–55 | 4 oct. 2027 → 24 oct. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
-| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 58–59 | 8 nov. 2027 → 21 nov. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 59–62 | 15 nov. 2027 → 12 déc. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 62–65 | 6 déc. 2027 → 2 janv. 2028 | 26 · Apprentissage par renforcement | 32 h |
+| 21–23 | 22 févr. 2027 → 14 mars 2027 | 10 · Neurones | 13 h |
+| 23–24 | 8 mars 2027 → 21 mars 2027 | 11 · Apprentissage et raisonnement | 12 h |
+| 24–25 | 15 mars 2027 → 28 mars 2027 | CP2 · Checkpoint II — Concepts | 13 h |
+| 25–28 | 22 mars 2027 → 18 avr. 2027 | 12 · Préparation des données | 23 h |
+| 28–30 | 12 avr. 2027 → 2 mai 2027 | 13 · Classifieurs | 29 h |
+| 30–32 | 26 avr. 2027 → 16 mai 2027 | 14 · Ensembles | 20 h |
+| 32–35 | 10 mai 2027 → 6 juin 2027 | 15 · scikit-learn | 22 h |
+| 35–36 | 31 mai 2027 → 13 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
+| 36–37 | 7 juin 2027 → 20 juin 2027 | 16 · Réseaux feed-forward | 13 h |
+| 37–39 | 14 juin 2027 → 4 juil. 2027 | 17 · Fonctions d'activation | 15 h |
+| 39–41 | 28 juin 2027 → 18 juil. 2027 | 18 · Rétropropagation | 27 h |
+| 41–43 | 12 juil. 2027 → 1 août 2027 | 19 · Optimiseurs | 21 h |
+| 43–46 | 26 juil. 2027 → 22 août 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
+| 46–47 | 16 août 2027 → 29 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 47–50 | 23 août 2027 → 19 sept. 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
+| 50–52 | 13 sept. 2027 → 3 oct. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
+| 52–54 | 27 sept. 2027 → 17 oct. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
+| 54–57 | 11 oct. 2027 → 7 nov. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
+| 57–59 | 1 nov. 2027 → 21 nov. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 59–61 | 15 nov. 2027 → 5 déc. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 61–65 | 29 nov. 2027 → 2 janv. 2028 | 26 · Apprentissage par renforcement | 32 h |
 | 65–67 | 27 déc. 2027 → 16 janv. 2028 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
 | 67–69 | 10 janv. 2028 → 30 janv. 2028 | 28 · Applications créatives | 20 h |
 | 69–70 | 24 janv. 2028 → 6 févr. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 70–72 | 31 janv. 2028 → 20 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 72–74 | 14 févr. 2028 → 5 mars 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 74–75 | 28 févr. 2028 → 12 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 75–78 | 6 mars 2028 → 2 avr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 78–80 | 27 mars 2028 → 16 avr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 80–82 | 10 avr. 2028 → 30 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 82–84 | 24 avr. 2028 → 14 mai 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 84–85 | 8 mai 2028 → 21 mai 2028 | B7 · Du notebook à la production | 18 h |
-| 85–88 | 15 mai 2028 → 11 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 88–92 | 5 juin 2028 → 9 juil. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 70–71 | 31 janv. 2028 → 13 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 73–75 | 21 févr. 2028 → 12 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 75–77 | 6 mars 2028 → 26 mars 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 77–79 | 20 mars 2028 → 9 avr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 79–81 | 3 avr. 2028 → 23 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 81–83 | 17 avr. 2028 → 7 mai 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 83–85 | 1 mai 2028 → 21 mai 2028 | B7 · Du notebook à la production | 18 h |
+| 85–87 | 15 mai 2028 → 4 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 87–91 | 29 mai 2028 → 2 juil. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 92 (9 juil. 2028), soit environ 1,8 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 91 (2 juil. 2028), soit environ 1,8 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -1564,10 +1564,10 @@ Le livre annonce explicitement qu'il ne présente aucun algorithme dans ce chapi
 | **Partie** | II · Concepts |
 | **Livre** | vol. 1, ch. 8 « Training and Testing », p. 310-336 |
 | **Dossier** | `chapitres/ch08_train_test/` |
-| **Exercices** | 46 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 1 · 🔨 6 · 📦 2 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **17 h** (lecture 2,8 h, exercices 13 h, 22 flashcards 0,7 h) |
+| **Exercices** | 47 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 1 · 🔨 6 · 📦 2 · 🔬 4 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **16 h** (lecture 2,8 h, exercices 13 h, 19 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
-| **Rappels 🔁** | ch. 7, 5, 1 |
+| **Rappels 🔁** | ch. 7, 5 |
 | **Compétence 🛠️** | Écrire ses propres tests unitaires pytest (propriétés d'un découpage) |
 
 Comment savoir si un modèle a vraiment appris ? Le chapitre décrit la boucle d'entraînement, montre pourquoi le score sur les données d'entraînement ment (raccourcis appris), et construit un protocole honnête : jeu de test gardé sous clé, jeu de validation pour régler les hyperparamètres, validation croisée k-fold quand les données sont rares. Tu codes les découpages et la validation croisée de mylearn, tu apprends à traquer les fuites de données et à estimer l'incertitude d'un score.
@@ -1606,7 +1606,7 @@ Comment savoir si un modèle a vraiment appris ? Le chapitre décrit la boucle d
 | 8.Q11 | 🧠 | Les deux usages des résultats de test | ★ | 3 | — | 02 | — | R | wb.check |
 | 8.R1 | 🔁 | Pourquoi l'inertie seule ne permet pas de choisir k | ★ | 5 | — | 02 | 7 | R | wb.check |
 | 8.R2 | 🔁 | Un pas de descente de gradient à la main | ★ | 5 | — | 02 | 5 | RM | wb.check |
-| 8.R3 | 🔁 | Généralisation : définition et exemple | ★ | 5 | — | 02 | 1 | R | manual |
+| 8.R3 | 🔁 | Le seuil de moindre coût, sa valeur et son jeu | ★ | 5 | — | 02 | 7 | R | wb.check |
 | 8.1 | ✏️ | Découper 344 manchots : hold-out, validation et folds | ★ | 15 | Penguins | 02 | 2 | RM | wb.check |
 | 8.2 | ✏️ | Compter les entraînements d'une recherche d'hyperparamètres | ★ | 10 | — | 02 | — | M | wb.check |
 | 8.3 | ✏️ | Fuite ou pas ? Six protocoles à auditer | ★★ | 20 | — | 02 | — | RM | wb.check |
@@ -1621,7 +1621,7 @@ Comment savoir si un modèle a vraiment appris ? Le chapitre décrit la boucle d
 | 8.12 | 🔮 | Le modèle qui apprend par cœur : accuracy d'entraînement et de test | ★ | 15 | Penguins | 03 | — | C | wb.check |
 | 8.13 | 🔨 | train_test_split from scratch | ★★ | 30 | Penguins | 03 | 8.11, 0A | RMC | pytest |
 | 8.14 | 🔨 | Les indices de la k-fold : kfold_indices | ★★ | 25 | — | 03 | 8.1 | RMC | pytest |
-| 8.15 | 🎨 | Reproduire la figure 8.13 : la rotation des folds | ★★ | 20 | — | 03 | 8.14 | C | manual |
+| 8.15 | 🎨 | Dessiner la rotation des folds | ★★ | 20 | — | 03 | 8.14 | C | manual |
 | 8.16 | 🔨 | Un estimateur maison à la scikit-learn : PolyFit(degree) | ★★ | 25 | California | 03 | 0A, 0B | RC | wb.check |
 | 8.17 | 🔮 | Validation ou test : lequel sera le plus optimiste ? | ★★ | 15 | California | 03 | 8.16, 8.6 | C | wb.check |
 | 8.18 | 🔨 | Boucle de sélection sur un jeu de validation : le degré du polynôme | ★★ | 30 | California | 03 | 8.16, 8.13 | RC | wb.check |
@@ -1629,11 +1629,12 @@ Comment savoir si un modèle a vraiment appris ? Le chapitre décrit la boucle d
 | 8.20 | 🛠️ | Écrire tes propres tests pytest pour train_test_split | ★★ | 25 | — | 03 | 8.13 | C | pytest |
 | 8.21 | 🔨 | k-fold stratifiée : stratified_kfold_indices | ★★★ | 40 | Penguins | 03 | 8.14 | RMC | wb.check+pytest |
 | 8.22 | 🔨 | clone et cross_val_score | ★★★ | 45 | Penguins | 03 | 8.14, 7, 8.21 | RMC | wb.check+pytest |
-| 8.23 | 🔬 | Variabilité de l'évaluation : hold-out répétés contre k-fold | ★★★ | 40 | Penguins | 03 | 8.22, 8.21, 8.13 | MC | manual |
+| 8.23 | 🔬 | Variabilité de l'évaluation : hold-out répétés contre k-fold | ★★ | 25 | Penguins | 03 | 8.22, 8.21, 8.13 | MC | manual |
 | 8.24 | 🐛 | Un notebook trop beau pour être vrai : quatre fuites à corriger | ★★★ | 35 | Penguins | 03 | 8.22, 8.3, 8.21 | RC | wb.check |
-| 8.25 | 🔬 | Sélectionner des features avant la validation croisée : 90 % sur du bruit | ★★★ | 40 | synth | 03 | 8.22, 2 | RC | wb.check |
+| 8.25 | 🔬 | Sélectionner des features avant la validation croisée : 90 % sur du bruit | ★★ | 25 | synth | 03 | 8.22, 2 | RC | wb.check |
 | 8.26 | 🔬 | Comparer deux modèles honnêtement : test par permutation, p-valeur et bootstrap apparié | ★★★ | 40 | Penguins | 03 | 8.22, 2 | RMC | wb.check |
 | 8.27 | 🏆 | Défi : la meilleure paire de features, choisie sans toucher au test | ★★★ | 60 | Penguins | 03 | 8.22, 8.21 | C | manual |
+| 8.28 | 🔬 | Le détective des fuites : six extraits de code (facultatif) | ★★ | 20 | — | 03 | 8.3 | C | wb.check |
 | 8.E1 | 💼 | Pourquoi trois jeux : entraînement, validation et test ? | ★★ | 10 | — | 02 | 8.18 | R | manual |
 | 8.E2 | 💼 | Qu'est-ce qu'une p-valeur ? Comment savoir si le modèle B bat vraiment le modèle A ? | ★★ | 10 | — | 02 | 8.26 | R | manual |
 | 8.E3 | 💼 | Validation croisée ou simple hold-out : quand choisir quoi ? | ★★ | 10 | — | 02 | 8.23 | R | manual |
@@ -1816,7 +1817,7 @@ Chapitre dense : 11 🔨/📦 (> 10) car linear.py porte 9 fonctions/classes et 
 | **Livre** | vol. 1, ch. 10 « Neurons », p. 375-392 |
 | **Dossier** | `chapitres/ch10_neurones/` |
 | **Exercices** | 41 : 🧠 9 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **14 h** (lecture 1,9 h, exercices 11 h, 18 flashcards 0,6 h) |
+| **Temps d'étude** | **13 h** (lecture 1,8 h, exercices 10 h, 19 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 9, 7, 3 |
 | **Compétence 🛠️** | Écrire une docstring au format NumPy avec un exemple exécuté par doctest |
@@ -1834,7 +1835,7 @@ Du neurone biologique au neurone artificiel : le chapitre raconte comment une ce
 
 **Sections du livre couvertes** : 7 sections et sous-sections, toutes couvertes (§10.1 à §10.4 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,8 h) : 6 sections sur 7 ; sections laissées de côté : §10.1.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,6 h) : 6 sections sur 7 ; sections laissées de côté : §10.1.
 
 **Notions enseignées** : neurone biologique (modèle simplifié) ; neurone artificiel ; perceptron ; règle d'apprentissage du perceptron ; séparabilité linéaire ; XOR ; biais ; astuce du biais ; fonction d'activation ; convention des poids ; théorème de convergence du perceptron
 
@@ -1846,39 +1847,39 @@ Du neurone biologique au neurone artificiel : le chapitre raconte comment une ce
 |---|---|---|---|---|---|---|---|---|---|
 | 10.Q1 | 🧠 | Neurones artificiels : où sont-ils indispensables, où s'en passe-t-on ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 10.Q2 | 🧠 | Le neurone biologique en quatre étapes | ★ | 3 | — | 02 | — | R | wb.check |
-| 10.Q3 | 🧠 | Connectome et émulation du cerveau : vrai ou faux justifié | ★ | 4 | — | 02 | — | R | manual |
+| 10.Q3 | 🧠 | Connectome et émulation du cerveau : vrai ou faux justifié (facultatif) | ★ | 4 | — | 02 | — | R | manual |
 | 10.Q4 | 🧠 | Neurone, unité, « cerveau électronique » : bien nommer les choses | ★ | 3 | — | 02 | — | R | wb.check |
 | 10.Q5 | 🧠 | McCulloch et Pitts (1943) : ce qu'ils ont démontré | ★ | 3 | — | 02 | — | R | wb.check |
 | 10.Q6 | 🧠 | Anatomie d'un perceptron | ★ | 3 | — | 02 | — | R | wb.check |
-| 10.Q7 | 🧠 | Mark I, Minsky-Papert, renaissance : la chronologie | ★ | 3 | — | 02 | — | R | wb.check |
+| 10.Q7 | 🧠 | Connectome, Mark I, Minsky-Papert, renaissance : l'histoire en bref | ★ | 3 | — | 02 | — | R | wb.check |
 | 10.Q8 | 🧠 | Du perceptron au neurone moderne : les deux changements | ★ | 3 | — | 02 | — | R | wb.check |
 | 10.Q9 | 🧠 | Lire un schéma de réseau : poids implicites et convention AD/DA | ★ | 3 | — | 02 | — | R | wb.check |
 | 10.R1 | 🔁 | Régularisation L2 : que deviennent les poids ? | ★ | 5 | — | 02 | 9 | R | wb.check |
 | 10.R2 | 🔁 | La frontière du centroïde le plus proche : w·x + b = 0 | ★ | 5 | — | 02 | 7 | RM | wb.check |
-| 10.R3 | 🔁 | Matrice de confusion et accuracy d'un classifieur binaire | ★ | 5 | — | 02 | 3 | R | wb.check |
+| 10.R3 | 🔁 | Matrice de confusion, accuracy et sens du seuil d'un classifieur binaire | ★ | 5 | — | 02 | 3 | R | wb.check |
 | 10.1 | ✏️ | Sortie d'un perceptron à quatre entrées, avec et sans biais | ★ | 10 | — | 02 | 0B | RM | wb.check |
 | 10.2 | ✏️ | L'astuce du biais : même neurone, une entrée de plus | ★ | 10 | — | 02 | 10.1 | M | wb.check |
 | 10.3 | ✏️ | Portes logiques à la main : AND, OR, NOT, NAND | ★★ | 20 | portes logiques | 02 | 10.1 | RM | manual |
 | 10.4 | ∂ | Pourquoi un seul perceptron ne peut pas calculer XOR | ★★ | 25 | portes logiques | 02 | 10.3 | RM | manual |
 | 10.5 | ✏️ | XOR en deux couches : câbler et nommer les poids | ★★ | 25 | portes logiques | 02 | 10.4 | M | wb.check |
 | 10.6 | ✏️ | Une epoch de la règle du perceptron à la main | ★★ | 25 | portes logiques | 02 | 10.3 | M | wb.check |
-| 10.7 | ∂ | Le théorème de convergence du perceptron, guidé pas à pas | ★★★ | 45 | — | 02 | 10.6, 0B | M | manual |
+| 10.7 | ∂ | Le théorème de convergence du perceptron, guidé pas à pas (facultatif) | ★★★ | 45 | — | 02 | 10.6, 0B | M | manual |
 | 10.8 | 🗣️ | Pourquoi un neurone artificiel n'est pas un neurone | ★ | 10 | — | 02 | — | R | manual |
 | 10.9 | 🧮 | Fermi : cerveau humain contre grands modèles | ★★ | 20 | — | 02 | — | M | manual |
 | 10.10 | ⚖️ | « Cerveaux électroniques » : hype, hivers de l'IA et responsabilité | ★★ | 20 | — | 02 | — | – | manual |
-| 10.11 | 📄 | Rosenblatt (1958) : le perceptron dans le texte | ★★ | 30 | — | 02 | 10.6 | – | manual |
+| 10.11 | 📄 | Rosenblatt (1958) : le perceptron dans le texte (facultatif) | ★★ | 30 | — | 02 | 10.6 | – | manual |
 | 10.12 | 🔨 | sign_step et add_bias_column | ★ | 10 | portes logiques | 03 | 0A | RMC | pytest |
-| 10.13 | 🔮 | AND, OR, XOR : le perceptron va-t-il converger ? | ★ | 10 | portes logiques | 03 | 10.4 | RC | manual |
+| 10.13 | 🔮 | AND, OR, XOR : le perceptron va-t-il converger ? | ★ | 10 | portes logiques | 03 | 10.4 | RC | wb.check |
 | 10.14 | 🔨 | neuron_forward : un neurone appliqué à tout un batch | ★★ | 15 | portes logiques | 03 | 10.12 | RMC | pytest |
 | 10.15 | 🔨 | Des noms de poids (AD, BE…) à la matrice W | ★★ | 20 | — | 03 | 10.14 | MC | wb.check |
 | 10.16 | 🔨 | XOR avec trois neurones câblés à la main | ★★ | 25 | portes logiques | 03 | 10.5, 10.14 | C | wb.check |
-| 10.17 | 🔮 | Le learning rate change-t-il un perceptron qui part de zéro ? | ★★ | 15 | Penguins | 03 | 10.6 | MC | manual |
+| 10.17 | 🔮 | Le learning rate change-t-il un perceptron qui part de zéro ? | ★★ | 15 | Penguins | 03 | 10.6 | MC | wb.check |
 | 10.18 | 📦 | Le perceptron de scikit-learn sur portes logiques et manchots | ★★ | 20 | Penguins | 03 | 10.13 | RC | wb.check |
 | 10.19 | 📈 | Erreurs par epoch : séparable ou pas ? | ★★ | 20 | Penguins | 03 | 10.18 | RC | wb.check |
 | 10.20 | 🛠️ | Docstring NumPy et doctest pour neuron_forward | ★★ | 20 | — | 03 | 10.14 | C | pytest |
 | 10.21 | 🔨 | La classe Perceptron et sa règle d'apprentissage | ★★★ | 45 | portes logiques | 03 | 10.6, 10.12 | RMC | pytest |
 | 10.22 | 🐛 | Perceptron piégé : quatre bugs classiques | ★★★ | 30 | portes logiques | 03 | 10.21 | C | manual |
-| 10.23 | 🔬 | Marge et vitesse de convergence : la borne (R/γ)² à l'épreuve | ★★★ | 40 | synth | 03 | 10.21, 10.7 | MC | manual |
+| 10.23 | 🔬 | Marge et vitesse de convergence : la borne (R/γ)² à l'épreuve | ★★★ | 40 | synth | 03 | 10.21 | MC | manual |
 | 10.24 | 🔬 | Trois espèces de manchots avec des perceptrons en un-contre-tous | ★★★ | 35 | Penguins | 03 | 10.21, 7, 8 | C | wb.check |
 | 10.25 | 🏆 | Défi « Mark I » : un perceptron sur des chiffres de 20 × 20 pixels | ★★★ | 60 | MNIST | 03 | 10.21, 8 | C | wb.check |
 | 10.E1 | 💼 | Qu'est-ce qu'un perceptron, et quelle est sa limite fondamentale ? | ★★ | 10 | — | 02 | 10.4 | R | manual |
@@ -1930,7 +1931,7 @@ Chapitre court (18 pages) et surtout descriptif : le livre décrit la structure 
 | **Livre** | vol. 1, ch. 11 « Learning and Reasoning », p. 394-430 |
 | **Dossier** | `chapitres/ch11_raisonnement/` |
 | **Exercices** | 46 : 🧠 12 · 🔁 3 · ✏️ 7 · ∂ 1 · 🔨 6 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **18 h** (lecture 3,8 h, exercices 13 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **12 h** (lecture 1,1 h, exercices 11 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 10, 8, 4 |
 | **Compétence 🛠️** | Journaliser une expérience de façon reproductible (graines, hyperparamètres, versions, résultats en JSON) |
@@ -1948,7 +1949,7 @@ Un chapitre de culture scientifique : apprendre se décompose en représentation
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§11.1 à §11.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,7 h) : 7 sections sur 14 ; sections laissées de côté : §11.1, §11.2, §11.2.1, §11.2.2, §11.2.3, §11.4.1, §11.6.1.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 7 sections sur 14 ; sections laissées de côté : §11.1, §11.2, §11.2.1, §11.2.2, §11.2.3, §11.4.1, §11.6.1.
 
 **Notions enseignées** : représentation, évaluation, optimisation ; No Free Lunch ; déduction ; induction ; syllogismes ; validité et solidité ; sophismes syllogistiques ; sophismes inductifs ; biais d'échantillonnage ; conditionnement opérant ; bandit manchot ; ε-greedy ; UCB ; échantillonnage de Thompson ; regret ; moyenne incrémentale
 
@@ -1964,20 +1965,20 @@ Un chapitre de culture scientifique : apprendre se décompose en représentation
 | 11.Q4 | 🧠 | Loss, métrique, objectif : qui sert à quoi ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 11.Q5 | 🧠 | Optimiser n'est pas être optimal ; pas de repas gratuit | ★ | 3 | — | 02 | — | R | wb.check |
 | 11.Q6 | 🧠 | Déduction ou induction ? Six situations | ★ | 3 | — | 02 | — | R | wb.check |
-| 11.Q7 | 🧠 | Valide, solide, ou ni l'un ni l'autre ? | ★ | 3 | — | 02 | — | R | wb.check |
-| 11.Q8 | 🧠 | Nommer le sophisme syllogistique | ★ | 3 | — | 02 | — | R | wb.check |
+| 11.Q7 | 🧠 | Valide, solide, ou ni l'un ni l'autre ? (facultatif) | ★ | 3 | — | 02 | — | R | wb.check |
+| 11.Q8 | 🧠 | Nommer le sophisme syllogistique (facultatif) | ★ | 3 | — | 02 | — | R | wb.check |
 | 11.Q9 | 🧠 | Généralisation, syllogisme statistique, prédiction | ★ | 3 | — | 02 | — | R | wb.check |
 | 11.Q10 | 🧠 | Sophismes inductifs chez les data scientists | ★ | 3 | — | 02 | — | R | wb.check |
-| 11.Q11 | 🧠 | Prémisses rationnelles, empiriques, et la fourche de Hume | ★ | 3 | — | 02 | — | R | wb.check |
-| 11.Q12 | 🧠 | Holmes déduit-il vraiment ? | ★ | 3 | Holmes | 02 | — | R | wb.check |
+| 11.Q11 | 🧠 | Prémisses rationnelles, empiriques, et la fourche de Hume (facultatif) | ★ | 3 | — | 02 | — | R | wb.check |
+| 11.Q12 | 🧠 | Holmes déduit-il vraiment ? (facultatif) | ★ | 3 | Holmes | 02 | — | R | wb.check |
 | 11.R1 | 🔁 | La règle du perceptron et le cas XOR | ★ | 5 | — | 02 | 10 | R | wb.check |
-| 11.R2 | 🔁 | Représentativité du jeu d'entraînement et fuite de données | ★ | 5 | — | 02 | 8 | R | wb.check |
+| 11.R2 | 🔁 | Représentativité, fuite de données, stratifier ou grouper | ★ | 5 | — | 02 | 8 | R | wb.check |
 | 11.R3 | 🔁 | Mettre à jour sa croyance sur une pièce avec Bayes | ★ | 5 | — | 02 | 4 | RM | wb.check |
 | 11.1 | ✏️ | Représentable sur n bits : compter, puis conclure | ★ | 10 | — | 02 | 0B | M | wb.check |
 | 11.2 | ∂ | Moyenne incrémentale : Qₙ₊₁ = Qₙ + (Rₙ − Qₙ)/n | ★ | 15 | bandit | 02 | 0B | RM | manual |
-| 11.3 | ✏️ | Syllogismes : valides ? solides ? | ★★ | 20 | — | 02 | — | RM | wb.check |
-| 11.4 | ✏️ | Six raisonnements fautifs à diagnostiquer et à réfuter | ★★ | 25 | — | 02 | 11.3 | M | manual |
-| 11.5 | ✏️ | Enquête au phare : réduire le domaine du discours | ★★ | 20 | — | 02 | — | M | wb.check |
+| 11.3 | ✏️ | Syllogismes : valides ? solides ? (facultatif) | ★★ | 20 | — | 02 | — | RM | wb.check |
+| 11.4 | ✏️ | Six raisonnements fautifs à diagnostiquer et à réfuter | ★★ | 25 | — | 02 | — | M | manual |
+| 11.5 | ✏️ | Enquête au phare : réduire le domaine du discours (facultatif) | ★★ | 20 | — | 02 | — | M | wb.check |
 | 11.6 | ✏️ | Syllogisme statistique et prédiction : 15 % de pommes mûres | ★★ | 20 | — | 02 | 2, 3 | M | wb.check |
 | 11.7 | ✏️ | Renforcement ou punition, positif ou négatif : classer huit situations | ★★ | 15 | — | 02 | — | RM | wb.check |
 | 11.8 | ✏️ | Un bandit à la main : ε-greedy, moyennes et regret | ★★ | 25 | bandit | 02 | 11.2 | RM | wb.check |
@@ -1985,16 +1986,16 @@ Un chapitre de culture scientifique : apprendre se décompose en représentation
 | 11.10 | 📈 | Lire les courbes d'un bandit : ε = 0, 0,01 et 0,1 | ★★ | 15 | bandit | 02 | 11.8 | R | wb.check |
 | 11.11 | ⚖️ | Explorer sur des humains : essais adaptatifs, recommandation, A/B tests | ★★ | 25 | bandit | 02 | — | – | manual |
 | 11.12 | 📄 | Domingos (2012) : représentation, évaluation, optimisation et autres leçons | ★★ | 30 | — | 02 | — | – | manual |
-| 11.13 | 🔮 | Glouton pur sur trois bras : que va-t-il se passer ? | ★ | 10 | bandit | 03 | 11.8 | C | manual |
-| 11.14 | 🔨 | Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement | ★★ | 25 | Holmes/Verne | 03 | 0A, 6 | C | wb.check |
-| 11.15 | 🔨 | Valider un syllogisme par force brute : 256 mondes de Venn | ★★ | 30 | — | 03 | 11.3, 0A | MC | wb.check |
-| 11.16 | 🎨 | Reproduire la figure 11.5 : les cinq sophismes en diagrammes | ★★ | 25 | — | 03 | 11.4 | C | manual |
+| 11.13 | 🔮 | Glouton pur sur trois bras : que va-t-il se passer ? | ★ | 10 | bandit | 03 | 11.8 | C | wb.check |
+| 11.14 | 🔨 | Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement (facultatif) | ★★ | 25 | Holmes/Verne | 03 | 0A, 6 | C | wb.check |
+| 11.15 | 🔨 | Valider un syllogisme par force brute : 256 mondes de Venn (facultatif) | ★★ | 30 | — | 03 | 11.3, 0A | MC | wb.check |
+| 11.16 | 🎨 | Les cinq sophismes syllogistiques en diagrammes (facultatif) | ★★ | 25 | — | 03 | 11.4 | C | manual |
 | 11.17 | 🔬 | Généralisation hâtive et échantillon biaisé chez les manchots | ★★ | 25 | Penguins | 03 | 2, 11.6 | RC | wb.check |
 | 11.18 | 🔬 | Des points sur un cercle : quand le modèle trahit l'induction | ★★ | 25 | synth | 03 | 9 | C | manual |
 | 11.19 | 🔨 | BernoulliBandit et GaussianBandit | ★★ | 20 | bandit | 03 | 2 | RMC | pytest |
 | 11.20 | 🔨 | argmax_random_tie, epsilon_greedy_action et incremental_update | ★★ | 25 | bandit | 03 | 11.2, 11.19 | RMC | pytest |
 | 11.21 | 🔨 | run_bandit : la boucle d'interaction et ses courbes | ★★★ | 40 | bandit | 03 | 11.20 | RMC | pytest |
-| 11.22 | 🔮 | Initialisation optimiste sans ε : prédire, puis mesurer | ★★★ | 30 | bandit | 03 | 11.21 | C | manual |
+| 11.22 | 🔮 | Initialisation optimiste sans ε : prédire, puis mesurer | ★★★ | 30 | bandit | 03 | 11.21 | C | wb.check |
 | 11.23 | 🔨 | ucb_action et thompson_action | ★★★ | 40 | bandit | 03 | 11.21, 4 | MC | pytest |
 | 11.24 | 🐛 | Bandit piégé : l'agent qui n'explore jamais | ★★★ | 30 | bandit | 03 | 11.21 | C | manual |
 | 11.25 | 🛠️ | Un journal d'expériences reproductible (JSON) | ★★★ | 30 | bandit | 03 | 11.21 | C | manual |
@@ -5830,10 +5831,10 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 |---|---|---|
 | 8.1 | Why This Chapter Is Here | 8.Q1 |
 | 8.2 | Training | 8.Q1–Q2, 8.R2, 8.16 |
-| 8.2.1 | &nbsp;&nbsp;Testing the Performance | 8.Q3–Q4, 8.R3, 8.9, 8.12, 8.E4 |
-| 8.3 | Test Data | 8.Q5–Q6, 8.1, 8.3–4, 8.7, 8.10–13, 8.20, 8.23–25, 8.E1 |
-| 8.4 | Validation Data | 8.Q7–Q8, 8.R1, 8.1–3, 8.6, 8.10, 8.17–18, 8.24, 8.27, 8.E1 |
-| 8.5 | Cross-Validation | 8.Q9, 8.2, 8.5, 8.8, 8.15, 8.19, 8.22–23, 8.25–27, 8.E3 |
+| 8.2.1 | &nbsp;&nbsp;Testing the Performance | 8.Q3–Q4, 8.9, 8.12, 8.E4 |
+| 8.3 | Test Data | 8.Q5–Q6, 8.1, 8.3–4, 8.7, 8.10–13, 8.20, 8.23–25, 8.28, 8.E1 |
+| 8.4 | Validation Data | 8.Q7–Q8, 8.R1, 8.R3, 8.1–3, 8.6, 8.10, 8.17–18, 8.24, 8.27, 8.E1 |
+| 8.5 | Cross-Validation | 8.Q9, 8.2, 8.5, 8.8, 8.15, 8.19, 8.22–23, 8.25–28, 8.E3 |
 | 8.5.1 | &nbsp;&nbsp;k-Fold Cross-Validation | 8.Q10, 8.1, 8.5, 8.14–15, 8.19, 8.21–22, 8.E3, 8.E5 |
 | 8.6 | Using the Results of Testing | 8.Q11, 8.2, 8.4, 8.8, 8.16, 8.18, 8.26–27, 8.E2, 8.E4 |
 
@@ -5864,7 +5865,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | § | Section du livre | Exercices |
 |---|---|---|
 | 10.1 | Why This Chapter Is Here | 10.Q1 |
-| 10.2 | Real Neurons | 10.Q2–Q3, 10.8–9, 10.E4 |
+| 10.2 | Real Neurons | 10.Q2–Q3, 10.Q7, 10.8–9, 10.E4 |
 | 10.3 | Artificial Neurons | 10.Q4, 10.8–10, 10.E4 |
 | 10.3.1 | &nbsp;&nbsp;The Perceptron | 10.Q5–Q6, 10.R2–R3, 10.1, 10.3, 10.6, 10.11–12, 10.17–18, 10.21–22, 10.E1 |
 | 10.3.2 | &nbsp;&nbsp;Perceptron History | 10.Q7, 10.4–5, 10.7, 10.10–11, 10.13, 10.16, 10.19, 10.21, 10.23–25, 10.E1 |
