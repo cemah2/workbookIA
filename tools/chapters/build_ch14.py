@@ -20,7 +20,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from build_ch13 import tree_prologue_part  # noqa: E402  (13.25 and 13.26, the prologue: A3-11)
+from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
 
 CHAPTER = "14"
 FOLDER = "chapitres/ch14_ensembles"
@@ -227,7 +228,7 @@ PAPER = [
         ("c", "True or False", "False",
          r'''mistakes={"examiner deux fois la même feature à un nœud aurait-il un sens ?": True}'''),
         ("d", 'two letters, e.g. "EF"', '"AC"',
-         r'''mistakes={"un seuil tiré au hasard : est-ce la forêt ou ExtraTrees ? Relis le §14.6": "BC",
+         r'''mistakes={"un seuil tiré au hasard : est-ce la forêt ou ExtraTrees ? Relis le §14.5": "BC",
           "l'ordre des exemples est-il une source de hasard voulue de la forêt ?": "CD",
           "relis le pseudo-code du §14.5 : que tire-t-on à chaque nœud ?": "AB"}'''),
         ("e", "True or False", "True",
@@ -236,7 +237,7 @@ PAPER = [
     Paper("14.Q7", "ExtraTrees : encore plus de hasard", [
         ("a", 'the letter of your choice, e.g. "E"', '"B"',
          r'''mistakes={"tester tous les seuils, c'est ce que fait une forêt aléatoire": "A",
-          "la médiane dépend-elle du hasard ? Relis ce que tire ExtraTrees (§14.6)": "C",
+          "la médiane dépend-elle du hasard ? Relis ce que tire ExtraTrees (§14.5)": "C",
           "les arbres d'ExtraTrees dépendent-ils les uns des autres ?": "D"}'''),
         ("b", "True or False", "True",
          r'''mistakes={"relis la valeur par défaut de bootstrap pour ExtraTrees dans scikit-learn": False}'''),
@@ -301,16 +302,17 @@ PAPER = [
          r'''mistakes={"relis la fiche : que fait un gradient boosting auquel on ajoute des arbres sans contrôle ?": False}'''),
     ]),
     # ---------------------------------------------------------------- recalls
-    Paper("14.R1", "L'impureté de Gini d'un nœud", [
-        ("a", "a number", "gini([6, 3, 1])",
-         r'''decimals=2, mistakes={"c'est la somme des carrés ; Gini, c'est 1 moins cette somme": 0.46}'''),
-        ("b", "a number with 3 decimals", "gini([0, 3, 1])",
-         r'''decimals=3, mistakes={"c'est la somme des carrés ; Gini, c'est 1 moins cette somme": 0.625,
-          "les proportions se calculent sur les 4 exemples de l'enfant, pas sur les 10 du parent": 0.9}'''),
-        ("c", "a number", "gini([6, 3, 1]) - 0.4 * gini([0, 3, 1])",
-         r'''decimals=3, mistakes={"pondère l'impureté de l'enfant droit par sa part des exemples (4 sur 10)": 0.165,
-          "le gain, c'est l'impureté du parent MOINS la moyenne pondérée des enfants": 0.15,
-          "l'enfant droit contient 4 exemples sur 10, pas 6": 0.315}'''),
+    Paper("14.R1", "De mémoire, le gradient de la log-loss ; un nœud pondéré", [
+        ("a", "a number", "0.8 - 1",
+         r'''decimals=2, mistakes={"le signe : la dérivée vaut p̂ − y, pas y − p̂": 0.2,
+          "c'est la loss −ln p̂ elle-même ; on demande sa dérivée par rapport à z": 0.223}'''),
+        ("b", "a number", "0.8 - 0",
+         r'''decimals=2, mistakes={"le signe : la dérivée vaut p̂ − y, pas y − p̂": -0.8,
+          "c'est la loss −ln(1 − p̂) elle-même ; on demande sa dérivée par rapport à z": 1.609}'''),
+        ("c", "a number with 3 decimals", "((0.5 - 1) * 1 + (0.5 - 0) * 2 + (0.5 - 1) * (-1)) / 3",
+         r'''decimals=3, mistakes={"le signe : chaque exemple contribue (p̂ − y) x, pas (y − p̂) x": -0.333,
+          "c'est la somme ; la log-loss MOYENNE divise par n = 3": 1.0,
+          "as-tu multiplié chaque (p̂ − y) par son x, signe de x compris ?": 0.167}'''),
         ("d", "a number with 3 decimals", "gini([6, 3, 4])",
          r'''decimals=3, mistakes={"as-tu divisé par la somme des poids (13), et pas par le nombre d'exemples ?": 0.39,
           "as-tu tenu compte du poids 4 de l'exemple de la classe 2 ?": 0.54,
@@ -522,7 +524,7 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 14.1, 14.2, 14.5 à 14.7 et ∂ 14.3)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "**119 réponses courtes à reporter** (le ✏️ 14.2 est facultatif). Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -536,7 +538,7 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, �
 # Parts A to D (exercises 14.11 to 14.28)
 # ---------------------------------------------------------------------------
 PART_A_GIVEN = r'''# Tools for the notebook exercises (parts A to D), and the penguins
-import contextlib
+import os
 import time
 import warnings
 
@@ -556,77 +558,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from wb.errors import MylearnMissingError
-
-
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    try:
-        shown = np.round(np.asarray(value, dtype=float), 4).tolist() if isinstance(value, (np.ndarray, list, tuple)) else value
-    except (TypeError, ValueError):     # a list of names
-        shown = list(value)
-    print(f"{ex_id}:", shown)
-
-
-def fitted(model, X, y=None, **fit_params):
-    """The model after model.fit(X, y): no chained call, so that a fit that forgets `return self` (the tests report
-    it) does not stop the check cells."""
-    if y is None:
-        model.fit(X, **fit_params)
-    else:
-        model.fit(X, y, **fit_params)
-    return model
-
-
-@contextlib.contextmanager
-def checked(ex_id):
-    """Like wb.attempt (⏳ while the code is not written yet), but any other error raised by YOUR code becomes one ❌
-    line instead of stopping the cell, so that the tests run after it can say more."""
-    with wb.attempt(ex_id):
-        try:
-            yield
-        except (NotImplementedError, ImportError, MylearnMissingError):
-            raise
-        except Exception as exc:                              # a bug in the learner's code: report it, go on
-            if isinstance(exc, TypeError) and "NoneType" in str(exc):
-                raise                                         # wb.attempt explains the forgotten return
-            hint = " ; une fonction ou une méthode oublie-t-elle son return ?" if "NoneType" in str(exc) else ""
-            print(f"❌ Ex {ex_id} : ton code lève {type(exc).__name__} : {str(exc)[:300]}{hint}")
-
-
-def written(probe):
-    """False while probe() stops on code not written yet (NotImplementedError, or no mylearn at all); True otherwise,
-    even when it raises another error (the tests then say which)."""
-    try:
-        probe()
-    except (NotImplementedError, ImportError, MylearnMissingError):
-        return False
-    except Exception:
-        return True
-    return True
+from wb.nbtools import (checked, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, said, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
 
 
 def rmse(y_true, y_pred):
@@ -634,32 +567,9 @@ def rmse(y_true, y_pred):
     return float(np.sqrt(np.mean((np.asarray(y_true, dtype=float) - np.asarray(y_pred, dtype=float)) ** 2)))
 
 
-TEST_FILES = {"ensemble": "tests/test_ch14_ensemble.py", "tree": "tests/test_ch13_tree.py"}
-
-
-def run_mylearn_tests(module, keyword, impl="learner"):
-    """Run the tests of mylearn.<module> selected by `keyword` (on YOUR code by default)."""
-    test_file = TEST_FILES[module]
-    command = [sys.executable, "-m", "pytest", test_file, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    try:
-        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=600,
-                                env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    except subprocess.TimeoutExpired:
-        print("❌ les tests n'ont pas fini en 10 min : une boucle de ton code ne s'arrête-t-elle pas ?")
-        return
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une méthode oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {test_file}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+# the test files of your library for this chapter (each check cell runs one group of tests of one file)
+TEST_ENSEMBLE = "tests/test_ch14_ensemble.py"
+TEST_TREE = "tests/test_ch13_tree.py"
 
 
 PENGUINS = wb.datasets.load_penguins(dropna=True).reset_index(drop=True)   # the 333 complete penguins
@@ -684,7 +594,8 @@ def mylearn_howto() -> str:
 def ref_check(check: str, ex_id: str) -> str:
     """The solutions version of a 🔨 check cell: no wb.attempt, and the tests run on the reference."""
     return (check.replace(f'with wb.attempt("{ex_id}"):\n', "if True:\n")
-            .replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", module="'))
+            .replace('run_pytest_group(TEST_ENSEMBLE, "', 'run_pytest_group(TEST_ENSEMBLE, impl="ref", keyword="')
+            .replace('run_pytest_group(TEST_TREE, "', 'run_pytest_group(TEST_TREE, impl="ref", keyword="'))
 
 
 def as_printed(check: str, ex_id: str) -> str:
@@ -765,7 +676,7 @@ with checked("14.12"):
                 "attendu : 1000 indices, environ 63 % de distincts, et les mêmes tirages pour deux générateurs de même "
                 "graine (ou deux fois rng=7) ; les tests ci-dessous disent où.")
 if written(lambda: mylearn.ensemble.plurality_vote(np.array([[0]]))) or written(lambda: mylearn.ensemble.bootstrap_indices(2, rng=0)):
-    run_mylearn_tests("ensemble", keyword="test_plurality_vote_ or test_bootstrap_indices_")
+    run_pytest_group(TEST_ENSEMBLE, "test_plurality_vote_ or test_bootstrap_indices_")
 else:
     print("⏳ Ex 14.12 : les tests attendent ton plurality_vote et ton bootstrap_indices.")'''
 
@@ -1194,7 +1105,7 @@ with checked("14.17"):
     for what, ok in checks_17.items():
         verdict("14.17", ok, what + ".", "attendu : " + what + " ; les tests ci-dessous disent où.")
 if written(lambda: mylearn.ensemble.BaggingClassifier(n_estimators=1).fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("ensemble", keyword="test_bagging_classifier_")
+    run_pytest_group(TEST_ENSEMBLE, "test_bagging_classifier_")
 else:
     print("⏳ Ex 14.17 : les tests attendent le fit de ton BaggingClassifier.")'''
 
@@ -1242,7 +1153,7 @@ with checked("14.18"):
             "chaque arbre doit recevoir max_depth, min_samples_split, min_samples_leaf et max_features de l'ensemble, "
             "et splitter=\"random\" pour ExtraTrees.")
 if written(lambda: mylearn.ensemble.RandomForestClassifier(n_estimators=1).fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("ensemble", keyword="test_random_forest_classifier_ or test_extra_trees_classifier_")
+    run_pytest_group(TEST_ENSEMBLE, "test_random_forest_classifier_ or test_extra_trees_classifier_")
 else:
     print("⏳ Ex 14.18 : les tests attendent le fit de ta RandomForestClassifier.")'''
 
@@ -1345,7 +1256,7 @@ wb.record("14.15d", first_close_15, choices=NS_15,
 
     Ex("14.16", "🔬", 2, 30, "Combien d'arbres ? Bagging, forêt et ExtraTrees face au bruit",
        "mesurer ce que le nombre d'arbres apporte à trois ensembles, et ce que des features de bruit leur coûtent.",
-       "Ex 14.15 · ch. 7 (features de bruit) · fiche §14.4 à §14.6", thread="synthétique", tracks="C",
+       "Ex 14.15 · ch. 7 (features de bruit) · fiche §14.4 et §14.5", thread="synthétique", tracks="C",
        body=r"""Deux demi-lunes bruitées (500 points d'entraînement, 3 000 de test), puis les mêmes avec **30 colonnes de bruit** (`moons_16(n_noise)`). Trois ensembles de scikit-learn (`ENSEMBLES_16`, chacun appelé avec son nombre d'arbres) : un bagging d'arbres sans limite, une forêt aléatoire (`max_features="sqrt"`) et des ExtraTrees, tous avec `random_state=0`. Écris `curves_16(n_noise)`, qui rend, pour chaque ensemble, la liste de ses accuracies de test pour chaque nombre d'arbres de `NS_16` (1 à 400), puis :
 a) `noisy_16` : `curves_16(30)` (la vérification lit la courbe d'ExtraTrees) ; et `clean_16` : `curves_16(0)` ;
 b) `worst_16` : l'ensemble qui a la plus petite accuracy avec 400 arbres et 30 colonnes de bruit : `"A"` bagging, `"B"` forêt, `"C"` ExtraTrees ;
@@ -1403,7 +1314,7 @@ Dans tes notes : pourquoi un clone neuf par membre, plutôt que le gabarit réen
 
     Ex("14.18", "🔨", 3, 45, "Coder RandomForest et ExtraTrees",
        "construire une forêt aléatoire et des ExtraTrees sur ton bagging et tes arbres, avec leurs importances.",
-       "Ex 14.17 · Ex 13.25 (`max_features`, `splitter`) · fiche §14.5 et §14.6", thread="synthétique", tracks="C",
+       "Ex 14.17 · Ex 13.25 (`max_features`, `splitter`) · fiche §14.5", thread="synthétique", tracks="C",
        mylearn="ensemble.py",
        body=r"""> **mylearn** : dans `mon_travail/mylearn/ensemble.py`, mêmes règles qu'en 14.17. Enregistre, puis relance la cellule de vérification.
 
@@ -1421,7 +1332,7 @@ Dans tes notes : combien de lignes ta forêt a-t-elle demandé, une fois le bagg
             "l'arbre de la référence, ExtraTrees s'entraîne plus lentement que la forêt (2 à 3 fois) : sans bootstrap "
             "et avec des seuils tirés, ses arbres sont bien plus profonds (environ 19 niveaux et 99 feuilles, contre "
             "11 et 33). Avec un arbre « naïf », qui essaie tous les seuils sans trier, un seuil tiré fait au contraire "
-            "gagner beaucoup de temps (la fiche, §14.6, dit que cela dépend des données ; cela dépend aussi de l'arbre)."),
+            "gagner beaucoup de temps (la fiche, §14.5, dit que cela dépend des données ; cela dépend aussi de l'arbre)."),
 
     Ex("14.19", "📦", 3, 35, "Importance des features : impureté contre permutation",
        "comparer l'importance MDI d'une forêt à l'importance par permutation, et voir ce qui trompe la première.",
@@ -1770,7 +1681,7 @@ with checked("14.24"):
              f"{np.round(votes_24.sum(axis=1)[:3], 4).tolist()}…" if votes_24.shape == (100, 3) else
              f"decision_function doit rendre un tableau (100, 3), une colonne par classe, pas {votes_24.shape}."))
 if written(lambda: mylearn.ensemble.AdaBoostClassifier(n_estimators=1).fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_mylearn_tests("ensemble", keyword="test_ada_boost_classifier_")
+    run_pytest_group(TEST_ENSEMBLE, "test_ada_boost_classifier_")
 else:
     print("⏳ Ex 14.24 : les tests attendent le fit de ton AdaBoostClassifier.")'''
 
@@ -1826,11 +1737,11 @@ with checked("14.25"):
             "subsample=0.5 : chaque arbre doit apprendre sur max(1, int(0.5 × 400)) = 200 exemples tirés sans remise, "
             "avec un générateur créé dans fit (le même random_state redonne le même modèle).")
 if written(lambda: mylearn.ensemble.GradientBoostingRegressor(n_estimators=1).fit(np.array([[0.0], [1.0]]), np.array([0.0, 1.0]))):
-    run_mylearn_tests("ensemble", keyword="test_gradient_boosting_regressor_")
+    run_pytest_group(TEST_ENSEMBLE, "test_gradient_boosting_regressor_")
 else:
     print("⏳ Ex 14.25 : les tests attendent le fit de ton GradientBoostingRegressor.")
 if written(lambda: mylearn.tree.DecisionTreeRegressor().fit(np.array([[0.0], [1.0]]), np.array([0.0, 1.0]))):
-    run_mylearn_tests("tree", keyword="test_decision_tree_regressor_ensemble_")
+    run_pytest_group(TEST_TREE, "test_decision_tree_regressor_ensemble_")
 else:
     print("⏳ Ex 14.25 : les tests du ch. 13 attendent ton DecisionTreeRegressor.")'''
 
@@ -1844,7 +1755,7 @@ PART_C = Part("C", "Le boosting",
               given=PART_C_GIVEN, exercises=[
     Ex("14.20", "📈", 1, 15, "Lire les courbes train/validation d'un boosting",
        "diagnostiquer un gradient boosting à ses courbes d'entraînement et de validation, et choisir où s'arrêter.",
-       "✏️ 14.7 · ch. 9 (overfitting, underfitting) · fiche, section sur le gradient boosting", thread="California",
+       "✏️ 14.7 · ch. 9 (overfitting, underfitting) · fiche §14.8", thread="California",
        tracks="R, C",
        body=r"""La cellule fournie entraîne trois `GradientBoostingRegressor` sur 3 000 districts, avec 400 arbres et un learning rate de 0,3. Ils ne diffèrent que par la **profondeur** de leurs arbres : 1, 3 et 8, dans un ordre caché (panneaux A, B et C). Elle trace, pour chacun, la RMSE d'entraînement et celle de validation après chaque arbre. Réponds en lisant les courbes, puis vérifie d) et e) par le calcul :
 a) `overfit_20` : le panneau dont le modèle apprend son entraînement **par cœur** ;
@@ -1890,7 +1801,7 @@ wb.record("14.20e", gap_20, decimals=3, mistakes={"le signe : la valeur après 4
 
     Ex("14.21", "🔮", 1, 15, "Learning rate et nombre d'arbres : prédire les courbes",
        "prévoir, en nombres, ce que le learning rate change au nombre d'arbres utile et à l'erreur de validation.",
-       "Ex 14.20 · fiche, section sur le gradient boosting (le learning rate et le nombre d'arbres)",
+       "Ex 14.20 · fiche §14.8 (le learning rate et le nombre d'arbres)",
        thread="California", tracks="C", hypothesis=True,
        body=r"""Mêmes données que 14.20, des arbres de profondeur 3, jusqu'à 1 000 arbres, et cinq learning rates : 0,02 ; 0,05 ; 0,1 ; 0,5 et 1. La fiche te dit déjà le sens des effets (un petit learning rate demande plus d'arbres et généralise d'ordinaire mieux) ; prédis plutôt leur **taille**.
 
@@ -2038,7 +1949,7 @@ Dans tes notes : pourquoi vérifier la signature avant tout entraînement ? À d
 
     Ex("14.25", "🔨", 3, 60, "Coder un gradient boosting de régression",
        "écrire le gradient boosting de la fiche sur tes arbres de régression, identique à celui de scikit-learn.",
-       "✏️ 14.7 · Ex 13.26 · ch. 9 (MSE, R²) · fiche, section sur le gradient boosting (pseudo-code)",
+       "✏️ 14.7 · Ex 13.26 · ch. 9 (MSE, R²) · fiche §14.8 (pseudo-code)",
        thread="California", tracks="M, C", mylearn="ensemble.py` et `tree.py",
        body=r"""> **mylearn** : dans `mon_travail/mylearn/ensemble.py` (et `tree.py`), mêmes règles qu'en 14.17. Enregistre, puis relance la cellule de vérification.
 
@@ -2371,7 +2282,7 @@ PART_D = Part("D", "Le gradient boosting en pratique",
               given=PART_D_GIVEN, exercises=[
     Ex("14.26", "📦", 3, 45, "HistGradientBoosting, XGBoost et LightGBM sur California",
        "entraîner trois gradient boostings à histogrammes avec early stopping, et lire leurs nombres d'arbres.",
-       "Ex 14.20 · ch. 8 (jeu de validation) · ch. 9 (early stopping) · fiche, section sur le gradient boosting",
+       "Ex 14.20 · ch. 8 (jeu de validation) · ch. 9 (early stopping) · fiche §14.8",
        thread="California", tracks="R, C",
        body=r"""Les 16 512 districts d'entraînement, coupés en 13 209 pour entraîner (`X_FIT_26`) et 3 303 pour valider (`X_VAL_26`) ; le test (`X_CAL_TEST`) ne sert qu'à la mesure finale. Les trois modèles ont le même learning rate, 0,1, et au plus 1 000 arbres ; l'early stopping s'arrête après 20 arbres sans amélioration de la RMSE de validation.
 - **HistGradientBoosting** (dans scikit-learn 1.6, son `fit` n'accepte pas de jeu de validation fourni par toi) : entraîne-le **sans** early stopping, calcule sa courbe de validation avec `staged_predict`, puis fais l'early stopping toi-même avec `best_iteration_26(curve, patience=20)`, que tu écris : parcourir la courbe depuis le début, s'arrêter dès que `patience` arbres de suite n'ont pas battu (strictement) la meilleure valeur, et rendre le nombre d'arbres (compté à partir de 1) de cette meilleure valeur.
@@ -2433,7 +2344,7 @@ Dans tes notes : qu'est-ce qui, dans ce tableau, changerait sur une autre machin
 
     Ex("14.28", "🏆", 4, 100, "Défi : RMSE ≤ 0,45 sur California",
        "construire et régler un modèle tabulaire qui passe sous 0,45 de RMSE, sur le test et sur d'autres découpages.",
-       "Ex 14.26 · ch. 8 (validation croisée) · ch. 12 (préparation des features) · fiche, section sur le gradient boosting",
+       "Ex 14.26 · ch. 8 (validation croisée) · ch. 12 (préparation des features) · fiche §14.8",
        thread="California", tracks="C",
        body=r"""**Objectif** : une RMSE de test d'au plus **0,45** sur le découpage du défi (20 % de test, `random_state=42`, celui des parties B à D), **et** au plus 0,45 en moyenne sur trois autres découpages (`random_state` = 1, 2 et 3), ta méthode étant réentraînée sur chacun. Palier 🌟 : les deux sous 0,43. Écris `build_model_28()`, qui rend un modèle **neuf**, non entraîné (scikit-learn, XGBoost ou LightGBM, éventuellement un pipeline), qui reçoit les 8 features brutes de California (forme `(n, 8)`, dans l'ordre de `CAL_FEATURES`) et prédit `MedHouseVal`.
 
@@ -2451,7 +2362,190 @@ Dans tes notes : les modèles et les réglages essayés, avec leurs scores de va
             "0,457 sans les features. Les deux ensemble : 0,438. "
             "`05_solutions.md` donne les essais et la validation croisée qui ont mené à ces choix."),
 ])
-PARTS = [PART_A, PART_B, PART_C, PART_D]
+# ---------------------------------------------------------------------------
+# V4 (session 80): manipulations, 🔮 that show what was measured, « your forest against scikit-learn's »
+# ---------------------------------------------------------------------------
+TEASER = r"""# Mise en bouche (provided, not graded): one tree, a random forest and a gradient boosting on California
+import time
+
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeRegressor
+
+teaser_data = wb.datasets.load_california()
+X_a, X_b, y_a, y_b = train_test_split(teaser_data.drop(columns="MedHouseVal"), teaser_data["MedHouseVal"],
+                                      test_size=0.2, random_state=0)
+for name, model in [("one tree, depth 8", DecisionTreeRegressor(max_depth=8, random_state=0)),
+                    ("random forest, 50 trees", RandomForestRegressor(n_estimators=50, max_features=0.4,
+                                                                      min_samples_leaf=2, n_jobs=-1, random_state=0)),
+                    ("HistGradientBoosting", HistGradientBoostingRegressor(random_state=0))]:
+    start = time.perf_counter()
+    model.fit(X_a, y_a)
+    error = float(np.sqrt(np.mean((model.predict(X_b) - y_b) ** 2)))
+    print(f"{name:26s} test RMSE {error:.3f}  (fit in {time.perf_counter() - start:.1f} s)")"""
+
+WIDGET_BOOTSTRAP = r"""# Manipulation (provided, not graded): draw bootstraps of 20 numbered marbles, one per click
+from wb import widgets as wbw
+
+N_MARBLES = 20
+DRAWS_BOOT = [np.random.default_rng(1400 + k).integers(0, N_MARBLES, N_MARBLES) for k in range(40)]   # 40 bootstraps
+EXPECTED_BOOT = 1 - (1 - 1 / N_MARBLES) ** N_MARBLES     # 0.642 for 20 marbles (e^-1 gives 0.632 for a large n)
+SHADES = ["white", "#a9c8f0", "#5e9be3", wb.plot.CATEGORICAL[0]]   # drawn 0, 1, 2, 3 times or more
+
+
+def draw_bootstrap(ax, i):
+    counts = np.bincount(DRAWS_BOOT[i - 1], minlength=N_MARBLES) if i else np.zeros(N_MARBLES, dtype=int)
+    for j in range(N_MARBLES):
+        x, y = j % 10, 1.6 - 0.9 * (j // 10)
+        ax.scatter([x], [y], s=330, color=SHADES[min(counts[j], 3)], edgecolor="black", linewidth=0.6, zorder=3)
+        ax.text(x, y, str(j), ha="center", va="center", fontsize=7, zorder=4)
+        if counts[j] > 1:
+            ax.text(x, y + 0.38, f"×{counts[j]}", ha="center", fontsize=7)
+    ax.set_xlim(-0.7, 9.7)
+    ax.set_ylim(-2.2, 2.2)
+    ax.axis("off")
+    curve = ax.inset_axes([0.08, 0.02, 0.88, 0.36])
+    if i:
+        shares = [len(np.unique(DRAWS_BOOT[k])) / N_MARBLES for k in range(i)]
+        running = np.cumsum(shares) / np.arange(1, i + 1)
+        curve.plot(np.arange(1, i + 1), running, "o-", ms=3, color=wb.plot.CATEGORICAL[1])
+        title = (f"tirage {i} : {int((counts > 0).sum())}/20 distinctes · moyenne sur {i} tirage(s) : "
+                 f"{fr(100 * running[-1], 1)} %")
+    else:
+        title = "clique ▶ pour tirer 20 billes AVEC remise"
+    curve.axhline(EXPECTED_BOOT, color=wb.plot.TEXT_MUTED, ls="--", lw=0.8)
+    curve.axhline(1 - np.exp(-1), color=wb.plot.TEXT_MUTED, ls=":", lw=0.8)
+    curve.set_xlim(0.5, 40.5)
+    curve.set_ylim(0.45, 0.85)
+    curve.tick_params(labelsize=7)
+    curve.set_title("part de billes distinctes, moyenne glissante (tirets : 64,2 % ; pointillés : 63,2 %)", fontsize=7)
+    ax.set_title(title, fontsize=9.5)
+
+
+wbw.stepper(draw_bootstrap, n_steps=40, static_steps=[1, 2, 10, 40], label="tirage")
+plt.show()"""
+
+WIDGET_JURY = r"""# Manipulation (provided, not graded): q, rho and M of a jury (three sliders: the two conditions of a vote and the size)
+from wb import widgets as wbw
+
+MS_JURY = np.arange(1, 102, 2)
+
+
+def draw_jury(ax, q=0.6, rho=0.0, M=11):
+    M = int(M) | 1                                          # an odd jury
+    right = rho * q + (1 - rho) * stats.binom.sf(MS_JURY // 2, MS_JURY, q)   # the copy model of jury_13 (c = rho)
+    variance = rho + (1 - rho) / MS_JURY                   # mean of M models of variance 1 and correlation rho
+    ax.plot(MS_JURY, right, color=wb.plot.CATEGORICAL[0], lw=2, label="P(la majorité a raison)")
+    ax.plot(MS_JURY, variance, color=wb.plot.CATEGORICAL[1], lw=1.6, ls="--", label="variance de la moyenne (σ² = 1)")
+    ax.axhline(q, color=wb.plot.TEXT_MUTED, lw=0.8, ls=":", label="un votant seul")
+    k = (M - 1) // 2
+    ax.plot([M], [right[k]], "o", color=wb.plot.CATEGORICAL[0], ms=7)
+    ax.plot([M], [variance[k]], "s", color=wb.plot.CATEGORICAL[1], ms=6)
+    ax.set_xscale("log")
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel("nombre de votants M")
+    ax.legend(fontsize=7.5, loc="center right")
+    ax.set_title(f"q = {fr(q, 2)}, ρ = {fr(rho, 2)}, M = {M} : P = {fr(right[k])}, variance = {fr(variance[k])}",
+                 fontsize=9)
+
+
+wbw.explore(draw_jury, q=(0.3, 0.9, 0.01), rho=(0.0, 1.0, 0.05), M=(1, 101, 2), vary="rho",
+            grid={"rho": [0.0, 0.1, 0.3, 0.6]})
+plt.show()"""
+
+FOREST_VS_SKLEARN = r"""# 🎉 Your forest against scikit-learn's (provided, not graded): same data, same settings, two maps
+X_vs, y_vs = wb.synth.make_moons(n=400, noise=0.3, seed=1481)
+grid1_vs, grid2_vs = np.meshgrid(np.linspace(-1.6, 2.6, 120), np.linspace(-1.2, 1.7, 90))
+grid_vs = np.column_stack([grid1_vs.ravel(), grid2_vs.ravel()])
+if not written(lambda: mylearn.ensemble.RandomForestClassifier(n_estimators=1).fit(X_vs[:20], y_vs[:20])):
+    print("⏳ Ex 14.18 : ta RandomForestClassifier n'est pas encore écrite ; relance cette cellule ensuite.")
+else:
+    try:
+        forests_vs = {"ta forêt (mylearn)": mylearn.ensemble.RandomForestClassifier(n_estimators=50, random_state=0),
+                      "scikit-learn": RandomForestClassifier(n_estimators=50, random_state=0)}
+        fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+        for ax, (name, forest) in zip(axes, forests_vs.items()):
+            start_vs = time.perf_counter()
+            fitted(forest, X_vs, y_vs)
+            seconds_vs = time.perf_counter() - start_vs
+            proba_vs = np.asarray(forest.predict_proba(grid_vs), dtype=float)[:, 1].reshape(grid1_vs.shape)
+            ax.contourf(grid1_vs, grid2_vs, proba_vs, levels=np.linspace(0, 1, 11), cmap="RdBu_r", alpha=0.35)
+            ax.contour(grid1_vs, grid2_vs, proba_vs, levels=[0.5], colors="black", linewidths=1)
+            for c, marker in zip((0, 1), "os"):
+                ax.scatter(*X_vs[y_vs == c].T, s=10, marker=marker, color=wb.plot.CATEGORICAL[c])
+            ax.set_title(f"{name} : 50 arbres, fit en {fr(seconds_vs, 1)} s", fontsize=10)
+        plt.show()
+    except Exception as exc:                      # the check cell above says where
+        print(f"❌ ta forêt lève {type(exc).__name__} : {str(exc)[:200]} ; la cellule de vérification ci-dessus dit où.")"""
+
+WIDGET_LR_21 = r"""# Manipulation (provided, not graded): the curves of the experiment, one learning rate at a time
+from wb import widgets as wbw
+
+
+def draw_lr(ax, lr=0.1):
+    train, validation = curves_21[lr]
+    trees = np.arange(1, len(validation) + 1)
+    best = int(np.argmin(validation))
+    ax.plot(trees, train, color=wb.plot.CATEGORICAL[0], lw=1.6, label="entraînement")
+    ax.plot(trees, validation, color=wb.plot.CATEGORICAL[2], lw=1.6, ls="--", label="validation")
+    ax.plot([best + 1], [validation[best]], "o", color=wb.plot.CATEGORICAL[1], ms=7, label="minimum de validation")
+    ax.set_xscale("log")
+    ax.set_ylim(0.2, 0.95)
+    ax.set_xlabel("nombre d'arbres")
+    ax.set_ylabel("RMSE")
+    ax.legend(fontsize=7.5, loc="upper right")
+    ax.set_title(f"learning rate {fr(lr, 2)} : m* = {best + 1}, RMSE* = {fr(validation[best])}", fontsize=9.5)
+
+
+wbw.explore(draw_lr, lr=LRS_21, grid={"lr": [0.02, 0.1, 0.5, 1.0]})
+plt.show()"""
+
+_BY_ID = {ex.id: ex for part in (PART_A, PART_B, PART_C, PART_D) for ex in part.exercises}
+_BY_ID["14.11"].after = [
+    ("code", guarded(EXPERIMENT_11, ["vote_11", "shared_11", "pair_11"],
+                     "⏳ Ex 14.11 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                     measured={"vote_11": ("float(np.mean(vote_result_11 == Y_11) - max(accuracies_11.values()))",
+                                           'lambda v: "A" if v < -0.01 else "B" if v <= 0.01 else "C" if v <= 0.03 else "D"'),
+                               "shared_11": ("float(wrong_11.all(axis=0)[wrong_11[best_11]].mean())",
+                                             'lambda v: "A" if v < 0.25 else "B" if v < 0.5 else "C" if v < 0.75 else "D"',
+                                             'unit="%"')})),
+    _BY_ID["14.11"].after[1],
+    ("md", "**Manipulation (fournie, non notée)**, avant de coder ton bootstrap : vingt billes numérotées, tirées "
+           "vingt fois **avec remise**. Clique « ▶ pas suivant » pour tirer un nouveau bootstrap : les billes tirées "
+           "se colorent (plus foncé si elles sortent plusieurs fois), les oubliées restent blanches. Regarde la "
+           "moyenne glissante de la part de billes distinctes : vers quoi tend-elle ?"),
+    ("code", WIDGET_BOOTSTRAP)]
+_BY_ID["14.13"].after = list(_BY_ID["14.13"].after) + [
+    ("md", "**Manipulation (fournie, non notée)**, maintenant que tu as calculé : trois curseurs, parce que le vote a "
+           "deux conditions et une taille. $q$, la probabilité qu'un votant ait raison ; $\\rho$, la part des votes "
+           "où tous recopient le même avis (le modèle de `jury_13` : c'est aussi la corrélation entre deux votants) ; "
+           "$M$, la taille du jury. Passe $q$ sous 0,5 : la courbe descend avec $M$. Monte $\\rho$ : elle plafonne, "
+           "et la variance de la moyenne (tirets) ne descend plus sous $\\rho$."),
+    ("code", WIDGET_JURY)]
+_BY_ID["14.18"].after = list(_BY_ID["14.18"].after) + [
+    ("md", "**🎉 Ta forêt contre celle de scikit-learn.** Quatre-vingt-quinze minutes de code (14.17 et 14.18) : la "
+           "cellule suivante entraîne ta `RandomForestClassifier` et celle de scikit-learn, mêmes données, mêmes "
+           "réglages, et dessine leurs deux cartes de probabilités. Les tirages au hasard diffèrent, les détails "
+           "aussi ; la forme de la frontière doit être la même."),
+    ("code", FOREST_VS_SKLEARN)]
+_BY_ID["14.21"].after = [
+    ("code", guarded(EXPERIMENT_21, ["ratio_21", "gain_21", "slow_beats_21"],
+                     "⏳ Ex 14.21 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                     measured={"ratio_21": ("(int(np.argmin(curves_21[0.05][1])) + 1) / (int(np.argmin(curves_21[0.5][1])) + 1)",
+                                            'lambda v: "A" if v < 1.7 else "B" if v < 5.5 else "C" if v < 31.6 else "D"'),
+                               "gain_21": ("float(curves_21[0.5][1].min() - curves_21[0.05][1].min())",
+                                           'lambda v: "A" if v < 0 else "B" if v < 0.005 else "C" if v <= 0.1 else "D"'),
+                               "slow_beats_21": "bool(curves_21[0.02][1].min() < curves_21[0.1][1].min())"})),
+    _BY_ID["14.21"].after[1],
+    ("md", "**Manipulation (fournie, non notée)**, sur les courbes que l'expérience vient de calculer (cinq learning "
+           "rates, de 0,02 à 1) : choisis un learning rate, et lis le nombre d'arbres au minimum de la validation "
+           "($m^*$) et la RMSE atteinte. Un early stopping ne fait rien d'autre : il lit cette courbe et s'arrête "
+           "après le minimum."),
+    ("code", guarded(WIDGET_LR_21, ["ratio_21", "gain_21", "slow_beats_21"],
+                     "⏳ Ex 14.21 : la manipulation lit les courbes de l'expérience ; écris d'abord tes prédictions."))]
+
+PARTS = [tree_prologue_part(), PART_A, PART_B, PART_C, PART_D]
 NEXT_SESSION = [
     ("A", "14.11 à 14.14", "faire voter trois classifieurs du ch. 13, le vote et le bootstrap dans "
                            "mylearn.ensemble, un jury de votants indépendants puis corrélés, voting et stacking"),
@@ -2467,26 +2561,27 @@ NEXT_SESSION = [
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 14.Q1 à 14.Q11, 14.R1 à 14.R3, 14.1 à 14.3, 14.5 à 14.7 | vérifier tes réponses courtes | 🧠 🔁 ✏️ ∂ | "
-            "★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if not PARTS:
-        rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
-                 for key, ids, title in NEXT_SESSION]
+            row = ex.table_row(part.key if i == 0 else "")
+            if ex.id.startswith("13."):
+                row = row.replace(f"| {ex.title} |", f"| {ex.title} (*exercice du ch. 13*) |")
+            rows.append(row)
+    rows.append("| 0 | 14.Q1 à 14.Q11, 14.R1 à 14.R3, 14.1 à 14.3, 14.5 à 14.7 (14.2 facultatif) | vérifier tes "
+                "réponses courtes (en fin de notebook) | 🧠 🔁 ✏️ ∂ | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 14 · Ensembles — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
-               "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
-               "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
-               "pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section "
-               "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
+        how = ("Le notebook s'ouvre sur un **prologue** : les deux derniers exercices de ton arbre du ch. 13 (13.25 et "
+               "13.26), placés ici parce que les ensembles s'en servent. Chaque exercice de code : un énoncé, une "
+               "cellule à compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
+               "(`wb.check`, ou les tests de ta librairie `mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout "
+               "même si rien n'est rempli : ce qui n'est pas fait affiche ⏳. Les cellules **Manipulation** sont "
+               "fournies : rien à écrire, des curseurs ou un bouton (une grille d'images fixes si les curseurs ne "
+               "s'affichent pas). Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la "
+               "section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
+               "`04_indices.md`. La **partie 0**, en fin de notebook, vérifie tes réponses courtes aux quiz, aux "
+               "rappels et aux exercices papier.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch14_ensembles/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 14`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
                "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
@@ -2494,9 +2589,34 @@ def header_cells(kind: str) -> list:
     else:
         title = "# 14 · Ensembles — solutions (notebook exécuté)"
         how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
-               "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
+               "fréquentes, les variantes) sont dans `05_solutions.md` (celles de 13.25 et 13.26 dans celui du ch. 13). "
+               "Les cellules marquées `answer` enregistrent les réponses vérifiées par `wb.check` "
+               "(`tools/build_answers.py`). Les manipulations montrent ici leur grille fixe.")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12, A3-13): where the chapter goes, in a few seconds."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Les 20 640 districts de California, un prix médian à prédire (en centaines de milliers de dollars) : "
+               "un arbre seul, une forêt aléatoire, un gradient boosting, réglages presque par défaut. Exécute, puis "
+               "compare les trois RMSE et les trois durées.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la forêt et le gradient boosting dans ta "
+               "librairie `mylearn` (14.18, 14.25), construits sur tes arbres du ch. 13 et vérifiés contre "
+               "scikit-learn, et tu sauras régler le second pour battre 0,45 (🏆 14.28)."),
+            code(TEASER)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 14.", "**14.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+            if source.startswith("**Ex 14.2 "):
+                cell["source"] += " · *facultatif*"
+    return cells
 
 
 def objectives_cell() -> list:
@@ -2545,9 +2665,10 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

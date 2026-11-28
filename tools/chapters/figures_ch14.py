@@ -258,6 +258,269 @@ def fig_importances() -> None:
     save(fig, "importances.png")
 
 
+# ---------------------------------------------------------------------------- V4 (session 80): animations, map, cards
+def xor_points():
+    """The 40 points of the « exclusive or » of the AdaBoost figures, 3 labels flipped (no exercise uses them)."""
+    rng = np.random.default_rng(1404)
+    X = rng.uniform(0, 4, size=(40, 2))
+    y = ((X[:, 0] > 1.6) ^ (X[:, 1] > 2.6)).astype(int)
+    flip = rng.choice(40, size=3, replace=False)
+    y[flip] = 1 - y[flip]
+    return X, y
+
+
+def adaboost_rounds(X, y, n_rounds):
+    """The reference AdaBoost and, for each round m, the sample weights BEFORE its stump (normalised)."""
+    ada = me.AdaBoostClassifier(n_estimators=n_rounds).fit(X, y)
+    w = np.full(len(y), 1 / len(y))
+    weights = []
+    for m in range(len(ada.estimators_)):
+        weights.append(w.copy())
+        wrong = ada.estimators_[m].predict(X) != y
+        w = np.where(wrong, w * np.exp(ada.estimator_weights_[m]), w)
+        w = w / w.sum()
+    return ada, weights
+
+
+def anim_adaboost() -> None:
+    """GIF of 10 rounds of AdaBoost (A3-07): left, the weights (size) before the stump of the round, the stump
+    dashed, ε and α; right, the boundary of the ensemble after m stumps and its training accuracy."""
+    from wb import anim
+
+    X, y = xor_points()
+    ada, weights = adaboost_rounds(X, y, 10)
+    n = len(ada.estimators_)
+    xx, yy = np.meshgrid(np.linspace(-0.2, 4.2, 150), np.linspace(-0.2, 4.2, 150))
+    G = np.column_stack([xx.ravel(), yy.ravel()])
+    on_grid = list(ada.staged_predict(G))
+    on_train = list(ada.staged_predict(X))
+    pale = light(C[:2])
+
+    def setup(fig):
+        return fig.subplots(1, 2)
+
+    def stump_line(ax, stump, color=INK, lw=2.0, ls="--"):
+        f, t = stump.root_.feature, stump.root_.threshold
+        if f == 0:
+            ax.plot([t, t], [-0.2, 4.2], color=color, lw=lw, ls=ls)
+        else:
+            ax.plot([-0.2, 4.2], [t, t], color=color, lw=lw, ls=ls)
+
+    def frame(ax):
+        ax.set_xlim(-0.2, 4.2)
+        ax.set_ylim(-0.2, 4.2)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+
+    def draw(axes, t):
+        a, b = axes
+        m = t                                         # round m + 1
+        w = weights[m]
+        for c, marker in zip(range(2), "os"):
+            a.scatter(*X[y == c].T, s=1600 * w[y == c], color=C[c], marker=marker, edgecolor=INK, linewidth=0.4,
+                      alpha=0.85, zorder=3)
+        stump_line(a, ada.estimators_[m])
+        frame(a)
+        a.set_title(f"tour {m + 1} · ε = {fr(ada.estimator_errors_[m], 3)} · α = {fr(ada.estimator_weights_[m], 2)}",
+                    fontsize=9.5, family="monospace")
+        a.set_xlabel("taille = poids avant la souche (tiretée)", fontsize=8.5)
+        b.contourf(xx, yy, on_grid[m].reshape(xx.shape), levels=[-0.5, 0.5, 1.5], cmap=pale)
+        for k in range(m + 1):
+            stump_line(b, ada.estimators_[k], color=wbplot.TEXT_MUTED, lw=0.6, ls=":")
+        for c, marker in zip(range(2), "os"):
+            b.scatter(*X[y == c].T, s=16, color=C[c], marker=marker, edgecolor="white", linewidth=0.3, zorder=3)
+        wrong = on_train[m] != y
+        b.scatter(*X[wrong].T, s=110, facecolors="none", edgecolors=wbplot.BAD, linewidth=1.2, zorder=4)
+        frame(b)
+        acc = float(np.mean(~wrong))
+        b.set_title(f"ensemble de {m + 1} souche{'s' if m else ''} · accuracy {fr(acc, 3)}", fontsize=9.5,
+                    family="monospace")
+        b.set_xlabel("mal classés entourés", fontsize=8.5)
+
+    anim.gif(OUT / "anim_adaboost.gif", draw, frames=n, fps=1.7, hold_last=2.0, size=(720, 380), setup=setup)
+    accs = [float(np.mean(p == y)) for p in on_train]
+    print(f"    AdaBoost: {n} rounds, errors {np.round(ada.estimator_errors_, 3).tolist()}, accuracies "
+          f"{np.round(accs, 3).tolist()}")
+
+
+def sine_data():
+    """The noisy sine of the gradient boosting figures (no exercise uses it)."""
+    rng = np.random.default_rng(1405)
+    x = np.sort(rng.uniform(0, 6, 120))
+    y = np.sin(x) + 0.3 * x + 0.25 * rng.normal(size=120)
+    return x, y
+
+
+def anim_gradient_boosting() -> None:
+    """GIF of a gradient boosting, m = 0 to 30 trees, two learning rates side by side (A3-08): top, the data and
+    F_m; bottom, the residuals y − F_m and the next tree, in steps, that will fit them."""
+    from wb import anim
+
+    x, y = sine_data()
+    X = x.reshape(-1, 1)
+    grid = np.linspace(0, 6, 400).reshape(-1, 1)
+    etas = (0.1, 1.0)
+    models = {eta: me.GradientBoostingRegressor(n_estimators=31, learning_rate=eta, max_depth=2).fit(X, y)
+              for eta in etas}
+    stages = {eta: [np.full(len(grid), models[eta].init_)] + list(models[eta].staged_predict(grid)) for eta in etas}
+    fitted_x = {eta: [np.full(len(x), models[eta].init_)] + list(models[eta].staged_predict(X)) for eta in etas}
+    steps = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]
+
+    def setup(fig):
+        return fig.subplots(2, 2, sharex=True, height_ratios=[1.25, 1.0])
+
+    def draw(axes, t):
+        m = steps[t]
+        for col, eta in enumerate(etas):
+            a, b = axes[0, col], axes[1, col]
+            a.scatter(x, y, s=7, color=GREY, zorder=2)
+            if m > 0:
+                a.plot(grid[:, 0], stages[eta][m - 1], color=wbplot.TEXT_MUTED, lw=0.8, ls=":")
+            a.plot(grid[:, 0], stages[eta][m], color=C[1], lw=2.0)
+            a.set_ylim(-0.9, 3.4)
+            a.set_xlim(0, 6)
+            r = y - fitted_x[eta][m]
+            rmse = float(np.sqrt(np.mean(r ** 2)))
+            a.set_title(f"η = {fr(eta, 1)} · {m} arbre{'s' if m > 1 else ''} · RMSE {fr(rmse, 3)}", fontsize=9.5,
+                        family="monospace")
+            b.axhline(0, color=GREY, lw=0.8)
+            b.scatter(x, r, s=7, color=C[0], zorder=2)
+            if m < 30:
+                b.plot(grid[:, 0], models[eta].estimators_[m].predict(grid), color=C[1], lw=1.8,
+                       drawstyle="steps-mid")
+            b.set_ylim(-1.6, 1.6)
+            b.set_xlim(0, 6)
+            b.set_xticks([])
+            a.set_xticks([])
+        axes[0, 0].set_ylabel("y et F_m(x)", fontsize=9)
+        axes[1, 0].set_ylabel("résidus y − F_m", fontsize=9)
+        axes[1, 0].set_xlabel("en orange : l'arbre suivant, ajusté aux résidus", fontsize=8.5)
+        axes[1, 1].set_xlabel("ajouté × η à la prédiction", fontsize=8.5)
+
+    anim.gif(OUT / "anim_gradient_boosting.gif", draw, frames=len(steps), fps=2.6, hold_last=2.0, size=(720, 420),
+             setup=setup)
+    for eta in etas:
+        r = [float(np.sqrt(np.mean((y - f) ** 2))) for f in fitted_x[eta]]
+        print(f"    gradient boosting η = {eta}: RMSE train after 0, 5, 10, 30 trees: "
+              f"{[round(r[k], 3) for k in (0, 5, 10, 30)]}")
+
+
+def _box(ax, xy, w, h, text, color, fontsize=9, bold=False):
+    from matplotlib.patches import FancyBboxPatch
+
+    x0, y0 = xy
+    ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", facecolor=color,
+                                edgecolor=INK, linewidth=0.8))
+    ax.text(x0 + w / 2, y0 + h / 2, text, ha="center", va="center", fontsize=fontsize,
+            fontweight="bold" if bold else "normal", color=INK)
+
+
+def _arrow(ax, start, end, color=INK):
+    ax.annotate("", xy=end, xytext=start, arrowprops=dict(arrowstyle="-|>", color=color, lw=1.0,
+                                                           shrinkA=0, shrinkB=0))
+
+
+def fig_map() -> None:
+    """The map of the chapter (A3-23): bagging in parallel (variance), boosting in series (bias)."""
+    from matplotlib.colors import to_rgb
+
+    pale = [tuple(0.80 + 0.20 * c for c in to_rgb(col)) for col in C[:4]]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.3), width_ratios=[1.0, 1.25])
+    for ax in (a, b):
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 10)
+        ax.axis("off")
+    # left: bagging
+    a.set_title("bagging, forêt aléatoire : en parallèle", fontsize=11, fontweight="bold")
+    _box(a, (0.2, 4.2), 1.9, 1.6, "données\n(n exemples)", pale[0])
+    ys = [7.6, 4.4, 1.2]
+    labels = ["1", "2", "M"]
+    for yb, lab in zip(ys, labels):
+        _arrow(a, (2.1, 5.0), (3.0, yb + 0.6))
+        _box(a, (3.0, yb), 1.9, 1.2, f"bootstrap {lab}", pale[2], fontsize=8.5)
+        _arrow(a, (4.9, yb + 0.6), (5.5, yb + 0.6))
+        _box(a, (5.5, yb), 1.9, 1.2, f"arbre\nprofond {lab}", pale[1], fontsize=8.5)
+        _arrow(a, (7.4, yb + 0.6), (8.1, 5.0))
+    a.text(4.0, 3.2, "⋮", fontsize=14, ha="center", va="center", color=INK)
+    a.text(6.45, 3.2, "⋮", fontsize=14, ha="center", va="center", color=INK)
+    _box(a, (8.1, 4.3), 1.8, 1.4, "moyenne\nou vote", pale[3], bold=True)
+    a.text(5.0, 0.15, "membres indépendants et forts → réduit la variance", ha="center", fontsize=9.5,
+           style="italic", color=INK)
+    # right: boosting
+    b.set_title("boosting (AdaBoost, gradient boosting) : en série", fontsize=11, fontweight="bold")
+    xs = [0.1, 2.75, 5.4]
+    for k, x0 in enumerate(xs):
+        _box(b, (x0, 6.4), 1.9, 1.3, f"souche {k + 1}" if k < 2 else "souche M", pale[1], fontsize=8.5)
+        if k < 2:
+            _arrow(b, (x0 + 1.9, 7.05), (x0 + 2.75, 7.05))
+            b.text(x0 + 2.3, 7.55, "⋯" if k == 1 else "", fontsize=12, ha="center")
+        # the repondered samples under each stump
+        rng = np.random.default_rng(140 + k)
+        px = x0 + 0.25 + 1.4 * rng.random(7)
+        py = 3.9 + 1.2 * rng.random(7)
+        sizes = np.array([18, 18, 18, 18, 18, 18, 18], dtype=float)
+        if k >= 1:
+            sizes[[1, 4]] = 90
+        if k >= 2:
+            sizes[[1, 4]] = 50
+            sizes[[2, 6]] = 110
+        b.scatter(px, py, s=sizes, color=C[0], edgecolor=INK, linewidth=0.4)
+        _arrow(b, (x0 + 0.95, 5.35), (x0 + 0.95, 6.4))
+    b.text(2.3, 1.7, "taille = poids des exemples : les mal classés\ngrossissent d'une souche à l'autre", ha="left",
+           va="center", fontsize=8.5, color=INK)
+    _box(b, (7.95, 6.25), 2.0, 1.6, "somme\npondérée\nΣ αₘ hₘ", pale[3], bold=True)
+    _arrow(b, (7.3, 7.05), (7.95, 7.05))
+    _box(b, (0.1, 1.1), 1.9, 1.2, "données", pale[0], fontsize=8.5)
+    _arrow(b, (1.05, 2.3), (1.05, 3.8))
+    b.text(5.0, 0.15, "membres faibles, chacun corrige les précédents → réduit le biais", ha="center", fontsize=9.5,
+           style="italic", color=INK)
+    fig.tight_layout()
+    save(fig, "carte_ensembles.png")
+
+
+def fig_anki_cards() -> None:
+    """The images of two « image » flashcards (no title: the question is on the card)."""
+    # 1. AdaBoost: the weights after three rounds
+    X, y = xor_points()
+    ada, weights = adaboost_rounds(X, y, 4)
+    fig, ax = plt.subplots(figsize=(4.4, 4.2))
+    w = weights[3]
+    for c, marker in zip(range(2), "os"):
+        ax.scatter(*X[y == c].T, s=1600 * w[y == c], color=C[c], marker=marker, edgecolor=INK, linewidth=0.4,
+                   alpha=0.85)
+    ax.set_xlim(-0.2, 4.2)
+    ax.set_ylim(-0.2, 4.2)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    fig.tight_layout()
+    save(fig, "anki_adaboost.png")
+    # 2. three boosting curves on the sine: depth 1 (underfits), 3 (stops), 8 (learns by heart)
+    x, yv = sine_data()
+    rng = np.random.default_rng(1499)
+    xv = np.sort(rng.uniform(0, 6, 300))
+    yvv = np.sin(xv) + 0.3 * xv + 0.25 * rng.normal(size=300)
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.0), sharey=True)
+    from sklearn.ensemble import GradientBoostingRegressor
+
+    for ax, depth, panel in zip(axes, (6, 1, 2), "ABC"):
+        gb = GradientBoostingRegressor(n_estimators=300, learning_rate=0.3, max_depth=depth, random_state=0)
+        gb.fit(x.reshape(-1, 1), yv)
+        train = np.sqrt(gb.train_score_)
+        val = [float(np.sqrt(np.mean((yvv - p) ** 2))) for p in gb.staged_predict(xv.reshape(-1, 1))]
+        ax.plot(np.arange(1, 301), train, color=C[0], lw=1.6, label="entraînement")
+        ax.plot(np.arange(1, 301), val, color=C[2], lw=1.6, ls="--", label="validation")
+        ax.set_xscale("log")
+        ax.set_ylim(0, 0.6)
+        ax.set_title(panel, fontsize=11, fontweight="bold")
+        ax.set_xlabel("nombre d'arbres")
+    axes[0].set_ylabel("RMSE")
+    axes[0].legend(fontsize=8)
+    fig.tight_layout()
+    save(fig, "anki_courbes.png")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures of chapter 14 -> {OUT.relative_to(ROOT)}")
@@ -267,6 +530,10 @@ def main() -> int:
     fig_adaboost_weights()
     fig_gradient_boosting()
     fig_importances()
+    fig_map()
+    fig_anki_cards()
+    anim_adaboost()
+    anim_gradient_boosting()
     return 0
 
 

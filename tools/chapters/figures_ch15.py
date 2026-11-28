@@ -8,8 +8,10 @@ Writes small PNG files into chapitres/ch15_sklearn/figures/. Every figure is com
 decision_function, predict_proba), a MinMaxScaler learned on training points and applied to test points,
 three clusterings of two concentric circles, a grid search against a random search when only one
 hyperparameter matters (with the probability that at least one random trial lands in the top q), the
-folds of a cross-validation with and without a Pipeline, and the boundaries of a polynomial ridge
-classifier. None of them uses the data or the numbers of an exercise: no penguins, no sine, no moons,
+folds of a cross-validation with and without a Pipeline (the box « μ, σ » fed by the validation fold: a still
+figure and the GIF anim_pipeline_cv over the five rounds), the anatomy of a Pipeline (fit / predict, step__param),
+a ColumnTransformer, the decision tree « quel modèle supervisé ? » (also shown by annexes/quel_modele_quand.md),
+two flashcard fronts (anki_fuite, anki_anatomie) and the boundaries of a polynomial ridge classifier. None of them uses the data or the numbers of an exercise: no penguins, no sine, no moons,
 no seven blobs, no spirals (the notebook uses them), and the paper exercises 15.1 to 15.5 use other
 grids, scores, ranges, degrees and quantiles (q = 5 %; the figure draws 2, 10 and 20 %).
 """
@@ -206,38 +208,240 @@ def fig_grid_random() -> None:
 
 
 # ---------------------------------------------------------------------------- folds with and without a Pipeline
-def fig_pipeline_cv() -> None:
-    k = 5
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.4))
-    for ax, leak in zip(axes, (True, False)):
-        ax.set_xlim(-0.2, k + 2.9)
-        ax.set_ylim(-1.3, k + 0.7)
-        ax.axis("off")
+# One feature, five folds of 40 values whose means differ: the « μ, σ » learned from four folds changes from one
+# round to the next, while the one learned once on all the rows never changes (and has seen the validation fold).
+_FOLD_VALUES = [np.random.default_rng(1507 + f).normal(m, 2.0, 40) for f, m in enumerate((4.0, 5.5, 3.5, 6.0, 5.0))]
+LEAK = wbplot.BAD
+
+
+def _mu_sigma(folds) -> tuple[float, float]:
+    values = np.concatenate([_FOLD_VALUES[f] for f in folds])
+    return float(values.mean()), float(values.std())
+
+
+def _arrow(ax, a, b, color, lw=1.4, style="-|>", ls="-"):
+    ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle=style, color=color, lw=lw, ls=ls,
+                                                    shrinkA=0, shrinkB=0), zorder=2)
+
+
+def draw_cv_panel(ax, leak: bool, tour: int, phase: int = 2, small: bool = False, show_leak_label: bool = True,
+                  title: bool = True) -> None:
+    """One panel of the figure: the five folds of round ``tour`` (0 to 4) and the box « μ, σ » with its arrows.
+
+    phase 0: the arrows that feed the box (fit) ; phase 1: plus the arrow « transform » towards the validation
+    fold and the line « score » ; phase 2: everything (the still figure)."""
+    fs = 7.6 if small else 9.2
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    ax.axis("off")
+    xs = [0.35 + 1.9 * f for f in range(5)]           # left edges of the five folds
+    w, y0, h = 1.6, 2.6, 1.3
+    for f, x in enumerate(xs):
+        val = f == tour
+        ax.add_patch(Rectangle((x, y0), w, h, fc=C[1] if val else C[0], ec="white", lw=1.5, zorder=3))
+        ax.text(x + w / 2, y0 + h / 2, f"fold {f + 1}", ha="center", va="center", color="white",
+                fontsize=fs, weight="bold", zorder=4)
+    box_x, box_w, box_y, box_h = 2.4, 5.2, 7.0, 1.7
+    if leak:
+        mu, sd = _mu_sigma(range(5))
+        head = "μ, σ : une fois, sur les 5 folds"
+    else:
+        mu, sd = _mu_sigma([f for f in range(5) if f != tour])
+        head = f"μ, σ du tour {tour + 1} : 4 folds"
+    ax.add_patch(FancyBboxPatch((box_x, box_y), box_w, box_h, boxstyle="round,pad=0.08", fc="#f4f3ef",
+                                ec=LEAK if leak and show_leak_label else C[0], lw=1.8, zorder=3))
+    ax.text(5, box_y + box_h * 0.68, head, ha="center", va="center", fontsize=fs, zorder=4)
+    ax.text(5, box_y + box_h * 0.28, f"μ = {fr(mu, 2)} · σ = {fr(sd, 2)}", ha="center", va="center",
+            fontsize=fs + 0.6, family="monospace", weight="bold", zorder=4)
+    for f, x in enumerate(xs):                         # the arrows that feed the box
+        if not leak and f == tour:
+            continue
+        start, end = (x + w / 2, y0 + h + 0.05), (box_x + 0.6 + f * (box_w - 1.2) / 4, box_y - 0.12)
+        is_leak = leak and f == tour and show_leak_label     # the flashcard front does not give the answer away
+        _arrow(ax, start, end, LEAK if is_leak else wbplot.TEXT_MUTED, lw=2.6 if is_leak else 1.2)
+        if is_leak and show_leak_label:
+            mx, my = (start[0] + end[0]) / 2, (start[1] + end[1]) / 2
+            ax.text(mx + 0.25, my, "⚡ fuite", color=LEAK, fontsize=fs + 0.6, weight="bold", ha="left",
+                    va="center", zorder=5)
+    if phase >= 1:
+        vx = xs[tour] + w / 2
         if leak:
-            ax.add_patch(FancyBboxPatch((0, k - 0.05), k, 0.6, boxstyle="round,pad=0.02", fc=C[3], ec="none",
-                                        alpha=0.85))
-            ax.text(k / 2, k + 0.25, "scaler.fit(X) sur TOUTES les lignes, une fois", ha="center", va="center",
-                    color="white", fontsize=9.5, weight="bold")
-        for r in range(k):
-            yrow = k - 1 - r
-            for c in range(k):
-                val = c == r
-                ax.add_patch(Rectangle((c, yrow + 0.08), 0.94, 0.7, fc=C[1] if val else C[0], ec="white",
-                                       alpha=0.9))
-            if leak:
-                note = "le fold de validation a déjà servi au fit"
-            else:
-                note = "fit du pipeline sur les 4 autres folds ;\ntransform + score sur le fold coloré"
-            ax.text(k + 0.15, yrow + 0.43, note, va="center", fontsize=8.2, color=INK)
-            ax.text(-0.12, yrow + 0.43, f"tour {r + 1}", ha="right", va="center", fontsize=8.5, color=INK)
-        ax.add_patch(Rectangle((0, -1.1), 0.5, 0.4, fc=C[0], ec="none", alpha=0.9))
-        ax.text(0.6, -0.9, "entraînement du tour", va="center", fontsize=8.5)
-        ax.add_patch(Rectangle((2.6, -1.1), 0.5, 0.4, fc=C[1], ec="none", alpha=0.9))
-        ax.text(3.2, -0.9, "validation du tour", va="center", fontsize=8.5)
-        ax.set_title("(a) prétraitement avant la validation croisée : fuite" if leak
-                     else "(b) cross_val_score(Pipeline) : le scaler réappris à chaque tour", fontsize=10.5)
+            txt = "le fold noté a servi à apprendre μ, σ : score trop beau"
+        else:
+            sx = min(max(vx, box_x + 0.4), box_x + box_w - 0.4)
+            _arrow(ax, (sx, box_y - 0.12), (vx, y0 + h + 0.1), C[1], lw=2.4, ls="--")
+            right = vx < 7
+            ax.text((sx + vx) / 2 + (0.25 if right else -0.25), (box_y + y0 + h) / 2, "transform", color=C[1],
+                    fontsize=fs + 0.6, ha="left" if right else "right", va="center", style="italic", weight="bold",
+                    zorder=5)
+            txt = "le fold noté n'est que transformé : score honnête"
+        ax.text(5, 1.6, f"tour {tour + 1} / 5 · modèle appris sur les bleus, noté sur l'orange", ha="center",
+                fontsize=fs - 0.4, color=INK)
+        ax.text(5, 0.75, txt, ha="center", fontsize=fs - 0.2, color=LEAK if leak else wbplot.GOOD, weight="bold")
+    if title:
+        ax.set_title("(a) scaler.fit(X), puis cross_val_score : fuite" if leak
+                     else "(b) cross_val_score(make_pipeline(scaler, modèle))", fontsize=fs + 1.2)
+
+
+def fig_pipeline_cv() -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
+    for ax, leak in zip(axes, (True, False)):
+        draw_cv_panel(ax, leak, tour=2)
     fig.tight_layout()
     save(fig, "pipeline_cv.png")
+
+
+def anim_pipeline_cv() -> None:
+    from wb import anim
+
+    def setup(fig):
+        return fig.subplots(1, 2)
+
+    def draw(axes, t):
+        tour, phase = divmod(t, 2)
+        for ax, leak in zip(axes, (True, False)):
+            draw_cv_panel(ax, leak, tour, phase, small=True)
+
+    anim.gif(OUT / "anim_pipeline_cv.gif", draw, frames=10, fps=1.5, hold_last=1.2, size=(720, 330),
+                    setup=setup)
+
+
+# ---------------------------------------------------------------------------- anatomy of a Pipeline
+STEPS = [("PolynomialFeatures", "poly", "poly__degree", "(n, 2) → (n, 10)"),
+         ("StandardScaler", "scale", "scale__with_mean", "(n, 10) → (n, 10)"),
+         ("RidgeClassifier", "ridge", "ridge__alpha", "(n, 10) → classes")]
+
+
+def draw_anatomy(ax, hide_fit: bool = False) -> None:
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 7)
+    ax.axis("off")
+    xs = [1.9, 5.6, 9.3]
+    for (cls, name, key, shape), x in zip(STEPS, xs):
+        ax.add_patch(FancyBboxPatch((x - 1.45, 2.9), 2.9, 1.2, boxstyle="round,pad=0.08", fc="#eef4fc", ec=C[0],
+                                    lw=1.5, zorder=3))
+        ax.text(x, 3.68, cls, ha="center", va="center", fontsize=10, weight="bold", zorder=4)
+        ax.text(x, 3.2, f"étape « {name} »", ha="center", va="center", fontsize=8.8, color=wbplot.TEXT_MUTED,
+                zorder=4)
+        ax.text(x, 2.35, key, ha="center", va="center", fontsize=9, family="monospace", color=C[2])
+        ax.text(x, 1.9, shape, ha="center", va="center", fontsize=8.3, color=wbplot.TEXT_MUTED)
+    fit_labels = ["?", "?", "?"] if hide_fit else ["fit_transform", "fit_transform", "fit"]
+    rows = [(5.6, "pipe.fit(X_train, y_train)", fit_labels, C[0]),
+            (0.7, "pipe.predict(X_new)", ["transform", "transform", "predict → ŷ"], C[1])]
+    for y, head, labels, color in rows:
+        ax.text(0.05, y + 0.62, head, fontsize=9.6, family="monospace", color=color, weight="bold")
+        _arrow(ax, (0.2, y), (11.8, y), color, lw=1.6)
+        for x, label in zip(xs, labels):
+            ax.text(x, y + 0.08, label, ha="center", va="bottom", fontsize=9.6, color=color,
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none"), zorder=4)
+            ax.plot([x, x], [y - 0.05 if y > 3 else y + 0.05, 4.2 if y > 3 else 1.65], color=color, lw=0.8,
+                    ls=":", zorder=1)
+
+
+def fig_pipeline_anatomy() -> None:
+    fig, ax = plt.subplots(figsize=(10.5, 4.4))
+    draw_anatomy(ax)
+    ax.set_title("Un Pipeline : fit enchaîne les fit_transform, predict les transform ; "
+                 "une clé de grille = étape__paramètre", fontsize=10.5)
+    save(fig, "pipeline_anatomie.png")
+
+
+# ---------------------------------------------------------------------------- a ColumnTransformer
+def fig_column_transformer() -> None:
+    fig, ax = plt.subplots(figsize=(11.5, 4.9))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(0, 7.4)
+    ax.axis("off")
+    cols = [("age", "num"), ("revenu", "num"), ("achats", "num"), ("ville", "cat"), ("abonnement", "cat"),
+            ("id_client", "drop")]
+    color_of = {"num": C[0], "cat": C[1], "drop": GREY}
+    ax.text(1.55, 7.0, "le DataFrame d'entrée", ha="center", fontsize=9.8, weight="bold")
+    for i, (name, kind) in enumerate(cols):
+        y = 6.2 - 0.85 * i
+        ax.add_patch(Rectangle((0.3, y - 0.3), 2.5, 0.6, fc=color_of[kind], ec="white", alpha=0.9))
+        ax.text(1.55, y, name + (" (NaN)" if name in ("revenu", "ville") else ""), ha="center", va="center",
+                color="white", fontsize=9.2, weight="bold")
+    y_drop = 6.2 - 0.85 * 5
+    ax.plot([0.3, 2.8], [y_drop - 0.3, y_drop + 0.3], color=INK, lw=1.5)
+    ax.plot([0.3, 2.8], [y_drop + 0.3, y_drop - 0.3], color=INK, lw=1.5)
+    branches = [(5.5, "« num » : make_column_selector(dtype_include=\"number\")",
+                 "SimpleImputer(strategy=\"median\")  →  StandardScaler()", C[0], [0, 1, 2]),
+                (3.0, "« cat » : make_column_selector(dtype_include=object)",
+                 "SimpleImputer(strategy=\"most_frequent\")  →  OneHotEncoder()", C[1], [3, 4])]
+    for y, head, steps, color, members in branches:
+        ax.add_patch(FancyBboxPatch((3.35, y - 0.75), 5.8, 1.5, boxstyle="round,pad=0.08", fc="white", ec=color,
+                                    lw=1.6))
+        ax.text(6.25, y + 0.35, head, ha="center", va="center", fontsize=7.9, color=color, weight="bold")
+        ax.text(6.25, y - 0.3, steps, ha="center", va="center", fontsize=8.2, family="monospace")
+        for i in members:
+            _arrow(ax, (2.85, 6.2 - 0.85 * i), (3.3, y), color, lw=1.0)
+    ax.text(6.25, 1.25, "remainder=\"drop\" : id_client, non cité, est retiré", ha="center", fontsize=8.8,
+            color=wbplot.TEXT_MUTED, style="italic")
+    outs = [("num__age", 0), ("num__revenu", 0), ("num__achats", 0), ("cat__ville_Lyon", 1), ("cat__ville_Nantes", 1),
+            ("cat__ville_Paris", 1), ("cat__abonnement_annuel", 1), ("cat__abonnement_mensuel", 1)]
+    ax.text(11.2, 7.0, "la sortie, côte à côte", ha="center", fontsize=9.8, weight="bold")
+    for i, (name, b) in enumerate(outs):
+        y = 6.35 - 0.68 * i
+        ax.add_patch(Rectangle((9.55, y - 0.27), 3.3, 0.54, fc=(C[0], C[1])[b], ec="white", alpha=0.85))
+        ax.text(11.2, y, name, ha="center", va="center", color="white", fontsize=8.6, family="monospace")
+    for y, color, (lo, hi) in ((5.5, C[0], (0, 2)), (3.0, C[1], (3, 7))):
+        _arrow(ax, (9.2, y), (9.5, 6.35 - 0.68 * (lo + hi) / 2), color, lw=1.4)
+    ax.set_title("Un ColumnTransformer : chaque groupe de colonnes sa préparation, un seul objet, des noms "
+                 "« branche__colonne »", fontsize=10.5)
+    save(fig, "column_transformer.png")
+
+
+# ---------------------------------------------------------------------------- which supervised model?
+def fig_model_tree() -> None:
+    """Decision tree « quel modèle supervisé ? » (also shown by annexes/quel_modele_quand.md)."""
+    fig, ax = plt.subplots(figsize=(11, 5.9))
+    ax.axis("off")
+    question = dict(boxstyle="round,pad=0.45", fc="#eef4fc", ec=C[0], lw=1.4)
+    answer = dict(boxstyle="round,pad=0.45", fc="#fdf0e9", ec=C[1], lw=1.4)
+
+    def box(x, y, text, style, size=9.4):
+        ax.text(x, y, text, ha="center", va="center", fontsize=size, bbox=style, zorder=3)
+
+    def arrow(a, b, label, side="left"):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="->", color=wbplot.TEXT_MUTED, lw=1.3), zorder=2)
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        ax.text(mx + (-0.12 if side == "left" else 0.12), my, label, fontsize=9, style="italic",
+                ha="right" if side == "left" else "left", va="center", color=wbplot.TEXT_MUTED)
+
+    box(5.3, 5.35, "Des données tabulaires ?\n(des colonnes de nombres et de catégories)", question)
+    box(2.0, 3.85, "Du texte ?", question)
+    box(0.45, 2.2, "Naïve Bayes ou régression\nlogistique sur TF-IDF\n(ch. 13)", answer, 8.7)
+    box(3.25, 2.2, "Images, son, séquences :\nun réseau de neurones\n(parties IV et V)", answer, 8.7)
+    box(8.0, 3.85, "Chaque décision doit-elle\nêtre expliquée ?", question)
+    box(6.35, 2.2, "Petit arbre ou régression\nlogistique : des règles et\ndes coefficients lisibles", answer, 8.7)
+    box(9.75, 2.2, "Peu d'exemples (quelques milliers),\npeu de features, frontière courbe ?", question)
+    box(7.85, 0.55, "SVM à noyau RBF ou kNN,\naprès standardisation (ch. 13)", answer, 8.7)
+    box(11.25, 0.55, "Gradient boosting (HistGB),\nforêt aléatoire (ch. 14)", answer, 8.7)
+    arrow((4.6, 4.95), (2.6, 4.2), "non")
+    arrow((6.0, 4.95), (7.6, 4.3), "oui", "right")
+    arrow((1.6, 3.55), (0.8, 2.85), "oui")
+    arrow((2.4, 3.55), (3.1, 2.85), "non", "right")
+    arrow((7.5, 3.4), (6.8, 2.85), "oui")
+    arrow((8.5, 3.4), (9.4, 2.7), "non", "right")
+    arrow((9.0, 1.75), (8.2, 1.15), "oui")
+    arrow((10.0, 1.75), (10.9, 1.15), "non", "right")
+    ax.text(5.6, -0.55, "Toujours : une baseline (DummyClassifier, régression logistique) et la validation croisée sur "
+            "les mêmes folds tranchent (ch. 8, 15.27).", ha="center", fontsize=9, color=wbplot.TEXT_MUTED,
+            style="italic")
+    ax.set_xlim(-0.9, 12.9)
+    ax.set_ylim(-0.9, 5.95)
+    ax.set_title("Quel modèle supervisé ? Trois questions avant de comparer en validation croisée", fontsize=11.5)
+    save(fig, "arbre_modele.png")
+
+
+# ---------------------------------------------------------------------------- flashcard fronts (no caption)
+def anki_images() -> None:
+    fig, ax = plt.subplots(figsize=(5.6, 4.2))
+    draw_cv_panel(ax, True, tour=2, phase=0, show_leak_label=False, title=False)
+    save(fig, "anki_fuite.png")
+    fig, ax = plt.subplots(figsize=(9.5, 4.0))
+    draw_anatomy(ax, hide_fit=True)
+    save(fig, "anki_anatomie.png")
 
 
 # ---------------------------------------------------------------------------- polynomial ridge boundaries
@@ -274,6 +478,11 @@ def main() -> int:
     fig_clustering()
     fig_grid_random()
     fig_pipeline_cv()
+    anim_pipeline_cv()
+    fig_pipeline_anatomy()
+    fig_column_transformer()
+    fig_model_tree()
+    anki_images()
     fig_polynomial()
     return 0
 
