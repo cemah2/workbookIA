@@ -3155,6 +3155,9 @@
       "source": "chapitres/ch00b_maths/05_solutions.ipynb"
     },
     "0B.7c": {
+      "alt_coarse": [
+        "8a8c1e9c0824022a5df4855b5cbde47ca1f57448be75cc4b1858095931af2aac"
+      ],
       "decimals": 1,
       "hash": "0e5d0a62d0dfd84f5972fa5f4577b2b4237423c3161f3e0e433057e2c3cde161",
       "hash_coarse": "6d0e5c480914cd10e8092ad29c94de11585184be074ab3d0f65c4ab6a5bc5551",

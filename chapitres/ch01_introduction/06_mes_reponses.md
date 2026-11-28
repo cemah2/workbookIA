@@ -120,7 +120,7 @@
 
 ## ✏️ Papier-crayon
 
-Reporte ensuite chaque réponse dans la partie 0 du notebook (`answer_1_1a = ...`) pour la vérifier.
+Reporte ensuite chaque réponse dans la partie 0 du notebook, à la fin de celui-ci (`answer_1_1a = ...`), pour la vérifier.
 
 ### Ex 1.1 — Accuracy et erreurs à l'échelle d'un centre de tri
 

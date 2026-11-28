@@ -308,7 +308,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch01_introduction/03_notebook.ipynb`). La partie 0 du notebook vérifie tes réponses aux exercices ✏️ ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch01_introduction/03_notebook.ipynb`). La partie 0 du notebook (en fin de notebook) vérifie tes réponses aux exercices ✏️ ci-dessus.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|

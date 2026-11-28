@@ -17,56 +17,19 @@ check cell, inside ``wb.attempt`` when it can raise.
 from __future__ import annotations
 
 import sys
-from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
+sys.path.insert(0, str(ROOT / "tools" / "chapters"))
+
 from nbbuild import badge, code, md, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import Ex, Part, exercise_cells, guarded  # noqa: E402
 
 CHAPTER = "0A"
 FOLDER = "chapitres/ch00a_python"
 STARS = {1: "★", 2: "★★", 3: "★★★", 4: "★★★★"}
-
-
-@dataclass
-class Ex:
-    id: str
-    type: str
-    stars: int
-    minutes: int
-    title: str
-    goal: str
-    prereq: str
-    body: str                      # the statement (Markdown, French)
-    todo: str = ""                 # exercise notebook: code to complete (definitions only)
-    check: str = ""                # exercise notebook: calls and wb.check
-    solution: str = ""             # solutions notebook: the worked solution
-    record: str = ""               # solutions notebook: wb.record (cell tagged "answer")
-    given: str = ""                # code shared by both notebooks (data preparation)
-    thread: str = "—"
-    tracks: str = ""
-    hypothesis: bool = False       # 🔮: a "my hypothesis" cell before running
-    after: list = field(default_factory=list)   # extra (markdown, code) cells, both notebooks
-    note: str = ""                 # solutions notebook: short remark after the answer
-    mylearn: str = ""              # 🔨: the mylearn file the exercise completes (header of BIBLE §11)
-
-    def header(self) -> str:
-        fil = f" · **Fil rouge :** {self.thread}" if self.thread != "—" else ""
-        lib = f" · **mylearn :** `{self.mylearn}`" if self.mylearn else ""
-        return (f"### Ex {self.id} — {self.title} {self.type} {STARS[self.stars]} ⏱️ {self.minutes} min\n"
-                f"**Objectif :** {self.goal}  \n**Prérequis :** {self.prereq}{fil}{lib}"
-                + (f" · **Parcours :** {self.tracks}" if self.tracks else ""))
-
-
-@dataclass
-class Part:
-    key: str
-    title: str
-    intro: str
-    given: str = ""
-    exercises: list = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -215,16 +178,27 @@ def broadcast(shape_a, shape_b):                         # 0A.8
         return "erreur"'''
 
 
-def paper_cells(kind: str) -> list:
-    cells = [md("## Partie 0 · Vérifier tes exercices papier (0A.1 à 0A.8)\n\n"
-                "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
-                "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
-                "(`7`, `\"int\"`, `[1, 2]`, `(4, 6)`…), pas l'expression Python, sinon tu ne vérifies rien. "
-                "Les réponses pas encore remplies affichent ⏳.")]
+PAPER_AFTER = {"B": ["0A.1", "0A.2", "0A.3"], "C": ["0A.6"], "E": ["0A.4"], "G": ["0A.5", "0A.7", "0A.8"]}
+PAPER_WHERE = {ex_id: part for part, ids in PAPER_AFTER.items() for ex_id in ids}
+
+
+def paper_cells(kind: str, part_key: str) -> list:
+    """The checks of the paper exercises studied in a part, at the end of that part (BIBLE §12, partie 0)."""
+    ids = PAPER_AFTER.get(part_key, [])
+    if not ids:
+        return []
+    papers = [p for p in PAPER if p[0] in ids]
+    n_answers = sum(len(subs) for _, _, _, subs in papers)
+    listed = ", ".join(ids)
+    cells = [md(f"### Partie 0 ({part_key}) · Vérifier tes exercices papier {listed}\n\n"
+                f"**{n_answers} réponses courtes à reporter.** Fais d'abord ces exercices ✏️ de `02_exercices.md` "
+                "**sur papier**, dans ta copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse ici : "
+                "**la valeur** que tu as trouvée (`7`, `\"int\"`, `[1, 2]`, `(4, 6)`…), pas l'expression Python, "
+                "sinon tu ne vérifies rien. Les réponses pas encore remplies affichent ⏳.")]
     if kind == "solution":
-        cells.append(code(PAPER_CONTEXT))
-    for ex_id, letters, title, subs in PAPER:
-        cells.append(md(f"**Ex {ex_id} — {title}**"))
+        cells.append(code(PAPER_CONTEXT))     # re-run in each block: the parts in between redefine some names
+    for ex_id, letters, title, subs in papers:
+        cells.append(md(f"#### {ex_id} — {title}"))
         if kind == "exercise":
             lines = [f"# Ex {ex_id}: the values you found on paper"]
             for letter, hint, _, _ in subs:
@@ -274,10 +248,14 @@ prediction_0A_13b = 7""",
        record="""wb.record("0A.13a", prediction_0A_13a, mistakes={"tu as suivi l'ordre de la page, pas l'ordre d'exécution": 7})
 wb.record("0A.13b", prediction_0A_13b, mistakes={"après un redémarrage, la mémoire repart de zéro : les exécutions précédentes sont oubliées": 22})""",
        after=[("md", "**Expérience.** Les trois cellules ci-dessous sont ①, ② et ③. Exécute-les **à la main** "
-               "dans l'ordre de la question a (① ② ③ ② ③), puis lance la dernière cellule, qui affiche `x`. "
-               "Enfin, fais *Redémarrer et tout exécuter* et regarde la valeur affichée."),
+               "dans l'ordre de la question a (① ② ③ ② ③), puis lance la dernière cellule, qui affiche `x` à côté "
+               "de ta prédiction. Enfin, fais *Redémarrer et tout exécuter* et compare la valeur affichée à ta "
+               "prédiction b."),
               ("code", "x = 2  # cell (1)"), ("code", "x = x * 3  # cell (2)"), ("code", "x = x + 1  # cell (3)"),
-              ("code", "print(\"x =\", x)")],
+              ("check", guarded('print("x =", x, "| tes prédictions : a)", prediction_0A_13a, " b)", prediction_0A_13b)',
+                                ["prediction_0A_13a", "prediction_0A_13b"],
+                                "⏳ Écris d'abord tes deux prédictions (cellule au-dessus), puis relance cette cellule.")),
+              ("solution", 'print("x =", x)')],
        note="Un notebook qui ne donne le bon résultat que si l'on exécute les cellules « dans le bon désordre » "
             "n'est pas reproductible : avant de le partager, *Restart and run all*."),
 ])
@@ -907,13 +885,22 @@ c[0] = -1
 
 Sans exécuter : a) que vaut `a[2]` à la fin ? b) que vaut `a[0]` ? c) que vaut `a.sum()` ?
 
-Écris ton hypothèse, réponds, puis exécute la cellule « Expérience » pour vérifier.""",
+Écris ton hypothèse, réponds, puis exécute la cellule de vérification : elle fait l'expérience et te dit ce qu'elle a mesuré.""",
        todo='''prediction_0A_29a = ...   # a[2]
 prediction_0A_29b = ...   # a[0]
 prediction_0A_29c = ...   # a.sum()''',
-       check='''wb.check("0A.29a", prediction_0A_29a)
+       check=guarded('''a = np.arange(6)
+b = a[2:5]
+b[0] = 100
+c = a[[0, 1]]
+c[0] = -1
+print("a =", a, "| a.sum() =", a.sum(), "| shares memory with b:", np.shares_memory(a, b))
+wb.check("0A.29a", prediction_0A_29a)
 wb.check("0A.29b", prediction_0A_29b)
-wb.check("0A.29c", prediction_0A_29c)''',
+wb.check("0A.29c", prediction_0A_29c)''', ["prediction_0A_29a", "prediction_0A_29b", "prediction_0A_29c"],
+                     "⏳ Écris d'abord tes trois prédictions, puis relance cette cellule : elle fait l'expérience et compare.",
+                     measured={"prediction_0A_29a": "int(a[2])", "prediction_0A_29b": "int(a[0])",
+                               "prediction_0A_29c": "int(a.sum())"}),
        solution='''a = np.arange(6)
 b = a[2:5]       # a slice: a VIEW on a
 b[0] = 100       # changes a[2]
@@ -924,13 +911,8 @@ print(a, a.sum())''',
        record='''wb.record("0A.29a", prediction_0A_29a, mistakes={"une tranche est une VUE : la modifier modifie a": 2})
 wb.record("0A.29b", prediction_0A_29b, mistakes={"une liste d'indices crée une COPIE : a n'est pas modifié": -1})
 wb.record("0A.29c", prediction_0A_29c)''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", '''a = np.arange(6)
-b = a[2:5]
-b[0] = 100
-c = a[[0, 1]]
-c[0] = -1
-print("a =", a, "| a.sum() =", a.sum(), "| shares memory with b:", np.shares_memory(a, b))''')]),
+       note="Une tranche partage la mémoire de `a` (`np.shares_memory`), une liste d'indices non : c'est ce que la "
+            "cellule de vérification mesure avant de comparer à tes prédictions."),
 
     Ex("0A.30", "📦", 1, 15, "Calcul vectorisé : unités, normalisation, fonctions universelles",
        "transformer des colonnes entières d'un coup, sans boucle.",
@@ -1718,22 +1700,23 @@ results = [f(10) for f in multipliers]
 ```
 
 a) **Sans exécuter** : que vaut `results` ? Écris ton hypothèse, puis ta prédiction (une liste).
-**Expérience** : exécute la cellule qui suit l'exercice. La fonction se souvient-elle de la **valeur** de `k` au moment de sa création, ou de la **variable** `k` ?
+**Expérience** : la cellule de vérification exécute ce code et compare à ta prédiction. La fonction se souvient-elle de la **valeur** de `k` au moment de sa création, ou de la **variable** `k` ?
 b) Construis `fixed`, une liste de trois fonctions qui donnent vraiment `[10, 20, 30]`. Deux corrections classiques : une valeur par défaut, `lambda x, k=k: x * k` (elle est calculée au moment où la fonction est créée), ou une fabrique de fonctions comme en 0A.42.""",
        todo='''prediction_0A_43 = ...   # a) your prediction for results (a list)
 fixed = ...              # b) a list of 3 functions giving [10, 20, 30]''',
-       check='''wb.check("0A.43a", prediction_0A_43)
-wb.check("0A.43b", fixed if fixed is ... else [f(10) for f in fixed])''',
+       check=guarded('''multipliers = [lambda x: x * k for k in range(1, 4)]
+results = [f(10) for f in multipliers]
+print("results =", results, "| k is read when the function is called; the loop is over, k = 3")
+wb.check("0A.43a", prediction_0A_43)
+wb.check("0A.43b", fixed if fixed is ... else [f(10) for f in fixed])''', ["prediction_0A_43"],
+                     "⏳ Écris d'abord ta prédiction (a), puis relance cette cellule : elle fait l'expérience et compare.",
+                     measured={"prediction_0A_43": "results"}),
        solution='''multipliers = [lambda x: x * k for k in range(1, 4)]
 prediction_0A_43 = [f(10) for f in multipliers]      # every lambda reads k when it is CALLED: k = 3
 fixed = [lambda x, k=k: x * k for k in range(1, 4)]  # the default value is computed at creation
 print(prediction_0A_43, [f(10) for f in fixed])''',
        record='''wb.record("0A.43a", prediction_0A_43, mistakes={"la lambda lit k au moment où on l'APPELLE, quand la boucle est finie": [10, 20, 30]})
 wb.record("0A.43b", [f(10) for f in fixed])''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec ta prédiction."),
-              ("code", '''multipliers = [lambda x: x * k for k in range(1, 4)]
-print([f(10) for f in multipliers])
-print("k is read when the function is called; the loop is over, k =", 3)''')],
        note="Une fermeture garde un accès à la **variable**, pas une photo de sa valeur (fiche §100.5.4). Le même piège "
             "guette les boucles qui créent des callbacks ou des couches en PyTorch."),
 
@@ -3312,6 +3295,117 @@ wb.record("0A.67j", answer_j)''',
 
 PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E, PART_F, PART_G, PART_H]
 
+# ---------------------------------------------------------------------------
+# Manipulations (wb.widgets): provided cells, never checked, before the exercise they shed light on
+# ---------------------------------------------------------------------------
+WIDGET_AXIS_MD = """🎛️ **Manipulation (cellule fournie, rien à compléter) : `axis`, l'axe qui disparaît.** Choisis une
+réduction et un `axis` : la matrice reste la même, les flèches écrasent l'axe choisi, et la forme du résultat s'affiche
+dans le titre. Regarde d'abord la **forme** : `(3,)` pour `axis=0` (une valeur par colonne), `(2,)` pour `axis=1`
+(une valeur par ligne), un seul nombre sans `axis`. Puis fais 0A.51 avec cette image en tête."""
+
+WIDGET_AXIS = '''from wb import widgets as wbw
+
+M_demo = np.array([[1, 5, 2], [4, 0, 6]])
+
+
+def draw_axis(ax, axis="aucun", op="sum"):
+    """Draw M_demo and the result of M_demo.op(axis=...) where the chosen axis disappears."""
+    reduce = getattr(np, op)
+    n_rows, n_cols = M_demo.shape
+    ax.set_xlim(-1.5, n_cols + 2.5)
+    ax.set_ylim(-2.5, n_rows + 0.8)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    for i in range(n_rows):
+        for j in range(n_cols):
+            ax.add_patch(plt.Rectangle((j, n_rows - 1 - i), 1, 1, facecolor="#d6e6f8", edgecolor="#2a78d6"))
+            ax.text(j + 0.5, n_rows - 0.5 - i, str(M_demo[i, j]), ha="center", va="center", fontsize=12)
+    if axis == "aucun":
+        value = reduce(M_demo)
+        ax.text(n_cols / 2, -1.2, f"M.{op}() = {value:g}   (un seul nombre)", ha="center", fontsize=11, color="#eb6834")
+        shape = "()"
+    elif axis == 0:
+        values = reduce(M_demo, axis=0)
+        for j in range(n_cols):
+            ax.annotate("", (j + 0.5, -0.6), (j + 0.5, -0.1), arrowprops=dict(arrowstyle="-|>", color="#eb6834", lw=2))
+            ax.add_patch(plt.Rectangle((j, -1.7), 1, 1, facecolor="#fbe0d4", edgecolor="#eb6834"))
+            ax.text(j + 0.5, -1.2, f"{values[j]:g}", ha="center", va="center", fontsize=12)
+        ax.text(n_cols / 2, -2.2, "l'axe 0 (les lignes) disparaît : une valeur par colonne", ha="center", fontsize=9.5)
+        shape = f"({n_cols},)"
+    else:
+        values = reduce(M_demo, axis=1)
+        for i in range(n_rows):
+            y = n_rows - 0.5 - i
+            ax.annotate("", (n_cols + 0.6, y), (n_cols + 0.1, y), arrowprops=dict(arrowstyle="-|>", color="#1baf7a", lw=2))
+            ax.add_patch(plt.Rectangle((n_cols + 0.7, y - 0.5), 1, 1, facecolor="#d2f1e5", edgecolor="#1baf7a"))
+            ax.text(n_cols + 1.2, y, f"{values[i]:g}", ha="center", va="center", fontsize=12)
+        ax.text(n_cols / 2, -1.2, "l'axe 1 (les colonnes) disparaît : une valeur par ligne", ha="center", fontsize=9.5)
+        shape = f"({n_rows},)"
+    ax.set_title(f"M.{op}(axis={axis})  →  forme {shape}", fontsize=11)
+
+
+wbw.explore(draw_axis, axis=["aucun", 0, 1], op=["sum", "mean", "max"])
+plt.show()'''
+
+WIDGET_BROADCAST_MD = """🎛️ **Manipulation (cellule fournie) : le broadcasting, case par case.** `A` a la forme `(4, 3)`.
+Choisis la forme de `B` : les cases en pointillé sont les copies virtuelles que NumPy fait, et le titre donne la forme
+du résultat, ou l'erreur. Cherche le réglage qui **échoue** et celui qui recopie `B` vers la droite plutôt que vers le
+bas ; puis fais 0A.52 (standardiser `X` : `(333, 4)` moins `(4,)`)."""
+
+WIDGET_BROADCAST = '''A_demo = np.arange(1, 13).reshape(4, 3)          # (4, 3)
+B_CHOICES = {"(3,)": np.array([10, 20, 30]), "(4, 1)": np.array([[10], [20], [30], [40]]),
+             "(1,)": np.array([100]), "(4,)": np.array([10, 20, 30, 40]), "(4, 3)": np.full((4, 3), 1)}
+
+
+def _cells(ax, x0, values, ghost, face, edge):
+    n, m = values.shape
+    for i in range(n):
+        for j in range(m):
+            style = dict(facecolor="white", edgecolor=edge, linestyle=":") if ghost[i, j] else dict(facecolor=face, edgecolor=edge)
+            ax.add_patch(plt.Rectangle((x0 + j, n - 1 - i), 1, 1, **style))
+            ax.text(x0 + j + 0.5, n - 0.5 - i, str(values[i, j]), ha="center", va="center", fontsize=10,
+                    color="#52514e" if ghost[i, j] else "black")
+
+
+def draw_broadcast(ax, shape_b="(3,)"):
+    """A_demo + B for the chosen shape of B: ghost cells show the virtual copies, or the error."""
+    B = B_CHOICES[shape_b]
+    ax.set_xlim(-0.5, 13.5)
+    ax.set_ylim(-1.2, 5.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    _cells(ax, 0, A_demo, np.zeros(A_demo.shape, bool), "#d6e6f8", "#2a78d6")
+    ax.text(1.5, 4.4, "A (4, 3)", ha="center", fontsize=10, color="#2a78d6")
+    ax.text(3.5, 2, "+", ha="center", va="center", fontsize=16)
+    try:
+        out = np.broadcast_shapes(A_demo.shape, B.shape)
+    except ValueError:
+        B2 = np.atleast_2d(B)
+        _cells(ax, 4.5, B2, np.zeros(B2.shape, bool), "#fbe0d4", "#eb6834")
+        ax.text(4.5 + B2.shape[1] / 2, 4.4, f"B {shape_b}", ha="center", fontsize=10, color="#eb6834")
+        ax.text(10.5, 2, "✗", ha="center", va="center", fontsize=26, color="#c62828")
+        ax.text(6.5, -0.7, f"(4, 3) et {shape_b} alignées à droite : 3 ≠ 4 → ValueError", ha="center", fontsize=9.5, color="#c62828")
+        ax.set_title(f"A + B avec B {shape_b} : erreur", fontsize=11, color="#c62828")
+        return
+    B_full = np.broadcast_to(np.atleast_2d(B) if B.ndim == 1 else B, out)
+    ghost = np.ones(out, bool)
+    b2 = np.atleast_2d(B)
+    ghost[:b2.shape[0], :b2.shape[1]] = False
+    _cells(ax, 4.5, B_full, ghost, "#fbe0d4", "#eb6834")
+    ax.text(6, 4.4, f"B {shape_b}", ha="center", fontsize=10, color="#eb6834")
+    ax.text(8, 2, "=", ha="center", va="center", fontsize=16)
+    _cells(ax, 9, A_demo + B, np.zeros(out, bool), "#f4f3ef", "black")
+    ax.text(10.5, 4.4, f"résultat {out}", ha="center", fontsize=10)
+    ax.text(6.5, -0.7, "pointillés : les copies virtuelles de B (rien n'est recopié en mémoire)", ha="center", fontsize=9, color="#52514e")
+    ax.set_title(f"A + B avec B {shape_b}  →  {out}", fontsize=11)
+
+
+wbw.explore(draw_broadcast, shape_b=list(B_CHOICES))
+plt.show()'''
+
+WIDGETS_BEFORE = {"0A.51": [("md", WIDGET_AXIS_MD), ("code", WIDGET_AXIS)],
+                  "0A.52": [("md", WIDGET_BROADCAST_MD), ("code", WIDGET_BROADCAST)]}
+
 
 # ---------------------------------------------------------------------------
 # Notebook assembly
@@ -3322,16 +3416,23 @@ def all_exercises() -> list[Ex]:
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 0A.1 à 0A.8 | vérifier tes exercices papier | ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {ex.title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+        if part.key in PAPER_AFTER:
+            ids = ", ".join(PAPER_AFTER[part.key])
+            rows.append(f"| 0 ({part.key}) | {ids} | vérifier tes exercices papier de la partie | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 0A · Python, notebooks et outils — notebook d'exercices"
         how = ("Chaque exercice : un énoncé, une cellule à compléter (les `...` et les `raise NotImplementedError`), "
                "puis une cellule de vérification (`wb.check`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : les exercices pas faits affichent ⏳. Bloqué 15 minutes ? `04_indices.md`.\n\n"
+               "**Navigation.** Le notebook commence par 0A.13, le premier exercice de la fiche §100.1. Les vérifications "
+               "des exercices **papier** (✏️ 0A.1 à 0A.8) sont à la **fin de la partie** où leur section est étudiée "
+               "(B : 0A.1 à 0A.3 · C : 0A.6 · E : 0A.4 · G : 0A.5, 0A.7, 0A.8). Les exercices marqués *(facultatif)* "
+               "se font quand un chapitre te l'indique. Deux cellules 🎛️ de manipulation (partie G) sont fournies : "
+               "rien à compléter, juste des curseurs à bouger.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch00a_python/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 0A`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -3356,29 +3457,6 @@ def objectives_cell() -> list:
                "calcule sans boucle ; `axis=0` donne une valeur par colonne.")]
 
 
-def exercise_cells(ex: Ex, kind: str) -> list:
-    cells = [md(ex.header() + "\n\n" + ex.body)]
-    if ex.given:
-        cells.append(code(ex.given))
-    if kind == "exercise":
-        if ex.hypothesis:
-            cells.append(md("📝 **Mon hypothèse** (à écrire **avant** d'exécuter quoi que ce soit) : …"))
-        if ex.todo:
-            cells.append(code(ex.todo))
-        if ex.check:
-            cells.append(code(ex.check))
-    else:
-        if ex.solution:
-            cells.append(code(ex.solution))
-        if ex.record:
-            cells.append(code(ex.record, tags=["answer"]))
-    for cell_kind, text in ex.after:
-        cells.append(md(text) if cell_kind == "md" else code(text))
-    if kind == "solution" and ex.note:
-        cells.append(md(f"💡 {ex.note}"))
-    return cells
-
-
 def footer_cells(kind: str) -> list:
     text = ("## ✅ Bilan du chapitre 0A\n\n"
             "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
@@ -3389,20 +3467,25 @@ def footer_cells(kind: str) -> list:
             "la référence `solutions/mylearn_ref/utils.py` et compare-le au tien ; commite ta librairie (`git add mon_travail/mylearn`).\n\n"
             "**Et maintenant ?** Le chapitre 0B (maths du lycée au machine learning) utilise tout ce que tu viens d'apprendre : "
             "vecteurs et matrices en NumPy, fonctions, graphiques.")
-    return [md(text)]
+    cells = [md(text)]
+    if kind == "exercise":
+        cells.append(code("wb.progress(\"0A\")   # ✅ / ❌ / ⏳ de la séance, et le prochain exercice à faire"))
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind)
     for part in PARTS:
         cells.append(md(f"## Partie {part.key} · {part.title}\n\n{part.intro}"))
         if part.given:
             cells.append(code(part.given))
         for ex in part.exercises:
+            for cell_kind, text in WIDGETS_BEFORE.get(ex.id, []):
+                cells.append(md(text) if cell_kind == "md" else code(text))
             cells += exercise_cells(ex, kind)
+        cells += paper_cells(kind, part.key)
     cells += footer_cells(kind)
     return cells
 

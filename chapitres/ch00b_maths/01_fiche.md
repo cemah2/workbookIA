@@ -1,10 +1,9 @@
 # 0B · Maths du lycée au ML — fiche de cours
 
-> Ce chapitre n'a pas de chapitre correspondant chez Glassner : **cette fiche est le cours**. Elle part de ce que tu as vu au lycée et va jusqu'aux outils mathématiques dont le workbook a besoin : vecteurs et matrices, dérivées et gradient, règle de la chaîne, bases des probabilités.
+> Ce chapitre n'a pas d'équivalent chez Glassner : **cette fiche est le cours**. Elle part du lycée et va jusqu'aux outils dont le workbook a besoin : vecteurs et matrices, dérivées et gradient, règle de la chaîne, bases des probabilités.
 
 | | |
 |---|---|
-| **Sections** | 101.1 à 101.7 (numérotation interne du workbook : 101 = chapitre 0B) |
 | **Temps total estimé** | ≈ 20 h, soit **8 séances de 2 h 30** : lecture de la fiche ≈ 1 h 15, exercices ≈ 17 h, flashcards ≈ 1 h |
 | **Prérequis** | les maths du lycée (calcul, fonctions, un peu de géométrie) et le chapitre 0A (Python, NumPy, matplotlib) |
 | **mylearn** | `linalg_basics.py` : l'algèbre linéaire en Python pur (0B.38, 0B.39, 0B.42, 0B.43) |
@@ -13,10 +12,10 @@
 
 **Objectif en une phrase :** lire une formule de ML (une loss, un gradient, une couche $\mathbf{X}\mathbf{W} + \mathbf{b}$) comme une phrase, et savoir la vérifier en code.
 
-1. ☐ **Lis** une section de la fiche, crayon en main : à chaque ✋, écris ta réponse avant de déplier.
-2. ☐ **Quiz** 🧠 de la section (`02_exercices.md`), sans regarder la fiche.
-3. ☐ **Papier** ✏️ ∂ : écris ta démarche en LaTeX dans `mon_travail/ch00b_maths/06_mes_reponses.md` (0B.32 t'apprend la syntaxe en 10 minutes : fais-le en premier).
-4. ☐ **Notebook** : reporte tes réponses papier dans la partie 0 (`wb.check` les vérifie), puis fais les exercices de code de la séance.
+1. ☐ **Lis** une section, crayon en main : à chaque ✋, écris ta réponse avant de déplier.
+2. ☐ **Quiz** 🧠 de la section (`02_exercices.md`), sans la fiche.
+3. ☐ **Papier** ✏️ ∂ : ta démarche en LaTeX dans `mon_travail/ch00b_maths/06_mes_reponses.md` (0B.32 apprend la syntaxe en 10 minutes : fais-le en premier).
+4. ☐ **Notebook** : reporte tes réponses papier dans sa partie 0 (`wb.check` les vérifie), puis les exercices de code de la séance.
 5. ☐ **Entretien** 💼 : la question du jour, à voix haute, en 60 secondes.
 6. ☐ **Flashcards** : 10 minutes, et une ligne dans ton journal.
 
@@ -33,7 +32,7 @@
 | 7 | 101.7 | Q12 | 0B.11, 0B.26, 0B.27, 0B.28 | 0B.52, 0B.53 | E5 |
 | 8 | relecture | | 0B.12, 0B.13, 0B.14, 0B.16 | 🏆 0B.54 | les cinq, en révision |
 
-Tous les parcours lisent la fiche en entier ; la liste des exercices de chaque parcours est dans `docs/PARCOURS.md`. Calculatrice autorisée, sauf mention contraire. **Si tu bloques** : 15 minutes, puis `04_indices.md`, un niveau à la fois.
+Tous les parcours lisent la fiche en entier (leurs exercices : `docs/PARCOURS.md`). Calculatrice autorisée, sauf mention contraire. **Si tu bloques** : 15 minutes, puis `04_indices.md`, un niveau à la fois.
 
 <details>
 <summary>Lire les formules et les exemples Python</summary>
@@ -54,7 +53,7 @@ Les formules sont écrites en LaTeX (0B.32) : $x$ en italique est un nombre, $\m
 - **implémenter** en Python pur les opérations d'algèbre linéaire (`mylearn.linalg_basics`) et les **valider** contre NumPy.
 
 > 🎯 **Où tu vas t'en servir**
-> - **Mini-projet :** MP1 (détecteur de langue) : les fréquences de lettres sont des vecteurs, le score d'une langue un produit scalaire de log-probabilités (101.2.4, 101.3.3) ; au ch. 18, la rétropropagation est la somme sur les chemins de 101.6.4, écrite avec des matrices.
+> - **Mini-projet :** MP1 (détecteur de langue) : des fréquences de lettres en vecteurs, un score par langue en somme de log-probabilités ; au ch. 18, la rétropropagation est la somme sur les chemins de cette fiche, écrite avec des matrices.
 > - **Entretien :** « qu'est-ce qu'un gradient ? » (💼 0B.E1), « pourquoi des log-probabilités ? » (0B.E3), « pourquoi la rétropropagation dépend-elle de la règle de la chaîne ? » (0B.E4).
 > - **Métier :** lire une formule d'article ou de documentation sans la sauter : une loss est une moyenne, une couche un produit matriciel dont tu vérifies les formes.
 > - **Ce que tu sauras montrer :** `mylearn.linalg_basics`, l'algèbre linéaire écrite en Python pur et validée contre NumPy à la décimale près.
@@ -75,13 +74,16 @@ Les formules sont écrites en LaTeX (0B.32) : $x$ en italique est un nombre, $\m
 
 ![Carte du chapitre : les sept sections de la fiche, et pour chacune le geste du machine learning qu'elle prépare](figures/carte_chapitre.png)
 
-*À regarder : la colonne de droite. Chaque outil de cette fiche sert à un geste précis du workbook ; quand une section te semble abstraite, reviens à cette carte.*
+*À regarder : la colonne de droite ; quand une section te semble abstraite, reviens à cette carte.*
 
 ## 101.1 · Nombres, notations et dénombrement
 
 ### 101.1.1 · Puissances, racines, notation scientifique, ordres de grandeur
 
-Pour un nombre $a$ et un entier $n \geq 1$, $a^n = a \times a \times \dots \times a$ ($n$ facteurs). Les règles découlent de cette définition :
+Pour un nombre $a$ et un entier $n \geq 1$, $a^n = a \times a \times \dots \times a$ ($n$ facteurs) ; toutes les règles en découlent : $a^m a^n = a^{m+n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$, $a^{-n} = \frac{1}{a^n}$, $(ab)^n = a^n b^n$, $\sqrt{a} = a^{1/2}$.
+
+<details>
+<summary>Les règles, avec un exemple chacune</summary>
 
 | Règle | Exemple |
 |---|---|
@@ -91,9 +93,11 @@ Pour un nombre $a$ et un entier $n \geq 1$, $a^n = a \times a \times \dots \time
 | $(ab)^n = a^n b^n$ | $(2 \times 5)^3 = 8 \times 125 = 1000$ |
 | $\sqrt{a} = a^{1/2}$ et $\sqrt{ab} = \sqrt{a}\sqrt{b}$ | $\sqrt{50} = \sqrt{25}\sqrt{2} = 5\sqrt{2} \approx 7{,}07$ |
 
+</details>
+
 La **notation scientifique** écrit un nombre $m \times 10^k$ avec $1 \leq m < 10$ : $0{,}00042 = 4{,}2 \times 10^{-4}$, et 60 000 images de MNIST, de $28 \times 28 = 784$ pixels chacune, contiennent $6 \times 10^4 \times 784 \approx 4{,}7 \times 10^7$ pixels. En Python, on écrit `4.2e-4` et `4.7e7`.
 
-Un **ordre de grandeur** est la puissance de 10 la plus proche : il suffit souvent pour savoir si un calcul tiendra en mémoire ou en temps. Un repère très utile en informatique : $2^{10} = 1024 \approx 10^3$, donc $2^{20} \approx 10^6$ (un « méga ») et $2^{30} \approx 10^9$ (un « giga »).
+Un **ordre de grandeur** est la puissance de 10 la plus proche : il suffit souvent pour savoir si un calcul tiendra en mémoire ou en temps. Repère : $2^{10} = 1024 \approx 10^3$, donc $2^{20} \approx 10^6$ (« méga ») et $2^{30} \approx 10^9$ (« giga »).
 
 > 🧮 **Rappel maths — ordre de grandeur en ML** — Un `float32` occupe 4 octets : MNIST en `float32` pèse $4{,}7 \times 10^7 \times 4 \approx 1{,}9 \times 10^8$ octets, 190 Mo, ça tient en mémoire ; un modèle de langage de $7 \times 10^9$ paramètres en demande 28 Go, d'où la quantification sur 16, 8 ou 4 bits (bonus B4).
 
@@ -119,11 +123,7 @@ La **valeur absolue** $|x|$ est la distance de $x$ à 0 : $|x| = x$ si $x \geq 0
 
 Une **inégalité** se manipule comme une équation, avec une exception : **multiplier ou diviser par un nombre négatif renverse le sens** : $-2x < 6 \iff x > -3$. Un **intervalle** regroupe les nombres entre deux bornes, $[3, 7]$ (comprises) ou $]3, 7[$ (exclues), et $|x - a| \leq r$ veut dire $x \in [a - r, a + r]$.
 
-La **partie entière** existe en deux versions :
-- le **plancher** $\lfloor x \rfloor$ est le plus grand entier inférieur ou égal à $x$ : $\lfloor 2{,}7 \rfloor = 2$, $\lfloor -2{,}7 \rfloor = -3$ ;
-- le **plafond** $\lceil x \rceil$ est le plus petit entier supérieur ou égal à $x$ : $\lceil 2{,}1 \rceil = 3$, $\lceil -2{,}1 \rceil = -2$.
-
-Tu les connais déjà : `//` calcule un plancher (`-17 // 5` vaut −4, 0A.1), et le nombre de mini-batches est un plafond, $\lceil n / b \rceil$ (0A.5). ⚠️ `int(-2.7)` vaut −2 : `int` **tronque** vers zéro, ce n'est pas un plancher.
+La **partie entière** existe en deux versions : le **plancher** $\lfloor x \rfloor$, plus grand entier inférieur ou égal à $x$ ($\lfloor 2{,}7 \rfloor = 2$, $\lfloor -2{,}7 \rfloor = -3$), et le **plafond** $\lceil x \rceil$, plus petit entier supérieur ou égal ($\lceil 2{,}1 \rceil = 3$, $\lceil -2{,}1 \rceil = -2$). Tu les connais déjà : `//` calcule un plancher (`-17 // 5` vaut −4, 0A.1), et le nombre de mini-batches est un plafond, $\lceil n / b \rceil$ (0A.5). ⚠️ `int(-2.7)` vaut −2 : `int` **tronque** vers zéro, ce n'est pas un plancher.
 
 La **fonction signe** vaut $\mathrm{sign}(x) = -1$ si $x < 0$, $0$ si $x = 0$, $1$ si $x > 0$ ; $x = \mathrm{sign}(x) \times |x|$. Elle reviendra avec la régularisation L1 (ch. 9) et le perceptron (ch. 10, dont le `sign_step` vaut $-1$ en 0, car `np.sign(0)` vaut 0).
 
@@ -153,19 +153,15 @@ Exemples : $\sum_{i=1}^{4} i^2 = 1 + 4 + 9 + 16 = 30$ ; $\sum_{k=0}^{3} 2^k = 1 
 
 Le symbole $\Pi$ (pi majuscule) note un **produit** : $\prod_{i=1}^{n} x_i = x_1 \times x_2 \times \dots \times x_n$. Par exemple $\prod_{i=1}^{4} i = 1 \times 2 \times 3 \times 4 = 24$.
 
-Deux règles de calcul servent tout le temps :
-- on sort les constantes et on sépare les sommes : $\sum_i (a\,x_i + b\,y_i) = a \sum_i x_i + b \sum_i y_i$ ;
-- attention, **on ne sépare pas un produit** : $\sum_i x_i y_i \neq \left(\sum_i x_i\right)\left(\sum_i y_i\right)$ en général.
+Deux règles servent tout le temps : on sort les constantes et on sépare les sommes, $\sum_i (a\,x_i + b\,y_i) = a \sum_i x_i + b \sum_i y_i$ ; mais **on ne sépare pas un produit**, $\sum_i x_i y_i \neq \left(\sum_i x_i\right)\left(\sum_i y_i\right)$ en général.
 
-**En ML**, presque tout est une somme : la **loss** (*perte*), le nombre qui mesure l'erreur d'un modèle, est une moyenne sur les exemples, $L = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2$, où $\hat{y}_i$ (« y chapeau ») est la prédiction du modèle pour l'exemple $i$ et $y_i$ la vraie valeur ; la probabilité d'un dataset est un produit $\prod_i p_i$ (si les exemples sont indépendants, 101.7.2), que l'on transforme en somme avec le logarithme (101.2.4).
+**En ML**, presque tout est une somme : la **loss** (*perte*), le nombre qui mesure l'erreur d'un modèle, est une moyenne sur les exemples, $L = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2$, où $\hat{y}_i$ (« y chapeau ») est la prédiction pour l'exemple $i$ et $y_i$ la vraie valeur ; la probabilité d'un dataset est un produit $\prod_i p_i$ (101.7.2), que le logarithme transforme en somme (101.2.4).
 
 ### 101.1.4 · Moyenne, moyenne pondérée, somme pondérée, moyenne mobile
 
-La **moyenne** de $n$ nombres est $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. La **moyenne pondérée** donne à chaque valeur un poids $w_i \geq 0$ :
+La **moyenne** de $n$ nombres est $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. La **moyenne pondérée** donne à chaque valeur un poids $w_i \geq 0$ ; les notes 12 (coefficient 2), 15 (coefficient 1) et 9 (coefficient 3) donnent $\frac{24 + 15 + 27}{6} = 11$ :
 
 $$\bar{x}_w = \frac{\sum_i w_i\,x_i}{\sum_i w_i}$$
-
-Exemple : les notes 12 (coefficient 2), 15 (coefficient 1) et 9 (coefficient 3) donnent $\frac{24 + 15 + 27}{6} = \frac{66}{6} = 11$.
 
 Une **somme pondérée** ne divise pas par la somme des poids, et les poids peuvent être négatifs. Avec un **biais** $b$ en plus, c'est **le calcul d'un neurone** (ch. 10) : les **poids** $w_i$ disent l'importance de chaque entrée, le biais décale le résultat, et tous sont appris pendant l'entraînement :
 
@@ -184,7 +180,7 @@ La **moyenne mobile** d'ordre $k$ d'une série $x_1, x_2, \dots$ fait la moyenne
 
 $$m_t = \frac{1}{k}\sum_{j=0}^{k-1} x_{t-j}$$
 
-Pour la série $3, 5, 4, 8, 6$ et $k = 3$ : $m_3 = \frac{3 + 5 + 4}{3} = 4$, $m_4 = \frac{5 + 4 + 8}{3} \approx 5{,}67$, $m_5 = \frac{4 + 8 + 6}{3} = 6$. Elle **lisse** une série bruitée (figure ci-dessous) : on s'en sert pour lire une courbe de loss agitée, ou pour les séries temporelles (ch. 1 et 22). Plus $k$ est grand, plus la courbe est lisse… et plus elle réagit en retard.
+Pour la série $3, 5, 4, 8, 6$ et $k = 3$ : $m_3 = 4$, $m_4 \approx 5{,}67$, $m_5 = 6$. Elle **lisse** une série bruitée : on s'en sert pour lire une courbe de loss agitée, ou pour les séries temporelles (ch. 1 et 22). Plus $k$ est grand, plus la courbe est lisse… et plus elle réagit en retard.
 
 ![Une série bruitée et ses moyennes mobiles d'ordre 3 et 9](figures/moyenne_mobile.png)
 
@@ -213,7 +209,7 @@ Une **suite géométrique** multiplie chaque terme par le même nombre $q$, la *
 >
 > <details><summary>Réponse</summary>
 >
-> $0{,}9^{10} \approx 0{,}35$ (dix fois « moins 10 % » : on perd bien plus que la moitié… non, un peu moins : il reste 35 %) et $0{,}99^{10} \approx 0{,}90$. La raison compte énormément : ce qui décide, c'est l'écart entre $q$ et 1, multiplié par le nombre d'étapes.
+> $0{,}9^{10} \approx 0{,}35$ (dix fois « moins 10 % » : il ne reste que 35 %) et $0{,}99^{10} \approx 0{,}90$. Ce qui décide, c'est l'écart entre $q$ et 1, multiplié par le nombre d'étapes.
 >
 > </details>
 
@@ -225,7 +221,14 @@ La **somme** des $n$ premiers termes se calcule sans les additionner un par un. 
 
 $$\sum_{k=0}^{n-1} q^k = 1 + q + q^2 + \dots + q^{n-1} = \frac{1 - q^n}{1 - q}$$
 
-Exemple avec $q = 0{,}5$ et $n = 4$ : $1 + 0{,}5 + 0{,}25 + 0{,}125 = 1{,}875$, et la formule donne $\frac{1 - 0{,}0625}{0{,}5} = 1{,}875$. Si $|q| < 1$, $q^n \to 0$ et la somme **infinie** a une valeur finie : $\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}$ (ici 2). Tu démontreras la formule en 0B.14.
+Si $|q| < 1$, $q^n \to 0$ et la somme **infinie** a une valeur finie : $\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}$ (2 pour $q = 0{,}5$). Tu démontreras la formule en 0B.14.
+
+<details>
+<summary>Vérification sur un exemple</summary>
+
+Avec $q = 0{,}5$ et $n = 4$ : $1 + 0{,}5 + 0{,}25 + 0{,}125 = 1{,}875$, et la formule donne $\frac{1 - 0{,}0625}{0{,}5} = 1{,}875$.
+
+</details>
 
 **En ML**, les suites géométriques sont partout : un signal multiplié par 0,9 à chaque couche d'un réseau profond, ou à chaque pas de temps d'un réseau récurrent (RNN), s'évanouit : c'est le gradient évanescent (*vanishing gradient*, ch. 22) ; en apprentissage par renforcement, une récompense reçue dans $k$ étapes compte $\gamma^k$ fois, et une récompense 1 à chaque étape vaut au total $\frac{1}{1 - \gamma}$ (ch. 26) ; le momentum pondère les gradients passés par $\beta^k$ (ch. 19). Tu manipuleras $q$ au curseur dans le notebook, après 0B.34.
 
@@ -256,10 +259,12 @@ Pour compter une union, on retire ce qu'on a compté deux fois :
 
 $$|A \cup B| = |A| + |B| - |A \cap B|$$
 
-Exemple dans $\Omega = \{1, \dots, 10\}$ : $A$ = les nombres pairs, $B$ = les multiples de 3. $A \cap B = \{6\}$, donc $|A \cup B| = 5 + 3 - 1 = 7$, et $\bar{A} = \{1, 3, 5, 7, 9\}$. Deux ensembles sans élément commun ($A \cap B = \varnothing$) sont dits **disjoints**.
+Deux ensembles sans élément commun ($A \cap B = \varnothing$) sont dits **disjoints**.
 
 <details>
-<summary>En Python</summary>
+<summary>Un exemple, et en Python</summary>
+
+Dans $\Omega = \{1, \dots, 10\}$ : $A$ = les nombres pairs, $B$ = les multiples de 3. $A \cap B = \{6\}$, donc $|A \cup B| = 5 + 3 - 1 = 7$, et $\bar{A} = \{1, 3, 5, 7, 9\}$.
 
 ```python
 >>> omega = set(range(1, 11))
@@ -273,7 +278,7 @@ Exemple dans $\Omega = \{1, \dots, 10\}$ : $A$ = les nombres pairs, $B$ = les mu
 
 ### 101.1.7 · Dénombrement : principe multiplicatif, factorielle, coefficient binomial
 
-**Principe multiplicatif** : si un choix se fait en deux étapes, avec $a$ possibilités pour la première et $b$ pour la seconde, il y a $a \times b$ possibilités en tout. Une grille de 3 learning rates (*taux d'apprentissage* : la taille des pas de l'entraînement, 101.6.3), 3 tailles de batch et 2 nombres d'epochs contient $3 \times 3 \times 2 = 18$ réglages (0A.46).
+**Principe multiplicatif** : un choix en deux étapes, avec $a$ possibilités pour la première et $b$ pour la seconde, offre $a \times b$ possibilités. Une grille de 3 learning rates (*taux d'apprentissage* : la taille des pas de l'entraînement, 101.6.3), 3 tailles de batch et 2 nombres d'epochs contient $3 \times 3 \times 2 = 18$ réglages (0A.46).
 
 La **factorielle** $n! = n \times (n - 1) \times \dots \times 2 \times 1$ compte les façons de **ranger** $n$ objets dans un ordre : $5! = 120$ (et, par convention, $0! = 1$). Elle grandit très vite : $10! = 3\,628\,800$.
 
@@ -281,7 +286,7 @@ Le **coefficient binomial** $\binom{n}{k}$ (lire « $k$ parmi $n$ ») compte les
 
 $$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
 
-Exemple : les paires de features parmi 4, $\binom{4}{2} = \frac{24}{2 \times 2} = 6$ (0A.46). Le cas $k = 2$ revient souvent : $\binom{K}{2} = \frac{K(K-1)}{2}$, par exemple les $\binom{10}{2} = 45$ duels entre les 10 chiffres de MNIST d'une stratégie « un-contre-un » (ch. 7). En Python : `math.factorial(5)`, `math.comb(10, 2)`.
+Exemple : les paires de features parmi 4, $\binom{4}{2} = \frac{24}{2 \times 2} = 6$ (0A.46) ; le cas $k = 2$ revient souvent, $\binom{K}{2} = \frac{K(K-1)}{2}$, comme les 45 duels « un-contre-un » entre les 10 chiffres de MNIST (ch. 7). En Python : `math.factorial(5)`, `math.comb(10, 2)`.
 
 <details>
 <summary>📚 Pour aller plus loin — triangle de Pascal et choix ordonnés (≈ 3 min)</summary>
@@ -307,25 +312,30 @@ n = 4:    1   4   6   4   1
 
 ## 101.2 · Fonctions usuelles
 
-Une poignée de fonctions revient sans cesse en ML. Voici leurs allures, à reconnaître d'un coup d'œil (0B.Q6, 0B.36).
+Une poignée de fonctions revient sans cesse en ML ; voici leurs allures, à reconnaître d'un coup d'œil (0B.Q6, 0B.36).
 
 ![Allure des fonctions usuelles : affine, parabole, exponentielle, logarithme, sigmoïde, tanh, cosinus, valeur absolue](figures/fonctions_usuelles.png)
 
 ### 101.2.1 · Fonction, graphe, fonction affine
 
-Une **fonction** $f$ associe à chaque nombre $x$ de son **ensemble de définition** un unique nombre $f(x)$. Son **graphe** est l'ensemble des points $(x, f(x))$. En Python, c'est une fonction qui prend un nombre et en renvoie un.
+Une **fonction** $f$ associe à chaque nombre $x$ de son **ensemble de définition** un unique nombre $f(x)$ ; son **graphe** est l'ensemble des points $(x, f(x))$. En Python : une fonction qui prend un nombre et en renvoie un.
 
 Une fonction **affine** s'écrit $f(x) = a\,x + b$ : son graphe est une droite. $b = f(0)$ est l'**ordonnée à l'origine**, et $a$ est la **pente** (ou coefficient directeur) : quand $x$ augmente de 1, $f(x)$ augmente de $a$. Entre deux points de la droite,
 
 $$a = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$$
 
-Exemple : la droite qui passe par $(1, 3)$ et $(3, 7)$ a pour pente $a = \frac{7 - 3}{3 - 1} = 2$, et $b = 3 - 2 \times 1 = 1$ : $f(x) = 2x + 1$. Elle coupe l'axe des abscisses en $x = -\frac{b}{a} = -0{,}5$ (sa **racine**).
+<details>
+<summary>Un exemple</summary>
+
+La droite qui passe par $(1, 3)$ et $(3, 7)$ a pour pente $a = \frac{7 - 3}{3 - 1} = 2$, et $b = 3 - 2 \times 1 = 1$ : $f(x) = 2x + 1$. Elle coupe l'axe des abscisses en $x = -\frac{b}{a} = -0{,}5$ (sa **racine**).
+
+</details>
 
 **En ML**, la régression linéaire (ch. 9) cherche la droite $\hat{y} = w\,x + b$ la plus proche des données ; un neurone sans fonction d'activation calcule une fonction affine de ses entrées.
 
 ### 101.2.2 · Polynômes et paraboles
 
-Un **polynôme** est une somme de puissances entières positives (ou nulles) de $x$ multipliées par des coefficients : $3x^3 - x + 7$ est de **degré** 3. Le degré 2 donne une **parabole**, $f(x) = a\,x^2 + b\,x + c$ ($a \neq 0$) :
+Un **polynôme** est une somme de puissances entières de $x$ multipliées par des coefficients : $3x^3 - x + 7$ est de **degré** 3. Le degré 2 donne une **parabole**, $f(x) = a\,x^2 + b\,x + c$ ($a \neq 0$) :
 - elle est tournée vers le haut si $a > 0$ (elle a un **minimum**), vers le bas si $a < 0$ ;
 - son **sommet** est en $x = -\frac{b}{2a}$ ;
 - ses **racines** (les $x$ où $f(x) = 0$) dépendent du **discriminant** $\Delta = b^2 - 4ac$ : deux racines $\frac{-b \pm \sqrt{\Delta}}{2a}$ si $\Delta > 0$, une seule si $\Delta = 0$, aucune (réelle) si $\Delta < 0$.
@@ -341,17 +351,13 @@ $x^2 - 2x - 3$ : $\Delta = 4 + 12 = 16$, racines $\frac{2 \pm 4}{2}$, soit $-1$ 
 
 ### 101.2.3 · Exponentielle
 
-L'**exponentielle** $x \mapsto e^x$ (aussi notée $\exp(x)$) utilise le nombre $e \approx 2{,}718$. Ses propriétés sont celles des puissances :
+L'**exponentielle** $x \mapsto e^x$ (ou $\exp(x)$) utilise le nombre $e \approx 2{,}718$ ; ses propriétés sont celles des puissances :
 
 $$e^0 = 1 \qquad e^{a+b} = e^a\,e^b \qquad e^{-a} = \frac{1}{e^a} \qquad (e^a)^b = e^{ab}$$
 
-Elle est **toujours strictement positive**, croissante, et **explose** : $e^{10} \approx 22\,026$, et elle finit par dépasser n'importe quel polynôme. Vers $-\infty$, elle tend vers 0 : $e^{-10} \approx 0{,}000045$.
+Elle est **toujours strictement positive**, croissante, et **explose** : $e^2 \approx 7{,}4$, $e^{10} \approx 22\,026$, et elle finit par dépasser n'importe quel polynôme. Vers $-\infty$, elle tend vers 0 : $e^{-2} \approx 0{,}135$, $e^{-10} \approx 0{,}000045$.
 
-| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $10$ |
-|---|---|---|---|---|---|---|
-| $e^x$ | $0{,}135$ | $0{,}368$ | $1$ | $2{,}718$ | $7{,}389$ | $22\,026$ |
-
-**En ML**, l'exponentielle transforme des scores quelconques en nombres positifs : c'est le cœur de la sigmoïde (101.2.5) et du **softmax** (ch. 17), qui change une liste de scores en probabilités. Elle déborde vite : `np.exp(1000)` vaut `inf` en virgule flottante (0B.37). En Python : `math.exp(1)` vaut `2.718281828459045`, `np.exp` s'applique à tout un array.
+**En ML**, l'exponentielle transforme des scores quelconques en nombres positifs : c'est le cœur de la sigmoïde (101.2.5) et du **softmax** (ch. 17), qui change une liste de scores en probabilités. Elle déborde vite : `np.exp(1000)` vaut `inf` (0B.37). En Python : `math.exp(1)`, et `np.exp` sur tout un array.
 
 ### 101.2.4 · Logarithmes : ln, log₂, log₁₀, changement de base
 
@@ -366,7 +372,7 @@ Elle est **toujours strictement positive**, croissante, et **explose** : $e^{10}
 
 Un modèle de langue multiplie des milliers de probabilités (une par mot) : le produit **sous-déborde** (*underflow*) et vaut 0 en machine. Le logarithme règle le problème parce qu'il **transforme les produits en sommes** : au lieu de $\prod_i p_i$, on calcule $\sum_i \ln p_i$, une somme de nombres négatifs raisonnables (0B.E3) ; c'est pourquoi la loss d'un classifieur est une « log-loss » (ch. 6 et 13).
 
-Le **logarithme népérien** $\ln$ est la fonction **réciproque** de l'exponentielle : $\ln(e^x) = x$ pour tout $x$, et $e^{\ln x} = x$ pour $x > 0$. Il n'est défini que pour $x > 0$, vaut $\ln 1 = 0$ et $\ln e = 1$, et tend vers $-\infty$ quand $x$ tend vers 0.
+Le **logarithme népérien** $\ln$ est la **réciproque** de l'exponentielle : $\ln(e^x) = x$, et $e^{\ln x} = x$ pour $x > 0$. Il n'est défini que pour $x > 0$, vaut $\ln 1 = 0$ et $\ln e = 1$, et tend vers $-\infty$ quand $x$ tend vers 0.
 
 $$\ln(ab) = \ln a + \ln b \qquad \ln\frac{a}{b} = \ln a - \ln b \qquad \ln(a^k) = k \ln a$$
 
@@ -376,9 +382,7 @@ $$\log_b x = \frac{\ln x}{\ln b}$$
 
 ![exp et ln, symétriques par rapport à y = x ; log₂, ln et log₁₀](figures/exp_log.png)
 
-Deux autres usages en ML :
-- **Bits et nats** : la théorie de l'information (ch. 6) mesure l'information en **bits** avec $\log_2$, ou en **nats** avec $\ln$ ; $1 \text{ nat} = \frac{1}{\ln 2} \approx 1{,}443$ bit.
-- **Compter des étapes** : $q^k = \frac{1}{2} \iff k = \frac{\ln 0{,}5}{\ln q}$ ; pour $q = 0{,}99$, $k \approx 69$ (101.1.5).
+Deux autres usages : la théorie de l'information (ch. 6) compte en **bits** avec $\log_2$ ou en **nats** avec $\ln$ ($1 \text{ nat} = \frac{1}{\ln 2} \approx 1{,}443$ bit) ; et l'on compte des étapes, $q^k = \frac{1}{2} \iff k = \frac{\ln 0{,}5}{\ln q}$, soit $k \approx 69$ pour $q = 0{,}99$ (101.1.5).
 
 > ⚠️ **Piège classique — « log » sans base** — Au lycée et sur les calculatrices, « log » désigne souvent $\log_{10}$. En ML, dans les articles, dans NumPy et dans PyTorch, **log veut dire ln** : `np.log` et `torch.log` sont népériens, les bases 2 et 10 toujours explicites (`np.log2`, `np.log10`) ; en théorie de l'information, l'unité (bits ou nats) indique la base (ch. 6). Et `math.log(1000, 10)` renvoie `2.9999999999999996` : préfère `math.log2` et `math.log10`. *Sources :* [doc `numpy.log`](https://numpy.org/doc/stable/reference/generated/numpy.log.html), [doc `torch.log`](https://docs.pytorch.org/docs/stable/generated/torch.log.html).
 
@@ -417,13 +421,11 @@ $$\sigma(x) = \frac{1}{1 + e^{-x}}$$
 
 La **tangente hyperbolique** $\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}$ est la même courbe en « S », recentrée dans $]-1, 1[$ : $\tanh(x) = 2\,\sigma(2x) - 1$, impaire, $\tanh(0) = 0$ (vérifié en 0B.17 ; le ch. 17 l'étudie comme fonction d'activation).
 
-**En ML**, la sigmoïde transforme un score en **probabilité** (la régression logistique, ch. 13) ; la pente de son « S » dépend de l'échelle du score : $\sigma(4x)$ est raide, $\sigma(x / 4)$ est molle, ce que tu règleras au curseur dans le notebook (après 0B.36). La dérivée de $\sigma$ viendra au ch. 13. En Python : `1 / (1 + math.exp(-x))`, et `math.tanh`.
+**En ML**, la sigmoïde transforme un score en **probabilité** (régression logistique, ch. 13) ; la pente de son « S » dépend de l'échelle du score ($\sigma(4x)$ est raide, $\sigma(x / 4)$ molle), ce que tu régleras au curseur dans le notebook, après 0B.36. Sa dérivée viendra au ch. 13. En Python : `1 / (1 + math.exp(-x))`, `math.tanh`.
 
 ### 101.2.6 · Cosinus (aperçu)
 
-Sur le **cercle trigonométrique** (de rayon 1, centré à l'origine), un angle $\theta$ désigne un point ; son **cosinus** $\cos\theta$ est l'abscisse de ce point. Les angles se mesurent en **radians** : un tour complet vaut $2\pi$, donc $\pi \text{ rad} = 180°$. Le cosinus vaut 1 en 0, 0 en $\frac{\pi}{2}$ (90°), $-1$ en $\pi$ ; il est compris entre $-1$ et $1$, **pair** et **périodique** de période $2\pi$.
-
-**En ML**, le cosinus sert deux fois : la **similarité cosinus** mesure l'angle entre deux vecteurs (101.3.3) ; les **plannings en cosinus** (*cosine schedule*, ch. 19) font décroître doucement le learning rate de sa valeur maximale jusqu'à 0 sur $T$ étapes, avec le facteur $\frac{1}{2}\left(1 + \cos\frac{\pi t}{T}\right)$. Le détail (table de valeurs, figure, 0B.7) est facultatif à la première lecture.
+Sur le **cercle trigonométrique** (rayon 1), un angle $\theta$ en **radians** ($\pi$ rad = 180°) désigne un point dont le **cosinus** est l'abscisse : 1 en 0, 0 en $\frac{\pi}{2}$, $-1$ en $\pi$ ; compris entre $-1$ et $1$, **pair**, **périodique** de période $2\pi$. **En ML**, il sert deux fois : la **similarité cosinus** (101.3.3) et les **plannings en cosinus** du learning rate (ch. 19), de facteur $\frac{1}{2}\left(1 + \cos\frac{\pi t}{T}\right)$. Le détail (table, figure, 0B.7) est facultatif à la première lecture.
 
 <details>
 <summary>📚 Pour aller plus loin — le cercle, la table et le planning (≈ 3 min)</summary>
@@ -446,17 +448,17 @@ Le facteur du planning vaut 1 en $t = 0$, $\frac{1}{2}$ en $t = \frac{T}{2}$ et 
 
 $$(g \circ f)(x) = (2x + 1)^2 \qquad (f \circ g)(x) = 2x^2 + 1$$
 
-et en $x = 1$ : $(g \circ f)(1) = 9$ mais $(f \circ g)(1) = 3$.
+et en $x = 1$ : 9 contre 3.
 
 Dans l'autre sens, **décomposer** une formule compliquée en étapes simples est la clé de la règle de la chaîne (101.5.3) : $h(x) = \ln(1 + x^2)$ s'écrit $g(f(x))$ avec $f(x) = 1 + x^2$ et $g(u) = \ln u$.
 
-**En ML**, un réseau de neurones est une composition : chaque couche applique une fonction au résultat de la précédente, $\hat{y} = f_3(f_2(f_1(\mathbf{x})))$. En Python, composer revient à passer des fonctions en arguments (0A.41) : `compose = lambda g, f: (lambda x: g(f(x)))`.
+**En ML**, un réseau de neurones est une composition : chaque couche applique une fonction au résultat de la précédente, $\hat{y} = f_3(f_2(f_1(\mathbf{x})))$. En Python : `compose = lambda g, f: (lambda x: g(f(x)))` (0A.41).
 
 ## 101.3 · Vecteurs
 
 ### 101.3.1 · Composantes, somme, produit par un scalaire
 
-Un **vecteur** de dimension $n$ est une liste ordonnée de $n$ nombres, ses **composantes** : $\mathbf{x} = (x_1, x_2, \dots, x_n)$, on dit que $\mathbf{x} \in \mathbb{R}^n$. Géométriquement, en dimension 2 ou 3, c'est une flèche ; en ML, c'est surtout **une ligne de données** : un manchot décrit par (longueur du bec, longueur de la nageoire) est un vecteur de $\mathbb{R}^2$, une image MNIST aplatie un vecteur de $\mathbb{R}^{784}$, un mot un **embedding** de quelques centaines de composantes (B2).
+Un **vecteur** de dimension $n$ est une liste ordonnée de $n$ nombres, ses **composantes** : $\mathbf{x} = (x_1, \dots, x_n)$, et l'on écrit $\mathbf{x} \in \mathbb{R}^n$. En dimension 2 ou 3, c'est une flèche ; en ML, c'est surtout **une ligne de données** : un manchot (bec, nageoire) est un vecteur de $\mathbb{R}^2$, une image MNIST aplatie un vecteur de $\mathbb{R}^{784}$, un mot un **embedding** de quelques centaines de composantes (B2).
 
 Deux opérations se font **composante par composante** :
 - la **somme** : $\mathbf{a} + \mathbf{b} = (a_1 + b_1, \dots, a_n + b_n)$ (les deux vecteurs doivent avoir la même dimension) ;
@@ -466,7 +468,7 @@ Exemple : $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ donnent $\mathbf{a} + \
 
 ![Somme de deux vecteurs : on met les flèches bout à bout](figures/vecteurs.png)
 
-⚠️ Avec des **listes** Python, `+` **colle** les listes au lieu de les additionner : `[3, 1] + [1, 2]` vaut `[3, 1, 1, 2]`, alors que `np.array([3, 1]) + np.array([1, 2])` vaut `array([4, 3])`. C'est tout l'intérêt de NumPy… et de `mylearn.linalg_basics.vector_add` (0B.38), que tu écriras en Python pur.
+⚠️ Avec des **listes** Python, `+` **colle** : `[3, 1] + [1, 2]` vaut `[3, 1, 1, 2]` ; avec des arrays NumPy, `array([4, 3])`. C'est tout l'intérêt de NumPy… et de `mylearn.linalg_basics.vector_add` (0B.38), que tu écriras en Python pur.
 
 ### 101.3.2 · Norme et distance
 
@@ -476,13 +478,9 @@ $$\|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^{n} x_i^2}$$
 
 Pour $\mathbf{x} = (3, 4)$ : $\|\mathbf{x}\|_2 = \sqrt{9 + 16} = 5$. On utilise aussi la norme **L1**, $\|\mathbf{x}\|_1 = \sum_i |x_i|$ (ici 7), et la norme **L∞**, $\|\mathbf{x}\|_\infty = \max_i |x_i|$ (ici 4). Sans précision, « la norme » est la norme L2. Un vecteur de norme 1 est dit **unitaire** : $\frac{\mathbf{x}}{\|\mathbf{x}\|}$ garde la direction de $\mathbf{x}$ avec une longueur 1.
 
-La **distance** entre deux points est la norme de leur différence : $d(\mathbf{a}, \mathbf{b}) = \|\mathbf{a} - \mathbf{b}\|$. Deux manchots de Penguins, décrits par (bec, nageoire) en mm, $(39{,}1 ; 181)$ et $(46{,}5 ; 217)$, sont à la distance
+La **distance** entre deux points est la norme de leur différence : $d(\mathbf{a}, \mathbf{b}) = \|\mathbf{a} - \mathbf{b}\|$. Deux manchots de Penguins, décrits par (bec, nageoire) en mm, $(39{,}1 ; 181)$ et $(46{,}5 ; 217)$, sont à la distance $\sqrt{7{,}4^2 + 36^2} \approx 36{,}75$ mm : la nageoire, mesurée sur une échelle plus grande, écrase la différence de bec, et c'est pourquoi on **standardise** les colonnes avant de calculer des distances (0A.52, ch. 12).
 
-$$\sqrt{(46{,}5 - 39{,}1)^2 + (217 - 181)^2} = \sqrt{7{,}4^2 + 36^2} = \sqrt{54{,}76 + 1296} \approx 36{,}75 \text{ mm}$$
-
-La nageoire, mesurée sur une échelle plus grande, écrase la différence de bec : c'est pourquoi on **standardise** les colonnes avant de calculer des distances (0A.52, ch. 12).
-
-**En ML**, les distances décident des plus proches voisins (ch. 13) et des groupes du k-means (ch. 7) ; les normes L1 et L2 des poids servent à la régularisation (ch. 9). En NumPy : `np.linalg.norm(x)`, `np.linalg.norm(x, ord=1)`, `np.linalg.norm(x, ord=np.inf)`.
+**En ML**, les distances décident des plus proches voisins (ch. 13) et des groupes du k-means (ch. 7) ; les normes L1 et L2 des poids servent à la régularisation (ch. 9). En NumPy : `np.linalg.norm(x, ord=…)`.
 
 ### 101.3.3 · Produit scalaire, angle, similarité cosinus
 
@@ -501,11 +499,11 @@ Avec $\mathbf{a} = (3, 1)$ et $\mathbf{b} = (1, 2)$ : $\mathbf{a} \cdot \mathbf{
 >
 > </details>
 
-Il a aussi une lecture **géométrique** : si $\theta$ est l'angle entre les deux flèches,
+Lecture **géométrique** : si $\theta$ est l'angle entre les deux flèches,
 
 $$\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\,\cos\theta$$
 
-Il est donc positif quand les vecteurs vont dans des directions proches, nul quand ils sont **orthogonaux** (perpendiculaires, $\theta = 90°$), négatif quand ils s'opposent. En isolant le cosinus, on obtient la **similarité cosinus** :
+Il est positif quand les vecteurs vont dans des directions proches, nul quand ils sont **orthogonaux** ($\theta = 90°$), négatif quand ils s'opposent. En isolant le cosinus, on obtient la **similarité cosinus** :
 
 $$\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}$$
 
@@ -523,7 +521,7 @@ $$(\mathbf{a} \odot \mathbf{b})_i = a_i\,b_i$$
 
 $(1, 2, 3) \odot (4, 5, 6) = (4, 10, 18)$, dont la somme, $32$, est le produit scalaire : $\mathbf{a} \cdot \mathbf{b} = \sum_i (\mathbf{a} \odot \mathbf{b})_i$. En NumPy, c'est simplement `a * b` (et `(a * b).sum()` vaut `a @ b`).
 
-**En ML**, il sert à appliquer un **masque** (dropout, ch. 20 : on multiplie par des 0 et des 1), à combiner des « portes » dans les LSTM, des réseaux récurrents perfectionnés (ch. 22) et, partout en rétropropagation, à multiplier un gradient par la dérivée d'une activation (ch. 18).
+**En ML**, il applique un **masque** (dropout, ch. 20 : des 0 et des 1), combine les « portes » des LSTM (ch. 22) et, partout en rétropropagation, multiplie un gradient par la dérivée d'une activation (ch. 18).
 
 ## 101.4 · Matrices
 
@@ -539,11 +537,11 @@ La **transposée** $\mathbf{A}^\top$ échange lignes et colonnes, $(\mathbf{A}^\
 
 $$\mathbf{A}^\top = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}$$
 
-**Un dataset est une matrice** : $\mathbf{X}$ de forme `(n_samples, n_features)` a une **ligne par exemple** et une **colonne par feature**, comme les 333 manchots × 4 mesures de 0A.35. Chaque ligne est un vecteur (un manchot), chaque colonne une variable. Les poids d'une couche de réseau forment aussi une matrice (101.4.3). En NumPy : `A.shape`, `A[1, 2]`, `A.T`.
+**Un dataset est une matrice** : $\mathbf{X}$ de forme `(n_samples, n_features)` a une **ligne par exemple** (un manchot) et une **colonne par feature**, comme les 333 manchots × 4 mesures de 0A.35 ; les poids d'une couche de réseau forment aussi une matrice (101.4.3). En NumPy : `A.shape`, `A[1, 2]`, `A.T`.
 
 ### 101.4.2 · Produit matrice-vecteur
 
-Multiplier une matrice $\mathbf{A}$ de forme $(m, n)$ par un vecteur $\mathbf{v}$ de dimension $n$ donne un vecteur de dimension $m$ : **chaque composante est le produit scalaire d'une ligne de $\mathbf{A}$ avec $\mathbf{v}$**,
+Une matrice $\mathbf{A}$ de forme $(m, n)$ fois un vecteur $\mathbf{v}$ de dimension $n$ donne un vecteur de dimension $m$ : **chaque composante est le produit scalaire d'une ligne de $\mathbf{A}$ avec $\mathbf{v}$**,
 
 $$(\mathbf{A}\mathbf{v})_i = \sum_{j=1}^{n} A_{ij}\,v_j$$
 
@@ -560,7 +558,7 @@ $$(\mathbf{A}\mathbf{v})_i = \sum_{j=1}^{n} A_{ij}\,v_j$$
 
 **En ML**, un modèle linéaire prédit **tout le dataset d'un coup** : $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, avec $\mathbf{X}$ de forme `(n_samples, n_features)` et $\mathbf{w}$ de dimension `n_features` ; chaque prédiction $\hat{y}_i = \mathbf{x}_i \cdot \mathbf{w} + b$ est le produit scalaire de la ligne $i$ de $\mathbf{X}$ avec les poids, plus le biais.
 
-> 📐 **Conventions de la fiche — vecteurs lignes et vecteurs colonnes** — Dans les manuels de maths, les vecteurs sont des **colonnes** (forme $(n, 1)$) et une couche calcule $\mathbf{y} = \mathbf{W}\mathbf{x}$. Dans le code ML et dans ce workbook : un exemple par **ligne**, et une couche calcule sur tout un batch $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$, avec $\mathbf{W}$ de forme `(n_in, n_out)` (convention de mylearn). On passe d'une convention à l'autre avec une transposée, $(\mathbf{W}\mathbf{x})^\top = \mathbf{x}^\top\mathbf{W}^\top$ (101.4.3) : vérifie toujours les formes.
+> 📐 **Conventions de la fiche — vecteurs lignes et vecteurs colonnes** — Les manuels de maths écrivent les vecteurs en **colonnes** et une couche $\mathbf{y} = \mathbf{W}\mathbf{x}$ ; le code ML et ce workbook mettent un exemple par **ligne** et calculent sur tout un batch $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$, avec $\mathbf{W}$ de forme `(n_in, n_out)`. On passe de l'une à l'autre par une transposée, $(\mathbf{W}\mathbf{x})^\top = \mathbf{x}^\top\mathbf{W}^\top$ (101.4.3) : vérifie toujours les formes.
 > <details><summary>Et PyTorch ?</summary>
 >
 > PyTorch range les poids de `torch.nn.Linear` dans l'autre sens, de forme `(out_features, in_features)`, et calcule $\mathbf{y} = \mathbf{x}\mathbf{A}^\top + \mathbf{b}$ : même calcul, matrice transposée. *Source :* [doc `torch.nn.Linear`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html).
@@ -593,7 +591,7 @@ Trois propriétés à retenir :
 - il est **associatif** : $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$, mais les deux ordres de calcul n'ont pas le même coût (0B.30, 0B.54) ;
 - la transposée d'un produit **inverse l'ordre** : $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$.
 
-**Coût** : chaque élément du résultat demande $n$ multiplications, et il y a $m \times p$ éléments : un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications. **En ML**, une couche dense calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ sur un batch : $(64, 784) \times (784, 128) \to (64, 128)$, soit $64 \times 784 \times 128 \approx 6{,}4 \times 10^6$ multiplications. Les GPU (processeurs graphiques) sont faits pour ces produits.
+**Coût** : un produit $(m, n) \times (n, p)$ coûte $m\,n\,p$ multiplications ($n$ par élément, $m \times p$ éléments). **En ML**, une couche dense calcule $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$ sur un batch, $(64, 784) \times (784, 128) \to (64, 128)$, soit $6{,}4 \times 10^6$ multiplications : les GPU sont faits pour ces produits.
 
 ⚠️ En NumPy, `A * B` est le produit **élément par élément** (Hadamard, 101.3.4), pas le produit matriciel : c'est `A @ B` (0B.45). Des formes incompatibles lèvent `ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0`.
 
@@ -630,14 +628,14 @@ L'**inverse** d'une matrice carrée $\mathbf{A}$, si elle existe, est la matrice
 
 $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
 
-Exemple : $\mathbf{A} = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ a pour déterminant $2 \times 3 - 1 \times 5 = 1$, et $\mathbf{A}^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$. Toutes les matrices ne sont pas inversibles : $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ a un déterminant nul (sa deuxième ligne est le double de la première).
+Toutes les matrices ne sont pas inversibles : $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ a un déterminant nul (sa deuxième ligne est le double de la première).
 
 **En ML**, on résout des systèmes linéaires (les moindres carrés de la régression linéaire, ch. 9), mais en pratique on n'inverse presque jamais une matrice : `np.linalg.solve` est plus rapide et plus précis (0B.46, facultatif).
 
 <details>
 <summary>📚 Pour aller plus loin — l'inverse résout un système (≈ 3 min)</summary>
 
-$2x + y = 3$ et $5x + 3y = 8$ s'écrit $\mathbf{A}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 8 \end{pmatrix}$, donc
+$\mathbf{A} = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ a pour déterminant $2 \times 3 - 1 \times 5 = 1$, et $\mathbf{A}^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$. Le système $2x + y = 3$, $5x + 3y = 8$ s'écrit $\mathbf{A}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 8 \end{pmatrix}$, donc
 
 $$\begin{pmatrix} x \\ y \end{pmatrix} = \mathbf{A}^{-1}\begin{pmatrix} 3 \\ 8 \end{pmatrix} = \begin{pmatrix} 9 - 8 \\ -15 + 16 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$
 
@@ -680,12 +678,9 @@ Quand $h$ devient très petit, la sécante se rapproche de la **tangente** au gr
 
 $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$
 
-Ici $f'(1) = 2$. Ce que dit la dérivée :
-- c'est la **vitesse de variation** de $f$ : si $f'(a) = 2$, un petit pas $h$ fait varier $f$ d'environ $2h$ ;
-- d'où l'**approximation linéaire** $f(a + h) \approx f(a) + f'(a)\,h$ pour $h$ petit ; la tangente a pour équation $y = f(a) + f'(a)(x - a)$ ;
-- son **signe** dit si $f$ monte ($f' > 0$) ou descend ($f' < 0$) autour de $a$.
+Ici $f'(1) = 2$. Ce que dit la dérivée : c'est la **vitesse de variation** de $f$ (si $f'(a) = 2$, un petit pas $h$ fait varier $f$ d'environ $2h$), d'où l'**approximation linéaire** $f(a + h) \approx f(a) + f'(a)\,h$ et l'équation de la tangente $y = f(a) + f'(a)(x - a)$ ; son **signe** dit si $f$ monte ($f' > 0$) ou descend ($f' < 0$) autour de $a$.
 
-En code, on peut **estimer** une dérivée avec un petit $h$ : la pente centrée $\frac{f(a + h) - f(a - h)}{2h}$ est plus précise que le taux d'accroissement simple (avec $h = 10^{-5}$, elle donne `2.0` ici). Tu t'en serviras pour vérifier tes calculs à la main (0B.47) ; le ch. 5 étudie le choix de $h$.
+En code, on **estime** une dérivée avec un petit $h$ : la pente centrée $\frac{f(a + h) - f(a - h)}{2h}$ est plus précise que le taux d'accroissement simple (avec $h = 10^{-5}$, elle donne `2.0` ici). Tu t'en serviras pour vérifier tes calculs à la main (0B.47) ; le ch. 5 étudie le choix de $h$.
 
 ### 101.5.2 · Dérivées usuelles et règles (somme, produit, quotient, exp, ln)
 
@@ -694,7 +689,7 @@ On ne repasse pas par la limite à chaque fois : quelques dérivées usuelles et
 | Fonction | Dérivée | Remarque |
 |---|---|---|
 | $c$ (constante) | $0$ | |
-| $x^n$ | $n\,x^{n-1}$ | vaut aussi pour $n$ négatif ou fractionnaire |
+| $x^n$ | $n\,x^{n-1}$ | aussi pour $n$ négatif ou fractionnaire |
 | $\sqrt{x} = x^{1/2}$ | $\frac{1}{2\sqrt{x}}$ | $x > 0$ |
 | $\frac{1}{x} = x^{-1}$ | $-\frac{1}{x^2}$ | $x \neq 0$ |
 | $e^x$ | $e^x$ | l'exponentielle est sa propre dérivée |
@@ -780,14 +775,7 @@ Une loss dépend de **tous** les paramètres d'un modèle à la fois. Commençon
 
 $$f(x, y) = x^2 + 4y^2$$
 
-qui vaut $f(2, 1) = 4 + 4 = 8$ et $f(0, 0) = 0$ (son minimum). Son graphe est une **surface**, un paysage en relief au-dessus du plan. Pour le dessiner à plat, on trace ses **lignes de niveau** : l'ensemble des points où $f$ prend une valeur donnée $c$, comme les courbes de niveau d'une carte de randonnée. Ici, la ligne de niveau 4 est l'ellipse $x^2 + 4y^2 = 4$, qui passe par $(2, 0)$ et $(0, 1)$.
-
-Lire une carte de lignes de niveau :
-- quand les niveaux sont régulièrement espacés (1, 2, 3… ou 4, 8, 12…), des lignes **serrées** signalent une pente **raide** ; des lignes espacées, un terrain presque plat ;
-- des lignes fermées emboîtées entourent un **minimum** (ou un maximum) ;
-- se déplacer **le long** d'une ligne de niveau ne change pas $f$.
-
-Les « paysages de loss » des ch. 5 et 19 se lisent exactement ainsi.
+qui vaut $f(2, 1) = 8$ et $f(0, 0) = 0$ (son minimum). Son graphe est une **surface**, un paysage en relief. Pour le dessiner à plat, on trace ses **lignes de niveau** : les points où $f$ prend une valeur donnée $c$, comme sur une carte de randonnée. Ici, la ligne de niveau 4 est l'ellipse $x^2 + 4y^2 = 4$, qui passe par $(2, 0)$ et $(0, 1)$. Lire une telle carte (les « paysages de loss » des ch. 5 et 19) : à niveaux régulièrement espacés, des lignes **serrées** signalent une pente **raide** ; des lignes fermées emboîtées entourent un **minimum** (ou un maximum) ; se déplacer **le long** d'une ligne ne change pas $f$.
 
 ### 101.6.2 · Dérivées partielles
 
@@ -797,9 +785,7 @@ Pour $f(x, y) = x^2 + 4y^2$ :
 
 $$\frac{\partial f}{\partial x} = 2x \qquad \frac{\partial f}{\partial y} = 8y$$
 
-Pour $g(x, y) = x^2 y + 3y$ : $\frac{\partial g}{\partial x} = 2xy$ (le terme $3y$ ne dépend pas de $x$, sa dérivée partielle est nulle) et $\frac{\partial g}{\partial y} = x^2 + 3$. Au point $(1, 2)$ : $\frac{\partial g}{\partial x} = 4$ et $\frac{\partial g}{\partial y} = 4$.
-
-Chaque dérivée partielle est une pente **dans une direction** : $\frac{\partial f}{\partial x}(2, 1) = 4$ dit que si l'on bouge $x$ un tout petit peu à partir de $(2, 1)$, sans toucher $y$, $f$ varie environ 4 fois plus vite que $x$.
+Pour $g(x, y) = x^2 y + 3y$ : $\frac{\partial g}{\partial x} = 2xy$ (le terme $3y$ ne dépend pas de $x$) et $\frac{\partial g}{\partial y} = x^2 + 3$. Chaque dérivée partielle est une pente **dans une direction** : $\frac{\partial f}{\partial x}(2, 1) = 4$ dit que si l'on bouge $x$ un tout petit peu à partir de $(2, 1)$, sans toucher $y$, $f$ varie environ 4 fois plus vite que $x$.
 
 ### 101.6.3 · Gradient et direction de plus grande pente
 
@@ -829,7 +815,7 @@ $$\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$$
 
 *À regarder : les flèches coupent les ellipses à angle droit, et elles sont plus longues là où les lignes sont serrées (selon $y$).*
 
-**En ML**, les « variables » sont les poids du modèle, parfois des milliards, et $f$ est la loss. Le gradient a autant de composantes qu'il y a de poids ; l'entraînement répète des pas de descente de gradient (ch. 5 et 19). Le learning rate se règle : trop petit, on avance à peine ; trop grand, on saute par-dessus la vallée et l'on zigzague dans la direction raide, ce que tu verras au curseur dans le notebook (après 0B.50). Calculer ce gradient efficacement est le travail de la rétropropagation (ch. 18).
+**En ML**, les « variables » sont les poids du modèle, parfois des milliards, et $f$ est la loss ; l'entraînement répète des pas de descente (ch. 5 et 19). Le learning rate se règle : trop petit, on avance à peine ; trop grand, on saute par-dessus la vallée et l'on zigzague dans la direction raide, ce que tu verras au curseur dans le notebook, après 0B.50. Calculer ce gradient efficacement est le travail de la rétropropagation (ch. 18).
 
 ### 101.6.4 · Règle de la chaîne à plusieurs variables : la somme sur les chemins
 
@@ -850,11 +836,18 @@ Une petite variation de $x$ se propage par $u$ **et** par $v$ ; les deux effets 
 
 $$\frac{dz}{dx} = \frac{\partial z}{\partial u}\,\frac{du}{dx} + \frac{\partial z}{\partial v}\,\frac{dv}{dx}$$
 
-**Un terme par chemin**, et le long de chaque chemin on multiplie les dérivées. L'exemple de l'animation : $z = u\,v$, avec $u = x^2$ et $v = 3x + 1$. Les dérivées sur les arêtes sont $\frac{\partial z}{\partial u} = v$, $\frac{\partial z}{\partial v} = u$, $\frac{du}{dx} = 2x$ et $\frac{dv}{dx} = 3$, d'où
+**Un terme par chemin**, et le long de chaque chemin on multiplie les dérivées.
+
+<details>
+<summary>L'exemple de l'animation, en formules</summary>
+
+$z = u\,v$, avec $u = x^2$ et $v = 3x + 1$. Les dérivées sur les arêtes sont $\frac{\partial z}{\partial u} = v$, $\frac{\partial z}{\partial v} = u$, $\frac{du}{dx} = 2x$ et $\frac{dv}{dx} = 3$, d'où
 
 $$\frac{dz}{dx} = v \times 2x + u \times 3 = (3x + 1) \times 2x + 3x^2$$
 
 En $x = 1$ : $4 \times 2 + 1 \times 3 = 11$ (vérification : $z = 3x^3 + x^2$, donc $\frac{dz}{dx} = 9x^2 + 2x = 11$ en $x = 1$).
+
+</details>
 
 **En ML**, un réseau est un grand **graphe de calcul** : un poids influence la loss par tous les chemins qui partent de lui. La rétropropagation (ch. 18) calcule, arête par arête, les dérivées locales, puis **somme les produits le long des chemins**, en réutilisant les calculs communs. Tu en feras une première version à la main en 0B.29, puis en code en 0B.51 ; le ch. 18 réutilisera cette animation et celle du produit matriciel telles quelles.
 
@@ -862,7 +855,7 @@ En $x = 1$ : $4 \times 2 + 1 \times 3 = 11$ (vérification : $z = 3x^3 + x^2$, d
 
 ### 101.7.1 · Expérience aléatoire, événement, probabilité, complémentaire
 
-Une **expérience aléatoire** (lancer deux dés) a un ensemble d'**issues** possibles, l'**univers** $\Omega$ ; pour deux dés, $|\Omega| = 6 \times 6 = 36$ couples. Un **événement** est un ensemble d'issues (101.1.6) : « la somme vaut 7 » $= \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$.
+Une **expérience aléatoire** (lancer deux dés) a un ensemble d'**issues**, l'**univers** $\Omega$ : ici $|\Omega| = 36$ couples. Un **événement** est un ensemble d'issues (101.1.6) : « la somme vaut 7 » $= \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$.
 
 Une **probabilité** $P$ associe à chaque événement un nombre entre 0 et 1, avec $P(\Omega) = 1$. Quand toutes les issues sont **équiprobables** :
 
@@ -891,8 +884,7 @@ Deux événements $A$ et $B$ sont **indépendants** quand savoir que l'un s'est 
 
 $$P(A \cap B) = P(A)\,P(B)$$
 
-- On lance une pièce et un dé : $A$ = « pile » ($\frac{1}{2}$), $B$ = « le dé donne 6 » ($\frac{1}{6}$). Les 12 issues (pièce, dé) sont équiprobables et $A \cap B$ en contient une seule : $P(A \cap B) = \frac{1}{12} = \frac{1}{2} \times \frac{1}{6}$. Indépendants, comme on s'y attendait.
-- On lance **un seul** dé : $A$ = « pair » $= \{2, 4, 6\}$ et $B$ = « au moins 4 » $= \{4, 5, 6\}$. $A \cap B = \{4, 6\}$, donc $P(A \cap B) = \frac{2}{6} = \frac{1}{3}$, alors que $P(A)\,P(B) = \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$. **Pas** indépendants : savoir que le résultat est au moins 4 rend « pair » plus probable.
+Une pièce et un dé : « pile » et « le dé donne 6 » sont indépendants, $P(A \cap B) = \frac{1}{12} = \frac{1}{2} \times \frac{1}{6}$. Mais sur **un seul** dé, $A$ = « pair » $= \{2, 4, 6\}$ et $B$ = « au moins 4 » $= \{4, 5, 6\}$ : $A \cap B = \{4, 6\}$, donc $P(A \cap B) = \frac{1}{3}$, alors que $P(A)\,P(B) = \frac{1}{4}$. **Pas** indépendants : savoir que le résultat est au moins 4 rend « pair » plus probable.
 
 ⚠️ Indépendants ne veut pas dire incompatibles : deux événements incompatibles de probabilités non nulles ne sont **jamais** indépendants (si l'un arrive, l'autre ne peut plus arriver).
 
@@ -915,11 +907,11 @@ $$\mathbb{E}[X] = \sum_{k=1}^{K} x_k\,p_k$$
 >
 > </details>
 
-Un jeu où l'on gagne 10 € avec probabilité 0,1 et où l'on perd 1 € sinon : $\mathbb{E}[X] = 10 \times 0{,}1 + (-1) \times 0{,}9 = 0{,}1$ €. En moyenne, sur beaucoup de parties, on gagne 10 centimes par partie.
+Un jeu où l'on gagne 10 € avec probabilité 0,1 et où l'on perd 1 € sinon : $\mathbb{E}[X] = 10 \times 0{,}1 - 1 \times 0{,}9 = 0{,}1$ € par partie, en moyenne sur beaucoup de parties.
 
 L'espérance est **linéaire** : $\mathbb{E}[aX + b] = a\,\mathbb{E}[X] + b$ (démontré en 0B.28) ; on admet aussi que $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$ **toujours**, même quand $X$ et $Y$ sont liées.
 
-**En ML**, la loss que l'on minimise est l'espérance de l'erreur sur les données ; on l'estime par la moyenne sur un échantillon (101.7.5, ch. 2 et 8). En apprentissage par renforcement, on maximise une récompense espérée (ch. 26).
+**En ML**, la loss est l'espérance de l'erreur sur les données, estimée par la moyenne sur un échantillon (101.7.5, ch. 2 et 8) ; en apprentissage par renforcement, on maximise une récompense espérée (ch. 26).
 
 ### 101.7.4 · Variance et écart-type
 
@@ -931,15 +923,15 @@ La deuxième formule (démontrée en 0B.28) est souvent plus rapide. Pour un dé
 
 Une règle utile : $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$. Ajouter une constante ne change pas la dispersion ; multiplier par $a$ multiplie l'écart-type par $|a|$.
 
-**En ML** : standardiser une colonne (0A.52), c'est la ramener à une moyenne 0 et un écart-type 1 ; la variance des prédictions d'un modèle sur différents échantillons mesure son instabilité (ch. 9) ; l'écart-type d'un score sur plusieurs graines dit si une amélioration est réelle (ch. 8).
+**En ML** : standardiser une colonne (0A.52), c'est la ramener à une moyenne 0 et un écart-type 1 ; l'écart-type d'un score sur plusieurs graines dit si une amélioration est réelle (ch. 8).
 
 ### 101.7.5 · Simuler pour estimer : fréquences et loi des grands nombres
 
-Quand on répète une expérience $n$ fois, la **fréquence** observée d'un événement (le nombre de fois où il se produit, divisé par $n$) se rapproche de sa probabilité quand $n$ grandit : c'est la **loi des grands nombres**. De même, la moyenne des résultats se rapproche de l'espérance. Les écarts diminuent environ comme $\frac{1}{\sqrt{n}}$ : pour une précision 10 fois meilleure, il faut 100 fois plus d'essais.
+Quand on répète une expérience $n$ fois, la **fréquence** observée d'un événement se rapproche de sa probabilité, et la moyenne des résultats de l'espérance : c'est la **loi des grands nombres**. Les écarts diminuent environ comme $\frac{1}{\sqrt{n}}$ : pour une précision 10 fois meilleure, il faut 100 fois plus d'essais.
 
 ![Fréquence des 6 dans trois séries de lancers de dé : elle se rapproche de 1/6](figures/grands_nombres.png)
 
-Simuler est donc un excellent moyen de **vérifier un calcul** de probabilité, d'espérance ou de variance (0B.52, 0B.53). C'est aussi une méthode à part entière, dite de Monte-Carlo, quand le calcul exact est trop difficile. **En ML**, un score mesuré sur un jeu de test est une fréquence : il fluctue d'autant moins que le jeu de test est grand (ch. 2 et 8).
+Simuler est donc un excellent moyen de **vérifier un calcul** de probabilité, d'espérance ou de variance (0B.52, 0B.53), et une méthode à part entière (Monte-Carlo) quand le calcul exact est trop difficile. **En ML**, un score de test est une fréquence : il fluctue d'autant moins que le jeu de test est grand (ch. 2 et 8).
 
 <details>
 <summary>En Python</summary>
@@ -958,7 +950,7 @@ Simuler est donc un excellent moyen de **vérifier un calcul** de probabilité, 
 
 ## Les pièges classiques ⚠️ (récapitulatif)
 
-Les ⚠️ de la fiche, réunis en un tableau à relire avant le quiz et avant le checkpoint.
+Les ⚠️ de la fiche, réunis en un tableau à relire avant le checkpoint.
 
 <details>
 <summary>Le tableau des 17 pièges</summary>
@@ -987,13 +979,23 @@ Les ⚠️ de la fiche, réunis en un tableau à relire avant le quiz et avant l
 
 ## Liens avec les autres chapitres 🔗
 
+<details>
+<summary>Où chaque notion resservira</summary>
+
 - **Ch. 1 à 6** : moyenne mobile (ch. 1) ; moyenne, variance et simulation (ch. 2) ; probabilités, indépendance, accuracy, Bayes (ch. 3 et 4) ; dérivées, gradient et descente complète (ch. 5) ; $\log_2$, bits et entropie (ch. 6).
 - **Ch. 9, 10 et 13** : la régression linéaire $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, le neurone $z = \mathbf{w} \cdot \mathbf{x} + b$, la sigmoïde de la régression logistique ; distances et $\binom{K}{2}$ classifieurs « un-contre-un » (ch. 7, 12, 13).
 - **Ch. 16 à 18** : formes des couches, dérivées des activations, somme sur les chemins pour la rétropropagation ; `mylearn.linalg_basics` montre ce que cache `@`.
 - **Ch. 19, 22, 26, B2 et B4** : suites géométriques (momentum, gradient évanescent, facteur $\gamma$), planning en cosinus, similarité cosinus des embeddings.
 
+</details>
+
 ## Pour aller plus loin
+
+<details>
+<summary>Trois ressources vérifiées</summary>
 
 - 3Blue1Brown, [*Essence of linear algebra*](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) et [*Essence of calculus*](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) : des vidéos courtes et très visuelles (anglais sous-titré).
 - M. P. Deisenroth, A. A. Faisal et C. S. Ong, [*Mathematics for Machine Learning*](https://mml-book.github.io/), 2020 : la référence, PDF libre ; chapitres 2, 5 et 6.
 - T. Parr et J. Howard, « [The Matrix Calculus You Need For Deep Learning](https://arxiv.org/abs/1802.01528) », 2018 : la suite de 101.6, vers les ch. 17 et 18.
+
+</details>

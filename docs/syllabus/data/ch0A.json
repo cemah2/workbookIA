@@ -1608,7 +1608,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "fermetures : à faire quand le ch. 18 te l'indique"
   },
   {
    "id": "0A.43",
@@ -1628,7 +1630,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "fermetures : à faire après 0A.42, quand le ch. 18 te l'indique"
   },
   {
    "id": "0A.44",
@@ -1672,7 +1676,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "expressions régulières : à faire quand le ch. 11 te l'indique"
   },
   {
    "id": "0A.46",
@@ -1692,7 +1698,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "itertools et heapq : à faire quand le ch. 6 te l'indique"
   },
   {
    "id": "0A.47",
@@ -1734,7 +1742,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "méthodes spéciales : à faire quand le ch. 18 te l'indique"
   },
   {
    "id": "0A.49",
@@ -1778,7 +1788,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "générateurs : à faire quand le ch. 20 te l'indique"
   },
   {
    "id": "0A.51",

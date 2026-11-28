@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, md, paper_cells, part_cells,  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells,  # noqa: E402
                          setup_cell, write_notebook)
 
 CHAPTER = "0B"
@@ -353,11 +353,102 @@ def f25(x, y):                                                       # 0B.25
 values27, probs27 = np.array([0, 1, 2, 5]), np.array([0.4, 0.3, 0.2, 0.1])   # 0B.27'''
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ de 0B.1 à 0B.27)\n\n"
+               "**23 exercices papier, 174 réponses courtes à reporter**, dans l'ordre des séances de la fiche "
+               "(0B.1 à 0B.5 pour la séance 1, 0B.6, 0B.15 et 0B.17 pour la séance 2…). "
                "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
                "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
                "(par exemple `42`, `0.125`, `[7, -2]`, `[[1, 0], [0, 1]]`, `(4, 5)`, `True`), pas l'expression Python, "
                "sinon tu ne vérifies rien. Arrondis comme l'énoncé le demande. Les réponses pas encore "
                "remplies affichent ⏳.")
+
+# ---------------------------------------------------------------------------
+# Manipulations (wb.widgets): provided cells, never checked (BIBLE §12, docs/VISUELS.md §5)
+# ---------------------------------------------------------------------------
+WIDGET_GEOMETRIC = r'''from wb import widgets as wbw
+
+
+def geometric_signal(ax, q=0.9):
+    """q**k for k = 0 … 100 (log scale) and what is left of a signal of 1 after 100 steps."""
+    k = np.arange(0, 101)
+    ax.plot(k, 0.9 ** k, color="0.6", lw=1, label="repère : q = 0,9")
+    ax.plot(k, q ** k, color="C1", lw=2.2, label=f"q = {q:.2f}".replace(".", ","))
+    ax.axhline(1, color="0.4", lw=0.8, ls="--")
+    ax.set_yscale("log")
+    ax.set_ylim(1e-6, 1e6)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("k (nombre d'étapes)")
+    ax.set_ylabel("q^k (échelle log)")
+    left = q ** 100
+    verdict = "le signal a fondu" if left < 1e-2 else ("le signal explose" if left > 1e2 else "le signal survit")
+    ax.text(0.98, 0.04, f"après 100 étapes : × {left:.3g}\n{verdict}".replace(".", ","), transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=9, family="monospace", color="C1")
+    ax.legend(loc="upper left", fontsize=8)
+
+
+wbw.explore(geometric_signal, q=(0.5, 1.05, 0.01), grid={"q": [0.8, 0.95, 0.99, 1.02]})
+plt.show()'''
+
+WIDGET_SIGMOID = r'''from wb import widgets as wbw
+
+
+def sigmoid_gauge(ax, score=1.0, scale=1.0):
+    """The sigmoid of scale * x, the point at the current score and its probability as a gauge."""
+    x = np.linspace(-6, 6, 400)
+    sigma = lambda t: 1 / (1 + np.exp(-t))  # noqa: E731
+    ax.plot(x, sigma(x), color="0.6", lw=1, label="repère : σ(x)")
+    ax.plot(x, sigma(scale * x), color="C0", lw=2.2, label=f"σ({scale:g}·x)".replace(".", ","))
+    p = float(sigma(scale * score))
+    ax.plot([score], [p], "o", color="C1", ms=9)
+    ax.vlines(score, 0, p, color="C1", lw=1, ls="--")
+    ax.hlines(p, -6, score, color="C1", lw=1, ls="--")
+    ax.axhline(0.5, color="0.4", lw=0.8, ls=":")
+    ax.set_xlim(-6, 6)
+    ax.set_ylim(-0.02, 1.02)
+    ax.set_xlabel("score x")
+    ax.set_ylabel("probabilité σ")
+    ax.text(0.98, 0.04, f"score {score:+.1f}\nσ = {p:.3f}".replace(".", ","), transform=ax.transAxes, ha="right",
+            va="bottom", fontsize=9.5, family="monospace", color="C1")
+    ax.legend(loc="upper left", fontsize=8)
+
+
+wbw.explore(sigmoid_gauge, score=(-6.0, 6.0, 0.1), scale=(0.25, 4.0, 0.25), vary="scale", grid={"scale": [0.25, 1.0, 2.0, 4.0]})
+plt.show()'''
+
+WIDGET_DOT = r'''from wb import widgets as wbw
+
+
+def dot_and_projection(ax, angle=45):
+    """Two arrows, a (fixed) and b (turned by `angle` degrees): dot product, cosine and the projection of b on a."""
+    a = np.array([3.0, 0.0])
+    theta = np.radians(angle)
+    b = 2.0 * np.array([np.cos(theta), np.sin(theta)])
+    dot = float(a @ b)
+    cos = dot / (np.linalg.norm(a) * np.linalg.norm(b))
+    proj = (dot / (a @ a)) * a                     # the shadow of b on the direction of a
+    ax.annotate("", xy=a, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="C0", lw=2.5))
+    ax.annotate("", xy=b, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="C1", lw=2.5))
+    ax.plot([b[0], proj[0]], [b[1], proj[1]], ls=":", color="0.4", lw=1)
+    ax.plot([0, proj[0]], [0, proj[1]], color="C1", lw=6, alpha=0.35, solid_capstyle="butt")
+    ax.text(a[0] + 0.1, a[1] + 0.12, "a", color="C0", fontsize=12, fontweight="bold")
+    ax.text(b[0] + 0.15 * np.sign(b[0] + 1e-9), b[1] + 0.15, "b", color="C1", fontsize=12, fontweight="bold")
+    ax.set_xlim(-2.6, 3.6)
+    ax.set_ylim(-2.4, 2.4)
+    ax.set_aspect("equal")
+    ax.axhline(0, color="0.8", lw=0.8)
+    ax.axvline(0, color="0.8", lw=0.8)
+    sign = "positif" if dot > 1e-9 else ("nul" if abs(dot) <= 1e-9 else "négatif")
+    ax.text(0.02, 0.03, f"a·b = {dot:+.2f} ({sign})\ncos = {cos:+.2f}\nombre de b sur a = {proj[0]:+.2f}"
+            .replace(".", ","), transform=ax.transAxes, ha="left", va="bottom", fontsize=8.5, family="monospace")
+
+
+wbw.explore(dot_and_projection, angle=(0, 180, 5), grid={"angle": [0, 60, 90, 150]})
+plt.show()'''
+
+WIDGET_LR = r'''from wb import widgets as wbw
+
+wbw.lr_explorer("2d")      # the valley x² + 10 y²: sliders η, x₀, y₀ ; « ▶ un pas », « ⏩ tous les pas »
+plt.show()'''
+
 
 # ---------------------------------------------------------------------------
 # Part A: numbers and functions in code (0B.33 to 0B.37)
@@ -395,6 +486,60 @@ def measure(func, *args, repeat=3):
         func(*args)
         best = min(best, time.perf_counter() - start)
     return best'''
+
+# the experiment of the 🔮 0B.34: guarded in the exercise notebook (runs once the six predictions are written,
+# then `predicted` shows the measured number and its category), plain in the solutions notebook
+EXP34 = '''def category(x):
+    """The category of a positive number, as in the statement."""
+    if x < 0.01:
+        return "zero"
+    if x <= 0.5:
+        return "petit"
+    if x <= 2:
+        return "proche de 1"
+    return "grand"
+
+
+numbers_0B_34 = {"a": 0.99 ** 10, "b": 0.99 ** 100, "c": 0.99 ** 1000,
+                 "d": 1.01 ** 100, "e": 1.01 ** 1000, "f": 0.99 ** 1000 * 1.01 ** 1000}
+for letter, x in numbers_0B_34.items():
+    print(f"{letter}) {x:.4g} -> {category(x)}")'''
+
+
+EXP44 = '''rng_44 = np.random.default_rng(0)
+counterexamples = {"a": 0, "b": 0, "c": 0, "d": 0, "e": 0, "f": 0}
+rules_44 = {"a": "AB = BA", "b": "(AB)T = AT BT", "c": "(AB)T = BT AT", "d": "(AB)C = A(BC)",
+            "e": "A(B + C) = AB + AC", "f": "D1 D2 = D2 D1"}
+for trial in range(1000):
+    A, B, C = (rng_44.integers(-5, 6, size=(3, 3)) for _ in range(3))
+    D1, D2 = np.diag(rng_44.integers(-5, 6, size=3)), np.diag(rng_44.integers(-5, 6, size=3))
+    equalities = [np.array_equal(A @ B, B @ A), np.array_equal((A @ B).T, A.T @ B.T),
+                  np.array_equal((A @ B).T, B.T @ A.T), np.array_equal((A @ B) @ C, A @ (B @ C)),
+                  np.array_equal(A @ (B + C), A @ B + A @ C), np.array_equal(D1 @ D2, D2 @ D1)]
+    for letter, equal in zip(counterexamples, equalities):
+        counterexamples[letter] += not equal
+for letter, count in counterexamples.items():
+    print(f"{letter}) {rules_44[letter]:22} {'always true here' if count == 0 else f'false in {count} trials out of 1000'}")'''
+
+EXP50 = '''directions_50 = {
+    "a": ("against the gradient", -unit_grad),
+    "b": ("along the gradient", unit_grad),
+    "c": ("along the level line", np.array([-unit_grad[1], unit_grad[0]])),
+    "d": ("along the x axis", np.array([1.0, 0.0])),
+}
+deltas_50 = {}
+for letter, (name, direction) in directions_50.items():
+    new_point = p50 + 0.01 * direction
+    deltas_50[letter] = float(f50(*new_point) - f50(*p50))
+    print(f"{letter}) {name:24} delta f = {deltas_50[letter]:+.6f}")
+
+
+def trend(delta):
+    """What f did after the step: a change under 0.001 counts as stable (second order only)."""
+    if abs(delta) < 1e-3:
+        return "stable"
+    return "baisser" if delta < 0 else "monter"'''
+
 
 PART_A = Part("A", "Nombres et fonctions en code",
               "Fiche §101.1 et §101.2. Tu retrouves en Python les calculs faits à la main : puissances, arrondis, "
@@ -448,7 +593,7 @@ wb.record("0B.33f", digits, mistakes={"combien de chiffres a un nombre compris e
 
 a) $0{,}99^{10}$ · b) $0{,}99^{100}$ · c) $0{,}99^{1000}$ · d) $1{,}01^{100}$ · e) $1{,}01^{1000}$ · f) $0{,}99^{1000} \times 1{,}01^{1000}$
 
-Écris ton hypothèse (cellule 📝), puis tes six prédictions ; la vérification ne regarde que tes prédictions. Ensuite seulement, exécute l'**Expérience**, qui calcule les vrais nombres.
+Écris ton hypothèse (cellule 📝), puis tes six prédictions. La cellule suivante est l'**Expérience** : elle ne tourne qu'une fois tes six prédictions écrites, calcule les vrais nombres et compare.
 
 g) Après l'expérience : `k_small`, le plus petit entier $k$ tel que $0{,}99^k < 0{,}01$, trouvé avec une boucle `while` ; puis retrouve-le avec un logarithme (101.2.4).""",
        todo=r'''prediction_0B_34a = ...   # a) 0.99 ** 10: "zero", "petit", "proche de 1" or "grand"
@@ -457,10 +602,10 @@ prediction_0B_34c = ...   # c) 0.99 ** 1000
 prediction_0B_34d = ...   # d) 1.01 ** 100
 prediction_0B_34e = ...   # e) 1.01 ** 1000
 prediction_0B_34f = ...   # f) 0.99 ** 1000 * 1.01 ** 1000''',
-       check=r'''predictions_0B_34 = [prediction_0B_34a, prediction_0B_34b, prediction_0B_34c,
-                     prediction_0B_34d, prediction_0B_34e, prediction_0B_34f]
-for letter, prediction in zip("abcdef", predictions_0B_34):
-    wb.check(f"0B.34{letter}", prediction)''',
+       check=guarded(EXP34 + "\n" + "\n".join(f'wb.check("0B.34{c}", prediction_0B_34{c})' for c in "abcdef"),
+                     [f"prediction_0B_34{c}" for c in "abcdef"],
+                     "⏳ Écris d'abord tes six prédictions (cellule au-dessus), puis relance : l'expérience calcule les vrais nombres.",
+                     measured={f"prediction_0B_34{c}": (f'numbers_0B_34["{c}"]', "category") for c in "abcdef"}),
        solution=r'''prediction_0B_34a = "proche de 1"
 prediction_0B_34b = "petit"
 prediction_0B_34c = "zero"
@@ -473,22 +618,7 @@ wb.record("0B.34c", prediction_0B_34c, mistakes={"0,99 est proche de 1, mais 100
 wb.record("0B.34d", prediction_0B_34d, mistakes={"+1 % cent fois de suite : les hausses se cumulent (comme des intérêts composés)": "proche de 1"})
 wb.record("0B.34e", prediction_0B_34e, mistakes={"+1 % mille fois de suite : les hausses se cumulent et explosent": "proche de 1"})
 wb.record("0B.34f", prediction_0B_34f, mistakes={"regroupe les facteurs deux par deux, puis regarde le produit de ces deux nombres": "zero"})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", r'''def category(x):
-    """The category of a positive number, as in the statement."""
-    if x < 0.01:
-        return "zero"
-    if x <= 0.5:
-        return "petit"
-    if x <= 2:
-        return "proche de 1"
-    return "grand"
-
-
-numbers_0B_34 = {"a": 0.99 ** 10, "b": 0.99 ** 100, "c": 0.99 ** 1000,
-                 "d": 1.01 ** 100, "e": 1.01 ** 1000, "f": 0.99 ** 1000 * 1.01 ** 1000}
-for letter, x in numbers_0B_34.items():
-    print(f"{letter}) {x:.4g} -> {category(x)}")'''),
+       after=[("solution", EXP34),
               ("md", "g) Le plus petit $k$ tel que $0{,}99^k < 0{,}01$ : une boucle `while`, puis le même nombre avec un logarithme."),
               ("todo", r'''k_small = ...   # g) the smallest k such that 0.99 ** k < 0.01 (a while loop)'''),
               ("check", r'''wb.check("0B.34g", k_small)'''),
@@ -496,7 +626,12 @@ for letter, x in numbers_0B_34.items():
 while 0.99 ** k_small >= 0.01:
     k_small += 1
 print(k_small, math.log(0.01) / math.log(0.99))   # 0.99 ** k < 0.01  <=>  k > ln 0.01 / ln 0.99'''),
-              ("record", r'''wb.record("0B.34g", k_small, mistakes={"vérifie la condition de ta boucle : on cherche le premier k où 0,99^k passe SOUS 0,01": 458})''')],
+              ("record", r'''wb.record("0B.34g", k_small, mistakes={"vérifie la condition de ta boucle : on cherche le premier k où 0,99^k passe SOUS 0,01": 458})'''),
+              ("md", "🎛️ **Manipulation (fournie, rien à compléter) : la raison $q$ au curseur.** Fais glisser $q$ de 0,5 à 1,05 et "
+                     "regarde la courbe $q^k$ en échelle logarithmique et la barre « ce qu'il reste du signal après 100 étapes ». "
+                     "C'est exactement ce qui arrive à un gradient multiplié par le même facteur à chaque couche (ch. 18 et 22) : "
+                     "entre 0,9 et 1,1, tout se joue. Sans `ipywidgets`, la cellule affiche quatre valeurs de $q$ côte à côte."),
+              ("code", WIDGET_GEOMETRIC)],
        note="$0{,}99^{1000} \\approx 4 \\times 10^{-5}$ alors que $1{,}01^{1000} \\approx 21\\,000$ : une petite "
             "différence de raison, répétée mille fois, devient énorme. C'est le cœur des gradients qui "
             "s'évanouissent ou explosent (ch. 22). Pour f, $0{,}99 \\times 1{,}01 = 0{,}9999$ : les deux effets se "
@@ -643,6 +778,12 @@ fig = gallery()
 plt.show()''',
        record=r'''wb.record("0B.36a", sigmoid(np.array([-2.0, 0.0, 2.0])), decimals=3)
 wb.record("0B.36b", bool(np.isclose(np.tanh(1), 2 * sigmoid(np.array(2.0)) - 1)))''',
+       after=[("md", "🎛️ **Manipulation (fournie, rien à compléter) : un score devient une probabilité.** Le curseur "
+                     "`score` déplace le point sur la sigmoïde et la jauge donne $\\sigma$ ; le curseur `scale` étire ou "
+                     "écrase le « S » ($\\sigma(4x)$ bascule brutalement autour de 0, $\\sigma(x/4)$ hésite longtemps) : "
+                     "c'est l'échelle des scores qui décide si le modèle est sûr de lui. Sans `ipywidgets`, quatre scores "
+                     "s'affichent côte à côte."),
+              ("code", WIDGET_SIGMOID)],
        note="Bornées : σ (entre 0 et 1), tanh (entre −1 et 1), cos (entre −1 et 1). Croissantes : l'affine, "
             "exp, ln, σ, tanh et la partie entière (en escalier). Paires : $x^2$ n'y est pas (le terme $-2x$ la "
             "décentre), mais $|x|$ et $\\cos x$ le sont ; impaire : $\\tanh$. `np.floor` trace un escalier : "
@@ -804,6 +945,12 @@ wb.record("0B.38b", lb.vector_subtract(p1, p2))
 wb.record("0B.38c", lb.scalar_multiply(0.5, lb.vector_add(p1, p2)), decimals=1)
 wb.record("0B.38d", lb.hadamard([1, 2, 2], [2, 0, -1]))
 wb.record("0B.38e", error_name(lb.vector_add, [1, 2], [1, 2, 3]), mistakes={"zip s'arrête silencieusement au plus court : vérifie les longueurs avant": "no error"})''',
+       after=[("md", "🎛️ **Manipulation (fournie, rien à compléter) : le produit scalaire mesure l'alignement.** Fais "
+                     "tourner `angle` de 0° à 180° : le produit scalaire $\\mathbf{a} \\cdot \\mathbf{b}$ et le cosinus "
+                     "passent de positifs à nuls (90°) puis à négatifs, et la bande orange sur $\\mathbf{a}$ est la "
+                     "**projection** de $\\mathbf{b}$ : le produit scalaire, c'est cette ombre multipliée par la longueur "
+                     "de $\\mathbf{a}$ (fiche §101.3.3). Garde l'image en tête pour `dot` et `cosine_similarity` (0B.39)."),
+              ("code", WIDGET_DOT)],
        note="La référence est dans `solutions/mylearn_ref/linalg_basics.py` : lis-la **après** avoir réussi les "
             "tests. Le piège de e : `zip` ne signale pas des longueurs différentes, il s'arrête au plus court "
             "(depuis Python 3.10, `zip(u, v, strict=True)` lève une `ValueError`)."),
@@ -1079,17 +1226,18 @@ wb.record("0B.43d", error_name(lb.matmul, C20, A20), mistakes={"C est (2, 2) et 
 
 a) $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$ · b) $(\mathbf{A}\mathbf{B})^\top = \mathbf{A}^\top\mathbf{B}^\top$ · c) $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$ · d) $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ · e) $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$ · f) pour deux matrices **diagonales** $\mathbf{D}_1$ et $\mathbf{D}_2$ (des zéros hors de la diagonale) : $\mathbf{D}_1\mathbf{D}_2 = \mathbf{D}_2\mathbf{D}_1$.
 
-Puis l'**Expérience** teste chaque égalité sur des matrices aléatoires à coefficients entiers (des entiers, pour que les égalités soient exactes). Un seul contre-exemple suffit à réfuter une règle ; des milliers d'exemples qui la vérifient ne la démontrent pas, mais donnent confiance.""",
+Puis la cellule suivante, l'**Expérience**, ne tourne qu'une fois tes six prédictions écrites : elle teste chaque égalité sur 1 000 triplets de matrices $3 \times 3$ aléatoires à coefficients entiers (des entiers, pour que les égalités soient exactes) et compare. Un seul contre-exemple suffit à réfuter une règle ; des milliers d'exemples qui la vérifient ne la démontrent pas, mais donnent confiance.""",
        todo=r'''prediction_0B_44a = ...   # a) AB = BA: True or False
 prediction_0B_44b = ...   # b) (AB)^T = A^T B^T
 prediction_0B_44c = ...   # c) (AB)^T = B^T A^T
 prediction_0B_44d = ...   # d) (AB)C = A(BC)
 prediction_0B_44e = ...   # e) A(B + C) = AB + AC
 prediction_0B_44f = ...   # f) D1 D2 = D2 D1 for diagonal matrices''',
-       check=r'''predictions_0B_44 = [prediction_0B_44a, prediction_0B_44b, prediction_0B_44c,
-                     prediction_0B_44d, prediction_0B_44e, prediction_0B_44f]
-for letter, prediction in zip("abcdef", predictions_0B_44):
-    wb.check(f"0B.44{letter}", prediction)''',
+       check=guarded(EXP44 + "\n" + "\n".join(f'wb.check("0B.44{c}", prediction_0B_44{c})' for c in "abcdef"),
+                     [f"prediction_0B_44{c}" for c in "abcdef"],
+                     "⏳ Écris d'abord tes six prédictions (True ou False, cellule au-dessus), puis relance : l'expérience teste les règles.",
+                     measured={f"prediction_0B_44{c}": (f'counterexamples["{c}"]', "lambda n: n == 0",
+                                                        'label="contre-exemples sur 1 000 essais"') for c in "abcdef"}),
        solution=r'''prediction_0B_44a = False   # not commutative
 prediction_0B_44b = False   # the order must be reversed...
 prediction_0B_44c = True    # ...like this
@@ -1102,20 +1250,7 @@ wb.record("0B.44c", prediction_0B_44c)
 wb.record("0B.44d", prediction_0B_44d, mistakes={"le produit est associatif : seul le coût du calcul change (0B.30)": False})
 wb.record("0B.44e", prediction_0B_44e)
 wb.record("0B.44f", prediction_0B_44f, mistakes={"multiplie deux matrices diagonales 2 × 2 à la main : que devient chaque élément de la diagonale ?": False})''',
-       after=[("md", "**Expérience** : 1 000 essais par règle, sur des matrices 3 × 3 aléatoires. Une règle est « toujours vraie » ici si aucun essai ne la contredit."),
-              ("code", r'''rng_44 = np.random.default_rng(0)
-counterexamples = {"a) AB = BA": 0, "b) (AB)T = AT BT": 0, "c) (AB)T = BT AT": 0,
-                   "d) (AB)C = A(BC)": 0, "e) A(B + C) = AB + AC": 0, "f) D1 D2 = D2 D1": 0}
-for trial in range(1000):
-    A, B, C = (rng_44.integers(-5, 6, size=(3, 3)) for _ in range(3))
-    D1, D2 = np.diag(rng_44.integers(-5, 6, size=3)), np.diag(rng_44.integers(-5, 6, size=3))
-    equalities = [np.array_equal(A @ B, B @ A), np.array_equal((A @ B).T, A.T @ B.T),
-                  np.array_equal((A @ B).T, B.T @ A.T), np.array_equal((A @ B) @ C, A @ (B @ C)),
-                  np.array_equal(A @ (B + C), A @ B + A @ C), np.array_equal(D1 @ D2, D2 @ D1)]
-    for rule, equal in zip(counterexamples, equalities):
-        counterexamples[rule] += not equal
-for rule, count in counterexamples.items():
-    print(f"{rule:24} {'always true here' if count == 0 else f'false in {count} trials out of 1000'}")''')],
+       after=[("solution", EXP44)],
        note="La non-commutativité est la règle, la commutativité l'exception (matrices diagonales, identité, une "
             "matrice et elle-même…). c) se démontre à partir de la formule $(\\mathbf{A}\\mathbf{B})_{ij} = \\sum_k "
             "A_{ik} B_{kj}$ ; b) n'a même pas de sens en général pour des matrices rectangulaires, car les formes ne "
@@ -1517,7 +1652,7 @@ wb.record("0B.49d", steeper_axis, mistakes={"les ellipses sont plus étroites da
        "Ex 0B.49 · fiche §101.6.3", thread="synthétique", tracks="M", hypothesis=True,
        body=r"""Toujours $f(x, y) = (x - 1)^2 + 2y^2$. Depuis $\mathbf{p} = (3, 1)$, où $\nabla f = (4, 4)$, on fait un petit pas de longueur 0,01 dans quatre directions : a) **contre** le gradient ; b) **dans le sens** du gradient ; c) **le long de la ligne de niveau** qui passe par $\mathbf{p}$ (perpendiculairement au gradient) ; d) selon l'axe des $x$, vers la droite.
 
-Pour chacune, prédis si $f$ va `"baisser"`, `"monter"` ou rester `"stable"` (variation négligeable devant celle des autres directions). Écris ton hypothèse, tes prédictions, puis lance l'**Expérience**, qui calcule les variations $\Delta f$.
+Pour chacune, prédis si $f$ va `"baisser"`, `"monter"` ou rester `"stable"` (variation négligeable devant celle des autres directions : moins de 0,001 en valeur absolue). Écris ton hypothèse et tes prédictions ; la cellule suivante, l'**Expérience**, ne tourne qu'une fois les quatre écrites, calcule les variations $\Delta f$ et compare.
 
 e) et f) Après l'expérience : parmi les 360 directions $(\cos\theta, \sin\theta)$, pour $\theta = 0°, 1°, \dots, 359°$, cherche celle où $f$ baisse le plus après un pas de longueur donnée. `best_angle_small` : l'angle (en degrés, un entier) pour un pas de 0,01 ; `best_angle_big` : le même pour un grand pas, de 0,5. Dans ta copie : compare ces deux angles avec celui de la direction $-\nabla f$ et avec celui de la direction qui va de $\mathbf{p}$ au minimum $(1, 0)$ (l'angle d'un vecteur $(d_x, d_y)$ : `np.degrees(np.arctan2(dy, dx)) % 360`). Que garantit le gradient, et pour quels pas ?""",
        given=r'''def f50(x, y):
@@ -1530,9 +1665,10 @@ unit_grad = np.array([4.0, 4.0]) / np.linalg.norm([4.0, 4.0])    # the gradient 
 prediction_0B_50b = ...   # b) along the gradient
 prediction_0B_50c = ...   # c) along the level line
 prediction_0B_50d = ...   # d) along the x axis, to the right''',
-       check=r'''predictions_0B_50 = [prediction_0B_50a, prediction_0B_50b, prediction_0B_50c, prediction_0B_50d]
-for letter, prediction in zip("abcd", predictions_0B_50):
-    wb.check(f"0B.50{letter}", prediction)''',
+       check=guarded(EXP50 + "\n" + "\n".join(f'wb.check("0B.50{c}", prediction_0B_50{c})' for c in "abcd"),
+                     [f"prediction_0B_50{c}" for c in "abcd"],
+                     "⏳ Écris d'abord tes quatre prédictions (cellule au-dessus), puis relance : l'expérience mesure Δf dans chaque direction.",
+                     measured={f"prediction_0B_50{c}": (f'deltas_50["{c}"]', "trend", 'digits=4, label="Δf mesuré"') for c in "abcd"}),
        solution=r'''prediction_0B_50a = "baisser"
 prediction_0B_50b = "monter"
 prediction_0B_50c = "stable"
@@ -1541,16 +1677,7 @@ prediction_0B_50d = "monter"   # df/dx = 4 > 0 at p50''',
 wb.record("0B.50b", prediction_0B_50b, mistakes={"le gradient indique la direction où f MONTE le plus vite": "baisser"})
 wb.record("0B.50c", prediction_0B_50c, mistakes={"le long d'une ligne de niveau, f garde (presque) la même valeur": "baisser"})
 wb.record("0B.50d", prediction_0B_50d, mistakes={"regarde le signe de ∂f/∂x en (3, 1)": "baisser", "∂f/∂x n'est pas nul en (3, 1) : regarde son signe": "stable"})''',
-       after=[("md", "**Expérience** : la variation de $f$ après un pas de 0,01 dans chaque direction."),
-              ("code", r'''directions_50 = {
-    "a) against the gradient": -unit_grad,
-    "b) along the gradient": unit_grad,
-    "c) along the level line": np.array([-unit_grad[1], unit_grad[0]]),
-    "d) along the x axis": np.array([1.0, 0.0]),
-}
-for name, direction in directions_50.items():
-    new_point = p50 + 0.01 * direction
-    print(f"{name:26} delta f = {f50(*new_point) - f50(*p50):+.6f}")'''),
+       after=[("solution", EXP50),
               ("md", "e) et f) Les 360 directions, un degré à la fois."),
               ("todo", r'''best_angle_small = ...   # e) in degrees, an integer between 0 and 359 (a step of 0.01)
 best_angle_big = ...     # f) the same for a step of 0.5'''),
@@ -1568,7 +1695,15 @@ best_angle_small = best_angle(0.01)
 best_angle_big = best_angle(0.5)
 print(best_angle_small, best_angle_big, np.degrees(np.arctan2(0 - 1, 1 - 3)) % 360)'''),
               ("record", r'''wb.record("0B.50e", best_angle_small, mistakes={"cherche la plus forte BAISSE (argmin), pas la plus forte hausse": 45})
-wb.record("0B.50f", best_angle_big, mistakes={"refais la recherche avec un pas de 0,5 : la meilleure direction n'est plus exactement celle du gradient": 225})''')],
+wb.record("0B.50f", best_angle_big, mistakes={"refais la recherche avec un pas de 0,5 : la meilleure direction n'est plus exactement celle du gradient": 225})'''),
+              ("md", "🎛️ **Manipulation (fournie, rien à compléter) : le learning rate dans une vallée.** Un pas, c'est bien ; "
+                     "l'entraînement en enchaîne des milliers. Dans la vallée $x^2 + 10y^2$ (plus allongée que celle de la "
+                     "fiche : pente douce selon $x$, raide selon $y$), règle $\\eta$ puis clique « ▶ un pas » ou « ⏩ tous les "
+                     "pas » : en dessous de 0,05 on glisse ; vers 0,09 on zigzague en $y$ tout en convergeant ; au-delà de 0,1 "
+                     "la composante $y$ explose, alors que $x$ descendait encore tranquillement. C'est la direction la plus "
+                     "raide qui fixe le $\\eta$ maximal (facteurs $1 - 2\\eta$ et $1 - 20\\eta$ affichés) ; le ch. 5 et le "
+                     "ch. 19 reprennent ce curseur. Sans `ipywidgets`, quatre valeurs de $\\eta$ s'affichent côte à côte."),
+              ("code", WIDGET_LR)],
        note="Le pas le long de la ligne de niveau change $f$ d'environ $10^{-4}$, près de 400 fois moins que les "
             "autres : à cette échelle, $f$ ne varie qu'au second ordre. Pour un petit pas, la meilleure direction est "
             "225°, exactement $-\\nabla f$, et la baisse vaut environ $0{,}01 \\times \\|\\nabla f\\| \\approx 0{,}057$ : "
@@ -1821,7 +1956,7 @@ wb.record("0B.53f", var_sum_same, decimals=2, mistakes={"c'est la valeur théori
 
     Ex("0B.54", "🏆", 3, 40, "L'ordre des produits : calculer A·B·C·v des dizaines de fois plus vite",
        "choisir l'ordre des produits matriciels qui minimise le nombre de multiplications, et mesurer le gain.",
-       "Ex 0B.30, Ex 0B.46 · fiche §101.4.3, §101.1.1", thread="synthétique", tracks="M, C",
+       "Ex 0B.30, Ex 0B.43 · fiche §101.4.3, §101.1.1", thread="synthétique", tracks="M, C",
        body=r"""🏆 **Objectif** : calculer $\mathbf{A}\mathbf{B}\mathbf{C}\mathbf{v}$ ($\mathbf{A}$, $\mathbf{B}$, $\mathbf{C}$ de taille $1000 \times 1000$, $\mathbf{v}$ de dimension 1000) **au moins 20 fois plus vite** que de gauche à droite, avec le même résultat. (En `FAST_MODE = False`, les matrices font $2000 \times 2000$.)
 
 a) Écris `left_to_right(A, B, C, v)`, qui calcule $((\mathbf{A}\mathbf{B})\mathbf{C})\mathbf{v}$, et `right_to_left(A, B, C, v)`, qui calcule $\mathbf{A}(\mathbf{B}(\mathbf{C}\mathbf{v}))$, avec `@`. Vérification a) : les deux résultats sont-ils égaux (`np.allclose`) ?
@@ -1927,17 +2062,19 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 0B.1 à 0B.27 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {ex.title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (à la fin) | 0B.1 à 0B.27 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 0B · Maths du lycée au ML — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
-               "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
-               "(`wb.check`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas "
-               "fait affiche ⏳. Bloqué 15 minutes ? `04_indices.md`.\n\n"
+        how = ("Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les "
+               "`raise NotImplementedError`), puis une cellule de vérification (`wb.check`). Les cellules 🎛️ sont des "
+               "manipulations fournies (curseurs) : rien à compléter, rien de noté. La partie 0, **en fin de notebook**, "
+               "vérifie tes exercices papier : fais-y un tour à la fin de chaque séance. « Tout exécuter » (*Run all*) va "
+               "jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche ⏳. Bloqué 15 minutes ? "
+               "`04_indices.md`.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch00b_maths/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 0B`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -1951,7 +2088,7 @@ def header_cells(kind: str) -> list:
 
 def objectives_cell() -> list:
     return [md("## Objectifs et rappel express\n\n"
-               "- Vérifier tes calculs à la main (partie 0), puis les retrouver en code.\n"
+               "- Retrouver en code les calculs faits à la main, et vérifier tes réponses papier (partie 0, en fin de notebook).\n"
                "- Écrire l'algèbre linéaire en Python pur (`mylearn.linalg_basics`) et la comparer à NumPy.\n"
                "- Estimer des dérivées et des gradients par des pentes numériques, et lire des lignes de niveau.\n"
                "- Confirmer des probabilités, des espérances et des variances par simulation.\n\n"
@@ -1980,9 +2117,9 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)     # after the code parts (BIBLE §12, session 80)
     cells += footer_cells(kind)
     return cells
 

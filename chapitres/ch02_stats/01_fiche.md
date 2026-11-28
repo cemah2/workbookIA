@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 2 « Randomness and Basic Statistics », p. 46-96 (§2.1 à §2.9) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 18 h : lecture de la fiche ≈ 1 h 10, exercices ≈ 13 h, flashcards ≈ 0,6 h |
+| **Temps total estimé** | ≈ 18 h : lecture ≈ 4,5 h (fiche ≈ 1 h 10 à 125 mots/min, le reste pour les 50 pages du volume si tu les lis), exercices ≈ 13 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 9 h |
 | **Prérequis** | 0A (NumPy : `axis`, `np.random.default_rng`, tri ; pandas : `describe`, `groupby`, `dropna`) · 0B (Σ, racine carrée, vecteurs et norme ; probabilités : indépendance, espérance, variance, dénombrement) · ch. 1 (vocabulaire du ML) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `stats.py` : 16 fonctions (tendances centrales, dispersion, histogramme, covariance et corrélation, tirages, bootstrap), écrites dans le notebook (2.13, 2.15, 2.16, 2.19, 2.21, 2.22, 2.26, 2.28) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir résumer des données, tirer au hasard de façon reproductible, mesurer l'incertitude d'une moyenne et dire si deux variables sont liées, avec des fonctions que tu as écrites toi-même. **Temps :** ≈ 18 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 10 h.
+**Objectif en une phrase :** savoir résumer des données, tirer au hasard de façon reproductible, mesurer l'incertitude d'une moyenne et dire si deux variables sont liées, avec des fonctions que tu as écrites toi-même. **Temps :** ≈ 18 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 9 h.
 
 1. ☐ **Lis** §2.1 à §2.3 (centre, dispersion, lois) → quiz Q1 à Q7, rappels R1 à R3 → papier ✏️ 2.1 à 2.5.
 2. ☐ **Notebook**, partie A (2.13 à 2.18) : `mylearn.stats` résume les manchots ; manipule la cloche μ/σ avant 2.18.
@@ -63,7 +63,7 @@ Comme dans tout le workbook : $x_i$ est la $i$-ième valeur, $n$ le nombre de va
 > 🎯 **Où tu vas t'en servir**
 > - **Mini-projet :** MP1.1 : les extraits sont tirés avec des graines imposées ; MP1.5 : ton `bootstrap_ci` (2.22) donne les intervalles de l'accuracy et de la ROC-AUC de ton détecteur de langue.
 > - **Entretien :** « moyenne ou médiane pour résumer des salaires ? » (💼 2.E1), « explique un intervalle de confiance bootstrap » (2.E3), « corrélation nulle veut-elle dire indépendance ? » (2.E4).
-> - **Métier :** la première heure sur un nouveau jeu de données : `describe()`, histogrammes, matrice de corrélation, et un intervalle plutôt qu'un chiffre seul quand on annonce un score.
+> - **Métier :** la première heure sur un nouveau dataset : `describe()`, histogrammes, matrice de corrélation, et un intervalle plutôt qu'un chiffre seul quand on annonce un score.
 > - **Ce que tu sauras montrer :** `mylearn.stats`, 16 fonctions testées contre NumPy et SciPy, dont un bootstrap écrit à la main qui redonne `scipy.stats.bootstrap` à l'identique.
 > - **Si tu n'as que 20 minutes ce soir :** ✏️ 2.1, 🔮 2.14, les dix premières flashcards.
 

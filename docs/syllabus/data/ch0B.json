@@ -788,6 +788,8 @@
    "stars": 1,
    "minutes": 15,
    "gpu": false,
+   "optional": true,
+   "optional_why": "le cosinus ne resservira qu'au ch. 19 (planning) ; la similarité cosinus de 101.3.3 se comprend sans lui",
    "thread": "—",
    "file": "02",
    "prereq": [],
@@ -1648,6 +1650,8 @@
    "stars": 2,
    "minutes": 15,
    "gpu": false,
+   "optional": true,
+   "optional_why": "l'inverse d'une matrice ne sert pas avant le ch. 9, qui le réintroduit",
    "thread": "—",
    "file": "03",
    "prereq": [
@@ -1836,7 +1840,7 @@
    "file": "03",
    "prereq": [
     "0B.30",
-    "0B.46"
+    "0B.43"
    ],
    "covers": [
     "101.4.3",
