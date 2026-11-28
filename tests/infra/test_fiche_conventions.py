@@ -47,7 +47,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import syllabus  # noqa: E402
 
 # --- the list that grows with each wave (chapter ids of the contract: "0A", "8", "B3") -------------------------------
-CONVERTED: list[str] = ["1", "2", "0B", "0A", "3", "5", "4", "6", "9", "7", "8", "10", "11", "13", "12", "14", "15", "18", "16", "19", "17", "20"]
+CONVERTED: list[str] = ["1", "2", "0B", "0A", "3", "5", "4", "6", "9", "7", "8", "10", "11", "13", "12", "14", "15", "18", "16", "19", "17", "20", "21"]
 
 ANIM_EXEMPT = {"1", "11", "29", "B7"}      # no animation required (AMÉLIORATIONS §2.7, rule 1)
 WIDGET_EXEMPT = {"B7"}                     # no widget required
@@ -654,3 +654,54 @@ def test_rule_optional_in_table_on_a_fake_notebook(fake):
     found = check_optional_in_table(fake, ch)
     assert len(found) == 2 and all("8.23" in p and "rule optional" in p for p in found), found
     assert check_optional_in_table(fake, {"exercises": [{"id": "8.1", "file": "03"}]}) == []
+
+
+# ---------------------------------------------------------------------------
+# V5 (A4-46): the long verification cells of the exercise notebooks of ch. 16 to 20 are folded
+# ---------------------------------------------------------------------------
+FOLDED_CHAPTERS = ["16", "17", "18", "19", "20"]
+
+
+def _chapter_kit():
+    sys.path.insert(0, str(ROOT / "tools"))
+    sys.path.insert(0, str(ROOT / "tools" / "chapters"))
+    import chapter_kit
+    return chapter_kit
+
+
+@pytest.mark.parametrize("cid", FOLDED_CHAPTERS)
+def test_long_verification_cells_are_folded(cid):
+    kit = _chapter_kit()
+    notebook = next((ROOT / "chapitres").glob(f"ch{cid}_*/03_notebook.ipynb"))
+    for i, cell in enumerate(json.loads(notebook.read_text(encoding="utf-8"))["cells"]):
+        if cell["cell_type"] != "code":
+            continue
+        source = "".join(cell["source"])
+        folded = cell["metadata"].get("cellView") == "form"
+        assert folded == source.startswith("# @title "), f"{notebook.name}, cellule {i} : titre et repli vont ensemble"
+        if folded:
+            assert cell["metadata"]["jupyter"]["source_hidden"] is True
+            continue
+        if kit.is_verification(source):
+            assert source.count("\n") + 1 < kit.FOLD_MIN_LINES, \
+                f"{notebook.name}, cellule {i} : une vérification de {source.count(chr(10)) + 1} lignes n'est pas repliée"
+        assert not re.search(r"^\s*if written\(lambda:[^\n]*\):\n\s+run_pytest_group\(", source, re.M) or \
+            " or written(" in source, f"{notebook.name}, cellule {i} : « if written … run_pytest_group » → tests_if_written"
+
+
+def test_fold_rules_on_fake_cells():
+    kit = _chapter_kit()
+    import nbformat
+
+    check = 'with checked("18.18"):\n' + "    same('18.18', 'x', 1, 1)\n" * 40
+    cells = [nbformat.v4.new_code_cell(check), nbformat.v4.new_code_cell("def f():\n    raise NotImplementedError\n" + check),
+             nbformat.v4.new_code_cell("# Tools for the notebook exercises\n" + check),
+             nbformat.v4.new_code_cell(check[:60]), nbformat.v4.new_code_cell("guarded(" + check)]
+    kit.fold_checks(cells)
+    assert cells[0].source.startswith("# @title ✅ Vérification de l'exercice 18.18")
+    assert cells[0].metadata["cellView"] == "form" and cells[0].metadata["jupyter"]["source_hidden"] is True
+    assert all("cellView" not in c.metadata for c in cells[1:])      # a TODO, the tools, a short check, a 🔮
+    text = ('if written(lambda: f([1.0])):\n    run_pytest_group(T, "test_f_")\nelse:\n'
+            '    print("⏳ Ex 18.12 : les tests attendent ta fonction.")')
+    assert kit.use_tests_if_written(text) == ('tests_if_written(lambda: f([1.0]), T, "test_f_",\n'
+                                              '                 waiting="⏳ Ex 18.12 : les tests attendent ta fonction.")')

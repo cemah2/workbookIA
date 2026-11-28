@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from chapter_kit import v5_cells  # noqa: E402
 from chapter_kit import Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
 
 CHAPTER = "16"
@@ -1739,7 +1740,8 @@ import warnings
 import matplotlib.pyplot as plt
 import numpy as np
 from wb import widgets as wbw
-from wb.nbtools import checked, filled, fr, print_answer, returned, run_pytest_group, verdict, written  # noqa: F401
+from wb.nbtools import (checked, filled, fr, print_answer, returned, run_pytest_group, tests_if_written,  # noqa: F401
+                        verdict, written)
 # ✅ / ❌ of these tools are counted in your log (checks.jsonl)
 
 try:
@@ -1978,8 +1980,8 @@ def build(kind: str) -> list:
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # A4-46
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

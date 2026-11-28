@@ -16,7 +16,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 21.Q1 — Les deux sens de « profondeur » 🧠 ⏱️ 3 min
-*Fiche §21.1, §21.2, §21.2.1 · livre §21.1 à §21.2.1 · parcours R*
+*Fiche §21.1, §21.2, §21.2.1 · parcours R*
 
 a) La profondeur (au sens des canaux) d'une photo en couleur de 224 × 224 pixels.
 b) La profondeur du tenseur de forme `(64, 112, 112)` que produit une couche de 64 filtres.
@@ -25,7 +25,7 @@ d) Une image en couleur de 32 × 32 pixels, aplatie en un vecteur : son nombre d
 e) Vrai ou faux : un réseau ne s'appelle CNN que si toutes ses couches sont des convolutions.
 
 ### 21.Q2 — Un seul neurone promené sur toute l'image 🧠 ⏱️ 3 min
-*Fiche §21.2.2 à §21.2.5 · livre §21.2.2 à §21.2.5 · parcours R*
+*Fiche §21.2.2 à §21.2.5 · parcours R*
 
 a) Vrai ou faux : avec le partage de poids, toutes les positions de l'image sont évaluées avec les mêmes poids.
 b) Le nombre de poids (sans biais) d'un filtre 5 × 5 sur une image en niveaux de gris.
@@ -34,7 +34,7 @@ d) Le pixel de l'image qui se trouve sous l'ancre du filtre s'appelle : (A) le n
 e) Pourquoi préfère-t-on des filtres de côté impair (3, 5, 7) ? (A) ils ont moins de poids ; (B) ils ont un pixel central, où placer l'ancre ; (C) ils s'entraînent plus vite ; (D) les GPU ne savent pas calculer les autres.
 
 ### 21.Q3 — Convolution ou corrélation croisée ? 🧠 ★★ ⏱️ 3 min
-*Fiche §21.3, §21.3.2 · livre §21.3, §21.3.2 · parcours R, M*
+*Fiche §21.3, §21.3.2 · parcours R, M*
 
 a) Vrai ou faux : `nn.Conv2d` retourne le noyau avant de le faire glisser.
 b) Une entrée $x = (1, 2, 3, 4)$ et un noyau $w = (1, 0, -1)$ : la première valeur de leur **corrélation croisée** sans padding (ce que calcule `nn.Conv1d`).
@@ -44,7 +44,7 @@ e) La vue « œil de mouche » d'une image 6 × 6 pour un filtre 3 × 3 (sans pa
 f) Le nombre de valeurs de chaque morceau (une colonne d'`im2col`) pour la même image, si elle a 3 canaux.
 
 ### 21.Q4 — Détecteurs de motifs et hiérarchie de filtres 🧠 ⏱️ 3 min
-*Fiche §21.3.1, §21.3.3 · livre §21.3.1, §21.3.3 · parcours R*
+*Fiche §21.3.1, §21.3.3 · parcours R*
 
 Un filtre 3 × 3 vaut $+1$ dans sa colonne de **gauche** et $-1$ partout ailleurs. On le pose sur des morceaux 3 × 3 d'une image binaire (0 noir, 1 blanc).
 
@@ -55,7 +55,7 @@ d) Pourquoi un filtre 3 × 3 d'une couche haute « voit-il » une région plus g
 e) Dans ce chapitre, une « feature » détectée par un filtre est : (A) une colonne d'un tableau de données ; (B) un motif de l'image que le filtre cherche ; (C) un hyperparamètre de la couche ; (D) un pixel de l'image d'entrée.
 
 ### 21.Q5 — Padding et stride : que devient la taille ? 🧠 ⏱️ 3 min
-*Fiche §21.3.4, §21.3.5 · livre §21.3.4, §21.3.5 · parcours R*
+*Fiche §21.3.4, §21.3.5 · parcours R*
 
 a) Une image de 12 × 12, un filtre 5 × 5, sans padding, stride 1 : la largeur de sortie.
 b) Le padding (de chaque côté) qui garde la taille d'une image avec un filtre 7 × 7 et un stride de 1.
@@ -64,7 +64,7 @@ d) Sa largeur de sortie.
 e) Vrai ou faux : avec un filtre 3 × 3 et un stride de 3, sans padding, chaque pixel d'une image 9 × 9 est utilisé exactement une fois.
 
 ### 21.Q6 — Canaux d'entrée, nombre de filtres, canaux de sortie 🧠 ★★ ⏱️ 3 min
-*Fiche §21.4, §21.4.1, §21.4.2 · livre §21.4 à §21.4.2 · parcours R*
+*Fiche §21.4, §21.4.1, §21.4.2 · parcours R*
 
 Une couche reçoit un tenseur à 6 canaux et lui applique 4 filtres 3 × 3 (convolution standard).
 
@@ -75,7 +75,7 @@ d) Son nombre de paramètres, biais compris.
 e) Une convolution **par canal** (`groups=6`, un filtre 3 × 3 par canal, 6 canaux de sortie) sur la même entrée : son nombre de poids, sans les biais.
 
 ### 21.Q7 — Convolution 1D ou convolution 1×1 ? 🧠 ⏱️ 3 min
-*Fiche §21.5, §21.6 · livre §21.5, §21.6*
+*Fiche §21.5, §21.6*
 
 Une phrase de 20 mots ; chaque mot est un vecteur de 50 nombres (une matrice de 20 lignes et 50 colonnes).
 
@@ -86,7 +86,7 @@ d) Vrai ou faux : une convolution 1 × 1 mélange les canaux d'un même pixel sa
 e) Cette convolution 1 × 1 reçoit un tenseur de forme `(8, 300, 28, 28)` : la hauteur de sa sortie.
 
 ### 21.Q8 — Couche de convolution et initialisation des filtres 🧠 ⏱️ 3 min
-*Fiche §21.7, §21.7.1 · livre §21.7, §21.7.1*
+*Fiche §21.7, §21.7.1*
 
 a) Vrai ou faux : si **tous** les poids et les biais d'une couche de convolution et des couches suivantes (sans dropout) partent d'une même valeur (une pour les poids, une pour les biais), les filtres de cette couche restent identiques pendant tout l'entraînement.
 b) Le fan-in d'un neurone d'une convolution 3 × 3 sur une entrée à 64 canaux.
@@ -95,9 +95,9 @@ d) La sortie d'une couche de convolution, une tranche par filtre, s'appelle : (A
 e) Vrai ou faux : `nn.Conv2d(3, 16, 3)`, sans autre argument, garde la hauteur et la largeur de l'image.
 
 ### 21.Q9 — Convolution transposée : les mots piégés 🧠 ★★ ⏱️ 3 min
-*Fiche §21.8 · livre §21.8 · parcours M*
+*Fiche §21.8 · parcours M*
 
-a) Vrai ou faux : le paramètre `dilation=2` de `nn.Conv2d` insère des zéros entre les pixels de l'**entrée**, comme la « convolution dilatée » du livre.
+a) Vrai ou faux : le paramètre `dilation=2` de `nn.Conv2d` insère des zéros entre les pixels de l'**entrée** (ce qu'on appelle parfois, à tort, une « convolution dilatée »).
 b) Une entrée de 4 × 4 et `nn.ConvTranspose2d(1, 1, kernel_size=3, stride=2)` : la largeur de sortie.
 c) La même couche avec `padding=1` : la largeur de sortie.
 d) Combien de zéros insère-t-on entre deux pixels voisins de l'entrée pour une convolution transposée de stride 3 ?
@@ -105,7 +105,7 @@ e) Vrai ou faux : une convolution transposée peut produire des artefacts en dam
 f) Un noyau 3 × 3 de dilatation 3 couvre une région de combien de pixels de côté ?
 
 ### 21.Q10 — VGG16 et ce que voient ses filtres 🧠 ⏱️ 3 min
-*Fiche §21.9 à §21.9.3 · livre §21.9 à §21.9.3*
+*Fiche §21.9 à §21.9.3*
 
 a) La forme du tenseur à la sortie du troisième bloc de VGG16 (après son pooling) pour une image de 224 × 224, au format `(C, H, W)` (entre guillemets).
 b) Le nombre de max poolings de VGG16.
@@ -114,7 +114,7 @@ d) Pour trouver l'image qui excite le plus un filtre, on fait : (A) une descente
 e) Vrai ou faux : les filtres des premières couches de VGG16 répondent surtout à des bords et des rayures, ceux des couches profondes à des textures et des motifs plus complexes.
 
 ### 21.Q11 — Exemples adversariaux : vrai ou faux ? 🧠 ⏱️ 3 min
-*Fiche §21.10, section sur l'attaque FGSM · livre §21.10 · parcours R*
+*Fiche §21.10, section sur l'attaque FGSM · parcours R*
 
 a) Vrai ou faux : une perturbation adversariale est en général visible à l'œil nu.
 b) Vrai ou faux : une perturbation universelle trompe un même classifieur sur un grand nombre d'images différentes.
@@ -123,7 +123,7 @@ d) FGSM avec $\varepsilon = 0{,}03$, sur une image 28 × 28 en niveaux de gris d
 e) Une attaque qui cherche à faire prédire une classe **choisie** (par exemple « grille-pain ») est une attaque : (A) non ciblée ; (B) ciblée ; (C) universelle ; (D) physique.
 
 ### 21.Q12 — 🕰️ Après VGG16 : ResNet, ViT et modèles pré-entraînés 🧠 ⏱️ 3 min
-*Fiche §21.9.1 (encadré 🕰️) · livre §21.9.1 · parcours R*
+*Fiche §21.9.1 (encadré 🕰️) · parcours R*
 
 a) L'idée clé de ResNet : (A) des filtres de 11 × 11 ; (B) les connexions résiduelles ; (C) l'abandon de la rétropropagation ; (D) des couches denses de 4 096 neurones.
 b) Un Vision Transformer découpe une image de 224 × 224 en patchs de 16 × 16 pixels : leur nombre.
@@ -141,7 +141,7 @@ Des questions sur les chapitres précédents, pour ne pas oublier.
 
 a) Vrai ou faux : en mode évaluation, `nn.Dropout(0.5)` rend son entrée inchangée.
 b) En mode entraînement, `nn.Dropout(0.25)` : le facteur par lequel il multiplie les valeurs qu'il garde (4 décimales).
-c) Le convnet MNIST du livre a un `Dropout(0.25)` après son pooling. En mode entraînement, quelle part des valeurs du tenseur `(64, 12, 12)` met-il à zéro, en moyenne, en % ?
+c) Le convnet MNIST de la fiche (§21.9) a un `Dropout(0.25)` après son pooling. En mode entraînement, quelle part des valeurs du tenseur `(64, 12, 12)` met-il à zéro, en moyenne, en % ?
 d) On oublie `model.eval()` avant de mesurer l'accuracy de validation : (A) elle est mesurée avec le dropout actif, donc bruitée et en général un peu plus basse ; (B) elle est plus haute, car le réseau est en entraînement ; (C) rien ne change ; (D) PyTorch lève une erreur.
 
 ### 21.R2 — Ch. 18 : le gradient d'un poids utilisé à plusieurs endroits 🔁 ★ ⏱️ 5 min
@@ -153,12 +153,15 @@ a) Si la loss est $L = y_1 + y_2 + y_3$ : la valeur de $\partial L / \partial w$
 b) Si l'on connaît $\partial L / \partial y_i = (1, -1, 2)$ : la valeur de $\partial L / \partial w$.
 c) Vrai ou faux : dans le micro-autograd `Value` du ch. 18, les gradients d'un nœud utilisé plusieurs fois s'additionnent.
 
-### 21.R3 — Ch. 0B : le produit scalaire, ce que calcule un filtre en chaque position 🔁 ★ ⏱️ 5 min
-*0B (produit scalaire) · parcours R*
+### 21.R3 — Ch. 0A : reshape ou transpose, passer une image de (H, W, C) à (C, H, W) 🔁 ★ ⏱️ 5 min
+*0A (`reshape`, `transpose`) et ch. 20 (tenseurs, `permute`) · fiche §21.7 (encadré « le format des images ») · parcours R*
 
-a) Le produit scalaire de $(1, 2, -1)$ et $(3, 0, 2)$.
-b) La somme des produits terme à terme des grilles $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ et $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
-c) Vrai ou faux : parmi des vecteurs $\mathbf{x}$ de même norme, le produit scalaire $\mathbf{w} \cdot \mathbf{x}$ est le plus grand quand $\mathbf{x}$ pointe dans la même direction que $\mathbf{w}$.
+Une photo arrive souvent au format de PIL ou de Keras, `(H, W, C)` ; une couche de convolution de PyTorch attend `(C, H, W)`. En NumPy, `transpose` joue le rôle de `permute`.
+
+a) Vrai ou faux : pour une image `img` de forme `(32, 32, 3)`, `img.reshape(3, 32, 32)[0]` est son canal rouge.
+b) La forme de `img.transpose(2, 0, 1)`.
+c) `a = np.arange(12).reshape(2, 2, 3)` est une image de 2 × 2 pixels à 3 canaux : le pixel $(0, 0)$ vaut `[0, 1, 2]`, le pixel $(0, 1)$ vaut `[3, 4, 5]`. La valeur de `a.transpose(2, 0, 1)[1, 0, 1]`.
+d) La valeur de `a.reshape(3, 2, 2)[1, 0, 1]`.
 
 <a id="papier"></a>
 
@@ -170,7 +173,7 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 **Objectif :** calculer à la main le score d'un neurone détecteur de couleur, et le relier à une convolution 1 × 1.
 **Prérequis :** 0B (somme pondérée, produit scalaire) · fiche §21.2.2 · **Parcours :** R, M
 
-Le neurone du livre a les poids $(+1, +1, -1)$ pour $(R, G, B)$, pas de biais et pas d'activation : son score vaut $R + G - B$. Les composantes vont de 0 à 1. Donne les scores avec 2 décimales.
+Un neurone a les poids $(+1, +1, -1)$ pour $(R, G, B)$, pas de biais et pas d'activation : son score vaut $R + G - B$. Les composantes vont de 0 à 1. Donne les scores avec 2 décimales.
 
 a) Le score du pixel $(0{,}9 ;\ 0{,}85 ;\ 0{,}1)$.
 b) Le score d'un pixel orange $(1 ;\ 0{,}5 ;\ 0)$.
@@ -206,12 +209,12 @@ j) Vrai ou faux : pour ce noyau, la convolution vaut l'opposé de la corrélatio
 Dans ta copie : ce noyau est un filtre de Sobel. Quel motif de l'image fait les grandes valeurs positives, et lequel les grandes valeurs négatives ? Où se trouvent-ils dans $\mathbf{X}$ ?
 
 ### Ex 21.3 — Tailles de sortie : padding, stride et la hiérarchie 600 → 300 → 100 ✏️ ★★ ⏱️ 20 min
-**Objectif :** appliquer la formule des tailles de sortie à des convolutions et à des convolutions transposées, et vérifier un exemple du livre.
+**Objectif :** appliquer la formule des tailles de sortie à des convolutions et à des convolutions transposées, et vérifier un exemple classique.
 **Prérequis :** Ex 21.2 · 0B (partie entière) · fiche §21.3.4, §21.3.5, §21.4.2, §21.8 · **Parcours :** R, M
 
 Rappel : $H_{out} = \left\lfloor \frac{H + 2p - d(k-1) - 1}{s} \right\rfloor + 1$ pour une convolution, $H_{out} = (H - 1)\,s - 2p + k$ pour une convolution transposée.
 
-Le livre construit une hiérarchie sur une image de 600 × 600 pixels : 8 filtres 5 × 5, padding 2, stride 2 ; puis 4 filtres 3 × 3, padding 2, stride 3.
+Une hiérarchie classique sur une image de 600 × 600 pixels, présentée comme « 600 → 300 → 100 » : 8 filtres 5 × 5, padding 2, stride 2 ; puis 4 filtres 3 × 3, padding 2, stride 3.
 
 a) La largeur de sortie du premier étage.
 b) La largeur de sortie du second étage, d'après la formule.
@@ -230,7 +233,7 @@ Dans ta copie : que remarques-tu en comparant i) et j) ? Une convolution transpo
 **Objectif :** compter les paramètres d'un CNN couche par couche, et comparer une convolution à la couche dense qui ferait le même travail.
 **Prérequis :** ch. 16 (paramètres d'une couche dense) · Ex 21.3 · fiche §21.4.1, §21.9 · **Fil rouge :** MNIST · **Parcours :** R, M
 
-Le convnet MNIST du livre (fiche, §21.9) : entrée 1 × 28 × 28 ; convolution de 32 filtres 3 × 3 ; convolution de 64 filtres 3 × 3 ; max pooling 2 × 2 ; dropout ; aplatissement ; dense de 128 neurones ; dropout ; dense de 10 neurones. Chaque convolution et chaque couche dense a un biais par filtre ou par neurone.
+Le convnet MNIST de la fiche (§21.9) : entrée 1 × 28 × 28 ; convolution de 32 filtres 3 × 3 ; convolution de 64 filtres 3 × 3 ; max pooling 2 × 2 ; dropout ; aplatissement ; dense de 128 neurones ; dropout ; dense de 10 neurones. Chaque convolution et chaque couche dense a un biais par filtre ou par neurone.
 
 a) Le nombre de paramètres de la première convolution.
 b) Celui de la deuxième convolution.
@@ -253,12 +256,12 @@ a) Deux convolutions 3 × 3 de stride 1 : le côté du champ récepteur d'une so
 b) Trois convolutions 3 × 3 de stride 1.
 c) Le nombre de poids (sans biais) de trois convolutions 3 × 3 de 64 canaux vers 64 canaux.
 d) Le nombre de poids d'une seule convolution de 64 vers 64 canaux qui aurait le champ récepteur de b).
-e) Le détecteur de visage du livre : convolution 3 × 3 (stride 1), max pooling 3 × 3 (stride 3), convolution 3 × 3 (stride 1). Le champ récepteur d'une sortie de la deuxième convolution (le padding ne le change pas).
+e) Le détecteur de visage de la fiche (§21.3.3) : convolution 3 × 3 (stride 1), max pooling 3 × 3 (stride 3), convolution 3 × 3 (stride 1). Le champ récepteur d'une sortie de la deuxième convolution (le padding ne le change pas).
 f) Il continue : max pooling 3 × 3 (stride 3), puis convolution 3 × 3. Le champ récepteur d'une sortie de cette troisième convolution.
 g) La hiérarchie 600 → 300 → 100 : convolution 5 × 5 de stride 2, puis convolution 3 × 3 de stride 3. Le champ récepteur d'une sortie du second étage.
 h) Le convnet MNIST : convolution 3 × 3, convolution 3 × 3, max pooling 2 × 2. Le champ récepteur d'une valeur à la sortie du pooling.
 
-Dans ta copie : le livre dit qu'un filtre du niveau 2 de son détecteur « répond à une région de 9 × 9 » ; d'où vient l'écart avec e) ? Que vaut f) comparé à la taille de l'image (27 × 27), et est-ce gênant ?
+Dans ta copie : on lit souvent qu'un filtre du niveau 2 de ce détecteur « répond à une région de 9 × 9 » ; d'où vient l'écart avec e) ? Que vaut f) comparé à la taille de l'image (27 × 27), et est-ce gênant ?
 
 ### Ex 21.6 — Convolution transposée à la main : insérer des zéros puis corréler ✏️ ★★★ ⏱️ 30 min
 **Objectif :** calculer à la main une convolution transposée de stride 2, par la vue « tampon » et par l'insertion de zéros.
@@ -283,7 +286,7 @@ Dans ta copie : vérifie $y_{0,2}$ par la seconde méthode (insérer les zéros,
 
 ### Ex 21.7 — Rétropropager dans une convolution 1D : la somme sur les positions ∂ ★★★ ⏱️ 35 min
 **Objectif :** dériver les gradients d'une convolution par rapport à ses poids, à son biais et à son entrée, et reconnaître une convolution transposée.
-**Prérequis :** ch. 18 (rétropropagation, gradient d'un nœud utilisé plusieurs fois) · Ex 21.2 · fiche, section « Au-delà du livre : la rétropropagation d'une convolution » · **Parcours :** M
+**Prérequis :** ch. 18 (rétropropagation, gradient d'un nœud utilisé plusieurs fois) · Ex 21.2 · fiche §21.7.2 (la rétropropagation d'une convolution) · **Parcours :** M
 
 Une entrée $x_0, \dots, x_{n-1}$, un noyau $w_0, \dots, w_{k-1}$, un biais $b$, sans padding et avec un stride de 1 : $y_i = b + \sum_{u=0}^{k-1} w_u\,x_{i+u}$ pour $i = 0, \dots, m - 1$. On connaît $g_i = \partial L / \partial y_i$. Réponds dans ta copie.
 
@@ -325,7 +328,7 @@ Dans ta copie, en 5 lignes au plus et sans formule, explique à un ami ce que fa
 **Objectif :** analyser les risques d'un système de vision qui infère des caractéristiques personnelles à partir d'un visage.
 **Prérequis :** ch. 3 (matrice de confusion, taux d'erreur par groupe) · fiche §21.1, §21.10 · **Parcours :** R
 
-Le livre cite, parmi les succès des CNN, un réseau qui estime l'âge et le genre d'une personne à partir de sa photo (p. 930). Une chaîne de magasins veut installer des caméras qui estiment l'âge et le genre de chaque client, pour adapter les publicités affichées et compter sa clientèle. Réponds dans ta copie.
+Parmi les succès cités des CNN figure un réseau qui estime l'âge et le genre d'une personne à partir de sa photo. Une chaîne de magasins veut installer des caméras qui estiment l'âge et le genre de chaque client, pour adapter les publicités affichées et compter sa clientèle. Réponds dans ta copie.
 
 1. Qu'est-ce que le système apprend vraiment : le genre d'une personne, ou l'apparence que les annotateurs du dataset ont associée à un genre ? Qui ce système risque-t-il de mal classer, et avec quelles conséquences pour ces personnes ?
 2. Comment mesurerais-tu, avec une matrice de confusion par groupe (ch. 3), si le système se trompe plus souvent pour certaines personnes (selon l'âge, la couleur de peau, le port de lunettes ou d'un voile) ? Quelles données te faudrait-il, et lesquelles serait-il délicat de collecter ?
@@ -345,7 +348,7 @@ Lis Y. LeCun, L. Bottou, Y. Bengio et P. Haffner, « Gradient-Based Learning App
 4. La couche C1 : vérifie avec la formule de la fiche le nombre de ses paramètres (6 filtres 5 × 5) et la taille de ses cartes.
 5. Les couches de sous-échantillonnage S2 et S4 ne sont pas un max pooling : que calculent-elles, et combien de paramètres ont-elles ?
 6. C3 ne relie pas chaque carte à toutes les cartes de S2 (tableau 1). Pourquoi les auteurs font-ils ce choix ? Quel paramètre de `nn.Conv2d` fait aujourd'hui quelque chose de comparable, en plus régulier ?
-7. Quel taux d'erreur LeNet-5 obtient-il sur le test de MNIST, sans et avec des images déformées artificiellement (§III) ? Compare avec le convnet du livre (figure 21.49).
+7. Quel taux d'erreur LeNet-5 obtient-il sur le test de MNIST, sans et avec des images déformées artificiellement (§III) ? Compare avec le convnet MNIST de la fiche (§21.9), qui dépasse 99 % d'accuracy.
 8. Bilan : qu'est-ce qui, dans LeNet-5, a disparu des CNN actuels (sorties, activations, sous-échantillonnage), et qu'est-ce qui est resté ?
 
 <a id="entretien"></a>
@@ -390,14 +393,14 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 21.12 | conv_output_size et pad2d | 🔨 | ★★ | 30 |
 | 21.13 | Prédire où une image CIFAR-10 « jaunit » | 🔮 | ★ | 10 |
 | 21.14 | im2col : la vue « œil de mouche » | 🔨 | ★★ | 30 |
-| 21.15 | conv2d : stride, padding, dilatation et groupes | 🔨 | ★★★ | 90 |
+| 21.15 | conv2d : stride, padding, dilatation et groupes | 🔨 | ★★★ | 45 |
 | 21.16 | Tests pytest paramétrés pour conv2d | 🛠️ | ★★ | 20 |
-| 21.17 | Reproduire la chasse aux rayures verticales (Fig. 21.14) | 🎨 | ★★ | 20 |
+| 21.17 | Reproduire la chasse aux rayures verticales | 🎨 | ★★ | 20 |
 | 21.18 | max_pool2d et avg_pool2d | 🔨 | ★★ | 25 |
 | 21.19 | Flou, Sobel, netteté : des filtres faits main avec F.conv2d | 📦 | ★★ | 20 |
-| 21.20 | Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres | 🔮 | ★★ | 15 |
-| 21.21 | Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23) | 🎨 | ★★★ | 45 |
-| 21.22 | Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST | 📦 | ★★★ | 45 |
+| 21.20 | Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres | 🔮 | ★ | 15 |
+| 21.21 | Le détecteur de visage hiérarchique | 🎨 | ★★★ | 45 |
+| 21.22 | Le convnet MNIST classique en PyTorch, sur Fashion-MNIST | 📦 | ★★★ | 45 |
 | 21.23 | Diagnostiquer les courbes et la matrice de confusion du CNN | 📈 | ★★ | 25 |
 | 21.24 | Le CNN dont les formes ne passent pas | 🐛 | ★★ | 20 |
 | 21.25 | Briser la symétrie : filtres identiques, aléatoires ou He | 🔬 | ★★ | 25 |
@@ -406,7 +409,7 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 21.28 | Ce qu'un filtre cherche : montée de gradient sur l'entrée | 📦 | ★★★ | 45 |
 | 21.29 | Attaque FGSM contre ton CNN Fashion-MNIST | 📦 | ★★★ | 40 |
 | 21.30 | conv_transpose2d par insertion de zéros | 🔨 | ★★★ | 50 |
-| 21.31 | conv2d_backward : rétropropager à travers une convolution | 🔨 | ★★★★ | 100 |
+| 21.31 | conv2d_backward : rétropropager à travers une convolution | 🔨 | ★★★★ | 70 |
 | 21.32 | Défi Fashion-MNIST : au moins 92 % avec moins de 100 000 paramètres | 🏆 | ★★★★ | 120 |
 
 🚀 *GPU Colab conseillé* pour le mode complet (`FAST_MODE = False`) de 21.26 ; le mode rapide tourne sur CPU.

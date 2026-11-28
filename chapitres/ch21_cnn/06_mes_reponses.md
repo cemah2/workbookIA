@@ -131,11 +131,12 @@
 - c) :
 
 
-### 21.R3 — Ch. 0B : le produit scalaire, ce que calcule un filtre en chaque position
+### 21.R3 — Ch. 0A : reshape ou transpose, passer une image de (H, W, C) à (C, H, W)
 
 - a) :
 - b) :
 - c) :
+- d) :
 
 
 ## ✏️ ∂ 🧮 Papier-crayon

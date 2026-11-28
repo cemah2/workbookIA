@@ -2780,8 +2780,8 @@ _BY_ID["21.15"].after += [
     ("code", v6_cell("mirror"))]
 
 # ---- 21.13 and 21.20 stay as warm-ups; 21.20 is now ★ ----------------------------
-_BY_ID["21.13"].body = "*Échauffement.* " + _BY_ID["21.13"].body
-_BY_ID["21.20"].body = "*Échauffement.* " + _BY_ID["21.20"].body
+_BY_ID["21.13"].body = "*Pour te mettre en route.* " + _BY_ID["21.13"].body
+_BY_ID["21.20"].body = "*Pour te mettre en route.* " + _BY_ID["21.20"].body
 _BY_ID["21.20"].stars = 1
 
 # ---- 21.22: watch the filters learn (A5-15), optional and provided ---------------

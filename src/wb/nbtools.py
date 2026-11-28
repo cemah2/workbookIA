@@ -686,7 +686,7 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
         Pytest markers run one after the other (``("core", "robust")``, A5-17): the first tier is the heart of the
         exercise (the function computes the right thing), the next ones are optional (refusals, copies, edge
         cases). Each tier prints its failures and its summary under a title, then one line per tier says where
-        the learner stands: ``✅ Ex 21.15 : cœur juste (6/6) : ta fonction calcule ce qu'il faut.`` and
+        the learner stands: ``✅ Ex 21.15 : cœur juste (6/6) pour ta convolution.`` and
         ``🔸 Ex 21.15🌟 : robustesse 4/9, facultative pour continuer.`` The returned result is the first tier's,
         with ``.tiers`` mapping each marker to its result.
     ex_id : str, optional
@@ -777,6 +777,11 @@ def _run_tiers(test_file, keyword, impl, timeout, tiers, *, ex_id, what, max_sho
     groups = {}
     for rank, tier in enumerate(tiers):
         name = TIER_NAMES.get(tier, tier)
+        first = groups.get(tiers[0])
+        if rank > 0 and first is not None and first.pending and first.passed == 0 \
+                and first.pending == first.failed + first.errors:   # nothing written yet: the next tiers can wait
+            print(f"⏳ {name} : après le cœur.")
+            break
         print(f"— {name} ({'obligatoire' if rank == 0 else 'facultatif pour continuer'}) —")
         groups[tier] = run_pytest_group(test_file, keyword, impl, timeout, max_shown=max_shown if rank == 0 else
                                         min(max_shown, 4), root=root, env=env, args=[*args, "-m", tier],
@@ -790,10 +795,10 @@ def _run_tiers(test_file, keyword, impl, timeout, tiers, *, ex_id, what, max_sho
             status, line = None, f"ℹ️ {name} : aucun test de ce niveau ({group.summary})"
         elif group.ok:
             status = "correct"
-            line = (f"✅ {name} juste ({group.passed}/{total}) : {what} calcule ce qu'il faut" if rank == 0 else
+            line = (f"✅ {name} juste ({group.passed}/{total}) pour {what}" if rank == 0 else
                     f"✅ {name} {group.passed}/{total} : refus et cas limites compris")
         elif group.pending == group.failed + group.errors and group.passed == 0:
-            status, line = "pending", f"⏳ {name} : {what} n'est pas encore écrite"
+            status, line = "pending", f"⏳ {name} : les tests attendent {what}"
         else:
             status = "wrong"
             line = (f"❌ {name} {group.passed}/{total} : corrige d'abord ces tests-là" if rank == 0 else

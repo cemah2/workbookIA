@@ -12,7 +12,7 @@
 
 <details><summary>Indice 1</summary>
 
-Relis le §21.2.1 de la fiche et l'encadré « Le livre, corrigé » du §21.2.
+Relis les §21.2 et §21.2.1 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -22,7 +22,7 @@ Pour un tenseur, la profondeur est son nombre de canaux ; pour un réseau, son n
 </details>
 <details><summary>Indice 3</summary>
 
-a) 3 : un canal par couleur primaire. Pour b), lis le premier nombre de la forme `(C, H, W)` ; pour c), demande-toi ce que compte le « 16 » ; pour d), multiplie canaux, hauteur et largeur ; pour e), rappelle-toi de quoi est fait le convnet MNIST du livre.
+a) 3 : un canal par couleur primaire. Pour b), lis le premier nombre de la forme `(C, H, W)` ; pour c), demande-toi ce que compte le « 16 » ; pour d), multiplie canaux, hauteur et largeur ; pour e), rappelle-toi de quoi est fait le convnet MNIST de la fiche.
 
 </details>
 
@@ -156,7 +156,7 @@ a) Vrai : rien ne distingue des filtres égaux, ils restent égaux. Pour b), cal
 
 <details><summary>Indice 1</summary>
 
-Relis le §21.8 de la fiche, son encadré « Le livre, corrigé » et sa figure.
+Relis le §21.8 de la fiche, son piège « la convolution dilatée » et son animation.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -202,7 +202,7 @@ Avec FGSM, chaque pixel bouge de $+\varepsilon$, $-\varepsilon$ ou 0, selon le s
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : l'image attaquée paraît identique. Pour b), relis la définition d'une perturbation universelle ; pour c), relis quels réseaux le livre attaque au §21.10 ; pour d), chacun des 784 pixels bouge d'exactement $\varepsilon$ : additionne ; pour e), cherche le mot qui désigne une classe choisie.
+a) Faux : l'image attaquée paraît identique. Pour b), relis la définition d'une perturbation universelle ; pour c), relis quels modèles les attaques touchent au §21.10 ; pour d), chacun des 784 pixels bouge d'exactement $\varepsilon$ : additionne ; pour e), cherche le mot qui désigne une classe choisie.
 
 </details>
 
@@ -264,21 +264,21 @@ a) Ici $\partial L/\partial y_i = 1$ : $\partial L/\partial w = 1 + 2 + 3$. Pour
 
 </details>
 
-### 21.R3 — Ch. 0B : le produit scalaire, ce que calcule un filtre en chaque position
+### 21.R3 — Ch. 0A : reshape ou transpose, passer une image de (H, W, C) à (C, H, W)
 
 <details><summary>Indice 1</summary>
 
-Relis le produit scalaire en 0B.
+Relis `reshape` en 0A et l'encadré « le format des images » du §21.7 : l'un relit la mémoire, l'autre déplace les axes.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Multiplie terme à terme, puis additionne ; pour deux grilles, case par case. Pour c), écris $\mathbf{w} \cdot \mathbf{x}$ avec un cosinus.
+`reshape` garde l'ordre des nombres en mémoire (ligne par ligne, le dernier axe varie le plus vite) et le redécoupe ; `transpose(2, 0, 1)` fait que `[c, h, w]` lit `a[h, w, c]`. Pour c) et d), écris d'abord `a` en entier : `a[h, w, c] = 6h + 3w + c`.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $3 + 0 - 2 = 1$. Pour b), seules les cases où la seconde grille vaut 1 comptent ; pour c), demande-toi pour quel angle $\cos\theta$ est le plus grand.
+a) Faux : les 1 024 premiers nombres de la mémoire sont les trois couleurs des premiers pixels, entrelacées. Pour b), l'axe 2 passe en premier ; pour c), `[1, 0, 1]` lit `a[0, 1, 1]` ; pour d), calcule l'indice plat de `[1, 0, 1]` dans une forme `(3, 2, 2)`, puis lis ce nombre dans `np.arange(12)`.
 
 </details>
 
@@ -398,7 +398,7 @@ a) $(2 - 1) \times 2 + 3 = 5$. Pour b) et c), applique $s - 1$ et $k - 1 - p$ ; 
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : la rétropropagation d'une convolution » de la fiche, puis la règle de la chaîne du ch. 18.
+Relis le §21.7.2 de la fiche (la rétropropagation d'une convolution), puis la règle de la chaîne du ch. 18.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -664,7 +664,7 @@ def im2col(x, kernel_size, stride=1, padding=0, dilation=1):
 
 <details><summary>Indice 1</summary>
 
-Une convolution, c'est `im2col` suivi d'un produit matriciel (21.14) ; les groupes, c'est la même chose répétée sur chaque tranche de canaux ; `"same"`, c'est un padding calculé, parfois inégal entre les deux côtés.
+Une convolution, c'est `im2col` suivi d'un produit matriciel (21.14) ; les groupes, c'est la même chose répétée sur chaque tranche de canaux ; `"same"`, c'est un padding calculé, parfois inégal entre les deux côtés. Fais d'abord passer le cœur des tests ; la robustesse (les refus du bloc replié de l'énoncé) peut attendre.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -712,7 +712,7 @@ def test_conv_matches_torch(stride, padding):
 
 </details>
 
-### Ex 21.17 — Reproduire la chasse aux rayures verticales (Fig. 21.14) 🎨
+### Ex 21.17 — Reproduire la chasse aux rayures verticales 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -797,7 +797,7 @@ Pour chaque couche, écris la forme d'entrée, retire les axes qui ne glissent p
 
 </details>
 
-### Ex 21.21 — Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23) 🎨
+### Ex 21.21 — Le détecteur de visage hiérarchique 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -822,7 +822,7 @@ def detect_21(image):
 
 </details>
 
-### Ex 21.22 — Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST 📦
+### Ex 21.22 — Le convnet MNIST classique en PyTorch, sur Fashion-MNIST 📦
 
 <details><summary>Indice 1</summary>
 
@@ -898,7 +898,7 @@ Point 1 : la première ligne de `forward` devient `x = x.permute(0, 3, 1, 2)`. P
 
 <details><summary>Indice 1</summary>
 
-Relis le §21.7.1 et l'initialisation de He (ch. 16) ; `model.modules()` parcourt toutes les couches d'un modèle.
+Relis le §21.7.1 et l'initialisation de He (ch. 16) ; `model.modules()` parcourt toutes les couches d'un modèle. Pour tes prédictions : suis un pas de gradient sur deux filtres aux poids égaux (que voient-ils, que reçoivent-ils ?), puis demande-toi ce qu'une couche dense peut faire d'une seule carte, recopiée huit fois.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -923,7 +923,7 @@ def distinct_filters_25(weight, tol=1e-6):
 
 <details><summary>Indice 1</summary>
 
-Relis le §21.4.2 de la fiche : un stride de 2 et un pooling 2 × 2 divisent tous deux la taille par 2 ; la question est **où** se fait le calcul.
+Relis le §21.4.2 de la fiche et sa figure « stride ou pooling » : un stride de 2 et un pooling 2 × 2 divisent tous deux la taille par 2 ; la question est **où** se fait le calcul. Pour tes prédictions : qui porte des poids (les noyaux, le pooling, la couche dense) ? Et combien de positions calcule chaque convolution, de chaque côté ?
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1000,7 +1000,7 @@ def ascent_28(model, upto, channel, steps=60, lr=0.1, seed=0):
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : l'attaque FGSM » de la fiche : un seul gradient, celui de la loss par rapport aux pixels, dont on ne garde que le signe.
+Relis le §21.10.1 de la fiche (l'attaque FGSM) : un seul gradient, celui de la loss par rapport aux pixels, dont on ne garde que le signe. Pour tes prédictions, refais le ✋ du §21.10.1 avec des signes tirés à pile ou face : les petits effets s'additionnent-ils encore tous dans le même sens ?
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1050,7 +1050,7 @@ def conv_transpose2d(x, weight, bias=None, stride=1, padding=0):
 
 <details><summary>Indice 1</summary>
 
-Relis ∂ 21.7 (questions 1, 2 et 7) et la section « Au-delà du livre : la rétropropagation d'une convolution » : `db` et `dW` somment sur les images et les positions, `dx` renvoie le gradient de chaque fenêtre vers les cases qu'elle a lues.
+Relis ∂ 21.7 (questions 1, 2 et 7) et le §21.7.2 de la fiche (la rétropropagation d'une convolution) : `db` et `dW` somment sur les images et les positions, `dx` renvoie le gradient de chaque fenêtre vers les cases qu'elle a lues.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1077,7 +1077,7 @@ def conv2d_backward(dout, x, weight, stride=1, padding=0):
 
 <details><summary>Indice 1</summary>
 
-Où sont les paramètres du convnet du livre (21.22) ? Presque tous dans la première couche dense. Réduis l'image davantage avant elle, et garde les convolutions, qui coûtent peu de paramètres.
+Où sont les paramètres du convnet de 21.22 ? Presque tous dans la première couche dense. Réduis l'image davantage avant elle, et garde les convolutions, qui coûtent peu de paramètres. Quand le défi échoue, la vérification imprime un bilan (train ou test, paramètres par couche, temps) : lis-le avant de changer quoi que ce soit.
 
 </details>
 <details><summary>Indice 2</summary>

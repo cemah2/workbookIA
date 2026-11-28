@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from chapter_kit import v5_cells  # noqa: E402
 from chapter_kit import (STARS, Ex, Paper, Part, badge, code, exercise_cells, guarded, md, paper_cells,  # noqa: E402
                          part_cells, setup_cell, write_notebook)
 
@@ -2823,7 +2824,7 @@ import numpy as np
 from wb import widgets as wbw
 from wb.errors import MylearnMissingError
 from wb.nbtools import (StopCheck, as_numpy, checked, filled, pair, refuses, returned, run_pytest_group,  # noqa: F401
-                        same, shape_text, verdict, written)    # ✅ / ❌ counted in your log (checks.jsonl)
+                        same, shape_text, tests_if_written, verdict, written)    # ✅ / ❌ counted in your log (checks.jsonl)
 ''')
 _OLD_TESTS = TOOLS_V5[TOOLS_V5.index('TEST_FILE = "tests/test_ch20_regularization.py"'):TOOLS_V5.index('print("tools ready')]
 TOOLS_V5 = TOOLS_V5.replace(_OLD_TESTS, 'TEST_REG = "tests/test_ch20_regularization.py"     # the tests of mylearn/nn/regularization.py\n\n\n')
@@ -3247,8 +3248,8 @@ def build(kind: str) -> list:
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # A4-46
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

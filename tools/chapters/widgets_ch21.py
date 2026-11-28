@@ -241,6 +241,7 @@ except NotImplementedError:
 if not ready_l:
     print("⏳ Voir les filtres apprendre : écris d'abord make_convnet_22 (21.22).")
 else:
+    state_l = torch.get_rng_state()                                        # restored at the end: no effect on what follows
     torch.manual_seed(2122)
     fresh_l = make_convnet_22().to(DEVICE)
     conv1_l = next(m for m in fresh_l.modules() if isinstance(m, nn.Conv2d))     # its first convolution
@@ -279,6 +280,7 @@ else:
         ax.set_xticks([])
         ax.set_yticks([])
     plt.show()
+    torch.set_rng_state(state_l)
 # === cell: mirror ===
 # 🪞 The same computation, two writings (provided, nothing to write): your conv2d (NumPy) and F.conv2d (PyTorch)
 rng_m = np.random.default_rng(2115)

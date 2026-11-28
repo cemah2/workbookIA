@@ -313,3 +313,66 @@ def check_unique_keys(source: str, where: str) -> None:
             if repeated:
                 raise ValueError(f"{where}: duplicate keys in a dict literal: {repeated[:3]}")
 
+
+
+# ---------------------------------------------------------------------------
+# V5 (A4-46): long verification cells, folded in the exercise notebook
+# ---------------------------------------------------------------------------
+FOLD_MIN_LINES = 30          # a verification cell of at least this many lines is folded (03_notebook.ipynb only)
+_CHECK_ID = re.compile(r'(?:checked|wb\.check|verdict|tests_if_written|wb\.attempt)\(\s*"([^"]+)"')
+_WAITING = re.compile(
+    r'^(?P<indent>[ \t]*)if written\((?P<probe>lambda:[^\n]*?)\):\n'
+    r'(?P=indent)    run_pytest_group\((?P<args>[^\n]*)\)\n'
+    r'(?P=indent)else:\n'
+    r'(?P=indent)    print\((?P<msg>"⏳[^"\n]*")\)$', re.M)
+
+
+def use_tests_if_written(text: str) -> str:
+    """« if written(lambda: …): run_pytest_group(…) else: print("⏳ …") » (4 lines) -> one call of
+    ``wb.nbtools.tests_if_written`` (same probe, same tests, same ⏳ line). A probe that combines two ``written``
+    (« written(a) or written(b) ») is left as it is."""
+    def one(m):
+        if " or written(" in m["probe"] or " and written(" in m["probe"]:
+            return m[0]
+        return f'{m["indent"]}tests_if_written({m["probe"]}, {m["args"]},\n{m["indent"]}                 waiting={m["msg"]})'
+    return _WAITING.sub(one, text)
+
+
+def is_verification(source: str) -> bool:
+    """A code cell that checks the learner's work: it calls checked / wb.check / wb.attempt / verdict /
+    run_pytest_group / tests_if_written, and is neither a 🔮 experiment (guarded), a manipulation (wbw.), a provided
+    cell (« provided », « Tools ») nor a TODO cell (``raise NotImplementedError``: a TODO cell only defines)."""
+    if not re.search(r"\b(checked|wb\.check|wb\.attempt|verdict|run_pytest_group|tests_if_written)\(", source):
+        return False
+    if re.search(r"guarded\(|\bwbw\.|raise NotImplementedError", source):
+        return False
+    first = next((line for line in source.splitlines() if line.strip()), "")
+    return not re.search(r"provided|^# Tools|SETUP", first)
+
+
+def fold_checks(cells: list, min_lines: int = FOLD_MIN_LINES) -> list:
+    """Fold the verification cells of ``min_lines`` lines or more (A4-46): a first line ``# @title …`` and
+    ``cellView: form`` for Colab (the code hides behind its title, « Afficher le code » shows it), and
+    ``jupyter.source_hidden`` for JupyterLab and Notebook 7. The code and its execution do not change."""
+    for cell in cells:
+        if cell.get("cell_type") != "code" or set(cell.metadata.get("tags", [])) & {"setup", "answer"}:
+            continue
+        source = cell.source
+        if source.count("\n") + 1 < min_lines or not is_verification(source):
+            continue
+        ids = list(dict.fromkeys(_CHECK_ID.findall(source)))
+        what = f"de l'exercice {ids[0]}" if ids else "de l'exercice"
+        cell.source = (f"# @title ✅ Vérification {what} (repliée : exécute-la ; déplie-la pour lire comment on "
+                       f"vérifie)\n" + source)
+        cell.metadata["cellView"] = "form"
+        cell.metadata.setdefault("jupyter", {})["source_hidden"] = True
+    return cells
+
+
+def v5_cells(cells: list, kind: str) -> list:
+    """The last pass of the builders of ch. 16 to 20 (A4-46): the four-line test calls become ``tests_if_written``
+    in both notebooks, and the long verification cells of the exercise notebook are folded."""
+    for cell in cells:
+        if cell.get("cell_type") == "code":
+            cell.source = use_tests_if_written(cell.source)
+    return fold_checks(cells) if kind == "exercise" else cells

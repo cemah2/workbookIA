@@ -68,9 +68,9 @@ a) **Vrai** : en évaluation, le dropout inversé est l'identité. b) **1,3333**
 a) **6** : $\partial L/\partial w = \sum_i x_i = 1 + 2 + 3$. b) **5** : $1 \times 1 + (-1) \times 2 + 2 \times 3$. c) **Vrai** : `backward` accumule avec `+=`.
 **À retenir** : un poids partagé reçoit la **somme** des gradients de toutes ses utilisations ; c'est le gradient d'un filtre de convolution.
 
-### 21.R3 — Ch. 0B : le produit scalaire, ce que calcule un filtre en chaque position
-a) **1** : $3 + 0 - 2$. b) **5** : $0 + 2 + 3 + 0$. c) **Vrai** : $\mathbf{w} \cdot \mathbf{x} = \lVert\mathbf{w}\rVert\,\lVert\mathbf{x}\rVert \cos\theta$, maximal pour $\theta = 0$.
-**À retenir** : en chaque position, un filtre calcule un produit scalaire entre ses poids et un morceau d'image : il mesure leur ressemblance.
+### 21.R3 — Ch. 0A : reshape ou transpose, passer une image de (H, W, C) à (C, H, W)
+a) **Faux** : `reshape` relit la mémoire dans l'ordre ; ses 1 024 premiers nombres sont les couleurs R, G, B des premiers pixels, entrelacées, pas le canal rouge. b) **(3, 32, 32)**. c) **4** : `[1, 0, 1]` lit `a[0, 1, 1]` $= 6 \times 0 + 3 \times 1 + 1$. d) **5** : l'indice plat de `[1, 0, 1]` dans `(3, 2, 2)` vaut $1 \times 4 + 0 \times 2 + 1$.
+**À retenir** : pour passer de `(H, W, C)` à `(C, H, W)`, `transpose(2, 0, 1)` en NumPy, `permute(2, 0, 1)` (ou `permute(0, 3, 1, 2)` pour un mini-batch) en PyTorch ; `reshape` ne lève aucune erreur et mélange les pixels (🐛 21.24).
 
 <a id="papier"></a>
 
@@ -94,9 +94,9 @@ de minimum $-4$ en ligne 1, colonne 2. g) Avec le padding, la fenêtre de la pos
 
 ### Ex 21.3 — Tailles de sortie : padding, stride et la hiérarchie 600 → 300 → 100 ✏️
 **Réponses** : a) **300** ; b) **101** ; c) **0** ; d) **1** ; e) **8** ; f) **24** ; g) **2** ; h) **300** ; i) **14** ; j) **7**.
-**Démarche** : a) $\lfloor 599/2 \rfloor + 1 = 299 + 1$. b) $\lfloor 301/3 \rfloor + 1 = 100 + 1$ : avec un padding de 2, on obtient 101 et non 100 comme l'écrit le livre. c) $p = 0$ : $\lfloor 297/3 \rfloor + 1 = 100$. d) $p = 1$ : $\lfloor 299/3 \rfloor + 1 = 100$ ; $p = 2$ donne 101. e) Les filtres ont la profondeur de leur entrée, les 8 canaux du premier étage. f) Le noyau dilaté couvre $2 \times 2 + 1 = 5$ pixels : $28 - 5 + 1$. g) $(5 - 1)/2$. h) $99 \times 3 + 3$. i) $6 \times 2 - 2 + 4$. j) $\lfloor 12/2 \rfloor + 1$.
+**Démarche** : a) $\lfloor 599/2 \rfloor + 1 = 299 + 1$. b) $\lfloor 301/3 \rfloor + 1 = 100 + 1$ : avec un padding de 2, on obtient 101 et non les 100 annoncés. c) $p = 0$ : $\lfloor 297/3 \rfloor + 1 = 100$. d) $p = 1$ : $\lfloor 299/3 \rfloor + 1 = 100$ ; $p = 2$ donne 101. e) Les filtres ont la profondeur de leur entrée, les 8 canaux du premier étage. f) Le noyau dilaté couvre $2 \times 2 + 1 = 5$ pixels : $28 - 5 + 1$. g) $(5 - 1)/2$. h) $99 \times 3 + 3$. i) $6 \times 2 - 2 + 4$. j) $\lfloor 12/2 \rfloor + 1$.
 **Dans ta copie** : i) et j) se répondent : la convolution de noyau 4, stride 2, padding 1 passe de 14 à 7, et la convolution transposée de mêmes paramètres repasse de 7 à 14. Elle rend la **forme** de départ, pas les **valeurs** : c'est une multiplication par $\mathbf{C}^\top$, pas par $\mathbf{C}^{-1}$ (qui n'existe pas en général, puisque la convolution passe de $14^2$ à $7^2$ valeurs). Même la forme n'est pas toujours unique : une entrée de 15 donne aussi 7 à la convolution, d'où l'argument `output_padding` de `ConvTranspose2d` pour choisir entre 14 et 15.
-**Erreurs fréquentes** : oublier le $+1$ ou appliquer la partie entière après lui ; croire le livre en b) sans refaire le calcul ; donner aux filtres du second étage la profondeur 4 (leur nombre) ; utiliser $k$ au lieu de $d(k - 1) + 1$ pour un noyau dilaté.
+**Erreurs fréquentes** : oublier le $+1$ ou appliquer la partie entière après lui ; croire le chiffre annoncé en b) sans refaire le calcul ; donner aux filtres du second étage la profondeur 4 (leur nombre) ; utiliser $k$ au lieu de $d(k - 1) + 1$ pour un noyau dilaté.
 **Variante** : une image de 64, un noyau 4, un stride 2 et un padding 1 donnent **32** ; la convolution transposée de mêmes paramètres ramène 32 à **64**.
 
 ### Ex 21.4 — Compter les paramètres : convolution contre couche dense ✏️
@@ -109,7 +109,7 @@ de minimum $-4$ en ligne 1, colonne 2. g) Avec le padding, la fenêtre de la pos
 ### Ex 21.5 — Champ récepteur effectif d'une pile convolution + pooling ✏️
 **Réponses** : a) **5** ; b) **7** ; c) **110 592** ; d) **200 704** ; e) **11** ; f) **35** ; g) **9** ; h) **6**.
 **Démarche** : on suit $r$ et le « saut » $J$ (le produit des strides déjà franchis), en partant de $r = 1$, $J = 1$ ; chaque couche fait $r \leftarrow r + (k - 1)J$, puis $J \leftarrow J s$. a) $1 + 2 + 2$. b) $1 + 2 + 2 + 2$. c) $3 \times 9 \times 64 \times 64$. d) $49 \times 64 \times 64$ : 81 % de poids en plus que les trois couches 3 × 3, pour le même champ récepteur et une seule non-linéarité au lieu de trois. e) Convolution : $r = 3$ ; pooling : $r = 3 + 2 = 5$, puis $J = 3$ ; convolution : $r = 5 + 2 \times 3 = 11$. f) Pooling : $r = 11 + 2 \times 3 = 17$, puis $J = 9$ ; convolution : $r = 17 + 2 \times 9 = 35$. g) $r = 5$, $J = 2$, puis $5 + 2 \times 2$. h) $3$, $5$, puis le pooling 2 × 2 : $5 + 1$.
-**Dans ta copie** : le livre compte la région que recouvrent les 3 × 3 cases du niveau réduit, $3 \times 3 = 9$ pixels de côté, et oublie que chaque case du niveau 1 vient d'un filtre 3 × 3 qui déborde d'un pixel de chaque côté de son bloc : $9 + 2 = 11$. Le champ de f), 35, dépasse la taille de l'image (27 pixels) : la troisième convolution voit toute l'image. Ce n'est pas gênant pour un détecteur de visage entier, au contraire ; mais le champ récepteur **théorique** exagère ce qu'utilise vraiment le réseau : les pixels du centre du champ pèsent beaucoup plus que ceux du bord (le champ récepteur « effectif » est plus petit).
+**Dans ta copie** : le compte « 9 × 9 » est celui de la région que recouvrent les 3 × 3 cases du niveau réduit, $3 \times 3 = 9$ pixels de côté, et oublie que chaque case du niveau 1 vient d'un filtre 3 × 3 qui déborde d'un pixel de chaque côté de son bloc : $9 + 2 = 11$. Le champ de f), 35, dépasse la taille de l'image (27 pixels) : la troisième convolution voit toute l'image. Ce n'est pas gênant pour un détecteur de visage entier, au contraire ; mais le champ récepteur **théorique** exagère ce qu'utilise vraiment le réseau : les pixels du centre du champ pèsent beaucoup plus que ceux du bord (le champ récepteur « effectif » est plus petit).
 **Erreurs fréquentes** : multiplier le débord par le stride de la couche elle-même au lieu de celui des couches **précédentes** ; ajouter $k$ au lieu de $k - 1$ ; oublier que le pooling compte comme une couche.
 **Variante** : l'entrée de ResNet, convolution 7 × 7 de stride 2 puis max pooling 3 × 3 de stride 2, donne un champ récepteur de $7 + 2 \times 2 =$ **11** pixels.
 
@@ -166,7 +166,7 @@ i) $5 - 2$. j) Le centre de la sortie 3 × 3 est la case $(2, 2)$ de $\mathbf{y}
 4. $6 \times (5 \times 5 + 1) = 156$ paramètres, et des cartes de $32 - 5 + 1 = 28$ pixels de côté (avec $156 \times 28 \times 28 = 122\,304$ connexions, nombre que donne l'article).
 5. Chaque unité additionne ses 4 entrées d'un bloc 2 × 2 (sans recouvrement), multiplie la somme par un **coefficient appris**, ajoute un **biais appris**, et passe le résultat dans une sigmoïde : un pooling moyen réglable. Deux paramètres par carte : 12 pour S2, 32 pour S4.
 6. Les auteurs donnent deux raisons : garder un nombre de connexions raisonnable, et surtout **briser la symétrie** : des cartes qui reçoivent des combinaisons différentes de cartes d'entrée sont forcées d'extraire des features différentes (et complémentaires). C3 a ainsi 1 516 paramètres, au lieu de $16 \times (6 \times 25 + 1) = 2\,416$ si elle était complète. Aujourd'hui, `groups=` de `nn.Conv2d` découpe les canaux en groupes indépendants, de façon régulière (chaque groupe de sortie lit un groupe d'entrée) ; la convolution par canal en est le cas extrême.
-7. **0,95 %** d'erreur sur le test de MNIST sans déformation, **0,8 %** avec des images d'entraînement déformées artificiellement (une augmentation de données). Le convnet du livre atteint un peu plus de 99 % d'accuracy, environ 1 % d'erreur : le même ordre de grandeur, avec un réseau plus gros et des outils plus récents, mais sans augmentation.
+7. **0,95 %** d'erreur sur le test de MNIST sans déformation, **0,8 %** avec des images d'entraînement déformées artificiellement (une augmentation de données). Le convnet MNIST de la fiche atteint un peu plus de 99 % d'accuracy, environ 1 % d'erreur : le même ordre de grandeur, avec un réseau plus gros et des outils plus récents, mais sans augmentation.
 8. Ont disparu : les sorties RBF fixées à la main (remplacées par une couche dense et une softmax), les activations tanh et sigmoïde (remplacées par ReLU), le sous-échantillonnage moyen à coefficient appris (remplacé par le max pooling, puis par des convolutions de stride 2), la table de connexions irrégulière (remplacée par des convolutions complètes ou à groupes réguliers), et souvent les couches denses de la fin (remplacées par un pooling moyen global). Sont restés : l'alternance convolution, réduction de la résolution, la hiérarchie de features, les poids partagés et les champs récepteurs locaux, et l'apprentissage de bout en bout par descente de gradient.
 **Erreurs fréquentes** : dire que S2 et S4 font un max pooling ; compter les cartes de C3 comme complètement connectées ; oublier que C5 est une convolution (qui ne vaut une couche dense que pour des entrées de 32 × 32) ; comparer des taux d'erreur obtenus avec et sans augmentation sans le dire.
 **Variante** : compte les paramètres de C5 : chaque carte lit les 16 cartes de S4 avec des noyaux 5 × 5, $120 \times (16 \times 25 + 1) =$ **48 120**.
@@ -343,7 +343,7 @@ def conv2d(x, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
     return out
 ```
 Toute la convolution tient dans le produit `poids aplatis @ colonnes` de 21.14, une fois par groupe ; `@` diffuse sur l'axe des images. `"same"` est le seul cas où la bordure peut être inégale : on complète soi-même avec `np.pad`, puis on continue sans padding.
-**Erreurs fréquentes** : retourner le noyau (c'est la convolution des mathématiciens ; PyTorch, comme le livre, calcule une corrélation croisée) ; découper les groupes de sortie par `w[g::groups]` (des filtres entrelacés) au lieu de tranches consécutives ; mettre la ligne en trop de `"same"` en haut ; vérifier `bias.size == C_out` (un biais `(1, 2)` passerait) ; `out += bias` avec un biais de forme `(C_out,)` (diffusé sur le dernier axe, la largeur : une erreur de forme, ou un résultat faux quand $W_{out} = C_{out}$) ; calculer `ho` avec la taille d'avant le padding de `"same"`.
+**Erreurs fréquentes** : retourner le noyau (c'est la convolution des mathématiciens ; PyTorch calcule une corrélation croisée) ; découper les groupes de sortie par `w[g::groups]` (des filtres entrelacés) au lieu de tranches consécutives ; mettre la ligne en trop de `"same"` en haut ; vérifier `bias.size == C_out` (un biais `(1, 2)` passerait) ; `out += bias` avec un biais de forme `(C_out,)` (diffusé sur le dernier axe, la largeur : une erreur de forme, ou un résultat faux quand $W_{out} = C_{out}$) ; calculer `ho` avec la taille d'avant le padding de `"same"`.
 **Variante** : une convolution **séparable par canal** (`groups=32`, un filtre 3 × 3 par canal, puis une convolution 1 × 1 de 32 vers 64 canaux) remplace une convolution 3 × 3 ordinaire de 32 vers 64 canaux : $32 \times 9 + 32 + 32 \times 64 + 64 =$ **2 432** paramètres au lieu de $64 \times 32 \times 9 + 64 =$ **18 496**, presque 8 fois moins. C'est la brique de MobileNet.
 
 ### Ex 21.16 — Tests pytest paramétrés pour conv2d 🛠️
@@ -380,7 +380,7 @@ Le test paramétré essaie 18 combinaisons de stride, de padding et de taille ; 
 **Erreurs fréquentes** : un noyau symétrique (`np.ones`) : le retournement ne change rien ; un seul stride ou une seule taille ; comparer les valeurs avant les formes (`np.allclose` diffuse parfois deux formes différentes) ; mettre les tests eux-mêmes dans la liste avec des parenthèses (`test_conv()`) ; un test qui dépend d'un tirage sans graine ; tester `conv_ok` contre lui-même au lieu de `F.conv2d`.
 **Variante** : un sixième bug, « le biais est ajouté deux fois », est attrapé par les **18** cas du test paramétré (son biais est non nul) et par **aucun** cas du test sans biais : chaque réglage a besoin d'au moins un test où il compte. (Le padding ajouté seulement en haut et à gauche, `conv_bug_4`, laisse même passer quelques cas avec padding : avec 5 colonnes, un padding de 1 et un stride de 2 ou 3, les fenêtres et leur nombre ne changent pas ; d'où plusieurs tailles d'image.)
 
-### Ex 21.17 — Reproduire la chasse aux rayures verticales (Fig. 21.14) 🎨
+### Ex 21.17 — Reproduire la chasse aux rayures verticales 🎨
 **Réponses** : a) **3** ; b) **1** ; c) **18**.
 **Démarche** : `scores_17 = mylearn.conv.conv2d(IMG_17[None, None], K_17[None, None])[0, 0]`, de forme `(22, 22)`. Le score parfait vaut la somme des $+1$ du filtre, **3** (les trois $+1$ sur du blanc, les six $-1$ sur du noir, qui comptent 0) ; le plus bas, **−6** (les six $-1$ sur du blanc, les trois $+1$ sur du noir). a) `np.sum(scores_17 == 3)`. b) `np.sum(scores_17 == -6)`. c) `np.sum(scores_17 == 2)`. La figure (voir le notebook de solutions) : cinq `imshow`, une barre de couleurs sur le panneau des scores, et pour chaque correspondance $(i, j)$ un `plt.Rectangle((j - 0.5, i - 0.5), 3, 3, fill=False)` : la sortie $(i, j)$ lit les pixels $i$ à $i + 2$ et $j$ à $j + 2$.
 **Dans tes notes** : les deux correspondances voisines viennent d'une rayure de **quatre** pixels : le filtre ne contraint que trois lignes, et une rayure plus longue répond à deux positions successives. Une rayure parfaite dont un pixel du milieu est noir perd 1 : 2. Un score de 2 signale donc un motif presque complet.
@@ -448,7 +448,7 @@ Avec `groups=3`, chaque filtre ne lit qu'un canal : le poids a la forme `(3, 1, 
 **Erreurs fréquentes** : $30 - 5 = 25$ (une position oubliée) ; laisser 64 canaux en sortie ; croire qu'une `Conv1d` glisse sur les canaux ; oublier les biais ; pour f), appliquer $30 - 1$.
 **Variante** : `nn.Conv1d(64, 16, kernel_size=5, padding=2, stride=2)(x1_20)` a la forme **(8, 16, 15)** ($\lfloor (30 + 4 - 5)/2 \rfloor + 1 = 15$) et toujours **5 136** paramètres : le stride et le padding ne changent pas les poids.
 
-### Ex 21.21 — Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23) 🎨
+### Ex 21.21 — Le détecteur de visage hiérarchique 🎨
 **Réponses** : a) **35** ; b) **4** ; c) **A** (un visage de face) ; d) **C** (aucun visage).
 **Démarche** :
 ```python
@@ -468,7 +468,7 @@ Les niveaux 1 et 2 répètent les mêmes trois étapes : une convolution qui gar
 **Erreurs fréquentes** : une correspondance `scores > 0` au lieu de `== nombre de +1` (presque tout s'allume : 112 cases au niveau 1) ; compter les cases avant le pooling (49 au niveau 1) ; oublier `padding=1` (des cartes 25 × 25, puis 8 × 8 : les blocs ne tombent plus juste) ; un nombre de $+1$ unique pour tout le banc au lieu d'un par filtre.
 **Variante** : sans le petit trait sous la bouche (`FACE_21[25, 12:15] = 0`), le score « face » tombe à **3** : la bouche du niveau 2 n'est plus trouvée, et le niveau 3, qui exige ses quatre parties, répond **C**. Retourné de gauche à droite (`FACE_21[:, ::-1]`), le dessin reste un visage de face (score **4**), alors que les traits ajoutés autour ne sont pas symétriques : les filtres de face sont eux-mêmes symétriques.
 
-### Ex 21.22 — Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST 📦
+### Ex 21.22 — Le convnet MNIST classique en PyTorch, sur Fashion-MNIST 📦
 **Réponses** : la sortie `(5, 10)`, les onze couches et les 1 199 882 paramètres passent ; loss d'entraînement par epoch 0,92, 0,57 et 0,47 (une trentaine de secondes sur CPU pour 3 epochs) ; accuracy de validation **0,852** (au moins 0,80 attendu) ; a) **12 544** ; b) **1 625 866**.
 **Démarche** :
 ```python
@@ -561,7 +561,7 @@ Chaque bug cache le suivant : tant que `conv1` reçoit des images au mauvais for
 **Variante** : le même réseau traduit avec `padding=1` dans les deux convolutions donne $28 \to 28 \to 28 \to 14$, et `fc1` doit lire $64 \times 14 \times 14 =$ **12 544** valeurs : le réseau a alors **1 625 866** paramètres.
 
 ### Ex 21.25 — Briser la symétrie : filtres identiques, aléatoires ou He 🔬
-**Réponses** : `init_25` (poids à 0,05, biais à 0, refus d'un nom inconnu) et `distinct_filters_25` passent ; après une epoch sur 5 000 images : `"constant"`, **1** filtre distinct sur 8 et 0,682 d'accuracy de validation ; `"default"`, **8** filtres et 0,726 ; `"he"`, **8** filtres et 0,731.
+**Réponses** : `init_25` (poids à 0,05, biais à 0, refus d'un nom inconnu) et `distinct_filters_25` passent ; après une epoch sur 5 000 images : `"constant"`, **1** filtre distinct sur 8 et 0,682 d'accuracy de validation ; `"default"`, **8** filtres et 0,726 ; `"he"`, **8** filtres et 0,731. Prédictions : a) **A** (un seul filtre distinct) ; b) **Vrai** (plus de 50 %, malgré un seul détecteur : la couche dense apprend sur sa carte, recopiée huit fois).
 **Démarche** :
 ```python
 def init_25(model, kind):
@@ -595,7 +595,7 @@ Les modifications de poids se font sous `torch.no_grad()` : ce sont des opérati
 **Variante** : avec les poids de la **convolution seulement** à 0,05 (biais à 0) et l'initialisation par défaut pour la couche dense, on retrouve **8** filtres distincts après une epoch : la couche dense lit les huit cartes, identiques au départ, avec des poids différents, donc les huit filtres reçoivent des gradients différents dès le premier pas. Il suffit qu'**une** couche distingue les neurones pour briser la symétrie.
 
 ### Ex 21.26 — Stride ou pooling : accuracy et temps sur CIFAR-10 🔬
-**Réponses** : les deux réseaux ont **60 362** paramètres ; **5 644 288** multiplications-additions par image avec le pooling, **1 441 792** avec le stride ; en mode rapide (2 epochs sur 5 000 photos), 4 à 5 s d'entraînement (selon la charge de la machine) et 0,397 d'accuracy sur 1 000 photos de test pour le pooling, environ 1 s et 0,363 pour le stride.
+**Réponses** : les deux réseaux ont **60 362** paramètres ; **5 644 288** multiplications-additions par image avec le pooling, **1 441 792** avec le stride ; en mode rapide (2 epochs sur 5 000 photos), 4 à 5 s d'entraînement (selon la charge de la machine) et 0,397 d'accuracy sur 1 000 photos de test pour le pooling, environ 1 s et 0,363 pour le stride. Prédictions : a) **Vrai** (mêmes paramètres : le pooling n'en a aucun, et la couche dense reçoit 64 × 8 × 8 valeurs des deux côtés) ; b) **C** (3,9 fois plus de calcul : chaque convolution du réseau à pooling travaille sur une image quatre fois plus grande).
 **Démarche** :
 ```python
 def make_pool_26():
@@ -637,7 +637,7 @@ def maps_27(model, x, layer):
     return captured["out"]
 ```
 `imshow` veut des images `(H, W, 3)` dans $[0, 1]$ : on permute les axes et on ramène chaque filtre par **son** minimum et **son** maximum. Le hook garde la sortie de la couche pendant une passe avant ordinaire, puis est retiré dans un `finally`.
-**Dans tes notes** : les filtres de `conv1` sont des détecteurs d'arêtes orientées, de rayures et de taches de couleur, ceux qu'on trouve à la première couche de presque tous les CNN entraînés sur des photos (le livre ne montre pas ces poids, mais les images qui excitent les filtres, §21.9.2). Les cartes de `layer1` (56 × 56) gardent la forme de la photo ; celles de `layer3` (14 × 14) sont des taches où il devient difficile de reconnaître l'image : elles répondent à des motifs plus grands et plus abstraits. Les photos 32 × 32 agrandies en 224 × 224 sont floues, très loin des photos d'ImageNet : les classes rendues (un chien, une muselière et deux véhicules, avec moins de 25 % de probabilité) en témoignent.
+**Dans tes notes** : les filtres de `conv1` sont des détecteurs d'arêtes orientées, de rayures et de taches de couleur, ceux qu'on trouve à la première couche de presque tous les CNN entraînés sur des photos (on montre plus souvent les images qui excitent les filtres, §21.9.2). Les cartes de `layer1` (56 × 56) gardent la forme de la photo ; celles de `layer3` (14 × 14) sont des taches où il devient difficile de reconnaître l'image : elles répondent à des motifs plus grands et plus abstraits. Les photos 32 × 32 agrandies en 224 × 224 sont floues, très loin des photos d'ImageNet : les classes rendues (un chien, une muselière et deux véhicules, avec moins de 25 % de probabilité) en témoignent.
 **Erreurs fréquentes** : `reshape(64, 7, 7, 3)` au lieu de `permute` (les canaux se mélangent aux pixels) ; un seul minimum et un seul maximum pour les 64 filtres (les filtres faibles deviennent gris uniforme) ; oublier `hook.remove()` (chaque appel ajoute un hook, et la mémoire grossit) ; oublier `model.eval()` (la batchnorm met à jour ses statistiques sur quatre photos) ; donner les photos en `uint8` sans le prétraitement des poids.
 **Variante** : `maps_27(RESNET_27, x, RESNET_27.layer2)` a la forme **(1, 128, 28, 28)** : chaque bloc de ResNet-18 double les canaux et divise la taille par 2 (sauf `layer1`, qui garde 64 canaux de 56 × 56 après le max pooling d'entrée).
 
@@ -673,7 +673,7 @@ C'est l'entraînement à l'envers : les poids sont fixes, l'image est le paramè
 **Variante** : maximiser la **somme** au lieu de la moyenne donne presque la même image (le gradient est multiplié par le nombre de positions, $24 \times 24 = 576$, et Adam divise chaque pas par la taille de ses gradients récents) ; maximiser une seule position, `part(x)[0, channel, 12, 12]`, ne change que les pixels de son champ récepteur, une zone de **5 × 5** pixels (deux convolutions 3 × 3 sans pooling : $3 + 2$).
 
 ### Ex 21.29 — Attaque FGSM contre ton CNN Fashion-MNIST 📦
-**Réponses** : la formule contre la fiche, `x` inchangé, les gradients des poids inchangés et `eps = 0` passent ; sur 1 000 images de validation, l'accuracy passe de 0,861 ($\varepsilon = 0$) à 0,766, 0,587, **0,279** et 0,045 pour $\varepsilon$ = 0,02, 0,05, 0,1 et 0,2, contre 0,858, 0,853, **0,849** et 0,823 pour du bruit de signes aléatoires de même taille.
+**Réponses** : la formule contre la fiche, `x` inchangé, les gradients des poids inchangés et `eps = 0` passent ; sur 1 000 images de validation, l'accuracy passe de 0,861 ($\varepsilon = 0$) à 0,766, 0,587, **0,279** et 0,045 pour $\varepsilon$ = 0,02, 0,05, 0,1 et 0,2, contre 0,858, 0,853, **0,849** et 0,823 pour du bruit de signes aléatoires de même taille. Prédictions : a) **Faux** (le bruit coûte à peine plus d'un point à $\varepsilon = 0{,}1$) ; b) **Vrai** (FGSM en coûte près de 60).
 **Démarche** :
 ```python
 def fgsm_29(model, x, y, eps):

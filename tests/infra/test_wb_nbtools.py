@@ -671,8 +671,30 @@ def test_run_pytest_group_tiers_core_then_robust(tmp_path, capsys):
     assert lines[0] == "— cœur (obligatoire) —"
     assert "— robustesse (facultatif pour continuer) —" in lines
     assert "❌ test_refuses_a_bad_size" in lines
-    assert lines[-2] == "✅ Ex 21.15 : cœur juste (2/2) : ta convolution calcule ce qu'il faut."
+    assert lines[-2] == "✅ Ex 21.15 : cœur juste (2/2) pour ta convolution."
     assert lines[-1] == "🔸 Ex 21.15🌟 : robustesse 1/2, facultative pour continuer."
+
+
+def test_run_pytest_group_tiers_wait_for_the_heart(group_root, capsys):
+    """Nothing of the heart written yet (⏳ only): the optional tiers are not run, one line says they wait."""
+    (group_root / "tests" / "test_group.py").write_text(textwrap.dedent('''
+        import pytest
+
+        @pytest.mark.core
+        def test_core():
+            raise NotImplementedError("f")
+
+        @pytest.mark.robust
+        def test_robust():
+            raise NotImplementedError("f")
+    '''), encoding="utf-8")
+    (group_root / "pytest.ini").write_text("[pytest]\nmarkers =\n    core: c\n    robust: r\n", encoding="utf-8")
+    result = run_pytest_group("tests/test_group.py", root=group_root, tiers=("core", "robust"), ex_id="21.14",
+                              what="ta fonction")
+    lines = out(capsys).splitlines()
+    assert list(result.tiers) == ["core"] and result.pending == 1
+    assert "⏳ robustesse : après le cœur." in lines
+    assert lines[-1] == "⏳ Ex 21.14 : cœur : les tests attendent ta fonction."
 
 
 def test_run_pytest_group_tiers_not_written_and_without_id(tmp_path, capsys):

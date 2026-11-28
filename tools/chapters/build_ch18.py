@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from chapter_kit import v5_cells  # noqa: E402
 from chapter_kit import (STARS, Ex, Paper, Part, badge, code, exercise_cells, guarded, md, paper_cells,  # noqa: E402,F401
                          part_cells, setup_cell, write_notebook)
 
@@ -2380,7 +2381,8 @@ from sklearn.neural_network import MLPClassifier
 from wb import nbtools
 from wb import widgets as wbw
 from wb.nbtools import (StopCheck, challenge_report, checked, filled, print_answer, refuses,  # noqa: F401
-                        run_pytest_group, said, same, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
+                        numeric_grad, relative_error, run_pytest_group, said, same, tests_if_written,
+                        verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
 
 try:
     import torch
@@ -2398,27 +2400,6 @@ def pair(ex_id, label, result):
     except StopCheck:
         return None
     return loss, np.asarray(grad, dtype=float)
-
-
-def numeric_grad(f, array, eps=1e-6):
-    """Central finite differences of the scalar function f() with respect to every entry of `array` (changed in place,
-    then restored). The oracle of the checks: it does not use your gradient_check."""
-    grad = np.zeros_like(array, dtype=float)
-    for idx in np.ndindex(array.shape):
-        old = array[idx]
-        array[idx] = old + eps
-        plus = f()
-        array[idx] = old - eps
-        minus = f()
-        array[idx] = old
-        grad[idx] = (plus - minus) / (2 * eps)
-    return grad
-
-
-def relative_error(a, b):
-    """max |a - b| / max(|a| + |b|, 1e-12), entry by entry (the measure of gradient_check)."""
-    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
-    return float(np.max(np.abs(a - b) / np.maximum(np.abs(a) + np.abs(b), 1e-12)))
 
 
 def moons_18(n=1500, seed=1819):
@@ -2950,8 +2931,8 @@ def build(kind: str) -> list:
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # A4-46
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "
