@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 13 « Classifiers », p. 488-538 (§13.1 à §13.7) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 27 h : lecture ≈ 4,6 h (fiche ≈ 70 min à 125 mots/min, le reste pour les 51 pages du volume si tu les lis), exercices ≈ 22,2 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 12 h |
+| **Temps total estimé** | ≈ 24 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 22 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0A (classes, récursion, `@dataclass`) · 0B (produit scalaire, règle de la chaîne) · ch. 2 (loi normale) · ch. 4 (Bayes, logsumexp) · ch. 5 (descente de gradient) · ch. 6 (entropie, log-loss) · ch. 7 à 10 (classification, validation croisée, overfitting, perceptron) · ch. 12 (standardisation, fuite) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `logistic.py` : `LogisticRegression` (13.32) · `neighbors.py` : `pairwise_distances` et `KNeighborsClassifier` (13.14) · `tree.py` : impuretés et `split_gain` (13.20), `best_split` (13.22), `DecisionTreeClassifier` (13.24 ; ses options pour les ensembles, 13.25, et `DecisionTreeRegressor`, 13.26, ouvrent le ch. 14) · `naive_bayes.py` : `log_gaussian_pdf`, `logsumexp`, `GaussianNB` (13.28) et `MultinomialNB` (13.29). Le ch. 14 réutilise tes arbres tels quels |

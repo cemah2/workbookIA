@@ -147,8 +147,15 @@ def test_reading_time_of_a_published_sheet_follows_its_length(chapters):
     ch3, ch12 = chapters["3"], chapters["12"]
     words = syllabus.fiche_words((ROOT / "chapitres" / ch3["dir"] / "01_fiche.md").read_text(encoding="utf-8"))
     assert syllabus.fiche_minutes(ch3) == 5 * round(words["visible"] / syllabus.FICHE_WORDS_PER_MINUTE / 5)
-    assert syllabus.reading_minutes(ch3) == (ch3["reading_minutes"] - syllabus.FICHE_MINUTES
-                                             + syllabus.fiche_minutes(ch3))
+    if syllabus.converted(ch3):                          # pedagogical pass: the book is optional reading
+        assert syllabus.reading_minutes(ch3) == syllabus.fiche_minutes(ch3)
+    else:
+        assert syllabus.reading_minutes(ch3) == (ch3["reading_minutes"] - syllabus.FICHE_MINUTES
+                                                 + syllabus.fiche_minutes(ch3))
+    ch16 = chapters["16"]                                # a chapter not converted yet (V5) still counts the book
+    if syllabus.published(ch16) and not syllabus.converted(ch16):
+        assert syllabus.reading_minutes(ch16) == (ch16["reading_minutes"] - syllabus.FICHE_MINUTES
+                                                  + syllabus.fiche_minutes(ch16))
     if not syllabus.published(ch12):                      # a sheet not written yet keeps the estimate
         assert syllabus.fiche_minutes(ch12) == syllabus.FICHE_MINUTES
         assert syllabus.reading_minutes(ch12) == ch12["reading_minutes"]

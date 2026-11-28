@@ -170,7 +170,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 0B -->
 
 <!-- wb:section 1 -->
-## 1 — Introduction au machine learning et au deep learning ⏱️ 14 h
+## 1 — Introduction au machine learning et au deep learning ⏱️ 11 h
 
 - [ ] 1.Q1–Q11 🧠 Quiz (11 questions, 36 min)
 - [ ] 1.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -204,7 +204,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 1 -->
 
 <!-- wb:section 2 -->
-## 2 — Hasard et statistiques de base ⏱️ 18 h
+## 2 — Hasard et statistiques de base ⏱️ 15 h
 
 - [ ] 2.Q1–Q12 🧠 Quiz (12 questions, 37 min)
 - [ ] 2.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -245,7 +245,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 2 -->
 
 <!-- wb:section 3 -->
-## 3 — Probabilités et mesure de la qualité ⏱️ 19 h
+## 3 — Probabilités et mesure de la qualité ⏱️ 16 h
 
 - [ ] 3.Q1–Q12 🧠 Quiz (12 questions, 38 min)
 - [ ] 3.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -283,7 +283,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 3 -->
 
 <!-- wb:section 4 -->
-## 4 — Règle de Bayes ⏱️ 16 h
+## 4 — Règle de Bayes ⏱️ 13 h
 
 - [ ] 4.Q1–Q10 🧠 Quiz (10 questions, 30 min)
 - [ ] 4.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -318,7 +318,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 4 -->
 
 <!-- wb:section 5 -->
-## 5 — Courbes et surfaces ⏱️ 14 h
+## 5 — Courbes et surfaces ⏱️ 12 h
 
 - [ ] 5.Q1–Q10 🧠 Quiz (10 questions, 30 min)
 - [ ] 5.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -352,7 +352,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 5 -->
 
 <!-- wb:section 6 -->
-## 6 — Théorie de l'information ⏱️ 17 h
+## 6 — Théorie de l'information ⏱️ 15 h
 
 - [ ] 6.Q1–Q12 🧠 Quiz (12 questions, 37 min)
 - [ ] 6.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -408,7 +408,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP1 -->
 
 <!-- wb:section 7 -->
-## 7 — Classification ⏱️ 20 h
+## 7 — Classification ⏱️ 17 h
 
 - [ ] 7.Q1–Q11 🧠 Quiz (11 questions, 34 min)
 - [ ] 7.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -448,7 +448,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 7 -->
 
 <!-- wb:section 8 -->
-## 8 — Entraînement et test ⏱️ 16 h
+## 8 — Entraînement et test ⏱️ 15 h
 
 - [ ] 8.Q1–Q11 🧠 Quiz (11 questions, 34 min)
 - [ ] 8.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -485,7 +485,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 8 -->
 
 <!-- wb:section 9 -->
-## 9 — Overfitting et underfitting ⏱️ 17 h
+## 9 — Overfitting et underfitting ⏱️ 15 h
 
 - [ ] 9.Q1–Q11 🧠 Quiz (11 questions, 34 min)
 - [ ] 9.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -525,7 +525,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 9 -->
 
 <!-- wb:section 10 -->
-## 10 — Neurones ⏱️ 13 h
+## 10 — Neurones ⏱️ 12 h
 
 - [ ] 10.Q1–Q9 🧠 Quiz (9 questions, 28 min)
 - [ ] 10.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -614,7 +614,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP2 -->
 
 <!-- wb:section 12 -->
-## 12 — Préparation des données ⏱️ 22 h
+## 12 — Préparation des données ⏱️ 18 h
 
 - [ ] 12.Q1–Q11 🧠 Quiz (11 questions, 35 min)
 - [ ] 12.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -657,7 +657,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 12 -->
 
 <!-- wb:section 13 -->
-## 13 — Classifieurs ⏱️ 27 h
+## 13 — Classifieurs ⏱️ 24 h
 
 - [ ] 13.Q1–Q12 🧠 Quiz (12 questions, 39 min)
 - [ ] 13.R1–R3 🔁 Rappels (3 questions, 15 min)

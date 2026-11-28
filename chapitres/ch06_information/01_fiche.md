@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 6 « Information Theory », p. 231-264 (§6.1 à §6.9) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 17 h : lecture ≈ 3 h (fiche ≈ 1 h 05 à 125 mots/min, le reste pour les 34 pages du volume si tu les lis), exercices ≈ 12,7 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 7,5 h |
+| **Temps total estimé** | ≈ 15 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 13 h, 20 flashcards ≈ 0,8 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0B (logarithmes, $\log_2$, $\log(ab) = \log a + \log b$, changement de base, bits et nats, §101.2.4) · 0A (`Counter`, `heapq`, §100.6.6 ; récursivité, §100.5.6) · ch. 1 (Holmes et Verne, fréquences des lettres, 1.11) · ch. 2 (distribution, espérance, loi catégorielle) · ch. 3 (indépendance, probabilité conditionnelle, probabilités prédites et calibration) · ch. 4 (le prior) · ch. 5 (dérivée et maximum, pour ∂ 6.8) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `info.py` : 12 fonctions (surprise, entropie, cross-entropy, divergences KL et de Jensen-Shannon, distributions de tokens et de caractères, code de Huffman, perplexité, log loss), écrites dans le notebook (6.12, 6.13, 6.16, 6.22, 6.23) ; elles resservent au ch. 13 (le critère d'entropie des arbres de décision), au ch. 18 (la loss des réseaux), aux ch. 22, B2 et B3 (le texte) et au ch. 25 (le VAE) |

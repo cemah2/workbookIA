@@ -47,10 +47,10 @@ Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes
 <!-- wb:readme parcours -->
 | Parcours | Pour qui | Exercices | Temps total | À 10 h par semaine |
 |---|---|---|---|---|
-| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2030 | ≈ 902 h | ≈ 90 semaines |
-| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1312 | ≈ 545 h | ≈ 54 semaines |
-| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 814 | ≈ 556 h | ≈ 56 semaines |
-| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 892 | ≈ 722 h | ≈ 72 semaines |
+| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2030 | ≈ 870 h | ≈ 87 semaines |
+| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1312 | ≈ 523 h | ≈ 52 semaines |
+| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 814 | ≈ 524 h | ≈ 52 semaines |
+| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 892 | ≈ 690 h | ≈ 69 semaines |
 
 Les temps comptent la lecture (livre et fiche), les exercices, les corrigés des prérequis hors parcours, les flashcards, les synthèses, les mini-projets et le projet final, communs aux quatre parcours (détail : [`docs/PARCOURS.md`](docs/PARCOURS.md), généré par `python tools/syllabus.py build`).
 <!-- wb:end parcours -->

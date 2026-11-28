@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 4 « Bayes' Rule », p. 153-204 (§4.1 à §4.7) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 16 h : lecture ≈ 4,4 h (fiche ≈ 1 h à 125 mots/min, le reste pour les 50 pages du volume si tu les lis), exercices ≈ 11,2 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 7,5 h |
+| **Temps total estimé** | ≈ 13 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 11 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0B (notation $\prod$, logarithme et $\log(ab) = \log a + \log b$) · ch. 2 (loi de Bernoulli, espérance, `bootstrap_ci`) · ch. 3 (probabilités conditionnelle, jointe et marginale, règle du produit, formule des probabilités totales, matrice de confusion, precision, NPV, prévalence, `pd.crosstab`) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `bayes.py` : 5 fonctions (l'évidence, la règle de Bayes, la boucle posterior → prior, le biais d'une pièce en log-probabilités, l'intervalle de crédibilité), écrites dans le notebook (4.14, 4.16, 4.24, 4.25) ; leurs idées resservent au ch. 9 (droite ajustée « à la Bayes ») et au ch. 13 (Naïve Bayes) |

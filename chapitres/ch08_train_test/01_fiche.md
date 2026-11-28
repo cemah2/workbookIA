@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 8 « Training and Testing », p. 310-336 (§8.1 à §8.6) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 16 h : lecture ≈ 2,8 h (fiche ≈ 65 min à 125 mots/min, le reste pour les 27 pages du volume si tu les lis), exercices ≈ 13 h, 19 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
+| **Temps total estimé** | ≈ 15 h : la fiche ≈ 1 h 05 (ses ✋ et ses mini-exemples compris), exercices ≈ 13 h, 19 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0A (classes Python, `rng.permutation`, pytest) · 0B (polynômes, sommes) · ch. 1 (généralisation, hyperparamètre, apprentissage supervisé) · ch. 2 (moyenne, écart-type, loi de Bernoulli, tirage sans remise, bootstrap, erreur type) · ch. 3 (accuracy, matrice de confusion) · ch. 5 (descente de gradient) · ch. 7 (centroïde le plus proche, plus proche voisin, seuil de moindre coût) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `model_selection.py` : `train_test_split` (8.13), `kfold_indices` (8.14), `stratified_kfold_indices` (8.21), `clone` et `cross_val_score` (8.22). Tous les chapitres suivants évaluent leurs modèles avec ces fonctions ; le MP2 utilise `kfold_indices` et `clone` |

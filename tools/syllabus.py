@@ -161,7 +161,19 @@ def reading_minutes(ch: dict, root: Path = ROOT) -> int:
     reading = ch.get("reading_minutes", 0)
     if not (ch.get("book") or {}).get("chapter"):
         return reading
+    if converted(ch, root):            # the sheet is the course: the book is optional reading (AMELIORATIONS §2.6)
+        return fiche_minutes(ch, root)
     return max(reading - FICHE_MINUTES, 0) + fiche_minutes(ch, root)
+
+
+CONVERTED_MARK = "Si tu lis Glassner"
+
+
+def converted(ch: dict, root: Path = ROOT) -> bool:
+    """A chapter converted by the pedagogical pass (session 80): its sheet ends with the folded annex
+    « Si tu lis Glassner », and the book no longer counts in its study time."""
+    path = root / "chapitres" / ch.get("dir", "") / "01_fiche.md"
+    return path.exists() and CONVERTED_MARK in path.read_text(encoding="utf-8")
 
 
 def minutes_of(ch: dict) -> dict:

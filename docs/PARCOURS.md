@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2030 | 655 h | 0 (0,0 h) | 153 h | 93 h | **902 h** |
-| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 124 h | 93 h | **545 h** |
-| [Parcours orienté maths](#maths) | 814 | 309 h | 9 (0,4 h) | 153 h | 93 h | **556 h** |
-| [Parcours orienté code](#code) | 892 | 456 h | 186 (19 h) | 153 h | 93 h | **722 h** |
+| [Parcours complet](#complet) | 2030 | 655 h | 0 (0,0 h) | 122 h | 93 h | **870 h** |
+| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 102 h | 93 h | **523 h** |
+| [Parcours orienté maths](#maths) | 814 | 309 h | 9 (0,4 h) | 122 h | 93 h | **524 h** |
+| [Parcours orienté code](#code) | 892 | 456 h | 186 (19 h) | 122 h | 93 h | **690 h** |
 
-À 10 h par semaine : complet ≈ 90 semaines, rapide ≈ 54 semaines.
+À 10 h par semaine : complet ≈ 87 semaines, rapide ≈ 52 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2030 exercices, 655 h d'exercices, ≈ 902 h au total.**
+**2030 exercices, 655 h d'exercices, ≈ 870 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1312 exercices, 320 h d'exercices, ≈ 545 h au total.**
+**1312 exercices, 320 h d'exercices, ≈ 523 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -212,7 +212,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**814 exercices, 309 h d'exercices, ≈ 556 h au total.**
+**814 exercices, 309 h d'exercices, ≈ 524 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -299,7 +299,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**892 exercices, 456 h d'exercices, ≈ 722 h au total.**
+**892 exercices, 456 h d'exercices, ≈ 690 h au total.**
 
 ### Partie 0 · Prérequis
 

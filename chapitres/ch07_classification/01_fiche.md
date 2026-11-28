@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 7 « Classification », p. 266-308 (§7.1 à §7.6.1) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 20 h : lecture ≈ 3,8 h (fiche ≈ 1 h 10 à 125 mots/min, le reste pour les 43 pages du volume si tu les lis), exercices ≈ 15,2 h hors facultatifs, 19 flashcards ≈ 0,6 h ; parcours rapide ≈ 13 h |
+| **Temps total estimé** | ≈ 17 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 15 h, 19 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0A (classes Python : `__init__`, attributs, méthodes ; broadcasting et réductions par axe ; `rng.choice`) · 0B (norme, produit scalaire, distance euclidienne, coefficient binomial) · ch. 1 (apprentissage supervisé et non supervisé, hyperparamètre) · ch. 2 (moyenne, écart-type, z-score, loi normale) · ch. 3 (matrice de confusion, precision, recall, seuil) · ch. 4 (règle de Bayes) · ch. 6 (entropie) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `cluster.py` : distances au carré vectorisées, classifieur du centroïde le plus proche, k-means++, classe `KMeans`, silhouette (7.13, 7.14, 7.25, 7.26, 7.28) · `multiclass.py` : `OneVsRestClassifier` et `OneVsOneClassifier` autour de n'importe quel classifieur binaire (7.22, 7.23), réutilisés aux ch. 10 et 13. Ce sont les premières classes « à la scikit-learn » du workbook : `fit` renvoie `self`, les attributs appris finissent par `_` |

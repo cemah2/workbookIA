@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 10 « Neurons », p. 375-392 (§10.1 à §10.4) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 12,5 h : lecture ≈ 1,75 h (fiche ≈ 45 min à 125 mots/min, le reste pour les 18 pages du volume si tu les lis), exercices ≈ 10,2 h, 19 flashcards ≈ 0,6 h ; parcours rapide ≈ 7 h |
+| **Temps total estimé** | ≈ 12 h : la fiche ≈ 45 min (ses ✋ et ses mini-exemples compris), exercices ≈ 10 h, 19 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0A (classes Python, docstrings au format NumPy, doctest, pytest) · 0B (produit scalaire, norme, droites, produit de matrices) · ch. 3 (matrice de confusion, accuracy) · ch. 5 (dérivée, descente de gradient) · ch. 7 (frontière de décision, centroïde le plus proche, un-contre-tous et un-contre-un) · ch. 8 (découpage entraînement et test, validation) · ch. 9 (pénalité L2 sur les poids) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `perceptron.py` : `sign_step` et `add_bias_column` (10.12), `neuron_forward` (10.14), la classe `Perceptron` (10.21) ; elle se combine avec `multiclass.py` (ch. 7) en 10.24. Les chapitres de réseaux (16 à 18) partent de ce neurone |

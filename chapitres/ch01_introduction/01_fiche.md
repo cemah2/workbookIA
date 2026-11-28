@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 1 « An Introduction to Machine Learning and Deep Learning », p. 1-45 (§1.1 à §1.8) ; lecture facultative, voir l'annexe 📖 en fin de fiche |
-| **Temps total estimé** | ≈ 14 h : lecture ≈ 3,8 h (la fiche ≈ 1 h, ses ✋ et ses mini-exemples sur papier, le chapitre d'origine si tu l'as), exercices ≈ 9,5 h, 20 flashcards ≈ 0,7 h |
+| **Temps total estimé** | ≈ 11 h : la fiche ≈ 55 min (ses ✋ et ses mini-exemples compris), exercices ≈ 9,5 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0A (Python, pandas, NumPy, matplotlib) et 0B (vecteurs et distances, droites, moyenne mobile, loss) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module : c'est un chapitre de découverte. Ton premier code d'apprentissage (1.16) s'écrit directement dans le notebook. |

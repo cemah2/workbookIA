@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 5 « Curves and Surfaces », p. 205-230 (§5.1 à §5.4) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 14 h : lecture ≈ 2,5 h (fiche ≈ 55 min à 125 mots/min, le reste pour les 26 pages du volume si tu les lis), exercices ≈ 10,8 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 6,5 h |
+| **Temps total estimé** | ≈ 12 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 11 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0B (dérivée, règles de dérivation, règle de la chaîne, variations, dérivées partielles, gradient, lignes de niveau, un pas de descente de gradient, norme et produit scalaire) · ch. 1 (learning rate et boucle d'entraînement, 1.16 et 1.17 ; série des taches solaires et moyenne mobile, 1.12) · ch. 2 (loi normale) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `calculus.py` : 6 fonctions (dérivées première et seconde numériques, gradient numérique, descente de gradient, extrema d'une courbe échantillonnée, nature d'un point critique), écrites dans le notebook (5.11, 5.14, 5.15, 5.18, 5.24) ; elles resservent au ch. 18 (vérifier une rétropropagation) et au ch. 19 (les optimiseurs et leurs trajectoires) |

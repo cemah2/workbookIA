@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 12 « Data Preparation », p. 431-487 (§12.1 à §12.10) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 22 h : lecture ≈ 4,9 h (fiche ≈ 70 min à 125 mots/min, le reste pour les 57 pages du volume si tu les lis), exercices ≈ 16,4 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 13 h |
+| **Temps total estimé** | ≈ 18 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 16 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0A (pandas, classes Python) · 0B (produit scalaire, norme, transposée ; $\mathrm{Var}(aX + b)$) · ch. 2 (moyenne, écart-type, quartiles, z-score, covariance) · ch. 5 (descente de gradient) · ch. 7 (distances) · ch. 8 (validation croisée, fuite de données) · ch. 9 (Ridge) · ch. 11 (moyenne incrémentale) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `preprocessing.py` : `StandardScaler` (12.16), `MinMaxScaler` (12.17), `SimpleImputer` (12.18), `OrdinalEncoder` et `OneHotEncoder` (12.26), `PCA` (12.27). Les ch. 22 à 24 réutiliseront tes scalers (*objets qui mettent à l'échelle*) |

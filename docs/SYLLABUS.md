@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2030 exercices** · **≈ 902 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2030 exercices** · **≈ 870 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -36,21 +36,21 @@
 |---|---|---|---|---|---|---|
 | [0A](#ch-0a) | Python, notebooks et outils | — | 84 | 26 h | 2 | `_example`, `utils` |
 | [0B](#ch-0b) | Maths du lycée au ML | — | 74 | 20 h | 2 | `linalg_basics` |
-| [1](#ch-1) | Introduction au machine learning et au deep learning | V1 ch. 1 | 43 | 14 h | 1 | — |
-| [2](#ch-2) | Hasard et statistiques de base | V1 ch. 2 | 52 | 18 h | 2 | `stats` |
-| [3](#ch-3) | Probabilités et mesure de la qualité | V1 ch. 3 | 49 | 19 h | 2 | `metrics` |
-| [4](#ch-4) | Règle de Bayes | V1 ch. 4 | 43 | 16 h | 1 | `bayes` |
-| [5](#ch-5) | Courbes et surfaces | V1 ch. 5 | 42 | 14 h | 1 | `calculus` |
-| [6](#ch-6) | Théorie de l'information | V1 ch. 6 | 46 | 17 h | 1 | `info` |
+| [1](#ch-1) | Introduction au machine learning et au deep learning | V1 ch. 1 | 43 | 11 h | 1 | — |
+| [2](#ch-2) | Hasard et statistiques de base | V1 ch. 2 | 52 | 15 h | 2 | `stats` |
+| [3](#ch-3) | Probabilités et mesure de la qualité | V1 ch. 3 | 49 | 16 h | 2 | `metrics` |
+| [4](#ch-4) | Règle de Bayes | V1 ch. 4 | 43 | 13 h | 1 | `bayes` |
+| [5](#ch-5) | Courbes et surfaces | V1 ch. 5 | 42 | 12 h | 1 | `calculus` |
+| [6](#ch-6) | Théorie de l'information | V1 ch. 6 | 46 | 15 h | 1 | `info` |
 | [CP1](#ch-cp1) | Checkpoint I — Fondations | — | 14 | 11 h |  | — |
-| [7](#ch-7) | Classification | V1 ch. 7 | 49 | 20 h | 2 | `cluster`, `multiclass` |
-| [8](#ch-8) | Entraînement et test | V1 ch. 8 | 47 | 16 h | 1 | `model_selection` |
-| [9](#ch-9) | Overfitting et underfitting | V1 ch. 9 | 50 | 17 h | 2 | `linear` |
-| [10](#ch-10) | Neurones | V1 ch. 10 | 41 | 13 h | 1 | `perceptron` |
+| [7](#ch-7) | Classification | V1 ch. 7 | 49 | 17 h | 2 | `cluster`, `multiclass` |
+| [8](#ch-8) | Entraînement et test | V1 ch. 8 | 47 | 15 h | 1 | `model_selection` |
+| [9](#ch-9) | Overfitting et underfitting | V1 ch. 9 | 50 | 15 h | 2 | `linear` |
+| [10](#ch-10) | Neurones | V1 ch. 10 | 41 | 12 h | 1 | `perceptron` |
 | [11](#ch-11) | Apprentissage et raisonnement | V1 ch. 11 | 46 | 13 h | 1 | `bandit` |
 | [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 13 h |  | — |
-| [12](#ch-12) | Préparation des données | V1 ch. 12 | 53 | 22 h | 2 | `preprocessing` |
-| [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 27 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
+| [12](#ch-12) | Préparation des données | V1 ch. 12 | 53 | 18 h | 2 | `preprocessing` |
+| [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 24 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
 | [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 20 h | 2 | `ensemble` |
 | [15](#ch-15) | scikit-learn | V1 ch. 15 | 51 | 22 h | 2 | — |
 | [CP3](#ch-cp3) | Checkpoint III — ML classique | — | 14 | 11 h |  | — |
@@ -88,24 +88,24 @@
 | Partie | 🧠 | 🔁 | ✏️ | ∂ | 🔨 | 📦 | 🔬 | 🔮 | 🐛 | 📈 | 🧮 | 🗣️ | ⚖️ | 📄 | 🎨 | 🏆 | 💼 | 🛠️ | Total | Temps d'étude |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 46 h |
-| I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 110 h |
-| II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 92 h |
-| III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 103 h |
+| I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 93 h |
+| II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
+| III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 96 h |
 | IV · Réseaux | 59 | 15 | 30 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **246** | 113 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **251** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2030** | **902 h** |
+| **Total** | **448** | **114** | **251** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2030** | **870 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2030 | 655 h | 902 h | 100 % |
-| Rapide | 1312 | 320 h | 545 h | 60 % |
-| Maths | 814 | 309 h | 556 h | 62 % |
-| Code | 892 | 456 h | 722 h | 80 % |
+| Complet | 2030 | 655 h | 870 h | 100 % |
+| Rapide | 1312 | 320 h | 523 h | 60 % |
+| Maths | 814 | 309 h | 524 h | 60 % |
+| Code | 892 | 456 h | 690 h | 79 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -280,52 +280,52 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 |---|---|---|---|
 | 1–3 | 5 oct. 2026 → 25 oct. 2026 | 0A · Python, notebooks et outils | 26 h |
 | 3–5 | 19 oct. 2026 → 8 nov. 2026 | 0B · Maths du lycée au ML | 20 h |
-| 5–6 | 2 nov. 2026 → 15 nov. 2026 | 1 · Introduction au machine learning et au deep learning | 14 h |
-| 6–8 | 9 nov. 2026 → 29 nov. 2026 | 2 · Hasard et statistiques de base | 18 h |
-| 8–10 | 23 nov. 2026 → 13 déc. 2026 | 3 · Probabilités et mesure de la qualité | 19 h |
-| 10–12 | 7 déc. 2026 → 27 déc. 2026 | 4 · Règle de Bayes | 16 h |
-| 12–13 | 21 déc. 2026 → 3 janv. 2027 | 5 · Courbes et surfaces | 14 h |
-| 13–15 | 28 déc. 2026 → 17 janv. 2027 | 6 · Théorie de l'information | 17 h |
-| 15–16 | 11 janv. 2027 → 24 janv. 2027 | CP1 · Checkpoint I — Fondations | 11 h |
-| 16–18 | 18 janv. 2027 → 7 févr. 2027 | 7 · Classification | 20 h |
-| 18–20 | 1 févr. 2027 → 21 févr. 2027 | 8 · Entraînement et test | 16 h |
-| 20–21 | 15 févr. 2027 → 28 févr. 2027 | 9 · Overfitting et underfitting | 17 h |
-| 21–23 | 22 févr. 2027 → 14 mars 2027 | 10 · Neurones | 13 h |
-| 23–24 | 8 mars 2027 → 21 mars 2027 | 11 · Apprentissage et raisonnement | 13 h |
-| 24–25 | 15 mars 2027 → 28 mars 2027 | CP2 · Checkpoint II — Concepts | 13 h |
-| 25–27 | 22 mars 2027 → 11 avr. 2027 | 12 · Préparation des données | 22 h |
-| 27–30 | 5 avr. 2027 → 2 mai 2027 | 13 · Classifieurs | 27 h |
-| 30–32 | 26 avr. 2027 → 16 mai 2027 | 14 · Ensembles | 20 h |
-| 32–34 | 10 mai 2027 → 30 mai 2027 | 15 · scikit-learn | 22 h |
-| 34–36 | 24 mai 2027 → 13 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
-| 36–37 | 7 juin 2027 → 20 juin 2027 | 16 · Réseaux feed-forward | 13 h |
-| 37–38 | 14 juin 2027 → 27 juin 2027 | 17 · Fonctions d'activation | 15 h |
-| 38–41 | 21 juin 2027 → 18 juil. 2027 | 18 · Rétropropagation | 27 h |
-| 41–43 | 12 juil. 2027 → 1 août 2027 | 19 · Optimiseurs | 21 h |
-| 43–46 | 26 juil. 2027 → 22 août 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
-| 46–47 | 16 août 2027 → 29 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 47–50 | 23 août 2027 → 19 sept. 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 50–52 | 13 sept. 2027 → 3 oct. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
-| 52–54 | 27 sept. 2027 → 17 oct. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
-| 54–57 | 11 oct. 2027 → 7 nov. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 57–58 | 1 nov. 2027 → 14 nov. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 58–61 | 8 nov. 2027 → 5 déc. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 61–64 | 29 nov. 2027 → 26 déc. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 64–66 | 20 déc. 2027 → 9 janv. 2028 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 66–68 | 3 janv. 2028 → 23 janv. 2028 | 28 · Applications créatives | 20 h |
-| 68–69 | 17 janv. 2028 → 30 janv. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 69–71 | 24 janv. 2028 → 13 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 73–74 | 21 févr. 2028 → 5 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 74–77 | 28 févr. 2028 → 26 mars 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 77–79 | 20 mars 2028 → 9 avr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 79–81 | 3 avr. 2028 → 23 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 81–83 | 17 avr. 2028 → 7 mai 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 83–84 | 1 mai 2028 → 14 mai 2028 | B7 · Du notebook à la production | 18 h |
-| 84–87 | 8 mai 2028 → 4 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 87–91 | 29 mai 2028 → 2 juil. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 5–6 | 2 nov. 2026 → 15 nov. 2026 | 1 · Introduction au machine learning et au deep learning | 11 h |
+| 6–8 | 9 nov. 2026 → 29 nov. 2026 | 2 · Hasard et statistiques de base | 15 h |
+| 8–9 | 23 nov. 2026 → 6 déc. 2026 | 3 · Probabilités et mesure de la qualité | 16 h |
+| 9–11 | 30 nov. 2026 → 20 déc. 2026 | 4 · Règle de Bayes | 13 h |
+| 11–12 | 14 déc. 2026 → 27 déc. 2026 | 5 · Courbes et surfaces | 12 h |
+| 12–13 | 21 déc. 2026 → 3 janv. 2027 | 6 · Théorie de l'information | 15 h |
+| 13–14 | 28 déc. 2026 → 10 janv. 2027 | CP1 · Checkpoint I — Fondations | 11 h |
+| 14–16 | 4 janv. 2027 → 24 janv. 2027 | 7 · Classification | 17 h |
+| 16–18 | 18 janv. 2027 → 7 févr. 2027 | 8 · Entraînement et test | 15 h |
+| 18–19 | 1 févr. 2027 → 14 févr. 2027 | 9 · Overfitting et underfitting | 15 h |
+| 19–20 | 8 févr. 2027 → 21 févr. 2027 | 10 · Neurones | 12 h |
+| 20–21 | 15 févr. 2027 → 28 févr. 2027 | 11 · Apprentissage et raisonnement | 13 h |
+| 21–23 | 22 févr. 2027 → 14 mars 2027 | CP2 · Checkpoint II — Concepts | 13 h |
+| 23–25 | 8 mars 2027 → 28 mars 2027 | 12 · Préparation des données | 18 h |
+| 25–27 | 22 mars 2027 → 11 avr. 2027 | 13 · Classifieurs | 24 h |
+| 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 20 h |
+| 29–31 | 19 avr. 2027 → 9 mai 2027 | 15 · scikit-learn | 22 h |
+| 31–32 | 3 mai 2027 → 16 mai 2027 | CP3 · Checkpoint III — ML classique | 11 h |
+| 32–34 | 10 mai 2027 → 30 mai 2027 | 16 · Réseaux feed-forward | 13 h |
+| 34–35 | 24 mai 2027 → 6 juin 2027 | 17 · Fonctions d'activation | 15 h |
+| 35–38 | 31 mai 2027 → 27 juin 2027 | 18 · Rétropropagation | 27 h |
+| 38–40 | 21 juin 2027 → 11 juil. 2027 | 19 · Optimiseurs | 21 h |
+| 40–42 | 5 juil. 2027 → 25 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
+| 42–44 | 19 juil. 2027 → 8 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 44–47 | 2 août 2027 → 29 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
+| 47–49 | 23 août 2027 → 12 sept. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
+| 49–51 | 6 sept. 2027 → 26 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
+| 51–54 | 20 sept. 2027 → 17 oct. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
+| 54–55 | 11 oct. 2027 → 24 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 58–61 | 8 nov. 2027 → 5 déc. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 61–63 | 29 nov. 2027 → 19 déc. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 63–65 | 13 déc. 2027 → 2 janv. 2028 | 28 · Applications créatives | 20 h |
+| 65–66 | 27 déc. 2027 → 9 janv. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 66–68 | 3 janv. 2028 → 23 janv. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 68–69 | 17 janv. 2028 → 30 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 73–76 | 21 févr. 2028 → 19 mars 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 76–78 | 13 mars 2028 → 2 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 78–80 | 27 mars 2028 → 16 avr. 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 80–81 | 10 avr. 2028 → 23 avr. 2028 | B7 · Du notebook à la production | 18 h |
+| 81–83 | 17 avr. 2028 → 7 mai 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 83–87 | 1 mai 2028 → 4 juin 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 91 (2 juil. 2028), soit environ 1,8 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 87 (4 juin 2028), soit environ 1,7 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -651,7 +651,7 @@ Chapitre-cours sans équivalent dans le livre : 01_fiche.md tient lieu de cours 
 | **Livre** | vol. 1, ch. 1 « An Introduction to Machine Learning and Deep Learning », p. 1-45 |
 | **Dossier** | `chapitres/ch01_introduction/` |
 | **Exercices** | 43 : 🧠 11 · 🔁 3 · ✏️ 4 · 🔨 3 · 📦 7 · 🔬 2 · 🔮 2 · 🐛 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **14 h** (lecture 3,8 h, exercices 9,5 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **11 h** (lecture 0,9 h, exercices 9,5 h, 20 flashcards 0,7 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 0B, 0A, 0B |
 | **Compétence 🛠️** | Lire une data card (provenance, licence, biais, limites) avant d'utiliser un dataset |
@@ -670,7 +670,7 @@ Premier tour d'horizon : ce que veut dire « apprendre à partir d'exemples », 
 
 **Sections du livre couvertes** : 19 sections et sous-sections, toutes couvertes (§1.1 à §1.8 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,4 h) : 10 sections sur 19 ; sections laissées de côté : §1.3, §1.3.2, §1.4, §1.4.1, §1.4.2, §1.4.3, §1.5, §1.6, §1.8.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 0,9 h) : 10 sections sur 19 ; sections laissées de côté : §1.3, §1.3.2, §1.4, §1.4.1, §1.4.2, §1.4.3, §1.5, §1.6, §1.8.
 
 **Notions enseignées** : vocabulaire du machine learning ; boucle d'entraînement ; learning rate ; généralisation ; jeu de test ; familles d'apprentissage ; fils rouges du workbook ; panorama 2026
 
@@ -753,7 +753,7 @@ Chapitre d'introduction conceptuel : composition volontairement allégée par ra
 | **Livre** | vol. 1, ch. 2 « Randomness and Basic Statistics », p. 46-96 |
 | **Dossier** | `chapitres/ch02_stats/` |
 | **Exercices** | 52 : 🧠 12 · 🔁 3 · ✏️ 7 · ∂ 1 · 🔨 8 · 📦 2 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **18 h** (lecture 4,5 h, exercices 13 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **15 h** (lecture 1,2 h, exercices 13 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 1, 0A, 0B |
 | **Compétence 🛠️** | Écrire une docstring au format NumPy et un test pytest de cas limite |
@@ -772,7 +772,7 @@ Le vocabulaire statistique qu'on retrouve partout en machine learning : tendance
 
 **Sections du livre couvertes** : 21 sections et sous-sections, toutes couvertes (§2.1 à §2.9 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,6 h) : 9 sections sur 21 ; sections laissées de côté : §2.1, §2.2.1, §2.3, §2.3.1, §2.3.3, §2.3.4, §2.3.5, §2.4, §2.4.1, §2.5.3, §2.7, §2.9.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 9 sections sur 21 ; sections laissées de côté : §2.1, §2.2.1, §2.3, §2.3.1, §2.3.3, §2.3.4, §2.3.5, §2.4, §2.4.1, §2.5.3, §2.7, §2.9.
 
 **Notions enseignées** : statistiques descriptives ; variance et ddof ; percentiles ; z-score ; lois usuelles ; espérance ; i.i.d. ; échantillonnage avec ou sans remise ; tirage catégoriel ; bootstrap ; intervalle de confiance ; grande dimension ; covariance ; corrélation ; matrice de covariance ; matrice de corrélation ; reproductibilité (graine)
 
@@ -886,7 +886,7 @@ Composition standard respectée (🧠 12, 🔁 3, ✏️/∂ 8, 🔨/📦 10, �
 | **Livre** | vol. 1, ch. 3 « Probability », p. 97-152 |
 | **Dossier** | `chapitres/ch03_probabilites/` |
 | **Exercices** | 49 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 7 · 📦 2 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **19 h** (lecture 4,8 h, exercices 13 h, 30 flashcards 1,0 h) |
+| **Temps d'étude** | **16 h** (lecture 1,2 h, exercices 13 h, 30 flashcards 1,0 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 2, 0B, 0A |
 | **Compétence 🛠️** | Lire la documentation officielle de scikit-learn (paramètres, conventions, version) avant d'utiliser une fonction |
@@ -905,7 +905,7 @@ Les probabilités simples, conditionnelles, jointes et marginales, vues comme de
 
 **Sections du livre couvertes** : 19 sections et sous-sections, toutes couvertes (§3.1 à §3.8 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,7 h) : 13 sections sur 19 ; sections laissées de côté : §3.2, §3.3, §3.4, §3.5, §3.6, §3.7.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 13 sections sur 19 ; sections laissées de côté : §3.2, §3.3, §3.4, §3.5, §3.6, §3.7.
 
 **Notions enseignées** : probabilité conditionnelle ; probabilité jointe ; probabilité marginale ; table de contingence ; matrice de confusion ; accuracy ; precision ; recall ; spécificité ; F1 ; F-beta ; moyennes macro/micro/pondérée ; MCC ; balanced accuracy ; prévalence (base rate) ; seuil de décision ; courbe ROC ; AUC ; courbe precision-recall ; average precision ; calibration ; score de Brier
 
@@ -1014,7 +1014,7 @@ Chapitre dense : composition standard respectée (🧠 12, 🔁 3, ✏️/∂ 8,
 | **Livre** | vol. 1, ch. 4 « Bayes Rule », p. 153-204 |
 | **Dossier** | `chapitres/ch04_bayes/` |
 | **Exercices** | 43 : 🧠 10 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 4 · 📦 2 · 🔬 3 · 🔮 2 · 🐛 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **16 h** (lecture 4,4 h, exercices 11 h, 18 flashcards 0,6 h) |
+| **Temps d'étude** | **13 h** (lecture 1,0 h, exercices 11 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 3, 0B |
 | **Compétence 🛠️** | Refactoriser du code copié-collé en une fonction documentée et testée |
@@ -1033,7 +1033,7 @@ Deux façons de penser les probabilités (fréquentiste et bayésienne), puis la
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§4.1 à §4.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,0 h) : 8 sections sur 14 ; sections laissées de côté : §4.1, §4.2, §4.2.1, §4.2.2, §4.3, §4.6.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 8 sections sur 14 ; sections laissées de côté : §4.1, §4.2, §4.2.1, §4.2.2, §4.3, §4.6.2.
 
 **Notions enseignées** : règle de Bayes ; prior ; vraisemblance ; évidence ; posterior ; mise à jour séquentielle ; hypothèses multiples ; log-probabilités ; underflow ; loi Beta (intuition) ; MAP ; intervalle de crédibilité ; fréquentisme contre bayésianisme
 
@@ -1125,7 +1125,7 @@ Composition standard (🧠 10, 🔁 3, ✏️/∂ 8, 🔨/📦 6, 🔬 3, 🔮 2
 | **Livre** | vol. 1, ch. 5 « Curves and Surfaces », p. 205-230 |
 | **Dossier** | `chapitres/ch05_courbes/` |
 | **Exercices** | 42 : 🧠 10 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **14 h** (lecture 2,6 h, exercices 11 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **12 h** (lecture 1,0 h, exercices 11 h, 20 flashcards 0,7 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 4, 2, 0B |
 | **Compétence 🛠️** | Écrire des tests de propriétés paramétrés (pytest.mark.parametrize) |
@@ -1144,7 +1144,7 @@ Les outils de géométrie qui font apprendre les réseaux : courbes régulières
 
 **Sections du livre couvertes** : 4 sections et sous-sections, toutes couvertes (§5.1 à §5.4 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,2 h) : 3 sections sur 4 ; sections laissées de côté : §5.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 3 sections sur 4 ; sections laissées de côté : §5.2.
 
 **Notions enseignées** : dérivée numérique ; différence centrée ; choix du pas h ; dérivée seconde ; extrema locaux et globaux ; gradient numérique ; descente de gradient ; montée de gradient ; learning rate ; points critiques ; point selle ; lignes de niveau ; autograd (aperçu)
 
@@ -1236,7 +1236,7 @@ Chapitre court dans le livre (26 pages, 4 sections sans sous-sections) mais cent
 | **Livre** | vol. 1, ch. 6 « Information Theory », p. 231-264 |
 | **Dossier** | `chapitres/ch06_information/` |
 | **Exercices** | 46 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **17 h** (lecture 3,2 h, exercices 13 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **15 h** (lecture 1,0 h, exercices 13 h, 25 flashcards 0,8 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 5, 3, 0B |
 | **Compétence 🛠️** | Mesurer avant d'optimiser : chronométrer du code (time.perf_counter, timeit) et comparer des implémentations |
@@ -1255,7 +1255,7 @@ Mesurer l'information au sens de Shannon : la surprise d'un événement en bits,
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§6.1 à §6.9 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,4 h) : 9 sections sur 14 ; sections laissées de côté : §6.1, §6.1.1, §6.2, §6.2.1, §6.2.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 9 sections sur 14 ; sections laissées de côté : §6.1, §6.1.1, §6.2, §6.2.1, §6.2.2.
 
 **Notions enseignées** : information de Shannon ; bits et nats ; codes de longueur fixe ; codes adaptatifs ; code de Huffman ; entropie ; cross-entropy ; divergence KL ; divergence de Jensen-Shannon ; lissage de Laplace ; log loss ; perplexité ; entropie conditionnelle
 
@@ -1418,7 +1418,7 @@ Extensions : Modèle de bigrammes de caractères (contexte local, ch. 6) : gain 
 | **Livre** | vol. 1, ch. 7 « Classification », p. 266-308 |
 | **Dossier** | `chapitres/ch07_classification/` |
 | **Exercices** | 49 : 🧠 11 · 🔁 3 · ✏️ 4 · ∂ 3 · 🔨 7 · 📦 3 · 🔬 4 · 🔮 3 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **20 h** (lecture 3,8 h, exercices 15 h, 19 flashcards 0,6 h) |
+| **Temps d'étude** | **17 h** (lecture 1,2 h, exercices 15 h, 19 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 6, 4, 0B |
 | **Compétence 🛠️** | Lire la documentation officielle et les notes de version d'une classe scikit-learn (KMeans) |
@@ -1437,7 +1437,7 @@ Premier chapitre « machine learning » : on apprend à parler de classes, de fr
 
 **Sections du livre couvertes** : 10 sections et sous-sections, toutes couvertes (§7.1 à §7.6 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,3 h) : 8 sections sur 10 ; sections laissées de côté : §7.1, §7.6.1.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 8 sections sur 10 ; sections laissées de côté : §7.1, §7.6.1.
 
 **Notions enseignées** : classification binaire et multi-classe ; frontière de décision ; politique de seuil ; un-contre-tous (OvR) ; un-contre-un (OvO) ; classifieur du centroïde le plus proche ; k-means (Lloyd) ; k-means++ ; inertie ; coefficient de silhouette ; DBSCAN et HDBSCAN (usage) ; malédiction de la dimension ; concentration des distances
 
@@ -1565,7 +1565,7 @@ Le livre annonce explicitement qu'il ne présente aucun algorithme dans ce chapi
 | **Livre** | vol. 1, ch. 8 « Training and Testing », p. 310-336 |
 | **Dossier** | `chapitres/ch08_train_test/` |
 | **Exercices** | 47 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 1 · 🔨 6 · 📦 2 · 🔬 4 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **16 h** (lecture 2,8 h, exercices 13 h, 19 flashcards 0,6 h) |
+| **Temps d'étude** | **15 h** (lecture 1,1 h, exercices 13 h, 19 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 7, 5 |
 | **Compétence 🛠️** | Écrire ses propres tests unitaires pytest (propriétés d'un découpage) |
@@ -1583,7 +1583,7 @@ Comment savoir si un modèle a vraiment appris ? Le chapitre décrit la boucle d
 
 **Sections du livre couvertes** : 8 sections et sous-sections, toutes couvertes (§8.1 à §8.6 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,5 h) : 7 sections sur 8 ; sections laissées de côté : §8.1.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 7 sections sur 8 ; sections laissées de côté : §8.1.
 
 **Notions enseignées** : boucle d'entraînement ; epoch ; raccourcis appris ; jeu de test ; fuite de données ; jeu de validation ; recherche d'hyperparamètres ; validation croisée k-fold ; k-fold stratifiée ; clone ; cross_val_score ; erreur type d'un score ; GroupKFold et TimeSeriesSplit (usage) ; test par permutation ; p-valeur
 
@@ -1681,7 +1681,7 @@ Ajouts à l'esquisse mylearn : clone() (nécessaire à cross_val_score ; c'est a
 | **Livre** | vol. 1, ch. 9 « Overfitting and Underfitting », p. 338-373 |
 | **Dossier** | `chapitres/ch09_overfitting/` |
 | **Exercices** | 50 : 🧠 11 · 🔁 3 · ✏️ 4 · ∂ 3 · 🔨 8 · 📦 3 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **17 h** (lecture 3,4 h, exercices 13 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **15 h** (lecture 1,1 h, exercices 13 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 8, 6, 2 |
 | **Compétence 🛠️** | Refactoriser un code d'expérience copié-collé en fonction paramétrée, documentée et testée |
@@ -1700,7 +1700,7 @@ Un modèle peut trop peu apprendre (underfitting) ou apprendre les détails du h
 
 **Sections du livre couvertes** : 13 sections et sous-sections, toutes couvertes (§9.1 à §9.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,3 h) : 7 sections sur 13 ; sections laissées de côté : §9.1, §9.2.1, §9.6.2, §9.6.3, §9.6.4, §9.7.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 7 sections sur 13 ; sections laissées de côté : §9.1, §9.2.1, §9.6.2, §9.6.3, §9.6.4, §9.7.
 
 **Notions enseignées** : overfitting ; underfitting ; courbes de validation ; courbes d'apprentissage ; early stopping (patience) ; régularisation L2 (Ridge) ; régularisation L1 (Lasso) ; seuillage doux ; moindres carrés ; MAE ; R² ; features polynomiales ; décomposition biais-variance ; ajustement bayésien d'une droite ; double descente
 
@@ -1817,7 +1817,7 @@ Chapitre dense : 11 🔨/📦 (> 10) car linear.py porte 9 fonctions/classes et 
 | **Livre** | vol. 1, ch. 10 « Neurons », p. 375-392 |
 | **Dossier** | `chapitres/ch10_neurones/` |
 | **Exercices** | 41 : 🧠 9 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **13 h** (lecture 1,8 h, exercices 10 h, 19 flashcards 0,6 h) |
+| **Temps d'étude** | **12 h** (lecture 0,8 h, exercices 10 h, 19 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 9, 7, 3 |
 | **Compétence 🛠️** | Écrire une docstring au format NumPy avec un exemple exécuté par doctest |
@@ -1835,7 +1835,7 @@ Du neurone biologique au neurone artificiel : le chapitre raconte comment une ce
 
 **Sections du livre couvertes** : 7 sections et sous-sections, toutes couvertes (§10.1 à §10.4 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,6 h) : 6 sections sur 7 ; sections laissées de côté : §10.1.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 0,8 h) : 6 sections sur 7 ; sections laissées de côté : §10.1.
 
 **Notions enseignées** : neurone biologique (modèle simplifié) ; neurone artificiel ; perceptron ; règle d'apprentissage du perceptron ; séparabilité linéaire ; XOR ; biais ; astuce du biais ; fonction d'activation ; convention des poids ; théorème de convergence du perceptron
 
@@ -2110,7 +2110,7 @@ Extensions : Validation croisée spatiale (folds par blocs géographiques) : le 
 | **Livre** | vol. 1, ch. 12 « Data Preparation », p. 431-487 |
 | **Dossier** | `chapitres/ch12_preparation/` |
 | **Exercices** | 53 : 🧠 11 · 🔁 3 · ✏️ 7 · ∂ 2 · 🔨 5 · 📦 8 · 🔬 2 · 🔮 2 · 🐛 2 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **22 h** (lecture 4,9 h, exercices 16 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **18 h** (lecture 1,2 h, exercices 16 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 11, 9, 5 |
 | **Compétence 🛠️** | Écrire une fonction de préparation documentée (docstring NumPy) et un test pytest qui prouve l'absence de fuite |
@@ -2129,7 +2129,7 @@ Avant tout apprentissage, les données doivent être nettoyées, encodées et mi
 
 **Sections du livre couvertes** : 22 sections et sous-sections, toutes couvertes (§12.1 à §12.10 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,1 h) : 17 sections sur 22 ; sections laissées de côté : §12.1, §12.9, §12.9.1, §12.9.2, §12.9.3.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 17 sections sur 22 ; sections laissées de côté : §12.1, §12.9, §12.9.1, §12.9.2, §12.9.3.
 
 **Notions enseignées** : standardisation ; normalisation min-max ; encodage ordinal ; one-hot encoding ; imputation ; valeurs aberrantes ; sélection de features ; PCA ; variance expliquée ; whitening ; transformation inverse ; samplewise/featurewise/elementwise ; fuite de données ; t-SNE ; UMAP ; matrice de covariance ; dates avec pandas (to_datetime, dt) ; merge et pivot_table ; SQL de base (sqlite3, pd.read_sql)
 
@@ -2268,7 +2268,7 @@ Composition : 🔨/📦 = 13 (> 10) : chapitre dense (22 sections et sous-sectio
 | **Livre** | vol. 1, ch. 13 « Classifiers », p. 488-538 |
 | **Dossier** | `chapitres/ch13_classifieurs/` |
 | **Exercices** | 56 : 🧠 12 · 🔁 3 · ✏️ 7 · ∂ 1 · 🔨 9 · 📦 5 · 🔬 4 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **27 h** (lecture 4,6 h, exercices 22 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **24 h** (lecture 1,2 h, exercices 22 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 12, 10, 6 |
 | **Compétence 🛠️** | Mesurer le temps d'exécution (timeit, perf_counter) et vectoriser une boucle NumPy |
@@ -2287,7 +2287,7 @@ Tour d'horizon des classifieurs classiques qui servent de baseline avant tout r�
 
 **Sections du livre couvertes** : 10 sections et sous-sections, toutes couvertes (§13.1 à §13.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,6 h) : toutes les sections.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : toutes les sections.
 
 **Notions enseignées** : kNN ; distances ; SVM ; marge ; noyau RBF ; astuce du noyau ; arbre de décision ; Gini ; entropie ; gain d'information ; arbre de régression ; élagage ; Naïve Bayes ; lissage de Laplace ; logsumexp ; régression logistique ; sigmoïde ; log-loss ; paramétrique vs non paramétrique ; TF-IDF (TfidfVectorizer)
 

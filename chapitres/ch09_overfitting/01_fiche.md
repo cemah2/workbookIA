@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 9 « Overfitting and Underfitting », p. 338-373 (§9.1 à §9.7) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 17 h : lecture ≈ 3,4 h (fiche ≈ 65 min à 125 mots/min, le reste pour les 36 pages du volume si tu les lis), exercices ≈ 13,2 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 11 h |
+| **Temps total estimé** | ≈ 15 h : la fiche ≈ 1 h 05 (ses ✋ et ses mini-exemples compris), exercices ≈ 13 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0B (dérivées partielles, minimum d'une fonction, valeur absolue) · ch. 2 (moyenne, variance et ddof, z-score) · ch. 5 (descente de gradient) · ch. 6 (cross-entropy) · ch. 8 (entraînement, validation et test, validation croisée, fuites, $R^2$, `PolyFit`) · ch. 4 (règle de Bayes), pour la seule section facultative 9.7 |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `linear.py` : `mean_squared_error`, `mean_absolute_error` et `r2_score` (9.14), `polynomial_features` (9.15), `LinearRegression` (9.16), `Ridge` (9.17), `soft_threshold` et `Lasso` (9.23), `bias_variance_decomposition` (9.24), et, facultatif, `bayes_line_posterior` (9.26). Le MP2 utilise les six premières ; le ch. 12 réutilise Ridge |
