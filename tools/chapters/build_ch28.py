@@ -21,8 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, bug_letters_mistakes, check_unique_keys, code, guarded, md,  # noqa: E402,F401
-                         paper_cells, part_cells, setup_cell, write_notebook)
+from chapter_kit import (STARS, Ex, Paper, Part, badge, bug_letters_mistakes, check_unique_keys, code, fold_checks,  # noqa: E402,F401
+                         guarded, md, paper_cells, part_cells, setup_cell, write_notebook)
 
 CHAPTER = "28"
 FOLDER = "chapitres/ch28_creatif"
@@ -79,7 +79,7 @@ PAPER = [
           "le max-pooling n'a pas de poids : ne compte que les convolutions et les couches denses": 21}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "VGG16 est un gros réseau, lent pour sa précision : ce n'est pas la raison",
                                            "C": "ImageNet contient des photos d'objets et d'animaux, pas des tableaux"})),
-        ("d", LETTER, '"B"', letters("B", {"A": "c'est le chiffre du livre, corrigé par la fiche (§28.2.1)",
+        ("d", LETTER, '"B"', letters("B", {"A": "un demi-million est un chiffre faux qui circule : relis le §28.2.1",
                                            "C": "14 millions est la taille de la base ImageNet complète, pas du jeu d'entraînement d'ILSVRC"})),
         ("e", WHOLE, "1000", r'''mistakes={"ImageNet-1k : le nom donne le nombre de classes": 21000}'''),
     ]),
@@ -88,7 +88,7 @@ PAPER = [
                                            "C": "le learning rate est un réglage, pas ce qu'on optimise"})),
         ("b", TF, "True", r'''mistakes={"monter sur a, c'est descendre sur −a : le gradient change de signe, le pas aussi": False}'''),
         ("c", LETTER, '"A"', letters("A", {"B": "c'est le deep dream qui part d'une photo, pas la visualisation d'un filtre",
-                                           "C": "relis le §28.2.2 : des valeurs tirées au hasard entre −1 et 1"})),
+                                           "C": "une image noire allume peu de filtres, et une ReLU éteinte ne laisse pas passer de gradient"})),
         ("d", LETTER, '"B"', letters("B", {"A": "l'optimiseur ne reçoit que ce qu'on veut modifier : l'image"})),
         ("e", TF, "True", r'''mistakes={"geler les poids coupe leur gradient, pas celui de l'image, qui a requires_grad=True": False}'''),
     ]),
@@ -139,19 +139,19 @@ PAPER = [
         ("c", TF, "True", r'''mistakes={"chaque coefficient est une somme sur les positions : l'ordre des termes ne compte pas": False}'''),
         ("d", LETTER, '"B"', letters("B", {"A": "G_ii additionne des carrés d'activations, pas des présences",
                                            "C": "G_ii additionne sur toutes les positions, pas seulement la plus forte"})),
-        ("e", TF, "False", r'''mistakes={"relis l'encadré ⚠️ « personne ne sait vraiment » du §28.4.6 : Li et coll. nomment cette mesure": True}'''),
+        ("e", TF, "False", r'''mistakes={"relis la fin du §28.4.1 : Li et coll. nomment cette mesure": True}'''),
     ]),
     Paper("28.Q8", "Loss de contenu : couches précoces ou profondes ?", [
         ("a", LETTER, '"A"', letters("A", {"B": "les couches précoces gardent les détails : la reconstruction est presque exacte"})),
         ("b", LETTER, '"B"', letters("B", {"A": "plus on va profond, plus la reconstruction s'éloigne des pixels"})),
-        ("c", LETTER, '"C"', letters("C", {"A": "c'est le choix du code de Chollet, pas celui du livre",
-                                           "B": "toutes les couches, c'est le choix du livre pour le style"})),
+        ("c", LETTER, '"C"', letters("C", {"A": "bloc 5, conv 2 est une couche profonde : elle ne garde que la disposition",
+                                           "B": "toutes les couches, c'est un choix de couches de style, pas de contenu"})),
         ("d", TF, "False", r'''mistakes={"Gatys et coll. prennent conv4_2, une couche profonde (fiche §28.4.3)": True}'''),
         ("e", LETTER, '"B"', letters("B", {"A": "le nombre de paramètres n'a rien à voir avec ce que la loss impose",
                                            "C": "le temps de calcul n'a rien à voir avec ce que la loss impose"})),
     ]),
     Paper("28.Q9", "Loss de style, poids relatifs et variation totale", [
-        ("a", LETTER, '"B"', letters("B", {"A": "relis le §28.4.5 : le livre prend le style sur toutes les convolutions"})),
+        ("a", LETTER, '"B"', letters("B", {"A": "une seule couche ne capte que les motifs de la taille de son champ récepteur"})),
         ("b", WHOLE, "round(1 / 0.025)", r'''mistakes={"refais la division : 1 divisé par 0,025": 25}'''),
         ("c", LETTER, '"C"', letters("C", {"A": "la variation totale compare chaque pixel à ses voisins, pas à une plage de couleurs",
                                            "B": "l'écart à la photo, c'est la loss de contenu"})),
@@ -159,7 +159,7 @@ PAPER = [
         ("e", TF, "False", r'''mistakes={"partir de la photo, c'est partir d'une image dont le contenu est déjà juste : c'est elle qui converge vite": True}'''),
     ]),
     Paper("28.Q10", "Générer du texte mot à mot : ce qu'implique « le mot le plus probable »", [
-        ("a", LETTER, '"A"', letters("A", {"B": "relis le §28.5 : « le mot suivant le plus probable »"})),
+        ("a", LETTER, '"A"', letters("A", {"B": "tirer au hasard, c'est échantillonner ; le glouton prend le maximum"})),
         ("b", TF, "False", r'''mistakes={"le glouton ne tire rien au hasard : même entrée, même sortie": True}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "un modèle mot à mot choisit dans son vocabulaire : il ne peut pas inventer de mot"})),
         ("d", TF, "False", r'''mistakes={"la couche de sortie a un neurone par mot du vocabulaire : rien d'autre ne peut sortir": True}'''),
@@ -256,19 +256,24 @@ import ch28_code  # noqa: E402
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 28.Q1 à 28.Q10, 28.R1 à 28.R3, 28.1, 28.2, 28.4 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rocket = " 🚀" if ex.id in ROCKETS else ""
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title}{rocket} | {ex.type} | {STARS[ex.stars]} | "
+            title = (ex.title.replace("|", "\\|") + (" 🚀" if ex.id in ROCKETS or ex.gpu else "")
+                     + (" (facultatif)" if ex.optional else ""))
+            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
                         f"{ex.minutes} |")
+    rows.append("| 0 | 28.Q1 à 28.Q10, 28.R1 à 28.R3, 28.1, 28.2, 28.4 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 28 · Applications créatives — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
-               "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
+        how = ("**Au parcours** : la mise en bouche, la partie A (les *hooks* et la montée de gradient sur l'image, "
+               "28.11 à 28.15), 📦 28.18 (la matrice de Gram, début de la partie C), la manipulation du décodage (début "
+               "de la partie D) et la partie 0, en fin de notebook, qui vérifie tes réponses courtes aux quiz, aux "
+               "rappels et aux exercices papier. **Atelier facultatif** : le deep dream (partie B), le transfert de "
+               "style (partie C, après 28.18), le texte sur Verne et le défi (partie D) ; ces exercices portent la "
+               "mention *facultatif*. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les "
+               "`raise NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
                "sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`. Tout tourne sur "
@@ -291,15 +296,50 @@ def objectives_cell() -> list:
     return [md("## Objectifs et rappel express\n\n"
                "- Extraire les activations d'un réseau pré-entraîné gelé avec des hooks, et visualiser ce que "
                "cherchent ses filtres et ses couches par montée de gradient sur l'image.\n"
-               "- Faire rêver un réseau sur une photo libre (deep dream).\n"
-               "- Écrire la matrice de Gram et les losses de contenu, de style et de variation totale, puis un "
-               "transfert de style complet sous budget CPU, et documenter une galerie (sources, licences, réglages).\n"
-               "- Générer du texte mot à mot sur Verne et comparer les stratégies de décodage.\n\n"
+               "- Écrire la matrice de Gram en PyTorch, et manipuler les trois réglages du décodage d'un texte.\n"
+               "- Dans l'atelier : faire rêver un réseau sur une photo, écrire un transfert de style complet sous "
+               "budget CPU et documenter sa galerie, générer du texte mot à mot sur Verne.\n\n"
                "**Rappel express.** Montée de gradient : $\\mathbf{x} \\leftarrow \\mathbf{x} + \\eta\\, "
                "\\nabla_{\\mathbf{x}}\\, a(\\mathbf{x})$, poids gelés. Gram : $G = \\frac{1}{CHW} F F^\\top$. "
                "Transfert de style : $L = \\alpha \\lVert F(\\mathbf{x}) - F(\\mathbf{c}) \\rVert^2 + \\beta \\sum_\\ell "
                "w_\\ell \\lVert G^\\ell(\\mathbf{x}) - G^\\ell(\\mathbf{s}) \\rVert_F^2 + \\lambda L_{TV}$. "
                "Température : $p_i \\propto e^{z_i / T}$.")]
+
+
+TEASER = '''# Mise en bouche (provided, not graded): a style transfer that starts from a noise (computed in advance)
+import os
+from pathlib import Path
+
+from IPython.display import Image, display
+
+display(Image(filename=str(Path(os.environ["WB_ROOT"]) / "chapitres" / "ch28_creatif" / "figures" / "anim_transfert_style.gif")))'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (1 minute, rien à écrire)\n\n"
+               "Un réseau gelé, une photo, un tableau, et une image qui part d'un bruit : à chaque pas, seuls ses pixels "
+               "changent, pour ressembler à la photo par le contenu et au tableau par le style. À droite, les trois "
+               "termes de la loss.\n\n"
+               "*Regarde le temple sortir du bruit, puis se couvrir des traits de la vague.*\n\n"
+               "> Dans la partie A, tu écris toi-même les deux briques de ce film : l'extracteur d'activations par "
+               "*hooks* (28.11) et la descente de gradient sur les pixels d'une image (28.13) ; l'atelier (28.23) "
+               "assemble le transfert de style complet."),
+            code(TEASER)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 at the end of the notebook (A5-39): « #### » titles for the table of contents of Colab."""
+    n_answers = sum(len(p.subs) for p in PAPER)
+    intro = PAPER_INTRO.replace(
+        "(quiz, rappels, ✏️ 28.1, 28.2 et 28.4)\n\n",
+        f"(quiz, rappels, ✏️ 28.1, 28.2 et 28.4)\n\nLes {n_answers} réponses courtes à reporter depuis ta copie de "
+        "`06_mes_reponses.md` ; chaque titre ci-dessous apparaît dans la table des matières de Colab.\n\n", 1)
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 28.", "**28.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def footer_cells(kind: str) -> list:
@@ -308,30 +348,35 @@ def footer_cells(kind: str) -> list:
                "1. Sais-tu écrire une montée de gradient sur l'image d'un réseau gelé, normalisation et plage des "
                "pixels comprises ?\n"
                "2. Sais-tu calculer une matrice de Gram et dire ce qu'elle garde et ce qu'elle oublie ?\n"
-               "3. Sais-tu régler les trois poids d'un transfert de style en lisant la valeur de chaque terme, et "
-               "choisir une stratégie de décodage de texte ?\n\n"
+               "3. Sais-tu dire ce que font la température, le top-k et le top-p, et (atelier) régler les trois poids "
+               "d'un transfert de style en lisant la valeur de chaque terme ?\n\n"
                "**Pour aller plus loin** : l'article de Gatys et coll. (2015) et l'article « Feature "
-               "Visualization » de Distill (2017), cités dans la fiche. La suite : le ch. 29, les datasets et la "
-               "préparation du projet final.")]
+               "Visualization » de Distill (2017), cités dans la fiche. La suite : dans l'ordre 2026, le bonus B6 "
+               "(l'explicabilité, qui reprend tes *hooks*), puis le checkpoint CP6 ; dans l'ordre des chapitres, le "
+               "ch. 29, les datasets.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     cells += [md("## Outils du notebook\n\nLa cellule suivante importe PyTorch, charge le réseau pré-entraîné gelé `NET` "
                  "(SqueezeNet 1.1) et définit les petits outils des quatre parties : `normalize`, `to_batch`, `to_image`, "
                  "`show_images`, `high_freq_share`, `dominant_period`… Lis leurs docstrings au besoin. Le premier "
                  "lancement télécharge les poids (5 Mo)."), code(ch28_code.TOOLS)]
     for part in PARTS:
-        cells += part_cells(part, kind)
+        part_list = part_cells(part, kind)
+        if part.key == "D":                        # the decoding manipulation, after the given cell of part D
+            part_list[2:2] = [md(ch28_code.DECODING_MD), code(ch28_code.DECODING_CELL)]
+        cells += part_list
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", fold_checks(build("exercise")))   # long checks folded (A4-46)
     write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)

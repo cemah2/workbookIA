@@ -577,9 +577,9 @@ def draw_imbalance(ax, part_rare=0.5):
         for bar, v in zip(bars, values):
             ax.text(bar.get_x() + bar.get_width() / 2, v + 0.02, fr(v, 2), ha="center", fontsize=9)
     ax.set_xticks([0, 1], ["accuracy", "F1 de la classe rare"])
-    ax.set_ylim(0, 1.12)
-    ax.set_title(f"classe rare : {fr(100 * part_rare, 0)} % des exemples", fontsize=10)
-    ax.legend(loc="upper right", fontsize=7.5, frameon=False)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0], ["0", "0,2", "0,4", "0,6", "0,8", "1"])
+    ax.set_ylim(0, 1.42)
+    ax.legend(loc="upper left", fontsize=7.5, frameon=False)
 
 
 wbw.slider_plot(draw_imbalance, part_rare=[0.5, 0.2, 0.05, 0.01])

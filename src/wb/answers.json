@@ -51176,7 +51176,7 @@
       "kind": "int",
       "magnitude": 3,
       "mistakes": {
-        "5bd236292f0d966f597c434a17d5d7d9d53b8fa84fb9af38465819e478b6f67e": "c'est le nombre du livre : mesure X.shape[0] sur les données chargées"
+        "5bd236292f0d966f597c434a17d5d7d9d53b8fa84fb9af38465819e478b6f67e": "c'est la taille du dataset complet de l'UCI : mesure X.shape[0] sur les données chargées"
       },
       "sign": 1,
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
@@ -51206,7 +51206,7 @@
       "hash": "666349fbe498fde453a07e7670b053c7bd3be35e6dab98984d1434854af2e188",
       "kind": "str",
       "mistakes": {
-        "aaa8b4e0f217b84231d07944f32794bceae9c2b62848405dee4f276ddb2a4ed3": "même un petit réseau dense dépasse 90 % sur MNIST",
+        "aaa8b4e0f217b84231d07944f32794bceae9c2b62848405dee4f276ddb2a4ed3": "même un petit réseau dense dépasse 85 % sur MNIST",
         "e4d2e51120e1c64c28b7984a7e365f030a58da8b1d76631430a7438ab771683d": "deux epochs sur 10 000 images, un petit réseau dense : on n'atteint pas les 98 % habituels"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
@@ -51390,7 +51390,7 @@
       "kind": "str",
       "mistakes": {
         "0142ab5e7751f4e304dee8c7f210c302a52fb3fc03c60ca353264a21c8288aee": "entraîner de zéro coûte le plus de calcul et de données : c'est le dernier recours",
-        "7fc8d0cf479e4c359f684bb5c925204a5f05f6f72c38e065bf502c7f3553d047": "la collecte est la voie la plus chère : le livre la garde pour la fin"
+        "7fc8d0cf479e4c359f684bb5c925204a5f05f6f72c38e065bf502c7f3553d047": "la collecte est la voie la plus chère : on la garde pour la fin"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
@@ -51564,7 +51564,7 @@
       "kind": "int",
       "magnitude": 3,
       "mistakes": {
-        "c539aff25e632938dcefb9f380ed5fd9db84400cc1ec50a1d95d49d10c732717": "c'est le chiffre du livre : load_digits n'en livre qu'une partie"
+        "c539aff25e632938dcefb9f380ed5fd9db84400cc1ec50a1d95d49d10c732717": "c'est la taille du dataset complet de l'UCI : load_digits n'en contient qu'une partie"
       },
       "sign": 1,
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
@@ -51679,7 +51679,7 @@
       "hash": "89d538315521f14bb6e0b5b4a65d69b307fc8aa9d0f72354602029de4de81691",
       "kind": "bool",
       "mistakes": {
-        "9aa95f08a50f9c6018fc7ab05f25d43aefdbf04c50c385383fdd05e34e533ae0": "relis l'encadré 🕰️ du §29.4 : plusieurs liens du livre sont morts ou redirigés"
+        "9aa95f08a50f9c6018fc7ab05f25d43aefdbf04c50c385383fdd05e34e533ae0": "relis l'encadré 🕰️ du §29.4 : plusieurs liens de 2018 sont morts ou redirigés"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
@@ -51739,62 +51739,66 @@
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R1a": {
-      "hash": "91ca0e8a486170e7b2ee1644f3af015b959b42fbae5f2a8b12d015334b3c390b",
-      "kind": "int",
-      "magnitude": 3,
+      "hash": "ddeb83cc678998590ddb5fbbf318748e3feeec460e235cf9383130decb190807",
+      "kind": "bool",
       "mistakes": {
-        "3924ecef4e9174924d73342f0508bc1acd168cc975187fd921c3aabfa7334a0e": "70 ans après 1973, puis le 1ᵉʳ janvier suivant : 2044, pas 2043"
+        "e6c4dea12a9d645ee7a37c3adb24a117d9c8e6c52f026dfcff39ff592fe20875": "l'augmentation ne s'applique qu'à l'entraînement : le test voit les images telles que les verra le modèle"
       },
-      "sign": 1,
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R1b": {
-      "hash": "d982cd95858f624c54b7d70b70c4d5b84e111669c87a793bb5e7fdde19e082a8",
-      "kind": "bool",
+      "hash": "613e4ab27472504f7935ff79e45ba87eac1f531a2c2b669360b4688311ba10b3",
+      "kind": "str",
       "mistakes": {
-        "35ee46d60e0b8919fe424be5edbde6cff61853605434120a6bca0f7c6f3b43fe": "la directive de 2019 (art. 14) : une reproduction fidèle d'une œuvre du domaine public n'est pas protégée"
+        "3e9651bfc5f0ac619d0a4b22a1c58f492370fb6f2e5b102a31ef566ac4573df3": "la moyenne et l'écart-type s'apprennent : calculés sur tout l'entraînement, ils ont vu chaque fold de validation",
+        "d5f10ee1056926b2ab77a02c5e12137a805aea5fed37d16a784887c591aae993": "l'underfitting vient d'un modèle trop simple, pas du protocole de validation"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R1c": {
-      "hash": "0d8bc4f499920dab53bce2d086bb41aa1acefa37fdfe120590ea5201184c1054",
-      "kind": "bool",
+      "hash": "95c24eb5f45b9926fc9699e7e871dd903dc5d12af7ab33b1478396b7f2b27dc6",
+      "kind": "str",
       "mistakes": {
-        "c10985b44a2931035ea5fabf6e408519b1b7cc20cbaa325c219db11bfffe5dd3": "le droit d'auteur protège des œuvres, pas un style"
+        "0ef0ae9b312468573a393f30b0255207d1130f4ee969c06fbcc42df9834c7327": "ajusté une fois avant cross_val_score, le scaler a vu tous les folds de validation",
+        "56d69e2b5f2e8a18cdeafdc5daf22457d3358d814dfa7e44655dd312652dfce0": "ajuster le scaler sur le test, c'est la fuite la plus directe"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R1d": {
-      "hash": "cb7ea366d0d6f5dd2f292240bf31550c0339f84416185ffef2ece770ec22ec1e",
+      "hash": "5d4e93215a697092b7f8a8e65305951befa31dae3dcced2cf35651d7aef2c018",
       "kind": "str",
       "mistakes": {
-        "5d4e93215a697092b7f8a8e65305951befa31dae3dcced2cf35651d7aef2c018": "les photos de scikit-learn sont sous CC BY 2.0 : il faut créditer leurs auteurs"
+        "687334836e05db36081160597209d7cc77b745604a37972e0b9cab9327ddd2b0": "une rotation de 5° garde le chiffre lisible : la transformation est plausible",
+        "cb7ea366d0d6f5dd2f292240bf31550c0339f84416185ffef2ece770ec22ec1e": "un chiffre décalé de deux pixels reste le même chiffre : la transformation est plausible"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R1e": {
-      "hash": "7876b83ed165a7c7bd8e033b3b50fb7981d4840435a68ffc91477203d529be0a",
+      "hash": "af64a324450a4749f881370768fae07d9b2664900be86df5939f59424e7088c7",
       "kind": "int",
-      "magnitude": 3,
+      "magnitude": null,
       "mistakes": {
-        "5458f4afbc94e21cf7197ddb1c17a9a6e9bf83035b637d8e18a1e980b21640b2": "1890 + 70 = 1960, puis le 1ᵉʳ janvier suivant"
+        "329152a94d85833599b2866f542a5f7ab13abc70306d70fd3108483e59a63bbb": "même avec p = 0,5, les images transformées ne sont jamais stockées : elles naissent dans le Dataset",
+        "6daef3fce5d88d5f108463bf460f29126960a41984703ad63691ecb12a156d45": "l'augmentation transforme chaque image à la volée, à chaque epoch : rien n'est écrit sur le disque"
       },
-      "sign": 1,
+      "sign": 0,
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R2a": {
-      "hash": "3b192d98ccafca78a527c657a23722afae3718d7a9000a4cab9fc089b1a64415",
-      "kind": "str",
+      "hash": "251c8b3bef2fc304fd22d72171165aa03c101a20cbac3ec9665e36378c9ae4ac",
+      "kind": "int",
+      "magnitude": 0,
       "mistakes": {
-        "75c198b19524f11679549a05aabd921a1c5481a22683ed6826d72b60ebc077a6": "en RL, aucun dataset annoté : l'agent produit ses données en agissant"
+        "41ef99343d02b3df9ab97eb140c0d7cea0dc0b851f04d532e039f7d92c587ba4": "6 est la moyenne de 3, 7 et 8 : la médiane est la valeur du milieu"
       },
+      "sign": 1,
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R2b": {
       "hash": "13de3976a8adf0c6fdbe23246bb70c8fc6d390ae5a7298a6b10fb30d9458da5e",
       "kind": "bool",
       "mistakes": {
-        "f44cf0961818083a3d35dae88acea8722516adba6d488d8f77d56f4b39a7fea0": "une autre politique visite d'autres états : les données changent avec elle"
+        "f44cf0961818083a3d35dae88acea8722516adba6d488d8f77d56f4b39a7fea0": "cette moyenne a vu les lignes de test : elles ont influencé leur propre transformation"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
@@ -51802,26 +51806,24 @@
       "hash": "663729115eda41a474afff45fd6af5cc19945b0e7e30cd97fd90951006133dfc",
       "kind": "str",
       "mistakes": {
-        "b748edede4a2221a6b3675f24a21a7bb27bb9f3bdedafb923ff5525a05ba0c50": "les poids sont dans le réseau, pas dans la mémoire de rejeu",
-        "c745f404de066c21a3eda57bcdad5bd87f700107eb7c66f84f9dcb687de2ce91": "le rejeu stocke des transitions vécues, pas des images annotées"
+        "c745f404de066c21a3eda57bcdad5bd87f700107eb7c66f84f9dcb687de2ce91": "une transformation qui regarde la cible peut fabriquer un score de toutes pièces"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R2d": {
-      "hash": "137a6bd6f6acbff2eb789dc68e96b4019759157e4bbf58fbe6ec0af730e38ef1",
-      "kind": "int",
-      "magnitude": 1,
+      "hash": "81c4fe5599b40e8af10aa4b57afcb796fb18543ac0c667a20f0ae0b837c92557",
+      "kind": "str",
       "mistakes": {
-        "584c9b0711f9fbaab5b5b313e22a80c46859ac1e46b0bf28185d2470d7124aa2": "4 × 4 cases, c'est 16 états ; 4, c'est le nombre d'actions"
+        "41a73fa93b8d94d026c6078735e0f5493926862ab7d9cee8cb176c86e46d9f04": "un Pipeline réajuste les transformations, il ne choisit pas les lignes : des groupes demandent GroupKFold",
+        "e1372c2dea1f5c1cae25e26c72f75ec05855591b2fcf438f59a612fb2d504234": "une colonne qui contient la réponse se retire à la main : le Pipeline la transforme comme les autres"
       },
-      "sign": 1,
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },
     "29.R2e": {
       "hash": "07315e0387d71ae672be5f85eca66af304b170d5a1fb6b8adb137b73e8a74f8a",
       "kind": "bool",
       "mistakes": {
-        "e807e2ad1f413a20df127d1e15b9d9a57820c22876f878e5ab0c879b5ec1434e": "les données d'un agent changent avec sa politique : un découpage figé n'a pas de sens"
+        "e807e2ad1f413a20df127d1e15b9d9a57820c22876f878e5ab0c879b5ec1434e": "réajuster le scaler change le sens des nombres que reçoit le modèle : on applique celui de l'entraînement"
       },
       "source": "chapitres/ch29_datasets/05_solutions.ipynb"
     },

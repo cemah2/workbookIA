@@ -14,7 +14,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from wb.nbtools import StopCheck, checked, filled, fr, returned, same, verdict
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, returned, run_pytest_group, same, untouched,
+                        verdict)
 
 try:
     import torch
@@ -1124,6 +1125,9 @@ LIMIT_SECONDS_29 = 120
 CONTENT_GOAL_29 = {GOAL}            # the content distance (measure_24) must stay below this (a reference + 15 %)
 
 
+RESULT_29 = {}                      # what evaluate_29 measured last (read by the check cell)
+
+
 def evaluate_29(make):
     """Run make(content, style) -> image (3, H, W) in [0, 1] once, timed, and print the three criteria."""
     start = time.perf_counter()
@@ -1135,6 +1139,7 @@ def evaluate_29(make):
           d_s <= d_s0 / 10, d_c <= CONTENT_GOAL_29)
     print(f"temps {fr(seconds, 1)} s (≤ {LIMIT_SECONDS_29}) ; distance de style {fr(d_s, 1)} pour {fr(d_s0, 1)} au départ "
           f"(÷ {fr(d_s0 / max(d_s, 1e-9), 1)}, il faut ÷ 10) ; distance de contenu {fr(d_c, 1)} (≤ {fr(CONTENT_GOAL_29, 1)})")
+    RESULT_29.update(shape_ok=ok[0], seconds=seconds, style_factor=d_s0 / max(d_s, 1e-9), content=d_c)
     show_images([CONTENT_29, STYLE_29, img], ["contenu", "style", "ton image"], size=3)
     return all(ok)'''
 
@@ -1151,8 +1156,26 @@ SOLUTION_29 = r'''def make_29(content, style):
 CHECK_29 = r'''with checked("28.29"):
     need("28.29", "make_29", "measure_24")
     passed_29 = evaluate_29(make_29)
-    verdict("28.29", passed_29, "défi réussi : moins de 2 minutes, style divisé par 10 ou plus, contenu reconnaissable.",
-            "pas encore : regarde le critère qui manque ci-dessus.")'''
+    r_29 = RESULT_29
+    if passed_29:
+        verdict("28.29", True, "défi réussi : moins de 2 minutes, style divisé par 10 ou plus, contenu reconnaissable.", "")
+    elif not r_29["shape_ok"]:
+        verdict("28.29", False, "", "make_29 doit rendre une image (3, H, W) de la taille du contenu, dans [0, 1].")
+    elif r_29["seconds"] > LIMIT_SECONDS_29:       # the first criterion that fails gets the report
+        challenge_report("28.29", "temps de calcul", r_29["seconds"], LIMIT_SECONDS_29, higher_is_better=False,
+                         unit="s", digits=1, see="🧮 28.6, 🔬 28.24",
+                         hints=["moins de pas, ou des images plus petites pendant le réglage (garde la taille finale)",
+                                "une passe par pas pour toutes les couches : extract_11 une seule fois"])
+    elif r_29["style_factor"] < 10:
+        challenge_report("28.29", "distance de style divisée par", r_29["style_factor"], 10, digits=1,
+                         see="📈 28.20, 🔬 28.24",
+                         hints=["augmente beta, ou le nombre de pas, en regardant la valeur du terme de style",
+                                "des couches de style précoces (conv1, fire2) portent les couleurs et les touches"])
+    else:
+        challenge_report("28.29", "distance de contenu", r_29["content"], CONTENT_GOAL_29, higher_is_better=False,
+                         digits=1, see="🔬 28.24",
+                         hints=["le style n'a qu'à être divisé par 10 : baisse beta jusqu'à ce que ce critère passe tout juste",
+                                "pars de la photo (init=\"content\") et baisse le learning rate : l'image s'en éloigne moins"])'''
 
 # --- Part D -----------------------------------------------------------------------------------------------------------
 GIVEN_D = r'''VERNE = wb.datasets.load_verne().replace("_", "").replace("--", "—")   # without the italics marks, real dashes
@@ -1189,7 +1212,7 @@ def make_loader(X, Y, batch_size, seed):
 
 
 class WordLM2(nn.Module):
-    """The book's model (§28.5): an embedding, TWO layers of LSTM of 128 cells, one shared Linear at every step;
+    """The model of the sheet (§28.5): an embedding, TWO layers of LSTM of 128 cells, one shared Linear at every step;
     ids (N, T) -> (logits (N, T, V), state)."""
 
     def __init__(self, vocab_size, emb_dim=64, hidden=128, layers=2):
@@ -1463,3 +1486,67 @@ EXPERIMENT_28 = r'''with checked("28.28"):
         report_28[name] = (np.mean(reps), np.mean(distinct), texts[0])
     for name, (rep, dist, text) in report_28.items():
         print(f"{name:>10s} : trigrammes répétés {pct(rep, 0):>5s}, mots distincts {pct(dist, 0):>5s}   « {text} »")'''
+
+
+# --- the decoding manipulation of part D (V7, session 80): on the parcours, before the atelier --------------------------
+DECODING_MD = ("### 🎛️ Manipulation : température, top-k et top-p sur les mots de Verne (fournie, non notée, au parcours)\n\n"
+               "Le plus petit modèle de langue qui soit : compter, dans le roman, quel mot suit quel mot (un modèle de "
+               "**bigrammes**). À gauche, la distribution des mots qui suivent « le », triés (les barres grises sont "
+               "écartées par le top-k ou le top-p) ; à droite, cinq suites de huit mots tirées, à partir de « phileas », "
+               "avec les mêmes réglages. Pour chaque mot, les logits sont les logarithmes des comptes.\n\n"
+               "*Regarde la colonne de droite quand $T$ descend vers 0 : les cinq suites reprennent les mots les plus "
+               "fréquents (« phileas fogg et le… ») et se ressemblent, le glouton n'est pas loin. Puis monte $T$ à 3 : "
+               "les barres s'aplatissent et des mots rares entrent. Enfin, pousse le top-p à 0,5 : compte les mots "
+               "retenus, en haut à droite des barres.*")
+
+DECODING_CELL = r'''# 🎛️ Manipulation (provided, not graded): the next word in Verne, by counting pairs of words (a bigram model)
+from collections import Counter, defaultdict
+
+from wb import widgets as wbw
+
+WORDS_D = [w.strip(".,;:!?«»()—-\"'’") for w in VERNE.lower().split()]
+WORDS_D = [w for w in WORDS_D if w]
+NEXT_D = defaultdict(Counter)
+for a_d, b_d in zip(WORDS_D, WORDS_D[1:]):
+    NEXT_D[a_d][b_d] += 1
+
+
+def next_logits(word, top=30):
+    """The log-counts of the `top` most frequent words after `word` (a bigram model), and these words."""
+    pairs = NEXT_D[word].most_common(top)
+    return np.log([c for _, c in pairs]), [w for w, _ in pairs]
+
+
+def filtered(logits, T, top_k, top_p):
+    """The probabilities after temperature, top-k and top-p (the three settings of §28.5)."""
+    z = np.asarray(logits) / T
+    p = np.exp(z - z.max())
+    p /= p.sum()
+    order = np.argsort(-p)
+    keep = np.zeros(len(p), dtype=bool)
+    k = len(p) if top_k is None else min(top_k, len(p))
+    cum = np.cumsum(p[order])
+    n_p = int(np.searchsorted(cum, top_p - 1e-12) + 1)          # the smallest set whose mass reaches top_p
+    keep[order[:min(k, n_p)]] = True
+    q = np.where(keep, p, 0.0)
+    return q / q.sum()
+
+
+def continuations(T, top_k, top_p, n=5, length=8, start="phileas"):
+    rng = np.random.default_rng(28)                               # the same draws for the same settings
+    texts = []
+    for _ in range(n):
+        words = [start]
+        for _ in range(length):
+            logits, cands = next_logits(words[-1], top=200)
+            if not cands:
+                break
+            words.append(cands[rng.choice(len(cands), p=filtered(logits, T, top_k, top_p))])
+        texts.append(" ".join(words))
+    return texts
+
+
+LOGITS_D, VOCAB_D = next_logits("le")
+_ = wbw.decoding_explorer(LOGITS_D, VOCAB_D, samples=continuations, T=1.0, vary="T", grid={"T": [0.1, 0.7, 1.0, 3.0]},
+                          title="Le mot qui suit « le » dans Verne (comptes de bigrammes), et cinq suites tirées")
+plt.show()'''

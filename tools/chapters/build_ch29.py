@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (STARS, Paper, badge, check_unique_keys, code, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "29"
 FOLDER = "chapitres/ch29_datasets"
@@ -55,7 +55,7 @@ def letters(answer: str, hints: dict) -> str:
 
 PAPER = [
     Paper("29.Q1", "Partir de l'existant : modèle pré-entraîné, dataset public ou collecte ?", [
-        ("a", LETTER, '"B"', letters("B", {"A": "la collecte est la voie la plus chère : le livre la garde pour la fin",
+        ("a", LETTER, '"B"', letters("B", {"A": "la collecte est la voie la plus chère : on la garde pour la fin",
                                            "C": "entraîner de zéro coûte le plus de calcul et de données : c'est le dernier recours"})),
         ("b", TF, "True", r'''mistakes={"réutiliser un réseau déjà entraîné en l'ajustant à sa tâche, c'est la définition du transfer learning": False}'''),
         ("c", LETTER, '"C"', letters("C", {"A": "toujours, non : un modèle pré-entraîné sur des données très différentes peut faire moins bien",
@@ -90,7 +90,7 @@ PAPER = [
                                            "C": "il a exactement autant d'exemples que MNIST"})),
     ]),
     Paper("29.Q5", "Les datasets de scikit-learn : lequel pour quelle tâche, et pourquoi Boston a disparu", [
-        ("a", WHOLE, "1797", r'''mistakes={"c'est le chiffre du livre : load_digits n'en livre qu'une partie": 5620}'''),
+        ("a", WHOLE, "1797", r'''mistakes={"c'est la taille du dataset complet de l'UCI : load_digits n'en contient qu'une partie": 5620}'''),
         ("b", LETTER, '"B"', letters("B", {"A": "en 0.24, load_boston était encore là, sans même d'avertissement",
                                            "C": "scikit-learn n'a pas de version 2.0 : le retrait date de la 1.2"})),
         ("c", LETTER, '"A"', letters("A", {"B": "des données anciennes ne justifient pas un retrait : relis la description de la variable B",
@@ -113,7 +113,7 @@ PAPER = [
         ("b", TF, "False", r'''mistakes={"l'outil kaggle lit une clé d'API personnelle, liée à un compte (encadré 🕰️ du §29.4)": True}'''),
         ("c", LETTER, '"C"', letters("C", {"A": "torchvision fournit des datasets d'images, pas l'accès à OpenML",
                                            "B": "datasets charge le Hugging Face Hub, pas OpenML"})),
-        ("d", TF, "False", r'''mistakes={"relis l'encadré 🕰️ du §29.4 : plusieurs liens du livre sont morts ou redirigés": True}'''),
+        ("d", TF, "False", r'''mistakes={"relis l'encadré 🕰️ du §29.4 : plusieurs liens de 2018 sont morts ou redirigés": True}'''),
         ("e", LETTER, '"A"', letters("A", {"B": "une fiche modèle décrit un modèle, pas un dataset",
                                            "C": "le README d'un dépôt de code ne dit pas la licence ni les limites des données"})),
     ]),
@@ -126,20 +126,24 @@ PAPER = [
         ("d", LETTER, '"B"', letters("B", {"A": "la licence de CelebA exclut l'usage commercial"})),
         ("e", TF, "True", r'''mistakes={"une copie ne lève ni le retrait ni ses raisons : l'utiliser reste un problème": False}'''),
     ]),
-    Paper("29.R1", "Ch. 28 : qui possède les droits d'une image de style ?", [
-        ("a", WHOLE, "2044", r'''mistakes={"70 ans après 1973, puis le 1ᵉʳ janvier suivant : 2044, pas 2043": 2043}'''),
-        ("b", TF, "False", r'''mistakes={"la directive de 2019 (art. 14) : une reproduction fidèle d'une œuvre du domaine public n'est pas protégée": True}'''),
-        ("c", TF, "False", r'''mistakes={"le droit d'auteur protège des œuvres, pas un style": True}'''),
-        ("d", LETTER, '"A"', letters("A", {"B": "les photos de scikit-learn sont sous CC BY 2.0 : il faut créditer leurs auteurs"})),
-        ("e", WHOLE, "1961", r'''mistakes={"1890 + 70 = 1960, puis le 1ᵉʳ janvier suivant": 1960}'''),
+    Paper("29.R1", "Ch. 24 : ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement", [
+        ("a", TF, "False", r'''mistakes={"l'augmentation ne s'applique qu'à l'entraînement : le test voit les images telles que les verra le modèle": True}'''),
+        ("b", LETTER, '"A"', letters("A", {"B": "la moyenne et l'écart-type s'apprennent : calculés sur tout l'entraînement, ils ont vu chaque fold de validation",
+                                           "C": "l'underfitting vient d'un modèle trop simple, pas du protocole de validation"})),
+        ("c", LETTER, '"A"', letters("A", {"B": "ajusté une fois avant cross_val_score, le scaler a vu tous les folds de validation",
+                                           "C": "ajuster le scaler sur le test, c'est la fuite la plus directe"})),
+        ("d", LETTER, '"B"', letters("B", {"A": "un chiffre décalé de deux pixels reste le même chiffre : la transformation est plausible",
+                                           "C": "une rotation de 5° garde le chiffre lisible : la transformation est plausible"})),
+        ("e", WHOLE, "0", r'''mistakes={"l'augmentation transforme chaque image à la volée, à chaque epoch : rien n'est écrit sur le disque": 1_000_000,
+          "même avec p = 0,5, les images transformées ne sont jamais stockées : elles naissent dans le Dataset": 500_000}'''),
     ]),
-    Paper("29.R2", "Ch. 26 : en RL, d'où viennent les données ?", [
-        ("a", LETTER, '"B"', letters("B", {"A": "en RL, aucun dataset annoté : l'agent produit ses données en agissant"})),
-        ("b", TF, "True", r'''mistakes={"une autre politique visite d'autres états : les données changent avec elle": False}'''),
-        ("c", LETTER, '"A"', letters("A", {"B": "le rejeu stocke des transitions vécues, pas des images annotées",
-                                           "C": "les poids sont dans le réseau, pas dans la mémoire de rejeu"})),
-        ("d", WHOLE, "16", r'''mistakes={"4 × 4 cases, c'est 16 états ; 4, c'est le nombre d'actions": 4}'''),
-        ("e", TF, "False", r'''mistakes={"les données d'un agent changent avec sa politique : un découpage figé n'a pas de sens": True}'''),
+    Paper("29.R2", "Ch. 12 : la fuite par le prétraitement", [
+        ("a", WHOLE, "7", r'''mistakes={"6 est la moyenne de 3, 7 et 8 : la médiane est la valeur du milieu": 6}'''),
+        ("b", TF, "True", r'''mistakes={"cette moyenne a vu les lignes de test : elles ont influencé leur propre transformation": False}'''),
+        ("c", LETTER, '"A"', letters("A", {"B": "une transformation qui regarde la cible peut fabriquer un score de toutes pièces"})),
+        ("d", LETTER, '"A"', letters("A", {"B": "un Pipeline réajuste les transformations, il ne choisit pas les lignes : des groupes demandent GroupKFold",
+                                           "C": "une colonne qui contient la réponse se retire à la main : le Pipeline la transforme comme les autres"})),
+        ("e", TF, "False", r'''mistakes={"réajuster le scaler change le sens des nombres que reçoit le modèle : on applique celui de l'entraînement": True}'''),
     ]),
     Paper("29.R3", "Ch. 2 : biais d'échantillonnage : un dataset représente-t-il la population visée ?", [
         ("a", WHOLE, "344", r'''mistakes={"333, c'est après avoir retiré les lignes incomplètes : compte-les toutes": 333}'''),
@@ -175,6 +179,8 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 29.1 et 29.2)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -194,17 +200,18 @@ import ch29_code  # noqa: E402
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 29.Q1 à 29.Q8, 29.R1 à 29.R3, 29.1, 29.2 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             title = ex.title.replace("|", "\\|")
             rocket = " 🚀" if ex.id in ROCKETS else ""
             rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title}{rocket} | {ex.type} | {STARS[ex.stars]} | "
                         f"{ex.minutes} |")
+    rows.append("| 0 (en fin de notebook) | 29.Q1 à 29.Q8, 29.R1 à 29.R3, 29.1, 29.2 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ | |")
     if kind == "exercise":
         title = "# 29 · Datasets et préparation du projet final — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "
+               "papier ; la manipulation 🎛️ qui ouvre la partie B se regarde sans rien écrire. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
@@ -246,18 +253,29 @@ def footer_cells(kind: str) -> list:
                "2. Sais-tu dire, en lisant sa page, si un dataset peut servir à ton projet (licence, provenance, "
                "retraits) ?\n"
                "3. Sais-tu repérer une fuite entre entraînement et test, et découper par groupes ?\n\n"
-               "**Avant le checkpoint** : choisis le dataset de ton projet final, avec sa data card et un "
+               "**Avant de passer à la suite** : choisis le dataset de ton projet final, avec sa data card et un "
                "téléchargement vérifié (🛠️ 29.15).\n\n"
                "**Pour aller plus loin** : Gebru et coll., « Datasheets for Datasets », et l'article de Northcutt et "
-               "coll. sur les erreurs de labels des benchmarks, cités dans la fiche. La suite : le checkpoint de la "
-               "partie VI, puis le projet final.")]
+               "coll. sur les erreurs de labels des benchmarks, cités dans la fiche. La suite, dans l'ordre "
+               "conseillé : le bonus B1 (le transfer learning), qui choisit ses datasets avec la check-list de la "
+               "fiche ; le projet final reprendra ta data card.")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 29.", "**29.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     cells += [md("## Outils du notebook\n\nLa cellule suivante importe pandas et PyTorch et définit les petits outils "
                  "des deux parties : `train_mlp` et `evaluate` (le petit réseau de 29.8, 29.9 et 29.14), `fine_tune`, "
                  "`digits_naive`, `show_digits`, `online`, un Hub et un OpenML simulés pour 29.11 (`FakeHubApi`, "
@@ -265,13 +283,14 @@ def build(kind: str) -> list:
               code(ch29_code.TOOLS)]
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

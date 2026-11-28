@@ -16,16 +16,16 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 29.Q1 — Partir de l'existant : modèle pré-entraîné, dataset public ou collecte ? 🧠 ⏱️ 3 min
-*Fiche §29.1 · livre §29.1 · parcours R*
+*Fiche §29.1 · parcours R*
 
-a) L'ordre que conseille le livre : (A) collecter ses données, puis chercher un modèle ; (B) un modèle déjà entraîné, ajusté si besoin, sinon un dataset public, et la collecte en dernier ; (C) toujours entraîner de zéro, pour maîtriser le résultat.
+a) L'ordre conseillé par la fiche : (A) collecter ses données, puis chercher un modèle ; (B) un modèle déjà entraîné, ajusté si besoin, sinon un dataset public, et la collecte en dernier ; (C) toujours entraîner de zéro, pour maîtriser le résultat.
 b) Vrai ou faux : ajuster un modèle pré-entraîné en entraînant quelques couches de plus sur ses propres données, c'est du transfer learning.
 c) Le principal avantage de partir d'un modèle pré-entraîné : (A) il est toujours meilleur qu'un modèle entraîné de zéro ; (B) il n'a pas de biais ; (C) il demande bien moins de calcul et de données.
 d) Vrai ou faux : un dataset public ne peut servir dans un produit commercial que si sa licence le permet.
-e) Avant d'investir du temps dans un dataset trouvé en ligne, le livre conseille : (A) d'entraîner un grand modèle pour voir ; (B) de lire ses règles d'usage et d'inspecter les données à la main ; (C) de le doubler par augmentation.
+e) Avant d'investir du temps dans un dataset trouvé en ligne, il faut d'abord : (A) entraîner un grand modèle pour voir ; (B) lire ses règles d'usage et inspecter les données à la main ; (C) le doubler par augmentation.
 
 ### 29.Q2 — Licences et restrictions d'usage : vrai ou faux 🧠 ⏱️ 3 min
-*Fiche §29.1 · livre §29.1 · parcours R*
+*Fiche §29.1 · parcours R*
 
 a) Un dataset sous licence CC BY peut servir à un usage commercial, à condition de citer sa source.
 b) Un dataset sous licence CC BY-NC peut servir dans un produit vendu.
@@ -34,16 +34,16 @@ d) Une licence libre garantit que toutes les personnes photographiées dans un d
 e) Les données personnelles d'un dataset publié restent soumises au RGPD.
 
 ### 29.Q3 — Les défauts qu'une inspection manuelle révèle 🧠 ⏱️ 3 min
-*Fiche §29.1, « Au-delà du livre : auditer un dataset » · livre §29.1 · parcours R*
+*Fiche §29.1, §29.6 · parcours R*
 
-a) Parmi ces défauts, lesquels le livre cite-t-il ? (A) des champs vides ; (B) des labels qui n'apparaissent qu'une fois ; (C) des fautes d'orthographe ; (D) des poids de réseau mal initialisés. Écris leurs lettres.
+a) Parmi ces défauts, lesquels une inspection des données à la main révèle-t-elle ? (A) des champs vides ; (B) des labels qui n'apparaissent qu'une fois ; (C) des fautes d'orthographe ; (D) des poids de réseau mal initialisés. Écris leurs lettres.
 b) La valeur −999 dans une colonne de poids de fruits est le plus probablement : (A) un fruit au poids négatif ; (B) une valeur manquante codée par un nombre.
 c) Vrai ou faux : `df.isna().sum()` compte les −999 d'une colonne.
 d) Pour repérer des diamètres notés tantôt en centimètres, tantôt en millimètres : (A) `df.isna()` ; (B) `df["diametre"].describe()` ou un histogramme ; (C) `df.duplicated()`.
 e) Vrai ou faux : on a trouvé des erreurs de labels jusque dans les jeux de test des benchmarks les plus utilisés.
 
 ### 29.Q4 — MNIST et Fashion-MNIST : même format, difficulté différente 🧠 ⏱️ 3 min
-*Fiche §29.2 · livre §29.2 · parcours R*
+*Fiche §29.2 · parcours R*
 
 a) Combien d'images compte Fashion-MNIST au total ?
 b) Le côté d'une image, en pixels.
@@ -52,7 +52,7 @@ d) Vrai ou faux : un code qui charge et entraîne un modèle sur MNIST peut pass
 e) Fashion-MNIST est plus difficile que MNIST parce que : (A) ses images sont en couleur ; (B) certaines classes se ressemblent beaucoup (T-shirt, chemise, pull) ; (C) il a moins d'exemples.
 
 ### 29.Q5 — Les datasets de scikit-learn : lequel pour quelle tâche, et pourquoi Boston a disparu 🧠 ⏱️ 3 min
-*Fiche §29.3.1 · livre §29.3.1 · parcours R*
+*Fiche §29.3.1 · parcours R*
 
 a) Combien d'images rend `sklearn.datasets.load_digits()` ?
 b) `load_boston` a été retiré de scikit-learn dans la version : (A) 0.24 ; (B) 1.2 ; (C) 2.0.
@@ -61,7 +61,7 @@ d) Pour une régression de prix immobiliers, le workbook utilise : (A) Iris ; (B
 e) Vrai ou faux : Diabetes, dans scikit-learn, est un dataset de textes.
 
 ### 29.Q6 — Des datasets de Keras à torchvision et Hugging Face 🧠 ⏱️ 3 min
-*Fiche §29.3.2 · livre §29.3.2 · parcours R*
+*Fiche §29.3.2 · parcours R*
 
 a) `keras.datasets.mnist.load_data()` rend : (A) un DataFrame ; (B) un `DataLoader` ; (C) deux couples `(x_train, y_train), (x_test, y_test)` de tableaux NumPy.
 b) Combien d'images compte CIFAR-10 au total (entraînement et test) ?
@@ -70,16 +70,16 @@ d) L'équivalent PyTorch pour charger CIFAR-10 : (A) `torch.load("cifar10")` ; (
 e) Vrai ou faux : l'argument `revision=` de `load_dataset` fixe la version exacte du dataset que l'on charge.
 
 ### 29.Q7 — Collections de datasets : UCI, Kaggle, OpenML, Hugging Face Hub et liens morts 🧠 ⏱️ 3 min
-*Fiche §29.4 · livre §29.4 · parcours R*
+*Fiche §29.4 · parcours R*
 
 a) Parmi ces sites, lesquels sont aujourd'hui de grandes sources de datasets ? (A) le Hugging Face Hub ; (B) Kaggle ; (C) OpenML ; (D) deeplearning.net. Écris leurs lettres.
 b) Vrai ou faux : l'outil en ligne de commande `kaggle` télécharge un dataset sans compte ni clé d'API personnelle.
 c) `fetch_openml` fait partie de : (A) torchvision ; (B) Hugging Face `datasets` ; (C) scikit-learn.
-d) Vrai ou faux : tous les liens vers des collections de datasets notés dans le livre (2018) marchent encore aujourd'hui.
+d) Vrai ou faux : tous les liens vers des collections de datasets que l'on recommandait en 2018 marchent encore aujourd'hui.
 e) Sur le Hugging Face Hub, la page qui décrit un dataset (contenu, licence, usages, limites) s'appelle : (A) une *dataset card* ; (B) une fiche modèle ; (C) un *README de code*.
 
 ### 29.Q8 — Les « nouveaux » datasets de 2018 : tâches, tailles et retraits 🧠 ⏱️ 4 min
-*Fiche §29.5 · livre §29.5 · parcours R*
+*Fiche §29.5 · parcours R*
 
 a) Open Images compte environ combien de millions d'images ?
 b) Parmi ces datasets, lesquels ont été retirés par leurs auteurs ? (A) MS-Celeb-1M ; (B) COCO ; (C) 80 Million Tiny Images ; (D) Fashion-MNIST. Écris leurs lettres.
@@ -91,23 +91,23 @@ e) Vrai ou faux : utiliser la copie d'un dataset retiré par ses auteurs, trouv�
 
 ## 🔁 Rappels
 
-### 29.R1 — Ch. 28 : qui possède les droits d'une image de style ? 🔁 ★ ⏱️ 5 min
-*Ch. 28 (domaine public, licences des images) · fiche §29.1 · parcours R*
+### 29.R1 — Ch. 24 : ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement 🔁 ★ ⏱️ 5 min
+*Ch. 24 (validation croisée avec normalisation, augmentation de données) · fiche §29.6 · parcours R*
 
-a) Picasso est mort en 1973. En quelle année ses œuvres entreront-elles dans le domaine public de l'Union européenne ?
-b) Vrai ou faux : dans l'Union européenne, une photo fidèle d'un tableau du domaine public crée de nouveaux droits pour le photographe.
-c) Vrai ou faux : un style de peinture est protégé par le droit d'auteur.
-d) Les photos livrées avec scikit-learn (`china.jpg`, `flower.jpg`) sont sous licence : (A) CC BY 2.0, avec attribution ; (B) domaine public, sans condition.
-e) Van Gogh est mort en 1890. Selon la règle actuelle des 70 ans, depuis quelle année ses œuvres sont-elles dans le domaine public de l'Union européenne ?
+a) Vrai ou faux : on applique aussi l'augmentation de données aux images de test, pour mesurer le modèle dans des conditions plus variées.
+b) Normaliser tout l'entraînement (moyenne et écart-type) avant une validation croisée, c'est : (A) une fuite de données ; (B) sans conséquence, la normalisation n'apprend rien ; (C) de l'underfitting.
+c) Pour que le scaler soit réajusté sur la partie d'entraînement de chaque fold : (A) le mettre dans un `Pipeline` avec le modèle ; (B) l'ajuster une fois, avant `cross_val_score` ; (C) l'ajuster sur le test.
+d) Pour des chiffres manuscrits, la transformation **implausible** : (A) un décalage de deux pixels ; (B) un miroir gauche-droite ; (C) une rotation de 5°.
+e) 50 000 images de CIFAR-10, augmentées à la volée dans le `Dataset` (miroir aléatoire, p = 0,5) pendant 20 epochs : combien d'images supplémentaires sont écrites sur le disque ?
 
-### 29.R2 — Ch. 26 : en RL, d'où viennent les données ? 🔁 ★ ⏱️ 5 min
-*Ch. 26 (la boucle agent-environnement, la mémoire de rejeu) · fiche §29.1 · parcours R*
+### 29.R2 — Ch. 12 : la fuite par le prétraitement 🔁 ★ ⏱️ 5 min
+*Ch. 12 (imputation, la règle d'or, transformations et validation croisée) · fiche §29.6 · parcours R*
 
-a) En apprentissage par renforcement, les données d'entraînement viennent : (A) d'un dataset annoté à l'avance ; (B) des interactions de l'agent avec son environnement.
-b) Vrai ou faux : la distribution des données change quand la politique de l'agent change.
-c) Une mémoire de rejeu (*replay buffer*) stocke : (A) des transitions $(s, a, r, s', \text{fin})$ ; (B) des images annotées ; (C) les poids du réseau.
-d) Combien d'états a FrozenLake 4 × 4 ?
-e) Vrai ou faux : on découpe les données d'un agent de RL en entraînement et test une fois pour toutes, comme un dataset supervisé.
+a) Sur l'entraînement, une colonne vaut 3, NaN, 7, 8 et NaN. Quelle valeur `SimpleImputer(strategy="median")`, ajusté sur l'entraînement, mettra-t-il à la place d'un NaN du test ?
+b) Vrai ou faux : imputer avec la moyenne calculée sur tout le dataset, test compris, est une fuite de données.
+c) Une sélection des features les plus corrélées à la cible, faite sur tout le dataset avant la validation croisée : la fuite est (A) parfois énorme ; (B) toujours négligeable.
+d) Un `Pipeline` donné à `cross_val_score` protège de : (A) la fuite par le prétraitement ; (B) des radios d'un même patient des deux côtés du découpage ; (C) une colonne remplie après le diagnostic.
+e) Vrai ou faux : en production, on réajuste (`fit`) chaque jour le scaler sur les mesures reçues, pour qu'il reste à jour.
 
 ### 29.R3 — Ch. 2 : biais d'échantillonnage : un dataset représente-t-il la population visée ? 🔁 ★ ⏱️ 5 min
 *Ch. 2 (échantillon et population) · fiche §29.1 (encadré ⚠️) · parcours R*
@@ -141,7 +141,7 @@ Dans ta copie : pourquoi garder les images en `uint8` sur le disque et ne les co
 
 ### Ex 29.2 — Découpage stratifié et référence « classe majoritaire » ✏️ ★ ⏱️ 10 min
 **Objectif :** prévoir les effectifs d'un découpage stratifié et la performance d'un modèle qui ne fait rien.
-**Prérequis :** ch. 8 (stratification) · fiche « Au-delà du livre : auditer un dataset » · **Parcours :** M
+**Prérequis :** ch. 8 (stratification) · fiche §29.6 · **Parcours :** M
 
 Un dataset de 2 000 exemples : 1 200 de la classe A, 600 de la classe B, 200 de la classe C. On le découpe en 70 % pour l'entraînement, 15 % pour la validation et 15 % pour le test, de façon **stratifiée**.
 
@@ -192,7 +192,7 @@ Réponds dans ta copie.
 
 ### Ex 29.6 — Lire Gebru et coll., « Datasheets for Datasets » 📄 ★★★ ⏱️ 40 min
 **Objectif :** lire l'article qui a lancé la documentation systématique des datasets, et l'appliquer à un dataset du workbook.
-**Prérequis :** fiche « Au-delà du livre : documenter et télécharger » · **Parcours :** M
+**Prérequis :** fiche §29.8 · **Parcours :** M
 
 Lis T. Gebru, J. Morgenstern, B. Vecchione, J. Wortman Vaughan, H. Wallach, H. Daumé III et K. Crawford, « Datasheets for Datasets » ([arXiv:1803.09010](https://arxiv.org/abs/1803.09010), version *Communications of the ACM*, 2021). Réponds dans ta copie.
 
@@ -210,17 +210,17 @@ Lis T. Gebru, J. Morgenstern, B. Vecchione, J. Wortman Vaughan, H. Wallach, H. D
 Réponds à voix haute en une minute, puis compare avec `05_solutions.md` : réponse modèle et relances possibles.
 
 ### 29.E1 — Comment choisir et valider un dataset pour un nouveau projet ? 💼 ★★ ⏱️ 10 min
-*Fiche §29.1, « Au-delà du livre : auditer un dataset », encadré 💼 · parcours R*
+*Fiche §29.1, §29.6, encadré 💼 · parcours R*
 
 « On vous confie un nouveau projet de classification. Comment choisissez-vous les données, et comment vous assurez-vous qu'elles conviennent ? »
 
 ### 29.E2 — Qu'est-ce qu'une data card et que doit-elle contenir ? 💼 ★★ ⏱️ 10 min
-*Fiche « Au-delà du livre : documenter et télécharger » · parcours R*
+*Fiche §29.8 · parcours R*
 
 « Qu'est-ce qu'une data card (ou datasheet) ? Que mettez-vous dedans, et à quoi sert-elle ? »
 
 ### 29.E3 — Comment détecter une fuite de données entre entraînement et test ? 💼 ★★ ⏱️ 10 min
-*Fiche « Au-delà du livre : auditer un dataset » (quasi-doublons, fuite de la cible) · parcours R*
+*Fiche §29.6 (groupes, fuite par le temps, fuite de la cible) · parcours R*
 
 « Votre modèle obtient 99,5 % sur le test. Comment vérifiez-vous qu'il n'y a pas de fuite ? »
 
@@ -237,7 +237,7 @@ Ces exercices sont dans `03_notebook.ipynb`.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
-| 29.7 | Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier | 📦 | ★ | 15 |
+| 29.7 | Les datasets intégrés de scikit-learn, et une affirmation à vérifier | 📦 | ★ | 15 |
 | 29.8 | Prédire : le même modèle sur MNIST puis sur Fashion-MNIST | 🔮 | ★ | 10 |
 | 29.9 | Prédire la chute d'accuracy en changeant de source de chiffres | 🔮 | ★ | 10 |
 | 29.10 | torchvision.datasets et Hugging Face datasets : mêmes données, deux API | 📦 | ★★ | 25 |

@@ -71,7 +71,7 @@ Relis le §28.3 de la fiche, en entier.
 </details>
 <details><summary>Indice 2</summary>
 
-Le §28.3 donne les deux changements du livre, puis les ingrédients de la version de Google. Pour e), demande-toi, pour chaque technique, si l'on cherche à faire monter quelque chose ou à se rapprocher d'une cible.
+Le §28.3 donne les deux changements par rapport à la visualisation d'une couche ; son annexe, les ingrédients de la version de Google. Pour e), demande-toi, pour chaque technique, si l'on cherche à faire monter quelque chose ou à se rapprocher d'une cible.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -143,12 +143,12 @@ Relis le §28.4.3 de la fiche et ses deux encadrés ⚠️.
 </details>
 <details><summary>Indice 2</summary>
 
-Relis ce que la fiche dit des reconstructions depuis le bruit, couche par couche (fig. 28.19 du livre). Le second encadré ⚠️ compare trois choix de couche de contenu.
+Relis le §28.4.3, dans l'annexe du §28.4 : les reconstructions depuis le bruit, couche par couche, et le choix de la couche de contenu.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **A** : égaler les activations d'une couche précoce, c'est presque égaler les pixels. Pour b), que perd-on en allant plus profond ? Pour c) et d), relis le second encadré ⚠️ : la couche du livre, celle de Gatys, celle de Chollet. Pour e), si la loss de contenu ne fixe que la structure, que reste-t-il de libre pour le style ?
+a) **A** : égaler les activations d'une couche précoce, c'est presque égaler les pixels. Pour b), que perd-on en allant plus profond ? Pour c), quelle couche garde presque toute l'information des pixels ? Pour d), relis le choix de Gatys et coll. au §28.4.3. Pour e), si la loss de contenu ne fixe que la structure, que reste-t-il de libre pour le style ?
 
 </details>
 
@@ -161,7 +161,7 @@ Relis les §28.4.4 et §28.4.5 de la fiche, avec l'encadré 🧮 sur la variatio
 </details>
 <details><summary>Indice 2</summary>
 
-Le §28.4.5 donne les couches et les poids du livre. Pour d), demande-toi ce que devient la loss de style si l'on oublie de diviser la matrice de Gram par $CHW$. Pour e), relis la remarque sur le point de départ.
+Le §28.4.4 (annexe du §28.4) dit pourquoi on prend plusieurs couches de style ; b) n'est qu'une division. Pour d), demande-toi ce que devient la loss de style si l'on oublie de diviser la matrice de Gram par $CHW$. Pour e), relis la remarque sur le point de départ.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -184,7 +184,7 @@ Pour chaque item, une question : y a-t-il du hasard dans le glouton ? Combien de
 </details>
 <details><summary>Indice 3</summary>
 
-a) **A** : le livre prend « le mot suivant le plus probable ». Pour b), que donne deux fois le même calcul sans hasard ? Pour c), qu'est-ce qu'un modèle mot à mot peut écrire, et que se passe-t-il quand une suite devient plus probable à chaque répétition ? Pour d), compte les sorties possibles. Pour e), que deviennent les écarts entre logits quand on les divise par 0,5 ?
+a) **A** : « glouton » veut dire « le mot le plus probable, à chaque pas ». Pour b), que donne deux fois le même calcul sans hasard ? Pour c), qu'est-ce qu'un modèle mot à mot peut écrire, et que se passe-t-il quand une suite devient plus probable à chaque répétition ? Pour d), compte les sorties possibles. Pour e), que deviennent les écarts entre logits quand on les divise par 0,5 ?
 
 </details>
 
@@ -430,7 +430,7 @@ Cherche dans *Methods* : le nom du réseau, ce qu'ils font du pooling, les couch
 </details>
 <details><summary>Indice 3</summary>
 
-1. VGG-19, dont ils gardent les convolutions et les poolings, sans les couches denses ; cherche ce qu'ils changent au pooling. 2. Combien de couches pour le contenu, lesquelles pour le style ? 3. Compare $\frac{1}{4 N_\ell^2 M_\ell^2}$ au carré de la normalisation de la fiche, $\frac{1}{CHW}$. 4. La figure 3 croise deux réglages. 5. Comparé au livre : réseau, couches, taille des images. 6. Relis les fig. 28.19 et 28.24 du livre. 7. Cherche le mot « séparables » dans l'article, et ce qu'en disent les auteurs plus loin.
+1. VGG-19, dont ils gardent les convolutions et les poolings, sans les couches denses ; cherche ce qu'ils changent au pooling. 2. Combien de couches pour le contenu, lesquelles pour le style ? 3. Compare $\frac{1}{4 N_\ell^2 M_\ell^2}$ au carré de la normalisation de la fiche, $\frac{1}{CHW}$. 4. La figure 3 croise deux réglages. 5. Comparé au notebook : point de départ, réseau, couches, optimiseur. 6. Relis les §28.4.3 et §28.4.4 (annexe du §28.4). 7. Cherche le mot « séparables » dans l'article, et ce qu'en disent les auteurs plus loin.
 
 </details>
 
@@ -496,7 +496,7 @@ Commence par « Le modèle donne une distribution, le décodage choisit » ; dé
 
 <details><summary>Indice 1</summary>
 
-Fiche « Au-delà du livre : la génération d'images aujourd'hui », et l'encadré 🕰️ du §28.4.6.
+Fiche §28.6 « La génération d'images aujourd'hui », et l'encadré 🕰️ du §28.4.6 (annexe du §28.4).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -583,7 +583,7 @@ return to_image(x)
 
 </details>
 
-### Ex 28.14 — Une galerie couche par couche (fig. 28.7) 🎨
+### Ex 28.14 — Une galerie couche par couche 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -747,7 +747,7 @@ Le premier diagnostic désigne la ligne K : l'optimiseur reçoit `net.parameters
 
 </details>
 
-### Ex 28.22 — Reconstructions de contenu et de style couche par couche (fig. 28.19, 28.23, 28.24) 🎨
+### Ex 28.22 — Reconstructions de contenu et de style couche par couche 🎨
 
 <details><summary>Indice 1</summary>
 

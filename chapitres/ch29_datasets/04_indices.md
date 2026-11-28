@@ -30,7 +30,7 @@ a) **B** : du moins cher au plus cher, la collecte en dernier. Pour b), rapproch
 
 <details><summary>Indice 1</summary>
 
-Relis le deuxième paragraphe du §29.1 de la fiche (les trois points du livre, vus d'aujourd'hui).
+Relis le deuxième paragraphe du §29.1 de la fiche (le droit, l'histoire, la qualité).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -48,7 +48,7 @@ a) **Vrai** : CC BY permet tout usage, à condition de citer. Pour b) et c), dem
 
 <details><summary>Indice 1</summary>
 
-Relis le §29.1 et le tableau de « Au-delà du livre : auditer un dataset ».
+Relis le §29.1 et le tableau du §29.6 (auditer un dataset).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -89,12 +89,12 @@ Relis le §29.3.1 et ses deux encadrés (⚠️ et 🕰️).
 </details>
 <details><summary>Indice 2</summary>
 
-Le livre donne un nombre pour Digits, la fiche le corrige d'après ce que rend vraiment `load_digits`. Pour Boston, cherche la version de scikit-learn et la raison du retrait dans l'encadré 🕰️.
+Une ancienne liste donne un nombre pour Digits ; la fiche le corrige d'après ce que rend vraiment `load_digits`. Pour Boston, cherche la version de scikit-learn et la raison du retrait dans l'encadré 🕰️.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **1 797** (le livre dit 5 620, le dataset complet de l'UCI). Pour b), déprécié dans une version, retiré deux versions plus tard. Pour c), quelle variable de Boston pose problème ? Pour d) et e), demande-toi ce que contient chaque dataset : des fleurs, des maisons, des tumeurs, des mesures médicales ?
+a) **1 797** (5 620 est la taille du dataset complet de l'UCI). Pour b), déprécié dans une version, retiré deux versions plus tard. Pour c), quelle variable de Boston pose problème ? Pour d) et e), demande-toi ce que contient chaque dataset : des fleurs, des maisons, des tumeurs, des mesures médicales ?
 
 </details>
 
@@ -102,17 +102,17 @@ a) **1 797** (le livre dit 5 620, le dataset complet de l'UCI). Pour b), dépré
 
 <details><summary>Indice 1</summary>
 
-Relis le §29.3.2, ses encadrés, et l'encadré 🧮 sur Hugging Face `datasets`.
+Relis le §29.3.2, son encadré 🕰️ et l'encadré 🧮 sur Hugging Face `datasets`.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Chaque `load_data()` de Keras rend l'entraînement et le test, sous forme de tableaux NumPy. Pour b), le livre ne compte souvent que l'entraînement : ajoute le test.
+Chaque `load_data()` de Keras rend l'entraînement et le test, sous forme de tableaux NumPy. Pour b), une taille annoncée ne compte souvent que l'entraînement : ajoute le test.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **C** : deux couples `(x_train, y_train), (x_test, y_test)`. Pour b), relis l'encadré ⚠️ du §29.3.2 : le livre compte-t-il le test ? Pour c), relis la fin de l'encadré ⚠️ du §29.3.2. Pour d), quel module de PyTorch contient les datasets d'images ? Pour e), à quoi correspond une révision sur le Hub ?
+a) **C** : deux couples `(x_train, y_train), (x_test, y_test)`. Pour b), relis le §29.3.2 : faut-il compter le test ? Pour c), relis la fin du premier paragraphe du §29.3.2. Pour d), quel module de PyTorch contient les datasets d'images ? Pour e), à quoi correspond une révision sur le Hub ?
 
 </details>
 
@@ -156,39 +156,39 @@ a) **9** (millions d'images). Pour b), cherche les deux datasets de l'encadré q
 
 ## 🔁 Rappels
 
-### 29.R1 — Ch. 28 : qui possède les droits d'une image de style ?
+### 29.R1 — Ch. 24 : ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement
 
 <details><summary>Indice 1</summary>
 
-Relis la fiche du ch. 28 (encadré sur le domaine public) et `data/cards/images.md`.
+Relis la fiche du ch. 24 : §24.3.3 (la validation croisée avec normalisation) et §24.4.6 (l'augmentation de données, ses trois règles).
 
 </details>
 <details><summary>Indice 2</summary>
 
-Dans l'Union européenne, une œuvre entre dans le domaine public le 1ᵉʳ janvier qui suit les 70 ans de la mort de son auteur. Le droit d'auteur protège une œuvre précise, pas une manière de peindre.
+Tout ce qui **apprend** sur les données (une moyenne, un écart-type, un minimum) doit être ajusté sans voir les lignes qui servent à évaluer. L'augmentation, elle, ne sert qu'à l'entraînement, et seulement avec des transformations qui gardent le label.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Picasso meurt en 1973 : 1973 + 70 = 2043, et l'œuvre entre dans le domaine public le 1ᵉʳ janvier suivant, soit **2044**. Applique la même règle à e). Pour b), relis ce que dit la directive de 2019 d'une reproduction fidèle. Pour d), la fiche des images du ch. 28 donne la licence des photos de scikit-learn.
+a) **Faux** : la validation et le test voient les images telles que les verra le modèle. Pour b) et c), demande-toi quelles lignes ont servi à calculer la moyenne et l'écart-type, et quel objet de scikit-learn refait ce calcul dans chaque fold. Pour d), quelle transformation change ce que représente un chiffre ? Pour e), où naissent les images transformées : dans un fichier, ou dans le `Dataset`, au moment où il rend une image ?
 
 </details>
 
-### 29.R2 — Ch. 26 : en RL, d'où viennent les données ?
+### 29.R2 — Ch. 12 : la fuite par le prétraitement
 
 <details><summary>Indice 1</summary>
 
-Relis la fiche du ch. 26 (la boucle agent-environnement, la mémoire de rejeu).
+Relis la fiche du ch. 12 : §12.2 (la règle d'or), §12.4 (supprimer ou imputer) et §12.10 (transformations et validation croisée).
 
 </details>
 <details><summary>Indice 2</summary>
 
-En RL, personne n'annote d'exemples : l'agent agit, l'environnement répond. Ce que l'agent voit dépend donc de ce qu'il fait.
+Un imputer apprend une statistique sur les valeurs **présentes** de l'entraînement, puis l'applique partout. Une fuite par le prétraitement, c'est une transformation ajustée sur des lignes qui servent ensuite à évaluer ; elle est d'autant plus grave que la transformation regarde la cible.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) **B** : des interactions de l'agent avec son environnement. Pour b) et e), si la politique change, les états visités changent-ils ? Pour c), relis la fiche du ch. 26 : que faut-il garder d'un pas de l'agent pour calculer une cible de Q-learning ? Pour d), compte les cases de la grille.
+a) Les valeurs présentes sont 3, 7 et 8 : la médiane est celle du milieu, soit **7**. Pour b), quelles lignes la moyenne a-t-elle vues ? Pour c), une sélection qui choisit les colonnes d'après la cible, sur toutes les lignes, connaît-elle déjà le test ? Pour d), un `Pipeline` règle-t-il **quelles lignes** vont de chaque côté, ou seulement **où** se fait le `fit` ? Pour e), relis le §12.2 : que devient le sens des nombres reçus par le modèle si le scaler change ?
 
 </details>
 
@@ -201,7 +201,7 @@ Relis la fiche de Palmer Penguins (`data/cards/penguins.md`) et l'encadré ⚠�
 </details>
 <details><summary>Indice 2</summary>
 
-Un échantillon représente la population **d'où il vient**. Pour e), relis « Au-delà du livre : le décalage de distribution ».
+Un échantillon représente la population **d'où il vient**. Pour e), relis le §29.7 (le décalage de distribution).
 
 </details>
 <details><summary>Indice 3</summary>
@@ -294,7 +294,7 @@ Ligne 1, sur le modèle : « Aider [qui] à [quoi], parce que [pourquoi c'est ut
 
 <details><summary>Indice 1</summary>
 
-Relis les encadrés 🕰️ des §29.3.1 et §29.5, et les deux premiers paragraphes du §29.1 (les trois points du livre).
+Relis les encadrés 🕰️ des §29.3.1 et §29.5, les deux premiers paragraphes du §29.1 (les trois réflexes) et la check-list du début de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -352,7 +352,7 @@ Commence par : « D'abord je définis la population sur laquelle le modèle serv
 
 <details><summary>Indice 1</summary>
 
-Relis « Au-delà du livre : documenter et télécharger » et son encadré 🕰️.
+Relis le §29.8 (documenter et télécharger) et son encadré 🕰️.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -388,7 +388,7 @@ Commence par : « 99,5 %, c'est d'abord un signal d'alerte : je compare au nivea
 
 <details><summary>Indice 1</summary>
 
-Relis le §29.1 (les trois points du livre) et l'encadré 🕰️ du §29.5.
+Relis le §29.1 (les trois réflexes) et l'encadré 🕰️ du §29.5.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -406,7 +406,7 @@ Commence par : « Je lis la licence : CC BY ou MIT autorisent un produit, NC ou 
 
 ## Exercices du notebook
 
-### Ex 29.7 — Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier 📦
+### Ex 29.7 — Les datasets intégrés de scikit-learn, et une affirmation à vérifier 📦
 
 <details><summary>Indice 1</summary>
 
@@ -445,7 +445,7 @@ Pense au budget d'entraînement : un petit réseau dense, deux epochs, 10 000 im
 </details>
 <details><summary>Indice 3</summary>
 
-Pour a), demande-toi ce que deux epochs sur 10 000 images changent par rapport à l'entraînement complet que décrit le livre. Pour b), compte combien de classes de Fashion-MNIST se ressemblent, et ce qu'elles coûtent si le réseau se trompe sur une bonne partie de leurs images. Pour c), demande-toi si quelque chose de ce que le réseau a appris sur les chiffres sert à distinguer une chaussure d'un sac.
+Pour a), demande-toi ce que deux epochs sur 10 000 images changent par rapport à un entraînement complet (60 000 images, une dizaine d'epochs). Pour b), compte combien de classes de Fashion-MNIST se ressemblent, et ce qu'elles coûtent si le réseau se trompe sur une bonne partie de leurs images. Pour c), demande-toi si quelque chose de ce que le réseau a appris sur les chiffres sert à distinguer une chaussure d'un sac.
 
 </details>
 
@@ -453,7 +453,7 @@ Pour a), demande-toi ce que deux epochs sur 10 000 images changent par rapport �
 
 <details><summary>Indice 1</summary>
 
-Relis « Au-delà du livre : le décalage de distribution » dans la fiche.
+Relis le §29.7 (le décalage de distribution) dans la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -519,7 +519,7 @@ Pour `openml_summary_11`, `rows, columns = bunch.frame.shape`, puis lis les clé
 
 <details><summary>Indice 1</summary>
 
-Relis le tableau de « Au-delà du livre : auditer un dataset » : les colonnes « Comment le voir » donnent les méthodes de pandas.
+Relis le tableau du §29.6 : la colonne « Comment le voir » donne les méthodes de pandas.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -615,7 +615,7 @@ Pour la data card, remplace chaque `...` ; la somme se calcule avec ta fonction 
 
 <details><summary>Indice 1</summary>
 
-Le tableau de « Au-delà du livre : auditer un dataset » a exactement une ligne par défaut, avec la commande qui le révèle. Passe-les toutes.
+La check-list du début de la fiche et le tableau du §29.6 ont une ligne par défaut, avec la commande qui le révèle. Passe-les toutes.
 
 </details>
 <details><summary>Indice 2</summary>

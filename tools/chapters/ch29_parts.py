@@ -25,14 +25,25 @@ wb.record("29.16f", answers_r16["units_column"], mistakes={"le poids varie de 95
 wb.record("29.16g", answers_r16["invalid_labels"], mistakes={"« poire » suivi d'une espace n'est pas « poire » : value_counts() les sépare": 9})
 wb.record("29.16h", answers_r16["rare_class"], mistakes={"compte seulement les labels bien écrits : la poire est loin d'être rare": "poire"})'''
 
+MEASURED_8 = {"mnist_8": ("acc_m8", 'lambda v: "A" if v < 0.85 else ("B" if v <= 0.95 else "C")',
+                          'label="accuracy de MODEL_M sur MNIST"'),
+              "drop_8": ("100 * (acc_m8 - acc_f8)", 'lambda v: "A" if v < 5 else ("B" if v <= 15 else "C")',
+                         'unit="points", digits=1, label="points perdus sur Fashion-MNIST"'),
+              "crossed_8": ("acc_x8", 'lambda v: "A" if v < 0.2 else ("B" if v <= 0.5 else "C")',
+                            'label="accuracy de MODEL_M sur Fashion-MNIST"')}
+
+MEASURED_9 = {"digits_9": ("acc_d9", 'lambda v: "A" if v > 0.7 else ("B" if v >= 0.4 else "C")',
+                           'label="accuracy de MODEL_M sur ces chiffres"'),
+              "confident_9": ("conf_d9", 'lambda v: "vrai" if v > 0.6 else "faux"', 'label="confiance moyenne"')}
+
 PART_A = Part("A", "Charger, chercher, comparer",
               "Les datasets intégrés aux bibliothèques, deux sources d'images au même format, le Hugging Face Hub et "
               "OpenML. Chaque fois, la même discipline : mesurer sur les données chargées plutôt que croire la "
               "description, et noter d'où viennent les données et sous quelle licence.", exercises=[
-    Ex("29.7", "📦", 1, 15, "Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier",
+    Ex("29.7", "📦", 1, 15, "Les datasets intégrés de scikit-learn, et une affirmation à vérifier",
        "inventorier les datasets intégrés de scikit-learn en mesurant les données chargées, et vérifier qu'un loader existe encore.",
        "ch. 15 (scikit-learn) · fiche §29.3.1 (encadrés ⚠️ et 🕰️)", tracks="R, M, C",
-       body=r"""Le livre annonce 5 620 images pour Digits et liste Boston parmi les datasets de scikit-learn. Vérifie sur ta version.
+       body=r"""Une liste de 2018 annonce 5 620 images pour Digits et range Boston parmi les datasets de scikit-learn. Vérifie sur ta version.
 
 **Contrat**
 - `inventory_7()` : un `DataFrame`, une ligne par dataset de `SKLEARN_LOADERS_7` (dans cet ordre), colonnes `"dataset"`, `"exemples"`, `"variables"`, `"tache"` (`"classification"` ou `"régression"`, d'après `REGRESSION_7`) et `"classes"` (le nombre de labels distincts, 0 pour une régression). Tout se **mesure** sur `X, y = getattr(skd, loader)(return_X_y=True)`.
@@ -43,7 +54,7 @@ a) le nombre d'images de Digits, mesuré par ta table ;
 b) la part de la classe minoritaire de Breast Cancer, à 3 décimales (`minority_7`, à calculer) ;
 c) ce que rend `has_loader_7("load_boston")`.
 
-Dans tes notes : lis le message de l'`ImportError` de `load_boston` (`try: skd.load_boston() except ImportError as e: print(e)`). Que propose scikit-learn à la place ? Pourquoi une table mesurée vaut-elle mieux qu'une liste recopiée d'un livre ou d'une page web ?""",
+Dans tes notes : lis le message de l'`ImportError` de `load_boston` (`try: skd.load_boston() except ImportError as e: print(e)`). Que propose scikit-learn à la place ? Pourquoi une table mesurée vaut-elle mieux qu'une liste recopiée d'une documentation ou d'une page web ?""",
        given=C.GIVEN_7, todo=C.TODO_7, check=C.CHECK_7, solution=C.SOLUTION_7 + "\n\n\n" + C.CHECK_7, record=C.RECORD_7),
 
     Ex("29.8", "🔮", 1, 10, "Prédire : le même modèle sur MNIST puis sur Fashion-MNIST",
@@ -52,22 +63,23 @@ Dans tes notes : lis le message de l'`ImportError` de `load_boston` (`try: skd.l
        body=r"""La cellule suivante entraîne deux fois le même petit réseau dense (784-128-10, deux epochs d'Adam sur 10 000 images, `train_mlp` dans les outils) : `MODEL_M` sur MNIST, `MODEL_F` sur Fashion-MNIST. Même format, même code, seule la source change. Elle n'affiche rien.
 
 **Avant d'exécuter l'expérience**, écris tes trois prédictions :
-a) l'accuracy de test de `MODEL_M` sur MNIST : `"A"` moins de 0,90, `"B"` de 0,90 à 0,97, `"C"` plus de 0,97 ;
+a) l'accuracy de test de `MODEL_M` sur MNIST : `"A"` moins de 0,85, `"B"` de 0,85 à 0,95, `"C"` plus de 0,95 ;
 b) les points d'accuracy perdus par `MODEL_F` sur Fashion-MNIST par rapport à a) : `"A"` moins de 5, `"B"` de 5 à 15, `"C"` plus de 15 ;
 c) l'accuracy de `MODEL_M` (entraîné sur des chiffres) sur le test de Fashion-MNIST : `"A"` moins de 0,2, `"B"` de 0,2 à 0,5, `"C"` plus de 0,5.
 
 La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont pas écrites.""",
        given=C.GIVEN_8, todo=C.TODO_8, solution=C.SOLUTION_8, hypothesis=True, record=C.RECORD_8,
        after=[("code", guarded(C.EXPERIMENT_8, ["mnist_8", "drop_8", "crossed_8"],
-                               "⏳ Ex 29.8 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex 29.8 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured=MEASURED_8)),
               ("md", "Dans tes notes : quelles classes de Fashion-MNIST le réseau reconnaît-il le moins bien (le "
                      "graphique), et pourquoi (Q4 e) ? Que dit c) de la confiance d'un modèle hors de sa "
-                     "distribution d'entraînement ? Pourquoi le livre conseille-t-il Fashion-MNIST comme étape après "
+                     "distribution d'entraînement ? Pourquoi Fashion-MNIST est-il une bonne étape après "
                      "MNIST ?")]),
 
     Ex("29.9", "🔮", 1, 10, "Prédire la chute d'accuracy en changeant de source de chiffres",
        "prédire ce que devient un modèle MNIST face à d'autres chiffres manuscrits, et s'il s'en rend compte.",
-       "Ex 29.8 · fiche §29.2, « Au-delà du livre : le décalage de distribution »", thread="MNIST", tracks="R, M, C",
+       "Ex 29.8 · fiche §29.2, §29.7 (le décalage de distribution)", thread="MNIST", tracks="R, M, C",
        body=r"""scikit-learn fournit d'autres chiffres manuscrits : 1 797 images de 8 × 8 pixels, valeurs de 0 à 16 (`load_digits`). La cellule suivante les agrandit **telles quelles** à 28 × 28, valeurs de 0 à 255 (`digits_naive`, dans les outils) : même format que MNIST, mêmes dix classes. On les donne à `MODEL_M` (29.8), sans autre entraînement.
 
 **Avant d'exécuter**, écris tes deux prédictions :
@@ -77,7 +89,8 @@ b) la **confiance moyenne** du modèle sur ces chiffres (pour chaque image, sa p
 La cellule d'expérience montre aussi quelques images des deux sources côte à côte, et n'affiche rien tant que tes deux prédictions ne sont pas écrites.""",
        given=C.GIVEN_9, todo=C.TODO_9, solution=C.SOLUTION_9, hypothesis=True, record=C.RECORD_9,
        after=[("code", guarded(C.EXPERIMENT_9, ["digits_9", "confident_9"],
-                               "⏳ Ex 29.9 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex 29.9 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured=MEASURED_9)),
               ("md", "Dans tes notes : compare les deux rangées d'images. Qu'est-ce qui diffère, à part la taille "
                      "d'origine (la place du chiffre dans l'image, l'épaisseur du trait, le flou) ? Pourquoi une "
                      "confiance élevée sur des données décalées est-elle dangereuse en production ? 29.14 mesure "
@@ -115,10 +128,17 @@ Dans tes notes : parmi les résultats du Hub, lesquels pourrais-tu utiliser dans
 PART_B = Part("B", "Auditer, documenter, déjouer les pièges",
               "Avant d'entraîner quoi que ce soit : profiler un dataset inconnu, traquer les doublons qui gonflent un "
               "score, mesurer un décalage de distribution, puis écrire la data card et le script de téléchargement de "
-              "ton projet final. Le défi final rassemble tout sur un tableau qui cache huit défauts.", exercises=[
+              "ton projet final. Le défi final rassemble tout sur un tableau qui cache huit défauts.\n\n"
+              "**🎛️ Manipulation : une classe rare, et ce que cache l'accuracy** (rien à écrire). Deux nuages de points "
+              "qui se chevauchent ; la classe rare est une part de plus en plus petite des exemples. Pour chaque part, "
+              "deux modèles : l'un répond toujours la classe majoritaire, l'autre est une régression logistique. "
+              "Choisis la part de la classe rare et regarde les deux groupes de barres : l'accuracy de la régression "
+              "logistique monte quand la classe rare se raréfie, et rejoint celle du modèle qui ne fait rien ; le F1 "
+              "de la classe rare, lui, s'effondre. C'est la ligne « classe très rare » de la check-list de la fiche.",
+              given=C.WIDGET_B, exercises=[
     Ex("29.12", "📈", 2, 20, "Profil express d'un dataset inconnu",
        "écrire en quelques lignes le profil de chaque colonne d'un tableau, et y lire ses défauts.",
-       "ch. 12 (pandas) · 0A · fiche « Au-delà du livre : auditer un dataset »", tracks="R, M, C",
+       "ch. 12 (pandas) · 0A · fiche §29.6 (auditer un dataset)", tracks="R, M, C",
        body=r"""Adult (le recensement américain de 1994, `data/cards/adult.md`) est chargé dans `ADULT_12`.
 
 **Contrat** de `profile_12(df)` : un `DataFrame` indexé par les noms des colonnes de `df` (dans leur ordre), aux colonnes `"type"` (`str` du dtype), `"manquants"` (le nombre de valeurs manquantes), `"part_manquants"` (leur part, entre 0 et 1), `"distinctes"` (le nombre de valeurs distinctes, sans les manquantes), `"mode"` (la valeur la plus fréquente) et `"part_mode"` (sa part parmi les valeurs présentes).
@@ -134,7 +154,7 @@ Dans tes notes : quelles colonnes sont presque constantes (une part du mode au-d
 
     Ex("29.13", "🐛", 2, 25, "Un score trop beau pour être vrai : doublons entre entraînement et test",
        "trouver les trois fuites d'une évaluation et la corriger, en découpant par groupes.",
-       "ch. 8 (découpage, validation) · fiche « Au-delà du livre : auditer un dataset » · 💼 29.E3", tracks="R, M, C",
+       "ch. 8 (découpage, validation) · fiche §29.6 (les groupes) · 💼 29.E3", tracks="R, M, C",
        body=r"""Un collègue a photographié 500 vêtements, chacun quatre fois (lumière et bruit un peu différents) : 2 000 images, `X_13`, leurs labels `Y_13`, et `GROUPS_13`, le numéro du vêtement de chaque image. Son évaluation, `evaluate_buggy_13` (cellule suivante), annonce une accuracy de test parfaite. Elle contient **trois** lignes fautives, trois façons de laisser le test influencer l'entraînement ou l'évaluation.
 
 1. Écris dans `faulty_13` les lettres des lignes fautives (dans n'importe quel ordre).
@@ -149,7 +169,7 @@ Dans tes notes : pour chaque ligne fautive, la fuite qu'elle crée. Laquelle exp
 
     Ex("29.14", "🔬", 3, 35, "Décalage de distribution : un modèle MNIST face aux chiffres de scikit-learn",
        "mesurer ce que récupère une préparation fidèle des images, puis quelques exemples étiquetés, face à un décalage de distribution.",
-       "Ex 29.9 · ch. 23 (fine-tuning) · fiche « Au-delà du livre : le décalage de distribution »", thread="MNIST",
+       "Ex 29.9 · ch. 23 (fine-tuning) · fiche §29.7 (le décalage de distribution)", thread="MNIST",
        tracks="R, M, C",
        body=r"""En 29.9, les chiffres de scikit-learn, agrandis tels quels, ont dérouté `MODEL_M`. Or les images de MNIST suivent une recette précise : chaque chiffre est réduit pour tenir dans un carré de 20 × 20, puis placé dans l'image de 28 × 28 de sorte que son **centre de masse** soit au centre.
 
@@ -166,7 +186,7 @@ Dans tes notes : quelle étape de préparation rapporte le plus ? Combien d'exem
 
     Ex("29.15", "🛠️", 3, 60, "Data card et script de téléchargement vérifié pour le projet final",
        "écrire un téléchargement reproductible, vérifié par somme de contrôle, et la data card du dataset de ton projet final.",
-       "Ex 29.6, 29.11 · fiche « Au-delà du livre : documenter et télécharger » (encadré 🧮)", tracks="R, M, C",
+       "Ex 29.6, 29.11 · fiche §29.8 (documenter et télécharger, encadré 🧮)", tracks="R, M, C",
        body=r"""**Contrat**
 - `sha256_15(path, chunk_size=1 << 20)` : la somme de contrôle SHA-256 d'un fichier (64 caractères hexadécimaux), lu **par morceaux** (`hashlib.sha256`, `update`, `hexdigest`) : un fichier de plusieurs gigaoctets ne tient pas en mémoire ;
 - `download_verified_15(url, dest, sha256)` : si `dest` existe déjà avec la bonne somme, ne rien télécharger ; sinon télécharger dans `dest + ".part"` (par exemple avec `urllib.request.urlopen`), vérifier la somme, puis renommer en `dest` ; si la somme est fausse, supprimer le `.part` et lever `ValueError` (`dest` reste tel quel). Rendre `Path(dest)`.
@@ -180,7 +200,7 @@ Dans tes notes : pourquoi télécharger dans un `.part` puis renommer ? Une somm
 
     Ex("29.16", "🏆", 3, 60, "Le dataset piégé : trouver les huit défauts",
        "auditer seul un tableau inconnu, y trouver huit défauts de types différents, puis le nettoyer.",
-       "Ex 29.12, 29.13 · fiche « Au-delà du livre : auditer un dataset » (tableau des défauts)", tracks="C",
+       "Ex 29.12, 29.13 · fiche §29.6 (le tableau des défauts) et sa check-list", tracks="C",
        body=r"""`FRUITS_16` décrit 1 230 fruits : un identifiant, six mesures, un pays, un code qualité, le label `fruit` (pomme, poire ou coing) et le découpage `split` déjà fait (`"train"` ou `"test"`). Il cache **huit défauts**, un de chaque sorte : doublons exacts, quasi-doublons entre entraînement et test, valeurs manquantes codées par un nombre, colonne sans information, colonne qui trahit le label, unités incohérentes, labels mal écrits, classe très rare.
 
 Explore-le dans autant de cellules que tu veux (`describe`, `value_counts`, `duplicated`, `nunique`, `crosstab`…), puis réponds aux questions a) à h) de la cellule à compléter et écris `clean_16(df)`, qui rend une copie nettoyée.

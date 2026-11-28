@@ -79,7 +79,7 @@
 
 ## 🔁 Rappels
 
-### 29.R1 — Ch. 28 : qui possède les droits d'une image de style ?
+### 29.R1 — Ch. 24 : ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement
 
 - a) :
 - b) :
@@ -88,7 +88,7 @@
 - e) :
 
 
-### 29.R2 — Ch. 26 : en RL, d'où viennent les données ?
+### 29.R2 — Ch. 12 : la fuite par le prétraitement
 
 - a) :
 - b) :

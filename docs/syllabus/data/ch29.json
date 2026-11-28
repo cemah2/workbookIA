@@ -130,7 +130,7 @@
   },
   {
    "notion": "licences, droit d'auteur, domaine public",
-   "from": "28"
+   "from": "local"
   },
   {
    "notion": "API Hugging Face datasets et huggingface_hub (encadré)",
@@ -341,14 +341,14 @@
   {
    "id": "29.R1",
    "type": "🔁",
-   "title": "Qui possède les droits d'une image de style ?",
+   "title": "Ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
    "thread": "—",
    "file": "02",
    "prereq": [
-    "28"
+    "24"
    ],
    "covers": [
     "29.1"
@@ -361,14 +361,14 @@
   {
    "id": "29.R2",
    "type": "🔁",
-   "title": "En RL, d'où viennent les données ?",
+   "title": "La fuite par le prétraitement",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
-   "thread": "FrozenLake",
+   "thread": "—",
    "file": "02",
    "prereq": [
-    "26"
+    "12"
    ],
    "covers": [
     "29.1"
@@ -519,7 +519,7 @@
   {
    "id": "29.7",
    "type": "📦",
-   "title": "Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier",
+   "title": "Les datasets intégrés de scikit-learn, et une affirmation à vérifier",
    "stars": 1,
    "minutes": 15,
    "gpu": false,
@@ -820,8 +820,8 @@
  ],
  "mylearn": [],
  "recall_from": [
-  "28",
-  "26",
+  "24",
+  "12",
   "2"
  ],
  "interview_themes": [
@@ -831,8 +831,8 @@
   "Licences et usage commercial des données publiques"
  ],
  "pro_skill": "Rédiger une data card et un script de téléchargement reproductible (révision figée + somme de contrôle SHA-256)",
- "flashcards": 15,
+ "flashcards": 18,
  "reading_minutes": 60,
  "generation_sessions": 1,
- "notes": "CHAPITRE CONCEPTUEL (10 pages, listes de datasets) : composition adaptée et assumée, comme prévu par le brief. ✏️/∂ = 2 (au lieu de 4-8) : il n'y a presque rien à calculer ; les deux calculs retenus (mémoire, découpage stratifié) servent directement le projet final. 🔨/📦 = 3 (au lieu de 6-10) : trois API de chargement (scikit-learn, torchvision/HF datasets, Hub/OpenML) couvrent le sujet ; le reste du notebook est de l'audit (📈, 🐛, 🔬, 🏆) et le livrable 🛠️. 💼 = 4. Parcours rapide (≈ 42 %) : quiz, 💼, ⚖️, chargement scikit-learn, recherche Hub/OpenML et le livrable 29.15. Pas de 🎨 (le chapitre n'a pas de figure). Toutes les sections sont couvertes. RAPPELS : N−1 = 28, N−3 = 26 ; le 3e rappel vise le ch. 12 (préparation, fuites) plutôt que N−7 = 22, bien plus utile pour le projet final. LIEN AVEC LE PROJET FINAL (PF) : 29.15 (data card selon le modèle data/cards du dépôt + script de téléchargement avec révision figée et SHA-256) et 29.4 (présentation du projet) sont les deux premiers livrables du PF ; à reprendre tels quels par la planification du PF. INFRASTRUCTURE : 29.16 nécessite un dataset piégé généré par wb (ex. wb.datasets.make_trap_dataset(seed)) avec 8 défauts connus : doublons exacts, quasi-doublons entre découpages, valeurs manquantes codées −999, colonne constante, identifiant qui fuit la cible, unités incohérentes, labels aberrants, classe très minoritaire ; réponse = liste normalisée vérifiée par wb.check. 29.14 utilise sklearn load_digits (8×8, 1 797 images, aucun téléchargement) redimensionné en 28×28 : pas de dépendance réseau. 29.11 nécessite le réseau (API Hub, OpenML) : cellule « à valider sur Colab » avec repli hors ligne (résultats mis en cache). Kaggle n'est pas utilisé en exercice (token personnel requis) : présenté dans la fiche et le quiz. 29.7 vérifie une affirmation du livre (Digits : 1 797 et non 5 620) par wb.check ; 29.13 : fuite par doublons (images dupliquées et légèrement modifiées réparties dans les deux découpages), détection par hachage. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 29.R3."
+ "notes": "CHAPITRE CONCEPTUEL (10 pages, listes de datasets) : composition adaptée et assumée, comme prévu par le brief. ✏️/∂ = 2 (au lieu de 4-8) : il n'y a presque rien à calculer ; les deux calculs retenus (mémoire, découpage stratifié) servent directement le projet final. 🔨/📦 = 3 (au lieu de 6-10) : trois API de chargement (scikit-learn, torchvision/HF datasets, Hub/OpenML) couvrent le sujet ; le reste du notebook est de l'audit (📈, 🐛, 🔬, 🏆) et le livrable 🛠️. 💼 = 4. Parcours rapide (≈ 42 %) : quiz, 💼, ⚖️, chargement scikit-learn, recherche Hub/OpenML et le livrable 29.15. Pas de 🎨 (le chapitre n'a pas de figure). Toutes les sections sont couvertes. RAPPELS : à l'origine N−1 = 28 et N−3 = 26 ; depuis la passe pédagogique, le ch. 29 vient juste après CP5 dans l'ordre 2026, avant les ch. 26 et 28 : R1 vise le ch. 24 (augmentation, normalisation dans un pipeline), R2 le ch. 12 (fuite par le prétraitement), R3 le ch. 2. LIEN AVEC LE PROJET FINAL (PF) : 29.15 (data card selon le modèle data/cards du dépôt + script de téléchargement avec révision figée et SHA-256) et 29.4 (présentation du projet) sont les deux premiers livrables du PF ; à reprendre tels quels par la planification du PF. INFRASTRUCTURE : 29.16 nécessite un dataset piégé généré par wb (ex. wb.datasets.make_trap_dataset(seed)) avec 8 défauts connus : doublons exacts, quasi-doublons entre découpages, valeurs manquantes codées −999, colonne constante, identifiant qui fuit la cible, unités incohérentes, labels aberrants, classe très minoritaire ; réponse = liste normalisée vérifiée par wb.check. 29.14 utilise sklearn load_digits (8×8, 1 797 images, aucun téléchargement) redimensionné en 28×28 : pas de dépendance réseau. 29.11 nécessite le réseau (API Hub, OpenML) : cellule « à valider sur Colab » avec repli hors ligne (résultats mis en cache). Kaggle n'est pas utilisé en exercice (token personnel requis) : présenté dans la fiche et le quiz. 29.7 vérifie une affirmation du livre (Digits : 1 797 et non 5 620) par wb.check ; 29.13 : fuite par doublons (images dupliquées et légèrement modifiées réparties dans les deux découpages), détection par hachage. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 29.R3."
 }

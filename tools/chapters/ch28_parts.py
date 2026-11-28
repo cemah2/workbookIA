@@ -69,6 +69,10 @@ EXPERIMENT_12 = r'''for name_12, rows_12 in FILTERS_12.items():
 wb.check("28.12a", early_12)
 wb.check("28.12b", deep_12)'''
 
+# what 🔮 28.12 measured (guarded(..., measured=)): the median period of a layer, and its category
+MEDIAN_12 = 'float(np.median([r["period"] for r in FILTERS_12["{layer}"]]))'
+PERIOD_CAT = 'lambda v: "A" if v < 4 else ("B" if v <= 8 else "C")'
+
 RECORD_12 = (f'wb.record("28.12a", "{A["early"]}", mistakes={{"regarde la médiane des périodes de conv1 : les motifs '
              f'mesurent-ils plus de 4 pixels ?": "B", "regarde la médiane des périodes de conv1, en pixels": "C"}})\n'
              f'wb.record("28.12b", "{A["deep"]}", mistakes={{"regarde la médiane des périodes de fire8 : un filtre profond '
@@ -99,7 +103,7 @@ RECORD_27 = C.RECORD_27
 
 # ---------------------------------------------------------------------------------------------------------------------
 PART_A = Part("A", "Visualiser ce que cherchent les filtres et les couches",
-              "Un réseau pré-entraîné sur ImageNet, gelé : SqueezeNet 1.1 (`NET`, dans les outils), petit et rapide sur "
+              "**Au parcours** : les *hooks* de 28.11 resservent au bonus B6 (Grad-CAM). Un réseau pré-entraîné sur ImageNet, gelé : SqueezeNet 1.1 (`NET`, dans les outils), petit et rapide sur "
               "CPU. Tu écris d'abord un extracteur d'activations par *hooks*, que tout le chapitre réutilise, puis la "
               "montée de gradient sur l'image, pour un filtre, pour une couche entière, et avec les régularisations qui "
               "rendent les images lisibles.", exercises=[
@@ -137,7 +141,9 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
        given=GIVEN_12.replace("{P12}", _packed(HISTORY.get("p12", {}))), todo=TODO_12, solution=SOLUTION_12,
        hypothesis=True, record=RECORD_12,
        after=[("code", guarded(EXPERIMENT_12, ["early_12", "deep_12"],
-                               "⏳ Ex 28.12 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex 28.12 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"early_12": (MEDIAN_12.format(layer="conv1"), PERIOD_CAT, 'unit="pixels", digits=1'),
+                                         "deep_12": (MEDIAN_12.format(layer="fire8"), PERIOD_CAT, 'unit="pixels", digits=1')})),
               ("md", "Dans tes notes : tes prédictions étaient-elles justes ? Relie la période des images de `fire8` au "
                      "champ récepteur de cette couche (🔁 R3). Pourquoi certaines images de `fire8` ont-elles quand même "
                      "une période de 2 à 4 pixels (pense à ce que la fiche dit du bruit de haute fréquence) ?")]),
@@ -154,16 +160,16 @@ La cellule de vérification contrôle l'activation sur un bruit, puis une visual
 Dans tes notes : décris ce que tu vois de `conv1` à `fire9`. Pourquoi les images de `conv1` sont-elles presque uniformes, avec une grille fine ? Que se passerait-il sans le `clamp_` ?""",
        todo=C.TODO_13, check=C.CHECK_13, solution=C.SOLUTION_13 + "\n\n\n" + C.CHECK_13, after=[("code", C.EXPERIMENT_13)]),
 
-    Ex("28.14", "🎨", 2, 25, "Une galerie couche par couche (fig. 28.7)",
-       "refaire la figure 28.7 du livre : une image par couche, qui l'excite en entier.",
+    Ex("28.14", "🎨", 2, 25, "Une galerie couche par couche",
+       "faire une galerie d'images, une par couche, chacune excitant sa couche entière.",
        "Ex 28.13 · fiche §28.2.3", tracks="C",
-       body=r"""Le livre montre une image par couche de VGG16 (fig. 28.7). Fais-en autant pour les neuf couches de `LAYERS`.
+       body=r"""La fiche décrit l'image qui excite chaque couche de VGG16 (§28.2.3). Fais-en autant pour les neuf couches de `LAYERS`.
 
 **Contrat** de `visualize_layer_14(net, layer_index, size=128, steps=100, lr=0.05, seed=0)` : comme `visualize_filter_13`, mais la quantité qui monte est la moyenne des carrés des activations de **tous** les filtres de `net[layer_index]`.
 
 La cellule de vérification produit la galerie (une dizaine de secondes), vérifie que chaque couche s'active plus fort qu'au départ, et affiche sous chaque image le gain obtenu, puis la part de hautes fréquences de chaque image (`high_freq_share`).
 
-Dans tes notes : compare la galerie à la fig. 28.7. Les images de toutes les couches sont-elles dominées par les hautes fréquences ? Qu'est-ce que cela annonce pour 28.15 ?""",
+Dans tes notes : compare la galerie à la description de la fiche. Les images de toutes les couches sont-elles dominées par les hautes fréquences ? Qu'est-ce que cela annonce pour 28.15 ?""",
        todo=C.TODO_14, check=C.CHECK_14, solution=C.SOLUTION_14 + "\n\n\n" + C.CHECK_14),
 
     Ex("28.15", "🔬", 3, 40, "Régulariser la visualisation : décalages, flou, octaves",
@@ -180,7 +186,7 @@ Dans tes notes : quelle régularisation réduit le plus les hautes fréquences ?
        todo=C.TODO_15, check=C.CHECK_15, solution=C.SOLUTION_15 + "\n\n\n" + C.CHECK_15, after=[("code", C.EXPERIMENT_15)]),
 ])
 
-PART_B = Part("B", "Le deep dream", "Le rêve part d'une **photo** libre (fournie avec scikit-learn, sous licence CC BY "
+PART_B = Part("B", "Le deep dream (atelier facultatif)", "**Atelier facultatif** (fiche §28.3 et son annexe). Le rêve part d'une **photo** libre (fournie avec scikit-learn, sous licence CC BY "
               "2.0 : on la crédite) et fait monter les activations de plusieurs couches à la fois, à plusieurs échelles.",
               given=C.GIVEN_B, exercises=[
     Ex("28.16", "📦", 3, 40, "Deep dream sur une photo libre",
@@ -190,7 +196,7 @@ PART_B = Part("B", "Le deep dream", "Le rêve part d'une **photo** libre (fourni
 - `dream_loss_16(net, x, layer_weights)` : $L_{\text{dream}} = \sum_\ell w_\ell \cdot \operatorname{moyenne}(A_\ell^2)$ pour un batch `x` dans $[0, 1]$ (normalisé dans la fonction), les activations lues par **ton** `extract_11` en une passe ; `layer_weights` = `{nom de couche: poids}` ;
 - `deep_dream_16(net, photo, layer_weights, steps=40, lr=0.01, octaves=3, octave_scale=1.4, mask=None)` : la docstring de la cellule suivante. Retiens trois points : on **monte** (`x += lr * g`) avec un gradient **normalisé** par sa valeur absolue moyenne (`g / (g.abs().mean() + 1e-8)`) ; à chaque échelle, on réinjecte les détails que la réduction a fait perdre à la photo ; le gradient est multiplié par le masque (redimensionné, plus proche voisin) quand il y en a un.
 
-La cellule de vérification contrôle la loss de rêve sur une petite fleur, un rêve court (la loss monte, les poids ne bougent pas), puis le masque : avec une seule octave, la moitié masquée de la photo ne doit pas changer du tout. La cellule suivante fait rêver la photo avec des couches précoces, intermédiaires et profondes. 🚀 En mode complet, les images sont plus grandes et les pas plus nombreux ; tu peux aussi essayer VGG16 (`wb.datasets.load_pretrained("vgg16")`, 528 Mio, et ses couches `VGG_LAYERS`), le réseau du livre.
+La cellule de vérification contrôle la loss de rêve sur une petite fleur, un rêve court (la loss monte, les poids ne bougent pas), puis le masque : avec une seule octave, la moitié masquée de la photo ne doit pas changer du tout. La cellule suivante fait rêver la photo avec des couches précoces, intermédiaires et profondes. 🚀 En mode complet, les images sont plus grandes et les pas plus nombreux ; tu peux aussi essayer VGG16 (`wb.datasets.load_pretrained("vgg16")`, 528 Mio, et ses couches `VGG_LAYERS`), le réseau classique de ces expériences.
 
 Dans tes notes : décris les trois rêves. Avec quelles couches vois-tu des formes d'animaux ? Pourquoi normaliser le gradient (pense à l'échelle très différente des activations d'une couche à l'autre) ?""",
        todo=C.TODO_16, check=C.CHECK_16, solution=C.SOLUTION_16 + "\n\n\n" + C.CHECK_16, after=[("code", C.EXPERIMENT_16)]),
@@ -204,8 +210,9 @@ Dans tes notes : essaie au moins deux jeux de poids. Qu'est-ce qui change quand 
        todo=C.TODO_17, check=C.CHECK_17, solution=C.SOLUTION_17 + "\n\n" + C.CHECK_17),
 ])
 
-PART_C = Part("C", "Le transfert de style",
-              "Le contenu : une photo libre ; le style : *La Nuit étoilée* (domaine public). D'abord la matrice de Gram, "
+PART_C = Part("C", "Le transfert de style (📦 28.18 au parcours, puis l'atelier facultatif)",
+              "📦 28.18 (la matrice de Gram) est **au parcours** ; la suite est l'**atelier facultatif** (fiche §28.4 et "
+              "son annexe « le transfert de style en détail »). Le contenu : une photo libre ; le style : *La Nuit étoilée* (domaine public). D'abord la matrice de Gram, "
               "puis trois exercices pour **lire** et **déboguer** avant d'écrire : une prédiction, des courbes, un script "
               "fautif. Ensuite les reconstructions couche par couche, ton transfert de style complet, ses réglages, une "
               "alternative à la matrice de Gram, une galerie documentée et le défi. Conventions de ce notebook (✏️ 28.4) : "
@@ -227,7 +234,7 @@ La cellule de vérification compare tes deux fonctions à `np.einsum` et à `np.
     Ex("28.19", "🔮", 1, 10, "Prédire une reconstruction depuis le bruit : contenu profond seul, style seul",
        "prédire, en chiffres, ce qu'une reconstruction depuis le bruit garde de la photo, selon la couche et la loss.",
        "Ex 28.18 · fiche §28.4.3, §28.4.4", tracks="C",
-       body=r"""On part d'un bruit et l'on optimise les pixels pour égaler, au choix, les activations d'une **seule** couche de la photo (loss de contenu), ou les matrices de Gram du tableau (loss de style), comme le livre aux fig. 28.19 et 28.23. La cellule suivante charge les résultats (la solution de 28.22, trois graines) : l'erreur quadratique moyenne, pixel par pixel, entre la photo et ses reconstructions depuis `conv1` et depuis `fire7`, et la corrélation, pixel par pixel, entre la reconstruction du **style** et la photo.
+       body=r"""On part d'un bruit et l'on optimise les pixels pour égaler, au choix, les activations d'une **seule** couche de la photo (loss de contenu), ou les matrices de Gram du tableau (loss de style). La cellule suivante charge les résultats (la solution de 28.22, trois graines) : l'erreur quadratique moyenne, pixel par pixel, entre la photo et ses reconstructions depuis `conv1` et depuis `fire7`, et la corrélation, pixel par pixel, entre la reconstruction du **style** et la photo.
 
 **Avant d'exécuter**, écris tes deux prédictions :
 a) l'erreur de la reconstruction depuis `fire7`, divisée par celle depuis `conv1` : `"A"` moins de 1,5, `"B"` de 1,5 à 5, `"C"` plus de 5 ;
@@ -238,7 +245,11 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
        solution=C.SOLUTION_19.replace('"{RATIO}"', f'"{A["ratio"]}"').replace("{CORR}", str(A["corr"])),
        hypothesis=True, record=RECORD_19,
        after=[("code", guarded(C.EXPERIMENT_19, ["ratio_19", "corr_19"],
-                               "⏳ Ex 28.19 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex 28.19 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"ratio_19": ('min(r["mse_fire7"] / r["mse_conv1"] for r in RECON_19["runs"])',
+                                                      'lambda v: "A" if v < 1.5 else ("B" if v <= 5 else "C")', "digits=1"),
+                                         "corr_19": ('max(abs(r["corr_style"]) for r in RECON_19["runs"])',
+                                                     'lambda v: "vrai" if v < 0.1 else "faux"')})),
               ("md", "Dans tes notes : tes prédictions étaient-elles justes ? Pourquoi une reconstruction depuis `fire7` "
                      "peut-elle avoir une grosse erreur pixel et garder pourtant la scène (tu le verras en 28.22) ? Pourquoi "
                      "la corrélation du style avec la photo ne pouvait-elle pas être forte (∂ 28.3) ?")]),
@@ -269,14 +280,14 @@ Dans tes notes : qu'a-t-on changé dans chacun des deux autres essais ? Pourquoi
 Dans tes notes : pour chaque erreur, le symptôme qu'elle produit seule. Laquelle expliquait le gris ? Pourquoi `clamp_(-3, 3)` est-il une confusion entre deux espaces de pixels ?""",
        given=C.GIVEN_21, todo=C.TODO_21, solution=C.SOLUTION_21 + "\n\n\n" + C.CHECK_21, check=C.CHECK_21, record=RECORD_21),
 
-    Ex("28.22", "🎨", 3, 45, "Reconstructions de contenu et de style couche par couche (fig. 28.19, 28.23, 28.24)",
-       "refaire les trois figures du livre qui montrent ce que gardent les activations et les matrices de Gram de chaque couche.",
+    Ex("28.22", "🎨", 3, 45, "Reconstructions de contenu et de style couche par couche",
+       "tracer les trois rangées de reconstructions qui montrent ce que gardent les activations et les matrices de Gram de chaque couche.",
        "Ex 28.18, 28.11 · fiche §28.4.3, §28.4.4", tracks="C",
        body=r"""**Contrat** de `reconstruct_22(net, target, layer_names, kind="content", steps=150, lr=0.05, seed=0)` : la docstring de la cellule suivante. Départ : le bruit `torch.rand(1, 3, H, W, generator=torch.Generator().manual_seed(seed))` ; `kind="content"` égale les activations de `target` (somme, sur les couches, des `F.mse_loss`), `kind="style"` ses matrices de Gram (somme des carrés des écarts) ; Adam sur les pixels, ramenés dans $[0, 1]$.
 
-La cellule de vérification contrôle deux reconstructions courtes sur une petite fleur. La suivante produit trois rangées : le contenu de la photo couche par couche (fig. 28.19), le style du tableau couche par couche (fig. 28.23), puis cumulé (fig. 28.24). 🚀 En mode complet, plus de pas ; avec VGG16, tu retrouves les blocs du livre.
+La cellule de vérification contrôle deux reconstructions courtes sur une petite fleur. La suivante produit trois rangées : le contenu de la photo couche par couche, le style du tableau couche par couche, puis cumulé. 🚀 En mode complet, plus de pas ; avec VGG16, tu retrouves ses cinq blocs.
 
-Dans tes notes : à partir de quelle couche le contenu ne garde-t-il plus que la disposition ? Quelle couche donne le style le plus proche du tableau ? Le livre dit que les blocs 4 et 5 de VGG16 n'ajoutent presque rien au style : est-ce aussi ce que tu vois pour les dernières couches de SqueezeNet ?""",
+Dans tes notes : à partir de quelle couche le contenu ne garde-t-il plus que la disposition ? Quelle couche donne le style le plus proche du tableau ? Sur VGG16, les blocs 4 et 5 n'ajoutent presque rien au style : est-ce aussi ce que tu vois pour les dernières couches de SqueezeNet ?""",
        todo=C.TODO_22, check=C.CHECK_22, solution=C.SOLUTION_22 + "\n\n\n" + C.CHECK_22, after=[("code", C.EXPERIMENT_22)]),
 
     Ex("28.23", "📦", 3, 45, "Transfert de style complet sous budget CPU",
@@ -288,7 +299,7 @@ Dans tes notes : à partir de quelle couche le contenu ne garde-t-il plus que la
 - à chaque pas : **une** passe de l'image par `extract_11` pour toutes les couches utiles ; $L_c$ = somme des `F.mse_loss` (des moyennes) ; $L_s$ = somme, sur les couches, des sommes des carrés des écarts de matrices de Gram ; $L_{TV}$ = `tv_loss_18` ; loss $= \alpha L_c + \beta L_s + \lambda L_{TV}$, un pas d'`Adam([x], lr)`, pixels ramenés dans $[0, 1]$ ;
 - rend `(image, history)` : `history` = `{"content": [...], "style": [...], "tv": [...]}`, les trois termes **pondérés**, en `float`, enregistrés avant chaque pas dont l'indice est un multiple de `every`, et une fois de plus après le dernier pas.
 
-La cellule de vérification fait un transfert de 12 pas sur de petites images : forme, plage, historique (13 valeurs par terme), loss qui baisse, poids intacts, couches de style additionnées, départ `"noise"` exact. La suivante applique trois styles à la photo (une dizaine de secondes). 🚀 En mode complet, des images de 256 pixels et 400 pas ; VGG16 et les couches du livre sont à ta portée (`VGG_LAYERS`).
+La cellule de vérification fait un transfert de 12 pas sur de petites images : forme, plage, historique (13 valeurs par terme), loss qui baisse, poids intacts, couches de style additionnées, départ `"noise"` exact. La suivante applique trois styles à la photo (une dizaine de secondes). 🚀 En mode complet, des images de 256 pixels et 400 pas ; VGG16 et ses couches sont à ta portée (`VGG_LAYERS`).
 
 Dans tes notes : compare les trois résultats. Qu'est-ce qui passe du tableau à la photo : la palette, les touches, les contours ? Quelle part du temps d'un pas prend la passe dans le réseau (🧮 28.6) ?""",
        todo=C.TODO_23, check=C.CHECK_23, solution=C.SOLUTION_23 + "\n\n\n" + C.CHECK_23, after=[("code", C.EXPERIMENT_23)]),
@@ -300,7 +311,7 @@ Dans tes notes : compare les trois résultats. Qu'est-ce qui passe du tableau à
 
 Écris dans `settings_24` au moins quatre réglages (des dictionnaires d'arguments de `style_transfer_23`, par exemple `{"beta": 100.0}` ou `{"init": "noise"}`) ; les autres arguments prennent les valeurs de la partie C. La cellule de vérification les fait tourner (≈ 4 s chacun en mode rapide) et affiche, pour chacun, les deux distances et la part de hautes fréquences.
 
-Dans tes notes : trace (même à la main) la distance de style en fonction de la distance de contenu pour tes réglages de $\beta$ : une frontière se dessine-t-elle ? Que change $\lambda = 0$ ? Partir du bruit : meilleure ou pire distance de style, à nombre de pas égal ? Pourquoi « $\beta / \alpha = 40$ » du livre ne se transpose-t-il pas ici (Q9) ?""",
+Dans tes notes : trace (même à la main) la distance de style en fonction de la distance de contenu pour tes réglages de $\beta$ : une frontière se dessine-t-elle ? Que change $\lambda = 0$ ? Partir du bruit : meilleure ou pire distance de style, à nombre de pas égal ? Pourquoi un rapport « $\beta / \alpha = 40$ » lu dans un autre code ne se transpose-t-il pas ici (Q9) ?""",
        given=C.GIVEN_24, todo=C.TODO_24, solution=C.SOLUTION_24 + "\n\n\n" + C.CHECK_24, check=C.CHECK_24),
 
     Ex("28.25", "🔬", 3, 40, "Au-delà de Gram : moyennes et écarts-types des canaux",
@@ -329,11 +340,11 @@ Dans tes notes : quelle licence choisirais-tu pour tes images, sachant que la ph
        given=C.GIVEN_26, todo=C.TODO_26, solution=C.SOLUTION_26 + "\n\n\n" + C.CHECK_26, check=C.CHECK_26),
 ])
 
-PART_D = Part("D", "Le texte mot à mot sur Verne, et le défi",
-              "Le livre termine par un LSTM qui écrit la suite du livre, mot à mot, à partir du mot le plus probable. Tu "
-              "reprends ton code de 24.30 (Holmes) sur *Le Tour du monde en quatre-vingts jours*, avec le modèle du livre "
-              "(deux couches de LSTM de 128 cellules), puis tu compares les stratégies de décodage. Le défi, enfin, "
-              "revient au transfert de style.", given=C.GIVEN_D, exercises=[
+PART_D = Part("D", "Le décodage, le texte mot à mot sur Verne (atelier) et le défi",
+              "D'abord une manipulation **au parcours** (5 minutes) : les trois réglages du décodage (§28.5) sur les "
+              "mots de *Le Tour du monde en quatre-vingts jours*. Puis l'**atelier facultatif** : tu reprends ton code de "
+              "24.30 (Holmes) sur ce roman, avec deux couches de LSTM de 128 cellules, et tu compares les stratégies "
+              "de décodage. Le défi, enfin, revient au transfert de style.", given=C.GIVEN_D, exercises=[
     Ex("28.27", "📦", 3, 45, "Plus de Verne : réutiliser le code du LSTM mot à mot de 24.30 sur Verne et l'entraîner plus longtemps, du charabia aux phrases",
        "adapter un générateur de texte mot à mot au français et suivre ce qu'il écrit au fil des epochs.",
        "ch. 22 (`mylearn.sequences`) · Ex 24.30 · fiche §28.5", thread="Verne", tracks="C",
@@ -341,11 +352,11 @@ PART_D = Part("D", "Le texte mot à mot sur Verne, et le défi",
 - `tokenize_words_27(text)` : le texte en minuscules ; les mots sont des suites de **lettres de tout alphabet** (la classe `[^\W\d_]` du module `re`, qui inclut é, à, ç…), une apostrophe `'` ou `’` qui suit des lettres leur reste collée (`"l'"`, `"qu'"`, `"aujourd'"`) ; tout autre caractère qui n'est pas une espace forme un token (ponctuation, chiffres un par un). L'expression de 24.30, limitée aux lettres de a à z, couperait « été » en trois tokens ;
 - `make_vocab_27`, `split_pairs_27` (la validation est la **fin** du roman), `train_lm_27` (comme `train_lm_30`, plus un rappel `on_epoch(epoch, model)` après chaque epoch) et `mean_loss_27` : comme en 24.30.
 
-Le modèle est fourni : `WordLM2`, un embedding de 64, **deux** couches de LSTM de 128 cellules, une couche dense vers le vocabulaire (le modèle du livre). Vocabulaire : les 5 000 mots les plus fréquents et `<unk>`.
+Le modèle est fourni : `WordLM2`, un embedding de 64, **deux** couches de LSTM de 128 cellules, une couche dense vers le vocabulaire (le modèle du §28.5). Vocabulaire : les 5 000 mots les plus fréquents et `<unk>`.
 
 La cellule de vérification essaie ton tokenizer sur une phrase piégée, construit le vocabulaire et les paires, puis te fait reporter : a) le nombre de tokens de Verne ; b) la part de `<unk>` dans le texte encodé. La suivante entraîne `MODEL_27` (`EPOCHS_27` epochs, 12 en mode rapide, ≈ 4 s chacune, learning rate 0,01) et affiche la perplexité de validation après chaque epoch et trois extraits générés (température 0,8), après la première, la moitié et la dernière epoch. 🚀 En mode complet, 40 epochs.
 
-Dans tes notes : compare les trois extraits (le livre parle de « charabia » puis de phrases presque sensées). La perplexité de validation remonte-t-elle à la fin (overfitting, 🧮 28.7) ? Quels mots les conjugaisons et les accords du français ajoutent-ils au vocabulaire, par rapport à l'anglais de Holmes ?""",
+Dans tes notes : compare les trois extraits : du charabia, puis des phrases presque sensées ? La perplexité de validation remonte-t-elle à la fin (overfitting, 🧮 28.7) ? Quels mots les conjugaisons et les accords du français ajoutent-ils au vocabulaire, par rapport à l'anglais de Holmes ?""",
        todo=C.TODO_27, check=C.CHECK_27, solution=C.SOLUTION_27 + "\n\n\n" + C.CHECK_27, record=RECORD_27,
        after=[("code", C.EXPERIMENT_27)]),
 

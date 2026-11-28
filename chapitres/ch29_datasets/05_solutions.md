@@ -25,7 +25,7 @@ a) **70 000** (60 000 + 10 000). b) **28**. c) **10**. d) **Vrai** : même forma
 **À retenir** : Fashion-MNIST remplace MNIST sans changer une ligne de code, et montre mieux les limites d'un modèle.
 
 ### 29.Q5 — Les datasets de scikit-learn : lequel pour quelle tâche, et pourquoi Boston a disparu
-a) **1 797** : `load_digits` ne livre qu'une partie des 5 620 chiffres de l'UCI. b) **B** : déprécié en 1.0, retiré en 1.2. c) **A** : la variable `B` avait été construite à partir de la proportion de population noire du quartier. d) **C** : California Housing. e) **Faux** : Diabetes est un tableau de dix mesures et d'une cible numérique.
+a) **1 797** : `load_digits` ne contient qu'une partie des 5 620 chiffres de l'UCI. b) **B** : déprécié en 1.0, retiré en 1.2. c) **A** : la variable `B` avait été construite à partir de la proportion de population noire du quartier. d) **C** : California Housing. e) **Faux** : Diabetes est un tableau de dix mesures et d'une cible numérique.
 **À retenir** : on mesure un dataset sur les données chargées, et on lit la description de ses variables.
 
 ### 29.Q6 — Des datasets de Keras à torchvision et Hugging Face
@@ -33,7 +33,7 @@ a) **C** : deux couples `(x_train, y_train), (x_test, y_test)` de tableaux NumPy
 **À retenir** : trois API, un même geste : un nom, un découpage, une version, des transformations.
 
 ### 29.Q7 — Collections de datasets : UCI, Kaggle, OpenML, Hugging Face Hub et liens morts
-a) **« ABC »** : le Hub, Kaggle, OpenML ; deeplearning.net est un lien mort. b) **Faux** : l'outil `kaggle` lit une clé d'API personnelle, liée à un compte (la bibliothèque `kagglehub` télécharge, elle, beaucoup de datasets publics sans compte). c) **C** : scikit-learn (`sklearn.datasets.fetch_openml`). d) **Faux** : plusieurs liens du livre sont morts ou redirigés. e) **A** : une *dataset card*.
+a) **« ABC »** : le Hub, Kaggle, OpenML ; deeplearning.net est un lien mort. b) **Faux** : l'outil `kaggle` lit une clé d'API personnelle, liée à un compte (la bibliothèque `kagglehub` télécharge, elle, beaucoup de datasets publics sans compte). c) **C** : scikit-learn (`sklearn.datasets.fetch_openml`). d) **Faux** : plusieurs liens de 2018 sont morts ou redirigés. e) **A** : une *dataset card*.
 **À retenir** : on cherche sur le Hub, Kaggle, OpenML ou l'UCI, et on juge un dataset d'abord sur sa page : licence, provenance, versions.
 
 ### 29.Q8 — Les « nouveaux » datasets de 2018 : tâches, tailles et retraits
@@ -44,13 +44,13 @@ a) **9** millions d'images environ. b) **« AC »** : MS-Celeb-1M (2019) et *80 
 
 ## 🔁 Rappels
 
-### 29.R1 — Ch. 28 : qui possède les droits d'une image de style ?
-a) **2044** : le 1ᵉʳ janvier qui suit les 70 ans de la mort (1973 + 70 = 2043). b) **Faux** : la directive 2019/790 (art. 14) exclut la protection d'une reproduction fidèle d'une œuvre d'art visuel du domaine public. c) **Faux** : le droit d'auteur protège des œuvres, pas un style. d) **A** : CC BY 2.0, avec attribution. e) **1961** (1890 + 70 = 1960, puis le 1ᵉʳ janvier suivant).
-**À retenir** : les images d'un dataset ont chacune leurs droits ; un dataset d'images « trouvé » en ligne n'est pas libre pour autant.
+### 29.R1 — Ch. 24 : ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement
+a) **Faux** : l'augmentation ne s'applique qu'à l'entraînement ; augmenter le test mesurerait autre chose que ce que verra le modèle. b) **A** : la moyenne et l'écart-type calculés sur tout l'entraînement ont vu chaque fold de validation. c) **A** : un `Pipeline`, que `cross_val_score` réajuste dans chaque fold. d) **B** : un miroir change ce que représente un chiffre (un 3 retourné n'est plus un 3) ; un petit décalage ou une petite rotation le gardent lisible. e) **0** : les images transformées naissent dans le `Dataset`, à chaque epoch, et ne sont jamais stockées.
+**À retenir** : ce qui apprend sur les données s'ajuste sans les lignes d'évaluation ; l'augmentation ne touche que l'entraînement, et toujours après le découpage.
 
-### 29.R2 — Ch. 26 : en RL, d'où viennent les données ?
-a) **B**. b) **Vrai** : une autre politique visite d'autres états ; la distribution des données suit l'agent. c) **A** : des transitions $(s, a, r, s', \text{fin})$. d) **16**. e) **Faux** : les données dépendent de la politique en cours ; on évalue l'agent en le faisant jouer de nouveaux épisodes, avec d'autres graines.
-**À retenir** : en RL, le dataset n'existe pas d'avance : l'agent le fabrique, et il change avec lui.
+### 29.R2 — Ch. 12 : la fuite par le prétraitement
+a) **7** : la médiane des valeurs présentes (3, 7, 8) de l'entraînement ; la moyenne serait 6. b) **Vrai** : la moyenne a vu les lignes de test, qui ont influencé leur propre transformation. c) **A** : une sélection d'après la cible, faite sur toutes les lignes, peut fabriquer un score à partir de colonnes de pur bruit. d) **A** : un `Pipeline` place le `fit` au bon endroit, mais ne choisit pas les lignes (les groupes demandent `GroupKFold`) et ne retire pas une colonne qui contient la réponse. e) **Faux** : réajuster le scaler change le sens des nombres que reçoit le modèle ; on applique celui de l'entraînement.
+**À retenir** : un `Pipeline` protège de la fuite par le prétraitement, pas des fuites par groupes, par le temps ou par une colonne : celles-là se cherchent dans l'audit (§29.6).
 
 ### 29.R3 — Ch. 2 : biais d'échantillonnage : un dataset représente-t-il la population visée ?
 a) **344**. b) **3** (Adélie, Chinstrap, Gentoo). c) **A**. d) **Faux** : trois îles d'une seule région, trois saisons, trois espèces sur une vingtaine. e) **A** : un décalage de distribution.
@@ -144,7 +144,7 @@ a) **344**. b) **3** (Adélie, Chinstrap, Gentoo). c) **A**. d) **Faux** : trois
 
 ## Exercices du notebook
 
-### Ex 29.7 — Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier 📦
+### Ex 29.7 — Les datasets intégrés de scikit-learn, et une affirmation à vérifier 📦
 **Réponse** : a) **1 797** ; b) **0,373** (212 tumeurs malignes sur 569) ; c) **False**.
 **Démarche** : la table se construit en chargeant chaque dataset (`return_X_y=True`) et en mesurant `X.shape` et `np.unique(y)` : Iris (150, 4, 3 classes), Digits (1 797, 64, 10), Wine (178, 13, 3), Breast Cancer (569, 30, 2), Diabetes (442, 10, régression). Pour `load_boston`, scikit-learn ≥ 1.2 n'a plus la fonction, mais son module définit un `__getattr__` qui lève une `ImportError` explicative ; `getattr` dans un `try` qui attrape `AttributeError` **et** `ImportError` répond donc `False`. Dans tes notes : le message renvoie vers California Housing et Ames Housing (`fetch_openml(name="house_prices")`), et explique le problème de la variable `B`.
 **Erreurs fréquentes** : utiliser `hasattr` (qui laisse passer l'`ImportError`) ; recopier les tailles de la description (`DESCR`) au lieu de les mesurer ; compter les classes de Diabetes, une régression.
@@ -152,7 +152,7 @@ a) **344**. b) **3** (Adélie, Chinstrap, Gentoo). c) **A**. d) **Faux** : trois
 
 ### Ex 29.8 — Prédire : le même modèle sur MNIST puis sur Fashion-MNIST 🔮
 **Réponse** : a) **B** (accuracy 0,916) ; b) **B** (0,812 sur Fashion-MNIST, 10,3 points de moins) ; c) **A** (0,116, presque le hasard).
-**Démarche** : avec deux epochs sur 10 000 images, un petit réseau dense reste sous les 98 % habituels sur MNIST. Sur Fashion-MNIST, les classes du haut du corps (T-shirt, pull, manteau, chemise) se confondent : le graphique montre les recalls les plus bas pour la chemise et le pull. Le modèle MNIST appliqué à des vêtements répond quand même, avec une confiance moyenne de 0,676 : il ne sait pas dire « je ne connais pas ». Le livre recommande Fashion-MNIST comme marche suivante : même code, tâche plus dure, et des erreurs que l'on peut encore regarder une par une.
+**Démarche** : avec deux epochs sur 10 000 images, un petit réseau dense reste sous les 98 % habituels sur MNIST. Sur Fashion-MNIST, les classes du haut du corps (T-shirt, pull, manteau, chemise) se confondent : le graphique montre les recalls les plus bas pour la chemise et le pull. Le modèle MNIST appliqué à des vêtements répond quand même, avec une confiance moyenne de 0,676 : il ne sait pas dire « je ne connais pas ». Fashion-MNIST est la bonne marche suivante : même code, tâche plus dure, et des erreurs que l'on peut encore regarder une par une.
 **Erreurs fréquentes** : prédire les 98 % de MNIST sans tenir compte du budget d'entraînement ; croire qu'un modèle de chiffres « reconnaîtra » un peu les vêtements.
 **Variante** : avec cinq epochs (`train_mlp(..., epochs=5)`), les accuracies passent à 0,938 sur MNIST et 0,827 sur Fashion-MNIST : l'écart reste d'environ 11 points.
 
