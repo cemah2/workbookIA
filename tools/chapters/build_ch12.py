@@ -468,7 +468,6 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, �
 # Part A: diagnose and assemble raw data (12.11 to 12.15)
 # ---------------------------------------------------------------------------
 PART_A_GIVEN = r'''# Tools for the notebook exercises (parts A to D)
-import contextlib
 import io
 import math
 import sqlite3
@@ -478,98 +477,10 @@ import warnings
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from wb.errors import MylearnMissingError
+from wb.nbtools import (challenge_report, checked, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, verdict, written)   # ✅ / ❌ counted in your log (mon_travail/suivi/checks.jsonl)
 
-
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    try:
-        shown = np.round(np.asarray(value, dtype=float), 4).tolist() if isinstance(value, (np.ndarray, list, tuple)) else value
-    except (TypeError, ValueError):     # a list of names
-        shown = list(value)
-    print(f"{ex_id}:", shown)
-
-
-def fitted(transformer, X):
-    """The transformer after transformer.fit(X): no chained call, so that a fit that forgets `return self` (the
-    tests report it) does not stop the check cells."""
-    transformer.fit(X)
-    return transformer
-
-
-@contextlib.contextmanager
-def checked(ex_id):
-    """Like wb.attempt (⏳ while the code is not written yet), but any other error raised by YOUR code becomes one ❌
-    line instead of stopping the cell, so that the tests run after it can say more."""
-    with wb.attempt(ex_id):
-        try:
-            yield
-        except (NotImplementedError, ImportError, MylearnMissingError):
-            raise
-        except Exception as exc:                              # a bug in the learner's code: report it, go on
-            if isinstance(exc, TypeError) and "NoneType" in str(exc):
-                raise                                         # wb.attempt explains the forgotten return
-            hint = " ; une fonction ou une méthode oublie-t-elle son return ?" if "NoneType" in str(exc) else ""
-            print(f"❌ Ex {ex_id} : ton code lève {type(exc).__name__} : {str(exc)[:300]}{hint}")
-
-
-def written(probe):
-    """False while probe() stops on code not written yet (NotImplementedError, or no mylearn at all); True otherwise,
-    even when it raises another error (the tests then say which)."""
-    try:
-        probe()
-    except (NotImplementedError, ImportError, MylearnMissingError):
-        return False
-    except Exception:
-        return True
-    return True
-
-
-TEST_FILE = "tests/test_ch12_preprocessing.py"
-
-
-def run_mylearn_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.preprocessing selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", TEST_FILE, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une méthode oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {TEST_FILE}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
-
+TEST_PREPROCESSING = "tests/test_ch12_preprocessing.py"   # the tests of mylearn/preprocessing.py, run by run_pytest_group
 
 RAW = wb.datasets.load_penguins_raw()    # penguins_raw.csv as it is: 344 rows, 17 columns
 print(RAW.shape)'''
@@ -679,6 +590,10 @@ ax_13.set_xticks(range(1, len(names_13) + 1), [f"{l}  {n}" for l, n in zip("ABCD
 ax_13.set(ylabel="scaled value (test)", title="The test part of the last split after MinMaxScaler (whiskers: min and max)")
 ax_13.legend(loc="upper left")
 plt.show()
+# what was measured, compared with your three predictions
+share_seen_13 = float(np.mean(out_cells_13))
+never_seen_13 = "".join(letter for letter, count in zip("ABCDEFGH", out_splits_13) if count == 0)
+median_seen_13 = float(np.median(medians_13))
 wb.check("12.13a", cells_out_13)
 wb.check("12.13b", never_out_13)
 wb.check("12.13c", aveoccup_13)'''
@@ -885,8 +800,14 @@ Puis exécute l'expérience.""",
 never_out_13 = ...   # b) the letters of the features, e.g. "CG", or "" if none
 aveoccup_13 = ...    # c) "A", "B", "C" or "D"''',
        solution=r'''cells_out_13, never_out_13, aveoccup_13 = "C", "AB", "D"   # the answers, for the record''',
-       after=[("code", guarded(EXPERIMENT_13, ["cells_out_13", "never_out_13", "aveoccup_13"],
-                               "⏳ Ex 12.13 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle a mesuré."),
+              ("code", guarded(EXPERIMENT_13, ["cells_out_13", "never_out_13", "aveoccup_13"],
+                               "⏳ Ex 12.13 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"cells_out_13": ("share_seen_13", "lambda v: 'D' if v == 0 else 'C' if v < 7e-4 "
+                                                          "else 'B' if v < 0.016 else 'A'", 'unit="%"'),
+                                         "never_out_13": "never_seen_13 or '(aucune)'",
+                                         "aveoccup_13": ("median_seen_13", "lambda v: 'A' if v > 0.22 else 'B' if v > "
+                                                         "0.03 else 'C' if v > 0.005 else 'D'", "digits=4")})),
               ("md", "Dans tes notes : compare avec tes prédictions. Pour chaque résultat, cherche la cause dans les "
                      "données (la data card de California aide). Le dépassement de $[0, 1]$ est-il un problème pour "
                      "la transformation ? Et pour un modèle ?")],
@@ -1014,7 +935,7 @@ with checked("12.16"):
             "tes paramètres ou tes valeurs transformées diffèrent de ceux de scikit-learn : les tests ci-dessous "
             "disent où.")
 if written(lambda: mylearn.preprocessing.StandardScaler().fit(np.array([[0.0], [1.0]]))):
-    run_mylearn_tests("test_standard_scaler_")
+    run_pytest_group(TEST_PREPROCESSING, "test_standard_scaler_")
 else:
     print("⏳ Ex 12.16 : les tests attendent le fit de ton StandardScaler.")'''
 
@@ -1040,7 +961,7 @@ with checked("12.17"):
             "tes valeurs diffèrent de celles de scikit-learn, ton inverse ne redonne pas les données, ou clip=True ne "
             "borne pas : les tests ci-dessous disent où.")
 if written(lambda: mylearn.preprocessing.MinMaxScaler().fit(np.array([[0.0], [1.0]]))):
-    run_mylearn_tests("test_min_max_scaler_")
+    run_pytest_group(TEST_PREPROCESSING, "test_min_max_scaler_")
 else:
     print("⏳ Ex 12.17 : les tests attendent le fit de ton MinMaxScaler.")'''
 
@@ -1066,7 +987,7 @@ with checked("12.18"):
     verdict("12.18", np.array_equal(before_18, iso_test_18, equal_nan=True), "transform ne modifie pas le tableau reçu.",
             "transform a modifié le tableau reçu : travaille sur une copie.")
 if written(lambda: mylearn.preprocessing.SimpleImputer().fit(np.array([[0.0], [np.nan], [1.0]]))):
-    run_mylearn_tests("test_simple_imputer_")
+    run_pytest_group(TEST_PREPROCESSING, "test_simple_imputer_")
 else:
     print("⏳ Ex 12.18 : les tests attendent le fit de ton SimpleImputer.")'''
 
@@ -1296,7 +1217,7 @@ PART_B = Part("B", "Mettre à l'échelle et imputer",
 La vérification essaie l'exemple de la docstring, standardise les manchots (`fit` sur les 233 d'entraînement, `transform` sur les 100 de test) en comparant à scikit-learn, puis lance les tests.
 
 Dans tes notes : pourquoi les moyennes du test transformé ne valent-elles pas exactement 0 ? Pourquoi repérer une colonne constante par `max == min` plutôt que par `var_ == 0` ?""",
-       check=RELOAD + CHECK_16, solution=CHECK_16.replace('with wb.attempt("12.16"):\n', "if True:\n").replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'),
+       check=RELOAD + CHECK_16, solution=CHECK_16.replace('with wb.attempt("12.16"):\n', "if True:\n").replace('run_pytest_group(TEST_PREPROCESSING, "', 'run_pytest_group(TEST_PREPROCESSING, impl="ref", keyword="'),
        note="Le test transformé a des moyennes proches de 0 sans y être (de l'ordre de ±0,1) : ses paramètres sont "
             "ceux de l'entraînement, et c'est voulu (§12.5.3). Une colonne constante a une variance mathématiquement "
             "nulle, mais la variance **calculée** en virgule flottante peut valoir $2 \\times 10^{-34}$ (sept valeurs "
@@ -1318,7 +1239,7 @@ Dans tes notes : pourquoi les moyennes du test transformé ne valent-elles pas e
 La vérification essaie les exemples de la docstring, normalise California vers $[-1, 1]$ (`fit` sur l'entraînement, `transform` sur le test), compte les cases qui sortent de l'intervalle, essaie `clip=True`, puis lance les tests.
 
 Dans tes notes : avec `clip=True`, `inverse_transform(transform(X))` redonne-t-il `X` ? Pourquoi l'inverse ne doit-il pas borner ?""",
-       check=RELOAD + CHECK_17, solution=CHECK_17.replace('with wb.attempt("12.17"):\n', "if True:\n").replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'),
+       check=RELOAD + CHECK_17, solution=CHECK_17.replace('with wb.attempt("12.17"):\n', "if True:\n").replace('run_pytest_group(TEST_PREPROCESSING, "', 'run_pytest_group(TEST_PREPROCESSING, impl="ref", keyword="'),
        note="Vers $[a, b]$, `scale_` vaut $(b - a)/(\\max - \\min)$ et `min_` vaut $a - \\min \\times$ `scale_` : "
             "le minimum d'entraînement va en $a$, le maximum en $b$. Avec `clip=True`, une valeur bornée a perdu "
             "l'information de son dépassement : `inverse_transform` rend la borne d'origine (le minimum ou le maximum "
@@ -1342,7 +1263,7 @@ Dans tes notes : avec `clip=True`, `inverse_transform(transform(X))` redonne-t-i
 La vérification essaie l'exemple de la docstring, impute les isotopes de `RAW` (`fit` sur 244 lignes, `transform` sur 100 autres) avec trois stratégies, en comparant à scikit-learn, puis lance les tests.
 
 Dans tes notes : pour δ15N, la moyenne et la médiane diffèrent-elles beaucoup ? Imputer la moyenne change-t-il la moyenne de la colonne ? Et son écart-type ?""",
-       given=GIVEN_18, check=RELOAD + CHECK_18, solution=CHECK_18.replace('with wb.attempt("12.18"):\n', "if True:\n").replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'),
+       given=GIVEN_18, check=RELOAD + CHECK_18, solution=CHECK_18.replace('with wb.attempt("12.18"):\n', "if True:\n").replace('run_pytest_group(TEST_PREPROCESSING, "', 'run_pytest_group(TEST_PREPROCESSING, impl="ref", keyword="'),
        note="`np.nanmean` et `np.nanmedian` calculent sur les valeurs observées ; pour la valeur la plus fréquente, "
             "`np.unique(colonne_observée, return_counts=True)` donne les valeurs triées et leurs effectifs, et "
             "`np.argmax` des effectifs renvoie le **premier** maximum, donc la plus petite valeur parmi les ex aequo. "
@@ -1594,6 +1515,10 @@ plt.xlabel("number of components k (log scale)")
 plt.ylabel("cumulative explained variance ratio")
 plt.legend()
 plt.show()
+# what was measured, compared with your three predictions
+k90_seen_24 = int(np.argmax(cumulative_24 > 0.9)) + 1
+k99_seen_24 = int(np.argmax(cumulative_24 > 0.99)) + 1
+more_seen_24 = bool(np.argmax(cumulative_std_24 > 0.9) > np.argmax(cumulative_24 > 0.9))
 wb.check("12.24a", k90_24)
 wb.check("12.24b", k99_24)
 wb.check("12.24c", standardized_more_24)'''
@@ -1658,7 +1583,7 @@ with checked("12.26"):
                 f"{list(oracle_26.get_feature_names_out(['island', 'sex']))}.")
 if (written(lambda: mylearn.preprocessing.OrdinalEncoder().fit([["a"], ["b"]]))
         or written(lambda: mylearn.preprocessing.OneHotEncoder().fit([["a"], ["b"]]))):
-    run_mylearn_tests("test_ordinal_encoder_ or test_one_hot_encoder_")
+    run_pytest_group(TEST_PREPROCESSING, "test_ordinal_encoder_ or test_one_hot_encoder_")
 else:
     print("⏳ Ex 12.26 : les tests attendent le fit de ton OrdinalEncoder ou de ton OneHotEncoder.")'''
 
@@ -1683,7 +1608,7 @@ with checked("12.27"):
     k90_27 = fitted(mylearn.preprocessing.PCA(n_components=0.9), X_27).n_components_
     print("n_components=0.9 keeps", k90_27, "components (scikit-learn:", SkPCA(n_components=0.9, svd_solver="full").fit(X_27).n_components_, ")")
 if written(lambda: mylearn.preprocessing.PCA().fit(np.eye(3))):
-    run_mylearn_tests("test_pca_")
+    run_pytest_group(TEST_PREPROCESSING, "test_pca_")
 else:
     print("⏳ Ex 12.27 : les tests attendent le fit de ta PCA.")'''
 
@@ -1841,8 +1766,14 @@ Puis exécute l'expérience.""",
 k99_24 = ...                 # b) "A", "B", "C" or "D"
 standardized_more_24 = ...   # c) True or False''',
        solution=r'''k90_24, k99_24, standardized_more_24 = "C", "B", True   # the answers, for the record''',
-       after=[("code", guarded(EXPERIMENT_24, ["k90_24", "k99_24", "standardized_more_24"],
-                               "⏳ Ex 12.24 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle a mesuré."),
+              ("code", guarded(EXPERIMENT_24, ["k90_24", "k99_24", "standardized_more_24"],
+                               "⏳ Ex 12.24 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"k90_24": ("k90_seen_24", "lambda v: 'A' if v < 17 else 'B' if v < 52 else 'C' "
+                                                    "if v < 164 else 'D'"),
+                                         "k99_24": ("k99_seen_24", "lambda v: 'A' if v < 180 else 'B' if v < 445 else "
+                                                    "'C' if v < 784 else 'D'"),
+                                         "standardized_more_24": "more_seen_24"})),
               ("md", "Dans tes notes : compare avec tes prédictions. Que représentent les dernières composantes, celles "
                      "qu'il faut ajouter pour passer de 90 % à 99 % ? Comment expliques-tu l'effet de la "
                      "standardisation des pixels ? Un modèle entraîné sur les coordonnées de la PCA a-t-il besoin "
@@ -1917,7 +1848,7 @@ wb.record("12.25e", [cv_all_25, cv_best2_25], decimals=4)''',
 La vérification essaie les exemples des docstrings, encode l'île et le sexe des manchots avec trois réglages de `drop` en comparant à scikit-learn, puis lance les tests des deux classes.
 
 Dans tes notes : pourquoi `drop="first"` est-il utile à une régression linéaire sans pénalité, et inutile à un arbre ? Avec `handle_unknown="ignore"`, que devient l'inverse d'une île inconnue ?""",
-       check=RELOAD + CHECK_26, solution=CHECK_26.replace('with wb.attempt("12.26"):\n', "if True:\n").replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'),
+       check=RELOAD + CHECK_26, solution=CHECK_26.replace('with wb.attempt("12.26"):\n', "if True:\n").replace('run_pytest_group(TEST_PREPROCESSING, "', 'run_pytest_group(TEST_PREPROCESSING, impl="ref", keyword="'),
        note="Les deux encodeurs partagent leur `fit` : pour chaque colonne, `np.unique` (avec `\"auto\"`) ou la liste "
             "donnée, vérifiée contre les valeurs de `X`. `OrdinalEncoder.transform` cherche la position de chaque "
             "valeur dans sa liste (un dictionnaire `{catégorie: code}` le fait vite). `OneHotEncoder.transform` compare "
@@ -1944,7 +1875,7 @@ Dans tes notes : pourquoi `drop="first"` est-il utile à une régression linéai
 La vérification essaie l'exemple de la docstring, compare ta PCA à celle de scikit-learn sur un nuage de 200 points en 5 dimensions, essaie `n_components=0.9`, puis lance les tests.
 
 Dans tes notes : pourquoi faut-il fixer le signe des composantes ? Avec `n_components=0.9`, pourquoi « strictement supérieure » compte-t-il ? Que vérifie le fait que `inverse_transform(transform(X))` redonne `X` avec toutes les composantes ?""",
-       check=RELOAD + CHECK_27, solution=CHECK_27.replace('with wb.attempt("12.27"):\n', "if True:\n").replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'),
+       check=RELOAD + CHECK_27, solution=CHECK_27.replace('with wb.attempt("12.27"):\n', "if True:\n").replace('run_pytest_group(TEST_PREPROCESSING, "', 'run_pytest_group(TEST_PREPROCESSING, impl="ref", keyword="'),
        note="Le cœur tient en quelques lignes : centrer, `U, S, Vt = np.linalg.svd(Xc, full_matrices=False)`, "
             "fixer le signe de chaque ligne de `Vt` (multiplier par le signe de sa coordonnée de plus grande valeur "
             "absolue, et la colonne de `U` avec si on la garde), `explained_variance_ = S**2 / (n - 1)`, puis la part "
@@ -2509,7 +2440,8 @@ def grade_33(prepare, reveal=False):
     if problems:
         return
     print("✅ Ex 12.33 : les règles du défi sont respectées.")
-    print(f"public score (3 x 5 folds): accuracy {cv_accuracy_33(prepare, PUBLIC_33):.4f}")
+    public = cv_accuracy_33(prepare, PUBLIC_33)
+    print(f"public score (3 x 5 folds): accuracy {public:.4f}")
     if not reveal:
         print("the hidden score (10 other repetitions) is revealed once per session, when READY_33 = True")
         return
@@ -2518,9 +2450,13 @@ def grade_33(prepare, reveal=False):
         return
     REVEALED_33["hidden"] = hidden = cv_accuracy_33(prepare, HIDDEN_33)
     print(f"hidden score (10 x 5 folds): accuracy {hidden:.4f}")
-    verdict("12.33", hidden >= 0.92, "objectif atteint : au moins 0,92 sur le score caché.",
-            "objectif manqué (au moins 0,92) : retravaille ta préparation sur le score public, sans plus regarder "
-            "le score caché.")
+    challenge_report("12.33", "accuracy du score caché (10 × 5 folds)", hidden, 0.92, digits=4,
+                     hints=[(public - hidden > 0.01, "ton score public dépasse nettement le caché : tu as trop réglé "
+                                                    "ta préparation sur le score public"),
+                            "relis la fiche §12.13 (fabriquer des features) : un manchot lourd l'est par rapport à "
+                            "son espèce",
+                            "retravaille sur le score public seulement : le caché est figé pour cette session"],
+                     see="12.31, 12.32")
     if hidden >= 0.93:
         print("🌟 palier atteint : au moins 0,93.")'''
 

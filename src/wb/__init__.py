@@ -22,7 +22,7 @@ installed) and by the functions that need it.
 
 from wb import anim, datasets, plot, synth, text, transfer, widgets
 from wb._versions import __version__
-from wb.checker import attempt, check, record
+from wb.checker import attempt, check, check_paper, record
 from wb.core import Config, by_mode, ensure, environment_report, get_device, is_colab, repo_root, seed_everything, setup, timer
 from wb.impl import load_mylearn
 from wb import progress  # noqa: E402  (the learner's log; the module is callable: wb.progress() is its summary)
@@ -43,6 +43,7 @@ __all__ = [
     "seed_everything",
     "environment_report",
     "check",
+    "check_paper",
     "attempt",
     "record",
     "load_mylearn",

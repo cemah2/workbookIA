@@ -64588,24 +64588,24 @@
     },
     "CP2.4d": {
       "decimals": 3,
-      "hash": "b1622d1bb57a1af7f9d055c44f08038d984c22cb4e295dbb63a0d34bf65fc7b6",
-      "hash_coarse": "3fa709bbffb2baf833adcb521134bb61564f0bd1a3953544827acf02be2c2f3c",
+      "hash": "2aed4df26a8975d91bf2f81520bda8be50ccb25233b44648e13d80b9cd903d2b",
+      "hash_coarse": "124aa75c1d45f55592fa2401fa610b5cba49365b8465dac5d5ab7700758c5d3e",
       "kind": "float",
-      "magnitude": 0,
+      "magnitude": -1,
       "mistakes": {
-        "107171bd293e90bb6b5e6b9f7ce00dc05c7c29fc7e74a13e2d1228f6b561f16e": "le centre d'un ballon a toutes ses coordonnées égales à ±2 : sa distance à l'origine vaut 2√d, pas √d",
-        "58139119f718c777f235eb55e215e714af50fa3ab4b22d0f098195b9fd562e35": "l'orange touche les ballons : son rayon est la distance au centre d'un ballon MOINS le rayon du ballon"
+        "034c4daa8feb18ce121e6aea41058cd8f5eb1649a6ee0a140e1c3bc2451d9c32": "c'est la part du volume à l'INTÉRIEUR de la boule de rayon 0,9 : la peau, c'est le reste",
+        "f818feb71cfc35c3916e9c9d1a7dbcc7ea4de0a6d41b5efe8aa225f2f4114d76": "les volumes se multiplient : la boule intérieure garde 0,9^d du volume, pas 1 − 0,1 × d"
       },
       "sign": 1,
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
     },
     "CP2.4e": {
-      "hash": "9fede703f02846aa14633905a700b4c333d38207bb98dd999c7befddfd5081f4",
+      "hash": "0b10e8671795f8645e6270e1e959de161059bd38a460c3202332b20d5d58b2fe",
       "kind": "int",
-      "magnitude": 0,
+      "magnitude": 1,
       "mistakes": {
-        "8e4852e9370ccbe61730e628a370d957b234268780adcda427b72934bc8f1a66": "dans cette dimension, l'orange touche les faces de la boîte sans en sortir : elle sort quand son rayon DÉPASSE la demi-largeur 3",
-        "92083011d8572434f885636fe0154f2749d32f858d4dbeedbe2e8af06a51e6fb": "c'est la dimension où sortait l'orange de la fiche (boîte de côté 4, ballons centrés en ±1) : ici, la boîte a pour côté 6 et les ballons sont centrés en ±2"
+        "0616c4e6c99058cea0ec23a2fa35705e4457266e16db38d5e8dca0930ceb04e9": "dans cette dimension, la boule intérieure garde encore plus de 10 % du volume (0,9^21 ≈ 0,109) : la peau n'en a pas encore 90 %",
+        "fb070f3a3a3399542b6da5887c558e973189fbc450960d58406a0ffc324bc7b3": "la peau dépasse 90 % quand 0,9^d passe sous 0,1 : résous d > ln 0,1 / ln 0,9"
       },
       "sign": 1,
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
@@ -64925,31 +64925,52 @@
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
     },
     "CP2.9a": {
-      "hash": "a06493e433a720f41bf1ea87b167d8002ecb49af70529bfb02446833f155d862",
-      "kind": "str",
+      "decimals": 1,
+      "hash": "d3ceeecac7b5e2b62e25743cecd0d636c16f1a99fa47e5f0392f82dd47a095c4",
+      "hash_coarse": "186ad522b1cb9e4b27b86768f15d87d82aea46dffb572dabdf72a09657e56531",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "248387fbe46271f3a7aa3aa3f33f48823912d39aeba924d891a709e4afa1c4de": "relis le raisonnement 3 : écris sa forme avec des lettres (si … alors …)",
-        "37fbc7ec4ba32ecb8bfb353de0aeb1b9955175b092d07650df1ed6d94c32c2ca": "relis le raisonnement 4 : une forme valide ne suffit pas, vérifie ses prémisses",
-        "7df9ddc2dae3e3bac769ff7f2e130266a4a92ffd04e79f9d471775c5293718b6": "relis le raisonnement 6 : écris sa forme avec des lettres (si … alors …)",
-        "9a274b1101ed59f3fc006dc66f0c66ad9242d7e6e70a52d7b679b2e794446da3": "relis le raisonnement 2 : ses deux prémisses sont-elles vraies ?",
-        "adc397daad3faa4fd6a308a5112f743b0d68cdf04f375f6b688faea12b986560": "relis le raisonnement 1 : la conclusion découle-t-elle vraiment des deux prémisses ?"
+        "0da45e2889ca08023c9af9afa559f860e04b8a76fb8d5d571778766010911e25": "c'est la récompense moyenne totale de l'agent ; le regret est ce qui lui manque face au meilleur bras joué cinq fois (5 × 0,8)",
+        "d9aa94e2a1c11e14ad411d03f4fadd6ce93b308aa1648b0d483ed938758ee981": "le regret additionne les écarts de moyenne au meilleur bras, pas le nombre de mauvais choix"
       },
+      "sign": 1,
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
     },
     "CP2.9b": {
-      "hash": "101c1501bd8cb9c95bff65c27cbd43ddc4ad0ef3f22d2bd744970d9c6168caf7",
-      "kind": "str",
+      "decimals": 3,
+      "hash": "97e4d598471839a834609e7342c9cc833b77b47bac23d3cdce3325e9c598093a",
+      "hash_coarse": "eadd68340c5af121d554137edffb0c1b418dc24eafe21be2ec070b2dd8f4c824",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "4398a6af953f4bff3277d81d96e708a2cc82726df12d2991be9a2039818211d0": "relis le raisonnement 1 : il n'a pas la forme « si … alors … »",
-        "97473621b627bfc9950a05d725c01d13e1769581c98913d73b6ac85bb24831d7": "relis les raisonnements 3 et 6 : lequel nie la condition, lequel affirme la conséquence ?",
-        "aeeb3cdfb53528f7bacefd77929984dbd58b2d08b917ef0c79efdd0f450d5c9a": "relis le raisonnement 5 : quel terme est distribué dans la conclusion sans l'être dans sa prémisse ?",
-        "e6f682d576f89b77ac6006905334fe8505117610d2b5e00e010b522f4bab184e": "relis le raisonnement 6 : sa deuxième prémisse nie-t-elle la condition, ou affirme-t-elle la conséquence ?",
-        "f15032cb7ded56ff532fed1e30cb1b7c5b3380a529a01e5edc37487b109a4d3f": "relis le raisonnement 3 : sa deuxième prémisse nie-t-elle la condition, ou affirme-t-elle la conséquence ?"
+        "12f111e100bc3253b32677497b5128305f7dcd343d806f2b8f232b23d5dff26e": "en explorant, l'agent tombe aussi sur le bras 2 une fois sur trois",
+        "676953544f4cca5b16787956c4555a3ed6d6ab3040baeaf822747a5e369c33a1": "c'est la probabilité de jouer le bras 2 en explorant seulement : ajoute l'exploitation (1 − ε)"
       },
+      "sign": 1,
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
     },
     "CP2.9c": {
-      "hash": "b5847bf85c4ca33fcd209471baa6766723470c4ecf8b7ec43a33ff59e68057ff",
+      "decimals": 1,
+      "hash": "4c504124f5a8db813edb30800b97065864f36e7172a0ebf12ccce43c55042cb3",
+      "hash_coarse": "356b3c7ecc28dd1eed0efbfb5f488b8b88f71a76f03c85ccefb2afff851658ac",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "4a320b21c7d6ede28fbfb5210ae1322e04c813f57ea6e0c2ab50daa04d635bc3": "c) demande le regret de 1 000 pas, pas celui d'un seul pas",
+        "ef774677ebf1088de66f378ada81fb2f1cd3efea44d79cc44b9ad7b68b5f94ab": "en explorant, l'agent tombe aussi sur le bras 2 une fois sur trois : ce tirage-là ne coûte rien",
+        "fd39bde5d27c4672842d39d41429c478f22680a1fc217d1bde237b427fce520e": "c'est le nombre moyen de tirages sous-optimaux ; chacun coûte son écart de moyenne (0,5 ou 0,3)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
+    },
+    "CP2.9d": {
+      "hash": "cbc3822dbc235b8feade7b1cba624db1ae2b2b40eba24720f908b4fa3ae630cc",
+      "kind": "bool",
+      "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
+    },
+    "CP2.9e": {
+      "hash": "8b23b18f32021235c3d47d7aba9fbdbd864ddc8f4b054d14c483418b54bb3e4b",
       "kind": "bool",
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
     },

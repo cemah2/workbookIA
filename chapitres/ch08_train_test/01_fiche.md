@@ -166,12 +166,12 @@ $$n_{\text{test}} = \lceil t \cdot n \rceil, \qquad n_{\text{train}} = n - n_{\t
 
 **Stratifier.** Un découpage au hasard peut déséquilibrer les classes. La **stratification** (*stratification*) découpe **classe par classe**, pour que chaque classe garde la même proportion dans l'entraînement et dans le test. C'est indispensable quand une classe est rare : avec 2 % de fraudes et un petit test tiré au hasard, le test peut n'en contenir presque aucune. Une règle simple pour répartir les $n_{\text{test}}$ exemples entre les classes : chaque classe reçoit la partie entière de sa part exacte $n_c \cdot n_{\text{test}} / n$ ; les exemples qui manquent vont, un par un, aux classes dont la partie décimale est la plus grande (méthode du **plus fort reste**). *Mini-exemple.* 120 exemples, trois classes de 60, 39 et 21, et $t = 0{,}25$, donc 30 exemples de test. Parts exactes : 15 ; 9,75 ; 5,25. Parties entières : 15 + 9 + 5 = 29 ; il en manque une, qui va à la classe de partie décimale 0,75. Le test contient 15, 10 et 5 exemples.
 
-> ✋ **Arrête-toi — la précision d'un score** — Un modèle fait 0,90 d'accuracy sur 100 exemples de test. Son accuracy réelle est-elle connue à ±0,6 point près, à ±6 points près, ou à ±16 points près ?
+> ✋ **Arrête-toi — la précision d'un score** — Un modèle fait 0,95 d'accuracy sur 200 exemples de test. Son accuracy réelle est-elle connue à ±0,3 point près, à ±3 points près, ou à ±10 points près ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> À ±6 points près, à 95 % : $1{,}96 \times \sqrt{0{,}9 \times 0{,}1 / 100} \approx 0{,}059$. Un écart de deux points entre deux modèles notés sur 100 exemples ne prouve donc rien.
+> À ±3 points près, à 95 % : $1{,}96 \times \sqrt{0{,}95 \times 0{,}05 / 200} \approx 0{,}030$. Un écart d'un ou deux points entre deux modèles notés sur 200 exemples ne prouve donc rien.
 >
 > </details>
 
@@ -194,13 +194,13 @@ $$n_{\text{test}} = \lceil t \cdot n \rceil, \qquad n_{\text{train}} = n - n_{\t
 >
 > <details><summary>Réponse</summary>
 >
-> Du test (ou du futur) vers ce qui construit le modèle : le prétraitement, le choix des features, le modèle ou ses réglages. Dans la figure qui suit, chaque flèche rouge remonte ainsi.
+> Du test (ou du futur) vers ce qui construit le modèle : le prétraitement, le choix des features, le modèle ou ses réglages. Dans la figure qui suit, chaque flèche rouge va ainsi vers la voie d'entraînement.
 >
 > </details>
 
 ![Radiographie d'un pipeline : les données brutes passent au découpage, puis une voie d'entraînement (prétraitement, sélection des features, modèle) et une voie de test (mêmes transformations, score une fois) ; six flèches rouges numérotées remontent du test ou du futur vers l'entraînement : prétraitement ajusté sur tout, features choisies sur tout, choix sur le score de test, doublons, groupe coupé en deux, feature connue après coup](figures/radiographie_fuites.png)
 
-*À regarder : les pointillés gris descendent (ce que `fit` a appris s'applique au test) ; les six flèches rouges montent : chacune est une fuite.*
+*À regarder : les pointillés gris descendent (ce que `fit` a appris s'applique au test) ; les flèches rouges vont toutes vers ce qui construit le modèle : cinq remontent du test, la sixième fait entrer dans les données une information du futur. Chacune est une fuite.*
 
 Les six formes, numérotées comme sur la figure :
 1. **prétraitement sur toutes les données** : la moyenne et l'écart-type d'une standardisation, la médiane qui remplace les valeurs manquantes, les composantes d'une PCA (ch. 12) se calculent sur l'**entraînement seulement**, puis s'appliquent telles quelles au test ;

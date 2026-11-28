@@ -459,7 +459,7 @@ N_PAPER = sum(len(paper.subs) for paper in PAPER)
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 9.1, 9.4, 9.5 et 9.7, ∂ 9.2, 9.3 et "
                "9.6, 📈 9.9)\n\n"
                f"**{N_PAPER} réponses courtes à reporter**, à la fin du notebook pour ne pas retarder le code. "
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, au fil des "
+               "Chaque cellule se vérifie seule : remplis-la au fil de la feuille de route, dès que l'exercice papier est fait. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, au fil des "
                "sections de la fiche, dans ta copie de `06_mes_reponses.md`. Les exercices 9.6 et 9.7 et le quiz "
                "Q11 sont facultatifs. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -1211,8 +1211,8 @@ def draw_paths(ax, log10_lambda=-1.0):
     ax.axvline(10.0 ** LOG_LAMBDAS[i], color=wbplot.TEXT_MUTED, ls=":")
     ax.axhline(0, color="black", lw=0.8)
     zeros = {name: int(np.sum(np.abs(path[i]) < 1e-10)) for name, path in PATHS.items()}
-    ax.set(xscale="log", xlim=(10 ** -3, 10), ylim=(-2, 3), xlabel="λ (log scale)", ylabel="weight")
-    ax.set_title(f"zero weights: Ridge {zeros['Ridge (L2)']}/8, Lasso {zeros['Lasso (L1)']}/8", fontsize=9.5)
+    ax.set(xscale="log", xlim=(10 ** -3, 10), ylim=(-2, 3), xlabel="λ (échelle log)", ylabel="poids")
+    ax.set_title(f"poids nuls : Ridge {zeros['Ridge (L2)']}/8, Lasso {zeros['Lasso (L1)']}/8", fontsize=9.5)
     ax.legend(fontsize=8, loc="upper right")
 
 
@@ -1363,23 +1363,23 @@ for degree_lc in (1, 9):
 
 def verdict_lc(train, val):
     """More data would still help when the validation error stays well above the training error."""
-    return "yes" if val - train > 0.25 * val else "no"
+    return "oui" if val - train > 0.25 * val else "non"
 
 
 def draw_learning(ax, n=20):
     k = int(np.searchsorted(SIZES_LC, n, side="right"))      # the sizes up to n
     k = max(k, 1)
     words = []
-    for degree, colour, name in [(1, wbplot.CATEGORICAL[0], "line"), (9, wbplot.CATEGORICAL[1], "degree 9")]:
+    for degree, colour, name in [(1, wbplot.CATEGORICAL[0], "droite"), (9, wbplot.CATEGORICAL[1], "degré 9")]:
         train, val = CURVES_LC[degree][:k, 0], CURVES_LC[degree][:k, 1]
-        ax.plot(SIZES_LC[:k], train, "-", color=colour, lw=2, label=f"{name}: training")
-        ax.plot(SIZES_LC[:k], val, "--", color=colour, lw=2, label=f"{name}: validation")
+        ax.plot(SIZES_LC[:k], train, "-", color=colour, lw=2, label=f"{name} : entraînement")
+        ax.plot(SIZES_LC[:k], val, "--", color=colour, lw=2, label=f"{name} : validation")
         ax.plot([SIZES_LC[k - 1]] * 2, [train[-1], val[-1]], "o", color=colour, ms=6)
-        words.append(f"{name}: {verdict_lc(train[-1], val[-1])}")
+        words.append(f"{name} : {verdict_lc(train[-1], val[-1])}")
     ax.axhline(0.16, color=wbplot.TEXT_MUTED, ls=":", lw=1.2)
-    ax.set(xscale="log", yscale="log", xlim=(18, 500), ylim=(0.04, 8), xlabel="training examples n (log scale)",
-           ylabel="MSE (median, log scale)")
-    ax.set_title("more data would help?\n" + " · ".join(words), fontsize=9.5)
+    ax.set(xscale="log", yscale="log", xlim=(18, 500), ylim=(0.04, 8), xlabel="exemples d'entraînement n (échelle log)",
+           ylabel="MSE (médiane, échelle log)")
+    ax.set_title("plus de données aiderait-il ?\n" + " · ".join(words), fontsize=9.5)
     ax.legend(fontsize=6.5, loc="upper right", ncol=2)
 
 
@@ -2659,13 +2659,14 @@ def draw_double_descent(ax, p=10):
     ax.plot(P_DD, TEST_DD, color=orange, lw=1, alpha=0.4)
     ax.plot(P_DD, np.maximum(TRAIN_DD, 1e-4), color=blue, lw=1, alpha=0.4)
     ax.plot(P_DD[:p], TEST_DD[:p], color=orange, lw=2, label="test")
-    ax.plot(P_DD[:p], np.maximum(TRAIN_DD[:p], 1e-4), color=blue, lw=2, label="training (below 1e-4 drawn at 1e-4)")
+    ax.plot(P_DD[:p], np.maximum(TRAIN_DD[:p], 1e-4), color=blue, lw=2, label="entraînement (sous 1e-4 : tracé à 1e-4)")
     ax.plot([p], [TEST_DD[p - 1]], "o", color=orange, ms=8)
     ax.axvline(N_DD, color=wbplot.TEXT_MUTED, ls=":", lw=1.2)
     ax.text(N_DD * 1.04, 30, "p = n", fontsize=9, color=wbplot.TEXT_MUTED)
-    ax.set(yscale="log", xlim=(0, P_MAX_DD), ylim=(1e-4, 100), xlabel="number of random features p",
-           ylabel="MSE (median of 10 draws, log)")
-    ax.set_title(f"p/n = {p / N_DD:.2f} · test MSE {TEST_DD[p - 1]:.2f}\nnorm of w {NORM_DD[p - 1]:.1f}", fontsize=9.5)
+    ax.set(yscale="log", xlim=(0, P_MAX_DD), ylim=(1e-4, 100), xlabel="nombre de features aléatoires p",
+           ylabel="MSE (médiane de 10 tirages, log)")
+    ax.set_title(f"p/n = {fr(p / N_DD, 2)} · MSE de test {fr(TEST_DD[p - 1], 2)}\nnorme de w {fr(NORM_DD[p - 1], 1)}",
+                 fontsize=9.5)
     ax.legend(fontsize=8, loc="lower left")
 
 

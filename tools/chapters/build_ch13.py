@@ -9,7 +9,18 @@
 Part 0 checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3, of the ✏️ paper
 exercises 13.1 to 13.7 and of the 🧮 estimate 13.9 (02_exercices.md). The proof ∂ 13.8, the reflection
 (🗣️ 13.10, ⚖️ 13.11) and the interview are corrected with 05_solutions.md.
-Parts A to F (exercises 13.12 to 13.36) come with the second generation session.
+Parts A to F hold the code exercises: A five classifiers then the baseline, the logistic regression (13.12, 13.31,
+13.32), B kNN (13.13 to 13.15), C SVM (13.16 to 13.18), D trees (13.19 to 13.24), E naive Bayes (13.27 to 13.30),
+F synthesis (13.33 to 13.36). Part 0 comes AFTER them (BIBLE §12, point 9).
+
+V4 (session 80): a « mise en bouche » (five classifiers on the penguins) opens the notebook and a « bilan
+intermédiaire » sits before part D; the logistic regression comes right after 13.12 (A3-33); 13.25 and 13.26 are done
+in the prologue of ch. 14 (A3-11): this script still holds their statements, checks and solutions, and
+``tree_prologue_part()`` hands them to build_ch14.py, while this notebook keeps only their header; five provided
+manipulations (``wb.widgets``): k of a kNN with the island (after 13.13), C / gamma / kernel of an SVM (after 13.16),
+the three impurities of a split (before 13.20), Gaussian naive Bayes on one feature (after 13.27), w / b and gradient
+steps of a logistic regression (before 13.32); « 🎉 ton premier split » after 13.22; the two 🔮 print the measured
+value (``guarded(..., measured=)``); the tools come from ``wb.nbtools``; 13.36 prints ``challenge_report``.
 """
 
 from __future__ import annotations
@@ -19,7 +30,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells,  # noqa: E402,F401
+                         setup_cell, write_notebook)
 
 CHAPTER = "13"
 FOLDER = "chapitres/ch13_classifieurs"
@@ -552,7 +564,8 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 13.1 à 13.7 et 🧮 13.9)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               f"**{len(PAPER)} séries de réponses courtes à reporter** (une cellule par quiz, rappel ou exercice "
+               "papier ; ta table des matières les liste en « 13.Q1 », « Ex 13.1 »…). Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -1773,11 +1786,13 @@ GIVEN_27 = r'''X_BLOBS_27, Y_BLOBS_27 = wb.synth.make_blobs(n=600, centers=[[0.0
 EXPERIMENT_27 = r'''fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 blobs_27 = GaussianNB().fit(X_BLOBS_27, Y_BLOBS_27)
 wb.plot.plot_decision_boundary(blobs_27, X_BLOBS_27, Y_BLOBS_27, ax=axes[0], title="GaussianNB, two blobs")
+moon_means_27 = {}
 for n in [50, 200, 5000]:
     accuracies = []
     for r in range(10):                                   # 10 draws: n training points, 2,000 test points
         X, y = wb.synth.make_moons(n=n + 2000, noise=0.2, seed=1327 + r)
         accuracies.append(GaussianNB().fit(X[:n], y[:n]).score(X[n:], y[n:]))
+    moon_means_27[n] = float(np.mean(accuracies))
     print(f"moons, {n:4d} training points: mean test accuracy {np.mean(accuracies):.3f} "
           f"(from {min(accuracies):.3f} to {max(accuracies):.3f})")
 X_moons_27, Y_moons_27 = wb.synth.make_moons(n=2200, noise=0.2, seed=1327)
@@ -2497,9 +2512,15 @@ CHECK_36 = r'''with wb.attempt("13.36"):
             accuracy_36 = model_36.score(X_TEST_36, Y_TEST_36)
             print(f"{int(N_TRAIN_36)} training images · fit {fit_36:.1f} s · prediction of 2,000 images "
                   f"{time.perf_counter() - start_36:.1f} s · test accuracy {accuracy_36:.4f}")
-            verdict("13.36", accuracy_36 >= 0.96, f"{fr(100 * accuracy_36, 2)} % : défi réussi.",
-                    f"{fr(100 * accuracy_36, 2)} % : il manque {fr(100 * (0.96 - accuracy_36), 2)} point(s) ; règle ton "
-                    "modèle par validation croisée sur l'entraînement, jamais sur ces 2 000 images.")'''
+            train_36 = model_36.score(X_train_36[:2000] / 255.0, y_train_36[:2000])
+            challenge_report("13.36", "accuracy sur les 2 000 images de test", accuracy_36, 0.96, unit="%",
+                             train=train_36, val=accuracy_36,
+                             hints=[(int(N_TRAIN_36) < 20_000, "tu peux aller jusqu'à 20 000 images d'entraînement"),
+                                    (train_36 - accuracy_36 < 0.02, "un SVM RBF ou un kNN après une PCA (ch. 12) "
+                                     "sépare mieux les chiffres qu'un modèle linéaire"),
+                                    "règle tes hyperparamètres par validation croisée sur l'entraînement, jamais "
+                                    "sur ces 2 000 images"],
+                             see="13.18 et 13.15")'''
 
 PART_F = Part("F", "Synthèse : lire, mesurer, comparer",
               "Reconnaître un classifieur à sa frontière (13.33), mesurer et accélérer le calcul des distances d'un "
@@ -2596,44 +2617,433 @@ Dans tes notes : les modèles essayés, leurs réglages et leurs scores de valid
             "est réel. Les arbres seuls et Naïve Bayes en sont loin. Les réglages viennent de la validation croisée "
             "sur l'entraînement (05_solutions.md donne la grille)."),
 ])
+
+# ---------------------------------------------------------------------------
+# V4 (session 80): the provided manipulations (wb.widgets), « ton premier split », the 🔮 that print what was measured
+# ---------------------------------------------------------------------------
+WIDGET_KNN_13 = r"""# Manipulation (provided, not graded): k and the weighting of the votes, on the moons and the island of 13.13
+from wb import widgets as wbw
+
+g1_knn, g2_knn = np.meshgrid(np.linspace(-1.6, 2.6, 90), np.linspace(-1.1, 1.6, 70))
+GRID_KNN = np.column_stack([g1_knn.ravel(), g2_knn.ravel()])
+_knn_views = {}                      # (k, weighted) -> (regions, training accuracy, cross-validation accuracy)
+
+
+def knn_view(k, weighted):
+    if (k, weighted) not in _knn_views:
+        make = lambda: KNeighborsClassifier(n_neighbors=k, weights="distance" if weighted else "uniform")
+        model = make().fit(X_13, Y_13)
+        _knn_views[k, weighted] = (model.predict(GRID_KNN).reshape(g1_knn.shape), model.score(X_13, Y_13),
+                                   cross_val_score(make(), X_13, Y_13, cv=CV_13).mean())
+    return _knn_views[k, weighted]
+
+
+def draw_knn(ax, k=15, weighted=False):
+    regions, train, cv = knn_view(int(k), bool(weighted))
+    ax.contourf(g1_knn, g2_knn, regions, levels=[-0.5, 0.5, 1.5], colors=["#dbe9f6", "#fdebd9"])
+    ax.scatter(*X_13[Y_13 == 0].T, s=7, color=wb.plot.CATEGORICAL[0])
+    ax.scatter(*X_13[Y_13 == 1].T, s=7, color=wb.plot.CATEGORICAL[1], marker="s")
+    ax.add_patch(plt.Circle(ISLAND_13, 0.25, fill=False, color="black", ls="--"))
+    ax.set_title(f"k = {int(k)}{', pondéré' if weighted else ''}\ntrain {fr(train)} · CV {fr(cv)}", fontsize=9.5)
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+
+wbw.explore(draw_knn, k=(1, 151, 2), weighted=False, vary="k", grid={"k": [1, 15, 41, 151]})
+plt.show()"""
+
+WIDGET_SVM_16 = r"""# Manipulation (provided, not graded): C, gamma and the kernel of an SVM on two overlapping blobs (not those of 13.16)
+from wb import widgets as wbw
+
+X_SVM, Y_SVM = wb.synth.make_blobs(n=120, centers=[[0.0, 0.0], [2.2, 1.6]], std=1.0, seed=1350)
+g1_svm, g2_svm = np.meshgrid(np.linspace(-3.0, 5.2, 80), np.linspace(-3.0, 4.6, 70))
+GRID_SVM = np.column_stack([g1_svm.ravel(), g2_svm.ravel()])
+_svm_views = {}
+
+
+def svm_view(kernel, C, gamma):
+    key = (kernel, round(C, 6), round(gamma, 6) if kernel == "rbf" else None)
+    if key not in _svm_views:
+        model = SVC(kernel=kernel, C=C, gamma=gamma).fit(X_SVM, Y_SVM)
+        width = 2 / np.linalg.norm(model.coef_[0]) if kernel == "linear" else None
+        _svm_views[key] = (model.decision_function(GRID_SVM).reshape(g1_svm.shape), model.support_vectors_,
+                           model.score(X_SVM, Y_SVM), width)
+    return _svm_views[key]
+
+
+def draw_svm(ax, C=1.0, gamma=1.0, kernel="linear"):
+    f, support, train, width = svm_view(kernel, float(C), float(gamma))
+    ax.contourf(g1_svm, g2_svm, (f > 0).astype(int), levels=[-0.5, 0.5, 1.5], colors=["#dbe9f6", "#fdebd9"])
+    ax.contour(g1_svm, g2_svm, f, levels=[-1, 0, 1], colors="black", linestyles=["--", "-", "--"],
+               linewidths=[0.9, 1.6, 0.9])
+    ax.scatter(*X_SVM[Y_SVM == 0].T, s=12, color=wb.plot.CATEGORICAL[0])
+    ax.scatter(*X_SVM[Y_SVM == 1].T, s=12, color=wb.plot.CATEGORICAL[1], marker="s")
+    ax.scatter(*support.T, s=70, facecolor="none", edgecolor="black", linewidth=0.9)
+    band = f"bande 2/‖w‖ = {fr(width, 2)}" if width is not None else f"γ = {fr(float(gamma), 2)}"
+    ax.set_title(f"{kernel}, C = {fr(float(C), 2)} : {len(support)} SV\n{band} · train {fr(train, 2)}", fontsize=9.5)
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+
+wbw.explore(draw_svm, C=(0.01, 1000.0), gamma=(0.01, 100.0), kernel=["linear", "rbf"], vary="C",
+            grid={"C": [0.01, 0.1, 10, 1000]})
+plt.show()"""
+
+WIDGET_IMPURITY_19 = r"""# Manipulation (provided, not graded): Gini, entropy and error rate of a split of a node of 80 + 20 examples
+from wb import widgets as wbw
+
+p_axis = np.linspace(0, 1, 201)
+curves = {"Gini": lambda p: 2 * p * (1 - p),
+          "entropie / 2": lambda p: np.where((p > 0) & (p < 1),
+                                             -(p * np.log2(np.clip(p, 1e-12, 1)) + (1 - p) * np.log2(np.clip(1 - p, 1e-12, 1))) / 2, 0.0),
+          "taux d'erreur": lambda p: np.minimum(p, 1 - p)}
+
+
+def draw_split(ax, left_0=50, left_1=0):
+    n0, n1 = 80, 20                                       # the parent: 80 of class 0, 20 of class 1
+    left_0, left_1 = int(left_0), int(left_1)
+    n_left = left_0 + left_1
+    n_right = n0 + n1 - n_left
+    gains = []
+    for (name, impurity), colour in zip(curves.items(), wb.plot.CATEGORICAL):
+        ax.plot(p_axis, impurity(p_axis), color=colour, lw=1.8, label=name)
+        parent = float(impurity(np.array(n1 / (n0 + n1))))
+        if n_left == 0 or n_right == 0:                   # an empty child: no split, no gain
+            gains.append(0.0)
+            continue
+        p_left, p_right = left_1 / n_left, (n1 - left_1) / n_right
+        i_left, i_right = float(impurity(np.array(p_left))), float(impurity(np.array(p_right)))
+        children = (n_left * i_left + n_right * i_right) / (n0 + n1)
+        ax.plot([p_left, p_right], [i_left, i_right], color=colour, lw=0.9, ls="--", marker="o", ms=4)
+        gains.append(parent - children)
+    ax.axvline(0.2, color=wb.plot.TEXT_MUTED, lw=0.8, ls=":")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 0.55)
+    ax.set_xlabel("part de la classe 1 dans le nœud")
+    ax.legend(fontsize=7.5, loc="upper right")
+    ax.set_title(f"gauche ({left_0}, {left_1}) · droite ({n0 - left_0}, {n1 - left_1})", fontsize=9.5)
+    inset = ax.inset_axes([0.07, 0.62, 0.36, 0.34])       # the three gains, as bars
+    inset.bar(range(3), gains, color=wb.plot.CATEGORICAL[:3])
+    for i, gain in enumerate(gains):
+        inset.text(i, gain + 0.004, fr(gain), ha="center", fontsize=7)
+    inset.set_xticks(range(3), ["Gini", "H/2", "err."], fontsize=7)
+    inset.set_yticks([])
+    inset.set_ylim(0, 0.16)
+    inset.set_title("gains", fontsize=7.5)
+
+
+wbw.explore(draw_split, left_0=(0, 80, 1), left_1=(0, 20, 1), vary="left_1", grid={"left_1": [0, 5, 10, 20]})
+plt.show()"""
+
+FIRST_SPLIT_22 = r"""# 🎉 Your first split (provided, not graded): the question YOUR best_split asks 233 penguins, drawn on the cloud
+pair_split = ["bill_length_mm", "flipper_length_mm"]
+X_split, y_split = as_float32(P_TRAIN[pair_split]), P_TRAIN["species"].to_numpy()
+if not written(lambda: mylearn.tree.best_split(X_split, y_split)):
+    print("⏳ Ex 13.22 : ton best_split n'est pas encore écrit ; relance cette cellule ensuite.")
+else:
+    mine_split = mylearn.tree.best_split(X_split, y_split)
+    stump = DecisionTreeClassifier(max_depth=1, random_state=0).fit(X_split, y_split).tree_
+    fig, ax = plt.subplots(figsize=(6.6, 4.4))
+    for species, marker, colour in zip(sorted(set(y_split)), "os^", wb.plot.CATEGORICAL):
+        ax.scatter(*X_split[y_split == species].T, s=14, marker=marker, color=colour, label=species)
+    cuts = [("scikit-learn", stump.feature[0], stump.threshold[0], "--", wb.plot.TEXT_MUTED)]
+    if isinstance(mine_split, tuple) and len(mine_split) == 3:
+        cuts.insert(0, ("ton best_split", mine_split[0], mine_split[1], "-", "black"))
+    for name, feature, threshold, style, colour in cuts:
+        line = ax.axvline if feature == 0 else ax.axhline
+        line(threshold, color=colour, ls=style, lw=2, label=f"{name} : {pair_split[int(feature)]} ≤ {threshold:.2f}")
+    ax.set_xlabel(pair_split[0])
+    ax.set_ylabel(pair_split[1])
+    ax.legend(fontsize=8, loc="lower right")
+    shown = (f"gain de Gini {fr(float(mine_split[2]))}" if isinstance(mine_split, tuple) and len(mine_split) == 3
+             else f"best_split a rendu {mine_split!r}")
+    ax.set_title(f"La première question de ton arbre ({shown})", fontsize=10)
+    plt.show()"""
+
+WIDGET_NB_27 = r"""# Manipulation (provided, not graded): Gaussian naive Bayes on ONE feature, class 0 ~ N(0, 1), class 1 ~ N(1.5, sigma_1²)
+from wb import widgets as wbw
+
+x_nb = np.linspace(-7, 9, 801)
+
+
+def gauss(x, mean, sd):
+    return np.exp(-0.5 * ((x - mean) / sd) ** 2) / (sd * np.sqrt(2 * np.pi))
+
+
+def draw_nb(ax, sigma_1=1.0, prior_1=0.5):
+    a = (1 - prior_1) * gauss(x_nb, 0.0, 1.0)
+    b = prior_1 * gauss(x_nb, 1.5, sigma_1)
+    ax.plot(x_nb, a, color=wb.plot.CATEGORICAL[0], lw=2, label="P(0) × densité de la classe 0")
+    ax.plot(x_nb, b, color=wb.plot.CATEGORICAL[1], lw=2, ls="--", label="P(1) × densité de la classe 1")
+    ax.fill_between(x_nb, 0, 0.45, where=b > a, color=wb.plot.CATEGORICAL[1], alpha=0.12, step="mid")
+    cuts = x_nb[np.flatnonzero(np.diff(np.sign(b - a)))]
+    for c in cuts:
+        ax.axvline(c, color="black", lw=0.9, ls=":")
+    ax.set_ylim(0, 0.45)
+    ax.set_xlim(-7, 9)
+    ax.legend(fontsize=7.5, loc="upper left")
+    where = " et ".join(fr(float(c), 2) for c in cuts) or "aucun"
+    ax.set_title(f"σ₁ = {fr(sigma_1, 2)}, P(1) = {fr(prior_1, 2)}\n{len(cuts)} seuil(s) : {where}", fontsize=9.5)
+
+
+wbw.explore(draw_nb, sigma_1=(0.5, 3.0), prior_1=(0.1, 0.9), vary="sigma_1", grid={"sigma_1": [0.7, 1.0, 1.6, 3.0]})
+plt.show()"""
+
+WIDGET_LOGISTIC_31 = r"""# Manipulation (provided, not graded): w and b of a logistic regression on 12 points of ONE feature, then gradient steps
+from wb import widgets as wbw
+
+X_LR = np.array([-3.0, -2.4, -1.9, -1.2, -0.8, -0.3, 0.2, 0.6, 1.1, 1.7, 2.3, 2.9])
+Y_LR = np.array([0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1])
+x_lr = np.linspace(-3.5, 3.5, 300)
+
+
+def after_steps(w, b, steps, rate=0.5):
+    for _ in range(int(steps)):                           # one gradient step on the mean log-loss
+        p = 1 / (1 + np.exp(-(w * X_LR + b)))
+        w, b = w - rate * np.mean((p - Y_LR) * X_LR), b - rate * np.mean(p - Y_LR)
+    return w, b
+
+
+def draw_logistic(ax, w=-1.0, b=1.0, steps=0):
+    w, b = after_steps(float(w), float(b), steps)
+    p = 1 / (1 + np.exp(-(w * X_LR + b)))
+    losses = -np.log(np.where(Y_LR == 1, p, 1 - p))
+    ax.plot(x_lr, 1 / (1 + np.exp(-(w * x_lr + b))), color=wb.plot.CATEGORICAL[0], lw=2)
+    ax.scatter(X_LR, Y_LR, color=[wb.plot.CATEGORICAL[1] if y else wb.plot.CATEGORICAL[2] for y in Y_LR], zorder=3)
+    for x, y, loss in zip(X_LR, Y_LR, losses):            # the cost of each point, drawn as a bar
+        ax.plot([x, x], [y, y + (loss / 4 if y == 0 else -loss / 4)], color="black", lw=1.2, alpha=0.6)
+    ax.axhline(0.5, color=wb.plot.TEXT_MUTED, lw=0.8, ls=":")
+    ax.set_ylim(-0.6, 1.6)
+    ax.set_xlabel("x")
+    ax.set_ylabel("p̂ = σ(w x + b)")
+    ax.set_title(f"{int(steps)} pas : w = {fr(w, 2)}, b = {fr(b, 2)}\nlog-loss {fr(losses.mean())}", fontsize=9.5)
+
+
+wbw.explore(draw_logistic, w=(-4.0, 4.0), b=(-4.0, 4.0), steps=(0, 60, 1), vary="steps",
+            grid={"steps": [0, 3, 15, 60]})
+plt.show()"""
+
+TEASER = r"""# Mise en bouche (provided, not graded): five classifiers of this chapter on the penguins, in 15 lines
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+
+teaser = wb.datasets.load_penguins(dropna=True)
+X_teaser = teaser[["bill_length_mm", "bill_depth_mm"]].to_numpy()
+y_teaser = teaser["species"].astype("category").cat.codes.to_numpy()        # 0 Adelie, 1 Chinstrap, 2 Gentoo
+Xa, Xb, ya, yb = train_test_split(X_teaser, y_teaser, test_size=0.3, random_state=0, stratify=y_teaser)
+five = {"régression logistique": make_pipeline(StandardScaler(), LogisticRegression()),
+        "kNN (k = 15)": make_pipeline(StandardScaler(), KNeighborsClassifier(15)),
+        "SVM (noyau RBF)": make_pipeline(StandardScaler(), SVC()),
+        "arbre (profondeur 3)": DecisionTreeClassifier(max_depth=3, random_state=0),
+        "Naïve Bayes gaussien": GaussianNB()}
+fig, axes = plt.subplots(1, 5, figsize=(19, 3.8), layout="constrained")
+for ax, (name, model) in zip(axes, five.items()):
+    model.fit(Xa, ya)
+    wb.plot.plot_decision_boundary(model, Xb, yb, ax=ax, title=f"{name}\ntest : {model.score(Xb, yb):.2f}".replace(".", ","))
+plt.show()"""
+
+
+# ---------------------------------------------------------------------------
+# V4 (session 80): the order of the notebook (A3-33: the logistic regression, the baseline, right after 13.12),
+# 13.25 and 13.26 moved to the prologue of ch. 14 (A3-11), the manipulations and the « premier split »
+# ---------------------------------------------------------------------------
+_BY_ID = {ex.id: ex for part in (PART_A, PART_B, PART_C, PART_D, PART_E, PART_F) for ex in part.exercises}
+EX_25, EX_26 = _BY_ID.pop("13.25"), _BY_ID.pop("13.26")
+_NB_INTRO = PART_D.intro
+
+
+def _with(ex_id: str, **changes) -> Ex:
+    """The exercise of _BY_ID with some fields changed (after += the extra cells)."""
+    ex = _BY_ID[ex_id]
+    for name, value in changes.items():
+        setattr(ex, name, getattr(ex, name) + value if name == "after" else value)
+    return ex
+
+
+_BY_ID["13.12"].after = [
+    ("code", guarded(EXPERIMENT_12, ["chance_12", "leaves_12", "tree_beats_knn_12"],
+                     "⏳ Ex 13.12 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                     measured={"chance_12": '"".join(letter for letter, model in models_12.items() '
+                                            'if model.score(X_TEST_12, Y_TEST_12) < 0.65)',
+                               "leaves_12": ('models_12["C"].get_n_leaves()',
+                                             'lambda v: "A" if v < 10 else "B" if v <= 50 else "C" if v <= 150 else "D"'),
+                               "tree_beats_knn_12": 'bool(models_12["C"].score(X_TEST_12, Y_TEST_12) > '
+                                                    'models_12["A"].score(X_TEST_12, Y_TEST_12))'})),
+    ("md", "Dans tes notes : compare avec tes prédictions. Pour chaque classifieur dont l'accuracy t'a surpris, "
+           "cherche ce qu'il sait représenter et ce qu'il ne sait pas. Où l'arbre place-t-il ses premières questions "
+           "(`export_text`) ? Explique son nombre de feuilles. La suite de cette partie commence par le plus simple "
+           "des cinq, la régression logistique : la **baseline** que tous les autres devront battre.")]
+_BY_ID["13.27"].after = [
+    ("code", guarded(EXPERIMENT_27, ["surround_27", "moons_27", "more_data_27"],
+                     "⏳ Ex 13.27 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                     measured={"moons_27": ("moon_means_27[200]",
+                                            'lambda v: "A" if v < 0.6 else "B" if v < 0.78 else "C" if v < 0.92 else "D"'),
+                               "more_data_27": "bool(moon_means_27[5000] - moon_means_27[200] > 0.03)"})),
+    ("md", "Dans tes notes : compare avec tes prédictions. Sur les nuages gaussiens, pourquoi la frontière a-t-elle "
+           "cette forme ? Sur les lunes, quelles erreurs restent, et que font les données en plus ? Les erreurs "
+           "viennent-elles du biais ou de la variance ?"),
+    ("md", "**Manipulation (fournie, non notée).** Une seule feature, deux gaussiennes : fais varier l'écart-type de "
+           "la classe 1 et son prior. Regarde le nombre de seuils : égal à 1 quand les deux variances sont égales, "
+           "deux dès que la classe 1 est plus étalée, et le prior qui les déplace."),
+    ("code", WIDGET_NB_27)]
+_with("13.13", after=[
+    ("md", "**Manipulation (fournie, non notée).** Maintenant que tu as mesuré, fais glisser $k$ : regarde l'île "
+           "entourée tenir, puis disparaître, et la validation croisée monter, plafonner, redescendre ; la case "
+           "« weighted » pondère les votes par l'inverse de la distance (l'île résiste-t-elle plus longtemps ?)."),
+    ("code", WIDGET_KNN_13)])
+_with("13.16", after=[
+    ("md", "**Manipulation (fournie, non notée)**, sur deux autres nuages : trois réglages (C, γ et le noyau), parce "
+           "que γ ne se comprend qu'à côté de C. Regarde le nombre de vecteurs de support (entourés) et la largeur de "
+           "la bande quand C grandit, puis passe au noyau RBF et monte γ : des îlots autour de chaque point, comme un "
+           "kNN à petit $k$."),
+    ("code", WIDGET_SVM_16)])
+_with("13.19", after=[
+    ("md", "**Manipulation (fournie, non notée)**, avant de coder les impuretés : un nœud de 80 exemples de la "
+           "classe 0 et 20 de la classe 1, coupé en deux. Choisis combien de chaque classe partent à gauche, et compare "
+           "les trois gains (les barres verticales, à la part du parent). Cherche un split qui rend un enfant pur sans "
+           "changer la classe majoritaire d'aucun enfant : que voit le taux d'erreur ?"),
+    ("code", WIDGET_IMPURITY_19)])
+_with("13.22", after=[
+    ("md", "**🎉 Ton premier split.** Ta fonction vient de choisir, seule, la question qui sépare le mieux les manchots. "
+           "La cellule suivante la dessine sur le nuage (deux mesures), à côté de celle de scikit-learn : si les deux "
+           "droites se superposent, ton `best_split` raisonne exactement comme la bibliothèque."),
+    ("code", FIRST_SPLIT_22)])
+_with("13.31", given=PART_E_GIVEN + "\n" + GIVEN_31, after=[
+    ("md", "**Manipulation (fournie, non notée)**, avant de coder la tienne : une régression logistique sur 12 points "
+           "d'une seule feature. Règle $w$ et $b$ à la main en regardant les barres (le coût $-\\log \\hat p$ de "
+           "chaque point) : une erreur sûre d'elle coûte très cher. Puis monte « steps » : la descente de gradient "
+           "finit le travail depuis ton réglage."),
+    ("code", WIDGET_LOGISTIC_31)])
+
+
+def _pointer(ex: Ex) -> str:
+    """The header of 13.25 / 13.26 in this notebook: the exercise moved to the prologue of ch. 14."""
+    return (f"### Ex {ex.id} — {ex.title} {ex.type} {STARS[ex.stars]} ⏱️ {ex.minutes} min\n"
+            f"**Où :** en prologue du ch. 14 (`chapitres/ch14_ensembles/03_notebook.ipynb`), juste avant les "
+            f"ensembles qui s'en servent · **mylearn :** `{ex.mylearn}`\n\n"
+            "> ⏩ Rien à faire ici : ton arbre de classification est fini. Ses options pour les ensembles (13.25) et "
+            "l'arbre de régression (13.26) ouvrent le ch. 14, là où AdaBoost, les forêts et le gradient boosting en "
+            "ont besoin. Fais un **commit** de `mylearn/tree.py` maintenant.")
+
+
+_with("13.24", after=[("md", _pointer(EX_25)), ("md", _pointer(EX_26))])
+
+PART_A = Part("A", "Cinq classifieurs, puis la baseline : la régression logistique",
+              "Cinq classifieurs sur un « ou exclusif » bruité, pour fixer les idées (13.12) ; puis le classifieur "
+              "paramétrique de référence, celui que tout autre devra battre : la régression logistique de "
+              "scikit-learn, ses coefficients et ses probabilités (13.31), et la tienne, dans `mylearn/logistic.py` "
+              "(13.32). La cellule suivante importe les classifieurs de scikit-learn, les outils des parties A à F "
+              "(`wb.nbtools`, qui compte tes ✅ et tes ❌ dans ton journal) et découpe les 333 manchots complets (233 "
+              "pour l'entraînement, 100 pour le test). Ne recopie jamais un nombre à la main : chaque réponse est "
+              "calculée par ton code, et pas arrondie.",
+              given=PART_A_GIVEN, exercises=[_BY_ID["13.12"], _BY_ID["13.31"], _BY_ID["13.32"]])
+PART_B = Part("B", "Les k plus proches voisins",
+              "Le choix de $k$ (13.13), ta classe `KNeighborsClassifier` (13.14) et ce que deviennent les distances "
+              "quand la dimension augmente (13.15).",
+              exercises=[_BY_ID["13.13"], _BY_ID["13.14"], _BY_ID["13.15"]])
+PART_C = Part("C", "Les machines à vecteurs de support",
+              "Le SVM linéaire et son paramètre C (13.16), le relèvement de deux cercles en 3D (13.17), puis le noyau "
+              "RBF, réglé par validation croisée (13.18). La cellule suivante définit `draw_band`, qui trace une "
+              "frontière, sa bande et ses vecteurs de support.",
+              given=PART_B_GIVEN, exercises=[_BY_ID["13.16"], _BY_ID["13.17"], _BY_ID["13.18"]])
+PART_D = Part("D", "Les arbres de décision",
+              "D'abord les arbres de scikit-learn : leur instabilité (13.19), une colonne qui triche (13.21) et "
+              "l'élagage (13.23). En parallèle, tu construis `mylearn/tree.py` pièce par pièce : les impuretés et le "
+              "gain d'un split (13.20), la recherche du meilleur split (13.22), que tu verras aussitôt à l'œuvre sur "
+              "les manchots, puis l'arbre complet (13.24). Ses options pour les ensembles (13.25) et l'arbre de "
+              "régression (13.26) ouvrent le ch. 14. La cellule suivante définit `tree_rules`, qui affiche les règles "
+              "d'un arbre de ta librairie, et `as_float32`, qui arrondit des données comme le fait scikit-learn (ses "
+              "arbres travaillent en `float32`), pour comparer les deux librairies à l'identique.",
+              given=PART_C_GIVEN, exercises=[_BY_ID[i] for i in ("13.19", "13.20", "13.21", "13.22", "13.23", "13.24")])
+PART_E = Part("E", "Naïve Bayes", _NB_INTRO, exercises=[_BY_ID[i] for i in ("13.27", "13.28", "13.29", "13.30")])
+PART_F = Part("F", PART_F.title, PART_F.intro, given=PART_F.given,
+              exercises=[_BY_ID[i] for i in ("13.33", "13.34", "13.35", "13.36")])
 PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E, PART_F]
-NEXT_SESSION = [
-    ("A", "13.12 à 13.15", "prédire les frontières de cinq classifieurs, choisir k, KNeighborsClassifier dans "
-                           "mylearn.neighbors, kNN et malédiction de la dimension"),
-    ("B", "13.16 à 13.18", "SVM linéaire et paramètre C, relever des cercles en 3D, noyau RBF réglé par "
-                           "validation croisée"),
-    ("C", "13.19 à 13.26", "instabilité d'un arbre, impuretés, meilleur split et arbres dans mylearn.tree, "
-                           "une colonne qui triche, plot_tree et élagage, arbre de régression"),
-    ("D", "13.27 à 13.30", "Naïve Bayes sur des nuages gaussiens puis des lunes, GaussianNB et MultinomialNB dans "
-                           "mylearn.naive_bayes, phrases de Holmes en sac de mots et TF-IDF"),
-    ("E", "13.31 et 13.32", "régression logistique de scikit-learn, puis la tienne dans mylearn.logistic"),
-    ("F", "13.33 à 13.36", "associer des frontières, accélérer son kNN, comparatif mylearn contre "
-                           "scikit-learn, défi MNIST"),
-]
+assert sorted(ex.id for part in PARTS for ex in part.exercises) == sorted(_BY_ID), "an exercise is lost"
+
+
+# ---------------------------------------------------------------------------
+# The prologue of ch. 14: 13.25 and 13.26, ready to be imported by build_ch14.py (A3-11)
+# ---------------------------------------------------------------------------
+TREE_PROLOGUE_GIVEN = r"""# Tools of the prologue (13.25 and 13.26): your mylearn/tree.py of ch. 13, scikit-learn as the oracle
+import time
+
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+from wb.nbtools import checked, fitted, fr, returned, run_pytest_group, verdict, written  # noqa: F401
+
+TEST_TREE = "tests/test_ch13_tree.py"          # the tests of your tree, written in ch. 13
+
+
+def tree_rules(node, feature_names, class_names=None, indent=""):
+    \"\"\"The rules of a mylearn tree (a Node and its children), one line per test, like export_text.\"\"\"
+    if node.left is None:
+        value = np.ravel(np.asarray(node.value, dtype=float))
+        what = f"class: {class_names[int(np.argmax(value))]}" if class_names is not None else f"value: {value[0]:.3f}"
+        return [f"{indent}|--- {what}  ({node.n_samples} samples)"]
+    name = feature_names[node.feature]
+    return ([f"{indent}|--- {name} <= {node.threshold:.2f}"]
+            + tree_rules(node.left, feature_names, class_names, indent + "|   ")
+            + [f"{indent}|--- {name} >  {node.threshold:.2f}"]
+            + tree_rules(node.right, feature_names, class_names, indent + "|   "))
+
+
+def as_float32(X):
+    \"\"\"X rounded to float32, then back to float64: scikit-learn's trees work in float32 (same thresholds).\"\"\"
+    return np.asarray(X, dtype=np.float32).astype(np.float64)"""
+
+RELOAD_14 = RELOAD.replace('chapter="13"', 'chapter="14"')
+
+
+def tree_prologue_part(key: str = "0′", title: str = "Prologue : l'arbre de décision prêt pour les ensembles") -> Part:
+    """The Part that opens the notebook of ch. 14 with 13.25 and 13.26 (their statements, checks and solutions are
+    those of ch. 13; the check cells reload mylearn with chapter="14")."""
+    exercises = []
+    for ex in (EX_25, EX_26):
+        moved = Ex(**{name: getattr(ex, name) for name in ex.__dataclass_fields__})
+        moved.check = ex.check.replace(RELOAD, RELOAD_14)
+        moved.after = list(ex.after)
+        exercises.append(moved)
+    intro = ("Deux exercices du ch. 13, placés ici parce que c'est ici qu'on s'en sert : les options de ton "
+             "`DecisionTreeClassifier` dont les ensembles ont besoin (13.25 : des poids pour AdaBoost, des features "
+             "tirées au hasard pour les forêts, les importances), puis l'arbre de régression (13.26), la brique du "
+             "gradient boosting. Leurs indices et leurs solutions détaillées sont dans les fichiers du ch. 13 "
+             "(`chapitres/ch13_classifieurs/04_indices.md` et `05_solutions.md`). La cellule suivante charge les "
+             "outils du prologue.")
+    return Part(key, title, intro, given=TREE_PROLOGUE_GIVEN, exercises=exercises)
 
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 13.Q1 à 13.Q12, 13.R1 à 13.R3, 13.1 à 13.7, 13.9 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if not PARTS:
-        rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
-                 for key, ids, title in NEXT_SESSION]
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+            if ex.id == "13.24":
+                for moved in (EX_25, EX_26):
+                    rows.append(f"| | {moved.id} | {moved.title} (*au ch. 14, en prologue*) | {moved.type} | "
+                                f"{STARS[moved.stars]} | {moved.minutes} |")
+    rows.append("| 0 | 13.Q1 à 13.Q12, 13.R1 à 13.R3, 13.1 à 13.7, 13.9 | vérifier tes réponses courtes (en fin de "
+                "notebook) | 🧠 🔁 ✏️ 🧮 | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 13 · Classifieurs — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
-               "pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la "
-               "section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
+               "pas fait affiche ⏳. Les cellules **Manipulation** sont fournies : rien à écrire, des curseurs à faire "
+               "glisser (une grille d'images fixes si les curseurs ne s'affichent pas). Les questions « dans tes "
+               "notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes sur le notebook » de ta copie de "
+               "`06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`. La **partie 0**, en fin de notebook, "
+               "vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch13_classifieurs/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 13`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
                "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
@@ -2642,8 +3052,44 @@ def header_cells(kind: str) -> list:
         title = "# 13 · Classifieurs — solutions (notebook exécuté)"
         how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). Les manipulations "
+               "montrent ici leur grille fixe.")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12, A3-13): where the chapter goes, in 2 minutes, nothing to write."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Cinq classifieurs de scikit-learn, réglages par défaut, sur deux mesures du bec de 333 manchots : "
+               "quinze lignes, quelques secondes (classe 0 : Adélie, 1 : Chinstrap, 2 : Gentoo ; en abscisse la longueur "
+               "du bec, en ordonnée son épaisseur). Exécute, puis compare les **formes** des frontières : des "
+               "droites, une courbe lisse, des marches d'escalier, des contours qui épousent les points.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la régression logistique, le kNN, l'arbre et "
+               "Naïve Bayes dans ta librairie `mylearn` (13.32, 13.14, 13.24, 13.28), vérifiés contre scikit-learn, "
+               "et tu sauras lequel essayer en premier, et pourquoi."),
+            code(TEASER)]
+
+
+def midway_cells() -> list:
+    """The « bilan intermédiaire » of a chapter of more than 20 hours (AMÉLIORATIONS §2.12, A4-47)."""
+    return [md("## ⏸️ Bilan intermédiaire (à mi-chapitre)\n\n"
+               "Tu as fait le tour des classifieurs géométriques : la baseline, le kNN et le SVM. Avant les arbres :\n"
+               "1. **Commit** : `git add mon_travail && git commit -m \"ch13: logistique, kNN, SVM\"`.\n"
+               "2. **Flashcards** : les cartes du ch. 13 sur la régression logistique, le kNN et le SVM (tag "
+               "`dlwb::ch13`).\n"
+               "3. **Auto-évaluation** (0 à 3) : sais-tu dire ce que garde en mémoire un kNN et un SVM à noyau ? "
+               "expliquer C et γ à voix haute en une minute ? écrire le gradient de la log-loss de mémoire ?")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 13.", "**13.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def objectives_cell() -> list:
@@ -2670,10 +3116,6 @@ def objectives_cell() -> list:
 
 
 def footer_cells(kind: str) -> list:
-    later = ("" if PARTS else
-             "\n\n*Les exercices de code 13.12 à 13.36 (parties A à F, ta librairie `neighbors`, `tree`, "
-             "`naive_bayes` et `logistic`) seront ajoutés à la prochaine session de génération ; relance alors "
-             "`python tools/start_chapter.py 13` pour obtenir le notebook complet.*")
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
                "1. Sais-tu dire, pour chaque classifieur du chapitre, ce qu'il garde en mémoire, où il passe son "
@@ -2683,17 +3125,20 @@ def footer_cells(kind: str) -> list:
                "3. Sais-tu choisir une baseline et régler ses hyperparamètres par validation croisée ?\n\n"
                "**Pour aller plus loin** : les guides utilisateur de scikit-learn sur les plus proches voisins, les "
                "SVM, les arbres et Naïve Bayes, et l'article de Domingos et Pazzani, cités dans la fiche. La suite : "
-               "le ch. 14 (ensembles), qui construira forêts aléatoires, AdaBoost et gradient boosting avec tes "
-               "arbres de `mylearn.tree`." + later)]
+               "le ch. 14 (ensembles), qui s'ouvre sur les deux derniers exercices de ton arbre (13.25 et 13.26), "
+               "puis construit forêts aléatoires, AdaBoost et gradient boosting avec ton `mylearn.tree`.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
+        if part.key == "D":
+            cells += midway_cells()
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

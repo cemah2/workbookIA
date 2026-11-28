@@ -208,14 +208,16 @@ def test_resume_banner_and_progress(forced_log, capsys):
     rows.append({"event": "anki", "t": "2026-11-25T09:00:00", "chapter": "18"})
     _write_log(forced_log, rows)
     banner = progress.resume_banner()
-    assert "2026-11-26" in banner and f"ch. 18 : 1/{len(answers)} ✅" in banner
+    total = len(progress.done_exercises("18", rows))      # the checked answers, and the 🔨 checked by their tests
+    assert total > len(answers)
+    assert "2026-11-26" in banner and f"ch. 18 : 1/{total} ✅" in banner
     assert "Prochain : 18.Q2" in banner
     assert "Dernier ❌ : 18.9 → indice 1 (chapitres/ch18_backprop/04_indices.md)" in banner
     assert "Anki : il y a" in banner
     assert wb.core.resume_banner() == banner
     counts = progress.progress()
     out = capsys.readouterr().out
-    assert counts["chapter"] == {"id": "18", "done": 1, "total": len(answers), "correct": len(q1), "wrong": 1,
+    assert counts["chapter"] == {"id": "18", "done": 1, "total": total, "correct": len(q1), "wrong": 1,
                                  "pending": 0}
     assert "📊" in out and "Prochain : 18.Q2" in out
     report = progress.chapter_report("18")
@@ -303,3 +305,26 @@ def test_error_anchor():
     assert error_anchor(RuntimeError("Expected all tensors to be on the same device")) == "pytorch"
     assert error_anchor(KeyError("species")) == "pandas"
     assert error_anchor(Exception("something else entirely")) is None
+
+
+def test_an_exercise_checked_by_its_tests_only_is_done_from_its_verdicts():
+    """A 🔨 without an answer in answers.json (7.13: « check »: « pytest ») counts in the chapter, and is done when
+    its last run of verdicts is all ✅ (VL V3: the dashboard did not tick the exercises checked by verdict)."""
+    def row(ex_id, status, t):
+        return {"id": ex_id, "status": status, "t": f"2026-11-28T10:{t}", "chapter": "7", "attempt": 1}
+    assert progress.done_exercises("7", [])["7.13"] is False                  # listed before any verdict
+    assert progress.done_exercises("7", [row("7.13", "correct", "00:00")])["7.13"] is True
+    same_run = [row("7.13", "wrong", "00:00"), row("7.13", "correct", "00:30")]
+    assert progress.done_exercises("7", same_run)["7.13"] is False           # one ❌ in the same run of the cell
+    later = [row("7.13", "wrong", "00:00"), row("7.13", "correct", "20:00")]
+    assert progress.done_exercises("7", later)["7.13"] is True               # fixed, then run again
+    assert progress.done_exercises("7", [row("7.13", "wrong", "00:00")])["7.13"] is False
+
+
+def test_a_missed_prediction_still_counts_as_done():
+    """A 🔮 is made once (VL V3: 8.17 stayed unticked forever after a wrong prediction)."""
+    subs = progress.verifiable("8")["8.17"]
+    rows = [{"id": a, "status": "correct", "t": "2026-11-28T10:00:00", "chapter": "8", "attempt": 1} for a in subs]
+    rows[-1]["status"] = "wrong"
+    assert progress.done_exercises("8", rows)["8.17"] is True
+    assert progress.done_exercises("8", rows[:-1])["8.17"] is False          # one prediction not checked yet

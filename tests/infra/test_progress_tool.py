@@ -47,6 +47,8 @@ def learner_repo(tmp_path_factory):
     first_ex = next(base for base in answers if not base.startswith("7.Q"))
     rows.append({"id": answers[first_ex][0], "status": "wrong", "t": t.format(d=2, h=1, m=0), "chapter": "7",
                  "attempt": 1})                                                      # one answer ❌: not done
+    rows.append({"id": "7.13", "status": "correct", "t": t.format(d=2, h=1, m=2), "chapter": "7",
+                 "attempt": 1})                                                      # a 🔨 checked by its tests only
     rows.append({"event": "tests", "t": t.format(d=2, h=1, m=1), "file": "tests/test_ch00a_utils.py", "keyword": "",
                  "passed": 12, "total": 12})
     with (suivi / "checks.jsonl").open("w", encoding="utf-8") as handle:
@@ -92,7 +94,8 @@ def test_run_ticks_the_dashboard_draws_the_svg_and_the_badges(learner_repo):
     assert "- [x] 7.Q1–Q11 🧠 Quiz" in text, "the whole quiz is ✅: its line is ticked"
     assert "- [x] Installer Anki" in text, "a tick made by hand stays"
     assert re.search(r"^- \[ \] 7\.1 ", text, re.M), "an exercise with a ❌ is not ticked"
-    assert "| II · Concepts | 7 à 11 | 1 / " in text and "Mis à jour par `tools/progress.py`" in text
+    assert "- [x] 7.13 🔨" in text, "a 🔨 without an answer in answers.json is ticked from its verdict ✅"
+    assert "| II · Concepts | 7 à 11 | 2 / " in text and "Mis à jour par `tools/progress.py`" in text
     assert text.count("## Progression globale") == 1
     svg = (suivi / "progression.svg").read_text(encoding="utf-8")
     assert "parcours rapide" in svg and "h / " in svg and "<dc:date>" not in svg

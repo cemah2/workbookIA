@@ -14,9 +14,9 @@
 
 **Objectif en une phrase :** savoir découper un espace de features en régions (et choisir où passe la frontière quand les classes se mêlent), puis regrouper des données sans labels avec un k-means que tu as écrit, en sachant quand il ment. **Temps :** ≈ 20 h, soit 8 séances de 2 h 30 ; parcours rapide ≈ 13 h.
 
-1. ☐ **Lis** §7.1 à §7.3 (classes, frontières, seuil) → quiz Q1 à Q5, rappel R2, cas ⚖️ 7.10.
+1. ☐ **Lis** §7.1 à §7.3 (classes, frontières, seuil) → **notebook 7.11** (15 min : ton premier ✅) → quiz Q1 à Q5, vérifiés tout de suite dans la partie 0 du notebook (chaque cellule se vérifie seule), rappel R2, cas ⚖️ 7.10.
 2. ☐ **Lis** §7.4 (un-contre-tous, un-contre-un) → quiz Q6, Q7, papier ✏️ 7.1 et 7.2.
-3. ☐ **Lis** §7.5 jusqu'à « Combien de clusters ? » → quiz Q8, rappels R1 et R3, papier 7.3, ∂ 7.7, documentation 🛠️ 7.9 → **notebook** partie A (7.11 à 7.16 ; le 🔮 7.12 **avant** « Quand k-means échoue ») ; lis cette section, puis 7.17 et 7.18 (Lloyd et DBSCAN à manipuler).
+3. ☐ **Lis** §7.5 jusqu'à « Combien de clusters ? » → quiz Q8, rappels R1 et R3, papier 7.3, ∂ 7.7, documentation 🛠️ 7.9 → **notebook** partie A (7.12 à 7.16 ; le 🔮 7.12 **avant** « Quand k-means échoue ») ; lis cette section, puis 7.17 et 7.18 (Lloyd et DBSCAN à manipuler).
 4. ☐ **Lis** §7.6 → quiz Q9, Q10, papier 7.4, oral 🗣️ 7.8 → le 🔮 7.19 **avant** la §7.6.1 → lis-la → quiz Q11, puis 7.20.
 5. ☐ **Notebook** parties C et D (7.22 à 7.31), puis la **partie 0** (en fin de notebook) : reporte tes réponses papier, compare avec `05_solutions.md`.
 6. ☐ **Entretien** E1 à E4 à voix haute, puis les **flashcards** (10 min par jour jusqu'au ch. 8).
@@ -65,7 +65,7 @@ $K$ est le nombre de classes, $k$ le nombre de clusters de k-means (`n_clusters`
 
 ![Vignette floutée du mini-projet 2 : à gauche, la Californie découpée en 256 zones colorées par un k-means ; à droite, les erreurs du modèle de prix, district par district](figures/vignette_mp2.png)
 
-*À regarder : à gauche, chaque couleur est une zone trouvée par k-means sur la latitude et la longitude ; c'est le clustering de ce chapitre, appliqué à plus de 16 000 districts dans le mini-projet 2.*
+*À regarder : à gauche, chaque couleur est une zone trouvée par k-means sur la latitude et la longitude, le clustering de ce chapitre appliqué à plus de 16 000 districts ; à droite, l'erreur du modèle de prix district par district, que ces zones aident à réduire dans le mini-projet 2.*
 
 ## L'essentiel en 10 lignes
 
@@ -259,7 +259,7 @@ Fixer $k$ à l'avance a un prix : k-means rend **toujours** $k$ clusters, qu'ils
 
 ![L'algorithme de Lloyd sur trois groupes, demi-étape par demi-étape : les points changent de couleur à l'affectation, les centres glissent vers la moyenne de leurs points à la mise à jour, et l'inertie J, tracée à droite, descend de 1 333 à 128 sans jamais remonter](figures/anim_lloyd.gif)
 
-*Regarde les deux temps de chaque itération : ① les couleurs changent, les centres restent ; ② les centres glissent, les couleurs restent ; à droite, chaque point de la courbe est plus bas que le précédent. — [version fixe](figures/anim_lloyd.png)*
+*Regarde les deux temps de chaque itération : ① les couleurs changent, les centres restent ; ② les centres glissent, les couleurs restent ; à droite, J ne remonte jamais, mais stagne plusieurs demi-étapes : partis serrés dans un même groupe, deux centres mettent du temps à s'en dégager (un départ médiocre, que k-means++ évite). — [version fixe](figures/anim_lloyd.png)*
 
 > 🧮 **Rappel outil — l'algorithme de Lloyd (k-means)**
 >

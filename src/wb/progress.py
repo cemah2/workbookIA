@@ -395,10 +395,50 @@ def verifiable(chapter: str) -> dict[str, list[str]]:
     return out
 
 
+VERDICT_RUN_SECONDS = 180      # the verdicts of one run of a verification cell (tests included) fall within this
+
+
+def verdict_done(ex_id: str, rows: list[dict]) -> bool:
+    """An exercise checked by ``verdict``/``run_pytest_group`` only (no answer in ``answers.json``): done when its
+    last verdict is ✅ and no ❌ of the same id falls within VERDICT_RUN_SECONDS before it (the same run of its
+    verification cell, which may print several verdicts and the tests)."""
+    own = [r for r in checks(rows) if r["id"] == ex_id and r["status"] != "pending"]
+    if not own or own[-1]["status"] != "correct":
+        return False
+    last = _parse_time(own[-1].get("t", ""))
+    if last is None:
+        return True
+    for r in own[:-1]:
+        t = _parse_time(r.get("t", ""))
+        if r["status"] == "wrong" and t is not None and (last - t).total_seconds() <= VERDICT_RUN_SECONDS:
+            return False
+    return True
+
+
 def done_exercises(chapter: str, rows: list[dict] | None = None) -> dict[str, bool]:
-    """``{exercise id: done}``: an exercise is done when every one of its answers has ✅ as last verdict."""
+    """``{exercise id: done}``: an exercise is done when every one of its answers has ✅ as last verdict; a 🔮,
+    when every one of its predictions has been checked (✅ or ❌: a prediction is not made again).
+
+    An exercise of the contract without an answer in ``answers.json`` is judged by ``verdict_done``: always when
+    its contract says it is checked by its tests (``"check": "pytest"``, a 🔨 of ``mylearn``, so that the count of
+    the chapter does not grow as the learner goes), and as soon as the log holds a verdict for it otherwise (a 🔬,
+    🐛 or 🏆 whose cell calls ``verdict``)."""
+    rows = read_log() if rows is None else rows
     correct = correct_ids(rows)
-    return {base: all(aid in correct for aid in sub) for base, sub in verifiable(chapter).items()}
+    status = last_status(rows)
+    out = {}
+    for base, sub in verifiable(chapter).items():
+        if is_prediction(base):     # a 🔮 is done once every prediction is checked, right or wrong: it is made once
+            out[base] = all(status.get(aid) in ("correct", "wrong") for aid in sub)
+        else:
+            out[base] = all(aid in correct for aid in sub)
+    logged = {r["id"] for r in checks(rows)}
+    for ex in (chapter_data(chapter) or {}).get("exercises", []):
+        if ex["id"] in out or ex.get("optional"):
+            continue
+        if ex["id"] in logged or ex.get("check") == "pytest":
+            out[ex["id"]] = verdict_done(ex["id"], rows)
+    return out
 
 
 # ---------------------------------------------------------------------------

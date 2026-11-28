@@ -149,8 +149,7 @@ def paper_cells(kind: str, papers: list[Paper], context: str, intro: str) -> lis
             lines = [f"# {label}: the values you found on paper"]
             lines += [f"{stem}{letter} = ...  # {letter}) {hint}" for letter, hint, _, _ in paper.subs]
             names = ", ".join(f"{stem}{letter}" for letter, *_ in paper.subs)
-            lines += ["", f"for letter, answer in zip(\"{paper.letters}\", [{names}]):",
-                      f"    wb.check(f\"{paper.id}{{letter}}\", answer)"]
+            lines += ["", f"wb.check_paper(\"{paper.id}\", \"{paper.letters}\", [{names}])"]
             cells.append(code("\n".join(lines)))
         else:
             lines = []

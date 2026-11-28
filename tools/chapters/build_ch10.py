@@ -306,7 +306,7 @@ PAPER = [
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 10.1, 10.2, 10.5 et 10.6)\n\n"
                f"**{sum(len(paper.subs) for paper in PAPER)} réponses courtes à reporter**, une par ligne, depuis ta copie de `06_mes_reponses.md`. "
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "Chaque cellule se vérifie seule : remplis-la au fil de la feuille de route, dès que l'exercice papier est fait. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
                "Python, le séparateur décimal est un **point** ; `0,375` sans guillemets serait un couple de deux "

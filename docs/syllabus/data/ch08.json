@@ -1057,7 +1057,7 @@
    "stars": 2,
    "minutes": 20,
    "optional": true,
-   "optional_why": "entraînement facultatif avant 🐛 8.24 : six extraits à lire, la ligne coupable de chaque fuite (✏️ 8.3 couvre déjà ces fuites sur papier)",
+   "optional_why": "entraînement avant 🐛 8.24 : six extraits à lire, la ligne coupable de chaque fuite (✏️ 8.3 couvre déjà ces fuites sur papier)",
    "gpu": false,
    "thread": "—",
    "file": "03",

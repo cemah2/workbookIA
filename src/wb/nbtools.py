@@ -706,13 +706,19 @@ def _tests_progress(rel: str, keyword: str | None, group: GroupResult) -> None:
 # Feedback of the experiments: 🔮 predictions, 🏆 challenges, optimizer steps
 # (docs/AMELIORATIONS.md §2.12 ; A3-46, A5-20, A4-31, A4-32)
 # ---------------------------------------------------------------------------
-def _shown_value(value, digits: int = 3, unit: str = "") -> str:
+def _shown_value(value, digits: int = 3, unit: str = "", coarse: bool = False) -> str:
     """A measured value for a message: a float with a decimal comma, a percentage when ``unit == "%"`` (the
-    value is then a share in 0 … 1), a bool as « vrai » / « faux », anything else as text."""
+    value is then a share in 0 … 1; ``coarse``: rounded as a prediction is read, 49 % rather than 48,67 %), a bool
+    as « vrai » / « faux », anything else as text."""
     if isinstance(value, (bool, np.bool_)):
         return "vrai" if value else "faux"
     if unit == "%" and isinstance(value, (int, float, np.integer, np.floating)):
-        text = f"{100 * float(value):.2f}".rstrip("0").rstrip(".")         # 87,4 % · 90 % · 0,03 %
+        if coarse:                                                          # a prediction: 49 % · 8,7 % · 0,03 %
+            pct = 100 * float(value)
+            decimals = 0 if abs(pct) >= 10 else 1 if abs(pct) >= 1 else 2
+            text = f"{pct:.{decimals}f}".rstrip("0").rstrip(".") if decimals else f"{pct:.0f}"
+        else:
+            text = f"{100 * float(value):.2f}".rstrip("0").rstrip(".")     # 87,4 % · 90 % · 0,03 %
         return (text or "0").replace(".", ",") + " %"
     if isinstance(value, (int, np.integer)):
         return str(int(value))
@@ -751,17 +757,19 @@ def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", 
         for line in result.extra:
             print(line)
         return result
-    shown = _shown_value(measured, digits, unit)
+    shown = _shown_value(measured, digits, unit, coarse=True)
     if callable(choice):
         choice = choice(measured)
     if result.passed:
         print(f"✅ Ex {ex_id} : {result.message.rstrip('.')} ({label} : {shown}).")
     else:
-        mine = _shown_value(prediction, digits, unit) if not isinstance(prediction, str) else prediction
+        mine = _shown_value(prediction, digits, unit, coarse=True) if not isinstance(prediction, str) else prediction
         also = f", soit {choice}" if choice is not None else ""
         message = result.message
         if message.startswith(_GENERIC_WRONG):           # no hint recorded: nothing in the statement gives the answer
             message = _PREDICTION_MISSED
+        elif message.startswith("Erreur classique."):    # a missed prediction is not a mistake of calculation
+            message = "Prédiction ratée." + message[len("Erreur classique."):]
         print(f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {message}")
     for line in result.extra:
         print(line)

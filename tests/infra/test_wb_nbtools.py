@@ -782,3 +782,19 @@ def test_diagnose_steps_names_the_first_step_the_gap_and_the_cause(capsys, monke
         diagnose_steps([], [])
     with pytest.raises(ValueError, match="forgotten return"):
         diagnose_steps(ref, [None] * 6)
+
+
+def test_predicted_rounds_a_share_and_says_prediction_missed(capsys, monkeypatch):
+    """VL V3 (8.17 b, 7.16): « mesuré : 48,67 % » read badly, and a missed 🔮 said « Erreur classique »."""
+    from wb import checker as C
+
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    C.record("99.96", 0.5, decimals=2, mistakes={"le hasard pur donne une chance sur deux": 0.3})
+    try:
+        predicted("99.96", 0.5, 0.4867, unit="%")
+        assert "(mesuré : 49 %)" in out(capsys)
+        predicted("99.96", 0.3, 0.087, unit="%")
+        text = out(capsys)
+        assert "mesuré : 8,7 %" in text and "Prédiction ratée. Piste :" in text and "Erreur classique" not in text
+    finally:
+        C.RECORDED.pop("99.96", None)

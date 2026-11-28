@@ -77,12 +77,14 @@ def done_ids(root: Path, rows: list[dict], chapters: dict) -> set[str]:
     return done
 
 
-def verifiable_ids(root: Path) -> set[str]:
-    """The exercise ids (base ids) that have at least one answer in ``answers.json``."""
+def verifiable_ids(root: Path, rows: list[dict] | None = None) -> set[str]:
+    """The exercise ids (base ids) that have at least one answer in ``answers.json``, and those that ``verdict``
+    has judged in the log (``rows``): a 🔨 checked by its tests only is ticked from its verdicts."""
     from wb import progress
 
     progress.set_root(root)
-    return {progress.base_id(aid) for aid in progress.answer_ids()}
+    logged = {r["id"] for r in progress.checks(rows)} if rows else set()
+    return {progress.base_id(aid) for aid in progress.answer_ids()} | logged
 
 
 def expand_ids(text: str) -> list[str]:
@@ -249,7 +251,7 @@ def update_dashboard(root: Path, done: set[str], rows: list[dict], dry_run: bool
     tdb = suivi / "tdb"
     parts = [f.read_text(encoding="utf-8") for f in sorted(tdb.glob("partie_*.md"))] if tdb.is_dir() else []
     text, n_hand = merge_ticks(text, parts)
-    text, n = tick_lines(text, done, verifiable_ids(root))
+    text, n = tick_lines(text, done, verifiable_ids(root, rows))
     n += n_hand
     text = write_progression_table(text, rows)
     parts_written = 0
@@ -585,7 +587,7 @@ def run(root: Path = ROOT, track: str = "complet", dry_run: bool = False, out=pr
     dashboard_path = work / "suivi" / "tableau_de_bord.md"
     dashboard = dashboard_path.read_text(encoding="utf-8") if dashboard_path.exists() else ""
     if dry_run and dashboard:      # the ticks that would be written
-        dashboard, _ = tick_lines(dashboard, done, verifiable=verifiable_ids(root))
+        dashboard, _ = tick_lines(dashboard, done, verifiable=verifiable_ids(root, rows))
     stats = part_stats(root, chapters, track, dashboard, done)
     svg = work / "suivi" / "progression.svg"
     if not dry_run:

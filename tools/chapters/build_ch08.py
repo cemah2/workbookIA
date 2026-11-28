@@ -362,7 +362,7 @@ N_PAPER = sum(len(paper.subs) for paper in PAPER)
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 8.1 à 8.5, ∂ 8.6 et 📈 8.8)\n\n"
                f"**{N_PAPER} réponses courtes à reporter**, à la fin du notebook pour ne pas retarder le code. "
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, au fil des "
+               "Chaque cellule se vérifie seule : remplis-la au fil de la feuille de route, dès que l'exercice papier est fait. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, au fil des "
                "sections de la fiche, dans ta copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
                "Python, le séparateur décimal est un **point** ; `0,375` sans guillemets serait un couple de deux "
@@ -517,12 +517,12 @@ def draw_standard_error(ax, n_test=100, accuracy=0.9):
     se = math.sqrt(accuracy * (1 - accuracy) / n_test)
     se4 = math.sqrt(accuracy * (1 - accuracy) / (4 * n_test))
     for y, half, label, colour in [(1.0, 1.96 * se, f"n = {n_test}", "tab:blue"),
-                                   (0.0, 1.96 * se4, f"n = {4 * n_test} (4 times more)", "gray")]:
+                                   (0.0, 1.96 * se4, f"n = {4 * n_test} (4 fois plus)", "gray")]:
         ax.plot([accuracy - half, accuracy + half], [y, y], lw=6, color=colour, solid_capstyle="butt")
         ax.plot(accuracy, y, "o", color="black", ms=6)
-        ax.text(0.505, y + 0.32, f"{label}: ± {100 * half:.1f} points", fontsize=9, color=colour)
-    ax.set(xlim=(0.5, 1.0), ylim=(-0.6, 1.8), yticks=[], xlabel="accuracy (95 % interval)")
-    ax.set_title(f"accuracy {accuracy:.2f}: dividing the uncertainty by 2 takes 4 times more examples", fontsize=9)
+        ax.text(0.505, y + 0.32, f"{label} : ± {fr(100 * half, 1)} points", fontsize=9, color=colour)
+    ax.set(xlim=(0.5, 1.0), ylim=(-0.6, 1.8), yticks=[], xlabel="accuracy (intervalle à 95 %)")
+    ax.set_title(f"accuracy {fr(accuracy, 2)} : diviser l'incertitude par 2 demande 4 fois plus d'exemples", fontsize=9)
 
 
 wbw.explore(draw_standard_error, n_test=(20, 5000), accuracy=(0.55, 0.99, 0.01), vary="n_test",
@@ -981,10 +981,12 @@ def draw_best_of_k(ax, K=1, n_val=150):
     step = max(1, round(n_val / 150))                    # bins aligned on the possible scores k / n_val
     edges = (np.arange(round(0.55 * n_val), round(0.97 * n_val) + step, step) - 0.5) / n_val
     ax.hist(best, bins=edges, weights=np.full(best.size, 1 / best.size), color="tab:orange", alpha=0.8)
-    ax.axvline(0.75, color="black", ls="--", lw=1.5, label="true accuracy of every setting: 0.75")
-    ax.axvline(best.mean(), color="tab:blue", lw=2, label=f"mean best score: {best.mean():.3f}")
-    ax.set(xlim=(0.6, 0.95), ylim=(0, 0.5), xlabel="best validation score of the search", ylabel="share of the searches")
-    ax.set_title(f"optimism of the best: {100 * (best.mean() - 0.75):+.1f} points", fontsize=9)
+    ax.axvline(0.75, color="black", ls="--", lw=1.5, label="vraie accuracy de chaque réglage : 0,75")
+    ax.axvline(best.mean(), color="tab:blue", lw=2, label=f"meilleur score moyen : {fr(best.mean(), 3)}")
+    ax.set(xlim=(0.6, 0.95), ylim=(0, 0.5), xlabel="meilleur score de validation de la recherche",
+           ylabel="part des recherches")
+    gain = 100 * (best.mean() - 0.75)
+    ax.set_title(f"optimisme du meilleur : {'+' if gain >= 0 else '−'}{fr(abs(gain), 1)} points", fontsize=9)
     ax.legend(fontsize=7, loc="upper right")
 
 

@@ -420,7 +420,7 @@ PAPER = [
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 7.1 à 7.4, ∂ 7.5 et 7.6)\n\n"
                f"**{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter**, groupées par exercice (∂ 7.5 et 7.6 "
-               "sont facultatifs : saute leurs cellules si tu ne les as pas faits). Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "sont facultatifs : saute leurs cellules si tu ne les as pas faits). Chaque cellule se vérifie seule : remplis-la au fil de la feuille de route, dès que l'exercice papier est fait. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
                "Python, le séparateur décimal est un **point** ; `0,375` sans guillemets serait un couple de deux "
@@ -2405,7 +2405,8 @@ wbw.explore(draw_egg_map, t=(0.05, 0.95, 0.05), cost_fn=(1.0, 20.0, 1.0), vary="
 plt.show()'''
 
 WIDGET_EGGS_ROC = r'''wbw.threshold_explorer(scores=p_eggs_w, labels=truth_w, t=0.5, prevalence=float(truth_w.mean()), cost_fn=9.0,
-                       vary="cost_fn", title="Les 2 000 œufs : la probabilité de la carte comme score, sous cinq angles")
+                       vary="t", grid={"t": [0.1, 0.5]},
+                       title="Les 2 000 œufs : la probabilité de la carte comme score, sous cinq angles")
 plt.show()'''
 
 WIDGET_LLOYD_MD = ("🎛️ **À manipuler : l'algorithme de Lloyd, une demi-étape à la fois** (fiche §7.5 ; cellules "
@@ -2473,7 +2474,8 @@ def draw_lloyd(ax, i, start):
 
 
 START_W = "trois centres en bas"   # @param ["k-means++", "deux centres dans un même groupe", "trois centres en bas"]
-wbw.stepper(lambda ax, i: draw_lloyd(ax, i, START_W), n_steps=LAST_W, label="demi-étape", static_steps=[0, 1, 2, LAST_W],
+last_w = len(STATES_W[START_W]) - 1                  # the half-step where this start stops
+wbw.stepper(lambda ax, i: draw_lloyd(ax, i, START_W), n_steps=last_w, label="demi-étape", static_steps=[0, 1, 2, last_w],
             title=f"Départ : {START_W}")
 plt.show()'''
 

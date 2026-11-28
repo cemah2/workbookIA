@@ -1108,6 +1108,25 @@ def check(ex_id, value, decimals: int | None = None, *, quiet: bool = False, com
     return done(passed, status, message + note, icon)
 
 
+def check_paper(ex_id: str, letters: str, values) -> list[CheckResult]:
+    """Check the answers of a paper exercise of Part 0 (``7.Q2a`` … ``7.Q2e``), one ``check`` per letter.
+
+    When **none** of them is filled in yet (all ``...`` or ``None``), one line instead of one ⏳ per letter
+    (« ⏳ 7.Q2 : 5 réponses à reporter depuis ta copie de 06_mes_reponses.md ») : the end of a « Run all » stays
+    readable (VL V3). The pending verdicts are still logged, letter by letter. Returns the results.
+    """
+    values = list(values)
+    if len(values) != len(letters):
+        raise ValueError(f"{ex_id}: {len(letters)} letters for {len(values)} values")
+    empty = all(v is None or any(v is p for p in _PENDING_VALUES) for v in values)
+    results = [check(f"{ex_id}{letter}", value, quiet=empty) for letter, value in zip(letters, values)]
+    if empty:
+        n = len(letters)
+        what = "réponse à reporter" if n == 1 else "réponses à reporter"
+        print(f"⏳ {ex_id} : {n} {what} depuis ta copie de 06_mes_reponses.md (remplace les `...`).")
+    return results
+
+
 # The messages of a None used as a value (a forgotten `return`), and only them: PyTorch's "got (dtype=NoneType,
 # out=NoneType, ...)" (a NumPy function given a tensor) is another error (audit P5 V-VI, A10 14).
 NONE_TYPE_ERROR = re.compile(r"'NoneType'|NoneType object|not NoneType\b|NoneType\.__")

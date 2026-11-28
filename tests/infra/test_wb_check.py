@@ -867,3 +867,17 @@ def test_a_vector_written_with_floats_or_semicolons_is_read_as_its_tuple_text():
     for v in ("(2.5, 1.5)", "(3, 4)"):                   # a wrong vector gets the shape/vector hint, not spelling
         text = message("g.45", e, v)
         assert "vecteur" in text and "orthographe" not in text, (v, text)
+
+
+def test_check_paper_prints_one_line_while_nothing_is_reported(capsys, monkeypatch):
+    """VL V3: a Part 0 left empty printed one ⏳ per letter (≈ 80 lines at the end of a « Run all »)."""
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    results = wb.check_paper("7.Q2", "abc", [..., ..., None])
+    out = capsys.readouterr().out
+    assert out.strip() == "⏳ 7.Q2 : 3 réponses à reporter depuis ta copie de 06_mes_reponses.md (remplace les `...`)."
+    assert [r.status for r in results] == ["pending"] * 3
+    wb.check_paper("7.Q2", "abc", [..., ..., 12345])          # partly filled: one line per letter, as before
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert len(lines) >= 3 and lines[0].startswith("⏳ Ex 7.Q2a") and any(l.startswith("❌ Ex 7.Q2c") for l in lines)
+    with pytest.raises(ValueError):
+        wb.check_paper("7.Q2", "ab", [1])
