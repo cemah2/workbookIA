@@ -13822,11 +13822,14 @@
       "source": "chapitres/ch06_information/05_solutions.ipynb"
     },
     "6.19c": {
-      "decimals": 1,
-      "hash": "197bd9d4b9a90850cb646f6415a0a057eb1bbde9636ecc4e5ad3ef780e9ba190",
-      "hash_coarse": "51ba58a646878915f2eea2ea426c419f4cbc6e9fc429e8baa875b44b283b984d",
+      "decimals": 0,
+      "hash": "51ba58a646878915f2eea2ea426c419f4cbc6e9fc429e8baa875b44b283b984d",
       "kind": "float",
       "magnitude": 0,
+      "mistakes": {
+        "690ff34f704a6fc2a492c9f1d846a5949014ed2c1edf23107f490afa112a196b": "c'est le vrai texte (b) : on demande le texte mélangé, où zlib ne trouve plus de répétitions utiles",
+        "a18dc190b76b538599111cabe374e957c1245e32ac1dd16a191e2bcfef6de234": "c'est l'entropie des caractères (a), arrondie : zlib fait PLUS mal que l'entropie sur le texte mélangé"
+      },
       "sign": 1,
       "source": "chapitres/ch06_information/05_solutions.ipynb"
     },

@@ -451,7 +451,7 @@ prediction_6_14c = ...   # c) 3, 4, 4.7 or 5''',
                               "cette cellule : elle est l'expérience.",
                               measured={"prediction_6_14a": ("entropies_14['Holmes, 26 letters'] > entropies_14['Verne, 26 letters']", None, "label='Holmes plus haute que Verne sur 26 lettres'"),
                                         "prediction_6_14b": ("entropies_14['Holmes, 42 letters'] > entropies_14['Verne, 42 letters']", None, "label='Holmes plus haute que Verne sur 42 lettres'"),
-                                        "prediction_6_14c": ("entropies_14['Holmes, 26 letters']", "min([3, 4, 4.7, 5], key=lambda c: abs(c - entropies_14['Holmes, 26 letters']))", "unit='bits', digits=2")}),
+                                        "prediction_6_14c": ("entropies_14['Holmes, 26 letters']", "{3: '3', 4: '4', 4.7: '4,7', 5: '5'}[min([3, 4, 4.7, 5], key=lambda c: abs(c - entropies_14['Holmes, 26 letters']))]", "unit='bits', digits=2")}),
        solution=r'''prediction_6_14a, prediction_6_14b, prediction_6_14c = True, False, 4
 ''' + EXPERIMENT_14.replace('with wb.attempt("6.14"):\n', "if True:\n").replace(
            '    wb.check("6.14a", prediction_6_14a)\n    wb.check("6.14b", prediction_6_14b)\n    wb.check("6.14c", prediction_6_14c)\n'
@@ -1178,7 +1178,7 @@ prediction_6_25d = ...   # d) True or False''',
                               "cette cellule : elle est l'expérience.",
                               measured={"prediction_6_25a": ("extra_25 > 0", None, "label='plus cher avec le code de Holmes'"),
                                         "prediction_6_25b": ("rates_25[('Verne', 'Holmes')] > 5", None, "label='plus de 5 bits par lettre'"),
-                                        "prediction_6_25c": ("extra_25", "min([0.02, 0.2, 2], key=lambda c: abs(np.log(c) - np.log(extra_25)))", "unit='bit', digits=3"),
+                                        "prediction_6_25c": ("extra_25", "{0.02: '0,02', 0.2: '0,2', 2: '2'}[min([0.02, 0.2, 2], key=lambda c: abs(np.log(c) - np.log(extra_25)))]", "unit='bit', digits=3"),
                                         "prediction_6_25d": ("extra_back_25 > extra_25", None, "label='surcoût plus grand dans l\\'autre sens'")}),
        solution=r'''prediction_6_25a, prediction_6_25b, prediction_6_25c, prediction_6_25d = True, False, 0.2, True
 ''' + EXPERIMENT_25.replace('with wb.attempt("6.25"):\n', "if True:\n").replace(
