@@ -952,7 +952,7 @@ def _draw_threshold(axes, model: _ScoreModel, t: float, prevalence: float, cost_
     ax_pr.set_ylim(-0.02, 1.02)
     ax_pr.set_xlabel("recall")
     ax_pr.set_ylabel("precision")
-    ax_pr.set_title("PR : la prévalence l'écrase", fontsize=9.5, fontweight="normal")
+    ax_pr.set_title("PR : pointillés = part des positifs", fontsize=9.5, fontweight="normal")
 
 
 def threshold_explorer(*, t: float = 1.0, prevalence: float = 0.1, separation: float = 2.0, cost_fp: float = 1.0,

@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/ch19_optimiseurs/06_mes_reponses.md` (créée par `python tools/start_chapter.py 19`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 19.1 à 19.6 et de l'estimation 🧮 19.9 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les preuves ∂ 19.7 et 19.8, la réflexion (🗣️ ⚖️ 📄), la lecture de documentation 🛠️ 19.13 et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"BD"`), une forme entre guillemets (`"(3, 5)"`).
-> Conventions du chapitre : $g_t$ est le gradient au pas $t$, compté à partir de 1 ; les formules d'un optimiseur sont celles de `torch.optim` (fiche §19.5), sauf quand une question dit « convention du livre ».
+> Conventions du chapitre : $g_t$ est le gradient au pas $t$, compté à partir de 1 ; les formules d'un optimiseur sont celles de `torch.optim` (fiche §19.5), sauf quand une question dit « convention classique » ($\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$ pour le momentum, le gradient au point anticipé pour Nesterov).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 🧮 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 🛠️ Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -16,7 +16,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 19.Q1 — Qu'appelle-t-on un optimiseur ? 🧠 ⏱️ 3 min
-*Fiche §19.1, §19.2 · livre §19.1, §19.2 · parcours R*
+*Fiche §19.1, §19.2 · parcours R*
 
 a) Vrai ou faux : un optimiseur remplace la rétropropagation.
 b) Qu'est-ce qu'un optimiseur reçoit à chaque pas ? (A) les données brutes ; (B) les paramètres et les gradients de la loss par rapport à eux ; (C) les labels du mini-batch ; (D) l'architecture du réseau.
@@ -24,7 +24,7 @@ c) Vrai ou faux : SGD, Adam et RMSprop, appliqués au même réseau au même poi
 d) Dans PyTorch, quel appel applique la mise à jour des poids ? (A) `loss.backward()` ; (B) `optimizer.step()` ; (C) `optimizer.zero_grad()` ; (D) `model.eval()`.
 
 ### 19.Q2 — Minimum, maximum, plateau, selle : où le gradient s'annule-t-il ? 🧠 ⏱️ 3 min
-*Fiche §19.2.1 · livre §19.2.1 · parcours R*
+*Fiche §19.2.1 · parcours R*
 
 Pour chaque fonction, le gradient s'annule en $(0, 0)$. Choisis la nature de ce point : (A) un minimum ; (B) un maximum ; (C) un point selle ; (D) un point d'un plateau.
 
@@ -35,17 +35,17 @@ d) $f(x, y) = 5$ sur tout le carré $[-1, 1]^2$.
 e) Vrai ou faux : partie **exactement** d'un point où le gradient est nul, la descente de gradient (sans bruit) ne bouge plus, même si ce point n'est pas un minimum.
 
 ### 19.Q3 — Minima locaux ou points selles : le vrai piège en grande dimension 🧠 ⏱️ 3 min
-*Fiche §19.2.1 · livre §19.2.1 · parcours R*
+*Fiche §19.2.1 · parcours R*
 
-a) D'après Y. Dauphin et ses coauteurs (2014), cités par le livre, quel obstacle domine en grande dimension ? (A) les mauvais minima locaux ; (B) les points selles, souvent entourés de régions presque plates ; (C) les maxima ; (D) les erreurs d'arrondi.
+a) D'après Y. Dauphin et ses coauteurs (2014), cités dans la fiche, quel obstacle domine en grande dimension ? (A) les mauvais minima locaux ; (B) les points selles, souvent entourés de régions presque plates ; (C) les maxima ; (D) les erreurs d'arrondi.
 b) Un modèle jouet : en un point où le gradient s'annule, chacune des $d$ directions propres de la hessienne monte ou descend, avec une chance sur deux, indépendamment des autres. Pour $d = 10$, le point est un minimum avec une probabilité de 1 sur combien ?
 c) Vrai ou faux : dans ce modèle jouet, plus la dimension est grande, plus un point où le gradient s'annule a de chances d'être un point selle.
 d) Vrai ou faux : le bruit de la descente stochastique (§19.4.2) aide à quitter un point selle.
 
 ### 19.Q4 — Pourquoi lisser une erreur de comptage ? 🧠 ⏱️ 3 min
-*Fiche §19.2.2 · livre §19.2.2*
+*Fiche §19.2.2*
 
-On classe des points sur une droite par un seuil, et l'on compte les points mal classés en fonction de la position du seuil (figure 19.6 du livre).
+On classe des points sur une droite par un seuil, et l'on compte les points mal classés en fonction de la position du seuil.
 
 a) Vrai ou faux : ce nombre d'erreurs est une fonction en escalier (constante par morceaux) de la position du seuil.
 b) Vrai ou faux : là où elle existe, sa dérivée est nulle.
@@ -53,7 +53,7 @@ c) Pourquoi le lisser ? (A) pour calculer plus vite ; (B) pour obtenir un gradie
 d) Quelle loss joue ce rôle de version lisse du comptage pour un classifieur binaire ? (A) l'accuracy ; (B) la cross-entropy binaire (log loss) ; (C) le nombre de faux positifs ; (D) le F1-score.
 
 ### 19.Q5 — Pas constant : pourquoi rebondit-on au fond de la vallée ? 🧠 ⏱️ 3 min
-*Fiche §19.3, §19.3.1 · livre §19.3, §19.3.1 · parcours R*
+*Fiche §19.3, §19.3.1 · parcours R*
 
 Au fond d'une vallée, la loss ressemble à $L(w) = 5\,w^2$ (courbure $a = 10$), et l'on fait $w \leftarrow w - \eta\,L'(w)$.
 
@@ -64,18 +64,18 @@ d) Même question avec $\eta = 0{,}2$.
 e) Vrai ou faux : avec des gradients exacts et un learning rate constant assez petit, la descente converge vers le fond de cette vallée.
 
 ### 19.Q6 — Décroissance exponentielle : que vaut η après 50 pas ? 🧠 ⏱️ 3 min
-*Fiche §19.3.2 · livre §19.3.2 · parcours M*
+*Fiche §19.3.2 · parcours M*
 
 On part de $\eta_0 = 0{,}1$ et l'on multiplie $\eta$ par $\gamma = 0{,}99$ après chaque pas.
 
 a) La valeur de $\eta$ après 50 multiplications (4 décimales).
 b) Le premier nombre de multiplications après lequel $\eta$ est passé sous la moitié de $\eta_0$.
-c) Avec $\gamma = 0{,}8$ (le réglage des figures du livre), après 10 multiplications, $\eta$ a été divisé par environ : (A) 2 ; (B) 10 ; (C) 100 ; (D) 1 000.
+c) Avec $\gamma = 0{,}8$ (un réglage volontairement brutal), après 10 multiplications, $\eta$ a été divisé par environ : (A) 2 ; (B) 10 ; (C) 100 ; (D) 1 000.
 d) Vrai ou faux : avec $\gamma < 1$, la somme $\eta_0 + \eta_1 + \eta_2 + \dots$ de tous les learning rates, sur une infinité de pas, est finie.
 e) Sa valeur pour $\eta_0 = 0{,}1$ et $\gamma = 0{,}99$.
 
 ### 19.Q7 — Plannings : exponentiel, retardé, par paliers, sur l'erreur, bold driver 🧠 ⏱️ 3 min
-*Fiche §19.3.3 · livre §19.3.3 · parcours R*
+*Fiche §19.3.3 · parcours R*
 
 Associe chaque règle à son planning : (A) exponentiel ; (B) exponentiel retardé ; (C) par paliers ; (D) sur l'erreur ; (E) bold driver.
 
@@ -84,10 +84,10 @@ b) $\eta$ reste constant pendant 5 epochs, puis il est multiplié par 0,95 à ch
 c) $\eta$ n'est réduit que lorsque la loss de validation ne baisse plus depuis quelques epochs.
 d) $\eta$ augmente de 5 % quand la loss de l'epoch baisse, et il est divisé par 2 quand elle monte.
 e) La classe de `torch.optim.lr_scheduler` qui réalise (D) : (A) `StepLR` ; (B) `ExponentialLR` ; (C) `ReduceLROnPlateau` ; (D) `CosineAnnealingLR`.
-f) Vrai ou faux : le livre compte ses plannings en epochs, alors que le warmup et le cosinus d'aujourd'hui se comptent souvent en pas de mise à jour.
+f) Vrai ou faux : les plannings classiques se comptent souvent en epochs, alors que le warmup et le cosinus d'aujourd'hui se comptent souvent en pas de mise à jour.
 
 ### 19.Q8 — Batch, stochastique, mini-batch : compter les mises à jour 🧠 ⏱️ 3 min
-*Fiche §19.4, §19.4.1 à §19.4.3 · livre §19.4 · parcours R*
+*Fiche §19.4, §19.4.1 à §19.4.3 · parcours R*
 
 Un dataset d'entraînement compte 1 200 exemples.
 
@@ -99,7 +99,7 @@ e) Lequel est un algorithme « en ligne » (*online*) ? (A) la descente par batc
 f) Vrai ou faux : comparer deux stratégies à leur nombre d'epochs suffit à comparer leur coût.
 
 ### 19.Q9 — Momentum : que se passe-t-il si γ = 0 ? si γ = 1 ? 🧠 ⏱️ 3 min
-*Fiche §19.5, §19.5.1 · livre §19.5, §19.5.1 · parcours R*
+*Fiche §19.5, §19.5.1 · parcours R*
 
 On utilise la convention de PyTorch : $b_t = \mu\,b_{t-1} + g_t$ ($b_1 = g_1$), $w \leftarrow w - \eta\,b_t$.
 
@@ -110,31 +110,31 @@ d) Avec $\mu = 1$, si le gradient devient nul à partir d'un certain pas, les po
 e) Vrai ou faux : le momentum aide à traverser un plateau où le gradient est presque nul.
 
 ### 19.Q10 — Nesterov : regarder là où l'on va 🧠 ⏱️ 3 min
-*Fiche §19.5.2 · livre §19.5.2*
+*Fiche §19.5.2*
 
-a) Dans la version du livre, Nesterov calcule le gradient : (A) au point courant ; (B) au point anticipé, le point courant plus la part $\gamma$ du changement précédent ; (C) au point précédent ; (D) en deux points dont il fait la moyenne.
+a) Dans sa version d'origine, Nesterov calcule le gradient : (A) au point courant ; (B) au point anticipé, le point courant plus la part $\gamma$ du changement précédent ; (C) au point précédent ; (D) en deux points dont il fait la moyenne.
 b) Vrai ou faux : Nesterov ajoute un hyperparamètre au momentum.
 c) Vrai ou faux : avec `nesterov=True`, PyTorch prend le gradient au point courant, grâce à un changement de variable.
 d) Quand l'élan s'apprête à faire dépasser le fond d'une vallée, le gradient anticipé : (A) accélère encore ; (B) freine plus tôt ; (C) ne change rien ; (D) arrête net.
 
 ### 19.Q11 — Adagrad, Adadelta, RMSprop : un learning rate par poids 🧠 ⏱️ 3 min
-*Fiche §19.5.3, §19.5.4 · livre §19.5.3, §19.5.4 · parcours R*
+*Fiche §19.5.3, §19.5.4 · parcours R*
 
 a) Vrai ou faux : Adagrad donne à chaque poids son propre pas effectif.
 b) Pourquoi les pas d'Adagrad ne font-ils que rétrécir ? (A) la somme des carrés des gradients ne fait que grandir ; (B) il oublie les vieux gradients ; (C) son learning rate est divisé par 2 à chaque epoch ; (D) le gradient change de signe.
 c) RMSprop avec $\alpha = 0{,}9$ : la part du gradient au carré le plus récent dans la nouvelle moyenne $v_t$.
-d) Dans `torch.optim.RMSprop`, quel paramètre joue le rôle du $\gamma$ du livre ? (A) `lr` ; (B) `alpha` ; (C) `momentum` ; (D) `eps`.
+d) Dans `torch.optim.RMSprop`, quel paramètre est le coefficient de mémoire de la moyenne mobile (le $\alpha$ de la fiche) ? (A) `lr` ; (B) `alpha` ; (C) `momentum` ; (D) `eps`.
 e) La valeur par défaut de ce paramètre dans PyTorch.
 f) Vrai ou faux : l'Adadelta d'origine (M. Zeiler, 2012) n'a pas de learning rate.
 
 ### 19.Q12 — Adam, No Free Lunch et choix d'un optimiseur 🧠 ⏱️ 3 min
-*Fiche §19.5.5, §19.6 · livre §19.5.5, §19.6 · parcours R*
+*Fiche §19.5.5, §19.6 · parcours R*
 
 a) Adam combine : (A) un momentum et une moyenne mobile des carrés des gradients ; (B) Nesterov et Adagrad ; (C) le clipping et le warmup ; (D) le bold driver et les paliers.
 b) La valeur de $\beta_1$ proposée par Kingma et Ba.
 c) La valeur de $\beta_2$ proposée par Kingma et Ba.
 d) Vrai ou faux : le théorème No Free Lunch dit que tous les optimiseurs se valent sur les problèmes réels.
-e) Sur le banc d'essai du livre (les lunes, figure 19.49), lequel l'emporte ? (A) Adagrad ; (B) Adadelta ; (C) la descente par mini-batches avec Nesterov ; (D) Adam.
+e) Sur un petit problème comme les lunes (fiche §19.6), lequel peut battre Adam ? (A) Adagrad ; (B) Adadelta ; (C) la descente par mini-batches avec Nesterov ; (D) Adam.
 
 <a id="rappels"></a>
 
@@ -142,13 +142,13 @@ e) Sur le banc d'essai du livre (les lunes, figure 19.49), lequel l'emporte ? (A
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 19.R1 — Ch. 18 : du delta au gradient d'un poids 🔁 ★ ⏱️ 5 min
+### 19.R1 — Ch. 18 : le signe du delta, puis le gradient d'un poids 🔁 ★ ⏱️ 5 min
 *Ch. 18 (fiche, §18.7 et §18.12.10) · parcours R, M*
 
 a) Un neurone $i$ sort $a_i = 0{,}4$ et alimente un neurone $j$ de delta $\delta_j = -2{,}5$. La valeur de $\partial L / \partial w_{ij}$.
 b) Avec la descente vanille et $\eta = 0{,}05$, le changement de $w_{ij}$ après un pas.
 c) Pour un mini-batch, $d\mathbf{W} = \mathbf{A}_{\text{prev}}^\top\boldsymbol{\Delta}$. Si $\mathbf{A}_{\text{prev}}$ a la forme $(32, 64)$ et $\boldsymbol{\Delta}$ la forme $(32, 10)$, la forme de $d\mathbf{W}$ (entre guillemets).
-d) Vrai ou faux : remplacer la descente vanille par Adam change la façon dont la rétropropagation calcule $\partial L / \partial w_{ij}$.
+d) Une sortie sans activation vaut $\hat y = 0{,}3$ pour une cible $y = 1$, avec la loss $\frac12(\hat y - y)^2$. Son delta $\delta = \partial L / \partial \hat y$ (avec son signe).
 
 ### 19.R2 — Ch. 16 : pourquoi l'initialisation He garde la variance stable 🔁 ★ ⏱️ 5 min
 *Ch. 16 (fiche, les initialisations) · parcours R*
@@ -191,7 +191,7 @@ g) Planning exponentiel retardé : $\eta_k = \eta_0$ pour $k \le 4$, puis $\eta_
 Dans ta copie : dans quelle situation préférerais-tu des paliers à une décroissance exponentielle ?
 
 ### Ex 19.2 — Trois pas de momentum, deux conventions ✏️ ★★ ⏱️ 15 min
-**Objectif :** dérouler le momentum à la main et voir quand les conventions du livre et de PyTorch divergent.
+**Objectif :** dérouler le momentum à la main et voir quand la convention classique et celle de PyTorch divergent.
 **Prérequis :** ch. 5 (dérivée) · fiche §19.5.1 · **Parcours :** M
 
 On minimise $L(w) = w^2$ (donc $g = 2w$) en partant de $w_0 = 1$, avec $\eta = 0{,}1$ et $\mu = 0{,}9$. Convention de PyTorch : $b_1 = g_1$, puis $b_t = \mu\,b_{t-1} + g_t$, et $w \leftarrow w - \eta\,b_t$ ; le gradient $g_t$ se calcule au point $w_{t-1}$.
@@ -201,9 +201,9 @@ b) La position $w_1$.
 c) La vitesse $b_2$.
 d) La position $w_2$.
 e) La position $w_3$.
-f) Convention du livre : $\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$ avec $\Delta_0 = 0$, puis $w_t = w_{t-1} + \Delta_t$ ($\gamma = \mu = 0{,}9$). Vrai ou faux : elle donne le même $w_2$ que PyTorch.
+f) Convention classique : $\Delta_t = \gamma\,\Delta_{t-1} - \eta\,g_t$ avec $\Delta_0 = 0$, puis $w_t = w_{t-1} + \Delta_t$ ($\gamma = \mu = 0{,}9$). Vrai ou faux : elle donne le même $w_2$ que PyTorch.
 g) On change maintenant le learning rate au deuxième pas : $\eta = 0{,}1$ au premier pas, $\eta = 0{,}05$ au deuxième. La position $w_2$ avec la convention de PyTorch.
-h) La position $w_2$ avec la convention du livre.
+h) La position $w_2$ avec la convention classique.
 
 Dans ta copie : explique l'écart entre g) et h). Laquelle des deux conventions « oublie » plus vite un ancien learning rate ?
 
@@ -213,7 +213,7 @@ Dans ta copie : explique l'écart entre g) et h). Laquelle des deux conventions 
 
 Même loss $L(w) = w^2$, même départ $w_0 = 1$, $\eta = 0{,}1$, $\mu = 0{,}9$.
 
-**Version du livre** (gradient anticipé) : $v_0 = 0$, puis $v_t = \mu\,v_{t-1} - \eta\,L'(w_{t-1} + \mu\,v_{t-1})$ et $w_t = w_{t-1} + v_t$.
+**Version d'origine** (gradient anticipé) : $v_0 = 0$, puis $v_t = \mu\,v_{t-1} - \eta\,L'(w_{t-1} + \mu\,v_{t-1})$ et $w_t = w_{t-1} + v_t$.
 
 a) Au deuxième pas, le point anticipé $w_1 + \mu\,v_1$.
 b) Le gradient en ce point.
@@ -224,7 +224,7 @@ d) La position $w_3$ (4 décimales).
 
 e) La position $p_1$.
 f) La position $p_2$.
-g) À quelle quantité de la version du livre $p_2$ est-il égal ? (A) $w_2$ ; (B) $w_2 + \mu\,v_2$, le point anticipé du pas suivant ; (C) $w_3$ ; (D) $v_2$.
+g) À quelle quantité de la version d'origine $p_2$ est-il égal ? (A) $w_2$ ; (B) $w_2 + \mu\,v_2$, le point anticipé du pas suivant ; (C) $w_3$ ; (D) $v_2$.
 
 Dans ta copie : pourquoi peut-on garder comme poids du réseau le point anticipé plutôt que $w_t$ ? Que vaut l'écart entre les deux quand l'entraînement a convergé ?
 
@@ -299,7 +299,7 @@ Réponds dans ta copie.
 3. En deux dimensions, $L(\mathbf{w}) = \frac12\,(a_1 w_1^2 + a_2 w_2^2)$ avec $a_1 \ge a_2 > 0$. Montre que les deux coordonnées évoluent indépendamment. Quelle condition sur $\eta$ assure la convergence ? Pour $\eta = 1{,}8/a_1$, quelle coordonnée converge le plus lentement ? Montre que la réponse dépend du conditionnement $\kappa = a_1/a_2$, et donne le seuil.
 4. On cherche le $\eta$ constant qui minimise le plus lent des deux facteurs, $\max(|1 - \eta a_1|, |1 - \eta a_2|)$. Montre que c'est $\eta^\star = 2/(a_1 + a_2)$, et que le facteur vaut alors $(\kappa - 1)/(\kappa + 1)$, où $\kappa = a_1/a_2$ est le conditionnement. Que devient ce facteur quand $\kappa$ est très grand ?
 5. Près d'un minimum, une loss lisse ressemble à $\frac12(\mathbf{w} - \mathbf{w}^\star)^\top\mathbf{H}(\mathbf{w} - \mathbf{w}^\star)$. En te plaçant dans la base des vecteurs propres de $\mathbf{H}$, explique pourquoi les questions 3 et 4 s'appliquent avec les valeurs propres de $\mathbf{H}$ à la place de $a_1$ et $a_2$.
-6. **Le momentum.** Avec la convention du livre, $\Delta_t = \gamma\Delta_{t-1} - \eta\,a\,(w_{t-1} - w^\star)$ et $w_t = w_{t-1} + \Delta_t$. Montre que l'écart $e_t = w_t - w^\star$ vérifie $e_{t+1} = (1 + \gamma - \eta a)\,e_t - \gamma\,e_{t-1}$. On admet que la suite converge si et seulement si les deux racines de $z^2 - (1 + \gamma - \eta a)\,z + \gamma = 0$ sont de module strictement inférieur à 1, ce qui équivaut, pour $0 \le \gamma < 1$, à $0 < \eta a < 2\,(1 + \gamma)$. Compare avec la question 1 : le momentum élargit-il ou réduit-il la plage des learning rates qui convergent ?
+6. **Le momentum.** Avec la convention classique, $\Delta_t = \gamma\Delta_{t-1} - \eta\,a\,(w_{t-1} - w^\star)$ et $w_t = w_{t-1} + \Delta_t$. Montre que l'écart $e_t = w_t - w^\star$ vérifie $e_{t+1} = (1 + \gamma - \eta a)\,e_t - \gamma\,e_{t-1}$. On admet que la suite converge si et seulement si les deux racines de $z^2 - (1 + \gamma - \eta a)\,z + \gamma = 0$ sont de module strictement inférieur à 1, ce qui équivaut, pour $0 \le \gamma < 1$, à $0 < \eta a < 2\,(1 + \gamma)$. Compare avec la question 1 : le momentum élargit-il ou réduit-il la plage des learning rates qui convergent ?
 
 ### Ex 19.8 — Moyenne mobile exponentielle : mémoire effective et biais initial ∂ ★★★ ⏱️ 30 min
 **Objectif :** démontrer les propriétés de la moyenne mobile exponentielle qu'utilisent RMSprop et Adam, dont la correction de biais.
@@ -345,7 +345,7 @@ Dans ta copie, en 5 lignes au plus et sans formule, explique à un ami : pourquo
 **Objectif :** peser le coût, en calcul et en énergie, de la recherche du meilleur optimiseur, et en tirer des pratiques.
 **Prérequis :** ch. 15 (recherches d'hyperparamètres) · fiche §19.6 · **Parcours :** R
 
-Le livre conclut qu'on peut trouver le meilleur optimiseur par une recherche automatique (p. 869). Lis l'article d'E. Strubell, A. Ganesh et A. McCallum, [« Energy and Policy Considerations for Deep Learning in NLP »](https://aclanthology.org/P19-1355/) (ACL 2019, cinq pages), puis la réponse de D. Patterson et ses coauteurs, [« Carbon Emissions and Large Neural Network Training »](https://arxiv.org/abs/2104.10350) (2021, en particulier leur §4.1 et l'annexe D). Réponds dans ta copie.
+Le §19.6 de la fiche conclut qu'on peut chercher le meilleur optimiseur, et ses réglages, par une recherche d'hyperparamètres. Lis l'article d'E. Strubell, A. Ganesh et A. McCallum, [« Energy and Policy Considerations for Deep Learning in NLP »](https://aclanthology.org/P19-1355/) (ACL 2019, cinq pages), puis la réponse de D. Patterson et ses coauteurs, [« Carbon Emissions and Large Neural Network Training »](https://arxiv.org/abs/2104.10350) (2021, en particulier leur §4.1 et l'annexe D). Réponds dans ta copie.
 
 1. Une recherche en grille sur 4 optimiseurs, 5 learning rates, 3 plannings et 3 graines : combien d'entraînements ? Si un entraînement dure 2 h sur un GPU de 300 W, combien de kWh pour toute la recherche ?
 2. Quelle estimation Strubell et coll. donnent-ils pour la recherche d'architecture (NAS) qui a produit l'*Evolved Transformer* ? À quoi la comparent-ils (leur tableau 1) ?
@@ -369,16 +369,16 @@ Lis D. Kingma et J. Ba, « Adam: A Method for Stochastic Optimization », ICLR 2
 7. Le §7 présente AdaMax. Quelle norme remplace la moyenne des carrés ? Pourquoi n'y a-t-il pas besoin de corriger le biais de $u_t$ ?
 8. L'analyse de convergence du §4 a été contestée par S. Reddi, S. Kale et S. Kumar (ICLR 2018), qui ont proposé AMSGrad. Que fait l'option `amsgrad=True` de `torch.optim.Adam` (lis son pseudo-code) ?
 
-### Ex 19.13 — Lire la doc de torch.optim : correspondance livre ↔ PyTorch 🛠️ ★★ ⏱️ 25 min
-**Objectif :** lire le pseudo-code officiel de `torch.optim` et le relier aux descriptions du livre et à ta librairie.
+### Ex 19.13 — Lire la doc de torch.optim : des formules de la fiche au pseudo-code 🛠️ ★★ ⏱️ 25 min
+**Objectif :** lire le pseudo-code officiel de `torch.optim` et le relier aux formules de la fiche et à ta librairie.
 **Prérequis :** Ex 19.2 · fiche §19.5 · **Parcours :** C
 
 Ouvre la documentation de PyTorch 2.11 : [`torch.optim`](https://docs.pytorch.org/docs/2.11/optim.html), puis les pages de [`SGD`](https://docs.pytorch.org/docs/2.11/generated/torch.optim.SGD.html), [`Adagrad`](https://docs.pytorch.org/docs/2.11/generated/torch.optim.Adagrad.html), [`RMSprop`](https://docs.pytorch.org/docs/2.11/generated/torch.optim.RMSprop.html), [`Adadelta`](https://docs.pytorch.org/docs/2.11/generated/torch.optim.Adadelta.html), [`Adam`](https://docs.pytorch.org/docs/2.11/generated/torch.optim.Adam.html) et [`AdamW`](https://docs.pytorch.org/docs/2.11/generated/torch.optim.AdamW.html). Chaque page commence par un pseudo-code. Tu n'as rien à exécuter. Dans ta copie :
 
-1. Remplis un tableau à six lignes (une par optimiseur) et cinq colonnes : le nom de l'idée dans le livre, le symbole du livre pour son coefficient de mémoire, le nom du paramètre dans PyTorch et sa valeur par défaut, la place d'$\epsilon$ (dans ou hors de la racine), et la ligne du pseudo-code où le weight decay intervient.
+1. Remplis un tableau à six lignes (une par optimiseur) et cinq colonnes : le nom de l'idée dans la fiche, le symbole de la fiche pour son coefficient de mémoire, le nom du paramètre dans PyTorch et sa valeur par défaut, la place d'$\epsilon$ (dans ou hors de la racine), et la ligne du pseudo-code où le weight decay intervient.
 2. Dans le pseudo-code de `SGD`, que fait `dampening` ($\tau$) ? Quelle valeur faut-il pour retrouver ta classe `Momentum` ? Pourquoi `nesterov=True` exige-t-il `dampening=0` ?
 3. Retrouve dans la page de `SGD` la note qui compare son momentum à celui de Sutskever et coll. Écris les deux mises à jour qu'elle compare, et dis quand elles coïncident.
-4. Que fait le paramètre `lr_decay` d'`Adagrad` ? Avec quel planning du livre le rapprocher ?
+4. Que fait le paramètre `lr_decay` d'`Adagrad` ? Avec quel planning de la fiche le rapprocher ?
 5. `RMSprop` a deux options que ta classe n'a pas : `centered` et `momentum`. Décris ce que fait chacune, d'après le pseudo-code.
 6. Dans le pseudo-code d'`Adam`, à quelle étape le `weight_decay` intervient-il ? Et dans celui d'`AdamW` ? Que fait l'option `decoupled_weight_decay` d'`Adam` ?
 7. Que font les options `maximize`, `foreach` et `fused` ? Laquelle change le résultat, et lesquelles seulement la vitesse ?
@@ -396,17 +396,17 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Pour entraîner un nouveau modèle, vous partez sur Adam ou sur SGD avec momentum ? Qu'est-ce qui guiderait votre choix ? »
 
 ### 19.E2 — Adam avec weight_decay contre AdamW 💼 ★★ ⏱️ 10 min
-*Fiche, section AdamW · parcours R*
+*Fiche §19.7 · parcours R*
 
 « Quelle est la différence entre `Adam(weight_decay=...)` et `AdamW` ? Pourquoi est-ce important ? »
 
 ### 19.E3 — À quoi servent le warmup et la décroissance en cosinus ? 💼 ★★ ⏱️ 10 min
-*Fiche §19.3.3, section warmup et cosinus · parcours R*
+*Fiche §19.3.3, §19.8 · parcours R*
 
 « Dans la plupart des recettes d'entraînement de Transformers, on voit un warmup puis une décroissance en cosinus. À quoi sert chacun ? »
 
 ### 19.E4 — Qu'est-ce que le gradient clipping, et quand l'utiliser ? 💼 ★★ ⏱️ 10 min
-*Fiche, section gradient clipping · parcours R*
+*Fiche §19.9 · parcours R*
 
 « Qu'est-ce que le gradient clipping ? Par la norme ou par la valeur ? Dans quels cas est-il indispensable, et comment choisir le seuil ? »
 
@@ -424,9 +424,9 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
 | 19.14 | Pas constant sur une vallée : combien de pas pour le fond ? | 🔮 | ★ | 15 |
-| 19.15 | Plannings : exponential_decay_lr, step_decay_lr, bold_driver_lr | 🔨 | ★ | 15 |
+| 19.15 | Plannings : exponential_decay_lr et step_decay_lr (bold_driver_lr en palier 🌟) | 🔨 | ★ | 10 |
 | 19.16 | SGD, Momentum et Nesterov à la manière de torch.optim | 🔨 | ★★ | 30 |
-| 19.17 | Adagrad, RMSprop et Adadelta | 🔨 | ★★ | 30 |
+| 19.17 | Adagrad et RMSprop (Adadelta en palier 🌟) | 🔨 | ★★ | 20 |
 | 19.18 | Adam et AdamW | 🔨 | ★★ | 30 |
 | 19.19 | Warmup + cosinus et gradient clipping | 🔨 | ★★ | 25 |
 | 19.20 | Trop de momentum : la bille quitte-t-elle la vallée ? | 🔮 | ★★ | 15 |

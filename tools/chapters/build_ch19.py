@@ -1124,7 +1124,7 @@ Dans tes notes : au tout premier pas, de combien bouge chaque coordonnée avec A
 
     Ex("19.18", "🔨", 2, 30, "Adam et AdamW",
        "écrire Adam, avec sa correction de biais, puis AdamW et son weight decay découplé.",
-       "Ex 19.16 · ✏️ 19.5 et 19.6 · ∂ 19.8 · fiche §19.5.5, section sur AdamW",
+       "Ex 19.16 · ✏️ 19.5 et 19.6 · ∂ 19.8 · fiche §19.5.5, §19.7",
        thread="Rosenbrock", tracks="R, M, C", mylearn="optim.py",
        body=mylearn_howto() + "\n\nLe **contrat commun des optimiseurs** est celui de 19.16." + r"""
 
@@ -1145,7 +1145,7 @@ Dans tes notes : avec un gradient nul et un weight decay de 0,01, de combien bou
 
     Ex("19.19", "🔨", 2, 25, "Warmup + cosinus et gradient clipping",
        "écrire le planning le plus répandu aujourd'hui et le clipping de la norme globale du gradient.",
-       "✏️ 19.1 · 0B (cosinus, norme d'un vecteur) · fiche, sections sur le warmup et le cosinus, et sur le gradient clipping",
+       "✏️ 19.1 · 0B (cosinus, norme d'un vecteur) · fiche §19.8, §19.9",
        tracks="R, M, C", mylearn="optim.py",
        body=mylearn_howto() + r"""
 
@@ -1694,7 +1694,7 @@ PART_C = Part("C", "Lire des courbes, les solveurs de scikit-learn, et trois fa�
               exercises=[
     Ex("19.23", "📈", 2, 20, "Diagnostiquer des courbes de loss d'optimiseurs",
        "reconnaître, sur des courbes de loss par mise à jour, un planning, un optimiseur adaptatif, une divergence et la taille du mini-batch.",
-       "Ex 19.18 · 18.22 · fiche §19.3.3, §19.4.2, §19.5.3, sections sur le warmup et le cosinus", thread="MNIST",
+       "Ex 19.18 · 18.22 · fiche §19.3.3, §19.4.2, §19.5.3, §19.8", thread="MNIST",
        tracks="R, M",
        body=r"""Six entraînements d'un même MLP sur MNIST (10 classes ; la loss du mini-batch, en nats, à chaque mise à jour ; les courbes sont fabriquées, mais leurs formes sont celles qu'on rencontre). Chacun utilise un des réglages ci-dessous, sauf un, qui est un Adam bien réglé. Pour chaque question, la **lettre** de la courbe (sauf c), un entier) :
 a) `warmup_23` : AdamW avec un **warmup** linéaire, puis une **décroissance en cosinus** jusqu'à 0 ;
@@ -2523,12 +2523,12 @@ def lr_schedule_p(warmup, lr_max):
     return np.where(t < warmup, lr_max * t / max(warmup, 1), cosine)
 
 
-def draw_p(ax, warmup=20, lr_max=0.8):
+def draw_p(ax, warmup=10, lr_max=0.6):
     lrs = lr_schedule_p(warmup, lr_max)
     w, path = 3.0, [3.0]
     with np.errstate(all="ignore"):
         for k in range(STEPS_P):              # L(w) = w²/2 + w⁴/4: gentle near 0, very steep at w = 3
-            w = w - lrs[k] * (w + w ** 3 + 0.5 * NOISE_P[k])
+            w = w - lrs[k] * (w + w ** 3 + 0.3 * NOISE_P[k])
             path.append(w if np.isfinite(w) and abs(w) < 1e3 else np.nan)
     path = np.array(path)
     ax.plot(path, color="#2a78d6", lw=1.2, label="w (minimum en 0)")
@@ -2540,11 +2540,11 @@ def draw_p(ax, warmup=20, lr_max=0.8):
     ax.set_xlabel("pas"), ax.set_ylabel("w")
     twin = ax.twinx()
     twin.plot(lrs, color="#eb6834", lw=1.5, ls="--", label="η (échelle de droite)")
-    twin.set_ylim(0, 2.0), twin.set_ylabel("η", color="#eb6834")
+    twin.set_ylim(0, 1.3), twin.set_ylabel("η", color="#eb6834")
     ax.legend(loc="lower right", fontsize=7.5), twin.legend(loc="upper right", fontsize=7.5)
 
 
-wbw.explore(draw_p, warmup=(0, 100, 5), lr_max=(0.1, 1.9), vary="warmup", grid={"warmup": [0, 5, 20, 60]},
+wbw.explore(draw_p, warmup=(0, 100, 1), lr_max=(0.1, 1.2), vary="warmup", grid={"warmup": [0, 3, 10, 40]},
             title="Warmup puis cosinus sur L(w) = w²/2 + w⁴/4, départ w = 3, gradient bruité")
 plt.show()'''
 
@@ -2554,8 +2554,8 @@ def schedule_cells() -> list:
                "Une loss douce près de son minimum mais très raide au départ ($L(w) = \\frac{w^2}{2} + \\frac{w^4}{4}$, "
                "départ $w = 3$, gradient bruité), et le planning de 19.19 : $\\eta$ monte linéairement pendant le warmup, "
                "puis suit une demi-arche de cosinus jusqu'à 0. Mets le warmup à 0 : le premier pas, à plein $\\eta$, là où la "
-               "pente vaut 30, envoie la bille au loin. Remonte-le : quelle durée suffit ? Puis monte $\\eta_{\\max}$ : la fin "
-               "du cosinus laisse-t-elle toujours la bille se poser malgré le bruit ?\n\n"
+               "pente vaut 30, envoie la bille au loin. Remonte-le : quelle durée suffit ? Puis monte $\\eta_{\\max}$ vers 1 : quel "
+               "warmup faut-il alors, et la fin du cosinus pose-t-elle toujours la bille malgré le bruit ?\n\n"
                "*Regarde le tout début et la toute fin : le warmup protège les premiers pas, le cosinus pose la bille.*"),
             code(SCHEDULE)]
 

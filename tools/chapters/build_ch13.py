@@ -2696,7 +2696,7 @@ def draw_svm(ax, C=1.0, gamma=1.0, kernel="linear"):
 
 
 wbw.explore(draw_svm, C=(0.01, 1000.0), gamma=(0.01, 100.0), kernel=["linear", "rbf"], vary="C",
-            grid={"C": [0.01, 0.1, 10, 1000]})
+            grid={"C": [0.01, 0.1, 1, 100]}, title="γ ne joue que pour le noyau rbf")
 plt.show()"""
 
 WIDGET_IMPURITY_19 = r"""# Manipulation (provided, not graded): Gini, entropy and error rate of a split of a node of 80 + 20 examples

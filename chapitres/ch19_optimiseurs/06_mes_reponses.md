@@ -114,7 +114,7 @@
 
 ## 🔁 Rappels
 
-### 19.R1 — Ch. 18 : du delta au gradient d'un poids
+### 19.R1 — Ch. 18 : le signe du delta, puis le gradient d'un poids
 
 - a) :
 - b) :
@@ -359,7 +359,7 @@ Mes cinq lignes :
 
 
 
-### Ex 19.13 — Lire la doc de torch.optim : correspondance livre ↔ PyTorch
+### Ex 19.13 — Lire la doc de torch.optim : des formules de la fiche au pseudo-code
 
 **1.**
 

@@ -1708,7 +1708,7 @@ def draw_grid_random(ax, n_iter=16, surface="seul h1 compte"):
 
 
 wbw.explore(draw_grid_random, n_iter=[4, 9, 16, 25, 36, 49, 64], surface=list(SURFACES_20W),
-            vary="n_iter", grid={"n_iter": [4, 16, 64]})
+            vary="surface", grid={"surface": list(SURFACES_20W)})
 plt.show()'''
 
 RECORD_20D = r'''wb.record("15.20d", theory_b_20, decimals=3, mistakes={"q est l'aire du disque, π r², pas r²": 1 - (1 - r_20 ** 2) ** 16,

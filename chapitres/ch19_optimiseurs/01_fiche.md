@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 19 « Optimizers », p. 805-871 (§19.1 à §19.6) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 17 h : la fiche ≈ 1 h (ses ✋ et ses animations compris), exercices ≈ 15,5 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 6 h |
+| **Temps total estimé** | ≈ 16 h : la fiche ≈ 1 h (ses ✋ et ses animations compris), exercices ≈ 14,5 h, 19 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 7,3 h |
 | **Prérequis** | 0B (suites géométriques, cosinus, norme d'un vecteur) · ch. 5 (gradient, descente de gradient, points critiques, fonction de Rosenbrock) · ch. 8 (batch, epoch, validation) · ch. 9 (régularisation L2) · ch. 11 (No Free Lunch) · ch. 12 (standardisation) · ch. 15 (recherche d'hyperparamètres) · ch. 16 (`init_mlp`, initialisation de He) · ch. 18 (rétropropagation, `mlp_backward`, boucle d'entraînement, learning rate sur une parabole) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `optim.py` : les plannings (`exponential_decay_lr`, `step_decay_lr`, 19.15 ; `bold_driver_lr` en palier 🌟), une classe de base `Optimizer` et les optimiseurs aux conventions exactes de `torch.optim` (`SGD`, `Momentum`, `Nesterov`, 19.16 ; `Adagrad`, `RMSprop`, 19.17, et `Adadelta` en palier 🌟 ; `Adam`, `AdamW`, 19.18), `cosine_lr` et `clip_grad_norm` (19.19) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir ce que fait chaque option d'un optimiseur moderne, la coder et la défendre. **Temps :** ≈ 17 h ; parcours rapide ≈ 6 h.
+**Objectif en une phrase :** savoir ce que fait chaque option d'un optimiseur moderne, la coder et la défendre. **Temps :** ≈ 16 h ; parcours rapide ≈ 7,3 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche, la course de quatre optimiseurs (5 minutes, rien à écrire).
 2. ☐ **Lis** §19.1 à §19.3 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q7, rappel R3 → papier ✏️ 19.1.

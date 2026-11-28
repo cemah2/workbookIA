@@ -58,7 +58,7 @@ Pour b), un minimum demande que **toutes** les directions montent ; avec $d$ dir
 </details>
 <details><summary>Indice 3</summary>
 
-a) (B) : le livre et Dauphin et coll. insistent sur les points selles entourés de régions presque plates. b) La probabilité d'un minimum est $\left(\frac12\right)^d$ ; calcule-la pour $d = 10$ et écris-la sous la forme « 1 sur … ». c) Que devient $\left(\frac12\right)^d$ quand $d$ grandit, et que reste-t-il pour les autres cas (hors maximum, encore plus rare) ? d) Une selle a au moins une direction qui descend : un pas au hasard a-t-il une chance de la trouver ?
+a) (B) : la fiche et Dauphin et coll. insistent sur les points selles entourés de régions presque plates. b) La probabilité d'un minimum est $\left(\frac12\right)^d$ ; calcule-la pour $d = 10$ et écris-la sous la forme « 1 sur … ». c) Que devient $\left(\frac12\right)^d$ quand $d$ grandit, et que reste-t-il pour les autres cas (hors maximum, encore plus rare) ? d) Une selle a au moins une direction qui descend : un pas au hasard a-t-il une chance de la trouver ?
 
 </details>
 
@@ -130,7 +130,7 @@ Repère pour chaque règle le déclencheur : le temps seul (chaque epoch, ou tou
 </details>
 <details><summary>Indice 3</summary>
 
-a) Une baisse toutes les 10 epochs, déclenchée par le temps seul : (C), par paliers. Pour b), regarde ce qui se passe pendant les 5 premières epochs ; pour c) et d), la loss décide-t-elle seulement de baisser, ou aussi d'augmenter ? Pour e), cherche le nom anglais de « quand la loss ne bouge plus ». Pour f), compare les unités des plannings du livre et de l'encadré 🕰️.
+a) Une baisse toutes les 10 epochs, déclenchée par le temps seul : (C), par paliers. Pour b), regarde ce qui se passe pendant les 5 premières epochs ; pour c) et d), la loss décide-t-elle seulement de baisser, ou aussi d'augmenter ? Pour e), cherche le nom anglais de « quand la loss ne bouge plus ». Pour f), compare les unités des plannings classiques et de l'encadré 🕰️.
 
 </details>
 
@@ -138,7 +138,7 @@ a) Une baisse toutes les 10 epochs, déclenchée par le temps seul : (C), par pa
 
 <details><summary>Indice 1</summary>
 
-Relis le §19.4.2 et le §19.4.3 de la fiche, et la façon dont le livre compte 120 000 et 50 000 mises à jour.
+Relis le §19.4.2 et le §19.4.3 de la fiche, et compte les mises à jour : une epoch de SGD en fait autant que d'exemples, une epoch de mini-batches autant que de mini-batches.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -179,7 +179,7 @@ Relis le §19.5.2 de la fiche, les deux formules et l'encadré 🕰️.
 </details>
 <details><summary>Indice 2</summary>
 
-Repère, dans la formule du livre, l'endroit où l'on évalue $\nabla L$ ; puis compte les coefficients que Nesterov demande en plus de $\eta$ et $\gamma$ ; enfin, relis ce que font les bibliothèques et pourquoi.
+Repère, dans la formule d'origine (§19.5.2), l'endroit où l'on évalue $\nabla L$ ; puis compte les coefficients que Nesterov demande en plus de $\eta$ et $\gamma$ ; enfin, relis ce que font les bibliothèques et pourquoi.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -215,12 +215,12 @@ Relis le §19.5.5 et le §19.6 de la fiche, avec l'encadré sur le No Free Lunch
 </details>
 <details><summary>Indice 2</summary>
 
-Pour a), repère les deux moyennes d'Adam et le rôle de chacune. Pour d), relis ce que dit vraiment le théorème : en moyenne sur quoi ? Pour e), relis le bilan du livre sur sa figure 19.49.
+Pour a), repère les deux moyennes d'Adam et le rôle de chacune. Pour d), relis ce que dit vraiment le théorème : en moyenne sur quoi ? Pour e), relis le début du §19.6.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) (A) : la moyenne des gradients est un momentum, la moyenne des carrés une échelle comme dans RMSprop. b) et c) Relis les valeurs proposées par les auteurs. d) Le théorème parle de **toutes** les fonctions possibles : les losses des réseaux en sont-elles un échantillon quelconque ? e) Relis la première phrase du bilan du livre au §19.6.
+a) (A) : la moyenne des gradients est un momentum, la moyenne des carrés une échelle comme dans RMSprop. b) et c) Relis les valeurs proposées par les auteurs. d) Le théorème parle de **toutes** les fonctions possibles : les losses des réseaux en sont-elles un échantillon quelconque ? e) Relis la première phrase du §19.6.
 
 </details>
 
@@ -228,11 +228,11 @@ a) (A) : la moyenne des gradients est un momentum, la moyenne des carrés une é
 
 ## 🔁 Rappels
 
-### 19.R1 — Ch. 18 : du delta au gradient d'un poids
+### 19.R1 — Ch. 18 : le signe du delta, puis le gradient d'un poids
 
 <details><summary>Indice 1</summary>
 
-Relis, au ch. 18, la règle « ce qui entre fois le delta de ce qui reçoit » et la forme matricielle (§18.12.10).
+Relis, au ch. 18, le delta de sortie (§18.6), la règle « ce qui entre fois le delta de ce qui reçoit » et la forme matricielle (§18.12.10).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -242,7 +242,7 @@ $\partial L / \partial w_{ij} = a_i\,\delta_j$, et la descente fait $w \leftarro
 </details>
 <details><summary>Indice 3</summary>
 
-a) $0{,}4 \times (-2{,}5) = -1$. Pour b), le changement vaut $-\eta$ fois ce gradient ; attention au signe. Pour c), écris les formes de $\mathbf{A}_{\text{prev}}^\top$ et de $\boldsymbol{\Delta}$ côte à côte. Pour d), l'optimiseur reçoit-il le gradient ou le calcule-t-il ?
+a) $0{,}4 \times (-2{,}5) = -1$. Pour b), le changement vaut $-\eta$ fois ce gradient ; attention au signe. Pour c), écris les formes de $\mathbf{A}_{\text{prev}}^\top$ et de $\boldsymbol{\Delta}$ côte à côte. Pour d), dérive $\frac12(\hat y - y)^2$ par rapport à $\hat y$ : prédiction moins cible, ou l'inverse ?
 
 </details>
 
@@ -331,12 +331,12 @@ Relis le §19.5.2 de la fiche, ses deux formules et la phrase sur le changement 
 </details>
 <details><summary>Indice 2</summary>
 
-Version du livre : à chaque pas, calcule d'abord le point anticipé $w_{t-1} + \mu\,v_{t-1}$, puis le gradient en ce point, puis $v_t$, puis $w_t$. Au premier pas, $v_0 = 0$ : le point anticipé est $w_0$. Version de PyTorch : gradient au point courant $p_{t-1}$, puis $b_t$, puis le pas $\eta\,(g_t + \mu\,b_t)$.
+Version d'origine : à chaque pas, calcule d'abord le point anticipé $w_{t-1} + \mu\,v_{t-1}$, puis le gradient en ce point, puis $v_t$, puis $w_t$. Au premier pas, $v_0 = 0$ : le point anticipé est $w_0$. Version de PyTorch : gradient au point courant $p_{t-1}$, puis $b_t$, puis le pas $\eta\,(g_t + \mu\,b_t)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-Premier pas du livre : point anticipé 1, gradient 2, $v_1 = -0{,}2$, $w_1 = 0{,}8$. a) Le point anticipé suivant vaut $w_1 + 0{,}9\,v_1 = 0{,}8 - 0{,}18 = 0{,}62$ ; b) le gradient y vaut deux fois ce point ; c) $v_2 = 0{,}9\,v_1 - 0{,}1 \times$ ce gradient, puis $w_2 = w_1 + v_2$ ; d) un pas de plus. Pour e), $g_1 = 2$, $b_1 = 2$, et le pas vaut $0{,}1\,(g_1 + 0{,}9\,b_1)$ ; pour f), recommence avec $g_2 = 2\,p_1$. Pour g), compare $p_2$ aux nombres de la version du livre.
+Premier pas de la version d'origine : point anticipé 1, gradient 2, $v_1 = -0{,}2$, $w_1 = 0{,}8$. a) Le point anticipé suivant vaut $w_1 + 0{,}9\,v_1 = 0{,}8 - 0{,}18 = 0{,}62$ ; b) le gradient y vaut deux fois ce point ; c) $v_2 = 0{,}9\,v_1 - 0{,}1 \times$ ce gradient, puis $w_2 = w_1 + v_2$ ; d) un pas de plus. Pour e), $g_1 = 2$, $b_1 = 2$, et le pas vaut $0{,}1\,(g_1 + 0{,}9\,b_1)$ ; pour f), recommence avec $g_2 = 2\,p_1$. Pour g), compare $p_2$ aux nombres de la version d'origine.
 
 </details>
 
@@ -408,7 +408,7 @@ Relis l'encadré du ch. 18 sur la descente sur une parabole, puis celui du §19.
 </details>
 <details><summary>Indice 3</summary>
 
-1. $w_{t+1} - w^\star = (w_t - w^\star) - \eta\,a\,(w_t - w^\star)$ ; donc $e_t = (1 - \eta a)^t e_0$ : converge si et seulement si $|1 - \eta a| < 1$. Classe ensuite $0 < \eta a < 1$, $\eta a = 1$, $1 < \eta a < 2$, $\eta a = 2$ et $\eta a > 2$. 2. $t = \ln 0{,}1 / \ln|1 - \eta a|$. 3. Chaque coordonnée suit la question 1 avec sa propre courbure ; la condition doit tenir pour les deux. 4. Au croisement, $\eta a_1 - 1 = 1 - \eta a_2$. 5. Dans la base propre, $\mathbf{H}$ est diagonale. 6. Remplace $\Delta_t$ et $\Delta_{t-1}$ par des différences d'écarts dans la formule du livre, puis regroupe les termes en $e_t$ et $e_{t-1}$.
+1. $w_{t+1} - w^\star = (w_t - w^\star) - \eta\,a\,(w_t - w^\star)$ ; donc $e_t = (1 - \eta a)^t e_0$ : converge si et seulement si $|1 - \eta a| < 1$. Classe ensuite $0 < \eta a < 1$, $\eta a = 1$, $1 < \eta a < 2$, $\eta a = 2$ et $\eta a > 2$. 2. $t = \ln 0{,}1 / \ln|1 - \eta a|$. 3. Chaque coordonnée suit la question 1 avec sa propre courbure ; la condition doit tenir pour les deux. 4. Au croisement, $\eta a_1 - 1 = 1 - \eta a_2$. 5. Dans la base propre, $\mathbf{H}$ est diagonale. 6. Remplace $\Delta_t$ et $\Delta_{t-1}$ par des différences d'écarts dans la formule de la convention classique, puis regroupe les termes en $e_t$ et $e_{t-1}$.
 
 </details>
 
@@ -506,7 +506,7 @@ L'algorithme 1 est en page 2 ; le §2.1 juste après ; le §3 sur la correction 
 
 </details>
 
-### Ex 19.13 — Lire la doc de torch.optim : correspondance livre ↔ PyTorch 🛠️
+### Ex 19.13 — Lire la doc de torch.optim : des formules de la fiche au pseudo-code 🛠️
 
 <details><summary>Indice 1</summary>
 
@@ -520,7 +520,7 @@ Pour la place d'$\epsilon$, cherche dans la boucle s'il est ajouté sous la raci
 </details>
 <details><summary>Indice 3</summary>
 
-Première ligne du tableau, pour exemple : `SGD` avec momentum, le momentum du livre, son $\gamma$, `momentum` (0 par défaut), pas d'$\epsilon$, weight decay ajouté au gradient avant le momentum. Pour 2, écris la mise à jour de la vitesse avec $\tau$ et compare-la à celle de ta classe. Pour 3, la note s'appelle « The implementation of SGD with Momentum/Nesterov subtly differs… ». Pour 7, demande-toi si l'option change les nombres calculés ou seulement leur façon d'être calculés.
+Première ligne du tableau, pour exemple : `SGD` avec momentum, le momentum de la fiche, son $\mu$, `momentum` (0 par défaut), pas d'$\epsilon$, weight decay ajouté au gradient avant le momentum. Pour 2, écris la mise à jour de la vitesse avec $\tau$ et compare-la à celle de ta classe. Pour 3, la note s'appelle « The implementation of SGD with Momentum/Nesterov subtly differs… ». Pour 7, demande-toi si l'option change les nombres calculés ou seulement leur façon d'être calculés.
 
 </details>
 
@@ -640,16 +640,16 @@ Pour a) : avec $a = L''(0)$, le facteur vaut $1 - a/8$ ; un facteur de valeur ab
 
 </details>
 
-### Ex 19.15 — Plannings : exponential_decay_lr, step_decay_lr, bold_driver_lr 🔨
+### Ex 19.15 — Plannings : exponential_decay_lr et step_decay_lr (bold_driver_lr en palier 🌟) 🔨
 
 <details><summary>Indice 1</summary>
 
-Trois fonctions pures, sans état : chacune vérifie ses arguments, calcule une formule de la fiche (§19.3.2, §19.3.3), et rend un `float`.
+Deux fonctions pures, sans état (trois avec le palier 🌟) : chacune vérifie ses arguments, calcule une formule de la fiche (§19.3.2, §19.3.3), et rend un `float`.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Commence chaque fonction par ses vérifications (`if step < 0 or base_lr < 0 or not 0 < gamma <= 1: raise ValueError(...)`). Pour les paliers, l'exposant est `step // step_size`. Pour le bold driver, teste les trois cas dans l'ordre de la docstring : baisse, hausse au-delà de la tolérance, sinon rien. Termine par `return float(...)` pour qu'un calcul sur des entiers rende quand même un `float`.
+Commence chaque fonction par ses vérifications (`if step < 0 or base_lr < 0 or not 0 < gamma <= 1: raise ValueError(...)`). Pour les paliers, l'exposant est `step // step_size`. Pour le bold driver (palier 🌟), teste les trois cas dans l'ordre de la docstring : baisse, hausse au-delà de la tolérance, sinon rien. Termine par `return float(...)` pour qu'un calcul sur des entiers rende quand même un `float`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -699,7 +699,7 @@ Pour Nesterov, seule la dernière ligne change : elle combine `g` et la vitesse 
 
 </details>
 
-### Ex 19.17 — Adagrad, RMSprop et Adadelta 🔨
+### Ex 19.17 — Adagrad et RMSprop (Adadelta en palier 🌟) 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -708,21 +708,20 @@ Même structure qu'en 19.16, avec un ou deux tampons par paramètre, des moyenne
 </details>
 <details><summary>Indice 2</summary>
 
-Adagrad : au premier pas, `state["sum"] = np.full_like(p, self.initial_accumulator_value)` ; puis `s += g * g` et `p -= self.lr * g / (np.sqrt(s) + self.eps)`. RMSprop : `v` part de `np.zeros_like(p)`, puis `v *= alpha` et `v += (1 - alpha) * g * g`. Adadelta : deux tampons `v` et `u` à zéro ; calcule le pas `d` avec le `u` d'avant, puis mets `u` à jour avec `d`, et seulement ensuite `p -= self.lr * d`.
+Adagrad : au premier pas, `state["sum"] = np.full_like(p, self.initial_accumulator_value)` ; puis `s += g * g` et `p -= self.lr * g / (np.sqrt(s) + self.eps)`. RMSprop : `v` part de `np.zeros_like(p)`, puis `v *= alpha` et `v += (1 - alpha) * g * g`. Adadelta (palier 🌟) : deux tampons `v` et `u` à zéro ; calcule le pas `d` avec le `u` d'avant, puis mets `u` à jour avec `d`, et seulement ensuite `p -= self.lr * d`.
 
 </details>
 <details><summary>Indice 3</summary>
 
 ```python
-for p, g, state in zip(self.params, grads, self.state):   # Adadelta (g with the weight decay)
+for p, g, state in zip(self.params, grads, self.state):   # RMSprop (g with the weight decay)
     if not state:
-        state["square_avg"], state["acc_delta"] = np.zeros_like(p), np.zeros_like(p)
-    v, u = state["square_avg"], state["acc_delta"]
-    ...                                                      # update v in place first
-    d = np.sqrt(u + self.eps) / np.sqrt(v + self.eps) * g   # the step uses the OLD u
-    ...                                                      # then update u in place, with d
-    p -= ...                                                 # in place, with the docstring formula
+        state["square_avg"] = np.zeros_like(p)
+    v = state["square_avg"]
+    ...                                                      # v *= alpha, then add (1 - alpha) * g * g, in place
+    p -= ...                                                 # eps AFTER the square root
 ```
+Palier 🌟 (Adadelta) : le pas `d = np.sqrt(u + self.eps) / np.sqrt(v + self.eps) * g` se calcule avec le `u` **d'avant** (après la mise à jour de `v`) ; `u` ne se met à jour qu'ensuite, avec `d`, puis `p -= self.lr * d`.
 
 </details>
 
@@ -849,7 +848,7 @@ Les trois lignes à regarder : la boucle `for t in range(steps)` (pense à `rang
 
 <details><summary>Indice 1</summary>
 
-Chaque réglage laisse une signature sur la courbe : sa forme au début, à la fin, son bruit, ses ruptures (fiche §19.3.3, §19.4.2, §19.5.3, sections sur le warmup et le cosinus ; 18.22 pour la loss d'un réseau qui répond au hasard).
+Chaque réglage laisse une signature sur la courbe : sa forme au début, à la fin, son bruit, ses ruptures (fiche §19.3.3, §19.4.2, §19.5.3, §19.8 ; 18.22 pour la loss d'un réseau qui répond au hasard).
 
 </details>
 <details><summary>Indice 2</summary>

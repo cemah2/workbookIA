@@ -24151,7 +24151,9 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
+        "1cb388e097db44cff62d607d0db33f1610565af9ce0881b05ae790829b697380": "c'est le taux de la règle « toujours répondre A » : ici la réponse est tirée au hasard, A une fois sur dix seulement",
         "56afb470b5bc1cc5442ee0b7459f54a6a36f9883da8752f404644ed3ef4c356e": "on se trompe de deux façons (vrai A et tiré B, vrai B et tiré A) : additionne-les",
+        "67e7d6a78f56018b08c762af318e8f28bdec20d7a2e87b67bfe068c234b1a7ee": "tu n'as compté qu'une sorte d'erreur (« répondre A se trompe 10 % du temps ») : la règle peut aussi répondre B devant un exemple A ; additionne les deux cas",
         "d6d99c7ca8ca173814ac75c9354b716eedd7aff902acdc194b82ebfdb4df77c0": "c'est la probabilité de tomber juste ; on demande celle de se tromper"
       },
       "sign": 1,

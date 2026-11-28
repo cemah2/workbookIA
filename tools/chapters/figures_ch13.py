@@ -594,8 +594,8 @@ def anim_lifting() -> None:
             u = (t - (2 + n_lift + n_plane) + 1) / n_back
             s, elev, plane, circle = 1.0, 25.0 + 64.0 * u, True, True
         ax.view_init(elev=elev, azim=-60)
-        for pts, colour, marker, label in [(inner, C[0], "o", "classe 0 (le disque)"),
-                                           (ring, C[1], "s", "classe 1 (l'anneau)")]:
+        for pts, colour, marker, label in [(inner, C[0], "o", "le disque"),
+                                           (ring, C[1], "s", "l'anneau")]:
             z = s * (pts ** 2).sum(axis=1)
             ax.scatter(pts[:, 0], pts[:, 1], z, color=colour, marker=marker, s=14, depthshade=False, label=label)
         if plane:

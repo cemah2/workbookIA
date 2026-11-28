@@ -735,7 +735,7 @@ PART_A = Part("A", "Diagnostiquer et assembler des données brutes",
        "trouver dans un fichier brut ce qu'aucun résumé ne t'a dit, avec quelques lignes de pandas.",
        "0A (pandas : `nunique`, `groupby`, `isna`) · fiche §12.4 (cinq vérifications)", thread="Penguins",
        tracks="R, C",
-       body=r"""`RAW` contient `penguins_raw.csv` tel quel : 344 lignes et 17 colonnes. La fiche, ⚖️ 12.10 et la data card ont déjà compté ses valeurs manquantes par colonne, par espèce et par saison, et signalé que `Individual ID` revient d'une saison à l'autre ; mesure maintenant ce qu'ils ne chiffrent pas. Calcule avec pandas :
+       body=r"""`RAW` contient `penguins_raw.csv` tel quel : 344 lignes et 17 colonnes. ⚖️ 12.10 et la data card ont déjà compté ses valeurs manquantes par colonne, par espèce et par saison, et signalé que `Individual ID` revient d'une saison à l'autre ; mesure maintenant ce qu'ils ne chiffrent pas. Calcule avec pandas :
 a) `constant_11` : la liste des noms des colonnes qui ne prennent qu'**une seule** valeur (une valeur manquante compte comme une valeur) ;
 b) `n_ids_11` : le nombre de valeurs distinctes de `Individual ID` ;
 c) `multi_season_11` : le nombre d'identifiants qui apparaissent dans plus d'une saison (`studyName`) ;
@@ -802,8 +802,8 @@ wb.record("12.12c", int(reference_12.isna().sum().sum()))''',
 
     Ex("12.13", "🔮", 1, 10, "Où tombent les données de test après un MinMaxScaler ?",
        "prévoir, avant de le mesurer, comment des données nouvelles se placent par rapport à $[0, 1]$.",
-       "Ex 12.4 · fiche §12.5.1 et §12.5.3 · data card de California", thread="California", tracks="R, C",
-       hypothesis=True,
+       "fiche §12.5.1 et §12.5.3 (✏️ 12.4, en partie 0, aide) · data card de California", thread="California",
+       tracks="R, C", hypothesis=True,
        body=r"""On découpe 200 fois les 20 640 districts de California au hasard (80 % d'entraînement, 20 % de test). À chaque fois, un `MinMaxScaler` apprend le minimum et le maximum de chacune des 8 features sur l'entraînement, puis transforme le test. Tu sais déjà (fiche §12.5.3) que des valeurs de test **peuvent** sortir de $[0, 1]$ ; reste à savoir combien, lesquelles, et où tombent les autres. Les features : A `MedInc`, B `HouseAge`, C `AveRooms`, D `AveBedrms`, E `Population`, F `AveOccup`, G `Latitude`, H `Longitude`.
 
 Prédis, **avant** d'exécuter quoi que ce soit :
@@ -2490,7 +2490,7 @@ def grade_33(prepare, reveal=False):
         print(f"❌ Ex 12.33 : règle non respectée : {problem}.")
     if problems:
         return
-    print("✅ Ex 12.33 : les règles du défi sont respectées.")
+    print("ℹ️ Ex 12.33 : les règles du défi sont respectées (le défi, lui, se juge sur le score caché).")
     public = cv_accuracy_33(prepare, PUBLIC_33)
     print(f"public score (3 x 5 folds): accuracy {public:.4f}")
     if not reveal:
