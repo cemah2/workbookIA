@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** à la fin du chapitre, tu as entraîné ta première droite à la main, vu un modèle apprendre ses règles tout seul, et tu sais pourquoi un score mesuré sur les exemples appris ne vaut rien. **Temps :** ≈ 14 h, soit 5 ou 6 séances de 2 h 30 ; en parcours rapide, ≈ 5 h.
+**Objectif en une phrase :** à la fin du chapitre, tu as entraîné ta première droite à la main, vu un modèle apprendre ses règles tout seul, et tu sais pourquoi un score mesuré sur les exemples appris ne vaut rien. **Temps :** ≈ 11 h, soit 4 séances de 2 h 30 ; parcours rapide ≈ 6 h.
 
 1. ☐ **Lis** §1.1 et §1.2 (30 min), en répondant aux ✋ sur papier ; **quiz** Q1 à Q6, **rappels** R1 à R3.
 2. ☐ **Notebook**, partie A (1.9 à 1.13, 70 min) : tu ouvres les quatre fils rouges. Premier ✅ en dix minutes.

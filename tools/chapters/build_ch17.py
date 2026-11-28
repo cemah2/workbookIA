@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402,F401
 
 CHAPTER = "17"
 FOLDER = "chapitres/ch17_activations"
@@ -87,7 +87,7 @@ def maxout_175(z):
     return max(a * z + b for a, b in LINES_175)
 
 
-# 17.6: the six scores of figure 17.24
+# 17.6: the six scores of the statement
 Z_176 = np.array([0.3, 0.1, 0.8, 0.4, 0.2, 0.6])          # A to F
 P_176 = softmax(Z_176)
 
@@ -133,7 +133,7 @@ PAPER = [
     ]),
     Paper("17.Q3", "Linéaire ou non linéaire ? Classer six courbes", [
         ("a", 'six letters L or N, glued, e.g. "NNLLNL"', '"LLNNNL"',
-         r'''mistakes={"relis l'élément 2 : une droite qui ne passe pas par l'origine est-elle « linéaire » au sens du livre ?": "LNNNNL",
+         r'''mistakes={"relis l'élément 2 : une droite qui ne passe pas par l'origine est-elle « linéaire » au sens de la fiche ?": "LNNNNL",
           "relis l'élément 6 : deux morceaux qui suivent la même formule forment-ils une seule droite ?": "LLNNNN",
           "relis l'élément 3 : un escalier est-il une seule droite ?": "LLLNNL",
           "relis l'élément 4 : la valeur absolue a-t-elle un coude ?": "LLNLNL",
@@ -156,7 +156,7 @@ PAPER = [
          r'''decimals=1, mistakes={"z = −0,5 est à gauche du seuil 0 : quelle valeur prend la marche de ce côté ?": 1,
           "la marche de Heaviside vaut 0 ou 1, jamais −1": -1, "la marche de Heaviside ne prend jamais la valeur ½ hors du seuil": 0.5}'''),
         ("b", "a number", "1.0",
-         r'''decimals=1, mistakes={"relis la convention du livre au seuil (le point plein) : quel côté l'emporte ?": 0,
+         r'''decimals=1, mistakes={"relis la convention de ta librairie au seuil : quel côté l'emporte ?": 0,
           "la marche unité vaut 0 ou 1": 1.5}'''),
         ("c", "a number", "0",
          r'''mistakes={"essaie np.sign(0.0) : NumPy suit l'une des deux variantes de la fonction signe": 1,
@@ -174,7 +174,7 @@ PAPER = [
           "c'est la pente 0,01 de PyTorch ; l'énoncé dit 0,1": -0.03}'''),
         ("b", LETTER, '"A"',
          r'''mistakes={"le coude d'une PReLU reste en 0": "B", "la pente des z positifs reste 1": "C",
-          "relis l'encadré « Le livre, corrigé » du §17.5 : tirée au hasard, ou apprise ?": "D"}'''),
+          "relis le ⚠️ sur la PReLU au §17.5 : tirée au hasard, ou apprise ?": "D"}'''),
         ("c", "a number", "max(-3, -2)",
          r'''mistakes={"relis la définition de la ReLU décalée : jusqu'où descend-elle ?": -3, "la ReLU décalée ne remonte pas à 0": 0}'''),
         ("d", TF, "False",
@@ -231,7 +231,7 @@ PAPER = [
         ("e", LETTER, '"D"',
          r'''mistakes={"σ(0) = ½ : que vaut z σ(0) ?": "A", "σ(0) = ½, pas 1": "B", "z σ(0) garde le facteur z": "C"}'''),
     ]),
-    Paper("17.Q10", "Reconnaître les courbes de la figure 17.22", [
+    Paper("17.Q10", "Reconnaître six courbes de la galerie", [
         ("a", 'six letters glued, e.g. "FEDCBA"', '"BEFDAC"',
          r'''mistakes={"sigmoïde et tanh : regarde la valeur la plus basse de chaque courbe en S (0 ou −1)": "AEFDBC",
           "softplus et ELU : laquelle descend sous 0 pour z négatif ?": "BEFCAD",
@@ -357,13 +357,13 @@ PAPER = [
          r'''decimals=1, mistakes={"après le sommet, la pente doit passer de +1 à −1 : de combien la ReLU(z) doit-elle changer la pente ?": [1, -1, 1],
           "le chapeau est positif : quel signe pour le premier coefficient ?": [-1, 2, -1]}'''),
         ("d", TF, "False",
-         r'''mistakes={"un maximum de droites peut-il monter puis redescendre ? Relis le §17.5 sur la convexité": True}'''),
+         r'''mistakes={"un maximum de droites peut-il monter puis redescendre ? Relis l'annexe sur le maxout (sa convexité)": True}'''),
     ]),
     Paper("17.6", "Softmax à la main : translation, température, rapports", [
         ("a", "a number with 2 decimals", "float(P_176[2] / P_176[1])",
          r'''decimals=2, mistakes={"c'est le rapport des scores bruts 0,8 / 0,1 ; après softmax, le rapport vaut e^(z_C − z_B)": 8,
           "c'est l'écart des scores ; le rapport des probabilités vaut e^(z_C − z_B)": 0.7, "c'est e^(z_B − z_C), le rapport inverse": 0.50,
-          "c'est la conclusion du livre ; refais le calcul": 1.99}'''),
+          "1,99, c'est « un peu moins de 2 » : refais le calcul de e^(z_C − z_B)": 1.99}'''),
         ("b", "a number with 3 decimals", "float(P_176[2])",
          r'''decimals=3, mistakes={"c'est 0,8 divisé par la somme des scores ; la softmax prend les exponentielles": 0.333,
           "c'est e^(0,8) : divise par la somme des six exponentielles": 2.226}'''),
@@ -1195,7 +1195,7 @@ PART_C = Part("C", "Comparer les activations",
               "(17.19), comparer les quatre activations de scikit-learn sur deux problèmes (17.20), puis lire des "
               "histogrammes de pré-activations (17.21).",
               exercises=[
-    Ex("17.18", "🎨", 2, 25, "Reproduire la galerie de la figure 17.22, dérivées comprises",
+    Ex("17.18", "🎨", 2, 25, "Reproduire la galerie, dérivées comprises",
        "tracer les dix activations de ta librairie avec leurs dérivées, et lire sur des grilles fines quatre points remarquables.",
        "Ex 17.14 · fiche §17.7", tracks="C",
        body=r"""Refais la galerie de la fiche (§17.7) avec **ta** librairie : une grille de 2 × 5 graphiques, un par nom de `NAMES_18`, avec `f` en trait plein et `f′` en tirets (obtenus par `get_activation`), pour $z$ de $-4$ à $4$ et une ordonnée de $-1{,}5$ à $2{,}5$. Puis, avec tes fonctions, calcule sur des grilles **fines** (un pas de $10^{-4}$ ou moins) :
@@ -1748,6 +1748,384 @@ def main() -> int:
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "
           f"{n_checks} paper checks, {n_ex} notebook exercises)")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# V5 (session 80, AMÉLIORATIONS §3 V5, audit A4): the tools come from wb.nbtools (the log checks.jsonl sees every
+# exercise), a « mise en bouche » (A4-18: one small network, three activations, one curve each), three provided
+# manipulations (A4-14 « combien de coudes ? » after 🔮 17.11, A4-13 the temperature after 🔮 17.19, A4-05 the
+# saturation before 📈 17.21), the 🔮 17.11 and 17.19 that show what they measured, the 🏆 17.24 that prints a
+# diagnosis (challenge_report), part 0 after the code parts (AMÉLIORATIONS §2.12), 17.Q7 and ✏️ 17.5 optional
+# (A4-21), and no more mention of the book in the statements and the messages.
+# ---------------------------------------------------------------------------
+TOOLS_V5 = r'''# Tools for the notebook exercises (parts A to D)
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import special
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+from wb import widgets as wbw
+from wb.errors import MylearnMissingError
+from wb.nbtools import (challenge_report, checked, filled, fr, print_answer, run_pytest_group, same,  # noqa: F401
+                        verdict, written)
+# ✅ / ❌ of these tools are counted in your log (checks.jsonl)
+
+try:
+    import torch
+except ImportError:                       # the comparisons with PyTorch are then left to the tests
+    torch = None
+
+TEST_ACTIVATIONS = "tests/test_ch17_activations.py"      # the tests of mylearn/nn/activations.py
+
+
+def quiet(f, *args, **kwargs):
+    """Call f and return (result, the RuntimeWarnings it emitted: overflow, invalid value, division by zero)."""
+    with warnings.catch_warnings(record=True) as caught, np.errstate(over="warn", invalid="warn", divide="warn",
+                                                                     under="ignore"):
+        warnings.simplefilter("always")
+        result = f(*args, **kwargs)
+    return result, [str(w.message) for w in caught if issubclass(w.category, RuntimeWarning)]
+
+
+def fit_quietly(model, X, y):
+    """Fit a scikit-learn model without its ConvergenceWarning (the number of iterations is part of the protocol)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", ConvergenceWarning)
+        return model.fit(X, y)
+
+
+GRID = np.arange(-600, 601) / 100.0                      # z from -6 to 6, with an exact 0.0
+EXTREME = np.array([-1000.0, -700.0, -40.0, 0.0, 40.0, 700.0, 1000.0])
+print("tools ready · PyTorch", "available" if torch is not None
+      else "absent (the PyTorch oracle tests are skipped: run them on Colab; the other tests still run)")'''
+
+
+def _v5_text(text: str) -> str:
+    """run_mylearn_tests (a copy of the tools, ch. 16-18) -> run_pytest_group of wb.nbtools; the new section numbers."""
+    text = (text.replace('run_mylearn_tests(impl="ref", module="activations", keyword=',
+                         'run_pytest_group(TEST_ACTIVATIONS, impl="ref", keyword=')
+            .replace('run_mylearn_tests("activations", keyword=', 'run_pytest_group(TEST_ACTIVATIONS, '))
+    for old, new in [("la galerie de la fiche (§17.7)", "la galerie de la fiche (la carte du chapitre, §17.7)"),
+                     ("relis le premier principe de la section sur le calcul sans débordement",
+                      "relis le premier principe du §17.9"),
+                     ("la section sur le calcul sans débordement", "le §17.9"),
+                     ("section sur le calcul sans débordement", "§17.9 (calculer sans débordement)"),
+                     ("section sur le choix d'une activation", "§17.10"),
+                     ("section sur le choix et les tests", "§17.10")]:
+        text = text.replace(old, new)
+    return text
+
+
+PART_A.given = TOOLS_V5
+for _part in PARTS:
+    for _ex in _part.exercises:
+        _ex.check, _ex.solution, _ex.body, _ex.prereq = (_v5_text(_ex.check), _v5_text(_ex.solution),
+                                                         _v5_text(_ex.body), _v5_text(_ex.prereq))
+        _ex.after = [(kind, _v5_text(text)) for kind, text in _ex.after]
+        assert "run_mylearn_tests" not in _ex.check + _ex.solution, _ex.id
+        assert "livre" not in (_ex.body + _ex.title + _ex.prereq + _ex.record).lower(), _ex.id
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+# ---- mise en bouche (A4-18) -------------------------------------------------
+TEASER = r'''# Mise en bouche (provided, not graded): one small network, three activations
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPRegressor
+
+rng_t = np.random.default_rng(1700)
+x_t = np.sort(rng_t.uniform(-3, 3, 120))
+y_t = np.sin(1.5 * x_t) + 0.3 * x_t + rng_t.normal(0, 0.08, x_t.size)       # a wavy curve, slightly noisy
+grid_t = np.linspace(-3, 3, 400)
+fig_t, axes_t = plt.subplots(1, 3, figsize=(13, 3.4), sharey=True, layout="constrained")
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", ConvergenceWarning)
+    for ax, (name, title) in zip(axes_t, [("identity", "sans activation : une droite"),
+                                          ("relu", "ReLU : une ligne brisée"), ("tanh", "tanh : une courbe lisse")]):
+        net = MLPRegressor((12,), activation=name, solver="lbfgs", max_iter=5000, random_state=0).fit(x_t[:, None], y_t)
+        ax.scatter(x_t, y_t, s=8, color="#9e9e9e")
+        ax.plot(grid_t, net.predict(grid_t[:, None]), color="#2a78d6", lw=2.4)
+        ax.set_title(f"12 neurones, {title}", fontsize=10)
+        ax.set_xlabel("x")
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Le même petit réseau (une entrée, 12 neurones cachés, une sortie) apprend une courbe ondulée, trois "
+               "fois : sans activation, avec ReLU, avec tanh. Exécute, puis compare les trois tracés : seule "
+               "l'activation change.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : les activations que ce réseau utilise et "
+               "leurs dérivées (17.12 à 17.14), et tu sauras dire pourquoi la première courbe est une droite (🔮 "
+               "17.11), pourquoi la deuxième a des coudes, et laquelle choisir pour quelle couche (📦 17.20)."),
+            code(TEASER)]
+
+
+# ---- « combien de coudes ? » after 🔮 17.11 (A4-14) -------------------------
+KINKS_MD = ("### 🎛️ Combien de coudes ? (manipulation, rien à écrire)\n\n"
+            "Un réseau 1-n-1 : une entrée $x$, $n$ neurones ReLU cachés, une sortie sans activation, aux poids tirés "
+            "au hasard. Le curseur `n_neurons` règle $n$ (1 à 8), `seed` tire d'autres poids, la case "
+            "`no_activation` retire les ReLU. Chaque coude de la sortie porte le numéro du neurone qui le crée : "
+            "là où **sa** pré-activation $w_k x + b_k$ change de signe. Cherche combien de coudes peut avoir la "
+            "sortie de $n$ neurones (et pourquoi parfois moins), puis coche `no_activation` et fais varier $n$. "
+            "Trois réglages, au-delà de la règle des deux curseurs : le storyboard (audit A4-14) les réunit pour "
+            "comparer d'un coup d'œil.\n\n"
+            "*Regarde les numéros : un neurone ajouté, un pli de plus, à un endroit qui ne dépend que de ses deux "
+            "poids ; sans activation, une droite, quel que soit $n$.*")
+KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
+    """Output of a 1-n-1 ReLU network with random weights; each kink is labelled with the neuron that makes it."""
+    rng = np.random.default_rng(1714 + seed)
+    w = rng.choice([-1.0, 1.0], 8) * rng.uniform(0.5, 1.5, 8)
+    kinks = rng.uniform(-2.6, 2.6, 8)                    # where each pre-activation w x + b changes sign
+    b, v = -w * kinks, rng.normal(0.0, 1.2, 8)
+    x = np.linspace(-3, 3, 601)
+    z = np.outer(x, w[:n_neurons]) + b[:n_neurons]      # (601, n) pre-activations
+    a = z if no_activation else np.maximum(z, 0.0)
+    y = a @ v[:n_neurons]
+    ax.plot(x, y, color="#2a78d6", lw=2.4)
+    if not no_activation:
+        for k in range(n_neurons):
+            yk = float(np.maximum(kinks[k] * w[:n_neurons] + b[:n_neurons], 0.0) @ v[:n_neurons])
+            ax.plot([kinks[k]], [yk], "o", ms=12, mfc="white", mec="#2a78d6", mew=1.5, zorder=4)
+            ax.text(kinks[k], yk, str(k + 1), ha="center", va="center", fontsize=8.5, color="#2a78d6", zorder=5)
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-8, 8)
+    ax.axhline(0, color="#c9c8c4", lw=0.8)
+    shown = "sans activation : une droite" if no_activation else f"{n_neurons} neurone(s) ReLU"
+    ax.set_title(f"n = {n_neurons} · {shown}", fontsize=10)
+    ax.set_xlabel("x")
+
+
+_ = wbw.explore(draw_kinks, n_neurons=(1, 8), seed=(0, 9), no_activation=False, vary="n_neurons",
+                grid={"n_neurons": [1, 2, 4, 8]}, sharey=True)
+plt.show()'''
+
+# ---- the temperature after 🔮 17.19 (A4-13, temperature only) ----------------
+TEMPERATURE_MD = ("### 🎛️ Tourne le bouton de la température (manipulation, rien à écrire)\n\n"
+                  "Quatre logits pour le mot qui suit « Le petit ___ » (modifie la liste `LOGITS` si tu veux). Le "
+                  "curseur `T` (échelle logarithmique, de 0,05 à 10) règle la température : regarde les barres, "
+                  "l'entropie $H$ en bits (de 0 à $\\log_2 4 = 2$) et la probabilité du mot en tête ; à droite, cinq "
+                  "tirages du mot suivant avec ce réglage. Ici, seule la température compte : laisse les curseurs "
+                  "`top-k` et `top-p` à leur valeur de départ (tout garder), ils serviront au ch. 24.\n\n"
+                  "*Regarde l'ordre des barres : il ne change jamais ; seules leurs hauteurs vont de l'argmax "
+                  "($T \\to 0$) à l'uniforme ($T \\to \\infty$).*")
+TEMPERATURE_CODE = r'''LOGITS = [2.0, 1.0, 0.5, -1.0]
+WORDS = ["chat", "chien", "oiseau", "poisson"]
+_ = wbw.decoding_explorer(LOGITS, WORDS, T=1.0, vary="T", grid={"T": [0.2, 1.0, 5.0]},
+                          title="Température : le même ordre, des hauteurs de l'argmax à l'uniforme")
+plt.show()'''
+
+# ---- the saturation before 📈 17.21 (A4-05) ----------------------------------
+SATURATION_MD = ("### 🎛️ Le curseur de la saturation (manipulation, rien à écrire)\n\n"
+                 "Les pré-activations $z$ d'une couche suivent une loi normale centrée d'écart-type `spread` (0,1 à "
+                 "10). L'histogramme montre les $z$, en rose ceux dont la pente $f'(z)$ est inférieure à 0,05, et la "
+                 "courbe de l'activation (menu `activation`) ; l'encadré donne la part des pentes sous 0,05, la pente "
+                 "moyenne, et le produit de cette pente moyenne sur `layers` couches (1 à 20), ce qu'il resterait d'un "
+                 "gradient si chaque couche lui ressemblait. Cherche l'écart-type où la moitié des neurones de la "
+                 "sigmoïde sont saturés, puis compare avec tanh. Trois réglages, au-delà de la règle des deux "
+                 "curseurs, comme le demande le storyboard (audit A4-05). ReLU et GELU sont le sujet de 🔬 17.23.\n\n"
+                 "*Regarde l'encadré quand tu élargis : la part rose grandit, et le produit sur dix couches perd "
+                 "plusieurs ordres de grandeur.*")
+SATURATION_CODE = r'''QUANTILES = special.ndtri((np.arange(4000) + 0.5) / 4000)      # 4 000 evenly spread draws of N(0, 1)
+CURVES = {"sigmoid": (special.expit, lambda z: special.expit(z) * special.expit(-z), (0.0, 1.0)),
+          "tanh": (np.tanh, lambda z: 1.0 - np.tanh(z) ** 2, (-1.0, 1.0))}
+
+
+def draw_saturation(ax, spread=1.0, activation="sigmoid", layers=10):
+    """Histogram of the pre-activations (pink: slope < 0.05), the activation, and what the slopes leave."""
+    f, df, (lo, hi) = CURVES[activation]
+    z = spread * QUANTILES
+    slope = df(z)
+    edges = np.linspace(-20, 20, 81)
+    counts, _ = np.histogram(z, bins=edges)
+    centres = (edges[:-1] + edges[1:]) / 2
+    colours = ["#f4a3a2" if df(c) < 0.05 else "#2a78d6" for c in centres]
+    ax.bar(edges[:-1], counts / counts.max(), width=edges[1] - edges[0], align="edge", color=colours)
+    zz = np.linspace(-20, 20, 801)
+    ax.plot(zz, (f(zz) - lo) / (hi - lo), color="#0b0b0b", lw=1.6)
+    ax.set_xlim(-20, 20)
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks([])
+    ax.set_xlabel("pré-activation z")
+    ax.set_title(f"{activation}, écart-type {spread:.2g}".replace(".", ","), fontsize=10)
+    mean = float(slope.mean())
+    ax.text(0.02, 0.97, f"pentes < 0,05 : {100 * np.mean(slope < 0.05):.0f} %\npente moyenne : {mean:.3f}\n"
+                        f"sur {layers} couches : {mean ** layers:.1e}".replace(".", ","),
+            transform=ax.transAxes, va="top", fontsize=8.5, family="monospace",
+            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#9e9e9e", lw=0.8))
+
+
+_ = wbw.explore(draw_saturation, spread=(0.1, 10.0), activation=["sigmoid", "tanh"], layers=(1, 20),
+                vary="spread", grid={"spread": [0.5, 1.0, 3.0, 8.0]}, sharey=True)
+plt.show()'''
+
+_EX11 = _BY_ID["17.11"]
+_MEASURED_11 = {
+    "beats_lr_11": 'bool(acc_11["MLP without activation"] - acc_11["logistic regression"] > 0.02)',
+    "agree_11": ("agreement_11", 'lambda v: "A" if v < 0.8 else "B" if v <= 0.95 else "C"', 'unit="%"'),
+    "relu_11": ('acc_11["MLP with ReLU"]', 'lambda v: "A" if v < 0.85 else "B" if v <= 0.90 else "C"'),
+}
+_EX11.after = [(kind, guarded(EXPERIMENT_11, ["beats_lr_11", "agree_11", "relu_11"],
+                              "⏳ Ex 17.11 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                              measured=_MEASURED_11))
+               if kind == "code" else (kind, text) for kind, text in _EX11.after]
+_EX11.after += [("md", KINKS_MD), ("code", KINKS_CODE)]
+
+EXPERIMENT_19_V5 = r'''A = mylearn.nn.activations
+if written(lambda: A.softmax([0.0, 1.0])):
+    softmax_19 = A.softmax
+else:                                                    # the experiment does not wait for 17.15
+    softmax_19 = special.softmax
+    print("ℹ️ ta softmax (17.15) n'est pas encore écrite : l'expérience utilise celle de SciPy.")
+table_19 = {T: np.asarray(softmax_19(SCORES_19 / T), dtype=float) for T in TEMPERATURES_19 + [5.0, -1.0]}
+entropy_19 = {T: float(-(p * np.log2(p)).sum()) for T, p in table_19.items()}
+for T in TEMPERATURES_19 + [5.0, -1.0]:
+    print(f"T = {T:5.2f} : p = {np.round(table_19[T], 3).tolist()} · entropy {entropy_19[T]:.3f} bits "
+          f"(maximum log2(5) = {np.log2(5):.3f})")
+fig_19, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(11, 3.6))
+for T in [0.5, 1.0, 5.0]:
+    ax_a.plot(range(5), table_19[T], "o-", label=f"T = {T}")
+ax_a.set_xticks(range(5))
+ax_a.set_xlabel("classe")
+ax_a.set_ylabel("probabilité")
+ax_a.legend()
+ax_b.plot(TEMPERATURES_19, [entropy_19[T] for T in TEMPERATURES_19], "o-")
+ax_b.axhline(np.log2(5) / 2, color="grey", ls="--", label="la moitié du maximum")
+ax_b.set_xscale("log")
+ax_b.set_xlabel("température T (échelle log)")
+ax_b.set_ylabel("entropie (bits)")
+ax_b.legend()
+plt.tight_layout()
+plt.show()
+first_half_19 = next(T for T in TEMPERATURES_19 if entropy_19[T] > np.log2(5) / 2)
+wb.check("17.19a", sharp_19)
+wb.check("17.19b", flat_19)
+wb.check("17.19c", half_19)
+wb.check("17.19d", negative_19)'''
+_MEASURED_19 = {
+    "sharp_19": "bool(table_19[0.5].max() > 0.9)",
+    "flat_19": "bool(table_19[5.0].min() > 0.1)",
+    "half_19": ("first_half_19", 'lambda v: "ABCDEF"[TEMPERATURES_19.index(v)]'),
+    "negative_19": "int(np.argmax(table_19[-1.0]))",
+}
+_EX19 = _BY_ID["17.19"]
+_EX19.after = [(kind, guarded(EXPERIMENT_19_V5, ["sharp_19", "flat_19", "half_19", "negative_19"],
+                              "⏳ Ex 17.19 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+                              measured=_MEASURED_19))
+               if kind == "code" else (kind, text) for kind, text in _EX19.after]
+_EX19.after += [("md", TEMPERATURE_MD), ("code", TEMPERATURE_CODE)]
+_EX19.body = _EX19.body.replace("On calcule $\\mathrm{softmax}(\\mathbf{z}/T)$ avec ta `softmax`,",
+                                "On calcule $\\mathrm{softmax}(\\mathbf{z}/T)$ avec ta `softmax` (celle de SciPy tant que "
+                                "17.15 n'est pas faite),")
+assert "celle de SciPy" in _EX19.body
+
+_BY_ID["17.20"].after = _BY_ID["17.20"].after + [("md", SATURATION_MD), ("code", SATURATION_CODE)]
+
+# ---- 🏆 17.24 prints a diagnosis when it fails (AMÉLIORATIONS §2.12, A4-31) ----
+_EX24 = _BY_ID["17.24"]
+_FAIL_24 = '''            verdict("17.24", test_24 >= 0.97 and mean_24 >= 0.97,
+                    "défi réussi : au moins 0,97 sur le test caché et en moyenne sur quatre autres tirages."
+                    + (" 🌟 Palier atteint : au moins 0,99 sur le test caché." if test_24 >= 0.99 else ""),
+                    "pas encore : il faut au moins 0,97 sur le test caché ET en moyenne sur les quatre autres tirages.")'''
+_REPORT_24 = '''            if test_24 >= 0.97 and mean_24 >= 0.97:
+                verdict("17.24", True, "défi réussi : au moins 0,97 sur le test caché et en moyenne sur quatre autres "
+                        "tirages." + (" 🌟 Palier atteint : au moins 0,99 sur le test caché." if test_24 >= 0.99 else ""), "")
+            else:
+                mlp_24 = fitted_24[-1] if hasattr(fitted_24, "steps") else fitted_24
+                challenge_report(
+                    "17.24", "accuracy (la plus basse du test caché et de la moyenne des quatre tirages)",
+                    min(test_24, mean_24), 0.97, unit="%", train=fitted_24.score(X_24, y_24), val=float(cv_24.mean()),
+                    params={f"couche {k + 1}": W.size + b.size for k, (W, b) in enumerate(zip(mlp_24.coefs_, mlp_24.intercepts_))},
+                    hints=[(not hasattr(fitted_24, "steps"), "standardise les entrées (StandardScaler dans un Pipeline) : les spirales ont des rayons inférieurs à 1"),
+                           (mlp_24.solver != "lbfgs", "sur 800 points, solver=\\"lbfgs\\" converge mieux que adam ou sgd"),
+                           (params_24 < 600, "tu as de la marge sous 2 000 paramètres : élargis les couches cachées")],
+                    advice_overfit="augmente alpha (de 0,01 à 1) pour régulariser",
+                    advice_underfit="plus de neurones, plus d'itérations (max_iter), ou tanh au lieu de logistic",
+                    see="17.20")'''
+for _attr in ("check", "solution"):
+    _text = getattr(_EX24, _attr)
+    assert _FAIL_24 in _text, _attr
+    setattr(_EX24, _attr, _text.replace(_FAIL_24, _REPORT_24))
+
+# ---- part 0 at the end, without the book; 17.Q7 and ✏️ 17.5 optional (A4-21) ----
+for _paper in PAPER:
+    assert "livre" not in " ".join(options for *_, options in _paper.subs), _paper.id
+    if _paper.id in ("17.Q7", "17.5"):
+        _paper.title += " (facultatif)"
+
+PAPER_INTRO = ("## Partie 0 · Tes réponses courtes (quiz, rappels, ✏️ 17.1, 17.2, 17.5 et 17.6, ∂ 17.4 et 🧮 17.8)\n\n"
+               f"{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter, une cellule par exercice ; 17.Q7 et "
+               "✏️ 17.5 (le maxout) sont facultatifs. Fais d'abord les quiz, les rappels et les exercices de "
+               "`02_exercices.md` **sur papier**, dans ta copie de `06_mes_reponses.md`, au fil de la lecture de la "
+               "fiche (la feuille de route dit quand). Reporte ensuite chaque réponse courte ici : **la valeur** que tu "
+               "as trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
+               "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; un "
+               "vrai ou faux : `True` ou `False` ; un choix : la lettre seule, entre guillemets (`\"E\"`) ; plusieurs "
+               "choix ou une suite de codes : les caractères collés, dans l'ordre demandé (`\"XYZ\"`) ; une forme "
+               "NumPy : entre guillemets (`\"(5, 7)\"`) ; plusieurs nombres : une liste (`[4, 7]`). Arrondis comme "
+               "l'énoncé le demande, et seulement à la fin du calcul. Les réponses pas encore remplies affichent ⏳. "
+               "Les questions « dans ta copie », les preuves ∂ 17.3 et 17.7, les démonstrations de ∂ 17.4, la "
+               "réflexion (🗣️ 17.9, 📄 17.10) et l'entretien se corrigent avec `05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 17.", "**17.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+def header_cells(kind: str) -> list:  # noqa: F811  (the V5 version)
+    rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
+    for part in PARTS:
+        for i, ex in enumerate(part.exercises):
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 17.Q1 à 17.Q12, 17.R1 à 17.R3, 17.1, 17.2, 17.4, 17.5, 17.6, 17.8 | tes réponses courtes (en fin "
+                "de notebook ; 17.Q7 et 17.5 facultatifs) | 🧠 🔁 ✏️ ∂ 🧮 | ★ à ★★ | |")
+    if kind == "exercise":
+        title = "# 17 · Fonctions d'activation — notebook d'exercices"
+        how = ("La mise en bouche montre la destination ; les trois manipulations 🎛️ (les coudes après 17.11, la "
+               "température après 17.19, la saturation avant 17.21) se manipulent sans rien écrire ; la partie 0, en "
+               "fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+               "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
+               "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas "
+               "fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section "
+               "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
+               "`04_indices.md`.\n\n"
+               "> Travaille dans **ta copie** (`mon_travail/ch17_activations/03_notebook.ipynb`, créée par "
+               "`python tools/start_chapter.py 17`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
+               "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
+               "`00_setup/COLAB.md` §2.")
+    else:
+        title = "# 17 · Fonctions d'activation — solutions (notebook exécuté)"
+        how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
+               "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). Les manipulations "
+               "montrent ici leur grille fixe.")
+    return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+def build(kind: str) -> list:  # noqa: F811  (the V5 version: mise en bouche first, part 0 last)
+    cells = header_cells(kind)
+    cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
+    cells += teaser_cells()
+    cells += objectives_cell()
+    for part in PARTS:
+        cells += part_cells(part, kind)
+    cells += part0_cells(kind)
+    cells += footer_cells(kind)
+    return cells
 
 
 if __name__ == "__main__":

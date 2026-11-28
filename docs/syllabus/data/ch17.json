@@ -346,6 +346,8 @@
    "title": "Maxout et ReLU bruitée",
    "stars": 1,
    "minutes": 3,
+   "optional": true,
+   "optional_why": "maxout et ReLU bruitée, deux curiosités peu utilisées aujourd'hui, en annexe repliée de la fiche (A4-21)",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -396,7 +398,7 @@
   {
    "id": "17.Q10",
    "type": "🧠",
-   "title": "Reconnaître les courbes de la figure 17.22",
+   "title": "Reconnaître six courbes de la galerie",
    "stars": 1,
    "minutes": 3,
    "gpu": false,
@@ -601,6 +603,8 @@
    "title": "Maxout et ReLU : construire |x|, une cuvette et une bosse",
    "stars": 2,
    "minutes": 20,
+   "optional": true,
+   "optional_why": "le maxout, peu utilisé aujourd'hui, passe en annexe repliée de la fiche (A4-21)",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -878,7 +882,7 @@
   {
    "id": "17.18",
    "type": "🎨",
-   "title": "Reproduire la galerie de la figure 17.22, dérivées comprises",
+   "title": "Reproduire la galerie, dérivées comprises",
    "stars": 2,
    "minutes": 25,
    "gpu": false,
@@ -1419,7 +1423,7 @@
   "GELU et SiLU dans les Transformers"
  ],
  "pro_skill": "Écrire des tests paramétrés (pytest.mark.parametrize) et des tests de propriétés",
- "flashcards": 22,
+ "flashcards": 18,
  "reading_minutes": 145,
  "generation_sessions": 1,
  "notes": "Composition standard : 🔨/📦 = 6 (5 🔨 + 1 📦 scikit-learn, PyTorch n'étant introduit qu'au ch. 20). ⚖️ non pertinent. Maxout, ReLU décalée, bruitée et paramétrique sont couvertes en papier/quiz mais pas dans mylearn (maxout change la forme du tenseur, pas de dérivée élément par élément ; PReLU = leaky_relu à pente apprise). GELU exacte : NumPy n'a pas erf → math.erf vectorisé (bibliothèque standard), plus l'approximation tanh. Toutes les dérivées prennent z (pré-activation) : c'est la convention qu'attend mlp_backward (ch. 18) et le 🐛 17.17 piège la confusion z/a. Deux imprécisions du livre à signaler sans le dénigrer : §17.8 évoque « la fonction d'activation softmax vue plus haut » alors qu'elle n'a pas été présentée, et suggère de comparer des scores bruts comme des probabilités (→ 🧠 17.Q12, ✏️ 17.6 : ce sont les rapports exp(z_i − z_j) qui comptent). Le 🏆 utilise MLPClassifier (seules activations disponibles : identity, logistic, tanh, relu) ; seuil de 97 % sur make_spirals à calibrer. get_activation fournit les couples (f, f') utilisés aux ch. 18-20. Le ch. 13 a fourni logistic.sigmoid (sans exercice) et fait coder naive_bayes ; activations.sigmoid, codée ici, en est la version numériquement stable.logsumexp : nn/activations.py peut les réutiliser par import relatif (from ..logistic import sigmoid) ; l'apport ici est la famille complète, les dérivées et la Jacobienne."

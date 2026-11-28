@@ -33801,7 +33801,7 @@
       "hash": "c31a977c6099c2e6bf8202193f25ade404438f2f49942a6aa0e53cb2399f739e",
       "kind": "bool",
       "mistakes": {
-        "9a34e1c680658a0d16ebce6ce28466cc5558dda78aa30d022dc113c978b36560": "un maximum de droites peut-il monter puis redescendre ? Relis le §17.5 sur la convexité"
+        "9a34e1c680658a0d16ebce6ce28466cc5558dda78aa30d022dc113c978b36560": "un maximum de droites peut-il monter puis redescendre ? Relis l'annexe sur le maxout (sa convexité)"
       },
       "source": "chapitres/ch17_activations/05_solutions.ipynb"
     },
@@ -33813,7 +33813,7 @@
       "magnitude": 0,
       "mistakes": {
         "5d4b7fa88ebbe60ddff534279ec70c3e7632eec170256cb0d0aab11949c7b62f": "c'est le rapport des scores bruts 0,8 / 0,1 ; après softmax, le rapport vaut e^(z_C − z_B)",
-        "7961f871dd4d6ec23062460a98467acddac3e53500d4f439be058abf9e9113d4": "c'est la conclusion du livre ; refais le calcul",
+        "7961f871dd4d6ec23062460a98467acddac3e53500d4f439be058abf9e9113d4": "1,99, c'est « un peu moins de 2 » : refais le calcul de e^(z_C − z_B)",
         "ba623f59d66d8787c54119cdd9dd79fe85b72cc298bab8b1fea1807749a87cde": "c'est e^(z_B − z_C), le rapport inverse",
         "e92cca71ab728a3bac5a69117eda7bb04ca2c4bb26be7f9e2a8ab2be31665ee8": "c'est l'écart des scores ; le rapport des probabilités vaut e^(z_C − z_B)"
       },
@@ -34294,7 +34294,7 @@
         "782ef0716ef517f694e48178c9d443dee2938671133990151f1fdc54b216e7be": "relis l'élément 5 : ReLU a-t-elle un coude ?",
         "8d1636c381d2fee095b5b394b89027f1ecae41f1028439287fa58b975d461072": "relis l'élément 6 : deux morceaux qui suivent la même formule forment-ils une seule droite ?",
         "f152adb3bf85d1392f9b8158517e3f3f26b730c3ff3ea594defaf1e40eec36be": "relis l'élément 4 : la valeur absolue a-t-elle un coude ?",
-        "fbcbd2b4a02db88d10684cfbc67d03f136563b5929caba9665853fb96b9b3d67": "relis l'élément 2 : une droite qui ne passe pas par l'origine est-elle « linéaire » au sens du livre ?"
+        "fbcbd2b4a02db88d10684cfbc67d03f136563b5929caba9665853fb96b9b3d67": "relis l'élément 2 : une droite qui ne passe pas par l'origine est-elle « linéaire » au sens de la fiche ?"
       },
       "source": "chapitres/ch17_activations/05_solutions.ipynb"
     },
@@ -34348,7 +34348,7 @@
       "magnitude": 0,
       "mistakes": {
         "33567c56c4e665bfc0d05c725039d73ed4d616bb689dbfb2f42483a93ce6727a": "la marche unité vaut 0 ou 1",
-        "4352e11ceb3ec9915f3c94d181e3d99c33f02a2c25489e2cdde39dfe0ddccd61": "relis la convention du livre au seuil (le point plein) : quel côté l'emporte ?"
+        "4352e11ceb3ec9915f3c94d181e3d99c33f02a2c25489e2cdde39dfe0ddccd61": "relis la convention de ta librairie au seuil : quel côté l'emporte ?"
       },
       "sign": 1,
       "source": "chapitres/ch17_activations/05_solutions.ipynb"
@@ -34402,7 +34402,7 @@
       "hash": "a133226f8af98d2b5e3f96b917edc35ead5a25c4e9e22ea07fa37ec2de31e2da",
       "kind": "str",
       "mistakes": {
-        "0c950f1e866103b1f9034821b1167c7ed0fcbb8eb6f053baca97c144b8d3b60f": "relis l'encadré « Le livre, corrigé » du §17.5 : tirée au hasard, ou apprise ?",
+        "0c950f1e866103b1f9034821b1167c7ed0fcbb8eb6f053baca97c144b8d3b60f": "relis le ⚠️ sur la PReLU au §17.5 : tirée au hasard, ou apprise ?",
         "7be37b66bca9fef933f1016a5fc3b384bc43e3c68b4e864d92c4dfbaa47ff219": "le coude d'une PReLU reste en 0",
         "dd6ef6353c7f865842c4f40e49c5a7c444b13a37769afe630a8f265910ce26ca": "la pente des z positifs reste 1"
       },

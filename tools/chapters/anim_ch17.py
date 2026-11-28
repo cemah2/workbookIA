@@ -5,7 +5,7 @@
   number of the neuron that makes it (its pre-activation changes sign there), and, dashed, the SAME weights without
   activation: a straight line whatever n.
 - ``anim_saturation.gif`` (A4-05): the pre-activations z of a sigmoid layer get wider (standard deviation 0,3 to
-  10). Left, their histogram under the sigmoid, the saturated zone (σ′ < 0,05) shaded; right, the histogram of the
+  7). Left, their histogram under the sigmoid, the saturated zone (σ′ < 0,05) shaded; right, the histogram of the
   slopes σ′(z), the share under 0,05 and the product of the mean slope over ten layers.
 - ``jacobienne.png`` (A4-28): nudge one logit of a softmax of three classes: its probability goes up, the two others
   go down by as much; then the 3 × 3 Jacobian, each row summing to 0.
@@ -119,12 +119,12 @@ def _draw_kinks(axes, t: int) -> None:
 
 
 def anim_coudes(out) -> None:
-    anim.gif(out / "anim_coudes.gif", _draw_kinks, frames=12, fps=1.5, hold_last=2.5, size=(720, 400),
+    anim.gif(out / "anim_coudes.gif", _draw_kinks, frames=12, fps=2, hold_last=2.0, size=(720, 400),
              setup=_kinks_setup)
 
 
 # ---------------------------------------------------------------------------------------------- saturation
-SPREADS = [0.3, 0.6, 1.0, 1.5, 2.5, 3.5, 5.0, 7.0, 10.0]
+SPREADS = [0.3, 0.6, 1.0, 1.5, 2.5, 3.5, 5.0, 7.0]
 N_Q = 4000
 QUANTILES = special.ndtri((np.arange(N_Q) + 0.5) / N_Q)    # deterministic « samples » of N(0, 1)
 
@@ -150,15 +150,15 @@ def _draw_saturation(axes, t: int) -> None:
     flat = float(np.mean(slope < 0.05))
     mean_slope = float(slope.mean())
     # left: z under the sigmoid
-    ax.set_xlim(-16, 16)
+    ax.set_xlim(-20, 20)
     ax.set_ylim(0, 1.05)
-    ax.axvspan(-16, -EDGE, color=PINK, alpha=0.35, lw=0)
-    ax.axvspan(EDGE, 16, color=PINK, alpha=0.35, lw=0)
-    counts, edges = np.histogram(np.clip(z, -15.99, 15.99), bins=64, range=(-16, 16))
+    ax.axvspan(-20, -EDGE, color=PINK, alpha=0.35, lw=0)
+    ax.axvspan(EDGE, 20, color=PINK, alpha=0.35, lw=0)
+    counts, edges = np.histogram(z, bins=80, range=(-20, 20))       # the 0,4 % beyond ±20 (spread 7) are not drawn
     ax.bar(edges[:-1], counts / counts.max() * 0.95, width=edges[1] - edges[0], align="edge", color=BLUE, alpha=0.85)
-    zz = np.linspace(-16, 16, 641)
+    zz = np.linspace(-20, 20, 801)
     ax.plot(zz, special.expit(zz), color=INK, lw=1.8)
-    ax.text(15.5, 0.06, "σ(z)", ha="right", fontsize=9.5)
+    ax.text(19.5, 0.9, "σ(z)", ha="right", va="top", fontsize=9.5)
     ax.set_yticks([0, 0.5, 1])
     ax.set_yticklabels(["0", "0,5", "1"])
     ax.set_xlabel("pré-activation z (rose : σ′(z) < 0,05)")
@@ -183,7 +183,7 @@ def _draw_saturation(axes, t: int) -> None:
 
 
 def anim_saturation(out) -> None:
-    anim.gif(out / "anim_saturation.gif", _draw_saturation, frames=len(SPREADS), fps=1.25, hold_last=2.5,
+    anim.gif(out / "anim_saturation.gif", _draw_saturation, frames=len(SPREADS), fps=1.5, hold_last=2.0,
              size=(720, 330), setup=_sat_setup)
 
 
@@ -262,17 +262,17 @@ def fig_tree(save) -> None:
                   (5.55, "multi-classe :\nsoftmax\n(dans la loss\nen PyTorch)")]
     for x, text in leaves_out:
         box(x, 1.55, text, answer, 8.6)
-        arrow((2.9, 3.05), (x, 2.3))
+        arrow((2.9, 3.05), (x, 2.05))
     leaves_hidden = [(7.6, "MLP, CNN :\nReLU + He\n(leaky ou ELU si\ndes neurones meurent)"),
                      (9.75, "Transformer :\nGELU, ou SwiGLU\n(SiLU)"),
                      (11.65, "LSTM, GRU :\nσ dans les portes,\ntanh pour l'état")]
     for x, text in leaves_hidden:
         box(x, 1.55, text, answer, 8.6)
-        arrow((9.3, 3.05), (x, 2.4))
+        arrow((9.3, 3.05), (x, 2.05))
     arrow((5.4, 4.75), (3.6, 3.95), "la dernière", "left")
     arrow((6.6, 4.75), (8.6, 3.95), "les autres", "right")
     ax.text(6.0, 0.15, "La sortie se choisit d'après la tâche, les couches cachées d'après le réseau ; ensuite, la "
-            "validation tranche (📦 17.20).", ha="center", fontsize=9, color=MUTED, style="italic")
+            "validation tranche (exercice 17.20).", ha="center", fontsize=9, color=MUTED, style="italic")
     ax.set_xlim(-0.7, 12.7)
     ax.set_ylim(-0.1, 5.5)
     ax.set_title("Quelle activation ? Deux questions suffisent pour partir", fontsize=11.5)

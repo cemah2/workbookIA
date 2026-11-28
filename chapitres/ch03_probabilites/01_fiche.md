@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir lire une probabilité conditionnelle sans la retourner par erreur, construire une matrice de confusion et en tirer la mesure qui répond à la question posée, avec des fonctions que tu as écrites toi-même. **Temps :** ≈ 19 h, soit 8 séances de 2 h 30 ; parcours rapide ≈ 10 h.
+**Objectif en une phrase :** savoir lire une probabilité conditionnelle sans la retourner par erreur, construire une matrice de confusion et en tirer la mesure qui répond à la question posée, avec des fonctions que tu as écrites toi-même. **Temps :** ≈ 16 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 8,5 h.
 
 1. ☐ **Lis** §3.1 à §3.6 (fléchettes, conditionnelle, jointe, tables) → quiz Q1 à Q5, rappels R1 à R3 → papier ✏️ 3.1, 3.3, ∂ 3.4 → notebook partie A (3.12 à 3.14) ; manipule les deux disques après 3.13.
 2. ☐ **Lis** §3.7.1 à §3.7.11 (matrice de confusion et mesures) → quiz Q6 à Q11, papier 3.2, 3.5, ∂ 3.8, oral 3.9 → notebook partie B (3.15 à 3.19 : `mylearn.metrics`).

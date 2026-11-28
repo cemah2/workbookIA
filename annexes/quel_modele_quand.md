@@ -8,6 +8,7 @@
 |---|---|---|
 | [Quel regroupement ?](#regroupement) | ch. 7 | un algorithme de clustering, ou pas de clustering du tout |
 | [Quel modèle supervisé ?](#supervise) | ch. 15 (partie III) | le premier classifieur à essayer, avant de comparer en validation croisée |
+| [Quelle activation ?](#activation) | ch. 17 (partie IV) | l'activation de la sortie d'après la tâche, celle des couches cachées d'après le réseau |
 
 <a id="regroupement"></a>
 
@@ -39,3 +40,20 @@
 **Toujours** : une baseline (`DummyClassifier`, régression logistique standardisée) et une validation croisée sur **les mêmes folds** pour tous les candidats (ch. 8, 📦 15.27) ; l'arbre dit quoi essayer en premier, la mesure tranche. Le tableau « Quel classifieur quand ? » de la synthèse du checkpoint III détaille les hypothèses, la mémoire et les hyperparamètres de chaque modèle.
 
 **Les pièges qui font mentir l'arbre** : comparer des modèles sur des folds différents ; régler un modèle et laisser les autres par défaut ; juger un problème déséquilibré à l'accuracy (ch. 15, §15.14) ; oublier la mise à l'échelle avant un kNN ou un SVM (le ch. 15, 📦 15.27, mesure la chute).
+
+<a id="activation"></a>
+
+## 3. Quelle activation ? (ch. 17)
+
+![Arbre « quelle activation ? » : la couche de sortie se choisit d'après la tâche (identité, softplus, sigmoïde par classe, softmax), une couche cachée d'après le réseau (ReLU avec He, GELU ou SwiGLU, sigmoïde et tanh dans les portes)](../chapitres/ch17_activations/figures/arbre_activations.png)
+
+*À regarder : la première question sépare la sortie, où la tâche décide, des couches cachées, où le type de réseau décide.*
+
+1. **La couche de sortie ?** La tâche décide : **identité** pour une régression (n'importe quel réel) ; **softplus** (ou l'exponentielle) pour une quantité positive ; **une sigmoïde par classe** pour une classification binaire ou multi-étiquette (des probabilités indépendantes) ; **softmax** pour une classification multi-classe (une seule classe vraie), calculée en PyTorch **dans la loss** (`nn.CrossEntropyLoss` reçoit les logits).
+2. **Une couche cachée d'un MLP ou d'un CNN ?** **ReLU**, avec l'initialisation de He (ch. 16) ; une leaky ReLU ou une ELU si des neurones meurent (🔬 16.23).
+3. **Un Transformer ?** **GELU**, ou un bloc **SwiGLU** (SiLU), comme les modèles publiés (ch. 24, bonus B3).
+4. **Un réseau récurrent (LSTM, GRU) ?** La **sigmoïde** dans les portes, **tanh** pour l'état (ch. 22).
+
+**Toujours** : la loss va avec la sortie (erreur quadratique, cross-entropy binaire, cross-entropy) ; l'arbre dit quoi essayer en premier, la validation tranche (📦 17.20 compare les quatre activations de scikit-learn sur deux problèmes).
+
+**Les pièges qui font mentir l'arbre** : une softmax en plus devant `nn.CrossEntropyLoss` (l'entraînement traîne sans erreur) ; une softmax sur une tâche multi-étiquette ; des sigmoïdes empilées dans les couches cachées d'un réseau profond (saturation, 🔬 17.23) ; ReLU avec l'initialisation de Glorot sur beaucoup de couches.

@@ -402,6 +402,21 @@ def test_converted_sheet_shows_an_image_before_its_first_formula(chapters, cid):
 
 
 @pytest.mark.parametrize("cid", CONVERTED)
+def test_converted_sheet_gives_one_duration(chapters, cid):
+    """The « Feuille de route » repeats the « Temps total estimé » of the header (VL V4: 18 h in the header, 22 h
+    three lines below, after the book reading left the time)."""
+    import re
+
+    path = ROOT / "chapitres" / chapters[cid]["dir"] / "01_fiche.md"
+    text = path.read_text(encoding="utf-8")
+    header = re.search(r"\*\*Temps total estimé\*\* \| ≈ ([\d,]+) h", text)
+    road = re.search(r"\*\*Temps :\*\* ≈ ([\d,]+) h", text)
+    if header and road:
+        assert header.group(1) == road.group(1), (
+            f"{path.relative_to(ROOT)}: expected the « Feuille de route » to say ≈ {header.group(1)} h, as the header "
+            f"(« Temps total estimé »), got ≈ {road.group(1)} h")
+
+@pytest.mark.parametrize("cid", CONVERTED)
 def test_converted_chapter_has_its_flashcards(chapters, cid):
     problems = check_flashcards(ROOT / "chapitres" / chapters[cid]["dir"] / "flashcards.csv", cid)
     assert not problems, "\n".join(problems)

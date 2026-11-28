@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir calculer une pente et un gradient, à la main et sur ordinateur, les lire sur une courbe ou une carte, et faire descendre une fonction pas à pas en choisissant le learning rate. **Temps :** ≈ 14 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 6,5 h.
+**Objectif en une phrase :** savoir calculer une pente et un gradient, à la main et sur ordinateur, les lire sur une courbe ou une carte, et faire descendre une fonction pas à pas en choisissant le learning rate. **Temps :** ≈ 12 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 5,5 h.
 
 1. ☐ **Lis** §5.1 à §5.3 (fonctions, extrema, dérivée, suivre la pente) → quiz Q1 à Q6 et Q9, rappels R1 à R3 → papier ✏️ 5.1, 5.3, 5.4, les questions 1 à 6 de ∂ 5.6.
 2. ☐ **Notebook**, partie A (5.11 à 5.14) : tes dérivées numériques, la prédiction 🔮 5.12 **avant** de lire « Les arrondis et le choix du pas » ; puis lis cette section, fais la question 7 de ∂ 5.6, et termine la partie A.

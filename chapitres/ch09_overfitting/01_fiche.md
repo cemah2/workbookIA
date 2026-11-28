@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** diagnostiquer l'underfitting et l'overfitting sur des courbes, et régler la capacité d'un modèle (degré, pénalité, durée d'entraînement) par validation. **Temps :** ≈ 17 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 11 h.
+**Objectif en une phrase :** diagnostiquer l'underfitting et l'overfitting sur des courbes, et régler la capacité d'un modèle (degré, pénalité, durée d'entraînement) par validation. **Temps :** ≈ 15 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 10 h.
 
 1. ☐ **Lis** §9.1 et §9.2 → quiz Q1 à Q3, rappel R2 → papier ✏️ 9.1 → **notebook** 📦 9.12 puis 🔮 9.13, **avant** de lire §9.3 : le 🔮 te fait prédire ce que la suite explique.
 2. ☐ **Lis** §9.3 et §9.4 → quiz Q4 à Q6, rappel R1 → papier ∂ 9.2, ✏️ 9.5, 📈 9.9, ⚖️ 9.10 → notebook, partie A (9.14 à 9.17).

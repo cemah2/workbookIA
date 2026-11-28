@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** mesurer honnêtement ce que vaut un modèle sur des données qu'il n'a jamais vues, et savoir quand un score ment. **Temps :** ≈ 16 h, soit 6 à 7 séances de 2 h 30 ; parcours rapide ≈ 11 h.
+**Objectif en une phrase :** mesurer honnêtement ce que vaut un modèle sur des données qu'il n'a jamais vues, et savoir quand un score ment. **Temps :** ≈ 15 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 10 h.
 
 1. ☐ **Lis** §8.1 et §8.2 → quiz Q1, Q2, rappel R2 → **notebook** 8.11 puis le 🔮 8.12, **avant** §8.2.1 → **lis** §8.2.1 et §8.3 → quiz Q3 à Q6 → papier ✏️ 8.1 a) et b), 8.3 → notebook, fin de la partie A (8.13 à 8.15).
 2. ☐ **Lis** §8.4 → quiz Q7 et Q8, rappels R1 et R3 → papier ✏️ 8.1 c) à e), 8.2, ∂ 8.6, oral 🗣️ 8.7 → notebook partie B (8.16 à 8.20 ; le 🔮 8.17, puis l'optimisme à manipuler).

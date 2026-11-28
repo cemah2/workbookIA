@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** comprendre ce qu'un modèle peut apprendre, en programmer un qui apprend par essais (le bandit manchot), et savoir quand une conclusion tirée de données tient. **Temps :** ≈ 12,5 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 6,7 h. La section 11.7 se lit juste après 11.2 : on apprend par essais avant de parler logique.
+**Objectif en une phrase :** comprendre ce qu'un modèle peut apprendre, en programmer un qui apprend par essais (le bandit manchot), et savoir quand une conclusion tirée de données tient. **Temps :** ≈ 13 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 6,5 h. La section 11.7 se lit juste après 11.2 : on apprend par essais avant de parler logique.
 
 1. ☐ **Joue** la mise en bouche du notebook (15 min) : un bandit à trois bras, à la main, avant toute formule.
 2. ☐ **Lis** §11.1, §11.2 et §11.7 → quiz Q1 à Q5, rappel R1 → papier ✏️ 11.1, ∂ 11.2, ✏️ 11.7, 11.8 et 📈 11.10.

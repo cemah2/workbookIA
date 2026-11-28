@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir résumer des données, tirer au hasard de façon reproductible, mesurer l'incertitude d'une moyenne et dire si deux variables sont liées, avec des fonctions que tu as écrites toi-même. **Temps :** ≈ 18 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 9 h.
+**Objectif en une phrase :** savoir résumer des données, tirer au hasard de façon reproductible, mesurer l'incertitude d'une moyenne et dire si deux variables sont liées, avec des fonctions que tu as écrites toi-même. **Temps :** ≈ 15 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 7,5 h.
 
 1. ☐ **Lis** §2.1 à §2.3 (centre, dispersion, lois) → quiz Q1 à Q7, rappels R1 à R3 → papier ✏️ 2.1 à 2.5.
 2. ☐ **Notebook**, partie A (2.13 à 2.18) : `mylearn.stats` résume les manchots ; manipule la cloche μ/σ avant 2.18.

@@ -184,7 +184,7 @@ predict(x):
 
 ## 14.5 · Les forêts aléatoires, et ExtraTrees ⏩
 
-*L'ancien §14.6 (ExtraTrees) est fondu ici : la fiche passe du §14.5 au §14.7, d'où le saut de numéro (correspondance dans l'annexe repliée en fin de fiche).*
+*Le §14.6 (ExtraTrees) est fondu ici, d'où le saut du §14.5 au §14.7.*
 
 **Décorréler les arbres.** Pour réduire la corrélation $\rho$ entre les arbres d'un bagging, la **forêt aléatoire** (*random forest*, Breiman, 2001) ajoute un second tirage, à **chaque nœud** : au lieu de chercher le meilleur split parmi les $p$ features, l'arbre n'en examine qu'un petit nombre, tirées **sans remise**, et garde la meilleure ; au nœud suivant, il tire un nouveau sous-ensemble (on parle de *feature bagging*). Une feature très forte ne peut plus s'imposer à la racine de tous les arbres : quand elle n'est pas tirée, l'arbre en essaie une autre, et les arbres deviennent plus différents. Chaque arbre est un peu moins bon, mais leur moyenne est meilleure.
 

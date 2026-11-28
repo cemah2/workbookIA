@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir retourner une probabilité conditionnelle (du « test positif sachant malade » au « malade sachant test positif »), enchaîner des observations sans que le calcul s'effondre, et dire à quel point on est sûr du résultat. **Temps :** ≈ 16 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 7,5 h.
+**Objectif en une phrase :** savoir retourner une probabilité conditionnelle (du « test positif sachant malade » au « malade sachant test positif »), enchaîner des observations sans que le calcul s'effondre, et dire à quel point on est sûr du résultat. **Temps :** ≈ 13 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 5,5 h.
 
 1. ☐ **Lis** §4.1 à §4.4.2 (les deux écoles, le mur, la règle et ses quatre termes) → quiz Q1 à Q7, rappels R2 et R3 → papier ✏️ 4.1 à 4.3.
 2. ☐ **Notebook**, partie A (4.12 à 4.15) : la prédiction 🔮 4.12 **avant** de lire le §4.6.2, puis `evidence`, `bayes_posterior` et Bayes chez les manchots.

@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** comprendre qu'un neurone est une somme pondérée suivie d'une décision, donc une frontière droite, et le programmer, avec la règle qui apprend ses poids. **Temps :** ≈ 12,5 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 7 h.
+**Objectif en une phrase :** comprendre qu'un neurone est une somme pondérée suivie d'une décision, donc une frontière droite, et le programmer, avec la règle qui apprend ses poids. **Temps :** ≈ 12 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 6 h.
 
 1. ☐ **Lis** §10.1 à §10.3 → quiz Q1, Q2, Q4 → oral 🗣️ 10.8.
 2. ☐ **Lis** §10.3.1, puis « À l'entrée : le biais » (§10.3.3) → **notebook 10.12** (10 min : ton premier ✅) → quiz Q5, Q6, rappels R2 et R3 → papier ✏️ 10.1, 10.3, ∂ 10.4, ✏️ 10.6.

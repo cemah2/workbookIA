@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir découper un espace de features en régions (et choisir où passe la frontière quand les classes se mêlent), puis regrouper des données sans labels avec un k-means que tu as écrit, en sachant quand il ment. **Temps :** ≈ 20 h, soit 8 séances de 2 h 30 ; parcours rapide ≈ 13 h.
+**Objectif en une phrase :** savoir découper un espace de features en régions (et choisir où passe la frontière quand les classes se mêlent), puis regrouper des données sans labels avec un k-means que tu as écrit, en sachant quand il ment. **Temps :** ≈ 17 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 11 h.
 
 1. ☐ **Lis** §7.1 à §7.3 (classes, frontières, seuil) → **notebook 7.11** (15 min : ton premier ✅) → quiz Q1 à Q5, vérifiés tout de suite dans la partie 0 du notebook (chaque cellule se vérifie seule), rappel R2, cas ⚖️ 7.10.
 2. ☐ **Lis** §7.4 (un-contre-tous, un-contre-un) → quiz Q6, Q7, papier ✏️ 7.1 et 7.2.

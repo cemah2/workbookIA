@@ -181,7 +181,7 @@ Avec $n$ exemples et $K$ classes, les trois méthodes renvoient :
 
 ## 15.5 · Clustering, PCA, ensembles : ce que tu as déjà codé
 
-*Les anciens §15.7 et §15.8 sont fondus ici : la fiche passe du §15.6 au §15.9, d'où le saut de numéro (correspondance dans l'annexe repliée en fin de fiche).*
+*Les §15.7 et §15.8 sont fondus ici, d'où le saut du §15.6 au §15.9.*
 
 Tu as écrit le k-means (ch. 7), la PCA (ch. 12) et les ensembles (ch. 14) : dans scikit-learn, ce sont des estimateurs comme les autres. Un tableau, trois pièges.
 
@@ -315,7 +315,7 @@ search.score(X_test, y_test)                 # le test, une seule fois, à la fi
 
 ### 15.9.4 · La recherche aléatoire
 
-`RandomizedSearchCV` s'emploie comme `GridSearchCV`, avec deux différences : on lui donne `param_distributions` au lieu de `param_grid`, et `n_iter`, le nombre de combinaisons à essayer (10 par défaut). Pour chaque hyperparamètre, on donne soit une **liste** (une valeur tirée uniformément dans la liste), soit une **distribution** de `scipy.stats`, dans laquelle il tire une valeur nouvelle à chaque essai. Avec des listes seulement, les combinaisons sont tirées **sans remise** (si `n_iter` dépasse leur nombre, un `UserWarning` le dit et la recherche n'essaie que les combinaisons qui existent) ; dès qu'une entrée est une distribution, même discrète (`randint`), **avec remise** : des doublons deviennent possibles. Fixe `random_state`.
+`RandomizedSearchCV` s'emploie comme `GridSearchCV`, avec deux différences : on lui donne `param_distributions` au lieu de `param_grid`, et `n_iter`, le nombre de combinaisons à essayer (10 par défaut). Pour chaque hyperparamètre, on donne soit une **liste** (une valeur tirée uniformément dans la liste), soit une **distribution** de `scipy.stats`, dans laquelle il tire une valeur nouvelle à chaque essai. Avec des listes seulement, les combinaisons sont tirées **sans remise** (si `n_iter` dépasse leur nombre : un `UserWarning`, et seulement ces combinaisons) ; dès qu'une entrée est une distribution, même discrète (`randint`), **avec remise** : des doublons deviennent possibles. Fixe `random_state`.
 
 ```python
 from scipy.stats import loguniform, randint
@@ -575,7 +575,7 @@ L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class Mo
 
 ## Guide de lecture et de travail
 
-**Lecture.** Les sections marquées ⏩ sont celles du **parcours rapide** (§15.2 à §15.4, §15.6, §15.9 à §15.9.3, §15.9.5 à §15.9.7, §15.10, §15.12 à §15.15 : le mini-projet MP3 s'appuie sur les trois dernières) ; les autres parcours lisent toute la fiche. Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et garde la documentation de scikit-learn 1.6 ouverte dans un onglet pendant le notebook.
+**Lecture.** Les sections marquées ⏩ sont celles du **parcours rapide** (§15.2 à §15.4, §15.6, §15.9 à §15.9.3, §15.9.5 à §15.9.7, §15.10, §15.12 à §15.15) ; les autres parcours lisent toute la fiche. Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et garde la documentation de scikit-learn 1.6 ouverte dans un onglet pendant le notebook.
 
 **Parcours rapide.** Tous les quiz et les trois rappels, les exercices 15.1 et 15.2, l'oral 🗣️ 15.6 et le cas ⚖️ 15.7, puis, dans le notebook, 15.9, 15.10, 15.12, 15.17, 15.18, 15.22, 15.24, 15.25, 15.26, 15.28 et 15.30, sans oublier les cinq questions d'entretien. **Parcours maths** et **parcours code** : la liste exacte est dans `docs/PARCOURS.md`. Si tu sautes un exercice dont un autre a besoin, lis son corrigé.
 

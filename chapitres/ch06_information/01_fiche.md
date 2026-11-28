@@ -12,7 +12,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir compter l'information en bits, construire un code qui s'approche de l'entropie, et chiffrer ce que coûte un modèle qui se trompe de distribution (cross-entropy, KL), parce que c'est la loss de presque tout ce que tu entraîneras. **Temps :** ≈ 17 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 7,5 h.
+**Objectif en une phrase :** savoir compter l'information en bits, construire un code qui s'approche de l'entropie, et chiffrer ce que coûte un modèle qui se trompe de distribution (cross-entropy, KL), parce que c'est la loss de presque tout ce que tu entraîneras. **Temps :** ≈ 15 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 6,5 h.
 
 1. ☐ **Lis** §6.1 à §6.5 (surprise, bit, −log₂ p, codes de longueur fixe) → quiz Q1 à Q6, rappels R1 à R3 → papier ✏️ 6.1 et 6.2.
 2. ☐ **Lis** §6.6 et §6.7 (codes adaptatifs, Huffman, entropie) → quiz Q7 à Q9, papier 6.3, 6.4, 6.6, oral 6.9 → **notebook**, partie A (6.12 à 6.15) : manipule l'entropie d'une pièce avant 6.12.
