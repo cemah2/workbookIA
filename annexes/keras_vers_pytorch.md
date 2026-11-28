@@ -1,6 +1,6 @@
 # De Keras 2 à PyTorch (et à Keras 3)
 
-*Une table de correspondance pour qui lit du code Keras 2 (2017-2019) : dans les livres et tutoriels de ces années-là, dans de vieux dépôts, dans un projet à reprendre. Les fiches des ch. 23 et 24 enseignent la notion et sa version PyTorch ; tout ce qui n'existe que parce que Keras 2 l'écrivait ainsi est ici (`docs/AMELIORATIONS.md` §2.11).*
+*Une table de correspondance pour qui lit du code Keras 2 (2017-2019) : dans les livres et tutoriels de ces années-là, dans de vieux dépôts, dans un projet à reprendre. Les fiches des ch. 23 et 24 enseignent la notion et sa version PyTorch ; tout ce qui n'existe que parce que Keras 2 l'écrivait ainsi est ici.*
 
 **Mode d'emploi.** Cherche l'appel Keras 2 dans la première colonne (Ctrl + F) ; la deuxième donne l'équivalent PyTorch du workbook, la troisième ce qu'il est devenu dans Keras 3 (multi-backend : JAX, TensorFlow ou PyTorch, depuis novembre 2023), la dernière la section de fiche qui enseigne la notion. Les versions citées sont celles du workbook (PyTorch 2.11, torchvision 0.26, BIBLE §21).
 

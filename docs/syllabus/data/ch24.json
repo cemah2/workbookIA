@@ -1016,7 +1016,7 @@
    ],
    "check": "manual",
    "optional": true,
-   "optional_why": "max-norm, technique de 2014 que PyTorch n'a pas : pour lire les articles d'époque"
+   "optional_why": "max-norm, technique de 2014 que PyTorch n'a pas : pour lire les articles de 2014 à 2016"
   },
   {
    "id": "24.14",

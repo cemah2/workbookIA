@@ -171,7 +171,7 @@ Un dataset de séquences a **trois** axes, rangés en `(échantillons, pas de te
 
 ![Deux séquences de trois pas en (N, T, D) ; permute(1, 0, 2) donne une ligne par pas où chaque séquence garde sa couleur ; reshape(3, 2, D) mélange les pas des deux séquences](figures/permute_reshape.png)
 
-*À regarder : la colonne de droite ; sa ligne [1] contient le dernier pas de la séquence 0 et le premier de la séquence 1, un « pas de temps » qui n'existe pas. Le ch. 23 (§23.5.1) anime le même piège.*
+*À regarder : la colonne de droite ; sa ligne [1] contient le dernier pas de la séquence 0 et le premier de la séquence 1, un « pas de temps » qui n'existe pas. Le même piège, animé : [le GIF du ch. 23](../ch23_pytorch_1/figures/anim_reshape_permute.gif) (§23.5.1).*
 
 **Séquences et temps.** Les « pas de temps » ne sont pas forcément du temps : les caractères d'un texte forment aussi une séquence. Avec des séries **temporelles**, l'ordre impose en plus des règles de validation (§22.10).
 

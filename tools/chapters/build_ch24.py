@@ -71,7 +71,7 @@ def lstm_layer_params(d_in, h):
 # Recall 24.R3: logits of three tokens
 Z_R3 = np.array([2.0, 1.0, 0.0])
 
-# Ex 24.2: the book's pooling CNN on MNIST (fig. 24.31), in PyTorch
+# Ex 24.2: a pooling CNN on MNIST, in PyTorch
 P_CONV1, P_CONV2 = conv_params(1, 30, 5), conv_params(30, 16, 3)
 N_FLAT = 16 * 7 * 7
 P_DENSE = dense(N_FLAT, 128) + dense(128, 64) + dense(64, 10)
@@ -114,7 +114,7 @@ PAPER = [
          r'''mistakes={"si le meilleur réglage de A dépend de B, régler A une seule fois suffit-il ?": True}'''),
         ("e", LETTER, '"C"',
          r'''mistakes={"les objectifs se contredisent souvent : on ne peut pas tous les servir à la fois": "A",
-          "le livre cherche un réglage assez bon, pas le meilleur exact": "B",
+          "on cherche un réglage assez bon, pas le meilleur exact": "B",
           "changer plusieurs choses à la fois empêche de savoir laquelle a agi": "D"}'''),
     ]),
     Paper("24.Q2", "Taille de batch : bruit, overfitting et temps", [
@@ -142,7 +142,7 @@ PAPER = [
         ("b", DEC1, "0.3",
          r'''decimals=1, mistakes={"p est la probabilité de mettre à zéro, pas de garder": 0.7, "une fraction entre 0 et 1, pas un pourcentage": 30}'''),
         ("c", LETTER, '"C"',
-         r'''mistakes={"relis l'encadré « Le livre, corrigé » : le masque ne dure pas une epoch": "A",
+         r'''mistakes={"relis le piège du §24.2.6 : le masque ne dure pas une epoch": "A",
           "chaque exemple du mini-batch a son propre masque": "B",
           "un masque fixe éteindrait toujours les mêmes neurones : ce serait un réseau plus petit": "D"}'''),
         ("d", DEC1, "2.0 / (1 - 0.2)",
@@ -166,15 +166,15 @@ PAPER = [
         ("d", TF, "True",
          r'''mistakes={"relis ce que scikit-learn fait d'un cv entier quand l'estimateur est un classifieur (ch. 15)": False}'''),
         ("e", LETTER, '"C"',
-         r'''mistakes={"relis les scores du livre aux §24.3.2 et §24.3.3 de la fiche": "A",
-          "compare les deux scores du livre, avec et sans normalisation": "B"}'''),
+         r'''mistakes={"relis la fin du §24.3.3 de la fiche : des pixels déjà divisés par 255": "A",
+          "avec des pixels déjà divisés par 255, la normalisation change-t-elle beaucoup ?": "B"}'''),
     ]),
     Paper("24.Q5", "🕰️ KerasClassifier, grille, hasard ou zoom : chercher des hyperparamètres", [
         ("a", LETTER, '"C"',
          r'''mistakes={"KerasClassifier a été retiré de Keras et n'a jamais enveloppé de réseau PyTorch": "A",
           "MLPClassifier est le réseau de scikit-learn, pas ton nn.Module": "B",
           "un estimateur n'est qu'un objet qui suit quelques conventions": "D"}'''),
-        ("b", WHOLE, "5", r'''mistakes={"c'était la valeur par défaut en 2017, dans le livre ; relis l'encadré 🕰️": 3,
+        ("b", WHOLE, "5", r'''mistakes={"c'était la valeur par défaut en 2017 ; relis l'encadré 🕰️ du §24.3.4": 3,
           "pense à la valeur par défaut, pas à un choix courant": 10,
           "c'est un réglage par défaut de scikit-learn, pas un calcul : relis l'encadré 🕰️ de la recherche": 4}'''),
         ("c", WHOLE, "2 * 3 * 2 * 4",
@@ -211,7 +211,7 @@ PAPER = [
           "un pooling garde la forme d'une image": "E"}'''),
         ("e", TF, "False", r'''mistakes={"relis quand ce bruit est actif dans le tableau du §24.4.1": True}'''),
         ("f", LETTER, '"C"',
-         r'''mistakes={"relis l'encadré « Le livre, corrigé » : ce ne sont pas les poids": "A",
+         r'''mistakes={"relis le piège du §24.4.1 : ce ne sont pas les poids": "A",
           "la batchnorm agit pendant la passe avant, pas sur les gradients": "B",
           "la batchnorm agit dans le réseau, sur les sorties d'une couche": "D"}'''),
     ]),
@@ -294,7 +294,7 @@ PAPER = [
          r'''mistakes={"aplatir mélangerait tous les pas dans une seule couche dense": "A",
           "relis ce que fait nn.Linear sur un tenseur à trois dimensions": "C"}'''),
         ("d", LETTER, '"C"',
-         r'''mistakes={"relis l'encadré « Le livre, corrigé » du §24.5.9 : deux exemples consécutifs d'un batch sont indépendants": "A",
+         r'''mistakes={"relis le §24.5.9 : deux exemples consécutifs d'un batch sont indépendants": "A",
           "chaque ligne a son propre état": "B"}'''),
         ("e", TF, "True", r'''mistakes={"que devient le graphe du batch précédent après son backward() ?": False}'''),
         ("f", TF, "False", r'''mistakes={"relis le début du §24.5.9 : de quel état part chaque séquence ?": True}'''),
@@ -311,7 +311,7 @@ PAPER = [
         ("d", TF, "False",
          r'''mistakes={"relis le piège classique du §24.6 : qu'est-ce qui change encore en mode train() ?": True}'''),
         ("e", LETTER, '"A"',
-         r'''mistakes={"relis l'encadré « Le livre, corrigé » du §24.6.2 : le modèle se construit-il ?": "B",
+         r'''mistakes={"relis le §24.6.1 : le modèle se construit-il ?": "B",
           "qu'attend une convolution 2D en entrée ?": "C"}'''),
         ("f", TF, "True", r'''mistakes={"relis l'encadré 🕰️ du §24.6": False}'''),
     ]),
@@ -387,7 +387,7 @@ PAPER = [
          r'''decimals=3, mistakes={"c'est la probabilité de tout rater ; on demande celle d'en trouver au moins un": 0.95 ** 18,
           "tu as pris le mauvais nombre de tirages": 1 - 0.95 ** 20}'''),
     ]),
-    Paper("24.2", "Formes et paramètres du CNN à pooling du livre", [
+    Paper("24.2", "Formes et paramètres d'un CNN à pooling", [
         ("a", SHAPE, '"(256, 30, 28, 28)"',
          r'''mistakes={"avec padding=2, un noyau de 5 garde la taille": "(256, 30, 24, 24)",
           "PyTorch range les canaux juste après l'axe des exemples": "(256, 28, 28, 30)",
@@ -514,6 +514,7 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 24.1 à 24.5 et 🧮 24.7)\n\n"
+               "Les 125 réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -689,7 +690,7 @@ BATCH_SIZES_11 = (1024, 256, 64, 16)
 
 
 def run_11(batch_size, lr=1e-3, epochs=EPOCHS_11, seed=2411):
-    """The book's MLP (make_mlp((784,))), its weights drawn just after torch.manual_seed(seed), trained by
+    """The fiche's MLP (make_mlp((784,))), its weights drawn just after torch.manual_seed(seed), trained by
     train_classifier on XA_TR, YA_TR (validation: XA_VAL, YA_VAL) with Adam(lr), `epochs` epochs, and mini-batches of
     `batch_size` from make_loader(..., seed=seed): returns the history."""
     raise NotImplementedError("run_11")
@@ -707,7 +708,7 @@ BATCH_SIZES_11 = (1024, 256, 64, 16)
 
 
 def run_11(batch_size, lr=1e-3, epochs=EPOCHS_11, seed=2411):
-    """The book's MLP (make_mlp((784,))), its weights drawn just after torch.manual_seed(seed), trained by
+    """The fiche's MLP (make_mlp((784,))), its weights drawn just after torch.manual_seed(seed), trained by
     train_classifier on XA_TR, YA_TR (validation: XA_VAL, YA_VAL) with Adam(lr), `epochs` epochs, and mini-batches of
     `batch_size` from make_loader(..., seed=seed): returns the history."""
     torch.manual_seed(seed)
@@ -769,7 +770,7 @@ SHAPES_12 = {"A": (784,), "B": (784, 784), "C": (64,), "D": (32, 32)}
 
 
 def train_four_12(seed=2412):
-    """The four MLPs of the book, trained the same way: Adam(1e-3), mini-batches of 256, EPOCHS_12 epochs, the
+    """The four MLPs of the fiche, trained the same way: Adam(1e-3), mini-batches of 256, EPOCHS_12 epochs, the
     first 6 000 training images. Returns {letter: (number of parameters, history)}."""
     x_12, y_12 = XA_TR[:6000], YA_TR[:6000]
     out = {}
@@ -1147,10 +1148,10 @@ PART_A = Part("A", "Améliorer un MLP sur Fashion-MNIST",
        "avec elle.",
        "ch. 23 (Ex 23.18, boucle et historique) · 24.Q2 · 24.R1 · fiche §24.2.1, §24.2.2", thread="Fashion-MNIST",
        tracks="R, C",
-       body=r"""Le livre entraîne le même MLP avec des batches de 2 048, 512, 64 et 8 exemples. Tu refais l'expérience sur Fashion-MNIST, avec des batches de 1 024, 256, 64 et 16 (8 serait trop lent sur un CPU), puis un cinquième run qui change **deux** choses : des batches de 1 024 **et** un learning rate multiplié par 4.
+       body=r"""La fiche décrit le même MLP entraîné avec des batches de 2 048, 512, 64 et 8 exemples. Tu refais l'expérience sur Fashion-MNIST, avec des batches de 1 024, 256, 64 et 16 (8 serait trop lent sur un CPU), puis un cinquième run qui change **deux** choses : des batches de 1 024 **et** un learning rate multiplié par 4.
 
 **Contrat**
-- `run_11(batch_size, lr=1e-3, epochs=EPOCHS_11, seed=2411)` entraîne le MLP du livre (`make_mlp((784,))`), ses poids tirés juste après `torch.manual_seed(seed)`, avec `train_classifier` sur `XA_TR`, `YA_TR` (validation `XA_VAL`, `YA_VAL`), des mini-batches de `make_loader(..., seed=seed)`, et rend l'historique ;
+- `run_11(batch_size, lr=1e-3, epochs=EPOCHS_11, seed=2411)` entraîne le MLP de la fiche (`make_mlp((784,))`), ses poids tirés juste après `torch.manual_seed(seed)`, avec `train_classifier` sur `XA_TR`, `YA_TR` (validation `XA_VAL`, `YA_VAL`), des mini-batches de `make_loader(..., seed=seed)`, et rend l'historique ;
 - `summary_11(history)` rend un dictionnaire de cinq nombres : `"best_epoch"` (l'epoch de la plus petite loss de validation, comptée à partir de 1), `"best_val_loss"`, `"final_gap"` (loss de validation moins loss d'entraînement, à la dernière epoch), `"final_val_acc"` et `"sec_per_epoch"` (la médiane des durées).
 
 La vérification essaie `summary_11` sur un petit historique écrit à la main, puis la reproductibilité de `run_11` ; la cellule suivante lance les cinq runs (une vingtaine de secondes en mode rapide), affiche un tableau et trace les courbes.
@@ -1163,7 +1164,7 @@ Dans tes notes : quelle taille de batch surapprend le plus vite (regarde la meil
     Ex("24.12", "🔮", 2, 25, "Prédire le classement de quatre MLP (784, 784 + 784, 64, 32 + 32)",
        "prédire, puis mesurer, l'effet de la largeur et de la profondeur d'un MLP sur l'overfitting et l'accuracy.",
        "Ex 24.11 · fiche §24.2.3 à §24.2.5", thread="Fashion-MNIST", tracks="R, C",
-       body=r"""La fiche résume ce que le livre observe sur MNIST avec ses quatre MLP : une couche de 784 neurones (A), deux couches de 784 (B), une couche de 64 (C), deux couches de 32 (D). Sur Fashion-MNIST, plus difficile, les écarts seront-ils les mêmes ? La cellule donnée définit `train_four_12`, qui entraîne les quatre modèles de la même façon : Adam, learning rate 0,001, mini-batches de 256, **15 epochs** sur les 6 000 premières images d'entraînement (les mêmes dans les deux modes), validation sur les 6 000 images de `XA_VAL`.
+       body=r"""La fiche résume ce qu'on observe sur MNIST avec quatre MLP : une couche de 784 neurones (A), deux couches de 784 (B), une couche de 64 (C), deux couches de 32 (D). Sur Fashion-MNIST, plus difficile, les écarts seront-ils les mêmes ? La cellule donnée définit `train_four_12`, qui entraîne les quatre modèles de la même façon : Adam, learning rate 0,001, mini-batches de 256, **15 epochs** sur les 6 000 premières images d'entraînement (les mêmes dans les deux modes), validation sur les 6 000 images de `XA_VAL`.
 
 **Avant d'exécuter**, écris tes prédictions dans la cellule suivante :
 a) quel modèle atteint sa plus petite loss de validation à l'epoch la **plus précoce** ? (`"A"`, `"B"`, `"C"` ou `"D"`)
@@ -1186,7 +1187,7 @@ La cellule d'expérience n'entraîne rien tant que tes quatre prédictions ne so
        "programmer la contrainte de max-norm, l'appliquer avec le dropout, et voir ce que fait un learning rate trop "
        "grand avec Adam.",
        "Ex 24.12 · ∂ 24.6 · ch. 20 (dropout) · ch. 19 (Adam) · fiche §24.2.6", thread="Fashion-MNIST", tracks="R, C",
-       body=r"""Le livre ajoute à son MLP de 32 + 32 neurones un dropout de 0,2 après chaque couche cachée et une contrainte de max-norm, puis essaie les learning rates que conseillent les auteurs du dropout. La fiche montre la max-norm d'un MLP ; ta version vaut aussi pour les convolutions (le ∂ 24.6 a fait le calcul) et dit combien de vecteurs elle a ramenés.
+       body=r"""On ajoute au MLP de 32 + 32 neurones un dropout de 0,2 après chaque couche cachée et une contrainte de max-norm, puis on essaie les learning rates que conseillent les auteurs du dropout. La fiche (encadré replié du §24.2.6) montre la max-norm d'un MLP ; ta version vaut aussi pour les convolutions (le ∂ 24.6 a fait le calcul) et dit combien de vecteurs elle a ramenés.
 
 **Contrat**
 - `max_norm_13(model, c=3.0)` : pour chaque `nn.Linear` et chaque `nn.Conv2d` du modèle, **sauf la dernière** de ces couches (la sortie), les poids qui arrivent sur chaque neurone (une ligne du poids d'un `Linear`) ou sur chaque filtre (tous les poids d'un canal de sortie d'une `Conv2d`) dont la norme L2 dépasse `c` sont ramenés à la norme `c`, sans changer de direction ; les biais ne bougent pas ; tout se fait sur place, sans gradient, et les poids restent des paramètres qui apprennent ; la fonction rend le nombre de lignes ou de filtres ramenés ;
@@ -1203,7 +1204,7 @@ Dans tes notes : que change le dropout à l'écart entre les losses d'entraînem
        "séparer les deux raisons qui placent la courbe de validation au-dessus de celle d'entraînement.",
        "Ex 24.13 · 24.Q3 · 24.R1 · ch. 23 (Ex 23.18, moyenne pendant l'epoch) · fiche §24.2.6", thread="Fashion-MNIST",
        tracks="R, C",
-       body=r"""Comme dans la fig. 24.13 du livre, l'accuracy de validation de ton modèle à dropout passe au-dessus de celle d'entraînement. Est-ce que le modèle « généralise mieux que parfait » ? `HISTORY_14`, calculé à l'avance par `tools/chapters/history_ch24.py`, sépare les mesures : le MLP 32 + 32 avec dropout 0,2 et max-norm 3, entraîné 30 epochs sur les 54 000 images d'entraînement, avec à chaque epoch quatre accuracies :
+       body=r"""Comme le dit le §24.2.6 de la fiche, l'accuracy de validation de ton modèle à dropout passe au-dessus de celle d'entraînement. Est-ce que le modèle « généralise mieux que parfait » ? `HISTORY_14`, calculé à l'avance par `tools/chapters/history_ch24.py`, sépare les mesures : le MLP 32 + 32 avec dropout 0,2 et max-norm 3, entraîné 30 epochs sur les 54 000 images d'entraînement, avec à chaque epoch quatre accuracies :
 - `"running_acc"` : la moyenne sur les mini-batches de l'epoch, en mode entraînement, ce qu'affichent Keras et `train_classifier` ;
 - `"end_train_mode_acc"` : les poids de **fin** d'epoch, mesurés sur tout le train, dropout **actif** ;
 - `"end_eval_mode_acc"` : les mêmes poids, sur tout le train, dropout **coupé** (`model.eval()`) ;
@@ -1685,7 +1686,7 @@ Dans tes notes : pourquoi `__init__` ne doit-il pas construire le réseau ? Que 
 - `make_pipe_17(scaler, **net_params)` rend `Pipeline([("scale", scaler), ("net", TorchMLPClassifier(**net_params))])` (`scaler` peut valoir `"passthrough"`, l'étape qui ne fait rien) ;
 - `max_after_scaling_17(scaler, X_fit, X_new)` rend la plus grande valeur de `X_new` transformé par une **copie** de `scaler` ajustée sur `X_fit` (un `float` Python).
 
-La vérification compte les classes par fold avec `StratifiedKFold`, puis avec `KFold` sans mélange sur un fichier trié par classe (le paquet de cartes du livre) ; elle contrôle ton pipeline et la plus grande valeur qu'un `MinMaxScaler` par pixel produit sur la validation. La cellule suivante compare trois pipelines par validation croisée stratifiée à 5 folds (pixels bruts, `MinMaxScaler`, division par 255), puis valide sur le fichier trié sans mélange.
+La vérification compte les classes par fold avec `StratifiedKFold`, puis avec `KFold` sans mélange sur un fichier trié par classe (le fichier trié du §24.3.2) ; elle contrôle ton pipeline et la plus grande valeur qu'un `MinMaxScaler` par pixel produit sur la validation. La cellule suivante compare trois pipelines par validation croisée stratifiée à 5 folds (pixels bruts, `MinMaxScaler`, division par 255), puis valide sur le fichier trié sans mélange.
 
 Dans tes notes : que vaut l'accuracy de chaque fold sur le fichier trié, et pourquoi ? D'où viennent les valeurs énormes du `MinMaxScaler` par pixel ? Le score de validation croisée les révèle-t-il ? Quel prétraitement garderais-tu pour des images, et pourquoi doit-il être **dans** le pipeline même quand il n'apprend rien ?""",
        todo=TODO_17, check=CHECK_17, solution=SOLUTION_17 + "\n\n\n" + CHECK_17,
@@ -1879,7 +1880,7 @@ XC_VAL_T, YC_VAL_T = to_input_c(XC_VAL), torch.from_numpy(YC_VAL)   # ... and of
 print(XC_TR_T.shape, XC_TR_T.dtype, [round(float(XC_TR_T[:, c].mean()), 3) for c in range(3)])'''
 
 TODO_20 = r'''def make_simple_cnn_20():
-    """The book's simple CNN, for CIFAR-10: Conv2d(3, 32, 5, padding=2), ReLU, Flatten, Linear(..., 10)."""
+    """The fiche's simple CNN, for CIFAR-10: Conv2d(3, 32, 5, padding=2), ReLU, Flatten, Linear(..., 10)."""
     raise NotImplementedError("make_simple_cnn_20")
 
 
@@ -1898,7 +1899,7 @@ def trace_shapes_20(model, x):
     raise NotImplementedError("trace_shapes_20")'''
 
 SOLUTION_20 = r'''def make_simple_cnn_20():
-    """The book's simple CNN, for CIFAR-10: Conv2d(3, 32, 5, padding=2), ReLU, Flatten, Linear(..., 10)."""
+    """The fiche's simple CNN, for CIFAR-10: Conv2d(3, 32, 5, padding=2), ReLU, Flatten, Linear(..., 10)."""
     return nn.Sequential(nn.Conv2d(3, 32, 5, padding=2), nn.ReLU(), nn.Flatten(), nn.Linear(32 * 32 * 32, 10))
 
 
@@ -2562,7 +2563,7 @@ Dans tes notes : la liste des six erreurs, en séparant celles qui lèvent une e
        body=r"""La cellule suivante définit `to_input_c`, la version de `to_input` de la fiche pour un tableau entier, et les tenseurs `XC_TR_T`, `YC_TR_T`, `XC_VAL_T`, `YC_VAL_T`.
 
 **Contrat**
-- `make_simple_cnn_20()` : le CNN simple du livre, pour des images $3 \times 32 \times 32$ : `Conv2d(3, 32, 5, padding=2)`, ReLU, `Flatten`, `Linear(..., 10)` ;
+- `make_simple_cnn_20()` : le CNN simple de la fiche (§24.4.4), pour des images $3 \times 32 \times 32$ : `Conv2d(3, 32, 5, padding=2)`, ReLU, `Flatten`, `Linear(..., 10)` ;
 - `make_deep_cnn_20(batchnorm=False, p_drop=0.0, widths=(16, 32, 64))` : un `nn.Sequential` à plat ; pour chaque largeur $w$ de `widths` (un étage) : `Conv2d(c_in, w, 3, padding=1)`, [`BatchNorm2d(w)`], ReLU, `Conv2d(w, w, 3, padding=1)`, [`BatchNorm2d(w)`], ReLU, `MaxPool2d(2)`, [`Dropout(p_drop)`], avec `c_in` = 3 au premier étage, puis la largeur précédente ; les couches entre crochets n'existent que si `batchnorm` est vrai ou `p_drop > 0` ; les convolutions n'ont **pas de biais** quand `batchnorm` est vrai ; puis `Flatten` et `Linear(..., 10)` ;
 - `trace_shapes_20(model, x)` fait passer `x` dans les couches d'un `nn.Sequential`, une à une (mode évaluation, sans graphe), et rend la liste des couples (nom du type de la couche, forme de sa sortie en tuple).
 
@@ -2577,7 +2578,7 @@ Dans tes notes : le CNN simple a quatre fois plus de paramètres que le profond 
        "comparer quatre variantes d'un CNN, sur un court entraînement puis sur un historique long.",
        "Ex 24.20 · ✏️ 24.3 · 24.Q9 · ch. 20 (batchnorm, dropout) · fiche §24.4.1, §24.4.4, §24.4.5",
        thread="CIFAR-10", tracks="C",
-       body=r"""Le livre remplace le dropout par la batchnorm « pour voir laquelle des deux régularise le mieux ». Tu compares quatre variantes de ton `make_deep_cnn_20` : sans rien (`"plain"`), avec un dropout de 0,25 après chaque pooling (`"dropout"`), avec la batchnorm (`"batchnorm"`), avec les deux (`"both"`).
+       body=r"""Laquelle régularise le mieux, du dropout ou de la batchnorm ? Tu compares quatre variantes de ton `make_deep_cnn_20` : sans rien (`"plain"`), avec un dropout de 0,25 après chaque pooling (`"dropout"`), avec la batchnorm (`"batchnorm"`), avec les deux (`"both"`).
 
 **Contrat**
 - `run_21(variant, epochs=EPOCHS_C, seed=2421)` entraîne `make_deep_cnn_20(**VARIANTS_21[variant])`, ses poids tirés juste après `torch.manual_seed(seed)`, avec `train_classifier` sur `XC_TR_T`, `YC_TR_T` (validation `XC_VAL_T`, `YC_VAL_T`), Adam (0,001), mini-batches de 128 de `make_loader(..., seed=seed)`, et rend l'historique ;
@@ -2654,7 +2655,7 @@ La vérification contrôle tes transformations (forme, type, standardisation, ha
        "dessiner des images synthétiques variées, et les servir en flux infini, reproductible et partagé entre "
        "workers.",
        "Ex 24.20 · ch. 23 (Dataset) · 0A (générateurs) · fiche §24.4.7", thread="synthétique", tracks="C",
-       body=r"""Le livre dessine cinq formes (un Z, un plus, trois barres, un U carré, un cercle) dans des images $64 \times 64$, en bougeant un peu leurs points à chaque dessin. Tu fais de même en $32 \times 32$, puis tu écris un flux qui en fabrique sans fin. La fiche montre un `ShapeStream` ; le tien partage **exactement** le travail entre les workers. La cellule donnée définit `stroke_24`, qui trace un segment épais dans une image.
+       body=r"""La fiche décrit cinq formes (un Z, un plus, trois barres, un U carré, un cercle) dessinées dans des images $64 \times 64$, en bougeant un peu leurs points à chaque dessin. Tu fais de même en $32 \times 32$, puis tu écris un flux qui en fabrique sans fin. La fiche montre un `ShapeStream` ; le tien partage **exactement** le travail entre les workers. La cellule donnée définit `stroke_24`, qui trace un segment épais dans une image.
 
 **Contrat**
 - `draw_shape_24(rng, label=None, size=32)` rend `(image, label)` : une image `float32` $(size, size)$, 0 pour le fond et 1 sur les traits, et un label `int` ; si `label` vaut `None`, il est tiré uniformément entre 0 et 4 avec `rng`. Les labels : 0 « Z », 1 « plus », 2 « trois barres », 3 « U carré », 4 « cercle » ; deux dessins de la même forme diffèrent (les points bougent un peu), et les cinq formes restent faciles à distinguer (les coordonnées, le bruit et l'épaisseur des traits sont à ton choix ; l'indice 2 donne une recette, adaptée de celle du livre). Tout le hasard vient de `rng` ;
@@ -2682,9 +2683,9 @@ def make_windows(series, window, horizon=1, stride=1):
     return mylearn.sequences.make_windows(series, window, horizon=horizon, stride=stride)
 
 
-D_THETA = 0.057                                       # the book's angle between two points
-CALM = {"freqs": (1, 2), "amps": (1, 2), "phases": (0, 0)}                       # the book's calm series
-BUSY = {"freqs": (1.1, 1.7, 3.1, 7), "amps": (1, 2, 2, 3), "phases": (0, 0, 0, 0)}   # the book's busy series
+D_THETA = 0.057                                       # the angle between two points (fiche §24.5.1)
+CALM = {"freqs": (1, 2), "amps": (1, 2), "phases": (0, 0)}                       # the calm series
+BUSY = {"freqs": (1.1, 1.7, 3.1, 7), "amps": (1, 2, 2, 3), "phases": (0, 0, 0, 0)}   # the busy series
 
 
 def sum_of_sines(n_steps, d_theta, start, freqs, amps, phases):
@@ -2695,7 +2696,7 @@ def sum_of_sines(n_steps, d_theta, start, freqs, amps, phases):
 
 
 def upsloping(series):
-    """The book's "always rising" series: every point where the sum goes down has its sign changed."""
+    """The "always rising" series: every point where the sum goes down has its sign changed."""
     series = np.asarray(series, dtype=float)
     out = series.copy()
     out[1:][np.diff(series) < 0] *= -1
@@ -2716,7 +2717,7 @@ class TinyForecaster(nn.Module):
 
 
 class Stacked(nn.Module):
-    """Stacked LSTMs of different sizes, like the book's 9, 6, 3, then a linear read-out of the last step."""
+    """Stacked LSTMs of different sizes, e.g. 9, 6, 3, then a linear read-out of the last step."""
 
     def __init__(self, sizes=(9, 6, 3)):
         super().__init__()
@@ -3122,7 +3123,7 @@ PART_D = Part("D", "Des séries et un LSTM",
               "données (24.26) ; puis tu lis les sorties de `nn.LSTM` et tu portes son état d'un morceau à l'autre, "
               "sur les taches solaires (24.27).\n\n"
               "La cellule suivante reprend tes outils des ch. 12 et 22 (`SeriesScaler`, ton `MinMaxScaler`, et "
-              "`make_windows`), les sinus du livre (`sum_of_sines`, la série calme `CALM`, la série agitée `BUSY`, "
+              "`make_windows`), les sinus de la fiche (`sum_of_sines`, la série calme `CALM`, la série agitée `BUSY`, "
               "$\\Delta\\theta = 0{,}057$, et `upsloping`, la série « toujours montante »), les deux modèles de la "
               "fiche (`TinyForecaster`, `Stacked`), et trace les trois séries.",
               given=GIVEN_D, exercises=[
@@ -3137,7 +3138,7 @@ PART_D = Part("D", "Des séries et un LSTM",
 - `rmse_25(model, scaler, X, y)` rend la RMSE des prédictions de `model` (mode évaluation, sans graphe) sur `(X, y)`, **dans les unités de la série d'origine** : prédictions et cibles repassent par `scaler.inverse_transform` (en colonnes) ; un `float` Python ;
 - `persistence_rmse_25(scaler, X, y)` rend la RMSE, dans les unités d'origine, de la persistance : prédire la dernière valeur de chaque fenêtre.
 
-Le livre entraîne par batches d'un exemple ; des batches de 16 avec un learning rate de 0,01 vont bien plus vite. La vérification contrôle tes formes, ta mise à l'échelle (le min et le max du **train**), tes deux RMSE sur des cas calculables, puis cinq epochs ; la cellule suivante entraîne un `TinyForecaster(3)` sur les séries calme et agitée avec des fenêtres de 1, 3 et 5 points.
+C'est la boucle de ta `fit()` du 📦 23.18, avec une MSE à la place de la cross-entropy : reprends-la plutôt que de la réinventer. Des batches de 16 avec un learning rate de 0,01 vont bien plus vite que des batches d'un exemple. La vérification contrôle tes formes, ta mise à l'échelle (le min et le max du **train**), tes deux RMSE sur des cas calculables, puis cinq epochs ; la cellule suivante entraîne un `TinyForecaster(3)` sur les séries calme et agitée avec des fenêtres de 1, 3 et 5 points.
 
 Dans tes notes : le réseau bat-il la persistance, et pour quelle fenêtre ? Que se passe-t-il avec une fenêtre d'un seul point, et pourquoi ? Pourquoi calculer la RMSE dans les unités de la série plutôt que dans l'échelle du scaler ?""",
        todo=TODO_25, check=CHECK_25, solution=SOLUTION_25 + "\n\n\n" + CHECK_25,
@@ -3147,7 +3148,7 @@ Dans tes notes : le réseau bat-il la persistance, et pour quelle fenêtre ? Que
     Ex("24.26", "🔬", 3, 45, "Fenêtre, profondeur ou données : qu'est-ce qui aide vraiment ?",
        "mesurer séparément l'effet de la fenêtre, de la profondeur et de la quantité de données, à calcul égal.",
        "Ex 24.25 · ✏️ 24.5 · fiche §24.5.4 à §24.5.7", thread="synthétique", tracks="C",
-       body=r"""Sur la série « toujours montante » (la série agitée dont chaque descente est retournée), le livre essaie deux leviers à la fois : plus de couches, puis plus de données avec une fenêtre plus large. Tu les sépares, à **calcul égal** : chaque run fait le même nombre de pas d'optimisation (`STEPS_26`), si bien que plus de données ne veut pas dire plus de calcul.
+       body=r"""Sur la série « toujours montante » (la série agitée dont chaque descente est retournée), on est tenté de jouer sur deux leviers à la fois : plus de couches, puis plus de données avec une fenêtre plus large. Tu les sépares, à **calcul égal** : chaque run fait le même nombre de pas d'optimisation (`STEPS_26`), si bien que plus de données ne veut pas dire plus de calcul.
 
 **Contrat** : `run_26(n_train, window, sizes=(3,), steps=STEPS_26, seed=2426)` entraîne sur les `n_train` premiers points de `upsloping(sum_of_sines(..., **BUSY))` et rend `{"rmse": RMSE de test, "persistence": RMSE de la persistance, "epochs": epochs faites}` : `prepare_25` avec, pour test, `upsloping(sum_of_sines(200, D_THETA, TEST_START_26, **BUSY))` ; le modèle, construit juste après `torch.manual_seed(seed)`, est `TinyForecaster(sizes[0])` si `sizes` a une seule taille, `Stacked(sizes)` sinon ; `fit_25` avec des mini-batches de 32, un learning rate de 0,01, et le nombre d'epochs qui fait au moins `steps` pas.
 
@@ -3155,7 +3156,7 @@ La vérification essaie `run_26` sur un petit cas, puis lance la grille : 200 ou
 
 Dans tes notes : lequel des trois leviers fait le plus baisser la RMSE de test ? Les trois couches aident-elles avec 200 points, avec 2 000 ? Pourquoi la fenêtre de 13 a-t-elle besoin de données pour servir ? Avec une seule graine, quels écarts oserais-tu interpréter ?""",
        todo=TODO_26, check=CHECK_26, solution=SOLUTION_26 + "\n\n\n" + CHECK_26,
-       note="À calcul égal (4 000 pas), le meilleur réglage réunit les trois leviers : trois couches, une fenêtre de 13 et 2 000 points (RMSE 0,85, contre 2,67 pour la persistance) ; le moins bon est le plus simple (une couche de 3, une fenêtre de 5 et 200 points : 1,42). La **profondeur** aide dans presque tous les cas ; les **données** aident surtout le réseau profond (de 1,07 à 0,85 avec une fenêtre de 13), le petit réseau de 3 valeurs d'état en profite moins (avec une fenêtre de 5, presque rien : de 1,42 à 1,39) ; la **fenêtre** de 13 aide avec 2 000 points, moins avec 200. Les leviers interagissent : c'est le réseau plus gros qui tire parti de plus de contexte et de plus d'exemples, ce que montrait aussi le livre. Sur trois graines (entrée `calib` de `tools/chapters/history_ch24.json`), les écarts de cet ordre (plusieurs dixièmes) se retrouvent ; à 1 500 pas, ils étaient noyés dans le bruit d'une graine à l'autre, d'où le budget choisi."),
+       note="À calcul égal (4 000 pas), le meilleur réglage réunit les trois leviers : trois couches, une fenêtre de 13 et 2 000 points (RMSE 0,85, contre 2,67 pour la persistance) ; le moins bon est le plus simple (une couche de 3, une fenêtre de 5 et 200 points : 1,42). La **profondeur** aide dans presque tous les cas ; les **données** aident surtout le réseau profond (de 1,07 à 0,85 avec une fenêtre de 13), le petit réseau de 3 valeurs d'état en profite moins (avec une fenêtre de 5, presque rien : de 1,42 à 1,39) ; la **fenêtre** de 13 aide avec 2 000 points, moins avec 200. Les leviers interagissent : c'est le réseau plus gros qui tire parti de plus de contexte et de plus d'exemples. Sur trois graines (entrée `calib` de `tools/chapters/history_ch24.json`), les écarts de cet ordre (plusieurs dixièmes) se retrouvent ; à 1 500 pas, ils étaient noyés dans le bruit d'une graine à l'autre, d'où le budget choisi."),
 
     Ex("24.27", "📦", 3, 40, "Séquences retournées, état porté entre batches, couche par pas de temps",
        "lire les sorties de nn.LSTM, ranger une longue série en flux parallèles et porter l'état d'un morceau au "
@@ -3846,7 +3847,7 @@ Dans tes notes : « add » et « cat » ont les mêmes paramètres : qu'est-ce q
     Ex("24.29", "📦", 2, 25, "Précision mixte et torch.compile : mesurer avant de croire",
        "mesurer honnêtement le temps d'un pas d'entraînement, en float32 et en précision mixte, et vérifier que "
        "l'apprentissage ne se dégrade pas.",
-       "Ex 24.20 · 🧮 24.7 · fiche « Au-delà du livre : précision mixte et compilation »", thread="CIFAR-10",
+       "Ex 24.20 · 🧮 24.7 · fiche §24.7", thread="CIFAR-10",
        tracks="C",
        body=r"""La précision mixte accélère beaucoup les GPU récents ; sur un CPU, c'est moins sûr. Tu la mesures avant de l'adopter. La cellule donnée prépare 23 mini-batches de 128 images (`BATCHES_29`) et l'option `TRY_COMPILE_29` (passe-la à `True` pour mesurer aussi `torch.compile`, qui demande un compilateur C++ : sous Windows, celui de Microsoft, MSVC).
 
@@ -3866,7 +3867,7 @@ Dans tes notes : la précision mixte accélère-t-elle ici ? Sur quel matériel 
        "comparer honnêtement et générer du texte.",
        "ch. 22 (`build_vocab`, `encode`, `make_sequence_pairs`, `sample_from_logits`) · Ex 24.27 · 24.R3 · ch. 6 "
        "(perplexité) · fiche §24.5.11", thread="Holmes", tracks="C",
-       body=r"""Le générateur de texte du livre, en mieux : un embedding au lieu du one-hot, une loss à **chaque** position au lieu d'une seule, et une comparaison honnête entre un modèle de caractères et un modèle de mots. La cellule donnée charge les aventures de Sherlock Holmes, reprend tes outils du ch. 22 et `WordLM`, le modèle de la fiche (qui sert aussi pour les caractères).
+       body=r"""Le générateur de texte du ch. 22, en mieux : un embedding au lieu du one-hot, une loss à **chaque** position au lieu d'une seule, et une comparaison honnête entre un modèle de caractères et un modèle de mots. La cellule donnée charge les aventures de Sherlock Holmes, reprend tes outils du ch. 22 et `WordLM`, le modèle de la fiche (qui sert aussi pour les caractères).
 
 **Contrat**
 - `tokenize_words_30(text)` met le texte en minuscules et le découpe : les mots (suites de lettres de a à z, une apostrophe `'` ou `’` **à l'intérieur** d'un mot étant gardée : `"holmes’s"`, `"don't"`) et un token pour chaque autre caractère qui n'est pas une espace (ponctuation, chiffres, lettres accentuées) ;
@@ -3908,23 +3909,280 @@ PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]
 NEXT_SESSION: list = []
 
 
+# =====================================================================================================================
+# V6 (session 80): what the pedagogical pass changes in this notebook. The exercises above keep their ids and their
+# checks; this block edits them in place, adds the provided cells (mise en bouche, two manipulations, bilan
+# intermédiaire) and moves part 0 after the code parts.
+# =====================================================================================================================
+from chapter_kit import code  # noqa: E402
+
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+
+def _replace(text: str, old: str, new: str, where: str) -> str:
+    assert text.count(old) == 1, (where, old[:70])
+    return text.replace(old, new)
+
+
+# ---- the tools: verdict and challenge_report come from wb.nbtools (checks.jsonl) -----------------------------------
+PART_A.given = _replace(
+    PART_A.given,
+    "from wb.nbtools import StopCheck, as_numpy, checked, filled, fitted, fr, pair, refuses, returned, same, shape_text, verdict, written",
+    "from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fitted, fr, pair, refuses,  # noqa: F401\n"
+    "                        returned, same, shape_text, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)",
+    "TOOLS")
+
+# ---- 🔮 24.12 and 24.22: a wrong prediction shows what was measured (AMÉLIORATIONS §2.12) ------------------------
+_EX12 = _BY_ID["24.12"]
+_R = "results_12"
+assert _EX12.after[0][1].startswith("if any(answer is")
+_EX12.after[0] = ("code", guarded(
+    EXPERIMENT_12, ["early_12", "c_beats_a_12", "d_beats_c_12", "rise_12"],
+    "⏳ Ex 24.12 : écris d'abord tes quatre prédictions dans la cellule précédente.",
+    measured={"early_12": (f'min({_R}, key=lambda k: int(np.argmin({_R}[k][1]["val_loss"])))', None,
+                           'label="le plus tôt à son minimum"'),
+              "c_beats_a_12": (f'{_R}["C"][1]["val_acc"][-1] - {_R}["A"][1]["val_acc"][-1]',
+                               'lambda v: "vrai" if v > 0 else "faux"', 'unit="%", label="C moins A"'),
+              "d_beats_c_12": (f'{_R}["D"][1]["val_acc"][-1] - {_R}["C"][1]["val_acc"][-1]',
+                               'lambda v: "vrai" if v > 0 else "faux"', 'unit="%", label="D moins C"'),
+              "rise_12": (f'{_R}["B"][1]["val_loss"][-1] / min({_R}["B"][1]["val_loss"])',
+                          'lambda v: "vrai" if v > 1.1 else "faux"', 'label="loss finale de B / son minimum"')}))
+
+_EX22 = _BY_ID["24.22"]
+assert _EX22.after[0][1].startswith("if any(answer is")
+_EX22.after[0] = ("code", guarded(
+    EXPERIMENT_22, ["mirror_22", "flip_22", "shift_loss_22", "gray_loss_22", "rot_vs_flip_22"],
+    "⏳ Ex 24.22 : écris d'abord tes cinq prédictions dans la cellule précédente.",
+    measured={"mirror_22": ('acc_22["aucune"] - acc_22["miroir gauche-droite"]',
+                            'lambda v: "vrai" if v >= 0.03 else "faux"', 'unit="%", label="baisse mesurée"'),
+              "flip_22": ('acc_22["aucune"] - acc_22["retournement haut-bas"]',
+                          'lambda v: "vrai" if v >= 0.10 else "faux"', 'unit="%", label="baisse mesurée"'),
+              "shift_loss_22": ('acc_22["aucune"] - acc_22["décalage de 4 pixels"]',
+                                'lambda v: "vrai" if v >= 0.05 else "faux"', 'unit="%", label="baisse mesurée"'),
+              "gray_loss_22": ('acc_22["retournement haut-bas"] - acc_22["niveaux de gris"]',
+                               'lambda v: "vrai" if v < 0 else "faux"',
+                               'unit="%", label="baisse du retournement moins baisse du gris"'),
+              "rot_vs_flip_22": ('acc_22["retournement haut-bas"] - acc_22["rotation de 90°"]',
+                                 'lambda v: "vrai" if v > 0 else "faux"',
+                                 'unit="%", label="baisse de la rotation moins baisse du retournement"')}))
+
+# ---- 🎛️ manipulation 1 (A5-34): the noise of a mini-batch gradient, before 🔬 24.11 ---------------------------------
+NOISE_MD = ("### 🎛️ Manipulation : le bruit du gradient selon la taille de batch (fournie, non notée)\n\n"
+            "Un problème jouet à deux poids (une régression linéaire sur 2 048 exemples, sa loss en forme de bol). "
+            "À gauche, 50 gradients calculés chacun sur un mini-batch de $B$ exemples tirés au hasard, au même point : "
+            "leur nuage se resserre autour du vrai gradient (la croix) en $1/\\sqrt{B}$. À droite, une epoch de "
+            "descente avec ces mini-batches, au même learning rate : $\\lceil N/B \\rceil$ pas, d'autant plus droits "
+            "que $B$ est grand, et d'autant moins nombreux.\n\n"
+            "*Regarde les deux nombres des titres : l'écart-type du nuage est divisé par 2 quand $B$ est multiplié par "
+            "4, et le nombre de pas par epoch par 4.*")
+
+NOISE_CELL = '''# 🎛️ Manipulation (provided, not graded): the noise of a mini-batch gradient and the steps of one epoch
+from wb import widgets as wbw
+
+rng_n = np.random.default_rng(0)
+N_N = 2048
+X_N = rng_n.normal(size=(N_N, 2)) * np.array([1.0, 0.5])            # two features of different scales
+W_TRUE_N = np.array([2.0, -1.0])
+Y_N = X_N @ W_TRUE_N + rng_n.normal(scale=0.8, size=N_N)           # a noisy linear target
+START_N = np.array([-1.5, 1.5])                                     # where the gradients are computed
+G1_N, G2_N = np.meshgrid(np.linspace(-2.5, 3.5, 60), np.linspace(-2.5, 2.5, 60))
+LOSS_N = (((X_N @ np.stack([G1_N.ravel(), G2_N.ravel()]) - Y_N[:, None]) ** 2).mean(axis=0) / 2).reshape(G1_N.shape)
+
+
+def grad_n(w, idx):
+    """The gradient of the mean squared error / 2 on the examples idx, at the weights w."""
+    err = X_N[idx] @ w - Y_N[idx]
+    return X_N[idx].T @ err / len(idx)
+
+
+def draw_noise(ax, B=32):
+    rng = np.random.default_rng(B)                                  # the same draws for the same B
+    ax.axis("off")
+    left, right = ax.inset_axes([0.0, 0.0, 0.46, 0.9]), ax.inset_axes([0.54, 0.0, 0.46, 0.9])
+    full = grad_n(START_N, np.arange(N_N))
+    grads = np.array([grad_n(START_N, rng.choice(N_N, B, replace=False)) for _ in range(50)])
+    spread = float(np.sqrt(((grads - full) ** 2).sum(axis=1).mean()))
+    left.scatter(grads[:, 0], grads[:, 1], s=12, color=wb.plot.CATEGORICAL[1], alpha=0.7, label="mini-batches")
+    left.scatter(*full, marker="x", s=90, color=wb.plot.TEXT, label="vrai gradient")
+    left.set_xlim(full[0] - 4, full[0] + 4)
+    left.set_ylim(full[1] - 2.5, full[1] + 2.5)
+    left.set_title(f"B = {B} : écart-type {spread:.2f}".replace(".", ","), fontsize=9)
+    left.legend(fontsize=7, loc="lower left")
+    right.contour(G1_N, G2_N, LOSS_N, levels=12, colors=wb.plot.TEXT_MUTED, linewidths=0.6)
+    w, path, order = START_N.copy(), [START_N.copy()], rng.permutation(N_N)
+    for k in range(0, N_N, B):                                      # one epoch, lr 0.3
+        w = w - 0.3 * grad_n(w, order[k:k + B])
+        path.append(w.copy())
+    path = np.array(path)
+    right.plot(path[:, 0], path[:, 1], "-", color=wb.plot.CATEGORICAL[0], lw=1, marker="o", ms=2)
+    right.scatter(*W_TRUE_N, marker="*", s=80, color=wb.plot.CATEGORICAL[2])
+    right.set_title(f"une epoch : {math.ceil(N_N / B)} pas", fontsize=9)
+    right.set_xticks([])
+    right.set_yticks([])
+
+
+wbw.explore(draw_noise, B=[8, 32, 128, 512, 2048], grid={"B": [8, 32, 128, 512]}, title="taille de batch B")
+plt.show()'''
+
+# ---- 🎛️ manipulation 2 (A5-35): augmentations to tick, after the experiment of 🔮 24.22 -----------------------------
+AUG_MD = ("### 🎛️ Manipulation : des augmentations à cocher (fournie, non notée)\n\n"
+          "Une photo de CIFAR-10 et huit tirages des transformations que tu coches : recadrage décalé (avec sa marge), "
+          "miroir gauche-droite, rotation (jusqu'à l'angle du curseur), luminosité et contraste, retournement "
+          "haut-bas. Change `tirage` pour huit nouvelles versions. Cette manipulation a six réglages, au-delà de la "
+          "règle des deux curseurs : ce sont les cases que coche une vraie politique d'augmentation.\n\n"
+          "*Regarde chaque vignette et demande-toi : une photo comme celle-ci pourrait-elle arriver dans le test ?*")
+
+AUG_CELL = '''# 🎛️ Manipulation (provided, not graded): eight random versions of one photo, with the transformations you tick
+from wb import widgets as wbw
+
+PHOTO_A = torch.from_numpy(np.ascontiguousarray(XC_TEST[12])).permute(2, 0, 1)    # (3, 32, 32) uint8
+
+
+def draw_aug(ax, crop=True, mirror=True, rotation=0, color=False, upside_down=False, tirage=0):
+    steps = []
+    if crop:
+        steps.append(v2.RandomCrop(32, padding=4))
+    if mirror:
+        steps.append(v2.RandomHorizontalFlip(p=0.5))
+    if rotation:
+        steps.append(v2.RandomRotation(rotation))
+    if color:
+        steps.append(v2.ColorJitter(brightness=0.4, contrast=0.4))
+    if upside_down:
+        steps.append(v2.RandomVerticalFlip(p=0.5))
+    tf = v2.Compose(steps) if steps else v2.Identity()
+    ax.axis("off")
+    with torch.random.fork_rng():                       # the notebook's random state is left untouched
+        torch.manual_seed(tirage)
+        for k in range(8):
+            sub = ax.inset_axes([(k % 4) * 0.25, 0.5 if k < 4 else 0.0, 0.24, 0.46])
+            sub.imshow(tf(PHOTO_A).permute(1, 2, 0).numpy(), interpolation="nearest")
+            sub.set_xticks([])
+            sub.set_yticks([])
+
+
+wbw.explore(draw_aug, crop=True, mirror=True, rotation=(0, 45, 5), color=False, upside_down=False, tirage=(0, 20),
+            vary="upside_down", grid={"upside_down": [False, True]}, title="huit tirages")
+plt.show()'''
+
+AUG_TODO = '''# 24.22 f) Which of these transformations are implausible for CIFAR-10? The letter(s), e.g. "AB"
+# A: left-right mirror · B: random crop with a 4-pixel margin · C: rotation of 10° · D: brightness and contrast
+# E: upside-down flip
+implausible_22 = ...'''
+AUG_SOLUTION = 'implausible_22 = "E"'
+AUG_CHECK = 'wb.check("24.22f", implausible_22)'
+AUG_RECORD = ('wb.record("24.22f", "E", mistakes={'
+              '"le miroir gauche-droite donne des photos que CIFAR-10 contient déjà (des animaux tournés des deux côtés)": "AE", '
+              '"une rotation de 10° donne une photo un peu penchée, qu\'on peut rencontrer": "CE", '
+              '"un recadrage décalé de quelques pixels cadre la photo un peu autrement : rien d\'implausible": "BE"})')
+
+
+def _aug_cells(kind: str) -> list:
+    cells = [md(AUG_MD), code(AUG_CELL),
+             md("**24.22 f)** Après avoir regardé les tirages : quelles transformations sont **implausibles** pour "
+                "CIFAR-10 ? (la ou les lettres)")]
+    if kind == "exercise":
+        cells += [code(AUG_TODO), code(AUG_CHECK)]
+    else:
+        cells += [code(AUG_SOLUTION), code(AUG_RECORD, tags=["answer"])]
+    return cells
+
+
+# ---- 🏆 24.31: a diagnosis, never a bare ❌ (A5-20, AMÉLIORATIONS §2.12) --------------------------------------------
+_OLD_31 = '''    if count_31 >= MAX_PARAMS_31:
+        print(f"❌ Ex 24.31 : {count_31} paramètres : il en faut moins de {MAX_PARAMS_31}.")
+    elif val_31 < GOAL_31:
+        print(f"❌ Ex 24.31 : sur la validation, il faut au moins {fr(100 * GOAL_31, 0)} % avant de révéler le test.")'''
+_NEW_31 = '''    layers_31 = {name: sum(p.numel() for p in child.parameters()) for name, child in model_31.named_children()}
+    if count_31 >= MAX_PARAMS_31:
+        challenge_report("24.31", "nombre de paramètres", count_31, MAX_PARAMS_31 - 1, higher_is_better=False,
+                         digits=0, params=layers_31,
+                         hints=["un pooling moyen global (nn.AdaptiveAvgPool2d(1)) à la place d'une grosse couche dense",
+                                "des largeurs 16, 32, 64 au lieu de 32, 64, 128 divisent les convolutions par 4"])
+    elif val_31 < GOAL_31:
+        print("Le test n'est pas révélé tant que la validation n'atteint pas l'objectif.")
+        train_acc_31 = evaluate(model_31, to_input_c(X31[:5000]), torch.from_numpy(Y31[:5000]))[1]
+        challenge_report("24.31", "accuracy de validation", val_31, GOAL_31, unit="%", train=train_acc_31, val=val_31,
+                         params=layers_31, see="24.21, 24.23",
+                         advice_overfit="augmente les données (24.23 : recadrages et miroirs) ou ajoute du weight decay",
+                         advice_underfit="plus d'epochs, un réseau un peu plus large ou un planning one-cycle",
+                         hints=[(seconds_31 > 600, "plus de 10 minutes d'entraînement : réduis la largeur, ou passe sur un GPU (Colab)")])'''
+_EX31 = _BY_ID["24.31"]
+_EX31.check = _replace(_EX31.check, _OLD_31, _NEW_31, "24.31 check")
+_EX31.solution = _replace(_EX31.solution, _OLD_31, _NEW_31, "24.31 solution")
+
+# ---- 📦 24.25: the loop of chapter 23, not a new one (A5-43) -------------------------------------------------------
+# (the statement is edited in place above: « C'est la boucle de ta fit() du 📦 23.18 … »)
+
+# ---- the mise en bouche (A5-41, BIBLE §12): the destination in two minutes ----------------------------------------
+_F31 = HISTORY["frugal31"]
+TEASER = ("# Mise en bouche (provided, not graded): where this chapter leads, a ResNet of 78 042 parameters on CIFAR-10\n"
+          "import matplotlib.pyplot as plt\nimport numpy as np\n\n"
+          f"VAL_T = {[round(v, 4) for v in _F31['val_acc']]}\n"
+          f"TRAIN_T = {[round(v, 4) for v in _F31['train_acc']]}\n"
+          f"TEST_T = {_F31['test_acc']}\n" + '''images_t, labels_t = wb.datasets.load_cifar10("test", seed=None)
+fig = plt.figure(figsize=(11, 3.2))
+ax_t = fig.add_axes([0.05, 0.18, 0.3, 0.68])
+ax_t.plot(range(1, len(VAL_T) + 1), TRAIN_T, label="entraînement (augmenté)", color=wb.plot.CATEGORICAL[0])
+ax_t.plot(range(1, len(VAL_T) + 1), VAL_T, label="validation", color=wb.plot.CATEGORICAL[1])
+ax_t.axhline(TEST_T, ls=":", color=wb.plot.TEXT_MUTED)
+ax_t.set_title(f"test : {TEST_T:.1%} avec 78 042 paramètres".replace(".", ","), fontsize=9)
+ax_t.set_xlabel("epoch")
+ax_t.legend(fontsize=7)
+for i in range(8):
+    ax = fig.add_axes([0.40 + 0.075 * i, 0.3, 0.07, 0.5])
+    ax.imshow(images_t[i], interpolation="nearest")
+    ax.set_title(wb.datasets.CIFAR10_CLASSES[int(labels_t[i])], fontsize=7.5)
+    ax.axis("off")
+plt.show()''')
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Dix classes de photos $32 \\times 32$, bien plus difficiles que des vêtements : un MLP y plafonne vers "
+               "50 %, un petit CNN vers 65 %. La courbe est celle d'un petit réseau résiduel, entraîné 30 epochs avec "
+               "augmentation de données et un planning de learning rate (calculée à l'avance : quelques minutes sur "
+               "un GPU).\n\n"
+               "*Regarde l'écart entre les deux courbes : l'entraînement, augmenté, reste proche de la validation ; "
+               "le réseau n'apprend pas par cœur.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : l'augmentation (24.23), le bloc résiduel et le "
+               "réseau (24.28), et la recette du défi (24.31)."),
+            code(TEASER)]
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Ton estimateur scikit-learn tourne, tu sais chiffrer et lancer une recherche. Avant les CNN et les "
+               "RNN : 1) un commit de `mon_travail/` (« ch24 : estimateur et recherche ») ; 2) les flashcards du "
+               "jour ; 3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin de "
+               "notebook.")]
+
+
+def part0_cells(kind: str) -> list:
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 24.", "**24.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 24.Q1 à 24.Q12, 24.R1 à 24.R3, 24.1 à 24.5, 24.7 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 24.Q1 à 24.Q12, 24.R1 à 24.R3, 24.1 à 24.5, 24.7 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     if not PARTS:
         rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
                  for key, ids, title in NEXT_SESSION]
     if kind == "exercise":
         title = "# 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("La mise en bouche montre la destination, sans rien écrire ; les deux manipulations 🎛️ (parties A et C) "
+               "aussi. La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux "
+               "exercices papier. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
@@ -3979,9 +4237,19 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        part_list = part_cells(part, kind)
+        k = next((i for i, c in enumerate(part_list) if "".join(c["source"]).startswith("### Ex 24.11 ")), None)
+        if k is not None:                                 # the gradient-noise manipulation, before 24.11
+            part_list[k:k] = [md(NOISE_MD), code(NOISE_CELL)]
+        if part.key == "C":                               # the augmentation manipulation, after the experiment of 24.22
+            k = next(i for i, c in enumerate(part_list) if "".join(c["source"]).startswith("### Ex 24.23 "))
+            part_list[k:k] = _aug_cells(kind)
+        cells += part_list
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
