@@ -20686,8 +20686,8 @@
       "hash": "8c3804623273c080ea021cce922244daa83c7af59f046deb8bdb04d5e19b02e2",
       "kind": "str",
       "mistakes": {
-        "ed2a5d9c14d6eed8a3831846811afc9f67ef1de6d59d95974074f9e4404fb6aa": "relis la fin du §11.7 de la fiche : selon le livre, la correction rend-elle les erreurs plus fréquentes ou plus rares ?",
-        "ef4a3296db2b933b1396cb85b6dd88d3a4cdb2b5f308f409b5aece7b4da49849": "le livre parle d'ajouter une correction, pas d'en retirer une"
+        "ed2a5d9c14d6eed8a3831846811afc9f67ef1de6d59d95974074f9e4404fb6aa": "relis le point de vue de la fiche (§11.7) : la correction doit-elle rendre les erreurs plus fréquentes ou plus rares ?",
+        "ef4a3296db2b933b1396cb85b6dd88d3a4cdb2b5f308f409b5aece7b4da49849": "ce point de vue parle d'ajouter une correction, pas d'en retirer une"
       },
       "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
     },
@@ -20950,6 +20950,44 @@
       },
       "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
     },
+    "11.13a": {
+      "hash": "546b9695e5355ad5c8a3fda3bb5009a9eeca90a750f918fa68b26a6416469179",
+      "kind": "str",
+      "mistakes": {
+        "7f267d6c1df6f708bd3a78d31d09bf93acd87e70889a87cc70e134ccc3962958": "le glouton garde le premier bras qui lui rapporte 1 : le meilleur bras gagne cette course plus souvent que les autres, mais pas trois fois sur quatre",
+        "920a6753440cde6069c0a42eef458f31436a00436f7ca941cfcc463b355fe685": "le glouton garde le premier bras qui lui rapporte 1 : le meilleur ne gagne cette course que dans environ une partie sur deux",
+        "a6a6c315e1e27200f0c2695075ba40c4eb45613765db551763bc265e161ec35c": "le meilleur bras a la plus grande chance de rapporter le premier succès : il est le plus joué dans bien plus d'un quart des parties"
+      },
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
+    "11.13b": {
+      "hash": "443acee58213f8110b273d5fa9db2844c10b925092fe2d9cdf58fc74555b4e46",
+      "kind": "bool",
+      "mistakes": {
+        "3927588d192159ee8d150bacc911a261c3c1f45467d0346a9225941bf05de8ef": "une estimation qui a reçu un 1 reste positive, les autres restent à 0 : après le premier succès, le glouton ne change plus jamais de bras"
+      },
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
+    "11.13c": {
+      "choices": [
+        "0.47",
+        "0.56",
+        "0.63",
+        "0.70"
+      ],
+      "decimals": 2,
+      "hash": "fa5dc32933112fb6123928a0a25b435af6148aceebee047568b30523f746cdf3",
+      "hash_coarse": "b16f89d1e368f7e76e90d596111f16b9c0cb6c550b95056b2b30f3ddadc41ab8",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "45fa6e54a9e1aae49e006aabcf2b4650379b28dfa3bab1ca55bb70fa6f150853": "0,70 supposerait que chaque partie joue le meilleur bras ; une partie sur deux reste bloquée sur un bras moins bon",
+        "58582952c0b86d0ef3580b074fd735e421b3277ea431748d55c8655bf65025f4": "le premier succès tombe sur un bras avec une probabilité proportionnelle à sa moyenne : pondère chaque moyenne par cette probabilité",
+        "cc3c287e5b874032af1056d5ff749769872acad0c8959e4b343fd89c37dab0b3": "c'est la moyenne des trois bras, celle d'un agent qui joue au hasard : le premier succès tombe plus souvent sur un bon bras"
+      },
+      "sign": 1,
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
     "11.14a": {
       "hash": "0573384457e93de71bb3e33acf10ec32b1285e6dd0a55bb35601bbd20a9e8764",
       "kind": "int",
@@ -21164,6 +21202,36 @@
       },
       "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
     },
+    "11.22a": {
+      "hash": "105cb90bd4f7525a7d52305715ab6111da96846798ab7d2fb27123ce2d78cc73",
+      "kind": "bool",
+      "mistakes": {
+        "a15d7baf34792bfc0ec724f14e963bc147e963c759ae6236527a9cae96e30083": "l'agent réaliste explore au hasard 10 % du temps jusqu'au bout ; l'optimiste a fini d'explorer et exploite"
+      },
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
+    "11.22b": {
+      "hash": "743bc46e58c81148826d3baf28826e6b37719b4c5c41350423bfae89900209f5",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "6bf9ee75ca32cdedb0276fd315e35cf2bd7fe3c0e26d72758c1d4978db188e45": "au pas 10, l'agent tire le dernier bras qu'il n'avait jamais essayé : le pic vient au pas suivant, son premier vrai choix",
+        "8fea4b33a739328e6a5094494b1f7db3eccc2b996e72075aaf43c7332e8cb87a": "au pas 12, le bras choisi au pas 11 vient de baisser sous les autres : l'exploration a repris, le pic est passé",
+        "9a8506b2511e72d135452b1f6a856ef404126e3e33957f0c984980523ca11973": "au premier pas, les dix estimations valent 5 : l'agent tire au sort, une chance sur dix de tomber sur le meilleur"
+      },
+      "sign": 1,
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
+    "11.22c": {
+      "hash": "6b8fd70aad2f900a3cc6e563360f5d3f6770df250df28c97108adb3e9aa3b740",
+      "kind": "str",
+      "mistakes": {
+        "2b71e40ffc836cf7fe137a5a4535c297add3ea2d67afd278fc9be802392ea64f": "après un seul tirage par bras, les estimations sont trop bruitées pour trouver le meilleur bras neuf fois sur dix",
+        "4cca7a8232d48298f05f03c63c6fa26cd76b25e6f134e5b71487e7aad3f13ccd": "86 % est l'agent optimiste à pas constant : avec les moyennes exactes, le premier tirage efface la valeur initiale",
+        "9a7a85fb4f87a3b5b29d9c7226efb2ea66f3d05726889377a26579f4daeb26cd": "35 % est le plafond du glouton parti de 0 (📈 11.10) ; celui-ci essaie au moins une fois chaque bras"
+      },
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
     "11.26a": {
       "decimals": 0,
       "hash": "b7d2eb93739ad3827ea7f6a91895372cbfe5a7dbb12ff307d8b87f8fa7926488",
@@ -21300,7 +21368,7 @@
       "hash": "8fe74bc50252754a9c3e49a16f69e29a73b618f26b77ff1ffded4bc8b4f23064",
       "kind": "str",
       "mistakes": {
-        "9e0d7bab0b07a0529ee6e0499bdd1325e174c6226046f9f08e7095cbf8426474": "chaque réponse tient en un oui ou un non : dans les boîtes du livre, la fonction est représentable",
+        "9e0d7bab0b07a0529ee6e0499bdd1325e174c6226046f9f08e7095cbf8426474": "chaque réponse tient en un oui ou un non : dans les boîtes emboîtées de la fiche, la fonction est représentable",
         "d1369e7ee7ebe50c8c5b40f3b55ebc6510dcfe1c947b483ed08a5dae3615a3a6": "même avec des ressources illimitées, aucun algorithme ne la calcule partout : ce n'est pas une question de moyens",
         "e8359983e17b9c49930a5de2d78c5a2eba87e6205126f72d4f498c31e45b19aa": "aucun algorithme ne la calcule partout, donc aucun ne l'apprend exactement"
       },
@@ -21598,6 +21666,24 @@
         "012705e438b09fbe40b37797905e803b686d837136aa70d18976fb3b5cc50348": "le pays du marchand est connu au moment de la transaction : aucune fuite",
         "2f2b08f35d9c91dfe5d50bf22b98b27d60d434311be3cb7b44e1f5d26dfa99c4": "le montant est connu au moment de la transaction : aucune fuite",
         "38928c0fdafdc622bff74cfdd103923e6ec92417fac4a77996d5834d55f438b8": "l'heure est connue au moment de la transaction : aucune fuite"
+      },
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
+    "11.R2e": {
+      "hash": "4206cab9d3d7bc6c2488e66c819507120fa29681a88fc2f74486e3937e87f957",
+      "kind": "str",
+      "mistakes": {
+        "d9ef6677731481ee576462e76876363a80a09655688d86799e8b665b14a01a25": "au hasard, les quatre dossiers d'un patient se répartissent des deux côtés : le test surestime la performance sur des patients nouveaux",
+        "e2b09ce0ff763c9116d5c0a055e1359be17e30b4115a2f06e654318f21e3ac49": "un test plus grand réduit le hasard du tirage, pas le passage d'un même patient d'un jeu à l'autre",
+        "f59802ff8430d057ba8367a9851ec01f477454c3e018636298bfb0d81c4f928e": "stratifier garde la part de malades dans chaque jeu, mais laisse les dossiers d'un même patient des deux côtés : le test reconnaît des patients déjà vus"
+      },
+      "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
+    },
+    "11.R2f": {
+      "hash": "d1326a3e455954540b15ac1479c5593931d4a27695b69fed277cd1884cb794f6",
+      "kind": "bool",
+      "mistakes": {
+        "8c343909591b931e88412474c36b834f57d6e4e797420ea99307634c792c5636": "stratifier équilibre les labels, pas les patients : seul un découpage groupé (GroupKFold, ch. 8) met tous les dossiers d'un patient du même côté"
       },
       "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
     },

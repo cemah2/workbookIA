@@ -108,7 +108,7 @@ PAPER = [
         ("d", "True or False", "False",
          r'''mistakes={"il pourrait s'arrêter une seconde après qu'on a cessé d'attendre : observer ne prouve rien": True}'''),
         ("e", 'the letter of your choice', '"B"',
-         r'''mistakes={"chaque réponse tient en un oui ou un non : dans les boîtes du livre, la fonction est représentable": "A",
+         r'''mistakes={"chaque réponse tient en un oui ou un non : dans les boîtes emboîtées de la fiche, la fonction est représentable": "A",
           "même avec des ressources illimitées, aucun algorithme ne la calcule partout : ce n'est pas une question de moyens": "C",
           "aucun algorithme ne la calcule partout, donc aucun ne l'apprend exactement": "D"}'''),
     ]),
@@ -148,7 +148,7 @@ PAPER = [
           "situation 1 : qu'est-ce qu'un entraînement tire des 50 000 e-mails étiquetés, et cette conclusion peut-elle être fausse ?": "DDIIDD",
           "situation 6 : si les deux prémisses sont vraies, la conclusion sur XOR peut-elle être fausse ?": "IDIIDI"}'''),
     ]),
-    Paper("11.Q7", "Valide, solide, ou ni l'un ni l'autre ?", [
+    Paper("11.Q7", "Valide, solide, ou ni l'un ni l'autre ? (facultatif)", [
         ("a", 'six letters S, V or N, in the order of the syllogisms', '"SVNVNN"',
          r'''mistakes={"syllogisme 2 : vérifie aussi chaque prémisse dans le monde réel, pas seulement la forme": "SSNVNN",
           "syllogisme 2 : la validité ne dépend que de la forme ; relis la définition de « valide » (fiche §11.4)": "SNNVNN",
@@ -159,7 +159,7 @@ PAPER = [
         ("b", "True or False", "True",
          r'''mistakes={"la validité tient à la forme : une forme invalide peut tomber sur une conclusion vraie, par chance (le tableau des sophismes de la fiche en donne un)": False}'''),
     ]),
-    Paper("11.Q8", "Nommer le sophisme syllogistique", [
+    Paper("11.Q8", "Nommer le sophisme syllogistique (facultatif)", [
         ("a", 'five letters, in the order of the arguments, e.g. "EDCBA"', '"ACBED"',
          r'''mistakes={"raisonnements 1 et 3 : regarde quelle partie du « si… alors… » la seconde prémisse reprend, et si elle l'affirme ou la nie": "BCAED",
           "raisonnements 2 et 5 : dans la conclusion, quel terme est distribué sans l'être dans sa prémisse : le sujet ou le prédicat ?": "ADBEC",
@@ -186,7 +186,7 @@ PAPER = [
           "situation 5 : mauvaise lettre ; relis les définitions usuelles du tableau de la fiche (§11.5.2)": "EBFAFC",
           "situation 3 : mauvaise lettre ; pour qui l'exception est-elle demandée ? Relis les définitions usuelles (fiche §11.5.2)": "EBDADC"}'''),
     ]),
-    Paper("11.Q11", "Prémisses rationnelles, empiriques, et la fourche de Hume", [
+    Paper("11.Q11", "Prémisses rationnelles, empiriques, et la fourche de Hume (facultatif)", [
         ("a", 'five letters R or E, in the order of the premises', '"RERER"',
          r'''mistakes={"prémisse 2 : peut-on la savoir vraie sans rien mesurer ?": "RRRER",
           "prémisse 4 : peut-on la savoir vraie sans rien observer ?": "RERRR",
@@ -199,7 +199,7 @@ PAPER = [
         ("c", "True or False", "True",
          r'''mistakes={"la déduction transmet la vérité des prémisses, elle ne l'augmente pas : si la majeure est seulement probable, la conclusion aussi": False}'''),
     ]),
-    Paper("11.Q12", "Holmes déduit-il vraiment ?", [
+    Paper("11.Q12", "Holmes déduit-il vraiment ? (facultatif)", [
         ("a", 'the letter of your choice', '"B"',
          r'''mistakes={"des entailles sur une chaussure peuvent avoir d'autres causes : la conclusion est la meilleure explication, pas une conséquence nécessaire": "A"}'''),
         ("b", 'the letter of your choice', '"A"',
@@ -287,7 +287,7 @@ PAPER = [
         ("i", "True or False", "True",
          r'''mistakes={"compare 2^(n²) et 2^(2ⁿ) : leur rapport tend vers 0 quand n grandit": False}'''),
     ]),
-    Paper("11.3", "Syllogismes : valides ? solides ?", [
+    Paper("11.3", "Syllogismes : valides ? solides ? (facultatif)", [
         ("a", 'three letters: middle term, subject, predicate', '"CAB"',
          r'''mistakes={"le sujet et le prédicat : relis leur définition, à partir de la conclusion (fiche §11.4)": "CBA",
           "le moyen terme est le seul terme absent de la conclusion : vérifie ta première lettre": "ACB",
@@ -311,7 +311,7 @@ PAPER = [
           "compte seulement les régions qui sont à la fois dans M et dans P, sur la figure (a) de la fiche": 4,
           "relis quelles régions cette prémisse vide : celles qui sont à la fois dans M et dans P, et seulement elles": 3}'''),
     ]),
-    Paper("11.5", "Enquête au phare : réduire le domaine du discours", [
+    Paper("11.5", "Enquête au phare : réduire le domaine du discours (facultatif)", [
         ("a", 'the initials, in alphabetical order, e.g. "CF"', "remaining_105(3)",
          r'''mistakes={"relis l'indice 2 : qui innocente-t-il ?": "ABD",
           "relis l'indice 3 : qui innocente-t-il ?": "ABF",
@@ -375,8 +375,8 @@ PAPER = [
           "situation 4 : la privation de téléphone ajoute-t-elle ou retire-t-elle quelque chose ?": "ABDCCABC",
           "situation 8 : le jet d'eau est-il ajouté ou retiré ?": "ABDDCABD"}'''),
         ("b", 'the letter of your choice', '"C"',
-         r'''mistakes={"relis la fin du §11.7 de la fiche : selon le livre, la correction rend-elle les erreurs plus fréquentes ou plus rares ?": "A",
-          "le livre parle d'ajouter une correction, pas d'en retirer une": "D"}'''),
+         r'''mistakes={"relis le point de vue de la fiche (§11.7) : la correction doit-elle rendre les erreurs plus fréquentes ou plus rares ?": "A",
+          "ce point de vue parle d'ajouter une correction, pas d'en retirer une": "D"}'''),
         ("c", "True or False", "False",
          r'''mistakes={"positif veut dire « on ajoute », négatif « on retire » : rien à voir avec agréable ou désagréable": True}'''),
         ("d", 'the letter of your choice', '"A"',
@@ -434,6 +434,8 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 11.1, 11.3, 11.5 à 11.8 et 📈 11.10)\n\n"
+               f"**{sum(len(paper.subs) for paper in PAPER)} réponses courtes à reporter**, une par ligne, depuis ta copie de "
+               "`06_mes_reponses.md` (dont celles des quiz Q7, Q8, Q11, Q12 et des exercices 11.3 et 11.5, facultatifs). "
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
@@ -461,7 +463,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-from wb.nbtools import filled, fr, print_answer, returned, run_pytest_group, verdict  # noqa: F401
+from wb.nbtools import challenge_report, filled, fr, print_answer, returned, run_pytest_group, verdict  # noqa: F401
 # ✅ / ❌ counted in your log (mon_travail/suivi/checks.jsonl)
 
 TEST_FILE = "tests/test_ch11_bandit.py"   # the tests of mylearn.bandit (run by run_pytest_group with a keyword)
@@ -989,23 +991,23 @@ wb.record("11.15f", len(valid_forms_15(existence=True)), mistakes={"c'est le ré
             "(trois propositions à 4 formes, 4 figures). Le calcul, environ 200 000 vérifications de mondes, "
             "prend une fraction de seconde : la force brute suffit parce que le nombre de mondes est petit."),
 
-    Ex("11.16", "🎨", 2, 25, "Reproduire la figure 11.5 : les cinq sophismes en diagrammes",
+    Ex("11.16", "🎨", 2, 25, "Les cinq sophismes syllogistiques en diagrammes",
        "traduire chaque sophisme syllogistique en un diagramme où un contre-exemple rend les prémisses vraies et la "
        "conclusion fausse.",
-       "Ex 11.4 · fiche §11.4.1 (le tableau des sophismes) · livre figure 11.5", tracks="C",
-       body=r"""La figure 11.5 du livre dessine cinq sophismes avec des ensembles emboîtés et un point violet, un contre-exemple. Refais-la avec les exemples du tableau de la fiche (§11.4.1) : le cadre « animaux et meubles » (tout ce dont parlent les exemples), la boîte « à quatre pattes », l'ellipse « chats », et selon le sophisme une ellipse « chiens », « mammifères » ou « tables ». Les fonctions fournies dessinent une boîte ou une ellipse (`region_16`) et le point violet (`counterexample_16`) ; `blank_16(ax)` prépare des axes de 0 à 1.
+       "Ex 11.4 · fiche, annexe « Logique pour curieux » (le tableau des sophismes)", tracks="C",
+       body=r"""Dessine cinq sophismes avec des ensembles emboîtés et un point violet, un contre-exemple, avec les exemples du tableau de la fiche (annexe « Logique pour curieux ») : le cadre « animaux et meubles » (tout ce dont parlent les exemples), la boîte « à quatre pattes », l'ellipse « chats », et selon le sophisme une ellipse « chiens », « mammifères » ou « tables ». Les fonctions fournies dessinent une boîte ou une ellipse (`region_16`) et le point violet (`counterexample_16`) ; `blank_16(ax)` prépare des axes de 0 à 1.
 
 Écris `draw_fallacy_16(ax, name)`, qui dessine le sophisme `name` (l'un de `FALLACIES_16`). Pour chaque diagramme, les **prémisses** doivent y être vraies (« tout chat a quatre pattes » : l'ellipse des chats est entièrement dans la boîte) et le point violet doit rendre la **conclusion** fausse. Pour le mineur illicite, l'ellipse « mammifères » contient les chats, mais déborde de la boîte « à quatre pattes » (la baleine).
 
 La vérification dessine les cinq diagrammes et compte les points violets. Elle ne juge pas le dessin : c'est à toi de vérifier, pour chaque diagramme, que les deux prémisses sont vraies et que le point violet contredit la conclusion.
 
-Dans tes notes : pour les deux premiers sophismes, le livre dessine la même figure, à un détail près. Pourquoi une seule figure suffit-elle ? Quel diagramme montrerait le sophisme des prémisses exclusives (aucun chat n'est un poisson ; aucun poisson n'est un mammifère) ?""",
+Dans tes notes : pour les deux premiers sophismes, la même figure sert, à la place du point près. Pourquoi une seule figure suffit-elle ? Quel diagramme montrerait le sophisme des prémisses exclusives (aucun chat n'est un poisson ; aucun poisson n'est un mammifère) ?""",
        given=GIVEN_16, todo=TODO_16, check=CHECK_16, solution=SOLUTION_16 + CHECK_16.replace('with wb.attempt("11.16"):\n', "if True:\n"),
        note="Les deux premiers sophismes ont le même contre-exemple : un animal à quatre pattes qui n'est pas un chat "
             "(un chien). Dans l'affirmation du conséquent, il réfute « c'est un chat » ; dans la négation de "
             "l'antécédent, « il n'a pas quatre pattes ». Une seule figure suffit, parce que les deux sophismes "
-            "oublient la même chose : la boîte « à quatre pattes » contient d'autres animaux que les chats. Le livre "
-            "ne change que la place du point. Pour le majeur illicite, le contre-exemple est un chien (pas un chat, "
+            "oublient la même chose : la boîte « à quatre pattes » contient d'autres animaux que les chats. Seule "
+            "la place du point change. Pour le majeur illicite, le contre-exemple est un chien (pas un chat, "
             "mais à quatre pattes) ; pour le mineur illicite, une baleine (un mammifère sans pattes) ; pour le moyen "
             "terme non distribué, une table (à quatre pattes, mais pas un chat). Pour les prémisses exclusives, "
             "dessine trois ellipses disjointes « chats », « poissons », « mammifères », puis remarque que rien "
@@ -1183,7 +1185,7 @@ CHECK_18 = r'''with wb.attempt("11.18"):
 
 PART_D = Part("D", "Induire : échantillons, biais et sophismes",
               "Deux expériences sur l'induction : un échantillon trop petit ou mal collecté chez les manchots (11.17), "
-              "puis la figure 11.10 du livre mise en équations, avec des points sur un cercle (11.18). La cellule "
+              "puis des points sur un cercle, où chaque sophisme inductif se dessine (11.18). La cellule "
               "suivante charge les 333 manchots complets du ch. 1, qui jouent ici le rôle de la population. Les "
               "valeurs que tu calcules dans une cellule à compléter ne s'arrondissent pas : la vérification s'en charge.",
               given=PART_C_GIVEN, exercises=[
@@ -1235,7 +1237,7 @@ wb.record("11.17f", more_data_fixes_bias_17, mistakes={"un biais de collecte ne 
             "correction explicite (pondérer chaque manchot par $1/m$, l'inverse de sa probabilité d'être capturé)."),
 
     Ex("11.18", "🔬", 2, 25, "Des points sur un cercle : quand le modèle trahit l'induction",
-       "voir, sur la figure 11.10 du livre mise en équations, ce que coûtent un échantillon trop petit, un échantillon "
+       "voir, sur des points d'un cercle, ce que coûtent un échantillon trop petit, un échantillon "
        "mal placé et un modèle mal choisi.",
        "ch. 9 (régression polynomiale, moindres carrés) · fiche §11.2.1, §11.5.2", thread="synthétique", tracks="C",
        body=r"""La population est le cercle unité ; les données sont des points de ce cercle, un peu bruités. Quatre scénarios (`SCENARIOS_18`) : 3 points proches les uns des autres, 4 points répartis tout autour, 30 points d'un petit arc, 30 points tout autour. Sur chacun, on ajuste trois modèles : une droite et un polynôme de degré 3 (avec `np.polyfit`, comme dans ta `PolyFit` du ch. 8, 8.16 : $y$ en fonction de $x$ ; le polynôme de degré 3 demande au moins 4 points, il n'est donc pas tracé pour le premier scénario), et un **cercle**, le modèle de la bonne famille.
@@ -1250,7 +1252,7 @@ Dans tes notes : pour chaque scénario, quel sophisme inductif de la fiche le de
             "à tordre la courbure, et la droite paraît même plus convaincante (une **généralisation hâtive** : trop peu "
             "de points, tous au même endroit). Avec 4 points répartis, le cercle est retrouvé à moins d'un centième, "
             "mais le polynôme de degré 3 passe par les 4 points en dessinant une courbe en S : avec une représentation "
-            "inadaptée, peu de points mènent à une **généralisation abusive** (la figure 11.10 (b) du livre). Avec "
+            "inadaptée, peu de points mènent à une **généralisation abusive**. Avec "
             "30 points d'un petit arc, le cercle se trompe lourdement (rayon 0,31, erreur 0,84) : c'est un **échantillon "
             "biaisé**. Avec 30 points tout autour, l'erreur tombe sous 0,01. Les scénarios 1 et 3 ont le même défaut, un "
             "arc trop court : avec cet ajustement, 300 ou 3 000 points tirés du même arc laissent l'erreur vers 0,86 pour "
@@ -2000,9 +2002,17 @@ def grade_27(policy, run_kwargs, reveal=False):
     ratio = hidden_mean / UCB1_27["hidden"]
     print(f"hidden bench (500 bandits, {time.perf_counter() - start:.0f} s): mean final regret {hidden_mean:.1f} ± "
           f"{hidden_se:.1f}, that is {ratio:.0%} of UCB1's ({UCB1_27['hidden']})")
-    verdict("11.27", ratio <= 0.25, "objectif atteint : au plus un quart du regret d'UCB1 sur le banc caché.",
-            "objectif manqué sur le banc caché (au plus 25 % du regret d'UCB1) : retravaille ta méthode sur le banc "
-            "public, sans plus regarder le banc caché.")
+    public_ratio = mean / UCB1_27["public"]
+    challenge_report("11.27", "regret moyen sur le banc caché, en part de celui d'UCB1", ratio, 0.25,
+                     higher_is_better=False, unit="%", see="11.23, 11.26", hints=[
+                         (ratio > 0.9, "ta stratégie ne fait guère mieux qu'UCB1 : relis le classement du tournoi de "
+                                       "11.26, où l'agent le plus simple n'est pas celui qui a la meilleure garantie."),
+                         (0.25 < ratio <= 0.9, "le prior uniforme est la loi même des moyennes du banc : une stratégie "
+                                               "bayésienne qui s'en sert (11.23) est la piste la plus directe."),
+                         (public_ratio <= 0.25 < ratio, "objectif tenu sur le banc public, manqué sur le banc caché : "
+                                                        "ton réglage colle au bruit des 100 bandits publics ; garde un "
+                                                        "réglage plus grossier (ch. 8)."),
+                         "retravaille ta méthode sur le banc public seulement : le banc caché est un jeu de test."])
     if ratio <= 0.20:
         print("🌟 palier atteint : au plus un cinquième du regret d'UCB1.")'''
 
