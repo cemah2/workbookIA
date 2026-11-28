@@ -6,8 +6,8 @@
 A ResNet-18 pre-trained on ImageNet is fine-tuned on CIFAR-10 (all its layers, one learning rate, 1 000 training
 images at 96 pixels: a recipe that is NOT the one of the exercises B1.17 and B1.19). Every CHECKPOINT steps, the
 ImageNet head of the original network is put back on the fine-tuned backbone and gives its 5 most probable ImageNet
-classes for two free photos shipped with scikit-learn (a daisy, a Chinese temple: classes that CIFAR-10 does not
-have), while the CIFAR-10 head is measured on 500 test images. tools/chapters/figures_chB1.py draws the GIF from
+classes for two free photos (the portrait of Grace Hopper shipped with matplotlib, a Chinese temple shipped with
+scikit-learn: classes that CIFAR-10 does not have), while the CIFAR-10 head is measured on 500 test images. tools/chapters/figures_chB1.py draws the GIF from
 these numbers only (the drawing stays deterministic; the training is done once, here).
 """
 
@@ -25,8 +25,21 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "src")]
 OUT = ROOT / "data" / "precomputed" / "chB1"
 
-PER_CLASS, SIZE, BATCH, LR, STEPS, CHECKPOINT, SEED = 100, 96, 32, 2e-5, 160, 10, 7
-PHOTOS = ("flower", "china")
+PER_CLASS, SIZE, BATCH, LR, STEPS, CHECKPOINT, SEED = 100, 96, 32, 2e-5, 100, 5, 7
+PHOTOS = ("grace_hopper", "china")       # matplotlib sample (U.S. Navy photo, public domain); scikit-learn (CC BY 2.0)
+
+
+def load_photo(name):
+    """A PIL image: the portrait of Grace Hopper shipped with matplotlib, or a photo shipped with scikit-learn."""
+    from PIL import Image
+
+    if name == "grace_hopper":
+        import matplotlib.cbook as cbook
+
+        return Image.open(cbook.get_sample_data("grace_hopper.jpg", asfileobj=False)).convert("RGB")
+    from sklearn.datasets import load_sample_image
+
+    return Image.fromarray(load_sample_image(f"{name}.jpg"))
 
 
 def main() -> int:
@@ -44,8 +57,8 @@ def main() -> int:
     categories = weights.meta["categories"]
     imagenet_head = copy.deepcopy(reference.fc)
 
-    photos = torch.stack([torch.from_numpy(datasets.load_sample_image(name)) for name in PHOTOS])   # (2, 3, H, W)
-    photo_input = to_input(photos, 224)
+    preprocess = weights.transforms()                       # resize 256, center crop 224, ImageNet statistics
+    photo_input = torch.stack([preprocess(load_photo(name)) for name in PHOTOS])                     # (2, 3, 224, 224)
 
     X, y = datasets.load_cifar10_subset(PER_CLASS, "train", 2011)
     Xt, yt = datasets.load_cifar10_subset(50, "test", 2011)

@@ -195,6 +195,143 @@ def figure_merges() -> None:
     save(fig, "fusions_bpe.png")
 
 
+# --- 2 bis. the animation of the BPE merges (« low lower lowest newer wider ») ---------------------------------------
+ANIM_CORPUS = {"low": 3, "lower": 3, "lowest": 1, "newer": 5, "wider": 2}
+ANIM_MERGES = 7
+LIGHT = "#e8eef8"          # a token of the alphabet
+NEW = "#f9dc84"            # the token created by the last merge (also in the legend of every frame: the GIF palette)
+
+
+def bpe_states(words: dict[str, int], n_merges: int) -> list[dict]:
+    """Each state of a char-level BPE: the segmentation, the weighted pair counts, the chosen pair, the total tokens.
+
+    Ties go to the smallest pair of ids (alphabet sorted by code point, then the merged tokens in order), as
+    ``BpeTrainer`` and ``learn_bpe`` above."""
+    vocab, steps = learn_bpe(words, n_merges)
+    index = {s: i for i, s in enumerate(vocab)}
+    states = []
+    for k, (_pair, _count, _ties, segm) in enumerate(steps):
+        counts = Counter()
+        for w, f in words.items():
+            for a, b in zip(segm[w], segm[w][1:]):
+                counts[(a, b)] += f
+        ranked = sorted(counts.items(), key=lambda pc: (-pc[1], index[pc[0][0]], index[pc[0][1]]))
+        chosen = steps[k + 1][0] if k + 1 < len(steps) else None
+        states.append({"segm": segm, "ranked": ranked, "chosen": chosen,
+                       "tokens": sum(len(segm[w]) * f for w, f in words.items()),
+                       "merges": [s[0] for s in steps[1:k + 1]],
+                       "merge_counts": [s[1] for s in steps[1:k + 1]]})
+    return states
+
+
+def anim_bpe() -> None:
+    """GIF: at each step the most frequent pair of neighbours is highlighted, then merged; the table of merges
+    grows on the right and the number of tokens of the corpus goes down."""
+    from wb import anim
+
+    states = bpe_states(ANIM_CORPUS, ANIM_MERGES)
+    frames = [(0, "sel")]
+    for k in range(1, len(states)):
+        frames.append((k, "mer"))
+        if k < len(states) - 1:
+            frames.append((k, "sel"))
+    mono = "DejaVu Sans Mono"
+    orange, blue = C[1], C[0]
+    max_count = states[0]["ranked"][0][1]
+
+    def setup(fig):
+        fig.set_layout_engine(None)
+        words = fig.add_axes([0.01, 0.30, 0.50, 0.58])
+        counts = fig.add_axes([0.04, 0.03, 0.47, 0.23])
+        table = fig.add_axes([0.55, 0.03, 0.44, 0.85])
+        return words, counts, table
+
+    def draw(axes, t):
+        ax_w, ax_c, ax_t = axes
+        k, phase = frames[t]
+        st = states[k]
+        chosen = st["chosen"] if phase == "sel" else None
+        new_token = "".join(st["merges"][-1]) if phase == "mer" and st["merges"] else None
+        fig = ax_w.figure
+        title = ("départ : chaque mot coupé en caractères" if k == 0 else
+                 f"fusion {k} : {st['merges'][-1][0]} + {st['merges'][-1][1]} → {new_token}" if phase == "mer" else
+                 f"après {k} fusion{'s' if k > 1 else ''} : on recompte les paires")
+        fig.suptitle(f"BPE — {title}", fontsize=11, x=0.01, ha="left", weight="bold")
+        # the words, as rows of chips
+        ax_w.set_xlim(0, 10)
+        ax_w.set_ylim(-len(ANIM_CORPUS) + 0.4, 0.9)
+        ax_w.axis("off")
+        ax_w.text(0, 0.55, "mot × fréquence", fontsize=9, color=MUTED, va="center")
+        for x0, fc, ec, lw, label in ((3.1, LIGHT, orange, 2.4, "paire choisie"), (6.3, NEW, INK, 0.7, "token créé")):
+            ax_w.add_patch(FancyBboxPatch((x0, 0.42), 0.5, 0.26, boxstyle="round,pad=0.01,rounding_size=0.05",
+                                          fc=fc, ec=ec, lw=lw))
+            ax_w.text(x0 + 0.65, 0.55, label, fontsize=8.6, color=MUTED, va="center")
+        for r, (w, f) in enumerate(ANIM_CORPUS.items()):
+            y = -r
+            ax_w.text(0, y, f"{w} × {f}", fontsize=9.5, family=mono, va="center", color=INK)
+            pieces = st["segm"][w]
+            x = 3.1
+            for i, piece in enumerate(pieces):
+                width = len(piece) * 0.36 + 0.24
+                in_pair = chosen is not None and (
+                    (i + 1 < len(pieces) and (piece, pieces[i + 1]) == chosen)
+                    or (i > 0 and (pieces[i - 1], piece) == chosen))
+                fc = NEW if piece == new_token else LIGHT
+                ax_w.add_patch(FancyBboxPatch((x, y - 0.3), width, 0.6, boxstyle="round,pad=0.01,rounding_size=0.08",
+                                              fc=fc, ec=orange if in_pair else INK, lw=2.4 if in_pair else 0.7))
+                ax_w.text(x + width / 2, y, piece, ha="center", va="center", fontsize=10.5, family=mono, color=INK)
+                x += width + 0.12
+        # the pair counts: the five most frequent pairs, the chosen one in orange
+        ax_c.set_xlim(0, max_count * 1.18)
+        ax_c.set_ylim(4.6, -0.8)
+        for side in ("top", "right", "left", "bottom"):
+            ax_c.spines[side].set_visible(False)
+        ax_c.set_yticks([])
+        ax_c.set_xticks([])
+        top = st["ranked"][:5]
+        if phase == "sel":
+            ax_c.text(0, -0.75, "comptes des paires voisines (pondérés par les fréquences)", fontsize=8.6,
+                      color=MUTED, va="center")
+            for i, ((a, b), n) in enumerate(top):
+                is_best = (a, b) == chosen
+                ax_c.barh(i, n, height=0.62, color=orange if is_best else "#c9d6ea")
+                ax_c.text(n + 0.15, i, f"{a} {b} : {n}", va="center", fontsize=8.6, family=mono,
+                          color=INK, weight="bold" if is_best else "normal")
+            if len(top) > 1 and top[1][1] == top[0][1]:
+                ax_c.text(max_count * 1.17, 1, "égalité : la plus petite\npaire d'identifiants passe", fontsize=8,
+                          color=MUTED, va="center", ha="right")
+        else:
+            ax_c.text(0, -0.75, "", fontsize=8.6)
+            if t == len(frames) - 1:
+                ax_c.text(0.0, 1.9, f"bilan : {ANIM_MERGES} fusions, {states[0]['tokens']} → {st['tokens']} tokens ;\n"
+                          "« lower » = lo + wer, pas low + er :\nBPE compte les paires, il ignore les suffixes",
+                          fontsize=9.2, va="center", color=INK)
+            else:
+                ax_c.text(0.0, 1.9, f"le token « {new_token} » remplace la paire\ndans tous les mots qui la contiennent",
+                          fontsize=9.2, va="center", color=INK)
+        # the table of merges and the token counter
+        ax_t.set_xlim(0, 1)
+        ax_t.set_ylim(ANIM_MERGES + 2.6, -0.6)
+        ax_t.axis("off")
+        ax_t.text(0.02, 0, "fusions apprises (le modèle)", fontsize=9.2, weight="bold", va="center")
+        for r in range(ANIM_MERGES):
+            y = r + 1.1
+            if r < len(st["merges"]):
+                (a, b), n = st["merges"][r], st["merge_counts"][r]
+                last = phase == "mer" and r == len(st["merges"]) - 1
+                ax_t.text(0.02, y, f"rang {r} : {a} + {b} → {a + b}", fontsize=9.6, family=mono, va="center",
+                          color=INK, bbox=dict(fc=NEW, ec="none", pad=1.5) if last else None)
+                ax_t.text(0.97, y, f"({n})", fontsize=9, family=mono, va="center", ha="right", color=MUTED)
+            else:
+                ax_t.text(0.02, y, f"rang {r} : …", fontsize=9.6, family=mono, va="center", color="#c8c7c2")
+        y = ANIM_MERGES + 1.75
+        ax_t.text(0.02, y, f"tokens du corpus : {states[0]['tokens']} → {st['tokens']}", fontsize=10.2, family=mono,
+                  va="center", color=blue, weight="bold")
+
+    anim.gif(OUT / "anim_fusions_bpe.gif", draw, frames=len(frames), fps=2, hold_last=2.5, size=(720, 380),
+             colors=256, setup=setup)
+
+
 # --- 3. fertility by language ---------------------------------------------------------------------------------------
 def figure_fertility() -> None:
     codes = [c for c in LANGS if c != "eng"]
@@ -390,6 +527,7 @@ def main() -> int:
         return measure()
     figure_levels()
     figure_merges()
+    anim_bpe()
     figure_fertility()
     figure_skipgram()
     figure_map()
