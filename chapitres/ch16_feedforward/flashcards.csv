@@ -9,7 +9,7 @@ Recruteur : « comment comptes-tu de tête les paramètres d'un MLP, et sa mémo
 "Calcule : deux millions de paramètres en float32, combien de mémoire ?";8 Mo : \(2 \times 10^6 \times 4\) octets. En bfloat16, 4 Mo.;dlwb::ch16::calcule dlwb::ch16::parametres
 Recruteur : « pourquoi ne pas initialiser tous les poids à zéro ? »;Les neurones restent <b>jumeaux</b> : mêmes sorties, mêmes gradients, pour toujours. La couche vaut un neurone. Poids aléatoires, biais nuls.;dlwb::ch16::initialisation dlwb::entretien dlwb::cle
 Variance d'une somme pondérée de n_in entrées ?;\(\mathrm{Var}(z) = n_{in}\,\mathrm{Var}(w)\,\mathbb{E}[x^2]\) : la couche multiplie la variance par son gain \(g = n_{in}\,\mathrm{Var}(w)\).;dlwb::ch16::initialisation dlwb::cle
-Recruteur : « He ou Glorot ? »;He (\(2/n_{in}\)) pour ReLU, qui annule la moitié des valeurs. Glorot (\(2/(n_{in}+n_{out})\)) pour tanh et sigmoïde. Puis mesurer chaque couche.;dlwb::ch16::initialisation dlwb::entretien
+Recruteur : « He ou Glorot ? »;He (\(2/n_{in}\)) pour ReLU, qui annule la moitié des valeurs. Glorot (\(2/(n_{in}+n_{out})\)) pour tanh et sigmoïde. Puis mesurer chaque couche.;dlwb::ch16::initialisation dlwb::entretien dlwb::cle
 "Calcule : He normale, une couche de 50 entrées. Écart-type des poids ?";0,2 : \(\sqrt{2/50} = \sqrt{0{,}04}\).;dlwb::ch16::calcule dlwb::ch16::initialisation
 "Calcule : Glorot uniforme, 100 entrées et 200 neurones. Borne a ?";≈ 0,141 : \(\sqrt{6/(100 + 200)} = \sqrt{0{,}02}\).;dlwb::ch16::calcule dlwb::ch16::initialisation
 Que fait <code>nn.Linear</code> de PyTorch par défaut ?;\(\mathcal{U}(\pm 1/\sqrt{n_{in}})\), variance \(1/(3n_{in})\) : <b>pas</b> He. Pour He : <code>nn.init.kaiming_normal_</code>.;dlwb::ch16::initialisation

@@ -65,6 +65,9 @@ __all__ = [
     "diagnose_steps",
     "revision_check",
     "revision_self",
+    "numeric_grad",
+    "relative_error",
+    "tests_if_written",
 ]
 
 # Errors that mean "the learner's code is not written yet": ⏳, never ❌.
@@ -271,6 +274,48 @@ def written(probe) -> bool:
     except Exception:
         return True
     return True
+
+
+def tests_if_written(probe, test_file, keyword: str | None = None, impl: str = "learner", *, waiting: str,
+                     **kwargs) -> GroupResult | None:
+    """Run ``run_pytest_group(test_file, keyword, impl, **kwargs)`` once ``probe`` shows the code is written
+    (``written(probe)``); print the ⏳ line ``waiting`` otherwise and return None (V5, A4-46: the four lines
+    « if written(...): run_pytest_group(...) else: print("⏳ ...") » of the verification cells of ch. 16 to 20).
+
+    In the solutions notebook (``impl="ref"``) the tests always run: the reference is written."""
+    if impl == "ref" or written(probe):
+        return run_pytest_group(test_file, keyword, impl, **kwargs)
+    print(waiting)
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Gradients (the oracle of the checks of ch. 16 to 18: never the learner's gradient_check)
+# ---------------------------------------------------------------------------
+def numeric_grad(f, array, eps: float = 1e-6) -> np.ndarray:
+    """Central finite differences of the scalar function ``f()`` with respect to every entry of ``array``.
+
+    ``array`` (a float NumPy array that ``f`` reads, a weight of the network) is changed in place, one entry at a
+    time, then restored exactly; the result has its shape. ``f`` takes no argument: it closes over ``array``."""
+    if not isinstance(array, np.ndarray) or not np.issubdtype(array.dtype, np.floating):
+        raise TypeError(f"numeric_grad expects a float NumPy array changed in place, got {type(array).__name__}"
+                        + (f" of dtype {array.dtype}" if isinstance(array, np.ndarray) else ""))
+    grad = np.zeros_like(array, dtype=float)
+    for idx in np.ndindex(array.shape):
+        old = array[idx]
+        array[idx] = old + eps
+        plus = f()
+        array[idx] = old - eps
+        minus = f()
+        array[idx] = old
+        grad[idx] = (plus - minus) / (2 * eps)
+    return grad
+
+
+def relative_error(a, b) -> float:
+    """``max |a − b| / max(|a| + |b|, 1e-12)``, entry by entry (the measure of ``gradient_check``, ch. 18)."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    return float(np.max(np.abs(a - b) / np.maximum(np.abs(a) + np.abs(b), 1e-12)))
 
 
 # ---------------------------------------------------------------------------

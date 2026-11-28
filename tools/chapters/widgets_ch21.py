@@ -245,7 +245,7 @@ else:
     fresh_l = make_convnet_22().to(DEVICE)
     conv1_l = next(m for m in fresh_l.modules() if isinstance(m, nn.Conv2d))     # its first convolution
     optimizer_l = torch.optim.Adam(fresh_l.parameters(), lr=1e-3)
-    n_l = 12_000 if FAST_MODE else 50_000
+    n_l = len(X_TRAIN)                                                     # the training images of part C
     order_l = torch.randperm(n_l, generator=torch.Generator().manual_seed(0))
     steps_l = n_l // 128
     keep_l = sorted({round(steps_l * f) for f in (0, 0.04, 0.1, 0.2, 0.35, 0.55, 0.8)} | {steps_l - 1})

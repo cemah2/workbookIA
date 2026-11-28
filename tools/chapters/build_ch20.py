@@ -979,7 +979,7 @@ Dans tes notes : que se passerait-il, dans c), avec `torch.tensor(vec)` à la pl
 
     Ex("20.14", "🔮", 1, 15, "Prédire les formes produites par les couches utilitaires",
        "prédire la forme de sortie de couches utilitaires dans des cas que la fiche ne détaille pas, puis la mesurer.",
-       "Ex 20.13 · ✏️ 20.1 · fiche §20.4.6, §20.4.8 (tableau des couches utilitaires)", tracks="C", hypothesis=True,
+       "Ex 20.13 · ✏️ 20.1 · fiche §20.4.5 à 20.4.7, §20.4.8 (tableau des couches utilitaires)", tracks="C", hypothesis=True,
        body=r"""Quatre tenseurs : `x4_14` de forme `(2, 3, 5, 5)` (2 images de 3 canaux, 5 × 5 pixels), `x3_14` de forme `(2, 3, 5)` (2 séquences de 3 canaux et 5 pas de temps), `x2_14` de forme `(2, 3)` et `x12_14` de forme `(2, 12)`. Prédis, **avant** d'exécuter quoi que ce soit, la forme de sortie (entre guillemets, comme `"(1, 2)"`) :
 a) `pad_14` : `nn.ZeroPad2d(1)(x4_14)` ;
 b) `ceil_14` : `nn.MaxPool2d(2, ceil_mode=True)(x4_14)` (avec `ceil_mode=True`, la taille est arrondie au-dessus) ;

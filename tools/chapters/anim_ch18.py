@@ -159,7 +159,7 @@ def anim_backprop(net: dict, name: str, title: str) -> anim.GifInfo:
             elif t == 6:
                 text, color = f"g = {num(g)}", BWD
             else:
-                text, color = f"{num(W[layer][i, j])}→{num(Wn[layer][i, j], 3)}", BWD
+                text, color = f"{num(W[layer][i, j])}→{num(Wn[layer][i, j])}", BWD
             ax.text(lx, ly, text, ha="center", va="bottom", fontsize=8.5, color=color, family="monospace",
                     zorder=6, bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
         # the backward arrows into A (t = 4) and B (t = 5), drawn below the edges
@@ -244,11 +244,11 @@ def anim_bowl() -> anim.GifInfo:
         b.plot(xs, here + slope * (xs - p1), "--", color=MUTED, lw=1.2)
         b.plot([p1], [here], "o", color=BWD, ms=9, zorder=5)
         b.plot([target[0]], [0.5 * p2 ** 2], "v", color=FWD, ms=7, zorder=5)
-        b.annotate("min de la tranche", (target[0], 0.5 * p2 ** 2), xytext=(1.35, 0.55), fontsize=8, color=FWD,
+        b.annotate("min de la tranche", (target[0], 0.5 * p2 ** 2), xytext=(1.15, 0.55), fontsize=8, color=FWD,
                    arrowprops=dict(arrowstyle="-", color=FWD, lw=0.8))
         b.set_xlabel(f"sortie P1 (P2 fixée à {num(p2, 2)})")
         b.set_ylabel("loss L")
-        b.set_title("la tranche à P2 actuel et sa tangente", fontsize=10.5)
+        b.set_title("la tranche à P2 fixé, sa tangente", fontsize=10.5)
         b.text(0.03, 0.96, f"pas {t}\npente = δ₁ = {num(slope, 3)}\nδ₂ = {num(p2 - target[1], 3)}",
                transform=b.transAxes, va="top", fontsize=9, family="monospace")
         b.figure.text(0.5, 0.03, "à chaque pas, les deux deltas changent : la tranche et sa pente aussi",

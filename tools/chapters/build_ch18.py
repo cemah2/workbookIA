@@ -103,9 +103,9 @@ PAPER = [
          r'''decimals=2, mistakes={"deux sens possibles, tirés au hasard : lequel fait baisser l'erreur ?": 0.25,
           "une proportion entre 0 et 1 : combien de sens possibles, et combien de bons ?": 1.0}'''),
         ("c", TF, "True",
-         r'''mistakes={"relis le §18.2 : un poids sert à tous les exemples": False}'''),
+         r'''mistakes={"relis le §18.1 à 18.3 : un poids sert à tous les exemples": False}'''),
         ("d", LETTER, '"B"',
-         r'''mistakes={"relis la fin du §18.2.1 : l'astuce du biais du ch. 10": "A",
+         r'''mistakes={"relis la fin du deuxième paragraphe du §18.1 à 18.3 : l'astuce du biais du ch. 10": "A",
           "le biais aussi doit être appris": "C", "c'est l'entrée du biais qui vaut 1, pas le biais lui-même": "D"}'''),
     ]),
     Paper("18.Q3", "Ce que le gradient dit à chaque poids, et le cas du biais", [
@@ -116,7 +116,7 @@ PAPER = [
          r'''mistakes={"une pente positive : que fait l'erreur quand le poids augmente ?": 1,
           "il faut choisir un sens : +1 ou −1": 0}'''),
         ("c", TF, "True",
-         r'''mistakes={"relis la fin du §18.2.2 : c'est justement le pari de la descente de gradient, à petits pas": False}'''),
+         r'''mistakes={"relis le troisième paragraphe du §18.1 à 18.3 : c'est justement le pari de la descente de gradient, à petits pas": False}'''),
         ("d", LETTER, '"B"',
          r'''mistakes={"les activations usuelles ont une dérivée (presque) partout": "A",
           "les activations reviennent au §18.10": "C", "relis le ch. 17 : un réseau sans activation s'effondre": "D"}'''),
@@ -716,7 +716,7 @@ def gradient_13(params):
 
 
 def slow_method_13(params, trials, seed, scale=0.1):
-    """The very slow method of §18.2.1: change ONE random weight (or bias) by m ~ N(0, scale**2), keep it if the loss
+    """The very slow method of §18.1 to 18.3: change ONE random weight (or bias) by m ~ N(0, scale**2), keep it if the loss
     went down. Returns (fraction of accepted trials, loss after each trial)."""
     rng = np.random.default_rng(seed)
     params = [[W.copy(), b.copy()] for W, b in params]
@@ -1026,8 +1026,8 @@ Dans tes notes : que calculerait `np.mean((y_pred - y_true) ** 2)` pour une pré
 
     Ex("18.13", "🔮", 2, 20, "La méthode très lente : combien d'essais pour progresser ?",
        "mesurer ce que coûte la méthode « essayer un poids au hasard », face à la descente de gradient, sur un petit et sur un gros réseau.",
-       "ch. 16 (passe avant d'un MLP) · fiche §18.2.1, §18.2.2", thread="synthétique", tracks="C", hypothesis=True,
-       body=r"""Sur les 1 500 points de lunes standardisés (§18.11.1), deux réseaux à couches cachées ReLU et sortie linéaire (le logit), entraînés avec la cross-entropy binaire : le réseau de la fiche, 2-4-4-1 (37 paramètres), et un réseau plus gros, 2-32-32-1 (1 185 paramètres). La cellule suivante définit la **méthode très lente** du §18.2.1 (`slow_method_13` : à chaque essai, un seul paramètre tiré au hasard change de $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$, et le changement n'est gardé que si la loss de tout l'entraînement baisse : une passe avant par essai), et la descente de gradient sur tout le batch (`gradient_descent_13`, $\eta = 0{,}5$ : un pas coûte environ trois passes avant). Les deux partent des mêmes poids.
+       "ch. 16 (passe avant d'un MLP) · fiche §18.1 à 18.3", thread="synthétique", tracks="C", hypothesis=True,
+       body=r"""Sur les 1 500 points de lunes standardisés (§18.11.1), deux réseaux à couches cachées ReLU et sortie linéaire (le logit), entraînés avec la cross-entropy binaire : le réseau de la fiche, 2-4-4-1 (37 paramètres), et un réseau plus gros, 2-32-32-1 (1 185 paramètres). La cellule suivante définit la **méthode très lente** du §18.1 à 18.3 (`slow_method_13` : à chaque essai, un seul paramètre tiré au hasard change de $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$, et le changement n'est gardé que si la loss de tout l'entraînement baisse : une passe avant par essai), et la descente de gradient sur tout le batch (`gradient_descent_13`, $\eta = 0{,}5$ : un pas coûte environ trois passes avant). Les deux partent des mêmes poids.
 
 Prédis, **avant** d'exécuter l'expérience :
 a) `accepted_13` : pour le réseau 2-4-4-1, la part des 3 000 essais acceptés : (A) moins de 25 % ; (B) de 25 % à 45 % ; (C) de 45 % à 55 % ; (D) plus de 55 % ;

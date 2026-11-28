@@ -222,26 +222,26 @@ e) **(D) $\ln 4 \approx 1{,}3863$** : des logits nuls donnent une softmax unifor
 
 ## Barème récapitulatif et remédiation
 
-| Question | Points | Ch. | Si tu as moins de la moitié des points, refais… |
-|---|---|---|---|
-| CP4.1 | 1,5 | 16, 17, 20 | 16.1, 16.3, 16.12, 17.2, 17.6, 20.1, 20.Q6, 20.20 |
-| CP4.2 | 3 | 16 à 18 | 16.2, 18.4, 18.5, 18.7, 18.15, 18.18, 18.Q10 |
-| CP4.3 | 2 | 19 | 19.2, 19.5, 19.6, 19.16, 19.18, 19.E2 |
-| CP4.4 | 1,5 | 20 | 20.3, 20.4, 20.16, 20.22, 20.E1, 20.Q5 |
-| CP4.5 | 1 | 17, 18, 20 | 17.4, 17.23, 18.E3, 20.30, 20.E5 |
-| CP4.6 | 1 | 16, 19 | 16.8, 19.9, 19.Q8 |
-| CP4.7 | 2 | 18, 20 | 20.23, 20.24, 20.E3, 18.E5 |
-| CP4.8 | 1 | 18 à 20 | 18.22, 19.23, 20.25 |
-| CP4.9 | 2 | 19, 20 | 19.18, 19.19, 20.23, 19.13 |
-| CP4.10 | 1 | 18 | 18.10, 18.E1, 18.E2, 18.9 |
-| CP4.11 | 0,5 | 20 | 20.11, 20.Q12, la fiche du ch. 20 (§20.8.1) |
-| CP4.12 | 2 | 6, 9, 12 | 6.5, 6.16, 6.E1, 9.3, 9.17, 12.6, 12.16, 12.31 |
-| CP4.13 | 1 | 18, 20 | 20.13, 20.15, 20.14, 20.22, 20.Q5, 18.14 |
-| CP4.14 | 0,5 | 16, 17 | 16.6, 16.7, 16.19, 16.E1, 16.23 |
-| **Total** | **20** | | |
+| Question | Points | Ch. | Relis dans les fiches | Si tu as moins de la moitié des points, refais… |
+|---|---|---|---|---|
+| CP4.1 | 1,5 | 16, 17, 20 | §16.4, §17.5 à 17.8, §20.4.4, §20.4.5 à 20.4.7 | 16.1, 16.3, 16.12, 17.2, 17.6, 20.1, 20.Q6, 20.20 |
+| CP4.2 | 3 | 16 à 18 | §16.4, §18.6 à 18.10, §18.12.10 | 16.2, 18.30, 18.4, 18.5, 18.7, 18.15, 18.18, 18.Q10 |
+| CP4.3 | 2 | 19 | §19.5.1, §19.5.5, §19.7 | 19.2, 19.5, 19.6, 19.16, 19.18, 19.E2 |
+| CP4.4 | 1,5 | 20 | §20.4.3, §20.4.4 | 20.3, 20.4, 20.16, 20.22, 20.E1, 20.Q5 |
+| CP4.5 | 1 | 17, 18, 20 | §17.6, §18.12.4, §20.11 | 17.4, 17.23, 18.E3, 20.30, 20.32, 20.E5 |
+| CP4.6 | 1 | 16, 19 | §16.4 (mémoire et calcul), §16.5 (🕰️ précision mixte) | 16.8, 19.9, 19.Q8 |
+| CP4.7 | 2 | 18, 20 | §20.9, §18.13 | 20.23, 20.24, 20.E3, 18.E5 |
+| CP4.8 | 1 | 18 à 20 | §18.11, §19.3, §20.10 | 18.22, 19.23, 20.25 |
+| CP4.9 | 2 | 19, 20 | §19.7 à 19.9 | 19.18, 19.19, 20.23, 19.13 |
+| CP4.10 | 1 | 18 | §18.1 à 18.3, §18.12.1 | 18.10, 18.E1, 18.E2, 18.9 |
+| CP4.11 | 0,5 | 20 | §20.8, §20.8.1 | 20.11, 20.Q12 |
+| CP4.12 | 2 | 6, 9, 12 | les fiches des ch. 6, 9 et 12 | 6.5, 6.16, 6.E1, 9.3, 9.17, 12.6, 12.16, 12.31 |
+| CP4.13 | 1 | 18, 20 | §20.4.3, §20.4.4, §20.9, §18.13 | 20.13, 20.15, 20.14, 20.22, 20.Q5, 18.14 |
+| CP4.14 | 0,5 | 16, 17 | §16.4.1, §16.5 | 16.6, 16.7, 16.19, 16.E1, 16.23 |
+| **Total** | **20** | | | |
 
 **Lire ta note**
-- **16 à 20** : la partie IV est solide. Passe au mini-projet MP4 ; garde les flashcards des chapitres 16 à 20 dans tes révisions.
+- **16 à 20** : la partie IV est solide. Passe au mini-projet MP4 ; garde les flashcards des chapitres 16 à 20 dans tes révisions (le paquet de la partie : `python tools/export_flashcards.py --checkpoint 4`).
 - **12 à moins de 16** : c'est bien. Fais la remédiation des questions où tu as eu moins de la moitié des points, puis le mini-projet.
 - **8 à moins de 12** : avant le mini-projet, refais les 🔨 des ch. 18 et 19 (`dense_backward`, `mlp_backward`, Adam et AdamW) et le 📦 20.23 (la boucle PyTorch), relis la synthèse (`05_synthese.md`), puis repasse les questions ratées sans le corrigé.
 - **Moins de 8** : fais tout ce qui précède, reprends en plus les exercices ★★ des chapitres où tu as perdu le plus de points, puis refais l'examen avant le mini-projet.

@@ -633,17 +633,18 @@
   {
    "id": "21.R3",
    "type": "🔁",
-   "title": "Le produit scalaire, ce que calcule un filtre en chaque position",
+   "title": "reshape ou transpose : passer une image de (H, W, C) à (C, H, W)",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
    "thread": "—",
    "file": "02",
    "prereq": [
-    "0B"
+    "0A",
+    "20"
    ],
    "covers": [
-    "21.2.2"
+    "21.7"
    ],
    "tracks": [
     "rapide"
@@ -957,7 +958,7 @@
    "type": "🔨",
    "title": "conv2d : stride, padding, dilatation et groupes",
    "stars": 3,
-   "minutes": 90,
+   "minutes": 45,
    "gpu": false,
    "thread": "—",
    "file": "03",
@@ -1001,7 +1002,7 @@
   {
    "id": "21.17",
    "type": "🎨",
-   "title": "Reproduire la chasse aux rayures verticales (Fig. 21.14)",
+   "title": "Reproduire la chasse aux rayures verticales",
    "stars": 2,
    "minutes": 20,
    "gpu": false,
@@ -1067,7 +1068,7 @@
    "id": "21.20",
    "type": "🔮",
    "title": "Conv1d, noyau pleine largeur et 1×1 : prédire formes et paramètres",
-   "stars": 2,
+   "stars": 1,
    "minutes": 15,
    "gpu": false,
    "thread": "—",
@@ -1087,7 +1088,7 @@
   {
    "id": "21.21",
    "type": "🎨",
-   "title": "Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23)",
+   "title": "Le détecteur de visage hiérarchique",
    "stars": 3,
    "minutes": 45,
    "gpu": false,
@@ -1109,7 +1110,7 @@
   {
    "id": "21.22",
    "type": "📦",
-   "title": "Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST",
+   "title": "Le convnet MNIST classique en PyTorch, sur Fashion-MNIST",
    "stars": 3,
    "minutes": 45,
    "gpu": false,
@@ -1310,7 +1311,7 @@
    "type": "🔨",
    "title": "conv2d_backward : rétropropager à travers une convolution",
    "stars": 4,
-   "minutes": 100,
+   "minutes": 70,
    "gpu": false,
    "thread": "—",
    "file": "03",
@@ -1582,7 +1583,7 @@
  "recall_from": [
   "20",
   "18",
-  "0B"
+  "0A"
  ],
  "interview_themes": [
   "Pourquoi un CNN plutôt qu'un MLP pour des images",

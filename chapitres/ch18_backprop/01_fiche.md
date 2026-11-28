@@ -353,12 +353,12 @@ $$g_{\text{num}} = \frac{L(w + \varepsilon) - L(w - \varepsilon)}{2\varepsilon},
 
 L'erreur **relative** juge pareil un petit et un grand gradient ; le plancher $10^{-12}$ évite de diviser par 0 quand les deux gradients sont nuls.
 
-> ✋ **Arrête-toi — lire une erreur relative** — Ton gradient analytique vaut $5$ et le numérique $-5$. Que vaut l'erreur relative ? Et s'il valait $10$ au lieu de $5$ (un facteur 2 en trop) ?
+> ✋ **Arrête-toi — lire une erreur relative** — Ton gradient analytique vaut $5$ et le numérique $-5$. Que vaut l'erreur relative ? Et si l'analytique valait $10$ pour un numérique de $5$ (un facteur 2 en trop) ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $|5 - (-5)| / (5 + 5) = 1$ : le maximum, une erreur de signe. Avec $10$ : $|10 - 5| / 15 = \frac13$.
+> $|5 - (-5)| / (5 + 5) = 1$ : le maximum, une erreur de signe. Avec $10$ et $5$ : $|10 - 5| / (10 + 5) = \frac13$, bien loin des $10^{-7}$ d'un gradient juste.
 >
 > </details>
 

@@ -120,7 +120,7 @@ a) Faux : $\gamma$ et $\beta$ sont appris. Pour b), deux paramètres appris par 
 
 <details><summary>Indice 1</summary>
 
-Relis les §20.4.5 et §20.4.6 de la fiche, et la formule du nombre de paramètres d'une convolution.
+Relis le tableau du §20.4.5 à 20.4.7 de la fiche, et la formule du nombre de paramètres d'une convolution.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -138,7 +138,7 @@ a) $(3^2 \times 1 + 1) \times 2 = 20$. Pour b) et c), divise la largeur par la t
 
 <details><summary>Indice 1</summary>
 
-Relis le §20.4.7 de la fiche.
+Relis la ligne « récurrente » du tableau du §20.4.5 à 20.4.7 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>

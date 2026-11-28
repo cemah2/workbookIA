@@ -30,7 +30,7 @@ a) Faux : dans un projet, ce sont PyTorch ou JAX qui calculent les gradients. b)
 
 <details><summary>Indice 1</summary>
 
-Relis le §18.2.1 de la fiche et son pseudo-code.
+Relis le deuxième paragraphe du §18.1 à 18.3 de la fiche (apprendre sans dérivée).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -48,12 +48,12 @@ a) Un essai par poids, une passe avant par essai : $10^6$ poids donnent $10^6$ p
 
 <details><summary>Indice 1</summary>
 
-Relis le §18.2.2 de la fiche : le signe de la dérivée dit dans quel sens l'erreur bouge.
+Relis le troisième paragraphe du §18.1 à 18.3 de la fiche : le signe de la dérivée dit dans quel sens l'erreur bouge.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Une dérivée négative : l'erreur baisse quand le poids augmente ; une dérivée positive : l'inverse. Pour d), relis le §18.3.
+Une dérivée négative : l'erreur baisse quand le poids augmente ; une dérivée positive : l'inverse. Pour d), relis le dernier paragraphe du §18.1 à 18.3.
 
 </details>
 <details><summary>Indice 3</summary>

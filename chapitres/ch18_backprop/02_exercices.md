@@ -298,7 +298,7 @@ Réponds dans ta copie.
 
 ### Ex 18.9 — Fermi : rétropropagation contre force brute 🧮 ★★ ⏱️ 20 min
 **Objectif :** chiffrer ce que coûterait un gradient par différences finies, et ce que fait gagner la rétropropagation.
-**Prérequis :** ch. 16 (nombre de paramètres, coût d'une passe avant) · Ex 18.4 · fiche §18.2.1, §18.12.7 · **Parcours :** R, M
+**Prérequis :** ch. 16 (nombre de paramètres, coût d'une passe avant) · Ex 18.4 · fiche §18.1 à 18.3, §18.12.7 · **Parcours :** R, M
 
 Un MLP 784-256-128-10 (biais compris) classe des images de MNIST. On compte une multiplication par poids et par exemple dans une passe avant (on néglige les biais et les activations), on prend une passe arrière complète égale à **deux** passes avant, et une machine qui fait $10^{12}$ multiplications par seconde.
 
@@ -349,7 +349,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Pouvez-vous m'expliquer la rétropropagation en une minute ? Que calcule-t-elle exactement, et à quoi sert ce calcul ? »
 
 ### 18.E2 — Pourquoi la rétropropagation bat-elle les différences finies ? 💼 ★★ ⏱️ 10 min
-*Fiche §18.2.1, §18.12.7 · parcours R*
+*Fiche §18.1 à 18.3, §18.12.7 · parcours R*
 
 « Pourquoi ne pas calculer le gradient par différences finies, poids par poids ? Combien coûte la rétropropagation par rapport à une passe avant ? »
 

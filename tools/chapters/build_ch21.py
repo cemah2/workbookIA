@@ -12,6 +12,9 @@ Part 0 checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R
 Parts A to D (exercises 21.12 to 21.32) come at the second generation session: the library mylearn.conv,
 hand-made filters, PyTorch CNNs on Fashion-MNIST and CIFAR-10, the filters of a pretrained network, an
 adversarial attack, the transposed convolution and the backward pass of a convolution.
+V6 (session 80): see the section « V6 » near the end (the manipulations, the tiers of the tests, the predictions of
+21.25, 21.26 and 21.29, 🪞, the filters that learn, the diagnosis of 21.32); its provided cells are in
+widgets_ch21.py; part 0 now comes after the code parts.
 """
 
 from __future__ import annotations
@@ -21,7 +24,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402,F401
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, exercise_cells, guarded, md, paper_cells,  # noqa: E402,F401
+                         part_cells, setup_cell, write_notebook)
 
 CHAPTER = "21"
 FOLDER = "chapitres/ch21_cnn"
@@ -116,11 +120,11 @@ PAPER = [
           "le nombre de bits par pixel est un autre sens, rare ici": "C",
           "les filtres de VGG16 font 3 × 3": "D"}'''),
         ("d", WHOLE, "3 * 32 * 32",
-         r'''mistakes={"trois valeurs PAR PIXEL, pas trois features par image : relis l'encadré « Le livre, corrigé » du §21.2": 3,
+         r'''mistakes={"trois valeurs PAR PIXEL, pas trois features par image : relis le §21.2 de la fiche": 3,
           "n'oublie pas les trois canaux": 32 * 32,
           "tu as additionné les dimensions : chaque pixel porte ses propres valeurs": 32 + 32 + 3}'''),
         ("e", TF, "False",
-         r'''mistakes={"le convnet MNIST du livre a aussi un pooling, un dropout et des couches denses : est-ce un CNN ?": True}'''),
+         r'''mistakes={"le convnet MNIST de la fiche a aussi un pooling, un dropout et des couches denses : est-ce un CNN ?": True}'''),
     ]),
     Paper("21.Q2", "Un seul neurone promené sur toute l'image", [
         ("a", TF, "True",
@@ -170,7 +174,7 @@ PAPER = [
           "le learning rate ne change pas ce que voit un filtre": "C",
           "seule la première couche reçoit les canaux de l'image": "D"}'''),
         ("e", LETTER, '"B"',
-         r'''mistakes={"c'est le sens du ch. 1 ; ici, le livre emploie le mot autrement": "A",
+         r'''mistakes={"c'est le sens du ch. 1 ; dans un CNN, le mot s'emploie aussi autrement": "A",
           "un hyperparamètre se règle avant l'entraînement, ce n'est pas ce que cherche un filtre": "C",
           "un filtre cherche une structure faite de plusieurs pixels": "D"}'''),
     ]),
@@ -233,7 +237,7 @@ PAPER = [
     ]),
     Paper("21.Q9", "Convolution transposée : les mots piégés", [
         ("a", TF, "False",
-         r'''mistakes={"relis l'encadré « Le livre, corrigé » du §21.8 : que espace la dilatation ?": True}'''),
+         r'''mistakes={"relis le piège « la convolution dilatée » du §21.8 : qu'espace la dilatation ?": True}'''),
         ("b", WHOLE, "(4 - 1) * 2 + 3",
          r'''mistakes={"tu as compté H × s : relis la formule de la convolution transposée (§21.8)": 8,
           "la convolution transposée AGRANDIT son entrée : relis sa formule (§21.8)": 1}'''),
@@ -371,7 +375,7 @@ PAPER = [
         ("a", WHOLE, "out_size(600, 5, s=2, p=2)",
          r'''mistakes={"tu as oublié le + 1 de la formule": 299}'''),
         ("b", WHOLE, "out_size(300, 3, s=3, p=2)",
-         r'''mistakes={"c'est ce qu'annonce le livre : applique la formule": 100,
+         r'''mistakes={"c'est le chiffre annoncé, 100 : applique la formule, elle ne le donne pas": 100,
           "la partie entière ⌊·⌋ arrondit vers le bas, jamais vers le haut": 102}'''),
         ("c", WHOLE, "0",
          r'''mistakes={"as-tu essayé un padding plus petit ?": 1,
@@ -380,7 +384,7 @@ PAPER = [
          r'''mistakes={"calcule la largeur avec ce padding : vaut-elle encore 100 ?": 2,
           "relis la question : on demande le plus GRAND padding qui donne encore 100": 0}'''),
         ("e", WHOLE, "8",
-         r'''mistakes={"c'est ce qu'écrit le livre ; la profondeur d'un filtre est celle de son entrée": 4,
+         r'''mistakes={"c'est le nombre de filtres de cet étage ; la profondeur d'un filtre est celle de son entrée": 4,
           "le second étage ne lit pas l'image : il lit la sortie du premier": 1}'''),
         ("f", WHOLE, "out_size(28, 3, d=2)",
          r'''mistakes={"tu as oublié la dilatation : le noyau dilaté couvre plus de pixels que son côté": 26,
@@ -428,13 +432,13 @@ PAPER = [
         ("d", WHOLE, "7 * 7 * 64 * 64",
          r'''mistakes={"relis la question : le noyau unique doit avoir le champ récepteur de TROIS convolutions": 5 * 5 * 64 * 64}'''),
         ("e", WHOLE, "receptive_field([(3, 1), (3, 3), (3, 1)])",
-         r'''mistakes={"c'est le compte du livre : il oublie le débord des filtres du niveau 1": 9,
+         r'''mistakes={"c'est le compte naïf (les 3 × 3 cases du niveau réduit) : il oublie le débord des filtres du niveau 1": 9,
           "après le pooling, deux cases voisines ne sont plus des pixels voisins : relis le produit des strides": 7}'''),
         ("f", WHOLE, "receptive_field([(3, 1), (3, 3), (3, 1), (3, 3), (3, 1)])",
          r'''mistakes={"le second pooling multiplie encore l'espacement des cases par son stride": 23,
           "les champs ne se multiplient pas d'un niveau à l'autre : applique la formule du rappel, couche par couche": 27}'''),
         ("g", WHOLE, "receptive_field([(5, 2), (3, 3)])",
-         r'''mistakes={"c'est l'approximation du livre (6 × 6) : applique la formule du rappel": 6,
+         r'''mistakes={"c'est l'approximation « un filtre 3 × 3 sur l'image réduite de moitié vaut un 6 × 6 » : applique la formule du rappel": 6,
           "le débord du second noyau est multiplié par le stride qui le précède": 7}'''),
         ("h", WHOLE, "receptive_field([(3, 1), (3, 1), (2, 2)])",
          r'''mistakes={"le pooling compte comme une couche : il ajoute lui aussi son débord": 5,
@@ -1258,9 +1262,9 @@ with checked("21.22"):
                 f"le réseau rend la forme {tuple(out_22.shape)} pour 5 images : attendu (5, 10).")
         kinds_22 = [type(layer).__name__ for layer in net_22]
         want_kinds_22 = ["Conv2d", "ReLU", "Conv2d", "ReLU", "MaxPool2d", "Dropout", "Flatten", "Linear", "ReLU", "Dropout", "Linear"]
-        verdict("21.22", kinds_22 == want_kinds_22, "les onze couches du convnet du livre, dans l'ordre.",
+        verdict("21.22", kinds_22 == want_kinds_22, "les onze couches du convnet MNIST, dans l'ordre.",
                 f"les couches sont {kinds_22} : attendu celles du tableau du §21.9 (la softmax n'est pas une couche : elle est dans la loss).")
-        verdict("21.22", n_params(net_22) == _book_convnet_params(), "le nombre de paramètres est celui du convnet du livre.",
+        verdict("21.22", n_params(net_22) == _book_convnet_params(), "le nombre de paramètres est celui du convnet MNIST de la fiche.",
                 f"le réseau a {n_params(net_22)} paramètres : compare-le, couche par couche, à ton calcul de ✏️ 21.4.")
         start_22 = time.perf_counter()
         history_22 = train_22(net_22, X_TRAIN, Y_TRAIN, epochs=EPOCHS_22, seed=0)
@@ -1435,7 +1439,7 @@ EX_23 = Ex("21.23", "📈", 2, 25, "Diagnostiquer les courbes et la matrice de c
        "matrice de confusion la classe que le réseau reconnaît le moins bien.",
        "Ex 21.22 · ch. 3 (matrice de confusion, recall, precision) · Ex 20.25 · fiche §21.9", thread="Fashion-MNIST",
        tracks="R, C",
-       body=r"""Deux entraînements complets du convnet de 21.22, trop longs pour ce notebook (un quart d'heure chacun sur un CPU), ont été faits pour toi (`tools/chapters/history_ch21.py`) : 15 epochs d'Adam sur 50 000 images d'entraînement de Fashion-MNIST, l'un **avec** les deux dropouts du livre, l'autre **sans**, tout le reste identique. Après chaque epoch, la loss et l'accuracy ont été mesurées **en mode évaluation** (sans dropout) sur 10 000 des images d'entraînement et sur les 10 000 images de validation : les deux courbes sont donc comparables. Les historiques sont dans `RUNS_23` (des listes de 15 valeurs) ; `CM_23` est la matrice de confusion de l'entraînement B après sa dernière epoch, sur les 10 000 images de validation (ligne = classe vraie, colonne = classe prédite).
+       body=r"""Deux entraînements complets du convnet de 21.22, trop longs pour ce notebook (un quart d'heure chacun sur un CPU), ont été faits pour toi (`tools/chapters/history_ch21.py`) : 15 epochs d'Adam sur 50 000 images d'entraînement de Fashion-MNIST, l'un **avec** les deux dropouts du convnet, l'autre **sans**, tout le reste identique. Après chaque epoch, la loss et l'accuracy ont été mesurées **en mode évaluation** (sans dropout) sur 10 000 des images d'entraînement et sur les 10 000 images de validation : les deux courbes sont donc comparables. Les historiques sont dans `RUNS_23` (des listes de 15 valeurs) ; `CM_23` est la matrice de confusion de l'entraînement B après sa dernière epoch, sur les 10 000 images de validation (ligne = classe vraie, colonne = classe prédite).
 
 Écris `per_class_23(cm)`, qui rend `(recall, precision)` : le recall et la precision de chaque classe (ch. 3), deux tableaux de réels de forme `(K,)` ; une classe dont la ligne est vide a un recall de 0, une classe jamais prédite (colonne vide) une precision de 0, sans `nan` ni avertissement. Puis, en calculant chaque réponse à partir de `RUNS_23` et de `CM_23` :
 a) `dropout_23` : l'entraînement fait **avec** les dropouts (`"A"` ou `"B"`) ;
@@ -1568,7 +1572,7 @@ CHECK_24 = r'''def diagnose_24(net_class):
 with checked("21.24"):
     passed_24 = diagnose_24(Net24)
     if passed_24 == 4:
-        verdict("21.24", n_params(Net24()) == _book_convnet_params(), "le réseau réparé a les paramètres du convnet du livre (sans dropout).",
+        verdict("21.24", n_params(Net24()) == _book_convnet_params(), "le réseau réparé a les paramètres du convnet MNIST (sans dropout).",
                 f"le réseau réparé a {n_params(Net24())} paramètres : attendu ceux de ✏️ 21.4.")'''
 
 GIVEN_25 = r'''def small_cnn_25():
@@ -2228,15 +2232,15 @@ Dans tes notes : lequel des cinq bugs a été le plus difficile à attraper, et 
             "test sans padding : paramétrer sur plusieurs valeurs de chaque réglage, avec un noyau asymétrique et un "
             "biais, les attrape tous."),
 
-    Ex("21.17", "🎨", 2, 20, "Reproduire la chasse aux rayures verticales (Fig. 21.14)",
+    Ex("21.17", "🎨", 2, 20, "Reproduire la chasse aux rayures verticales",
        "promener un filtre sur une image bruitée avec ta convolution, puis lire et afficher où il trouve son motif.",
        "Ex 21.15 · fiche §21.3.1", thread="synthétique", tracks="C",
-       body=r"""La figure 21.14 du livre promène un filtre 3 × 3 sur une image bruitée en noir (0) et blanc (1) : $+1$ sur sa colonne du milieu, $-1$ ailleurs, il cherche une courte rayure verticale blanche entourée de noir. On refait l'expérience sur l'image `IMG_17` (24 × 24 pixels, tirée au hasard) avec le filtre `K_17`.
+       body=r"""Une expérience classique promène un filtre 3 × 3 sur une image bruitée en noir (0) et blanc (1) : $+1$ sur sa colonne du milieu, $-1$ ailleurs, il cherche une courte rayure verticale blanche entourée de noir. On refait l'expérience sur l'image `IMG_17` (24 × 24 pixels, tirée au hasard) avec le filtre `K_17`.
 - `scores_17` : les scores de `K_17` en chaque position de `IMG_17`, calculés avec **ta** fonction `mylearn.conv.conv2d`, sans padding (pense au format `(N, C, H, W)` : `IMG_17[None, None]`) ;
 - a) `perfect_17` : le nombre de positions de score parfait (le motif exact) ;
 - b) `worst_17` : le nombre de positions qui ont le score le plus bas possible de ce filtre ;
 - c) `twos_17` : le nombre de positions de score 2 ;
-- `show_17(img, kernel, scores)` : la figure en cinq panneaux (a) à (e), comme celle du livre : le filtre, l'image, les scores (avec une barre de couleurs), les positions de score parfait, et l'image avec un cadre autour de chaque correspondance (`plt.Rectangle`) ; finis par `plt.show()`.
+- `show_17(img, kernel, scores)` : la figure en cinq panneaux (a) à (e) : le filtre, l'image, les scores (avec une barre de couleurs), les positions de score parfait, et l'image avec un cadre autour de chaque correspondance (`plt.Rectangle`) ; finis par `plt.show()`.
 
 Dans tes notes : deux correspondances sont voisines, l'une juste sous l'autre ; regarde l'image : quel motif les produit ? Que vaudrait le score d'une position où une rayure parfaite a **un** pixel noir de trop, en haut ?""",
        given=GIVEN_17, todo=TODO_17, check=CHECK_17, solution=SOLUTION_17 + "\n" + CHECK_17, record=RECORD_17,
@@ -2265,7 +2269,7 @@ La première cellule compare quatre réglages à `F.max_pool2d` et `F.avg_pool2d
 PART_B = Part("B", "Des filtres faits main, les convolutions 1D et 1 × 1, et un détecteur de visage",
               "Tu utilises maintenant les convolutions de PyTorch (`F.conv2d`, `nn.Conv1d`, `nn.Conv2d`) avec des filtres "
               "que tu choisis : flou, Sobel et netteté sur une photo (21.19), des convolutions 1D, pleine largeur et 1 × 1 "
-              "(21.20) ; puis tu construis avec **ta** librairie le détecteur de visage hiérarchique du livre (21.21).",
+              "(21.20) ; puis tu construis avec **ta** librairie un détecteur de visage hiérarchique (21.21).",
               exercises=[
     Ex("21.19", "📦", 2, 20, "Flou, Sobel, netteté : des filtres faits main avec F.conv2d",
        "écrire trois filtres classiques du traitement d'image comme des poids de convolution, au bon format.",
@@ -2314,10 +2318,10 @@ L'expérience construit les trois couches, affiche leurs formes et leurs nombres
             "des 64 nombres change (des canaux pour l'une, des colonnes pour l'autre). Une convolution 1 × 1 applique "
             "en chaque pixel la même couche dense `nn.Linear(64, 16)` aux 64 canaux de ce pixel."),
 
-    Ex("21.21", "🎨", 3, 45, "Le détecteur de visage hiérarchique (Fig. 21.18 à 21.23)",
+    Ex("21.21", "🎨", 3, 45, "Le détecteur de visage hiérarchique",
        "construire avec ta librairie une hiérarchie de trois niveaux de filtres 3 × 3 et de poolings qui trouve un visage.",
        "Ex 21.15 · Ex 21.18 · ✏️ 21.5 · fiche §21.3.3", thread="synthétique", tracks="C",
-       body=r"""Le livre trouve un visage dans une image binaire de 27 × 27 pixels avec dix petits filtres 3 × 3 sur trois niveaux. On reprend l'idée avec nos propres dessins et nos propres filtres (cellule ci-dessous, 1 pour l'encre, 0 pour le blanc) :
+       body=r"""La fiche (§21.3.3) décrit un détecteur de visage dans une image binaire de 27 × 27 pixels, fait de dix petits filtres 3 × 3 sur trois niveaux. On reprend l'idée avec nos propres dessins et nos propres filtres (cellule ci-dessous, 1 pour l'encre, 0 pour le blanc) :
 - **niveau 1**, `L1_21` de forme `(5, 1, 3, 3)` : des valeurs $+1$ (encre voulue) et $-1$ (blanc voulu) qui cherchent un trait horizontal (H), un trait vertical (V), un bloc plein (B), l'extrémité gauche (L) et l'extrémité droite (R) d'un trait horizontal ;
 - **niveau 2**, `L2_21` de forme `(3, 5, 3, 3)` : des $+1$ là où une carte du niveau 1 doit être allumée, des 0 (« peu importe ») ailleurs ; ils combinent ces briques en œil, nez et bouche ;
 - **niveau 3**, `L3_21` de forme `(2, 3, 3, 3)` : un visage de face et un visage de profil.
@@ -2341,17 +2345,17 @@ Dans tes notes : pourquoi un décalage d'**un** pixel change-t-il la réponse ? 
 ])
 
 
-PART_C = Part("C", "Le convnet du livre sur Fashion-MNIST : entraîner, diagnostiquer, réparer, comparer",
-              "Tu traduis en PyTorch le convnet MNIST du livre et tu l'entraînes sur Fashion-MNIST (21.22) ; tu lis les "
+PART_C = Part("C", "Le convnet MNIST sur Fashion-MNIST : entraîner, diagnostiquer, réparer, comparer",
+              "Tu écris en PyTorch le convnet MNIST classique et tu l'entraînes sur Fashion-MNIST (21.22) ; tu lis les "
               "courbes et la matrice de confusion d'un entraînement complet (21.23), tu répares un CNN dont les formes ne "
               "passent pas (21.24), puis tu mesures l'effet de l'initialisation (21.25) et du choix entre stride et "
               "pooling (21.26). La cellule suivante prépare les données des parties C et D : des tenseurs "
               "`(N, 1, 28, 28)` de valeurs dans $[0, 1]$ ; les images de test restent cachées jusqu'au défi (21.32).",
               given=PART_C_GIVEN, exercises=[
-    Ex("21.22", "📦", 3, 45, "Le convnet MNIST du livre en PyTorch, sur Fashion-MNIST",
-       "traduire en PyTorch le convnet du livre, écrire sa boucle d'entraînement et l'adapter à d'autres tailles d'image.",
+    Ex("21.22", "📦", 3, 45, "Le convnet MNIST classique en PyTorch, sur Fashion-MNIST",
+       "écrire en PyTorch le convnet MNIST classique, sa boucle d'entraînement et l'adapter à d'autres tailles d'image.",
        "ch. 20 (la boucle d'entraînement, 20.23) · ✏️ 21.4 · fiche §21.7, §21.9", thread="Fashion-MNIST", tracks="R, M, C",
-       body=r"""Le convnet du livre (fiche §21.9 et son encadré 🕰️ « de `mnist_cnn.py` à PyTorch ») : deux convolutions 3 × 3 sans padding (32 puis 64 filtres), un max pooling 2 × 2, un dropout de 0,25, l'aplatissement, une couche dense de 128 neurones, un dropout de 0,5 et une couche dense de 10 sorties, avec des ReLU après les convolutions et la première couche dense. Fashion-MNIST a la même forme que MNIST : 28 × 28 pixels, 10 classes de vêtements.
+       body=r"""Le convnet MNIST classique (fiche §21.9) : deux convolutions 3 × 3 sans padding (32 puis 64 filtres), un max pooling 2 × 2, un dropout de 0,25, l'aplatissement, une couche dense de 128 neurones, un dropout de 0,5 et une couche dense de 10 sorties, avec des ReLU après les convolutions et la première couche dense. Fashion-MNIST a la même forme que MNIST : 28 × 28 pixels, 10 classes de vêtements.
 
 **Contrat**
 - `make_convnet_22()` rend un `nn.Sequential` de **onze** couches, dans cet ordre : `Conv2d`, `ReLU`, `Conv2d`, `ReLU`, `MaxPool2d`, `Dropout`, `Flatten`, `Linear`, `ReLU`, `Dropout`, `Linear` ; il transforme des images `(N, 1, 28, 28)` en `(N, 10)` **logits** (pas de softmax : elle est dans la loss) ;
@@ -2361,7 +2365,7 @@ PART_C = Part("C", "Le convnet du livre sur Fashion-MNIST : entraîner, diagnost
 
 La vérification construit le réseau, contrôle sa sortie, ses couches et son nombre de paramètres, l'entraîne 3 epochs sur les 10 000 images d'entraînement (12 epochs sur 50 000 en mode complet ; une trentaine de secondes sur un CPU en mode rapide), puis mesure l'accuracy de validation (au moins 0,80 attendu en mode rapide, 0,90 en mode complet). Le modèle entraîné, `model_22`, resservira en 21.28 et 21.29.
 
-Dans tes notes : le script du livre utilisait Adadelta avec `lr=1.0` ; pourquoi ne faut-il pas recopier ce `lr` avec Adam ? Où se trouvent l'essentiel des paramètres de ce réseau, et que changerait un pooling moyen global avant la couche dense ?""",
+Dans tes notes : le script Keras d'origine (`mnist_cnn.py`) utilisait Adadelta avec `lr=1.0` ; pourquoi ne faut-il pas recopier ce `lr` avec Adam ? Où se trouvent l'essentiel des paramètres de ce réseau, et que changerait un pooling moyen global avant la couche dense ?""",
        todo=TODO_22, check=CHECK_22, solution=SOLUTION_22 + "\n\n\n" + CHECK_22, record=RECORD_22,
        note="Le `lr` d'Adadelta multiplie un pas déjà adapté à l'échelle des gradients, si bien que 1,0 y est la valeur "
             "par défaut ; avec Adam, `lr` **est** la taille du pas, et 1,0 ferait exploser l'entraînement (le défaut "
@@ -2374,7 +2378,7 @@ Dans tes notes : le script du livre utilisait Adadelta avec `lr=1.0` ; pourquoi 
     Ex("21.24", "🐛", 2, 20, "Le CNN dont les formes ne passent pas",
        "réparer un CNN traduit de Keras dont les formes ne s'enchaînent pas, en lisant ce que reçoit chaque couche.",
        "Ex 21.22 · fiche §21.4.1, §21.7, encadré 🕰️ « le format des images »", thread="Fashion-MNIST", tracks="R, C",
-       body=r"""Un collègue a traduit de Keras un petit CNN : le convnet du livre sans ses dropouts (32 puis 64 filtres 3 × 3, un pooling 2 × 2, une couche dense de 128 neurones, 10 sorties). Ses images arrivent au format de son notebook Keras, `(N, 28, 28, 1)` (`X_NHWC_24`), et sa classe `Net24` ne marche pas : **quatre** bugs, tous des erreurs de forme. Corrige-la **sur place**, dans la cellule, sans changer l'architecture (les nombres de filtres et de neurones restent ceux-là) ni le format des images reçues par `forward`.
+       body=r"""Un collègue a traduit de Keras un petit CNN : le convnet de 21.22 sans ses dropouts (32 puis 64 filtres 3 × 3, un pooling 2 × 2, une couche dense de 128 neurones, 10 sorties). Ses images arrivent au format de son notebook Keras, `(N, 28, 28, 1)` (`X_NHWC_24`), et sa classe `Net24` ne marche pas : **quatre** bugs, tous des erreurs de forme. Corrige-la **sur place**, dans la cellule, sans changer l'architecture (les nombres de filtres et de neurones restent ceux-là) ni le format des images reçues par `forward`.
 
 La vérification fait passer deux images dans le réseau en lisant ce que reçoit chaque couche (des hooks `register_forward_pre_hook`, ch. 20), et donne ses diagnostics dans l'ordre où les bugs se cachent les uns les autres : tant qu'un point échoue, les suivants attendent (⏳). Elle s'exécute dès le premier « Tout exécuter » : les diagnostics du code fautif sont ton point de départ.
 
@@ -2482,7 +2486,7 @@ Dans tes notes : les motifs des filtres ressemblent-ils à des vêtements ? Et l
 
     Ex("21.29", "📦", 3, 40, "Attaque FGSM contre ton CNN Fashion-MNIST",
        "fabriquer des exemples adversariaux par FGSM et mesurer l'accuracy de ton convnet en fonction de ε.",
-       "Ex 21.22 · fiche §21.10, section « Au-delà du livre : l'attaque FGSM »", thread="Fashion-MNIST", tracks="R, C",
+       "Ex 21.22 · fiche §21.10 et §21.10.1 (l'attaque FGSM)", thread="Fashion-MNIST", tracks="R, C",
        body=r"""L'attaque FGSM de la fiche contre ton convnet entraîné `model_22` (21.22) : un pas de taille $\varepsilon$ dans le sens du **signe** du gradient de la loss par rapport aux **pixels**.
 
 **Contrat**
@@ -2520,7 +2524,7 @@ La première cellule compare quatre cas à `F.conv_transpose2d` (dont un stride 
 
     Ex("21.31", "🔨", 4, 100, "conv2d_backward : rétropropager à travers une convolution",
        "écrire les gradients d'une convolution par rapport à son entrée, à ses poids et à son biais.",
-       "Ex 21.15 · ∂ 21.7 · ch. 18 (passe arrière d'une couche) · fiche, section « Au-delà du livre : la rétropropagation d'une convolution »",
+       "Ex 21.15 · ∂ 21.7 · ch. 18 (passe arrière d'une couche) · fiche §21.7.2 (la rétropropagation d'une convolution)",
        tracks="M, C", mylearn="conv.py",
        body=mylearn_howto() + "\n\n" + COMMON_CONTRACT + r"""
 
@@ -2541,7 +2545,7 @@ La première cellule compare `dx`, `dW` et `db` à l'autograd de PyTorch dans qu
        "atteindre 92 % sur le test de Fashion-MNIST avec un CNN de moins de 100 000 paramètres, dans un temps d'entraînement limité.",
        "Ex 21.22 · Ex 21.23 · ch. 19 (plannings), ch. 20 (batchnorm, dropout) · fiche §21.9", thread="Fashion-MNIST",
        tracks="C",
-       body=r"""Les 60 000 images d'entraînement de Fashion-MNIST (`X_ALL_32`, un tenseur `(60000, 1, 28, 28)` de valeurs dans $[0, 1]$, et leurs labels), et un **test caché** de 10 000 images. Le convnet du livre (21.22) dépasse 92 % sur la validation après une douzaine d'epochs, avec 1,2 million de paramètres ; le MLP du défi du ch. 20 plafonnait vers 90 %. Écris `train_32(X, y)`, qui entraîne un CNN avec PyTorch et rend le modèle entraîné : un `nn.Module` qui transforme des images `(N, 1, 28, 28)` en 10 logits. Tu choisis l'architecture, la régularisation, l'optimiseur, le planning, la taille des mini-batches.
+       body=r"""Les 60 000 images d'entraînement de Fashion-MNIST (`X_ALL_32`, un tenseur `(60000, 1, 28, 28)` de valeurs dans $[0, 1]$, et leurs labels), et un **test caché** de 10 000 images. Le convnet de 21.22 dépasse 92 % sur la validation après une douzaine d'epochs, avec 1,2 million de paramètres ; le MLP du défi du ch. 20 plafonnait vers 90 %. Écris `train_32(X, y)`, qui entraîne un CNN avec PyTorch et rend le modèle entraîné : un `nn.Module` qui transforme des images `(N, 1, 28, 28)` en 10 logits. Tu choisis l'architecture, la régularisation, l'optimiseur, le planning, la taille des mini-batches.
 
 Règles : **moins de 100 000 paramètres** ; un temps d'entraînement d'au plus `TIME_LIMIT_32` secondes sur ta machine (150 s en mode rapide, 10 minutes en mode complet) ; le défi est réussi avec une accuracy d'au moins `GOAL_32` sur le test caché : **92 % en mode complet**, 90 % en mode rapide, où le temps est plus court ; palier 🌟 : 93 % en mode complet, 92 % en mode rapide. 🚀 En mode complet, un GPU Colab est conseillé. Règle d'honneur : `train_32` entraîne vraiment le réseau (pas de poids préparés à l'avance), ne lit jamais `X_HIDDEN_32`, et n'utilise pas le test caché pour régler ta méthode : garde une partie des images d'entraînement comme validation pendant tes essais. La vérification ne révèle le test qu'une fois par session et par architecture (et seulement si ton réseau atteint l'objectif sur des images d'entraînement), et fige le résultat.
 
@@ -2561,46 +2565,12 @@ NEXT_SESSION = [
                            "convolution et le pooling, des tests paramétrés, la chasse aux rayures"),
     ("B", "21.19 à 21.21", "des filtres faits main avec PyTorch, convolutions 1D et 1 × 1, le détecteur de visage "
                            "hiérarchique"),
-    ("C", "21.22 à 21.26", "le convnet MNIST du livre sur Fashion-MNIST, ses courbes, une chasse aux bugs de formes, "
+    ("C", "21.22 à 21.26", "le convnet MNIST sur Fashion-MNIST, ses courbes, une chasse aux bugs de formes, "
                            "l'initialisation, stride ou pooling sur CIFAR-10"),
     ("D", "21.27 à 21.32", "les filtres d'un ResNet-18 pré-entraîné, la montée de gradient sur l'entrée, l'attaque "
                            "FGSM, la convolution transposée et la rétropropagation dans ta librairie, le défi "
                            "Fashion-MNIST"),
 ]
-
-
-def header_cells(kind: str) -> list:
-    rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 21.Q1 à 21.Q12, 21.R1 à 21.R3, 21.1 à 21.6, 21.8 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★★ | |"]
-    for part in PARTS:
-        for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if not PARTS:
-        rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
-                 for key, ids, title in NEXT_SESSION]
-    if kind == "exercise":
-        title = "# 21 · Réseaux convolutifs (CNN) — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
-               "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
-               "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
-               "pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la "
-               "section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
-               "> Travaille dans **ta copie** (`mon_travail/ch21_cnn/03_notebook.ipynb`, créée par "
-               "`python tools/start_chapter.py 21`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
-               "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
-               "`00_setup/COLAB.md` §2.")
-    else:
-        title = "# 21 · Réseaux convolutifs (CNN) — solutions (notebook exécuté)"
-        how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
-               "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
-    return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
 
 
 def objectives_cell() -> list:
@@ -2618,11 +2588,464 @@ def objectives_cell() -> list:
                "$\\mathbf{x} + \\varepsilon\\,\\mathrm{sign}(\\nabla_{\\mathbf{x}}L)$.")]
 
 
+# ---------------------------------------------------------------------------
+# V6 (session 80, AMÉLIORATIONS §3 V6, audit A5): the tools come from wb.nbtools (challenge_report too); a mise en
+# bouche (three hand-made kernels on a photo, A5-41); the manipulations « k / stride / padding / dilation » before
+# 21.12 (A5-02) and « dessine ton filtre » before 21.19 (A5-24); the « Mode d'emploi + Contrat commun » once, in the
+# head of part A, three contract bullets per 🔨, the refusals folded, the tests in two tiers « cœur » / « robustesse »
+# (markers core / robust of tests/test_ch21_conv.py, run_pytest_group(tiers=...); A5-09, A5-17, A5-T4); 🪞 « le même
+# calcul, deux écritures » at the end of 21.15 (A5-11); « voir les filtres apprendre » after 21.22 (A5-15);
+# predictions measured before the experiments of 21.25, 21.26 and 21.29 (A5-08); challenge_report in 21.32 (A5-20);
+# 🔁 R3 retargeted on reshape against transpose / permute (a pitfall of the part); part 0 after the code parts.
+# The cells written in V6 are read from widgets_ch21.py.
+# ---------------------------------------------------------------------------
+_WIDGETS_TEXT = (Path(__file__).resolve().parent / "widgets_ch21.py").read_text(encoding="utf-8")
+
+
+def v6_cell(name: str) -> str:
+    """A provided cell of widgets_ch21.py (the block between its marker and the next one)."""
+    import re as _re
+    blocks = _re.split(r"^# === cell: (\w+) ===\n", _WIDGETS_TEXT.split("# === cells ===\n", 1)[1], flags=_re.M)
+    return dict(zip(blocks[1::2], blocks[2::2]))[name].strip("\n")
+
+
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+# ---- the tools: wb.nbtools only (challenge_report added) ------------------------
+_OLD_IMPORT = '''from wb.nbtools import (StopCheck, as_numpy, checked, filled, pair, refuses, returned, run_pytest_group, same,
+                        shape_text, verdict, written)'''
+assert TOOLS.count(_OLD_IMPORT) == 1
+PART_A.given = TOOLS.replace(_OLD_IMPORT, '''from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, pair, refuses, returned,  # noqa: F401
+                        run_pytest_group, same, shape_text, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)''')
+
+# ---- part A: the mode d'emploi and the common contract, once ---------------------
+PART_A.intro = (
+    "Tu écris en NumPy, dans ta librairie, la mécanique d'une couche de convolution : les tailles et le padding "
+    "(21.12), la vue « œil de mouche » (21.14), la convolution elle-même (21.15) et le pooling (21.18) ; au passage, un "
+    "détecteur de jaune sur des photos (21.13), des tests paramétrés (21.16) et une chasse aux rayures (21.17). La "
+    "cellule suivante importe PyTorch et les outils des parties A à D. Ne recopie jamais un nombre à la main : chaque "
+    "réponse vérifiée est calculée par ton code.\n\n"
+    "> **Mode d'emploi de `mylearn`** (valable pour 21.12, 21.14, 21.15, 21.18, 21.30 et 21.31) : ouvre "
+    "`mon_travail/mylearn/conv.py` (créé par `python tools/start_chapter.py 21`), lis la docstring de la fonction, "
+    "remplace son `raise NotImplementedError(...)` par ton code et **enregistre**. NumPy et la bibliothèque standard "
+    "seulement : PyTorch est l'**oracle** des tests. La première cellule de vérification recharge ta librairie et "
+    "compare quelques cas à `torch.nn.functional` ; la seconde lance les tests de l'exercice en **deux niveaux** : le "
+    "**cœur** (ta fonction calcule ce que calcule PyTorch : c'est lui qui décide si tu passes à la suite), puis la "
+    "**robustesse** (refus, copies, listes, cas limites), facultative pour continuer, journalisée comme un palier 🌟. "
+    "Dans un terminal : `python -m pytest tests/test_ch21_conv.py -m core -q`.\n>\n"
+    "> **Contrat commun** (vérifié par les tests de robustesse) : tes fonctions acceptent des listes comme des "
+    "tableaux et ne modifient **jamais** leurs entrées ; elles rendent de **nouveaux** tableaux `float64` (jamais une "
+    "entrée ni une vue d'une entrée) ; un argument « int ou tuple de 2 ints » accepte les deux formes, le premier "
+    "nombre pour les lignes (H), le second pour les colonnes (W) ; une taille de noyau, un stride ou une dilatation "
+    "< 1, un padding négatif et une fenêtre qui ne tient pas lèvent `ValueError`.")
+
+HOWTO_LINK = "*Mode d'emploi et contrat commun : en tête de la partie A.*"
+
+
+def refusals(text: str) -> str:
+    """The refusals of an exercise, folded (they are checked by the optional robustness tier)."""
+    return ("<details><summary>Les refus que vérifient les tests de robustesse (facultatifs pour continuer)</summary>"
+            f"\n\n{text}\n\n</details>")
+
+
+def tiers_cell(ex_id: str, probe: str, keyword: str, what: str) -> str:
+    """The second check cell of a 🔨: the tests of the exercise, the heart first, then the robustness (A5-17)."""
+    return (f"if written(lambda: {probe}):\n"
+            f'    run_pytest_group(TEST_FILE, "{keyword}", tiers=("core", "robust"), ex_id="{ex_id}", what="{what}")\n'
+            "else:\n"
+            f'    print("⏳ Ex {ex_id} : les tests attendent {what}.")')
+
+
+def robust_ids(check: str, ex_id: str) -> str:
+    """The refusals of a first check cell are counted under the optional step « <id>🌟 »."""
+    return check.replace(f'refuses("{ex_id}", ', f'refuses("{ex_id}🌟", ')
+
+
+# 21.12: the Python int and the copies go to the robustness step
+CHECK_12_V6 = robust_ids(CHECK_12, "21.12")
+for _old, _new in [
+    ('''    verdict("21.12", got_12 == want_12 and all(type(v) is int for v in got_12),
+            "conv_output_size : les six tailles de PyTorch, en int Python.",
+            f"conv_output_size rend {got_12} pour (taille, k, s, p, d) = {cases_12} : attendu {want_12}, des int Python.")''',
+     '''    verdict("21.12", got_12 == want_12, "conv_output_size : les six tailles de PyTorch.",
+            f"conv_output_size rend {got_12} pour (taille, k, s, p, d) = {cases_12} : attendu {want_12}.")
+    verdict("21.12🌟", all(type(v) is int for v in got_12), "conv_output_size rend des int Python.",
+            f"conv_output_size rend {[type(v).__name__ for v in got_12]} : attendu des int Python (int(...)).")'''),
+    ('''            verdict("21.12", False, "pad2d laisse son entrée intacte.",''',
+     '''            verdict("21.12🌟", False, "pad2d laisse son entrée intacte.",'''),
+    ('''        verdict("21.12", isinstance(copy_12, np.ndarray) and copy_12 is not x_12''',
+     '''        verdict("21.12🌟", isinstance(copy_12, np.ndarray) and copy_12 is not x_12'''),
+]:
+    assert CHECK_12_V6.count(_old) == 1, _old[:60]
+    CHECK_12_V6 = CHECK_12_V6.replace(_old, _new)
+
+# 21.15: a modified input is a robustness failure, no longer a stop of the comparisons
+CHECK_15_V6 = robust_ids(CHECK_15, "21.15")
+_OLD_15 = '''            verdict("21.15", False, "conv2d laisse ses entrées intactes.",
+                    "conv2d a modifié x, weight ou bias : ne modifie pas ses entrées, écris dans un nouveau tableau.")
+            break'''
+assert CHECK_15_V6.count(_OLD_15) == 1
+CHECK_15_V6 = CHECK_15_V6.replace(_OLD_15, '''            verdict("21.15🌟", False, "conv2d laisse ses entrées intactes.",
+                    "conv2d a modifié x, weight ou bias : ne modifie pas ses entrées, écris dans un nouveau tableau.")''')
+
+V6_LIBRARY = {   # id: (first check, probe, keyword, what, body)
+    "21.12": (CHECK_12_V6, "mylearn.conv.conv_output_size(5, 3)", "test_conv_output_size_ or test_pad2d_", "tes fonctions",
+              HOWTO_LINK + r"""
+
+Écris `conv_output_size(size, kernel_size, stride=1, padding=0, dilation=1)` et `pad2d(x, padding, value=0.0)`. **Contrat** :
+- `conv_output_size` rend la formule de la fiche, $\lfloor (H + 2p - d(k - 1) - 1)/s \rfloor + 1$, en **`int` Python** ;
+- `pad2d` complète les deux derniers axes d'un tableau `(N, C, H, W)` avec la valeur `value` : `padding` vaut $p$ (les quatre côtés) ou $(p_h, p_w)$ ($p_h$ lignes en haut **et** en bas, $p_w$ colonnes à gauche **et** à droite) ;
+- la manipulation ci-dessus te donne des cas à vérifier de tête : une fenêtre de 5 sur 9 pixels avec un stride de 3 laisse une rangée de côté.
+
+""" + refusals("`conv_output_size` refuse un argument qui n'est pas un entier, une taille < 1 (même si le padding donnerait une fenêtre), un noyau, un stride ou une dilatation < 1, un padding négatif, et une fenêtre qui ne tient pas dans l'entrée complétée ; `pad2d` refuse un tableau qui n'a pas quatre axes.") + """
+
+La première cellule compare six tailles à celles de PyTorch et trois paddings à `np.pad` (et essaie, pour le palier 🌟, trois refus) ; la seconde lance les tests en deux niveaux."""),
+    "21.14": (robust_ids(CHECK_14, "21.14"), "mylearn.conv.im2col(np.ones((1, 1, 2, 2)), 1)", "test_im2col_", "ta fonction",
+              HOWTO_LINK + r"""
+
+Écris `im2col(x, kernel_size, stride=1, padding=0, dilation=1)`. **Contrat** :
+- `x` a la forme `(N, C, H, W)` ; le résultat a la forme `(N, C·k_h·k_w, L)`, avec $L = H_{out} \times W_{out}$ : la disposition de `torch.nn.functional.unfold` ;
+- la colonne `l` contient le morceau de la position de sortie `(l // W_out, l % W_out)` ; dans une colonne, la valeur du canal `c`, de la ligne `i` et de la colonne `j` du noyau est à l'indice `c·k_h·k_w + i·k_w + j` : ainsi `weight.reshape(C_out, -1) @ im2col(x, k)` calcule la convolution ;
+- le padding est fait de zéros ; avec une dilatation $d$, le noyau lit un pixel tous les $d$.
+
+""" + refusals("Ceux du contrat commun : une taille de noyau, un stride ou une dilatation < 1, un padding négatif, une fenêtre plus grande que l'image complétée, un tableau qui n'a pas quatre axes.") + """
+
+La première cellule compare trois cas à `F.unfold`, puis vérifie que le produit matriciel redonne `F.conv2d` ; la seconde lance les tests en deux niveaux."""),
+    "21.15": (CHECK_15_V6, "mylearn.conv.conv2d(np.ones((1, 1, 2, 2)), np.ones((1, 1, 1, 1)))",
+              "test_conv2d_ and not test_conv2d_backward_", "ta convolution",
+              "⏱️ **45 min pour le cœur, et 30 min facultatives pour la robustesse.** " + HOWTO_LINK + r"""
+
+Écris `conv2d(x, weight, bias=None, stride=1, padding=0, dilation=1, groups=1)`, la corrélation croisée de `F.conv2d`. **Contrat** :
+- `x` a la forme `(N, C_in, H, W)`, `weight` la forme `(C_out, C_in/groups, k_h, k_w)`, `bias` la forme `(C_out,)` ou `None` ; la sortie a la forme `(N, C_out, H_out, W_out)` ; le noyau n'est **pas** retourné ;
+- `groups = g` coupe les canaux d'entrée et de sortie en $g$ groupes consécutifs : le groupe $j$ de sortie ne lit que le groupe $j$ d'entrée (`groups = C_in` : une convolution par canal) ;
+- `padding` est un entier, un couple, `"valid"` (pas de padding) ou `"same"` (stride 1 seulement) : la bordure totale vaut alors $d(k - 1)$ sur chaque axe, et quand elle est impaire, la ligne et la colonne en trop vont **en bas et à droite**, comme dans PyTorch.
+
+""" + refusals("`ValueError` pour : `groups` < 1, ou qui ne divise pas `C_in` ou `C_out` ; un poids qui n'a pas quatre axes, ou dont `shape[1]` n'est pas `C_in/groups` ; un biais d'une autre forme que `(C_out,)`, même diffusable (`(1,)`) ; une autre chaîne que `\"same\"` et `\"valid\"` ; `\"same\"` avec un stride > 1 sur l'un des deux axes.") + """
+
+La première cellule compare six cas à `F.conv2d` (noyau rectangulaire, stride et padding par axe, dilatation, groupes, convolution par canal, `"same"` avec un noyau pair) ; la seconde lance les tests en deux niveaux. Quand le cœur est vert, passe à la suite : la cellule 🪞 qui suit met ta fonction et celle de PyTorch côte à côte."""),
+    "21.18": (robust_ids(CHECK_18, "21.18"), "mylearn.conv.max_pool2d(np.ones((1, 1, 2, 2)), 2)",
+              "test_max_pool2d_ or test_avg_pool2d_", "tes fonctions",
+              HOWTO_LINK + r"""
+
+Écris `max_pool2d(x, kernel_size, stride=None, padding=0)` et `avg_pool2d(x, kernel_size, stride=None, padding=0)`. **Contrat** :
+- `x` a la forme `(N, C, H, W)` ; chaque canal est réduit seul ; la sortie a la forme `(N, C, H_out, W_out)` (les tailles de `conv_output_size`) ; `stride=None` veut dire `stride = kernel_size` (des blocs disjoints) ;
+- pour le max, les cases de padding valent $-\infty$ : elles ne sont jamais le maximum ;
+- pour la moyenne, ce sont des zéros, **comptés** dans la moyenne (`count_include_pad=True`, le défaut de PyTorch : chaque fenêtre est divisée par $k_h k_w$).
+
+""" + refusals("Un padding de plus de `kernel_size // 2` sur l'un des axes (règle de PyTorch), et ceux du contrat commun. Quand plusieurs cases d'une fenêtre ont la même valeur maximale, seule la valeur compte (les tests ne demandent pas de position).") + """
+
+La première cellule compare quatre réglages à `F.max_pool2d` et `F.avg_pool2d` et essaie des valeurs toutes négatives avec padding ; la seconde lance les tests en deux niveaux."""),
+    "21.30": (robust_ids(CHECK_30, "21.30"), "mylearn.conv.conv_transpose2d(np.ones((1, 1, 1, 1)), np.ones((1, 1, 1, 1)))",
+              "test_conv_transpose2d_", "ta fonction",
+              HOWTO_LINK + r"""
+
+Écris `conv_transpose2d(x, weight, bias=None, stride=1, padding=0)`, la convolution transposée de `F.conv_transpose2d`. **Contrat** :
+- `x` a la forme `(N, C_in, H, W)` ; `weight` a la forme `(C_in, C_out, k_h, k_w)`, la disposition des convolutions **transposées** de PyTorch (les canaux d'entrée d'abord) ; `bias` a la forme `(C_out,)` ou vaut `None` ;
+- la sortie a la forme `(N, C_out, (H - 1) s_h - 2 p_h + k_h, (W - 1) s_w - 2 p_w + k_w)` ;
+- `padding` retire $p$ lignes (ou colonnes) de **chaque** bord de la sortie, avec $0 \le p \le k - 1$ sur chaque axe.
+
+""" + refusals("`ValueError` pour : un poids qui n'a pas quatre axes ou dont `shape[0]` n'est pas `C_in` ; un biais d'une autre forme que `(C_out,)`, même diffusable ; un stride < 1 ; un padding hors de $[0, k - 1]$ sur l'un des axes (même si la sortie existerait) ; une sortie vide.") + """
+
+La première cellule compare quatre cas à `F.conv_transpose2d` (dont un stride par axe et un padding) ; la seconde lance les tests en deux niveaux."""),
+    "21.31": (robust_ids(CHECK_31, "21.31"),
+              "mylearn.conv.conv2d_backward(np.ones((1, 1, 1, 1)), np.ones((1, 1, 1, 1)), np.ones((1, 1, 1, 1)))",
+              "test_conv2d_backward_", "ta passe arrière",
+              "⏱️ **70 min pour le cœur, et 30 min facultatives pour la robustesse.** " + HOWTO_LINK + r"""
+
+Écris `conv2d_backward(dout, x, weight, stride=1, padding=0)`, les gradients de `conv2d` (sans groupes ni dilatation) que calcule l'autograd de PyTorch. **Contrat** :
+- `dout` a la forme de la sortie de la passe avant `(N, C_out, H_out, W_out)` ; `x` la forme `(N, C_in, H, W)` ; `weight` la forme `(C_out, C_in, k_h, k_w)` ; `stride` et `padding` sont ceux de la passe avant ;
+- elle rend le triplet `(dx, dW, db)`, de formes `(N, C_in, H, W)`, `(C_out, C_in, k_h, k_w)` et `(C_out,)` : $\partial L/\partial W$ et $\partial L/\partial b$ **somment** sur toutes les positions et toutes les images (∂ 21.7 question 7) ;
+- un pixel de `x` qu'aucune fenêtre ne lit (un stride qui ne tombe pas juste) reçoit un gradient **nul**.
+
+""" + refusals("Un `dout` d'une autre forme que la sortie de la passe avant lève `ValueError`, même s'il a le même nombre de valeurs ou serait diffusable ; les tableaux rendus sont trois nouveaux tableaux `float64`.") + """
+
+La première cellule compare `dx`, `dW` et `db` à l'autograd de PyTorch dans quatre cas (dont un stride qui laisse des pixels hors de toute fenêtre) ; la seconde lance les tests en deux niveaux."""),
+}
+for _id, (_check, _probe, _keyword, _what, _body) in V6_LIBRARY.items():
+    _ex = _BY_ID[_id]
+    _ex.body = _body
+    _ex.check, _ex.solution = RELOAD + _check, _check
+    _ex.after = [("check", tiers_cell(_id, _probe, _keyword, _what)),
+                 ("solution", ref_check(tiers_cell(_id, _probe, _keyword, _what)))]
+_BY_ID["21.15"].minutes = 45
+_BY_ID["21.31"].minutes = 70
+
+# ---- 🪞 the same computation, two writings, at the end of 21.15 (A5-11) ------------
+_BY_ID["21.15"].after += [
+    ("md", "#### 🪞 Le même calcul, deux écritures (fourni, rien à écrire)\n\n"
+           "Ta `conv2d` (NumPy, une soixantaine de lignes) et `F.conv2d` (PyTorch, une ligne) sur les mêmes données : "
+           "même forme, mêmes nombres, au dernier chiffre près. Ce que PyTorch ajoute, ce n'est pas un autre calcul, "
+           "c'est la vitesse (du code C++ et le GPU), l'autograd et l'intégration dans `nn.Conv2d` (le tableau du "
+           "§21.7 de la fiche).\n\n*Regarde la dernière ligne, l'écart, puis les deux temps.*"),
+    ("code", v6_cell("mirror"))]
+
+# ---- 21.13 and 21.20 stay as warm-ups; 21.20 is now ★ ----------------------------
+_BY_ID["21.13"].body = "*Échauffement.* " + _BY_ID["21.13"].body
+_BY_ID["21.20"].body = "*Échauffement.* " + _BY_ID["21.20"].body
+_BY_ID["21.20"].stars = 1
+
+# ---- 21.22: watch the filters learn (A5-15), optional and provided ---------------
+_BY_ID["21.22"].after += [
+    ("md", "#### 🔬 Voir les filtres apprendre (facultatif, fourni, rien à écrire)\n\n"
+           "Une copie **neuve** de ton convnet (ton `make_convnet_22`) s'entraîne une epoch ; on photographie ses huit "
+           "premiers filtres 3 × 3 à quelques mises à jour choisies, et la carte que le filtre 0 de ce moment-là "
+           "produit sur une image. Une vingtaine de secondes sur un CPU. *Regarde la deuxième rangée : la carte "
+           "passe d'un gris presque uniforme à des contours ; les filtres, eux, bougent surtout au début.* Le GIF de "
+           "la fiche (§21.3.1) montre la même chose avec des filtres 7 × 7, plus lisibles.\n\n"
+           "Dans tes notes : à partir de quelle mise à jour la carte du filtre 0 ne change-t-elle presque plus ?"),
+    ("code", v6_cell("learn"))]
+
+
+# ---- predictions before the experiments that surprise (A5-08) ---------------------
+def _with_predictions(ex: Ex, statement: str, todo: str, solution: str, anchor: str, checks: str, names: list,
+                      message: str, measured: dict, record: str) -> None:
+    """Add the 📝 cell and the predictions of a 🔬 / 📦 (sub-ids a, b), then guard its experiment cell: the checks are
+    inserted after the line ``anchor``, and ``guarded(..., measured=...)`` shows what was measured."""
+    original = ex.check
+    assert original.count(anchor) == 1 and ex.solution.endswith(original), ex.id
+    experiment = original.replace(anchor, anchor + "\n" + checks)
+    guarded_cell = guarded(experiment, names, message, measured=measured)
+    ex.body = ex.body.replace("\n\n**Contrat**", "\n\n" + statement + "\n\n**Contrat**", 1)
+    assert statement in ex.body, ex.id
+    ex.hypothesis = True
+    ex.todo = todo + "\n\n\n" + ex.todo
+    ex.check = guarded_cell
+    ex.solution = ex.solution[:-len(original)] + solution + "\n\n" + guarded_cell
+    ex.record = record
+
+
+_EX25 = _BY_ID["21.25"]
+_with_predictions(
+    _EX25,
+    "**Avant l'expérience** : écris ton hypothèse dans la cellule 📝, puis deux prédictions dans la cellule à compléter. "
+    "a) `filters_25` : après une epoch, combien de filtres **distincts** garde le réseau parti de 0,05 : `\"A\"` (1) ou "
+    "`\"B\"` (8) ? b) `beats_25` : son accuracy de validation dépasse-t-elle 50 % quand même (`True` ou `False`) ? "
+    "La vérification les compare à la mesure.",
+    "filters_25 = ...   # a) after one epoch from 0.05: \"A\" (1 distinct filter) or \"B\" (8)\n"
+    "beats_25 = ...     # b) is its validation accuracy above 50 % all the same? True or False",
+    'filters_25, beats_25 = "A", True',
+    '''            f"départs aléatoires : {results_25['default'][0]} et {results_25['he'][0]} filtres distincts ; attendu 8.")''',
+    '''if len(results_25) == 3:
+    wb.check("21.25a", filters_25)
+    wb.check("21.25b", beats_25)''',
+    ["filters_25", "beats_25"],
+    "⏳ Ex 21.25 : écris d'abord tes deux prédictions (filters_25, beats_25), puis relance cette cellule.",
+    {"filters_25": ('results_25["constant"][0]', 'lambda v: "A" if v == 1 else "B"', 'label="filtres distincts (départ à 0,05)"'),
+     "beats_25": ('results_25["constant"][1]', "lambda v: v > 0.5", 'unit="%", label="accuracy de validation (départ à 0,05)"')},
+    '''wb.record("21.25a", "A", mistakes={"des poids tous égaux reçoivent des gradients égaux, et Adam leur applique le même pas : qu'est-ce qui pourrait les séparer ?": "B"})
+wb.record("21.25b", True, mistakes={"un seul filtre distinct, ce sont huit copies du même détecteur : la couche dense apprend quand même sur sa carte": False})''')
+
+_EX26 = _BY_ID["21.26"]
+_with_predictions(
+    _EX26,
+    "**Avant l'expérience** : écris ton hypothèse dans la cellule 📝, puis deux prédictions dans la cellule à compléter. "
+    "a) `same_params_26` : les deux réseaux ont-ils exactement le même nombre de paramètres (`True` ou `False`) ? "
+    "b) `cost_26` : le réseau à pooling fait combien de fois plus de multiplications-additions par image que le réseau "
+    "à stride : `\"A\"` (environ 1), `\"B\"` (environ 2), `\"C\"` (environ 4) ou `\"D\"` (environ 16) ?",
+    "same_params_26 = ...   # a) exactly the same number of parameters? True or False\n"
+    "cost_26 = ...          # b) multiply-adds of the pooling network / the stride network: \"A\" (~1), \"B\" (~2), \"C\" (~4), \"D\" (~16)",
+    'same_params_26, cost_26 = True, "C"',
+    '''if len(rows_26) == 2:''',
+    '''    wb.check("21.26a", same_params_26)
+    wb.check("21.26b", cost_26)''',
+    ["same_params_26", "cost_26"],
+    "⏳ Ex 21.26 : écris d'abord tes deux prédictions (same_params_26, cost_26), puis relance cette cellule.",
+    {"same_params_26": ('rows_26["pooling"][0] == rows_26["stride"][0]', None, 'label="mêmes paramètres"'),
+     "cost_26": ('rows_26["pooling"][1] / rows_26["stride"][1]',
+                 'lambda v: "A" if v < 1.5 else "B" if v < 3 else "C" if v < 8 else "D"',
+                 'label="rapport des multiplications-additions"')},
+    '''wb.record("21.26a", True, mistakes={"le pooling n'a aucun poids, le stride ne change pas la taille des noyaux, et la couche dense reçoit 64 × 8 × 8 valeurs dans les deux cas": False})
+wb.record("21.26b", "C", mistakes={"le pooling ne coûte presque rien lui-même, mais il laisse les convolutions travailler sur des images deux fois plus grandes dans chaque direction": "A",
+          "deux fois plus grand dans CHAQUE direction : combien de positions de plus ?": "B",
+          "chaque convolution calcule 4 fois plus de positions, pas 16 : les deux couches sont dans le même rapport": "D"})''')
+
+_EX29 = _BY_ID["21.29"]
+_with_predictions(
+    _EX29,
+    "**Avant l'expérience** : écris ton hypothèse dans la cellule 📝, puis deux prédictions dans la cellule à compléter. "
+    "À $\\varepsilon = 0{,}1$ : a) `noise_pred_29` : un bruit **aléatoire** de même taille (chaque pixel bouge de "
+    "$\\pm 0{,}1$, signes tirés au hasard) fait-il perdre plus de 10 points d'accuracy (`True` ou `False`) ? "
+    "b) `attack_pred_29` : et l'attaque FGSM (`True` ou `False`) ?",
+    "noise_pred_29 = ...    # a) at eps = 0.1, does random noise of the same size cost more than 10 points? True or False\n"
+    "attack_pred_29 = ...   # b) and FGSM at eps = 0.1? True or False",
+    "noise_pred_29, attack_pred_29 = False, True",
+    '''                print("random signs :", [round(v, 3) for v in noise_29])''',
+    '''                wb.check("21.29a", noise_pred_29)
+                wb.check("21.29b", attack_pred_29)''',
+    ["noise_pred_29", "attack_pred_29"],
+    "⏳ Ex 21.29 : écris d'abord tes deux prédictions (noise_pred_29, attack_pred_29), puis relance cette cellule.",
+    {"noise_pred_29": ("noise_29[0] - noise_29[3]", "lambda v: v > 0.10", 'unit="%", label="accuracy perdue par le bruit aléatoire"'),
+     "attack_pred_29": ("curve_29[0] - curve_29[3]", "lambda v: v > 0.10", 'unit="%", label="accuracy perdue par FGSM"')},
+    '''wb.record("21.29a", False, mistakes={"des signes tirés au hasard se compensent dans la somme d'un neurone : leur effet grandit comme la racine du nombre de pixels, pas comme ce nombre": True})
+wb.record("21.29b", True, mistakes={"chaque pixel suit le signe du gradient : les petits effets s'additionnent tous dans le même sens (ε Σ|w_j| de la fiche)": False})''')
+_EX25.body = _EX25.body.replace("Un seul filtre distinct suffit-il à faire mieux que le hasard ? ", "")
+
+# ---- 21.32: a diagnosis, not a bare verdict (A5-20) ------------------------------
+_OLD_32_TRAIN = '''            if not ok_32:
+                print(f"❌ Ex 21.32 : moins de {GOAL_32:.0%} sur des images d'entraînement : le test caché n'est pas révélé ; "
+                      "améliore d'abord l'entraînement.")'''
+_NEW_32_TRAIN = '''            if not ok_32:
+                print("Le test caché n'est pas révélé tant que le réseau n'atteint pas l'objectif sur des images d'entraînement.")
+                challenge_report("21.32", "accuracy sur 10 000 images d'entraînement", train_acc_32, GOAL_32, unit="%",
+                                 params=params_32, hints=hints_32, see="21.23, 21.26",
+                                 advice_underfit="plus de filtres, une batchnorm, plus d'epochs ou un planning one-cycle")'''
+_OLD_32_TEST = '''            verdict("21.32", test_32 >= GOAL_32,
+                    f"défi réussi : au moins {GOAL_32:.0%} sur les 10 000 images du test caché, avec moins de 100 000 paramètres."
+                    + (f" 🌟 Palier atteint : au moins {STAR_32:.0%}." if test_32 >= STAR_32 else ""),
+                    f"pas encore : il faut au moins {GOAL_32:.0%} sur le test caché.")'''
+_NEW_32_TEST = '''            if test_32 >= GOAL_32:
+                verdict("21.32", True,
+                        f"défi réussi : au moins {GOAL_32:.0%} sur les 10 000 images du test caché, avec moins de 100 000 paramètres."
+                        + (f" 🌟 Palier atteint : au moins {STAR_32:.0%}." if test_32 >= STAR_32 else ""), "")
+            else:
+                challenge_report("21.32", "accuracy du test caché", test_32, GOAL_32, unit="%", train=train_acc_32, val=test_32,
+                                 params=params_32, hints=hints_32, see="21.23, 21.26")'''
+_OLD_32_COUNT = '''        count_32 = n_params(model_32)'''
+_NEW_32_COUNT = '''        count_32 = n_params(model_32)
+        params_32 = {name or type(m).__name__: sum(p.numel() for p in m.parameters(recurse=False))
+                     for name, m in model_32.named_modules() if any(True for _ in m.parameters(recurse=False))}
+        hints_32 = [(seconds_32 > 0.8 * TIME_LIMIT_32, "tu frôles le budget de temps : un réseau plus étroit ou moins d'epochs"),
+                    (count_32 > 0.9 * MAX_PARAMS_32, "presque 100 000 paramètres : un pooling de plus avant la couche dense en libère")]'''
+_EX32 = _BY_ID["21.32"]
+for _old, _new in [(_OLD_32_TRAIN, _NEW_32_TRAIN), (_OLD_32_TEST, _NEW_32_TEST), (_OLD_32_COUNT, _NEW_32_COUNT)]:
+    assert _EX32.check.count(_old) == 1, _old[:60]
+    _EX32.check = _EX32.check.replace(_old, _new)
+    _EX32.solution = _EX32.solution.replace(_old, _new)
+    assert _new in _EX32.solution
+
+# ---- 🔁 R3 retargeted: reshape against transpose (permute) -------------------------
+_R3 = next(p for p in PAPER if p.id == "21.R3")
+_R3.title = "reshape ou transpose : passer une image de (H, W, C) à (C, H, W)"
+_R3.subs = [
+    ("a", TF, "False",
+     r'''mistakes={"reshape relit les nombres dans l'ordre de la mémoire, sans les déplacer : ses 1 024 premiers nombres mélangent les trois couleurs": True}'''),
+    ("b", SHAPE, '"(3, 32, 32)"',
+     r'''mistakes={"transpose(2, 0, 1) met l'axe 2 (les canaux) en premier, puis les axes 0 et 1 dans cet ordre": "(32, 32, 3)"}'''),
+    ("c", WHOLE, "int(np.arange(12).reshape(2, 2, 3).transpose(2, 0, 1)[1, 0, 1])",
+     r'''mistakes={"c'est la valeur que donne reshape : après transpose, [c, h, w] lit a[h, w, c]": 5}'''),
+    ("d", WHOLE, "int(np.arange(12).reshape(2, 2, 3).reshape(3, 2, 2)[1, 0, 1])",
+     r'''mistakes={"c'est la valeur que donne transpose : reshape relit la mémoire dans l'ordre, l'indice plat vaut 1 × 4 + 0 × 2 + 1": 4}'''),
+]
+
+# ---- the provided cells before an exercise ----------------------------------------
+def sizes_cells() -> list:
+    return [md("### 🎛️ Manipulation : k, stride, padding, dilatation (fournie, rien à écrire)\n\n"
+               "Une image de 9 × 9 pixels. En bleu, le noyau à sa **première** position (trait plein) et à sa "
+               "**dernière** (tirets), avec un point par poids ; en orange, les pixels focaux, un par case de sortie ; "
+               "en gris, la bordure de zéros du padding ; une croix rouge, un pixel qu'**aucune** fenêtre ne lit. Le "
+               "titre recalcule la formule des tailles avec les nombres en place. Quatre réglages, au-delà de la règle "
+               "des deux curseurs, parce que ce sont les quatre lettres de la formule : touche-les **un à la fois**. "
+               "Dans un notebook exécuté sans curseurs (ou sur GitHub), tu vois quatre scénarios fixes.\n\n"
+               "1. Passe le padding de 0 à 1 avec k = 3 : que devient H_out ? Et avec k = 5, quel padding garde 9 ?\n"
+               "2. Mets k = 5 et un stride de 3 : quelle rangée n'est jamais lue, et quelle partie de la formule le dit ?\n"
+               "3. Mets k = 3 et une dilatation de 2 : combien de cases couvre le noyau, avec combien de poids ?"),
+            code(v6_cell("sizes"))]
+
+
+def filter_cells() -> list:
+    return [md("### 🎛️ Manipulation : dessine ton filtre (fournie, rien à écrire)\n\n"
+               "Neuf curseurs, les neuf poids d'un noyau 3 × 3, appliqué en direct (la corrélation croisée de "
+               "`nn.Conv2d`, les bords recopiés) à une photo en gris et à une image de formes. Le titre donne la "
+               "**somme des poids** et ce qu'elle veut dire pour une zone uniforme. Sans curseurs, trois noyaux fixes : "
+               "l'identité, un bord horizontal, un flou.\n\n"
+               "*Essaie : un $+1$ à gauche et un $-1$ à droite sur la rangée du milieu, puis mets les mêmes valeurs sur "
+               "les trois rangées. Puis neuf $+1$ : pourquoi la photo floue reste-t-elle lisible malgré la somme 9 ?*"),
+            code(v6_cell("filter"))]
+
+
+EXTRA_BEFORE = {"21.12": sizes_cells, "21.19": filter_cells}
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Trois petits noyaux 3 × 3 écrits à la main, appliqués à une photo de CIFAR-10 par `F.conv2d` : un "
+               "détecteur de bords verticaux, un de bords horizontaux, un flou. Neuf nombres par noyau, la même règle en "
+               "chaque position, et l'image se décompose en contours.\n\n"
+               "*Regarde la crinière et les pattes : elles répondent au noyau des bords verticaux (rouge d'un côté, bleu "
+               "de l'autre), le dos au noyau des bords horizontaux.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la convolution en NumPy (21.15), ces filtres "
+               "(21.19), puis des réseaux qui **apprennent** leurs noyaux (21.22)."),
+            code(v6_cell("teaser"))]
+
+
+def part_cells_v6(part: Part, kind: str) -> list:
+    """part_cells, with the provided cells of EXTRA_BEFORE inserted before their exercise."""
+    cells = [md(f"## Partie {part.key} · {part.title}\n\n{part.intro}")]
+    if part.given:
+        cells.append(code(part.given))
+    for ex in part.exercises:
+        if ex.id in EXTRA_BEFORE:
+            cells += EXTRA_BEFORE[ex.id]()
+        cells += exercise_cells(ex, kind)
+    return cells
+
+
+N_SHORT = sum(len(p.subs) for p in PAPER)
+PAPER_INTRO = (f"## Partie 0 · Tes réponses courtes : {N_SHORT} réponses à reporter (quiz, rappels, ✏️ 21.1 à 21.6, "
+               "🧮 21.8)\n\n"
+               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
+               "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
+               "le séparateur décimal est un **point**) ; un vrai ou faux : `True` ou `False` ; un choix : la lettre "
+               "seule, entre guillemets (`\"E\"`) ; une forme ou une position : entre guillemets (`\"(3, 5)\"`). "
+               "Arrondis comme l'énoncé le demande, et seulement à la fin du calcul. Les réponses pas encore remplies "
+               "affichent ⏳. Les questions « dans ta copie », la preuve ∂ 21.7, la réflexion (🗣️ 21.9, ⚖️ 21.10, "
+               "📄 21.11) et l'entretien se corrigent avec `05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 21.", "**21.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+def header_cells(kind: str) -> list:
+    rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
+    for part in PARTS:
+        for i, ex in enumerate(part.exercises):
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 21.Q1 à 21.Q12, 21.R1 à 21.R3, 21.1 à 21.6, 21.8 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ 🧮 | ★ à ★★★ | |")
+    if kind == "exercise":
+        title = "# 21 · Réseaux convolutifs (CNN) — notebook d'exercices"
+        how = ("La mise en bouche montre la destination : trois noyaux faits main sur une photo, à exécuter sans rien "
+               "écrire ; les manipulations 🎛️, la cellule 🪞 et « voir les filtres apprendre » aussi. Chaque exercice de "
+               "code : un énoncé, une cellule à compléter (les `...` et les `raise NotImplementedError`), puis une "
+               "cellule de vérification (`wb.check`, ou les tests de ta librairie `mylearn`, en deux niveaux : le cœur, "
+               "puis la robustesse facultative). La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, "
+               "aux rappels et aux exercices papier. « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est "
+               "rempli : ce qui n'est pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se "
+               "notent dans la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
+               "`04_indices.md`. **Bilan intermédiaire** (chapitre de plus de 20 h) : à la fin de la partie B, fais un "
+               "commit, tes flashcards du jour et l'auto-évaluation du bilan.\n\n"
+               "> Travaille dans **ta copie** (`mon_travail/ch21_cnn/03_notebook.ipynb`, créée par "
+               "`python tools/start_chapter.py 21`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
+               "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
+               "`00_setup/COLAB.md` §2.")
+    else:
+        title = "# 21 · Réseaux convolutifs (CNN) — solutions (notebook exécuté)"
+        how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
+               "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). Les manipulations "
+               "montrent ici leurs scénarios fixes.")
+    return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+def midway_cells() -> list:
+    """The bilan intermédiaire of a chapter of more than 20 h (BIBLE §12, point 10), after part B."""
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Tu as écrit le cœur de ta librairie (tailles, `im2col`, `conv2d`, pooling) et vu des filtres faits main. "
+               "Avant les vrais CNN : 1) un commit de `mon_travail/` (« ch21 : conv2d et pooling ») ; 2) les flashcards "
+               "du jour ; 3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin de notebook. "
+               "Si la robustesse de 21.15 est restée orange 🔸, c'est le bon moment pour y revenir, ou pour la laisser.")]
+
+
 def footer_cells(kind: str) -> list:
-    later = ("" if PARTS else
-             "\n\n*Les exercices de code 21.12 à 21.32 (parties A à D, ta librairie `conv.py` et les CNN PyTorch) "
-             "seront ajoutés à la prochaine session de génération ; relance alors `python tools/start_chapter.py 21` "
-             "pour obtenir le notebook complet.*")
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
                "1. Sais-tu calculer la forme de sortie et le nombre de paramètres d'une couche de convolution, avec "
@@ -2632,16 +3055,20 @@ def footer_cells(kind: str) -> list:
                "3. Sais-tu dire comment on regarde ce que voit un filtre, et comment on fabrique un exemple "
                "adversarial ?\n\n"
                "**Pour aller plus loin** : les notes de CS231n sur les réseaux convolutifs et le guide de Dumoulin et "
-               "Visin, cités dans la fiche. La suite : le ch. 22, les réseaux récurrents." + later)]
+               "Visin, cités dans la fiche. Reviens à la mise en bouche : la convolution, c'est maintenant la tienne. "
+               "La suite : le ch. 22, les réseaux récurrents.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        cells += part_cells_v6(part, kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

@@ -182,7 +182,7 @@ def _fmt(value) -> str:
     if isinstance(value, (float, np.floating)):
         if float(value).is_integer() and abs(value) < 1e6:
             return str(int(value))                    # 1000, not « 1e+03 » (V4, the outlier of ch. 12)
-        return f"{value:.3g}"
+        return f"{value:.3g}".replace(".", ",").replace("-", "−")   # French: 0,5 ; −0,2 (V5, the grids of ch. 17)
     return str(value)
 
 

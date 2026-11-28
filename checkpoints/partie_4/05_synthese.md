@@ -78,6 +78,8 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 
 *À regarder : chaque gradient a exactement la forme de son tableau ($d\mathbf{W}$ comme $\mathbf{W}$, $d\mathbf{X}$ comme $\mathbf{X}$), et la dimension commune d'un produit est toujours celle qui disparaît : trois produits qu'on retrouve sans les apprendre (CP4.1, CP4.2).*
 
+**Où relire** : les sections propres aux fiches, celles qui ne suivent pas le livre, portent l'essentiel des questions de l'examen : §16.4 (la passe avant en matrices) et §16.5 (diagnostiquer les activations) ; §17.9 (calculer sans débordement) et §17.10 (choisir une activation) ; §18.12.10 (les formes), §18.13 (les losses sur les logits), §18.14 (vérifier un gradient) et §18.15 (le micro-autograd) ; §19.7 (AdamW), §19.8 (warmup et cosinus) et §19.9 (clipping) ; §20.9 (PyTorch en pratique, avec le tableau mylearn ↔ PyTorch), §20.10 (régulariser) et §20.11 (les connexions résiduelles).
+
 ## 3. Diagnostiquer un entraînement
 
 | Ce que tu vois | La cause probable | Ce que tu fais |
@@ -181,6 +183,6 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un petit réseau de ton choix, quelques pas d'un optimiseur).
 3. **15 min** : réécris de mémoire la boucle de la section 4, puis compare ; pour chaque ligne de la section 3, retrouve l'exercice où tu as vu ce symptôme.
 4. **15 min** : le vocabulaire de la section 7, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 16 à 20.
+5. **15 min** : les flashcards en retard des chapitres 16 à 20, ou le paquet de synthèse de la partie (`python tools/export_flashcards.py --checkpoint 4` : les cinq cartes clés de chacun des cinq chapitres).
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_4_mini_framework/`).

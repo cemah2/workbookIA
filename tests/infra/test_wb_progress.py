@@ -326,6 +326,19 @@ def test_an_exercise_checked_by_its_tests_only_is_done_from_its_verdicts():
     assert progress.done_exercises("7", one_run)["7.13"] is False
 
 
+def test_a_missed_tier_never_counts_against_its_exercise():
+    """V5 (A4-23): the optional 🌟 step of 19.15 (bold driver) logs under « 19.15🌟 »; a ❌ there, even in the same
+    run of the cell, leaves 19.15 done, and the tier is never an exercise of its own."""
+    def row(ex_id, status, t, run=7):
+        return {"id": ex_id, "status": status, "t": f"2026-11-28T10:{t}", "chapter": "19", "attempt": 1, "run": run}
+    assert progress.base_id("19.15🌟") != "19.15" and progress.base_id("19.17🌟") != "19.17"
+    rows = [row("19.15", "correct", "00:00"), row("19.15🌟", "wrong", "00:01"), row("19.17", "correct", "05:00", 8),
+            row("19.17🌟", "wrong", "05:02", 8)]
+    done = progress.done_exercises("19", rows)
+    assert done["19.15"] is True and done["19.17"] is True
+    assert not any("🌟" in ex_id for ex_id in done)
+
+
 def test_a_missed_prediction_still_counts_as_done():
     """A 🔮 is made once (VL V3: 8.17 stayed unticked forever after a wrong prediction)."""
     subs = progress.verifiable("8")["8.17"]

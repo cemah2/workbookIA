@@ -64,7 +64,7 @@ def test_static_when_ipywidgets_is_missing_even_in_a_kernel(monkeypatch, capsys)
     out = capsys.readouterr().out
     assert out.count("ipywidgets n'est pas installé") == 1, "expected the hint once per session"
     fig = wbw.explore(draw, T=(0.1, 10.0))
-    assert titles(fig) == ["T = 0.1", "T = 0.464", "T = 2.15", "T = 10"]
+    assert titles(fig) == ["T = 0,1", "T = 0,464", "T = 2,15", "T = 10"]
 
 
 def test_static_when_run_all_notebooks_sets_the_environment(monkeypatch):
@@ -108,7 +108,7 @@ def test_defaults_come_from_the_function_signature():
 # ------------------------------------------------------------------------------------------- static grids
 def test_explore_grid_varies_one_parameter_and_fixes_the_others():
     fig = wbw.explore(draw, T=(0.1, 10.0), k=(2, 4))
-    assert titles(fig) == ["T = 0.1", "T = 0.464", "T = 2.15", "T = 10"]
+    assert titles(fig) == ["T = 0,1", "T = 0,464", "T = 2,15", "T = 10"]
     assert fig._suptitle.get_text() == "k = 3"
     fig = wbw.explore(draw, vary="k", grid={"k": [2, 4]}, T=(0.1, 10.0), k=(2, 4))
     assert titles(fig) == ["k = 2", "k = 4"] and fig._suptitle.get_text() == "T = 1"
@@ -121,20 +121,20 @@ def test_a_function_without_ax_draws_on_the_current_axes():
         plt.plot([0, 1], [0, lr])
 
     fig = wbw.explore(plain, lr=[0.01, 0.1, 1.0])
-    assert titles(fig) == ["lr = 0.01", "lr = 0.1", "lr = 1"]
+    assert titles(fig) == ["lr = 0,01", "lr = 0,1", "lr = 1"]
     assert all(len(ax.lines) == 1 for ax in fig.axes)
 
 
 def test_slider_plot_uses_the_given_values_and_takes_one_parameter():
     fig = wbw.slider_plot(draw, T=[0.2, 1.0, 5.0])
-    assert titles(fig) == ["T = 0.2", "T = 1", "T = 5"]
+    assert titles(fig) == ["T = 0,2", "T = 1", "T = 5"]
     with pytest.raises(ValueError, match="exactly one"):
         wbw.slider_plot(draw, T=(0.1, 1.0), k=(1, 4))
 
 
 def test_compare_draws_the_two_settings():
     fig = wbw.compare(draw, {"T": 0.3}, {"T": 3.0}, labels=("froide", "chaude"), title="softmax")
-    assert titles(fig) == ["froide : T = 0.3", "chaude : T = 3"]
+    assert titles(fig) == ["froide : T = 0,3", "chaude : T = 3"]
     assert fig._suptitle.get_text() == "softmax"
 
 
@@ -144,22 +144,22 @@ def test_static_grids_keep_the_title_the_drawing_writes_and_compare_does_not_rep
         ax.set_title(f"mesurée {h}")
 
     fig = wbw.explore(titled, h=[0.1, 1.0], kind=["exp"])
-    assert titles(fig) == ["h = 0.1\nmesurée 0.1", "h = 1\nmesurée 1.0"]
-    fig = wbw.compare(titled, {"h": 0.5, "kind": "exp"}, {"h": 0.25, "kind": "log"}, labels=("exp", "h = 0.25 : log"))
-    assert titles(fig) == ["exp : h = 0.5\nmesurée 0.5", "h = 0.25 : log\nmesurée 0.25"]
+    assert titles(fig) == ["h = 0,1\nmesurée 0.1", "h = 1\nmesurée 1.0"]
+    fig = wbw.compare(titled, {"h": 0.5, "kind": "exp"}, {"h": 0.25, "kind": "log"}, labels=("exp", "h = 0,25 : log"))
+    assert titles(fig) == ["exp : h = 0,5\nmesurée 0.5", "h = 0,25 : log\nmesurée 0.25"]
 
     def same_title(ax, h=0.1):
         ax.plot([0, 1], [0, h])
         ax.set_title("une explication fixe")
 
     fig = wbw.explore(same_title, h=[0.1, 1.0])
-    assert titles(fig) == ["h = 0.1", "h = 1"] and fig._suptitle.get_text() == "une explication fixe"
+    assert titles(fig) == ["h = 0,1", "h = 1"] and fig._suptitle.get_text() == "une explication fixe"
 
     def says_its_setting(ax, k=1):
         ax.plot([0, 1], [0, k])
         ax.set_title(f"k = {k}\ntrain 1,000")
 
-    assert wbw._fmt(1000.0) == "1000" and wbw._fmt(0.25) == "0.25" and wbw._fmt(1.0) == "1"
+    assert wbw._fmt(1000.0) == "1000" and wbw._fmt(0.25) == "0,25" and wbw._fmt(-0.5) == "−0,5" and wbw._fmt(1.0) == "1"
     fig = wbw.explore(says_its_setting, k=[1, 15])
     assert titles(fig) == ["k = 1\ntrain 1,000", "k = 15\ntrain 1,000"]      # the setting is not written twice
 

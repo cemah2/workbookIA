@@ -889,3 +889,45 @@ def test_predicted_rounds_a_share_and_says_prediction_missed(capsys, monkeypatch
         assert "mesuré : 8,7 %" in text and "Prédiction ratée. Piste :" in text and "Erreur classique" not in text
     finally:
         C.RECORDED.pop("99.96", None)
+
+
+# ---------------------------------------------------------------------------
+# V5 (A4-46): the helpers that fold the verification cells of ch. 16 to 20
+# ---------------------------------------------------------------------------
+def test_tests_if_written_waits_then_runs(monkeypatch, capsys):
+    from wb import nbtools
+
+    calls = []
+    monkeypatch.setattr(nbtools, "run_pytest_group", lambda *a, **k: calls.append((a, k)) or "result")
+
+    def not_yet():
+        raise NotImplementedError
+
+    assert nbtools.tests_if_written(not_yet, "tests/test_ch18_backward.py", "test_mse_loss_",
+                                    waiting="⏳ Ex 18.12 : les tests attendent ta fonction.") is None
+    assert capsys.readouterr().out.strip() == "⏳ Ex 18.12 : les tests attendent ta fonction."
+    assert calls == []
+    assert nbtools.tests_if_written(lambda: 1, "tests/test_ch18_backward.py", "test_mse_loss_",
+                                    waiting="⏳ …", max_shown=3) == "result"
+    assert calls == [(("tests/test_ch18_backward.py", "test_mse_loss_", "learner"), {"max_shown": 3})]
+    # the solutions notebook: the reference is written, the tests always run
+    assert nbtools.tests_if_written(not_yet, "tests/test_ch18_backward.py", impl="ref", waiting="⏳ …") == "result"
+    assert calls[-1][0] == ("tests/test_ch18_backward.py", None, "ref")
+
+
+def test_numeric_grad_matches_the_analytic_gradient_and_restores_the_array():
+    from wb.nbtools import numeric_grad, relative_error
+
+    rng = np.random.default_rng(0)
+    W, x = rng.normal(size=(3, 2)), rng.normal(size=(4, 3))
+    G = rng.normal(size=(4, 2))
+    before = W.copy()
+    grad = numeric_grad(lambda: float(np.sum(G * np.tanh(x @ W))), W)
+    analytic = x.T @ (G * (1 - np.tanh(x @ W) ** 2))
+    assert grad.shape == W.shape and relative_error(grad, analytic) < 1e-7
+    assert np.array_equal(W, before)                                   # restored exactly
+    assert relative_error([5.0], [-5.0]) == 1.0 and relative_error([0.0], [0.0]) == 0.0
+    with pytest.raises(TypeError, match="float NumPy array"):
+        numeric_grad(lambda: 0.0, np.ones(3, dtype=int))               # an int array cannot take x + eps
+    with pytest.raises(TypeError, match="float NumPy array"):
+        numeric_grad(lambda: 0.0, [1.0, 2.0])

@@ -67,7 +67,7 @@ c) Le nombre de **valeurs** stockées dans ses statistiques glissantes (moyennes
 d) En mode évaluation, elle normalise avec : (A) la moyenne et la variance du mini-batch courant ; (B) ses statistiques glissantes ; (C) rien, elle rend son entrée ; (D) les statistiques du premier mini-batch d'entraînement.
 
 ### 20.Q7 — Convolution et pooling en un coup d'œil 🧠 ⏱️ 3 min
-*Fiche §20.4.5, §20.4.6 · parcours R*
+*Fiche §20.4.5 à 20.4.7 · parcours R*
 
 a) Le nombre de paramètres de `nn.Conv2d(1, 2, kernel_size=3)` : deux filtres 3 × 3 sur une image en niveaux de gris, avec un biais par filtre.
 b) Un max pooling 2 × 2 (blocs disjoints) sur une image de 512 × 512 pixels : la largeur de l'image de sortie.
@@ -75,7 +75,7 @@ c) Un pooling 3 × 3 (blocs disjoints) sur une image de 30 × 30 : sa largeur de
 d) Vrai ou faux : un filtre 3 × 3 (stride de 1) avec un zero-padding de 1 pixel garde à une image de 5 × 4 pixels sa taille de 5 × 4.
 
 ### 20.Q8 — Récurrence n'est pas récursion 🧠 ⏱️ 3 min
-*Fiche §20.4.7*
+*Fiche §20.4.5 à 20.4.7*
 
 a) Vrai ou faux : « récurrent » et « récursif » sont deux mots pour la même idée.
 b) Laquelle de ces tâches demande une mémoire de ce qui précède ? (A) classer une photo ; (B) prédire le mot suivant d'une phrase ; (C) estimer le prix d'une maison d'après ses features ; (D) détecter un chat dans une image.
