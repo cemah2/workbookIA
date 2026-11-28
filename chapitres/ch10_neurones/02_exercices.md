@@ -1,7 +1,7 @@
 # 10 · Neurones — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch10_neurones/06_mes_reponses.md` (créée par `python tools/start_chapter.py 10`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz** (sauf Q3), des **rappels** et des exercices ✏️ 10.1, 10.2, 10.5 et 10.6 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », le quiz Q3, l'exercice ✏️ 10.3, les preuves ∂ 10.4 et 10.7, la réflexion (🗣️ 🧮 ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Les réponses courtes des **quiz** (sauf Q3), des **rappels** et des exercices ✏️ 10.1, 10.2, 10.5 et 10.6 se vérifient dans la **partie 0** du notebook, en fin de notebook (`wb.check`). Facultatifs : Q3, ∂ 10.7 et 📄 10.11. Les questions marquées « dans ta copie », le quiz Q3, l'exercice ✏️ 10.3, les preuves ∂ 10.4 et 10.7, la réflexion (🗣️ 🧮 ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"AC"`) ou pour un ordre (`"DCBA"`), éventuellement séparées par des virgules (`"D, C, B, A"`), une liste pour plusieurs nombres (`[2, 5]`), une liste de listes pour une matrice (`[[1, 2], [3, 4]]`, ligne par ligne).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ Papier-crayon](#papier) · [🗣️ 🧮 ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
@@ -15,21 +15,21 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 10.Q1 — Neurones artificiels : où sont-ils indispensables, où s'en passe-t-on ? 🧠 ⏱️ 3 min
-*Fiche §10.1 · livre §10.1 · parcours R*
+*Fiche §10.1 · parcours R*
 
 a) Parmi ces méthodes, lesquelles n'utilisent **aucun** neurone artificiel ? (A) le k-means (ch. 7) ; (B) la régression linéaire par moindres carrés (ch. 9) ; (C) un réseau convolutif qui classe des photos ; (D) un arbre de décision (ch. 13) ; (E) un grand modèle de langage.
 b) Vrai ou faux : une méthode qui obtient sa solution par une formule explicite (une « forme fermée ») a besoin de neurones artificiels.
 c) Vrai ou faux : un perceptron seul est un réseau de neurones profond.
 
 ### 10.Q2 — Le neurone biologique en quatre étapes 🧠 ⏱️ 3 min
-*Fiche §10.2 · livre §10.2 · parcours R*
+*Fiche §10.2 · parcours R*
 
 a) Range dans l'ordre ces quatre événements du traitement de l'information par un neurone : (A) le total est comparé à un seuil ; (B) des neurotransmetteurs se fixent sur des récepteurs du neurone ; (C) les signaux électriques arrivés pendant un court intervalle s'additionnent ; (D) le neurone libère à son tour des neurotransmetteurs vers d'autres neurones.
 b) Vrai ou faux : tous les signaux électriques qui arrivent au corps du neurone le poussent vers la décharge.
 c) Vrai ou faux : en général, deux neurones « connectés » se touchent physiquement.
 
 ### 10.Q3 — Connectome et émulation du cerveau : vrai ou faux justifié 🧠 ⏱️ 4 min
-*Fiche §10.2 (encadré 🕰️) · livre §10.2 · parcours R*
+*Fiche §10.2 (encadré replié « Pour la culture ») · facultatif : fusionné dans Q7 e) ; le reste porte sur l'encadré replié*
 
 Vrai ou faux ? Justifie chaque réponse en une phrase (dans ta copie).
 
@@ -40,36 +40,37 @@ d) Pour certains chercheurs, l'intelligence ne peut pas émerger sans un corps d
 e) Le connectome complet du cerveau d'une mouche adulte a été publié en 2024.
 
 ### 10.Q4 — Neurone, unité, « cerveau électronique » : bien nommer les choses 🧠 ⏱️ 3 min
-*Fiche §10.3 · livre §10.3 · parcours R*
+*Fiche §10.3 · parcours R*
 
 a) Pourquoi beaucoup d'auteurs préfèrent-ils parler d'**unité** plutôt que de neurone ? (A) parce qu'un neurone artificiel est une abstraction très simplifiée d'un vrai neurone ; (B) parce qu'une unité calcule plus vite ; (C) parce qu'une unité n'a pas de poids ; (D) parce que le mot « neurone » est réservé aux réseaux impulsionnels.
 b) Vrai ou faux : un réseau de neurones est un cerveau électronique en miniature.
 c) Que garde le neurone artificiel du vrai neurone ? (A) la chimie des neurotransmetteurs ; (B) l'addition de signaux suivie d'une décision ; (C) l'instant précis de chaque impulsion ; (D) la forme des dendrites.
 
 ### 10.Q5 — McCulloch et Pitts (1943) : ce qu'ils ont démontré 🧠 ⏱️ 3 min
-*Fiche §10.3.1 · livre §10.3.1 · parcours R*
+*Fiche §10.3.1 · parcours R*
 
 a) Qu'ont démontré McCulloch et Pitts ? (A) qu'un réseau de neurones peut apprendre n'importe quelle fonction à partir d'exemples ; (B) que, sous certaines conditions, toute expression logique peut être réalisée par un réseau de neurones formels ; (C) que le cerveau est un ordinateur numérique ; (D) qu'un neurone seul suffit pour tout calculer.
 b) Vrai ou faux : les neurones formels de 1943 apprenaient leurs poids à partir d'exemples.
 c) Un neurone de McCulloch et Pitts a deux entrées binaires et un seuil de 2 : il répond 1 si la somme de ses entrées vaut au moins 2, et 0 sinon. Quelle porte logique calcule-t-il ? (A) OR ; (B) AND ; (C) XOR ; (D) NAND.
 
 ### 10.Q6 — Anatomie d'un perceptron 🧠 ⏱️ 3 min
-*Fiche §10.3.1 · livre §10.3.1 · parcours R*
+*Fiche §10.3.1 · parcours R*
 
 a) Dans quel ordre un perceptron calcule-t-il sa sortie ? (A) chaque entrée est multipliée par son poids, les produits sont additionnés, puis la somme est comparée à 0 ; (B) les entrées sont additionnées, puis la somme est multipliée par un poids unique ; (C) chaque entrée est comparée au seuil, puis les entrées votent ; (D) les entrées sont multipliées entre elles.
-b) Que sort le perceptron du livre quand sa somme pondérée vaut exactement 0 ?
+b) Que sort le perceptron de la fiche quand sa somme pondérée vaut exactement 0 ?
 c) Vrai ou faux : dans certaines versions, le perceptron sort 1 et 0 au lieu de $+1$ et $-1$.
 
-### 10.Q7 — Mark I, Minsky-Papert, renaissance : la chronologie 🧠 ⏱️ 3 min
-*Fiche §10.3.2 · livre §10.3.2 · parcours R*
+### 10.Q7 — Connectome, Mark I, Minsky-Papert, renaissance : l'histoire en bref 🧠 ⏱️ 3 min
+*Fiche §10.2, §10.3.2 · parcours R*
 
-a) Range ces événements dans l'ordre chronologique : (A) le livre *Perceptrons* de Minsky et Papert ; (B) l'article de McCulloch et Pitts ; (C) l'article de Rumelhart, Hinton et Williams sur la rétropropagation ; (D) le premier rapport de Rosenblatt sur le perceptron ; (E) la démonstration publique du Mark I.
+a) Range ces événements dans l'ordre chronologique : (A) l'ouvrage *Perceptrons* de Minsky et Papert ; (B) l'article de McCulloch et Pitts ; (C) l'article de Rumelhart, Hinton et Williams sur la rétropropagation ; (D) le premier rapport de Rosenblatt sur le perceptron ; (E) la démonstration publique du Mark I.
 b) Combien de cellules photoélectriques avait le Mark I ?
 c) Quelles données un perceptron peut-il apprendre à séparer parfaitement ? (A) deux classes qu'un hyperplan sépare (une droite, en deux dimensions) ; (B) n'importe quelles données à deux classes, avec assez d'epochs ; (C) seulement des images ; (D) n'importe quelles données sans bruit.
 d) Vrai ou faux : Minsky et Papert ont démontré qu'aucun réseau de neurones, même à plusieurs couches, ne peut calculer XOR.
+e) Vrai ou faux : deux personnes en bonne santé ont le même connectome, le même schéma de câblage de leurs neurones.
 
 ### 10.Q8 — Du perceptron au neurone moderne : les deux changements 🧠 ⏱️ 3 min
-*Fiche §10.3.3 · livre §10.3.3 · parcours R*
+*Fiche §10.3.3 · parcours R*
 
 a) Quels sont les deux changements qui font passer du perceptron au neurone moderne ? (A) un biais ajouté à la somme pondérée ; (B) des poids entiers ; (C) une fonction d'activation à la place du seuil ; (D) une entrée de plus pour chaque couche cachée ; (E) la suppression des poids.
 b) Combien de nombres ajustables (poids et biais) a un neurone moderne à 4 entrées ?
@@ -77,12 +78,12 @@ c) Vrai ou faux : avec l'astuce du biais, le biais devient le poids d'une entré
 d) Vrai ou faux : sans biais, la frontière de décision d'un neurone passe toujours par l'origine.
 
 ### 10.Q9 — Lire un schéma de réseau : poids implicites et convention AD/DA 🧠 ⏱️ 3 min
-*Fiche §10.3.3 · livre §10.3.3, §10.4 · parcours R*
+*Fiche §10.3.3 · parcours R*
 
 a) Vrai ou faux : sur un schéma de réseau où aucun poids n'est dessiné, les entrées des neurones ne sont pas pondérées.
 b) Trois neurones A, B et C envoient chacun leur sortie à deux neurones D et E. Combien de poids relient les deux couches ?
 c) Combien de nombres ajustables en tout pour D et E, biais compris ?
-d) Dans la convention du livre, que désigne le poids BE ? (A) le poids qui multiplie la sortie de B avant son utilisation par E ; (B) le poids qui multiplie la sortie de E avant son utilisation par B ; (C) le biais de E ; (D) le produit des sorties de B et de E.
+d) Dans la convention de la fiche, que désigne le poids BE ? (A) le poids qui multiplie la sortie de B avant son utilisation par E ; (B) le poids qui multiplie la sortie de E avant son utilisation par B ; (C) le biais de E ; (D) le produit des sorties de B et de E.
 e) Vrai ou faux : dans PyTorch, `nn.Linear` range ses poids dans une matrice de forme `(n_out, n_in)`, une ligne par neurone.
 
 <a id="rappels"></a>
@@ -113,12 +114,14 @@ c) $b$.
 d) La classe prédite ($+1$ ou $-1$) pour $\mathbf{x} = (3, 2)$.
 e) Vrai ou faux : le centroïde le plus proche à deux classes prend la même décision qu'un perceptron dont les poids seraient calculés par une formule à partir des centroïdes, au lieu d'être ajustés par la règle du perceptron.
 
-### 10.R3 — Ch. 3 : matrice de confusion et accuracy d'un classifieur binaire 🔁 ★ ⏱️ 5 min
-*Ch. 3 (§3.7.2 à §3.7.7) · parcours R*
+### 10.R3 — Ch. 3 : matrice de confusion, accuracy et sens du seuil d'un classifieur binaire 🔁 ★ ⏱️ 5 min
+*Ch. 3 (§3.7.2 à §3.7.7) et ch. 7 (le seuil t) · parcours R*
 
-Un perceptron classe 10 exemples ; la classe positive est $+1$.
+Un perceptron donne un score $z$ à 10 exemples et prédit $+1$ quand $z$ dépasse un seuil $t$ (le perceptron de la fiche a $t = 0$) ; la classe positive est $+1$.
 - labels vrais : $+1, +1, +1, +1, -1, -1, -1, -1, -1, -1$ ;
-- prédictions : $+1, +1, -1, +1, -1, +1, -1, -1, -1, +1$.
+- scores $z$ : $2{,}1 ;\ 0{,}7 ;\ -0{,}4 ;\ 1{,}5 ;\ -1{,}8 ;\ 0{,}3 ;\ -0{,}9 ;\ -2{,}5 ;\ -0{,}2 ;\ 0{,}9$.
+
+Avec le seuil $t = 0$ :
 
 a) Le nombre de vrais positifs (TP).
 b) Le nombre de faux positifs (FP).
@@ -128,6 +131,12 @@ e) L'accuracy.
 f) Le recall (*rappel*), avec 2 décimales.
 g) La precision (*précision*).
 
+On baisse le seuil à $t = -0{,}5$ (prédire $+1$ quand $z > -0{,}5$) :
+
+h) Le recall, avec 2 décimales.
+i) La precision, avec 2 décimales.
+j) Pour attraper plus de vrais $+1$ (un recall plus haut), faut-il (A) baisser le seuil, (B) le monter, ou (C) le seuil ne change pas le recall ?
+
 <a id="papier"></a>
 
 ## ✏️ ∂ Papier-crayon
@@ -135,7 +144,7 @@ g) La precision (*précision*).
 Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.md`, puis reporte les résultats dans la partie 0 du notebook. Garde les valeurs exactes pendant tes calculs et **n'arrondis qu'à la fin**.
 
 ### Ex 10.1 — Sortie d'un perceptron à quatre entrées, avec et sans biais ✏️ ★ ⏱️ 10 min
-**Objectif :** calculer à la main la sortie d'un perceptron, avec la convention du livre pour une somme nulle, puis avec un biais.
+**Objectif :** calculer à la main la sortie d'un perceptron, avec la convention de la fiche pour une somme nulle, puis avec un biais.
 **Prérequis :** 0B (produit scalaire) · fiche §10.3.1, §10.3.3 · **Parcours :** R, M
 
 Un perceptron à quatre entrées a pour poids $\mathbf{w} = (0{,}5;\ -1;\ 2;\ 0{,}25)$. Il sort $+1$ si $z > 0$, $-1$ sinon.
@@ -196,10 +205,10 @@ e) On ajoute une troisième entrée, le produit $x_3 = x_1 x_2$. Trouve $w_1$, $
 f) Combien existe-t-il de fonctions logiques à deux entrées (de tables de vérité différentes) ? Lesquelles un perceptron ne peut-il pas calculer ?
 
 ### Ex 10.5 — XOR en deux couches : câbler et nommer les poids ✏️ ★★ ⏱️ 25 min
-**Objectif :** calculer un petit réseau couche par couche, nommer ses poids dans la convention du livre et les ranger dans les matrices de mylearn et de PyTorch.
+**Objectif :** calculer un petit réseau couche par couche, nommer ses poids dans la convention de la fiche et les ranger dans les matrices de mylearn et de PyTorch.
 **Prérequis :** Ex 10.4 · fiche §10.3.3 (encadré 🧮 sur les matrices) · **Fil rouge :** portes logiques · **Parcours :** M
 
-Un réseau a deux entrées A et B, deux neurones cachés C et D, et un neurone de sortie E. Chaque neurone sort 1 si sa somme pondérée, biais compris, est $> 0$, et 0 sinon. Les poids suivent la convention du livre (AC : de A vers C) :
+Un réseau a deux entrées A et B, deux neurones cachés C et D, et un neurone de sortie E. Chaque neurone sort 1 si sa somme pondérée, biais compris, est $> 0$, et 0 sinon. Les poids suivent la convention de la fiche (AC : de A vers C) :
 - neurone C : $AC = 1$, $BC = 1$, biais $b_C = -0{,}5$ ;
 - neurone D : $AD = -1$, $BD = -1$, biais $b_D = 1{,}5$ ;
 - neurone E : $CE = 1$, $DE = 1$, biais $b_E = -1{,}5$.
@@ -232,7 +241,7 @@ i) Explique h), puis continue jusqu'à la convergence : combien d'epochs en tout
 
 ### Ex 10.7 — Le théorème de convergence du perceptron, guidé pas à pas ∂ ★★★ ⏱️ 45 min
 **Objectif :** démontrer que le perceptron converge sur des données séparables avec une marge, et comprendre ce que dit la borne $(R/\gamma)^2$.
-**Prérequis :** Ex 10.6 · 0B (produit scalaire, norme, inégalité de Cauchy-Schwarz) · fiche §10.3.2 (encadré 🧮 sur la convergence) · **Parcours :** M
+**Prérequis :** Ex 10.6 · 0B (produit scalaire, norme, inégalité de Cauchy-Schwarz) · fiche §10.3.2 (le théorème de convergence et sa preuve repliée) · **Parcours :** M · *facultatif : preuve hors du besoin pratique ; l'énoncé, la figure de la marge et la preuve repliée de la fiche suffisent*
 
 Hypothèses : des exemples $(\mathbf{x}_i, y_i)$ avec $y_i \in \{-1, +1\}$ et $\lVert \mathbf{x}_i \rVert \le R$ ; un vecteur $\mathbf{u}$ de norme 1 tel que $y_i\, \mathbf{u}\cdot\mathbf{x}_i \ge \gamma > 0$ pour tout $i$. On étudie la règle **sans biais**, avec $\eta = 1$, partie de $\mathbf{w}_0 = \mathbf{0}$ ; $\mathbf{w}_k$ désigne les poids après la $k$-ième correction, faite sur un exemple mal classé $(\mathbf{x}, y)$ : $\mathbf{w}_k = \mathbf{w}_{k-1} + y\,\mathbf{x}$, avec $y\, \mathbf{w}_{k-1}\cdot\mathbf{x} \le 0$. Réponds dans ta copie.
 
@@ -263,7 +272,7 @@ Enregistre-toi ou parle devant quelqu'un, puis compare avec la réponse modèle 
 
 ### Ex 10.9 — Fermi : cerveau humain contre grands modèles 🧮 ★★ ⏱️ 20 min
 **Objectif :** estimer des ordres de grandeur, et voir ce qu'une comparaison entre synapses et paramètres dit, et ne dit pas.
-**Prérequis :** fiche §10.2 (encadré 🧮 sur les ordres de grandeur) · **Parcours :** M
+**Prérequis :** fiche §10.2 (encadré 🧮 sur les ordres de grandeur, dans « Pour la culture ») · **Parcours :** M
 
 Données : un cerveau humain compte environ $8{,}6 \times 10^{10}$ neurones et entre $1 \times 10^{14}$ et $5 \times 10^{14}$ synapses, et consomme environ 20 W. Un grand modèle de langage ouvert récent compte environ $10^{12}$ paramètres, dont $3{,}2 \times 10^{10}$ seulement servent à produire chaque token, le morceau de mot qu'il génère à chaque pas (un modèle « à mélange d'experts »). Un GPU de centre de données a 80 Go de mémoire et consomme environ 700 W. Réponds dans ta copie, avec un ou deux chiffres significatifs.
 
@@ -277,7 +286,7 @@ g) Donne trois raisons pour lesquelles « le modèle a 100 fois moins de paramè
 
 ### Ex 10.10 — « Cerveaux électroniques » : hype, hivers de l'IA et responsabilité ⚖️ ★★ ⏱️ 20 min
 **Objectif :** analyser l'écart entre ce qu'une démonstration montre et ce qu'on en annonce, et ses conséquences pour un domaine de recherche.
-**Prérequis :** fiche §10.3, §10.3.2 (encadré 🕰️ sur l'histoire) · **Parcours :** complet seulement (réflexion conseillée à tous)
+**Prérequis :** fiche §10.3, §10.3.2 (encadré replié « Pour la culture ») · **Parcours :** complet seulement (réflexion conseillée à tous)
 
 En juillet 1958, la Marine américaine présente à la presse le perceptron, simulé sur un ordinateur IBM 704 : après une cinquantaine d'essais, il distingue des cartes marquées à gauche de cartes marquées à droite. Le *New York Times* du 8 juillet rapporte que la Marine attend de cet « embryon » d'ordinateur qu'il puisse un jour « walk, talk, see, write, reproduce itself and be conscious of its existence ». Une dizaine d'années plus tard, les crédits des perceptrons se tarissent ; en 1973, au Royaume-Uni, le rapport Lighthill juge sévèrement l'ensemble de l'IA, dont les financements publics sont alors fortement réduits. Réponds dans ta copie.
 
@@ -289,7 +298,7 @@ En juillet 1958, la Marine américaine présente à la presse le perceptron, sim
 
 ### Ex 10.11 — Rosenblatt (1958) : le perceptron dans le texte 📄 ★★ ⏱️ 30 min
 **Objectif :** lire l'article fondateur du perceptron et le comparer au perceptron du chapitre.
-**Prérequis :** Ex 10.6 · fiche §10.3.1, §10.3.2 · **Parcours :** complet seulement (lecture conseillée à tous)
+**Prérequis :** Ex 10.6 · fiche §10.3.1, §10.3.2 · **Parcours :** complet seulement · *facultatif : lecture historique ; le cœur du chapitre est « un neurone = une droite », et son histoire est repliée*
 
 Lis l'introduction, la description de l'organisation du perceptron et les conclusions de F. Rosenblatt, « The perceptron: a probabilistic model for information storage and organization in the brain », *Psychological Review* 65 (6), 386-408, 1958 ([lien DOI](https://doi.org/10.1037/h0042519) ; l'article est aussi reproduit dans de nombreux supports de cours). Réponds dans ta copie.
 

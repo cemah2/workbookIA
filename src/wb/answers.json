@@ -16953,7 +16953,7 @@
       "mistakes": {
         "6c2fbeb0ea8cf393f54a169c8c86d0fa4ebdc9a3909bf0e81dcb17cd931f8763": "il y a une fuite : les 4 scanners d'un patient peuvent-ils finir des deux côtés ?",
         "781316a25962727d47f69b68198aeb2ea21011747a6fbc80e63051465f2d3c01": "la ligne 1 n'est pas la coupable : qui décide de quels scanners vont ensemble dans un fold ?",
-        "8243649806fe0727fc1c2116b1729edd9217a0a95594cff2d6ed67a88d8c83d1": "la ligne 3 ne fait qu'utiliser le découpeur ; c'est son choix, à la ligne 2, qui coupe les patients en deux (il fallait GroupKFold et groups=patient)",
+        "8243649806fe0727fc1c2116b1729edd9217a0a95594cff2d6ed67a88d8c83d1": "la ligne 3 ne fait qu'appliquer un découpeur : la fuite vient du choix de ce découpeur, qui ignore à quel patient appartient chaque scanner",
         "f7d3a7a691a55aa7f78cb7a6e66710f235d1ac5b5d4d31d08ddcb9f6a0da3ddf": "la ligne 4 n'est pas la coupable : qui décide de quels scanners vont ensemble dans un fold ?"
       },
       "sign": 1,

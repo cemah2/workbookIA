@@ -48,17 +48,17 @@ a) Tout commence quand des neurotransmetteurs se fixent sur les récepteurs du n
 
 <details><summary>Indice 1</summary>
 
-Relis la fin de la section 10.2 de la fiche et son encadré 🕰️.
+Relis la fin de la section 10.2 de la fiche et son encadré replié « Pour la culture ».
 
 </details>
 <details><summary>Indice 2</summary>
 
-b) Le livre compare les connectomes à une empreinte digitale. c) Qu'ont produit les puces neuromorphiques et les simulations géantes ? d) Cherche « cognition incarnée ». e) Cherche « FlyWire ».
+b) Pense à une empreinte digitale. c) Qu'ont produit les puces neuromorphiques et les simulations géantes ? d) Cherche « cognition incarnée ». e) Cherche « FlyWire ».
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Vrai : c'est la définition même du connectome, la carte des connexions d'un individu (fiche §10.2). Pour les quatre autres, appuie chaque verdict sur un fait précis, en une phrase : b) deux empreintes digitales sont-elles identiques, et un câblage qui change avec l'expérience peut-il l'être d'une personne à l'autre ? c) compare l'affirmation au constat du livre, puis aux machines de 2024 et 2025 de l'encadré 🕰️ : ont-elles produit une intelligence générale ? d) compare avec la phrase de la fiche sur la cognition incarnée ; e) compare mot à mot avec la phrase de l'encadré 🕰️ sur FlyWire : même animal, même stade (adulte), même année ?
+a) Vrai : c'est la définition même du connectome, la carte des connexions d'un individu (fiche §10.2). Pour les quatre autres, appuie chaque verdict sur un fait précis, en une phrase : b) deux empreintes digitales sont-elles identiques, et un câblage qui change avec l'expérience peut-il l'être d'une personne à l'autre ? c) compare l'affirmation aux projets d'émulation, puis aux machines de 2024 et 2025 de l'encadré 🕰️ : ont-elles produit une intelligence générale ? d) compare avec la phrase de la fiche sur la cognition incarnée ; e) compare mot à mot avec la phrase de l'encadré 🕰️ sur FlyWire : même animal, même stade (adulte), même année ?
 
 </details>
 
@@ -116,21 +116,21 @@ a) Le perceptron multiplie chaque entrée par **son** poids, additionne les prod
 
 </details>
 
-### 10.Q7 — Mark I, Minsky-Papert, renaissance : la chronologie
+### 10.Q7 — Connectome, Mark I, Minsky-Papert, renaissance : l'histoire en bref
 
 <details><summary>Indice 1</summary>
 
-Regarde la chronologie de la section 10.3.2 de la fiche.
+Regarde la chronologie de la section 10.3.2 de la fiche ; pour e), la fin de la section 10.2.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Les dates : 1943, 1957, 1960, 1969, 1986. b) Relis la description de la machine : comment ses cellules étaient-elles disposées ? d) Sur quel type de perceptron portaient les démonstrations de Minsky et Papert ?
+Les dates : 1943, 1957, 1960, 1969, 1986. b) Relis la description de la machine : comment ses cellules étaient-elles disposées ? d) Sur quel type de perceptron portaient les démonstrations de Minsky et Papert ? e) Le câblage d'un cerveau dépend-il de l'histoire de chacun ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'événement le plus ancien est l'article de McCulloch et Pitts (B, 1943) : c'est la première lettre. Associe chacun des quatre autres à l'une des dates de l'indice 2, puis range-les. b) Les cellules forment un carré de 20 de côté : combien en tout ? (20 n'est que le côté, et 512 le nombre d'unités d'association, pas de cellules.) c) Relis ce que garantit le théorème de convergence, et ce qui arrive sur XOR, qui n'a pourtant aucun bruit : une seule proposition est compatible avec les deux. d) Sur combien de couches de poids appris portaient les démonstrations de *Perceptrons* ? Et un réseau à deux couches peut-il calculer XOR (✏️ 10.5) ?
+a) L'événement le plus ancien est l'article de McCulloch et Pitts (B, 1943) : c'est la première lettre. Associe chacun des quatre autres à l'une des dates de l'indice 2, puis range-les. b) Les cellules forment un carré de 20 de côté : combien en tout ? (20 n'est que le côté, et 512 le nombre d'unités d'association, pas de cellules.) c) Relis ce que garantit le théorème de convergence, et ce qui arrive sur XOR, qui n'a pourtant aucun bruit : une seule proposition est compatible avec les deux. d) Sur combien de couches de poids appris portaient les démonstrations de *Perceptrons* ? Et un réseau à deux couches peut-il calculer XOR (✏️ 10.5) ? e) Relis la phrase de la section 10.2 sur ce qui fait différer un connectome d'une personne à l'autre.
 
 </details>
 
@@ -161,12 +161,12 @@ Relis les paragraphes « Dessiner un neurone » et « Nommer les poids » de la 
 </details>
 <details><summary>Indice 2</summary>
 
-b) Chaque neurone de la première couche est relié à chacun de la seconde. c) La question ne porte que sur D et E : compte leurs poids d'entrée et leurs biais. d) Dans le livre, le nom d'un poids commence par la source. e) Relis l'encadré 🕰️ sur les conventions.
+b) Chaque neurone de la première couche est relié à chacun de la seconde. c) La question ne porte que sur D et E : compte leurs poids d'entrée et leurs biais. d) Dans la convention de la fiche, le nom d'un poids commence par la source. e) Relis l'encadré 🕰️ sur les conventions.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : sur un schéma, les poids sont implicites ; chaque flèche entre deux neurones en porte un, même quand rien ne l'indique. b) Chaque neurone de la première couche envoie une flèche à chaque neurone de la seconde : compte les flèches (nombre de sources × nombre de destinations). c) Ajoute à b) les biais des seuls neurones D et E. d) Dans la convention du livre, la première lettre est la source et la seconde la destination : lis BE dans cet ordre, puis cherche la proposition qui lui correspond. e) Relis l'encadré 🕰️ sur les conventions des bibliothèques : quelle forme donne-t-il au `weight` de `nn.Linear` ?
+a) Faux : sur un schéma, les poids sont implicites ; chaque flèche entre deux neurones en porte un, même quand rien ne l'indique. b) Chaque neurone de la première couche envoie une flèche à chaque neurone de la seconde : compte les flèches (nombre de sources × nombre de destinations). c) Ajoute à b) les biais des seuls neurones D et E. d) Dans la convention de la fiche, la première lettre est la source et la seconde la destination : lis BE dans cet ordre, puis cherche la proposition qui lui correspond. e) Relis l'encadré 🕰️ sur les conventions des bibliothèques : quelle forme donne-t-il au `weight` de `nn.Linear` ?
 
 </details>
 
@@ -210,21 +210,21 @@ a) $w_1 = \mu_{+,1} - \mu_{-,1} = 2 - 0 = 2$. b) Même calcul sur la seconde coo
 
 </details>
 
-### 10.R3 — Ch. 3 : matrice de confusion et accuracy d'un classifieur binaire
+### 10.R3 — Ch. 3 : matrice de confusion, accuracy et sens du seuil d'un classifieur binaire
 
 <details><summary>Indice 1</summary>
 
-Range les dix exemples dans les quatre cases : vrai label $\pm 1$, prédiction $\pm 1$.
+Commence par la prédiction de chaque exemple : $+1$ si son score dépasse le seuil. Puis range les dix exemples dans les quatre cases : vrai label $\pm 1$, prédiction $\pm 1$. Refais-le pour le second seuil.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Les quatre premiers exemples sont les vrais $+1$ ; les six autres, les vrais $-1$. Le recall divise par les vrais positifs plus les faux négatifs ; la precision, par les vrais positifs plus les faux positifs.
+Les quatre premiers exemples sont les vrais $+1$ ; les six autres, les vrais $-1$. Le recall divise par les vrais positifs plus les faux négatifs ; la precision, par les vrais positifs plus les faux positifs. Baisser le seuil ne fait que **faire passer** des exemples du côté $+1$ : lesquels, ici ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Les quatre premiers exemples sont les vrais $+1$, prédits $+1, +1, -1, +1$ : TP = 3. b) à d) Même méthode : un FP est un vrai $-1$ prédit $+1$ (cherche-les parmi les six derniers), un FN un vrai $+1$ prédit $-1$, un TN un vrai $-1$ prédit $-1$ ; les quatre cases doivent totaliser 10. e) $(\text{TP} + \text{TN}) / 10$. f) $\text{TP} / (\text{TP} + \text{FN})$. g) $\text{TP} / (\text{TP} + \text{FP})$.
+a) Les quatre premiers exemples sont les vrais $+1$, prédits $+1, +1, -1, +1$ : TP = 3. b) à d) Même méthode : un FP est un vrai $-1$ prédit $+1$ (cherche-les parmi les six derniers), un FN un vrai $+1$ prédit $-1$, un TN un vrai $-1$ prédit $-1$ ; les quatre cases doivent totaliser 10. e) $(\text{TP} + \text{TN}) / 10$. f) $\text{TP} / (\text{TP} + \text{FN})$. g) $\text{TP} / (\text{TP} + \text{FP})$. h) et i) Avec $t = -0{,}5$, cherche les scores compris entre $-0{,}5$ et 0 : chacun passe du côté $+1$ ; recompte TP, FN et FP, puis applique les formules de f) et g). j) Compare h) à f) : quand un exemple change de côté en baissant le seuil, peut-il quitter les vrais positifs ?
 
 </details>
 

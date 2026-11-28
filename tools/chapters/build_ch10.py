@@ -370,6 +370,9 @@ def plot_gate_boundaries(panels, title):
         ax.contourf(gx, gy, (scores > 0).astype(float), levels=[-0.5, 0.5, 1.5], colors=["#fdebd9", "#dbe9f6"])
         if np.ptp(scores) > 0:
             ax.contour(gx, gy, scores, levels=[0.0], colors="black", linewidths=1.5)
+        else:
+            ax.text(0.5, 0.5, "w = 0, b = 0:\nno boundary", transform=ax.transAxes, ha="center", va="center",
+                    fontsize=9, color="#52514e")
         positive = y == np.max(y)
         ax.scatter(*X[positive].T, s=90, edgecolor="black", zorder=3)
         ax.scatter(*X[~positive].T, s=90, marker="s", edgecolor="black", zorder=3)
@@ -903,7 +906,8 @@ for start_17 in ("zero", "random"):
     print(f"{start_17} start: the three learning rates give the same test predictions: {same_17}")
 # what was measured, compared with your three predictions
 same_seen_17 = all(np.array_equal(predictions_17[("zero", eta)], predictions_17[("zero", 1.0)]) for eta in (0.01, 100.0))
-ratio_seen_17 = float(np.round(np.mean(rows_17[2][2] / rows_17[1][2]), 3))
+ratio_seen_17 = float(np.mean(rows_17[2][2] / rows_17[1][2]))
+ratio_seen_17 = int(round(ratio_seen_17)) if abs(ratio_seen_17 - round(ratio_seen_17)) < 1e-6 else round(ratio_seen_17, 3)
 still_seen_17 = bool(np.allclose(rows_17[5][2], 100 * rows_17[4][2]))
 wb.check("10.17a", same_predictions_17)
 wb.check("10.17b", ratio_17)
@@ -1790,7 +1794,7 @@ Dans tes notes : pour chaque bug, la ligne fautive, le symptôme et la correctio
     Ex("10.23", "🔬", 3, 40, "Marge et vitesse de convergence : la borne (R/γ)² à l'épreuve",
        "mesurer le nombre de corrections du perceptron en fonction de la marge et de la dimension, et le comparer à "
        "la borne de Novikoff.",
-       "Ex 10.21 · ∂ 10.7 · fiche §10.3.2 (encadré 🧮 sur la convergence)", thread="synthétique", tracks="M, C",
+       "Ex 10.21 · ∂ 10.7 (facultatif) · fiche §10.3.2 (encadré 🧮 sur la convergence)", thread="synthétique", tracks="M, C",
        body=r"""`sphere_data_23(n, gamma, d, seed, band=None)` (fournie) tire $n$ points sur la sphère unité de $\mathbb{R}^d$ (donc $R = 1$), tous à une distance au moins $\gamma$ de l'hyperplan $x_1 = 0$, avec le label 1 si $x_1 > 0$ et 0 sinon : le vecteur $\mathbf{u} = (1, 0, \dots, 0)$ les sépare avec une marge d'au moins $\gamma$. Avec `band`, les points sont en plus tous **près** de la marge : $\gamma \le |x_1| \le \gamma + \text{band}$.
 
 Écris :

@@ -19,7 +19,7 @@
 - c) :
 
 
-### 10.Q3 — Connectome et émulation du cerveau : vrai ou faux justifié
+### 10.Q3 — Connectome et émulation du cerveau : vrai ou faux justifié (facultatif)
 
 - a) :
 - b) :
@@ -49,12 +49,13 @@
 - c) :
 
 
-### 10.Q7 — Mark I, Minsky-Papert, renaissance : la chronologie
+### 10.Q7 — Connectome, Mark I, Minsky-Papert, renaissance : l'histoire en bref
 
 - a) :
 - b) :
 - c) :
 - d) :
+- e) :
 
 
 ### 10.Q8 — Du perceptron au neurone moderne : les deux changements
@@ -98,7 +99,7 @@ Démarche (le développement des deux carrés) :
 - e) :
 
 
-### 10.R3 — Ch. 3 : matrice de confusion et accuracy d'un classifieur binaire
+### 10.R3 — Ch. 3 : matrice de confusion, accuracy et sens du seuil d'un classifieur binaire
 
 - a) :
 - b) :
@@ -107,6 +108,9 @@ Démarche (le développement des deux carrés) :
 - e) :
 - f) :
 - g) :
+- h) :
+- i) :
+- j) :
 
 
 ## ✏️ ∂ Papier-crayon
@@ -232,7 +236,7 @@ Réponses :
 Réponse rédigée (i) :
 
 
-### Ex 10.7 — Le théorème de convergence du perceptron, guidé pas à pas
+### Ex 10.7 — Le théorème de convergence du perceptron, guidé pas à pas (facultatif)
 
 **a)**
 
@@ -297,7 +301,7 @@ Réponse rédigée (g) :
 **5.**
 
 
-### Ex 10.11 — Rosenblatt (1958) : le perceptron dans le texte
+### Ex 10.11 — Rosenblatt (1958) : le perceptron dans le texte (facultatif)
 
 **1.**
 
