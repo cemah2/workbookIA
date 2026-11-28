@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, bug_letters_mistakes, check_unique_keys, code, guarded, md,  # noqa: E402,F401
+from chapter_kit import (STARS, Ex, Paper, Part, badge, bug_letters_mistakes, check_unique_keys, code, fold_checks, guarded, md,  # noqa: E402,F401
                          paper_cells, part_cells, setup_cell, write_notebook)
 
 CHAPTER = "26"
@@ -2554,6 +2554,314 @@ Dans tes notes : quels réglages ont compté le plus ? Ta politique de 26.36 tie
 
 
 PARTS: list = [PART_A, PART_B, PART_C, PART_D, PART_E, PART_F]
+
+
+# =====================================================================================================================
+# V7 (session 80): what the pedagogical pass changes in this notebook. The exercises above keep their ids and their
+# checks; this block edits them in place, adds the provided cells (mise en bouche, three manipulations, the images of
+# the environments, the GIF of your own agents, bilan intermédiaire) and moves part 0 after the code parts.
+# =====================================================================================================================
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+_CLIFF = json.loads((Path(__file__).resolve().parent / "cliff_ch26.json").read_text(encoding="utf-8"))
+
+
+def _replace(text: str, old: str, new: str, where: str) -> str:
+    assert text.count(old) == 1, (where, old[:70])
+    return text.replace(old, new)
+
+
+# ---- the tools: verdict and challenge_report come from wb.nbtools (checks.jsonl) -----------------------------------
+PART_A.given = _replace(
+    PART_A.given,
+    "from wb.nbtools import StopCheck, checked, filled, fr, refuses, returned, run_pytest_group, same, verdict, written",
+    "from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, refuses, returned,  # noqa: F401\n"
+    "                        run_pytest_group, same, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)\n"
+    "from IPython.display import Image, display                       # to show the GIF of your agents",
+    "TOOLS")
+PART_A.intro = _replace(
+    PART_A.intro, "`pct` et `fr` écrivent les nombres à la française.",
+    "`pct` et `fr` écrivent les nombres à la française. `wb.plot.show_env(env, chemin)` dessine un environnement "
+    "(l'image de Gymnasium quand il est créé avec `render_mode=\"rgb_array\"`) et un chemin d'états dessus ; "
+    "`wb.plot.episode_gif(env, politique, fichier)` filme un épisode.", "PART_A intro")
+
+# ---- 📦 26.13: the lake as an image, before the code (A6-34) ---------------------------------------------------------
+_BY_ID["26.13"].given = '''# Provided: the lake as Gymnasium draws it, and the walk ↓ ↓ → → ↓ → (the states it visits, without slipping)
+lake_13 = make_env("FrozenLake-v1", seed=0, is_slippery=False, render_mode="rgb_array")
+walk_states_13 = [0, 4, 8, 9, 10, 14, 15]            # state = 4 × row + column
+wb.plot.show_env(lake_13, walk_states_13, title="FrozenLake 4 × 4 : départ en haut à gauche, cadeau en bas à droite")
+plt.show()'''
+
+# ---- 🔮 26.16 and 26.28: a wrong prediction shows what was measured (AMÉLIORATIONS §2.12) ------------------------
+_ROWS = 'L_RESULTS_16["rows"]'
+_EX16 = _BY_ID["26.16"]
+assert _EX16.after[0][1].startswith("if any(answer is")
+_EX16.after[0] = ("code", guarded(
+    EXPERIMENT_16, ["optimal_16", "all_won_16", "zeros_16"],
+    "⏳ Ex 26.16 : écris d'abord tes trois prédictions dans la cellule précédente.",
+    measured={"optimal_16": (f'float(np.mean([r["optimal"] for r in {_ROWS} if r["truck"] == 0]))',
+                             'lambda v: v >= 0.9', 'unit="%", label="joués au minimum, sans camion (moyenne)"'),
+              "all_won_16": (f'float(min(r["won"] for r in {_ROWS} if r["truck"] > 0))',
+                             'lambda v: v >= 1.0', 'unit="%", label="gagnés, au pire des cinq graines"'),
+              "zeros_16": (f'float(np.mean([r["zero_cells"] for r in {_ROWS} if r["truck"] > 0]))',
+                           'lambda v: "A" if v < 0.25 else ("B" if v <= 0.75 else "C")',
+                           'unit="%", label="cases à 0, avec camion"')}))
+
+_EX28 = _BY_ID["26.28"]
+assert _EX28.after[0][1].startswith("if any(answer is")
+_EX28.after[0] = ("code", guarded(
+    EXPERIMENT_28, ["sarsa_path_28", "falls_ratio_28", "q_falls_28"],
+    "⏳ Ex 26.28 : écris d'abord tes trois prédictions dans la cellule précédente.",
+    measured={"sarsa_path_28": ('len(cliff_path(tables_28["sarsa"])) - 1',
+                                'lambda v: "A" if v <= 13 else ("B" if v <= 15 else "C")', 'label="pas de SARSA"'),
+              "falls_ratio_28": ('float(falls_28["q_learning"].sum() / max(falls_28["sarsa"].sum(), 1))',
+                                 'lambda v: "A" if v < 1.5 else ("B" if v <= 5 else "C")',
+                                 'digits=1, label="chutes du Q-learning / chutes de SARSA"'),
+              "q_falls_28": ('int(round(falls_28["q_learning"].sum()))',
+                             'lambda v: "A" if v < 50 else ("B" if v <= 100 else "C")',
+                             'label="chutes du Q-learning"')}))
+
+# ---- 🔮 26.28: the cliff as an image, not as text (A6-34) ----------------------------------------------------------
+_OLD_SHOW = '''def show_cliff_paths(paths):
+    """Print the 4 x 12 grid of CliffWalking with one path per label: C the cliff, S the start, G the goal."""
+    for label, path in paths.items():
+        rows = [["·"] * 12 for _ in range(4)]
+        for c in range(1, 11):
+            rows[3][c] = "C"
+        for s in path:
+            rows[s // 12][s % 12] = "*"
+        rows[3][0], rows[3][11] = "S", "G"
+        print(f"{label} ({len(path) - 1} pas) :")
+        print("\\n".join(" ".join(row) for row in rows))'''
+_NEW_SHOW = '''def show_cliff_paths(paths, title=None):
+    """Draw CliffWalking as Gymnasium does (the cliff between the start S and the goal G) with one path per label."""
+    cliff = make_env("CliffWalking-v1", seed=0, render_mode="rgb_array")
+    wb.plot.show_env(cliff, {f"{label} ({len(path) - 1} pas)": path for label, path in paths.items()}, title=title)
+    plt.show()'''
+_EX28.given = _replace(_EX28.given, _OLD_SHOW, _NEW_SHOW, "GIVEN_28")
+
+# ---- 🏆 26.38: a diagnosis, never a bare ❌ (A5-20, AMÉLIORATIONS §2.12) --------------------------------------------
+_OLD_38 = '''            if seconds_38 > MAX_SECONDS_38:
+                print(f"❌ Ex 26.38 : l'entraînement a duré plus de {MAX_SECONDS_38} s.")
+            elif public_38 < GOAL_38:
+                print(f"❌ Ex 26.38 : il faut au moins {GOAL_38} pas sur les graines publiques avant de révéler le test.")'''
+_NEW_38 = '''            if seconds_38 > MAX_SECONDS_38:
+                challenge_report("26.38", "durée de l'entraînement", seconds_38, MAX_SECONDS_38, higher_is_better=False,
+                                 unit="s", digits=0,
+                                 hints=["moins d'épisodes, ou des épisodes coupés plus tôt (200 pas suffisent pour apprendre)",
+                                        "une table plus petite apprend plus vite : découpe surtout l'angle et sa vitesse"])
+            elif public_38 < GOAL_38:
+                print("Le test n'est pas révélé tant que les graines publiques n'atteignent pas l'objectif.")
+                visited_38 = float(np.mean(np.asarray(Q_38) != 0))
+                challenge_report("26.38", "pas tenus en moyenne, graines publiques", public_38, GOAL_38, digits=1,
+                                 see="26.36, 26.22, 26.34",
+                                 hints=[(Q_38.shape[0] > 2000, f"{Q_38.shape[0]} états : la plupart ne sont jamais visités ; "
+                                                               "moins d'intervalles"),
+                                        (visited_38 < 0.5, f"{pct(visited_38)} des cases seulement ont une valeur : plus "
+                                                           "d'épisodes, ou un ε qui décroît moins vite"),
+                                        "découpe finement l'angle du bâton et sa vitesse, presque pas la position (26.36)",
+                                        "γ proche de 1 (0,99) : tenir le bâton se paie loin dans le futur"])'''
+_EX38 = _BY_ID["26.38"]
+_EX38.check = _replace(_EX38.check, _OLD_38, _NEW_38, "26.38 check")
+_EX38.solution = _replace(_EX38.solution, _OLD_38, _NEW_38, "26.38 solution")
+
+# ---- the victory you can see (A6-15): your agents, filmed -----------------------------------------------------------
+GIF_36 = '''# Provided: one episode of YOUR CartPole agent (the greedy policy of Q_36), filmed by wb.plot.episode_gif
+if "Q_36" in globals() and "Discretize_36" in globals():
+    with checked("26.36"):
+        film_36 = wb.plot.episode_gif(Discretize_36(gym.make("CartPole-v1", render_mode="rgb_array"), EDGES_36),
+                                      mylearn.rl.greedy_policy(Q_36), WORK_DIR / "cartpole_36.gif", seed=36,
+                                      max_steps=200, title="ton agent de 26.36")
+        print(f"{film_36['steps']} pas tenus sur cet épisode (au plus 200)")
+        display(Image(filename=str(film_36["path"])))
+else:
+    print("⏳ Ex 26.36 : le film de ton agent attend l'expérience de la cellule précédente.")'''
+
+GIF_37 = '''# Provided: one game of YOUR self-taught agent (X) against the perfect player, one image per move
+if "Q_37" in globals():
+    with checked("26.37"):
+        def agent_x_37(state):
+            legal = np.flatnonzero(TABLES_37["legal"][state])
+            return int(legal[np.argmax(Q_37[canonical_37(state)][legal])])
+
+        film_37 = wb.plot.episode_gif(TicTacToe(opponent="minimax", agent="X"), agent_x_37, WORK_DIR / "morpion_37.gif",
+                                      seed=37, fps=1.5, size=(300, 300), title="ton agent (X) contre minimax")
+        print({1.0: "victoire", 0.0: "match nul", -1.0: "défaite"}[film_37["return"]] + f" en {film_37['steps']} coups")
+        display(Image(filename=str(film_37["path"])))
+else:
+    print("⏳ Ex 26.37 : le film de la partie attend l'expérience de la cellule précédente.")'''
+
+GIF_38 = '''# Provided: your challenge agent, filmed for a whole episode (the victory you can show)
+if "Q_38" in globals() and "make_cartpole_38" in globals():
+    with checked("26.38"):
+        cart_38 = make_cartpole_38()
+        cart_38.unwrapped.render_mode = "rgb_array"           # the same environment, which now draws itself
+        film_38 = wb.plot.episode_gif(cart_38, mylearn.rl.greedy_policy(Q_38), WORK_DIR / "cartpole_38.gif",
+                                      seed=PUBLIC_SEED_38, max_steps=EPISODE_STEPS_38, title="ton agent du défi")
+        print(f"{film_38['steps']} pas tenus sur cet épisode (au plus {EPISODE_STEPS_38})")
+        display(Image(filename=str(film_38["path"])))
+else:
+    print("⏳ Ex 26.38 : le film de ton agent attend ta make_cartpole_38 et ta train_38.")'''
+
+_BY_ID["26.36"].after.append(("md", "### 🎬 Ton agent, en film (fourni)\n\n*Regarde le chariot : ta table ne voit que des "
+                                    "intervalles, et pourtant elle corrige le bâton avant qu'il ne tombe.*"))
+_BY_ID["26.36"].after.append(("code", GIF_36))
+_BY_ID["26.37"].after.append(("md", "### 🎬 Une partie de ton agent contre minimax (fournie)\n\n*Regarde le dernier "
+                                    "coup : contre un joueur parfait, le mieux possible est le match nul.*"))
+_BY_ID["26.37"].after.append(("code", GIF_37))
+_BY_ID["26.38"].after.append(("md", "### 🎬 Ton agent du défi, en film (fourni)\n\n*Le film à montrer : un épisode "
+                                    "entier de ta politique gloutonne, sur une graine publique.*"))
+_BY_ID["26.38"].after.append(("code", GIF_38))
+
+# ---- 🎛️ manipulation 1 (A6-11): replace or average, after the L-learning (26.18) -------------------------------------
+ALPHA_MD = ("### 🎛️ Manipulation : remplacer ou faire la moyenne (fournie, non notée)\n\n"
+            "Une seule case de la table, suivie sur 200 visites. À chaque visite, sa cible vaut 1 (une bonne partie), "
+            "sauf quand le camion passe (probabilité `truck`, les traits orange en bas) : la partie s'allonge et la "
+            "cible ne vaut que 0,3. La case suit la mise à jour $Q \\leftarrow Q + \\alpha\\,(y - Q)$ ; les tirets "
+            "donnent la vraie valeur moyenne. Avec $\\alpha = 1$, c'est le L-learning : la case **remplace**.\n\n"
+            "*Regarde les dents de scie à $\\alpha = 1$ : chaque malchance efface la bonne valeur ; à $\\alpha = 0{,}1$, "
+            "la case fait la moyenne du hasard. Puis pousse `truck` à 0 : le grand $\\alpha$ ne coûte plus rien.*")
+
+ALPHA_CELL = '''# 🎛️ Manipulation (provided, not graded): one cell of the table, updated 200 times with a noisy target
+import matplotlib.ticker as mticker
+from wb import widgets as wbw
+
+GOOD_A, BAD_A = 1.0, 0.3          # the target after a good game, and after a game the truck made longer
+
+
+def draw_alpha(ax, alpha=1.0, truck=0.2):
+    rng = np.random.default_rng(26)                       # the same luck for every setting
+    unlucky = rng.random(200) < truck
+    q, trace = 0.0, []
+    for target in np.where(unlucky, BAD_A, GOOD_A):
+        q += alpha * (target - q)                         # the update of a table cell
+        trace.append(q)
+    ax.plot(trace, color=wb.plot.CATEGORICAL[0], lw=1.2)
+    ax.axhline((1 - truck) * GOOD_A + truck * BAD_A, ls="--", color=wb.plot.TEXT_MUTED)
+    ax.scatter(np.flatnonzero(unlucky), np.full(int(unlucky.sum()), 0.04), marker="|", s=40,
+               color=wb.plot.CATEGORICAL[1])
+    ax.set_xlim(0, 200)
+    ax.set_ylim(0, 1.1)
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: fr(v, 1)))
+    ax.set_xlabel("visites de la case")
+    ax.set_title(f"α = {fr(alpha, 2)} · écart-type final {fr(float(np.std(trace[100:])), 3)}", fontsize=9)
+
+
+wbw.explore(draw_alpha, alpha=(0.02, 1.0, 0.02), truck=(0.0, 0.5, 0.05), vary="alpha",
+            grid={"alpha": [1.0, 0.5, 0.1, 0.02]}, title="une case Q, 200 visites, camion de probabilité 0,2")
+plt.show()'''
+
+# ---- 🎛️ manipulation 2 (A6-36): ε-greedy and softmax on one row, before 🔨 26.19 ------------------------------------
+POLICY_MD = ("### 🎛️ Manipulation : ε-greedy et softmax sur une même ligne (fournie, non notée)\n\n"
+             "Une ligne de la table, quatre actions de valeurs 0,6 ; 1,0 ; 0,2 ; 0,9. Les barres : la probabilité de "
+             "chaque action selon la politique ; les losanges : la fréquence observée sur 1 000 tirages. Deux curseurs : "
+             "$\\varepsilon$ pour ε-greedy, la température $\\tau$ pour softmax.\n\n"
+             "*Regarde l'action $a_2$, la pire : ε-greedy la tire aussi souvent que $a_3$, presque aussi bonne que la "
+             "meilleure ; softmax ne la tire presque jamais. Puis baisse $\\tau$ : softmax devient gloutonne.*")
+
+POLICY_CELL = '''# 🎛️ Manipulation (provided, not graded): the action probabilities of epsilon-greedy and softmax for one row
+import matplotlib.ticker as mticker
+from wb import widgets as wbw
+
+Q_ROW_P = np.array([0.6, 1.0, 0.2, 0.9])
+
+
+def draw_policies(ax, epsilon=0.1, tau=0.2):
+    n = len(Q_ROW_P)
+    p_greedy = np.full(n, epsilon / n)
+    p_greedy[int(np.argmax(Q_ROW_P))] += 1 - epsilon
+    z = Q_ROW_P / tau
+    p_soft = np.exp(z - z.max())
+    p_soft /= p_soft.sum()
+    rng = np.random.default_rng(0)                        # the same 1 000 draws for the same setting
+    ax.axis("off")
+    for k, (p, name) in enumerate([(p_greedy, f"ε-greedy, ε = {fr(epsilon, 2)}"), (p_soft, f"softmax, τ = {fr(tau, 2)}")]):
+        sub = ax.inset_axes([0.56 * k, 0.16, 0.42, 0.72])
+        freq = np.bincount(rng.choice(n, 1000, p=p), minlength=n) / 1000
+        sub.bar(range(n), p, color=wb.plot.CATEGORICAL[0], label="probabilité")
+        sub.scatter(range(n), freq, marker="D", s=16, color=wb.plot.CATEGORICAL[1], zorder=3, label="1 000 tirages")
+        sub.set_xticks(range(n), [f"$a_{j}$" for j in range(n)], fontsize=8)
+        sub.set_ylim(0, 1)
+        sub.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: fr(v, 1)))
+        sub.set_title(name, fontsize=9)
+    sub.legend(fontsize=6.5, loc="upper left")
+
+
+wbw.explore(draw_policies, epsilon=(0.0, 1.0, 0.05), tau=(0.01, 5.0), vary="tau", grid={"tau": [0.05, 0.2, 1.0, 5.0]},
+            title="une même ligne Q (0,6 ; 1,0 ; 0,2 ; 0,9), ε = 0,1 à gauche de chaque panneau")
+plt.show()'''
+
+# ---- 🎛️ manipulation 3 (A6-05): SARSA's path when epsilon goes to 0, after 🔮 26.28 -------------------------------
+_CLIFF_PATHS = {float(eps): entry["path"] for eps, entry in _CLIFF["paths"].items()}
+CLIFF_MD = ("### 🎛️ Manipulation : le chemin de SARSA quand ε baisse (fournie, non notée)\n\n"
+            "Réponds d'abord, dans tes notes, à la question sur $\\varepsilon$ qui décroît. Les chemins gloutons de "
+            "SARSA appris avec sept valeurs **constantes** de $\\varepsilon$ (3 000 épisodes chacun, $\\alpha = 0{,}2$ ; "
+            "calculés à l'avance).\n\n"
+            "*Regarde la rangée où passe le chemin : plus l'agent explore, plus il s'écarte de la falaise ; à "
+            "$\\varepsilon = 0$, SARSA et le Q-learning ont la même cible et apprennent le même chemin.*")
+
+CLIFF_CELL = ('''# 🎛️ Manipulation (provided, not graded): SARSA's greedy path for seven constant epsilons (computed in advance)
+from wb import widgets as wbw
+
+CLIFF_PATHS_E = ''' + repr(_CLIFF_PATHS) + '''
+cliff_e = make_env("CliffWalking-v1", seed=0, render_mode="rgb_array")
+
+
+def draw_cliff_epsilon(ax, epsilon=0.1):
+    path = CLIFF_PATHS_E[epsilon]
+    wb.plot.show_env(cliff_e, {f"SARSA, {len(path) - 1} pas": path}, ax=ax, colors=[wb.plot.CATEGORICAL[0]])
+    ax.set_title(f"ε = {fr(epsilon, 2)}", fontsize=9)
+
+
+wbw.explore(draw_cliff_epsilon, epsilon=[0.3, 0.2, 0.1, 0.05, 0.02, 0.01, 0.0], grid={"epsilon": [0.3, 0.1, 0.02, 0.0]},
+            title="le chemin glouton de SARSA selon ε")
+plt.show()''')
+
+_EX28.after += [("md", CLIFF_MD), ("code", CLIFF_CELL)]
+
+# ---- the mise en bouche (A5-41, BIBLE §12): the destination in two minutes ----------------------------------------
+TEASER = '''# Mise en bouche (provided, not graded): CartPole played at random, then by a table of Q values
+import os
+from pathlib import Path
+
+from IPython.display import Image, display
+
+display(Image(filename=str(Path(os.environ["WB_ROOT"]) / "chapitres" / "ch26_rl" / "figures" / "anim_cartpole.gif")))'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un bâton en équilibre sur un chariot (CartPole) : à chaque pas, on pousse le chariot à gauche ou à "
+               "droite, et chaque pas tenu rapporte 1. À gauche, des poussées au hasard : le bâton tombe en une "
+               "dizaine de pas. À droite, la politique gloutonne d'une simple table de valeurs Q, apprise en quelques "
+               "secondes de jeu : elle le tient les 500 pas.\n\n"
+               "*Regarde la colonne de droite : personne n'a écrit de règle d'équilibre, la table l'a apprise de ses "
+               "chutes.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la boucle d'entraînement (26.21), le découpage "
+               "de l'état (26.36) et la recette du défi (26.38), filmée avec ton propre agent."),
+            code(TEASER)]
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Ta librairie `rl.py` apprend : FrozenLake, Flippers, l'itération sur les valeurs. Avant SARSA : 1) un "
+               "commit de `mon_travail/` (« ch26 : rl.py et le Q-learning ») ; 2) les flashcards du jour ; 3) "
+               "note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin de notebook.")]
+
+
+def part0_cells(kind: str) -> list:
+    n_answers = sum(len(p.subs) for p in PAPER)
+    intro = PAPER_INTRO.replace(
+        "(quiz, rappels, ✏️ 26.1 à 26.6)\n\n",
+        f"(quiz, rappels, ✏️ 26.1 à 26.6)\n\nLes {n_answers} réponses courtes à reporter depuis ta copie de "
+        "`06_mes_reponses.md` ; chaque titre ci-dessous apparaît dans la table des matières de Colab.\n\n", 1)
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 26.", "**26.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+_BY_ID["26.18"].after += [("md", ALPHA_MD), ("code", ALPHA_CELL)]
 NEXT_SESSION = [
     ("A", "26.13 à 26.18", "la boucle et Gymnasium, les retours, Flippers et le L-learning"),
     ("B", "26.19 à 26.21", "le cœur de ta librairie `rl.py` : politiques, mises à jour, boucle d'entraînement"),
@@ -2567,20 +2875,20 @@ NEXT_SESSION = [
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 26.Q1 à 26.Q12, 26.R1 à 26.R3, 26.1 à 26.6 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 26.Q1 à 26.Q12, 26.R1 à 26.R3, 26.1 à 26.6 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ | ★ à ★★ | |")
     if not PARTS:
         rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
                  for key, ids, title in NEXT_SESSION]
     if kind == "exercise":
         title = "# 26 · Apprentissage par renforcement — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("La mise en bouche montre la destination, sans rien écrire ; les trois manipulations 🎛️ (parties A, B "
+               "et D) et les films 🎬 de tes agents aussi. La partie 0, en fin de notebook, vérifie tes réponses "
+               "courtes aux quiz, aux rappels et aux exercices papier. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
@@ -2624,22 +2932,30 @@ def footer_cells(kind: str) -> list:
                "on les choisit mal ?\n"
                "3. Sais-tu dire pourquoi une table ne passe pas à l'échelle, et ce que DQN y ajoute ?\n\n"
                "**Pour aller plus loin** : les chapitres 2, 3 et 6 de Sutton et Barto (2018), cités dans la fiche. "
-               "La suite : le ch. 27, les GAN." + later)]
+               "La suite : dans l'ordre 2026, le bonus B8 (DQN, PPO, le RLHF), où ta mémoire de rejeu resservira ; "
+               "dans l'ordre des chapitres, le ch. 27, les GAN." + later)]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        part_list = part_cells(part, kind)
+        k = next((i for i, c in enumerate(part_list) if "".join(c["source"]).startswith("### Ex 26.19 ")), None)
+        if k is not None:                                 # the policies manipulation, before 26.19
+            part_list[k:k] = [md(POLICY_MD), code(POLICY_CELL)]
+        cells += part_list
+        if part.key == "C":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", fold_checks(build("exercise")))   # long checks folded (A4-46)
     write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)

@@ -14,7 +14,10 @@
   towards the cliff when epsilon goes to 0);
 - ``mise_a_jour_q.png`` (A6-33): one Q-learning update with the numbers of the sheet (Q = 0.4, r = 0.1, gamma = 0.8,
   max = 0.5, alpha = 0.5 -> 0.45); the action played (a1) and the best action of s' (a2) are different columns;
-- ``anki_falaise.png``, ``anki_politiques.png``: the images of the « image » flashcards, without the answer.
+- ``anki_falaise.png``, ``anki_politiques.png``: the images of the « image » flashcards, without the answer;
+- ``anim_cartpole.gif``: the mise en bouche of the notebook (not of the sheet): CartPole played at random (it falls
+  within a few dozen steps), then by a greedy table of 12 cells (the angle and its speed), which holds the 500 steps.
+  The design of that table is not shown (it is a way to win 🏆 26.38): only the episode.
 
 None of them uses the numbers of an exercise of the chapter: ✏️ 26.3 (Q = 0.5, r = 0.2, gamma = 0.9), ✏️ 26.5
 (Q = (1, 2, 4, 0), epsilon = 0.2), ✏️ 26.6 (a chain of 3 states, gamma = 0.9), 🔮 26.28 (alpha = 0.5, seed 2628).
@@ -273,6 +276,82 @@ def figure_anki_policies() -> None:
     plt.close(fig)
 
 
+# --- anim_cartpole.gif: the mise en bouche of the notebook (a random policy, then a table of 12 cells) ------------
+ANGLE_EDGES, SPIN_EDGES = (-0.05, 0.0, 0.05), (-0.5, 0.5)
+
+
+def cartpole_cell(obs) -> int:
+    """The cell of a CartPole observation: the angle (4 intervals) and its speed (3): 12 cells."""
+    return int(np.digitize(obs[2], ANGLE_EDGES)) * 3 + int(np.digitize(obs[3], SPIN_EDGES))
+
+
+def cartpole_table(episodes: int = 800, seed: int = 2600) -> np.ndarray:
+    """A tabular Q-learning on the 12 cells (alpha 0.2, gamma 0.99, epsilon from 1 to 0.01 over half of training,
+    200 steps per episode at most)."""
+    import gymnasium as gym
+
+    env = gym.make("CartPole-v1")
+    rng = np.random.default_rng(seed)
+    Q = np.zeros((12, 2))
+    for episode in range(episodes):
+        epsilon = max(0.01, 1.0 - 0.99 * episode / (episodes / 2))
+        obs, _ = env.reset(seed=int(rng.integers(2**31)))
+        s = cartpole_cell(obs)
+        for _ in range(200):
+            a = int(rng.integers(2)) if rng.random() < epsilon else int(rng.choice(np.flatnonzero(Q[s] == Q[s].max())))
+            obs, r, terminated, truncated, _ = env.step(a)
+            s2 = cartpole_cell(obs)
+            target = r if terminated else r + 0.99 * Q[s2].max()
+            Q[s, a] += 0.2 * (target - Q[s, a])
+            s = s2
+            if terminated or truncated:
+                break
+    return Q
+
+
+def anim_cartpole() -> None:
+    import gymnasium as gym
+
+    Q = cartpole_table()
+    seed = 7
+    runs = {}
+    for name in ("au hasard", "une table Q entraînée"):
+        env = gym.make("CartPole-v1", render_mode="rgb_array")
+        rng = np.random.default_rng(seed)
+        obs, _ = env.reset(seed=seed)
+        frames, steps, done = [env.render()], 0, False
+        while not done:
+            action = int(rng.integers(2)) if name == "au hasard" else int(np.argmax(Q[cartpole_cell(obs)]))
+            obs, _, terminated, truncated, _ = env.step(action)
+            steps += 1
+            frames.append(env.render())
+            done = terminated or truncated
+        runs[name] = (frames, steps, truncated)
+    longest = max(len(frames) for frames, _, _ in runs.values())
+    shown = list(range(0, longest, 20)) + [longest - 1]
+
+    def setup(fig):
+        return fig.subplots(1, 2)
+
+    def draw(axes, t):
+        k = shown[t]
+        for ax, (name, (frames, steps, truncated)) in zip(axes, runs.items()):
+            j = min(k, len(frames) - 1)
+            ax.imshow(frames[j][90:330], interpolation="nearest")
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            if j < len(frames) - 1:
+                status = f"pas {j}"
+            else:
+                status = f"tenu {steps} pas (fin du temps)" if truncated else f"tombé au pas {steps}"
+            ax.set_title(f"{name}\n{status}", fontsize=10, family="monospace")
+
+    anim.gif(OUT / "anim_cartpole.gif", draw, frames=len(shown), fps=5, hold_last=2.0, size=(720, 260),
+             setup=setup, colors=48)
+
+
 def main() -> None:
     wbplot.set_style()
     figure_q_update()
@@ -280,6 +359,7 @@ def main() -> None:
     anim_remontee()
     anim_falaise()
     cliff_epsilon_paths()
+    anim_cartpole()
 
 
 if __name__ == "__main__":
