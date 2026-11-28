@@ -40068,7 +40068,7 @@
       "magnitude": 2,
       "mistakes": {
         "b73824d16799432b54285fdf9a405407ac91694caab74fc9b38b211123625793": "la partie entière ⌊·⌋ arrondit vers le bas, jamais vers le haut",
-        "e4cc9000b2665a2ae9d1135acca5f0955653b5ef6289a19bd12de484c9110bf4": "c'est ce qu'annonce le livre : applique la formule"
+        "e4cc9000b2665a2ae9d1135acca5f0955653b5ef6289a19bd12de484c9110bf4": "c'est le chiffre annoncé, 100 : applique la formule, elle ne le donne pas"
       },
       "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
@@ -40101,7 +40101,7 @@
       "magnitude": 0,
       "mistakes": {
         "0bfe2776dd2efae2895400f81dea0c53324e0fb27e799d026804e31305f0d1e7": "le second étage ne lit pas l'image : il lit la sortie du premier",
-        "2832f28e6de95662c9c6f7d585b1a2063a8b13f5f1beddc845f80b58cb69c454": "c'est ce qu'écrit le livre ; la profondeur d'un filtre est celle de son entrée"
+        "2832f28e6de95662c9c6f7d585b1a2063a8b13f5f1beddc845f80b58cb69c454": "c'est le nombre de filtres de cet étage ; la profondeur d'un filtre est celle de son entrée"
       },
       "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
@@ -40297,7 +40297,7 @@
       "magnitude": 1,
       "mistakes": {
         "30f44641abd44612c9a0a0aeb4ccb867197d4fa0c0383a16529ca931146b8a56": "après le pooling, deux cases voisines ne sont plus des pixels voisins : relis le produit des strides",
-        "9e29eee56e989992f317818ebb30dbd5e47f4f1d09152b57983ca5554a32f853": "c'est le compte du livre : il oublie le débord des filtres du niveau 1"
+        "9e29eee56e989992f317818ebb30dbd5e47f4f1d09152b57983ca5554a32f853": "c'est le compte naïf (les 3 × 3 cases du niveau réduit) : il oublie le débord des filtres du niveau 1"
       },
       "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
@@ -40318,7 +40318,7 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "09b5df8ed205c6637567ffb1e205c16193fa6f9eb902478f3146311d8e181071": "c'est l'approximation du livre (6 × 6) : applique la formule du rappel",
+        "09b5df8ed205c6637567ffb1e205c16193fa6f9eb902478f3146311d8e181071": "c'est l'approximation « un filtre 3 × 3 sur l'image réduite de moitié vaut un 6 × 6 » : applique la formule du rappel",
         "422caf8499e331b3a7724d03a2dd3c785ae593b700dce5e7631fb61d9ba80483": "le débord du second noyau est multiplié par le stride qui le précède"
       },
       "sign": 1,
@@ -40770,6 +40770,56 @@
       "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
+    "21.25a": {
+      "hash": "080602de7407b1e9cc33077fc6a1173cfd09631320a6528dd75eb1920e02000a",
+      "kind": "str",
+      "mistakes": {
+        "35c202e9ebccbb020e737e07cbf5d13a0ea3fdaa542a99e2fb72c22268106534": "des poids tous égaux reçoivent des gradients égaux, et Adam leur applique le même pas : qu'est-ce qui pourrait les séparer ?"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
+    "21.25b": {
+      "hash": "8f9b02574f2cc58bd8687782f07103004764c1e8ab5bd055b602a54911e6c2be",
+      "kind": "bool",
+      "mistakes": {
+        "ebea498854021b3df2d327419379ff02816b7ca087c9415051340365dff612cb": "un seul filtre distinct, ce sont huit copies du même détecteur : la couche dense apprend quand même sur sa carte"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
+    "21.26a": {
+      "hash": "dc3e10564e46a9008ffed1f2de61082f6f18617221de14bb7a28f968978018ac",
+      "kind": "bool",
+      "mistakes": {
+        "6115d6fc484b9c4a608e1e550fc4678abf221827cc2256c858b91a1204e7fb3d": "le pooling n'a aucun poids, le stride ne change pas la taille des noyaux, et la couche dense reçoit 64 × 8 × 8 valeurs dans les deux cas"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
+    "21.26b": {
+      "hash": "da2c2085999f658556a40a0073ed03141f821f57ca9b73da654f2e80c300eaa4",
+      "kind": "str",
+      "mistakes": {
+        "7a2c8e4d408219434b2e8ae1d5aba87f19d944657daeeea2ac955556941831c8": "le pooling ne coûte presque rien lui-même, mais il laisse les convolutions travailler sur des images deux fois plus grandes dans chaque direction",
+        "a057714e1ed50fdf5ae2363a6df3a16b256038bc902989ee642fb90416fb7046": "deux fois plus grand dans CHAQUE direction : combien de positions de plus ?",
+        "dc8a7ab0b6eb99cfd4af3a35562b572462ffa56afa6b9890aaad0468c5968cd3": "chaque convolution calcule 4 fois plus de positions, pas 16 : les deux couches sont dans le même rapport"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
+    "21.29a": {
+      "hash": "8152b85c23149925b2daf2310e6e0f4471d6970bff8a9d0529527a76709f94bc",
+      "kind": "bool",
+      "mistakes": {
+        "1c8cf1d9e400795062fb433ffd54a584445ff44b7026409dd8ab458840031caa": "des signes tirés au hasard se compensent dans la somme d'un neurone : leur effet grandit comme la racine du nombre de pixels, pas comme ce nombre"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
+    "21.29b": {
+      "hash": "98c9fa28c0684346ad06390fbabbeed6ebe10a897c3d3043289f2372a1e6aa6d",
+      "kind": "bool",
+      "mistakes": {
+        "1cc8cf14e30241f0bf66f06482caf5bf4b893cc5a34d3d79685526e2882cf63f": "chaque pixel suit le signe du gradient : les petits effets s'additionnent tous dans le même sens (ε Σ|w_j| de la fiche)"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
     "21.Q1a": {
       "hash": "b8637e54a4dd0e50394eddda0b4d1240a92810cc1cfb076879a45fd6b3d1df33",
       "kind": "int",
@@ -40808,7 +40858,7 @@
       "mistakes": {
         "73b5d9fefb8f31bf21bd8c38261d1490dbf803057b8dfb0042636381dbce3503": "tu as additionné les dimensions : chaque pixel porte ses propres valeurs",
         "90c50972be4bd551bd4f5c7878daaa815b63a048c312e981936f8b9f5aa13782": "n'oublie pas les trois canaux",
-        "c47607ce9cb80fee9da55d63154785ea2c18563d93e68b3010e53d72971abd05": "trois valeurs PAR PIXEL, pas trois features par image : relis l'encadré « Le livre, corrigé » du §21.2"
+        "c47607ce9cb80fee9da55d63154785ea2c18563d93e68b3010e53d72971abd05": "trois valeurs PAR PIXEL, pas trois features par image : relis le §21.2 de la fiche"
       },
       "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
@@ -40817,7 +40867,7 @@
       "hash": "f7ccd58545c1b2d7d05e0de01e1caabd9c5c6766a82b9b325504f68f5f8078e6",
       "kind": "bool",
       "mistakes": {
-        "0437fd1276cebd58e6e2af70b00a54fff9a4778bdf4672933ca2239265bc1e21": "le convnet MNIST du livre a aussi un pooling, un dropout et des couches denses : est-ce un CNN ?"
+        "0437fd1276cebd58e6e2af70b00a54fff9a4778bdf4672933ca2239265bc1e21": "le convnet MNIST de la fiche a aussi un pooling, un dropout et des couches denses : est-ce un CNN ?"
       },
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
@@ -40974,7 +41024,7 @@
       "mistakes": {
         "5585f78d97796147611f4c41e5db3fcde05c28e8ebb46e02a22611324f6e35dc": "un filtre cherche une structure faite de plusieurs pixels",
         "99219aa36c9ab1daa5d8fa1d7ac5873c2c3326aaea1d0941df2a002ad95ca962": "un hyperparamètre se règle avant l'entraînement, ce n'est pas ce que cherche un filtre",
-        "c076f302950c665a47b0f6518c7f3012d00c1428720a9b6cd7e4d349d78136bb": "c'est le sens du ch. 1 ; ici, le livre emploie le mot autrement"
+        "c076f302950c665a47b0f6518c7f3012d00c1428720a9b6cd7e4d349d78136bb": "c'est le sens du ch. 1 ; dans un CNN, le mot s'emploie aussi autrement"
       },
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
@@ -41191,7 +41241,7 @@
       "hash": "0f6c1a84fb80452adc2ed82db6bd69b5ed36e0c024a86f93017350b0cc89d339",
       "kind": "bool",
       "mistakes": {
-        "07461db1c8cddb7be403a6ed85d091c689876c6033a28ae8eafe8ce991b9280f": "relis l'encadré « Le livre, corrigé » du §21.8 : que espace la dilatation ?"
+        "07461db1c8cddb7be403a6ed85d091c689876c6033a28ae8eafe8ce991b9280f": "relis le piège « la convolution dilatée » du §21.8 : qu'espace la dilatation ?"
       },
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
@@ -41454,33 +41504,39 @@
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
     "21.R3a": {
-      "hash": "04eff85be8a91779bc2574afcdf256531c5b47da806ae18079d14176f6c6abf6",
-      "kind": "int",
-      "magnitude": 0,
+      "hash": "e13d59d76e678a41c46e16daa246ce52c46f06a1e8429ef30a9beb3826f46414",
+      "kind": "bool",
       "mistakes": {
-        "2c4893a12390e817bf651431aa707e5f1b9249383af05c1c5e062bdbb0f9f876": "la somme des produits terme à terme",
-        "494040d4938774fd4c7dee6adbd40c2c8264527a18edf92fd14c23f79508c380": "n'oublie pas le signe de −1 × 2"
+        "1daf0f034bacc1d81d895f3b3e19c5f1f140cbbbbb919b562bab4919beb7384a": "reshape relit les nombres dans l'ordre de la mémoire, sans les déplacer : ses 1 024 premiers nombres mélangent les trois couleurs"
       },
-      "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
     "21.R3b": {
-      "hash": "d67963992a1ce141cd9e25dadce659494a2a13e0a736d9901958eefba56ca003",
+      "hash": "dc296229a83faa67860cf13bcd3167f691827d87bf9a058d503a17a953d93b0b",
+      "kind": "str",
+      "mistakes": {
+        "3c36caba0f280b7945740353abe0cc79b39928bd5a3008d4bb3fe6aed65973e7": "transpose(2, 0, 1) met l'axe 2 (les canaux) en premier, puis les axes 0 et 1 dans cet ordre"
+      },
+      "source": "chapitres/ch21_cnn/05_solutions.ipynb"
+    },
+    "21.R3c": {
+      "hash": "b09de3a779f0729b8396fe889b6164e3c0bbc4b33973ccc06da69aa6430fd361",
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "a0a3ed4d69c6be3cb6507e8a29d7691ba65fd50f0667a848e47ef3db40b91e2f": "terme à terme, pas un produit matriciel",
-        "d93407c616085630d5ac5a8d7f4e1edd9a699a295594a03685f14c090ae59518": "les cases hors diagonale comptent aussi : relis la seconde grille"
+        "f86c3d15355e506b32b9342caec4e57bd30d6fdd4db3461b47f7172089b3176c": "c'est la valeur que donne reshape : après transpose, [c, h, w] lit a[h, w, c]"
       },
       "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
-    "21.R3c": {
-      "hash": "1f0deba1fca8f60c5771055734e990233251f72c87d892fb01c3feb7db0f5b21",
-      "kind": "bool",
+    "21.R3d": {
+      "hash": "3e8c8fbd657ecf4602daa494956200be9735902ab841566eeace4ed2ca8b7f99",
+      "kind": "int",
+      "magnitude": 0,
       "mistakes": {
-        "2d4ddca97b853c8e22c78401e7f68c189ed17ba48c46d99e62f7edbcfc5399a2": "w · x = ‖w‖ ‖x‖ cos θ : quand est-il le plus grand ?"
+        "7a76a1d018d2efac9b79eaea4329ac99e40e53d372f6659ff13f0b0fe8a186dd": "c'est la valeur que donne transpose : reshape relit la mémoire dans l'ordre, l'indice plat vaut 1 × 4 + 0 × 2 + 1"
       },
+      "sign": 1,
       "source": "chapitres/ch21_cnn/05_solutions.ipynb"
     },
     "22.1a": {

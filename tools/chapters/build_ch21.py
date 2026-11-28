@@ -2831,7 +2831,7 @@ _with_predictions(
     ["filters_25", "beats_25"],
     "⏳ Ex 21.25 : écris d'abord tes deux prédictions (filters_25, beats_25), puis relance cette cellule.",
     {"filters_25": ('results_25["constant"][0]', 'lambda v: "A" if v == 1 else "B"', 'label="filtres distincts (départ à 0,05)"'),
-     "beats_25": ('results_25["constant"][1]', "lambda v: v > 0.5", 'unit="%", label="accuracy de validation (départ à 0,05)"')},
+     "beats_25": ('results_25["constant"][1]', "lambda v: \"vrai\" if v > 0.5 else \"faux\"", 'unit="%", label="accuracy de validation (départ à 0,05)"')},
     '''wb.record("21.25a", "A", mistakes={"des poids tous égaux reçoivent des gradients égaux, et Adam leur applique le même pas : qu'est-ce qui pourrait les séparer ?": "B"})
 wb.record("21.25b", True, mistakes={"un seul filtre distinct, ce sont huit copies du même détecteur : la couche dense apprend quand même sur sa carte": False})''')
 
@@ -2874,8 +2874,8 @@ _with_predictions(
                 wb.check("21.29b", attack_pred_29)''',
     ["noise_pred_29", "attack_pred_29"],
     "⏳ Ex 21.29 : écris d'abord tes deux prédictions (noise_pred_29, attack_pred_29), puis relance cette cellule.",
-    {"noise_pred_29": ("noise_29[0] - noise_29[3]", "lambda v: v > 0.10", 'unit="%", label="accuracy perdue par le bruit aléatoire"'),
-     "attack_pred_29": ("curve_29[0] - curve_29[3]", "lambda v: v > 0.10", 'unit="%", label="accuracy perdue par FGSM"')},
+    {"noise_pred_29": ("noise_29[0] - noise_29[3]", "lambda v: \"vrai\" if v > 0.10 else \"faux\"", 'unit="%", label="accuracy perdue par le bruit aléatoire"'),
+     "attack_pred_29": ("curve_29[0] - curve_29[3]", "lambda v: \"vrai\" if v > 0.10 else \"faux\"", 'unit="%", label="accuracy perdue par FGSM"')},
     '''wb.record("21.29a", False, mistakes={"des signes tirés au hasard se compensent dans la somme d'un neurone : leur effet grandit comme la racine du nombre de pixels, pas comme ce nombre": True})
 wb.record("21.29b", True, mistakes={"chaque pixel suit le signe du gradient : les petits effets s'additionnent tous dans le même sens (ε Σ|w_j| de la fiche)": False})''')
 _EX25.body = _EX25.body.replace("Un seul filtre distinct suffit-il à faire mieux que le hasard ? ", "")
