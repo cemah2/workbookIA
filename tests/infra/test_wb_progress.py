@@ -396,3 +396,10 @@ def test_the_predictions_of_an_experiment_count_once_checked():
     done = progress.done_exercises("21", [row("21.26a", "correct"), row("21.26b", "wrong")])
     assert done["21.26"] is True
     assert progress.done_exercises("21", [row("21.26a", "correct")])["21.26"] is False      # one not made yet
+
+
+def test_first_success_of_a_checkpoint_says_checkpoint(forced_log):
+    """VL V6: « 🎉 Premier ✅ du ch. CP5 ! » read oddly: a checkpoint is not a chapter."""
+    lines = progress.after_check("CP5.1", "correct")
+    assert "🎉 Premier ✅ du checkpoint 5 !" in lines
+    assert "🎉 Premier ✅ du ch. 21 !" in progress.after_check("21.3a", "correct")
