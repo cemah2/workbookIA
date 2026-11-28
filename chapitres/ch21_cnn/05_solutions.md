@@ -761,7 +761,7 @@ La passe avant est `W_aplati @ colonnes` : `dW` est la somme sur les images de `
 **Variante** : avec un noyau 1 × 1 et un stride de 1, `conv2d_backward` se réduit à celle d'une couche dense appliquée en chaque pixel : `dW[o, c] = Σ_{n, i, j} dout[n, o, i, j] · x[n, c, i, j]`, et `dx = Wᵀ dout` en chaque pixel, la formule du ch. 18.
 
 ### Ex 21.32 — Défi Fashion-MNIST : au moins 92 % avec moins de 100 000 paramètres 🏆
-**Réponses** : 80 698 paramètres, entraînement en 98 s (8 epochs sur les 60 000 images, au plus 150 s), 0,948 sur 10 000 images d'entraînement, et **0,923** sur le test caché : le défi (au moins 90 % en mode rapide) et le palier 🌟 (92 %) sont atteints.
+**Réponses** : 80 698 paramètres, entraînement en 104 s (7 epochs sur les 60 000 images, au plus 150 s), 0,944 sur 10 000 images d'entraînement, et **0,920** sur le test caché : le défi (au moins 90 % en mode rapide) et le palier 🌟 (92 %) sont atteints.
 **Démarche** :
 ```python
 def train_32(X, y):
@@ -770,7 +770,7 @@ def train_32(X, y):
         nn.Conv2d(1, 16, 3, padding=1), nn.BatchNorm2d(16), nn.ReLU(), nn.MaxPool2d(2),     # 28 -> 14
         nn.Conv2d(16, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(), nn.MaxPool2d(2),    # 14 -> 7
         nn.Flatten(), nn.Dropout(0.3), nn.Linear(32 * 7 * 7, 48), nn.ReLU(), nn.Linear(48, 10)).to(DEVICE)
-    epochs, batch = (8, 128) if FAST_MODE else (25, 128)
+    epochs, batch = (7, 128) if FAST_MODE else (25, 128)
     optimizer = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=3e-3, total_steps=epochs * math.ceil(len(X) / batch))
     generator = torch.Generator().manual_seed(32)
@@ -785,6 +785,6 @@ def train_32(X, y):
     return model.eval()
 ```
 Deux blocs « convolution, batchnorm, ReLU, pooling » ramènent l'image à 32 cartes de 7 × 7 pour seulement $160 + 32 + 4\,640 + 64 = 4\,896$ paramètres ; la couche dense de 48 neurones en prend $1\,568 \times 48 + 48 = 75\,312$, la dernière 490 : 80 698 en tout. Le planning `OneCycleLR` (ch. 19) monte puis redescend le learning rate, ce qui permet un `lr` élevé au milieu et une fin fine en peu d'epochs.
-**Calibrage** (CPU à 2 cœurs, 60 000 images) : le même réseau avec AdamW à un learning rate constant de $3 \times 10^{-3}$ donnait 0,908 sur le test après 4 epochs (62 s) et 0,919 après 9 (146 s) ; avec `OneCycleLR`, 8 epochs donnent 0,923 et 9 epochs 0,923 : 8 epochs tiennent dans les 150 s avec de la marge. Le mode complet (25 epochs, 600 s permises) reste à mesurer sur Colab.
+**Calibrage** (CPU à 2 cœurs, 60 000 images) : le même réseau avec AdamW à un learning rate constant de $3 \times 10^{-3}$ donnait 0,908 sur le test après 4 epochs (62 s) et 0,919 après 9 (146 s) ; avec `OneCycleLR`, 7 epochs donnent 0,920, 8 et 9 epochs 0,923 ; la session 80 (V6) est passée à 7 epochs : 8 epochs ont dépassé les 150 s (153 s) sur une machine chargée, et le palier 🌟 tient encore. Quand le défi échoue, la cellule imprime le bilan de `challenge_report` (train ou test, paramètres par couche, pistes). Le mode complet (25 epochs, 600 s permises) reste à mesurer sur Colab.
 **Erreurs fréquentes** : partir du convnet de 21.22 (1,2 million de paramètres, presque tous dans la couche dense) ; oublier `model.eval()` avant la mesure (dropout et batchnorm en mode entraînement) ; régler les hyperparamètres en regardant le test caché ; trop d'epochs pour le temps permis (une epoch coûte environ 12 s ici).
 **Variante** : en remplaçant `nn.Flatten()` et la couche dense par un pooling moyen global (`nn.AdaptiveAvgPool2d(1)`, puis `nn.Flatten()` et `nn.Linear(32, 10)`), le réseau n'a plus que **5 226** paramètres, mais, avec le même entraînement, ne fait plus que 0,854 sur le test (contre 0,923) : 32 nombres par image ne gardent pas la position des motifs.
