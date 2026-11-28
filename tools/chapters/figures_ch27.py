@@ -4,10 +4,9 @@
     python tools/chapters/figures_ch27.py
 
 Writes small PNG files into chapitres/ch27_gan/figures/. Every figure is computed or drawn here (never copied from
-the book): the game between the generator and the discriminator with the two losses, the four verdicts of the
-discriminator, the optimal discriminator for two 1-D densities, the saturation of the two generator losses, the
+the book): the game between the generator and the discriminator with the two losses, the optimal discriminator for two 1-D densities, the saturation of the two generator losses, the
 full and partial mode collapse on a ring of gaussians, and the 1-D Wasserstein distance as the area between two
-empirical CDFs. None of them uses the numbers of an exercise: the densities, the samples and the ring differ from
+empirical CDFs; then anim_ch27.py (the two animations, the flashcard images). None of them uses the numbers of an exercise: the densities, the samples and the ring differ from
 those of 02_exercices.md and of the notebook.
 """
 
@@ -26,6 +25,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -92,29 +92,6 @@ def figure_game() -> None:
             va="center", fontsize=9, color=C[0])
     ax.text(7.9, 0.3, "$L_G = -\\ln D(G(\\mathbf{z}))$ (loss non saturante)", ha="center", fontsize=9.5, color=INK)
     save(fig, "jeu_gan.png")
-
-
-def figure_verdicts() -> None:
-    fig, ax = plt.subplots(figsize=(7.4, 3.6))
-    ax.set_xlim(0, 7.4)
-    ax.set_ylim(0, 3.7)
-    ax.axis("off")
-    cells = {(0, 0): ("vrai positif (TP)", "personne n'apprend\n(selon le livre)", C[2]),
-             (0, 1): ("faux négatif (FN)", "$D$ apprend :\nun vrai pris pour un faux", C[1]),
-             (1, 0): ("faux positif (FP)", "$D$ apprend :\nil s'est fait duper", C[1]),
-             (1, 1): ("vrai négatif (TN)", "$G$ apprend :\nsa contrefaçon est repérée", C[0])}
-    x0, y0, w, h = 1.9, 0.25, 2.6, 1.35
-    for (row, col), (name, who, color) in cells.items():
-        x, y = x0 + col * w, y0 + (1 - row) * h
-        ax.add_patch(Rectangle((x, y), w, h, fc=color, ec="white", lw=2, alpha=0.9))
-        ax.text(x + w / 2, y + h * 0.68, name, ha="center", va="center", color="white", fontsize=10.5,
-                fontweight="bold")
-        ax.text(x + w / 2, y + h * 0.3, who, ha="center", va="center", color="white", fontsize=9)
-    ax.text(x0 + w / 2, 3.15, "$D$ dit « vrai »", ha="center", fontsize=10, color=INK)
-    ax.text(x0 + 1.5 * w, 3.15, "$D$ dit « faux »", ha="center", fontsize=10, color=INK)
-    ax.text(x0 - 0.15, y0 + 1.5 * h, "échantillon\nvrai", ha="right", va="center", fontsize=10, color=INK)
-    ax.text(x0 - 0.15, y0 + 0.5 * h, "échantillon\nfaux", ha="right", va="center", fontsize=10, color=INK)
-    save(fig, "quatre_verdicts.png")
 
 
 def figure_optimal_d() -> None:
@@ -202,11 +179,12 @@ def figure_wasserstein() -> None:
 
 def main() -> int:
     figure_game()
-    figure_verdicts()
     figure_optimal_d()
     figure_saturation()
     figure_collapse()
     figure_wasserstein()
+    import anim_ch27                      # V7: the two animations and the flashcard images (data/precomputed/ch27/)
+    anim_ch27.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}: {', '.join(sorted(p.name for p in OUT.glob('*.png')))}")
     return 0
 
