@@ -1,15 +1,17 @@
 #!/usr/bin/env python
 """Precompute the style transfer behind the animation of chapter 28 (V7, session 80; used by Claude).
 
-    python tools/chapters/precompute_ch28.py        # ≈ 30 s on a CPU, writes data/precomputed/ch28/transfer.npz
+    python tools/chapters/precompute_ch28.py        # ≈ 15 s on a CPU, writes data/precomputed/ch28/transfer.npz
 
 Nothing here runs in a notebook cell or in figures_ch28.py: the animation ``anim_transfert_style.gif`` of the sheet
 (and the mise en bouche of the notebook, which shows it) reads this file (FAST_MODE budget, AMÉLIORATIONS §2.7).
 
 One style transfer in the conventions of the notebook's part C (SqueezeNet 1.1 frozen, content loss = mean of the
-squared differences at ``fire6``, style loss = sum of the squared differences of the normalised Gram matrices of
-``conv1``, ``fire2``, ``fire3``, ``fire5``, total variation as in 28.18, Adam on the pixels clamped to [0, 1]),
-**started from a noise**: the photo « china » (CC BY 2.0) painted in the style of *La Grande Vague* (Hokusai, public
+squared differences, style loss = sum of the squared differences of the normalised Gram matrices of ``conv1``,
+``fire2``, ``fire3``, ``fire5``, total variation as in 28.18, Adam on the pixels clamped to [0, 1]), **started from a
+noise**. From a noise, the weights of part C (α = 1, β = 10, λ = 0.05, content at ``fire6``) leave the scene
+unreadable after 500 steps: the content goes to ``fire3`` and ``fire5`` with α = 10, β = 0.3, λ = 0.2 (tried by hand,
+session 80). the photo « china » (CC BY 2.0) painted in the style of *La Grande Vague* (Hokusai, public
 domain), 160 pixels wide, ``STEPS`` steps. Stored: the image every ``EVERY`` steps (uint8), the three weighted terms
 at every step, the content photo and the painting (uint8). This is none of the notebook's cases: 28.20 reads three
 transfers of *La Nuit étoilée* (150 steps), 28.23 starts from the photo, 28.29 paints the flower; the seed (2801) is
@@ -32,11 +34,11 @@ import torch.nn.functional as F  # noqa: E402
 import wb.datasets as wbd  # noqa: E402
 
 OUT = ROOT / "data" / "precomputed" / "ch28"
-LAYERS = {"conv1": 1, "fire2": 3, "fire3": 4, "fire5": 7, "fire6": 9}
-CONTENT_LAYERS = ["fire6"]
+LAYERS = {"conv1": 1, "fire2": 3, "fire3": 4, "fire5": 7}
+CONTENT_LAYERS = ["fire3", "fire5"]
 STYLE_LAYERS = ["conv1", "fire2", "fire3", "fire5"]
-ALPHA, BETA, TV = 1.0, 10.0, 0.05      # the weights of part C
-SIZE, STEPS, EVERY, LR, SEED = 160, 300, 20, 0.05, 2801
+ALPHA, BETA, TV = 10.0, 0.3, 0.2       # from a noise (see above)
+SIZE, STEPS, EVERY, LR, SEED = 160, 500, 25, 0.05, 2801
 
 
 def extract(net, x, layers):
@@ -81,7 +83,7 @@ def main() -> int:
         t_c = ALPHA * sum(F.mse_loss(acts[n], tc[n]) for n in CONTENT_LAYERS)
         t_s = BETA * sum(((gram(acts[n]) - ts[n]) ** 2).sum() for n in STYLE_LAYERS)
         t_tv = TV * tv_loss(x)
-        terms.append([float(t_c), float(t_s), float(t_tv)])
+        terms.append([float(t_c.detach()), float(t_s.detach()), float(t_tv.detach())])
         if step % EVERY == 0:
             frames.append(np.round(x.detach()[0].numpy().transpose(1, 2, 0) * 255).astype(np.uint8))
         if step == STEPS:
