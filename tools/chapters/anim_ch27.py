@@ -160,12 +160,13 @@ def anki_anneau() -> None:
     """The data (8 groups) and the samples of a generator stuck on one group (a frame of the plain run)."""
     r = np.load(PRE / "ring.npz")
     shots = r["plain"].astype(np.float32)
-    t = int(np.flatnonzero(r["steps"] == 1500)[0])
+    t = int(np.flatnonzero(r["steps"] == 2000)[0])
     fig, axes = plt.subplots(1, 2, figsize=(5.6, 2.9))
     axes[0].scatter(*r["data"].T, s=3, color=C[0], alpha=0.4, linewidths=0)
     axes[0].set_title("données", fontsize=10)
+    axes[1].scatter(*r["data"].T, s=3, color=MUTED, alpha=0.25, linewidths=0)
     axes[1].scatter(*shots[t].T, s=4, color=C[1], alpha=0.5, linewidths=0)
-    axes[1].set_title("600 échantillons du générateur", fontsize=10)
+    axes[1].set_title("600 échantillons du générateur\n(en gris : les données)", fontsize=9.5)
     for ax in axes:
         ax.set_xlim(-2.2, 2.2)
         ax.set_ylim(-2.1, 2.1)

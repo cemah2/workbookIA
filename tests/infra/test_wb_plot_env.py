@@ -133,3 +133,11 @@ def test_episode_gif_stops_at_max_steps_and_reads_the_result_of_a_game(tmp_path)
     game = plot.episode_gif(TicTacToe(opponent="minimax"), lambda s: minimax_policy(s, rng), tmp_path / "t.gif")
     assert game["terminated"] and game["return"] == 0.0, "two perfect players draw"
     assert game["frames"] == game["steps"] + 1, "one image per move when the game is short"
+
+
+def test_episode_gif_accepts_an_array_policy(tmp_path):
+    """The greedy policy of mylearn.rl is an array of actions indexed by the state, not a function."""
+    env = gym.make("FrozenLake-v1", is_slippery=False)
+    policy = np.array([1, 2, 1, 0, 1, 0, 1, 0, 2, 1, 1, 0, 0, 2, 2, 0])      # down, down, right, right, down, right
+    result = plot.episode_gif(env, policy, tmp_path / "lake.gif")
+    assert result["terminated"] and result["return"] == 1.0 and result["steps"] == 6

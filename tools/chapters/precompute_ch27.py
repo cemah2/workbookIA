@@ -15,7 +15,10 @@ D with the label 1, Adam with betas (0.5, 0.999)):
 - ``ring.npz``: a ring of 8 narrow gaussians (radius 1.5, standard deviation 0.02), G: 256 -> 128 -> 128 -> 2 (ReLU),
   D: 2 -> 128 -> 128 -> 1 (LeakyReLU 0.2), lr 2e-4 for both, fresh mini-batches of 256 points, 5 000 steps, twice:
   the plain discriminator, then the same one behind a minibatch standard deviation layer (ProGAN); every 250 steps,
-  600 points made from a fixed noise.
+  600 points made from a fixed noise;
+- ``dcgan.npz`` (the opening of the notebook): a small DCGAN on the first 10 000 MNIST images of a fixed order (the
+  architecture of the contract of 27.20, width 32, noise 64; Adam 2e-4, beta1 = 0.5, mini-batches of 64, 10 epochs):
+  16 digits made from a fixed noise after epoch 1 and after epoch 10, as uint8 (0-255).
 
 None of these settings is an exercise's: 27.12-27.17 use N(4 ; 1.25²) and mini-batches of 64 with lr 1e-3; 27.24 a
 ring of radius 2 and standard deviation 0.05, a noise of size 2, and a discriminator thirty times faster.
@@ -139,14 +142,59 @@ def ring_run(minibatch_std: bool, steps: int = 5000, every: int = 250):
     return np.stack(shots)
 
 
+def dcgan(n_epochs: int = 10) -> dict:
+    sys.path.insert(0, str(ROOT / "src"))
+    import wb.datasets as wbd
+
+    x, _ = wbd.load_mnist("train", flatten=False, normalize=True, seed=None)
+    order = np.random.default_rng(2790).permutation(len(x))[:10_000]
+    data = torch.tensor(x[order], dtype=torch.float32).reshape(-1, 1, 28, 28) * 2 - 1
+    torch.manual_seed(2790)
+    w, nz = 32, 64
+    G = nn.Sequential(nn.Linear(nz, 2 * w * 49, bias=False), nn.BatchNorm1d(2 * w * 49), nn.ReLU(),
+                      nn.Unflatten(1, (2 * w, 7, 7)),
+                      nn.ConvTranspose2d(2 * w, w, 4, 2, 1, bias=False), nn.BatchNorm2d(w), nn.ReLU(),
+                      nn.ConvTranspose2d(w, 1, 4, 2, 1), nn.Tanh())
+    D = nn.Sequential(nn.Conv2d(1, w, 4, 2, 1), nn.LeakyReLU(0.2),
+                      nn.Conv2d(w, 2 * w, 4, 2, 1, bias=False), nn.BatchNorm2d(2 * w), nn.LeakyReLU(0.2),
+                      nn.Flatten(), nn.Linear(2 * w * 49, 1))
+    for m in list(G.modules()) + list(D.modules()):
+        if isinstance(m, (nn.Linear, nn.Conv2d, nn.ConvTranspose2d)):
+            nn.init.normal_(m.weight, 0.0, 0.02)
+            if m.bias is not None:
+                nn.init.zeros_(m.bias)
+        elif isinstance(m, (nn.BatchNorm1d, nn.BatchNorm2d)):
+            nn.init.normal_(m.weight, 1.0, 0.02)
+            nn.init.zeros_(m.bias)
+    opt_g = torch.optim.Adam(G.parameters(), lr=2e-4, betas=(0.5, 0.999))
+    opt_d = torch.optim.Adam(D.parameters(), lr=2e-4, betas=(0.5, 0.999))
+    gen = torch.Generator().manual_seed(2790)
+    z_fixed = torch.randn(16, nz, generator=torch.Generator().manual_seed(2791))
+    shots = {}
+    for epoch in range(1, n_epochs + 1):
+        perm = torch.randperm(len(data), generator=gen)
+        for i in range(0, len(data), 64):
+            real = data[perm[i:i + 64]]
+            gan_step(G, D, opt_g, opt_d, real, torch.randn(len(real), nz, generator=gen))
+        if epoch in (1, n_epochs):
+            G.eval()
+            with torch.no_grad():
+                shots[epoch] = ((G(z_fixed)[:, 0].numpy() + 1) * 127.5).round().clip(0, 255).astype(np.uint8)
+            G.train()
+    return {"epoch1": shots[1], "last": shots[n_epochs], "n_epochs": np.int64(n_epochs)}
+
+
 def main() -> int:
     torch.set_num_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(OUT / "gan1d.npz", **gan1d())
-    plain, mbstd = ring_run(False), ring_run(True)
-    np.savez_compressed(OUT / "ring.npz", plain=plain.astype(np.float16), mbstd=mbstd.astype(np.float16),
-                        steps=np.arange(250, 5001, 250), data=ring_points(1500, np.random.default_rng(1)),
-                        **{k: np.float32(v) for k, v in RING.items()})
+    if "--dcgan-only" not in sys.argv:
+        np.savez_compressed(OUT / "gan1d.npz", **gan1d())
+        plain, mbstd = ring_run(False), ring_run(True)
+        np.savez_compressed(OUT / "ring.npz", plain=plain.astype(np.float16), mbstd=mbstd.astype(np.float16),
+                            steps=np.arange(250, 5001, 250), data=ring_points(1500, np.random.default_rng(1)),
+                            **{k: np.float32(v) for k, v in RING.items()})
+    torch.set_num_threads(2)
+    np.savez_compressed(OUT / "dcgan.npz", **dcgan())
     for p in sorted(OUT.glob("*.npz")):
         print(f"  {p.relative_to(ROOT)} : {p.stat().st_size / 1000:.0f} ko")
     return 0

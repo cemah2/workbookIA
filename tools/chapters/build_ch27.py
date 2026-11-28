@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (STARS, Ex, Paper, Part, badge, bug_letters_mistakes, check_unique_keys, code, guarded, md,  # noqa: E402,F401
-                         paper_cells, part_cells, setup_cell, write_notebook)
+                         paper_cells, part_cells, setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "27"
 FOLDER = "chapitres/ch27_gan"
@@ -86,15 +86,15 @@ def letters(answer: str, hints: dict) -> str:
 PAPER = [
     # ---------------------------------------------------------------- quizzes
     Paper("27.Q1", "À quoi bon générer des données ?", [
-        ("a", LETTERS, '"AB"', r'''mistakes={"il manque l'un des deux usages du livre : relis le §27.1": "A",
-          "un seul usage : le livre en donne deux": "B",
+        ("a", LETTERS, '"AB"', r'''mistakes={"il manque l'un des deux usages de la fiche : relis le §27.1": "A",
+          "un seul usage : la fiche en donne deux": "B",
           "compresser sans perte n'est pas générer : relis le §27.1": "ABC",
           "retrouver une photo existante, ce n'est pas en créer une nouvelle": "ABD"}'''),
         ("b", TF, "False", r'''mistakes={"un générateur crée de nouveaux échantillons : copierait-il ses données ?": True}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "le discriminateur ne sert qu'à entraîner : que garde-t-on pour fabriquer des données ?",
                                            "C": "relis le §27.1 : on jette souvent l'un des deux"})),
         ("d", TF, "False", r'''mistakes={"un générateur peut-il apprendre plus que ce que contenaient ses données ? (encadré ⚠️ du §27.1)": True}'''),
-        ("e", LETTER, '"B"', letters("B", {"A": "c'est le mot du livre, corrigé dans la fiche (§27.3)",
+        ("e", LETTER, '"B"', letters("B", {"A": "un mot qu'on lit parfois, mais pas celui de l'article de 2014 (§27.3)",
                                            "C": "un GAN n'a pas d'autoencodeur : relis le titre de l'article de 2014"})),
     ]),
     Paper("27.Q2", "Le faussaire, l'inspectrice et les quatre verdicts", [
@@ -104,12 +104,14 @@ PAPER = [
         ("b", LETTER, '"C"', letters("C", {"A": "le billet est faux : la réponse « vrai » est-elle correcte ?",
                                            "B": "un faux négatif est un vrai pris pour un faux",
                                            "D": "un vrai négatif est un faux bien repéré"})),
-        ("c", LETTER, '"D"', letters("D", {"A": "quand tout va bien, le livre dit que personne n'apprend",
-                                           "B": "un vrai pris pour un faux : c'est Dawn qui doit apprendre",
-                                           "C": "un faux qui passe : c'est Dawn qui s'est fait duper"})),
-        ("d", WHOLE, "1", r'''mistakes={"un seul cas laisse tout le monde tranquille dans la version du livre": 0,
-          "compte les cas où quelqu'un apprend, puis retire-les des quatre": 3}'''),
-        ("e", TF, "True", r'''mistakes={"−ln 0,9 vaut-il zéro ? (encadré ⚠️ du §27.2.3)": False}'''),
+        ("c", LETTERS, '"CD"', r'''mistakes={"un faux qui passe donne lui aussi un gradient au générateur : −ln 0,7 n'est pas nul": "D",
+          "un faux repéré donne au générateur son gradient le plus fort : il a tout à corriger": "C",
+          "à l'étape du générateur, seuls les faux passent dans D : les vrais n'y sont pas": "ABCD",
+          "les vrais billets ne passent pas par le générateur : ils ne lui donnent aucun gradient": "AB"}'''),
+        ("d", WHOLE, "4", r'''mistakes={"un cas bien classé a encore une loss non nulle (−ln 0,9 > 0), donc un gradient": 2,
+          "même un vrai bien reconnu donne un gradient : aucun cas n'est sauté": 3,
+          "les quatre cas entrent dans la cross-entropy du mini-batch": 0}'''),
+        ("e", TF, "True", r'''mistakes={"−ln 0,9 vaut-il zéro ? (§27.2.3)": False}'''),
     ]),
     Paper("27.Q3", "Pourquoi le générateur ne voit-il jamais de vrais billets ?", [
         ("a", LETTER, '"B"', letters("B", {"A": "Glenn n'a que des rectangles de papier blanc : il ne voit jamais de vrai billet",
@@ -122,7 +124,7 @@ PAPER = [
                                            "C": "le bruit est l'entrée du générateur, pas une régularisation"})),
         ("e", TF, "False", r'''mistakes={"un GAN a-t-il un encodeur ? relis le §27.4.2": True}'''),
     ]),
-    Paper("27.Q4", "Le round d'apprentissage du livre en quatre temps", [
+    Paper("27.Q4", "Le round d'apprentissage en quatre temps", [
         ("a", ORDER, '"BCAC"',
          r'''mistakes={"le round commence par un vrai billet": "CBAC",
           "le générateur apprend deux fois par round, la seconde fois à la fin": "BCCA",
@@ -132,13 +134,13 @@ PAPER = [
           "compte seulement les étapes où G peut apprendre": 4}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "si D apprenait aussi, il apprendrait à se laisser duper",
                                            "C": "sans D, comment le générateur saurait-il qu'il est repéré ?"})),
-        ("d", TF, "True", r'''mistakes={"relis l'algorithme 1 de Goodfellow et coll. (encadré ⚠️ du §27.2.3)": False}'''),
+        ("d", TF, "True", r'''mistakes={"relis l'algorithme 1 de Goodfellow et coll. (piège du §27.2.3)": False}'''),
         ("e", LETTER, '"B"', letters("B", {"A": "detach ne libère pas de mémoire du générateur",
                                            "C": "detach s'applique aux faux, pas au discriminateur"})),
     ]),
     Paper("27.Q5", "Coopératifs ou antagonistes : somme nulle, minimax et équilibre de Nash", [
         ("a", TF, "True", r'''mistakes={"relis la formule min sur G, max sur D (fiche §27.4.4)": False}'''),
-        ("b", LETTER, '"A"', letters("A", {"B": "c'est la définition du livre, corrigée dans la fiche",
+        ("b", LETTER, '"A"', letters("A", {"B": "des ressources en quantité fixe ne font pas un jeu à somme nulle : relis l'encadré 🧮 du §27.4.4",
                                            "C": "aux échecs, somme nulle, il y a pourtant un gagnant"})),
         ("c", TF, "True", r'''mistakes={"chaque euro gagné par l'un est-il perdu par un autre ?": False}'''),
         ("d", LETTER, '"A"', letters("A", {"B": "égalité des losses n'est pas la définition",
@@ -148,8 +150,8 @@ PAPER = [
           "c'est la valeur de la loss, pas la sortie de D": 0.693}'''),
     ]),
     Paper("27.Q6", "Trois modèles, des couches partagées et un discriminateur gelé", [
-        ("a", WHOLE, "3", r'''mistakes={"il y a aussi le modèle combiné du livre": 2}'''),
-        ("b", TF, "False", r'''mistakes={"relis le §27.5 : copies ou mêmes couches ?": True}'''),
+        ("a", WHOLE, "3", r'''mistakes={"il y a aussi le modèle combiné (§27.4)": 2}'''),
+        ("b", TF, "False", r'''mistakes={"relis le §27.4 : copies ou mêmes couches ?": True}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "un seul optimiseur ferait avancer D pendant l'étape de G",
                                            "C": "pas besoin de copie : PyTorch construit le graphe à la volée"})),
         ("d", TF, "True", r'''mistakes={"backward() remplit le .grad de tous les poids qui ont servi au calcul, D compris": False}'''),
@@ -160,10 +162,10 @@ PAPER = [
         ("a", WHOLE, "math.ceil(10_000 / 32)", r'''mistakes={"le dernier mini-batch, incomplet, compte aussi": 312,
           "un pas par mini-batch, pas un pas par point": 10_000,
           "le discriminateur fait un pas par mini-batch (le générateur aussi, mais on ne compte que D)": 626}'''),
-        ("b", TF, "False", r'''mistakes={"combien de valeurs reçoit l'entrée du discriminateur du livre ?": True}'''),
+        ("b", TF, "False", r'''mistakes={"combien de valeurs reçoit l'entrée du discriminateur du §27.5 ?": True}'''),
         ("c", LETTER, '"A"', letters("A", {"B": "le dropout ne donne aucune information sur les autres points",
                                            "C": "un learning rate ne change pas ce que voit D"})),
-        ("d", LETTER, '"B"', letters("B", {"A": "68 % est la règle d'une seule dimension (encadré ⚠️ du §27.5)",
+        ("d", LETTER, '"B"', letters("B", {"A": "68 % est la règle d'une seule dimension (piège du §27.5)",
                                            "C": "95 % correspond à deux écarts-types, en une dimension"})),
         ("e", WHOLE, "(4 + 1) * 16 + (16 + 1) * 2", r'''mistakes={"chaque neurone a aussi un biais": 4 * 16 + 16 * 2,
           "18 est le nombre de neurones, pas de paramètres": 18,
@@ -171,8 +173,8 @@ PAPER = [
     ]),
     Paper("27.Q8", "Les règles de Radford : vrai ou faux", [
         ("a", TF, "True", r'''mistakes={"relis la première règle du §27.6.1": False}'''),
-        ("b", TF, "False", r'''mistakes={"ce sont les valeurs du livre : l'article utilise le même learning rate pour les deux": True}'''),
-        ("c", TF, "False", r'''mistakes={"c'est la coquille du livre : dans quel réseau va la Leaky ReLU ?": True}'''),
+        ("b", TF, "False", r'''mistakes={"l'article utilise le même learning rate pour les deux réseaux : relis le §27.6.1": True}'''),
+        ("c", TF, "False", r'''mistakes={"dans quel réseau va la Leaky ReLU ? relis le §27.6.1": True}'''),
         ("d", TF, "True", r'''mistakes={"relis la règle de la batchnorm dans la fiche §27.6.1": False}'''),
         ("e", TF, "True", r'''mistakes={"une tanh rend des valeurs entre −1 et 1 : les vrais pixels doivent être dans la même plage": False}'''),
     ]),
@@ -182,13 +184,13 @@ PAPER = [
         ("b", LETTER, '"A"', letters("A", {"B": "le format de fichier n'y est pour rien",
                                            "C": "la taille du bruit n'est pas le problème des grandes images"})),
         ("c", LETTER, '"B"', letters("B", {"A": "on commence petit, pour que l'essentiel du calcul se fasse sur de petites images"})),
-        ("d", TF, "False", r'''mistakes={"relis l'encadré ⚠️ du §27.7.1 : comment arrivent les nouvelles couches ?": True}'''),
+        ("d", TF, "False", r'''mistakes={"relis l'encadré 🕰️ du §27.7.1 : comment arrivent les nouvelles couches ?": True}'''),
         ("e", WHOLE, "len([4, 8, 16, 32, 64, 128, 256, 512, 1024])", r'''mistakes={"compte aussi 4 × 4 et 1 024 × 1 024": 7,
           "compte aussi l'une des deux extrémités": 8,
           "en doublant le côté, pas en le multipliant par 4": 5}'''),
     ]),
     Paper("27.Q10", "Effondrement de mode total ou partiel", [
-        ("a", LETTER, '"B"', letters("B", {"A": "c'est l'explication du livre, corrigée dans la fiche (§27.7.2)",
+        ("a", LETTER, '"B"', letters("B", {"A": "le mode est un mot de statistique ici : relis le §27.7.2",
                                            "C": "rien à voir avec train() ou eval()"})),
         ("b", LETTER, '"B"', letters("B", {"A": "il reste quelques 7 : le générateur produit encore plusieurs choses"})),
         ("c", TF, "True", r'''mistakes={"si ce chiffre trompe le discriminateur pendant un temps, que vaut −ln D(G(z)) ?": False}'''),
@@ -223,7 +225,7 @@ PAPER = [
     Paper("27.R3", "Batchnorm, où la placer, train() ou eval()", [
         ("a", LETTER, '"A"', letters("A", {"B": "les moyennes glissantes servent en évaluation"})),
         ("b", LETTER, '"B"', letters("B", {"A": "en eval(), la sortie ne doit pas dépendre des autres exemples du batch"})),
-        ("c", LETTER, '"A"', letters("A", {"B": "relis le §27.6 : le livre la place avant l'activation",
+        ("c", LETTER, '"A"', letters("A", {"B": "relis le §27.6.1 : entre la convolution et son activation",
                                            "C": "une batchnorm normalise la sortie d'une couche"})),
         ("d", TF, "True", r'''mistakes={"en eval(), quelle statistique utilise la batchnorm ?": False}'''),
         ("e", WHOLE, "2 * 64", r'''mistakes={"γ et β : deux paramètres appris par canal": 64,
@@ -288,6 +290,8 @@ for _paper in PAPER:                      # a dict literal with a repeated messa
         check_unique_keys(f"f({_sub[3]})", f"{_paper.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 27.1 à 27.4)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -328,7 +332,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Ellipse
-from wb.nbtools import StopCheck, as_numpy, checked, filled, fr, refuses, returned, run_pytest_group, same, verdict, written
+from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, refuses, returned,  # noqa: F401
+                        run_pytest_group, same, tests_if_written, untouched, verdict, written)
 
 try:
     import torch
@@ -744,20 +749,30 @@ wb.check("27.13a", overshoot_13)
 wb.check("27.13b", steady_13)
 wb.check("27.13c", loss_d_13)'''
 
+MEASURED_13 = {"overshoot_13": ("float(np.mean([r['mean'][1] for r in RUNS_13['runs']]))",
+                                'lambda v: "A" if v < 3.5 else ("B" if v <= 4.5 else "C")',
+                                'label="moyenne après l\'epoch 1, cinq graines"'),
+               "steady_13": ('fr(min(min(r["std"][2:]) for r in RUNS_13["runs"]), 2) + " à " + fr(max(max(r["std"][2:]) for r in RUNS_13["runs"]), 2)',
+                             '"vrai" if all(1.0 <= v <= 1.5 for r in RUNS_13["runs"] for v in r["std"][2:]) else "faux"',
+                             'label="écart-type des epochs 2 à 10"'),
+               "loss_d_13": ("float(np.mean([r['loss_d'][-1] for r in RUNS_13['runs']]))",
+                             'lambda v: "A" if v < 0.6 else ("B" if v < 1.0 else "C")',
+                             'label="loss de D à l\'epoch 10"')}
+
 RECORD_13 = r'''wb.record("27.13a", "C", mistakes={"regarde la colonne « moyenne après l'epoch 1 » : le générateur est-il encore en chemin ?": "A",
                                    "la moyenne après l'epoch 1 tombe-t-elle entre 3,5 et 4,5 ?": "B"})
 wb.record("27.13b", False, mistakes={"regarde la colonne des écarts-types : restent-ils entre 1,0 et 1,5 ?": True})
 wb.record("27.13c", "C", mistakes={"la loss de D additionne deux termes de cross-entropy, chacun ln 2 à l'équilibre": "B",
                                    "0,5 est la sortie de D à l'équilibre, pas sa loss": "A"})'''
 
-GIVEN_15 = r'''# The book's experiment (§27.5): 10 000 points of a 2-D gaussian centred at (5, 5), standard deviation 1
+GIVEN_15 = r'''# The experiment of §27.5: 10 000 points of a 2-D gaussian centred at (5, 5), standard deviation 1
 DATA_2D = torch.tensor(np.random.default_rng(2715).normal(5.0, 1.0, size=(10_000, 2)), dtype=torch.float32)
-EPOCHS_15 = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13)                    # the panels of fig. 27.20
+EPOCHS_15 = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13)                    # the epochs drawn, one panel each
 Z_FIXED_15 = sample_noise(500, 4, torch.Generator().manual_seed(15), "uniform")
 
 
 def make_book_gan_15(seed=0):
-    """The networks of the book (§27.5): G: 4 -> 16 -> 2 (LeakyReLU of slope 0.1, nothing at the end); D: 2 -> 16 ->
+    """The networks of the experiment of §27.5 (a 2018 example): G: 4 -> 16 -> 2 (LeakyReLU of slope 0.1, nothing at the end); D: 2 -> 16 ->
     16 -> 1 (LeakyReLU 0.1, a logit at the end: BCEWithLogitsLoss puts the sigmoid in the loss)."""
     torch.manual_seed(seed)
     return mlp([4, 16, 2], slope=0.1), mlp([2, 16, 16, 1], slope=0.1)'''
@@ -1066,9 +1081,16 @@ EXPERIMENT_17 = r'''with checked("27.17"):
     print(f"D fort : D(G(z)) moyen à l'epoch 1 = {fr(d_fake_epochs_17[0], 3)}, à l'epoch 10 = {fr(d_fake_epochs_17[-1], 3)}")
     spread_17 = [max(s[e][1] for e in range(6, 11)) - min(s[e][1] for e in range(6, 11)) for s in (STATS_12, STATS_17)]
     print(f"variation de l'écart-type, epochs 6 à 10 : {fr(spread_17[0], 2)} (27.12) contre {fr(spread_17[1], 2)} (D fort)")
-wb.check("27.17a", d_fake_17)
-wb.check("27.17b", reach_17)
-wb.check("27.17c", steady_17)'''
+    wb.check("27.17a", d_fake_17)
+    wb.check("27.17b", reach_17)
+    wb.check("27.17c", steady_17)'''
+
+MEASURED_17 = {"d_fake_17": ("float(d_fake_epochs_17[0])", 'lambda v: "A" if v < 0.1 else ("B" if v <= 0.4 else "C")',
+                             'label="D(G(z)) moyen, epoch 1"'),
+               "reach_17": ("float(STATS_17[10][0])", 'lambda v: "vrai" if abs(v - 4) < 0.3 else "faux"',
+                            'label="moyenne générée à l\'epoch 10"'),
+               "steady_17": ("float(spread_17[1])", '"vrai" if spread_17[1] < spread_17[0] else "faux"',
+                             'label="variation de l\'écart-type (27.12 : " + fr(spread_17[0], 2) + ")"')}
 
 RECORD_17 = r'''wb.record("27.17a", "B", mistakes={"regarde D(G(z)) moyen à l'epoch 1 : le discriminateur fort rejette-t-il presque tous les faux ?": "A",
                                    "regarde D(G(z)) moyen à l'epoch 1 : est-il au-dessus de 0,4 ?": "C"})
@@ -1208,7 +1230,7 @@ EXPERIMENT_18 = r'''with checked("27.18"):
     plt.show()'''
 
 TODO_19 = r'''def book_round_19(G, D, opt_g, opt_d, real, z_b, z_c, z_d, errors_only=True):
-    """One learning round of the book (§27.2.3), each step on a mini-batch, with the D of that moment:
+    """One learning round in four steps (the trap of §27.2.3), each step on a mini-batch, with the D of that moment:
     (a) the reals go to D: D learns (label 1) from those it calls fake (logit < 0);
     (b) G(z_b) goes to D: G learns (label 1, through D, only opt_g steps) from the fakes D calls fake (logit < 0);
     (c) G(z_c), detached, goes to D: D learns (label 0) from the fakes it calls real (logit >= 0);
@@ -1220,7 +1242,7 @@ TODO_19 = r'''def book_round_19(G, D, opt_g, opt_d, real, z_b, z_c, z_d, errors_
     raise NotImplementedError("book_round_19")'''
 
 SOLUTION_19 = r'''def book_round_19(G, D, opt_g, opt_d, real, z_b, z_c, z_d, errors_only=True):
-    """One learning round of the book (§27.2.3), each step on a mini-batch, with the D of that moment:
+    """One learning round in four steps (the trap of §27.2.3), each step on a mini-batch, with the D of that moment:
     (a) the reals go to D: D learns (label 1) from those it calls fake (logit < 0);
     (b) G(z_b) goes to D: G learns (label 1, through D, only opt_g steps) from the fakes D calls fake (logit < 0);
     (c) G(z_c), detached, goes to D: D learns (label 0) from the fakes it calls real (logit >= 0);
@@ -1336,8 +1358,8 @@ GIVEN_19 = r'''def run_19(kind, seed=0, n_epochs=10):
     return np.array(w1), generate(G, Z_FIXED_15)'''
 
 EXPERIMENT_19 = r'''with checked("27.19"):
-    KINDS_19 = {"standard": "boucle standard", "book": "round du livre (erreurs seules)",
-                "book_all": "round du livre (tous les échantillons)"}
+    KINDS_19 = {"standard": "boucle standard", "book": "round en quatre temps (erreurs seules)",
+                "book_all": "round en quatre temps (tous les échantillons)"}
     results_19 = {}
     for kind_19 in KINDS_19:
         start_19 = time.perf_counter()
@@ -1567,12 +1589,12 @@ EXPERIMENT_20 = r'''with checked("27.20"):
     _ = digit_report(G_20, CLF_MNIST, title=f"G_20 après {EPOCHS_20} epochs")'''
 
 TODO_21 = r'''def make_gildenblat_21(nz=NZ, width=16, hidden=256):
-    """The book's DCGAN (§27.6, from Gildenblat, 2016), scaled down: returns (G, D), G: (N, nz) -> (N, 1, 28, 28) in
+    """A DCGAN of 2016 (Gildenblat), scaled down: returns (G, D), G: (N, nz) -> (N, 1, 28, 28) in
     [-1, 1], D: (N, 1, 28, 28) -> (N, 1) logits. See the contract of the statement."""
     raise NotImplementedError("make_gildenblat_21")'''
 
 SOLUTION_21 = r'''def make_gildenblat_21(nz=NZ, width=16, hidden=256):
-    """The book's DCGAN (§27.6, from Gildenblat, 2016), scaled down: returns (G, D), G: (N, nz) -> (N, 1, 28, 28) in
+    """A DCGAN of 2016 (Gildenblat), scaled down: returns (G, D), G: (N, nz) -> (N, 1, 28, 28) in
     [-1, 1], D: (N, 1, 28, 28) -> (N, 1) logits. See the contract of the statement."""
     G = nn.Sequential(
         nn.Linear(nz, hidden), nn.Tanh(),
@@ -1598,22 +1620,22 @@ CHECK_21 = r'''with checked("27.21"):
         same("27.21", "le nombre de paramètres de D", n_params(D_c), 415_169)
         kinds_c = [type(m).__name__ for m in [*G_c.modules(), *D_c.modules()]]
         verdict("27.21", "Upsample" in kinds_c and "MaxPool2d" in kinds_c and "ConvTranspose2d" not in kinds_c,
-                "suréchantillonnage dans G, max-pooling dans D, comme dans le livre.",
-                "le modèle du livre agrandit par Upsample et réduit par MaxPool2d, sans convolution transposée.")'''
+                "suréchantillonnage dans G, max-pooling dans D, comme dans le modèle de 2016.",
+                "le modèle de 2016 agrandit par Upsample et réduit par MaxPool2d, sans convolution transposée.")'''
 
 EXPERIMENT_21 = r'''with checked("27.21"):
-    # The book's model, trained exactly like G_20 (Adam 2e-4, β1 = 0.5, same epochs, same seed)
+    # The 2016 model, trained exactly like G_20 (Adam 2e-4, β1 = 0.5, same epochs, same seed)
     EPOCHS_20 = 3 if FAST_MODE else 15
     torch.manual_seed(20)
     G_21, D_21 = make_gildenblat_21()
     start_21 = time.perf_counter()
     history_21 = train_gan_12(G_21, D_21, X_MNIST, EPOCHS_20, batch_size=64, lr_g=2e-4, lr_d=2e-4, seed=20)
     SECONDS_21 = (time.perf_counter() - start_21) / EPOCHS_20
-    show_digits(sample_images(G_21, 30, seed=0), title=f"modèle du livre, après {EPOCHS_20} epochs")
-    _ = digit_report(G_21, CLF_MNIST, title="livre   ")
+    show_digits(sample_images(G_21, 30, seed=0), title=f"modèle de 2016, après {EPOCHS_20} epochs")
+    _ = digit_report(G_21, CLF_MNIST, title="2016    ")
 if need("27.21", "G_20", "G_21"):
     print(f"{'':28s} {'paramètres G + D':>17s} {'s par epoch':>12s}")
-    for name_21, G_x, D_x, sec_x in (("Radford (27.20)", G_20, D_20, SECONDS_20), ("livre (Gildenblat)", G_21, D_21, SECONDS_21)):
+    for name_21, G_x, D_x, sec_x in (("Radford (27.20)", G_20, D_20, SECONDS_20), ("2016 (Gildenblat)", G_21, D_21, SECONDS_21)):
         print(f"{name_21:28s} {n_params(G_x) + n_params(D_x):17,d} {fr(sec_x, 1):>12s}")
     _ = digit_report(G_20, CLF_MNIST, title="Radford")'''
 
@@ -1673,7 +1695,7 @@ EXPERIMENT_23 = r'''with checked("27.23"):
                ("G_20 après 1 epoch", fid_23(G_first_23, CLF_MNIST, REAL_FEATS)),
                (f"G_20 après {EPOCHS_20} epochs", fid_23(G_20, CLF_MNIST, REAL_FEATS))]
     if "G_21" in globals():
-        rows_23.append((f"G_21, le modèle du livre, après {EPOCHS_20} epochs", fid_23(G_21, CLF_MNIST, REAL_FEATS)))
+        rows_23.append((f"G_21, le modèle de 2016, après {EPOCHS_20} epochs", fid_23(G_21, CLF_MNIST, REAL_FEATS)))
     for name_23, value_23 in rows_23:
         print(f"{name_23:48s} distance de Fréchet {value_23:9.2f}")
     print("\nLa même mesure de G_20 avec moins d'images générées (et toujours les 2 000 images de référence) :")
@@ -2169,7 +2191,17 @@ CHECK_28 = r'''with checked("27.28"):
         if seconds_28 > MAX_SECONDS_28:
             print(f"❌ Ex 27.28 : l'entraînement a duré plus de {MAX_SECONDS_28} s.")
         elif public_28 > GOAL_28:
-            print(f"❌ Ex 27.28 : il faut descendre à {fr(GOAL_28, 2)} sur les images publiques avant de révéler le jeu caché.")
+            challenge_report("27.28", "distance de Fréchet publique", public_28, GOAL_28, higher_is_better=False, digits=2,
+                             params={**{f"G.{k}": n_params(m) for k, m in G_28.named_children()},
+                                     **{f"D.{k}": n_params(m) for k, m in D_28.named_children()}},
+                             hints=[(seconds_28 < 0.5 * MAX_SECONDS_28,
+                                     f"ton entraînement n'a pris que {seconds_28:.0f} s sur les {MAX_SECONDS_28} permises : "
+                                     "plus d'epochs, ou plus d'images par epoch"),
+                                    "les deux réseaux n'ont pas besoin du même learning rate (TTUR, fiche §27.7)",
+                                    "regarde les classes générées (digit_report avec CLF_FASHION) : une classe absente "
+                                    "pèse lourd dans la distance"],
+                             see="27.20, 27.23")
+            print(f"   (le jeu caché ne se révèle qu'une fois l'objectif {fr(GOAL_28, 2)} atteint sur les images publiques)")
         else:
             REVEALED_28 = globals().setdefault("REVEALED_28", fid_23(G_28, CLF_FASHION, HIDDEN_FEATS_28, n=2000, seed=2828))
             print(f"jeu caché (révélé une fois par session ; un nouvel essai affiche la même valeur) : {fr(REVEALED_28, 2)}")
@@ -2216,7 +2248,7 @@ def _record_14() -> str:
     return ("wb.record(\"27.14a\", \"D\", mistakes={\"cet entraînement finit à l'équilibre : cherche celui où d_real reste haut et d_fake bas\": \"C\",\n"
             "                                   \"les courbes de cet entraînement finissent à l'équilibre : D ne domine pas\": \"B\",\n"
             "                                   \"ses courbes approchent de l'équilibre : cherche celui où l'écart reste grand\": \"A\"})\n"
-            f"wb.record(\"27.14b\", {plateau}, decimals=1, mistakes={{\"c'est la loss de G, lis la courbe loss_d\": 0.7, \"c'est la valeur « idéale » du livre, pas ce que montre la courbe\": 0.5}})\n"
+            f"wb.record(\"27.14b\", {plateau}, decimals=1, mistakes={{\"c'est la loss de G, lis la courbe loss_d\": 0.7, \"0,5 est la sortie de D à l'équilibre, pas ce que montre la courbe de loss\": 0.5}})\n"
             f"wb.record(\"27.14c\", {d_fake}, decimals=1, mistakes={{\"c'est d_real, pas d_fake\": {round(1 - d_fake, 1)}, \"lis la courbe d_fake de D à la fin, pas au début\": 0.0}})\n"
             "wb.record(\"27.14d\", False, mistakes={\"regarde l'entraînement B : ses courbes sont à l'équilibre ; ses échantillons le sont-ils ?\": True})")
 
@@ -2248,16 +2280,118 @@ def _r13_ok() -> None:
         assert abs(run["loss_d"][-1] - 2 * 0.6931) < 0.1, run["seed"]
 
 
-PART_A = Part("A", "Des GAN jouets : une gaussienne 1D, le nuage du livre, et ce qui peut mal tourner",
+# ---------------------------------------------------------------------------
+# V7: the opening, the manipulation of the optimal discriminator, the midway review, part 0 at the end
+# ---------------------------------------------------------------------------
+TEASER = r'''# Opening (provided, nothing to write): a small DCGAN trained in advance draws digits that nobody wrote, from 16
+# draws of noise (data/precomputed/ch27/, written by tools/chapters/precompute_ch27.py: never trained in this cell)
+import matplotlib.pyplot as plt
+import numpy as np
+
+_dcgan = np.load(wb.repo_root() / "data" / "precomputed" / "ch27" / "dcgan.npz")
+fig, axes = plt.subplots(2, 16, figsize=(10.5, 1.9))
+for i, (key, name) in enumerate((("epoch1", "après 1 epoch"), ("last", f"après {int(_dcgan['n_epochs'])} epochs"))):
+    for j, ax in enumerate(axes[i]):
+        ax.imshow(_dcgan[key][j], cmap="gray", vmin=0, vmax=255)
+        ax.axis("off")
+    axes[i, 0].set_title(name, fontsize=9, loc="left")
+fig.suptitle("les mêmes 16 bruits donnés au générateur d'un DCGAN, qui n'a jamais vu une seule vraie image", fontsize=10)
+plt.tight_layout()
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un réseau qui n'a **jamais vu** une seule vraie image dessine des chiffres : il reçoit 64 nombres tirés "
+               "au hasard et rend une image de 28 × 28. Tout ce qu'il sait des chiffres lui est arrivé par un second "
+               "réseau, le discriminateur, entraîné à le démasquer. Les poids ont été calculés à l'avance (une "
+               "minute sur un CPU).\n\n"
+               "*Compare les deux lignes : les mêmes bruits, après une epoch (des taches) puis à la fin (des "
+               "chiffres, et pas toujours les mêmes).*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la boucle d'entraînement (27.12), ce DCGAN "
+               "(27.20) et la mesure qui le juge, ta distance de Fréchet (27.22, 27.23)."),
+            code(TEASER)]
+
+
+DSTAR_MD = ("#### 🎛️ Manipulation : le discriminateur optimal (rien à écrire)\n\n"
+            "Les données de 27.12, $p_{\\text{data}} = \\mathcal{N}(4 ;\\, 1{,}25^2)$ (en bleu), restent fixes ; tu "
+            "déplaces ($\\mu_g$) et tu étires ($\\sigma_g$) la gaussienne du générateur, $p_g$ (tirets orange). En vert, "
+            "échelle de droite : le meilleur discriminateur possible, $D^*(x) = p_{\\text{data}} / (p_{\\text{data}} + "
+            "p_g)$ (fiche §27.4.4). Le titre donne la divergence de Jensen-Shannon et la loss de ce $D^*$, "
+            "$\\ln 4 - 2\\,\\mathrm{JS}$. *Amène $p_g$ sur $p_{\\text{data}}$ : $D^*$ devient la droite ½, JS tombe à 0 "
+            "et la loss de $D^*$ monte à $2\\ln 2 \\approx 1{,}386$, son maximum ; là où le générateur produit trop, la "
+            "courbe verte passe sous ½.*")
+
+DSTAR_CELL = r'''# 🎛️ Provided manipulation: the optimal discriminator between the data of 27.12 and a gaussian generator (computed)
+from wb import widgets as wbw
+
+X_DSTAR = np.linspace(-2.0, 10.0, 1201)
+
+
+def _normal_pdf(x, mu, sigma):
+    return np.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * math.sqrt(2 * math.pi))
+
+
+def _kl_on_grid(p, q, dx):
+    """KL(p || q) in nats for two densities sampled on the same grid (terms where p = 0 count for 0)."""
+    mask = p > 1e-300
+    return float(np.sum(p[mask] * np.log(p[mask] / q[mask])) * dx)
+
+
+def draw_dstar(ax, μ_g=1.0, σ_g=1.25):
+    """The two densities, D* = p_data / (p_data + p_g) on the right axis, JS and the loss of D* in the title."""
+    p_data, p_g = _normal_pdf(X_DSTAR, 4.0, 1.25), _normal_pdf(X_DSTAR, μ_g, σ_g)
+    total = p_data + p_g
+    d_star = np.where(total > 1e-12, p_data / np.maximum(total, 1e-300), np.nan)   # undefined where nothing lives
+    dx = X_DSTAR[1] - X_DSTAR[0]
+    m = 0.5 * total
+    js = 0.5 * (_kl_on_grid(p_data, m, dx) + _kl_on_grid(p_g, m, dx))
+    ax.plot(X_DSTAR, p_data, color=wb.plot.CATEGORICAL[0], lw=2, label="données")
+    ax.plot(X_DSTAR, p_g, color=wb.plot.CATEGORICAL[1], lw=2, ls="--", label="générateur")
+    ax.set_xlim(-2, 10)
+    ax.set_ylim(0, 0.7)
+    ax.set_xlabel("x")
+    ax.legend(fontsize=7.5, loc="upper left", frameon=False)
+    right = ax.twinx()
+    right.plot(X_DSTAR, d_star, color=wb.plot.CATEGORICAL[2], lw=2)
+    right.axhline(0.5, color=wb.plot.TEXT_MUTED, ls=":", lw=1)
+    right.set_ylim(0, 1.05)
+    right.set_yticks([0, 0.5, 1], ["0", "½", "1"])
+    right.grid(False)
+    ax.set_title(f"JS = {fr(js, 3)} nat · loss de D* = {fr(math.log(4) - 2 * js, 3)}", fontsize=9)
+
+
+wbw.explore(draw_dstar, vary="μ_g", grid={"μ_g": [1.0, 2.5, 4.0, 6.0]}, μ_g=(-1.0, 9.0, 0.25), σ_g=(0.3, 3.0, 0.05))
+plt.show()'''
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Ta boucle tourne, tu sais lire ses courbes et tu as vu ce qui la casse ; reste le passage aux images. "
+               "Avant la partie B : 1) un commit de `mon_travail/` (« ch27 : GAN jouets ») ; 2) les flashcards du "
+               "jour ; 3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin de notebook.")]
+
+
+def part0_cells(kind: str) -> list:
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 27.", "**27.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+PART_A = Part("A", "Des GAN jouets : une gaussienne 1D, un nuage 2D, et ce qui peut mal tourner",
               "Des GAN minuscules, qui s'entraînent en quelques secondes : de quoi voir chaque mécanisme en détail. Tu "
               "écris d'abord ta mesure (la distance de Wasserstein 1D, dans ta librairie), puis la boucle d'entraînement "
               "standard, que tout le reste du chapitre réutilise. Ensuite : lire les courbes, refaire l'expérience du "
-              "livre, déboguer, et tester trois affirmations du livre (le discriminateur fort, la loss, le round en "
-              "quatre temps).",
+              "nuage 2D, déboguer, et tester trois idées reçues (le discriminateur fort, la loss saturante, le round "
+              "en quatre temps, ce dernier facultatif).",
               given=GIVEN_A, exercises=[
     Ex("27.11", "🔨", 1, 15, "Distance de Wasserstein 1D entre deux échantillons",
        "écrire dans ta librairie la distance de Wasserstein entre deux échantillons 1D, la mesure qui suivra tes GAN jouets.",
-       "ch. 2 (fonction de répartition empirique) · fiche « Au-delà du livre : mesurer un générateur »", thread="gaussienne 1D", tracks="M, C",
+       "ch. 2 (fonction de répartition empirique) · fiche §27.8 (mesurer un générateur)", thread="gaussienne 1D", tracks="M, C",
        mylearn="gen_metrics.py",
        body=mylearn_howto() + "\n\n" + COMMON_GEN + r"""
 
@@ -2290,7 +2424,7 @@ Dans tes notes : pourquoi `D(fake.detach())` à l'étape de $D$, mais `D(fake)` 
     Ex("27.13", "🔮", 2, 15, "Prédire la moyenne et l'écart-type générés au fil des epochs",
        "prédire comment la distribution générée rejoint la cible, avant de le voir sur cinq graines.",
        "Ex 27.12 · ✏️ 27.4 · fiche §27.5", thread="gaussienne 1D", tracks="R, C",
-       body=r"""Le générateur de 27.12 part d'une sortie presque constante, près de 0 ; la cible est centrée en 4, d'écart-type 1,25. Le livre décrit, pour son nuage 2D, une trajectoire qui « dépasse » le centre avant de revenir. La cellule suivante charge les résultats de l'entraînement de 27.12 (la solution de référence) sur **cinq graines** : après chaque epoch, la moyenne et l'écart-type de 2 000 nombres générés, et les losses moyennes.
+       body=r"""Le générateur de 27.12 part d'une sortie presque constante, près de 0 ; la cible est centrée en 4, d'écart-type 1,25. La fiche (§27.5) décrit, pour un autre réglage, une trajectoire qui « dépasse » la cible avant de revenir. La cellule suivante charge les résultats de l'entraînement de 27.12 (la solution de référence) sur **cinq graines** : après chaque epoch, la moyenne et l'écart-type de 2 000 nombres générés, et les losses moyennes.
 
 **Avant d'exécuter**, écris tes trois prédictions dans la cellule suivante :
 a) la moyenne générée après l'epoch 1 : `"A"` sous 3,5 (encore en chemin), `"B"` entre 3,5 et 4,5, `"C"` au-dessus de 4,5 (au-delà de la cible) ;
@@ -2301,11 +2435,13 @@ La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont 
        given=GIVEN_13.replace("{RUNS13}", _packed(_runs13())), todo=TODO_13, solution=SOLUTION_13, hypothesis=True,
        record=RECORD_13,
        after=[("code", guarded(EXPERIMENT_13, ["overshoot_13", "steady_13", "loss_d_13"],
-                               "⏳ Ex 27.13 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex 27.13 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured=MEASURED_13)),
               ("md", "Dans tes notes : lesquelles de tes prédictions étaient justes ? Pourquoi un générateur qui part loin "
                      "de la cible peut-il la dépasser (pense au discriminateur qui, à l'epoch 1, n'a vu des faux que d'un "
                      "côté) ? L'écart-type continue de bouger alors que les losses sont à l'équilibre : qu'est-ce que cela "
-                     "dit de la loss comme mesure de qualité ?")]),
+                     "dit de la loss comme mesure de qualité ?"),
+              ("md", DSTAR_MD), ("code", DSTAR_CELL)]),
 
     Ex("27.14", "📈", 2, 15, "Lire les courbes d'un GAN : losses, D(x) et D(G(z))",
        "reconnaître sur des courbes un GAN à l'équilibre, un discriminateur qui domine et un entraînement trop lent ou trop rapide.",
@@ -2327,19 +2463,19 @@ La cellule d'après révèle ce que chaque entraînement produit vraiment, une f
                      "échantillons, et pourquoi son discriminateur ne s'en aperçoit-il pas (regarde les learning rates "
                      "révélés dans 05_solutions.md) ? Quelle mesure regarderais-tu en plus des losses ?")]),
 
-    Ex("27.15", "🎨", 2, 30, "Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21)",
-       "refaire l'expérience du livre sur un nuage gaussien 2D et tracer son évolution, epoch par epoch.",
-       "Ex 27.12 · fiche §27.5", thread="nuage 2D du livre", tracks="C",
-       body=r"""L'expérience du §27.5 : 10 000 points d'une gaussienne 2D de centre $(5, 5)$ et d'écart-type 1 (`DATA_2D`), les réseaux du livre (`make_book_gan_15` : un générateur 4 → 16 → 2 et un discriminateur 2 → 16 → 16 → 1, Leaky ReLU de pente 0,1), un bruit **uniforme** sur $[0, 1]^4$, des mini-batches de 32.
+    Ex("27.15", "🎨", 2, 30, "Reproduire l'apprentissage du nuage centré en (5, 5)",
+       "refaire une expérience classique sur un nuage gaussien 2D et tracer son évolution, epoch par epoch.",
+       "Ex 27.12 · fiche §27.5", thread="nuage 2D", tracks="C",
+       body=r"""L'expérience du §27.5 : 10 000 points d'une gaussienne 2D de centre $(5, 5)$ et d'écart-type 1 (`DATA_2D`), de petits réseaux (`make_book_gan_15` : un générateur 4 → 16 → 2 et un discriminateur 2 → 16 → 16 → 1, Leaky ReLU de pente 0,1), un bruit **uniforme** sur $[0, 1]^4$, des mini-batches de 32.
 
 Écris :
-- `train_book_15(seed, n_epochs)`, qui entraîne avec **ton** `train_gan_12` et garde les points générés à partir de `Z_FIXED_15` après les epochs de `EPOCHS_15` (0 à 10, puis 13, comme les panneaux de la fig. 27.20) ;
+- `train_book_15(seed, n_epochs)`, qui entraîne avec **ton** `train_gan_12` et garde les points générés à partir de `Z_FIXED_15` après les epochs de `EPOCHS_15` (0 à 10, puis 13) ;
 - `plot_clouds_15(snapshots, data)`, qui dessine un panneau par epoch, vrais et faux avec leurs ellipses (`add_ellipse`), sur les mêmes axes, et rend les moyennes et les écarts-types de chaque panneau (ceux de `np.std`, `ddof=0`, comme `add_ellipse`) ;
 - `plot_losses_15(history, steps_per_epoch)`, qui trace les losses moyennes par epoch avec les niveaux $\ln 2$ et $2\ln 2$, et rend les deux tableaux.
 
 La vérification compare les nombres rendus à un calcul indépendant, puis regarde si le nuage final a rejoint la cible.
 
-Dans tes notes : retrouves-tu la traînée de départ, le dépassement du centre et l'allongement que décrit le livre ? À quelle epoch ? À quelle valeur se stabilisent les deux losses, et que vaut le « 0,5 idéal » du livre en comparaison ?""",
+Dans tes notes : retrouves-tu la traînée de départ, le dépassement du centre et l'allongement que montre l'animation du §27.5 ? À quelle epoch ? À quelle valeur se stabilisent les deux losses, et que vaut le « 0,5 idéal » qu'on lit parfois (piège du §27.5) ?""",
        given=GIVEN_15, todo=TODO_15, check=CHECK_15, solution=SOLUTION_15 + "\n\n\n" + CHECK_15),
 
     Ex("27.16", "🐛", 2, 25, "Le GAN qui s'entraînait à l'envers",
@@ -2358,7 +2494,7 @@ Dans tes notes : pour chaque erreur, ce qu'elle fait au calcul (quel gradient va
     Ex("27.17", "🔮", 2, 15, "Prédire l'effet d'un discriminateur trop fort",
        "prédire ce que devient l'entraînement quand le discriminateur apprend dix fois plus vite que le générateur.",
        "Ex 27.12 · fiche §27.5, §27.7", thread="gaussienne 1D", tracks="C",
-       body=r"""Le livre dit qu'il faut un discriminateur « plus puissant » que le générateur, puis que si l'un des deux progresse trop vite, l'autre ne rattrape jamais. On refait l'entraînement de 27.12 (même graine, mêmes données), mais avec un learning rate de **$10^{-2}$ pour $D$** (dix fois celui de $G$), et l'on compare.
+       body=r"""On lit souvent qu'il faut un discriminateur « plus puissant » que le générateur, et aussi que si l'un des deux progresse trop vite, l'autre ne rattrape jamais. On refait l'entraînement de 27.12 (même graine, mêmes données), mais avec un learning rate de **$10^{-2}$ pour $D$** (dix fois celui de $G$), et l'on compare.
 
 **Avant d'exécuter**, écris tes trois prédictions dans la cellule suivante :
 a) avec ce discriminateur fort, la valeur moyenne de $D(G(\mathbf{z}))$ pendant la **première** epoch : `"A"` sous 0,1, `"B"` de 0,1 à 0,4, `"C"` au-dessus de 0,4 ;
@@ -2368,7 +2504,8 @@ c) de l'epoch 6 à l'epoch 10, l'écart-type généré varie-t-il **moins** (éc
 La cellule d'expérience entraîne le GAN (quelques secondes) avec ton `train_gan_12`, une fois tes prédictions écrites.""",
        todo=TODO_17, solution=SOLUTION_17, hypothesis=True, record=RECORD_17,
        after=[("code", guarded(EXPERIMENT_17, ["d_fake_17", "reach_17", "steady_17"],
-                               "⏳ Ex 27.17 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex 27.17 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured=MEASURED_17)),
               ("md", "Dans tes notes : lesquelles de tes prédictions étaient justes ? Avec la loss non saturante, que "
                      "reçoit le générateur quand $D$ repère bien les faux (∂ 27.6) ? Qu'est-ce qui pourrait, au "
                      "contraire, rendre un discriminateur fort vraiment nuisible (🔬 27.18) ? Le WGAN fait cinq pas du "
@@ -2389,14 +2526,14 @@ Dans tes notes : quel rapport entre les deux normes, et comment le relier à $D(
        todo=TODO_18, check=CHECK_18, solution=SOLUTION_18 + "\n\n\n" + CHECK_18,
        after=[("code", GIVEN_18), ("code", EXPERIMENT_18)]),
 
-    Ex("27.19", "🔬", 3, 40, "Le round en quatre temps du livre contre la boucle standard",
-       "programmer le round d'apprentissage du livre et le comparer à la boucle standard sur le nuage 2D.",
-       "Ex 27.12 · Ex 27.15 · 27.Q4 · fiche §27.2.3 (encadré ⚠️)", thread="nuage 2D du livre", tracks="C",
-       body=r"""Le livre (§27.2.3, §27.4.3) entraîne en rounds de quatre étapes, où chaque réseau n'apprend que des **erreurs** : (a) $D$ apprend des vrais qu'il prend pour des faux ; (b) $G$ apprend des faux que $D$ repère ; (c) $D$ apprend des faux qui le dupent ; (d) comme (b). La fiche affirme que ce n'est pas l'algorithme standard. On teste.
+    Ex("27.19", "🔬", 3, 40, "Le round en quatre temps contre la boucle standard",
+       "programmer le round d'apprentissage en quatre temps et le comparer à la boucle standard sur le nuage 2D.",
+       "Ex 27.12 · Ex 27.15 · 27.Q4 · fiche §27.2.3 (piège classique)", thread="nuage 2D", tracks="C",
+       body=r"""Un schéma qu'on trouve encore dans des cours (§27.2.3, piège classique) entraîne en rounds de quatre étapes, où chaque réseau n'apprend que des **erreurs** : (a) $D$ apprend des vrais qu'il prend pour des faux ; (b) $G$ apprend des faux que $D$ repère ; (c) $D$ apprend des faux qui le dupent ; (d) comme (b). La fiche affirme que ce n'est pas l'algorithme standard. On teste.
 
 Écris `book_round_19(G, D, opt_g, opt_d, real, z_b, z_c, z_d, errors_only=True)` selon sa docstring : chaque étape choisit ses échantillons avec le $D$ du moment (logit $< 0$ : « faux » ; $\ge 0$ : « vrai »), sa loss est la cross-entropy **sommée** sur les échantillons choisis puis divisée par la taille du mini-batch, et une étape qui ne choisit rien ne fait rien. Avec `errors_only=False`, chaque étape prend tous ses échantillons.
 
-La vérification essaie ta fonction sur deux discriminateurs extrêmes (qui répondent « vrai » à tout, ou « faux » à tout). L'expérience (`run_19`, une trentaine de secondes) entraîne les réseaux du livre sur `DATA_2D` 10 epochs de trois façons : la boucle standard (ton `gan_step_12`), le round du livre (erreurs seules), et le même round sur tous les échantillons ; elle suit la distance de Wasserstein (ta fonction, moyennée sur $x$ et $y$) et montre les nuages finaux.
+La vérification essaie ta fonction sur deux discriminateurs extrêmes (qui répondent « vrai » à tout, ou « faux » à tout). L'expérience (`run_19`, une trentaine de secondes) entraîne les réseaux de 27.15 sur `DATA_2D` 10 epochs de trois façons : la boucle standard (ton `gan_step_12`), le round en quatre temps (erreurs seules), et le même round sur tous les échantillons ; elle suit la distance de Wasserstein (ta fonction, moyennée sur $x$ et $y$) et montre les nuages finaux.
 
 Dans tes notes : lequel des trois apprend, lequel échoue, et comment ? Le problème vient-il de l'ordre des étapes (D, G, D, G) ou de la règle « n'apprendre que de ses erreurs » ? Que deviennent les gradients d'un faux bien classé, et que perd-on à les jeter ?""",
        todo=TODO_19, check=CHECK_19, solution=SOLUTION_19 + "\n\n\n" + CHECK_19,
@@ -2424,7 +2561,7 @@ def _calib28() -> dict:
 
 
 PART_B = Part("B", "DCGAN sur MNIST : construire, évaluer, conditionner, reprendre",
-              "Place aux images. Tu construis un DCGAN selon les règles de Radford, tu le compares au modèle du livre, "
+              "Place aux images. Tu construis un DCGAN selon les règles de Radford, tu le compares (si tu veux) à un modèle de 2016, "
               "puis tu écris la distance de Fréchet dans ta librairie pour **mesurer** tes générateurs sur les features "
               "d'un petit classifieur (un FID en miniature). Viennent ensuite l'effondrement de mode, provoqué puis "
               "soigné, le GAN conditionnel, l'espace latent, un checkpoint complet, et le défi sur Fashion-MNIST. La "
@@ -2445,9 +2582,9 @@ Dans tes notes : à quoi ressemblent les chiffres après une epoch, puis à la f
        todo=TODO_20, check=CHECK_20, solution=SOLUTION_20 + "\n\n\n" + CHECK_20, after=[("code", EXPERIMENT_20)]),
 
     Ex("27.21", "🔬", 3, 45, "Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford",
-       "construire le DCGAN du livre (2016) et le comparer à celui de Radford, entraîné de la même façon.",
+       "construire un DCGAN de 2016 et le comparer à celui de Radford, entraîné de la même façon.",
        "Ex 27.20 · fiche §27.6, §27.6.1", thread="MNIST", tracks="C",
-       body=r"""Le modèle du livre (fig. 27.22, d'après Gildenblat, 2016) enfreint presque toutes les règles de Radford : des tanh partout, un suréchantillonnage suivi d'une convolution au lieu d'une convolution transposée, du max-pooling dans le discriminateur, des couches denses cachées. On le réduit pour le CPU (largeurs divisées par 4, bruit de 64 au lieu de 100).
+       body=r"""Un modèle MNIST très diffusé en 2016 (d'après Gildenblat) enfreint presque toutes les règles de Radford : des tanh partout, un suréchantillonnage suivi d'une convolution au lieu d'une convolution transposée, du max-pooling dans le discriminateur, des couches denses cachées. On le réduit pour le CPU (largeurs divisées par 4, bruit de 64 au lieu de 100).
 
 **Contrat** : `make_gildenblat_21(nz=NZ, width=16, hidden=256)` rend `(G, D)` :
 - $G$ : une couche dense $n_z \to$ `hidden` (tanh), une couche dense vers $2w$ canaux de 7 × 7, une `nn.BatchNorm1d` (avant la mise en forme), une tanh, puis deux fois « suréchantillonnage × 2 (`nn.Upsample`), convolution de noyau 5 avec padding 2 » (vers $w$ canaux, puis 1 canal), chacune suivie d'une tanh. Avec les valeurs par défaut : **435 969** paramètres ;
@@ -2455,12 +2592,12 @@ Dans tes notes : à quoi ressemblent les chiffres après une epoch, puis à la f
 
 La cellule suivante l'entraîne **exactement** comme le DCGAN de 27.20 (même boucle, mêmes learning rates, mêmes epochs, même graine), puis compare la taille, le temps par epoch, les échantillons et les classes. 27.23 les comparera avec une mesure.
 
-Dans tes notes : lequel des deux produit les chiffres les plus nets après le même nombre d'epochs ? Lequel coûte le plus cher par epoch, et pourquoi (pense aux convolutions 5 × 5 à pleine résolution et aux couches denses) ? Le livre dit qu'appliquer les règles à un modèle déjà réglé l'a dégradé : qu'est-ce qui a changé ici pour que l'expérience soit juste ?""",
+Dans tes notes : lequel des deux produit les chiffres les plus nets après le même nombre d'epochs ? Lequel coûte le plus cher par epoch, et pourquoi (pense aux convolutions 5 × 5 à pleine résolution et aux couches denses) ? On raconte qu'appliquer les règles à ce modèle déjà réglé l'a dégradé : qu'est-ce qui a changé ici pour que l'expérience soit juste ?""",
        todo=TODO_21, check=CHECK_21, solution=SOLUTION_21 + "\n\n\n" + CHECK_21, after=[("code", EXPERIMENT_21)]),
 
     Ex("27.22", "🔨", 3, 35, "Distance de Fréchet entre deux gaussiennes (la formule du FID)",
        "écrire dans ta librairie la distance de Fréchet entre deux gaussiennes et entre deux ensembles de features.",
-       "ch. 12 (covariance, valeurs propres) · ch. 2 · fiche « Au-delà du livre » (encadré 🧮 sur la trace)", tracks="M, C",
+       "ch. 12 (covariance, valeurs propres) · ch. 2 · fiche §27.8 (encadré 🧮 sur la trace)", tracks="M, C",
        mylearn="gen_metrics.py",
        body=mylearn_howto() + "\n\n" + COMMON_GEN + r"""
 
@@ -2483,7 +2620,7 @@ Dans tes notes : pourquoi passer par les valeurs propres plutôt que par `scipy.
 
 **Contrat** : `fid_23(G, clf, real_feats, n=2000, seed=0)` génère $n$ images avec `sample_images(G, n, seed)`, calcule leurs features avec `features(clf, ...)` et rend leur distance de Fréchet à `real_feats`, avec **ta** `frechet_distance_from_features`.
 
-La vérification compare ta fonction à un calcul direct sur un générateur non entraîné. L'expérience mesure ensuite, sur la même échelle : 2 000 vraies images d'entraînement (le plancher), un réseau non entraîné (du bruit), le DCGAN de 27.20 après une epoch et à la fin, le modèle du livre de 27.21 ; puis le DCGAN final avec 200 à 2 000 images générées.
+La vérification compare ta fonction à un calcul direct sur un générateur non entraîné. L'expérience mesure ensuite, sur la même échelle : 2 000 vraies images d'entraînement (le plancher), un réseau non entraîné (du bruit), le DCGAN de 27.20 après une epoch et à la fin, le modèle de 2016 de 27.21 (facultatif : seulement si tu l'as entraîné) ; puis le DCGAN final avec 200 à 2 000 images générées.
 
 Dans tes notes : le classement correspond-il à ton jugement visuel de 27.20 et 27.21 ? Pourquoi les vraies images n'ont-elles pas une distance nulle ? Comment la distance varie-t-elle avec le nombre d'images générées, et que faut-il en conclure pour comparer deux FID publiés ? Pourquoi ce « FID » n'est-il pas comparable aux FID des articles ?""",
        todo=TODO_23, check=RELOAD + CHECK_23, solution=SOLUTION_23 + "\n\n\n" + CHECK_23, after=[("code", EXPERIMENT_23)]),
@@ -2505,7 +2642,7 @@ Dans tes notes : combien de modes chaque entraînement couvre-t-il, et que devie
 
     Ex("27.25", "📦", 3, 45, "Un GAN conditionnel : choisir le chiffre généré",
        "construire un GAN conditionnel qui génère le chiffre demandé, et vérifier avec le classifieur qu'il obéit.",
-       "Ex 27.20 · ch. 24 (embedding) · fiche « Au-delà du livre : le GAN conditionnel »", thread="MNIST", tracks="C",
+       "Ex 27.20 · ch. 24 (embedding) · fiche §27.9 (le GAN conditionnel)", thread="MNIST", tracks="C",
        body=r"""Un GAN conditionnel donne le label aux **deux** réseaux : le générateur reçoit $(\mathbf{z}, y)$, le discriminateur juge des couples (image, label), et une vraie image de 7 présentée avec le label 3 devient un faux.
 
 **Contrat**
@@ -2572,24 +2709,23 @@ PARTS: list = [PART_A, PART_B]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 27.Q1 à 27.Q10, 27.R1 à 27.R3, 27.1 à 27.4 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rocket = " 🚀" if ex.id in ("27.20", "27.21", "27.25", "27.28") else ""
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title}{rocket} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 27.Q1 à 27.Q10, 27.R1 à 27.R3, 27.1 à 27.4 | tes réponses courtes (en fin de notebook) | 🧠 🔁 ✏️ | "
+                "★ à ★★ | |")
     if kind == "exercise":
         title = "# 27 · Réseaux antagonistes génératifs (GAN) — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("La mise en bouche montre la destination, sans rien écrire ; la manipulation 🎛️ de la partie A aussi. "
+               "La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "
+               "papier. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » se notent dans la section « Notes sur le notebook » de ta copie "
                "de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`. 🚀 : en mode complet "
                "(`FAST_MODE = False`), l'entraînement est bien plus long (60 000 images, plus d'epochs) ; un GPU aide, "
-               "mais tout tourne sur CPU.\n\n"
+               "mais tout tourne sur CPU. Les exercices *facultatifs* (27.19, 27.21) se sautent sans dommage.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch27_gan/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 27`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
                "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
@@ -2606,7 +2742,7 @@ def objectives_cell() -> list:
     return [md("## Objectifs et rappel express\n\n"
                "- Écrire en PyTorch la boucle d'entraînement d'un GAN (deux optimiseurs, `detach`, label 1 pour le "
                "générateur) et la faire tourner sur des données jouets, puis sur des images.\n"
-               "- Lire les courbes d'un GAN, déboguer une boucle fautive, tester des affirmations du livre.\n"
+               "- Lire les courbes d'un GAN, déboguer une boucle fautive, tester des idées reçues.\n"
                "- Construire un DCGAN et un GAN conditionnel, et les **mesurer** avec tes distances de Wasserstein et "
                "de Fréchet (`mylearn.gen_metrics`).\n\n"
                "**Rappel express.** $L_D = -\\ln D(\\mathbf{x}) - \\ln(1 - D(G(\\mathbf{z})))$ (moyennes sur le "
@@ -2632,18 +2768,21 @@ def footer_cells(kind: str) -> list:
                "2. Sais-tu dire ce que valent les losses à l'équilibre, et pourquoi elles ne mesurent pas la qualité ?\n"
                "3. Sais-tu reconnaître un effondrement de mode, le mesurer et proposer un remède ?\n\n"
                "**Pour aller plus loin** : le tutoriel de Goodfellow (2016) et le tutoriel DCGAN de PyTorch, cités "
-               "dans la fiche. La suite : le ch. 28, le transfert de style, puis le bonus B5 sur la diffusion, où ta "
-               "distance de Fréchet resservira.")]
+               "dans la fiche. La suite, dans l'ordre 2026 : le bonus B5 sur la diffusion, où ta distance de Fréchet "
+               "resservira.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     cells += tools_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+        if part.key == "A":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
@@ -2651,8 +2790,8 @@ def build(kind: str) -> list:
 def main() -> int:
     _r13_ok()
     _p17_ok()
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

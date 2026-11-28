@@ -200,7 +200,7 @@ Mes calculs :
 - e) :
 
 
-### Ex 26.5 — Probabilités d'action : ε-greedy (standard et version du livre) et softmax
+### Ex 26.5 — Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax
 
 Mes calculs :
 

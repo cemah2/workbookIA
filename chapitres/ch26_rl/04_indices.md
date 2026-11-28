@@ -40,7 +40,7 @@ Dans l'exemple, les rôles sont inversés par rapport à l'intuition : celui qui
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'amie apprend : c'est l'agent ; nous jouons les ronds et donnons les récompenses : c'est l'environnement (B). Pour b), garde le plateau, les coups possibles, la récompense et la consigne de viser les grandes récompenses. Pour c), relis ce que le livre appelle les informations **privées** ; pour d), à quoi servent des coups interdits notés 0 ? Pour e), compte les cases vides.
+a) L'amie apprend : c'est l'agent ; nous jouons les ronds et donnons les récompenses : c'est l'environnement (B). Pour b), garde le plateau, les coups possibles, la récompense et la consigne de viser les grandes récompenses. Pour c), relis ce que le §26.3.1 appelle les informations **privées** ; pour d), à quoi servent des coups interdits notés 0 ? Pour e), compte les cases vides.
 
 </details>
 
@@ -112,7 +112,7 @@ Le retour actualisé pèse la récompense reçue $k$ pas plus tard par $\gamma^k
 </details>
 <details><summary>Indice 3</summary>
 
-a) $2 + 0 + 1 = 3$. Pour b), $2 + 0{,}5 \times 0 + 0{,}5^2 \times 1$ ; pour c), que valent les poids $\gamma^k$ pour $k \ge 1$ quand $\gamma = 0$ ? Pour d), relis l'encadré qui corrige le livre ; pour e), $1/(1 - 0{,}95)$.
+a) $2 + 0 + 1 = 3$. Pour b), $2 + 0{,}5 \times 0 + 0{,}5^2 \times 1$ ; pour c), que valent les poids $\gamma^k$ pour $k \ge 1$ quand $\gamma = 0$ ? Pour d), relis le piège du §26.3.7 ; pour e), $1/(1 - 0{,}95)$.
 
 </details>
 
@@ -125,12 +125,12 @@ Relis les §26.4, §26.5 et §26.5.1 de la fiche, et la figure de Flippers.
 </details>
 <details><summary>Indice 2</summary>
 
-Un plateau gagnant n'a que trois points, sur une ligne ou une colonne entière. Le L-learning **remplace** la valeur d'une case par le TFR de la dernière partie : une seule partie suffit à effacer ce qu'on savait.
+Un plateau gagnant n'a que trois points, sur une ligne ou une colonne entière. Le L-learning **remplace** la valeur d'une case par le retour total de la dernière partie : une seule partie suffit à effacer ce qu'on savait.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Trois points sur une ligne ou une colonne complète, les autres tuiles vides (B). Pour b), compte les lignes, puis les colonnes ; pour c), relis la règle de mise à jour ; pour d), relis ce que le livre montre après 3 000 puis 6 000 parties ; pour e), relis l'exemple où le camion allonge une partie.
+a) Trois points sur une ligne ou une colonne complète, les autres tuiles vides (B). Pour b), compte les lignes, puis les colonnes ; pour c), relis la règle de mise à jour ; pour d), relis ce que le §26.5 dit du L-learning sans hasard ; pour e), relis l'exemple où le camion allonge une partie.
 
 </details>
 
@@ -358,7 +358,7 @@ a) L'action 2 est la troisième valeur de la ligne, 0,3 : $y = 0{,}2 + 0{,}9 \ti
 
 </details>
 
-### Ex 26.5 — Probabilités d'action : ε-greedy (standard et version du livre) et softmax ✏️
+### Ex 26.5 — Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -367,12 +367,12 @@ Relis le §26.6.2 de la fiche, son encadré ⚠️ et la figure des politiques.
 </details>
 <details><summary>Indice 2</summary>
 
-ε-greedy standard : chaque action reçoit $\varepsilon/|\mathcal{A}|$, la gloutonne reçoit en plus $1 - \varepsilon$. Version du livre : la gloutonne a $1 - \varepsilon$, les $|\mathcal{A}| - 1$ autres se partagent $\varepsilon$. Softmax : $p_i = e^{Q_i/\tau} / \sum_j e^{Q_j/\tau}$.
+ε-greedy standard : chaque action reçoit $\varepsilon/|\mathcal{A}|$, la gloutonne reçoit en plus $1 - \varepsilon$. Variante « parmi les autres » : la gloutonne a $1 - \varepsilon$, les $|\mathcal{A}| - 1$ autres se partagent $\varepsilon$. Softmax : $p_i = e^{Q_i/\tau} / \sum_j e^{Q_j/\tau}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1 - 0{,}2 + 0{,}2/4 = 0{,}85$. Pour b), $\varepsilon/4$ ; pour c) et d), la formule du livre de l'indice 2 ; pour e), $e^4 / (e^1 + e^2 + e^4 + e^0)$ ; pour f), divise d'abord les valeurs par 2 ; pour g), factorise $e^{10}$ au numérateur et au dénominateur ; pour h), $4 / (1 + 2 + 4 + 0)$.
+a) $1 - 0{,}2 + 0{,}2/4 = 0{,}85$. Pour b), $\varepsilon/4$ ; pour c) et d), la formule de la variante, dans l'indice 2 ; pour e), $e^4 / (e^1 + e^2 + e^4 + e^0)$ ; pour f), divise d'abord les valeurs par 2 ; pour g), factorise $e^{10}$ au numérateur et au dénominateur ; pour h), $4 / (1 + 2 + 4 + 0)$.
 
 </details>
 
@@ -474,7 +474,7 @@ Commence par « Quand on gagne une partie, on ne sait pas quels coups ont compt�
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré 💼 du §26.2, le §26.3.7 et la partie « Au-delà du livre » de la fiche.
+Relis l'encadré 💼 du §26.2, le §26.3.7 et le §26.11 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -586,7 +586,7 @@ Commence par « la descente de gradient suppose des exemples à peu près indép
 
 <details><summary>Indice 1</summary>
 
-Relis la partie « Au-delà du livre » de la fiche.
+Relis le §26.11 de la fiche (et B8, §208.7, pour le détail).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -658,7 +658,7 @@ def returns_to_go(rewards, gamma=1.0):
 
 </details>
 
-### Ex 26.15 — Reproduire les courbes d'actualisation (fig. 26.13-26.14) 🎨
+### Ex 26.15 — Reproduire les courbes d'actualisation 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -733,12 +733,12 @@ while frontier:
 
 <details><summary>Indice 1</summary>
 
-Relis le §26.5 de la fiche : jouer toute la partie, puis écrire les TFR.
+Relis le §26.5 de la fiche : jouer toute la partie, puis écrire les retours totaux.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pendant la partie, garde deux listes : les couples `(state, action)` joués et les récompenses. À la fin, `mylearn.rl.returns_to_go(rewards)` donne le TFR de chaque coup ; une boucle dans l'ordre des coups écrit chaque TFR dans sa case (le dernier passage gagne). Le tirage de la graine de `reset` et `tie_argmax(L[state], rng)` utilisent le même `rng`.
+Pendant la partie, garde deux listes : les couples `(state, action)` joués et les récompenses. À la fin, `mylearn.rl.returns_to_go(rewards)` donne le retour total de chaque coup ; une boucle dans l'ordre des coups écrit chaque retour dans sa case (le dernier passage gagne). Le tirage de la graine de `reset` et `tie_argmax(L[state], rng)` utilisent le même `rng`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -749,7 +749,7 @@ for _ in range(n_games):
     state, _ = env.reset(seed=int(rng.integers(2**31)))
     moves, rewards = [], []
     # play: action = tie_argmax(L[state], rng), step, append, stop at the end or after max_steps moves
-    # then: the TFR of each move (returns_to_go), written into its cell, in the order of the moves
+    # then: the total return of each move (returns_to_go), written into its cell, in the order of the moves
 ```
 
 </details>
@@ -1008,11 +1008,11 @@ for algorithm in ("q_learning", "sarsa"):
 
 </details>
 
-### Ex 26.30 — Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60) 🎨
+### Ex 26.30 — Reproduire les comparaisons au fil de l'entraînement 🎨
 
 <details><summary>Indice 1</summary>
 
-Le livre trace trois mesures en fonction du nombre de parties ; `train_in_stages_25` donne déjà les tables à chaque étape.
+On trace trois mesures en fonction du nombre de parties ; `train_in_stages_25` donne déjà les tables à chaque étape.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1058,7 +1058,7 @@ def sample(self, batch_size):
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré 💼 du §26.2 et le piratage de la récompense (« Au-delà du livre »).
+Relis l'encadré 💼 du §26.2 et le piratage de la récompense (§26.11).
 
 </details>
 <details><summary>Indice 2</summary>

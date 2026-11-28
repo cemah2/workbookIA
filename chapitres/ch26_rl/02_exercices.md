@@ -3,7 +3,7 @@
 > Écris tes réponses dans **ta copie** `mon_travail/ch26_rl/06_mes_reponses.md` (créée par `python tools/start_chapter.py 26`), jamais dans ce fichier : il est mis à jour par Claude.
 > Les réponses courtes des **quiz**, des **rappels** et des exercices ✏️ 26.1 à 26.6 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les dérivations ∂ 26.7 et 26.8, l'estimation 🧮 26.9, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
 > Formats de réponse : un nombre (`0.3` ou `"0,3"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"F"`), plusieurs lettres entre guillemets pour un choix multiple (`"AF"`).
-> Conventions du chapitre (fiche) : état $s$, action $a$, récompense $r$, état suivant $s'$, facteur d'actualisation $\gamma$, learning rate $\alpha$, taux d'exploration $\varepsilon$ ; ε-greedy et softmax ont leur définition **standard** (fiche §26.6.2), sauf quand un exercice demande la version du livre.
+> Conventions du chapitre (fiche) : état $s$, action $a$, récompense $r$, état suivant $s'$, facteur d'actualisation $\gamma$, learning rate $\alpha$, taux d'exploration $\varepsilon$ ; ε-greedy et softmax ont leur définition **standard** (fiche §26.6.2), sauf quand un exercice demande une variante.
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 🧮 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
 
@@ -16,34 +16,34 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 26.Q1 — Apprendre avec des récompenses : ni supervisé, ni non supervisé 🧠 ⏱️ 3 min
-*Fiche §26.1, §26.2 · livre §26.1, §26.2 · parcours R*
+*Fiche §26.1, §26.2 · parcours R*
 
 a) Ce qui distingue le RL de l'apprentissage supervisé : (A) il n'utilise pas de réseau de neurones ; (B) on ne donne pas la bonne action, seulement un signal qui dit si le résultat est bon ou mauvais ; (C) il n'a pas besoin de données ; (D) il ne marche que pour les jeux.
 b) Parmi ces problèmes, lesquels se posent naturellement en RL ? (A) régler la position d'attente des ascenseurs d'une tour au fil de la journée ; (B) reconnaître un chiffre manuscrit à partir de 60 000 images étiquetées ; (C) apprendre à un robot à marcher sans lui donner la suite des commandes ; (D) regrouper des clients en segments sans aucun label ; (E) jouer au backgammon contre un adversaire. Écris leurs lettres.
 c) Vrai ou faux : en RL, la récompense qui juge vraiment une action (gagner ou perdre la partie) arrive toujours juste après cette action.
 d) Vrai ou faux : le RL est un algorithme précis, comme les k plus proches voisins.
-e) Pour le livre, le RL cherche : (A) la réponse objectivement juste ; (B) la meilleure réponse qu'on puisse trouver pour le critère qu'on s'est donné ; (C) la réponse la plus rapide à calculer.
+e) Le RL cherche : (A) la réponse objectivement juste ; (B) la meilleure réponse qu'on puisse trouver pour le critère qu'on s'est donné ; (C) la réponse la plus rapide à calculer.
 
 ### 26.Q2 — Les quatre informations données à l'agent du morpion 🧠 ⏱️ 3 min
-*Fiche §26.2.1 · livre §26.2.1 · parcours R*
+*Fiche §26.2.1 · parcours R*
 
-a) Dans l'exemple du morpion du livre, qui joue le rôle de l'environnement ? (A) l'amie qui joue les croix ; (B) nous, qui jouons les ronds et donnons les récompenses ; (C) le plateau seul.
+a) Dans l'exemple du morpion du §26.2.1, qui joue le rôle de l'environnement ? (A) l'amie qui joue les croix ; (B) nous, qui jouons les ronds et donnons les récompenses ; (C) le plateau seul.
 b) Parmi ces informations, lesquelles l'agent reçoit-il à chaque tour ? (A) le plateau ; (B) la liste des coups possibles ; (C) la règle du jeu ; (D) une récompense ; (E) le nom du jeu ; (F) la consigne de chercher les plus grandes récompenses. Écris leurs lettres.
 c) Vrai ou faux : l'agent doit dire à l'environnement comment il choisit ses coups.
-d) Le livre propose une variante où l'agent peut proposer les neuf cases, même occupées. Son intérêt : (A) aller plus vite ; (B) que l'agent apprenne seul, par les récompenses, à éviter les coups interdits ; (C) rendre le jeu plus difficile pour l'environnement.
+d) Une variante laisse l'agent proposer les neuf cases, même occupées. Son intérêt : (A) aller plus vite ; (B) que l'agent apprenne seul, par les récompenses, à éviter les coups interdits ; (C) rendre le jeu plus difficile pour l'environnement.
 e) Sur un plateau de morpion où deux cases sont occupées, combien de coups sont permis ?
 
 ### 26.Q3 — État, actions, politique et informations privées 🧠 ⏱️ 3 min
-*Fiche §26.3, §26.3.1 · livre §26.3, §26.3.1 · parcours R*
+*Fiche §26.3, §26.3.1 · parcours R*
 
 a) Remets dans l'ordre les trois temps de la boucle : (A) l'environnement répond ; (B) l'agent se met à jour ; (C) l'agent choisit une action. Écris les lettres dans l'ordre.
 b) Une partie complète, du premier état au dernier, s'appelle : (A) une epoch ; (B) un épisode ; (C) une politique ; (D) une transition.
 c) La politique est : (A) la récompense moyenne ; (B) la règle qui associe une action à chaque état ; (C) la liste des états possibles ; (D) le plateau de départ.
-d) Vrai ou faux : dans le schéma du livre, c'est l'agent qui exécute l'action dans le monde.
+d) Vrai ou faux : dans la boucle de la carte du chapitre, c'est l'agent qui exécute l'action dans le monde.
 e) Vrai ou faux : l'état d'un jeu de société peut contenir autre chose que la position des pièces (l'argent de chacun, des cartes cachées).
 
 ### 26.Q4 — Réponse de l'environnement, épisode et agents libres ou déclenchés 🧠 ⏱️ 3 min
-*Fiche §26.3.2 à §26.3.4 · livre §26.3.2 à §26.3.4 · parcours R*
+*Fiche §26.3.2 à §26.3.4 · parcours R*
 
 a) Après une action, l'environnement renvoie : (A) une nouvelle politique ; (B) un nouvel état et une récompense ; (C) la meilleure action ; (D) la valeur Q de l'action.
 b) Un cuisinier attend la sonnerie de son minuteur, qui tourne de lui-même. Le cuisinier est (A) libre ou (B) déclenché ? Et le minuteur ? Écris les deux lettres, le cuisinier d'abord.
@@ -52,7 +52,7 @@ d) Vrai ou faux : le cas où agent et environnement sont tous deux déclenchés 
 e) Dans Gymnasium, que renvoie `env.step(action)` ? (A) `(state, reward)` ; (B) `(state, info)` ; (C) `(state, reward, terminated, truncated, info)` ; (D) `(reward, done)`.
 
 ### 26.Q5 — MDP, observabilité, attribution du crédit, exploration ou exploitation 🧠 ⏱️ 3 min
-*Fiche §26.3.5 · livre §26.3.5 · parcours R*
+*Fiche §26.3.5 · parcours R*
 
 a) La propriété de Markov dit que : (A) toutes les actions ont la même probabilité ; (B) l'état présent suffit pour prédire la suite, le passé n'apporte rien de plus ; (C) les récompenses sont toujours positives ; (D) l'environnement est déterministe.
 b) Une partie de poker où l'agent ne voit pas les cartes de ses adversaires est un environnement : (A) totalement observable ; (B) partiellement observable.
@@ -61,7 +61,7 @@ d) Vrai ou faux : une politique qui joue toujours l'action la mieux notée explo
 e) Le dilemme exploration-exploitation est le même que celui du ch. 11 : (A) la régression logistique ; (B) le bandit à bras multiples ; (C) le k-means.
 
 ### 26.Q6 — Retour total, retour actualisé et rôle de γ 🧠 ⏱️ 3 min
-*Fiche §26.3.6, §26.3.7 · livre §26.3.6, §26.3.7 · parcours R, M*
+*Fiche §26.3.6, §26.3.7 · parcours R, M*
 
 a) Une partie de trois coups reçoit les récompenses $(2, 0, 1)$. Son retour total.
 b) Le retour actualisé du premier coup, avec $\gamma = 0{,}5$.
@@ -70,16 +70,16 @@ d) Selon la fiche, $\gamma$ sert surtout à : (A) mesurer combien l'environnemen
 e) L'horizon effectif $1/(1-\gamma)$ pour $\gamma = 0{,}95$.
 
 ### 26.Q7 — Flippers et L-learning : pourquoi « lousy » ? 🧠 ⏱️ 3 min
-*Fiche §26.4, §26.5, §26.5.1 · livre §26.4, §26.5, §26.5.1 · parcours R*
+*Fiche §26.4, §26.5, §26.5.1 · parcours R*
 
 a) À Flippers, un plateau est gagnant quand : (A) toutes les tuiles montrent un point ; (B) exactement trois points forment une ligne ou une colonne complète, toutes les autres tuiles vides ; (C) trois points sont alignés, quelle que soit la direction.
 b) Combien de plateaux sont gagnants ?
-c) Le L-learning met à jour une case en : (A) faisant la moyenne de l'ancienne valeur et du TFR ; (B) remplaçant l'ancienne valeur par le TFR du coup ; (C) ajoutant la récompense immédiate.
-d) Vrai ou faux : selon le livre (fig. 26.23 à 26.26), sans le camion, le L-learning qui jouait en six coups deux plateaux faciles les joue en deux après 6 000 parties.
+c) Le L-learning met à jour une case en : (A) faisant la moyenne de l'ancienne valeur et du retour total du coup ; (B) remplaçant l'ancienne valeur par le retour total du coup ; (C) ajoutant la récompense immédiate.
+d) Vrai ou faux : sans le camion, le L-learning semble apprendre à bien jouer des plateaux faciles.
 e) Pourquoi le camion fait-il échouer le L-learning ? (A) il rend le jeu impossible à gagner ; (B) une seule partie malchanceuse efface la bonne valeur d'un coup ; (C) il change le nombre de tuiles.
 
 ### 26.Q8 — La mise à jour du Q-learning : α, γ et la valeur de l'état suivant 🧠 ⏱️ 3 min
-*Fiche §26.6, §26.6.1, §26.6.3 · livre §26.6, §26.6.1, §26.6.3 · parcours R, M*
+*Fiche §26.6, §26.6.1, §26.6.3 · parcours R, M*
 
 a) Dans la cible $r + \gamma \max_{a'} Q(s', a')$, le maximum est pris sur la ligne de : (A) l'état courant $s$ ; (B) l'état suivant $s'$ ; (C) l'état initial.
 b) Avec $\alpha = 0$, une mise à jour : (A) remplace la valeur par la cible ; (B) ne change rien ; (C) met la valeur à 0.
@@ -88,25 +88,25 @@ d) Vrai ou faux : le Q-learning attend la fin de l'épisode pour mettre la table
 e) $Q(s, a) = 0{,}4$, $r = 0$, $\gamma = 1$, $\max_{a'} Q(s', a') = 0{,}8$, $\alpha = 0{,}5$. La nouvelle valeur de $Q(s, a)$.
 
 ### 26.Q9 — ε-greedy ou softmax : vrai ou faux 🧠 ⏱️ 3 min
-*Fiche §26.6.2 · livre §26.6.2 · parcours R*
+*Fiche §26.6.2 · parcours R*
 
 a) Vrai ou faux : dans la définition standard d'ε-greedy, l'exploration tire une action parmi **toutes** les actions, la meilleure comprise.
 b) Avec ε-greedy standard, $\varepsilon = 0{,}1$ et 5 actions, la probabilité de jouer l'action gloutonne.
 c) Vrai ou faux : une softmax de grande température choisit presque toujours la meilleure action.
 d) Vrai ou faux : contrairement à ε-greedy, softmax explore surtout les actions dont la valeur est proche de la meilleure.
-e) La « softmax » du livre divise les valeurs par leur somme. Que donne-t-elle pour une ligne de zéros, celle de toute table au début ? (A) des probabilités égales ; (B) une division par zéro : elle n'est pas définie ; (C) toujours l'action 0.
+e) Une « softmax » de fortune divise les valeurs par leur somme (piège du §26.6.2). Que donne-t-elle pour une ligne de zéros, celle de toute table au début ? (A) des probabilités égales ; (B) une division par zéro : elle n'est pas définie ; (C) toujours l'action 0.
 
 ### 26.Q10 — Table initialisée à zéro : comment la valeur remonte et converge 🧠 ⏱️ 3 min
-*Fiche §26.6.4, §26.6.5 · livre §26.6.4, §26.6.5 · parcours R*
+*Fiche §26.6.4, §26.6.5 · parcours R*
 
 a) Au début de l'entraînement, la table Q vaut 0 partout et toutes les récompenses intermédiaires sont nulles. Les premières mises à jour : (A) laissent la table à 0 jusqu'à la première récompense non nulle ; (B) donnent des valeurs au hasard ; (C) font diverger la table.
 b) Après une première victoire, quelle case reçoit une valeur non nulle ? (A) toutes les cases de la partie ; (B) celle de la dernière action, qui a mené à la victoire ; (C) celle de la première action.
 c) Vrai ou faux : la valeur d'une victoire remonte la chaîne des états d'un pas par épisode environ, parce que chaque cible regarde l'état suivant.
 d) Les preuves de convergence du Q-learning demandent : (A) que chaque case soit visitée une infinité de fois, et un $\alpha$ qui décroît ; (B) un $\alpha$ égal à 1 ; (C) une politique purement gloutonne.
-e) Dans l'expérience du livre, combien de parties d'entraînement donnent les parties les plus courtes ? (A) 300 ; (B) 3 000 ; (C) 6 000.
+e) Dans l'expérience du §26.6.5, le Q-learning est mesuré après 300, 3 000 et 6 000 parties d'entraînement. Après combien les parties sont-elles les plus courtes ? (A) 300 ; (B) 3 000 ; (C) 6 000.
 
 ### 26.Q11 — SARSA contre Q-learning : l'action suivante réellement jouée 🧠 ⏱️ 3 min
-*Fiche §26.7 à §26.7.2 · livre §26.7 à §26.7.2 · parcours R*
+*Fiche §26.7 à §26.7.2 · parcours R*
 
 a) SARSA tient son nom de : (A) *State, Action, Reward, State, Action* ; (B) *Stochastic Approximation with Reward and Stable Actions* ; (C) son inventeur.
 b) Dans la cible de SARSA, $Q(s', a')$ est la valeur de : (A) la meilleure action de $s'$ ; (B) l'action $a'$ que la politique a choisie dans $s'$, et qui sera jouée ; (C) l'action jouée au pas précédent.
@@ -115,7 +115,7 @@ d) Vrai ou faux : quand l'action suivante choisie est l'action gloutonne, SARSA 
 e) Vrai ou faux : selon la fiche, SARSA est meilleur que le Q-learning dans tous les cas.
 
 ### 26.Q12 — Tables géantes, rejeu d'expérience, AlphaGo Zero et lancer de rayons 🧠 ⏱️ 4 min
-*Fiche §26.8 à §26.10 · livre §26.8 à §26.10 · parcours R*
+*Fiche §26.8 à §26.10 · parcours R*
 
 a) Combien de colonnes a la table Q d'un morpion 4 × 4 (une par action possible) ?
 b) Le deep RL remplace la table par : (A) un arbre de décision ; (B) un réseau de neurones qui reçoit l'état et rend une valeur par action ; (C) une table plus petite.
@@ -161,7 +161,7 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 Une partie de six coups, numérotés de 1 à 6, reçoit les récompenses $(1, 0, 0, 2, 0, 4)$ (la récompense du coup 6 est la dernière).
 
 a) La récompense totale de la partie.
-b) Le TFR du coup 3 : sa récompense et toutes celles qui suivent ($\gamma = 1$).
+b) Le retour total du coup 3 : sa récompense et toutes celles qui suivent ($\gamma = 1$).
 c) Le retour actualisé du coup 1 avec $\gamma = 0{,}5$, à 3 décimales.
 d) Le retour actualisé du coup 1 avec $\gamma = 0{,}9$, à 3 décimales.
 e) Le retour actualisé du coup 4 avec $\gamma = 0{,}9$, à 2 décimales.
@@ -182,7 +182,7 @@ e) Le nombre de codages d'un plateau de morpion 3 × 3, si chaque case est vide,
 f) Le nombre de cases de la table Q d'un morpion 4 × 4 (un codage par ligne, une colonne par case du plateau).
 g) Le nombre de chiffres de $3^{361}$, le nombre de codages d'un plateau de go 19 × 19 (prends $\log_{10} 3 \approx 0{,}47712$).
 
-Dans ta copie : le livre compte 9 colonnes pour le morpion 4 × 4. Combien de cases de trop ou de moins cela fait-il ? Pourquoi la plupart des codages de e) ne servent-ils à rien ?
+Dans ta copie : on trouve parfois 9 colonnes comptées pour le morpion 4 × 4. Combien de cases de trop ou de moins cela fait-il ? Pourquoi la plupart des codages de e) ne servent-ils à rien ?
 
 ### Ex 26.3 — Une mise à jour de Q-learning à la main ✏️ ★ ⏱️ 10 min
 **Objectif :** appliquer pas à pas la mise à jour du Q-learning, avec et sans état terminal.
@@ -211,20 +211,20 @@ c) La valeur du Q-learning (Ex 26.3 c) moins celle de SARSA, à 3 décimales.
 d) Vrai ou faux : si la politique avait choisi l'action 1, SARSA aurait donné la même valeur que le Q-learning.
 e) Lequel apprend la valeur de la politique qu'il suit, exploration comprise ? (A) le Q-learning ; (B) SARSA.
 
-### Ex 26.5 — Probabilités d'action : ε-greedy (standard et version du livre) et softmax ✏️ ★★ ⏱️ 20 min
-**Objectif :** calculer les probabilités de chaque action selon ε-greedy, standard ou du livre, et selon softmax.
+### Ex 26.5 — Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax ✏️ ★★ ⏱️ 20 min
+**Objectif :** calculer les probabilités de chaque action selon ε-greedy, standard ou dans sa variante, et selon softmax.
 **Prérequis :** fiche §26.6.2 · ch. 17 (softmax) · ch. 11 (ε-greedy) · **Parcours :** M
 
 Une ligne de la table compte quatre actions, de valeurs $Q = (1, 2, 4, 0)$. On prend $\varepsilon = 0{,}2$.
 
 a) ε-greedy **standard** : la probabilité de jouer l'action 2 (la gloutonne), à 2 décimales.
 b) ε-greedy standard : la probabilité de jouer l'action 0, à 2 décimales.
-c) La version du **livre** (l'exploration tire parmi les **autres** actions) : la probabilité de jouer l'action 2, à 2 décimales.
-d) La version du livre : la probabilité de jouer l'action 0, à 3 décimales.
+c) La variante où l'exploration tire parmi les **autres** actions (piège du §26.6.2) : la probabilité de jouer l'action 2, à 2 décimales.
+d) Cette variante : la probabilité de jouer l'action 0, à 3 décimales.
 e) Softmax de température $\tau = 1$ : la probabilité de jouer l'action 2, à 3 décimales.
 f) Softmax de température $\tau = 2$ : la probabilité de jouer l'action 2, à 3 décimales.
 g) Vrai ou faux : ajouter 10 à toutes les valeurs de la ligne change les probabilités de la softmax.
-h) La « softmax » du livre (les valeurs divisées par leur somme) : la probabilité de jouer l'action 2, à 3 décimales.
+h) La « softmax » de fortune (les valeurs divisées par leur somme) : la probabilité de jouer l'action 2, à 3 décimales.
 
 Dans ta copie : laquelle des deux ε-greedy explore le plus les mauvaises actions, et de combien ? Que donnerait h) si l'une des valeurs était négative ?
 
@@ -247,7 +247,7 @@ g) La limite de $Q(0)$ quand le nombre d'épisodes tend vers l'infini, à 2 déc
 
 h) Avec $\alpha = 1$ et une chaîne de 10 états non terminaux avant le but ($0 \to 1 \to \dots \to 9 \to 10$, l'état 10 terminal), le numéro du premier épisode à la fin duquel $Q(0)$ n'est plus nul.
 
-Dans ta copie : que changerait le fait de faire les mises à jour à rebours, de l'état 2 à l'état 0, à la fin de chaque épisode ? Quel algorithme du livre le fait déjà ?
+Dans ta copie : que changerait le fait de faire les mises à jour à rebours, de l'état 2 à l'état 0, à la fin de chaque épisode ? Quel algorithme de la fiche le fait déjà ?
 
 ### Ex 26.7 — Somme géométrique et horizon effectif de γ ∂ ★★ ⏱️ 20 min
 **Objectif :** démontrer la formule de la somme géométrique et en tirer l'horizon effectif d'un facteur d'actualisation.
@@ -259,7 +259,7 @@ Réponds dans ta copie.
 2. Des récompenses toutes égales à $r_{\max} > 0$, pour toujours. Montre que le retour actualisé vaut $\frac{r_{\max}}{1-\gamma}$. Pourquoi aucun retour actualisé de récompenses bornées par $r_{\max}$ ne peut-il le dépasser ?
 3. Calcule l'horizon effectif $\frac{1}{1-\gamma}$ pour $\gamma = 0{,}5$, $0{,}9$ et $0{,}99$.
 4. À partir de combien de pas $k$ le poids $\gamma^k$ passe-t-il sous $\frac{1}{2}$ ? Exprime $k$ avec des logarithmes, puis calcule-le pour $\gamma = 0{,}9$ et $\gamma = 0{,}99$.
-5. Avec le $\gamma = 0{,}2$ du livre, quelle part de sa valeur garde une récompense de victoire reçue 4 pas après le coup présent (son poids est $\gamma^4$) ? Et 6 pas après ? Que dit cela de la capacité de l'agent à préférer la victoire la plus proche ?
+5. Avec $\gamma = 0{,}2$ (le réglage du §26.6.5), quelle part de sa valeur garde une récompense de victoire reçue 4 pas après le coup présent (son poids est $\gamma^4$) ? Et 6 pas après ? Que dit cela de la capacité de l'agent à préférer la victoire la plus proche ?
 
 ### Ex 26.8 — Équation de Bellman : le point fixe que vise le Q-learning ∂ ★★★ ⏱️ 35 min
 **Objectif :** montrer que les valeurs optimales sont le point fixe de la mise à jour de Bellman, et le calculer sur un petit MDP.
@@ -296,7 +296,7 @@ Explique en cinq lignes au plus, à quelqu'un qui n'a jamais entendu parler de R
 
 ### Ex 26.11 — Quand l'agent optimise la mauvaise récompense ⚖️ ★★ ⏱️ 20 min
 **Objectif :** analyser des récompenses mal conçues et leurs conséquences, et proposer des garde-fous.
-**Prérequis :** fiche §26.2 (encadré 💼), §26.3.7, « Au-delà du livre » · **Parcours :** R
+**Prérequis :** fiche §26.2 (encadré 💼), §26.3.7, §26.11 · **Parcours :** R
 
 Réponds dans ta copie.
 
@@ -314,7 +314,7 @@ Lis V. Mnih et coll., « Human-level control through deep reinforcement learning
 1. Que reçoit le réseau en entrée, et que rend-il en sortie ? Combien de sorties pour un jeu à 18 actions, et pourquoi ce choix plutôt qu'une sortie unique par couple (état, action) ?
 2. Écris la cible de la loss du DQN avec les notations de la fiche. Quelle différence avec la cible du Q-learning tabulaire ? Qu'est-ce que le **réseau cible**, et quel problème règle-t-il ?
 3. Décris la mémoire de rejeu de l'article : sa taille, ce qu'elle contient, comment on y tire. Donne les deux raisons qu'avancent les auteurs pour l'utiliser.
-4. Comment $\varepsilon$ évolue-t-il pendant l'entraînement ? Comparez-le au conseil du livre.
+4. Comment $\varepsilon$ évolue-t-il pendant l'entraînement ? Compare-le à l'$\varepsilon = 0{,}1$ constant des exercices du chapitre.
 5. Pourquoi les récompenses sont-elles **écrêtées** entre −1 et 1 ? Qu'y perd-on ?
 6. Sur quels jeux le DQN reste-t-il faible, et pourquoi (pense à l'attribution du crédit et à l'exploration) ?
 
@@ -345,7 +345,7 @@ Réponds à voix haute en une minute, puis compare avec `05_solutions.md` : rép
 « Pourquoi le DQN a-t-il besoin d'une mémoire de rejeu et d'un réseau cible ? »
 
 ### 26.E5 — Qu'est-ce que le RLHF et pourquoi utilise-t-on le RL avec les LLM ? 💼 ★★ ⏱️ 10 min
-*Fiche, « Au-delà du livre : le RL et les modèles de langage » · parcours R*
+*Fiche §26.11 · parcours R*
 
 « Qu'est-ce que le RLHF, et pourquoi utilise-t-on l'apprentissage par renforcement pour entraîner les modèles de langage ? »
 
@@ -359,7 +359,7 @@ Ces exercices sont dans `03_notebook.ipynb`.
 |---|---|---|---|---|
 | 26.13 | Prendre en main gymnasium avec FrozenLake | 📦 | ★ | 15 |
 | 26.14 | Retours actualisés et retours à venir | 🔨 | ★★ | 30 |
-| 26.15 | Reproduire les courbes d'actualisation (fig. 26.13-26.14) | 🎨 | ★ | 15 |
+| 26.15 | Reproduire les courbes d'actualisation | 🎨 | ★ | 15 |
 | 26.16 | Prédire l'effet du camion sur la table L | 🔮 | ★ | 10 |
 | 26.17 | Flippers : la longueur optimale de chaque partie par recherche exhaustive | 🔬 | ★★ | 25 |
 | 26.18 | L-learning sur Flippers, sans puis avec camion | 🔬 | ★★★ | 40 |
@@ -374,7 +374,7 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 26.27 | α, γ, ε : balayage d'hyperparamètres sur Flippers bruité | 🔬 | ★★★ | 45 |
 | 26.28 | Prédire le chemin appris par SARSA et par Q-learning au bord de la falaise | 🔮 | ★ | 10 |
 | 26.29 | Q-learning contre SARSA sur Flippers et CliffWalking | 🔬 | ★★★ | 45 |
-| 26.30 | Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60) | 🎨 | ★★★ | 35 |
+| 26.30 | Reproduire les comparaisons au fil de l'entraînement (facultatif) | 🎨 | ★★★ | 35 |
 | 26.31 | Une mémoire de rejeu | 🔨 | ★★★ | 40 |
 | 26.32 | Concevoir la récompense : finale, pénalité par coup ou façonnée | 🔬 | ★★ | 30 |
 | 26.33 | Rejouer l'expérience pour apprendre avec moins d'épisodes | 🔬 | ★★★ | 35 |

@@ -380,7 +380,7 @@
   {
    "id": "27.Q4",
    "type": "🧠",
-   "title": "Le round d'apprentissage du livre en quatre temps",
+   "title": "Le round d'apprentissage en quatre temps",
    "stars": 1,
    "minutes": 3,
    "gpu": false,
@@ -873,7 +873,7 @@
   {
    "id": "27.15",
    "type": "🎨",
-   "title": "Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21)",
+   "title": "Reproduire l'apprentissage du nuage centré en (5, 5)",
    "stars": 2,
    "minutes": 30,
    "gpu": false,
@@ -956,7 +956,7 @@
   {
    "id": "27.19",
    "type": "🔬",
-   "title": "Le round en quatre temps du livre contre la boucle standard",
+   "title": "Le round en quatre temps contre la boucle standard",
    "stars": 3,
    "minutes": 40,
    "gpu": false,
@@ -972,7 +972,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "compare un schéma d'entraînement erroné à la boucle standard : le piège du §27.2.3 suffit à l'écarter"
   },
   {
    "id": "27.20",
@@ -1018,7 +1020,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "une architecture de 2016 contre les règles de Radford : de l'histoire, que 27.20 et 27.23 rendent inutile"
   },
   {
    "id": "27.22",

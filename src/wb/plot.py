@@ -460,6 +460,12 @@ def _env_image(env):
     pygame missing (``gymnasium[classic-control]``), or a text-only environment."""
     if getattr(env, "render_mode", None) != "rgb_array":
         return None
+    import os
+
+    os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        os.environ.setdefault("SDL_VIDEODRIVER", "dummy")     # no screen (Colab, a server): no SDL warning
+        os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
     try:
         import warnings
 
@@ -610,7 +616,8 @@ def episode_gif(env, policy, path, *, seed: int | None = 0, max_steps: int = 500
                 colors: int = 64) -> dict:
     """Play one episode of ``policy`` in ``env`` and write it as a looping GIF (+ the PNG of its last image).
 
-    ``policy(state) -> action`` (a greedy table policy, a function of the observation); the episode starts with
+    ``policy``: a function ``state -> action``, or an array of actions indexed by the state (the greedy policy of a
+    table, ``greedy_policy(Q)`` of ``mylearn.rl``); the episode starts with
     ``env.reset(seed=seed)`` and stops at ``terminated``, ``truncated`` or ``max_steps`` steps. The episode is
     played once, then replayed from the same seed to draw it (the environment must be deterministic given its
     seed and the actions, as gymnasium's are): one image every few steps, so that the GIF has at most
@@ -628,6 +635,11 @@ def episode_gif(env, policy, path, *, seed: int | None = 0, max_steps: int = 500
 
     plt = _plt()
     path = Path(path)
+    if not callable(policy):                         # an array of actions, one per state
+        table = np.asarray(policy)
+
+        def policy(state, _table=table):
+            return int(_table[state])
 
     def snap(step, total, note=""):
         fig = anim.new_figure(size)

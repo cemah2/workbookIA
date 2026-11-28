@@ -2588,7 +2588,7 @@ PART_A.intro = _replace(
 _BY_ID["26.13"].given = '''# Provided: the lake as Gymnasium draws it, and the walk ↓ ↓ → → ↓ → (the states it visits, without slipping)
 lake_13 = make_env("FrozenLake-v1", seed=0, is_slippery=False, render_mode="rgb_array")
 walk_states_13 = [0, 4, 8, 9, 10, 14, 15]            # state = 4 × row + column
-wb.plot.show_env(lake_13, walk_states_13, title="FrozenLake 4 × 4 : départ en haut à gauche, cadeau en bas à droite")
+wb.plot.show_env(lake_13, walk_states_13, title="la marche ↓ ↓ → → ↓ → sur le lac")
 plt.show()'''
 
 # ---- 🔮 26.16 and 26.28: a wrong prediction shows what was measured (AMÉLIORATIONS §2.12) ------------------------
@@ -2635,7 +2635,10 @@ _OLD_SHOW = '''def show_cliff_paths(paths):
 _NEW_SHOW = '''def show_cliff_paths(paths, title=None):
     """Draw CliffWalking as Gymnasium does (the cliff between the start S and the goal G) with one path per label."""
     cliff = make_env("CliffWalking-v1", seed=0, render_mode="rgb_array")
-    wb.plot.show_env(cliff, {f"{label} ({len(path) - 1} pas)": path for label, path in paths.items()}, title=title)
+    names = {"q_learning": "Q-learning", "sarsa": "SARSA"}
+    colours = [wb.plot.CATEGORICAL[0] if label == "sarsa" else wb.plot.CATEGORICAL[1] for label in paths]   # as in the sheet
+    wb.plot.show_env(cliff, {f"{names.get(label, label)} ({len(path) - 1} pas)": path for label, path in paths.items()},
+                     title=title, colors=colours)
     plt.show()'''
 _EX28.given = _replace(_EX28.given, _OLD_SHOW, _NEW_SHOW, "GIVEN_28")
 
@@ -2743,7 +2746,7 @@ def draw_alpha(ax, alpha=1.0, truck=0.2):
     ax.set_ylim(0, 1.1)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: fr(v, 1)))
     ax.set_xlabel("visites de la case")
-    ax.set_title(f"α = {fr(alpha, 2)} · écart-type final {fr(float(np.std(trace[100:])), 3)}", fontsize=9)
+    ax.set_title(f"écart-type des 100 dernières : {fr(float(np.std(trace[100:])), 3)}", fontsize=9)
 
 
 wbw.explore(draw_alpha, alpha=(0.02, 1.0, 0.02), truck=(0.0, 0.5, 0.05), vary="alpha",
@@ -2774,7 +2777,7 @@ def draw_policies(ax, epsilon=0.1, tau=0.2):
     p_soft /= p_soft.sum()
     rng = np.random.default_rng(0)                        # the same 1 000 draws for the same setting
     ax.axis("off")
-    for k, (p, name) in enumerate([(p_greedy, f"ε-greedy, ε = {fr(epsilon, 2)}"), (p_soft, f"softmax, τ = {fr(tau, 2)}")]):
+    for k, (p, name) in enumerate([(p_greedy, f"ε-greedy, ε = {fr(epsilon, 2)}"), (p_soft, "softmax")]):
         sub = ax.inset_axes([0.56 * k, 0.16, 0.42, 0.72])
         freq = np.bincount(rng.choice(n, 1000, p=p), minlength=n) / 1000
         sub.bar(range(n), p, color=wb.plot.CATEGORICAL[0], label="probabilité")
@@ -2783,7 +2786,7 @@ def draw_policies(ax, epsilon=0.1, tau=0.2):
         sub.set_ylim(0, 1)
         sub.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: fr(v, 1)))
         sub.set_title(name, fontsize=9)
-    sub.legend(fontsize=6.5, loc="upper left")
+    sub.legend(fontsize=6.5, loc="upper right")
 
 
 wbw.explore(draw_policies, epsilon=(0.0, 1.0, 0.05), tau=(0.01, 5.0), vary="tau", grid={"tau": [0.05, 0.2, 1.0, 5.0]},
@@ -2809,7 +2812,6 @@ cliff_e = make_env("CliffWalking-v1", seed=0, render_mode="rgb_array")
 def draw_cliff_epsilon(ax, epsilon=0.1):
     path = CLIFF_PATHS_E[epsilon]
     wb.plot.show_env(cliff_e, {f"SARSA, {len(path) - 1} pas": path}, ax=ax, colors=[wb.plot.CATEGORICAL[0]])
-    ax.set_title(f"ε = {fr(epsilon, 2)}", fontsize=9)
 
 
 wbw.explore(draw_cliff_epsilon, epsilon=[0.3, 0.2, 0.1, 0.05, 0.02, 0.01, 0.0], grid={"epsilon": [0.3, 0.1, 0.02, 0.0]},

@@ -29,11 +29,11 @@ a) **B** : l'état présent résume tout ce qui compte du passé. b) **B** : par
 **À retenir** : les deux difficultés du RL sont l'attribution du crédit (qui a fait gagner ?) et l'exploration (essayer pour savoir).
 
 ### 26.Q6 — Retour total, retour actualisé et rôle de γ
-a) **3** $= 2 + 0 + 1$. b) **2,25** $= 2 + 0{,}5 \times 0 + 0{,}5^2 \times 1$. c) **Vrai** : $\gamma^0 = 1$ et $\gamma^k = 0$ pour $k \ge 1$. d) **B** : $\gamma$ fait partie de l'objectif ; A est l'interprétation du livre, C le rôle de $\alpha$. e) **20** $= 1/(1 - 0{,}95)$.
+a) **3** $= 2 + 0 + 1$. b) **2,25** $= 2 + 0{,}5 \times 0 + 0{,}5^2 \times 1$. c) **Vrai** : $\gamma^0 = 1$ et $\gamma^k = 0$ pour $k \ge 1$. d) **B** : $\gamma$ fait partie de l'objectif ; A est le piège du §26.3.7, C le rôle de $\alpha$. e) **20** $= 1/(1 - 0{,}95)$.
 **À retenir** : $\gamma$ dit combien on préfère le proche au lointain ; l'horizon effectif vaut environ $1/(1-\gamma)$ pas.
 
 ### 26.Q7 — Flippers et L-learning : pourquoi « lousy » ?
-a) **B** : exactement trois points sur une ligne ou une colonne complète, les autres tuiles vides ; les diagonales ne comptent pas. b) **6** : 3 lignes et 3 colonnes. c) **B** : le TFR de la dernière partie **remplace** l'ancienne valeur. d) **Vrai** : c'est ce que montrent les fig. 26.25 et 26.26 du livre, sur deux plateaux choisis ; 🔬 26.18 vérifie si cela vaut pour les 506 plateaux. e) **B** : une partie allongée par le camion écrase la bonne valeur d'un coup par une mauvaise, et l'agent « oublie » ce coup.
+a) **B** : exactement trois points sur une ligne ou une colonne complète, les autres tuiles vides ; les diagonales ne comptent pas. b) **6** : 3 lignes et 3 colonnes. c) **B** : le retour total de la dernière partie **remplace** l'ancienne valeur. d) **Vrai** : sur des plateaux faciles, sans hasard, il semble bien jouer (§26.5) ; 🔬 26.18 vérifie si cela vaut pour les 506 plateaux. e) **B** : une partie allongée par le camion écrase la bonne valeur d'un coup par une mauvaise, et l'agent « oublie » ce coup.
 **À retenir** : remplacer, c'est oublier tout ce qu'on savait dès qu'une partie tourne mal ; dès qu'il y a du hasard, il faut faire la moyenne.
 
 ### 26.Q8 — La mise à jour du Q-learning : α, γ et la valeur de l'état suivant
@@ -41,11 +41,11 @@ a) **B** : la ligne de l'état suivant $s'$, celui où mène l'action. b) **B** 
 **À retenir** : $Q \leftarrow (1 - \alpha)\,Q + \alpha\,(r + \gamma \max_{a'} Q(s', a'))$ ; $\alpha$ est le poids du nouveau.
 
 ### 26.Q9 — ε-greedy ou softmax : vrai ou faux
-a) **Vrai** : en exploration, l'action est tirée parmi toutes, la meilleure comprise ; le livre la tire parmi les autres. b) **0,92** $= 1 - 0{,}1 + 0{,}1/5$. c) **Faux** : une grande température rend les probabilités presque égales ; c'est une petite température qui choisit presque toujours la meilleure. d) **Vrai** : la probabilité d'une action croît avec sa valeur ; ε-greedy, lui, explore toutes les autres actions de la même façon, même les pires. e) **B** : la somme d'une ligne de zéros vaut 0, et $0/0$ n'est pas défini.
+a) **Vrai** : en exploration, l'action est tirée parmi toutes, la meilleure comprise ; une variante répandue la tire parmi les autres seulement. b) **0,92** $= 1 - 0{,}1 + 0{,}1/5$. c) **Faux** : une grande température rend les probabilités presque égales ; c'est une petite température qui choisit presque toujours la meilleure. d) **Vrai** : la probabilité d'une action croît avec sa valeur ; ε-greedy, lui, explore toutes les autres actions de la même façon, même les pires. e) **B** : la somme d'une ligne de zéros vaut 0, et $0/0$ n'est pas défini.
 **À retenir** : ε-greedy explore au hasard ; softmax explore en priorité ce qui semble presque aussi bon.
 
 ### 26.Q10 — Table initialisée à zéro : comment la valeur remonte et converge
-a) **A** : une cible faite de zéros laisse une case nulle à 0. b) **B** : seule la dernière action voit la récompense de la victoire. c) **Vrai** : chaque cible regarde l'état suivant ; la valeur avance d'un état chaque fois qu'on passe par l'état précédent (✏️ 26.6). d) **A** : chaque case visitée une infinité de fois, et $\alpha$ qui décroît assez lentement. e) **C** : après 6 000 parties, la plus longue partie dure 18 coups (contre 36 après 300 et 20 après 3 000).
+a) **A** : une cible faite de zéros laisse une case nulle à 0. b) **B** : seule la dernière action voit la récompense de la victoire. c) **Vrai** : chaque cible regarde l'état suivant ; la valeur avance d'un état chaque fois qu'on passe par l'état précédent (✏️ 26.6). d) **A** : chaque case visitée une infinité de fois, et $\alpha$ qui décroît assez lentement. e) **C** : plus l'entraînement est long, plus les parties sont courtes (§26.6.5) ; 🔬 26.25 le mesure.
 **À retenir** : rien ne bouge avant la première récompense ; ensuite, l'information remonte la chaîne des états.
 
 ### 26.Q11 — SARSA contre Q-learning : l'action suivante réellement jouée
@@ -53,7 +53,7 @@ a) **A** : $s, a, r, s', a'$. b) **B** : l'action choisie par la politique dans 
 **À retenir** : Q-learning : $\max$, off-policy (*hors politique*) ; SARSA : $Q(s', a')$ de l'action jouée, on-policy (*sur politique*).
 
 ### 26.Q12 — Tables géantes, rejeu d'expérience, AlphaGo Zero et lancer de rayons
-a) **16** : une colonne par case du plateau ; le livre en compte 9 par erreur. b) **B** : un réseau qui reçoit l'état et rend une valeur par action. c) **B** : des transitions gardées, tirées en mini-batches au hasard. d) **Faux** : « Zero » veut dire aucune partie humaine, seulement les règles et le jeu contre soi-même. e) **B** : quand un joueur joue, l'autre fait partie de son environnement.
+a) **16** : une colonne par case du plateau ; 9 colonnes, c'est le morpion 3 × 3. b) **B** : un réseau qui reçoit l'état et rend une valeur par action. c) **B** : des transitions gardées, tirées en mini-batches au hasard. d) **Faux** : « Zero » veut dire aucune partie humaine, seulement les règles et le jeu contre soi-même. e) **B** : quand un joueur joue, l'autre fait partie de son environnement.
 **À retenir** : la table ne passe pas à l'échelle ; un réseau la remplace, et le rejeu stabilise son apprentissage.
 
 <a id="rappels"></a>
@@ -86,7 +86,7 @@ a) **A** : un seul état, des bras qui sont les actions. b) **3,5** $= 3 + 0{,}2
 ### Ex 26.2 — Taille des tables : de Flippers au Go ✏️
 **Réponses** : a) **512** ; b) **4 608** ; c) **1 048 576** ; d) **8** ; e) **19 683** ; f) **688 747 536** ; g) **173**.
 **Démarche** : a) $2^9$. b) $512 \times 9$. c) $2^{16} \times 16 = 65\,536 \times 16$. d) 4 lignes et 4 colonnes. e) $3^9$. f) $3^{16} \times 16 = 43\,046\,721 \times 16$. g) $\log_{10} 3^{361} = 361 \times 0{,}47712 = 172{,}24$, donc 173 chiffres.
-**Dans ta copie** : avec 9 colonnes, le livre compte $3^{16} \times 9 = 387\,420\,489$ cases, soit $301\,327\,047$ de moins qu'il n'en faut ; sa table ne pourrait pas noter les coups sur les 7 dernières cases. La plupart des codages de e) sont impossibles : il y a autant de croix que de ronds, ou une de plus ; la partie s'arrête au premier alignement, donc deux alignements de joueurs différents ne coexistent pas ; il reste 5 478 positions atteignables.
+**Dans ta copie** : avec 9 colonnes, on compterait $3^{16} \times 9 = 387\,420\,489$ cases, soit $301\,327\,047$ de moins qu'il n'en faut ; sa table ne pourrait pas noter les coups sur les 7 dernières cases. La plupart des codages de e) sont impossibles : il y a autant de croix que de ronds, ou une de plus ; la partie s'arrête au premier alignement, donc deux alignements de joueurs différents ne coexistent pas ; il reste 5 478 positions atteignables.
 **Erreurs fréquentes** : $9^2$ au lieu de $2^9$ ; oublier de multiplier par le nombre d'actions ; garder 9 colonnes pour le 4 × 4 ; compter les diagonales en d).
 **Variante** : un Flippers 5 × 5 a $2^{25} \times 25 =$ **838 860 800** cases : déjà près d'un milliard pour un jeu de 25 tuiles.
 
@@ -103,17 +103,17 @@ a) **A** : un seul état, des bras qui sont les actions. b) **3,5** $= 3 + 0{,}2
 **Erreurs fréquentes** : numéroter les actions à partir de 1 (et prendre 0,6) ; prendre le max par réflexe ; inverser la différence de c).
 **Variante** : si la politique avait choisi l'action 0 (valeur 0,1), $y = 0{,}29$ et SARSA donnerait $0{,}5 + 0{,}5 \times (0{,}29 - 0{,}5) =$ **0,395** : une exploration malheureuse dans $s'$ fait baisser la valeur de $(s, a)$.
 
-### Ex 26.5 — Probabilités d'action : ε-greedy (standard et version du livre) et softmax ✏️
+### Ex 26.5 — Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax ✏️
 **Réponses** : a) **0,85** ; b) **0,05** ; c) **0,80** ; d) **0,067** ; e) **0,831** ; f) **0,579** ; g) **Faux** ; h) **0,571**.
-**Démarche** : a) $1 - 0{,}2 + 0{,}2/4 = 0{,}85$. b) $0{,}2/4 = 0{,}05$. c) le livre : $1 - \varepsilon = 0{,}80$. d) les trois autres se partagent $0{,}2$ : $0{,}0667$. e) $e^4 / (e + e^2 + e^4 + 1) = 54{,}60 / 65{,}71 = 0{,}8310$. f) Valeurs divisées par 2 : $e^2 / (e^{0,5} + e + e^2 + 1) = 7{,}389 / 12{,}756 = 0{,}5793$. g) $e^{Q_i + 10} = e^{10} e^{Q_i}$ : le facteur $e^{10}$ s'annule entre le numérateur et le dénominateur. h) $4 / (1 + 2 + 4 + 0) = 0{,}5714$.
-**Dans ta copie** : la version du livre explore davantage chaque mauvaise action : $0{,}067$ contre $0{,}05$, un tiers de plus ($\varepsilon/3$ contre $\varepsilon/4$). Avec une valeur négative, la division par la somme peut donner une « probabilité » négative, ou une somme nulle : la « softmax » du livre n'est pas une loi de probabilité. Une vraie softmax reste positive et ne dépend que des **écarts** entre valeurs (g).
-**Erreurs fréquentes** : oublier que l'exploration standard peut tirer la gloutonne ; multiplier par $\tau$ au lieu de diviser ; confondre la softmax du livre et la vraie.
+**Démarche** : a) $1 - 0{,}2 + 0{,}2/4 = 0{,}85$. b) $0{,}2/4 = 0{,}05$. c) la variante : $1 - \varepsilon = 0{,}80$. d) les trois autres se partagent $0{,}2$ : $0{,}0667$. e) $e^4 / (e + e^2 + e^4 + 1) = 54{,}60 / 65{,}71 = 0{,}8310$. f) Valeurs divisées par 2 : $e^2 / (e^{0,5} + e + e^2 + 1) = 7{,}389 / 12{,}756 = 0{,}5793$. g) $e^{Q_i + 10} = e^{10} e^{Q_i}$ : le facteur $e^{10}$ s'annule entre le numérateur et le dénominateur. h) $4 / (1 + 2 + 4 + 0) = 0{,}5714$.
+**Dans ta copie** : la variante « parmi les autres » explore davantage chaque mauvaise action : $0{,}067$ contre $0{,}05$, un tiers de plus ($\varepsilon/3$ contre $\varepsilon/4$). Avec une valeur négative, la division par la somme peut donner une « probabilité » négative, ou une somme nulle : cette « softmax » de fortune n'est pas une loi de probabilité. Une vraie softmax reste positive et ne dépend que des **écarts** entre valeurs (g).
+**Erreurs fréquentes** : oublier que l'exploration standard peut tirer la gloutonne ; multiplier par $\tau$ au lieu de diviser ; confondre la division par la somme et la vraie softmax.
 **Variante** : avec $\tau = 0{,}5$, l'action 2 a la probabilité $e^8 / (e^2 + e^4 + e^8 + 1) =$ **0,979** : une température basse rend la softmax presque gloutonne.
 
 ### Ex 26.6 — Regarder la valeur remonter une chaîne d'états ✏️
 **Réponses** : a) **1** ; b) **0,90** ; c) **0,81** ; d) **3** ; e) **0,225** ; f) **0,875** ; g) **0,81** ; h) **10**.
 **Démarche** : avec $\alpha = 1$, chaque mise à jour remplace la valeur par sa cible. Épisode 1 : $Q(0) = 0{,}9 \times 0 = 0$, $Q(1) = 0$, $Q(2) = 1$. Épisode 2 : $Q(0) = 0$, $Q(1) = 0{,}9$, $Q(2) = 1$. Épisode 3 : $Q(0) = 0{,}81$. La valeur avance d'un état par épisode, parce que l'état 0 est mis à jour **avant** que l'état 1 ne change. Avec $\alpha = 0{,}5$ : épisode 1, $Q(2) = 0{,}5$ ; épisode 2, $Q(1) = 0{,}5 \times 0{,}9 \times 0{,}5 = 0{,}225$ (la valeur de l'état 2 d'avant sa mise à jour), puis $Q(2) = 0{,}75$ ; épisode 3, $Q(2) = 0{,}875$. g) Le point fixe : $Q(2) = 1$, $Q(1) = 0{,}9$, $Q(0) = 0{,}81$ ; $\alpha$ change la vitesse, pas la limite. h) L'état 9 reçoit la valeur à l'épisode 1, l'état $9 - k$ à l'épisode $k + 1$, l'état 0 à l'épisode 10.
-**Dans ta copie** : des mises à jour à rebours (2, puis 1, puis 0) font remonter la valeur sur toute la chaîne en un seul épisode : avec $\alpha = 1$, $Q(0) = 0{,}81$ dès l'épisode 1. Le L-learning le fait déjà, puisqu'il attend la fin de la partie et écrit le TFR de tous les coups. C'est aussi l'idée des méthodes de Monte-Carlo et des traces d'éligibilité.
+**Dans ta copie** : des mises à jour à rebours (2, puis 1, puis 0) font remonter la valeur sur toute la chaîne en un seul épisode : avec $\alpha = 1$, $Q(0) = 0{,}81$ dès l'épisode 1. Le L-learning le fait déjà, puisqu'il attend la fin de la partie et écrit le retour total de tous les coups. C'est aussi l'idée des méthodes de Monte-Carlo et des traces d'éligibilité.
 **Erreurs fréquentes** : faire les mises à jour à rebours alors que l'énoncé demande l'ordre des pas ; utiliser la valeur déjà mise à jour de l'état suivant ; croire que $\alpha$ change la limite.
 **Variante** : avec $\gamma = 0{,}5$ et $\alpha = 1$, $Q(0)$ vaut **0,25** à la fin de l'épisode 3, sa limite.
 
@@ -171,7 +171,7 @@ a) **A** : un seul état, des bras qui sont les actions. b) **3,5** $= 3 + 0{,}2
 1. L'entrée : les 4 dernières images du jeu, passées en gris et réduites à $84 \times 84$, empilées (une image seule ne donne pas la vitesse). Trois couches de convolution, une couche dense de 512 unités, puis **une sortie par action** : 18 sorties pour un jeu à 18 actions. Un seul passage donne toutes les valeurs Q de l'état, donc le max de la cible et le choix glouton ; un réseau qui prendrait le couple (état, action) en entrée demanderait 18 passages.
 2. La loss est l'erreur quadratique entre $Q(s, a ; \theta)$ et la cible $y = r + \gamma \max_{a'} Q(s', a' ; \theta^-)$ ($y = r$ si l'épisode se termine). C'est la cible du Q-learning, mais calculée avec $\theta^-$, les poids d'un **réseau cible**, copie du réseau recopiée tous les $C$ pas (10 000 mises à jour) : sans elle, chaque mise à jour déplace aussi la cible, et l'apprentissage oscille ou diverge.
 3. La mémoire de rejeu garde le dernier million de transitions $(s, a, r, s')$ ; chaque mise à jour utilise un mini-batch de 32 transitions tirées uniformément. Deux raisons : chaque transition sert à plusieurs mises à jour (moins de données gaspillées), et le tirage au hasard casse les corrélations entre transitions consécutives, ce qui réduit la variance des mises à jour et évite des boucles où la politique du moment fausse les données qu'elle produit.
-4. $\varepsilon$ décroît linéairement de 1 à 0,1 pendant le premier million d'images, puis reste à 0,1 ; l'évaluation utilise $\varepsilon = 0{,}05$. Le livre conseille un $\varepsilon$ fixe de 0,01 ou moins (et l'utilise à 0,1) : DQN explore beaucoup au début, quand la table, ici le réseau, ne sait encore rien.
+4. $\varepsilon$ décroît linéairement de 1 à 0,1 pendant le premier million d'images, puis reste à 0,1 ; l'évaluation utilise $\varepsilon = 0{,}05$. Les exercices du chapitre gardent un $\varepsilon$ fixe de 0,1 : DQN explore beaucoup au début, quand la table, ici le réseau, ne sait encore rien.
 5. Les scores des jeux ont des échelles très différentes ; écrêter les récompenses à $[-1, 1]$ permet de garder le même learning rate et les mêmes hyperparamètres pour tous les jeux. On y perd la différence entre une petite et une grosse récompense : l'agent ne sait plus qu'un objet vaut 10 fois plus qu'un autre.
 6. DQN reste faible sur les jeux où la récompense demande une longue suite d'actions précises avant d'arriver, comme Montezuma's Revenge (0 % du score humain) : l'exploration ε-greedy n'y tombe presque jamais par hasard, et l'attribution du crédit sur des centaines de pas est trop lente. Il brille au contraire sur les jeux à récompenses fréquentes et à réaction rapide (Breakout, Pong).
 **Erreurs fréquentes** : croire que le réseau prend l'action en entrée ; confondre le réseau cible et le réseau entraîné ; oublier la pile de 4 images ; dire que le rejeu « rejoue des parties ».
@@ -264,7 +264,7 @@ def discounted_return(rewards, gamma):
 **Erreurs fréquentes** : actualiser la récompense immédiate ; rendre un `np.float64` (la docstring affiche `1.75`, pas `np.float64(1.75)`) ; renvoyer une vue des récompenses ; accepter un tableau 2-D (deux épisodes collés) ; un épisode vide qui lève une `IndexError`.
 **Variante** : `returns_to_go([1, 1, 1, 1], gamma=0.5)` vaut **[1,875 ; 1,75 ; 1,5 ; 1]** : chaque retour est la moitié du suivant, plus 1.
 
-### Ex 26.15 — Reproduire les courbes d'actualisation (fig. 26.13-26.14) 🎨
+### Ex 26.15 — Reproduire les courbes d'actualisation 🎨
 **Réponse** :
 ```python
 def plot_discounting_15(rewards, gammas):
@@ -298,8 +298,8 @@ def plot_discounting_15(rewards, gammas):
 | longueur moyenne | 9,6 à 20,0 | 12,1 à 22,9 |
 | cases de la table encore à 0 | 88 % | 88 % |
 
-**Démarche** : a) le L-learning n'explore qu'au hasard des ex æquo. Dès qu'un coup a rapporté une valeur positive depuis un plateau, il bat les cases nulles, et l'agent le rejoue à chaque passage : les autres coups ne sont jamais essayés. Sans hasard, les parties se répètent ; seules changent les valeurs, parce que le TFR d'un coup dépend aussi du nombre de coups joués **avant** lui (la récompense vaut $1/\sqrt{k}$ pour la partie entière). L'agent garde donc ses premiers chemins, souvent longs. b) Avec le camion, une partie coupée à 100 coups écrit des 0 dans toutes ses cases ; ailleurs, des valeurs basses écrasent les bonnes. L'agent glouton peut alors tourner en rond entre deux plateaux sans jamais gagner. c) Une partie touche une dizaine de cases, souvent les mêmes : environ 530 cases sur 4 608 reçoivent une valeur.
-**Erreurs fréquentes** : croire, d'après le livre, que 6 000 parties suffisent à jouer juste (il montre deux plateaux, pas les 506) ; penser que le camion ne fait que du mal (il force aussi l'agent à visiter d'autres plateaux : plus de parties optimales qu'avec une table sans camion) ; confondre « gagner » et « gagner vite ».
+**Démarche** : a) le L-learning n'explore qu'au hasard des ex æquo. Dès qu'un coup a rapporté une valeur positive depuis un plateau, il bat les cases nulles, et l'agent le rejoue à chaque passage : les autres coups ne sont jamais essayés. Sans hasard, les parties se répètent ; seules changent les valeurs, parce que le retour total d'un coup dépend aussi du nombre de coups joués **avant** lui (la récompense vaut $1/\sqrt{k}$ pour la partie entière). L'agent garde donc ses premiers chemins, souvent longs. b) Avec le camion, une partie coupée à 100 coups écrit des 0 dans toutes ses cases ; ailleurs, des valeurs basses écrasent les bonnes. L'agent glouton peut alors tourner en rond entre deux plateaux sans jamais gagner. c) Une partie touche une dizaine de cases, souvent les mêmes : environ 530 cases sur 4 608 reçoivent une valeur.
+**Erreurs fréquentes** : croire que 6 000 parties suffisent à jouer juste, parce que deux plateaux faciles sont bien joués (il y en a 506) ; penser que le camion ne fait que du mal (il force aussi l'agent à visiter d'autres plateaux : plus de parties optimales qu'avec une table sans camion) ; confondre « gagner » et « gagner vite ».
 **Variante** : fais jouer les tables entraînées avec le camion **avec** le camion. Réponse : elles gagnent **99,6 % à 100 %** des plateaux (5 graines) : le camion qui a écrit les boucles les casse aussi, en retournant une tuile au hasard.
 
 ### Ex 26.17 — Flippers : la longueur optimale de chaque partie par recherche exhaustive 🔬
@@ -320,7 +320,7 @@ def min_moves_17():
         frontier = nxt
     return dist
 ```
-**Démarche** : la recherche en largeur visite chaque plateau une seule fois, par couches : 6 plateaux à 0 coup, 54 à 1, 162 à 2, 187 à 3, 87 à 4, 15 à 5 et 1 à 6. Le livre dit que « la plupart » se gagnent en 3 ou 4 coups : c'est vrai de justesse (274 plateaux sur 512), mais 2 coups sont plus fréquents que 4. Le plateau plein demande 6 coups : un plateau gagnant garde 3 points, il faut en effacer 6, et chaque coup n'en efface qu'un. La recherche visite 512 plateaux et 4 608 voisins : au go, le nombre de positions (✏️ 26.2) rend impossible toute énumération.
+**Démarche** : la recherche en largeur visite chaque plateau une seule fois, par couches : 6 plateaux à 0 coup, 54 à 1, 162 à 2, 187 à 3, 87 à 4, 15 à 5 et 1 à 6. On lit souvent que « la plupart » se gagnent en 3 ou 4 coups : c'est vrai de justesse (274 plateaux sur 512), mais 2 coups sont plus fréquents que 4. Le plateau plein demande 6 coups : un plateau gagnant garde 3 points, il faut en effacer 6, et chaque coup n'en efface qu'un. La recherche visite 512 plateaux et 4 608 voisins : au go, le nombre de positions (✏️ 26.2) rend impossible toute énumération.
 **Erreurs fréquentes** : une recherche en profondeur, qui trouve un chemin mais pas le plus court ; donner une distance à un plateau déjà atteint (il garderait la plus grande) ; inclure les 6 plateaux gagnants dans la moyenne (2,67) ; confondre la longueur la plus fréquente et la plus longue.
 **Variante** : sur un Flippers de 2 × 2 (`Flippers(size=2)`), les 16 plateaux se répartissent en **4** gagnants, **8** à un coup et **4** à deux coups.
 
@@ -341,13 +341,13 @@ def l_learning_18(env, n_games, rng, max_steps=100):
             state = next_state
             if terminated or truncated:
                 break
-        for (s, a), tfr in zip(moves, mylearn.rl.returns_to_go(rewards)):
-            L[s, a] = tfr
+        for (s, a), total in zip(moves, mylearn.rl.returns_to_go(rewards)):
+            L[s, a] = total
         lengths.append(len(moves))
     return L, np.array(lengths)
 ```
-**Démarche** : sur les 506 plateaux joués sans camion, l'agent entraîné sans camion gagne toujours, mais en 15,6 coups en moyenne (l'optimum est 2,70), et il ne joue que 7,7 % des plateaux au minimum, **autant après 3 000 qu'après 6 000 parties** : sans exploration, la table ne change presque plus. L'amélioration montrée par le livre entre 3 000 et 6 000 parties ne se retrouve pas sur l'ensemble des plateaux. Avec le camion, l'agent ne gagne que 86 % des plateaux après 3 000 parties et 97 % après 6 000 (une autre graine que celles de 26.16 ; d'une graine à l'autre, cette part varie beaucoup) : des cases écrasées par une partie coupée à 0 créent des boucles. Le camion l'oblige pourtant à visiter d'autres plateaux : il joue 19 % des plateaux au minimum. Le Q-learning répond à chaque défaut : la **moyenne** ($\alpha < 1$) au lieu du remplacement, l'**exploration** ε-greedy, et une cible qui ne dépend que de l'état suivant, pas de toute la partie.
-**Erreurs fréquentes** : mettre à jour les cases pendant la partie (ce n'est plus le L-learning) ; faire la moyenne au lieu de remplacer ; écrire les TFR dans l'ordre inverse (un couple joué deux fois garderait la valeur de son **premier** passage) ; oublier que `max_steps` coupe aussi la partie.
+**Démarche** : sur les 506 plateaux joués sans camion, l'agent entraîné sans camion gagne toujours, mais en 15,6 coups en moyenne (l'optimum est 2,70), et il ne joue que 7,7 % des plateaux au minimum, **autant après 3 000 qu'après 6 000 parties** : sans exploration, la table ne change presque plus. L'amélioration qu'on voit sur deux plateaux faciles entre 3 000 et 6 000 parties ne se retrouve pas sur l'ensemble des plateaux. Avec le camion, l'agent ne gagne que 86 % des plateaux après 3 000 parties et 97 % après 6 000 (une autre graine que celles de 26.16 ; d'une graine à l'autre, cette part varie beaucoup) : des cases écrasées par une partie coupée à 0 créent des boucles. Le camion l'oblige pourtant à visiter d'autres plateaux : il joue 19 % des plateaux au minimum. Le Q-learning répond à chaque défaut : la **moyenne** ($\alpha < 1$) au lieu du remplacement, l'**exploration** ε-greedy, et une cible qui ne dépend que de l'état suivant, pas de toute la partie.
+**Erreurs fréquentes** : mettre à jour les cases pendant la partie (ce n'est plus le L-learning) ; faire la moyenne au lieu de remplacer ; écrire les retours dans l'ordre inverse (un couple joué deux fois garderait la valeur de son **premier** passage) ; oublier que `max_steps` coupe aussi la partie.
 **Variante** : ajoute une exploration ε-greedy ($\varepsilon = 0{,}1$) au L-learning sans camion (6 000 parties). Réponse : il joue **14 %** des plateaux au minimum, mais ses parties durent **35,4** coups en moyenne : chaque coup d'exploration allonge la partie et écrase, par remplacement, la valeur de tous les coups joués avant. Explorer ne suffit pas : il faut aussi faire la moyenne.
 
 ### Ex 26.19 — Politiques gloutonne et softmax (ε-greedy importée du ch. 11) 🔨
@@ -365,7 +365,7 @@ def softmax_action(q_values, temperature=1.0, rng=None):
     return int(rng.choice(q.size, p=probs))
 ```
 **Démarche** : soustraire le maximum ne change pas les probabilités (✏️ 26.5 g) et évite le débordement : $e^{10\,000}$ vaut l'infini en `float64`. Sur la ligne $(1 ; 2 ; 4 ; 0{,}5)$, ε-greedy ($\varepsilon = 0{,}2$) donne 0,85 à la meilleure action et 0,05 à chacune des autres ; la softmax ($T = 0{,}8$) donne 0,89, 0,07, 0,02 et 0,01 : elle explore surtout l'action presque aussi bonne. La politique d'**évaluation** doit être reproductible : les ex æquo vont au plus petit indice. Pendant l'**entraînement**, au contraire, des ex æquo toujours tranchés de la même façon empêchent d'essayer les autres actions d'une table nulle (26.24).
-**Erreurs fréquentes** : diviser par la température **après** l'exponentielle ; normaliser par la somme des valeurs (la « softmax » du livre) ; tirer avec `rng.random()` et une boucle, ce qui consomme les tirages autrement ; rendre un `np.int64`.
+**Erreurs fréquentes** : diviser par la température **après** l'exponentielle ; normaliser par la somme des valeurs (une « softmax » de fortune) ; tirer avec `rng.random()` et une boucle, ce qui consomme les tirages autrement ; rendre un `np.int64`.
 **Variante** : pour que la softmax donne, comme ε-greedy, la probabilité 0,85 à la meilleure action de cette ligne, il faut $T \approx$ **0,92**. Les autres actions n'ont pas pour autant les mêmes chances : 0,10, 0,03 et 0,02.
 
 ### Ex 26.20 — Mises à jour de Q-learning et de SARSA, états terminaux compris 🔨
@@ -487,7 +487,7 @@ def train_in_stages_25(stages, seed=0, truck_prob=0.1, **kwargs):
         tables[n] = Q.copy()
     return tables
 ```
-**Démarche** : avec les réglages du livre, la longueur moyenne passe de 6,06 coups (300 parties) à 4,08 (3 000) puis 3,47 (6 000), pour un optimum de 2,70 sans camion ; la part des parties jouées au minimum passe de 29 % à 62 %, les cases non nulles de 8 % à 45 %. La plus longue partie vaut 24, puis 35, puis 10 coups : un maximum dépend d'un seul plateau malchanceux et monte ou descend sans rien dire de la tendance. Les valeurs se groupent en paquets : avec $\gamma = 0{,}2$ et une récompense finale, une case vaut à peu près $\gamma^{d-1}/\sqrt{k}$, et chaque distance $d$ au but donne sa bande. Avec le camion, même une politique parfaite perd parfois un coup ; et 6 000 parties ne visitent pas encore la moitié de la table.
+**Démarche** : avec les réglages du §26.6.5, la longueur moyenne passe de 6,06 coups (300 parties) à 4,08 (3 000) puis 3,47 (6 000), pour un optimum de 2,70 sans camion ; la part des parties jouées au minimum passe de 29 % à 62 %, les cases non nulles de 8 % à 45 %. La plus longue partie vaut 24, puis 35, puis 10 coups : un maximum dépend d'un seul plateau malchanceux et monte ou descend sans rien dire de la tendance. Les valeurs se groupent en paquets : avec $\gamma = 0{,}2$ et une récompense finale, une case vaut à peu près $\gamma^{d-1}/\sqrt{k}$, et chaque distance $d$ au but donne sa bande. Avec le camion, même une politique parfaite perd parfois un coup ; et 6 000 parties ne visitent pas encore la moitié de la table.
 **Erreurs fréquentes** : repartir d'une table nulle à chaque étape ; garder la même référence au lieu d'une copie (toutes les étapes montreraient la table finale) ; réutiliser le même générateur à chaque étape (les tirages se répètent).
 **Variante** : avec $\alpha = 0{,}5$ au lieu de 0,95 (6 000 parties), la longueur moyenne vaut **3,58** coups.
 
@@ -555,11 +555,11 @@ def compare_29(make, n_episodes, seeds, score, **train_kwargs):
         results[algorithm] = {"online": online, "greedy": greedy}
     return results
 ```
-**Démarche** : sur CliffWalking, SARSA gagne pendant l'entraînement (−25,5 contre −54,5) et perd après (−17 contre −13, sur les 3 graines) : chacun est le meilleur sur l'objectif qu'il apprend. Sur Flippers avec camion, une erreur d'exploration ne coûte qu'un coup de plus : les retours d'entraînement sont presque égaux (0,53 et 0,51), et la politique gloutonne du Q-learning joue plus court (3,91 coups contre 4,38), avec un écart plus grand que celui des graines (3,74 à 4,01 contre 4,30 à 4,52). Avec 3 000 parties, le livre aurait conclu l'inverse de ce qu'il écrit ; pour conclure, il lui aurait fallu plusieurs graines, une même évaluation pour les deux, et préciser ce qu'il mesure (avec ou sans exploration).
+**Démarche** : sur CliffWalking, SARSA gagne pendant l'entraînement (−25,5 contre −54,5) et perd après (−17 contre −13, sur les 3 graines) : chacun est le meilleur sur l'objectif qu'il apprend. Sur Flippers avec camion, une erreur d'exploration ne coûte qu'un coup de plus : les retours d'entraînement sont presque égaux (0,53 et 0,51), et la politique gloutonne du Q-learning joue plus court (3,91 coups contre 4,38), avec un écart plus grand que celui des graines (3,74 à 4,01 contre 4,30 à 4,52). Avec 3 000 parties, on aurait conclu l'inverse de « SARSA est meilleur » ; pour conclure, il faut plusieurs graines, une même évaluation pour les deux, et préciser ce qu'il mesure (avec ou sans exploration).
 **Erreurs fréquentes** : réutiliser l'environnement d'un entraînement à l'autre sans `reset` (`make()` à chaque fois) ; comparer des « online » qui n'ont pas la même exploration ; inverser le signe du score de Flippers.
 **Variante** : avec $\varepsilon = 0{,}01$ sur CliffWalking, les retours d'entraînement se rapprochent (−15,6 et −16,1 en moyenne), et SARSA apprend un chemin de **15** pas : moins d'exploration, moins de prudence.
 
-### Ex 26.30 — Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60) 🎨
+### Ex 26.30 — Reproduire les comparaisons au fil de l'entraînement 🎨
 **Réponse** :
 ```python
 def measure_30(tables, truck_prob=0.1):
@@ -572,8 +572,8 @@ def measure_30(tables, truck_prob=0.1):
     return curves
 ```
 `plot_comparison_30` trace les trois mesures avec `ax.set_xscale("log")` (voir le notebook de solutions).
-**Démarche** : à 6 000 parties, SARSA joue un peu plus long que le Q-learning (3,92 contre 3,46 coups), mais les courbes se croisent (à 2 000 parties, c'est SARSA qui est devant : 4,40 contre 4,56) ; leurs valeurs moyennes restent indiscernables (vers 0,009) et leurs parts de cases non nulles égales (44 %). On ne retrouve pas les trois écarts du livre, qui allaient tous en faveur de SARSA. En principe, la cible de SARSA prend l'action tirée, parfois mauvaise, au lieu du maximum, ce qui tire ses valeurs vers le bas ; avec $\varepsilon = 0{,}1$ et $\gamma = 0{,}2$, cet effet est trop petit pour se voir ici. Une seule graine ne suffit pas pour trancher un écart de quelques dixièmes (26.29).
-**Erreurs fréquentes** : la moyenne des seules cases non nulles (une autre mesure que celle du livre) ; une échelle linéaire, qui écrase les premières étapes ; des tables entraînées séparément pour chaque étape (une autre expérience).
+**Démarche** : à 6 000 parties, SARSA joue un peu plus long que le Q-learning (3,92 contre 3,46 coups), mais les courbes se croisent (à 2 000 parties, c'est SARSA qui est devant : 4,40 contre 4,56) ; leurs valeurs moyennes restent indiscernables (vers 0,009) et leurs parts de cases non nulles égales (44 %). On ne retrouve pas trois écarts qui iraient tous en faveur de SARSA. En principe, la cible de SARSA prend l'action tirée, parfois mauvaise, au lieu du maximum, ce qui tire ses valeurs vers le bas ; avec $\varepsilon = 0{,}1$ et $\gamma = 0{,}2$, cet effet est trop petit pour se voir ici. Une seule graine ne suffit pas pour trancher un écart de quelques dixièmes (26.29).
+**Erreurs fréquentes** : la moyenne des seules cases non nulles (une autre mesure que la part des cases non nulles demandée) ; une échelle linéaire, qui écrase les premières étapes ; des tables entraînées séparément pour chaque étape (une autre expérience).
 **Variante** : avec $\alpha = 0{,}3$, les deux algorithmes jouent en **3,40** (Q-learning) et **3,48** coups (SARSA) après 6 000 parties : l'écart fond.
 
 ### Ex 26.31 — Une mémoire de rejeu 🔨
@@ -625,7 +625,7 @@ class DotBonus_32(gym.Wrapper):
         self._dots = dots
         return state, reward, terminated, truncated, info
 ```
-**Démarche** (3 000 parties, 2 graines) : la récompense finale $1/\sqrt{k}$ du livre ne gagne que 87 % des plateaux, en 17 coups. Elle dépend du nombre de coups déjà joués, que l'état ne contient pas : la même case reçoit des cibles différentes selon la partie, et la table ne peut pas les représenter. « Victoire 1 » gagne tout, en 4,60 coups ; avec un coût par coup, 3,71 ; façonnée, 3,48, la plus proche de l'optimum (2,70) : le bonus donne à chaque pas l'information « tu t'es rapproché », que l'agent devrait sinon découvrir par la remontée lente des valeurs. L'agent payé pour les points ne gagne que 4,5 % des plateaux, en 95,5 coups : ajouter un point, l'enlever, le remettre lui rapporte 0,2 tous les deux coups, soit environ $0{,}2/(1 - 0{,}81) \approx 1{,}05$ avec $\gamma = 0{,}9$ : plus qu'une victoire à plusieurs coups de distance, que l'actualisation réduit. Pour lui, c'est la bonne stratégie : c'est la récompense qui est mauvaise (⚖️ 26.11).
+**Démarche** (3 000 parties, 2 graines) : la récompense finale $1/\sqrt{k}$ du L-learning ne gagne que 87 % des plateaux, en 17 coups. Elle dépend du nombre de coups déjà joués, que l'état ne contient pas : la même case reçoit des cibles différentes selon la partie, et la table ne peut pas les représenter. « Victoire 1 » gagne tout, en 4,60 coups ; avec un coût par coup, 3,71 ; façonnée, 3,48, la plus proche de l'optimum (2,70) : le bonus donne à chaque pas l'information « tu t'es rapproché », que l'agent devrait sinon découvrir par la remontée lente des valeurs. L'agent payé pour les points ne gagne que 4,5 % des plateaux, en 95,5 coups : ajouter un point, l'enlever, le remettre lui rapporte 0,2 tous les deux coups, soit environ $0{,}2/(1 - 0{,}81) \approx 1{,}05$ avec $\gamma = 0{,}9$ : plus qu'une victoire à plusieurs coups de distance, que l'actualisation réduit. Pour lui, c'est la bonne stratégie : c'est la récompense qui est mauvaise (⚖️ 26.11).
 **Erreurs fréquentes** : compter les points avant le coup dans `step` sans les avoir mémorisés dans `reset` ; donner le bonus quand un point disparaît ; évaluer sur le jeu à bonus (on mesurerait la récompense, pas la tâche).
 **Variante** : avec un bonus de 0,05, l'agent gagne tout, mais en **7,6** coups au lieu de 4,6 : un bonus trop petit pour qu'on le farme en boucle suffit encore à allonger les parties.
 

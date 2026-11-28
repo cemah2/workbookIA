@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 26 « Reinforcement Learning », p. 1458-1557 (§26.1 à §26.10) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 26,5 h : la fiche ≈ 1 h 05 (ses ✋ et ses animations compris), exercices ≈ 24,5 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9 h |
+| **Temps total estimé** | ≈ 24 h : la fiche ≈ 1 h (ses ✋ et ses animations compris), exercices ≈ 22,3 h, 19 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 11,8 h |
 | **Prérequis** | 0A (classes, dictionnaires, générateur aléatoire de NumPy) · 0B (sommes, suite géométrique, espérance) · ch. 2 (intervalle de confiance bootstrap) · ch. 11 (bandit à bras multiples, ε-greedy, UCB) · ch. 16 (un réseau comme approximateur de fonction) · ch. 17 (softmax et température) · ch. 19 (moyenne mobile) · ch. 23 (sauvegarder et reprendre un entraînement) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `rl.py` : retours, politiques gloutonne et softmax, mises à jour du Q-learning et de SARSA, boucle d'entraînement tabulaire, évaluation d'une politique, itération sur les valeurs, mémoire de rejeu ; il réutilise `bandit.py` (ch. 11) |
@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** écrire un agent tabulaire qui apprend par essais et récompenses, et savoir pourquoi il converge, ou pas. **Temps :** ≈ 26,5 h ; parcours rapide ≈ 9 h.
+**Objectif en une phrase :** écrire un agent tabulaire qui apprend par essais et récompenses, et savoir pourquoi il converge, ou pas. **Temps :** ≈ 24 h ; parcours rapide ≈ 11,8 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche (2 minutes, rien à écrire : un bâton qui tombe, puis qui tient).
 2. ☐ **Lis** §26.1 à §26.3.4 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q4, rappel R1 → **notebook** 26.13 (FrozenLake, en image).
