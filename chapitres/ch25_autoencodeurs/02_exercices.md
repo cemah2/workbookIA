@@ -16,7 +16,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 25.Q1 — Avec ou sans perte : le test de l'inversibilité 🧠 ⏱️ 3 min
-*Fiche §25.1 à §25.2.1 · livre §25.1 à §25.2.1 · parcours R*
+*Fiche §25.1 à §25.2.1 · parcours R*
 
 a) Parmi ces transformations, lesquelles sont **sans perte** ? (A) écrire un entier en binaire au lieu du décimal ; (B) arrondir des températures au degré près ; (C) compresser un fichier texte en ZIP ; (D) garder une lettre sur deux d'un message ; (E) enregistrer une photo en JPEG de qualité 90 ; (F) passer une photo couleur en niveaux de gris. Écris leurs lettres.
 b) Vrai ou faux : une transformation est sans perte si, et seulement si, on peut retrouver exactement l'entrée à partir de la sortie.
@@ -25,24 +25,24 @@ d) Un fichier de 2 400 000 octets est compressé en un fichier de 300 000 octets
 e) Vrai ou faux : un compresseur sans perte bien conçu peut rendre plus court **n'importe quel** fichier.
 
 ### 25.Q2 — Pourquoi JPEG et MP3 battent un autoencodeur généraliste 🧠 ⏱️ 3 min
-*Fiche §25.2.2 · livre §25.2.2 · parcours R*
+*Fiche §25.2.2 · parcours R*
 
 a) Ce qui rend JPEG si efficace sur les photos : (A) il a été entraîné sur des millions de photos ; (B) il est sans perte ; (C) il a été conçu à partir de la structure des images et de la vision humaine, pour jeter d'abord ce que l'œil remarque le moins ; (D) il range chaque image dans un dictionnaire.
 b) Un autoencodeur entraîné sur des radios thoraciques compresse une photo de paysage : (A) aussi bien qu'une radio ; (B) mieux, car un paysage est plus simple ; (C) mal, car son code est adapté aux radios.
 c) Vrai ou faux : on utilise surtout les autoencodeurs pour remplacer JPEG et MP3.
-d) Les deux usages pratiques que le livre donne aux autoencodeurs classiques : (A) débruiter des données ; (B) chiffrer des fichiers ; (C) réduire la dimension d'un dataset ; (D) trier des images par date. Écris leurs lettres.
+d) Les deux usages pratiques des autoencodeurs classiques (fiche §25.1) : (A) débruiter des données ; (B) chiffrer des fichiers ; (C) réduire la dimension d'un dataset ; (D) trier des images par date. Écris leurs lettres.
 e) Un morceau de 3 minutes encodé à 128 kbit/s (128 000 bits par seconde) : sa taille en millions d'octets (8 bits par octet), à 2 décimales.
 
 ### 25.Q3 — Mélange de contenu ou mélange de paramètres ? 🧠 ⏱️ 3 min
-*Fiche §25.2.3 · livre §25.2.3 · parcours R*
+*Fiche §25.2.3 · parcours R*
 
 a) Superposer deux photos en prenant 50 % de chaque pixel de l'une et 50 % de l'autre est un mélange : (A) de contenu ; (B) paramétrique.
-b) On mélange deux mots lettre à lettre avec la règle du livre : pour chaque position, la lettre du milieu de l'alphabet entre les deux lettres (A = 1, …, Z = 26), en comptant à rebours si la seconde vient avant la première, et la plus proche du début de l'alphabet quand il y a deux lettres au milieu. Le mélange de « LUNE » et « SOIR », en majuscules.
+b) On mélange deux mots lettre à lettre avec cette règle : pour chaque position, la lettre du milieu de l'alphabet entre les deux lettres (A = 1, …, Z = 26), en comptant à rebours si la seconde vient avant la première, et la plus proche du début de l'alphabet quand il y a deux lettres au milieu. Le mélange de « LUNE » et « SOIR », en majuscules.
 c) Vrai ou faux : mélanger ainsi des codes compressés (comme des mots écrits) donne en général un objet intermédiaire sensé.
 d) Ce qu'il faut à un code pour que le milieu de deux codes se décode en un objet intermédiaire sensé : (A) un code court ; (B) un code binaire ; (C) un code où des objets proches ont des codes proches, sans trous entre eux ; (D) un code sans perte.
 
 ### 25.Q4 — Goulot, code, variables latentes : vrai ou faux 🧠 ⏱️ 3 min
-*Fiche §25.3 · livre §25.3 · parcours R*
+*Fiche §25.3 · parcours R*
 
 a) Vrai ou faux : pour entraîner un autoencodeur, il faut des labels.
 b) Vrai ou faux : la cible d'un autoencodeur est son entrée elle-même.
@@ -51,7 +51,7 @@ d) Le terme employé aujourd'hui pour l'apprentissage d'un autoencodeur : (A) su
 e) Vrai ou faux : un autoencodeur dont le code a autant de valeurs que l'entrée peut reconstruire parfaitement sans rien comprimer.
 
 ### 25.Q5 — Le réseau qui ne savait redessiner qu'une image 🧠 ⏱️ 3 min
-*Fiche §25.3 · livre §25.3 · parcours R*
+*Fiche §25.3 · parcours R*
 
 Un autoencodeur à deux couches denses prend des images en niveaux de gris de $64 \times 64$ pixels et a un goulot de 10 neurones.
 
@@ -62,16 +62,16 @@ d) Vrai ou faux : une erreur de reconstruction très faible sur les images d'ent
 e) Ce qui révèle le mieux une mémorisation : (A) l'erreur sur les images d'entraînement ; (B) le nombre d'epochs ; (C) la sortie pour des images jamais vues, très différentes ; (D) la taille du goulot.
 
 ### 25.Q6 — Profondeur ou nombre de latents : qui améliore quoi ? 🧠 ⏱️ 3 min
-*Fiche §25.4 · livre §25.4 · parcours R*
+*Fiche §25.4 · parcours R*
 
 a) Dans l'autoencodeur MNIST à deux couches, passer de 20 à 3 latents donne : (A) des reconstructions plus nettes ; (B) aucune différence ; (C) des chiffres flous et mélangés.
 b) À 20 latents, passer de cet autoencodeur à deux couches à un autoencodeur profond (plusieurs couches de chaque côté) donne : (A) des reconstructions plus floues ; (B) des reconstructions plus nettes ; (C) les mêmes reconstructions.
-c) Ce dont un autoencodeur a besoin, selon le livre : (A) assez de poids et de couches pour calculer le code ; (B) des labels ; (C) assez de latents pour porter l'information ; (D) un learning rate nul. Écris leurs lettres.
+c) Les deux choses dont un autoencodeur a besoin (fiche §25.4) : (A) assez de poids et de couches pour calculer le code ; (B) des labels ; (C) assez de latents pour porter l'information ; (D) un learning rate nul. Écris leurs lettres.
 d) Vrai ou faux : diviser la largeur par deux d'une couche à la suivante est une règle obligatoire des autoencodeurs.
 e) L'intérêt d'un goulot de 2 latents seulement : (A) de meilleures reconstructions ; (B) pouvoir dessiner l'espace latent sur une page ; (C) un entraînement sans loss ; (D) supprimer le décodeur.
 
 ### 25.Q7 — Du bruit dans l'espace latent d'un autoencodeur classique 🧠 ⏱️ 3 min
-*Fiche §25.5, §25.5.1 · livre §25.5, §25.5.1 · parcours R*
+*Fiche §25.5, §25.5.1 · parcours R*
 
 Un autoencodeur dense a 20 latents positifs qui montent jusqu'à quelques centaines.
 
@@ -82,7 +82,7 @@ d) Vrai ou faux : dans un autoencodeur classique, toute région de l'espace late
 e) On décode 20 latents tirés au hasard entre 0 et 25 : (A) des taches qui ne sont pas des chiffres ; (B) des chiffres nets.
 
 ### 25.Q8 — Lire une carte latente à deux dimensions 🧠 ⏱️ 3 min
-*Fiche §25.5.2, §25.5.3 · livre §25.5.2, §25.5.3 · parcours R*
+*Fiche §25.5.2, §25.5.3 · parcours R*
 
 Un autoencodeur à 2 latents place les codes de 10 000 chiffres sur une carte : les 1 ont leur région, les 4, 7 et 9 se chevauchent, et de grandes zones de la carte sont vides.
 
@@ -93,7 +93,7 @@ d) Vrai ou faux : la moyenne des codes d'un 2 et d'un 4 se décode forcément en
 e) Le milieu des codes $\mathbf{z}_0 = (2, 6)$ et $\mathbf{z}_1 = (8, 0)$, comme vecteur.
 
 ### 25.Q9 — Autoencodeur linéaire et ACP 🧠 ⏱️ 3 min
-*Fiche §25.6 · livre §25.6 · parcours R, M*
+*Fiche §25.6 · parcours R, M*
 
 a) Un autoencodeur **linéaire** (sans activation) à $d$ latents, entraîné à l'erreur quadratique sur des données centrées, apprend à l'optimum : (A) exactement les $d$ premiers axes principaux, dans l'ordre ; (B) le sous-espace des $d$ premières composantes principales, sans forcément ses axes ; (C) un sous-espace quelconque ; (D) les $d$ dernières composantes.
 b) Vrai ou faux : un autoencodeur profond à ReLU donne toujours la même chose que l'ACP.
@@ -102,7 +102,7 @@ d) Ce qu'un autoencodeur non linéaire peut faire de plus que l'ACP : (A) suivre
 e) Dans le plan, la première composante principale de données centrées est $\mathbf{u} = (0{,}6\,;\ 0{,}8)$. Le code (un seul latent) que donne l'autoencodeur linéaire optimal d'encodeur $\mathbf{u}$ au point $\mathbf{x} = (5, 0)$.
 
 ### 25.Q10 — Autoencodeurs convolutifs et débruiteurs 🧠 ⏱️ 3 min
-*Fiche §25.7, §25.7.1, §25.8 · livre §25.7, §25.7.1, §25.8 · parcours R*
+*Fiche §25.7, §25.7.1, §25.8 · parcours R*
 
 a) Dans un autoencodeur débruiteur, l'entrée et la cible sont : (A) l'image propre et l'image bruitée ; (B) l'image bruitée et l'image propre ; (C) l'image bruitée deux fois ; (D) l'image propre deux fois.
 b) Vrai ou faux : dans un débruiteur, le code doit avoir moins de valeurs que l'image.
@@ -111,7 +111,7 @@ d) Ce qui remplace aujourd'hui souvent un pooling suivi, au décodage, d'un sur�
 e) Vrai ou faux : un débruiteur entraîné sur des chiffres MNIST débruite aussi bien des photos.
 
 ### 25.Q11 — Une entrée jamais vue : un tigre chez les chiffres 🧠 ⏱️ 3 min
-*Fiche §25.5.4, §25.7.2 · livre §25.5.4, §25.7.2 · parcours R*
+*Fiche §25.5.4, §25.7.2 · parcours R*
 
 a) Un autoencodeur entraîné sur MNIST reçoit une photo réduite en $28 \times 28$. Il rend : (A) la photo fidèlement ; (B) une image noire ; (C) une forme faite de morceaux de chiffres ; (D) un chiffre net, toujours le même.
 b) Vrai ou faux : une erreur de reconstruction élevée peut signaler une entrée qui ne ressemble pas aux données d'entraînement.
@@ -120,9 +120,9 @@ d) Pourquoi la reconstruction de la photo a-t-elle un cadre noir ? (A) les pixel
 e) Pour un autoencodeur entraîné sur MNIST, lesquelles de ces entrées sont hors de sa distribution ? (A) un chiffre du jeu de test MNIST ; (B) une chaussure de Fashion-MNIST ; (C) une photo de chat réduite en $28 \times 28$. Écris leurs lettres.
 
 ### 25.Q12 — Les trois exigences d'un VAE et l'astuce de reparamétrisation 🧠 ⏱️ 4 min
-*Fiche §25.9 à §25.10 · livre §25.9 à §25.10 · parcours R, M*
+*Fiche §25.9 à §25.10 · parcours R, M*
 
-a) Les trois exigences du livre pour un espace latent dont on peut tirer des codes : (A) les codes rassemblés dans une région connue ; (B) des entrées semblables ont des codes proches ; (C) le moins de trous possible ; (D) des latents entiers ; (E) un seul code par classe. Écris leurs lettres.
+a) Les trois exigences de la fiche (§25.9.1) pour un espace latent dont on peut tirer des codes : (A) les codes rassemblés dans une région connue ; (B) des entrées semblables ont des codes proches ; (C) le moins de trous possible ; (D) des latents entiers ; (E) un seul code par classe. Écris leurs lettres.
 b) Pour chaque latent, l'encodeur d'un VAE produit : (A) une seule valeur ; (B) une moyenne et une variance (en pratique, sa log-variance) ; (C) un label ; (D) une probabilité entre 0 et 1.
 c) Vrai ou faux : on peut rétropropager le gradient à travers un tirage $z \sim \mathcal{N}(\mu, \sigma^2)$ écrit tel quel, sans reformulation.
 d) Avec $\mu = 1{,}5$, $\sigma = 0{,}5$ et un bruit tiré $\varepsilon = -2$, la valeur du code $z$ par l'astuce de reparamétrisation.
@@ -175,9 +175,9 @@ c) Le nombre total de paramètres de cet autoencodeur.
 d) Un autoencodeur profond a l'encodeur 784 → 512 → 256 → 128 → 20 et le décodeur symétrique 20 → 128 → 256 → 512 → 784. Le nombre de paramètres de son encodeur.
 e) Le nombre total de paramètres de cet autoencodeur profond.
 f) Le facteur de réduction entre une image MNIST et son code de 20 latents (nombre de valeurs de l'image divisé par celui du code), à 1 décimale.
-g) L'autoencodeur du tigre du livre (10 000 → 20 → 10 000) : son nombre total de paramètres, biais compris.
+g) L'autoencodeur de la photo de tigre (fiche §25.3 : 10 000 → 20 → 10 000) : son nombre total de paramètres, biais compris.
 
-Dans ta copie : le livre dit avoir rangé 10 000 nombres dans 400 000. D'où vient l'écart avec ta réponse g) ? Pourquoi un tel réseau peut-il reproduire une seule image sans rien comprimer ?
+Dans ta copie : on lit parfois qu'un tel réseau a rangé 10 000 nombres dans 400 000. D'où vient l'écart avec ta réponse g) ? Pourquoi un tel réseau peut-il reproduire une seule image sans rien comprimer ?
 
 ### Ex 25.2 — Mélanger deux cercles : pixels contre paramètres ✏️ ★ ⏱️ 10 min
 **Objectif :** comparer, sur des nombres, le mélange de contenu et le mélange paramétrique de deux formes.
@@ -205,7 +205,7 @@ Dans ta copie : que vaut, dans le mélange de contenu, le pixel $(4, 3)$, le cen
 **Objectif :** prévoir la forme d'un tenseur à chaque étage d'un autoencodeur convolutif, et compter ses paramètres.
 **Prérequis :** ch. 21 (tailles de sortie, paramètres d'une convolution) · fiche §25.7, §25.8 · **Fil rouge :** MNIST · **Parcours :** R, M
 
-L'autoencodeur convolutif du livre, en PyTorch, pour un mini-batch de 64 images MNIST `(64, 1, 28, 28)` :
+L'autoencodeur convolutif de la fiche (§25.7), en PyTorch, pour un mini-batch de 64 images MNIST `(64, 1, 28, 28)` :
 - encodeur : `Conv2d(1, 16, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`, `Conv2d(16, 8, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`, `Conv2d(8, 3, 3, padding=1)`, `ReLU` ;
 - décodeur : `Upsample(scale_factor=2)`, `Conv2d(3, 16, 3, padding=1)`, `ReLU`, `Upsample(scale_factor=2)`, `Conv2d(16, 1, 3, padding=1)`.
 
@@ -217,7 +217,7 @@ e) Le nombre de paramètres du décodeur.
 f) Le nombre total de paramètres.
 g) Le facteur de réduction entre une image et son code (valeurs de l'image divisées par valeurs du code), à 2 décimales.
 
-Le débruiteur de la fig. 25.47 du livre commence par `Conv2d(1, 32, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`, `Conv2d(32, 32, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`.
+Le débruiteur de la fiche (§25.8) commence par `Conv2d(1, 32, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`, `Conv2d(32, 32, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`.
 
 h) Le nombre de valeurs de son code pour **une** image (la sortie du second pooling).
 
@@ -343,11 +343,11 @@ L'autoencodeur d'un modèle de diffusion latente transforme une image RGB de $51
 **Objectif :** expliquer à un débutant ce qu'est un VAE et pourquoi il sait générer.
 **Prérequis :** fiche §25.9 · **Parcours :** R
 
-Dans ta copie, en 5 lignes au plus et sans formule, explique à un ami qui ne fait pas de deep learning ce qu'est un VAE et pourquoi, contrairement à un autoencodeur ordinaire, il peut inventer de nouvelles images. Prends une image du quotidien (autre que le peintre de cerisiers du livre). Puis relis-toi : as-tu dit ce que fait l'encodeur, ce que fait le décodeur, pourquoi on ajoute du hasard, et ce qui oblige les codes à rester dans une même région ?
+Dans ta copie, en 5 lignes au plus et sans formule, explique à un ami qui ne fait pas de deep learning ce qu'est un VAE et pourquoi, contrairement à un autoencodeur ordinaire, il peut inventer de nouvelles images. Prends une image du quotidien (autre que le peintre de cerisiers de la fiche). Puis relis-toi : as-tu dit ce que fait l'encodeur, ce que fait le décodeur, pourquoi on ajoute du hasard, et ce qui oblige les codes à rester dans une même région ?
 
 ### Ex 25.12 — Deepfakes par autoencodeurs : un encodeur, deux décodeurs ⚖️ ★★ ⏱️ 20 min
 **Objectif :** comprendre le mécanisme des premiers deepfakes de visages, et juger leurs usages et leur encadrement.
-**Prérequis :** fiche §25.7, §25.9, « au-delà du livre » · **Parcours :** R
+**Prérequis :** fiche §25.7, §25.9, §25.11 · **Parcours :** R
 
 Les premiers logiciels d'échange de visages entraînent **un seul encodeur** sur des milliers d'images de deux personnes A et B, et **deux décodeurs** : l'un reconstruit A à partir du code, l'autre B. Réponds dans ta copie.
 
@@ -368,7 +368,7 @@ Lis D. P. Kingma et M. Welling, « Auto-Encoding Variational Bayes », ICLR 2014
 3. Section 2.2 et équation (3) : écris la borne inférieure $\mathcal{L}$ avec ses deux termes. Relie-la à la loss de la fiche (le signe, le rôle de chaque terme).
 4. Section 2.4 : comment les auteurs écrivent-ils $\mathbf{z}$ pour pouvoir dériver ? Relie leur notation à $\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\varepsilon}$, et à l'Ex 25.5.
 5. Annexe B : retrouve la forme fermée de la KL, et compare-la à celle de l'Ex 25.7 (attention au signe : les auteurs écrivent $-\mathrm{KL}$).
-6. Sections 2.3 et 5 : combien de tirages de $\boldsymbol{\varepsilon}$ par exemple suffisent, selon les auteurs, quand le mini-batch est assez grand ? Sur quels datasets comparent-ils leur méthode, et que montre la figure 2 ? Annexe A : que montrent les figures des variétés à deux latents et des tirages au hasard ? Compare-les aux figures 25.68 et 25.70 du livre.
+6. Sections 2.3 et 5 : combien de tirages de $\boldsymbol{\varepsilon}$ par exemple suffisent, selon les auteurs, quand le mini-batch est assez grand ? Sur quels datasets comparent-ils leur méthode, et que montre la figure 2 ? Annexe A : que montrent les figures des variétés à deux latents et des tirages au hasard ? Compare-les à la carte latente du §25.9.1 de la fiche et aux tirages du 🔮 25.31.
 
 <a id="entretien"></a>
 
@@ -392,7 +392,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Qu'est-ce que l'astuce de reparamétrisation, et pourquoi un VAE en a-t-il besoin ? »
 
 ### 25.E4 — Détecter des anomalies avec un autoencodeur : principe et pièges 💼 ★★ ⏱️ 10 min
-*Fiche §25.5.4, « au-delà du livre » · parcours R*
+*Fiche §25.5.4, §25.11 · parcours R*
 
 « On vous demande de détecter des pièces défectueuses sur des photos d'une chaîne de production, avec très peu d'exemples de défauts. Comment utiliseriez-vous un autoencodeur, et quels pièges surveilleriez-vous ? »
 
@@ -413,7 +413,7 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 25.15 | Premier autoencodeur dense 784-20-784 en PyTorch | 📦 | ★★ | 25 |
 | 25.16 | Autoencodeur profond 512-256-128-20 | 📦 | ★★ | 25 |
 | 25.17 | Prédire : ce qu'un autoencodeur de chiffres fait d'un vêtement | 🔮 | ★★ | 15 |
-| 25.18 | Reproduire la carte latente 2D et sa grille décodée (fig. 25.29-25.30) | 🎨 | ★★ | 30 |
+| 25.18 | Reproduire la carte latente 2D et sa grille décodée | 🎨 | ★★ | 30 |
 | 25.19 | Secouer les variables latentes : bruit global, une seule composante, latents aléatoires | 🔬 | ★★ | 25 |
 | 25.20 | Interpoler entre deux codes : linéaire et sphérique | 🔨 | ★★ | 20 |
 | 25.21 | Mélanger dans l'espace des pixels ou dans l'espace latent | 🔬 | ★★ | 25 |
@@ -428,7 +428,7 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 25.30 | Un VAE en PyTorch : reconstruction + KL | 📦 | ★★ | 30 |
 | 25.31 | Prédire : décoder des tirages N(0, I) avec un AE puis avec un VAE | 🔮 | ★★ | 15 |
 | 25.32 | Un VAE est stochastique : sorties répétées, bruit relatif, interpolations | 🔬 | ★★ | 30 |
-| 25.33 | Reproduire le nuage latent d'un VAE 2D et la grille −3…3 (fig. 25.67-25.68) | 🎨 | ★★ | 30 |
+| 25.33 | Reproduire le nuage latent d'un VAE 2D et la grille −3…3 | 🎨 | ★★ | 30 |
 | 25.34 | Diagnostiquer des courbes reconstruction/KL (effondrement du posterior) | 📈 | ★★ | 15 |
 | 25.35 | Exporter le décodeur comme générateur autonome et le tester | 🛠️ | ★★ | 20 |
 | 25.36 | β-VAE : échanger la netteté contre la régularité | 🔬 | ★★★ | 40 |

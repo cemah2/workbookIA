@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (STARS, Ex, Paper, Part, badge, bug_letters_mistakes, check_unique_keys, code, guarded, md,  # noqa: E402,F401
-                         paper_cells, part_cells, setup_cell, write_notebook)
+                         paper_cells, part_cells, setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "25"
 FOLDER = "chapitres/ch25_autoencodeurs"
@@ -133,7 +133,7 @@ PAPER = [
          r'''mistakes={"relis la première page du chapitre : qui aurait quelque chose à craindre ?": True}'''),
         ("d", LETTERS, '"AC"',
          r'''mistakes={"il manque un des deux usages : relis le §25.1": "A",
-          "un seul usage : le livre en donne deux, relis le §25.1": "C",
+          "un seul usage : la fiche en donne deux, relis le §25.1": "C",
           "chiffrer n'est pas comprimer : un autoencodeur ne cache rien": "ABC",
           "dater une image n'est pas un usage d'autoencodeur": "ACD"}'''),
         ("e", DEC2, "128_000 * 180 / 8 / 1e6",
@@ -146,7 +146,7 @@ PAPER = [
         ("b", WORD, 'letter_mix("LUNE", "SOIR")',
          r'''mistakes={"quand il y a deux lettres au milieu, la règle prend la plus proche du début de l'alphabet": "PRLL",
           "la lettre du milieu, pas la plus petite des deux lettres": "LOIE"}'''),
-        ("c", TF, "False", r'''mistakes={"relis ce que donne le mélange des deux noms de fruits du livre": True}'''),
+        ("c", TF, "False", r'''mistakes={"relis ce que donne le mélange des deux noms de fruits lettre à lettre (§25.2.3)": True}'''),
         ("d", LETTER, '"C"',
          r'''mistakes={"un code court peut être mal rangé : que faut-il entre des objets voisins ?": "A",
           "binaire ou non, ce qui compte est la place des codes les uns par rapport aux autres": "B",
@@ -158,7 +158,7 @@ PAPER = [
         ("c", TF, "True", r'''mistakes={"où se trouve le goulot, et que contient-il ?": False}'''),
         ("d", LETTER, '"C"',
          r'''mistakes={"il n'y a aucun label à fournir": "A",
-          "c'est le terme du livre, corrigé dans la fiche": "B",
+          "« semi-supervisé » désigne autre chose : relis le ⚠️ du §25.3": "B",
           "il n'y a ni agent ni récompense": "D"}'''),
         ("e", TF, "True",
          r'''mistakes={"si le code est aussi grand que l'entrée, que peut faire le réseau le plus simple ?": False}'''),
@@ -183,16 +183,16 @@ PAPER = [
     Paper("25.Q6", "Profondeur ou nombre de latents : qui améliore quoi ?", [
         ("a", LETTER, '"C"',
          r'''mistakes={"moins de latents, c'est moins d'information dans le code": "A",
-          "relis les figures 25.18 à 25.20": "B"}'''),
+          "relis le §25.4 : que deviennent les chiffres avec 3 latents ?": "B"}'''),
         ("b", LETTER, '"B"',
          r'''mistakes={"plus de couches, c'est plus de capacité pour calculer et décoder le code": "A",
-          "relis la figure 25.22": "C"}'''),
+          "relis le §25.4 : que change l'autoencodeur profond ?": "C"}'''),
         ("c", LETTERS, '"AC"',
-         r'''mistakes={"il manque une des deux conditions du livre": "A",
+         r'''mistakes={"il manque une des deux conditions du §25.4": "A",
           "une condition manque": "C",
           "un autoencodeur n'a pas de labels": "ABC",
           "avec un learning rate nul, rien n'est appris": "ACD"}'''),
-        ("d", TF, "False", r'''mistakes={"le livre parle d'une habitude, pas d'une obligation": True}'''),
+        ("d", TF, "False", r'''mistakes={"le §25.4 parle d'une habitude, pas d'une obligation": True}'''),
         ("e", LETTER, '"B"',
          r'''mistakes={"2 latents donnent des reconstructions très floues": "A",
           "la loss reste celle de la reconstruction": "C",
@@ -203,7 +203,7 @@ PAPER = [
         ("b", LETTER, '"A"', r'''mistakes={"compare la taille de ce bruit à celle des latents": "B"}'''),
         ("c", LETTER, '"A"', r'''mistakes={"chaque chiffre dépend plus ou moins de chaque latent": "B"}'''),
         ("d", TF, "False", r'''mistakes={"relis ce que donnent des latents tirés au hasard": True}'''),
-        ("e", LETTER, '"A"', r'''mistakes={"relis la figure 25.28": "B"}'''),
+        ("e", LETTER, '"A"', r'''mistakes={"relis la fin du §25.5.1 : des latents tirés au hasard": "B"}'''),
     ]),
     Paper("25.Q8", "Lire une carte latente à deux dimensions", [
         ("a", LETTER, '"A"',
@@ -225,7 +225,7 @@ PAPER = [
          r'''mistakes={"rien ne force les latents à être orthogonaux ni rangés par variance": "A",
           "pas n'importe lequel : celui qui minimise l'erreur de reconstruction": "C",
           "garde-t-on les directions de plus grande ou de plus petite variance ?": "D"}'''),
-        ("b", TF, "False", r'''mistakes={"relis l'encadré « Le livre, corrigé » du §25.6": True}'''),
+        ("b", TF, "False", r'''mistakes={"relis le ⚠️ du §25.6 : un autoencodeur profond n'est pas une ACP": True}'''),
         ("c", TF, "True", r'''mistakes={"l'ACP commence par centrer les données : qui le fait dans l'autoencodeur ?": False}'''),
         ("d", LETTER, '"A"',
          r'''mistakes={"aucun modèle ne garantit une erreur nulle": "B",
@@ -241,7 +241,7 @@ PAPER = [
          r'''mistakes={"le réseau doit apprendre à rendre l'image propre": "A",
           "si la cible est l'entrée bruitée, que va apprendre le réseau ?": "C",
           "sans bruit à l'entrée, il n'y a rien à débruiter": "D"}'''),
-        ("b", TF, "False", r'''mistakes={"relis ce que le livre dit du code de son débruiteur": True}'''),
+        ("b", TF, "False", r'''mistakes={"relis le §25.8 : combien de valeurs a le code du débruiteur ?": True}'''),
         ("c", LETTER, '"A"',
          r'''mistakes={"écrêter ne change pas la durée de l'entraînement": "B",
           "écrêter ne retire pas le bruit": "C",
@@ -271,7 +271,7 @@ PAPER = [
     Paper("25.Q12", "Les trois exigences d'un VAE et l'astuce de reparamétrisation", [
         ("a", LETTERS, '"ABC"',
          r'''mistakes={"des latents entiers n'aident pas à tirer des codes": "ABCD",
-          "le livre veut des codes proches pour des entrées proches, pas un code par classe": "ABCE",
+          "le §25.9.1 veut des codes proches pour des entrées proches, pas un code par classe": "ABCE",
           "il manque une exigence : relis le §25.9.1": "AB",
           "il manque une des trois exigences": "BC",
           "il manque une exigence": "AC"}'''),
@@ -497,7 +497,7 @@ import numpy as np
 from scipy.linalg import subspace_angles
 from sklearn.decomposition import PCA
 from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, refuses, returned,  # noqa: F401
-                        run_pytest_group, same, shape_text, untouched, verdict, written)
+                        run_pytest_group, same, shape_text, tests_if_written, untouched, verdict, written)
 
 try:
     import torch
@@ -1348,7 +1348,7 @@ import numpy as np
 
 _pre = wb.repo_root() / "data" / "precomputed" / "ch25"
 _beta, _path = np.load(_pre / "beta.npz"), np.load(_pre / "slerp.npz")
-_rows = [_beta["samples"][int(np.flatnonzero(_beta["betas"] == 1.0)[0])], _path["slerp"][::2][:8]]
+_rows = [_beta["samples"][int(np.flatnonzero(_beta["betas"] == 1.0)[0])], _path["slerp"][np.round(np.linspace(0, 10, 8)).astype(int)]]
 fig, axes = plt.subplots(2, 8, figsize=(8.8, 2.6))
 for i, (row, name) in enumerate(zip(_rows, ["8 codes tirés de N(0, I)", "d'un code à l'autre"])):
     for j, ax in enumerate(axes[i]):
@@ -1361,7 +1361,8 @@ plt.show()'''
 
 SLERP_MD = ("#### 🎛️ Manipulation : la ligne droite ou le grand cercle (rien à écrire)\n\n"
             "Deux codes tirés de $\\mathcal{N}(\\mathbf{0}, \\mathbf{I})$ dans l'espace à 20 latents d'un **VAE** "
-            "(entraîné à l'avance ; tu écriras le tien en partie C), et les deux chemins de ta fonction "
+            "(entraîné à l'avance ; tu écriras le tien en partie C ; sur 64 tirages, la paire qui fait le plus grand "
+            "angle), et les deux chemins de ta fonction "
             "`interpolate_latents`. *Fais glisser $t$ et regarde la courbe du bas : sur la ligne droite, la norme du "
             "code passe sous $\\sqrt{20}$ au milieu, là où presque aucun code du prior ne tombe, et l'image décodée "
             "pâlit ; sur le grand cercle, elle reste à la hauteur des deux extrémités.*")
@@ -1387,6 +1388,8 @@ def draw_interpolation(ax, t=0.5):
     curve.axhline(np.sqrt(int(_SL["d"])), color=wb.plot.TEXT_MUTED, lw=1, ls=":")
     curve.axvline(t, color=wb.plot.TEXT, lw=1)
     curve.set_ylim(0, 6), curve.set_xlim(0, 1)
+    curve.text(0.99, np.sqrt(int(_SL["d"])) + 0.15, "√20", fontsize=7, ha="right", color=wb.plot.TEXT_MUTED)
+    curve.set_xticks([0, 0.5, 1], ["0", "0,5", "1"]), curve.set_yticks([0, 3, 6])
     curve.set_ylabel("‖z‖", fontsize=8), curve.tick_params(labelsize=7)
     curve.legend(fontsize=6.5, loc="lower left", frameon=False)
 
@@ -1467,8 +1470,8 @@ def part0_cells(kind: str) -> list:
 
 
 PART_A = Part("A", "Autoencodeurs denses",
-              "Tu fais apprendre une seule image à un autoencodeur (25.14), tu entraînes le premier autoencodeur du "
-              "livre puis sa version profonde (25.15, 25.16), tu lui montres des vêtements (25.17), tu dessines son "
+              "Tu fais apprendre une seule image à un autoencodeur (25.14), tu entraînes un premier autoencodeur dense "
+              "puis sa version profonde (25.15, 25.16), tu lui montres des vêtements (25.17), tu dessines son "
               "espace latent en 2D (25.18), tu le secoues (25.19), tu interpoles entre deux codes avec ta librairie "
               "(25.20, 25.21), tu fais varier le goulot (25.22) et tu compares l'autoencodeur linéaire à l'ACP (25.23).\n\n"
               "La cellule d'outils sert aux parties A à C. Elle importe PyTorch, choisit le device et charge MNIST et "
@@ -1484,7 +1487,7 @@ PART_A = Part("A", "Autoencodeurs denses",
     Ex("25.14", "🔮", 1, 15, "Prédire : un autoencodeur entraîné sur une seule image",
        "prédire ce qu'un autoencodeur qui n'a vu qu'une image fait d'autres entrées, et où il range cette image.",
        "Ex 25.1 · ch. 23 (boucle d'entraînement) · fiche §25.3", thread="Fashion-MNIST", tracks="R, C",
-       body=r"""La fiche raconte l'expérience du tigre : un autoencodeur entraîné longtemps sur une seule photo la reconstruit parfaitement, et le livre explique qu'il l'a mémorisée, au point de redonner le tigre à partir d'une image noire. Tu refais l'expérience en petit sur **une** botte de Fashion-MNIST : un autoencodeur 784-20-784 (`train_one_image_14`, 500 pas d'Adam, une graine fixée), puis le même **sans aucun biais** (`bias=False` dans ses deux couches).
+       body=r"""La fiche raconte l'expérience du tigre : un autoencodeur entraîné longtemps sur une seule photo la reconstruit parfaitement, et l'on explique souvent qu'il l'a mémorisée dans ses biais, au point de redonner le tigre à partir d'une image noire. Tu refais l'expérience en petit sur **une** botte de Fashion-MNIST : un autoencodeur 784-20-784 (`train_one_image_14`, 500 pas d'Adam, une graine fixée), puis le même **sans aucun biais** (`bias=False` dans ses deux couches).
 
 **Avant d'exécuter**, écris tes trois prédictions dans la cellule suivante (`True` ou `False`) :
 a) l'image **noire**, donnée à l'autoencodeur qui a appris la botte, ressort-elle comme la botte (MSE avec la botte < 0,01) ?
@@ -1509,13 +1512,13 @@ La cellule d'expérience n'entraîne rien tant que tes trois prédictions ne son
               ("md", "Dans tes notes : lesquelles de tes prédictions étaient justes ? Pourquoi le T-shirt donne-t-il la "
                      "botte alors que l'image noire ne la donne pas (regarde ce que la première couche fait d'une "
                      "entrée nulle, puis la colonne « code nul ») ? Où ce réseau a-t-il rangé la botte : dans les biais "
-                     "de sa sortie, ou dans les poids de son décodeur ? Qu'est-ce qui, chez le livre, a pu ranger le "
+                     "de sa sortie, ou dans les poids de son décodeur ? Qu'est-ce qui, dans l'expérience du tigre, a pu ranger le "
                      "tigre dans les biais ?")]),
 
     Ex("25.15", "📦", 2, 25, "Premier autoencodeur dense 784-20-784 en PyTorch",
-       "écrire le premier autoencodeur du livre et sa boucle d'entraînement, dont la cible est l'entrée elle-même.",
+       "écrire le premier autoencodeur de la fiche (§25.4) et sa boucle d'entraînement, dont la cible est l'entrée elle-même.",
        "Ex 25.1 · ch. 23 (Ex 23.18, boucle d'entraînement) · fiche §25.3, §25.4", thread="MNIST", tracks="R, M, C",
-       body=r"""Le premier autoencodeur du livre sur MNIST : une couche dense de 784 vers 20 neurones avec une ReLU (l'encodeur), une couche de 20 vers 784 avec une sigmoïde (le décodeur), et une loss qui compare la sortie à l'**entrée**.
+       body=r"""Le premier autoencodeur de la fiche sur MNIST : une couche dense de 784 vers 20 neurones avec une ReLU (l'encodeur), une couche de 20 vers 784 avec une sigmoïde (le décodeur), et une loss qui compare la sortie à l'**entrée**.
 
 **Contrat**
 - `make_dense_ae_15(n_latent=20)` rend un `AutoEncoder` dont l'encodeur est `nn.Sequential(nn.Linear(784, n_latent), nn.ReLU())` et le décodeur `nn.Sequential(nn.Linear(n_latent, 784), nn.Sigmoid())` ;
@@ -1532,7 +1535,7 @@ Dans tes notes : comment la qualité change-t-elle de 20 à 3 latents, et retrou
     Ex("25.16", "📦", 2, 25, "Autoencodeur profond 512-256-128-20",
        "construire un autoencodeur profond symétrique et mesurer ce que la profondeur apporte à goulot égal.",
        "Ex 25.15 · fiche §25.4", thread="MNIST", tracks="R, M, C",
-       body=r"""Le livre passe à un autoencodeur **profond** : trois couches cachées de 512, 256 et 128 neurones avant le code, et le chemin inverse après. Ton code n'a pas d'activation : ses valeurs peuvent être négatives (le livre mettait une ReLU au goulot, d'où ses latents tous positifs).
+       body=r"""La fiche passe ensuite à un autoencodeur **profond** : trois couches cachées de 512, 256 et 128 neurones avant le code, et le chemin inverse après. Ton code n'a pas d'activation : ses valeurs peuvent être négatives (la version classique mettait une ReLU au goulot, d'où des latents tous positifs, §25.5.1).
 
 **Contrat** : `make_deep_ae_16(n_latent=20, hidden=(512, 256, 128))` rend un `AutoEncoder` dont l'encodeur est `Linear(784, hidden[0])` + ReLU, `Linear(hidden[0], hidden[1])` + ReLU…, puis `Linear(hidden[-1], n_latent)` **sans** activation, et le décodeur le miroir : `Linear(n_latent, hidden[-1])` + ReLU…, `Linear(hidden[0], 784)` + sigmoïde ; encodeur et décodeur sont des `nn.Sequential`.
 
@@ -1564,10 +1567,10 @@ c) la MSE moyenne des vêtements est-elle plus petite que celle d'une réponse t
                      "ressemblent leurs reconstructions ? Que t'apprend c) sur ce que l'autoencodeur a quand même "
                      "appris des images en général ? Quel usage pratique tire-t-on de cet écart d'erreur (25.37) ?")]),
 
-    Ex("25.18", "🎨", 2, 30, "Reproduire la carte latente 2D et sa grille décodée (fig. 25.29-25.30)",
+    Ex("25.18", "🎨", 2, 30, "Reproduire la carte latente 2D et sa grille décodée",
        "dessiner l'espace latent d'un autoencodeur à 2 latents et décoder une grille de codes.",
        "Ex 25.16 · fiche §25.5.2", thread="MNIST", tracks="C",
-       body=r"""Le livre réduit chaque chiffre à **deux** nombres, place les codes de 10 000 chiffres sur un plan (fig. 25.29), puis décode une grille régulière de codes (fig. 25.30). La cellule donnée entraîne `AE_2D`, l'autoencodeur profond de 25.16 avec un code de 2 nombres.
+       body=r"""L'expérience classique (§25.5.2) réduit chaque chiffre à **deux** nombres, place les codes de 10 000 chiffres sur un plan, puis décode une grille régulière de codes (la moitié haute de la figure du §25.9.1). La cellule donnée entraîne `AE_2D`, l'autoencodeur profond de 25.16 avec un code de 2 nombres.
 
 **Contrat**
 - `grid_codes_18(lims, n)` rend les $n \times n$ codes d'une grille régulière sur `lims = (xmin, xmax, ymin, ymax)`, en tableau `(n * n, 2)`, ligne par ligne **comme dans une image** : la première ligne a $y$ = `ymax` (le haut), la dernière $y$ = `ymin` ; dans chaque ligne, $x$ va de `xmin` à `xmax` ; les deux bords sont inclus ;
@@ -1581,7 +1584,7 @@ Dans tes notes : quels chiffres ont des régions bien à eux, lesquels se chevau
     Ex("25.19", "🔬", 2, 25, "Secouer les variables latentes : bruit global, une seule composante, latents aléatoires",
        "mesurer la tolérance du décodeur à un bruit sur les codes, latent par latent, et le décodage de codes au hasard.",
        "Ex 25.16 · fiche §25.5, §25.5.1", thread="MNIST", tracks="C",
-       body=r"""Le livre secoue les 20 latents de ses chiffres avec des bruits uniformes de plus en plus forts, puis un seul latent à la fois, puis remplace les codes par des nombres au hasard. Tu refais les trois expériences sur `AE_DEEP` ; comme ses latents n'ont pas l'échelle de ceux du livre, les bruits sont comptés en **écarts-types** des latents.
+       body=r"""L'expérience classique (§25.5.1) secoue les 20 latents de ses chiffres avec des bruits uniformes de plus en plus forts, puis un seul latent à la fois, puis remplace les codes par des nombres au hasard. Tu refais les trois expériences sur `AE_DEEP` ; comme ses latents n'ont pas l'échelle de ceux de la fiche, les bruits sont comptés en **écarts-types** des latents.
 
 **Contrat**
 - `add_noise_19(codes, scale, rng, column=None)` rend un **nouveau** tableau : `codes` `(N, d)` plus un bruit uniforme dans $[-\text{scale}, \text{scale}]$, tiré par `rng.uniform(-scale, scale, size=...)`, sur toutes les valeurs (`size=codes.shape`) si `column` vaut `None`, sinon sur cette colonne seulement (`size=N`) ; `codes` n'est pas modifié ;
@@ -1723,8 +1726,8 @@ CHECK_24 = r'''with checked("25.24"):
         verdict("25.24", layout(model_24.encoder) == want_enc_24, "l'encodeur suit le contrat.",
                 f"encodeur attendu {want_enc_24}, reçu {layout(model_24.encoder)}.")
         verdict("25.24", layout(make_conv_ae_24(relu_code=True).encoder) == want_enc_24 + ["ReLU"],
-                "make_conv_ae_24(relu_code=True) ajoute la ReLU du livre sur le code.",
-                "avec relu_code=True, l'encodeur doit finir par une ReLU de plus (la version du livre).")
+                "make_conv_ae_24(relu_code=True) ajoute la ReLU classique sur le code.",
+                "avec relu_code=True, l'encodeur doit finir par une ReLU de plus (la version classique).")
         verdict("25.24", layout(model_24.decoder) == want_dec_24, "le décodeur suit le contrat.",
                 f"décodeur attendu {want_dec_24}, reçu {layout(model_24.decoder)}.")
         code_24 = encode(model_24, X_MNIST[:5])
@@ -1740,7 +1743,7 @@ EXPERIMENT_24 = r'''with checked("25.24"):
         model_24 = make_conv_ae_24(relu_code=relu_24)
         history_24 = train_ae(model_24, X_MNIST, EPOCHS_24, seed=2524, x_val=XM_TEST)
         convs_24[relu_24] = model_24
-        print(f"convolutif{' avec la ReLU du livre sur le code' if relu_24 else ', code sans activation':40s} "
+        print(f"convolutif{' avec la ReLU classique sur le code' if relu_24 else ', code sans activation':40s} "
               f"{n_params(model_24):,d} paramètres · MSE de test par epoch : "
               + " ".join(f"{v:.4f}" for v in history_24["val_mse"]) + f" ({sum(history_24['seconds']):.0f} s)")
     print(f"AE_DEEP (20 latents, 8 epochs) : MSE de test {mse_per_image(reconstruct(AE_DEEP, XM_TEST), XM_TEST).mean():.4f}")
@@ -2074,7 +2077,7 @@ EXPERIMENT_27 = r'''with checked("25.27"):
               f"PSNR {row_27['psnr']:.2f} dB")'''
 
 PART_B = Part("B", "Autoencodeurs convolutifs et débruiteurs",
-              "Tu construis l'autoencodeur convolutif du livre (25.24), tu répares un débruiteur qui apprenait le "
+              "Tu construis l'autoencodeur convolutif de la fiche (25.24), tu répares un débruiteur qui apprenait le "
               "bruit (25.25), tu débruites Fashion-MNIST (25.26), puis tu remplaces pooling et suréchantillonnage "
               "par des convolutions de stride 2 (25.27). La cellule suivante fixe le bruit des débruiteurs de vêtements "
               "($\\sigma = 0{,}3$), leurs images d'entraînement (`N_DENOISE` : 10 000 en mode rapide) et 1 000 "
@@ -2082,15 +2085,15 @@ PART_B = Part("B", "Autoencodeurs convolutifs et débruiteurs",
               "brièvement les couches d'un `nn.Sequential` (les vérifications comparent ces listes).",
               given=GIVEN_B, exercises=[
     Ex("25.24", "📦", 2, 30, "Autoencodeur convolutif à 147 latents",
-       "écrire l'autoencodeur convolutif du livre et comparer son code de 147 valeurs à celui de l'autoencodeur dense.",
+       "écrire l'autoencodeur convolutif de la fiche et comparer son code de 147 valeurs à celui de l'autoencodeur dense.",
        "✏️ 25.3 · ch. 21 (convolutions, pooling) · fiche §25.7, §25.7.1, §25.7.2", thread="MNIST", tracks="R, C",
-       body=r"""Le ✏️ 25.3 a suivi les formes de l'autoencodeur convolutif du livre ; tu l'écris. Pour garder la convention du notebook (des lignes de 784 pixels), l'encodeur commence par `nn.Unflatten(1, (1, 28, 28))` et le décodeur finit par `nn.Flatten()`.
+       body=r"""Le ✏️ 25.3 a suivi les formes de l'autoencodeur convolutif de la fiche ; tu l'écris. Pour garder la convention du notebook (des lignes de 784 pixels), l'encodeur commence par `nn.Unflatten(1, (1, 28, 28))` et le décodeur finit par `nn.Flatten()`.
 
-Une différence avec le livre : il met une ReLU après la dernière convolution de l'encodeur, sur le code ; ton code n'a pas d'activation, sauf si tu demandes la version du livre.
+Une différence avec la version classique : elle met une ReLU après la dernière convolution de l'encodeur, sur le code ; ton code n'a pas d'activation, sauf si tu demandes la version classique.
 
 **Contrat** : `make_conv_ae_24(relu_code=False)` rend un `AutoEncoder` dont l'encodeur est `nn.Unflatten(1, (1, 28, 28))`, `Conv2d(1, 16, 3, padding=1)`, ReLU, `MaxPool2d(2)`, `Conv2d(16, 8, 3, padding=1)`, ReLU, `MaxPool2d(2)`, `Conv2d(8, 3, 3, padding=1)`, suivi d'une ReLU seulement si `relu_code` vaut `True`, et le décodeur `nn.Upsample(scale_factor=2)`, `Conv2d(3, 16, 3, padding=1)`, ReLU, `nn.Upsample(scale_factor=2)`, `Conv2d(16, 1, 3, padding=1)`, sigmoïde, `nn.Flatten()`.
 
-La vérification compare tes couches au contrat et regarde les formes du code et de la sortie. La cellule suivante entraîne les deux versions, sans et avec la ReLU du livre (3 epochs chacune en mode rapide, une trentaine de secondes en tout), compare leurs erreurs à celle de `AE_DEEP`, et décode une ligne droite entre les codes d'un 1 et d'un 0.
+La vérification compare tes couches au contrat et regarde les formes du code et de la sortie. La cellule suivante entraîne les deux versions, sans et avec la ReLU classique (3 epochs chacune en mode rapide, une trentaine de secondes en tout), compare leurs erreurs à celle de `AE_DEEP`, et décode une ligne droite entre les codes d'un 1 et d'un 0.
 
 Dans tes notes : combien de paramètres a ce modèle, face au 1,1 million de `AE_DEEP`, et son code est-il plus petit ou plus grand ? Que s'est-il passé avec la ReLU sur le code (regarde la part des valeurs nulles, et pense au gradient d'une ReLU en dessous de 0) ? Que donne le mélange des codes : une transformation, ou un fondu (fiche §25.7.1) ?""",
        todo=TODO_24, check=CHECK_24, solution=SOLUTION_24 + "\n\n\n" + CHECK_24, after=[("code", EXPERIMENT_24)]),
@@ -2113,7 +2116,7 @@ Dans tes notes : pour chaque erreur, qu'apprendrait le réseau, et comment le ve
     Ex("25.26", "📦", 2, 30, "Autoencodeur débruiteur (bruit gaussien, écrêtage)",
        "construire un débruiteur convolutif pour Fashion-MNIST et mesurer son gain en PSNR.",
        "Ex 25.24 · Ex 25.25 · fiche §25.8", thread="Fashion-MNIST", tracks="R, C",
-       body=r"""Le débruiteur du livre (celui de F. Chollet) garde 32 filtres à chaque étage : deux convolutions suivies d'un max pooling à l'encodage, et leur miroir au décodage. Tu l'entraînes sur des vêtements avec un bruit gaussien d'écart-type 0,3, et tu le mesures en **PSNR**.
+       body=r"""Le débruiteur classique (celui du billet de F. Chollet, 2016 ; §25.8) garde 32 filtres à chaque étage : deux convolutions suivies d'un max pooling à l'encodage, et leur miroir au décodage. Tu l'entraînes sur des vêtements avec un bruit gaussien d'écart-type 0,3, et tu le mesures en **PSNR**.
 
 **Contrat**
 - `make_denoiser_26(channels=32)` rend un `AutoEncoder` ; avec $c$ = `channels`, l'encodeur est `nn.Unflatten(1, (1, 28, 28))`, `Conv2d(1, c, 3, padding=1)`, ReLU, `MaxPool2d(2)`, `Conv2d(c, c, 3, padding=1)`, ReLU, `MaxPool2d(2)`, et le décodeur `Conv2d(c, c, 3, padding=1)`, ReLU, `nn.Upsample(scale_factor=2)`, `Conv2d(c, c, 3, padding=1)`, ReLU, `nn.Upsample(scale_factor=2)`, `Conv2d(c, 1, 3, padding=1)`, sigmoïde, `nn.Flatten()` ;
@@ -2127,7 +2130,7 @@ Dans tes notes : combien de décibels gagne le débruiteur, et à quoi cela corr
     Ex("25.27", "🔬", 3, 35, "Suréchantillonnage explicite ou convolutions à stride : temps et qualité",
        "comparer, à nombre de filtres égal, un débruiteur à pooling et suréchantillonnage et un débruiteur à convolutions de stride 2.",
        "Ex 25.26 · ✏️ 25.4 · fiche §25.8 (et son encadré ⚠️)", thread="Fashion-MNIST", tracks="C",
-       body=r"""Le livre remplace le pooling et le suréchantillonnage de son débruiteur par des convolutions de stride 2 : un `Conv2d` de stride 2 réduit l'image, un `ConvTranspose2d` de stride 2 l'agrandit (le ✏️ 25.4 a calculé ses tailles). Tu mesures ce que cela change, au même nombre de filtres.
+       body=r"""Une seconde version remplace le pooling et le suréchantillonnage du débruiteur par des convolutions de stride 2 : un `Conv2d` de stride 2 réduit l'image, un `ConvTranspose2d` de stride 2 l'agrandit (le ✏️ 25.4 a calculé ses tailles). Tu mesures ce que cela change, au même nombre de filtres.
 
 **Contrat**
 - `make_strided_27(channels=32)` rend un `AutoEncoder` ; l'encodeur est `nn.Unflatten(1, (1, 28, 28))`, `Conv2d(1, c, 3, stride=2, padding=1)`, ReLU, `Conv2d(c, c, 3, stride=2, padding=1)`, ReLU ; le décodeur `ConvTranspose2d(c, c, 3, stride=2, padding=1, output_padding=1)`, ReLU, le même encore, ReLU, puis `Conv2d(c, 1, 3, padding=1)`, sigmoïde, `nn.Flatten()` ;
@@ -3367,7 +3370,7 @@ c) **plus de la moitié** des images de `VAE_C` sont-elles reconnues avec confia
     Ex("25.32", "🔬", 2, 30, "Un VAE est stochastique : sorties répétées, bruit relatif, interpolations",
        "mesurer ce que le tirage du code change aux sorties d'un VAE, et sa tolérance au bruit face à un autoencodeur.",
        "Ex 25.30 · Ex 25.31 · fiche §25.10", thread="MNIST", tracks="C",
-       body=r"""Le livre passe huit fois le même 2 dans son VAE et obtient huit sorties voisines ; il bruite les codes de 10 % puis de 30 % de leur valeur. Tu refais ces expériences, en comparant `VAE_C` à `AE_DEEP`, et tu mesures avec `classify_31` (25.31) la part des sorties qui restent des chiffres nets.
+       body=r"""L'expérience classique (§25.10) passe huit fois le même 2 dans un VAE et obtient huit sorties voisines ; elle bruite les codes de 10 % puis de 30 % de leur valeur. Tu refais ces expériences, en comparant `VAE_C` à `AE_DEEP`, et tu mesures avec `classify_31` (25.31) la part des sorties qui restent des chiffres nets.
 
 **Contrat**
 - `repeat_32(vae, x, k, seed=0)` passe $k$ fois **une** image `x` (784 pixels) dans le VAE : `mu, log_var = vae.encode(x)` (une ligne), puis, après `torch.manual_seed(seed)`, `z = mu + exp(0.5 log_var) * torch.randn(k, n_latent)`, décodé (la sigmoïde des logits), en mode évaluation et sans graphe : un tableau NumPy `(k, 784)` ;
@@ -3378,10 +3381,10 @@ La vérification compare tes fonctions à des calculs faits avec les mêmes grai
 Dans tes notes : d'où vient la variété des huit sorties ? Lequel des deux modèles tolère le mieux un code bruité, et pourquoi (pense à ce que la KL impose aux codes) ? L'interpolation du VAE passe-t-elle par des chiffres à chaque étape ?""",
        todo=TODO_32, check=CHECK_32, solution=SOLUTION_32 + "\n\n\n" + CHECK_32, after=[("code", EXPERIMENT_32)]),
 
-    Ex("25.33", "🎨", 2, 30, "Reproduire le nuage latent d'un VAE 2D et la grille −3…3 (fig. 25.67-25.68)",
+    Ex("25.33", "🎨", 2, 30, "Reproduire le nuage latent d'un VAE 2D et la grille −3…3",
        "dessiner l'espace latent d'un VAE à 2 latents et le comparer au prior.",
        "Ex 25.30 · Ex 25.18 · fiche §25.9.1, §25.10", thread="MNIST", tracks="C",
-       body=r"""Le livre dessine les codes d'un VAE à 2 latents (fig. 25.67), puis décode une grille de codes de −3 à 3 sur chaque axe (fig. 25.68). La cellule donnée entraîne `VAE_2D` et donne `grid_codes`, la version de référence de ta `grid_codes_18`.
+       body=r"""L'expérience classique (§25.10) dessine les codes d'un VAE à 2 latents, puis décode une grille de codes de −3 à 3 sur chaque axe (la moitié basse de la figure du §25.9.1). La cellule donnée entraîne `VAE_2D` et donne `grid_codes`, la version de référence de ta `grid_codes_18`.
 
 **Contrat** : `plot_vae_map_33(vae, x, labels, lim=3.0, n=15)` trace deux panneaux côte à côte : à gauche, les moyennes $\boldsymbol{\mu}$ des codes de `x` (`encode_mu`), colorées par chiffre, avec une légende, les cercles de rayon 1, 2 et 3 autour de l'origine, et les limites $-$`lim` à `lim` sur les deux axes ; à droite, les $n \times n$ images que `vae_images` tire de `grid_codes((-lim, lim, -lim, lim), n)`, en **une** image de $28n \times 28n$ pixels, le code du coin en haut à gauche en premier ; elle finit par `plt.show()` et rend la mosaïque.
 
@@ -3392,7 +3395,7 @@ Dans tes notes : compare ce nuage à la carte de 25.18 : où sont les codes, res
 
     Ex("25.34", "📈", 2, 15, "Diagnostiquer des courbes reconstruction/KL (effondrement du posterior)",
        "reconnaître, sur des courbes réelles, l'effondrement du posterior, un $\\beta$ trop fort et une montée progressive de $\\beta$.",
-       "Ex 25.30 · fiche (Au-delà du livre : β-VAE, effondrement du posterior)", thread="MNIST", tracks="R, M, C",
+       "Ex 25.30 · fiche §25.11 (β-VAE, effondrement du posterior)", thread="MNIST", tracks="R, M, C",
        body=r"""`HISTORY_34`, calculé à l'avance par `tools/chapters/history_ch25.py`, contient quatre entraînements du même VAE (20 latents, 20 epochs sur 20 000 chiffres), qui ne diffèrent que par $\beta$ : l'un garde $\beta = 1$, un autre $\beta = 20$, un autre $\beta = 100$, et le dernier fait monter $\beta$ de 0 à 1 pendant les 10 premières epochs (le *KL annealing*). Tu ne sais pas lequel est lequel. Chaque run donne, epoch par epoch, la reconstruction et la KL de validation (en nats par image) et le nombre de **latents actifs** (dont la KL moyenne dépasse 0,05 nat). La cellule donnée trace les trois courbes.
 
 Réponds en lisant les courbes, ou en calculant sur `HISTORY_34` (des listes, l'epoch 1 à l'indice 0) :
@@ -3427,7 +3430,7 @@ Dans tes notes : que faudrait-il encore livrer avec ce fichier pour qu'une autre
 
     Ex("25.36", "🔬", 3, 40, "β-VAE : échanger la netteté contre la régularité",
        "mesurer le compromis entre reconstruction et KL quand $\\beta$ varie, et ce qu'il change aux images générées.",
-       "Ex 25.30 · Ex 25.34 · fiche (Au-delà du livre : β-VAE)", thread="Fashion-MNIST", tracks="M, C",
+       "Ex 25.30 · Ex 25.34 · fiche §25.11 (β-VAE)", thread="Fashion-MNIST", tracks="M, C",
        body=r"""Le $\beta$ de la loss règle le poids de la KL. Tu entraînes le même VAE (16 latents) sur Fashion-MNIST avec $\beta$ = 0,5, 1, 4 et 16, et tu compares la reconstruction, la KL, le nombre de latents actifs, les reconstructions et les images générées.
 
 **Contrat** : `beta_sweep_36(betas, epochs, seed=2536, x=None, n_latent=16)` : pour chaque $\beta$ de `betas`, `torch.manual_seed(seed)`, `model = VAE(n_latent)`, `train_vae(model, x, epochs, beta=beta, seed=seed)` (avec `x = X_FASHION` si `x` vaut `None`), puis `rec, kl, per_latent = vae_eval(model, XF_TEST)` ; elle rend `{beta: {"rec": ..., "kl": ..., "active": le nombre de latents dont la KL moyenne dépasse 0,05 nat, "model": model}}`.
@@ -3440,7 +3443,7 @@ Dans tes notes : comment la reconstruction et la KL évoluent-elles avec $\beta$
 
     Ex("25.37", "🔬", 3, 45, "Détecter des anomalies par l'erreur de reconstruction",
        "utiliser l'erreur de reconstruction comme score d'anomalie, la mesurer par la ROC-AUC, et en voir la limite.",
-       "Ex 25.24 · Ex 25.17 · ch. 3 (ROC-AUC, `mylearn.metrics`) · fiche (Au-delà du livre : anomalies)",
+       "Ex 25.24 · Ex 25.17 · ch. 3 (ROC-AUC, `mylearn.metrics`) · fiche §25.11 (anomalies)",
        thread="MNIST", tracks="R, C",
        body=r"""Un autoencodeur entraîné sur des données « normales » reconstruit mal ce qu'il n'a jamais vu : son erreur de reconstruction est un **score d'anomalie**. Tu entraînes `make_deep_ae(20)` sur tous les chiffres **sauf les 7**, puis tu mesures s'il repère les 7, les vêtements, et des chiffres très pâles.
 
@@ -3582,8 +3585,8 @@ def build(kind: str) -> list:
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

@@ -10,7 +10,8 @@ notebook's family (``make_deep_ae``, ``VAE``), trained on the first 10 000 train
 - ``latent_maps.npz``: an autoencoder and a VAE with 2 latents (12 epochs each): the codes of 2 000 test images and
   their digits, and the images that each decoder draws on a 9 × 9 grid of codes (the box of the AE codes; −3 … 3 for
   the VAE); also 12 codes drawn from N(0, I), decoded by the AE;
-- ``slerp.npz``: a VAE with 20 latents (12 epochs) and two codes drawn from N(0, I): the decoded images of the linear
+- ``slerp.npz``: a VAE with 20 latents (12 epochs) and two codes drawn from N(0, I) (of 64 draws, the pair with the
+  widest angle): the decoded images of the linear
   and spherical interpolations at t = 0, 0.1, …, 1, and the norm of the interpolated code at 101 values of t;
 - ``beta.npz``: six VAEs with 20 latents (5 epochs each), β ∈ {0.1, 0.5, 1, 4, 10, 20}: 8 reconstructions of fixed
   test digits, 8 images decoded from fixed N(0, I) codes, the mean KL of each latent, the reconstruction and the KL.
@@ -172,7 +173,11 @@ def main() -> int:
     # --- slerp: a VAE with 20 latents, two codes of the prior ---------------------------------------------------------
     vae20 = VAE(20)
     train_vae(vae20, x, 12, 1.0, seed=2594)
-    z0, z1 = np.random.default_rng(2529).standard_normal((2, 20))
+    draws = np.random.default_rng(2529).standard_normal((64, 20))      # 64 codes of the prior; the pair kept is
+    unit = draws / np.linalg.norm(draws, axis=1, keepdims=True)        # the one with the widest angle, so that
+    cos = unit @ unit.T                                                # the straight line cuts well inside
+    i, j = np.unravel_index(np.argmin(cos), cos.shape)
+    z0, z1 = draws[i], draws[j]
     lin = np.array([(1 - t) * z0 + t * z1 for t in T_IMAGES])
     sph = np.array([slerp(z0, z1, t) for t in T_IMAGES])
     np.savez_compressed(OUT / "slerp.npz", t=T_IMAGES, linear=to_u8(vae_decode(vae20, lin)),

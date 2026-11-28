@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 à V5 (fondations, parties 0 à IV) faites en session 80. **Prochaine étape : vague V6, partie V** (ch. 21 fait ; 22 et 23 en cours ; 24, CP5, MP5), puis V7 et V8.
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 à V6 (fondations, parties 0 à V) faites en session 80. **Prochaine étape : vague V7, partie VI et bonus** (ch. 25 en cours ; 26-29, B1-B8, MP6 ; briefs dans `docs/audit_s80/briefs/`), puis V8.
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,20 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (suite) : vague V6, partie V ✅
+
+**Fait** : ch. 21 à 24, CP5 et MP5 transformés et vérifiés (BIBLE §22, deux lignes). 11 GIF, 7 manipulations, 24 ✋, tests en paliers core/robust, contrats allégés, `annexes/keras_vers_pytorch.md`, 23.30 ajouté.
+
+**Écarts** : 22.3 h/i deviennent une variante de la solution (22.3h, 22.3i sortent de `answers.json`) ; 22.19 passe de `manual` à `wb.check` (sous-ID a/b) ; 22.28b/c, 23.30a/b/c, 24.22f ajoutés ; 23.R3 reciblé (taille à aplatir après convolutions) ; titres 23.3, 23.7, 23.16, 23.Q12 sans « du livre » ; §22.10-22.11, §23.11 numérotés ; `optional` : 24.13 (parcours C seul), 24.24, 24.29 ; prérequis de 24.14 et 24.16 : 24.13 → 24.12 ; champ `"predictions"` dans `ch21.json` et `ch22.json`.
+
+**Leçons** :
+- le conteneur (7 Go) redémarre avec trois agents qui exécutent des notebooks : deux au plus, `prlimit --as=3500000000` et `MALLOC_ARENA_MAX=1` (posé par `run_all_notebooks.py`) ;
+- les briefs et rapports de la passe vivent dans le dépôt (`docs/audit_s80/`) : le scratchpad ne survit pas à un redémarrage ;
+- un niveau de tests facultatif affiche 🔸, jamais ❌, et son contrat annonce chaque refus testé ;
+- une carte image ne montre jamais sa propre réponse.
+
+**Reste pour la passe suivante** (VR V6 §7) : ❌ des 🐛 21.24 et 24.19 dans un « Run all » vierge, `zero_grad` absent du GIF de la boucle, message d'attente de l'étape 2 du MP5, numéros 23.1.3 et 24.5.6, « dont N pour le parcours rapide ».
 
 ## Session 80 (suite) : vague V5, partie IV ✅
 

@@ -1201,7 +1201,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 25.15 📦 Premier autoencodeur dense 784-20-784 en PyTorch ★★ 25 min
 - [ ] 25.16 📦 Autoencodeur profond 512-256-128-20 ★★ 25 min
 - [ ] 25.17 🔮 Prédire : ce qu'un autoencodeur de chiffres fait d'un vêtement ★★ 15 min
-- [ ] 25.18 🎨 Reproduire la carte latente 2D et sa grille décodée (fig. 25.29-25.30) ★★ 30 min
+- [ ] 25.18 🎨 Reproduire la carte latente 2D et sa grille décodée ★★ 30 min
 - [ ] 25.19 🔬 Secouer les variables latentes : bruit global, une seule composante, latents aléatoires ★★ 25 min
 - [ ] 25.20 🔨 Interpoler entre deux codes : linéaire et sphérique ★★ 20 min
 - [ ] 25.21 🔬 Mélanger dans l'espace des pixels ou dans l'espace latent ★★ 25 min
@@ -1216,7 +1216,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 25.30 📦 Un VAE en PyTorch : reconstruction + KL ★★ 30 min
 - [ ] 25.31 🔮 Prédire : décoder des tirages N(0, I) avec un AE puis avec un VAE ★★ 15 min
 - [ ] 25.32 🔬 Un VAE est stochastique : sorties répétées, bruit relatif, interpolations ★★ 30 min
-- [ ] 25.33 🎨 Reproduire le nuage latent d'un VAE 2D et la grille −3…3 (fig. 25.67-25.68) ★★ 30 min
+- [ ] 25.33 🎨 Reproduire le nuage latent d'un VAE 2D et la grille −3…3 ★★ 30 min
 - [ ] 25.34 📈 Diagnostiquer des courbes reconstruction/KL (effondrement du posterior) ★★ 15 min
 - [ ] 25.35 🛠️ Exporter le décodeur comme générateur autonome et le tester ★★ 20 min
 - [ ] 25.36 🔬 β-VAE : échanger la netteté contre la régularité ★★★ 40 min
@@ -1224,7 +1224,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 25.38 🔨 Un VAE entièrement en NumPy avec mylearn ★★★★ 150 min
 - [ ] 25.39 🏆 Défi débruitage Fashion-MNIST : le meilleur PSNR sous contrainte ★★★★ 120 min 🚀
 - [ ] 25.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 25 -->
 
 <!-- wb:section 26 -->

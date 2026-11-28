@@ -93,7 +93,7 @@
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
 | IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **248** | 91 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **216** | 88 h |
-| VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
+| VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 124 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
 | **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2033** | **812 h** |
@@ -311,9 +311,9 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 48–49 | 30 août 2027 → 12 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
 | 49–52 | 6 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
 | 52–55 | 27 sept. 2027 → 24 oct. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 58–60 | 8 nov. 2027 → 28 nov. 2027 | 28 · Applications créatives | 20 h |
-| 60 | 22 nov. 2027 → 28 nov. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 55–57 | 18 oct. 2027 → 7 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 57–59 | 1 nov. 2027 → 21 nov. 2027 | 28 · Applications créatives | 20 h |
+| 59–60 | 15 nov. 2027 → 28 nov. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
 | 60–62 | 22 nov. 2027 → 12 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
 | 62–64 | 6 déc. 2027 → 26 déc. 2027 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
 | 64–65 | 20 déc. 2027 → 2 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
@@ -321,8 +321,8 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 68–70 | 17 janv. 2028 → 6 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
 | 70–72 | 31 janv. 2028 → 20 févr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
 | 72–74 | 14 févr. 2028 → 5 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 74–76 | 28 févr. 2028 → 19 mars 2028 | B7 · Du notebook à la production | 18 h |
-| 76–78 | 13 mars 2028 → 2 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 74–75 | 28 févr. 2028 → 12 mars 2028 | B7 · Du notebook à la production | 18 h |
+| 75–78 | 6 mars 2028 → 2 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
 | 78–82 | 27 mars 2028 → 30 avr. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
 Fin estimée : semaine 82 (30 avr. 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
@@ -4059,7 +4059,7 @@ Extensions : Vision Transformer minuscule entraîné from scratch et comparé au
 | **Livre** | vol. 2, ch. 25 « Autoencoders », p. 1380-1457 |
 | **Dossier** | `chapitres/ch25_autoencodeurs/` |
 | **Exercices** | 59 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 3 · 🔨 4 · 📦 5 · 🔬 8 · 🔮 3 · 🐛 1 · 📈 1 · 🧮 2 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **29 h** (lecture 6,5 h, exercices 22 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **29 h** (lecture 6,5 h, exercices 22 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 24, 22, 6 |
 | **Compétence 🛠️** | Exporter un sous-modèle (state_dict du décodeur) en générateur autonome et le couvrir par un test de forme pytest |
@@ -4121,7 +4121,7 @@ Un autoencodeur apprend à comprimer ses entrées dans un petit code, l'espace l
 | 25.15 | 📦 | Premier autoencodeur dense 784-20-784 en PyTorch | ★★ | 25 | MNIST | 03 | 23, 25.1 | RMC | manual |
 | 25.16 | 📦 | Autoencodeur profond 512-256-128-20 | ★★ | 25 | MNIST | 03 | 25.15 | RMC | manual |
 | 25.17 | 🔮 | Prédire : ce qu'un autoencodeur de chiffres fait d'un vêtement | ★★ | 15 | Fashion-MNIST | 03 | 25.16 | C | wb.check |
-| 25.18 | 🎨 | Reproduire la carte latente 2D et sa grille décodée (fig. 25.29-25.30) | ★★ | 30 | MNIST | 03 | 25.16 | C | manual |
+| 25.18 | 🎨 | Reproduire la carte latente 2D et sa grille décodée | ★★ | 30 | MNIST | 03 | 25.16 | C | manual |
 | 25.19 | 🔬 | Secouer les variables latentes : bruit global, une seule composante, latents aléatoires | ★★ | 25 | MNIST | 03 | 25.16 | C | manual |
 | 25.20 | 🔨 | Interpoler entre deux codes : linéaire et sphérique | ★★ | 20 | — | 03 | 25.6 | RMC | pytest |
 | 25.21 | 🔬 | Mélanger dans l'espace des pixels ou dans l'espace latent | ★★ | 25 | MNIST | 03 | 25.20, 25.16 | RC | manual |
@@ -4136,7 +4136,7 @@ Un autoencodeur apprend à comprimer ses entrées dans un petit code, l'espace l
 | 25.30 | 📦 | Un VAE en PyTorch : reconstruction + KL | ★★ | 30 | MNIST | 03 | 25.29, 25.28, 25.16 | RMC | manual |
 | 25.31 | 🔮 | Prédire : décoder des tirages N(0, I) avec un AE puis avec un VAE | ★★ | 15 | MNIST | 03 | 25.30 | RC | wb.check |
 | 25.32 | 🔬 | Un VAE est stochastique : sorties répétées, bruit relatif, interpolations | ★★ | 30 | MNIST | 03 | 25.30 | C | manual |
-| 25.33 | 🎨 | Reproduire le nuage latent d'un VAE 2D et la grille −3…3 (fig. 25.67-25.68) | ★★ | 30 | MNIST | 03 | 25.30 | C | manual |
+| 25.33 | 🎨 | Reproduire le nuage latent d'un VAE 2D et la grille −3…3 | ★★ | 30 | MNIST | 03 | 25.30 | C | manual |
 | 25.34 | 📈 | Diagnostiquer des courbes reconstruction/KL (effondrement du posterior) | ★★ | 15 | MNIST | 03 | 25.30 | RMC | wb.check |
 | 25.35 | 🛠️ | Exporter le décodeur comme générateur autonome et le tester | ★★ | 20 | MNIST | 03 | 25.30, 23 | RC | manual |
 | 25.36 | 🔬 | β-VAE : échanger la netteté contre la régularité | ★★★ | 40 | Fashion-MNIST | 03 | 25.30, 25.34 | MC | manual |

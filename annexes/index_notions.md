@@ -917,9 +917,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **efficacité en échantillons** (*sample efficiency*) — enseignée : [ch. B8, 208.8 · Limites : efficacité en échantillons, généralisation,…][s706] · exercices : B8.8, B8.28
 - **efficacité, symétrie, joueur nul, additivité** (*efficiency, symmetry, null player, additivity*) — enseignée : [ch. B6, Quatre propriétés, une seule solution][s643] · exercices : B6.1–2, B6.11, B6.14–15, B6.17, B6.Q4, B8.8, B8.28
 - *efficiency* → voir [efficacité, symétrie, joueur nul, additivité](#e)
-- **effondrement (d'un réseau linéaire)** (*collapse of a linear network*) — enseignée : [ch. 17, 17.2 · Ce que fait une fonction d'activation][s53] ; [ch. 27, 27.7.2 · L'effondrement de mode][s356] · exercices : 9.10, 17.3, 17.Q1, 25.34, 27.24, 27.E2, 27.Q10, CP6.1, CP6.7, B5.R2 (+ 1) · approfondie : ch. 27 · réutilisée : ch. B5
+- **effondrement (d'un réseau linéaire)** (*collapse of a linear network*) — enseignée : [ch. 17, 17.2 · Ce que fait une fonction d'activation][s53] ; [ch. 27, 27.7.2 · L'effondrement de mode][s356] · exercices : 9.10, 17.3, 17.Q1, 25.34, 25.36, 27.24, 27.E2, 27.Q10, CP6.1, B5.R2 (+ 2) · approfondie : ch. 27 · réutilisée : ch. B5
 - **effondrement de mode** (*mode collapse*) — enseignée : [ch. 27, 27.7.2 · L'effondrement de mode][s356] · exercices : 27.24, 27.E2, 27.Q10, CP6.1, B5.29, B5.R2 · réutilisée : ch. B5
-- **effondrement du posterior** (*posterior collapse*) — enseignée : [ch. 25, Au-delà du livre : le compromis β, les anomalies, et les…][s460] · exercices : 25.34, CP6.7
+- **effondrement du posterior** (*posterior collapse*) — enseignée : [ch. 25, Au-delà du livre : le compromis β, les anomalies, et les…][s460] · exercices : 25.34, 25.36, CP6.7
 - **égalité des chances** (*equal opportunity*) — enseignée : [ch. B6, 206.9 · Équité : indicateurs de groupe (parité démographique,…][s657] · exercices : B6.28, B6.Q11
 - *égalité des taux d'erreur* → voir [equalized odds](#e)
 - *eigenvalue* → voir [vecteur propre, valeur propre](#v)
@@ -2278,7 +2278,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **pooling moyen global** (*global average pooling*) — enseignée : [ch. 21, 21.4.2 · Le stride pour construire une hiérarchie][s409] · exercices : 21.22, 21.Q12, 24.22, 24.Q9, B1.16, B1.R3, B6.Q8
 - *population stability index* → voir [PSI (indice de stabilité de population)](#p)
 - **population, échantillon (en statistique)** (*sample*) — enseignée : [ch. 2, Mesurer la dispersion de données : variance, écart-type, ddof][s185] ; [ch. 11, 11.5 · L'induction][s188] · exercices : 0A.67, 2.21, 2.23, 2.Q8, 11.17–18, 11.Q9, 11.R2, 29.R3, B7.4 (+ 19)
-- **porte** (*gate*) — enseignée : [ch. 22, 22.7.1 · Les portes][s426] · exercices : 1.3, 10.3, 10.18, 22.4, 22.7, 22.11, 22.16–17, 22.Q7–Q8 (+ 44)
+- **porte** (*gate*) — enseignée : [ch. 22, 22.7.1 · Les portes][s426] · exercices : 1.3, 10.3, 10.18, 22.4, 22.7, 22.11, 22.16–17, 22.Q7–Q8 (+ 45)
 - **portée** (*scope*) — enseignée : [ch. 0A, 100.5.1 · Définir une fonction : paramètres, valeurs par défaut,…][s79] · exercices : 0A.6, 22.7, 28.23, B7.5
 - *position-wise feed-forward network* → voir [bloc feed-forward (FFN)](#b)
 - *positional encoding* → voir [encodage de position](#e)
@@ -2336,7 +2336,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **prévision de série temporelle avec baseline** — enseignée : [ch. 22, 22.10 · Prévoir une série temporelle][s346]
 - *principal component* → voir [composante principale](#c)
 - *principal component analysis* → voir [PCA](#p)
-- **prior** (*a priori, loi a priori*) — enseignée : [ch. 4, 4.6.1 · La boucle posterior → prior][s44] · exercices : 4.5, 4.7, 4.10, 4.16, 4.21, 4.E3, 4.Q6, 4.Q9, 5.R1, 9.27 (+ 35) · réutilisée : ch. 6, 13
+- **prior** (*a priori, loi a priori*) — enseignée : [ch. 4, 4.6.1 · La boucle posterior → prior][s44] · exercices : 4.5, 4.7, 4.10, 4.16, 4.21, 4.E3, 4.Q6, 4.Q9, 5.R1, 9.27 (+ 36) · réutilisée : ch. 6, 13
 - **prior conjugué** (*conjugate prior*) — enseignée : [ch. 4, Compléments (2) : la limite continue, la loi Beta][s222]
 - **prior de Laplace** (*Laplace prior*) — enseignée : [ch. 9][s283]
 - *PRNG* → voir [pseudo-aléatoire, générateur](#p)
