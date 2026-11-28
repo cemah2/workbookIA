@@ -32,7 +32,7 @@
 - e) :
 
 
-### 27.Q4 — Le round d'apprentissage du livre en quatre temps
+### 27.Q4 — Le round d'apprentissage en quatre temps
 
 - a) :
 - b) :

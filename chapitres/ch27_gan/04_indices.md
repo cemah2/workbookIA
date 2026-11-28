@@ -22,7 +22,7 @@ Un générateur fabrique de **nouveaux** échantillons qui ressemblent aux donn�
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le livre donne deux usages : des données d'entraînement en plus (A), et des idées à proposer à un humain (B) ; compresser (C) et retrouver une photo (D) n'inventent rien. Pour b), un générateur qui recopierait ses données aurait-il appris quelque chose ? Pour c), relis le §27.1 ; pour d), l'encadré ⚠️ du §27.1 ; pour e), le titre de l'article de 2014.
+a) La fiche donne deux usages : des données d'entraînement en plus (A), et des idées à proposer à un humain (B) ; compresser (C) et retrouver une photo (D) n'inventent rien. Pour b), un générateur qui recopierait ses données aurait-il appris quelque chose ? Pour c), relis le §27.1 ; pour d), l'encadré ⚠️ du §27.1 ; pour e), le titre de l'article de 2014.
 
 </details>
 
@@ -30,17 +30,17 @@ a) Le livre donne deux usages : des données d'entraînement en plus (A), et des
 
 <details><summary>Indice 1</summary>
 
-Relis le §27.2 de la fiche et la figure des quatre verdicts.
+Relis le §27.2.2 de la fiche (les quatre cases d'une matrice de confusion, et ce qui donne un gradient) et le §27.2.3.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Deux questions pour chaque billet : est-il vraiment vrai ? Dawn a-t-elle répondu « vrai » (positif) ? « Vrai/faux » dans le nom dit si la réponse est juste ; « positif/négatif », ce qu'elle a répondu.
+Deux questions pour chaque billet : est-il vraiment vrai ? L'inspectrice a-t-elle répondu « vrai » (positif) ? « Vrai/faux » dans le nom dit si la réponse est juste ; « positif/négatif », ce qu'elle a répondu.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le billet est vrai, Dawn répond « faux » : sa réponse est négative et fausse, c'est un faux négatif (B). Pour b), applique les deux mêmes questions à un faux billet qui passe. Pour c) et d), relis qui apprend dans chaque case selon le livre. Pour e), écris la cross-entropy d'un vrai pour lequel $D(\mathbf{x}) = 0{,}9$.
+a) Le billet est vrai, l'inspectrice répond « faux » : sa réponse est négative et fausse, c'est un faux négatif (B). Pour b), applique les deux mêmes questions à un faux billet qui passe. Pour c), demande-toi quels billets passent par le générateur, puis si la cross-entropy d'un faux qui passe est nulle ; pour d), si celle d'un échantillon bien classé l'est. Pour e), écris la cross-entropy d'un vrai pour lequel $D(\mathbf{x}) = 0{,}9$.
 
 </details>
 
@@ -48,7 +48,7 @@ a) Le billet est vrai, Dawn répond « faux » : sa réponse est négative et fa
 
 <details><summary>Indice 1</summary>
 
-Relis les §27.2.1 et §27.4.2 de la fiche et l'encadré ⚠️ « ce qu'il faut pour être un générateur ».
+Relis les §27.2.1 (le faussaire reçoit un gradient) et §27.4.2 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -62,16 +62,16 @@ a) Le générateur part de nombres tirés au hasard (B) ; il ne reçoit ni bille
 
 </details>
 
-### 27.Q4 — Le round d'apprentissage du livre en quatre temps
+### 27.Q4 — Le round d'apprentissage en quatre temps
 
 <details><summary>Indice 1</summary>
 
-Relis les §27.2.3 et §27.4.3 de la fiche, et l'encadré ⚠️ sur le round.
+Relis les §27.2.3 et §27.4.3 de la fiche, et le piège classique sur le round.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Le livre alterne les deux réseaux : discriminateur, générateur, discriminateur, générateur. Une étape qui commence par un **vrai** ne peut concerner que $D$ ; une étape où un faux est **repéré** concerne $G$.
+Le round alterne les deux réseaux : discriminateur, générateur, discriminateur, générateur. Une étape qui commence par un **vrai** ne peut concerner que $D$ ; une étape où un faux est **repéré** concerne $G$.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -84,7 +84,7 @@ a) La première étape montre un vrai à $D$ : c'est B. La deuxième fait appren
 
 <details><summary>Indice 1</summary>
 
-Relis le §27.4.4 de la fiche, son encadré 🧮 et l'encadré ⚠️ sur le poker.
+Relis le §27.4.4 de la fiche et son encadré 🧮 (la parenthèse sur le poker comprise).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -112,7 +112,7 @@ En PyTorch, `backward()` remplit le `.grad` de **tous** les poids qui ont servi 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le livre construit le générateur, le discriminateur, et un troisième modèle qui les enchaîne : 3. Pour b), relis le §27.4 : copies ou mêmes couches ? Pour c), qu'est-ce qui remplace le modèle combiné quand on écrit `D(G(z))` ? Pour d), le calcul de `loss_g` passe-t-il par les poids de $D$ ? Pour e), quel appel modifie les poids, et quel appel efface les `.grad` de $D$ ?
+a) L'implémentation Keras construit le générateur, le discriminateur, et un troisième modèle qui les enchaîne : 3. Pour b), relis le §27.4 : copies ou mêmes couches ? Pour c), qu'est-ce qui remplace le modèle combiné quand on écrit `D(G(z))` ? Pour d), le calcul de `loss_g` passe-t-il par les poids de $D$ ? Pour e), quel appel modifie les poids, et quel appel efface les `.grad` de $D$ ?
 
 </details>
 
@@ -130,7 +130,7 @@ Un pas par mini-batch, le dernier compris ; une division arrondie au-dessus. Pou
 </details>
 <details><summary>Indice 3</summary>
 
-a) $10\,000 / 32 = 312{,}5$ : 312 mini-batches pleins et un incomplet. Pour b), compte les entrées du discriminateur du livre ; pour c), relis l'encadré ⚠️ sur le mini-batch ; pour d), calcule $1 - e^{-1/2}$ ; pour e), compte pour chaque couche (entrées + 1) × sorties, puis additionne.
+a) $10\,000 / 32 = 312{,}5$ : 312 mini-batches pleins et un incomplet. Pour b), compte les entrées d'un tel discriminateur ; pour c), relis le paragraphe du §27.5 sur le mini-batch ; pour d), calcule $1 - e^{-1/2}$ ; pour e), compte pour chaque couche (entrées + 1) × sorties, puis additionne.
 
 </details>
 
@@ -138,12 +138,12 @@ a) $10\,000 / 32 = 312{,}5$ : 312 mini-batches pleins et un incomplet. Pour b), 
 
 <details><summary>Indice 1</summary>
 
-Relis le §27.6.1 de la fiche et l'encadré ⚠️ « les règles de Radford ».
+Relis le §27.6.1 de la fiche : la liste des règles, telle que la donne l'article.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Compare chaque affirmation à la liste de la fiche (§27.6.1) et à son encadré ⚠️, pas au livre.
+Compare chaque affirmation à la liste de la fiche (§27.6.1), mot à mot.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -156,7 +156,7 @@ a) Vrai : des convolutions de stride 2 remplacent le pooling dans $D$. Pour b), 
 
 <details><summary>Indice 1</summary>
 
-Relis le §27.7.1 de la fiche et son encadré ⚠️.
+Relis le §27.7.1 de la fiche et son encadré 🕰️.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -166,7 +166,7 @@ Une photo couleur a trois canaux. Pour la croissance, écris la suite des côté
 </details>
 <details><summary>Indice 3</summary>
 
-a) $1\,000 \times 1\,000$ pixels, et trois nombres par pixel. Pour b), relis le premier paragraphe du §27.7.1 ; pour c), par où commence-t-on ? Pour d), relis l'encadré ⚠️ : comment les nouvelles couches entrent-elles ? Pour e), compte les termes de la suite $4, 8, 16, \dots, 1\,024$.
+a) $1\,000 \times 1\,000$ pixels, et trois nombres par pixel. Pour b), relis le premier paragraphe du §27.7.1 ; pour c), par où commence-t-on ? Pour d), relis l'encadré 🕰️ : comment les nouvelles couches entrent-elles ? Pour e), compte les termes de la suite $4, 8, 16, \dots, 1\,024$.
 
 </details>
 
@@ -496,7 +496,7 @@ Une réponse en trois cas : diffusion par défaut (qualité, diversité, texte) 
 
 <details><summary>Indice 1</summary>
 
-Fiche « Au-delà du livre : mesurer un générateur », 🔨 27.22 et 📦 27.23.
+Fiche §27.8 (mesurer un générateur), 🔨 27.22 et 📦 27.23.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -536,7 +536,7 @@ Structure : (1) pourquoi (cible mouvante, pas de garantie de convergence, satura
 
 <details><summary>Indice 1</summary>
 
-Relis le paragraphe sur la distance de Wasserstein dans la fiche (« Au-delà du livre ») et sa figure.
+Relis le paragraphe sur la distance de Wasserstein dans la fiche (§27.8) et sa figure.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -595,7 +595,7 @@ def train_gan_12(...):
 
 <details><summary>Indice 1</summary>
 
-Relis la description de la fig. 27.20 dans la fiche (§27.5) et l'Ex 27.4.
+Regarde l'animation du §27.5 de la fiche (un autre réglage, la même dynamique) et relis l'Ex 27.4.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -627,7 +627,7 @@ a) Cherche l'entraînement où l'écart entre `d_real` et `d_fake` reste grand j
 
 </details>
 
-### Ex 27.15 — Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21) 🎨
+### Ex 27.15 — Reproduire l'apprentissage du nuage centré en (5, 5) 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -718,7 +718,7 @@ def generator_grad_norm_18(G, D, z, saturating):
 
 </details>
 
-### Ex 27.19 — Le round en quatre temps du livre contre la boucle standard 🔬
+### Ex 27.19 — Le round en quatre temps contre la boucle standard 🔬
 
 <details><summary>Indice 1</summary>
 
@@ -779,7 +779,7 @@ def init_weights_20(module):
 
 <details><summary>Indice 1</summary>
 
-Relis la description du modèle du livre au §27.6 de la fiche, et compare-la règle par règle au §27.6.1.
+Relis le contrat de l'énoncé (le modèle de 2016), et compare-le règle par règle au §27.6.1.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -805,7 +805,7 @@ Générateur : deux `nn.Linear` (la seconde suivie d'une `nn.BatchNorm1d`), des 
 
 <details><summary>Indice 1</summary>
 
-Relis la formule de la distance de Fréchet et l'encadré 🧮 sur la trace et la racine carrée, dans la fiche (« Au-delà du livre »).
+Relis la formule de la distance de Fréchet et l'encadré 🧮 sur la trace et la racine carrée, dans la fiche (§27.8).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -852,7 +852,7 @@ def fid_23(G, clf, real_feats, n=2000, seed=0):
 
 <details><summary>Indice 1</summary>
 
-Relis le §27.7.2 de la fiche, et l'encadré ⚠️ du §27.5 sur le mini-batch.
+Relis le §27.7.2 de la fiche, et le paragraphe du §27.5 sur le mini-batch.
 
 </details>
 <details><summary>Indice 2</summary>

@@ -16,45 +16,45 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 27.Q1 — À quoi bon générer des données ? 🧠 ⏱️ 3 min
-*Fiche §27.1 · livre §27.1 · parcours R*
+*Fiche §27.1 · parcours R*
 
-a) Parmi ces usages, lesquels le livre donne-t-il pour un générateur ? (A) fabriquer des données d'entraînement en plus pour d'autres réseaux ; (B) proposer des idées, comme des plans de jardin ou un meuble assorti à un salon ; (C) compresser un fichier sans perte d'information ; (D) retrouver une photo existante dans une base d'images. Écris leurs lettres.
+a) Parmi ces usages, lesquels la fiche donne-t-elle pour un générateur ? (A) fabriquer des données d'entraînement en plus pour d'autres réseaux ; (B) proposer des idées, comme des plans de jardin ou un meuble assorti à un salon ; (C) compresser un fichier sans perte d'information ; (D) retrouver une photo existante dans une base d'images. Écris leurs lettres.
 b) Vrai ou faux : un générateur bien entraîné rend, pour chaque bruit, une image de son jeu d'entraînement.
 c) Une fois l'entraînement fini, on garde le plus souvent : (A) le discriminateur ; (B) le générateur ; (C) toujours les deux.
 d) Vrai ou faux : 10 000 images générées par un GAN entraîné sur un dataset apportent à un classifieur autant d'information que 10 000 nouvelles images réelles.
 e) Le « A » de GAN veut dire : (A) *Antagonistic* ; (B) *Adversarial* ; (C) *Autoencoding*.
 
 ### 27.Q2 — Le faussaire, l'inspectrice et les quatre verdicts 🧠 ⏱️ 3 min
-*Fiche §27.2 · livre §27.2, §27.2.2 · parcours R*
+*Fiche §27.2 · parcours R*
 
-Glenn (le générateur) fabrique de faux billets, Dawn (la discriminatrice) répond « vrai » (positif) ou « faux » (négatif).
-a) Un vrai billet que Dawn déclare faux est : (A) un vrai positif ; (B) un faux négatif ; (C) un faux positif ; (D) un vrai négatif.
+Le faussaire (le générateur) fabrique de faux billets, l'inspectrice (le discriminateur) répond « vrai » (positif) ou « faux » (négatif).
+a) Un vrai billet que l'inspectrice déclare faux est : (A) un vrai positif ; (B) un faux négatif ; (C) un faux positif ; (D) un vrai négatif.
 b) Un faux billet qui passe pour vrai est : (A) un vrai positif ; (B) un faux négatif ; (C) un faux positif ; (D) un vrai négatif.
-c) Selon le livre, dans quel cas le **générateur** apprend-il ? (A) vrai positif ; (B) faux négatif ; (C) faux positif ; (D) vrai négatif.
-d) Selon le livre, dans combien des quatre cas personne n'apprend-il ?
+c) Dans la boucle standard, pour quels cas le **générateur** reçoit-il un gradient à son étape ? (A) vrai positif ; (B) faux négatif ; (C) faux positif ; (D) vrai négatif. Écris leurs lettres.
+d) Dans combien des quatre cas le **discriminateur** reçoit-il un gradient à son étape ?
 e) Vrai ou faux : dans la pratique (une cross-entropy binaire sur tout le mini-batch), un vrai billet bien reconnu, avec $D(\mathbf{x}) = 0{,}9$, donne quand même un gradient au discriminateur.
 
 ### 27.Q3 — Pourquoi le générateur ne voit-il jamais de vrais billets ? 🧠 ⏱️ 3 min
-*Fiche §27.2.1, §27.4.2 · livre §27.2.1, §27.4.2 · parcours R*
+*Fiche §27.2.1, §27.4.2 · parcours R*
 
 a) Le générateur reçoit en entrée : (A) un vrai billet abîmé ; (B) des nombres tirés au hasard ; (C) le label vrai ou faux ; (D) la sortie du discriminateur.
 b) D'où le générateur tire-t-il ce qu'il sait des vraies données ? (A) de nulle part : il ne l'apprend jamais ; (B) du gradient qui traverse le discriminateur, lui-même entraîné sur les vraies données ; (C) d'une copie des vraies images qu'on lui donne à la fin de chaque epoch.
-c) Vrai ou faux : on peut entraîner comme un GAN un « générateur » qui est un procédé chimique (le vin du livre), dont on ne sait pas calculer de dérivée.
+c) Vrai ou faux : on peut entraîner comme un GAN un « générateur » qui est un procédé chimique (un faux vin, par exemple), dont on ne sait pas calculer de dérivée.
 d) Le bruit d'entrée joue le rôle : (A) de variables latentes ; (B) d'un label ; (C) d'une régularisation, comme le dropout.
 e) Vrai ou faux : comme dans un VAE (ch. 25), ces variables latentes s'obtiennent en encodant une donnée réelle.
 
-### 27.Q4 — Le round d'apprentissage du livre en quatre temps 🧠 ⏱️ 3 min
-*Fiche §27.2.3, §27.4.3 · livre §27.2.3, §27.4.3 · parcours R*
+### 27.Q4 — Le round d'apprentissage en quatre temps 🧠 ⏱️ 3 min
+*Fiche §27.2.3, §27.4.3 · parcours R*
 
 Trois sortes d'étapes : (A) on montre un **faux** à $D$, et $D$ apprend s'il s'est fait duper ; (B) on montre un **vrai** à $D$, et $D$ apprend s'il s'est trompé ; (C) on montre un **faux** à $D$, et $G$ apprend si son faux est repéré.
-a) Écris les lettres des quatre étapes d'un round du livre, dans l'ordre (une lettre peut revenir).
+a) Écris les lettres des quatre étapes de ce round (piège du §27.2.3), dans l'ordre (une lettre peut revenir).
 b) Combien de fois le générateur a-t-il l'occasion d'apprendre dans un round ?
 c) Pendant une étape où $G$ apprend, le discriminateur est : (A) entraîné lui aussi ; (B) gelé, mais le gradient le traverse ; (C) retiré du calcul.
 d) Vrai ou faux : dans la boucle standard (Goodfellow et coll. 2014, tutoriel PyTorch), $D$ fait un pas sur un mini-batch de vrais **et** de faux, quel que soit son verdict, puis $G$ fait un pas.
 e) Dans cette boucle en PyTorch, on écrit `fake.detach()` à l'étape de $D$ pour que : (A) la mémoire de $G$ soit libérée ; (B) la loss de $D$ ne calcule pas de gradient dans les poids de $G$ ; (C) $D$ soit gelé.
 
 ### 27.Q5 — Coopératifs ou antagonistes : somme nulle, minimax et équilibre de Nash 🧠 ⏱️ 3 min
-*Fiche §27.3, §27.4.4 · livre §27.3, §27.4.4 · parcours R, M*
+*Fiche §27.3, §27.4.4 · parcours R, M*
 
 a) Vrai ou faux : dans la formulation de Goodfellow et coll. (2014), $G$ et $D$ jouent sur la même fonction $V(D, G)$ : $D$ cherche à la maximiser, $G$ à la minimiser.
 b) Un jeu est à somme nulle quand : (A) la somme des gains des joueurs vaut zéro, quelle que soit l'issue ; (B) les ressources à se partager sont en quantité fixe ; (C) personne ne gagne jamais.
@@ -63,25 +63,25 @@ d) Un équilibre de Nash est une situation où : (A) aucun joueur ne gagne à ch
 e) À l'équilibre idéal d'un GAN, quelle valeur rend le discriminateur, pour toute entrée ?
 
 ### 27.Q6 — Trois modèles, des couches partagées et un discriminateur gelé 🧠 ⏱️ 3 min
-*Fiche §27.4, §27.4.3 · livre §27.4, §27.4.3, §27.5 · parcours R*
+*Fiche §27.4, §27.4.3 · parcours R*
 
-a) Combien de modèles le livre construit-il pour entraîner un GAN ?
-b) Vrai ou faux : le modèle combiné du livre contient des **copies** du générateur et du discriminateur, qu'il faut resynchroniser après chaque étape.
+a) Combien de modèles une implémentation Keras de 2018 construit-elle pour entraîner un GAN (§27.4) ?
+b) Vrai ou faux : ce modèle combiné contient des **copies** du générateur et du discriminateur, qu'il faut resynchroniser après chaque étape.
 c) En PyTorch, le modèle combiné est remplacé par : (A) un seul optimiseur sur tous les poids ; (B) deux optimiseurs, un pour $G$ et un pour $D$, et le calcul `D(G(z))` écrit à la volée ; (C) une copie de $D$ dont on recharge les poids.
 d) Vrai ou faux : à l'étape de $G$, avec deux optimiseurs, `loss_g.backward()` dépose aussi des gradients dans les poids de $D$.
 e) Ce qui empêche cette étape de modifier $D$ : (A) `loss_g.backward()` ne touche pas $D$ ; (B) seul `opt_g.step()` est appelé, et les gradients laissés dans $D$ sont effacés par `opt_d.zero_grad()` avant son pas suivant ; (C) on entoure l'étape de `torch.no_grad()`.
 
 ### 27.Q7 — Pourquoi juger des mini-batches plutôt qu'un point isolé 🧠 ⏱️ 3 min
-*Fiche §27.5 · livre §27.5 · parcours R*
+*Fiche §27.5 · parcours R*
 
-a) Le jeu d'entraînement du livre compte 10 000 points, et les mini-batches 32 points. Combien de pas le discriminateur fait-il par epoch, à raison d'un pas par mini-batch (le dernier, incomplet, compte aussi) ?
-b) Vrai ou faux : le discriminateur du livre (deux couches de 16 neurones, une sortie) reçoit le mini-batch entier et juge l'ensemble des points.
+a) Le jeu d'entraînement d'un GAN 2D compte 10 000 points, et les mini-batches 32 points. Combien de pas le discriminateur fait-il par epoch, à raison d'un pas par mini-batch (le dernier, incomplet, compte aussi) ?
+b) Vrai ou faux : un discriminateur à deux couches de 16 neurones et une sortie, comme ceux du §27.5, reçoit le mini-batch entier et juge l'ensemble des points.
 c) Quelle technique donne vraiment au discriminateur une information sur tout le mini-batch ? (A) une couche d'écart-type par mini-batch (Karras et coll.) ou la discrimination par mini-batch (Salimans et coll.) ; (B) le dropout ; (C) un learning rate plus petit.
 d) Pour une gaussienne 2D de centre $(5, 5)$ et d'écart-type 1 dans chaque direction, la part des points à moins de 1 du centre est d'environ : (A) 68 % ; (B) 39 % ; (C) 95 %.
-e) Le générateur du livre : 4 nombres en entrée, une couche dense de 16 neurones, puis une couche dense de 2 neurones. Combien a-t-il de paramètres, biais compris ?
+e) Un générateur de GAN 2D : 4 nombres en entrée, une couche dense de 16 neurones, puis une couche dense de 2 neurones. Combien a-t-il de paramètres, biais compris ?
 
 ### 27.Q8 — Les règles de Radford : vrai ou faux 🧠 ⏱️ 3 min
-*Fiche §27.6.1 · livre §27.6.1 · parcours R*
+*Fiche §27.6.1 · parcours R*
 
 D'après l'article de Radford et coll. (2016), vrai ou faux ?
 a) Dans le discriminateur, on remplace le pooling par des convolutions de stride 2.
@@ -91,7 +91,7 @@ d) Pas de batchnorm sur la couche de sortie du générateur, ni sur la couche d'
 e) Le générateur finit par une tanh, donc on ramène les pixels des images d'entraînement dans $[-1, 1]$.
 
 ### 27.Q9 — Grandes images et croissance progressive 🧠 ⏱️ 3 min
-*Fiche §27.7.1 · livre §27.7.1 · parcours R*
+*Fiche §27.7.1 · parcours R*
 
 a) Combien de nombres (features) contient une photo **couleur** de 1 000 × 1 000 pixels ?
 b) Une difficulté des GAN sur de grandes images : (A) le discriminateur distingue trop facilement les faux, et les gradients donnés au générateur deviennent peu utiles ; (B) les images ne tiennent pas dans un fichier PNG ; (C) le générateur n'a pas assez de bruit en entrée.
@@ -100,7 +100,7 @@ d) Vrai ou faux : dans l'article de Karras et coll. (2018), les couches de la no
 e) En doublant le côté à chaque étape, de 4 × 4 jusqu'à 1 024 × 1 024, combien de résolutions traverse-t-on, les deux extrêmes compris ?
 
 ### 27.Q10 — Effondrement de mode total ou partiel 🧠 ⏱️ 3 min
-*Fiche §27.7.2 · livre §27.7.2 · parcours R*
+*Fiche §27.7.2 · parcours R*
 
 a) Dans « effondrement de mode » (*mode collapse*), le mode désigne : (A) une manière de travailler ; (B) un pic de la distribution des données ; (C) le mode `train()` ou `eval()` d'un réseau.
 b) Un DCGAN entraîné sur MNIST ne produit presque que des 1, avec quelques 7 : l'effondrement est (A) total ou (B) partiel ?
@@ -122,7 +122,7 @@ d) Vrai ou faux : en auto-apprentissage comme dans un GAN, la cible bouge, car l
 e) Ce que le générateur reçoit de plus qu'un agent de RL : (A) un gradient, qui dit dans quelle direction changer sa sortie ; (B) une récompense ; (C) rien de plus.
 
 ### 27.R2 — Ch. 3 : precision et recall pour juger un générateur (fidélité contre diversité) 🔁 ★ ⏱️ 5 min
-*Ch. 3 · fiche « Au-delà du livre » · parcours R*
+*Ch. 3 · fiche §27.8 · parcours R*
 
 Un discriminateur juge 100 vrais et 100 faux. Il répond « vrai » pour 80 des vrais et pour 30 des faux. La classe positive est « vrai ».
 a) La precision du discriminateur, à 3 décimales.
@@ -136,7 +136,7 @@ e) Vrai ou faux : le FID mêle fidélité et diversité en un seul nombre.
 
 a) Pendant l'entraînement (`train()`), une batchnorm normalise avec : (A) la moyenne et l'écart-type du mini-batch ; (B) des moyennes glissantes calculées pendant l'entraînement.
 b) En mode `eval()`, elle normalise avec : (A) la moyenne et l'écart-type du mini-batch ; (B) les moyennes glissantes.
-c) Selon le livre (ch. 20, rappelé au §27.6), une batchnorm se place : (A) entre la sortie d'une couche et son activation ; (B) après l'activation ; (C) avant la couche.
+c) Selon la convention du ch. 20 (rappelée au §27.6.1), une batchnorm se place : (A) entre la sortie d'une couche et son activation ; (B) après l'activation ; (C) avant la couche.
 d) Vrai ou faux : pour générer des images après l'entraînement, on passe le générateur en `eval()` ; un même $\mathbf{z}$ donne alors la même image, quels que soient les autres $\mathbf{z}$ du batch.
 e) Combien de paramètres **appris** compte `nn.BatchNorm2d(64)` ?
 
@@ -152,13 +152,13 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 
 Formules (fiche §27.6) : $H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2p - k}{s} \right\rfloor + 1$ pour une convolution, $H_{\text{out}} = (H_{\text{in}} - 1)s - 2p + k + p_{\text{out}}$ pour une convolution transposée.
 
-a) Le générateur du livre remet en forme la sortie d'une couche dense en un tenseur de 128 canaux de 7 × 7. Combien de neurones doit avoir cette couche ?
+a) Un générateur DCGAN de 2016 remet en forme la sortie d'une couche dense en un tenseur de 128 canaux de 7 × 7. Combien de neurones doit avoir cette couche ?
 b) Cette couche dense reçoit 1 024 valeurs. Combien a-t-elle de paramètres, biais compris ?
 c) Une convolution de noyau 4, de stride 2, de padding 1, sur une image de 28 × 28 : la hauteur de sortie.
 d) La même convolution appliquée à la sortie de c) : la hauteur de sortie.
 e) Une convolution transposée de noyau 4, de stride 2, de padding 1 (sans `output_padding`), sur un tenseur de 7 × 7 : la hauteur de sortie.
 f) Le nombre de paramètres de `nn.ConvTranspose2d(128, 64, 4, stride=2, padding=1, bias=False)`.
-g) Le générateur du livre fait plutôt un suréchantillonnage 2 × 2 (qui n'a pas de paramètres) suivi d'une convolution de 128 vers 64 canaux, de noyau 5 × 5, avec biais. Combien de paramètres a cette convolution ?
+g) Ce générateur de 2016 fait plutôt un suréchantillonnage 2 × 2 (qui n'a pas de paramètres) suivi d'une convolution de 128 vers 64 canaux, de noyau 5 × 5, avec biais. Combien de paramètres a cette convolution ?
 
 Dans ta copie : pourquoi 7 × 7 au départ, et pas 6 × 6 ou 8 × 8 ? Laquelle des couches de f) et de g) coûte le plus ? Laquelle des deux façons d'agrandir est la plus exposée au motif en damier (fiche §27.6.1), et pourquoi son noyau de 4 pour un stride de 2 limite-t-il le défaut ?
 
@@ -180,7 +180,7 @@ c) Colonne raisonne de même : pour chaque coup, le pire résultat pour elle (le
 d) Vrai ou faux : ce jeu a un point selle, un couple de coups où maximin et minimax coïncident.
 e) Vrai ou faux : dans un GAN entraîné par descente de gradient alternée, le résultat est toujours le même que l'on vise $\min_G \max_D$ ou $\max_D \min_G$.
 
-Dans ta copie : l'exemple du livre (chaque coup donne à l'adversaire une meilleure réponse de 5, 10 ou 20 territoires) : quel coup joue-t-on, et pourquoi est-ce un raisonnement minimax ?
+Dans ta copie : l'exemple du §27.4.4 (chaque coup donne à l'adversaire une meilleure réponse de 5, 10 ou 20 territoires) : quel coup joue-t-on, et pourquoi est-ce un raisonnement minimax ?
 
 ### Ex 27.3 — Losses BCE du discriminateur et du générateur à partir de sorties données ✏️ ★★ ⏱️ 15 min
 **Objectif :** calculer à la main les losses d'un GAN pour un petit mini-batch, avec la loss minimax et la loss non saturante.
@@ -198,16 +198,16 @@ f) La part des quatre échantillons bien classés par le discriminateur, au seui
 Dans ta copie : lequel des deux faux pèse le plus dans d) ? Et dans e) ? Lequel des deux devrait pourtant faire le plus progresser le générateur ?
 
 ### Ex 27.4 — À l'équilibre, la loss vaut ln 2 et non 0,5 ✏️ ★★ ⏱️ 15 min
-**Objectif :** calculer la valeur des losses quand le discriminateur ne sait plus distinguer, et corriger la valeur « idéale » du livre.
+**Objectif :** calculer la valeur des losses quand le discriminateur ne sait plus distinguer, et corriger la valeur « idéale » qu'on lit souvent.
 **Prérequis :** Ex 27.3 · fiche §27.5 · **Parcours :** R, M
 
 Le générateur imite parfaitement les données : le discriminateur répond $D = \frac{1}{2}$ pour toute entrée. Mêmes conventions qu'à l'Ex 27.3.
 
 a) La loss du discriminateur $L_D$ (terme des vrais + terme des faux), à 3 décimales.
 b) La loss non saturante du générateur, à 3 décimales.
-c) Le livre dit que les deux losses devraient idéalement valoir 0,5. Quelle sortie $D(\mathbf{x})$ sur un vrai donnerait un terme $-\ln D(\mathbf{x}) = 0{,}5$ ? À 3 décimales.
+c) On lit souvent que les deux losses devraient idéalement valoir 0,5. Quelle sortie $D(\mathbf{x})$ sur un vrai donnerait un terme $-\ln D(\mathbf{x}) = 0{,}5$ ? À 3 décimales.
 d) La valeur du jeu $V(D, G) = \mathbb{E}[\ln D(\mathbf{x})] + \mathbb{E}[\ln(1 - D(G(\mathbf{z})))]$ à cet équilibre, à 3 décimales.
-e) Vrai ou faux : les courbes de la fig. 27.21 du livre, qui se stabilisent vers 0,69, sont en fait à la valeur idéale.
+e) Vrai ou faux : des courbes de loss qui tracent chacune un seul terme de cross-entropy et se stabilisent vers 0,69 sont en fait à la valeur idéale.
 
 Dans ta copie : un discriminateur qui répondrait toujours $0{,}607$ aurait-il une meilleure loss à l'équilibre que celui qui répond $\frac{1}{2}$ ? Calcule $L_D$ dans ce cas.
 
@@ -261,7 +261,7 @@ Explique en cinq lignes au plus, à quelqu'un qui ne connaît pas le deep learni
 
 ### Ex 27.9 — Visages qui n'existent pas, deepfakes et obligation de transparence ⚖️ ★★ ⏱️ 20 min
 **Objectif :** analyser les usages des images générées, leurs risques, et les règles qui les encadrent.
-**Prérequis :** fiche « Au-delà du livre » (encadrés 🕰️) · **Parcours :** R
+**Prérequis :** fiche §27.10 (encadrés 🕰️) · **Parcours :** R
 
 Réponds dans ta copie.
 
@@ -278,7 +278,7 @@ Réponds dans ta copie.
 Lis I. Goodfellow et coll., « Generative Adversarial Nets », NeurIPS 2014 ([arXiv:1406.2661](https://arxiv.org/abs/1406.2661)) : le résumé, les sections 3 et 4 (avec l'algorithme 1, la proposition 1 et le théorème 1), la section 6 et la figure 1. Réponds dans ta copie.
 
 1. Écris la fonction de valeur $V(D, G)$ de l'article avec les notations de la fiche. Quel joueur la minimise, lequel la maximise ?
-2. L'algorithme 1 : combien de pas du discriminateur par pas du générateur ($k$), et quelle valeur les auteurs prennent-ils ? Comment le comparer au round en quatre temps du livre ?
+2. L'algorithme 1 : combien de pas du discriminateur par pas du générateur ($k$), et quelle valeur les auteurs prennent-ils ? Comment le comparer au round en quatre temps (piège du §27.2.3) ?
 3. Au début de la section 3, les auteurs proposent de faire maximiser $\log D(G(\mathbf{z}))$ au générateur. Pourquoi ? Relie la réponse à l'Ex 27.6.
 4. La proposition 1 et le théorème 1 : que démontrent-ils ? Quelle est la valeur $-\log 4$, et à quoi correspond-elle dans l'Ex 27.4 ?
 5. La figure 1 : que représentent les courbes noire, verte et bleue, et que montre la dernière image ?
@@ -323,13 +323,13 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 27.12 | Un GAN minuscule pour une gaussienne 1D | 📦 | ★★ | 30 |
 | 27.13 | Prédire la moyenne et l'écart-type générés au fil des epochs | 🔮 | ★★ | 15 |
 | 27.14 | Lire les courbes d'un GAN : losses, D(x) et D(G(z)) | 📈 | ★★ | 15 |
-| 27.15 | Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21) | 🎨 | ★★ | 30 |
+| 27.15 | Reproduire l'apprentissage du nuage centré en (5, 5) | 🎨 | ★★ | 30 |
 | 27.16 | Le GAN qui s'entraînait à l'envers | 🐛 | ★★ | 25 |
 | 27.17 | Prédire l'effet d'un discriminateur trop fort | 🔮 | ★★ | 15 |
 | 27.18 | Loss saturante ou non saturante : la dynamique du début | 🔬 | ★★ | 30 |
-| 27.19 | Le round en quatre temps du livre contre la boucle standard | 🔬 | ★★★ | 40 |
+| 27.19 | Le round en quatre temps contre la boucle standard (facultatif) | 🔬 | ★★★ | 40 |
 | 27.20 | Un DCGAN sur MNIST selon les règles de Radford | 📦 | ★★★ | 45 |
-| 27.21 | Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford | 🔬 | ★★★ | 45 |
+| 27.21 | Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford (facultatif) | 🔬 | ★★★ | 45 |
 | 27.22 | Distance de Fréchet entre deux gaussiennes (la formule du FID) | 🔨 | ★★★ | 35 |
 | 27.23 | Évaluer un générateur : distance de Fréchet sur les features d'un classifieur | 📦 | ★★★ | 40 |
 | 27.24 | Provoquer puis soigner un effondrement de mode (anneau de 8 gaussiennes) | 🔬 | ★★★ | 45 |

@@ -98,7 +98,7 @@ PAPER = [
                                            "C": "un GAN n'a pas d'autoencodeur : relis le titre de l'article de 2014"})),
     ]),
     Paper("27.Q2", "Le faussaire, l'inspectrice et les quatre verdicts", [
-        ("a", LETTER, '"B"', letters("B", {"A": "le billet est vrai, mais Dawn a-t-elle répondu « vrai » ?",
+        ("a", LETTER, '"B"', letters("B", {"A": "le billet est vrai, mais l'inspectrice a-t-elle répondu « vrai » ?",
                                            "C": "un faux positif est un faux pris pour un vrai",
                                            "D": "le billet est vrai : ce n'est pas un négatif correct"})),
         ("b", LETTER, '"C"', letters("C", {"A": "le billet est faux : la réponse « vrai » est-elle correcte ?",
@@ -110,11 +110,12 @@ PAPER = [
           "les vrais billets ne passent pas par le générateur : ils ne lui donnent aucun gradient": "AB"}'''),
         ("d", WHOLE, "4", r'''mistakes={"un cas bien classé a encore une loss non nulle (−ln 0,9 > 0), donc un gradient": 2,
           "même un vrai bien reconnu donne un gradient : aucun cas n'est sauté": 3,
-          "les quatre cas entrent dans la cross-entropy du mini-batch": 0}'''),
+          "les quatre cas entrent dans la cross-entropy du mini-batch": 0,
+          "un verdict juste a encore une cross-entropy non nulle : il donne lui aussi un gradient": 1}'''),
         ("e", TF, "True", r'''mistakes={"−ln 0,9 vaut-il zéro ? (§27.2.3)": False}'''),
     ]),
     Paper("27.Q3", "Pourquoi le générateur ne voit-il jamais de vrais billets ?", [
-        ("a", LETTER, '"B"', letters("B", {"A": "Glenn n'a que des rectangles de papier blanc : il ne voit jamais de vrai billet",
+        ("a", LETTER, '"B"', letters("B", {"A": "le faussaire ne voit jamais de vrai billet, même abîmé",
                                            "C": "le générateur ne reçoit aucun label",
                                            "D": "la sortie de D sert à calculer la loss, pas d'entrée au générateur"})),
         ("b", LETTER, '"B"', letters("B", {"A": "il finit pourtant par dessiner des chiffres : par où l'information passe-t-elle ?",
@@ -2350,6 +2351,8 @@ def draw_dstar(ax, μ_g=1.0, σ_g=1.25):
     ax.plot(X_DSTAR, p_g, color=wb.plot.CATEGORICAL[1], lw=2, ls="--", label="générateur")
     ax.set_xlim(-2, 10)
     ax.set_ylim(0, 0.7)
+    ax.set_yticks([])
+    ax.set_ylabel("densité", fontsize=8)
     ax.set_xlabel("x")
     ax.legend(fontsize=7.5, loc="upper left", frameon=False)
     right = ax.twinx()
@@ -2441,7 +2444,10 @@ La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont 
                      "de la cible peut-il la dépasser (pense au discriminateur qui, à l'epoch 1, n'a vu des faux que d'un "
                      "côté) ? L'écart-type continue de bouger alors que les losses sont à l'équilibre : qu'est-ce que cela "
                      "dit de la loss comme mesure de qualité ?"),
-              ("md", DSTAR_MD), ("code", DSTAR_CELL)]),
+              ("md", DSTAR_MD),
+              ("code", "# 🎛️ Provided manipulation (it opens once your predictions of 27.13 are written: it shows the loss at "
+                       "equilibrium)\n" + guarded(DSTAR_CELL, ["overshoot_13", "steady_13", "loss_d_13"],
+                                                   "⏳ La manipulation s'ouvre une fois tes trois prédictions de 27.13 écrites."))]),
 
     Ex("27.14", "📈", 2, 15, "Lire les courbes d'un GAN : losses, D(x) et D(G(z))",
        "reconnaître sur des courbes un GAN à l'équilibre, un discriminateur qui domine et un entraînement trop lent ou trop rapide.",

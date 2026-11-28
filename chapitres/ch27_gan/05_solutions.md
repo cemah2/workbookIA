@@ -9,23 +9,23 @@
 ## 🧠 Quiz
 
 ### 27.Q1 — À quoi bon générer des données ?
-a) **« AB »** : des données d'entraînement en plus, et des idées à proposer (jardins, meubles) ; compresser (C) ou retrouver une photo existante (D) n'inventent rien. b) **Faux** : un générateur qui recopierait ses données n'aurait rien appris ; on veut des échantillons **nouveaux**, de la même distribution. c) **B** : le discriminateur ne sert qu'à entraîner, on garde le générateur. d) **Faux** : un GAN ne contient que ce qu'il a appris de ses données ; un classifieur entraîné seulement sur des images générées fait nettement moins bien (Ravuri et Vinyals, 2019). e) **B** : *Adversarial* ; *Antagonistic* est le mot du livre.
+a) **« AB »** : des données d'entraînement en plus, et des idées à proposer (jardins, meubles) ; compresser (C) ou retrouver une photo existante (D) n'inventent rien. b) **Faux** : un générateur qui recopierait ses données n'aurait rien appris ; on veut des échantillons **nouveaux**, de la même distribution. c) **B** : le discriminateur ne sert qu'à entraîner, on garde le générateur. d) **Faux** : un GAN ne contient que ce qu'il a appris de ses données ; un classifieur entraîné seulement sur des images générées fait nettement moins bien (Ravuri et Vinyals, 2019). e) **B** : *Adversarial*, le mot de l'article de 2014 ; *Antagonistic* est une erreur qu'on lit parfois.
 **À retenir** : on garde le générateur ; ses échantillons complètent les données, ils ne les remplacent pas.
 
 ### 27.Q2 — Le faussaire, l'inspectrice et les quatre verdicts
-a) **B** : un vrai déclaré faux est un faux négatif. b) **C** : un faux qui passe est un faux positif. c) **D** : selon le livre, le générateur apprend quand son faux est repéré, un vrai négatif. d) **1** : seul le vrai positif ne fait apprendre personne. e) **Vrai** : $-\ln 0{,}9 \approx 0{,}105 > 0$ ; tant que $D(\mathbf{x}) < 1$, la cross-entropy d'un vrai bien reconnu a un gradient, qui pousse $D(\mathbf{x})$ vers 1.
+a) **B** : un vrai déclaré faux est un faux négatif. b) **C** : un faux qui passe est un faux positif. c) **« CD »** : à son étape, le générateur ne voit que des faux, et **tous** lui donnent un gradient : le faux qui passe (faux positif, $-\ln D(G(\mathbf{z})) > 0$ tant que $D(G(\mathbf{z})) < 1$) comme le faux repéré (vrai négatif, le gradient le plus fort) ; les vrais billets ne passent pas par lui. d) **4** : la cross-entropy de chaque échantillon du mini-batch, bien ou mal classé, a un gradient non nul ; un verdict juste apprend peu, mais il apprend. e) **Vrai** : $-\ln 0{,}9 \approx 0{,}105 > 0$ ; tant que $D(\mathbf{x}) < 1$, la cross-entropy d'un vrai bien reconnu a un gradient, qui pousse $D(\mathbf{x})$ vers 1.
 **À retenir** : en pratique, aucun seuil ne décide qui apprend : tous les échantillons d'un mini-batch donnent un gradient.
 
 ### 27.Q3 — Pourquoi le générateur ne voit-il jamais de vrais billets ?
 a) **B** : des nombres tirés au hasard. b) **B** : ce que $D$ a appris des vrais revient au générateur par le gradient qui traverse $D$. c) **Faux** : le générateur doit être dérivable, sinon aucun gradient ne l'atteint ; un procédé chimique ne s'entraîne pas ainsi. d) **A** : les composantes du bruit sont des variables latentes. e) **Faux** : un GAN n'a pas d'encodeur ; aucune donnée réelle n'a de code.
 **À retenir** : le générateur ne voit pas les données, mais il en reçoit l'information par le gradient du discriminateur.
 
-### 27.Q4 — Le round d'apprentissage du livre en quatre temps
+### 27.Q4 — Le round d'apprentissage en quatre temps
 a) **« BCAC »** : un vrai pour $D$ (B), un faux pour $G$ (C), un faux pour $D$ (A), de nouveau un faux pour $G$ (C). b) **2**. c) **B** : $D$ est gelé, mais le gradient le traverse jusqu'à $G$. d) **Vrai** : c'est l'algorithme 1 de Goodfellow et coll., avec $k = 1$ pas de $D$ par pas de $G$. e) **B** : `detach` coupe le graphe à la sortie de $G$.
-**À retenir** : le round du livre n'est pas la boucle utilisée ; 🔬 27.19 montre qu'il fait échouer l'entraînement.
+**À retenir** : ce round n'est pas la boucle utilisée ; 🔬 27.19 (facultatif) montre qu'il fait échouer l'entraînement.
 
 ### 27.Q5 — Coopératifs ou antagonistes : somme nulle, minimax et équilibre de Nash
-a) **Vrai** : $\min_G \max_D V(D, G)$. b) **A** : les gains s'additionnent à zéro, quelle que soit l'issue ; la définition B est celle du livre. c) **Vrai** : chaque euro gagné par l'un est perdu par un autre. d) **A** : personne ne gagne à changer seul de stratégie. e) **0,5** : là où $p_g = p_{\text{data}}$, $D^* = \frac{1}{2}$.
+a) **Vrai** : $\min_G \max_D V(D, G)$. b) **A** : les gains s'additionnent à zéro, quelle que soit l'issue ; la définition B (« ressources en quantité fixe ») est une confusion fréquente. c) **Vrai** : chaque euro gagné par l'un est perdu par un autre. d) **A** : personne ne gagne à changer seul de stratégie. e) **0,5** : là où $p_g = p_{\text{data}}$, $D^* = \frac{1}{2}$.
 **À retenir** : un GAN est un jeu ; son équilibre de Nash est $p_g = p_{\text{data}}$, $D = \frac{1}{2}$.
 
 ### 27.Q6 — Trois modèles, des couches partagées et un discriminateur gelé
@@ -133,13 +133,13 @@ a) **A**. b) **B**. c) **A**. d) **Vrai** : en `eval()`, la normalisation ne dé
 ### Ex 27.10 — Lire Goodfellow et coll. (2014), « Generative Adversarial Nets » 📄
 **Réponse** :
 1. $\min_G \max_D V(D, G) = \mathbb{E}_{\mathbf{x} \sim p_{\text{data}}}[\log D(\mathbf{x})] + \mathbb{E}_{\mathbf{z} \sim p_z}[\log(1 - D(G(\mathbf{z})))]$ ; $D$ maximise, $G$ minimise.
-2. $k$ pas de $D$ (chacun sur $m$ vrais et $m$ faux) puis un pas de $G$ ; les auteurs prennent $k = 1$, le moins coûteux. Le livre fait D, G, D, G, et n'apprend que des erreurs : ni l'un ni l'autre ne sont dans l'article.
+2. $k$ pas de $D$ (chacun sur $m$ vrais et $m$ faux) puis un pas de $G$ ; les auteurs prennent $k = 1$, le moins coûteux. Le round en quatre temps fait D, G, D, G, et n'apprend que des erreurs : ni l'un ni l'autre ne sont dans l'article.
 3. Au début, $G$ est mauvais, $D$ rejette ses faux avec confiance et $\log(1 - D(G(\mathbf{z})))$ sature : maximiser $\log D(G(\mathbf{z}))$ garde le même point fixe et donne des gradients bien plus forts (∂ 27.6).
 4. La proposition 1 donne $D^*$ ; le théorème 1 montre que le minimum de $C(G) = \max_D V$ est $-\log 4$, atteint seulement pour $p_g = p_{\text{data}}$ (via la divergence de Jensen-Shannon) : c'est l'Ex 27.4 d).
 5. Noir, en pointillés : $p_{\text{data}}$ ; vert : $p_g$ ; bleu, en tirets : $D$. Les images successives montrent $D$ qui s'ajuste, puis $p_g$ qui se rapproche de $p_{\text{data}}$, jusqu'à $p_g = p_{\text{data}}$ et $D = \frac{1}{2}$ partout.
 6. Le générateur envoie trop de $\mathbf{z}$ vers la même valeur de $\mathbf{x}$ quand on l'entraîne trop sans mettre à jour $D$ : c'est l'**effondrement de mode**.
 7. L'estimation par fenêtres de Parzen a une grande variance et marche mal en grande dimension ; elle a été remplacée par le FID (Heusel et coll., 2017), puis complétée par la precision et le recall génératifs.
-**Erreurs fréquentes** : inverser les rôles (c'est $D$ qui maximise $V$, $G$ qui le minimise) ; prendre le round en quatre temps du livre pour l'algorithme 1 ; lire le théorème 1 comme une garantie pour des réseaux réels, alors qu'il suppose une capacité infinie et un $D$ optimal à chaque étape ; croire que la loss non saturante change l'équilibre du jeu (elle ne change que la force du gradient) ; ne pas relier l'article aux exercices (∂ 27.5 et 27.6, ✏️ 27.4), alors que la loss non saturante, la valeur à l'équilibre et l'effondrement de mode y sont déjà.
+**Erreurs fréquentes** : inverser les rôles (c'est $D$ qui maximise $V$, $G$ qui le minimise) ; prendre le round en quatre temps pour l'algorithme 1 ; lire le théorème 1 comme une garantie pour des réseaux réels, alors qu'il suppose une capacité infinie et un $D$ optimal à chaque étape ; croire que la loss non saturante change l'équilibre du jeu (elle ne change que la force du gradient) ; ne pas relier l'article aux exercices (∂ 27.5 et 27.6, ✏️ 27.4), alors que la loss non saturante, la valeur à l'équilibre et l'effondrement de mode y sont déjà.
 **Variante** : lis la section 5 de l'article et son tableau 1. Sur quels datasets les auteurs chiffrent-ils leur modèle, et contre quoi ? Réponse : MNIST et la Toronto Face Database (TFD), par la log-vraisemblance estimée par fenêtres de Parzen, comparée à celle d'autres modèles génératifs de l'époque (réseaux de croyance profonds, autoencodeurs contractifs empilés, réseaux stochastiques génératifs) ; CIFAR-10 n'apparaît qu'en échantillons, dans la figure 2. Les auteurs reconnaissent que cette mesure est fragile : c'est la question 7 vue de l'intérieur.
 
 <a id="entretien"></a>
@@ -231,7 +231,7 @@ def gan_step_12(G, D, opt_g, opt_d, real, z):
 | 3 | 4,97 | 0,85 à 1,66 | 1,386 |
 | 4 | 5,64 | 0,88 à 2,05 | 1,387 |
 
-**Démarche** : a) Pendant la première epoch, tous les faux sont près de 0 : le discriminateur apprend « petit = faux », sans rien savoir de ce qui se passe au-delà de 4. Le générateur, poussé vers « plus grand », dépasse la cible avant que $D$ n'apprenne à rejeter les grandes valeurs ; puis il revient. C'est le dépassement que le livre décrit pour son nuage 2D. b) Une fois $D$ à $\frac{1}{2}$ partout, plus rien ne fixe l'écart-type : il oscille entre 0,85 et 2 selon les graines. c) $2\ln 2 \approx 1{,}386$ dès l'epoch 2, alors que l'écart-type bouge encore : la loss ne mesure pas la qualité.
+**Démarche** : a) Pendant la première epoch, tous les faux sont près de 0 : le discriminateur apprend « petit = faux », sans rien savoir de ce qui se passe au-delà de 4. Le générateur, poussé vers « plus grand », dépasse la cible avant que $D$ n'apprenne à rejeter les grandes valeurs ; puis il revient. C'est le dépassement que montre l'animation du §27.5, sur un autre réglage. b) Une fois $D$ à $\frac{1}{2}$ partout, plus rien ne fixe l'écart-type : il oscille entre 0,85 et 2 selon les graines. c) $2\ln 2 \approx 1{,}386$ dès l'epoch 2, alors que l'écart-type bouge encore : la loss ne mesure pas la qualité.
 **Erreurs fréquentes** : imaginer une convergence monotone, comme une descente de gradient sur une loss fixe ; répondre 0,5 pour la loss (la sortie de $D$) ; répondre 0,69 (un seul terme).
 **Variante** : avec un learning rate dix fois plus petit pour les deux réseaux, tout arrive dix fois plus tard : après 10 epochs (graine 14), la moyenne vaut encore 4,50, en plein dépassement, et la loss de $D$ n'a pas tout à fait atteint $2\ln 2$.
 
@@ -249,16 +249,16 @@ def gan_step_12(G, D, opt_g, opt_d, real, z):
 **Erreurs fréquentes** : croire que l'équilibre des courbes garantit la qualité ; lire la loss de $G$ comme une mesure de qualité ; confondre « D domine » (courbes écartées) et « l'entraînement est lent » (courbes qui convergent tard).
 **Variante** : relance B avec 50 epochs. Le discriminateur finit-il par voir le défaut ? Réponse attendue : il progresse si lentement que le générateur reste mal placé ; il faut rééquilibrer les learning rates.
 
-### Ex 27.15 — Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21) 🎨
+### Ex 27.15 — Reproduire l'apprentissage du nuage centré en (5, 5) 🎨
 **Réponse** : `train_book_15` garde les nuages par `on_epoch` ; `plot_clouds_15` dessine 12 panneaux et rend leurs moyennes et écarts-types ; `plot_losses_15` trace les deux losses moyennes par epoch (code complet dans le notebook). 13 epochs en 8 s.
 
 | epoch | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | centre généré | (−0,1 ; 0,4) | (7,0 ; 7,0) | (3,7 ; 5,6) | (5,5 ; 4,8) | (4,2 ; 4,9) | (5,0 ; 5,6) | (4,7 ; 4,9) | (5,0 ; 5,1) | (5,2 ; 5,1) | (4,9 ; 5,0) | (4,9 ; 5,1) |
 
-**Démarche** : on retrouve le scénario du livre, en plus rapide : une traînée près de l'origine (epoch 0, écarts-types 0,06 et 0,11), un fort dépassement dès l'epoch 1, puis des oscillations autour de $(5, 5)$ qui s'amortissent ; les écarts-types finissent vers 1 (1,15 et 0,94 à l'epoch 13). Les losses moyennes : celle de $D$ part de 1,0 à l'epoch 1 et se stabilise vers 1,38-1,39 dès l'epoch 5, soit $2\ln 2$ ; celle de $G$ vers $\ln 2$. Le « 0,5 idéal » du livre n'est pas une valeur de loss.
-**Erreurs fréquentes** : un bruit normal au lieu d'uniforme : l'énoncé suit le texte du livre (bruit uniforme sur $[0, 1]$), et un bruit centré déplace le point de départ du nuage généré (le code de l'auteur, lui, tire un bruit gaussien) ; des axes différents d'un panneau à l'autre, qui cachent le mouvement ; tracer les losses pas par pas, illisibles ; oublier l'epoch 0.
-**Variante** : avec des mini-batches de 128, il y a 4 fois moins de pas par epoch : le dépassement arrive plus tard (vers l'epoch 3 ou 4), plus près de ce que montre le livre.
+**Démarche** : on retrouve le scénario de l'animation du §27.5, en plus rapide : une traînée près de l'origine (epoch 0, écarts-types 0,06 et 0,11), un fort dépassement dès l'epoch 1, puis des oscillations autour de $(5, 5)$ qui s'amortissent ; les écarts-types finissent vers 1 (1,15 et 0,94 à l'epoch 13). Les losses moyennes : celle de $D$ part de 1,0 à l'epoch 1 et se stabilise vers 1,38-1,39 dès l'epoch 5, soit $2\ln 2$ ; celle de $G$ vers $\ln 2$. Le « 0,5 idéal » qu'on lit souvent n'est pas une valeur de loss.
+**Erreurs fréquentes** : un bruit normal au lieu d'uniforme : l'énoncé impose un bruit uniforme sur $[0, 1]$, et un bruit centré déplace le point de départ du nuage généré ; des axes différents d'un panneau à l'autre, qui cachent le mouvement ; tracer les losses pas par pas, illisibles ; oublier l'epoch 0.
+**Variante** : avec des mini-batches de 128, il y a 4 fois moins de pas par epoch : le dépassement arrive plus tard (vers l'epoch 3 ou 4).
 
 ### Ex 27.16 — Le GAN qui s'entraînait à l'envers 🐛
 **Réponse** : **« FHM »**.
@@ -282,7 +282,7 @@ def gan_step_12(G, D, opt_g, opt_d, real, z):
 | 27.12 : moyenne / écart-type | 5,61 / 1,61 | 3,99 / 0,97 | 4,01 / 1,31 | 4,00 / 1,44 | 3,83 / 1,47 | 4,03 / 0,98 |
 | D fort : moyenne / écart-type | 3,65 / 1,01 | 4,00 / 1,22 | 4,00 / 1,42 | 4,00 / 1,29 | 3,91 / 1,23 | 4,04 / 1,21 |
 
-**Démarche** : a) $D(G(\mathbf{z}))$ vaut 0,28 en moyenne à l'epoch 1 (0,21 à 0,28 sur huit graines) : $D$ repère mieux les faux, sans les rejeter tous. b) Avec la loss non saturante, un faux repéré donne au générateur un gradient fort (∂ 27.6), et Adam en normalise l'échelle : le générateur ne s'arrête pas. c) Un discriminateur qui suit de près le générateur reste proche de son optimum $D^*$, et corrige vite tout écart de forme : l'écart-type varie de 0,11 entre les epochs 6 et 10, contre 0,49 dans 27.12 (huit graines sur huit). C'est l'idée du WGAN (plusieurs pas du critique par pas du générateur) et de TTUR. L'avertissement du livre vaut pour la loss minimax et un optimiseur qui ne normalise pas le gradient (🔬 27.18).
+**Démarche** : a) $D(G(\mathbf{z}))$ vaut 0,28 en moyenne à l'epoch 1 (0,21 à 0,28 sur huit graines) : $D$ repère mieux les faux, sans les rejeter tous. b) Avec la loss non saturante, un faux repéré donne au générateur un gradient fort (∂ 27.6), et Adam en normalise l'échelle : le générateur ne s'arrête pas. c) Un discriminateur qui suit de près le générateur reste proche de son optimum $D^*$, et corrige vite tout écart de forme : l'écart-type varie de 0,11 entre les epochs 6 et 10, contre 0,49 dans 27.12 (huit graines sur huit). C'est l'idée du WGAN (plusieurs pas du critique par pas du générateur) et de TTUR. L'avertissement qu'on lit souvent (« un discriminateur fort empêche le générateur d'apprendre ») vaut pour la loss minimax et un optimiseur qui ne normalise pas le gradient (🔬 27.18).
 **Erreurs fréquentes** : prédire que $D(G(\mathbf{z}))$ tombe à 0 ; appliquer sans recul la règle « si l'un progresse trop vite, l'autre ne rattrape jamais » ; confondre un $D$ qui apprend vite et un $G$ qui apprend lentement (l'entraînement D de 27.14 combine les deux).
 **Variante** : garde $10^{-2}$ pour $D$ et passe $G$ à $10^{-4}$ : c'est l'entraînement D de 27.14, où le générateur n'atteint que 2,2 en 10 epochs.
 
@@ -300,8 +300,8 @@ Moyenne générée après 50, 250 et 600 pas (graine 0) : SGD saturante −0,16,
 **Erreurs fréquentes** : appeler `loss.backward()` pour la norme et laisser des `.grad` (ils s'ajouteraient au pas suivant) ; prendre la norme du gradient d'une seule couche ; oublier le signe moins de la loss minimax (le générateur fuirait les données).
 **Variante** : avec SGD et un learning rate de 0,05 pour $G$, la loss saturante finit par démarrer, mais d'un coup, avec des moyennes de plusieurs milliers sur une graine : un grand learning rate n'est pas un remède.
 
-### Ex 27.19 — Le round en quatre temps du livre contre la boucle standard 🔬
-**Réponse** : `book_round_19` (code dans le notebook) utilise une fonction interne `learn(logits, target, selected, optimizer)` ; sur les deux discriminateurs extrêmes, il retient (0, 0, 32, 0) puis (32, 32, 0, 32) échantillons. Après 10 epochs : boucle standard $W_1 = $ **0,23** ; round du livre (erreurs seules) **7,03** ; même round sur tous les échantillons **1,11**.
+### Ex 27.19 — Le round en quatre temps contre la boucle standard 🔬
+**Réponse** : `book_round_19` (code dans le notebook) utilise une fonction interne `learn(logits, target, selected, optimizer)` ; sur les deux discriminateurs extrêmes, il retient (0, 0, 32, 0) puis (32, 32, 0, 32) échantillons. Après 10 epochs : boucle standard $W_1 = $ **0,23** ; round en quatre temps (erreurs seules) **7,03** ; même round sur tous les échantillons **1,11**.
 **Démarche** : le round « erreurs seules » échoue : le générateur se fige en un point loin des données (écart-type nul). Dès que $D$ dit « vrai » à un faux, ce faux ne donne plus rien au générateur, et le discriminateur ne corrige que la frontière ; le générateur est poussé vers la frontière, puis plus rien ne le fait bouger. Le même ordre D, G, D, G sur tous les échantillons apprend (plus lentement que la boucle standard, à cause de pas séparés pour les vrais et les faux) : c'est la règle « n'apprendre que de ses erreurs » qui casse tout, pas l'ordre des étapes. Un échantillon bien classé porte une information : $-\ln 0{,}6$ dit encore « pas assez sûr », et son gradient en tient compte.
 **Erreurs fréquentes** : faire un pas d'optimiseur même quand aucun échantillon n'est retenu (Adam bougerait avec ses moments) ; diviser par le nombre d'échantillons retenus au lieu de la taille du mini-batch (le pas serait aussi grand pour une erreur que pour trente-deux) ; décider des masques avec un $D$ figé en début de round.
 **Variante** : divise la somme par le nombre d'échantillons retenus. Réponse : l'échec est le même, ou pire, sur le nuage 2D : le défaut est la sélection, pas la normalisation.
@@ -328,10 +328,10 @@ def make_discriminator_20(width=32, in_channels=1):
 **Variante** : avec `width=64`, le générateur passe à **546 177** paramètres (le discriminateur à 138 689) ; dans nos essais, une epoch dure environ 2,5 fois plus.
 
 ### Ex 27.21 — Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford 🔬
-**Réponse** : `make_gildenblat_21` (code dans le notebook). Le modèle du livre a **851 138** paramètres (contre 276 898) et prend **14,6 s** par epoch (contre 8,0) ; après 3 epochs, ses classes sont mieux réparties (0:21, 1:101, …, 9:95) et 27.23 mesure leurs distances de Fréchet.
-**Démarche** : à epochs égales, le modèle du livre fait mieux, mais il coûte 1,8 fois plus par epoch et a 3 fois plus de paramètres : ses couches denses cachées et ses convolutions 5 × 5 à pleine résolution coûtent cher. À **temps** égal, le DCGAN de Radford aurait fait environ 5 epochs ; la comparaison honnête se fait donc à budget égal, et sur plusieurs graines. Ici, contrairement au livre, les deux modèles sont entraînés de la même façon (Adam $2 \cdot 10^{-4}$, $\beta_1 = 0{,}5$) : on compare des architectures, pas une architecture réglée contre une autre appliquée à la hâte. Les règles de Radford sont un bon point de départ, pas une loi.
+**Réponse** : `make_gildenblat_21` (code dans le notebook). Le modèle de 2016 a **851 138** paramètres (contre 276 898) et prend **14,6 s** par epoch (contre 8,0) ; après 3 epochs, ses classes sont mieux réparties (0:21, 1:101, …, 9:95) et 27.23 mesure leurs distances de Fréchet.
+**Démarche** : à epochs égales, le modèle de 2016 fait mieux, mais il coûte 1,8 fois plus par epoch et a 3 fois plus de paramètres : ses couches denses cachées et ses convolutions 5 × 5 à pleine résolution coûtent cher. À **temps** égal, le DCGAN de Radford aurait fait environ 5 epochs ; la comparaison honnête se fait donc à budget égal, et sur plusieurs graines. Ici, contrairement à l'anecdote souvent citée, les deux modèles sont entraînés de la même façon (Adam $2 \cdot 10^{-4}$, $\beta_1 = 0{,}5$) : on compare des architectures, pas une architecture réglée contre une autre appliquée à la hâte. Les règles de Radford sont un bon point de départ, pas une loi.
 **Erreurs fréquentes** : conclure sur une seule graine et un seul budget ; oublier `nn.BatchNorm1d` après la seconde couche dense ; un padding de 1 avec un noyau 5 (les tailles ne tombent plus juste).
-**Variante** : le modèle du livre en taille réelle (bruit de 100, couches denses de 1 024 puis 6 272 neurones) : combien de paramètres pour ses deux couches denses ? Réponse : $101 \times 1\,024 + 1\,025 \times 6\,272 = 6\,532\,224$, plus de 20 fois tout le générateur de 27.20.
+**Variante** : le modèle de 2016 en taille réelle (bruit de 100, couches denses de 1 024 puis 6 272 neurones) : combien de paramètres pour ses deux couches denses ? Réponse : $101 \times 1\,024 + 1\,025 \times 6\,272 = 6\,532\,224$, plus de 20 fois tout le générateur de 27.20.
 
 ### Ex 27.22 — Distance de Fréchet entre deux gaussiennes (la formule du FID) 🔨
 **Réponse** : la référence, après validation des formes :
@@ -356,7 +356,7 @@ et `frechet_distance_from_features` ajuste `arr.mean(axis=0)` et `np.cov(arr, ro
 | un réseau non entraîné (du bruit) | 745 |
 | DCGAN de 27.20 après 1 epoch | 638 |
 | DCGAN de 27.20 après 3 epochs | 119 |
-| modèle du livre (27.21) après 3 epochs | 91 |
+| modèle de 2016 (27.21) après 3 epochs | 91 |
 
 Le DCGAN final mesuré avec 200, 500, 1 000 et 2 000 images : 123,2, 121,8, 120,8, 119,3.
 **Démarche** : le classement suit le jugement visuel. Les vraies images ne sont pas à 0 : deux échantillons finis de la même loi diffèrent un peu, et le jeu de test n'est pas tiré comme le jeu d'entraînement. La distance **baisse** quand on génère plus d'images : l'estimation de la covariance sur peu d'images est bruitée, et ce bruit gonfle la trace (biais vers le haut). On ne compare donc deux FID qu'au même nombre d'images, avec le même extracteur et la même référence. Ces valeurs ne se comparent pas aux FID publiés : autres features (64 valeurs d'un petit CNN MNIST contre 2 048 d'Inception), autres images, autres tailles d'échantillon.

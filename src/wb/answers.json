@@ -49327,7 +49327,7 @@
       "magnitude": 0,
       "mistakes": {
         "08509af3e5c9c7106575bc61c5d064d32945b1098bba8f52d440fb110a971868": "c'est la loss de G, lis la courbe loss_d",
-        "be6411ab37309bf234b7f36809fab79d76e9d160beaa00fcb5ddcf25e527e1ad": "c'est la valeur « idéale » du livre, pas ce que montre la courbe"
+        "be6411ab37309bf234b7f36809fab79d76e9d160beaa00fcb5ddcf25e527e1ad": "0,5 est la sortie de D à l'équilibre, pas ce que montre la courbe de loss"
       },
       "sign": 1,
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
@@ -49441,8 +49441,8 @@
       "kind": "str",
       "mistakes": {
         "35f07cd601997b7309f4c3d407870b812388dbd23b81ed983812c84c40e9812e": "compresser sans perte n'est pas générer : relis le §27.1",
-        "3d63a5a8f7ebb3dab10af0f11550a9aebf9ec9a7237008c7b60cd6ee1730698e": "il manque l'un des deux usages du livre : relis le §27.1",
-        "a7ee7d8790d180a0d08b4c08a6e2ef07bee8688d662d12149b872aa6c14c8918": "un seul usage : le livre en donne deux",
+        "3d63a5a8f7ebb3dab10af0f11550a9aebf9ec9a7237008c7b60cd6ee1730698e": "il manque l'un des deux usages de la fiche : relis le §27.1",
+        "a7ee7d8790d180a0d08b4c08a6e2ef07bee8688d662d12149b872aa6c14c8918": "un seul usage : la fiche en donne deux",
         "b60416cbfea9b5dccf7e0d60dd4fa564f1113efab2ec2a658d6df6c90c4f8615": "retrouver une photo existante, ce n'est pas en créer une nouvelle"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
@@ -49476,7 +49476,7 @@
       "hash": "8e506644169088da8b1aaf55051c10a2115b8eb788faad28d4b08b7a139bac03",
       "kind": "str",
       "mistakes": {
-        "5374c86ca01c5208b82b2aab9deb074b3b9f8b93675db73c9fd8a1b869a18711": "c'est le mot du livre, corrigé dans la fiche (§27.3)",
+        "5374c86ca01c5208b82b2aab9deb074b3b9f8b93675db73c9fd8a1b869a18711": "un mot qu'on lit parfois, mais pas celui de l'article de 2014 (§27.3)",
         "c2613799baff7160ed62e98aa8a051c566a07f49fbb772de2dfbf92745f026ab": "un GAN n'a pas d'autoencodeur : relis le titre de l'article de 2014"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
@@ -49487,7 +49487,7 @@
       "mistakes": {
         "56e6cdd9c4d35ae371f7759ee70f8483eef757e8516457afe973afc2aee646c8": "le billet est vrai : ce n'est pas un négatif correct",
         "5c75608c4bd5cfa693e856a6cf3233616e8c2d3c709181df2ee7a2ed7dfa568b": "un faux positif est un faux pris pour un vrai",
-        "71f479ba6ea0ff8abec5d104c0c9500001129d3de33e78d86bdb39e8b889602e": "le billet est vrai, mais Dawn a-t-elle répondu « vrai » ?"
+        "71f479ba6ea0ff8abec5d104c0c9500001129d3de33e78d86bdb39e8b889602e": "le billet est vrai, mais l'inspectrice a-t-elle répondu « vrai » ?"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49502,22 +49502,24 @@
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
     "27.Q2c": {
-      "hash": "040ab5e1efa1a2eb78aaad9e95ad39351475af19bfa7f2019880c8694421978d",
+      "hash": "f0ab9b8970910f91bab7ab6f241b5c6f5db8fd4018ff97fe1167b16a7a162336",
       "kind": "str",
       "mistakes": {
-        "1d78322122ce8d9c67cb630088d5cccf6ae3100f80ab74d8b08299d4586a9883": "quand tout va bien, le livre dit que personne n'apprend",
-        "2351112b09817368a240c107083019c0c5fb88e6f73649c4cc8acd0cf7e5d9b2": "un vrai pris pour un faux : c'est Dawn qui doit apprendre",
-        "a2254f544334b93de7806b0f0c4531b7763df4f9abaa1342cba2e990b281cca1": "un faux qui passe : c'est Dawn qui s'est fait duper"
+        "040ab5e1efa1a2eb78aaad9e95ad39351475af19bfa7f2019880c8694421978d": "un faux qui passe donne lui aussi un gradient au générateur : −ln 0,7 n'est pas nul",
+        "0c072b98925199e637fbaf02210e3c899386464580b6feb3296a1f52342a528e": "les vrais billets ne passent pas par le générateur : ils ne lui donnent aucun gradient",
+        "a2254f544334b93de7806b0f0c4531b7763df4f9abaa1342cba2e990b281cca1": "un faux repéré donne au générateur son gradient le plus fort : il a tout à corriger",
+        "e73c8332d7b9491569f9c087bef9c732c59d3b4237545588eb00b35a3158e538": "à l'étape du générateur, seuls les faux passent dans D : les vrais n'y sont pas"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
     "27.Q2d": {
-      "hash": "18423f5a81bdf65009d8851e2562c1bb6c3830e071144b2c6fd60d6a156b8c76",
+      "hash": "e5181de4abc06cc72b6d7ab7511f6d17de6e369f299140fdabee71eecdde82d8",
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "948f293e202a10e8d825c66087bfb0ce527c37564eec0c26bde90bf981c67350": "un seul cas laisse tout le monde tranquille dans la version du livre",
-        "b1aa7136c42f3aad03c7e1eda6657d1a3a1118c77a78afb3945ebdf227d8a830": "compte les cas où quelqu'un apprend, puis retire-les des quatre"
+        "066e3a0308e8b85688aea512cf39bac19c459a0171a840368875bc00326c75f2": "un cas bien classé a encore une loss non nulle (−ln 0,9 > 0), donc un gradient",
+        "948f293e202a10e8d825c66087bfb0ce527c37564eec0c26bde90bf981c67350": "les quatre cas entrent dans la cross-entropy du mini-batch",
+        "b1aa7136c42f3aad03c7e1eda6657d1a3a1118c77a78afb3945ebdf227d8a830": "même un vrai bien reconnu donne un gradient : aucun cas n'est sauté"
       },
       "sign": 1,
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
@@ -49526,7 +49528,7 @@
       "hash": "e7723cbae070d3c1e5bafa433f8623a8fe916de9fc4e60c1c8f17aca050ca177",
       "kind": "bool",
       "mistakes": {
-        "9309d0769d21f1cfd421e3a8faf5cb64680a607b291dc9b9c68e4d9218e4c9be": "−ln 0,9 vaut-il zéro ? (encadré ⚠️ du §27.2.3)"
+        "9309d0769d21f1cfd421e3a8faf5cb64680a607b291dc9b9c68e4d9218e4c9be": "−ln 0,9 vaut-il zéro ? (§27.2.3)"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49536,7 +49538,7 @@
       "mistakes": {
         "09bdbb3fbba3699759eb12d0f91010c70ee7555ccd210627206f3e52fa9e30a2": "le générateur ne reçoit aucun label",
         "17658cc6fc51afdac5f81b09ddcb2dbcaba0b78bc274bcea6f4d3459f32f73e4": "la sortie de D sert à calculer la loss, pas d'entrée au générateur",
-        "65f7bc716c8bf939c7a4f902f689a8d39c60b326621ac95239be27f75ccca65a": "Glenn n'a que des rectangles de papier blanc : il ne voit jamais de vrai billet"
+        "65f7bc716c8bf939c7a4f902f689a8d39c60b326621ac95239be27f75ccca65a": "le faussaire ne voit jamais de vrai billet, même abîmé"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49609,7 +49611,7 @@
       "hash": "842ef89f48bd6383c4f85f530a9aae72e3323e0ccad6747bf94f65dbcefc515c",
       "kind": "bool",
       "mistakes": {
-        "9cfcdeee57c57888518fbf43c03d8bf8ab2c846b4bb7c9120def5c0e94864790": "relis l'algorithme 1 de Goodfellow et coll. (encadré ⚠️ du §27.2.3)"
+        "9cfcdeee57c57888518fbf43c03d8bf8ab2c846b4bb7c9120def5c0e94864790": "relis l'algorithme 1 de Goodfellow et coll. (piège du §27.2.3)"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49635,7 +49637,7 @@
       "kind": "str",
       "mistakes": {
         "c8074be45647a00b2e512ce8dae75cca8b34bf6f081e6d39a19dce9051585684": "aux échecs, somme nulle, il y a pourtant un gagnant",
-        "f76b6efbc801b6c01b86a42d56354188e9d4bd2ee61e52a904d1fca1d158b2c7": "c'est la définition du livre, corrigée dans la fiche"
+        "f76b6efbc801b6c01b86a42d56354188e9d4bd2ee61e52a904d1fca1d158b2c7": "des ressources en quantité fixe ne font pas un jeu à somme nulle : relis l'encadré 🧮 du §27.4.4"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49675,7 +49677,7 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "0d5722d274c028e1c41fd8acda68d7d5ee015bbed8197381b6292a65bf229bf8": "il y a aussi le modèle combiné du livre"
+        "0d5722d274c028e1c41fd8acda68d7d5ee015bbed8197381b6292a65bf229bf8": "il y a aussi le modèle combiné (§27.4)"
       },
       "sign": 1,
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
@@ -49684,7 +49686,7 @@
       "hash": "855ae1075bc80074fa494188d9386ca468aa34b129b17e5a1721824619fa2257",
       "kind": "bool",
       "mistakes": {
-        "1374166dcfabfe8db7992c8508948fa30599435c0f6221fcc23c3702de9676f6": "relis le §27.5 : copies ou mêmes couches ?"
+        "1374166dcfabfe8db7992c8508948fa30599435c0f6221fcc23c3702de9676f6": "relis le §27.4 : copies ou mêmes couches ?"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49730,7 +49732,7 @@
       "hash": "76a4dc84afda71d3f304e5a46cc8af2771a016b3303570a722c5edf47a03c19f",
       "kind": "bool",
       "mistakes": {
-        "b0d95706bfdb04310a469802f44c121fe314a5cfed0d15e199a9ab6657003701": "combien de valeurs reçoit l'entrée du discriminateur du livre ?"
+        "b0d95706bfdb04310a469802f44c121fe314a5cfed0d15e199a9ab6657003701": "combien de valeurs reçoit l'entrée du discriminateur du §27.5 ?"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49748,7 +49750,7 @@
       "kind": "str",
       "mistakes": {
         "5bcc69918c04f5b22f68df671a3fc2c0b513c0a417945a91ee4ec3edb03c6365": "95 % correspond à deux écarts-types, en une dimension",
-        "c33a1ff1c34fe00f2246839444ed33fe0b32a211b89389c58abf943881651f14": "68 % est la règle d'une seule dimension (encadré ⚠️ du §27.5)"
+        "c33a1ff1c34fe00f2246839444ed33fe0b32a211b89389c58abf943881651f14": "68 % est la règle d'une seule dimension (piège du §27.5)"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49776,7 +49778,7 @@
       "hash": "e61fb8275dadc166511b2fab0c81b30ecc6a3312695a0a895f1d11fd927660d0",
       "kind": "bool",
       "mistakes": {
-        "e0acfd0f09dd271a0688d627937d811a373622ddfa01adecdaf349b14098086a": "ce sont les valeurs du livre : l'article utilise le même learning rate pour les deux"
+        "e0acfd0f09dd271a0688d627937d811a373622ddfa01adecdaf349b14098086a": "l'article utilise le même learning rate pour les deux réseaux : relis le §27.6.1"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49784,7 +49786,7 @@
       "hash": "b39c2882b1e9d3718c20f3fec8a78df5bf9e63dab5351f98650a4f516b77501e",
       "kind": "bool",
       "mistakes": {
-        "07aef8e0c846ef4b51160f2b4cc615431cca713d0536a1d41599bd14f3160b2b": "c'est la coquille du livre : dans quel réseau va la Leaky ReLU ?"
+        "07aef8e0c846ef4b51160f2b4cc615431cca713d0536a1d41599bd14f3160b2b": "dans quel réseau va la Leaky ReLU ? relis le §27.6.1"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49836,7 +49838,7 @@
       "hash": "f825e80d2f4ce9e9b547a9fcf133c5f32d93f752842dcc2d39a2a965bbf79396",
       "kind": "bool",
       "mistakes": {
-        "00e1de25f111d9efc86646943e54099405123e5d09d71907f6ae09a24162699b": "relis l'encadré ⚠️ du §27.7.1 : comment arrivent les nouvelles couches ?"
+        "00e1de25f111d9efc86646943e54099405123e5d09d71907f6ae09a24162699b": "relis l'encadré 🕰️ du §27.7.1 : comment arrivent les nouvelles couches ?"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49856,7 +49858,7 @@
       "hash": "39764b84fb5343af904e20809357646df7cafbc8eed91b88cc67e307047adbd6",
       "kind": "str",
       "mistakes": {
-        "1b9c07cb4572c324bbf9c61fa9becfafea34c16abd2fdd7c5a2255b0d6acac10": "c'est l'explication du livre, corrigée dans la fiche (§27.7.2)",
+        "1b9c07cb4572c324bbf9c61fa9becfafea34c16abd2fdd7c5a2255b0d6acac10": "le mode est un mot de statistique ici : relis le §27.7.2",
         "504520e4b1129835c057897d3c909c053c3b0decbf2833596b6f1bf47157f49e": "rien à voir avec train() ou eval()"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
@@ -50011,7 +50013,7 @@
       "hash": "a26f07e4e4afb40e90e2ca203fb3fc1d32d5d2c54e8ebe3fa08ef3b49a78ebb5",
       "kind": "str",
       "mistakes": {
-        "b5ab9f42bc746193c0335518dcffd8217245df9ae3212d7a4c8d6cc40879f811": "relis le §27.6 : le livre la place avant l'activation",
+        "b5ab9f42bc746193c0335518dcffd8217245df9ae3212d7a4c8d6cc40879f811": "relis le §27.6.1 : entre la convolution et son activation",
         "fff78831c72bfbfb960553ee1fa0afcb715b9e1b374e7754282b0d58d826b47e": "une batchnorm normalise la sortie d'une couche"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
