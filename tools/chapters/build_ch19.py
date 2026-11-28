@@ -2316,10 +2316,11 @@ _FATE_14 = 'lambda v: "B" if not np.isfinite(v) or abs(v) > 1e6 else "A" if abs(
 EX14.after = [(kind, guarded(EXPERIMENT_14, ["steps_14", "sides_14", "eta025_14", "eta1_14"],
                              "⏳ Ex 19.14 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
                              measured={"steps_14": ("first_below_14(0.125)",
-                                                    'lambda v: "A" if v < 10 else "B" if v <= 50 else "C" if v <= 500 else "D"'),
-                                       "sides_14": ("side_changes_14(0.1)", "lambda v: v > 0"),
-                                       "eta025_14": ("float(descend_14(0.25, 1000)[-1])", _FATE_14),
-                                       "eta1_14": ("float(descend_14(1.0, 1000)[-1])", _FATE_14)}))
+                                                    'lambda v: "A" if v < 10 else "B" if v <= 50 else "C" if v <= 500 else "D"',
+                                                    'label="premier pas sous 0,01"'),
+                                       "sides_14": ("side_changes_14(0.1)", "lambda v: v > 0", 'label="changements de côté"'),
+                                       "eta025_14": ("float(descend_14(0.25, 1000)[-1])", _FATE_14, 'label="w après 1 000 pas"'),
+                                       "eta1_14": ("float(descend_14(1.0, 1000)[-1])", _FATE_14, 'label="w après 1 000 pas"')}))
               if kind == "code" else (kind, text) for kind, text in EX14.after]
 EX14.given = GIVEN_14 + r'''
 
@@ -2497,10 +2498,12 @@ _BY_ID["19.18"].after = _BY_ID["19.18"].after + [
 EX20 = _BY_ID["19.20"]
 EX20.after = [(kind, guarded(EXPERIMENT_20, ["escapes_20", "parabola_20b", "far_20"],
                              "⏳ Ex 19.20 : écris d'abord tes trois prédictions, puis relance cette cellule.",
-                             measured={"escapes_20": "sum(bool(np.all(np.abs(p[-200:]) > 1)) for p in paths_20.values())",
-                                       "parabola_20b": "bool(abs(parabola_20[-1]) < 0.01)",
+                             measured={"escapes_20": ("sum(bool(np.all(np.abs(p[-200:]) > 1)) for p in paths_20.values())", None,
+                                                      'label="valeurs de μ qui font sortir la bille"'),
+                                       "parabola_20b": ("bool(abs(parabola_20[-1]) < 0.01)", None, 'label="à moins de 0,01 du fond"'),
                                        "far_20": ("float(abs(paths_20[0.99][-1]))",
-                                                  'lambda v: "A" if v < 1 else "B" if v < 2 else "C" if v < 5 else "D" if v < 10 else "E"')}))
+                                                  'lambda v: "A" if v < 1 else "B" if v < 2 else "C" if v < 5 else "D" if v < 10 else "E"',
+                                                  'label="|w| après 2 000 pas"')}))
               if kind == "code" else (kind, text) for kind, text in EX20.after]
 EX20.after = EX20.after + [
     ("md", "### 🎛️ Retour à la course : trop de momentum (manipulation, rien à écrire)\n\n"

@@ -216,7 +216,7 @@ PAPER = [
           "c'est σ′(0), la dérivée de la sigmoïde ; on demande celle de ReLU": 0.25, "c'est σ(0) ; on demande la dérivée de ReLU": 0.5}'''),
         ("c", LETTERS, '"ACD"',
          r'''mistakes={"il en manque une : relis les remèdes du §18.12.4": "AC", "il en manque une : relis la fin du §18.12.4": "CD",
-          "il en manque une : relis les remèdes du §18.12.4": "AD",
+          "il en manque une : relis le remède du milieu du §18.12.4": "AD",
           "un grand learning rate pousse les poids loin de 0": "ABCD", "plus de sigmoïdes, c'est plus de neurones qui peuvent saturer": "ACDE"}'''),
         ("d", TF, "True",
          r'''mistakes={"pour z > 0, la pente de ReLU vaut 1 : y a-t-il un plateau ?": False}'''),

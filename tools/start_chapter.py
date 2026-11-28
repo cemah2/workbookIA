@@ -282,7 +282,10 @@ def chapter_plan(chapter_dir: Path) -> list[str]:
     plan = [f"📋 {title}"]
     time = re.search(r"\*\*Temps total estimé\*\* *\| *([^|]+)\|", text)
     if time:
-        plan.append(f"   ⏱️ {time.group(1).strip()}")
+        hours = time.group(1).strip()
+        if len(hours) > PLAN_WIDTH:                        # the header of a converted fiche details every component
+            hours = hours[:PLAN_WIDTH].rsplit(" ", 1)[0] + "…"
+        plan.append(f"   ⏱️ {hours}")
     steps = []
     start = next((i for i, line in enumerate(lines) if line.startswith("**Ordre conseillé")), None)
     if start is None:                                      # a converted fiche: the six ☐ steps of the road map

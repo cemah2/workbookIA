@@ -36238,7 +36238,8 @@
       "kind": "str",
       "mistakes": {
         "2084dd3de6df8e932ed238109709537f5ff05ec573e6d14e489330e8dbe01f26": "plus de sigmoïdes, c'est plus de neurones qui peuvent saturer",
-        "803d91a9435121e32f78c3317c4ed78a920c7ab2c4bcb76d80a8e050c9dd970c": "il en manque une : relis les remèdes du §18.12.4",
+        "30b7beece2ad7d2d4c95e7524b820c061c225a8e52678b87c906e05ebf6d7a1d": "il en manque une : relis les remèdes du §18.12.4",
+        "803d91a9435121e32f78c3317c4ed78a920c7ab2c4bcb76d80a8e050c9dd970c": "il en manque une : relis le remède du milieu du §18.12.4",
         "9d6504862abeea3a8ddb16cf9b96a4864bd3d8217b10338d44f7f6805adcfa81": "il en manque une : relis la fin du §18.12.4",
         "ee95ae694657b54fe69348232465360d5ed6a3460de929a53226b816ccd04918": "un grand learning rate pousse les poids loin de 0"
       },
@@ -36965,6 +36966,9 @@
       "source": "chapitres/ch19_optimiseurs/05_solutions.ipynb"
     },
     "19.5f": {
+      "alt_coarse": [
+        "45294b64be879c50e015fa7d8f37dde9a89976b9a1d12cdff1598d57dcb7e08f"
+      ],
       "decimals": 3,
       "hash": "737e9aa49bcc35e160eae4a2347797de5daa4cb8f02b4f7567a6db17912235c3",
       "hash_coarse": "9b0875c2cd5ae69c3e1d34aaefe31a2785704b1aebd5a697d75a41ac435a4279",
@@ -37846,7 +37850,7 @@
       "hash": "1fefac544a5de1273e0e4bb1f418e01d04761a947e61a3b48eb508ee309dca48",
       "kind": "str",
       "mistakes": {
-        "53477c9c9be65d8db819608df8bb29387eaabec237b9222f10509ab54b155d17": "relis la formule du livre : où évalue-t-on ∇L ?",
+        "53477c9c9be65d8db819608df8bb29387eaabec237b9222f10509ab54b155d17": "relis la formule d'origine (§19.5.2) : où évalue-t-on ∇L ?",
         "8a25c36299d474c34ec8a0a7b10157d8b1d0ed1d195c9ad8b452ea87f1f088c7": "un seul gradient par pas",
         "8c84652ad1cb59511ce9e2b53a86197450ecf36dc00123ddc43e63c13636c1e8": "Nesterov regarde vers l'avant, pas en arrière"
       },
@@ -37927,7 +37931,7 @@
       "magnitude": -1,
       "mistakes": {
         "e542fbfdc4f55c7052d12a33c6d1f0a787ae74fe0b6fc5e6980b7188c5899a6c": "relis la valeur par défaut de alpha dans PyTorch",
-        "e7296b5349859796ec5af0711f3d981ab66ea572d0433972d301a884f8181053": "c'est la valeur du cours de Hinton et du livre, pas le défaut de PyTorch"
+        "e7296b5349859796ec5af0711f3d981ab66ea572d0433972d301a884f8181053": "c'est la valeur du cours de Hinton, pas le défaut de PyTorch"
       },
       "sign": 1,
       "source": "chapitres/ch19_optimiseurs/05_solutions.ipynb"
@@ -37988,9 +37992,9 @@
       "hash": "e24438d8463e9acbf315db21d69df94d7f433cc63489b6b60dfce3850002d26e",
       "kind": "str",
       "mistakes": {
-        "4c9349397ffd40c30f2650e03ef96df5eb37bb283f5cd105e72aaf73a9f85261": "relis le bilan de la figure 19.49 : Adam arrive juste derrière",
-        "8a68be0fc51efca03b81457071020374c3fbd958bd2556042cacfac7a1b5dab9": "relis le bilan de la figure 19.49 : Adagrad met des milliers d'epochs",
-        "9840797e2e0cbefa11b32395bb3d2e307776f690303ec17d40e31d94ded8dcf2": "relis le bilan de la figure 19.49 : Adadelta n'est pas en tête"
+        "4c9349397ffd40c30f2650e03ef96df5eb37bb283f5cd105e72aaf73a9f85261": "la question demande qui peut battre Adam : relis le début du §19.6",
+        "8a68be0fc51efca03b81457071020374c3fbd958bd2556042cacfac7a1b5dab9": "relis le début du §19.6 : Adagrad rapetisse ses pas sans fin",
+        "9840797e2e0cbefa11b32395bb3d2e307776f690303ec17d40e31d94ded8dcf2": "relis le début du §19.6 : Adadelta n'y est pas nommé"
       },
       "source": "chapitres/ch19_optimiseurs/05_solutions.ipynb"
     },
@@ -38032,11 +38036,16 @@
       "source": "chapitres/ch19_optimiseurs/05_solutions.ipynb"
     },
     "19.R1d": {
-      "hash": "3ee82b50b98578a4d5b05ec4ff5ddeb55a8f693d279e30a97ec38dc31dde7769",
-      "kind": "bool",
+      "decimals": 2,
+      "hash": "c5bb32655bfae7e00a875f11a725ca2be162a8c1855017e64d81ef1878c7a10d",
+      "hash_coarse": "4e15f1ee127503d9287e12aeb7c20eaca17f5af9f72fa37193e4541d291a46c0",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "c2ea08f063fe6799502a3adcfc171126c0c839c9c8e1cb77580551cc76321a1e": "l'optimiseur reçoit le gradient : le calcule-t-il ?"
+        "150e9a232d74162993cf4598e522bdc5303a9ce383e1315c3c0426d5786e8e56": "le delta de sortie est la prédiction MOINS la cible, pas l'inverse",
+        "4c6774ea7708d53404eaeb35d5a9950ea066e8f5fd84419436714af92c170e5f": "sans activation, le delta de sortie est ŷ − y : pas de facteur ½ (il disparaît en dérivant)"
       },
+      "sign": -1,
       "source": "chapitres/ch19_optimiseurs/05_solutions.ipynb"
     },
     "19.R2a": {
