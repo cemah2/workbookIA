@@ -6,10 +6,13 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/ch11_raisonnement/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes, of the recalls and of the ✏️ paper exercises 11.1, 11.3, 11.5,
-11.6, 11.7 and 11.8, and of the 📈 exercise 11.10. Parts A to E hold the code exercises 11.13 to 11.27: predict
-what a greedy agent does (A), reason with code: Holmes, syllogisms by brute force, the figure of the fallacies
-(B), induction put to the test (C), the bandits of mylearn (D), then debug, log, compare and the challenge (E).
+The notebook opens on a « mise en bouche » (A2-02): a 3-armed bandit played by hand with buttons (static fallback:
+the game of a fictitious player). Parts, bandits first (A2-34): predict what a greedy agent does, then the
+epsilon / 500 steps manipulation guarded by its predictions (A); the bandits of mylearn (B); debug, log, compare and
+the challenge, graded by challenge_report (C); induction put to the test (D); the optional logic of the folded
+annexe « Logique pour curieux »: Holmes, syllogisms by brute force, the fallacies (E). Part 0 (the short answers of
+the quizzes, recalls, ✏️ 11.1, 11.3, 11.5 to 11.8 and 📈 11.10) comes last. 🔮 11.13 and 11.22 print the measured
+value (guarded(..., measured=)); the tools come from wb.nbtools.
 """
 
 from __future__ import annotations
@@ -153,7 +156,7 @@ PAPER = [
          r'''mistakes={"syllogisme 2 : vérifie aussi chaque prémisse dans le monde réel, pas seulement la forme": "SSNVNN",
           "syllogisme 2 : la validité ne dépend que de la forme ; relis la définition de « valide » (fiche §11.4)": "SNNVNN",
           "syllogisme 4 : vérifie aussi chaque prémisse dans le monde réel (un seul nombre suffit à réfuter une règle)": "SVNSNN",
-          "syllogisme 5 : vérifie la forme avec les quatre règles de distribution (encadré 🧮 du §11.4)": "SVNVVN",
+          "syllogisme 5 : vérifie la forme avec les quatre règles de distribution (annexe « Logique pour curieux » de la fiche)": "SVNVVN",
           "syllogisme 6 : compare-le aux quatre formes du syllogisme conditionnel (fiche §11.4)": "SVNVNV",
           "syllogisme 1 : relis la définition de « solide » (fiche §11.4), puis vérifie ses deux prémisses": "VVNVNN"}'''),
         ("b", "True or False", "True",
@@ -289,17 +292,17 @@ PAPER = [
     ]),
     Paper("11.3", "Syllogismes : valides ? solides ? (facultatif)", [
         ("a", 'three letters: middle term, subject, predicate', '"CAB"',
-         r'''mistakes={"le sujet et le prédicat : relis leur définition, à partir de la conclusion (fiche §11.4)": "CBA",
+         r'''mistakes={"le sujet et le prédicat : relis leur définition, à partir de la conclusion (annexe « Logique pour curieux »)": "CBA",
           "le moyen terme est le seul terme absent de la conclusion : vérifie ta première lettre": "ACB",
           "l'ordre demandé est : moyen terme, sujet, prédicat": "ABC"}'''),
         ("b", 'seven letters S, V or N', '"SNSNVNN"',
          r'''mistakes={"S6 : une conclusion vraie ne suffit pas ; vérifie la forme avec les règles de distribution": "SNSNVSN",
           "S5 : vérifie aussi chaque prémisse dans le monde réel, pas seulement la forme": "SNSNSNN",
-          "S3 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)": "SNNNVNN",
+          "S3 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)": "SNNNVNN",
           "S3 : tu juges une prémisse fausse ; relis la majeure telle qu'elle est écrite (des modèles de x1 et x2 seuls, sans feature ajoutée)": "SNVNVNN",
-          "S7 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)": "SNSNVNV",
-          "S2 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)": "SVSNVNN",
-          "S4 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)": "SNSVVNN"}'''),
+          "S7 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)": "SNSNVNV",
+          "S2 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)": "SVSNVNN",
+          "S4 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)": "SNSVVNN"}'''),
         ("c", 'four letters, one per invalid syllogism, in order', '"ABAD"',
          r'''mistakes={"S4 : refais l'inventaire des termes distribués, dans la conclusion puis dans chaque prémisse": "AAAD",
           "S7 : chaque terme distribué dans la conclusion l'est aussi dans sa prémisse ; cherche une autre règle": "ABAB",
@@ -899,7 +902,7 @@ PART_E = Part("E", "Logique pour curieux (facultatif) : Holmes, Venn et les soph
     Ex("11.14", "🔨", 2, 25, "Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement",
        "compter des familles de mots avec des expressions régulières, en repérant les faux positifs, et retrouver "
        "une citation dans un corpus.",
-       "0A (module re, collections.Counter) · ch. 6 (les corpus, words) · fiche §11.3, §11.6.1",
+       "0A (module re, collections.Counter) · ch. 6 (les corpus, words) · fiche §11.3, annexe « Logique pour curieux » (Holmes)",
        thread="Holmes/Verne", tracks="C",
        body=r"""Holmes « déduit »-il plus qu'il n'« observe » ? Et Phileas Fogg, le héros de Verne, raisonne-t-il avec les mêmes mots ? Écris :
 - `family_counts_14(text, stem)` : un `collections.Counter` des mots de `text` qui **commencent** par `stem`, en minuscules, sans tenir compte des majuscules (pour `"deduc"` : `deduce`, `deduction`, `deduced`…). Une expression régulière avec `\b` (début de mot) et `re.IGNORECASE`, ou un filtre sur `words(text)`, conviennent ;
@@ -917,7 +920,7 @@ et enfin le numéro de la nouvelle qui contient :
 g) « excluded the impossible » ;
 h) « capital mistake to theorise ».
 
-Dans tes notes : compare « deduc » et « observ » chez Holmes. Qu'en conclus-tu sur sa méthode, à la lumière du §11.6.1 de la fiche ? Pourquoi la comparaison entre Holmes et Verne demande-t-elle de la prudence (langue, genre, traduction des mots) ? Quel autre faux positif guette la famille « fact » ?""",
+Dans tes notes : compare « deduc » et « observ » chez Holmes. Qu'en conclus-tu sur sa méthode, à la lumière de l'annexe « Logique pour curieux » de la fiche (Holmes) ? Pourquoi la comparaison entre Holmes et Verne demande-t-elle de la prudence (langue, genre, traduction des mots) ? Quel autre faux positif guette la famille « fact » ?""",
        given="", todo=TODO_14, check=CHECK_14, solution=SOLUTION_14 + CHECK_14.replace('with wb.attempt("11.14"):\n', "if True:\n").replace("wb.check(", "print_answer("),
        record=r'''deduc_ref_14 = family_counts_14(holmes, "deduc")
 infer_ref_14 = family_counts_14(holmes, "infer")
@@ -937,7 +940,7 @@ wb.record("11.14h", story_of_14(STORIES, "capital mistake to theorise"))''',
        note="Holmes emploie 29 mots de la famille « deduc » (13 *deduce*, 6 *deduction*, 5 *deduced*, 4 *deductions*, "
             "1 *deductive*), soit 2,74 pour 10 000 mots, mais 57 de la famille « observ » et 54 de la famille « reason » : "
             "il parle presque deux fois plus d'observer que de déduire, ce qui est le signe d'une méthode inductive (ou "
-            "abductive, fiche §11.6.1). La famille « infer » compte 9 mots, dont un intrus, *infernal* (« un bruit "
+            "abductive, annexe « Logique pour curieux »). La famille « infer » compte 9 mots, dont un intrus, *infernal* (« un bruit "
             "infernal ») : 8 vraies inférences. La famille « fact » piège aussi : *factor*, *factory*, *factories*. "
             "Verne n'emploie jamais « déduction » ni « déduire », et sa famille « infér » ne compte que deux mots (e : 2), "
             "*inférieurs* et *inférieures*, sans rapport avec une inférence ; mais il emploie 24 mots de la famille "
@@ -951,7 +954,7 @@ wb.record("11.14h", story_of_14(STORIES, "capital mistake to theorise"))''',
 
     Ex("11.15", "🔨", 2, 30, "Valider un syllogisme par force brute : 256 mondes de Venn",
        "vérifier la validité d'un syllogisme en cherchant un contre-exemple parmi tous les mondes possibles.",
-       "Ex 11.3 · 0A (itertools.product, ensembles, compréhensions) · fiche §11.4 (encadrés 🧮 sur les formes et "
+       "Ex 11.3 · 0A (itertools.product, ensembles, compréhensions) · fiche, annexe « Logique pour curieux » (encadrés 🧮 sur les formes et "
        "sur le diagramme de Venn)", tracks="M, C",
        body=r"""Un « monde » dit, pour chacune des 8 régions du diagramme de Venn à trois cercles $S$, $M$, $P$, si elle contient au moins un élément. `REGIONS_15` liste les régions : un triplet de booléens (dans $S$ ?, dans $M$ ?, dans $P$ ?). Un monde est un `frozenset` des régions **non vides** ; il y en a $2^8 = 256$. Une proposition s'écrit `(forme, x, y)`, par exemple `("A", "M", "P")` pour « tout $M$ est $P$ ». Écris :
 - `worlds_15()` : la liste des 256 mondes (`itertools.product([False, True], repeat=8)` donne les 256 façons de garder ou non chaque région) ;
@@ -1462,7 +1465,7 @@ DEMO_23 = r'''with wb.attempt("11.23"):
 
 PART_B = Part("B", "Les bandits dans mylearn : programmer ce que tu as fait à la main",
               "Dans la mise en bouche, tu as joué toi-même : tu tenais à jour une moyenne par bras, tu choisissais "
-              "entre le meilleur bras connu et un autre, et le regret comptait tes pertes. Ici, tu le programmes. "
+              "entre le meilleur bras connu et un autre, et le regret comptait ce que tu laissais sur la table. Ici, tu le programmes. "
               "Tu écris `mylearn/bandit.py` : deux bandits (11.19), les briques d'un agent (11.20), la boucle "
               "d'interaction (11.21) et deux stratégies d'exploration (11.23). Entre les deux, une prédiction sur les "
               "valeurs initiales optimistes (11.22). Les tests comparent tes fonctions à NumPy et SciPy (lois des "
@@ -2374,19 +2377,19 @@ def part0_cells(kind: str) -> list:
 
 def objectives_cell() -> list:
     return [md("## Objectifs et rappel express\n\n"
-               "- Compter et citer un vocabulaire dans un corpus, en repérant les faux positifs.\n"
-               "- Vérifier la validité d'un syllogisme par une recherche exhaustive de contre-exemple.\n"
-               "- Mesurer ce que coûtent un petit échantillon et un échantillon biaisé.\n"
                "- Programmer un bandit manchot et les stratégies ε-greedy, UCB et Thompson, puis les comparer "
                "équitablement par leur regret.\n"
-               "- Journaliser une expérience pour pouvoir la refaire.\n\n"
-               "**Rappel express.** Un syllogisme est valide si aucun monde ne rend ses prémisses vraies et sa conclusion "
-               "fausse (8 régions de Venn, $2^8 = 256$ mondes) ; erreur type d'une proportion : "
-               "$\\sqrt{p(1-p)/n}$ ; moyenne incrémentale : $Q \\leftarrow Q + \\frac{1}{n}(R - Q)$ ; ε-greedy : "
+               "- Journaliser une expérience pour pouvoir la refaire.\n"
+               "- Mesurer ce que coûtent un petit échantillon et un échantillon biaisé.\n"
+               "- Facultatif : vérifier la validité d'un syllogisme par une recherche exhaustive de contre-exemple, "
+               "compter et citer un vocabulaire dans un corpus.\n\n"
+               "**Rappel express.** Moyenne incrémentale : $Q \\leftarrow Q + \\frac{1}{n}(R - Q)$ ; ε-greedy : "
                "le meilleur bras avec la probabilité $1 - \\varepsilon + \\varepsilon/K$ ; UCB : "
                "$\\arg\\max_a Q(a) + c\\sqrt{\\ln t / N(a)}$, bras jamais tirés d'abord ; Thompson : tirer "
                "$\\theta_a \\sim \\mathrm{Beta}(1 + s_a, 1 + f_a)$ et jouer le plus grand ; pseudo-regret : "
-               "$\\sum_t (q_* - q_*(A_t))$. En Python : `re`, `collections.Counter`, `itertools.product`, `json`, "
+               "$\\sum_t (q_* - q_*(A_t))$ ; erreur type d'une proportion : $\\sqrt{p(1-p)/n}$ ; un syllogisme est "
+               "valide si aucun monde ne rend ses prémisses vraies et sa conclusion fausse ($2^8 = 256$ mondes de Venn). "
+               "En Python : `re`, `collections.Counter`, `itertools.product`, `json`, "
                "`rng.beta`, `np.flatnonzero`.")]
 
 

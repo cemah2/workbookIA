@@ -20417,7 +20417,7 @@
       "kind": "str",
       "mistakes": {
         "320e819af7bc2adbeef864a3d231aa942c34d8dd223db2da06adbc8f0068110a": "l'ordre demandé est : moyen terme, sujet, prédicat",
-        "6a0c80db05cf65e17a86aa16f94bfbcf56f3c14bfcd7caf2e740e0d5e35529fb": "le sujet et le prédicat : relis leur définition, à partir de la conclusion (fiche §11.4)",
+        "6a0c80db05cf65e17a86aa16f94bfbcf56f3c14bfcd7caf2e740e0d5e35529fb": "le sujet et le prédicat : relis leur définition, à partir de la conclusion (annexe « Logique pour curieux »)",
         "6d50ba991c2813c076cb2e63154e4a4ea8a6b1cd830bd62e0bb9181d3fb6dcac": "le moyen terme est le seul terme absent de la conclusion : vérifie ta première lettre"
       },
       "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
@@ -20426,13 +20426,13 @@
       "hash": "756e648354f7e6821e39c56e8c0cb495421dd4303d2401923f44b55532032f23",
       "kind": "str",
       "mistakes": {
-        "18d2ed031b9b063edc5235c1a0e4bf4a5fa33ec7f30f7b3a6d04195351800761": "S7 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)",
+        "18d2ed031b9b063edc5235c1a0e4bf4a5fa33ec7f30f7b3a6d04195351800761": "S7 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)",
         "21937b22e3a0dbe616a5eedefc77b808e92108b1c8a5f77ad6b5fdffb9b69431": "S5 : vérifie aussi chaque prémisse dans le monde réel, pas seulement la forme",
-        "43299d38ab17c6dbecf86906de426be5e69a218245f0b1fc9936c644ef956032": "S2 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)",
+        "43299d38ab17c6dbecf86906de426be5e69a218245f0b1fc9936c644ef956032": "S2 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)",
         "6928505a80e2ad1ad98ede5917a7faed8bd6d6cf198cb443cfbb976c3abeec54": "S3 : tu juges une prémisse fausse ; relis la majeure telle qu'elle est écrite (des modèles de x1 et x2 seuls, sans feature ajoutée)",
-        "72be6c515b6ca80a9bdd5194a870a258450ea4500937e3bc06da9e43075bb14d": "S4 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)",
+        "72be6c515b6ca80a9bdd5194a870a258450ea4500937e3bc06da9e43075bb14d": "S4 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)",
         "ac07bfe205eedda8eb5047858790c7e64e35494909ac421a216f797684bccf3b": "S6 : une conclusion vraie ne suffit pas ; vérifie la forme avec les règles de distribution",
-        "e23b94cb492741aa9871d1a67e6a81ffddaf90f3486d82b2bdf399a241406d80": "S3 : refais la vérification de la forme, règle par règle (encadré 🧮 du §11.4)"
+        "e23b94cb492741aa9871d1a67e6a81ffddaf90f3486d82b2bdf399a241406d80": "S3 : refais la vérification de la forme, règle par règle (annexe « Logique pour curieux » de la fiche)"
       },
       "source": "chapitres/ch11_raisonnement/05_solutions.ipynb"
     },
@@ -21458,7 +21458,7 @@
       "mistakes": {
         "3f4e286afa61937ffbddeceb6a3328f2baff2d316f9a548121255a2d4900ade9": "syllogisme 1 : relis la définition de « solide » (fiche §11.4), puis vérifie ses deux prémisses",
         "6305a3a19b12925c362358a4e6bca2b95ec192682b28bdfb2e7bc2992c160c54": "syllogisme 4 : vérifie aussi chaque prémisse dans le monde réel (un seul nombre suffit à réfuter une règle)",
-        "8bbe6d45543010ac33bfcb35e41dfb771c2607c869d7b359115b99f60bec634d": "syllogisme 5 : vérifie la forme avec les quatre règles de distribution (encadré 🧮 du §11.4)",
+        "8bbe6d45543010ac33bfcb35e41dfb771c2607c869d7b359115b99f60bec634d": "syllogisme 5 : vérifie la forme avec les quatre règles de distribution (annexe « Logique pour curieux » de la fiche)",
         "a45233c3fba900512f5a49a4e9ed9948688fb1178bff6fd34381f7634e4eef9d": "syllogisme 6 : compare-le aux quatre formes du syllogisme conditionnel (fiche §11.4)",
         "ac0c45cc89bb1b011f5ae23dadb534b6fb6ba1a8fb141a8422b20dae57edbed7": "syllogisme 2 : la validité ne dépend que de la forme ; relis la définition de « valide » (fiche §11.4)",
         "b24487c44a115598b9e07427a0150b9fbcf1d0ab11ea31e765069d3b61734963": "syllogisme 2 : vérifie aussi chaque prémisse dans le monde réel, pas seulement la forme"

@@ -57,7 +57,7 @@ Pour les bandits, $K$ est le nombre de bras (d'actions), numérotés de 0 à $K 
 > 🎯 **Où tu vas t'en servir**
 > - **Mini-projet :** l'examen de la partie II te fait coder `epsilon_greedy_action` et une moyenne incrémentale (CP2.11) ; le MP2 propose en extension de choisir α comme un bandit, avec ton `ucb_action` ; ton `epsilon_greedy_action` resservira au ch. 26 (`rl.py`).
 > - **Entretien :** « exploration ou exploitation ? » (💼 11.E1), « A/B test ou bandit ? » (11.E2), « que dit No Free Lunch ? » (11.E3), « un biais d'échantillonnage qui a fait échouer un modèle ? » (11.E4).
-> - **Métier :** recommandation, tests A/B adaptatifs, choix d'un prix : chaque fois qu'on apprend en agissant ; et la question à poser à tout jeu de données : « représente-t-il ceux à qui le modèle servira ? »
+> - **Métier :** recommandation, tests A/B adaptatifs, choix d'un prix : chaque fois qu'on apprend en agissant ; et la question à poser à tout dataset : « représente-t-il ceux à qui le modèle servira ? »
 > - **Ce que tu sauras montrer :** `mylearn.bandit` (ε-greedy, UCB, Thompson) testé, un tournoi équitable avec barres d'erreur, et un agent qui fait quatre fois moins de regret qu'UCB1.
 > - **Si tu n'as que 20 minutes ce soir :** la mise en bouche du notebook, 🔮 11.13, ✏️ 11.7, les dix premières flashcards.
 
@@ -272,12 +272,12 @@ Dans un vrai problème de renforcement, la récompense est souvent **rare** et *
 
 Un modèle conclut ; reste à savoir ce que vaut sa conclusion. Deux façons de raisonner se partagent le terrain. La **déduction** part de ce qu'on tient pour vrai et en tire ce qui s'ensuit forcément ; l'**induction** part de ce qu'on a observé et en tire ce qui est probablement vrai au-delà. Un modèle de ML fait les deux : il induit une règle pendant l'entraînement, puis l'applique à chaque nouveau cas, comme on applique une prémisse (§11.6).
 
-> ✋ **Arrête-toi — déduction ou induction ?** — « Les 200 derniers lots de ce fournisseur étaient conformes ; donc le prochain le sera. » Déduction ou induction ? La conclusion peut-elle être fausse alors que les 200 observations sont exactes ?
+> ✋ **Arrête-toi — déduction ou induction ?** — « Les 200 dernières livraisons de ce fournisseur étaient conformes ; donc la prochaine le sera. » Déduction ou induction ? La conclusion peut-elle être fausse alors que les 200 observations sont exactes ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> Induction : la conclusion est seulement probable, et le 201ᵉ lot peut être défectueux sans qu'aucune observation soit fausse.
+> Induction : la conclusion est seulement probable, et la 201ᵉ livraison peut être défectueuse sans qu'aucune observation soit fausse.
 >
 > </details>
 

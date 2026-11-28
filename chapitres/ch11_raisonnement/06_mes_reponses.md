@@ -47,13 +47,13 @@
 - a) :
 
 
-### 11.Q7 — Valide, solide, ou ni l'un ni l'autre ?
+### 11.Q7 — Valide, solide, ou ni l'un ni l'autre ? (facultatif)
 
 - a) :
 - b) :
 
 
-### 11.Q8 — Nommer le sophisme syllogistique
+### 11.Q8 — Nommer le sophisme syllogistique (facultatif)
 
 - a) :
 
@@ -70,14 +70,14 @@
 - a) :
 
 
-### 11.Q11 — Prémisses rationnelles, empiriques, et la fourche de Hume
+### 11.Q11 — Prémisses rationnelles, empiriques, et la fourche de Hume (facultatif)
 
 - a) :
 - b) :
 - c) :
 
 
-### 11.Q12 — Holmes déduit-il vraiment ?
+### 11.Q12 — Holmes déduit-il vraiment ? (facultatif)
 
 - a) :
 - b) :
@@ -95,12 +95,14 @@
 - d) :
 
 
-### 11.R2 — Ch. 8 : représentativité du jeu d'entraînement et fuite de données
+### 11.R2 — Ch. 8 : représentativité, fuite de données, stratifier ou grouper
 
 - a) :
 - b) :
 - c) :
 - d) :
+- e) :
+- f) :
 
 
 ### 11.R3 — Ch. 4 : mettre à jour sa croyance sur une pièce avec Bayes
@@ -154,7 +156,7 @@ Stocker une valeur ou un programme qui la calcule :
 **5.**
 
 
-### Ex 11.3 — Syllogismes : valides ? solides ?
+### Ex 11.3 — Syllogismes : valides ? solides ? (facultatif)
 
 | Syllogisme | Formes (majeure, mineure, conclusion) | Moyen terme distribué ? | Valide ? | Prémisses vraies ? | Code (S, V, N) |
 |---|---|---|---|---|---|
@@ -187,7 +189,7 @@ Un contre-exemple pour un syllogisme non valide :
 | 6 | | | |
 
 
-### Ex 11.5 — Enquête au phare : réduire le domaine du discours
+### Ex 11.5 — Enquête au phare : réduire le domaine du discours (facultatif)
 
 Démarche (les suspects après chaque indice) :
 

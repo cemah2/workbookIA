@@ -58,7 +58,7 @@ Pour c), distingue « on ne peut jamais le prouver pour un programme donné » e
 </details>
 <details><summary>Indice 3</summary>
 
-a) Lancé sur une entrée précise, un programme précis s'arrête ou tourne sans fin : la question a une réponse, oui ou non, même si personne ne la connaît. a) est donc vrai. b) et c) Distingue une **méthode** qui répondrait juste pour tous les couples (programme, entrée) et une **preuve** pour un programme précis : laquelle Turing a-t-il déclarée impossible ? Pour c), un seul programme dont on prouve qu'il tourne sans fin suffirait à rendre la phrase fausse : peux-tu en écrire un, même très court, et le prouver ? d) Après dix ans d'attente, qu'est-ce qui empêche le programme de s'arrêter la seconde suivante ? e) Deux questions, dans l'ordre des boîtes du livre : chaque réponse tient-elle en un bit (représentable) ? Un algorithme peut-il calculer ce bit pour tous les couples ? Sans cela, aucun ne peut l'apprendre exactement.
+a) Lancé sur une entrée précise, un programme précis s'arrête ou tourne sans fin : la question a une réponse, oui ou non, même si personne ne la connaît. a) est donc vrai. b) et c) Distingue une **méthode** qui répondrait juste pour tous les couples (programme, entrée) et une **preuve** pour un programme précis : laquelle Turing a-t-il déclarée impossible ? Pour c), un seul programme dont on prouve qu'il tourne sans fin suffirait à rendre la phrase fausse : peux-tu en écrire un, même très court, et le prouver ? d) Après dix ans d'attente, qu'est-ce qui empêche le programme de s'arrêter la seconde suivante ? e) Deux questions, dans l'ordre des boîtes emboîtées de la fiche : chaque réponse tient-elle en un bit (représentable) ? Un algorithme peut-il calculer ce bit pour tous les couples ? Sans cela, aucun ne peut l'apprendre exactement.
 
 </details>
 
@@ -125,12 +125,12 @@ D'abord la forme (valide ?), avec les règles de distribution de la fiche ; ensu
 </details>
 <details><summary>Indice 2</summary>
 
-Pour la forme des syllogismes catégoriques, applique les quatre règles de distribution de l'encadré 🧮 du §11.4, en commençant par le moyen terme (est-il distribué au moins une fois ?). Le 6 est un syllogisme conditionnel : compare-le aux quatre formes du §11.4, deux valides et deux sophismes. Pour chaque syllogisme valide, vérifie ensuite ses prémisses une par une : connais-tu un cas réel qui en contredit une ?
+Pour la forme des syllogismes catégoriques, applique les quatre règles de distribution de l'encadré 🧮 de l'annexe « Logique pour curieux », en commençant par le moyen terme (est-il distribué au moins une fois ?). Le 6 est un syllogisme conditionnel : compare-le aux quatre formes du §11.4, deux valides et deux sophismes. Pour chaque syllogisme valide, vérifie ensuite ses prémisses une par une : connais-tu un cas réel qui en contredit une ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) La forme d'abord, les prémisses ensuite. Syllogisme 1 : « tout $M$ est $P$ ; tout $S$ est $M$ ; donc tout $S$ est $P$ » ($M$ = les mammifères, $P$ = ce qui respire de l'air, $S$ = les dauphins) est Barbara, une forme valide, et ses deux prémisses sont vraies : S. Pour 2 à 5, fais l'inventaire des termes distribués et passe les quatre règles, le moyen terme d'abord ; si la forme est valide, cherche un cas réel qui contredit une prémisse. Pour 6, compare-le aux quatre formes du syllogisme conditionnel du §11.4. b) Relis, dans la fiche (§11.4.1), le paragraphe qui suit le tableau des sophismes : une forme invalide empêche-t-elle sa conclusion d'être vraie ?
+a) La forme d'abord, les prémisses ensuite. Syllogisme 1 : « tout $M$ est $P$ ; tout $S$ est $M$ ; donc tout $S$ est $P$ » ($M$ = les mammifères, $P$ = ce qui respire de l'air, $S$ = les dauphins) est Barbara, une forme valide, et ses deux prémisses sont vraies : S. Pour 2 à 5, fais l'inventaire des termes distribués et passe les quatre règles, le moyen terme d'abord ; si la forme est valide, cherche un cas réel qui contredit une prémisse. Pour 6, compare-le aux quatre formes du syllogisme conditionnel du §11.4. b) Relis, dans la fiche (§11.4), la fin de la section : repérer un sophisme réfute-t-il sa conclusion ? : une forme invalide empêche-t-elle sa conclusion d'être vraie ?
 
 </details>
 
@@ -174,7 +174,7 @@ a) Pour chaque phrase : de quoi part-on (un échantillon, ou toute la population
 
 <details><summary>Indice 1</summary>
 
-Prends les définitions **usuelles** du tableau de la section 11.5.2 de la fiche, pas celles du livre.
+Prends les définitions **usuelles** du tableau replié de la section 11.5.2 de la fiche (« Les huit noms classiques »).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -246,7 +246,7 @@ a) $z = 1 \times 2 + (-1) \times 1 + 0 = 1$, donc $y\,z = 1 > 0$ : l'exemple est
 
 </details>
 
-### 11.R2 — Ch. 8 : représentativité du jeu d'entraînement et fuite de données
+### 11.R2 — Ch. 8 : représentativité, fuite de données, stratifier ou grouper
 
 <details><summary>Indice 1</summary>
 
@@ -255,12 +255,12 @@ Un jeu de test estime l'erreur sur la population dont il est tiré. En 2026, est
 </details>
 <details><summary>Indice 2</summary>
 
-Pour b), la moyenne et l'écart-type calculés sur tout le jeu contiennent-ils de l'information du test ? Pour c), que garde un découpage stratifié d'un jeu à l'autre ? Pour d), quelle feature n'est connue qu'après la transaction ?
+Pour b), la moyenne et l'écart-type calculés sur tout le jeu contiennent-ils de l'information du test ? Pour c), que garde un découpage stratifié d'un jeu à l'autre ? Pour d), quelle feature n'est connue qu'après la transaction ? Pour e) et f), que garantit une stratification, et que garantit un découpage groupé (ch. 8) ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le test est tiré des ventes de 2015 à 2019 : il estime l'erreur sur cette population-là. En 2026, les prix ont dérivé, la population n'est plus celle qu'on a échantillonnée, et rien ne dit dans quel sens l'erreur bougera : c'est la réponse B. b) La moyenne et l'écart-type calculés sur **toutes** les données ont-ils « vu » les exemples du test ? c) Un découpage stratifié garde la même part de malades dans chaque jeu : le nombre de malades du test est la taille du test multipliée par cette part. d) Pour chaque feature, demande-toi si on la connaît **au moment** de la transaction, ou seulement après.
+a) Le test est tiré des ventes de 2015 à 2019 : il estime l'erreur sur cette population-là. En 2026, les prix ont dérivé, la population n'est plus celle qu'on a échantillonnée, et rien ne dit dans quel sens l'erreur bougera : c'est la réponse B. b) La moyenne et l'écart-type calculés sur **toutes** les données ont-ils « vu » les exemples du test ? c) Un découpage stratifié garde la même part de malades dans chaque jeu : le nombre de malades du test est la taille du test multipliée par cette part. d) Pour chaque feature, demande-toi si on la connaît **au moment** de la transaction, ou seulement après. e) Si les quatre dossiers d'un patient tombent des deux côtés, le test mesure-t-il la performance sur des patients nouveaux ? Quel découpage met tous les dossiers d'un patient du même côté ? f) La stratification regarde le label de chaque dossier : sait-elle à quel patient il appartient ?
 
 </details>
 
@@ -408,7 +408,7 @@ Pour chaque situation, remplis deux colonnes : « ajouté ou retiré ? » (qu'es
 </details>
 <details><summary>Indice 3</summary>
 
-a) Situation 1 : la friandise est **ajoutée** juste après que le chien s'est assis, et il s'assoit plus volontiers : un stimulus ajouté qui rend le comportement plus fréquent, c'est un renforcement positif, A. Fais de même pour les sept autres, en ne jugeant que « ajouté ou retiré ? » et « plus ou moins fréquent ? », jamais « agréable ou désagréable ? ». b) Selon le livre, la correction des poids est-elle ajoutée ou retirée, et doit-elle rendre les erreurs plus fréquentes ou plus rares ? c) Compare le sens que ces deux colonnes donnent à « négatif » avec son sens courant. d) La récompense de 1 est-elle ajoutée ou retirée, et le choix de ce bras devient-il plus ou moins fréquent ?
+a) Situation 1 : la friandise est **ajoutée** juste après que le chien s'est assis, et il s'assoit plus volontiers : un stimulus ajouté qui rend le comportement plus fréquent, c'est un renforcement positif, A. Fais de même pour les sept autres, en ne jugeant que « ajouté ou retiré ? » et « plus ou moins fréquent ? », jamais « agréable ou désagréable ? ». b) Dans le point de vue du §11.7 de la fiche, la correction des poids est-elle ajoutée ou retirée, et doit-elle rendre les erreurs plus fréquentes ou plus rares ? c) Compare le sens que ces deux colonnes donnent à « négatif » avec son sens courant. d) La récompense de 1 est-elle ajoutée ou retirée, et le choix de ce bras devient-il plus ou moins fréquent ?
 
 </details>
 
@@ -502,7 +502,7 @@ Pour 3), cherche la phrase où Domingos cite Wolpert. Pour 4), cherche ce qu'il 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : le perceptron, comme modèle : représentation, un hyperplan ; évaluation, le nombre d'erreurs ; optimisation, la règle de correction. Range de même les moindres carrés et le k-means avec le tableau du §11.2 de la fiche, puis retrouve chaque case dans le tableau 1 de l'article. 3 : dans la phrase qui cite Wolpert, sur quel ensemble de fonctions se fait la comparaison avec le hasard ? Qu'en conclut-il sur ce que l'apprenant doit apporter en plus des données ? Pour Hume, relis l'encadré ⚠️ du §11.6. 4 : une borne théorique parle-t-elle du pire cas ou du cas typique ? Que dit-elle de ton problème précis ? 5 : cherche, dans le §11.2.1 de la fiche, l'exemple que le livre range parmi ce qui est représentable sans être apprenable. 6 : pour chaque leçon, demande-toi si l'apprentissage profond l'a affaiblie (il apprend lui-même ses représentations à partir des données brutes) ou renforcée (des modèles entraînés sur d'énormes quantités de données), puis choisis et justifie.
+1 : le perceptron, comme modèle : représentation, un hyperplan ; évaluation, le nombre d'erreurs ; optimisation, la règle de correction. Range de même les moindres carrés et le k-means avec le tableau du §11.2 de la fiche, puis retrouve chaque case dans le tableau 1 de l'article. 3 : dans la phrase qui cite Wolpert, sur quel ensemble de fonctions se fait la comparaison avec le hasard ? Qu'en conclut-il sur ce que l'apprenant doit apporter en plus des données ? Pour Hume, relis l'annexe « Logique pour curieux » de la fiche. 4 : une borne théorique parle-t-elle du pire cas ou du cas typique ? Que dit-elle de ton problème précis ? 5 : cherche, dans le §11.2.1 de la fiche, l'exemple rangé parmi ce qui est représentable sans être apprenable. 6 : pour chaque leçon, demande-toi si l'apprentissage profond l'a affaiblie (il apprend lui-même ses représentations à partir des données brutes) ou renforcée (des modèles entraînés sur d'énormes quantités de données), puis choisis et justifie.
 
 </details>
 
@@ -640,7 +640,7 @@ Avec `i, j = TERMS_15[x], TERMS_15[y]` : « quelque $x$ est $y$ » = `any(r[i] a
 
 </details>
 
-### Ex 11.16 — Reproduire la figure 11.5 : les cinq sophismes en diagrammes 🎨
+### Ex 11.16 — Les cinq sophismes syllogistiques en diagrammes 🎨
 
 <details><summary>Indice 1</summary>
 

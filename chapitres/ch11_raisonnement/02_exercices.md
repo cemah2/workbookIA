@@ -1,7 +1,7 @@
 # 11 · Apprentissage et raisonnement — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch11_raisonnement/06_mes_reponses.md` (créée par `python tools/start_chapter.py 11`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 11.1, 11.3, 11.5, 11.6, 11.7, 11.8 et du 📈 11.10 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », l'exercice ✏️ 11.4, la preuve ∂ 11.2, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ 11.1, 11.3, 11.5, 11.6, 11.7, 11.8 et du 📈 11.10 se vérifient dans la **partie 0** du notebook, en fin de notebook (`wb.check`). Facultatifs (ils portent sur l'annexe repliée « Logique pour curieux » de la fiche) : les quiz Q7, Q8, Q11, Q12 et les exercices ✏️ 11.3 et 11.5. Les questions marquées « dans ta copie », l'exercice ✏️ 11.4, la preuve ∂ 11.2, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"AC"`), une suite de codes, une lettre par élément et dans l'ordre (`"IDDI"`), éventuellement séparées par des virgules (`"I, D, D, I"`), une liste pour plusieurs nombres (`[2, 5]`).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ Papier-crayon](#papier) · [🗣️ 📈 ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 11.Q1 — Représentation, évaluation, optimisation : associer 🧠 ⏱️ 3 min
-*Fiche §11.2 · livre §11.2 · parcours R*
+*Fiche §11.2 · parcours R*
 
 a) Associe chaque élément à la composante de l'apprentissage qu'il réalise : R (représentation), E (évaluation) ou O (optimisation). Réponds par six lettres, dans l'ordre des éléments.
 1. la descente de gradient (ch. 5) ;
@@ -28,7 +28,7 @@ a) Associe chaque élément à la composante de l'apprentissage qu'il réalise :
 b) Dans l'apprentissage d'un perceptron (ch. 10), quel morceau joue le rôle de l'évaluation ? (A) le test « l'exemple est-il mal classé ? », $y(\mathbf{w}\cdot\mathbf{x} + b) \le 0$ ; (B) la mise à jour $\mathbf{w} \leftarrow \mathbf{w} + \eta\, y\, \mathbf{x}$ ; (C) l'hyperplan $\mathbf{w}\cdot\mathbf{x} + b = 0$ ; (D) le pas $\eta$.
 
 ### 11.Q2 — Puissance de représentation : ce qu'un perceptron ne peut pas « savoir » 🧠 ⏱️ 3 min
-*Fiche §11.2.1 · livre §11.2.1 · ch. 10 · parcours R*
+*Fiche §11.2.1 · ch. 10 · parcours R*
 
 Un perceptron, avec biais, reçoit deux nombres réels $x_1$ et $x_2$ et répond 1 ou 0.
 
@@ -37,7 +37,7 @@ b) On lui donne maintenant quatre entrées : $x_1$, $x_2$, $x_1^2$ et $x_2^2$. L
 c) Vrai ou faux : un modèle qui peut représenter plus de frontières fait toujours mieux sur des données nouvelles.
 
 ### 11.Q3 — Représentable mais pas apprenable : le problème de l'arrêt 🧠 ⏱️ 3 min
-*Fiche §11.2.1 (encadré ⚠️) · livre §11.2.1 · parcours R*
+*Fiche §11.2.1 (encadré ⚠️) · parcours R*
 
 Vrai ou faux ?
 a) Pour un programme donné et une entrée donnée, la question « s'arrête-t-il ? » a une réponse, oui ou non, même si on ne la connaît pas.
@@ -45,10 +45,10 @@ b) Turing a démontré qu'aucun algorithme ne répond correctement, en un temps 
 c) On ne peut démontrer pour aucun programme précis qu'il tourne indéfiniment.
 d) Un programme qui tourne depuis dix ans sans s'arrêter ne s'arrêtera jamais.
 
-e) Dans la hiérarchie du livre (sa figure 11.1), où se trouve la fonction « ce programme s'arrête-t-il sur cette entrée ? » ? (A) hors de ce qui est représentable ; (B) représentable, mais pas apprenable ; (C) apprenable en théorie, mais pas en pratique ; (D) apprenable efficacement.
+e) Dans les boîtes emboîtées de la fiche (§11.2.1), où se trouve la fonction « ce programme s'arrête-t-il sur cette entrée ? » ? (A) hors de ce qui est représentable ; (B) représentable, mais pas apprenable ; (C) apprenable en théorie, mais pas en pratique ; (D) apprenable efficacement.
 
 ### 11.Q4 — Loss, métrique, objectif : qui sert à quoi ? 🧠 ⏱️ 3 min
-*Fiche §11.2.2 · livre §11.2.2 · ch. 3 · parcours R*
+*Fiche §11.2.2 · ch. 3 · parcours R*
 
 Une banque entraîne un modèle qui détecte les transactions frauduleuses.
 
@@ -63,14 +63,14 @@ c) « Je veux que le modèle ne donne l'alerte que s'il s'agit vraiment d'une fr
 d) « Je veux que la plupart des fraudes soient détectées. » Mêmes choix.
 
 ### 11.Q5 — Optimiser n'est pas être optimal ; pas de repas gratuit 🧠 ⏱️ 3 min
-*Fiche §11.2.3 · livre §11.2.3 · ch. 5 · parcours R*
+*Fiche §11.2.3 · ch. 5 · parcours R*
 
 a) Vrai ou faux : un optimiseur qui fait baisser la loss à chaque pas finit au minimum global.
 b) Vrai ou faux : d'après le théorème No Free Lunch, aucun algorithme ne fait mieux que le hasard sur un problème réel.
 c) Que faut-il retenir en pratique de ce théorème ? (A) qu'il faut choisir l'algorithme au hasard ; (B) qu'un algorithme ne gagne que si ses hypothèses correspondent à la structure du problème : on compare plusieurs méthodes sur ses propres données, en validation ; (C) que les réseaux de neurones battent toujours les autres modèles ; (D) qu'il suffit de prendre l'optimiseur le plus récent.
 
 ### 11.Q6 — Déduction ou induction ? Six situations 🧠 ⏱️ 3 min
-*Fiche §11.3 · livre §11.3 · parcours R*
+*Fiche §11.3 · parcours R*
 
 a) Pour chaque situation, écris D (déduction) ou I (induction). Six lettres dans l'ordre.
 1. On entraîne un filtre anti-spam sur 50 000 e-mails étiquetés.
@@ -81,7 +81,7 @@ a) Pour chaque situation, écris D (déduction) ou I (induction). Six lettres da
 6. Un perceptron seul ne sépare que des classes linéairement séparables ; XOR ne l'est pas ; donc un perceptron seul ne calcule pas XOR.
 
 ### 11.Q7 — Valide, solide, ou ni l'un ni l'autre ? 🧠 ⏱️ 3 min
-*Fiche §11.4 · livre §11.4 · parcours R*
+*Fiche §11.4 et annexe « Logique pour curieux » · parcours R · facultatif : porte sur la validité des syllogismes catégoriques, repliée dans « Logique pour curieux »*
 
 a) Pour chaque syllogisme, écris S s'il est solide (valide, avec des prémisses vraies), V s'il est valide mais pas solide, N s'il n'est pas valide. Six lettres dans l'ordre.
 1. Tous les mammifères respirent de l'air. Les dauphins sont des mammifères. Donc les dauphins respirent de l'air.
@@ -94,7 +94,7 @@ a) Pour chaque syllogisme, écris S s'il est solide (valide, avec des prémisses
 b) Vrai ou faux : un syllogisme non valide peut avoir une conclusion vraie.
 
 ### 11.Q8 — Nommer le sophisme syllogistique 🧠 ⏱️ 3 min
-*Fiche §11.4.1 · livre §11.4.1 · parcours R*
+*Fiche, annexe « Logique pour curieux » (§11.4.1) · parcours R · facultatif : noms des sophismes syllogistiques, repliés dans « Logique pour curieux »*
 
 a) Nomme le sophisme de chaque raisonnement : (A) affirmation du conséquent ; (B) négation de l'antécédent ; (C) majeur illicite ; (D) mineur illicite ; (E) moyen terme non distribué. Cinq lettres dans l'ordre.
 1. Si le serveur est surchargé, la page s'affiche lentement. La page s'affiche lentement. Donc le serveur est surchargé.
@@ -104,7 +104,7 @@ a) Nomme le sophisme de chaque raisonnement : (A) affirmation du conséquent ; (
 5. Tous les carrés sont des losanges. Tous les carrés sont des rectangles. Donc tous les rectangles sont des losanges.
 
 ### 11.Q9 — Généralisation, syllogisme statistique, prédiction 🧠 ⏱️ 3 min
-*Fiche §11.5, §11.5.1 · livre §11.5, §11.5.1 · parcours R*
+*Fiche §11.5, §11.5.1 · parcours R*
 
 a) Pour chaque raisonnement, écris G (généralisation), S (syllogisme statistique) ou P (prédiction). Quatre lettres dans l'ordre.
 1. 12 % des transactions de la banque sont frauduleuses ; cette transaction a été tirée au hasard parmi toutes celles de la banque ; elle a donc 12 % de chances d'être frauduleuse.
@@ -116,7 +116,7 @@ b) Quelle hypothèse ces principes partagent-ils ? (A) l'échantillon est repré
 c) Vrai ou faux : le jeu de test a été tiré en 2019 et la clientèle a beaucoup changé depuis ; l'accuracy de test reste une bonne estimation de l'accuracy de 2026.
 
 ### 11.Q10 — Sophismes inductifs chez les data scientists 🧠 ⏱️ 3 min
-*Fiche §11.5.2 · livre §11.5.2 · parcours R*
+*Fiche §11.5.2 · parcours R*
 
 a) Avec les définitions de la fiche, nomme le sophisme de chaque situation : (A) généralisation hâtive ; (B) échantillon biaisé ; (C) induction paresseuse ; (D) exception écrasante ; (E) vivacité trompeuse ; (F) plaidoyer spécial. Six lettres dans l'ordre.
 1. « Une voiture autonome a eu un accident spectaculaire, filmé et partagé des millions de fois : ces voitures sont plus dangereuses que les conducteurs humains. »
@@ -127,7 +127,7 @@ a) Avec les définitions de la fiche, nomme le sophisme de chaque situation : (A
 6. « Depuis six mois, le modèle se trompe sur 40 % des clients de plus de 60 ans, contre 5 % pour les autres ; c'est sans doute le hasard. »
 
 ### 11.Q11 — Prémisses rationnelles, empiriques, et la fourche de Hume 🧠 ⏱️ 3 min
-*Fiche §11.6 · livre §11.6 · parcours R*
+*Fiche §11.6 et annexe « Logique pour curieux » · parcours R · facultatif : fourche de Hume, repliée dans « Logique pour curieux »*
 
 a) Pour chaque prémisse, écris R (rationnelle) ou E (empirique). Cinq lettres dans l'ordre.
 1. La somme des angles d'un triangle du plan vaut 180°.
@@ -140,7 +140,7 @@ b) Pour Hume, les vérités qui portent sur des faits (*matters of fact*) : (A) 
 c) Vrai ou faux : la conclusion d'un syllogisme valide dont la prémisse majeure est empirique n'est pas plus sûre que cette prémisse.
 
 ### 11.Q12 — Holmes déduit-il vraiment ? 🧠 ⏱️ 3 min
-*Fiche §11.6.1 · livre §11.6.1 · fil rouge Holmes · parcours R*
+*Fiche, annexe « Logique pour curieux » (§11.6.1) · fil rouge Holmes · parcours R · facultatif : Holmes et l'abduction, repliés dans « Logique pour curieux »*
 
 Dans « A Scandal in Bohemia », Holmes annonce à Watson qu'il s'est fait tremper récemment et que sa bonne est maladroite : il a vu, sur le cuir d'une de ses chaussures, six entailles presque parallèles, laissées par quelqu'un qui grattait sans soin de la boue séchée. « I see it, I deduce it », dit-il.
 
@@ -165,13 +165,15 @@ b) Il reçoit ensuite $\mathbf{x} = (1, 2)$, de label $+1$. Les poids $[w_1, w_2
 c) Le biais après ce pas.
 d) Vrai ou faux : sur les quatre entrées de XOR, la règle du perceptron finit par ne plus faire d'erreur si on lui laisse assez d'epochs.
 
-### 11.R2 — Ch. 8 : représentativité du jeu d'entraînement et fuite de données 🔁 ★ ⏱️ 5 min
+### 11.R2 — Ch. 8 : représentativité, fuite de données, stratifier ou grouper 🔁 ★ ⏱️ 5 min
 *Ch. 8 (§8.2 à §8.4, fuites de données) · parcours R*
 
 a) Un modèle de prix immobiliers est entraîné et testé sur des ventes de 2015 à 2019, découpées au hasard. On veut l'utiliser en 2026. Quelle affirmation est juste ? (A) l'erreur de test estime bien l'erreur de 2026, puisque le test n'a pas servi à l'entraînement ; (B) l'erreur de test risque d'être optimiste : la population de 2026 n'est pas celle qu'on a échantillonnée ; (C) l'erreur de test surestime forcément l'erreur de 2026 ; (D) il suffit de doubler la taille du test.
 b) Vrai ou faux : standardiser toutes les données (entraînement et test ensemble), puis les découper, est une fuite de données.
 c) Un jeu de 1 000 patients compte 30 % de malades ; on en garde 20 % pour le test, par un découpage stratifié. Combien de malades dans le test ?
 d) On veut prédire, au moment d'une transaction, si elle est frauduleuse. Laquelle de ces features est une fuite ? (A) le montant ; (B) l'heure de la transaction ; (C) la date de clôture du dossier d'enquête ; (D) le pays du marchand.
+e) Les 1 000 dossiers de c) viennent en fait de 250 patients, quatre dossiers chacun, pris à des dates différentes. On veut savoir comment le modèle se comportera sur des patients **nouveaux**. Quel découpage ? (A) stratifier par label ; (B) grouper par patient : tous les dossiers d'un patient du même côté ; (C) mélanger les dossiers au hasard, sans plus ; (D) prendre un test plus grand.
+f) Vrai ou faux : un découpage stratifié par label garantit qu'aucun patient n'a de dossiers à la fois dans l'entraînement et dans le test.
 
 ### 11.R3 — Ch. 4 : mettre à jour sa croyance sur une pièce avec Bayes 🔁 ★ ⏱️ 5 min
 *Ch. 4 (fiche, « la limite continue, la loi Beta ») · parcours R, M*
@@ -221,7 +223,7 @@ Un bras d'un bandit donne les récompenses successives $R_1, R_2, \dots$. On not
 
 ### Ex 11.3 — Syllogismes : valides ? solides ? ✏️ ★★ ⏱️ 20 min
 **Objectif :** juger la validité de syllogismes par les règles de distribution ou par un diagramme de Venn, puis leur solidité.
-**Prérequis :** fiche §11.4 et §11.4.1 (encadrés 🧮 sur les formes et sur le diagramme de Venn) · **Parcours :** R, M
+**Prérequis :** fiche §11.4 et annexe « Logique pour curieux » (encadrés 🧮 sur les formes et sur le diagramme de Venn) · **Parcours :** R, M · *facultatif : règles de distribution et syllogismes catégoriques, repliés dans « Logique pour curieux »*
 
 - **S1.** Aucun reptile n'a de poils. Tous les serpents sont des reptiles. Donc aucun serpent n'a de poils.
 - **S2.** Tous les rapports d'audit sont confidentiels. Certains documents confidentiels sont des brouillons. Donc certains rapports d'audit sont des brouillons.
@@ -241,7 +243,7 @@ Dans ta copie : pour un syllogisme non valide de ton choix, décris un contre-ex
 
 ### Ex 11.4 — Six raisonnements fautifs à diagnostiquer et à réfuter ✏️ ★★ ⏱️ 25 min
 **Objectif :** reconnaître la faute d'un raisonnement, déductif ou inductif, la nommer et la réfuter par un contre-exemple ou par une meilleure méthode.
-**Prérequis :** Ex 11.3 · fiche §11.4.1, §11.5.2 · **Parcours :** M
+**Prérequis :** fiche §11.4, §11.5.2 et le tableau des sophismes de l'annexe « Logique pour curieux » · **Parcours :** M
 
 Pour chaque raisonnement, dans ta copie : (1) est-il déductif ou inductif ? (2) quelle est sa faute (un sophisme de la fiche, ou une prémisse fausse) ? (3) pour un raisonnement déductif de forme invalide, un contre-exemple de même forme dont les prémisses sont vraies et la conclusion fausse ; pour un raisonnement déductif de forme valide, la prémisse fausse et un cas qui la réfute ; pour un raisonnement inductif, ce qu'il faudrait faire pour conclure correctement.
 
@@ -254,7 +256,7 @@ Pour chaque raisonnement, dans ta copie : (1) est-il déductif ou inductif ? (2)
 
 ### Ex 11.5 — Enquête au phare : réduire le domaine du discours ✏️ ★★ ⏱️ 20 min
 **Objectif :** mener une élimination rigoureuse, nommer la forme logique de chaque étape et repérer les prémisses cachées.
-**Prérequis :** fiche §11.4 (l'enquête du livre, les syllogismes conditionnels) · **Parcours :** M
+**Prérequis :** fiche §11.4 (les syllogismes conditionnels, le monde clos) et annexe « Logique pour curieux » (le domaine du discours) · **Parcours :** M · *facultatif : énigme d'élimination : culture logique, hors du besoin du métier*
 
 Nuit de tempête sur Kerbihan, une petite île (inventée). À 2 h, la lampe du phare s'éteint : quelqu'un a abaissé la manette du disjoncteur, dans la salle des machines, au pied de la tour. Depuis la veille, aucun bateau n'a pu accoster ni partir : six personnes sont sur l'île. Anne (A), la gardienne ; Bastien (B), son adjoint ; Chloé (C), météorologue ; Diego (D), le cuisinier ; Elsa (E), biologiste ; Félix (F), le fils d'Anne, 7 ans.
 
@@ -315,11 +317,11 @@ a) Huit lettres dans l'ordre :
 7. Un antidouleur fait disparaître la migraine ; on *en reprend* plus volontiers à la crise suivante.
 8. Un chat reçoit un jet d'eau chaque fois qu'il *monte sur la table*.
 
-b) Selon le livre, entraîner un perceptron relève de quelle case ?
+b) Selon le point de vue présenté au §11.7 de la fiche, entraîner un perceptron relève de quelle case ?
 c) Vrai ou faux : en conditionnement opérant, « négatif » veut dire « désagréable ».
 d) Un agent de bandit tire un bras et reçoit 1 ; son estimation de ce bras augmente, et il le tirera plus souvent. Quelle case ?
 
-Dans ta copie : le livre classe l'entraînement du perceptron en b). Es-tu d'accord ? Donne un argument pour et un argument contre.
+Dans ta copie : ce point de vue classe l'entraînement du perceptron en b). Es-tu d'accord ? Donne un argument pour et un argument contre.
 
 ### Ex 11.8 — Un bandit à la main : ε-greedy, moyennes et regret ✏️ ★★ ⏱️ 25 min
 **Objectif :** dérouler à la main un agent ε-greedy, ses estimations incrémentales et son regret.
@@ -433,14 +435,14 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch11_raisonnement/03_notebook.ipynb`) ; ceux marqués 🔨 et accompagnés de « mylearn » complètent ta librairie `mylearn/bandit.py`. La partie 0 du notebook vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et 📈 ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch11_raisonnement/03_notebook.ipynb`) ; ceux marqués 🔨 et accompagnés de « mylearn » complètent ta librairie `mylearn/bandit.py`. Commence par la mise en bouche (un bandit à la main), puis les parties A à C (les bandits), D (l'induction) et E (logique, facultative). La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et 📈 ci-dessus.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
 | 11.13 | Glouton pur sur trois bras : que va-t-il se passer ? | 🔮 | ★ | 10 |
-| 11.14 | Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement | 🔨 | ★★ | 25 |
-| 11.15 | Valider un syllogisme par force brute : 256 mondes de Venn | 🔨 | ★★ | 30 |
-| 11.16 | Reproduire la figure 11.5 : les cinq sophismes en diagrammes | 🎨 | ★★ | 25 |
+| 11.14 | Holmes déduit-il ? Compter et citer le vocabulaire du raisonnement (facultatif) | 🔨 | ★★ | 25 |
+| 11.15 | Valider un syllogisme par force brute : 256 mondes de Venn (facultatif) | 🔨 | ★★ | 30 |
+| 11.16 | Les cinq sophismes syllogistiques en diagrammes (facultatif) | 🎨 | ★★ | 25 |
 | 11.17 | Généralisation hâtive et échantillon biaisé chez les manchots | 🔬 | ★★ | 25 |
 | 11.18 | Des points sur un cercle : quand le modèle trahit l'induction | 🔬 | ★★ | 25 |
 | 11.19 | BernoulliBandit et GaussianBandit | 🔨 | ★★ | 20 |
