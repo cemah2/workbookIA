@@ -26,8 +26,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+from chapter_kit import (
+    Ex,
+    Paper,
+    Part,
+    badge,
+    code,
+    guarded,
+    md,
+    paper_cells,
+    part_cells,
+    setup_cell,
+    write_notebook,
+)
 
 CHAPTER = "8"
 FOLDER = "chapitres/ch08_train_test"
@@ -648,11 +659,11 @@ wb.record("8.11e", range_11e)''',
             "donnent de 6 à 25 Chinstrap : un test de 67 manchots peut contenir deux fois trop ou deux fois trop "
             "peu d'une classe rare. Avec `shuffle=False`, les 67 dernières lignes sont toutes des Chinstrap : "
             "le modèle s'entraînerait sur une seule Chinstrap et serait testé sur elles seules.",
-       after=[("md", "**À manipuler (2 minutes, rien à écrire) : l'incertitude d'une accuracy.** Ton test de a) "
+       after=[("md", ("**À manipuler (2 minutes, rien à écrire) : l'incertitude d'une accuracy.** Ton test de a) "
                      "compte 67 manchots. À quelle précision une accuracy mesurée sur si peu d'exemples est-elle "
                      "connue ? Fais glisser `n_test` (et `accuracy`) : la barre bleue est l'intervalle à 95 % "
                      "(fiche §8.3, encadré sur l'erreur type), la grise celui d'un test **quatre fois** plus grand. "
-                     "Regarde de combien la barre rétrécit quand `n_test` est multiplié par 4."),
+                     "Regarde de combien la barre rétrécit quand `n_test` est multiplié par 4.")),
               ("code", WIDGET_SE)]),
 
     Ex("8.12", "🔮", 1, 15, "Le modèle qui apprend par cœur : accuracy d'entraînement et de test",
@@ -965,11 +976,13 @@ def draw_best_of_k(ax, K=1, n_val=150):
     examples; the histogram of the best validation score of each search."""
     rng = np.random.default_rng(817)
     best = (rng.binomial(n_val, 0.75, size=(2000, K)) / n_val).max(axis=1)
-    ax.hist(best, bins=np.linspace(0.6, 0.95, 36), color="tab:orange", alpha=0.8)
+    step = max(1, round(n_val / 150))                    # bins aligned on the possible scores k / n_val
+    edges = (np.arange(round(0.55 * n_val), round(0.97 * n_val) + step, step) - 0.5) / n_val
+    ax.hist(best, bins=edges, weights=np.full(best.size, 1 / best.size), color="tab:orange", alpha=0.8)
     ax.axvline(0.75, color="black", ls="--", lw=1.5, label="true accuracy of every setting: 0.75")
     ax.axvline(best.mean(), color="tab:blue", lw=2, label=f"mean best score: {best.mean():.3f}")
-    ax.set(xlim=(0.6, 0.95), ylim=(0, 900), xlabel="best validation score of the search", ylabel="searches")
-    ax.set_title(f"K = {K}, n_val = {n_val}: optimism {100 * (best.mean() - 0.75):+.1f} points", fontsize=9)
+    ax.set(xlim=(0.6, 0.95), ylim=(0, 0.5), xlabel="best validation score of the search", ylabel="share of the searches")
+    ax.set_title(f"optimism of the best: {100 * (best.mean() - 0.75):+.1f} points", fontsize=9)
     ax.legend(fontsize=7, loc="upper right")
 
 
@@ -1322,12 +1335,12 @@ wb.record("8.17c", helps_17, mistakes={"sur 20 districts, le meilleur score de v
                                measured={"chosen_17": ("share_chosen_17", "lambda v: bool(v > 0.5)", 'unit="%"'),
                                          "fixed_17": ("share_fixed_17", "lambda v: bool(0.4 <= v <= 0.6)", 'unit="%"'),
                                          "helps_17": ("median_gap_17", "lambda v: bool(v > 0)")})),
-              ("md", "**À manipuler, une fois l'expérience faite : l'optimisme du meilleur de K réglages.** K réglages "
+              ("md", ("**À manipuler, une fois l'expérience faite : l'optimisme du meilleur de K réglages.** K réglages "
                      "ont **tous** la même accuracy réelle, 0,75 ; on garde celui dont le score de validation est le "
                      "plus haut. Fais glisser `K` (le nombre de réglages essayés), puis `n_val` (la taille du jeu de "
                      "validation) : regarde où tombe le meilleur score par rapport au trait noir, et ce que devient "
                      "l'écart quand la validation grandit. Ce que tu vois n'est pas une tricherie : c'est le "
-                     "hasard, et le choix du maximum."),
+                     "hasard, et le choix du maximum.")),
               ("code", guarded(WIDGET_OPTIMISM, ["chosen_17", "fixed_17", "helps_17"],
                                "⏳ Ex 8.17 : la manipulation s'ouvre une fois tes trois prédictions écrites."))],
        note="Le $R^2$ de validation du degré retenu dépasse son $R^2$ de test dans 64 % des répétitions, contre "
@@ -1994,11 +2007,150 @@ CHECK_27 = r'''with wb.attempt("8.27"):
                          hints=["une méthode qui tient choisit sur la validation croisée de chaque découpage, sans "
                                 "rien fixer d'après le test du ch. 1."])'''
 
+
+# ------------------------------------------------------------------ 🔬 8.28: the leak detective (optional, A2-17)
+EXTRACTS_28 = r"""**a) Un score de risque cardiaque**
+
+```python
+1  X, y = load_heart()                          # 300 patients, 13 measurements
+2  scaler = StandardScaler()
+3  X = scaler.fit_transform(X)
+4  X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=1)
+5  model = KNeighborsClassifier(5).fit(X_tr, y_tr)
+6  print("test accuracy:", model.score(X_te, y_te))
+```
+
+**b) Le même score, autrement**
+
+```python
+1  X, y = load_heart()
+2  X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=1)
+3  scaler = StandardScaler().fit(X_tr)
+4  model = KNeighborsClassifier(5).fit(scaler.transform(X_tr), y_tr)
+5  print("test accuracy:", model.score(scaler.transform(X_te), y_te))
+```
+
+**c) Le meilleur nombre de voisins**
+
+```python
+1  X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=2)
+2  best_k, best = None, 0.0
+3  for k in [1, 3, 5, 7, 9, 15]:
+4      score = KNeighborsClassifier(k).fit(X_tr, y_tr).score(X_te, y_te)
+5      if score > best:
+6          best_k, best = k, score
+7  print(f"k = {best_k}, test accuracy {best:.3f}")
+```
+
+**d) Les ventes de demain**
+
+```python
+1  sales = load_sales()                         # one row per day, in date order
+2  X, y = make_lag_features(sales, lags=7)      # the 7 previous days -> today
+3  cv = TimeSeriesSplit(n_splits=5)
+4  scores = cross_val_score(Ridge(alpha=1.0), X, y, cv=cv)
+5  print("mean R²:", scores.mean())
+```
+
+**e) Des scanners de poumons**
+
+```python
+1  X, y, patient = load_scans()                 # 4 scans per patient, patient = the id of each scan's patient
+2  cv = KFold(n_splits=5, shuffle=True, random_state=0)
+3  scores = cross_val_score(LogisticRegression(), X, y, cv=cv)
+4  print("mean accuracy:", scores.mean())
+```
+
+**f) Les colis en retard**
+
+```python
+1  orders = load_orders()                       # one row per parcel, known when it is shipped... and after
+2  orders["late"] = orders["delivered"] > orders["promised"]
+3  features = ["weight", "distance", "carrier", "days_in_transit"]
+4  X, y = orders[features].to_numpy(), orders["late"].to_numpy()
+5  X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=0)
+6  model = DecisionTreeClassifier(max_depth=4).fit(X_tr, y_tr)
+7  print("test accuracy:", model.score(X_te, y_te))
+```"""
+
+TODO_28 = r'''line_28a = ...   # a) the number of the guilty line, or 0 if the extract does not leak
+line_28b = ...   # b)
+line_28c = ...   # c)
+line_28d = ...   # d)
+line_28e = ...   # e)
+line_28f = ...   # f)'''
+
+CHECK_28 = r'''for letter_28, answer_28 in zip("abcdef", [line_28a, line_28b, line_28c, line_28d, line_28e, line_28f]):
+    wb.check(f"8.28{letter_28}", answer_28)'''
+
+SOLUTION_28 = r'''line_28a, line_28b, line_28c, line_28d, line_28e, line_28f = 3, 0, 4, 0, 2, 3   # the answers, for the record'''
+
+
+def _others_28(right: int, n_lines: int, wrong_line: str, hints: dict | None = None) -> str:
+    """The ``mistakes`` dict (source code) of an extract: a message for each other line, special ones in ``hints``."""
+    hints = dict(hints or {})
+    parts = []
+    for line in range(n_lines + 1):
+        if line == right:
+            continue
+        message = hints.get(line, wrong_line.format(line=line))
+        parts.append(f"{message!r}: {line}")
+    return "mistakes={" + ", ".join(parts) + "}"
+
+
+RECORD_28 = "\n".join([
+    'wb.record("8.28a", line_28a, why="repérer une standardisation ajustée sur toutes les lignes avant le découpage", '
+    + _others_28(3, 6, "la ligne {line} ne calcule rien à partir des données de test ; cherche le calcul qui voit "
+                       "toutes les lignes avant le découpage",
+                 {0: "il y a une fuite : la moyenne et l'écart-type de la standardisation viennent de quelles lignes ?",
+                  2: "la ligne 2 crée le scaler sans rien calculer : la fuite est là où il apprend ses statistiques",
+                  4: "le découpage est honnête ; ce qui fuit a eu lieu juste avant lui"}) + ")",
+    'wb.record("8.28b", line_28b, why="reconnaître une standardisation honnête, ajustée sur l\'entraînement seul", '
+    + _others_28(0, 5, "la ligne {line} est honnête : le scaler n'apprend que sur X_tr, puis s'applique tel quel au "
+                       "test ; cet extrait ne fuit pas") + ")",
+    'wb.record("8.28c", line_28c, why="repérer un hyperparamètre choisi sur le jeu de test", '
+    + _others_28(4, 7, "la ligne {line} n'est pas la coupable : sur quel jeu les candidats sont-ils notés ?",
+                 {0: "il y a une fuite : sur quel jeu chaque valeur de k est-elle notée, puis choisie ?",
+                  5: "la ligne 5 garde le meilleur, mais la fuite naît là où les candidats sont notés : sur quel jeu ?",
+                  7: "afficher ce score n'est que la conséquence : la fuite est là où les candidats sont notés"}) + ")",
+    'wb.record("8.28d", line_28d, why="reconnaître un découpage chronologique honnête", '
+    + _others_28(0, 5, "la ligne {line} est honnête : TimeSeriesSplit garde l'entraînement avant la validation, et "
+                       "les features ne regardent que les jours passés ; cet extrait ne fuit pas") + ")",
+    'wb.record("8.28e", line_28e, why="repérer un groupe (un patient) coupé en deux par une k-fold mélangée", '
+    + _others_28(2, 4, "la ligne {line} n'est pas la coupable : qui décide de quels scanners vont ensemble dans un fold ?",
+                 {0: "il y a une fuite : les 4 scanners d'un patient peuvent-ils finir des deux côtés ?",
+                  3: "la ligne 3 ne fait qu'utiliser le découpeur ; c'est son choix, à la ligne 2, qui coupe les patients "
+                     "en deux (il fallait GroupKFold et groups=patient)"}) + ")",
+    'wb.record("8.28f", line_28f, why="repérer une feature connue seulement après la prédiction", '
+    + _others_28(3, 7, "la ligne {line} n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?",
+                 {0: "il y a une fuite : chaque feature est-elle connue au moment où l'on doit prédire ?",
+                  2: "la ligne 2 fabrique la cible avec des dates futures, ce qui est normal pour une cible ; regarde "
+                     "les features"}) + ")",
+])
+
 PART_D = Part("D", "Fuites, comparaisons honnêtes et défi",
               "Trois expériences sur les pièges de l'évaluation, puis un défi. Les manchots reviennent, avec le "
               "découpage du ch. 1 (`TRAIN_CH1`, `TEST_CH1`) et deux nouvelles cibles : l'**île** (8.24) et le "
               "**sexe** (8.27).",
               exercises=[
+    Ex("8.28", "🔬", 2, 20, "Le détective des fuites : six extraits de code",
+       "reconnaître une fuite de données dans du vrai code, et désigner la ligne coupable.",
+       "Ex 8.3 · fiche §8.3 (la radiographie des six fuites), §8.5.2 (données dépendantes)", tracks="C",
+       body=r"""Échauffement avant 8.24. Six extraits de code, de 4 à 7 lignes, écrits avec les outils de scikit-learn (`StandardScaler` apprend une moyenne et un écart-type dans `fit`, puis les applique dans `transform` ; `fit_transform` fait les deux sur les mêmes lignes). Ils ne s'exécutent pas : lis-les. Pour chacun, donne le **numéro de la ligne coupable** s'il contient une fuite de données, ou `0` s'il n'en contient pas. La coupable est la ligne où l'information du test (ou du futur) entre dans ce qui construit le modèle.
+
+""" + EXTRACTS_28 + r"""
+
+La vérification te dit, pour chaque extrait, si tu as vu juste, et sinon où regarder. Dans tes notes : pour chaque fuite, à quel type de la radiographie de la fiche (§8.3) elle correspond, et la correction en une ligne.""",
+       todo=TODO_28, check=CHECK_28, solution=SOLUTION_28, record=RECORD_28,
+       note="a) ligne 3 : `fit_transform` sur toutes les lignes, avant le découpage (type 1, prétraitement) ; "
+            "correction : découper d'abord, `fit` sur `X_tr`. b) pas de fuite : c'est la correction de a). "
+            "c) ligne 4 : chaque valeur de k est notée sur le test, puis la meilleure est choisie et son score "
+            "publié (type 3) ; correction : choisir k par validation croisée sur `X_tr`, puis tester une fois. "
+            "d) pas de fuite : features passées, découpage chronologique. e) ligne 2 : une k-fold mélangée met "
+            "des scanners d'un même patient des deux côtés (type 5) ; correction : `GroupKFold(5)` et "
+            "`cross_val_score(..., groups=patient)`. f) ligne 3 : `days_in_transit` n'est connu qu'à la livraison "
+            "(type 6) ; correction : ne garder que ce qu'on sait à l'expédition."),
+
     Ex("8.24", "🐛", 3, 35, "Un notebook trop beau pour être vrai : quatre fuites à corriger",
        "repérer les fuites d'un protocole d'évaluation et le refaire honnêtement.",
        "Ex 8.22 · Ex 8.21 · Ex 8.3 · fiche §8.3 (fuites), §8.5 (« seulement si tout est refait dans la boucle »)",
@@ -2147,21 +2299,21 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 8.Q1 à 8.Q11, 8.R1, 8.R2, 8.1 à 8.6, 8.8 | vérifier tes réponses courtes | 🧠 🔁 ✏️ ∂ 📈 | ★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")          # a "|" in a title must not split the table row
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 8.Q1 à 8.Q11, 8.R1 à 8.R3, 8.1 à 8.6, 8.8 | vérifier tes réponses courtes (en fin de notebook) "
+                "| 🧠 🔁 ✏️ ∂ 📈 | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 8 · Entraînement et test — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait "
                "affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section "
                "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
+               "`04_indices.md`. La **partie 0**, en fin de notebook, vérifie tes réponses courtes aux quiz, aux "
+               "rappels et aux exercices papier. Le 🔬 8.28, marqué *facultatif*, se saute sans rien casser.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch08_train_test/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 8`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -2189,6 +2341,59 @@ def objectives_cell() -> list:
                "`scipy.stats.binomtest`.")]
 
 
+TEASER = r'''# Mise en bouche (provided, not graded): the same model, five test sets drawn at random, then a cross-validation
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.neighbors import NearestCentroid
+
+teaser = wb.datasets.load_penguins(dropna=True)
+X_teaser = teaser[["bill_length_mm"]].to_numpy(dtype=float)        # one measurement only: the bill length
+y_teaser = teaser["species"].to_numpy()                                # guess the species of a penguin
+holdouts_teaser = []
+for seed in range(5):
+    X_tr, X_te, y_tr, y_te = train_test_split(X_teaser, y_teaser, test_size=0.2, random_state=100 + seed)
+    holdouts_teaser.append(NearestCentroid().fit(X_tr, y_tr).score(X_te, y_te))
+cv_teaser = cross_val_score(NearestCentroid(), X_teaser, y_teaser,
+                            cv=StratifiedKFold(5, shuffle=True, random_state=0))
+print("five hold-outs:", np.round(holdouts_teaser, 2).tolist())
+print(f"5-fold cross-validation: mean {cv_teaser.mean():.2f}, standard deviation {cv_teaser.std():.2f}")
+fig, ax = plt.subplots(figsize=(7, 2.6))
+ax.scatter(holdouts_teaser, [1] * 5, s=60, color="tab:orange", label="one hold-out each")
+ax.errorbar(cv_teaser.mean(), 0, xerr=cv_teaser.std(), fmt="o", color="tab:blue", capsize=6,
+            label="cross-validation: mean ± standard deviation")
+ax.set(yticks=[0, 1], yticklabels=["5-fold", "hold-outs"], ylim=(-0.6, 1.6), xlabel="accuracy (species, from the bill length alone)",
+       title="One model, several honest estimates")
+ax.legend(fontsize=8, loc="lower left")
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12): where the chapter goes, in 2 minutes, nothing to write."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un même modèle, le centroïde le plus proche, devine l'**espèce** d'un manchot à partir de la seule "
+               "longueur de son bec. On le note sur cinq jeux de test tirés au hasard : cinq scores différents, et pourtant "
+               "c'est le même modèle. Une validation croisée donne une estimation plus stable, avec sa dispersion. "
+               "Exécute, puis compare les points orange au point bleu.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : `train_test_split` (8.13), "
+               "`stratified_kfold_indices` (8.21), `clone` et `cross_val_score` (8.22), dans "
+               "`mylearn/model_selection.py`, vérifiés contre scikit-learn, et tu sauras traquer les fuites qui "
+               "rendent un score trop beau (8.24, 8.25). Le mini-projet de la "
+               "partie II (MP2) s'en servira pour annoncer un prix de logement avec une erreur à laquelle on peut se fier."),
+            code(TEASER)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 8.", "**8.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def footer_cells(kind: str) -> list:
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
@@ -2208,9 +2413,10 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

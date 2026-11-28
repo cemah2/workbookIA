@@ -14,22 +14,23 @@ features: those are 8.11 to 8.27), and the optimism figure uses other numbers th
 
 from __future__ import annotations
 
+import itertools
 import sys
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from wb import anim  # noqa: E402
-from wb import figures as wbf  # noqa: E402
-from wb import plot as wbplot  # noqa: E402
+from wb import anim
+from wb import figures as wbf
+from wb import plot as wbplot
 
 OUT = ROOT / "chapitres" / "ch08_train_test" / "figures"
 C = wbplot.CATEGORICAL
@@ -261,7 +262,7 @@ def draw_pipeline(ax, leaks=(1, 2, 3, 4, 5, 6), labels=True):
     for y, colour, names in lanes:
         for x, name in zip(xs, names):
             _box(ax, (x, y), name, colour, width=2.05, height=1.05)
-        for x0, x1 in zip(xs[:-1], xs[1:]):
+        for x0, x1 in itertools.pairwise(xs):
             _arrow(ax, (x0 + 1.05, y), (x1 - 1.05, y))
     _arrow(ax, (2.55, 3.7), (3.5, 3.7))
     _arrow(ax, (5.5, 4.0), (6.15, 5.3))

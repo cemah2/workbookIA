@@ -1,7 +1,7 @@
 # 8 · Entraînement et test — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/ch08_train_test/06_mes_reponses.md` (créée par `python tools/start_chapter.py 8`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz** (sauf Q8), des **rappels** (sauf R3), des exercices ✏️ 8.1 à 8.5, de ∂ 8.6 et de la lecture de graphique 📈 8.8 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », le quiz Q8, le rappel R3, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
+> Les réponses courtes des **quiz** (sauf Q8), des **rappels**, des exercices ✏️ 8.1 à 8.5, de ∂ 8.6 et de la lecture de graphique 📈 8.8 se vérifient dans la **partie 0** du notebook, en fin de notebook (`wb.check`). Facultatif : le 🔬 8.28 du notebook. Les questions marquées « dans ta copie », le quiz Q8, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`. Calculatrice autorisée.
 > Formats de réponse : un nombre (`0.25` ou `"0,25"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), des lettres collées pour plusieurs choix (`"AC"`), une liste pour plusieurs nombres (`[2, 5]`).
 
 **Sommaire** : [🧠 Quiz](#quiz) · [🔁 Rappels](#rappels) · [✏️ ∂ 📈 Papier-crayon](#papier) · [🗣️ ⚖️ 📄 Réflexion](#reflexion) · [💼 Entretien](#entretien) · [Exercices du notebook](#notebook)
@@ -15,17 +15,17 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 8.Q1 — La boucle d'entraînement : prédire, comparer, corriger 🧠 ⏱️ 3 min
-*Fiche §8.1, §8.2 · livre §8.1, §8.2 · parcours R*
+*Fiche §8.1, §8.2 · parcours R*
 
-Un filtre anti-spam s'entraîne sur 2 000 e-mails étiquetés, avec la boucle décrite par le livre.
+Un filtre anti-spam s'entraîne sur 2 000 e-mails étiquetés, avec une boucle simplifiée qui ne corrige le modèle que lorsqu'il se trompe (comme le perceptron du ch. 10).
 
 a) Que fait-on quand la prédiction du modèle est **juste** ? (A) on met quand même à jour les paramètres, pour renforcer la bonne réponse ; (B) on passe à l'e-mail suivant sans rien changer ; (C) on retire l'e-mail du jeu d'entraînement ; (D) on arrête l'epoch.
-b) De quoi l'algorithme de mise à jour (l'*updater* du livre) se sert-il pour corriger le modèle ? (A) du label seulement ; (B) du score sur le jeu de test ; (C) de la prédiction, du label et de l'état actuel du modèle ; (D) des features des autres e-mails.
+b) De quoi l'algorithme de mise à jour (l'optimiseur) se sert-il pour corriger le modèle ? (A) du label seulement ; (B) du score sur le jeu de test ; (C) de la prédiction, du label et de l'état actuel du modèle ; (D) des features des autres e-mails.
 c) Vrai ou faux : pendant l'évaluation sur le jeu de test, le modèle ne change pas, même quand il se trompe.
 d) Les modèles modernes minimisent une loss. Pourquoi un e-mail bien classé peut-il quand même modifier les paramètres ? (dans ta copie)
 
 ### 8.Q2 — Epoch, ordre des exemples et fréquence des mises à jour 🧠 ⏱️ 3 min
-*Fiche §8.2 · livre §8.2 · parcours R*
+*Fiche §8.2 · parcours R*
 
 Le jeu d'entraînement compte 1 200 exemples.
 
@@ -35,16 +35,16 @@ c) Vrai ou faux : au cours d'une epoch, chaque exemple est présenté exactement
 d) Pourquoi mélange-t-on l'ordre des exemples d'une epoch à l'autre ? (A) pour que le modèle ne s'adapte pas à un ordre particulier, ni à une série d'exemples semblables qui se suivent ; (B) pour augmenter le nombre d'exemples ; (C) pour que l'accuracy de test change ; (D) parce que l'algorithme de mise à jour ne fonctionne qu'avec un ordre aléatoire.
 
 ### 8.Q3 — 99 % sur l'entraînement : que peut-on vraiment conclure ? 🧠 ⏱️ 3 min
-*Fiche §8.2.1 · livre §8.2.1 · parcours R*
+*Fiche §8.2.1 · parcours R*
 
 Un modèle atteint 99 % d'accuracy sur ses 1 000 photos d'entraînement.
 
 a) Que peut-on en conclure ? (A) il fera environ 99 % une fois déployé ; (B) il a forcément appris des raccourcis ; (C) ce chiffre dit très peu de chose de ses performances sur des photos nouvelles ; (D) il faut l'entraîner encore pour atteindre 100 %.
 b) Vrai ou faux : il existe une formule qui, appliquée au modèle entraîné, donne son accuracy sur des données nouvelles sans avoir à les lui montrer.
-c) Selon le livre, comment estimer de façon fiable la performance sur des données nouvelles ? (A) en la mesurant sur des données que le modèle n'a jamais vues ; (B) en inspectant ses paramètres ; (C) en comptant ses paramètres ; (D) en recommençant l'entraînement avec une autre graine.
+c) Selon la fiche, comment estimer de façon fiable la performance sur des données nouvelles ? (A) en la mesurant sur des données que le modèle n'a jamais vues ; (B) en inspectant ses paramètres ; (C) en comptant ses paramètres ; (D) en recommençant l'entraînement avec une autre graine.
 
 ### 8.Q4 — Le renard et la neige : repérer un raccourci appris 🧠 ⏱️ 3 min
-*Fiche §8.2.1 · livre §8.2.1 · parcours R*
+*Fiche §8.2.1 · parcours R*
 
 Une application distingue les **renards** des **chats** sur des photos. Dans les données d'entraînement, toutes les photos de renards ont été prises en forêt, en hiver, sur fond de neige ; tous les chats, à l'intérieur d'une maison. Sur un jeu de test tiré du même lot de photos, l'accuracy atteint 98 %.
 
@@ -54,7 +54,7 @@ c) Laquelle de ces photos, ajoutée au test, révélerait le mieux le raccourci 
 d) Qu'aurait-il fallu faire en constituant le dataset ? (dans ta copie)
 
 ### 8.Q5 — La règle d'or du jeu de test 🧠 ⏱️ 3 min
-*Fiche §8.3 · livre §8.3 · parcours R*
+*Fiche §8.3 · parcours R*
 
 Vrai ou faux ?
 
@@ -64,7 +64,7 @@ c) Calculer la moyenne et l'écart-type d'une standardisation sur toutes les don
 d) Le jeu de test doit ressembler aux données que le modèle rencontrera une fois déployé.
 
 ### 8.Q6 — Fuite de données : ses formes courantes 🧠 ⏱️ 3 min
-*Fiche §8.3 · livre §8.3 · parcours R*
+*Fiche §8.3 · parcours R*
 
 (A) Supprimer les doublons exacts du dataset **avant** de le découper.
 (B) Garder les 20 features les plus corrélées au label, calculées sur **toutes** les données, puis faire une validation croisée.
@@ -76,26 +76,26 @@ a) Lesquelles de ces pratiques créent une fuite de données ? Réponds par les 
 b) Pour chaque pratique qui crée une fuite, de quelle information le modèle profite-t-il, qu'il n'aurait pas au moment de prédire sur des données nouvelles ? (dans ta copie)
 
 ### 8.Q7 — Pourquoi un jeu de validation en plus du test ? 🧠 ⏱️ 3 min
-*Fiche §8.4 · livre §8.4 · parcours R*
+*Fiche §8.4 · parcours R*
 
 a) À quoi sert le jeu de validation ? (A) à avoir plus de données d'entraînement ; (B) à remplacer le test quand il est trop petit ; (C) à vérifier que le code tourne ; (D) à régler les hyperparamètres sans toucher au test, qui reste pour l'évaluation finale.
 b) On découpe 500 exemples en 60 % / 20 % / 20 %. Pendant la recherche des hyperparamètres, sur combien d'exemples chaque réglage **apprend-il ses paramètres** ?
 c) Vrai ou faux : pendant la recherche d'hyperparamètres, les paramètres du modèle ne sont jamais appris sur le jeu de validation.
 
 ### 8.Q8 — Le score de validation du modèle retenu est-il honnête ? 🧠 ⏱️ 4 min
-*Fiche §8.4 · livre §8.4 · parcours R*
+*Fiche §8.4 · parcours R*
 
 Une équipe essaie 40 réglages d'un modèle. Le meilleur obtient 91 % sur le jeu de validation, et l'équipe veut annoncer « 91 % d'accuracy » à ses clients. Explique en trois phrases au plus pourquoi ce chiffre est probablement trop optimiste, et ce qu'il faut faire à la place. (dans ta copie)
 
 ### 8.Q9 — Validation croisée : ce qu'on moyenne, et pourquoi 🧠 ⏱️ 3 min
-*Fiche §8.5 · livre §8.5 · parcours R*
+*Fiche §8.5 · parcours R*
 
 a) Que moyenne-t-on à la fin d'une validation croisée ? (A) les $k$ scores obtenus, chacun sur un fold de validation différent ; (B) les prédictions des $k$ modèles ; (C) les paramètres des $k$ modèles ; (D) les $k$ scores d'entraînement.
 b) Vrai ou faux : à chaque tour, on repart d'un modèle neuf, qui n'a rien appris.
 c) La validation croisée remplace : (A) le jeu de test ; (B) le jeu de validation ; (C) les deux ; (D) aucun des deux.
 
 ### 8.Q10 — k-fold : combien d'entraînements, quelle taille de fold ? 🧠 ⏱️ 3 min
-*Fiche §8.5.1 · livre §8.5.1 · parcours R, M*
+*Fiche §8.5.1 · parcours R, M*
 
 Il reste 1 003 exemples une fois le test mis de côté. On fait une validation croisée à $k = 5$ folds, avec la règle de la fiche (les premiers folds reçoivent un exemple de plus).
 
@@ -106,9 +106,9 @@ d) Au dernier tour, le fold 5 sert de validation. Sur combien d'exemples le mod�
 e) Avec le *leave-one-out* ($k$ = nombre d'exemples), combien d'entraînements pour évaluer un réglage ?
 
 ### 8.Q11 — Les deux usages des résultats de test 🧠 ⏱️ 3 min
-*Fiche §8.6 · livre §8.6 · parcours R*
+*Fiche §8.6 · parcours R*
 
-a) Le livre distingue deux usages des évaluations du chapitre. Lesquels ? Réponds par les deux lettres collées, dans l'ordre alphabétique. (A) estimer, avant le déploiement, la performance sur des données nouvelles, et la chiffrer pour la communiquer ; (B) corriger les labels erronés ; (C) entraîner le modèle sur ses erreurs de test ; (D) mesurer la vitesse d'exécution du modèle ; (E) choisir les hyperparamètres pendant l'entraînement.
+a) La fiche (§8.6) distingue deux usages des évaluations du chapitre. Lesquels ? Réponds par les deux lettres collées, dans l'ordre alphabétique. (A) estimer, avant le déploiement, la performance sur des données nouvelles, et la chiffrer pour la communiquer ; (B) corriger les labels erronés ; (C) entraîner le modèle sur ses erreurs de test ; (D) mesurer la vitesse d'exécution du modèle ; (E) choisir les hyperparamètres pendant l'entraînement.
 b) Vrai ou faux : si le score de test est insuffisant et qu'on revient régler les hyperparamètres, le score qu'on obtiendra ensuite sur **ce même** jeu de test n'est plus une estimation tout à fait honnête.
 
 <a id="rappels"></a>
@@ -138,10 +138,15 @@ c) Le nouveau paramètre $w_1 = w_0 - \eta\,L'(w_0)$.
 d) La loss $L(w_1)$.
 e) Dans la boucle du §8.2, quel rôle joue ce calcul ? (dans ta copie)
 
-### 8.R3 — Ch. 1 : généralisation, définition et exemple 🔁 ★ ⏱️ 5 min
-*Ch. 1 (§1.2) · parcours R*
+### 8.R3 — Ch. 7 : le seuil de moindre coût, sa valeur et son jeu 🔁 ★ ⏱️ 5 min
+*Ch. 7 (§7.2.1, le seuil qui minimise le coût moyen) · parcours R*
 
-Définis la **généralisation** en une phrase, puis donne un exemple tiré des manchots (ch. 1) : un modèle qui généralise bien, et un qui généralise mal. Comment mesure-t-on la différence ? (dans ta copie)
+Un modèle donne, pour chaque transaction bancaire, une probabilité calibrée d'être frauduleuse. Bloquer à tort une transaction honnête (un faux positif) coûte 2 ; laisser passer une fraude (un faux négatif) coûte 8.
+
+a) Le seuil de moindre coût $t^*$ (2 décimales).
+b) Vrai ou faux : passer du seuil 0,5 au seuil $t^*$ ne peut pas faire baisser le recall.
+c) Quand on règle ce seuil d'après les données (en traçant le coût moyen selon le seuil, par exemple), sur quel jeu le fait-on ? (A) l'entraînement ; (B) la validation ; (C) le test ; (D) peu importe, ce n'est pas un hyperparamètre.
+d) Pourquoi ce seuil, choisi sur le test, rendrait-il le score de test optimiste ? (dans ta copie)
 
 <a id="papier"></a>
 
@@ -271,7 +276,7 @@ g) Pourquoi le panneau (b) en dit-il plus que le panneau (a) sur la comparaison 
 
 ### Ex 8.7 — Pourquoi le jeu de test reste sous clé : l'analogie de l'examen 🗣️ ★ ⏱️ 10 min
 **Objectif :** expliquer à un débutant pourquoi on ne regarde le jeu de test qu'une seule fois.
-**Prérequis :** fiche §8.3 · livre §8.3 · **Parcours :** R
+**Prérequis :** fiche §8.3 · **Parcours :** R
 
 Une amie qui découvre le machine learning te demande : « Pourquoi ne pas utiliser toutes les données pour entraîner, et regarder le score de test aussi souvent qu'on veut ? » Réponds-lui en **cinq lignes au plus**, avec l'analogie de l'examen. Contraintes :
 - les mots « nouveau », « mémoriser » et « une seule fois » ;
@@ -339,7 +344,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch08_train_test/03_notebook.ipynb`) ; ceux marqués 🔨 et accompagnés de « mylearn » complètent ta librairie `mylearn/model_selection.py`. La partie 0 du notebook vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️, ∂ et 📈 ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch08_train_test/03_notebook.ipynb`) ; ceux marqués 🔨 et accompagnés de « mylearn » complètent ta librairie `mylearn/model_selection.py`. La partie 0 du notebook, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️, ∂ et 📈 ci-dessus. Le 🔬 8.28 est facultatif.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
@@ -347,7 +352,7 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 8.12 | Le modèle qui apprend par cœur : accuracy d'entraînement et de test | 🔮 | ★ | 15 |
 | 8.13 | train_test_split from scratch | 🔨 | ★★ | 30 |
 | 8.14 | Les indices de la k-fold : kfold_indices | 🔨 | ★★ | 25 |
-| 8.15 | Reproduire la figure 8.13 : la rotation des folds | 🎨 | ★★ | 20 |
+| 8.15 | Dessiner la rotation des folds | 🎨 | ★★ | 20 |
 | 8.16 | Un estimateur maison à la scikit-learn : PolyFit(degree) | 🔨 | ★★ | 25 |
 | 8.17 | Validation ou test : lequel sera le plus optimiste ? | 🔮 | ★★ | 15 |
 | 8.18 | Boucle de sélection sur un jeu de validation : le degré du polynôme | 🔨 | ★★ | 30 |
@@ -355,8 +360,9 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 8.20 | Écrire tes propres tests pytest pour train_test_split | 🛠️ | ★★ | 25 |
 | 8.21 | k-fold stratifiée : stratified_kfold_indices | 🔨 | ★★★ | 40 |
 | 8.22 | clone et cross_val_score | 🔨 | ★★★ | 45 |
-| 8.23 | Variabilité de l'évaluation : hold-out répétés contre k-fold | 🔬 | ★★★ | 40 |
+| 8.23 | Variabilité de l'évaluation : hold-out répétés contre k-fold | 🔬 | ★★ | 25 |
 | 8.24 | Un notebook trop beau pour être vrai : quatre fuites à corriger | 🐛 | ★★★ | 35 |
-| 8.25 | Sélectionner des features avant la validation croisée : 90 % sur du bruit | 🔬 | ★★★ | 40 |
+| 8.25 | Sélectionner des features avant la validation croisée : 90 % sur du bruit | 🔬 | ★★ | 25 |
 | 8.26 | Comparer deux modèles honnêtement : test par permutation, p-valeur et bootstrap apparié | 🔬 | ★★★ | 40 |
 | 8.27 | Défi : la meilleure paire de features, choisie sans toucher au test | 🏆 | ★★★ | 60 |
+| 8.28 | Le détective des fuites : six extraits de code (facultatif) | 🔬 | ★★ | 20 |

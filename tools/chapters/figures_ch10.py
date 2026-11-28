@@ -384,6 +384,282 @@ def fig_timeline() -> None:
     save(fig, "chronologie.png")
 
 
+# ---------------------------------------------------------------------------- 8. animations (V3, A2-03)
+def fr(value: float, digits: int = 1) -> str:
+    """A number for a text of a figure: decimal comma, true minus sign."""
+    return f"{value:.{digits}f}".replace(".", ",").replace("-", "−")
+
+
+def _updates(X, y, epochs):
+    """The classic rule from zero, in order: one record per update (epoch, index, w before, b before, w after,
+    b after), and the mistakes per epoch."""
+    w, b = np.zeros(2), 0.0
+    records, errors = [], []
+    for epoch in range(1, epochs + 1):
+        mistakes = 0
+        for i, (xi, yi) in enumerate(zip(X, y)):
+            if yi * (xi @ w + b) <= 0:
+                records.append((epoch, i, w.copy(), b, w + yi * xi, b + yi))
+                w, b = w + yi * xi, b + yi
+                mistakes += 1
+        errors.append(mistakes)
+        if mistakes == 0:
+            break
+    return records, errors
+
+
+def _line(ax, w, b, xlim, **style):
+    """The boundary w·x + b = 0 inside xlim (vertical when w2 = 0); nothing when w = 0."""
+    if np.allclose(w, 0):
+        return
+    if abs(w[1]) > 1e-9:
+        xs = np.array(xlim)
+        ax.plot(xs, -(w[0] * xs + b) / w[1], **style)
+    else:
+        ax.axvline(-b / w[0], **style)
+
+
+def anim_perceptron() -> None:
+    """GIF: the rule at work on the 12 points of apprentissage.png; a misclassified point is ringed, y·x is added
+    to w (right: the plane of the weights), the boundary turns; 13 updates, then « 0 erreur : fini »."""
+    from wb import anim
+
+    X, y = _learning_data()
+    records, errors = _updates(X, y, 100)
+    detailed = 4                                         # the first 4 updates in two frames (pick, then move)
+    frames = [("start", None)]
+    for k, rec in enumerate(records):
+        if k < detailed:
+            frames.append(("pick", k))
+        frames.append(("move", k))
+    frames.append(("done", len(records) - 1))
+    xlim, ylim = (-0.5, 3.8), (-0.9, 3.4)
+    wlim, wylim = (-3.4, 2.6), (-0.6, 7.0)
+
+    def setup(fig):
+        fig.set_layout_engine("none")              # a fixed layout: nothing moves between frames
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.45, 1], wspace=0.2, left=0.065, right=0.985, top=0.80,
+                              bottom=0.12)
+        return [fig.add_subplot(gs[0]), fig.add_subplot(gs[1])]
+
+    def draw(axes, t):
+        ax, bx = axes
+        kind, k = frames[t]
+        for text in list(ax.figure.texts):
+            text.remove()
+        if kind == "start":
+            w_line, b_line, old, rec = np.zeros(2), 0.0, None, None
+        else:
+            rec = records[k]
+            epoch, i, w_old, b_old, w_new, b_new = rec
+            if kind == "pick":
+                w_line, b_line, old = w_old, b_old, None
+            else:
+                w_line, b_line = w_new, b_new
+                old = (w_old, b_old) if kind == "move" else None
+        # left: the data and the boundary
+        ax.scatter(*X[y > 0].T, s=55, color=POS, edgecolor="black", zorder=3, label="classe $+1$")
+        ax.scatter(*X[y < 0].T, s=55, color=NEG, edgecolor="black", marker="s", zorder=3, label="classe $-1$")
+        if old is not None:
+            _line(ax, old[0], old[1], xlim, color=wbplot.TEXT_MUTED, lw=1.2, ls="--")
+        _line(ax, w_line, b_line, xlim, color=wbplot.TEXT, lw=3.0 if kind == "done" else 2.0)
+        if not np.allclose(w_line, 0):                  # w: perpendicular to the boundary, towards +1
+            centre = np.array([1.6, 1.3])
+            foot = centre - (w_line @ centre + b_line) / (w_line @ w_line) * w_line
+            if xlim[0] + 0.3 < foot[0] < xlim[1] - 0.3 and ylim[0] + 0.3 < foot[1] < ylim[1] - 0.3:
+                tip = foot + 0.55 * w_line / np.linalg.norm(w_line)
+                ax.annotate("", xy=tip, xytext=foot, arrowprops=dict(arrowstyle="-|>", color=C[0], lw=1.8))
+                ax.text(*(tip + 0.08 * w_line / np.linalg.norm(w_line)), "w", color=C[0], fontsize=10,
+                        weight="bold", ha="center", va="center")
+        if kind in ("pick", "move") and rec is not None:
+            xi = X[rec[1]]
+            ax.scatter(*xi, s=330, facecolor="none", edgecolor=wbplot.TEXT, lw=2.2, zorder=4)
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x_1$", fontsize=9)
+        ax.set_ylabel("$x_2$", fontsize=9)
+        ax.tick_params(labelsize=8)
+        ax.xaxis.set_major_formatter(FuncFormatter(french_number))
+        ax.yaxis.set_major_formatter(FuncFormatter(french_number))
+        ax.legend(fontsize=7.5, loc="lower left", framealpha=0.9)
+        # right: the plane of the weights (w1, w2); b is written
+        bx.axhline(0, color="#bdbdbd", lw=0.8)
+        bx.axvline(0, color="#bdbdbd", lw=0.8)
+        if kind == "start":
+            bx.scatter([0], [0], s=30, color=C[0], zorder=3)
+        elif kind == "pick":
+            if not np.allclose(rec[2], 0):
+                bx.annotate("", xy=rec[2], xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=C[0], lw=2))
+            bx.annotate("", xy=rec[4], xytext=rec[2],
+                        arrowprops=dict(arrowstyle="-|>", color=C[2], lw=2, ls="--"))
+            tip = np.asarray(rec[4], dtype=float)
+            sign = "+" if y[rec[1]] > 0 else "−"
+            bx.text(tip[0], tip[1] + 0.35, f"{sign}x", color=C[2], fontsize=10.5, weight="bold", ha="center",
+                    va="bottom")
+        else:
+            if kind == "move":
+                bx.annotate("", xy=rec[2], xytext=(0, 0),
+                            arrowprops=dict(arrowstyle="-|>", color=wbplot.TEXT_MUTED, lw=1.0, ls="--"))
+            bx.annotate("", xy=w_line, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=C[0], lw=2.4))
+        bx.set_xlim(*wlim)
+        bx.set_ylim(*wylim)
+        bx.set_aspect("equal")
+        bx.set_xlabel("$w_1$", fontsize=9)
+        bx.set_ylabel("$w_2$", fontsize=9)
+        bx.tick_params(labelsize=8)
+        bx.set_title("les poids w (et le biais b)", fontsize=9.5)
+        bx.text(0.97, 0.03, "- - ▸ la correction y·x", transform=bx.transAxes, ha="right", va="bottom",
+                fontsize=8.6, color=C[2], weight="bold")      # in every frame: green stays in the shared palette
+        w_text = f"w = ({fr(w_line[0])} ; {fr(w_line[1])})   b = {fr(b_line, 0)}"
+        bx.text(0.03, 0.97, w_text, transform=bx.transAxes, ha="left", va="top", fontsize=8.6, family="monospace")
+        # the caption of the frame, and the counter
+        n_done = 0 if kind in ("start", "pick") and k is None else (k if kind == "pick" else k + 1)
+        if kind == "start":
+            what = "départ : w = 0, b = 0 ; toutes les sommes valent 0, donc le 1er point est une erreur"
+        elif kind == "pick":
+            z = rec[2] @ X[rec[1]] + rec[3]
+            label = "+1" if y[rec[1]] > 0 else "−1"
+            yz = y[rec[1]] * z
+            what = (f"epoch {rec[0]} · le point entouré (label {label}) est mal classé : y·z = "
+                    f"{'0' if abs(yz) < 1e-9 else fr(yz)} ≤ 0, on ajoute y·x à w et y à b")
+        elif kind == "move":
+            what = f"epoch {rec[0]} · après la correction, la frontière a tourné vers le point raté"
+        else:
+            what = f"epoch {len(errors)} : aucune erreur, c'est fini ({len(records)} mises à jour en tout)"
+        ax.figure.text(0.012, 0.955, what, fontsize=9.6, ha="left", va="center")
+        ax.figure.text(0.012, 0.885, f"mises à jour : {n_done:2d}", fontsize=10.5, ha="left", va="center",
+                       family="monospace", weight="bold")
+
+    anim.gif(OUT / "anim_perceptron.gif", draw, frames=len(frames), fps=3.2, hold_last=2.0, size=(720, 380),
+             setup=setup)
+    print(f"    {len(records)} updates, errors per epoch {errors}")
+
+
+def _xor_cloud():
+    """12 noisy points around the four corners of the unit square, XOR labels (+1 on (0, 1) and (1, 0)): not the
+    four exact inputs of the gates of 10.13, 10.16 or 10.18."""
+    rng = np.random.default_rng(3)
+    corners = [(0, 0, -1.0), (0, 1, 1.0), (1, 0, 1.0), (1, 1, -1.0)]
+    offsets = np.clip(rng.normal(0, 0.07, (3, 4, 2)), -0.15, 0.15)
+    X = np.array([[a + offsets[r, j, 0], b + offsets[r, j, 1]] for r in range(3) for j, (a, b, _) in enumerate(corners)])
+    y = np.array([lab for _ in range(3) for (_, _, lab) in corners])
+    return X, y
+
+
+def anim_perceptron_xor() -> None:
+    """GIF: the same rule on a cloud around the XOR corners: the boundary turns epoch after epoch and the mistakes
+    at the end of each epoch never reach 0."""
+    from wb import anim
+
+    X, y = _xor_cloud()
+    epochs = 8
+    records, _ = _updates(X, y, epochs)
+    ends = []                                                # mistakes of the boundary at the end of each epoch
+    for e in range(1, epochs + 1):
+        last = [r for r in records if r[0] == e][-1]
+        ends.append(int(np.sum(np.where(X @ last[4] + last[5] > 0, 1, -1) != y)))
+    shown = list(range(0, len(records), 4))
+    if shown[-1] != len(records) - 1:
+        shown.append(len(records) - 1)
+    xlim, ylim = (-0.45, 1.45), (-0.45, 1.45)
+
+    def setup(fig):
+        fig.set_layout_engine("none")
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.0], wspace=0.3, left=0.07, right=0.985, top=0.76,
+                              bottom=0.13)
+        return [fig.add_subplot(gs[0]), fig.add_subplot(gs[1])]
+
+    def draw(axes, t):
+        ax, bx = axes
+        k = shown[t]
+        last_frame = t == len(shown) - 1
+        epoch, i = records[k][0], records[k][1]
+        for text in list(ax.figure.texts):
+            text.remove()
+        for back, alpha in ((3, 0.18), (2, 0.28), (1, 0.4)):          # the trail of the previous boundaries
+            j = k - 4 * back
+            if j >= 0:
+                _line(ax, records[j][4], records[j][5], xlim, color=wbplot.TEXT_MUTED, lw=1.0, alpha=alpha + 0.2)
+        _line(ax, records[k][4], records[k][5], xlim, color=wbplot.TEXT, lw=2.2)
+        ax.scatter(*X[y > 0].T, s=50, color=POS, edgecolor="black", zorder=3, label="classe $+1$")
+        ax.scatter(*X[y < 0].T, s=50, color=NEG, edgecolor="black", marker="s", zorder=3, label="classe $-1$")
+        if not last_frame:
+            ax.scatter(*X[i], s=300, facecolor="none", edgecolor=wbplot.TEXT, lw=2.0, zorder=4)
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
+        ax.set_aspect("equal")
+        ax.set_xticks([0, 1])
+        ax.set_yticks([0, 1])
+        ax.set_xlabel("$x_1$", fontsize=9)
+        ax.set_ylabel("$x_2$", fontsize=9)
+        ax.legend(fontsize=7.5, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
+        # right: the mistakes at the end of each finished epoch
+        done = epochs if last_frame else epoch - 1
+        bx.bar(range(1, done + 1), ends[:done], color=C[1], width=0.6)
+        bx.axhline(0, color=wbplot.TEXT, lw=1.0)
+        bx.set_xlim(0.3, epochs + 0.7)
+        bx.set_ylim(0, 12)
+        bx.set_xticks(range(1, epochs + 1))
+        bx.set_xlabel("epoch", fontsize=9)
+        bx.set_ylabel("erreurs en fin d'epoch (sur 12)", fontsize=9)
+        bx.tick_params(labelsize=8)
+        bx.set_title("jamais 0", fontsize=9.5)
+        if last_frame:
+            what = f"après {epochs} epochs, toujours des erreurs : sans max_iter, la règle tournerait sans fin"
+        else:
+            what = f"epoch {epoch} · le point entouré était mal classé : la frontière bouge encore"
+        ax.figure.text(0.012, 0.955, what, fontsize=9.6, ha="left", va="center")
+        ax.figure.text(0.012, 0.885, f"mises à jour : {k + 1:3d}", fontsize=10.5, ha="left", va="center",
+                       family="monospace", weight="bold")
+
+    anim.gif(OUT / "anim_perceptron_xor.gif", draw, frames=len(shown), fps=4, hold_last=2.0, size=(720, 360),
+             setup=setup)
+    print(f"    XOR cloud: {len(records)} updates in {epochs} epochs, mistakes at the end of each epoch {ends}")
+
+
+# ---------------------------------------------------------------------------- 9. images of the flashcards
+def anki_xor() -> None:
+    """Card image: four corners in two colours, no title (which gate? can one neuron do it?)."""
+    corners = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+    labels = [0, 1, 1, 0]
+    fig, ax = plt.subplots(figsize=(3.6, 3.4))
+    for (x1, x2), label in zip(corners, labels):
+        ax.scatter(x1, x2, s=300, color=POS if label else NEG, edgecolor="black", zorder=3,
+                   marker="o" if label else "s")
+        ax.text(x1 + 0.1, x2 + 0.1, str(label), fontsize=12, zorder=4)
+    ax.set_xlim(-0.4, 1.4)
+    ax.set_ylim(-0.4, 1.4)
+    ax.set_aspect("equal")
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
+    ax.set_xlabel("$x_1$")
+    ax.set_ylabel("$x_2$")
+    save(fig, "anki_xor.png")
+
+
+def anki_errors() -> None:
+    """Card image: the mistakes per epoch of the 12 points of apprentissage.png, and of the same points with one
+    label flipped; the curves are named (a) and (b), the legend says nothing."""
+    X, y = _learning_data()
+    _, errors = _train(X, y, 100)
+    flipped = y.copy()
+    flipped[6] = 1.0
+    _, errors_flipped = _train(X, flipped, 14)
+    fig, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(range(1, len(errors_flipped) + 1), errors_flipped, marker="s", color=NEG, ms=4)
+    ax.plot(range(1, len(errors) + 1), errors, marker="o", color=POS)
+    ax.text(len(errors) + 0.3, errors[-1] + 0.25, "(a)", color=POS, fontsize=11, weight="bold")
+    ax.text(len(errors_flipped) + 0.3, errors_flipped[-1], "(b)", color=NEG, fontsize=11, weight="bold", va="center")
+    ax.set_xlim(0.5, len(errors_flipped) + 1.6)
+    ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("corrections dans l'epoch")
+    ax.grid(alpha=0.3)
+    save(fig, "anki_erreurs.png")
+
+
 def main() -> int:
     print(f"Figures of chapter 10 -> {OUT.relative_to(ROOT)}")
     fig_neuron()
@@ -393,6 +669,10 @@ def main() -> int:
     fig_activations()
     fig_layer()
     fig_timeline()
+    anim_perceptron()
+    anim_perceptron_xor()
+    anki_xor()
+    anki_errors()
     return 0
 
 

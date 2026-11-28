@@ -446,22 +446,22 @@
   {
    "id": "8.R3",
    "type": "🔁",
-   "title": "Généralisation : définition et exemple",
+   "title": "Le seuil de moindre coût, sa valeur et son jeu",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
    "thread": "—",
    "file": "02",
    "prereq": [
-    "1"
+    "7"
    ],
    "covers": [
-    "8.2.1"
+    "8.4"
    ],
    "tracks": [
     "rapide"
    ],
-   "check": "manual"
+   "check": "wb.check"
   },
   {
    "id": "8.1",
@@ -757,7 +757,7 @@
   {
    "id": "8.15",
    "type": "🎨",
-   "title": "Reproduire la figure 8.13 : la rotation des folds",
+   "title": "Dessiner la rotation des folds",
    "stars": 2,
    "minutes": 20,
    "gpu": false,
@@ -936,8 +936,8 @@
    "id": "8.23",
    "type": "🔬",
    "title": "Variabilité de l'évaluation : hold-out répétés contre k-fold",
-   "stars": 3,
-   "minutes": 40,
+   "stars": 2,
+   "minutes": 25,
    "gpu": false,
    "thread": "Penguins",
    "file": "03",
@@ -984,8 +984,8 @@
    "id": "8.25",
    "type": "🔬",
    "title": "Sélectionner des features avant la validation croisée : 90 % sur du bruit",
-   "stars": 3,
-   "minutes": 40,
+   "stars": 2,
+   "minutes": 25,
    "gpu": false,
    "thread": "synth",
    "file": "03",
@@ -1049,6 +1049,29 @@
     "code"
    ],
    "check": "manual"
+  },
+  {
+   "id": "8.28",
+   "type": "🔬",
+   "title": "Le détective des fuites : six extraits de code",
+   "stars": 2,
+   "minutes": 20,
+   "optional": true,
+   "optional_why": "échauffement avant 🐛 8.24 : six extraits à lire, la ligne coupable de chaque fuite (✏️ 8.3 couvre déjà ces fuites sur papier)",
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "8.3"
+   ],
+   "covers": [
+    "8.3",
+    "8.5"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
   },
   {
    "id": "8.E1",
@@ -1236,8 +1259,7 @@
  ],
  "recall_from": [
   "7",
-  "5",
-  "1"
+  "5"
  ],
  "interview_themes": [
   "Rôle des jeux d'entraînement, de validation et de test",
@@ -1247,7 +1269,7 @@
   "Stratification"
  ],
  "pro_skill": "Écrire ses propres tests unitaires pytest (propriétés d'un découpage)",
- "flashcards": 22,
+ "flashcards": 19,
  "reading_minutes": 130,
  "generation_sessions": 1,
  "notes": "Ajouts à l'esquisse mylearn : clone() (nécessaire à cross_val_score ; c'est aussi la meilleure justification de la règle « __init__ ne fait que stocker les hyperparamètres ») ; cross_val_score accepte cv entier ou liste de paires d'indices (ce qui évite un paramètre stratify et permet de passer stratified_kfold_indices). Contrat inter-chapitres à signaler : avec scoring=None, cross_val_score appelle estimator.score ; tous les estimateurs mylearn à partir de la partie II exposent donc score (accuracy pour les classifieurs, R² pour les régresseurs) — à imposer aussi aux classes des ch. 13-14. Stratification absente du livre mais indispensable (Penguins déséquilibré, 🏆) : introduite localement. Deux modèles seulement sont disponibles à ce stade : NearestCentroid (ch. 7) et un estimateur maison PolyFit (np.polyfit) écrit dans le notebook pour avoir un hyperparamètre (le degré) ; il annonce le ch. 9. 📈 placé dans le 02 (boîtes à moustaches fournies). ⚠️ à écrire dans la fiche : le livre dit au §8.2 de continuer l'entraînement tant que le score « sur les données de test » s'améliore — c'est la validation qu'il faut surveiller ; au §8.5.1, « folds 2 through 4 » est une coquille (2 à 5). 🏆 calibré à la génération (session 18) : la cible est le sexe du manchot (l'espèce est trop facile : toute paire qui contient la longueur du bec dépasse 0,94 sur le test) ; objectif : accuracy ≥ 0,90 sur le test du ch. 1, révélé une seule fois par session, et ≥ 0,86 en moyenne sur 20 autres découpages (la méthode doit tenir, pas seulement le choix) ; choisir sur l'accuracy d'entraînement échoue (0,81), une validation croisée stratifiée réussit (0,91 et 0,876). 🔬 « 90 % sur du bruit » : n = 60, p = 1000 features gaussiennes, labels aléatoires, sélection des k features les plus corrélées avant/dans la validation croisée (k = 20 vérifié : 0,900 contre 0,433 ; courbe pour k de 5 à 100). Relecture indépendante (session 2) : ajout du 🔬 8.26 (test par permutation, p-valeur, bootstrap apparié) et 💼 8.E2 réorienté sur la p-valeur (8.E2 recoupait 12.E1) ; 8.25 reste la seule expérience « sélection de features sur du bruit » avec 15.24, qui la refait avec un Pipeline. Session 18 : 🐛 8.24 prend l'île comme cible (une étude « trop belle » avec quatre fuites, dont une augmentation de données faite avant le découpage) ; le coefficient R² est introduit localement (encadré 🧮 avant 8.16) ; 🔮 8.12 et 8.17 vérifient leurs prédictions avec wb.check."
