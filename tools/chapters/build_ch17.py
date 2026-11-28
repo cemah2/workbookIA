@@ -2015,7 +2015,7 @@ wb.check("17.19d", negative_19)'''
 _MEASURED_19 = {
     "sharp_19": "bool(table_19[0.5].max() > 0.9)",
     "flat_19": "bool(table_19[5.0].min() > 0.1)",
-    "half_19": ("first_half_19", 'lambda v: "ABCDEF"[TEMPERATURES_19.index(v)]'),
+    "half_19": ('f"T = {first_half_19:g}".replace(".", ",")', '"ABCDEF"[TEMPERATURES_19.index(first_half_19)]'),
     "negative_19": "int(np.argmax(table_19[-1.0]))",
 }
 _EX19 = _BY_ID["17.19"]

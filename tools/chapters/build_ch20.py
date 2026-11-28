@@ -6,12 +6,14 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/ch20_deep_learning/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3, of the ✏️ paper exercises
+Part 0 (at the end of the notebook) checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3, of the ✏️ paper exercises
 20.1 to 20.4, 20.6 and 20.7 and of the 🧮 estimate 20.9 (02_exercices.md). The proofs ∂ 20.5 and 20.8, the
 reflection (🗣️ 20.10, ⚖️ 20.11, 📄 20.12) and the interview are corrected with 05_solutions.md.
-Parts A to D (exercises 20.13 to 20.31): first PyTorch tensors and autograd, the library
-mylearn.nn.regularization, modules, data loaders and the layers of the book, a complete PyTorch training loop with
-its bugs, curves and checkpoints, and the regularization experiments on Fashion-MNIST.
+Parts A to D (exercises 20.13 to 20.32): first PyTorch tensors and autograd, the library
+mylearn.nn.regularization, modules, data loaders and the table of layers, a complete PyTorch training loop with
+its bugs, the gradients layer by layer, curves and checkpoints, and the regularization experiments on Fashion-MNIST.
+V5 (session 80): a mise en bouche, the batchnorm / layer norm manipulation (norm_ch20.py), 🔬 20.32, part 0 at
+the end (see the section « V5 »).
 """
 
 from __future__ import annotations
@@ -21,7 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, exercise_cells, guarded, md, paper_cells,  # noqa: E402
+                         part_cells, setup_cell, write_notebook)
 
 CHAPTER = "20"
 FOLDER = "chapitres/ch20_deep_learning"
@@ -80,7 +83,7 @@ PAPER = [
         ("a", TF, "True",
          r'''mistakes={"relis le §20.2 de la fiche : quel est l'usage le plus courant ?": False}'''),
         ("b", TF, "False",
-         r'''mistakes={"le livre signale que certains auteurs réservent « machine learning » aux méthodes sans réseaux": True}'''),
+         r'''mistakes={"relis le §20.2 : certains auteurs réservent « machine learning » aux méthodes sans réseaux": True}'''),
         ("c", LETTER, '"C"',
          r'''mistakes={"un MLP à deux couches cachées est une pile de couches": "A",
           "un réseau de convolution est un réseau de neurones à plusieurs couches": "B",
@@ -106,7 +109,7 @@ PAPER = [
           "la bonne forme, mais écris-la entre parenthèses, comme un tuple : (3, 28, 28)": "[3, 28, 28]",
           "c'est le même tuple, mais écris-le sans la virgule finale, comme PyTorch l'affiche : (3, 28, 28)": "(3, 28, 28,)"}'''),
         ("d", TF, "True",
-         r'''mistakes={"relis la définition du livre (§20.2.1) : un tenseur est-il « troué » ?": False}'''),
+         r'''mistakes={"relis la définition du §20.2.1 : un tenseur est-il « troué » ?": False}'''),
         ("e", LETTER, '"B"',
          r'''mistakes={"float64 est le type par défaut de NumPy, pas de PyTorch": "A",
           "1.0 est un réel : un tenseur d'entiers viendrait de torch.tensor([1, 2])": "C",
@@ -122,7 +125,7 @@ PAPER = [
           "seules les couches entre l'entrée et la sortie sont cachées : la sortie n'en est pas une": 3,
           "784 → 256 → 128 → 10 : combien de couches entre l'entrée et la sortie ?": 1}'''),
         ("d", LETTER, '"B"',
-         r'''mistakes={"le livre dessine les entrées en bas : où est le haut ?": "A",
+         r'''mistakes={"on dessine les entrées en bas : où est le haut ?": "A",
           "« plus haute » parle de position dans la pile, pas de taille": "C",
           "toutes les couches sont entraînées en même temps": "D"}'''),
     ]),
@@ -140,7 +143,7 @@ PAPER = [
     ]),
     Paper("20.Q5", "Vrai ou faux : le dropout tire ses neurones une fois par epoch", [
         ("a", TF, "False",
-         r'''mistakes={"c'est ce que dit le livre ; relis l'encadré « Le livre, corrigé » du §20.4.3": True}'''),
+         r'''mistakes={"relis le piège classique du §20.4.3 : un nouveau masque à chaque passe avant": True}'''),
         ("b", "a whole number", "500",
          r'''mistakes={"un nouveau masque à chaque passe avant, donc à chaque mini-batch": 1}'''),
         ("c", "a number", "1 / (1 - 0.2)",
@@ -152,7 +155,7 @@ PAPER = [
     ]),
     Paper("20.Q6", "Vrai ou faux : la batchnorm n'a aucun paramètre", [
         ("a", TF, "False",
-         r'''mistakes={"c'est ce que dit le livre ; relis l'encadré « Le livre, corrigé » du §20.4.4": True}'''),
+         r'''mistakes={"relis le piège classique du §20.4.4 : γ et β sont appris par la rétropropagation": True}'''),
         ("b", "a whole number", "2 * 64",
          r'''mistakes={"γ ET β : deux paramètres par feature": 64,
           "les statistiques glissantes ne sont pas apprises par la rétropropagation": 4 * 64}'''),
@@ -175,7 +178,7 @@ PAPER = [
     ]),
     Paper("20.Q8", "Récurrence n'est pas récursion", [
         ("a", TF, "False",
-         r'''mistakes={"relis le §20.4.7 : le livre insiste sur la différence": True}'''),
+         r'''mistakes={"relis le §20.4.5 à 20.4.7 : c'est un faux ami": True}'''),
         ("b", LETTER, '"B"',
          r'''mistakes={"une photo se classe d'un coup, sans ce qui précède": "A",
           "les features d'une maison arrivent toutes ensemble": "C",
@@ -201,7 +204,7 @@ PAPER = [
         ("b", "a whole number", "3", r'''mistakes={"le pooling et l'aplatissement ne sont pas des couches denses": 5}'''),
         ("c", "a whole number", "1000", r'''mistakes={"relis le §20.6 : le nombre de classes d'ImageNet utilisées au concours": 100}'''),
         ("d", LETTER, '"B"',
-         r'''mistakes={"relis l'encadré « Le livre, corrigé » du §20.6 : quelle erreur le concours mesure-t-il ?": "A",
+         r'''mistakes={"relis le piège classique du §20.6 : quelle erreur le concours mesure-t-il ?": "A",
           "le concours mesure l'erreur sur des images qui ne servent pas à l'entraînement": "C",
           "c'est une accuracy, pas une precision": "D"}'''),
         ("e", TF, "False",
@@ -213,10 +216,10 @@ PAPER = [
           "on règle le learning rate une fois le réseau choisi": "C",
           "un grand réseau sur des données qu'on n'a pas regardées fait perdre du temps": "D"}'''),
         ("b", LETTER, '"C"',
-         r'''mistakes={"relis le §20.7 : le livre nomme un hyperparamètre de l'optimiseur": "A",
-          "la taille des mini-batches compte, mais le livre en nomme un autre": "B",
+         r'''mistakes={"relis le §20.7 : c'est un hyperparamètre de l'optimiseur": "A",
+          "la taille des mini-batches compte, mais le §20.7 en nomme un autre": "B",
           "une graine ne s'optimise pas": "D"}'''),
-        ("c", TF, "False", r'''mistakes={"relis le §20.7 : le livre parle d'expérience et d'essais": True}'''),
+        ("c", TF, "False", r'''mistakes={"relis le §20.7 : on parle d'expérience et d'essais": True}'''),
         ("d", LETTER, '"B"',
          r'''mistakes={"un MLP est fait de couches denses": "A", "un RNN est fait de couches récurrentes": "C",
           "un GAN est une association de deux réseaux (ch. 27)": "D"}'''),
@@ -1003,7 +1006,7 @@ Puis exécute l'expérience : elle affiche, pour chaque couche, la forme d'entr�
 
     Ex("20.15", "📦", 2, 20, "Autograd : retrouver les gradients du réseau minuscule du ch. 18",
        "faire calculer par PyTorch les gradients que tu as calculés à la main au ch. 18, et comprendre leur rangement.",
-       "Ex 20.13 · ✏️ 18.4 · fiche, section PyTorch en pratique (l'autograd) et §20.4.1", tracks="R, M, C",
+       "Ex 20.13 · ✏️ 18.4 · fiche §20.9 (l'autograd) et §20.4.1", tracks="R, M, C",
        body=r"""Le réseau minuscule de ✏️ 18.4 : deux entrées, deux neurones cachés, deux sorties, sans biais ni activation ; l'exemple `X_15` $= (1, 2)$, son label `Y_15` $= (1, 0)$, les poids `W1_15` et `W2_15` (une ligne par neurone de départ) et la loss $L = \frac12\sum (\hat y - y)^2$.
 - Écris `tiny_loss_15(w1, w2)`, qui rend cette loss pour deux tenseurs de poids, avec des opérations **torch** seulement (`@`, `**`, `.sum()`) : la vérification crée `w1` et `w2` avec `requires_grad=True`, appelle ta fonction puis `backward()`.
 - Écris la classe `Tiny15(nn.Module)`, le même réseau avec deux couches `nn.Linear(2, 2, bias=False, dtype=torch.float64)`, rangées dans les attributs `hidden` et `out` ; la vérification y copie les poids de 18.4 (transposés : `nn.Linear` range ses poids en `(n_out, n_in)`).
@@ -1050,7 +1053,7 @@ Dans tes notes : pourquoi la passe arrière doit-elle utiliser le **même** masq
 
     Ex("20.17", "🔨", 2, 30, "layer_norm, l2_penalty et EarlyStopping",
        "écrire la layer norm, la pénalité L2 et un early stopping réutilisable avec ou sans PyTorch.",
-       "ch. 9 (early stopping, régularisation L2) · ch. 18 · ✏️ 20.7 · fiche §20.4.8, section sur la régularisation",
+       "ch. 9 (early stopping, régularisation L2) · ch. 18 · ✏️ 20.7 · fiche §20.4.8, §20.10",
        thread="synthétique", tracks="R, M, C", mylearn="nn/regularization.py",
        body=mylearn_howto() + "\n\n" + COMMON_CONTRACT + r"""
 
@@ -1251,10 +1254,10 @@ wb.record("20.19b", last_19, mistakes={"le dernier mini-batch contient ce qui re
 wb.record("20.19c", dropped_19, mistakes={"drop_last=True jette le dernier mini-batch incomplet": 16})'''
 
 # ---- 20.20 -----------------------------------------------------------------
-GIVEN_20 = r'''IMAGE_20 = torch.arange(20.0).reshape(1, 1, 5, 4) / 10      # one image of 5 x 4 pixels, one channel (figure 20.10)
+GIVEN_20 = r'''IMAGE_20 = torch.arange(20.0).reshape(1, 1, 5, 4) / 10      # one image of 5 x 4 pixels, one channel
 X_20, _ = wb.datasets.load_mnist("train", n=64, normalize=True)
 BATCH_20 = torch.from_numpy(X_20).unsqueeze(1)                 # (64, 1, 28, 28)
-SMALL_20 = torch.tensor([[[[1.0, 3.0, 2.0, 0.0], [5.0, 4.0, 1.0, 1.0], [0.0, 2.0, 6.0, 8.0], [1.0, 1.0, 3.0, 2.0]]]])   # 4 x 4 (figure 20.11)
+SMALL_20 = torch.tensor([[[[1.0, 3.0, 2.0, 0.0], [5.0, 4.0, 1.0, 1.0], [0.0, 2.0, 6.0, 8.0], [1.0, 1.0, 3.0, 2.0]]]])   # 4 x 4
 print("IMAGE_20", tuple(IMAGE_20.shape), "· BATCH_20", tuple(BATCH_20.shape), "· SMALL_20", tuple(SMALL_20.shape))'''
 
 TODO_20 = r'''conv_20 = ...      # a convolution with 2 filters of 3 x 3 on 1 channel, with a zero-padding of 1 pixel
@@ -1329,7 +1332,7 @@ CHECK_20 = r'''with checked("20.20"):
         print(f"❌ Ex 20.20 : conv_20 doit être une couche nn.Conv2d, reçu {type(conv_20).__name__}.")
     else:
         out_20 = conv_20(IMAGE_20)
-        verdict("20.20", tuple(out_20.shape) == (1, 2, 5, 4), "la convolution de la figure 20.10 : (1, 1, 5, 4) -> (1, 2, 5, 4), une image par filtre, de la taille de l'entrée.",
+        verdict("20.20", tuple(out_20.shape) == (1, 2, 5, 4), "la convolution de l'image 5 × 4 : (1, 1, 5, 4) -> (1, 2, 5, 4), une image par filtre, de la taille de l'entrée.",
                 f"conv_20(IMAGE_20) a la forme {tuple(out_20.shape)} : attendu (1, 2, 5, 4), 2 filtres et un padding de 1 qui garde 5 x 4.")
         print(f"conv_20 : {n_params(conv_20)} parameters (weight {tuple(conv_20.weight.shape)}, bias {tuple(conv_20.bias.shape)})")
 with checked("20.20"):
@@ -1391,7 +1394,7 @@ def plan_21(model, x):
 
 
 def draw_plan_21(plan):
-    """Draw the plan as in figure 20.17 of the book: one box per layer, from left to right, with one colour per kind of
+    """Draw the plan of the network: one box per layer, from left to right, with one colour per kind of
     layer (convolution, ReLU, pooling, flatten, dense, dropout) and the output size written in the box. Returns the
     matplotlib Figure."""
     raise NotImplementedError("draw_plan_21")
@@ -1428,7 +1431,7 @@ def plan_21(model, x):
 
 
 def draw_plan_21(plan):
-    """Draw the plan as in figure 20.17 of the book: one box per layer, from left to right, with one colour per kind of
+    """Draw the plan of the network: one box per layer, from left to right, with one colour per kind of
     layer (convolution, ReLU, pooling, flatten, dense, dropout) and the output size written in the box. Returns the
     matplotlib Figure."""
     colours = {"Conv2d": "#4C72B0", "ReLU": "#DDDDDD", "MaxPool2d": "#DD8452", "Flatten": "#937860", "Linear": "#55A868",
@@ -1538,16 +1541,16 @@ else:
 
 PART_B = Part("B", "Des modules, des données, le zoo des couches, et ta batchnorm",
               "Écrire ta première classe `nn.Module` (20.18), un `Dataset` et un `DataLoader` (20.19), essayer les couches "
-              "du tour d'horizon du livre (20.20), reconstruire VGG16 et dessiner son plan (20.21), puis écrire la "
+              "du tableau des couches (20.20), reconstruire VGG16 et dessiner son plan (20.21, facultatif), puis écrire la "
               "batchnorm de ta librairie, passe avant et passe arrière (20.22).",
               exercises=[
     Ex("20.18", "📦", 2, 25, "Écrire sa classe nn.Module et compter ses paramètres",
        "écrire un perceptron multicouche comme une classe nn.Module, et compter ses paramètres.",
        "Ex 20.15 · ch. 16 (compter les paramètres d'une couche dense) · 0A (classes, héritage) · fiche §20.4.1, §20.4.2, "
-       "section PyTorch en pratique", thread="MNIST", tracks="R, M, C",
+       "§20.9", thread="MNIST", tracks="R, M, C",
        body=r"""Écris la classe `MLP18(nn.Module)` : son `__init__(self, sizes)` appelle `super().__init__()`, puis range dans `self.layers` un `nn.ModuleList` de couches `nn.Linear` de tailles `sizes[0] -> sizes[1] -> ... -> sizes[-1]` ; sa méthode `forward(x)` aplatit d'abord l'entrée (`nn.Flatten()`, qui garde la dimension des exemples), puis applique les couches, avec une ReLU après chacune **sauf la dernière**, qui rend les logits. Puis compte, avec ton code (`n_params`, fourni, ou `sum(p.numel() for p in model.parameters())`) :
-a) `params_222_18` : les paramètres de `MLP18([2, 2, 2])`, le premier réseau de la figure 20.15 du livre ;
-b) `params_2432_18` : ceux de `MLP18([2, 4, 3, 2])`, le réseau de la figure 20.16 ;
+a) `params_222_18` : les paramètres de `MLP18([2, 2, 2])`, le premier réseau du §20.6 ;
+b) `params_2432_18` : ceux de `MLP18([2, 4, 3, 2])`, le second ;
 c) `params_mnist_18` : ceux de `MLP18([784, 128, 64, 10])`, un classifieur MNIST.
 
 La vérification contrôle l'héritage, le `nn.ModuleList`, les tailles des couches, la forme des sorties sur un mini-batch MNIST `(64, 1, 28, 28)`, l'absence de softmax et l'ordre des couches, puis tes trois nombres.
@@ -1563,7 +1566,7 @@ Dans tes notes : que se passe-t-il si tu ranges les couches dans une liste Pytho
 
     Ex("20.19", "📦", 2, 25, "Dataset et DataLoader : MNIST en mini-batches",
        "écrire un Dataset et le parcourir en mini-batches mélangés et reproductibles.",
-       "Ex 20.13 · 0A (méthodes spéciales `__len__` et `__getitem__`) · fiche §20.3.1, section PyTorch en pratique",
+       "Ex 20.13 · 0A (méthodes spéciales `__len__` et `__getitem__`) · fiche §20.3.1, §20.9",
        thread="MNIST", tracks="R, M, C",
        body=r"""Écris la classe `MNISTData19(Dataset)`, qui garde 1 000 images MNIST (`X_19`, en `uint8`) et leurs labels : `len(dataset)` rend le nombre d'images, et `dataset[i]` le couple `(image, label)`, où `image` est un tenseur `float32` de forme `(1, 28, 28)` (les pixels divisés par 255) et `label` un tenseur 0-D `int64`. Écris aussi `make_loader_19(dataset, seed, drop_last=False)`, qui rend un `DataLoader` de mini-batches de 64, **mélangés à chaque epoch** par un générateur `torch.Generator().manual_seed(seed)`. Puis, avec ton code :
 a) `n_batches_19` : le nombre de mini-batches d'une epoch sur les 1 000 images ;
@@ -1581,11 +1584,11 @@ Dans tes notes : pourquoi convertir l'image dans `__getitem__` plutôt qu'une fo
             "tirée différemment à chaque epoch."),
 
     Ex("20.20", "📦", 2, 30, "Zoo des couches : convolution, pooling, récurrente, utilitaires, bruit",
-       "construire et essayer dans PyTorch les couches du tour d'horizon du livre, et suivre les formes.",
+       "construire et essayer dans PyTorch les couches du tableau du §20.4.5, et suivre les formes.",
        "Ex 20.14 · Ex 20.18 · fiche §20.4.5 à §20.4.8, §20.5", thread="MNIST", tracks="C",
-       body=r"""Le tour d'horizon du livre, en PyTorch. Définis :
-- `conv_20` : une convolution de 2 filtres 3 × 3 sur un canal, avec un zero-padding de 1 pixel (figure 20.10 du livre : une image de 5 × 4 pixels, `IMAGE_20`) ;
-- `max_20` et `avg_20` : le max pooling et le pooling moyen 2 × 2 du petit tenseur `SMALL_20` de 4 × 4 (figure 20.11) ;
+       body=r"""Le tableau des couches, en PyTorch. Définis :
+- `conv_20` : une convolution de 2 filtres 3 × 3 sur un canal, avec un zero-padding de 1 pixel (sur une image de 5 × 4 pixels, `IMAGE_20`) ;
+- `max_20` et `avg_20` : le max pooling et le pooling moyen 2 × 2 du petit tenseur `SMALL_20` de 4 × 4 ;
 - la classe `Noise20(nn.Module)`, une couche de bruit : elle ajoute $\sigma\,\mathcal N(0, 1)$ à son entrée **en entraînement seulement** (`self.training`), et rend son entrée en évaluation ; PyTorch n'en a pas de toute faite ;
 - la classe `Zoo20(nn.Module)` : une convolution (1 → 8 canaux, 3 × 3, padding 1), une ReLU, un max pooling 2 × 2, une convolution (8 → 16, 3 × 3, padding 1), une ReLU, un max pooling 2 × 2, ta couche de bruit ($\sigma = 0{,}1$), un aplatissement et une couche dense vers 10 logits ;
 - `rnn_20` : une couche `nn.RNN` qui lit les 28 lignes d'une image MNIST comme une séquence de 28 pas de 28 valeurs, avec un état de 32 valeurs (`batch_first=True`).
@@ -1600,13 +1603,13 @@ Dans tes notes : dans le tableau de `Zoo20`, quelles couches ont des paramètres
             "met deux) : $896 + 1\\,024 + 64 = 1\\,984$. À chaque pas, elle combine la ligne lue et son état, et produit un "
             "nouvel état : la sortie empile les 28 états successifs (ch. 22)."),
 
-    Ex("20.21", "🎨", 2, 30, "Reproduire la figure 20.17 : le plan de VGG16 couche par couche",
-       "reconstruire VGG16 couche par couche, suivre les formes, et dessiner son plan comme la figure 20.17 du livre.",
+    Ex("20.21", "🎨", 2, 30, "Le plan de VGG16 couche par couche",
+       "reconstruire VGG16 couche par couche, suivre les formes, et dessiner son plan, une boîte par couche.",
        "Ex 20.18 · ✏️ 20.6 · fiche §20.5, §20.6", tracks="C",
        body=r"""Écris :
 - `make_vgg16_21()` : VGG16 pour des images de 3 × 224 × 224, un `nn.Sequential` de ses 13 convolutions 3 × 3 (padding 1, chacune suivie d'une ReLU) en 5 blocs, chaque bloc fini par un max pooling 2 × 2, puis un aplatissement et ses 3 couches denses (avec ReLU et dropout de 0,5 entre elles) : la docstring donne la liste ;
 - `plan_21(model, x)` : la liste des `(nom de la couche, forme de sortie)`, couche par couche, pour l'entrée `x` (le nom : `type(layer).__name__`) ;
-- `draw_plan_21(plan)` : le plan dessiné comme la figure 20.17 : une boîte par couche, de gauche à droite, une couleur par sorte de couche, et la taille de sortie écrite dans la boîte ; elle rend la `Figure` matplotlib.
+- `draw_plan_21(plan)` : le plan dessiné : une boîte par couche, de gauche à droite, une couleur par sorte de couche, et la taille de sortie écrite dans la boîte ; elle rend la `Figure` matplotlib.
 
 Puis, avec ton code :
 a) `block3_21` : la forme de sortie du 3ᵉ max pooling, en chaîne (comme `"(1, 2, 3)"`) ;
@@ -1614,7 +1617,7 @@ b) `share_21` : la part des paramètres de VGG16 dans sa **première** couche de
 
 La vérification compare ton nombre de paramètres à celui de `torchvision.models.vgg16` (construit sans ses poids), contrôle les couches, le plan et la figure, et mesure la durée d'une passe avant sur une image (de quelques dixièmes de seconde sur CPU : VGG16 fait environ 15 milliards de multiplications-additions par image). VGG16 occupe 553 Mo de mémoire : la cellule le libère à la fin.
 
-Dans tes notes : sur ta figure, où la taille des images diminue-t-elle, et où le nombre de canaux augmente-t-il ? Comment le livre et ta figure représentent-ils l'aplatissement ? Qu'est-ce que la figure ne montre pas (pense aux paramètres de chaque couche) ?""",
+Dans tes notes : sur ta figure, où la taille des images diminue-t-elle, et où le nombre de canaux augmente-t-il ? Comment ta figure représente-t-elle l'aplatissement ? Qu'est-ce que la figure ne montre pas (pense aux paramètres de chaque couche) ?""",
        todo=TODO_21, check=CHECK_21, solution=SOLUTION_21 + "\n" + CHECK_21, record=RECORD_21,
        note="La largeur est divisée par 2 à chaque max pooling (224 → 112 → 56 → 28 → 14 → 7), jamais par les "
             "convolutions (padding 1) ; le nombre de canaux double au début de chaque bloc, de 64 à 512. L'aplatissement "
@@ -2219,7 +2222,7 @@ PART_C = Part("C", "La boucle d'entraînement, ses bugs, ses courbes, et ce qu'o
               exercises=[
     Ex("20.23", "📦", 3, 45, "La boucle d'entraînement PyTorch complète sur MNIST",
        "écrire une epoch d'entraînement et une évaluation PyTorch, avec les modes train et eval et le device, et entraîner un MLP sur MNIST.",
-       "Ex 20.18 · Ex 20.19 · ch. 19 (optimiseurs) · fiche §20.3.2, §20.7, section PyTorch en pratique (la boucle)",
+       "Ex 20.18 · Ex 20.19 · ch. 19 (optimiseurs) · fiche §20.3.2, §20.7, §20.9 (la boucle)",
        thread="MNIST", tracks="R, M, C",
        body=r"""Écris les deux fonctions de toute boucle d'entraînement :
 - `train_one_epoch_23(model, loader, loss_fn, optimizer, device)` : met le modèle en mode entraînement, puis, pour chaque mini-batch de `loader`, envoie `X` et `y` sur `device`, fait **une** passe avant, calcule la loss, puis `optimizer.zero_grad()`, `loss.backward()` et `optimizer.step()` ; elle rend la loss moyenne de l'epoch **par exemple** (chaque loss de mini-batch pondérée par son nombre d'exemples), en `float` Python ;
@@ -2241,7 +2244,7 @@ Dans tes notes : pourquoi la loss d'entraînement de la première epoch est-elle
 
     Ex("20.24", "🐛", 2, 30, "Chasse aux bugs PyTorch : cinq erreurs classiques",
        "trouver et corriger cinq erreurs classiques d'une boucle PyTorch, chacune à son symptôme.",
-       "Ex 20.23 · fiche, section PyTorch en pratique et tableau des pièges", thread="MNIST", tracks="R, C",
+       "Ex 20.23 · fiche §20.9 et tableau des pièges", thread="MNIST", tracks="R, C",
        body=r"""Un collègue a écrit ce code pour entraîner un MLP sur MNIST : la classe `Net24`, une epoch d'entraînement `train_epoch_24` et une évaluation `evaluate_24`. Il contient **cinq** erreurs classiques. Corrige-les dans la cellule (garde les noms et les signatures), sans réécrire ce qui est juste.
 
 La vérification les cherche dans l'ordre où elles se masquent, une par point, et ne passe à un point que si les précédents sont réparés : 1, la forme de ce que rend le réseau ; 2, ce que rend sa dernière couche ; 3, le gradient utilisé à chaque pas (sur un petit modèle) ; 4, le type de ce que rend `train_epoch_24` ; 5, l'évaluation d'un modèle qui a du dropout. Quand les cinq passent, elle entraîne `Net24` une epoch et mesure son accuracy.
@@ -2258,7 +2261,7 @@ Dans tes notes : pour chaque erreur, le symptôme qu'elle aurait produit dans un
 
     Ex("20.25", "📈", 2, 20, "Courbes train/validation : overfitting, eval() oublié, fuite",
        "reconnaître sur des courbes d'entraînement et de validation l'overfitting, une fuite, un eval() oublié, l'underfitting et l'effet du dropout.",
-       "ch. 9 (overfitting, early stopping) · 🧠 20.Q11 · fiche §20.4.3, sections PyTorch en pratique et régulariser un réseau",
+       "ch. 9 (overfitting, early stopping) · 🧠 20.Q11 · fiche §20.4.3, §20.9 et §20.10",
        thread="Fashion-MNIST", tracks="R, M",
        body=r"""Cinq entraînements d'un classifieur sur Fashion-MNIST (10 classes ; les courbes sont fabriquées, mais leurs formes sont celles qu'on rencontre) : à chaque epoch, la loss d'entraînement (la moyenne pendant l'epoch, mesurée **avec** le dropout quand le modèle en a), la loss de validation et l'accuracy de validation (mesurées après l'epoch). Les données sont dans `CURVES_25` si tu veux les lire en chiffres. Réponds par la **lettre** de l'entraînement, sauf b) :
 a) `overfit_25` : celui qui surapprend nettement ;
@@ -2286,7 +2289,7 @@ stop_25 = int(np.argmin(CURVES_25["B"]["val_loss"])) + 1''' + "\n" + CHECK_25,
     Ex("20.26", "🔮", 2, 25, "Un modèle ImageNet face à des images qu'il n'a jamais vues",
        "prédire ce que fait un petit modèle ImageNet moderne sur des photos de 32 × 32 pixels et sur du bruit, puis le mesurer.",
        "Ex 20.23 · ch. 17 (softmax) · fiche §20.6, §20.8", thread="CIFAR-10", tracks="C", hypothesis=True,
-       body=r"""Au §20.6, le livre montre VGG16 face à des objets hors de ses 1 000 classes. On refait l'expérience avec un modèle moderne et léger, **MobileNet V3 Small** (2,5 millions de paramètres, 67,7 % top-1 sur ImageNet, poids fournis par torchvision, environ 10 Mo à télécharger une fois), qui reçoit des images redimensionnées par son prétraitement (agrandies à 256 × 256, puis recadrées au centre en 224 × 224) : 100 photos de **chats** de CIFAR-10 (32 × 32 pixels), 200 photos de CIFAR-10 de toutes les classes, et 200 images de **bruit pur** (des pixels tirés au hasard). Pour chaque image, le modèle rend 1 000 probabilités (une softmax) ; on regarde sa classe la plus probable et sa probabilité la plus haute. Prédis, **avant** d'exécuter quoi que ce soit (pour a), d) et e) : (A) moins de 20 % ; (B) de 20 à 40 % ; (C) de 40 à 60 % ; (D) de 60 à 80 % ; (E) plus de 80 %) :
+       body=r"""Au §20.6, un réseau ImageNet ne connaît que ses 1 000 classes. On le met face à des images qu'il n'a jamais vues, avec un modèle moderne et léger, **MobileNet V3 Small** (2,5 millions de paramètres, 67,7 % top-1 sur ImageNet, poids fournis par torchvision, environ 10 Mo à télécharger une fois), qui reçoit des images redimensionnées par son prétraitement (agrandies à 256 × 256, puis recadrées au centre en 224 × 224) : 100 photos de **chats** de CIFAR-10 (32 × 32 pixels), 200 photos de CIFAR-10 de toutes les classes, et 200 images de **bruit pur** (des pixels tirés au hasard). Pour chaque image, le modèle rend 1 000 probabilités (une softmax) ; on regarde sa classe la plus probable et sa probabilité la plus haute. Prédis, **avant** d'exécuter quoi que ce soit (pour a), d) et e) : (A) moins de 20 % ; (B) de 20 à 40 % ; (C) de 40 à 60 % ; (D) de 60 à 80 % ; (E) plus de 80 %) :
 a) `cats_26` : la part des 100 photos de chats que le modèle classe dans l'une des 5 races de chats domestiques d'ImageNet ;
 b) `noise_26` : la moyenne, sur les 200 images de bruit, de la probabilité la plus haute : (A) moins de 0,2 ; (B) de 0,2 à 0,4 ; (C) de 0,4 à 0,6 ; (D) de 0,6 à 0,8 ; (E) plus de 0,8 ;
 c) `higher_26` : cette moyenne est-elle plus haute sur les 200 photos de CIFAR-10 que sur le bruit ? (`True` ou `False`) ;
@@ -2306,7 +2309,7 @@ Puis exécute l'expérience : elle mesure les cinq valeurs, montre six chats et 
 
     Ex("20.27", "🛠️", 2, 25, "Sauvegarder, recharger et reproduire un entraînement",
        "écrire un checkpoint qui permet de reprendre un entraînement exactement là où il s'était arrêté.",
-       "Ex 20.23 · fiche, section PyTorch en pratique (sauvegarder) et encadré sur la reproductibilité", thread="MNIST",
+       "Ex 20.23 · fiche §20.9 (sauvegarder, la reproductibilité)", thread="MNIST",
        tracks="R, C",
        body=r"""Un entraînement s'arrête (une machine qui redémarre, une session Colab qui expire) : il faut pouvoir le reprendre. Écris :
 - `save_checkpoint_27(path, model, optimizer, epoch, generator)` : sauvegarde dans `path` (avec `torch.save`) un dictionnaire de cinq clés : `"model"` (le `state_dict` du modèle), `"optimizer"` (celui de l'optimiseur), `"epoch"` (le nombre d'epochs faites), `"generator"` (l'état du générateur qui mélange les données, `generator.get_state()`) et `"torch_rng"` (l'état du générateur global de torch, qui tire les masques du dropout, `torch.get_rng_state()`) ;
@@ -2729,7 +2732,7 @@ PART_D = Part("D", "Régulariser sur Fashion-MNIST, un réseau de 30 couches, pu
               exercises=[
     Ex("20.28", "📦", 3, 60, "Dropout, batchnorm, AdamW et early stopping sur Fashion-MNIST",
        "entraîner un MLP régularisé sur Fashion-MNIST avec un early stopping qui garde les meilleurs poids.",
-       "Ex 20.23 · Ex 20.17 · fiche §20.4.3, §20.4.4, section sur la régularisation", thread="Fashion-MNIST", tracks="R, C",
+       "Ex 20.23 · Ex 20.17 · fiche §20.4.3, §20.4.4, §20.10", thread="Fashion-MNIST", tracks="R, C",
        body=r"""Écris :
 - `make_model_28(seed=0)` : un MLP 784-256-256-10 pour Fashion-MNIST, initialisé avec la graine et envoyé sur `DEVICE` : un aplatissement, puis, pour chaque couche cachée, une couche dense, une batchnorm (`nn.BatchNorm1d`), une ReLU et un dropout de 0,3 ; une dernière couche dense vers les 10 logits (la docstring donne l'ordre) ;
 - `fit_28(model, max_epochs, patience)` : l'entraînement avec AdamW (learning rate $10^{-3}$, weight decay $10^{-2}$) et un early stopping sur la loss de validation. À chaque epoch (numérotée à partir de 1) : `train_one_epoch_23` sur `train_loader_28(epoch)`, `evaluate_23` sur `VAL_LOADER_28` (tes fonctions de 20.23), puis le `step` de **ta** classe `EarlyStopping` de `mylearn.nn.regularization` ; à chaque amélioration, une **copie profonde** de `model.state_dict()` ; l'entraînement s'arrête quand `step` le dit, ou au bout de `max_epochs` ; à la fin, les meilleurs poids sont rechargés dans `model`. Elle rend l'historique, un dictionnaire de trois listes de même longueur (une valeur par epoch) : `"train_loss"`, `"val_loss"` et `"val_acc"`.
@@ -2747,7 +2750,7 @@ Dans tes notes : à quelle epoch l'early stopping a-t-il gardé les poids ? Que 
 
     Ex("20.29", "🔬", 3, 60, "Ablation : qu'est-ce qui retarde l'overfitting ?",
        "mesurer, par une ablation sur un petit jeu d'entraînement, ce qu'apportent le dropout, le weight decay et la batchnorm.",
-       "Ex 20.28 · fiche §20.4.3, §20.4.4, section sur la régularisation (l'ablation)", thread="Fashion-MNIST", tracks="C",
+       "Ex 20.28 · fiche §20.4.3, §20.4.4, §20.10 (l'ablation)", thread="Fashion-MNIST", tracks="C",
        body=r"""Avec seulement 2 000 images d'entraînement, un MLP 784-256-256-10 surapprend vite. Écris `run_29(dropout, weight_decay, batchnorm, seed, epochs=EPOCHS_29)`, qui entraîne ce MLP selon le protocole de la docstring (modèle construit après `torch.manual_seed(seed)`, AdamW, mini-batches de 64 mélangés par un générateur de graine `seed`, pas d'early stopping ; tes fonctions de 20.23) et rend son historique : trois listes de `epochs` valeurs, `"train_loss"`, `"val_loss"` et `"val_acc"`.
 
 La vérification fait un petit contrôle (2 epochs), puis lance l'ablation : cinq configurations (rien ; un dropout de 0,5 ; un weight decay de 1 ; la batchnorm ; les trois ensemble), 2 graines et 25 epochs chacune (3 graines et 40 epochs en mode complet), de 30 s à une minute sur CPU (davantage sur une machine chargée). Elle affiche, en moyenne sur les graines, l'epoch de la meilleure loss de validation, cette meilleure loss, la loss de validation finale, la loss d'entraînement finale et la meilleure accuracy, puis trace les courbes de validation et d'entraînement.
@@ -2758,7 +2761,7 @@ Dans tes notes : quelle technique **retarde** le plus le minimum de la loss de v
 
     Ex("20.30", "🔬", 3, 45, "Un réseau de 30 couches : connexions résiduelles et layer norm",
        "mesurer sur un MLP de 30 couches ce que changent les connexions résiduelles et la layer norm, au gradient et à l'apprentissage.",
-       "Ex 20.23 · ✏️ 20.7 · ch. 18 (gradient évanescent) · fiche §20.4.8, section sur les connexions résiduelles",
+       "Ex 20.23 · ✏️ 20.7 · ch. 18 (gradient évanescent) · fiche §20.4.8, §20.11",
        thread="MNIST", tracks="C",
        body=r"""Écris la classe `Deep30(nn.Module)` (la docstring donne le contrat : une couche d'entrée `self.inp`, `depth` blocs de largeur `width`, une couche de sortie `self.out` ; chaque bloc calcule $h = \mathrm{ReLU}(\text{linear}(\text{norm}(x)))$, avec une `nn.LayerNorm` si `norm`, puis $x \leftarrow x + h$ si `residual`, sinon $x \leftarrow h$), et `grad_ratio_30(model, X, y)` : après **une** passe arrière de la cross-entropy sur `(X, y)`, la norme du gradient du poids de la couche d'entrée divisée par celle du gradient du poids de la couche de sortie.
 
@@ -2770,7 +2773,7 @@ Dans tes notes : relie le rapport des gradients du réseau sans connexion résid
 
     Ex("20.31", "🏆", 4, 120, "Défi Fashion-MNIST : au moins 90 % avec un MLP de 300 k paramètres au plus",
        "atteindre 90 % sur le test de Fashion-MNIST avec un MLP PyTorch de 300 000 paramètres au plus, en 3 minutes d'entraînement.",
-       "Ex 20.28 · Ex 20.29 · ch. 19 (plannings) · fiche, sections sur la régularisation", thread="Fashion-MNIST", tracks="C",
+       "Ex 20.28 · Ex 20.29 · ch. 19 (plannings) · fiche §20.10", thread="Fashion-MNIST", tracks="C",
        body=r"""Les 60 000 images d'entraînement de Fashion-MNIST (`X_TRAIN_31`, un tenseur `(60000, 784)` de valeurs dans $[0, 1]$, et leurs labels), et un **test caché** de 10 000 images. Un MLP simple (784-256-10, Adam, 20 epochs) plafonne vers 89 % sur le test. Écris `train_31(X, y)`, qui entraîne un MLP avec PyTorch et rend le modèle entraîné : un `nn.Module` qui transforme des images `(N, 784)` en 10 logits. Tu choisis l'architecture, la régularisation, l'optimiseur, le planning, la taille des mini-batches.
 
 Règles : un **MLP** (seulement des couches denses, des normalisations, du dropout et des activations : pas de convolution) d'au plus **300 000 paramètres** ; au plus **3 minutes** d'entraînement sur ta machine ; le défi est réussi avec une accuracy d'au moins **90 %** sur le test caché ; palier 🌟 : au moins 91 %. Règle d'honneur : `train_31` entraîne vraiment le réseau (pas de poids préparés à l'avance), ne lit jamais `X_HIDDEN_31`, et n'utilise pas le test caché pour régler ta méthode : garde, par exemple, les 10 000 dernières images d'entraînement comme validation pendant tes essais, comme en 20.28. La vérification ne le révèle qu'une fois par session et par architecture (et seulement si ton réseau dépasse 90 % sur des images d'entraînement), et fige le résultat.
@@ -2784,38 +2787,399 @@ Dans tes notes : ta démarche (ce que tu as essayé, dans quel ordre, avec quell
 
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
-NEXT_SESSION = [
-    ("A", "20.13 à 20.17", "tes premiers tenseurs PyTorch, prédire les formes des couches utilitaires, l'autograd sur "
-                           "le réseau minuscule du ch. 18, puis ta librairie regularization.py : dropout, layer norm, "
-                           "pénalité L2 et early stopping"),
-    ("B", "20.18 à 20.22", "ta classe nn.Module, Dataset et DataLoader, le zoo des couches, le plan de VGG16, la "
-                           "batchnorm de ta librairie"),
-    ("C", "20.23 à 20.27", "la boucle d'entraînement complète sur MNIST, une chasse aux bugs, des courbes "
-                           "d'entraînement et de validation, un modèle ImageNet face à l'inconnu, la sauvegarde"),
-    ("D", "20.28 à 20.31", "dropout, batchnorm, AdamW et early stopping sur Fashion-MNIST, une ablation, un réseau "
-                           "de 30 couches, le défi des 90 %"),
-]
+
+# ---------------------------------------------------------------------------
+# V5 (session 80, AMÉLIORATIONS §3 V5, audit A4): the tools come from wb.nbtools (the log checks.jsonl sees every
+# exercise); a mise en bouche (the 2-4-4-1 network of chapter 18 learns the moons, in PyTorch: the backward pass
+# becomes loss.backward()); 🔮 20.14 and 20.26 show what they measured (guarded(..., measured=)); the batchnorm /
+# layer norm manipulation before 20.22 (A4-09; the code is norm_ch20.py); the new 🔬 20.32 after 20.23 (A4-39:
+# the gradients layer by layer, sigmoids against ReLU and He); 🔁 R1 c and R2 c retargeted on the pitfalls of the
+# part (A4-37: where ε goes, the derivative in z); part 0 after the code parts (level-4 titles).
+# ---------------------------------------------------------------------------
+NORM_SOURCE = (Path(__file__).resolve().parent / "norm_ch20.py").read_text(encoding="utf-8").split("# --- notebook ---\n", 1)[1]
+
+TOOLS_V5 = PART_A_GIVEN
+TOOLS_V5 = TOOLS_V5[:TOOLS_V5.index("def verdict(ex_id, ok, success, failure):")] + TOOLS_V5[TOOLS_V5.index("def n_params(model):"):]
+_OLD_IMPORTS = '''import contextlib
+import re
+import copy
+import math
+import tempfile
+import time
+
+import matplotlib.pyplot as plt
+import numpy as np
+from wb.errors import MylearnMissingError
+'''
+assert TOOLS_V5.count(_OLD_IMPORTS) == 1
+TOOLS_V5 = TOOLS_V5.replace(_OLD_IMPORTS, '''import copy
+import math
+import re
+import tempfile
+import time
+
+import matplotlib.pyplot as plt
+import numpy as np
+from wb import widgets as wbw
+from wb.errors import MylearnMissingError
+from wb.nbtools import (StopCheck, as_numpy, checked, filled, pair, refuses, returned, run_pytest_group,  # noqa: F401
+                        same, shape_text, verdict, written)    # ✅ / ❌ counted in your log (checks.jsonl)
+''')
+_OLD_TESTS = TOOLS_V5[TOOLS_V5.index('TEST_FILE = "tests/test_ch20_regularization.py"'):TOOLS_V5.index('print("tools ready')]
+TOOLS_V5 = TOOLS_V5.replace(_OLD_TESTS, 'TEST_REG = "tests/test_ch20_regularization.py"     # the tests of mylearn/nn/regularization.py\n\n\n')
+assert "def verdict" not in TOOLS_V5 and "def run_reg_tests" not in TOOLS_V5
+PART_A.given = TOOLS_V5
+
+
+def _v5_tests(text: str) -> str:
+    """run_reg_tests (a copy of the tools) -> run_pytest_group of wb.nbtools (counted in the log)."""
+    return (text.replace('run_reg_tests(impl="ref", keyword="', 'run_pytest_group(TEST_REG, impl="ref", keyword="')
+                .replace('run_reg_tests("', 'run_pytest_group(TEST_REG, "'))
+
+
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+for _ex in _BY_ID.values():
+    _ex.check, _ex.solution = _v5_tests(_ex.check), _v5_tests(_ex.solution)
+    _ex.after = [(kind, _v5_tests(text)) for kind, text in _ex.after]
+    assert "run_reg_tests" not in _ex.check + _ex.solution + "".join(t for _, t in _ex.after), _ex.id
+
+# ---- mise en bouche: the network of chapter 18, in PyTorch ---------------------
+TEASER = r'''# Mise en bouche (provided, not graded): the 2-4-4-1 network of chapter 18 learns the moons, in PyTorch
+import matplotlib.pyplot as plt
+import numpy as np
+
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:
+    torch = None
+if torch is None:
+    print("⏳ PyTorch absent sur cet ordinateur : ce chapitre se fait sur Colab (00_setup/INSTALL_LOCAL.md).")
+else:
+    X_t, y_t = wb.synth.make_moons(n=1500, noise=0.1, seed=1819)
+    X_t = (X_t - X_t.mean(axis=0)) / X_t.std(axis=0)
+    data_t = torch.utils.data.TensorDataset(torch.tensor(X_t, dtype=torch.float32),
+                                            torch.tensor(y_t, dtype=torch.float32)[:, None])
+    torch.manual_seed(18)
+    model_t = nn.Sequential(nn.Linear(2, 4), nn.ReLU(), nn.Linear(4, 4), nn.ReLU(), nn.Linear(4, 1))   # init_mlp
+    loss_fn_t = nn.BCEWithLogitsLoss()                      # the sigmoid and the cross-entropy, on the logit
+    optimizer_t = torch.optim.SGD(model_t.parameters(), lr=0.1)                                     # your SGD
+    loader_t = torch.utils.data.DataLoader(data_t, batch_size=16, shuffle=True,                      # iterate_minibatches
+                                           generator=torch.Generator().manual_seed(18))
+    grid_t = torch.tensor(np.stack(np.meshgrid(np.linspace(-2.2, 2.2, 120), np.linspace(-2.2, 2.2, 120)),
+                                   axis=-1).reshape(-1, 2), dtype=torch.float32)
+    shots_t, keep_t = {}, [1, 2, 3, 5, 8, 12, 20, 40]
+    for epoch in range(1, 41):
+        model_t.train()
+        for X_b, y_b in loader_t:
+            loss = loss_fn_t(model_t(X_b), y_b)             # mlp_forward, then the loss
+            optimizer_t.zero_grad()
+            loss.backward()                                 # mlp_backward: the whole backward pass, one line
+            optimizer_t.step()                              # opt.step(grads)
+        if epoch in keep_t:
+            model_t.eval()
+            with torch.no_grad():
+                region = (model_t(grid_t) > 0).reshape(120, 120).numpy()
+                acc = ((model_t(data_t.tensors[0]) > 0).float() == data_t.tensors[1]).float().mean().item()
+            shots_t[epoch] = (region, acc)
+    fig_t, axes_t = plt.subplots(1, 8, figsize=(17, 2.6), layout="constrained")
+    for ax, (epoch, (region, acc)) in zip(axes_t, shots_t.items()):
+        ax.contourf(np.linspace(-2.2, 2.2, 120), np.linspace(-2.2, 2.2, 120), region, levels=[-0.5, 0.5, 1.5],
+                    colors=["#dfeaf8", "#fbe1d6"])
+        ax.scatter(X_t[::6, 0], X_t[::6, 1], c=np.where(y_t[::6] == 1, "#eb6834", "#2a78d6"), s=4)
+        ax.set_title(f"epoch {epoch} · acc. {acc:.2f}".replace(".", ","), fontsize=9.5)
+        ax.set_xticks([]), ax.set_yticks([])
+    plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Le réseau 2-4-4-1 du ch. 18 (deux couches cachées ReLU, une sortie logit) apprend les lunes, cette fois "
+               "en **PyTorch**. Exécute, puis compare au code de la mise en bouche du ch. 18 : la boucle "
+               "`for layer in (2, 1, 0)` de la passe arrière, sept lignes, est devenue `loss.backward()` ; la mise à jour "
+               "à la main est devenue `optimizer.step()`. Chaque commentaire nomme la pièce de ta librairie que la ligne "
+               "remplace (le tableau du §20.9 de la fiche les met toutes en face).\n\n"
+               "*Regarde la frontière d'une image à l'autre : elle coupe presque droit au début, puis se plie autour des "
+               "deux croissants.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même, et davantage : la boucle d'entraînement et "
+               "l'évaluation (20.23), avec le dropout et la batchnorm de ta librairie (20.16, 20.22) puis ceux de "
+               "PyTorch (20.28)."),
+            code(TEASER)]
+
+
+# ---- 🔮 20.14: the shapes, measured ---------------------------------------------
+EX14 = _BY_ID["20.14"]
+_OLD_CHECK_14 = '''for letter_14, value_14 in zip("abcdef", [pad_14, ceil_14, overlap_14, flat2_14, up1d_14, unflat_14]):
+    wb.check(f"20.14{letter_14}", shape_text(value_14))'''
+assert EXPERIMENT_14.count(_OLD_CHECK_14) == 1
+NAMES_14 = ["pad_14", "ceil_14", "overlap_14", "flat2_14", "up1d_14", "unflat_14"]
+EXPERIMENT_14_V5 = EXPERIMENT_14.replace(_OLD_CHECK_14, (
+    "MEASURED_14 = {name_14: str(tuple(layer_14(x_14).shape)) for name_14, (layer_14, x_14) in LAYERS_14.items()}\n"
+    f"{', '.join(NAMES_14)} = (shape_text(v_14) for v_14 in [{', '.join(NAMES_14)}])\n"
+    + "\n".join(f'wb.check("20.14{letter}", {name})' for letter, name in zip("abcdef", NAMES_14))))
+EX14.after = [(kind, guarded(EXPERIMENT_14_V5, NAMES_14,
+                             "⏳ Ex 20.14 : écris d'abord tes six prédictions, puis relance cette cellule.",
+                             measured={name: (f'MEASURED_14["{name}"]', None, 'label="forme mesurée"') for name in NAMES_14}))
+              if kind == "code" else (kind, text) for kind, text in EX14.after]
+
+# ---- 🔮 20.26: the shares and the confidences, measured -------------------------
+EX26 = _BY_ID["20.26"]
+_OLD_CHECK_26 = '''    for letter_26, value_26 in zip("abcde", [cats_26, noise_26, higher_26, same_26, refused_26]):
+        wb.check(f"20.26{letter_26}", value_26)'''
+assert EXPERIMENT_26.count(_OLD_CHECK_26) == 1
+NAMES_26 = ["cats_26", "noise_26", "higher_26", "same_26", "refused_26"]
+EXPERIMENT_26_V5 = EXPERIMENT_26.replace(_OLD_CHECK_26, "\n".join(
+    f'    wb.check("20.26{letter}", {name})' for letter, name in zip("abcde", NAMES_26)))
+EX26.after = [(kind, guarded(EXPERIMENT_26_V5, NAMES_26,
+                             "⏳ Ex 20.26 : écris d'abord tes cinq prédictions, puis relance cette cellule.",
+                             measured={"cats_26": ("share_cats_26", "band_26", 'unit="%", label="photos de chats classées chat"'),
+                                       "noise_26": ("float(conf_noise_26.mean())", "band_26",
+                                                    'label="probabilité la plus haute sur le bruit, en moyenne"'),
+                                       "higher_26": ("bool(conf_photos_26.mean() > conf_noise_26.mean())", None,
+                                                     'label="photos plus sûres que le bruit"'),
+                                       "same_26": ("float(share_same_26)", "band_26", 'unit="%", label="bruits dans la classe la plus fréquente"'),
+                                       "refused_26": ("share_refused_26", "band_26", 'unit="%", label="photos refusées"')}))
+              if kind == "code" else (kind, text) for kind, text in EX26.after]
+
+# ---- 🎛️ batchnorm / layer norm, before 20.22 (A4-09) ----------------------------
+NORM = ("# Manipulation (provided, not graded): a mini-batch, its batchnorm and its layer norm, in train or eval mode\n"
+        "from wb import plot as wbplot\nfrom wb import widgets as wbw\n\n" + NORM_SOURCE)
+
+
+def norm_cells() -> list:
+    return [md("### 🎛️ Manipulation : batchnorm contre layer norm (fournie, rien à écrire)\n\n"
+               "Un mini-batch de 1 à 64 exemples à 8 features d'échelles très différentes ; la première ligne, « ton "
+               "exemple », ne change jamais. Au milieu, sa **batchnorm** (cadre bleu : la colonne de la feature f3, dont "
+               "les statistiques portent sur tout le mini-batch) ; à droite, sa **layer norm** (cadre orange : la ligne de "
+               "ton exemple, ses 8 features). Cinq réglages, au-delà de la règle des deux curseurs : la taille du "
+               "mini-batch, le mode (`train` ou `eval`), le nombre de pas d'entraînement déjà faits (les statistiques "
+               "glissantes, `momentum` 0,1), $\\gamma$ et $\\beta$ ; touche-les **un** à la fois. Dans un notebook "
+               "exécuté sans curseurs (ou sur GitHub), tu vois quatre scénarios.\n\n"
+               "1. En `train`, fais varier la taille du mini-batch : la sortie f3 de ton exemple change-t-elle en "
+               "batchnorm ? en layer norm ? Que vaut chaque sortie de la batchnorm avec un mini-batch de 2 ?\n"
+               "2. Mets le mini-batch à 1 en `train`, puis passe en `eval`.\n"
+               "3. En `eval`, mets « pas déjà faits » à 0 : que fait la batchnorm d'un modèle jamais entraîné ?\n"
+               "4. Bouge $\\gamma$ puis $\\beta$ : que deviennent la moyenne et l'écart-type d'une colonne de la batchnorm ?\n\n"
+               "*Regarde la sortie f3 de ton exemple sous chaque grille : elle bouge avec le mini-batch en batchnorm "
+               "(`train`), jamais en layer norm.*"),
+            code(NORM)]
+
+
+# ---- 🔬 20.32: the gradients layer by layer (A4-39) -----------------------------
+GIVEN_32 = r'''X_32 = torch.from_numpy(X_ALL_23[50_000:50_256]).unsqueeze(1)   # 256 validation images of 20.23
+Y_32 = torch.from_numpy(Y_ALL_23[50_000:50_256])
+
+
+def make_deep_32(activation, init="default", depth=8, width=64, seed=0):
+    """An MLP 784 -> width -> ... -> width -> 10 of `depth` dense layers, each but the last followed by activation();
+    init "default" keeps the initialization of PyTorch, "he" draws the weights with kaiming_normal_ and the biases at
+    0 (ch. 16). It stays on the CPU (the numbers are the same everywhere)."""
+    torch.manual_seed(seed)
+    sizes = [784] + [width] * (depth - 1) + [10]
+    layers = [nn.Flatten()]
+    for k, (n_in, n_out) in enumerate(zip(sizes[:-1], sizes[1:])):
+        layers.append(nn.Linear(n_in, n_out))
+        if k < depth - 1:
+            layers.append(activation())
+    model = nn.Sequential(*layers)
+    if init == "he":
+        for layer in model:
+            if isinstance(layer, nn.Linear):
+                nn.init.kaiming_normal_(layer.weight, nonlinearity="relu")
+                nn.init.zeros_(layer.bias)
+    return model
+
+
+CASES_32 = {"sigmoïdes": (nn.Sigmoid, "default"), "ReLU": (nn.ReLU, "default"), "ReLU + He": (nn.ReLU, "he")}
+print("three networks of 8 dense layers:", ", ".join(CASES_32))'''
+
+TODO_32 = r'''def layer_grad_norms_32(model, X, y):
+    """The norm of the gradient of the WEIGHT of each nn.Linear layer of model, from the input to the output, after
+    ONE forward pass and ONE backward pass of the cross-entropy on (X, y), as a list of Python floats.
+
+    The gradients left by an earlier call must not count.
+    """
+    raise NotImplementedError("layer_grad_norms_32")'''
+
+SOLUTION_32 = r'''def layer_grad_norms_32(model, X, y):
+    """The norm of the gradient of the WEIGHT of each nn.Linear layer of model, from the input to the output, after
+    ONE forward pass and ONE backward pass of the cross-entropy on (X, y), as a list of Python floats.
+
+    The gradients left by an earlier call must not count.
+    """
+    model.zero_grad()
+    nn.functional.cross_entropy(model(X), y).backward()
+    return [layer.weight.grad.norm().item() for layer in model.modules() if isinstance(layer, nn.Linear)]'''
+
+CHECK_32 = r'''sig_32 = relu_32 = he_32 = ...
+with checked("20.32"):
+    probe_32 = make_deep_32(nn.Sigmoid, depth=4)
+    norms_32 = layer_grad_norms_32(probe_32, X_32, Y_32)
+    probe_32.zero_grad()
+    nn.functional.cross_entropy(probe_32(X_32), Y_32).backward()
+    want_32 = [m.weight.grad.norm().item() for m in probe_32.modules() if isinstance(m, nn.Linear)]
+    if returned("20.32", "layer_grad_norms_32", norms_32):
+        ok_32 = same("20.32", "les normes d'un réseau de 4 couches denses (sigmoïdes), de l'entrée vers la sortie",
+                     norms_32, want_32, rtol=1e-6, atol=0.0)
+        again_32 = layer_grad_norms_32(probe_32, X_32, Y_32)
+        fresh_32 = len(again_32) == len(want_32) and bool(np.allclose(as_numpy(again_32), want_32, rtol=1e-6))
+        if ok_32:
+            verdict("20.32", fresh_32, "deux appels de suite rendent les mêmes normes : les gradients sont remis à zéro.",
+                    "un deuxième appel rend d'autres normes : les gradients du premier appel s'additionnent aux "
+                    "nouveaux (backward() AJOUTE à .grad).")
+        ok_32 = ok_32 and fresh_32
+        if ok_32 and all(isinstance(v, float) for v in norms_32):
+            curves_32 = {name: layer_grad_norms_32(make_deep_32(act, init), X_32, Y_32) for name, (act, init) in CASES_32.items()}
+            sig_32, relu_32, he_32 = (float(np.log10(c[0] / c[-1])) for c in curves_32.values())
+            fig_32, ax_32 = plt.subplots(figsize=(7, 3.8))
+            for (name_32, c_32), marker_32 in zip(curves_32.items(), "sod"):
+                ax_32.semilogy(range(1, len(c_32) + 1), c_32, marker=marker_32, label=name_32)
+            ax_32.set_xlabel("couche dense (1 = la plus proche de l'entrée)")
+            ax_32.set_ylabel("norme du gradient du poids (log)")
+            ax_32.set_title("À l'initialisation, sur 256 images MNIST")
+            ax_32.legend()
+            plt.show()
+        elif ok_32:
+            print("❌ Ex 20.32 : rends des float Python (g.norm().item()), pas des tenseurs.")
+wb.check("20.32a", sig_32, computed=True)
+wb.check("20.32b", relu_32, computed=True)
+wb.check("20.32c", he_32, computed=True)'''
+
+AFTER_32 = r'''# After 150 training steps (provided): do the gradients of the first layers come back? Does the network learn?
+if sig_32 is ... or not isinstance(sig_32, float):
+    print("⏳ Ex 20.32 : cette cellule attend ta fonction layer_grad_norms_32.")
+else:
+    trained_32 = {}
+    for name_32, (act_32, init_32) in CASES_32.items():
+        model_32 = make_deep_32(act_32, init_32)
+        opt_32 = torch.optim.SGD(model_32.parameters(), lr=0.1)
+        batches_32 = iter(DataLoader(torch.utils.data.Subset(TRAIN_SET_23, range(150 * 64)), batch_size=64,
+                                     shuffle=True, generator=torch.Generator().manual_seed(32)))
+        model_32.train()
+        for X_b32, y_b32 in batches_32:
+            loss_32 = nn.functional.cross_entropy(model_32(X_b32), y_b32)
+            opt_32.zero_grad()
+            loss_32.backward()
+            opt_32.step()
+        model_32.eval()
+        with torch.no_grad():
+            acc_32 = (model_32(VAL_SET_23.tensors[0][:2000]).argmax(dim=1) == VAL_SET_23.tensors[1][:2000]).float().mean().item()
+        trained_32[name_32] = (layer_grad_norms_32(model_32, X_32, Y_32), acc_32)
+    fig_32, ax_32 = plt.subplots(figsize=(7, 3.8))
+    for (name_32, (c_32, acc_32)), marker_32 in zip(trained_32.items(), "sod"):
+        ax_32.semilogy(range(1, len(c_32) + 1), c_32, marker=marker_32, label=f"{name_32} · accuracy {acc_32:.0%}")
+    ax_32.set_xlabel("couche dense (1 = la plus proche de l'entrée)")
+    ax_32.set_ylabel("norme du gradient du poids (log)")
+    ax_32.set_title("Après 150 pas de SGD (η = 0,1)")
+    ax_32.legend()
+    plt.show()'''
+
+RECORD_32 = r'''curves_r32 = {name: layer_grad_norms_32(make_deep_32(act, init), X_32, Y_32) for name, (act, init) in CASES_32.items()}
+sig_r32, relu_r32, he_r32 = (float(np.log10(c[0] / c[-1])) for c in curves_r32.values())
+print("recorded:", round(sig_r32, 4), round(relu_r32, 4), round(he_r32, 4))
+wb.record("20.32a", sig_r32, decimals=4, mistakes={"le rapport se lit première couche / dernière : tu as divisé dans l'autre sens": -sig_r32})
+wb.record("20.32b", relu_r32, decimals=4, mistakes={"le rapport se lit première couche / dernière : tu as divisé dans l'autre sens": -relu_r32})
+wb.record("20.32c", he_r32, decimals=4, mistakes={"le rapport se lit première couche / dernière : tu as divisé dans l'autre sens": -he_r32})'''
+
+EX32 = Ex("20.32", "🔬", 2, 25, "Regarder les gradients couche par couche : ReLU contre sigmoïdes",
+          "mesurer dans PyTorch la norme du gradient de chaque couche, et voir le gradient s'évanouir à travers des sigmoïdes.",
+          "Ex 20.23 · ch. 16 (initialisation de He) · ch. 17 (la dérivée de la sigmoïde) · fiche §20.9, §20.11",
+          thread="MNIST", tracks="M, C",
+          body=r"""Le diagnostic « le gradient s'évanouit » (ch. 16 et 17) devient un geste PyTorch : regarder, après une passe arrière, la norme du gradient de chaque couche. `make_deep_32(activation, init)` (fourni) construit un MLP de 8 couches denses de 64 neurones ; `X_32` et `Y_32` sont 256 images de validation de 20.23.
+
+Écris `layer_grad_norms_32(model, X, y)` : après **une** passe avant et **une** passe arrière de la cross-entropy sur `(X, y)`, la liste des normes du gradient du **poids** de chaque couche `nn.Linear`, de l'entrée vers la sortie, en `float` Python ; les gradients d'un appel précédent ne doivent pas compter.
+
+La vérification compare ta fonction à un calcul direct sur un petit réseau, l'appelle deux fois de suite, puis mesure trois réseaux à l'initialisation (des sigmoïdes ; des ReLU avec l'initialisation de PyTorch ; des ReLU avec celle de He) et trace leurs normes couche par couche. Elle calcule elle-même, avec ta fonction, pour chaque réseau, $\log_{10}$(norme de la couche 1 / norme de la couche 8) :
+a) `sig_32` pour les sigmoïdes ;
+b) `relu_32` pour les ReLU, initialisation de PyTorch ;
+c) `he_32` pour les ReLU, initialisation de He.
+
+La cellule suivante (fournie) entraîne les trois réseaux 150 pas et retrace leurs normes, avec leur accuracy.
+
+Dans tes notes : de combien d'ordres de grandeur le gradient des sigmoïdes fond-il en 8 couches ? Relie ce chiffre à $\sigma' \le \frac14$ (ch. 17). Pourquoi l'initialisation de PyTorch fait-elle déjà fondre le gradient des ReLU (relis le §20.4.1) ? Que font les sigmoïdes après 150 pas ? Refais la mesure avec un *hook* (`layer.register_full_backward_hook`) au lieu de lire `.grad` (indice 3).""",
+          given=GIVEN_32, todo=TODO_32, check=CHECK_32, solution=SOLUTION_32 + "\n\n\n" + CHECK_32.replace('with checked("20.32"):\n', "if True:\n"),
+          record=RECORD_32, after=[("code", AFTER_32)],
+          note="Les chiffres mesurés et leur discussion sont dans `05_solutions.md`. Avec des sigmoïdes, chaque couche "
+               "multiplie le gradient par au plus $\\frac14$ (et par des poids petits) : il fond d'environ cinq ordres de "
+               "grandeur en 8 couches, et les premières couches n'apprennent presque rien. L'initialisation de PyTorch "
+               "(variance $1/(3n_{in})$, six fois plus petite que celle de He) le fait fondre aussi avec des ReLU, plus "
+               "lentement ; celle de He le garde à peu près constant.")
+_C_IDS = [ex.id for ex in PART_C.exercises]
+PART_C.exercises.insert(_C_IDS.index("20.23") + 1, EX32)
+PART_C.intro = ("Écrire la boucle d'entraînement complète et l'évaluation (20.23), regarder les gradients couche par couche "
+                "(20.32), réparer une boucle qui contient cinq erreurs classiques (20.24), lire des courbes d'entraînement et "
+                "de validation (20.25), confronter un modèle ImageNet moderne à des images qu'il n'a jamais vues (20.26), "
+                "puis sauvegarder un entraînement et le reprendre à l'identique (20.27).")
+_BY_ID["20.32"] = EX32
+
+# ---- 🔁 R1 c and R2 c: the pitfalls of the part (A4-37) --------------------------
+_R1 = next(p for p in PAPER if p.id == "20.R1")
+_R1.title = "Ch. 19 : le weight decay d'AdamW, et où va ε"
+_R1.subs[2] = ("c", LETTER, '"A"',
+               r'''mistakes={"Adam de PyTorch ajoute ε APRÈS la racine, √v̂ + ε (ch. 19)": "B",
+          "la batchnorm met ε SOUS la racine, √(σ² + ε) (§20.4.4)": "C",
+          "c'est l'inverse : Adam écrit √v̂ + ε, la batchnorm √(σ² + ε)": "D"}''')
+_R2 = next(p for p in PAPER if p.id == "20.R2")
+_R2.title = "Ch. 17 : la loss sur les logits, et la dérivée d'une sigmoïde"
+_R2.subs[2] = ("c", "a number, 2 decimals", "0.8 * (1 - 0.8)",
+               r'''decimals=2, mistakes={"σ′ se calcule en z : σ′(z) = a(1 − a) avec a = σ(z) = 0,8 ; tu as calculé σ′(0,8)": 0.21,
+          "σ′(z) = a(1 − a) : n'oublie pas le facteur a": 0.2}''')
+
+PAPER_INTRO = ("## Partie 0 · Tes réponses courtes (quiz, rappels, ✏️ 20.1 à 20.4, 20.6, 20.7 et 🧮 20.9)\n\n"
+               f"{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter, une cellule par exercice. Fais d'abord les "
+               "quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta copie de "
+               "`06_mes_reponses.md`, de préférence au fil de la lecture de la fiche (la feuille de route dit quand). "
+               "Reporte ensuite chaque réponse courte ici : **la valeur** que tu as trouvée, pas l'expression Python, sinon "
+               "tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, le séparateur décimal est un **point** ; `0,3` "
+               "sans guillemets serait un couple de deux nombres) ; un vrai ou faux : `True` ou `False` ; un choix : la "
+               "lettre seule, entre guillemets (`\"E\"`) ; une forme : entre guillemets (`\"(3, 5)\"`, ou `\"(7,)\"` pour "
+               "une seule dimension). Arrondis comme l'énoncé le demande, et seulement à la fin du calcul. ✏️ 20.6 est "
+               "facultatif (VGG16 compté couche par couche). Les questions « dans ta copie », les preuves ∂ 20.5 et 20.8, "
+               "la réflexion (🗣️ 20.10, ⚖️ 20.11, 📄 20.12) et l'entretien se corrigent avec `05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 20.", "**20.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+EXTRA_BEFORE = {"20.22": norm_cells}
+
+
+def part_cells_v5(part: Part, kind: str) -> list:
+    """part_cells, with the provided cells of EXTRA_BEFORE inserted before their exercise."""
+    cells = [md(f"## Partie {part.key} · {part.title}\n\n{part.intro}")]
+    if part.given:
+        cells.append(code(part.given))
+    for ex in part.exercises:
+        if ex.id in EXTRA_BEFORE:
+            cells += EXTRA_BEFORE[ex.id]()
+        cells += exercise_cells(ex, kind)
+    return cells
 
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 20.Q1 à 20.Q12, 20.R1 à 20.R3, 20.1 à 20.4, 20.6, 20.7, 20.9 | vérifier tes réponses courtes | "
-            "🧠 🔁 ✏️ 🧮 | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if not PARTS:
-        rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
-                 for key, ids, title in NEXT_SESSION]
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 20.Q1 à 20.Q12, 20.R1 à 20.R3, 20.1 à 20.4, 20.6 (facultatif), 20.7, 20.9 | tes réponses courtes (en fin "
+                "de notebook) | 🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 20 · Deep learning et premiers pas en PyTorch — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La mise en bouche montre la destination : le réseau des lunes du ch. 18, refait en PyTorch, à exécuter "
+               "sans rien écrire ; la manipulation 🎛️ aussi ; la partie 0, en fin de notebook, vérifie tes réponses "
+               "courtes aux quiz, aux rappels et aux exercices papier. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
-               "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
+               "`mylearn`). Les exercices marqués « (facultatif) » peuvent être sautés. « Tout exécuter » (*Run all*) va "
+               "jusqu'au bout même si rien n'est rempli : ce qui n'est "
                "pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la "
                "section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
                "`04_indices.md`.\n\n"
@@ -2827,7 +3191,8 @@ def header_cells(kind: str) -> list:
         title = "# 20 · Deep learning et premiers pas en PyTorch — solutions (notebook exécuté)"
         how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). La manipulation "
+               "montre ici ses scénarios fixes.")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
 
 
@@ -2850,28 +3215,28 @@ def objectives_cell() -> list:
 
 
 def footer_cells(kind: str) -> list:
-    later = ("" if PARTS else
-             "\n\n*Les exercices de code 20.13 à 20.31 (parties A à D, ta librairie `regularization.py` et PyTorch) "
-             "seront ajoutés à la prochaine session de génération ; relance alors `python tools/start_chapter.py 20` "
-             "pour obtenir le notebook complet.*")
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
                "1. Sais-tu prévoir la forme d'un tenseur après une couche dense, un aplatissement ou un pooling, et "
                "choisir la sortie et la loss d'un réseau ?\n"
                "2. Sais-tu calculer à la main un dropout inversé et une batchnorm, et dire ce que changent "
                "`model.train()` et `model.eval()` ?\n"
-               "3. Sais-tu écrire une boucle d'entraînement PyTorch complète et expliquer chacune de ses lignes ?\n\n"
+               "3. Sais-tu écrire une boucle d'entraînement PyTorch complète, expliquer chacune de ses lignes, et "
+               "lire les normes des gradients couche par couche ?\n\n"
                "**Pour aller plus loin** : le tutoriel « Learn the Basics » de PyTorch et *Dive into Deep "
-               "Learning*, cités dans la fiche. La suite : le ch. 21, les réseaux de convolution, en PyTorch." + later)]
+               "Learning*, cités dans la fiche. Reviens à la mise en bouche : chaque ligne de la boucle est maintenant "
+               "la tienne. La suite : le checkpoint IV et le mini-projet MP4, puis le ch. 21, les réseaux de convolution, "
+               "en PyTorch.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        cells += part_cells_v5(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

@@ -565,7 +565,7 @@
   {
    "id": "20.R1",
    "type": "🔁",
-   "title": "Que fait weight_decay dans AdamW ?",
+   "title": "Le weight decay d'AdamW, et où va ε",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -585,7 +585,7 @@
   {
    "id": "20.R2",
    "type": "🔁",
-   "title": "Pourquoi calcule-t-on la loss à partir des logits ?",
+   "title": "La loss sur les logits, et la dérivée d'une sigmoïde",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -735,6 +735,8 @@
    "title": "Compter les 138 millions de paramètres de VGG16",
    "stars": 2,
    "minutes": 20,
+   "optional": true,
+   "optional_why": "VGG16 est un détour hérité du livre, repris au ch. 21 avec torchvision ; le ch. 20 reste « PyTorch, régularisation, résiduel »",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -802,7 +804,7 @@
    "thread": "—",
    "file": "02",
    "prereq": [
-    "20.6",
+    "16",
     "18"
    ],
    "covers": [
@@ -1068,9 +1070,11 @@
   {
    "id": "20.21",
    "type": "🎨",
-   "title": "Reproduire la figure 20.17 : le plan de VGG16 couche par couche",
+   "title": "Le plan de VGG16 couche par couche",
    "stars": 2,
    "minutes": 30,
+   "optional": true,
+   "optional_why": "VGG16 est repris au ch. 21 avec torchvision ; le tableau des couches du §20.4.5 suffit au ch. 20",
    "gpu": false,
    "thread": "—",
    "file": "03",
@@ -1313,6 +1317,29 @@
    "check": "manual"
   },
   {
+   "id": "20.32",
+   "type": "🔬",
+   "title": "Regarder les gradients couche par couche : ReLU contre sigmoïdes",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "MNIST",
+   "file": "03",
+   "prereq": [
+    "20.23",
+    "17"
+   ],
+   "covers": [
+    "20.4.2",
+    "20.7.1"
+   ],
+   "tracks": [
+    "maths",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
    "id": "20.E1",
    "type": "💼",
    "title": "Dropout : fonctionnement, et ce que change model.eval()",
@@ -1540,7 +1567,7 @@
   "Connexions résiduelles"
  ],
  "pro_skill": "Sauvegarder et recharger un modèle (state_dict, checkpoint avec l'optimiseur) et garantir la reproductibilité",
- "flashcards": 28,
+ "flashcards": 18,
  "reading_minutes": 260,
  "generation_sessions": 2,
  "notes": "Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyTorch. 🔨/📦 = 10 dont 7 📦 PyTorch progressifs : tenseurs → autograd → nn.Module → Dataset/DataLoader → zoo des couches → boucle complète → régularisation ; le 🐛, le 🛠️, les 🔬 et le 🏆 sont aussi en PyTorch, pour que les ch. 21-22 se pratiquent directement en PyTorch. Deux corrections du livre à signaler : le dropout tire un masque à chaque passe (pas par epoch) et la batchnorm a des paramètres appris et des statistiques glissantes (🧠 20.Q5, 20.Q6). regularization.py : batchnorm accepte (N, D) et (N, C, H, W) pour resservir au ch. 21 ; EarlyStopping (logique de patience vue au ch. 9) fonctionne sans paramètres (improved_ pour sauvegarder un state_dict PyTorch). Choix : pour les prédictions ImageNet (20.26), un petit modèle torchvision pré-entraîné (mobilenet_v3_small ou resnet18) au lieu de VGG16 (≈ 528 Mo) ; VGG16 est instancié sans poids pour l'architecture (20.21) → téléchargement des poids à valider sur Colab. Convention L2 : l2_penalty = (λ/2)·Σ‖W‖² pour que son gradient λW corresponde au weight_decay de torch.optim ; Ridge (ch. 9, comme scikit-learn) pénalise α‖w‖² sans le 1/2 : à signaler dans la fiche. Notions Python à introduire localement : héritage, super(), __len__/__getitem__/__call__. Budget CPU : 20.28, 20.29 et 20.30 sur sous-ensembles en FAST_MODE ; en mode complet, chaque cellule reste sous 15 min sur CPU (pas de 🚀). ReduceLROnPlateau peut être mentionné dans 20.23 (décroissance sur l'erreur du ch. 19)."
