@@ -33,6 +33,10 @@ def test_find_blocks_reads_source_heading_and_wrapping(tmp_path):
     again = mp.find_blocks(wrapped)
     assert again[1]["wrapped"] and again[1]["image"] == "figures/mermaid_carte_mentale_2.png"
     assert not again[0]["wrapped"]
+    # a one-line caption « *À regarder : …* » between the image and the <details> keeps the block wrapped (V2)
+    k = next(i for i, line in enumerate(wrapped) if line.startswith("<details><summary>" + mp.SUMMARY))
+    captioned = wrapped[:k] + ["*À regarder : la carte du chapitre.*", ""] + wrapped[k:]
+    assert mp.find_blocks(captioned)[1]["wrapped"]
 
 
 def test_parse_flowchart_reads_nodes_edges_shapes_and_layers():

@@ -180,7 +180,7 @@ Le symbole $\propto$ se lit « proportionnel à » : il reste à diviser par la 
 
 La règle de Bayes relit la matrice de confusion du ch. 3. Un test de dépistage a été mis au point sur des personnes dont on connaissait l'état : son fabricant sait donc ce que le test répond **sachant** l'état de la personne. Le patient, lui, veut l'inverse : son état **sachant** la réponse du test.
 
-> ✋ **Arrête-toi — positif, donc malade ?** — Dans une population, 2 % des gens sont malades. Un test détecte 90 % des malades et déclare positifs, à tort, 5 % des gens sains. Tu es positif : ta probabilité d'être malade est-elle plutôt 90 %, 50 % ou 25 % ? Compte sur 10 000 personnes.
+> ✋ **Arrête-toi — positif, donc malade ?** — Le test du ch. 3 (§3.8) revient, cette fois pour le lire avec Bayes. Dans une population, 2 % des gens sont malades. Un test détecte 90 % des malades et déclare positifs, à tort, 5 % des gens sains. Tu es positif : ta probabilité d'être malade est-elle plutôt 90 %, 50 % ou 25 % ? Compte sur 10 000 personnes.
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>

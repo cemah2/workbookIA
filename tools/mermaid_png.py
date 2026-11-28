@@ -14,6 +14,7 @@ GitHub draws a ```mermaid block; Colab, the Drive editor and a local viewer show
 
     </details>
 
+A one-line caption in italics (« *À regarder : …* », VISUELS §2.7) may stand between the image and the details.
 The pass is idempotent: a block already wrapped keeps its lines and its PNG is rendered again only when the
 source changed (the PNG bytes are deterministic). Rendering uses ``mmdc`` (mermaid-cli) when installed, else a
 small matplotlib fallback for ``flowchart`` / ``graph`` (boxes in layers, arrows, edge texts); ``--matplotlib``
@@ -43,6 +44,7 @@ SUMMARY = "Source Mermaid du schéma (GitHub la dessine aussi)"
 FENCE_OPEN = re.compile(r"^```mermaid\s*$")
 FENCE_CLOSE = re.compile(r"^```\s*$")
 IMAGE_LINE = re.compile(r"^!\[[^\]]*\]\((figures/mermaid_[\w-]+\.png)\)\s*$")
+CAPTION_LINE = re.compile(r"^\*(À regarder|Regarde|Compare|Suis)\b.*\*\s*$")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -73,6 +75,10 @@ def find_blocks(lines: list[str]) -> list[dict]:
                 m = k - 1
                 while m >= 0 and not lines[m].strip():
                     m -= 1
+                if m >= 0 and CAPTION_LINE.match(lines[m]):       # « *À regarder : …* » under the image (VISUELS)
+                    m -= 1
+                    while m >= 0 and not lines[m].strip():
+                        m -= 1
                 img = IMAGE_LINE.match(lines[m]) if m >= 0 else None
                 if img:
                     wrapped, image = True, img.group(1)

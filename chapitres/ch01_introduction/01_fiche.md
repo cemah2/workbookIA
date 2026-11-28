@@ -58,13 +58,9 @@ Comme dans tout le workbook : $x$ en italique est un nombre, $\mathbf{x}$ en gra
 9. Les **générateurs** fabriquent de nouvelles données qui ressemblent aux exemples ; en **renforcement**, un agent apprend par essais et récompenses.
 10. Le **deep learning** empile des couches de neurones artificiels qui apprennent leurs propres features ; les LLM et les modèles de diffusion d'aujourd'hui en sont les héritiers.
 
-![Schéma : Panorama 2026 : où en est l'IA ? (carte Mermaid rendue en image)](figures/mermaid_panorama_2026_ou_en_est_l_ia.png)
+![Schéma : L'essentiel en 10 lignes (carte Mermaid rendue en image)](figures/mermaid_l_essentiel_en_10_lignes.png)
 
 *À regarder : la carte du chapitre. Quatre familles selon ce que reçoit l'algorithme (des labels, rien, une réponse fournie par les données elles-mêmes, des récompenses) ; le deep learning n'est pas une cinquième famille mais une manière de construire les modèles de chacune. Reviens-y à chaque section.*
-
-<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
-
-![Schéma : L'essentiel en 10 lignes (carte Mermaid rendue en image)](figures/mermaid_l_essentiel_en_10_lignes.png)
 
 <details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
 
@@ -86,8 +82,6 @@ flowchart TD
     DL -.-> SSL
     DL -.-> RL
 ```
-
-</details>
 
 </details>
 

@@ -490,7 +490,7 @@ def draw_fit(ax, eta=0.01, epochs=20):
     ax.set_xlim(-3, 3)
     ax.set_ylim(-8, 10)                                            # fixed: a line that explodes leaves the frame
     exploded = not np.isfinite(losses[-1]) or losses[-1] > 1e6
-    ax.text(0.97, 0.04, f"eta = {eta:g}\nloss = {losses[-1]:.3g}" + ("\n💥 explosion" if exploded else ""),
+    ax.text(0.97, 0.04, f"eta = {eta:g}\nloss = {losses[-1]:.3g}" + ("\nexplosion!" if exploded else ""),
             transform=ax.transAxes, ha="right", va="bottom", family="monospace", fontsize=9,
             color=wb.plot.BAD if exploded else wb.plot.TEXT)
     ax.legend(loc="upper left", fontsize=7.5)

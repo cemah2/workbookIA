@@ -354,7 +354,7 @@ Chacune des deux mesures, seule, est facile à truquer :
 
 On annonce donc toujours les deux, ou une mesure qui les combine (F1, §3.7.11), ou toute la courbe qui les relie (§3.9 et §3.10).
 
-![Le seuil glisse de droite à gauche sur deux densités de scores (négatifs en gris, positifs en bleu) ; les quatre aires TP, FP, FN, TN se recolorent, precision et rappel changent, et un point orange parcourt la courbe ROC et la courbe precision-recall](figures/anim_seuil.gif)
+![Le seuil glisse de droite à gauche sur deux densités de scores (négatifs en gris, positifs en bleu) ; les quatre aires TP, FP, FN, TN se recolorent, precision et recall changent, et un point orange parcourt la courbe ROC et la courbe precision-recall](figures/anim_seuil.gif)
 
 *Regarde le point orange : à chaque position du seuil, il se déplace sur la courbe ROC et sur la courbe precision-recall ; une courbe, c'est l'ensemble des seuils, et monter le seuil échange du rappel contre de la precision. — [version fixe](figures/anim_seuil.png)*
 

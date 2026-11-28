@@ -1076,9 +1076,9 @@ PART_C = Part("C", "Seuil, prévalence et outils de scikit-learn",
               "et tu apprends à lire leur documentation (3.22, 3.23).\n\n"
               "🎛️ **À manipuler avant 3.20** (cellule fournie, non notée) : **le** widget de la partie I. Deux "
               "classes de scores, un seuil $t$ : les quatre aires TP, FP, FN, TN, la matrice de confusion, "
-              "precision, rappel et F1, et **le même seuil** vu comme un point sur la courbe ROC et sur la courbe "
+              "precision, recall et F1, et **le même seuil** vu comme un point sur la courbe ROC et sur la courbe "
               "precision-recall (la fiche §3.9 et §3.10 les détaille ; ici, regarde seulement le point glisser). "
-              "Dans l'ordre : (1) monte $t$ : la precision monte, le rappel baisse ; (2) le point ne fait que "
+              "Dans l'ordre : (1) monte $t$ : la precision monte, le recall baisse ; (2) le point ne fait que "
               "**glisser sur** la courbe ROC : la courbe, c'est l'ensemble des seuils ; (3) baisse la prévalence de "
               "10 % à 1 % : la courbe ROC ne bouge pas, la precision et la courbe PR s'écrasent ; (4) mets "
               "$C_{FN} = 10$ : le seuil de moindre coût $t^*$ (l'étoile) descend. Sans curseurs (notebook lu sur "
@@ -1146,7 +1146,7 @@ wb.record("3.20c", best_cost_t, mistakes={"on prédit Gentoo quand flipper >= t 
                                            "un FN coûte 10 et un FP coûte 1, pas l'inverse": int(table_20.loc[(table_20["fn"] + 10 * table_20["fp"]).idxmin(), "threshold"])})''',
        after=[("md", "🎛️ **À manipuler** (cellule fournie, non notée) : le même widget, avec tes vraies données : le "
                      "score est la nageoire, la classe positive « Gentoo ». Retrouve ton tableau : glisse $t$ et lis "
-                     "precision et rappel ; mets $C_{FN} = 10$ et regarde où se pose l'étoile $t^*$ ; puis baisse "
+                     "precision et recall ; mets $C_{FN} = 10$ et regarde où se pose l'étoile $t^*$ ; puis baisse "
                      "la prévalence à 5 % : les Gentoo deviennent rares, et la precision du même seuil s'effondre."),
               ("code", WIDGET_FLIPPER)],
        note="Au seuil 205 mm, un seul Gentoo est manqué, mais 11 manchots d'autres espèces sont pris pour des "

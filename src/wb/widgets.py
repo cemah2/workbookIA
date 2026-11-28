@@ -242,7 +242,11 @@ def _grid_figure(fn: Callable, settings: Sequence, titles: Sequence[str], *, tit
             _call(fn, ax, {}, tuple(params))
         ax.set_title(label, fontsize=10.5)
     if title:
-        fig.suptitle(title, fontweight="bold")
+        # The title gets its own band above the panels: with a fixed aspect ratio (a drawing of cells, a
+        # square map) the constrained layout leaves the panel titles at the top of the box, under the suptitle.
+        height = fig.get_size_inches()[1]
+        fig.suptitle(title, fontweight="bold", y=0.995, va="top")
+        fig.get_layout_engine().set(rect=(0.0, 0.0, 1.0, 1.0 - 0.45 / height))
     return fig
 
 
@@ -900,7 +904,7 @@ def _draw_threshold(axes, model: _ScoreModel, t: float, prevalence: float, cost_
     ax_m.set_yticks([0, 1], ["vrai +", "vrai −"], fontsize=8.5)
     ax_m.grid(False)
     cost = cost_fp * rates["fp"] + cost_fn * rates["fn"]
-    ax_m.set_title(f"précision {_pct(rates['precision'])} · rappel {_pct(rates['recall'])} · F1 {_pct(rates['f1'])}",
+    ax_m.set_title(f"precision {_pct(rates['precision'])} · recall {_pct(rates['recall'])} · F1 {_pct(rates['f1'])}",
                    fontsize=9, fontweight="normal")
     ax_m.set_xlabel(f"coût moyen = {_frn(cost_fp, 1)}·FP + {_frn(cost_fn, 1)}·FN = {_frn(cost, 3)}", fontsize=8.5)
     # (3) ROC and (4) PR with the current point and t*
@@ -913,7 +917,7 @@ def _draw_threshold(axes, model: _ScoreModel, t: float, prevalence: float, cost_
     ax_roc.set_xlim(-0.02, 1.02)
     ax_roc.set_ylim(-0.02, 1.02)
     ax_roc.set_xlabel("FPR (faux positifs / négatifs)")
-    ax_roc.set_ylabel("TPR = rappel")
+    ax_roc.set_ylabel("TPR = recall")
     ax_roc.set_title("ROC : le point glisse sur la courbe", fontsize=9.5, fontweight="normal")
     with np.errstate(invalid="ignore", divide="ignore"):
         tp_all, fp_all = prevalence * tprs, (1 - prevalence) * fprs
@@ -927,8 +931,8 @@ def _draw_threshold(axes, model: _ScoreModel, t: float, prevalence: float, cost_
         ax_pr.plot([star["recall"]], [star["precision"]], "*", color=P.TEXT_MUTED, ms=9)
     ax_pr.set_xlim(-0.02, 1.02)
     ax_pr.set_ylim(-0.02, 1.02)
-    ax_pr.set_xlabel("rappel")
-    ax_pr.set_ylabel("précision")
+    ax_pr.set_xlabel("recall")
+    ax_pr.set_ylabel("precision")
     ax_pr.set_title("PR : la prévalence l'écrase", fontsize=9.5, fontweight="normal")
 
 
@@ -971,7 +975,7 @@ def threshold_explorer(*, t: float = 1.0, prevalence: float = 0.1, separation: f
     labels_fr = {"t": "seuil t", "prevalence": "prévalence", "cost_fn": "C_FN", "cost_fp": "C_FP",
                  "separation": "séparation"}
     if title is None:
-        title = "Seuil, matrice, précision / rappel, ROC et PR : une seule chose vue sous cinq angles"
+        title = "Seuil, matrice, precision / recall, ROC et PR : une seule chose vue sous cinq angles"
 
     def row(axes, **setting):
         s = {**defaults, **setting}

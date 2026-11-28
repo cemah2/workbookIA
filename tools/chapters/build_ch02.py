@@ -369,7 +369,7 @@ wbw.explore(draw_cloud, r=(-1.0, 1.0, 0.05), vary="r", grid={"r": [-0.9, -0.4, 0
 plt.show()'''
 
 WIDGET_PARABOLA = r'''wbw.compare(draw_cloud, {"r": 0.0, "parabola": False}, {"r": 0.0, "parabola": True},
-            labels=("r = 0 : aucun lien", "r ≈ 0… et pourtant y dépend de x"), r=(-1.0, 1.0, 0.05), parabola=bool)
+            labels=("aucun lien", "y dépend de x"), r=(-1.0, 1.0, 0.05), parabola=bool)
 plt.show()'''
 
 

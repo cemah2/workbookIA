@@ -455,10 +455,10 @@ def anim_threshold() -> anim.GifInfo:
         _draw_densities(ax_d, t, fontsize=8.5)
         ax_d.text(t + 0.1, 0.02, f"t = {fr(t, 1)}", fontsize=9, family="monospace", va="bottom",
                   bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.8, "pad": 1})
-        ax_d.set_title(f"precision {fr(prec, 2)} · rappel {fr(tpr, 2)}", fontsize=9, family="monospace")
+        ax_d.set_title(f"precision {fr(prec, 2)} · recall {fr(tpr, 2)}", fontsize=9, family="monospace")
         for ax, xs, ys, x, y, xl, yl, title in (
-                (ax_roc, fpr_all, tpr_all, fpr, tpr, "taux de faux positifs", "rappel (TPR)", "ROC : le point glisse"),
-                (ax_pr, tpr_all, prec_all, tpr, prec, "rappel", "precision", "PR : le même seuil")):
+                (ax_roc, fpr_all, tpr_all, fpr, tpr, "taux de faux positifs", "recall (TPR)", "ROC : le point glisse"),
+                (ax_pr, tpr_all, prec_all, tpr, prec, "recall", "precision", "PR : le même seuil")):
             ax.plot(xs, ys, color=MUTED, lw=1.4)
             done = thresholds[:k + 1]                         # the thresholds already visited (all at the end)
             tr_tpr, tr_fpr, tr_prec = _score_model(np.array(done))
