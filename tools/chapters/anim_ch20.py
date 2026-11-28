@@ -159,7 +159,7 @@ def residual_factors():
 def anim_direct_path() -> anim.GifInfo:
     plain, resid = residual_factors()
     rows = [("sans connexion résiduelle : chaque bloc multiplie par f′ (entre 0,6 et 0,95)", plain, C[1]),
-            ("avec : chaque bloc multiplie par 1 + F′ (F′ entre −0,1 et 0,1) ; trait bleu = la voie directe", resid, C[0])]
+            ("avec : chaque bloc multiplie par 1 + F′, |F′| ≤ 0,1 (trait bleu : la voie directe)", resid, C[0])]
     frames = list(range(0, DEPTH + 1, 2))
 
     def setup(fig):

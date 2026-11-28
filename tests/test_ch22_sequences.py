@@ -16,6 +16,12 @@ Every test name starts with the name of the function it tests, so that each exer
 ``-k "test_make_windows_ or test_make_sequence_pairs_"`` (22.13),
 ``-k "test_temperature_softmax_ or test_sample_from_logits_"`` (22.20).
 
+Two tiers (markers registered in pyproject.toml, session 80, A5-17, as in tests/test_ch21_conv.py):
+``@pytest.mark.core`` marks the heart of an exercise (the function computes what the oracle computes: docstring
+examples, oracle comparisons, the properties that define it), ``@pytest.mark.robust`` the refusals, the copies, the
+lists, the dtypes and the edge cases. The notebook runs ``-m core`` first (it decides whether the learner goes on),
+then ``-m robust``, optional (``run_pytest_group(..., tiers=("core", "robust"))``): ``pytest tests/test_ch22_sequences.py -m core``.
+
 Contract precisions written in the statements of these exercises and checked here: the inputs are never modified
 and may be lists; ``make_windows`` and ``make_sequence_pairs`` return new arrays (never views of the series) with
 the dtype of the series (int64 ids stay int64), accept a series of shape (T,) or (T, D) only, and refuse a window,
@@ -211,6 +217,7 @@ HOLMES_LINE = "To Sherlock Holmes she is always the woman. I have seldom heard h
 
 
 # ================================================================== make_windows (22.13)
+@pytest.mark.core
 def test_make_windows_docstring_example(seq):
     X, y = pair(call(seq.make_windows, np.arange(6.0), window=3, expected="(X, y)"), "make_windows", ("X", "y"))
     assert_array(X, [[[0.0], [1.0], [2.0]], [[1.0], [2.0], [3.0]], [[2.0], [3.0], [4.0]]],
@@ -221,6 +228,7 @@ def test_make_windows_docstring_example(seq):
     assert_array(y2, [4.0, 5.0], "y with horizon=2: the value 2 steps after the last of the window")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("t,w,h,s", [
     pytest.param(20, 4, 1, 1, id="T20-w4"), pytest.param(20, 4, 1, 3, id="T20-w4-s3"),
     pytest.param(23, 5, 6, 2, id="T23-w5-h6-s2"), pytest.param(10, 9, 1, 1, id="T10-w9-one-window"),
@@ -236,6 +244,7 @@ def test_make_windows_matches_sliding_window_view(seq, t, w, h, s):
     assert_array(y, want_y, f"y of make_windows(T={t}, window={w}, horizon={h}, stride={s})")
 
 
+@pytest.mark.core
 def test_make_windows_multivariate_series(seq):
     series = np.arange(30.0).reshape(10, 3)
     want_X, want_y = windows_oracle(series, 4, 2, 1)
@@ -244,6 +253,7 @@ def test_make_windows_multivariate_series(seq):
     assert_array(y, want_y, "y of a (T, D) series: shape (N, D)")
 
 
+@pytest.mark.robust
 def test_make_windows_keeps_the_dtype(seq):
     series = np.arange(12, dtype=np.int64)
     X, y = pair(call(seq.make_windows, series, 3, expected="(X, y)"), "make_windows", ("X", "y"))
@@ -254,12 +264,14 @@ def test_make_windows_keeps_the_dtype(seq):
     assert_array(X32, windows_oracle(f32, 2)[0], "X of a float32 series: same dtype", dtype=np.float32)
 
 
+@pytest.mark.robust
 def test_make_windows_accepts_a_list(seq):
     X, y = pair(call(seq.make_windows, [5, 6, 7, 8, 9], 2, stride=2, expected="(X, y)"), "make_windows", ("X", "y"))
     assert_array(X, [[[5], [6]], [[7], [8]]], "X of make_windows([5, 6, 7, 8, 9], 2, stride=2)")
     assert_array(y, [7, 9], "y of make_windows([5, 6, 7, 8, 9], 2, stride=2)")
 
 
+@pytest.mark.robust
 def test_make_windows_returns_new_arrays(seq):
     series = np.arange(8.0)
     X, y = pair(call(seq.make_windows, series, 3, expected="(X, y)"), "make_windows", ("X", "y"))
@@ -267,6 +279,7 @@ def test_make_windows_returns_new_arrays(seq):
     assert_new_array(y, [series], "y")
 
 
+@pytest.mark.robust
 def test_make_windows_does_not_modify_its_input(seq):
     series = np.random.default_rng(1).normal(size=15)
     saved = series.copy()
@@ -275,6 +288,7 @@ def test_make_windows_does_not_modify_its_input(seq):
         _fail("", "expected the series unchanged by make_windows (build the windows in new arrays)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("kwargs,why", [
     pytest.param(dict(window=0), "window = 0", id="window-0"),
     pytest.param(dict(horizon=0), "horizon = 0 (the target would be inside the window)", id="horizon-0"),
@@ -291,12 +305,14 @@ def test_make_windows_refuses_invalid_arguments(seq, kwargs, why):
     assert_raises(ValueError, seq.make_windows, np.arange(8.0), why=why, **args)
 
 
+@pytest.mark.robust
 def test_make_windows_refuses_a_3d_series(seq):
     assert_raises(ValueError, seq.make_windows, np.zeros((10, 2, 2)), 3,
                   why="a series of shape (10, 2, 2): only (T,) or (T, D)")
 
 
 # ================================================================== make_sequence_pairs (22.13)
+@pytest.mark.core
 def test_make_sequence_pairs_docstring_example(seq):
     X, Y = pair(call(seq.make_sequence_pairs, np.arange(7), seq_len=3, expected="(X, Y)"), "make_sequence_pairs",
                 ("X", "Y"))
@@ -304,6 +320,7 @@ def test_make_sequence_pairs_docstring_example(seq):
     assert_array(Y, [[1, 2, 3], [4, 5, 6]], "Y of make_sequence_pairs(arange(7), seq_len=3): X shifted by one step")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("t,length,stride", [
     pytest.param(25, 4, None, id="T25-L4-chunks"), pytest.param(25, 4, 1, id="T25-L4-s1"),
     pytest.param(30, 7, 3, id="T30-L7-s3"), pytest.param(9, 8, None, id="T9-L8-one-chunk"),
@@ -322,6 +339,7 @@ def test_make_sequence_pairs_matches_a_slicing_loop(seq, t, length, stride):
     assert_array(Y[:, :-1], X[:, 1:], "Y[:, :-1] must equal X[:, 1:] (the same chunk shifted by one step)")
 
 
+@pytest.mark.core
 def test_make_sequence_pairs_multivariate(seq):
     series = np.arange(24.0).reshape(12, 2)
     want_X, want_Y = pairs_oracle(series, 3, 2)
@@ -331,6 +349,7 @@ def test_make_sequence_pairs_multivariate(seq):
     assert_array(Y, want_Y, "Y of a (T, D) sequence: shape (N, L, D)")
 
 
+@pytest.mark.robust
 def test_make_sequence_pairs_accepts_a_list(seq):
     X, Y = pair(call(seq.make_sequence_pairs, [3, 1, 4, 1, 5, 9], 2, expected="(X, Y)"), "make_sequence_pairs",
                 ("X", "Y"))
@@ -338,6 +357,7 @@ def test_make_sequence_pairs_accepts_a_list(seq):
     assert_array(Y, [[1, 4], [1, 5]], "Y of make_sequence_pairs([3, 1, 4, 1, 5, 9], 2)")
 
 
+@pytest.mark.robust
 def test_make_sequence_pairs_returns_new_arrays(seq):
     ids = np.arange(10)
     X, Y = pair(call(seq.make_sequence_pairs, ids, 3, expected="(X, Y)"), "make_sequence_pairs", ("X", "Y"))
@@ -345,6 +365,7 @@ def test_make_sequence_pairs_returns_new_arrays(seq):
     assert_new_array(Y, [ids], "Y")
 
 
+@pytest.mark.robust
 def test_make_sequence_pairs_does_not_modify_its_input(seq):
     ids = np.random.default_rng(2).integers(0, 9, size=20)
     saved = ids.copy()
@@ -353,6 +374,7 @@ def test_make_sequence_pairs_does_not_modify_its_input(seq):
         _fail("", "expected the sequence unchanged by make_sequence_pairs (build the pairs in new arrays)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("kwargs,why", [
     pytest.param(dict(seq_len=0), "seq_len = 0", id="seq_len-0"),
     pytest.param(dict(stride=0), "stride = 0", id="stride-0"),
@@ -367,6 +389,7 @@ def test_make_sequence_pairs_refuses_invalid_arguments(seq, kwargs, why):
 
 
 # ================================================================== build_vocab (22.12)
+@pytest.mark.core
 def test_build_vocab_docstring_example(seq):
     stoi, itos = vocab_result(call(seq.build_vocab, "hello", expected="(stoi, itos)"))
     if itos != ["l", "e", "h", "o"]:
@@ -381,6 +404,7 @@ def test_build_vocab_docstring_example(seq):
                   f"max_size), got {itos2!r}")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("text", [
     pytest.param(HOLMES_LINE, id="holmes-line"),
     pytest.param("abracadabra, ABRACADABRA!", id="case-and-punctuation"),
@@ -399,6 +423,7 @@ def test_build_vocab_characters_match_counter(seq, text):
         _fail("", "expected stoi[itos[i]] == i for every i (stoi and itos must agree)")
 
 
+@pytest.mark.core
 def test_build_vocab_words_with_max_size_min_freq_and_unk(seq):
     words = HOLMES_LINE.lower().replace(".", " .").split() * 2 + ["holmes", "watson", "watson", "the", "the"]
     for kwargs in [dict(max_size=5), dict(min_freq=3), dict(unk_token="<unk>"), dict(max_size=4, unk_token="<unk>"),
@@ -413,6 +438,7 @@ def test_build_vocab_words_with_max_size_min_freq_and_unk(seq):
             _fail("", f"expected stoi to agree with itos with {kwargs}")
 
 
+@pytest.mark.robust
 def test_build_vocab_unk_token_present_in_the_text(seq):
     words = ["<unk>", "a", "a", "<unk>", "<unk>", "b"]
     stoi, itos = vocab_result(call(seq.build_vocab, words, unk_token="<unk>", expected="(stoi, itos)"))
@@ -421,6 +447,7 @@ def test_build_vocab_unk_token_present_in_the_text(seq):
                   f"text, got {itos!r}")
 
 
+@pytest.mark.robust
 def test_build_vocab_accepts_a_generator(seq):
     words = ["sherlock", "holmes", "watson", "holmes"]
     stoi, itos = vocab_result(call(seq.build_vocab, (w for w in words), expected="(stoi, itos)"))
@@ -428,6 +455,7 @@ def test_build_vocab_accepts_a_generator(seq):
         _fail("", f"expected {vocab_oracle(words)[1]!r} from a generator of words (iterate over it once), got {itos!r}")
 
 
+@pytest.mark.core
 def test_build_vocab_ids_are_contiguous(seq):
     stoi, itos = vocab_result(call(seq.build_vocab, HOLMES_LINE, expected="(stoi, itos)"))
     if sorted(stoi.values()) != list(range(len(itos))):
@@ -436,6 +464,7 @@ def test_build_vocab_ids_are_contiguous(seq):
         _fail("", "expected itos[stoi[t]] == t for every token t")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,kwargs,why", [
     pytest.param(("",), {}, "an empty string: nothing to count", id="empty-string"),
     pytest.param(([],), {}, "an empty list of words", id="empty-list"),
@@ -449,39 +478,46 @@ def test_build_vocab_refuses_invalid_arguments(seq, args, kwargs, why):
 
 
 # ================================================================== encode (22.12)
+@pytest.mark.core
 def test_encode_docstring_example(seq):
     stoi = {"l": 0, "e": 1, "h": 2, "o": 3}
     ids = call(seq.encode, "hole", dict(stoi))
     assert_array(ids, [2, 3, 0, 1], "encode('hole', stoi of 'hello')", dtype=np.int64)
 
 
+@pytest.mark.core
 def test_encode_matches_a_dictionary_lookup(seq):
     stoi, _ = vocab_oracle(HOLMES_LINE)
     want = np.array([stoi[c] for c in HOLMES_LINE], dtype=np.int64)
     assert_array(call(seq.encode, HOLMES_LINE, dict(stoi)), want, "encode of a line of Holmes", dtype=np.int64)
 
 
+@pytest.mark.core
 def test_encode_words(seq):
     stoi = {"<unk>": 0, "the": 1, "cat": 2}
     ids = call(seq.encode, ["the", "dog", "cat"], dict(stoi), unk_token="<unk>")
     assert_array(ids, [1, 0, 2], "encode of words with unk_token: 'dog' becomes id 0", dtype=np.int64)
 
 
+@pytest.mark.robust
 def test_encode_empty_text(seq):
     ids = call(seq.encode, "", {"a": 0})
     assert_array(ids, np.zeros(0, dtype=np.int64), "encode('') is an empty int64 array of shape (0,)", dtype=np.int64)
 
 
+@pytest.mark.robust
 def test_encode_unknown_token_without_unk_is_a_value_error(seq):
     assert_raises(ValueError, seq.encode, "abz", {"a": 0, "b": 1},
                   why="'z' is not in stoi and unk_token is None (a ValueError, not a KeyError)")
 
 
+@pytest.mark.robust
 def test_encode_unk_token_missing_from_stoi(seq):
     assert_raises(ValueError, seq.encode, "ab", {"a": 0, "b": 1}, unk_token="<unk>",
                   why="unk_token '<unk>' is not a key of stoi")
 
 
+@pytest.mark.robust
 def test_encode_does_not_modify_stoi(seq):
     stoi = {"a": 0, "b": 1, "<unk>": 2}
     saved = dict(stoi)
@@ -491,6 +527,7 @@ def test_encode_does_not_modify_stoi(seq):
 
 
 # ================================================================== decode (22.12)
+@pytest.mark.core
 def test_decode_docstring_example(seq):
     text = call(seq.decode, [2, 3, 0, 1], ["l", "e", "h", "o"])
     if text != "hole":
@@ -500,6 +537,7 @@ def test_decode_docstring_example(seq):
         _fail("", f"expected 'the cat' with sep=' ', got {words!r}")
 
 
+@pytest.mark.core
 def test_decode_round_trip_with_encode(seq):
     stoi, itos = vocab_oracle(HOLMES_LINE)
     ids = np.array([stoi[c] for c in HOLMES_LINE], dtype=np.int64)
@@ -508,12 +546,14 @@ def test_decode_round_trip_with_encode(seq):
         _fail("", f"expected the round trip decode(encode(text)) == text, got {text[:40]!r}…")
 
 
+@pytest.mark.robust
 def test_decode_empty(seq):
     text = call(seq.decode, np.zeros(0, dtype=np.int64), ["a"])
     if text != "":
         _fail("", f"expected '' for no ids, got {text!r}")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("ids,why", [
     pytest.param([0, -1], "id -1: Python would silently take the last token", id="negative"),
     pytest.param([3], "id 3 for a vocabulary of 3 tokens", id="too-large"),
@@ -526,6 +566,7 @@ def test_decode_refuses_invalid_ids(seq, ids, why):
 
 
 # ================================================================== temperature_softmax (22.20)
+@pytest.mark.core
 def test_temperature_softmax_docstring_example(seq):
     assert_close(call(seq.temperature_softmax, [1.0, 2.0, 3.0]), softmax_oracle([1.0, 2.0, 3.0]),
                  msg="temperature_softmax([1, 2, 3])")
@@ -533,6 +574,7 @@ def test_temperature_softmax_docstring_example(seq):
                  softmax_oracle([1.0, 2.0, 3.0], 0.5), msg="temperature_softmax([1, 2, 3], temperature=0.5)")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("temperature", [0.1, 0.5, 1.0, 2.0, 10.0])
 @pytest.mark.parametrize("shape", [(7,), (4, 9), (2, 3, 5)], ids=["V", "N-V", "batch-N-V"])
 def test_temperature_softmax_matches_torch(seq, temperature, shape):
@@ -542,11 +584,13 @@ def test_temperature_softmax_matches_torch(seq, temperature, shape):
     assert_close(got, want, msg=f"softmax(logits / {temperature}) along the last axis, as torch.softmax(dim=-1)")
 
 
+@pytest.mark.core
 def test_temperature_softmax_rows_sum_to_one(seq):
     p = call(seq.temperature_softmax, np.random.default_rng(3).normal(size=(5, 11)), temperature=0.7)
     assert_close(np.asarray(p).sum(axis=-1), np.ones(5), msg="every row of probabilities sums to 1")
 
 
+@pytest.mark.robust
 def test_temperature_softmax_no_overflow(seq):
     import warnings
     with warnings.catch_warnings():
@@ -556,6 +600,7 @@ def test_temperature_softmax_no_overflow(seq):
                  msg="logits of +-1000 (subtract the maximum before exp: no RuntimeWarning, no nan)")
 
 
+@pytest.mark.core
 def test_temperature_softmax_low_and_high_temperature(seq):
     logits = [1.0, 2.0, 3.0]
     cold = np.asarray(call(seq.temperature_softmax, logits, temperature=0.05))
@@ -564,6 +609,7 @@ def test_temperature_softmax_low_and_high_temperature(seq):
     assert_close(hot, np.full(3, 1 / 3), atol=5e-3, msg="T = 100: almost uniform")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("logits", [[1.0, 2.0, 3.0], np.arange(8.0).reshape(2, 4)], ids=["list-V", "array-N-V"])
 def test_temperature_softmax_returns_a_numpy_array_of_the_shape_of_logits(seq, logits):
     # the docstring: "ndarray of the shape of logits" (a torch.softmax result would pass every value test)
@@ -575,6 +621,7 @@ def test_temperature_softmax_returns_a_numpy_array_of_the_shape_of_logits(seq, l
               f"np.asarray(..., dtype=float))")
 
 
+@pytest.mark.robust
 def test_temperature_softmax_does_not_modify_its_input(seq):
     logits = np.array([[0.5, -1.0, 2.0]])
     saved = logits.copy()
@@ -583,6 +630,7 @@ def test_temperature_softmax_does_not_modify_its_input(seq):
         _fail("", "expected the logits unchanged by temperature_softmax (divide into a new array, not with /=)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("temperature", [0.0, -1.0], ids=["zero", "negative"])
 def test_temperature_softmax_refuses_a_non_positive_temperature(seq, temperature):
     assert_raises(ValueError, seq.temperature_softmax, [1.0, 2.0], temperature=temperature,
@@ -590,6 +638,7 @@ def test_temperature_softmax_refuses_a_non_positive_temperature(seq, temperature
 
 
 # ================================================================== sample_from_logits (22.20)
+@pytest.mark.core
 def test_sample_from_logits_docstring_example(seq):
     first = call(seq.sample_from_logits, [1.0, 5.0, 2.0], temperature=0)
     if first != 1 or type(first) is not int:
@@ -603,6 +652,7 @@ def test_sample_from_logits_docstring_example(seq):
                   f"{getattr(many, 'shape', '')}")
 
 
+@pytest.mark.core
 def test_sample_from_logits_greedy_takes_the_first_maximum(seq):
     got = call(seq.sample_from_logits, [0.0, 3.0, 3.0, 1.0], temperature=0)
     if got != 1:
@@ -611,6 +661,7 @@ def test_sample_from_logits_greedy_takes_the_first_maximum(seq):
     assert_array(rows, [1, 0, 2], "greedy decoding of (N, V) logits: the first argmax of each row", dtype=np.int64)
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("temperature", [0.5, 1.0, 2.0])
 def test_sample_from_logits_frequencies_match_the_softmax(seq, temperature):
     logits = np.array([2.0, 0.5, -1.0, 1.0, 0.0])
@@ -628,6 +679,7 @@ def test_sample_from_logits_frequencies_match_the_softmax(seq, temperature):
                   f"{_short(freq, 4)} over 20 000 draws")
 
 
+@pytest.mark.core
 def test_sample_from_logits_batch_rows_are_independent_distributions(seq):
     logits = np.array([[3.0, 0.0, 0.0], [0.0, 0.0, 3.0]])
     rng = np.random.default_rng(5)
@@ -643,6 +695,7 @@ def test_sample_from_logits_batch_rows_are_independent_distributions(seq):
                       "(each row is its own distribution)")
 
 
+@pytest.mark.core
 def test_sample_from_logits_top_k_restricts_the_support(seq):
     logits = np.array([0.0, 2.0, 1.0, 1.5, -1.0])
     rng = np.random.default_rng(6)
@@ -658,6 +711,7 @@ def test_sample_from_logits_top_k_restricts_the_support(seq):
                   f"got {_short(freq, 4)}")
 
 
+@pytest.mark.robust
 def test_sample_from_logits_top_k_keeps_ties(seq):
     logits = np.array([1.0, 3.0, 0.0, 3.0])
     rng = np.random.default_rng(7)
@@ -668,12 +722,14 @@ def test_sample_from_logits_top_k_keeps_ties(seq):
                   f"got {sorted(support)}")
 
 
+@pytest.mark.core
 def test_sample_from_logits_top_k_with_greedy(seq):
     got = call(seq.sample_from_logits, [0.0, 2.0, 5.0], temperature=0, top_k=2)
     if got != 2:
         _fail("", f"expected 2 (the argmax) with temperature=0 and top_k=2, got {got!r}")
 
 
+@pytest.mark.core
 def test_sample_from_logits_is_reproducible_with_a_seed(seq):
     logits = np.random.default_rng(8).normal(size=(6, 10))
     a = call(seq.sample_from_logits, logits.copy(), temperature=0.8, rng=np.random.default_rng(42))
@@ -681,12 +737,14 @@ def test_sample_from_logits_is_reproducible_with_a_seed(seq):
     assert_array(np.asarray(a), np.asarray(b), "two generators created with the same seed must give the same ids")
 
 
+@pytest.mark.robust
 def test_sample_from_logits_accepts_no_generator(seq):
     got = call(seq.sample_from_logits, [0.0, 1.0, 2.0], rng=None)
     if type(got) is not int or not 0 <= got < 3:
         _fail("", f"expected a Python int in [0, 3) with rng=None (np.random.default_rng()), got {got!r}")
 
 
+@pytest.mark.robust
 def test_sample_from_logits_does_not_modify_its_input(seq):
     logits = np.array([[0.5, -1.0, 2.0, 0.0]])
     saved = logits.copy()
@@ -696,6 +754,7 @@ def test_sample_from_logits_does_not_modify_its_input(seq):
                   "in place)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("kwargs,why", [
     pytest.param(dict(temperature=-0.5), "temperature = -0.5 (T must be >= 0)", id="negative-temperature"),
     pytest.param(dict(top_k=0), "top_k = 0", id="top_k-0"),
@@ -708,6 +767,7 @@ def test_sample_from_logits_refuses_invalid_arguments(seq, kwargs, why):
 
 # Added after the session-46 mutation testing: bools, dimensions, row-by-row softmax and sampling
 # ================================================================== sequences: bools and dimensions
+@pytest.mark.robust
 @pytest.mark.parametrize("kwargs,why", [
     pytest.param(dict(horizon=True), "horizon = True: a bool is not an int", id="horizon-bool"),
     pytest.param(dict(stride=True), "stride = True: a bool is not an int", id="stride-bool"),
@@ -718,15 +778,18 @@ def test_make_windows_refuses_bools(seq, kwargs, why):
     assert_raises(ValueError, seq.make_windows, np.arange(8.0), why=why, **args)
 
 
+@pytest.mark.robust
 def test_make_sequence_pairs_refuses_a_bool_seq_len(seq):
     assert_raises(ValueError, seq.make_sequence_pairs, np.arange(8), True, why="seq_len = True: a bool is not an int")
 
 
+@pytest.mark.robust
 def test_make_sequence_pairs_refuses_a_3d_sequence(seq):
     assert_raises(ValueError, seq.make_sequence_pairs, np.zeros((10, 2, 2)), 3,
                   why="a sequence of shape (10, 2, 2): only (T,) or (T, D)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("kwargs,why", [
     pytest.param(dict(max_size=True), "max_size = True: a bool is not an int", id="max_size-bool"),
     pytest.param(dict(min_freq=True), "min_freq = True: a bool is not an int", id="min_freq-bool"),
@@ -735,12 +798,14 @@ def test_build_vocab_refuses_bools(seq, kwargs, why):
     assert_raises(ValueError, seq.build_vocab, "abc", why=why, **kwargs)
 
 
+@pytest.mark.robust
 def test_sample_from_logits_refuses_a_bool_top_k(seq):
     assert_raises(ValueError, seq.sample_from_logits, [1.0, 2.0, 3.0], top_k=True, rng=np.random.default_rng(0),
                   why="top_k = True: a bool is not an int")
 
 
 # ================================================================== temperature_softmax: per-row stability
+@pytest.mark.robust
 def test_temperature_softmax_no_overflow_row_by_row(seq):
     logits = np.array([[1000.0, 999.0, 998.0], [-1000.0, -1001.0, -1002.0]])
     with warnings.catch_warnings():
@@ -758,6 +823,7 @@ def test_temperature_softmax_no_overflow_row_by_row(seq):
 
 
 # ================================================================== sample_from_logits: rows, top_k = V, rng=None
+@pytest.mark.core
 def test_sample_from_logits_top_k_works_row_by_row(seq):
     logits = np.array([[0.0, 5.0, 4.0, 3.0], [9.0, 8.0, 0.0, 1.0]])
     rng = np.random.default_rng(22)
@@ -769,6 +835,7 @@ def test_sample_from_logits_top_k_works_row_by_row(seq):
                   f"got {sorted(support)}")
 
 
+@pytest.mark.core
 def test_sample_from_logits_rows_are_drawn_independently(seq):
     """Two identical rows of 2 equal logits: independent draws agree half of the time."""
     rng = np.random.default_rng(23)
@@ -781,6 +848,7 @@ def test_sample_from_logits_rows_are_drawn_independently(seq):
               f"{agree:.1%} (draw one random number per row, not one for the whole batch)")
 
 
+@pytest.mark.robust
 def test_sample_from_logits_top_k_equal_to_V_keeps_every_token(seq):
     rng = np.random.default_rng(24)
     try:
@@ -791,6 +859,7 @@ def test_sample_from_logits_top_k_equal_to_V_keeps_every_token(seq):
         _fail("", f"expected the three ids with top_k = V = 3 (nothing removed), got {sorted(set(draws))}")
 
 
+@pytest.mark.robust
 def test_sample_from_logits_without_generator_is_random(seq):
     """rng=None means a fresh np.random.default_rng(): 20 draws over 1000 equal logits are not all repeated."""
     a = [seq.sample_from_logits(np.zeros(1000)) for _ in range(20)]

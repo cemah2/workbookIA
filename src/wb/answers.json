@@ -66434,7 +66434,8 @@
       "mistakes": {
         "464ed9cc934a5be98379d02da554b5878d1a8e74db1d330825507b6b9b4975f0": "c'est la probabilité d'un des deux autres logits : on demande la première",
         "76fdb44a72fbf29b8b038e0b87c16eec026af5a866139f5b390b66dd74f434e0": "le dénominateur somme les exponentielles des TROIS logits, e² + e⁰ + e⁰",
-        "c64b48fdb0b28b807851492617d8260f45c95629e86d4586ee16410037a38480": "la softmax passe par les exponentielles : ce n'est pas 2 / (2 + 0 + 0)"
+        "c64b48fdb0b28b807851492617d8260f45c95629e86d4586ee16410037a38480": "la softmax passe par les exponentielles : ce n'est pas 2 / (2 + 0 + 0)",
+        "ecea12d2e80c5e5ce96152ad97ed8a472581ea027fae5e61c489ee8be9ab4905": "as-tu donné la même probabilité aux trois classes ? Les logits ne sont pas égaux : calcule e² / (e² + e⁰ + e⁰)"
       },
       "sign": 1,
       "source": "checkpoints/partie_4/03_examen_solutions.ipynb"

@@ -1525,8 +1525,8 @@ if len(summary_23) == 4:
             "le produit des pentes de ReLU devrait être petit (≈ 0,5 par couche) et le rapport de gradients proche de 1.")'''
 
 GIVEN_24 = r'''def spirals_24(seed):
-    """Two spirals of 1600 points (noise 0.3, 2.5 turns), half for training and half for testing."""
-    X, y = wb.synth.make_spirals(n=1600, n_classes=2, noise=0.3, turns=2.5, seed=seed)
+    """Two spirals of 1600 points (noise 0.3, 3 turns), half for training and half for testing."""
+    X, y = wb.synth.make_spirals(n=1600, n_classes=2, noise=0.3, turns=3.0, seed=seed)
     return train_test_split(X, y, test_size=0.5, random_state=seed, stratify=y)
 
 
@@ -1646,22 +1646,22 @@ Dans tes notes : pour quelle activation le gradient s'évanouit-il ? Pourquoi le
        "choisir activation, architecture, solveur et régularisation d'un MLP sous une contrainte de paramètres, et le vérifier sur des données jamais vues.",
        "Ex 17.20 · ch. 16 (compter les paramètres) · ch. 8 (validation croisée) · ch. 15 (`Pipeline`)", thread="synthétique",
        tracks="C",
-       body=r"""Deux spirales entrelacées de 1 600 points (bruit 0,3, 2,5 tours) : la moitié pour l'entraînement (`X_24`, `y_24`), l'autre moitié forme un **test caché**. Écris `build_24()`, qui rend un modèle scikit-learn **neuf** (pas encore entraîné) : un `MLPClassifier`, éventuellement précédé d'un prétraitement dans un `Pipeline` (ch. 15). Tu choisis l'activation (parmi les quatre de scikit-learn), l'architecture, le solveur, la régularisation (`alpha`) et le nombre d'itérations.
+       body=r"""Deux spirales entrelacées de 1 600 points (bruit 0,3, 3 tours) : la moitié pour l'entraînement (`X_24`, `y_24`), l'autre moitié forme un **test caché**. Écris `build_24()`, qui rend un modèle scikit-learn **neuf** (pas encore entraîné) : un `MLPClassifier`, éventuellement précédé d'un prétraitement dans un `Pipeline` (ch. 15). Tu choisis l'activation (parmi les quatre de scikit-learn), l'architecture, le solveur, la régularisation (`alpha`) et le nombre d'itérations.
 
 Règles : au plus **2 000 paramètres** entraînés (poids et biais du `MLPClassifier`, comptés par `n_params_24`) ; le défi est réussi avec une accuracy d'au moins **0,97** sur le test caché **et** en moyenne sur quatre autres tirages des spirales (ta méthode est réentraînée sur chaque tirage) ; palier 🌟 : au moins 0,99 sur le test caché. La vérification entraîne ton modèle une dizaine de fois (validation croisée, test caché, quatre tirages) : garde un entraînement sous 5 secondes environ (`max_iter` de 1 000 à 3 000). Règle d'honneur : choisis tes réglages par validation croisée sur `X_24` seulement (la vérification l'affiche), et ne regarde le test caché qu'une fois : la vérification ne le révèle qu'une fois par session, et fige le résultat.
 
 Dans tes notes : ta démarche (ce que tu as essayé, dans quel ordre, et les scores de validation croisée), puis ce qui a le plus compté : l'activation, la taille, `alpha` ou le solveur ? Le modèle par défaut, `MLPClassifier()`, qu'obtient-il en validation croisée ?""",
        given=GIVEN_24, todo=TODO_24, check=CHECK_24, solution=SOLUTION_24 + CHECK_24.replace('with checked("17.24"):\n', "if True:\n"),
        note="Le modèle de référence, une standardisation suivie d'un MLP tanh 24-24 entraîné par `lbfgs` avec "
-            "`alpha = 0.1` (697 paramètres), obtient 0,985 en validation croisée, 0,994 sur le test caché et 0,996 en "
+            "`alpha = 0.1` (697 paramètres), obtient 0,970 en validation croisée, 0,990 sur le test caché et 0,987 en "
             "moyenne sur les quatre autres tirages. Deux réglages comptent plus que l'activation : le **solveur** et la "
             "**régularisation**. Sans régularisation (`alpha` par défaut, $10^{-4}$), le même réseau colle aux 800 points "
-            "d'entraînement (accuracy de 1) et tombe vers 0,95 en validation croisée ; avec `alpha` entre 0,01 et 0,1, il "
-            "atteint 0,985. Et sans un solveur qui converge, rien ne marche : avec `adam` et 200 "
-            "itérations, le `MLPClassifier()` par défaut (ReLU, 100 neurones) reste vers 0,60 en validation croisée, faute d'avoir "
+            "d'entraînement (accuracy de 1) et tombe vers 0,88 en validation croisée (0,93 sur le test caché : défi manqué) ; avec `alpha = 0.1`, il "
+            "atteint 0,97. Et sans un solveur qui converge, rien ne marche : avec `adam` et 200 "
+            "itérations, le `MLPClassifier()` par défaut (ReLU, 100 neurones) reste vers 0,55 en validation croisée, faute d'avoir "
             "convergé sur des entrées aussi petites (des rayons inférieurs à 1). Une ReLU 24-24 avec standardisation "
-            "et `alpha = 0.1` fait presque aussi bien que tanh (0,991 en moyenne) ; sans standardisation (même `alpha`), elle est "
-            "beaucoup moins stable (de 0,90 à 0,99 selon le tirage)."),
+            "et `alpha = 0.1` est moins stable que tanh (de 0,89 à 0,99 selon le tirage, 0,961 en moyenne : juste sous le "
+            "seuil) ; sans standardisation (même `alpha`), elle s'effondre (0,73 en moyenne)."),
 ])
 
 PARTS = [PART_A, PART_B, PART_C, PART_D]

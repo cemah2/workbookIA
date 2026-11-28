@@ -40,7 +40,7 @@ Un avertissement s'affiche et le programme continue ; une exception l'arrête, s
 </details>
 <details><summary>Indice 3</summary>
 
-a) B : un `FutureWarning` prévient qu'un comportement va changer, le code tourne encore. Pour b), demande-toi ce que fait Python d'une exception que personne ne rattrape ; pour c), compare les appels du livre aux encadrés 🕰️ ; pour d), l'option qui fige ce qui peut changer d'une année à l'autre ; pour e), demande-toi ce que tu perds en ne voyant plus aucun avertissement.
+a) B : un `FutureWarning` prévient qu'un comportement va changer, le code tourne encore. Pour b), demande-toi ce que fait Python d'une exception que personne ne rattrape ; pour c), compare le code Keras 2 aux encadrés 🕰️ ; pour d), l'option qui fige ce qui peut changer d'une année à l'autre ; pour e), demande-toi ce que tu perds en ne voyant plus aucun avertissement.
 
 </details>
 
@@ -130,7 +130,7 @@ Chaque type de processeur a son nom de device ; le GPU d'Apple passe par le fram
 </details>
 <details><summary>Indice 3</summary>
 
-a) C : `"mps"`, pour Metal Performance Shaders. Pour b), demande-toi où se ferait le produit de matrices ; pour c), cherche ce qu'un GPU fait de mieux qu'un CPU ; pour d), demande-toi s'il y a un GPU dans un environnement CPU ; pour e), relis ce que dit l'encadré sur PyTorch/XLA et TorchTPU.
+a) C : `"mps"`, pour Metal Performance Shaders. Pour b), demande-toi où se ferait le produit de matrices ; pour c), cherche ce qu'un GPU fait de mieux qu'un CPU ; pour d), demande-toi s'il y a un GPU dans un environnement CPU ; pour e), relis ce que l'encadré 🕰️ du §23.3.5 dit des TPU.
 
 </details>
 
@@ -184,7 +184,7 @@ Distingue ce qui change le **comportement des couches** (dropout, batchnorm) de 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : `model.eval()` change le dropout et la batchnorm ; ce sont `torch.no_grad()` ou `torch.inference_mode()` qui coupent les gradients. Pour b), c'est la même distinction ; pour c), demande-toi sur quel jeu le livre choisit l'epoch d'arrêt ; pour d), relis le paragraphe sur `loss.item()` au §23.7 ; pour e), cherche la ligne PyTorch qui choisit la loss et l'optimiseur.
+a) Faux : `model.eval()` change le dropout et la batchnorm ; ce sont `torch.no_grad()` ou `torch.inference_mode()` qui coupent les gradients. Pour b), c'est la même distinction ; pour c), demande-toi sur quel jeu le tutoriel choisit l'epoch d'arrêt ; pour d), relis le paragraphe sur `loss.item()` au §23.7 ; pour e), cherche la ligne PyTorch qui choisit la loss et l'optimiseur.
 
 </details>
 
@@ -192,7 +192,7 @@ a) Faux : `model.eval()` change le dropout et la batchnorm ; ce sont `torch.no_g
 
 <details><summary>Indice 1</summary>
 
-Relis les §23.9.1 à §23.9.3 de la fiche et l'encadré 🕰️ sur les formats.
+Relis les §23.9.1 à §23.9.3 de la fiche et l'encadré 🕰️ « charger sans danger » du §23.9.2.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -206,11 +206,11 @@ a) C : les poids, l'état de l'optimiseur, l'epoch et l'état des générateurs 
 
 </details>
 
-### 23.Q12 — 🕰️ Que devient le code Keras du livre en 2026 ?
+### 23.Q12 — 🕰️ Que devient le code Keras 2 en 2026 ?
 
 <details><summary>Indice 1</summary>
 
-Relis les encadrés 🕰️ de la fiche, en particulier ceux du §23.3.3, du §23.6.3 et du §23.8.2.
+Relis les encadrés 🕰️ du §23.3.3 et du §23.6.3, et l'annexe `annexes/keras_vers_pytorch.md` (prédire, sauvegarder).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -220,7 +220,7 @@ Keras 3 (2023) est redevenu une bibliothèque à plusieurs backends, mais pas av
 </details>
 <details><summary>Indice 3</summary>
 
-a) B : JAX, TensorFlow et PyTorch. Pour b), relis l'encadré du §23.8.2 ; pour c), compare ce que font les deux fonctions ; pour d), relis ce que l'encadré du §23.3.3 dit de leur développement ; pour e), relis l'encadré sur les formats de sauvegarde.
+a) B : JAX, TensorFlow et PyTorch. Pour b), cherche `predict_classes` dans l'annexe `keras_vers_pytorch.md` ; pour c), compare ce que font les deux fonctions ; pour d), relis ce que l'encadré du §23.3.3 dit de leur développement ; pour e), relis la section « Sauvegarder » de l'annexe.
 
 </details>
 
@@ -264,21 +264,21 @@ a) La suite commence par B ; enchaîne la passe avant, la loss, la passe arrièr
 
 </details>
 
-### 23.R3 — Ch. 2 : moyenne et écart-type du train pour normaliser les pixels
+### 23.R3 — Ch. 21 : la taille à aplatir après des convolutions
 
 <details><summary>Indice 1</summary>
 
-Relis, au ch. 2, la moyenne et l'écart-type, et le §23.5.6 de la fiche.
+Relis, au ch. 21, la formule des tailles de sortie (§21.3.4 et §21.3.5) et le pooling ; au ch. 23, le §23.6.1 (`nn.Flatten`) et le §23.6.2 (`nn.LazyLinear`).
 
 </details>
 <details><summary>Indice 2</summary>
 
-$\sigma = \sqrt{\frac{1}{n}\sum_i (x_i - \mu)^2}$ avec $n = 5$. Écris les cinq écarts à la moyenne, élève-les au carré, fais leur moyenne, puis prends la racine. Pour c), garde $\sigma$ non arrondi.
+Suis la hauteur couche par couche avec $\lfloor (H + 2p - k)/s \rfloor + 1$ : une convolution de noyau $k$ et de padding $p$ (stride 1), puis un pooling 2 × 2 de stride 2, qui garde la partie entière de $H/2$. `nn.Flatten` aligne **tous** les nombres d'une image : canaux × hauteur × largeur.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\mu = (0 + 0{,}2 + 0{,}4 + 0{,}4 + 1)/5 = 0{,}4$. Pour b), les écarts sont $-0{,}4$, $-0{,}2$, $0$, $0$ et $0{,}6$ : additionne leurs carrés, divise par 5, prends la racine ; pour c), applique $(0{,}9 - \mu)/\sigma$ ; pour d), relis la règle du ch. 12 ; pour e), cherche l'option qui centre puis réduit.
+a) $28 + 0 - 3 + 1 = 26$. Pour b), divise par 2 ; pour c), la deuxième convolution a un padding de 1 : que devient la hauteur, puis que fait le pooling d'une hauteur impaire ? Pour d), multiplie le nombre de canaux de la **dernière** convolution par la hauteur et la largeur de c) ; pour e), relis ce que découvre une `nn.LazyLinear` au premier passage.
 
 </details>
 
@@ -322,11 +322,11 @@ a) $9 \times 1 + 3 \times 2 + 0 = 15$. Pour b), écris les tailles de `x` dans l
 
 </details>
 
-### Ex 23.3 — 623 290 paramètres : refaire le compte du livre ✏️
+### Ex 23.3 — 623 290 paramètres : refaire le compte ✏️
 
 <details><summary>Indice 1</summary>
 
-Relis le §23.6.2 de la fiche et son encadré 🧮 « les paramètres d'une couche dense ».
+Relis le §23.6.2 de la fiche et son encadré ✋ sur les paramètres d'une couche dense.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -390,11 +390,11 @@ Fais un tableau à trois colonnes : l'epoch, la meilleure loss **avant** cette e
 </details>
 <details><summary>Indice 3</summary>
 
-a) Remplis le tableau epoch par epoch (attention : 0,379 < 0,38) : le compteur atteint 3 pour la première fois à la fin de l'epoch 10. Pour b), relis la règle de rechargement ; pour c), reprends le tableau : l'epoch 7 est-elle sous $0{,}38 - 0{,}005$ ? Pour d), même critère qu'en b) ; pour e), le compteur atteint-il 5 avant l'epoch 11 ? Pour f), même critère qu'en b) ; pour g), relis l'encadré « quels poids garde l'early stopping ? ».
+a) Remplis le tableau epoch par epoch (attention : 0,379 < 0,38) : le compteur atteint 3 pour la première fois à la fin de l'epoch 10. Pour b), relis la règle de rechargement ; pour c), reprends le tableau : l'epoch 7 est-elle sous $0{,}38 - 0{,}005$ ? Pour d), même critère qu'en b) ; pour e), le compteur atteint-il 5 avant l'epoch 11 ? Pour f), même critère qu'en b) ; pour g), relis l'encadré « s'arrêter ne suffit pas » du §23.10.3.
 
 </details>
 
-### Ex 23.7 — Plannings de learning rate : le planning du livre avec LambdaLR ✏️
+### Ex 23.7 — Plannings de learning rate : un planning de Keras avec LambdaLR ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -456,7 +456,7 @@ Commence par : « Un modèle, c'est comme un traducteur qui n'a appris qu'une se
 
 <details><summary>Indice 1</summary>
 
-Relis le §23.9.4 de la fiche et son encadré 🕰️ ; cherche la page « Models and pre-trained weights » de la documentation de torchvision et la page de téléchargement d'ImageNet (image-net.org).
+Relis le §23.9.4 de la fiche (son dernier paragraphe : licence et données d'origine) ; cherche la page « Models and pre-trained weights » de la documentation de torchvision et la page de téléchargement d'ImageNet (image-net.org).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -693,7 +693,7 @@ def make_loaders_15(X_tr, y_tr, X_val, y_val, mean, std, batch_size=256, seed=0)
 
 </details>
 
-### Ex 23.16 — Le MLP du livre avec nn.Sequential et nn.Flatten 📦
+### Ex 23.16 — Le MLP de référence avec nn.Sequential et nn.Flatten 📦
 
 <details><summary>Indice 1</summary>
 
@@ -718,11 +718,29 @@ def count_params_16(model):
 
 </details>
 
+### Ex 23.30 — Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme 🛠️
+
+<details><summary>Indice 1</summary>
+
+Relis le §23.4 de la fiche : une page de documentation commence par la **signature** (le nom de la classe et ses arguments, avec leurs valeurs par défaut), puis le paragraphe *Parameters* (un argument par ligne), puis la section *Shape*. `help(DataLoader)` affiche la même chose dans une cellule.
+
+</details>
+<details><summary>Indice 2</summary>
+
+a) Dans la signature de `DataLoader`, cherche `batch_size=` : le nombre écrit après le signe égal est la valeur par défaut. b) Dans *Parameters* de `nn.Conv2d`, deux arguments parlent de la bordure : l'un donne sa **largeur**, l'autre ce qu'on y met (`'zeros'`, `'reflect'`…). c) Dans *Shape* de `nn.CrossEntropyLoss`, la ligne *Output* dit la forme selon `reduction`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) Ce n'est ni 32 ni 64 : lis le nombre dans la signature. Pour b), l'argument cherché vient juste après `bias` dans la signature, et sa valeur par défaut est `'zeros'` ; pour c), *Output* : « If reduction is 'none', same shape as the target », et la cible a la forme `(8,)` ; vérifie-le en une ligne : `nn.CrossEntropyLoss(reduction="none")(torch.zeros(8, 10), torch.zeros(8, dtype=torch.long)).shape`.
+
+</details>
+
 ### Ex 23.17 — Trois bugs d'inférence : eval() oublié, gradients calculés pour rien (inference_mode), chargement non sûr (weights_only) 🐛
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré « `model.eval()` ne coupe pas les gradients » du §23.7, le §23.8.2 et l'encadré 🕰️ sur les formats de sauvegarde du §23.9.2. Le titre de l'exercice nomme les trois bugs.
+Relis l'encadré « `model.eval()` ne coupe pas les gradients » du §23.7, le §23.8.2 et l'encadré 🕰️ « charger sans danger » du §23.9.2. Le titre de l'exercice nomme les trois bugs.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -861,7 +879,7 @@ Pour `top_k_22`, chaque ligne devient `[(CLASSES[j], float(row[j])) for j in idx
 
 <details><summary>Indice 1</summary>
 
-Relis le §23.9.1 de la fiche (le dictionnaire `checkpoint`) et la section « Au-delà du livre : la reproductibilité ». Tout ce qui tire au hasard pendant l'entraînement doit être sauvé.
+Relis le §23.9.1 de la fiche (le dictionnaire `checkpoint`) et le §23.11 (la reproductibilité). Tout ce qui tire au hasard pendant l'entraînement doit être sauvé.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1018,7 +1036,7 @@ MODEL_CARD_28 = f"""# Fiche modèle : MLP Fashion-MNIST
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : la reproductibilité » de la fiche, et regarde l'effet des plannings en 23.26. Deux choses à obtenir : une bonne accuracy, et des résultats qui ne dépendent presque pas de la graine. Mesure d'abord le point de départ (le MLP du livre, Adam constant) sur la validation.
+Relis le §23.11 (la reproductibilité) de la fiche, et regarde l'effet des plannings en 23.26. Deux choses à obtenir : une bonne accuracy, et des résultats qui ne dépendent presque pas de la graine. Mesure d'abord le point de départ (le MLP du livre, Adam constant) sur la validation.
 
 </details>
 <details><summary>Indice 2</summary>

@@ -16,27 +16,27 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 23.Q1 — Pourquoi utiliser une bibliothèque plutôt que tout coder soi-même ? 🧠 ⏱️ 2 min
-*Fiche §23.1, §23.2 · livre §23.1, §23.2*
+*Fiche §23.1, §23.2*
 
 a) Vrai ou faux : quand une bibliothèque existe, écrire son propre code n'apprend rien.
 b) Ce que PyTorch t'apporte et que ta librairie `mylearn` n'a pas : (A) des formules plus justes ; (B) la vitesse sur GPU, la stabilité numérique et le calcul en parallèle, déjà optimisés ; (C) une accuracy garantie plus haute ; (D) la possibilité de se passer de données.
-c) L'analogie du livre : utiliser une bibliothèque, c'est comme (A) programmer en assembleur pour mieux comprendre ; (B) apprendre une langue étrangère ; (C) écrire en Python plutôt qu'en code machine, pour penser au problème plutôt qu'au processeur ; (D) construire une maison sans plan.
+c) L'analogie de la fiche : utiliser une bibliothèque, c'est comme (A) programmer en assembleur pour mieux comprendre ; (B) apprendre une langue étrangère ; (C) écrire en Python plutôt qu'en code machine, pour penser au problème plutôt qu'au processeur ; (D) construire une maison sans plan.
 d) Vrai ou faux : dans ce workbook, les fonctions de `mylearn` ont été comparées à PyTorch ou à scikit-learn, qui servaient d'oracle.
 e) Vrai ou faux : une bibliothèque dispense de comprendre ce que fait un modèle.
 
 ### 23.Q2 — Avertissement ou erreur ? Versions et dépréciations 🧠 ⏱️ 3 min
-*Fiche §23.1.3, §23.2.1 · livre §23.1.3, §23.2.1*
+*Fiche §23.1.3, §23.2.1*
 
 a) Un `FutureWarning` s'affiche sous une cellule. Cela veut dire : (A) le programme s'est arrêté ; (B) le code tourne encore, mais un comportement ou une API va changer ; (C) le résultat est faux ; (D) la bibliothèque n'est pas installée.
 b) Vrai ou faux : une exception non rattrapée (`RuntimeError`, `ValueError`) arrête l'exécution de la cellule.
-c) Vrai ou faux : le code Keras 2.0.6 du livre tourne tel quel avec Keras 3.
+c) Vrai ou faux : le code Keras 2.0.6 de 2017 tourne tel quel avec Keras 3.
 d) Pour qu'un notebook donne les mêmes résultats dans un an : (A) installer la dernière version de chaque bibliothèque ; (B) faire taire les avertissements ; (C) éviter toute bibliothèque ; (D) noter les versions exactes des bibliothèques et fixer les graines.
 e) Vrai ou faux : écrire `warnings.filterwarnings("ignore")` en tête d'un notebook est une bonne pratique.
 
 ### 23.Q3 — Déboguer méthodiquement : réduire, isoler, reconstruire 🧠 ⏱️ 3 min
-*Fiche §23.2.2 · livre §23.2.2*
+*Fiche §23.2.2*
 
-a) Un appel plante au fond d'une bibliothèque que tu ne connais pas. La méthode que conseille le livre : (A) lire tout le code source de la bibliothèque ; (B) relancer jusqu'à ce que ça passe ; (C) réduire l'appel fautif, isoler ce qui provoque l'erreur, puis reconstruire pas à pas à partir d'un exemple qui marche ; (D) changer de bibliothèque.
+a) Un appel plante au fond d'une bibliothèque que tu ne connais pas. La méthode que conseille la fiche : (A) lire tout le code source de la bibliothèque ; (B) relancer jusqu'à ce que ça passe ; (C) réduire l'appel fautif, isoler ce qui provoque l'erreur, puis reconstruire pas à pas à partir d'un exemple qui marche ; (D) changer de bibliothèque.
 b) Vrai ou faux : l'instruction `breakpoint()` arrête l'exécution et ouvre le débogueur de Python à cet endroit.
 
 Un modèle `nn.Sequential(nn.Flatten(), nn.Linear(784, 784), nn.ReLU(), nn.Linear(748, 10))` lève :
@@ -50,7 +50,7 @@ d) La valeur que doit avoir le premier argument de la dernière couche (`in_feat
 e) Vrai ou faux : une erreur levée au fond d'une bibliothèque vient forcément d'un bug de la bibliothèque.
 
 ### 23.Q4 — Les trois sens du mot « modèle » 🧠 ⏱️ 3 min
-*Fiche §23.3, §23.3.1 · livre §23.3, §23.3.1*
+*Fiche §23.3, §23.3.1*
 
 Les trois sens : (A) l'architecture, le plan des couches ; (B) l'architecture avec ses poids appris ; (C) l'API, la façon d'écrire et d'entraîner un réseau. Donne la lettre du sens de chaque phrase.
 
@@ -61,7 +61,7 @@ d) Vrai ou faux : `model.state_dict()` contient l'architecture du réseau.
 e) Vrai ou faux : une suite de couches dont les formes s'enchaînent sans erreur peut ne rien apprendre d'utile.
 
 ### 23.Q5 — Tenseurs, arrays et type float32 🧠 ⏱️ 3 min
-*Fiche §23.3.2, §23.3.3, §23.5.5 · livre §23.3.2, §23.3.3, §23.5.5*
+*Fiche §23.3.2, §23.3.3, §23.5.5*
 
 a) Le nombre d'axes (`ndim`) d'un mini-batch d'images de Fashion-MNIST au format de PyTorch.
 b) Le type de `torch.tensor([0.5, 1.0])` : (A) `float16` ; (B) `float32` ; (C) `float64` ; (D) `uint8`.
@@ -70,7 +70,7 @@ d) Vrai ou faux : `torch.from_numpy(a)` partage la mémoire du tableau `a` : mod
 e) Le nombre d'octets d'un nombre `float32`.
 
 ### 23.Q6 — channels_first, channels_last et NCHW 🧠 ★★ ⏱️ 3 min
-*Fiche §23.3.4, §23.5.1 · livre §23.3.4, §23.5.1 · parcours R*
+*Fiche §23.3.4, §23.5.1 · parcours R*
 
 Une photo en couleur (3 canaux) fait 64 pixels de large et 48 de haut.
 
@@ -81,7 +81,7 @@ d) Les arguments de `x.permute(...)` qui passent un mini-batch `x` de NHWC à NC
 e) Vrai ou faux : une image `channels_last` prise par erreur pour une image `channels_first` provoque toujours une erreur.
 
 ### 23.Q7 — CPU, GPU, MPS, TPU : où calcule PyTorch ? 🧠 ⏱️ 2 min
-*Fiche §23.3.5 · livre §23.3.5*
+*Fiche §23.3.5*
 
 a) Le device du GPU d'un Mac récent : (A) `"cuda"` ; (B) `"metal"` ; (C) `"mps"` ; (D) `"tpu"`.
 b) Vrai ou faux : un modèle sur `"cuda"` appliqué à un tenseur resté sur `"cpu"` lève une erreur.
@@ -90,7 +90,7 @@ d) Vrai ou faux : sur Colab, `torch.cuda.is_available()` vaut `True` seulement s
 e) Vrai ou faux : PyTorch se sert d'un TPU de Colab avec `device="cuda"`.
 
 ### 23.Q8 — Iris, MNIST, Fashion-MNIST : les « hello world » du ML 🧠 ⏱️ 3 min
-*Fiche §23.4, §23.4.1, §23.5, §23.5.2 · livre §23.4, §23.4.1, §23.5, §23.5.2*
+*Fiche §23.4, §23.4.1, §23.5, §23.5.2*
 
 a) Le nombre d'images d'entraînement de Fashion-MNIST.
 b) Son nombre de classes.
@@ -99,7 +99,7 @@ d) Vrai ou faux : les images de Fashion-MNIST ont la même taille, et le dataset
 e) Le nombre de mesures (features) de chaque fleur du dataset Iris.
 
 ### 23.Q9 — Labels entiers, one-hot et logits 🧠 ★★ ⏱️ 3 min
-*Fiche §23.5.7, §23.6.3 · livre §23.5.7, §23.6.3 · parcours R*
+*Fiche §23.5.7, §23.6.3 · parcours R*
 
 a) Le premier argument qu'attend `nn.CrossEntropyLoss` : (A) des probabilités, après une softmax ; (B) des logits, sans softmax ; (C) des vecteurs one-hot ; (D) des labels entiers.
 b) Le second argument, dans l'usage courant du chapitre : (A) des one-hot `float32` de forme `(N, 10)`, obligatoirement ; (B) des indices de classe `int64` de forme `(N,)` ; (C) les noms des classes ; (D) des `float32` de forme `(N,)`.
@@ -108,25 +108,25 @@ d) La forme de `F.one_hot(torch.tensor([3, 0, 9]), num_classes=10)`.
 e) La forme de `F.one_hot(torch.tensor([0, 3, 8]))`, sans `num_classes`.
 
 ### 23.Q10 — fit() décortiqué : batch, epoch, validation, train() et eval() 🧠 ⏱️ 3 min
-*Fiche §23.6, §23.6.4, §23.7, §23.8 · livre §23.6, §23.6.4, §23.7, §23.8 · parcours R*
+*Fiche §23.6, §23.6.4, §23.7, §23.8 · parcours R*
 
 a) Vrai ou faux : `model.eval()` coupe le calcul des gradients.
 b) Ce que changent `model.train()` et `model.eval()` : (A) le learning rate ; (B) le comportement du dropout et de la batchnorm ; (C) le device ; (D) le nombre d'epochs.
-c) Le livre donne à `fit()` le jeu de **test** de MNIST comme données de validation, et choisit sur lui le nombre d'epochs. Ce qui ne va pas : (A) rien, ce sont des données que le modèle n'a jamais vues ; (B) le test est trop petit ; (C) Keras l'interdit ; (D) le test sert à choisir, et sa mesure finale n'est plus une estimation honnête.
+c) Un tutoriel donne à `fit()` le jeu de **test** de MNIST comme données de validation, et choisit sur lui le nombre d'epochs. Ce qui ne va pas : (A) rien, ce sont des données que le modèle n'a jamais vues ; (B) le test est trop petit ; (C) Keras l'interdit ; (D) le test sert à choisir, et sa mesure finale n'est plus une estimation honnête.
 d) Vrai ou faux : la loss d'entraînement affichée pour une epoch est la moyenne des loss des mini-batches pendant l'epoch, alors que les poids changent.
 e) L'équivalent PyTorch du `compile()` de Keras : (A) `torch.compile(model)` ; (B) `model.eval()` ; (C) créer l'objet loss et l'objet optimiseur ; (D) `model.to(device)`.
 
 ### 23.Q11 — Sauvegarder tout, les poids ou l'architecture ? 🧠 ★★ ⏱️ 3 min
-*Fiche §23.9 à §23.9.3 · livre §23.9 à §23.9.3 · parcours R*
+*Fiche §23.9 à §23.9.3 · parcours R*
 
 a) Ce qu'il faut sauvegarder pour **reprendre** un entraînement interrompu comme s'il ne l'avait pas été : (A) le `state_dict` du modèle seul ; (B) l'objet `model`, avec `torch.save(model)` ; (C) les poids, l'état de l'optimiseur, l'epoch et l'état des générateurs aléatoires ; (D) les prédictions sur le test.
 b) Ce que contient un `state_dict` : (A) l'architecture et les poids ; (B) les tenseurs des paramètres et des buffers, rangés par nom ; (C) le code des classes ; (D) l'état de l'optimiseur.
 c) Vrai ou faux : avec PyTorch 2.6 ou plus récent, `torch.load(path, weights_only=True)` exécute le code Python que peut contenir un fichier pickle.
-d) Le nombre de tenseurs du `state_dict` du MLP du livre (`Flatten`, `Linear(784, 784)`, `ReLU`, `Linear(784, 10)`).
+d) Le nombre de tenseurs du `state_dict` du MLP de référence (`Flatten`, `Linear(784, 784)`, `ReLU`, `Linear(784, 10)`).
 e) Vrai ou faux : pour charger un `state_dict`, il faut d'abord reconstruire un modèle de la même architecture.
 
-### 23.Q12 — 🕰️ Que devient le code Keras du livre en 2026 ? 🧠 ⏱️ 3 min
-*Fiche §23.3.3 et ses encadrés 🕰️ · livre §23.1, §23.3.3 · parcours R*
+### 23.Q12 — 🕰️ Que devient le code Keras 2 en 2026 ? 🧠 ⏱️ 3 min
+*Fiche §23.3.3, ses encadrés 🕰️ et l'annexe `annexes/keras_vers_pytorch.md` · parcours R*
 
 a) Les backends de Keras 3 : (A) Theano, TensorFlow et CNTK ; (B) JAX, TensorFlow et PyTorch ; (C) PyTorch seulement ; (D) TensorFlow seulement.
 b) Ce qui remplace `model.predict_classes(x)` : (A) `predict`, puis l'argmax ; (B) `predict_proba` ; (C) `to_categorical` ; (D) `fit`.
@@ -160,16 +160,16 @@ c) Ce que fait `loss.backward()` : (A) il met à jour les poids ; (B) il calcule
 d) Vrai ou faux : dans la boucle, `total += loss` garde en mémoire les graphes de calcul de tous les mini-batches, alors que `total += loss.item()` ne les garde pas.
 e) Pour un planning de learning rate par epoch, on appelle `scheduler.step()` : (A) après chaque `optimizer.step()` ; (B) une fois par epoch, après les `optimizer.step()` de l'epoch ; (C) avant le premier `optimizer.step()` ; (D) jamais : l'optimiseur s'en charge.
 
-### 23.R3 — Ch. 2 : moyenne et écart-type du train pour normaliser les pixels 🔁 ★ ⏱️ 5 min
-*Ch. 2 (moyenne, écart-type) · fiche §23.5.6 · parcours R, M*
+### 23.R3 — Ch. 21 : la taille à aplatir après des convolutions 🔁 ★ ⏱️ 5 min
+*Ch. 21 (§21.3.4, §21.3.5, pooling) · fiche §23.6.1, §23.6.2 · parcours R, M*
 
-Les pixels d'un minuscule train, déjà divisés par 255, valent $0 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}4 ;\ 1$.
+Une image en niveaux de gris de 28 × 28 pixels traverse `nn.Conv2d(1, 16, kernel_size=3)` (sans padding, stride 1), `nn.MaxPool2d(2)`, `nn.Conv2d(16, 32, kernel_size=3, padding=1)`, `nn.MaxPool2d(2)`, puis `nn.Flatten()` et `nn.Linear(?, 10)`.
 
-a) Leur moyenne $\mu$.
-b) Leur écart-type $\sigma$, avec le diviseur $n$ (`ddof=0`, comme `np.std`), à 3 décimales.
-c) La valeur normalisée $(x - \mu)/\sigma$ d'un nouveau pixel de valeur $0{,}9$, à 3 décimales.
-d) Vrai ou faux : pour normaliser le jeu de test, on recalcule la moyenne et l'écart-type sur le test.
-e) Ce que calcule `v2.Normalize(mean, std)` de torchvision sur chaque valeur $x$ : (A) $(x - \text{mean})/\text{std}$ ; (B) $(x - \min)/(\max - \min)$ ; (C) $x / 255$ ; (D) $x \cdot \text{std} + \text{mean}$.
+a) La hauteur de l'image après la première convolution.
+b) Sa hauteur après le premier pooling.
+c) Sa hauteur après le second pooling.
+d) Le premier argument (`in_features`) de la couche `nn.Linear`.
+e) Vrai ou faux : `nn.LazyLinear(10)` à la place de `nn.Linear(?, 10)` évite ce calcul.
 
 <a id="papier"></a>
 
@@ -210,11 +210,11 @@ h) Un mini-batch de 64 images en couleur de 32 × 32 pixels en `float32` : sa ta
 
 Dans ta copie : pourquoi la conversion du collègue ne lève-t-elle aucune erreur ? Comment l'aurais-tu détectée ?
 
-### Ex 23.3 — 623 290 paramètres : refaire le compte du livre ✏️ ★ ⏱️ 10 min
+### Ex 23.3 — 623 290 paramètres : refaire le compte ✏️ ★ ⏱️ 10 min
 **Objectif :** compter les paramètres d'un MLP couche par couche, et voir où ils se concentrent.
 **Prérequis :** ch. 16 (couche dense) · fiche §23.6.2 · **Fil rouge :** Fashion-MNIST · **Parcours :** R, M
 
-Le MLP du livre : `Flatten`, `Linear(784, 784)`, `ReLU`, `Linear(784, 10)`.
+Le MLP de référence : `Flatten`, `Linear(784, 784)`, `ReLU`, `Linear(784, 10)`.
 
 a) Le nombre de paramètres de `Linear(784, 784)`.
 b) Celui de `Linear(784, 10)`.
@@ -252,7 +252,7 @@ a) Le nombre de mini-batches par epoch (`drop_last=False`, la valeur par défaut
 b) Avec `drop_last=True`.
 c) La taille du dernier mini-batch avec `drop_last=False`.
 d) Le nombre de mises à jour des poids (`optimizer.step()`) en 20 epochs, avec `drop_last=False`.
-e) Le nombre de mini-batches par epoch du livre : les 60 000 images, des mini-batches de 256.
+e) Le nombre de mini-batches par epoch sans validation : les 60 000 images, des mini-batches de 256.
 f) Le mode rapide du notebook entraîne sur 12 000 images, par mini-batches de 64 : le nombre de mini-batches par epoch.
 g) Avec les réglages de b), le nombre d'images vues par epoch.
 
@@ -280,27 +280,27 @@ g) Dans le cas a), avec une règle d'arrêt qui ne recharge rien (comme l'`Early
 
 Dans ta copie : pourquoi la patience de 3 rate-t-elle l'amélioration de l'epoch 11 ? Que coûte une patience plus grande ?
 
-### Ex 23.7 — Plannings de learning rate : le planning du livre avec LambdaLR ✏️ ★★ ⏱️ 20 min
+### Ex 23.7 — Plannings de learning rate : un planning de Keras avec LambdaLR ✏️ ★★ ⏱️ 20 min
 **Objectif :** traduire un planning de learning rate de Keras en PyTorch, et calculer le learning rate des plannings courants.
 **Prérequis :** ch. 19 (plannings) · fiche §23.10.2 · **Parcours :** M
 
-Dans cet exercice, les epochs sont comptées **à partir de 0** : pendant l'epoch $e$, le planning a reçu $e$ appels à `scheduler.step()`. `LambdaLR(optimizer, lr_lambda)` donne le learning rate $\eta_e = \eta_0 \cdot \lambda(e)$, où $\eta_0$ est le learning rate donné à la création de l'optimiseur. Le livre utilise $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01\,e)$ avec $\eta_0 = 1$.
+Dans cet exercice, les epochs sont comptées **à partir de 0** : pendant l'epoch $e$, le planning a reçu $e$ appels à `scheduler.step()`. `LambdaLR(optimizer, lr_lambda)` donne le learning rate $\eta_e = \eta_0 \cdot \lambda(e)$, où $\eta_0$ est le learning rate donné à la création de l'optimiseur. Un planning classique de Keras, linéaire avec plancher, s'écrit $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01\,e)$ avec $\eta_0 = 1$.
 
 a) Le learning rate pendant l'epoch 25.
 b) La première epoch où il vaut 0,1.
 c) Un collègue crée l'optimiseur avec $\eta_0 = 0{,}01$ et garde la même fonction $\lambda$ : le learning rate pendant l'epoch 50.
-d) Pour retrouver exactement le planning du livre avec un optimiseur créé avec $\eta_0 = 0{,}05$, il faut une autre fonction $\lambda$ : sa valeur $\lambda(0)$.
+d) Pour retrouver exactement ce planning avec un optimiseur créé avec $\eta_0 = 0{,}05$, il faut une autre fonction $\lambda$ : sa valeur $\lambda(0)$.
 e) `StepLR(optimizer, step_size=30, gamma=0.1)` avec $\eta_0 = 0{,}1$ : le learning rate pendant l'epoch 65.
 f) `CosineAnnealingLR(optimizer, T_max=100)` avec $\eta_0 = 0{,}1$ (et `eta_min=0`) : le learning rate pendant l'epoch 25, à 4 décimales. La formule : $\eta_e = \eta_0 \cdot \frac{1 + \cos(\pi e / T_{\max})}{2}$.
-g) Avec le planning du livre sur 100 epochs (0 à 99) : le nombre d'epochs entraînées au learning rate 0,1.
+g) Avec ce planning sur 100 epochs (0 à 99) : le nombre d'epochs entraînées au learning rate 0,1.
 
-Dans ta copie : que se passerait-il si l'on appelait `scheduler.step()` après **chaque mini-batch** avec le planning du livre et quelques centaines de mini-batches par epoch ?
+Dans ta copie : que se passerait-il si l'on appelait `scheduler.step()` après **chaque mini-batch** avec ce planning et quelques centaines de mini-batches par epoch ?
 
 ### Ex 23.8 — Fermi : durée d'une epoch et poids d'un checkpoint 🧮 ★★ ⏱️ 20 min
 **Objectif :** estimer le coût de calcul d'une epoch et la taille d'un checkpoint à partir du nombre de paramètres.
 **Prérequis :** Ex 23.3 · fiche §23.3.5, §23.9.1, encadré « combien de calculs par epoch ? » · **Fil rouge :** Fashion-MNIST · **Parcours :** M
 
-Le MLP du livre a $P = 623\,290$ paramètres et s'entraîne sur $N = 60\,000$ images. On compte $6 P N$ opérations par epoch (passe avant et passe arrière).
+Le MLP de référence a $P = 623\,290$ paramètres et s'entraîne sur $N = 60\,000$ images. On compte $6 P N$ opérations par epoch (passe avant et passe arrière).
 
 a) Le nombre d'opérations d'une epoch, en milliards, à 1 décimale.
 b) Sa durée, en secondes, sur un CPU qui en fait 50 milliards par seconde, à 1 décimale.
@@ -308,7 +308,7 @@ c) La taille des poids en `float32`, en mégaoctets ($10^6$ octets), à 1 décim
 d) La taille d'un checkpoint qui contient aussi l'état d'Adam (deux moments par paramètre, en `float32`), en mégaoctets, à 1 décimale.
 e) Au même rythme, le nombre d'epochs **complètes** que l'on peut faire en une heure.
 
-Dans ta copie : le livre annonce 2 à 3 secondes par epoch sur un iMac de 2014, sans GPU. Ta durée de b) est-elle plausible ? Cite deux raisons pour lesquelles une vraie epoch peut prendre plus longtemps que ce calcul (pense à ce que fait le programme en dehors des multiplications).
+Dans ta copie : un iMac de 2014, sans GPU, mettait 2 à 3 secondes par epoch avec ce modèle. Ta durée de b) est-elle plausible ? Cite deux raisons pour lesquelles une vraie epoch peut prendre plus longtemps que ce calcul (pense à ce que fait le programme en dehors des multiplications).
 
 <a id="reflexion"></a>
 
@@ -389,7 +389,8 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 23.13 | Charger et regarder Fashion-MNIST | 📦 | ★★ | 20 |
 | 23.14 | Oublier la conversion en float ou la normalisation : erreur ou entraînement lent ? | 🔮 | ★ | 10 |
 | 23.15 | Tout le prétraitement au même endroit : découpage stratifié, float32, normalisation, DataLoader | 📦 | ★★ | 30 |
-| 23.16 | Le MLP du livre avec nn.Sequential et nn.Flatten | 📦 | ★ | 15 |
+| 23.16 | Le MLP de référence avec nn.Sequential et nn.Flatten | 📦 | ★ | 15 |
+| 23.30 | Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme | 🛠️ | ★ | 15 |
 | 23.17 | Trois bugs d'inférence : eval() oublié, gradients calculés pour rien (inference_mode), chargement non sûr (weights_only) | 🐛 | ★★ | 25 |
 | 23.18 | Ta fonction fit() : boucle, validation et historique | 📦 | ★★★ | 45 |
 | 23.19 | Lire l'historique : 3 epochs, puis 50 | 📈 | ★★ | 20 |

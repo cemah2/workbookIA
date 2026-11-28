@@ -638,7 +638,7 @@
   {
    "id": "23.Q12",
    "type": "🧠",
-   "title": "🕰️ Que devient le code Keras du livre en 2026 ?",
+   "title": "🕰️ Que devient le code Keras 2 en 2026 ?",
    "stars": 1,
    "minutes": 3,
    "gpu": false,
@@ -697,17 +697,18 @@
   {
    "id": "23.R3",
    "type": "🔁",
-   "title": "Moyenne et écart-type du train pour normaliser les pixels",
+   "title": "La taille à aplatir après des convolutions",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
    "thread": "—",
    "file": "02",
    "prereq": [
-    "2"
+    "21"
    ],
    "covers": [
-    "23.5.6"
+    "23.6.1",
+    "23.6.2"
    ],
    "tracks": [
     "rapide",
@@ -759,7 +760,7 @@
   {
    "id": "23.3",
    "type": "✏️",
-   "title": "623 290 paramètres : refaire le compte du livre",
+   "title": "623 290 paramètres : refaire le compte",
    "stars": 1,
    "minutes": 10,
    "gpu": false,
@@ -841,7 +842,7 @@
   {
    "id": "23.7",
    "type": "✏️",
-   "title": "Plannings de learning rate : le planning du livre avec LambdaLR",
+   "title": "Plannings de learning rate : un planning de Keras avec LambdaLR",
    "stars": 2,
    "minutes": 20,
    "gpu": false,
@@ -1039,7 +1040,7 @@
   {
    "id": "23.16",
    "type": "📦",
-   "title": "Le MLP du livre avec nn.Sequential et nn.Flatten",
+   "title": "Le MLP de référence avec nn.Sequential et nn.Flatten",
    "stars": 1,
    "minutes": 15,
    "gpu": false,
@@ -1354,6 +1355,27 @@
    "check": "manual"
   },
   {
+   "id": "23.30",
+   "type": "🛠️",
+   "title": "Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme",
+   "stars": 1,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "23.16"
+   ],
+   "covers": [
+    "23.4"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
    "id": "23.E1",
    "type": "💼",
    "title": "Ton entraînement PyTorch est deux fois plus lent que prévu : où cherches-tu, et dans quel ordre ?",
@@ -1452,7 +1474,7 @@
  "recall_from": [
   "22",
   "20",
-  "2"
+  "21"
  ],
  "interview_themes": [
   "Les étapes d'une boucle d'entraînement PyTorch",
@@ -1462,7 +1484,7 @@
   "Keras ou PyTorch : choisir un framework en 2026"
  ],
  "pro_skill": "Rédiger une fiche modèle (*model card*) : données, prétraitement, métriques, limites",
- "flashcards": 22,
+ "flashcards": 18,
  "reading_minutes": 300,
  "generation_sessions": 2,
  "notes": "Traduction Keras → PyTorch : chaque section du livre a son équivalent PyTorch dans un exercice ; les éléments sans équivalent direct (keras.json, backends, compile(), predict_classes, to_yaml, ModelCheckpoint) sont traités par les quiz 🕰️ et les encadrés de la fiche, avec le statut de Keras 3 donné en BIBLE §21. Aucun code Keras dans les exercices. Pas de module mylearn (conforme à l'esquisse) : le chapitre réutilise mylearn.metrics.confusion_matrix (ch. 3), mylearn.preprocessing (ch. 12) et mylearn.nn.regularization.EarlyStopping (ch. 20, signature à reprendre telle que figée dans le SYLLABUS du ch. 20). Composition : 🔨/📦 = 10 (que du 📦 : chapitre de pratique des bibliothèques), aucun ∂ (chapitre sans démonstration), ✏️ = 7 sur les calculs utiles en pratique. Fil rouge Fashion-MNIST à la place de MNIST (le livre utilise MNIST) : mêmes formes, tâche plus discriminante ; les nombres du livre (623 290 paramètres, 235 batches de 256) restent valables. Les « photos du monde réel » (§23.8.2) sont remplacées par des images de test transformées (décalées, inversées, redimensionnées, fond clair) pour rester reproductibles. Le modèle pré-entraîné (ResNet-18, poids ImageNet) sert d'aperçu en extraction de features sur un sous-ensemble ; le fine-tuning complet est traité en B1. Budget CPU (FAST_MODE) estimé ≈ 7 min : 12 000 images d'entraînement, 5 à 15 epochs d'un MLP (≈ 2 s par epoch), extraction de features ResNet-18 sur 2 000 images. Aucun exercice ne dépasse 15 min sur CPU en mode complet (pas de 🚀). Bibliothèques absentes de requirements.txt (torchinfo, torchmetrics, Lightning) : non utilisées ; le résumé du modèle se fait avec print(model) et sum(p.numel()). Sauvegarde : torch.load(weights_only=True) impose de ne stocker que des tenseurs et des types simples dans le checkpoint (config en JSON à part) ; à vérifier sur torch 2.11. Lecture : 4 min par page conservé (119 pages) même si les listings Keras peuvent être survolés. Parcours rapide ≈ 40 %. Lecture ramenée à 5 h (listings Keras de 2018 survolés, la pratique se fait en PyTorch). Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 23.17, 23.23, 23.29, 23.E1, 23.E4, 23.R3 (les boucles, bugs et sauvegardes de base sont au ch. 20)."

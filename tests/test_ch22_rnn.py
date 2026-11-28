@@ -14,6 +14,12 @@ Every test name starts with the name of the function it tests, so that each exer
 ``-k "test_rnn_cell_forward_ or test_rnn_forward_"`` (22.15), ``-k "test_lstm_cell_forward_ or test_lstm_forward_"``
 (22.16), ``-k "test_gru_cell_forward_"`` (22.17).
 
+Two tiers (markers registered in pyproject.toml, session 80, A5-17, as in tests/test_ch21_conv.py):
+``@pytest.mark.core`` marks the heart of an exercise (the function computes what the oracle computes: docstring
+examples, oracle comparisons, the properties that define it), ``@pytest.mark.robust`` the refusals, the copies, the
+lists, the dtypes and the edge cases. The notebook runs ``-m core`` first (it decides whether the learner goes on),
+then ``-m robust``, optional (``run_pytest_group(..., tiers=("core", "robust"))``): ``pytest tests/test_ch22_rnn.py -m core``.
+
 Contract precisions written in the statements of these exercises and checked here: the inputs are never modified
 and may be lists (of ints); every array returned is a new float64 array, never a view of an input (even when the
 new state equals the previous one); the weights have the mylearn layout (D, kH) and (H, kH), so the PyTorch layout
@@ -291,11 +297,13 @@ SHAPES = [pytest.param(1, 1, 1, id="N1-D1-H1"), pytest.param(3, 4, 5, id="N3-D4-
 
 
 # ================================================================== rnn_cell_forward (22.15)
+@pytest.mark.core
 def test_rnn_cell_forward_docstring_example(rnn):
     out = call(rnn.rnn_cell_forward, [[1.0, 0.0]], [[0.0, 0.5]], np.eye(2), np.eye(2))
     assert_close(out, [[np.tanh(1.0), np.tanh(0.5)]], msg="rnn_cell_forward([[1, 0]], [[0, 0.5]], I, I)")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("n,d,h", SHAPES)
 @pytest.mark.parametrize("nonlinearity", ["tanh", "relu"])
 def test_rnn_cell_forward_matches_torch_rnncell(rnn, n, d, h, nonlinearity):
@@ -307,6 +315,7 @@ def test_rnn_cell_forward_matches_torch_rnncell(rnn, n, d, h, nonlinearity):
     assert_close(out, want, msg=f"h_t = {nonlinearity}(x_t @ W_ih + b_ih + h_prev @ W_hh + b_hh), as torch.nn.RNNCell")
 
 
+@pytest.mark.core
 def test_rnn_cell_forward_without_biases_matches_rnncell_bias_false(rnn):
     rng = np.random.default_rng(1)
     x, hp = rng.normal(size=(3, 4)), rng.normal(size=(3, 2))
@@ -316,6 +325,7 @@ def test_rnn_cell_forward_without_biases_matches_rnncell_bias_false(rnn):
     assert_close(out, want, msg="b_ih = b_hh = None means no bias (torch.nn.RNNCell(bias=False))")
 
 
+@pytest.mark.core
 def test_rnn_cell_forward_one_bias_only(rnn):
     rng = np.random.default_rng(2)
     x, hp = rng.normal(size=(2, 3)), rng.normal(size=(2, 4))
@@ -328,18 +338,21 @@ def test_rnn_cell_forward_one_bias_only(rnn):
     assert_close(out2, want2, msg="b_ih None and b_hh given: only b_hh is added")
 
 
+@pytest.mark.core
 def test_rnn_cell_forward_relu_keeps_positive_part(rnn):
     x, hp = np.array([[1.0, -2.0]]), np.array([[0.5, 0.0]])
     out = call(rnn.rnn_cell_forward, x, hp, np.eye(2), np.eye(2), nonlinearity="relu")
     assert_close(out, [[1.5, 0.0]], msg='nonlinearity="relu": max(z, 0), not tanh')
 
 
+@pytest.mark.robust
 def test_rnn_cell_forward_accepts_lists_of_ints(rnn):
     out = call(rnn.rnn_cell_forward, [[1, 0]], [[0, 1]], [[1, 0], [0, 1]], [[0, 1], [1, 0]], [0, 0], [1, 1])
     assert_new_float_array(out, (1, 2), "rnn_cell_forward(lists of ints)")
     assert_close(out, np.tanh([[3.0, 1.0]]), msg="rnn_cell_forward on lists of ints")
 
 
+@pytest.mark.robust
 def test_rnn_cell_forward_returns_a_new_float_array(rnn):
     hp = np.zeros((2, 3))
     x = np.zeros((2, 3))
@@ -347,6 +360,7 @@ def test_rnn_cell_forward_returns_a_new_float_array(rnn):
     assert_new_float_array(out, (2, 3), "the new state", inputs=(x, hp))
 
 
+@pytest.mark.robust
 def test_rnn_cell_forward_does_not_modify_its_inputs(rnn):
     rng = np.random.default_rng(3)
     arrays = dict(zip(["x_t", "h_prev", "W_ih", "W_hh", "b_ih", "b_hh"],
@@ -356,6 +370,7 @@ def test_rnn_cell_forward_does_not_modify_its_inputs(rnn):
     assert_unchanged(arrays, saved, "rnn_cell_forward")
 
 
+@pytest.mark.robust
 def test_rnn_cell_forward_no_overflow_warning(rnn):
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)
@@ -363,6 +378,7 @@ def test_rnn_cell_forward_no_overflow_warning(rnn):
     assert_close(out, [[1.0, -1.0]], msg="tanh of +-1000, without a RuntimeWarning")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(x_t=np.ones(3), h_prev=np.ones((1, 2))), "x_t is 1-D: it must be (N, D)", id="x_t-1d"),
     pytest.param(dict(x_t=np.ones((2, 3)), h_prev=np.ones((3, 2))), "x_t has 2 rows and h_prev 3", id="rows-differ"),
@@ -383,6 +399,7 @@ def test_rnn_cell_forward_refuses_invalid_inputs(rnn, args, why):
 
 
 # ================================================================== rnn_forward (22.15)
+@pytest.mark.core
 def test_rnn_forward_docstring_example(rnn):
     rng = np.random.default_rng(0)
     x = rng.normal(size=(2, 5, 3))
@@ -393,6 +410,7 @@ def test_rnn_forward_docstring_example(rnn):
     assert_close(h_t, outputs[:, -1], msg="h_T must equal outputs[:, -1]")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("nonlinearity", ["tanh", "relu"])
 @pytest.mark.parametrize("with_h0", [False, True], ids=["h0-None", "h0-given"])
 @pytest.mark.parametrize("bias", [True, False], ids=["bias", "no-bias"])
@@ -410,6 +428,7 @@ def test_rnn_forward_matches_torch_rnn(rnn, nonlinearity, with_h0, bias):
     assert_close(h_t, want_h, msg="h_T of rnn_forward against h_n[0] of torch.nn.RNN")
 
 
+@pytest.mark.core
 def test_rnn_forward_uses_the_same_weights_at_every_step(rnn):
     rng = np.random.default_rng(11)
     x = rng.normal(size=(2, 4, 3))
@@ -424,6 +443,7 @@ def test_rnn_forward_uses_the_same_weights_at_every_step(rnn):
         previous = want
 
 
+@pytest.mark.robust
 def test_rnn_forward_one_time_step(rnn):
     rng = np.random.default_rng(12)
     x = rng.normal(size=(4, 1, 2))
@@ -435,6 +455,7 @@ def test_rnn_forward_one_time_step(rnn):
     assert_close(h_t, want, msg="T = 1: h_T is the only state")
 
 
+@pytest.mark.robust
 def test_rnn_forward_accepts_lists(rnn):
     x = [[[1], [0], [2]]]
     result = call(rnn.rnn_forward, x, [[0.5]], [[0.5]], [0], [0], expected="(outputs, h_T)")
@@ -444,6 +465,7 @@ def test_rnn_forward_accepts_lists(rnn):
     assert_close(outputs, want, msg="rnn_forward on lists")
 
 
+@pytest.mark.robust
 def test_rnn_forward_returns_new_arrays(rnn):
     x = np.zeros((2, 1, 2))
     h0 = np.ones((2, 2))
@@ -453,6 +475,7 @@ def test_rnn_forward_returns_new_arrays(rnn):
     assert_new_float_array(h_t, (2, 2), "h_T", inputs=(x, h0))
 
 
+@pytest.mark.robust
 def test_rnn_forward_does_not_modify_its_inputs(rnn):
     rng = np.random.default_rng(13)
     arrays = dict(zip(["x", "W_ih", "W_hh", "b_ih", "b_hh"], [rng.normal(size=(2, 3, 2)), *weights(rng, 2, 3, 1)]))
@@ -462,6 +485,7 @@ def test_rnn_forward_does_not_modify_its_inputs(rnn):
     assert_unchanged(arrays, saved, "rnn_forward")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(x=np.ones((2, 3))), "x is 2-D: it must be (N, T, D)", id="x-2d"),
     pytest.param(dict(x=np.ones((2, 0, 3))), "x has no time step (T = 0)", id="T-zero"),
@@ -478,6 +502,7 @@ def test_rnn_forward_refuses_invalid_inputs(rnn, args, why):
 
 
 # ================================================================== lstm_cell_forward (22.16)
+@pytest.mark.core
 def test_lstm_cell_forward_docstring_example(rnn):
     result = call(rnn.lstm_cell_forward, np.zeros((1, 3)), np.zeros((1, 2)), np.ones((1, 2)),
                   np.zeros((3, 8)), np.zeros((2, 8)), expected="(h_t, c_t)")
@@ -486,6 +511,7 @@ def test_lstm_cell_forward_docstring_example(rnn):
     assert_close(h_t, [[0.5 * np.tanh(0.5)] * 2], msg="h_t with all weights at 0 (o = 0.5)")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("n,d,h", SHAPES)
 @pytest.mark.parametrize("bias", [True, False], ids=["bias", "no-bias"])
 def test_lstm_cell_forward_matches_torch_lstmcell(rnn, n, d, h, bias):
@@ -498,6 +524,7 @@ def test_lstm_cell_forward_matches_torch_lstmcell(rnn, n, d, h, bias):
     assert_close(h_t, want_h, msg="h_t = o * tanh(c_t) against torch.nn.LSTMCell")
 
 
+@pytest.mark.core
 def test_lstm_cell_forward_returns_h_then_c(rnn):
     """With a closed output gate, h_t is 0 and c_t is not: the order of the tuple shows."""
     hid = 2
@@ -511,6 +538,7 @@ def test_lstm_cell_forward_returns_h_then_c(rnn):
     assert_close(c_t, np.full((1, hid), 0.5), msg="c_t = f * c_prev + i * g = 0.5 * 1 + 0.5 * 0")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("block,want_c", [
     pytest.param(0, 0.5, id="block0-is-i"), pytest.param(1, 1.0, id="block1-is-f"),
     pytest.param(2, 0.5 + 0.5 * np.tanh(50.0), id="block2-is-g"), pytest.param(3, 0.5, id="block3-is-o"),
@@ -530,6 +558,7 @@ def test_lstm_cell_forward_gate_order_i_f_g_o(rnn, block, want_c):
     assert_close(h_t, want_h, msg=f"bias 50 on columns block {block} (gate {names[block]} in the order i, f, g, o)")
 
 
+@pytest.mark.robust
 def test_lstm_cell_forward_no_overflow_warning(rnn):
     b = np.array([1000.0, -1000.0, 1000.0, -1000.0, -1000.0, 1000.0, -1000.0, 1000.0])
     with warnings.catch_warnings():
@@ -543,6 +572,7 @@ def test_lstm_cell_forward_no_overflow_warning(rnn):
     assert_close(h_t, want_h, msg="pre-activations of +-1000")
 
 
+@pytest.mark.robust
 def test_lstm_cell_forward_accepts_lists_of_ints(rnn):
     w_ih = [[1, 0, 0, 1]]
     w_hh = [[0, 1, 1, 0]]
@@ -556,6 +586,7 @@ def test_lstm_cell_forward_accepts_lists_of_ints(rnn):
     assert_close(h_t, want_h, msg="lstm_cell_forward on lists of ints")
 
 
+@pytest.mark.robust
 def test_lstm_cell_forward_returns_new_arrays(rnn):
     """With f = 1 and i = 0, c_t equals c_prev: it must still be a new array."""
     b = np.array([-60.0, 60.0, 0.0, 0.0])
@@ -566,6 +597,7 @@ def test_lstm_cell_forward_returns_new_arrays(rnn):
     assert_new_float_array(h_t, (1, 1), "h_t", inputs=(x, hp, cp))
 
 
+@pytest.mark.robust
 def test_lstm_cell_forward_does_not_modify_its_inputs(rnn):
     rng = np.random.default_rng(14)
     arrays = dict(zip(["x_t", "h_prev", "c_prev", "W_ih", "W_hh", "b_ih", "b_hh"],
@@ -576,6 +608,7 @@ def test_lstm_cell_forward_does_not_modify_its_inputs(rnn):
     assert_unchanged(arrays, saved, "lstm_cell_forward")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(W_ih=np.ones((3, 6))), "W_ih with 3H = 6 columns: an LSTM needs 4H = 8", id="W_ih-3H"),
     pytest.param(dict(W_ih=np.ones((8, 3))), "W_ih in the PyTorch layout (4H, D) = (8, 3)", id="W_ih-torch-layout"),
@@ -593,6 +626,7 @@ def test_lstm_cell_forward_refuses_invalid_inputs(rnn, args, why):
 
 
 # ================================================================== lstm_forward (22.16)
+@pytest.mark.core
 def test_lstm_forward_docstring_example(rnn):
     rng = np.random.default_rng(0)
     x = rng.normal(size=(2, 5, 3))
@@ -605,6 +639,7 @@ def test_lstm_forward_docstring_example(rnn):
     assert_close(h_t, outputs[:, -1], msg="h_T must equal outputs[:, -1]")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("init", ["none", "h0", "h0-c0", "c0"])
 @pytest.mark.parametrize("bias", [True, False], ids=["bias", "no-bias"])
 def test_lstm_forward_matches_torch_lstm(rnn, init, bias):
@@ -623,6 +658,7 @@ def test_lstm_forward_matches_torch_lstm(rnn, init, bias):
     assert_close(c_t, want_c, msg="c_T of lstm_forward against c_n[0] of torch.nn.LSTM")
 
 
+@pytest.mark.core
 def test_lstm_forward_returns_a_tuple_of_states(rnn):
     rng = np.random.default_rng(15)
     result = call(rnn.lstm_forward, rng.normal(size=(1, 2, 2)), rng.normal(size=(2, 4)), rng.normal(size=(1, 4)),
@@ -633,6 +669,7 @@ def test_lstm_forward_returns_a_tuple_of_states(rnn):
                   f"got {type(last).__name__}")
 
 
+@pytest.mark.core
 def test_lstm_forward_carries_the_cell_memory(rnn):
     """f = 1 and i = 0 at every step: the memory c0 must cross the whole sequence unchanged."""
     b = np.array([-60.0, 60.0, 0.0, 60.0])
@@ -643,6 +680,7 @@ def test_lstm_forward_carries_the_cell_memory(rnn):
     assert_close(outputs, np.full((1, 5, 1), np.tanh(0.7)), atol=1e-9, msg="with o = 1, every h_t = tanh(c0)")
 
 
+@pytest.mark.robust
 def test_lstm_forward_one_time_step(rnn):
     rng = np.random.default_rng(16)
     x = rng.normal(size=(3, 1, 2))
@@ -653,6 +691,7 @@ def test_lstm_forward_one_time_step(rnn):
     assert_close(c_t, want_c, msg="T = 1: c_T after one step")
 
 
+@pytest.mark.robust
 def test_lstm_forward_does_not_modify_its_inputs(rnn):
     rng = np.random.default_rng(17)
     arrays = dict(zip(["x", "W_ih", "W_hh", "b_ih", "b_hh"], [rng.normal(size=(2, 3, 2)), *weights(rng, 2, 3, 4)]))
@@ -663,6 +702,7 @@ def test_lstm_forward_does_not_modify_its_inputs(rnn):
     assert_unchanged(arrays, saved, "lstm_forward")
 
 
+@pytest.mark.robust
 def test_lstm_forward_returns_new_arrays(rnn):
     b = np.array([-60.0, 60.0, 0.0, 0.0])
     x, h0, c0 = np.zeros((1, 1, 1)), np.zeros((1, 1)), np.full((1, 1), 0.4)
@@ -672,6 +712,7 @@ def test_lstm_forward_returns_new_arrays(rnn):
         assert_new_float_array(arr, shape, name, inputs=(x, h0, c0))
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(x=np.ones((2, 3))), "x is 2-D: it must be (N, T, D)", id="x-2d"),
     pytest.param(dict(x=np.ones((2, 0, 3))), "x has no time step (T = 0)", id="T-zero"),
@@ -687,11 +728,13 @@ def test_lstm_forward_refuses_invalid_inputs(rnn, args, why):
 
 
 # ================================================================== gru_cell_forward (22.17)
+@pytest.mark.core
 def test_gru_cell_forward_docstring_example(rnn):
     out = call(rnn.gru_cell_forward, np.zeros((1, 3)), [[1.0, -1.0]], np.zeros((3, 6)), np.zeros((2, 6)))
     assert_close(out, [[0.5, -0.5]], msg="all weights at 0: r = z = 0.5 and n = 0, so h_t = 0.5 * h_prev")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("n,d,h", SHAPES)
 @pytest.mark.parametrize("bias", [True, False], ids=["bias", "no-bias"])
 def test_gru_cell_forward_matches_torch_grucell(rnn, n, d, h, bias):
@@ -703,6 +746,7 @@ def test_gru_cell_forward_matches_torch_grucell(rnn, n, d, h, bias):
     assert_close(out, want, msg="h_t of the GRU against torch.nn.GRUCell (gates r, z, n)")
 
 
+@pytest.mark.core
 def test_gru_cell_forward_reset_gate_multiplies_the_hidden_bias(rnn):
     """b_hn inside r * (h_prev @ W_hn + b_hn): adding b_hn outside the product gives another value."""
     hid = 1
@@ -716,6 +760,7 @@ def test_gru_cell_forward_reset_gate_multiplies_the_hidden_bias(rnn):
                                 "b_hn (keep the two bias vectors separate)")
 
 
+@pytest.mark.core
 def test_gru_cell_forward_update_gate_keeps_the_previous_state(rnn):
     """z ~ 1 (large bias on the z block): h_t = (1 - z) * n + z * h_prev ~ h_prev, not n."""
     b_ih = np.array([0.0, 60.0, 5.0])
@@ -726,6 +771,7 @@ def test_gru_cell_forward_update_gate_keeps_the_previous_state(rnn):
                                          "not z * n + (1 - z) * h_prev)")
 
 
+@pytest.mark.robust
 def test_gru_cell_forward_no_overflow_warning(rnn):
     b = np.array([1000.0, -1000.0, 1000.0, -1000.0, 1000.0, -1000.0])
     with warnings.catch_warnings():
@@ -736,6 +782,7 @@ def test_gru_cell_forward_no_overflow_warning(rnn):
     assert_close(out, want, msg="pre-activations of +-1000: sigmoid without overflow (no RuntimeWarning)")
 
 
+@pytest.mark.robust
 def test_gru_cell_forward_accepts_lists_of_ints(rnn):
     w_ih = [[1, 0, 1]]
     w_hh = [[0, 1, 1]]
@@ -746,12 +793,14 @@ def test_gru_cell_forward_accepts_lists_of_ints(rnn):
     assert_close(out, want, msg="gru_cell_forward on lists of ints")
 
 
+@pytest.mark.robust
 def test_gru_cell_forward_returns_a_new_array(rnn):
     x, hp = np.zeros((1, 1)), np.full((1, 1), 0.6)
     out = call(rnn.gru_cell_forward, x, hp, np.zeros((1, 3)), np.zeros((1, 3)), np.array([0.0, 60.0, 0.0]), None)
     assert_new_float_array(out, (1, 1), "h_t", inputs=(x, hp))
 
 
+@pytest.mark.robust
 def test_gru_cell_forward_does_not_modify_its_inputs(rnn):
     rng = np.random.default_rng(18)
     arrays = dict(zip(["x_t", "h_prev", "W_ih", "W_hh", "b_ih", "b_hh"],
@@ -761,6 +810,7 @@ def test_gru_cell_forward_does_not_modify_its_inputs(rnn):
     assert_unchanged(arrays, saved, "gru_cell_forward")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(W_ih=np.ones((3, 8))), "W_ih with 4H = 8 columns: a GRU needs 3H = 6", id="W_ih-4H"),
     pytest.param(dict(W_ih=np.ones((6, 3))), "W_ih in the PyTorch layout (3H, D) = (6, 3)", id="W_ih-torch-layout"),
@@ -779,6 +829,7 @@ def test_gru_cell_forward_refuses_invalid_inputs(rnn, args, why):
 
 # Added after the session-46 mutation testing: views, dtypes and shapes that NumPy would broadcast
 # ================================================================== rnn: h_T / c_T are not views of outputs
+@pytest.mark.robust
 def test_rnn_forward_h_T_is_not_a_view_of_outputs(rnn):
     rng = np.random.default_rng(20)
     outputs, h_t = rnn.rnn_forward(rng.normal(size=(2, 3, 2)), rng.normal(size=(2, 3)), rng.normal(size=(3, 3)))
@@ -787,6 +838,7 @@ def test_rnn_forward_h_T_is_not_a_view_of_outputs(rnn):
               "return outputs[:, -1].copy())")
 
 
+@pytest.mark.robust
 def test_lstm_forward_h_T_and_c_T_are_not_views_of_outputs(rnn):
     rng = np.random.default_rng(21)
     outputs, (h_t, c_t) = rnn.lstm_forward(rng.normal(size=(2, 3, 2)), rng.normal(size=(2, 12)),
@@ -820,19 +872,23 @@ def _check_float64_cell(rnn, cell):
                   f"{getattr(out, 'dtype', type(out).__name__)} (convert with np.asarray(x, dtype=float))")
 
 
+@pytest.mark.robust
 def test_rnn_cell_forward_returns_float64_for_int_and_float32_inputs(rnn):
     _check_float64_cell(rnn, "rnn-relu")
 
 
+@pytest.mark.robust
 def test_lstm_cell_forward_returns_float64_for_int_and_float32_inputs(rnn):
     _check_float64_cell(rnn, "lstm")
 
 
+@pytest.mark.robust
 def test_gru_cell_forward_returns_float64_for_int_and_float32_inputs(rnn):
     _check_float64_cell(rnn, "gru")
 
 
 # ================================================================== rnn: shapes that NumPy would broadcast silently
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(W_ih=np.ones((3, 1))), "W_ih of shape (3, 1) for H = 2 (x_t @ W_ih would broadcast)",
                  id="W_ih-one-column"),
@@ -848,6 +904,7 @@ def test_rnn_cell_forward_refuses_broadcastable_shapes(rnn, args, why):
     assert_raises(ValueError, rnn.rnn_cell_forward, why=why, **base)
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(W_ih=np.ones((3, 1))), "W_ih of shape (3, 1): an LSTM needs 4H = 8 columns (would broadcast)",
                  id="W_ih-one-column"),
@@ -865,6 +922,7 @@ def test_lstm_cell_forward_refuses_broadcastable_shapes(rnn, args, why):
     assert_raises(ValueError, rnn.lstm_cell_forward, why=why, **base)
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args,why", [
     pytest.param(dict(W_ih=np.ones((3, 1))), "W_ih of shape (3, 1): a GRU needs 3H = 6 columns (would broadcast)",
                  id="W_ih-one-column"),

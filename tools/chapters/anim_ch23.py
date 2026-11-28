@@ -7,7 +7,7 @@
   Second sequence: a 2 × 2 colour image stored (H, W, C); ``reshape(3, 2, 2)`` gives three « channels » that mix the
   colours and a wrong image, ``permute(2, 0, 1)`` reads the band by jumps of 3 and gives the right one. The last frame
   sums up both lessons (it is the « version fixe »);
-- ``anim_fit_jeton.gif`` (A5-32): the loop of ``fit()`` as a mechanism. A token (one mini-batch) leaves the
+- ``anim_fit_boucle.gif`` (A5-32): the loop of ``fit()`` as a mechanism. A token (one mini-batch) leaves the
   DataLoader, goes through the forward pass, the loss, the backward pass and the update (the weights change shade),
   and comes back; at the end of each epoch a grey token goes to the validation (``model.eval()``, a padlock: no
   gradient, the weights do not change) and one point is added to each curve of the history;
@@ -335,7 +335,7 @@ def padlock(ax, x, y, s=0.5, color=MUTED):
                                 boxstyle="round,pad=0.02,rounding_size=0.06", facecolor=color, edgecolor=color))
 
 
-def anim_fit_jeton():
+def anim_fit_boucle():
     rng = np.random.default_rng(2323)
     weights = [rng.normal(0, 0.6, (3, 4))]
     for _ in range(9):
@@ -442,7 +442,7 @@ def anim_fit_jeton():
             hist.legend(fontsize=7.5, loc="upper right", frameon=False)
         hist.text(0.01, 0.95, "historique", transform=hist.transAxes, fontsize=8.5, va="top", color=INK)
 
-    return anim.gif(OUT / "anim_fit_jeton.gif", draw, frames=len(frames), fps=2.5, hold_last=2.5,
+    return anim.gif(OUT / "anim_fit_boucle.gif", draw, frames=len(frames), fps=2.5, hold_last=2.5,
                     size=(720, 400), setup=setup, colors=96)
 
 
@@ -513,7 +513,7 @@ def anki_debut() -> None:
 
 def main() -> int:
     wbplot.set_style()
-    for info in (anim_reshape_permute(), anim_fit_jeton()):
+    for info in (anim_reshape_permute(), anim_fit_boucle()):
         print(f"✅ {info}")
     wbplot.set_style()
     anki_arret()

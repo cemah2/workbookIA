@@ -17,7 +17,7 @@ a) **B** : un avertissement n'arrête rien ; un `FutureWarning` ou un `Deprecati
 **À retenir** : un avertissement est un message du futur ; on le lit, on corrige ou on le filtre précisément, mais on ne le fait pas taire en bloc.
 
 ### 23.Q3 — Déboguer méthodiquement : réduire, isoler, reconstruire
-a) **C** : réduire l'appel jusqu'à l'exemple le plus petit qui plante, isoler l'élément fautif, puis reconstruire à partir de ce qui marche. b) **Vrai** : `breakpoint()` (Python 3.7) ouvre `pdb` à cet endroit ; `p x.shape` affiche une forme, `c` reprend l'exécution. c) **32** : `mat1`, l'entrée de la couche, a 32 lignes, une par image du mini-batch. d) **784** : la couche précédente sort 784 valeurs par image ; `748` est une faute de frappe (la même que celle du livre, p. 1153).
+a) **C** : réduire l'appel jusqu'à l'exemple le plus petit qui plante, isoler l'élément fautif, puis reconstruire à partir de ce qui marche. b) **Vrai** : `breakpoint()` (Python 3.7) ouvre `pdb` à cet endroit ; `p x.shape` affiche une forme, `c` reprend l'exécution. c) **32** : `mat1`, l'entrée de la couche, a 32 lignes, une par image du mini-batch. d) **784** : la couche précédente sort 784 valeurs par image ; `748` est une faute de frappe.
 e) **Faux** : presque toujours, la bibliothèque a reçu des formes, des types ou des devices qui ne vont pas ensemble, et c'est ton code qui les a fournis ; le message nomme le problème, la pile d'appels dit où il est entré.
 **À retenir** : lis la dernière ligne du message, puis remonte la pile jusqu'à la première ligne de **ton** code ; affiche les formes juste avant.
 
@@ -34,7 +34,7 @@ a) **« (3, 48, 64) »** : canaux, hauteur (48 lignes), largeur (64 colonnes). b
 **À retenir** : on vérifie un format d'image en l'affichant, pas seulement en lisant sa forme.
 
 ### 23.Q7 — CPU, GPU, MPS, TPU : où calcule PyTorch ?
-a) **C** : `"mps"`. b) **Vrai** : « Expected all tensors to be on the same device » ; on déplace chaque mini-batch avec `.to(device)`. c) **C** : des milliers d'unités de calcul simples font en même temps les multiplications-additions d'un produit de matrices. d) **Vrai** : dans un environnement CPU, il n'y a pas de GPU, et le code doit prévoir ce cas (§23.3.5). e) **Faux** : PyTorch ne se sert d'un TPU que par une bibliothèque dédiée (PyTorch/XLA, remplacé par TorchTPU en 2026).
+a) **C** : `"mps"`. b) **Vrai** : « Expected all tensors to be on the same device » ; on déplace chaque mini-batch avec `.to(device)`. c) **C** : des milliers d'unités de calcul simples font en même temps les multiplications-additions d'un produit de matrices. d) **Vrai** : dans un environnement CPU, il n'y a pas de GPU, et le code doit prévoir ce cas (§23.3.5). e) **Faux** : PyTorch ne se sert d'un TPU que par une bibliothèque dédiée, jamais avec `device="cuda"`.
 **À retenir** : une variable `device`, choisie une fois en tête de notebook, puis `.to(device)` sur le modèle et sur chaque mini-batch.
 
 ### 23.Q8 — Iris, MNIST, Fashion-MNIST : les « hello world » du ML
@@ -46,16 +46,16 @@ a) **B** : des logits ; la loss applique elle-même une log-softmax stable. b) *
 **À retenir** : en PyTorch, le modèle sort des logits, les labels sont des entiers, et la softmax ne sert qu'à lire des probabilités.
 
 ### 23.Q10 — fit() décortiqué : batch, epoch, validation, train() et eval()
-a) **Faux** : `model.eval()` change le dropout et la batchnorm ; les gradients sont coupés par `torch.no_grad()` ou `torch.inference_mode()`. b) **B**. c) **D** : le test sert à choisir l'epoch, son score final est donc optimiste ; c'est la fuite du ch. 8, que le livre condamne lui-même p. 1126. d) **Vrai** : c'est la moyenne pondérée des loss des mini-batches, calculées pendant que les poids changent ; elle est un peu plus haute que la loss du modèle de fin d'epoch. e) **C** : créer `loss_fn` et `optimizer`.
+a) **Faux** : `model.eval()` change le dropout et la batchnorm ; les gradients sont coupés par `torch.no_grad()` ou `torch.inference_mode()`. b) **B**. c) **D** : le test sert à choisir l'epoch, son score final est donc optimiste ; c'est la fuite du ch. 8. d) **Vrai** : c'est la moyenne pondérée des loss des mini-batches, calculées pendant que les poids changent ; elle est un peu plus haute que la loss du modèle de fin d'epoch. e) **C** : créer `loss_fn` et `optimizer`.
 **À retenir** : `train()`/`eval()` règlent les couches, `no_grad`/`inference_mode` règlent l'autograd ; la validation se prend dans le train, le test ne sert qu'une fois.
 
 ### 23.Q11 — Sauvegarder tout, les poids ou l'architecture ?
 a) **C** : les poids, l'état de l'optimiseur (les moments d'Adam, le learning rate), celui du planning s'il y en a un, l'epoch et l'état des générateurs aléatoires. b) **B** : un dictionnaire ordonné de noms (`"1.weight"`, `"1.bias"`…) vers des tenseurs, paramètres et buffers (comme les statistiques glissantes d'une batchnorm). c) **Faux** : `weights_only=True` restreint le chargement aux tenseurs et aux types simples ; c'est justement ce qui empêche un fichier piégé d'exécuter du code. (Une faille de ce mécanisme, CVE-2025-32434, permettait encore de le contourner jusqu'à PyTorch 2.5.1 : d'où la précision « 2.6 ou plus récent », et la règle de garder PyTorch à jour.) d) **4** : le poids et le biais de chacune des deux couches `Linear` ; `Flatten` et `ReLU` n'ont pas de paramètres. e) **Vrai** : `load_state_dict` vérifie que les noms et les formes correspondent.
 **À retenir** : pour prédire, un `state_dict` et le code qui reconstruit le modèle ; pour reprendre, un checkpoint complet ; pour charger un fichier venu d'ailleurs, `weights_only=True`.
 
-### 23.Q12 — 🕰️ Que devient le code Keras du livre en 2026 ?
+### 23.Q12 — 🕰️ Que devient le code Keras 2 en 2026 ?
 a) **B** : JAX, TensorFlow et PyTorch (plus OpenVINO pour la seule inférence). b) **A** : `np.argmax(model.predict(x), axis=-1)`. c) **Faux** : `torch.compile` accélère un modèle déjà défini ; le `compile()` de Keras choisit la loss, l'optimiseur et les mesures. d) **Faux** : Theano s'est arrêté à sa version 1.0 (2017, reprise ensuite sous d'autres noms par l'équipe de PyMC), CNTK à sa version 2.7 (2019). e) **C** : `.keras`, une archive qui contient la configuration et les poids ; le `.h5` reste lisible comme format ancien.
-**À retenir** : le livre enseigne une démarche qui n'a pas vieilli ; ses appels de fonctions, eux, se traduisent.
+**À retenir** : la démarche de Keras 2 n'a pas vieilli ; ses appels de fonctions, eux, se traduisent (`annexes/keras_vers_pytorch.md`).
 
 <a id="rappels"></a>
 
@@ -69,9 +69,11 @@ a) **« (32, 20, 50) »**. b) **« (20, 32, 50) »** : le temps d'abord, la vale
 a) **« BCEAD »** : remise à zéro, passe avant, loss, passe arrière, mise à jour. (L'ordre de la fiche, avec `zero_grad` juste avant `backward`, est aussi correct : ce qui compte, c'est que les gradients soient remis à zéro avant d'être recalculés.) b) **Vrai** : `backward` **ajoute** au `.grad` existant ; c'est utile pour accumuler des gradients sur plusieurs mini-batches, dangereux quand on l'oublie. c) **B**. d) **Vrai** : `loss` est relié à tout le graphe du mini-batch ; additionner les tenseurs garde ces graphes vivants et fait grossir la mémoire, alors que `loss.item()` est un simple nombre. e) **B** : une fois par epoch, après les `optimizer.step()` (PyTorch avertit si on l'appelle avant).
 **À retenir** : zéro, avant, loss, arrière, pas ; et `.item()` pour garder la trace d'une loss.
 
-### 23.R3 — Ch. 2 : moyenne et écart-type du train pour normaliser les pixels
-a) **0,4**. b) **0,335** : les carrés des écarts font $0{,}16 + 0{,}04 + 0 + 0 + 0{,}36 = 0{,}56$, leur moyenne $0{,}112$, sa racine $0{,}33466$. c) **1,494** : $0{,}5 / 0{,}33466$. d) **Faux** : on applique au test la moyenne et l'écart-type du train ; les recalculer sur le test, c'est donner au modèle des données transformées autrement que celles qu'il a apprises, et faire fuiter de l'information du test. e) **A**.
-**À retenir** : les statistiques de normalisation font partie du modèle : apprises sur le train, sauvegardées avec les poids, appliquées telles quelles à tout le reste.
+### 23.R3 — Ch. 21 : la taille à aplatir après des convolutions
+a) **26** : $28 + 2 \times 0 - 3 + 1$. b) **13** : le pooling 2 × 2 de stride 2 divise par 2. c) **6** : la deuxième convolution, de padding 1, garde 13 ($13 + 2 - 3 + 1$) ; le pooling donne $\lfloor 13/2 \rfloor = 6$, la dernière rangée est perdue. d) **1 152** : `nn.Flatten` aligne 32 cartes de 6 × 6, soit $32 \times 6 \times 6$ nombres par image. e) **Vrai** : `nn.LazyLinear(10)` découvre ses 1 152 entrées au premier passage des données ; il faut alors faire passer un mini-batch avant de compter les paramètres ou de créer l'optimiseur.
+**Erreurs fréquentes** : oublier les canaux dans d) (36) ; prendre les 16 canaux de la première convolution (576) ; arrondir 6,5 à 7 (1 568) ; oublier le padding de la deuxième convolution (5, puis 800).
+**Variante** : sans padding dans la deuxième convolution, la hauteur passe de 13 à 11, puis à 5 après le pooling, et la couche dense reçoit $32 \times 5 \times 5 =$ **800** entrées.
+**À retenir** : on calcule la forme couche par couche, ou on la fait afficher (`print(x.shape)` après chaque couche) ; `nn.LazyLinear` évite le calcul, pas la compréhension.
 
 <a id="papier"></a>
 
@@ -91,7 +93,7 @@ a) **0,4**. b) **0,335** : les carrés des écarts font $0{,}16 + 0{,}04 + 0 + 0
 **Erreurs fréquentes** : lire `permute(2, 0, 1)` à l'envers (« l'axe 0 va en position 2 ») ; croire que `permute` déplace les données ; prendre la bonne forme de `w` pour une preuve que la conversion est juste ; oublier les 4 octets d'un `float32`.
 **Variante** : la position en mémoire de `z[2, 0, 1]` est $6 \times 2 + 0 + 1 =$ **13** ; c'est `x[0, 1, 2]`, qui était à la position 5 de `x`.
 
-### Ex 23.3 — 623 290 paramètres : refaire le compte du livre ✏️
+### Ex 23.3 — 623 290 paramètres : refaire le compte ✏️
 **Réponses** : a) **615 440** ; b) **7 850** ; c) **623 290** ; d) **0,987** ; e) **203 530** ; f) **535 818** ; g) **0**.
 **Démarche** : a) $(784 + 1) \times 784$. b) $(784 + 1) \times 10$. c) $615\,440 + 7\,850$. d) $615\,440 / 623\,290 = 0{,}9874$. e) $(784 + 1) \times 256 + (256 + 1) \times 10 = 200\,960 + 2\,570$. f) $(784 + 1) \times 512 + (512 + 1) \times 256 + (256 + 1) \times 10 = 401\,920 + 131\,328 + 2\,570$. g) `Flatten` ne fait que changer la forme.
 **Dans ta copie** : chacun des 784 pixels est relié à chacun des 784 neurones, soit $784^2$ poids, alors que la couche de sortie n'a que $784 \times 10$ poids. Une **convolution** (ch. 21) partage ses poids sur toute l'image : un noyau de $3 \times 3$ a 9 poids et un biais quelle que soit la taille de l'image, et `nn.Conv2d(1, 32, 3)` n'a que 320 paramètres.
@@ -119,7 +121,7 @@ a) **0,4**. b) **0,335** : les carrés des écarts font $0{,}16 + 0{,}04 + 0 + 0
 **Erreurs fréquentes** : compter l'epoch d'amélioration dans la patience ; mettre à jour la meilleure loss avec une baisse plus petite que `min_delta` ; recharger les poids de l'epoch d'arrêt ; arrêter quand le compteur **dépasse** la patience.
 **Variante** : avec `patience=4` et `min_delta=0`, l'entraînement s'arrête à la fin de l'epoch **15** et recharge l'epoch **11**.
 
-### Ex 23.7 — Plannings de learning rate : le planning du livre avec LambdaLR ✏️
+### Ex 23.7 — Plannings de learning rate : un planning de Keras avec LambdaLR ✏️
 **Réponses** : a) **0,75** ; b) **90** ; c) **0,005** ; d) **20** ; e) **0,001** ; f) **0,0854** ; g) **10**.
 **Démarche** : a) $1 \times \max(0{,}1 ;\ 0{,}75)$. b) $1 - 0{,}01\,e \le 0{,}1 \iff e \ge 90$. c) $0{,}01 \times \max(0{,}1 ;\ 0{,}5)$ : le collègue a divisé tout le planning par 100. d) Il faut $0{,}05 \cdot \lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01\,e)$, donc $\lambda(e) = \max(0{,}1 ;\ 1 - 0{,}01\,e) / 0{,}05$ et $\lambda(0) = 1 / 0{,}05 = 20$. e) Pendant l'epoch 65, $\lfloor 65/30 \rfloor = 2$ paliers sont passés : $0{,}1 \times 0{,}1^2$. f) $0{,}1 \times (1 + \cos(\pi/4))/2 = 0{,}1 \times 1{,}70711 / 2 = 0{,}085355$. g) Les epochs 90 à 99.
 **Dans ta copie** : chaque appel avance le planning d'un cran ; avec quelques centaines d'appels par epoch (211 avec les réglages de 23.5), $\lambda$ atteint son plancher après 90 mini-batches, avant la fin de la première epoch, et tout le reste de l'entraînement se fait à 0,1 : le planning est comprimé 211 fois. Pour un planning par mini-batch, il faudrait l'écrire en pas : $\lambda(s) = \max(0{,}1 ;\ 1 - 0{,}01\,s/211)$.
@@ -129,7 +131,7 @@ a) **0,4**. b) **0,335** : les carrés des écarts font $0{,}16 + 0{,}04 + 0 + 0
 ### Ex 23.8 — Fermi : durée d'une epoch et poids d'un checkpoint 🧮
 **Réponses** : a) **224,4** ; b) **4,5** ; c) **2,5** ; d) **7,5** ; e) **802**.
 **Démarche** : a) $6 \times 623\,290 \times 60\,000 = 2{,}2438 \times 10^{11}$. b) $2{,}2438 \times 10^{11} / 5 \times 10^{10} = 4{,}49$ s. c) $623\,290 \times 4 = 2\,493\,160$ octets. d) Les poids et deux moments : $3 \times 2{,}49$ Mo $= 7{,}48$ Mo (plus quelques octets pour l'epoch et le learning rate). e) $3\,600 / 4{,}4877 = 802{,}2$, soit 802 epochs complètes.
-**Dans ta copie** : oui, c'est le même ordre de grandeur que les 2 à 3 secondes du livre (un CPU de 2014 à plusieurs cœurs, avec des instructions vectorielles, fait quelques dizaines de milliards d'opérations par seconde). Une vraie epoch prend plus longtemps parce que : le chargement et la mise en forme des mini-batches prennent du temps ; la validation ajoute une passe avant sur ses images ; les activations (ReLU), la softmax, la loss et la mise à jour d'Adam ne sont pas comptées ; le CPU n'atteint pas sa vitesse maximale sur de petits produits de matrices (mémoire, surcoût de Python à chaque mini-batch).
+**Dans ta copie** : oui, c'est le même ordre de grandeur que les 2 à 3 secondes de l'énoncé (un CPU de 2014 à plusieurs cœurs, avec des instructions vectorielles, fait quelques dizaines de milliards d'opérations par seconde). Une vraie epoch prend plus longtemps parce que : le chargement et la mise en forme des mini-batches prennent du temps ; la validation ajoute une passe avant sur ses images ; les activations (ReLU), la softmax, la loss et la mise à jour d'Adam ne sont pas comptées ; le CPU n'atteint pas sa vitesse maximale sur de petits produits de matrices (mémoire, surcoût de Python à chaque mini-batch).
 **Erreurs fréquentes** : oublier le facteur 6 (passe avant et passe arrière) ; confondre mégaoctets et mébioctets ($2^{20}$) ; compter Adam comme un seul tenseur de plus ; arrondir e) au plus proche.
 **Variante** : le MLP à 256 neurones cachés (203 530 paramètres) demande $6 \times 203\,530 \times 60\,000 =$ **73,3** milliards d'opérations par epoch, environ 1,5 seconde au même rythme.
 
@@ -300,7 +302,7 @@ a) Stratifié, le découpage garde 10 % de chaque classe : 600 chemises sur 6 00
 **Erreurs fréquentes** : oublier `stratify=y` (un autre nombre de chemises) ; calculer les statistiques sur les pixels de 0 à 255 (72,9 au lieu de 0,2858) ou sur toutes les images ; `(x - np.float64(mean)) / std`, qui rend du `float64` sous NumPy 2 ; `x -= mean` sur le tableau reçu, qui le modifie ; `shuffle=True` pour la validation.
 **Variante** : sur les 60 000 images (validation comprise, à tort), la moyenne vaudrait **0,2860** et l'écart-type **0,3530** : l'écart est minuscule ici, mais c'est une fuite, et sur de petites données elle peut fausser l'évaluation.
 
-### Ex 23.16 — Le MLP du livre avec nn.Sequential et nn.Flatten 📦
+### Ex 23.16 — Le MLP de référence avec nn.Sequential et nn.Flatten 📦
 **Réponses** : a) **79 510** ; b) **(7, 10)**.
 **Démarche** :
 ```python
@@ -319,6 +321,16 @@ a) $(784 + 1) \times 100 + (100 + 1) \times 10 = 78\,500 + 1\,010$. b) `Flatten`
 **Dans tes notes** : à l'initialisation, les logits sont petits et presque égaux, la softmax donne environ 1/10 à chaque classe, et la loss vaut à peu près $-\ln(1/10)$. `nn.LazyLinear` dispense de calculer les tailles d'entrée, mais le modèle n'a pas de paramètres avant le premier passage : on ne peut ni les compter, ni créer l'optimiseur, ni charger un `state_dict`.
 **Erreurs fréquentes** : une `nn.Softmax` en dernière couche ; oublier `nn.Flatten` (`mat1 and mat2 shapes cannot be multiplied (196x28 and 784x784)` : sans aplatissement, la couche reçoit les 7 × 28 lignes de 28 pixels) ; `nn.Linear(n_hidden, n_classes)` écrit `nn.Linear(784, n_classes)` quand `n_hidden` change.
 **Variante** : `make_mlp_16(n_hidden=50, n_classes=5)` a $(784 + 1) \times 50 + (50 + 1) \times 5 =$ **39 505** paramètres.
+
+### Ex 23.30 — Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme 🛠️
+**Réponses** : a) **1** ; b) **« padding_mode »** ; c) **(8,)**.
+**Démarche** : a) la signature de la page commence par `DataLoader(dataset, batch_size=1, shuffle=None, …)` : un exemple par mini-batch si l'on ne dit rien. b) Dans *Parameters* de `nn.Conv2d`, `padding` donne la largeur de la bordure et `padding_mode` ce qu'on y met : `'zeros'` (le défaut), `'reflect'`, `'replicate'` ou `'circular'`. c) La section *Shape* de `nn.CrossEntropyLoss` : avec `reduction='none'`, la sortie a la forme de la cible, $(N)$ ; sinon, c'est un scalaire. Une ligne le confirme :
+```python
+nn.CrossEntropyLoss(reduction="none")(torch.zeros(8, 10), torch.zeros(8, dtype=torch.long)).shape   # torch.Size([8])
+```
+**Dans tes notes** : la signature donne les défauts, *Parameters* le rôle de chaque argument, *Shape* les formes. Les défauts du `DataLoader` sont prudents et lents : `batch_size=1`, aucun mélange, `num_workers=0` (pas de chargement en parallèle) ; on règle donc toujours les trois.
+**Erreurs fréquentes** : répondre 32, le défaut du `fit()` de Keras, ou 64, la valeur la plus fréquente dans les exemples ; répondre `padding`, qui donne la largeur ; répondre `(8, 10)` en croyant à une loss par classe, ou `()` en oubliant que `reduction="none"` ne moyenne plus.
+**Variante** : avec `reduction="sum"`, la même page donne un **scalaire**, la somme des 8 loss : sa forme est `()`, et sa valeur vaut 8 fois celle de la moyenne.
 
 ### Ex 23.17 — Trois bugs d'inférence : eval() oublié, gradients calculés pour rien (inference_mode), chargement non sûr (weights_only) 🐛
 **Réponse** :
@@ -616,7 +628,7 @@ a) et b) La loss de validation remonte à l'epoch 3 : une patience de 1 s'arrêt
 ### Ex 23.28 — Rédiger la fiche modèle 🛠️
 **Réponse** : une fiche possible (le notebook de solutions la construit avec une f-string, qui insère les chiffres) :
 
-> **Détails du modèle** : le MLP du livre, 623 290 paramètres, Adam (learning rate 0,001), 5 epochs, graine 2321, PyTorch 2.11. **Usage prévu** : classer des images de vêtements de 28 × 28 pixels, en niveaux de gris, centrées sur fond noir, comme celles de Fashion-MNIST ; usage pédagogique ; hors du champ : des photos prises au téléphone, en couleur, décentrées ou sur fond clair, et toute décision qui concerne une personne. **Facteurs** : la classe (les hauts se confondent), le cadrage (2 pixels de décalage coûtent plus de 30 points), le contraste (des images inversées tombent sous le hasard), l'orientation (le miroir coûte 25 points). **Métriques** : accuracy de validation et accuracy par classe, matrice de confusion. **Données d'évaluation** : 6 000 images de validation, 600 par classe ; le test n'a pas servi. **Données d'entraînement** : Fashion-MNIST (Zalando, licence MIT), 54 000 images, découpage stratifié ; prétraitement : pixels / 255, puis $(x - 0{,}2858)/0{,}3529$, sauvegardé avec le modèle. **Analyses quantitatives** : accuracy de validation 0,8867 ; les classes les moins bien reconnues sont la chemise, le pull et le manteau. **Considérations éthiques** : des vêtements de catalogue surtout occidentaux, photographiés en studio ; le modèle ne doit pas servir à décrire ou juger des personnes. **Mises en garde et recommandations** : une confiance élevée ne garantit rien hors des données d'entraînement (0,95 sur des images inversées, classées faux) ; pour un usage réel, un CNN, de l'augmentation de données, une évaluation sur des photos du terrain et une mesure finale sur le test, une seule fois.
+> **Détails du modèle** : le MLP de référence, 623 290 paramètres, Adam (learning rate 0,001), 5 epochs, graine 2321, PyTorch 2.11. **Usage prévu** : classer des images de vêtements de 28 × 28 pixels, en niveaux de gris, centrées sur fond noir, comme celles de Fashion-MNIST ; usage pédagogique ; hors du champ : des photos prises au téléphone, en couleur, décentrées ou sur fond clair, et toute décision qui concerne une personne. **Facteurs** : la classe (les hauts se confondent), le cadrage (2 pixels de décalage coûtent plus de 30 points), le contraste (des images inversées tombent sous le hasard), l'orientation (le miroir coûte 25 points). **Métriques** : accuracy de validation et accuracy par classe, matrice de confusion. **Données d'évaluation** : 6 000 images de validation, 600 par classe ; le test n'a pas servi. **Données d'entraînement** : Fashion-MNIST (Zalando, licence MIT), 54 000 images, découpage stratifié ; prétraitement : pixels / 255, puis $(x - 0{,}2858)/0{,}3529$, sauvegardé avec le modèle. **Analyses quantitatives** : accuracy de validation 0,8867 ; les classes les moins bien reconnues sont la chemise, le pull et le manteau. **Considérations éthiques** : des vêtements de catalogue surtout occidentaux, photographiés en studio ; le modèle ne doit pas servir à décrire ou juger des personnes. **Mises en garde et recommandations** : une confiance élevée ne garantit rien hors des données d'entraînement (0,95 sur des images inversées, classées faux) ; pour un usage réel, un CNN, de l'augmentation de données, une évaluation sur des photos du terrain et une mesure finale sur le test, une seule fois.
 
 **Démarche** : chaque section répond à une question de Mitchell et coll. : qui a fait le modèle et comment, pour quoi il est fait (et pour quoi il ne l'est pas), ce qui fait varier ses résultats, comment on les mesure, sur quelles données, avec quels chiffres, quels risques et quelles précautions. Les chiffres viennent des mesures du chapitre, pas d'une impression.
 **Erreurs fréquentes** : une fiche réduite à l'accuracy globale ; recopier les nombres à la main (ils divergent au prochain entraînement) ; oublier le prétraitement, sans lequel le modèle est inutilisable ; une section « Usage prévu » sans rien d'exclu.
@@ -643,6 +655,6 @@ def train_29(seed, x, y, epochs=8, batch_size=256):
             schedule.step()                                    # OneCycleLR is stepped after each mini-batch
     return model
 ```
-**Démarche** : validation 90,4 à 90,6 % (écart 0,27 point), test 89,65 à 89,81 % (écart 0,16 point), une minute pour les cinq graines sur 2 CPU. Le point de départ (le MLP du livre, Adam constant, 8 epochs) fait 87,4 à 88,6 % sur le test, avec un écart de 1,2 point. Deux ingrédients font la différence : un planning qui finit à un learning rate presque nul (`OneCycleLR`, appelé à chaque mini-batch), qui pose chaque modèle au fond de sa vallée au lieu de le laisser osciller, et le label smoothing, qui vise 0,91 au lieu de 1 pour la bonne classe et empêche le modèle de devenir trop sûr de lui.
+**Démarche** : validation 90,4 à 90,6 % (écart 0,27 point), test 89,65 à 89,81 % (écart 0,16 point), une minute pour les cinq graines sur 2 CPU. Le point de départ (le MLP de référence, Adam constant, 8 epochs) fait 87,4 à 88,6 % sur le test, avec un écart de 1,2 point. Deux ingrédients font la différence : un planning qui finit à un learning rate presque nul (`OneCycleLR`, appelé à chaque mini-batch), qui pose chaque modèle au fond de sa vallée au lieu de le laisser osciller, et le label smoothing, qui vise 0,91 au lieu de 1 pour la bonne classe et empêche le modèle de devenir trop sûr de lui.
 **Erreurs fréquentes** : régler la recette en relançant la cellule jusqu'à ce que le test passe (le test est révélé une fois par session pour cette raison) ; oublier le générateur du `DataLoader` (l'ordre des mini-batches dépend alors de ce qui a été tiré avant) ; appeler `OneCycleLR.step()` une fois par epoch (le planning ne fait qu'une petite partie de son parcours) ; ajouter des epochs au-delà du budget de 3 minutes.
 **Variante** : la même recette **sans** label smoothing fait 89,2 à 89,7 % sur le test, avec un écart de **0,55 point** : elle échoue de peu au critère de stabilité.

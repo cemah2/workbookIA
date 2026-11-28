@@ -22,7 +22,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402,F401
+from chapter_kit import (STARS, Ex, Paper, Part, badge, check_unique_keys, code, exercise_cells, guarded, md,  # noqa: E402,F401
+                         paper_cells, part_cells, setup_cell, write_notebook)
 
 CHAPTER = "22"
 FOLDER = "chapitres/ch22_rnn"
@@ -247,7 +248,7 @@ PAPER = [
          r'''mistakes={"les grands modèles de langage sont des Transformers": "A",
           "pour de très longs textes, l'attention l'emporte": "C", "la génération d'images n'est pas une affaire de RNN": "D"}'''),
         ("d", LETTER, '"B"',
-         r'''mistakes={"un SSM est défini par sa récurrence linéaire sur un état, pas par des convolutions : relis la section « Au-delà du livre : après les RNN »": "A", "un SSM est un réseau de neurones": "C",
+         r'''mistakes={"un SSM est défini par sa récurrence linéaire sur un état, pas par des convolutions : relis le §22.11 de la fiche": "A", "un SSM est un réseau de neurones": "C",
           "un modèle à espace d'états a, par définition, un état": "D"}'''),
         ("e", TF, "True", r'''mistakes={"relis la première règle de la section sur les séries temporelles": False}'''),
     ]),
@@ -311,7 +312,7 @@ PAPER = [
         ("f", "a number, 2 decimals", "0.5 ** 2 * 1",
          r'''decimals=2, mistakes={"compte combien de fois x₁ est multiplié par w jusqu'au pas 3": 0.5, "x₁ entre au pas 1 : combien de pas reste-t-il ensuite ?": 0.125}'''),
     ]),
-    Paper("22.3", "Compter les poids : la cellule à 69 poids du livre, puis nn.RNN et nn.LSTM", [
+    Paper("22.3", "Compter les poids : une cellule à 69 poids, puis nn.RNN et nn.LSTM", [
         ("a", WHOLE, "8 * 10", r'''mistakes={"les neurones A n'ont pas de biais": 88, "tu as additionné : chaque neurone a un poids par entrée": 18}'''),
         ("b", WHOLE, "8 * 8", r'''mistakes={"les neurones B n'ont pas de biais": 72, "tu as additionné : chaque neurone a un poids par valeur lue": 16}'''),
         ("c", WHOLE, "3 * 8 + 3", r'''mistakes={"les neurones C ont un biais": 24}'''),
@@ -323,12 +324,6 @@ PAPER = [
          r'''mistakes={"l'écart, pas le total": 187, "PyTorch compte un vecteur de biais de plus": 0}'''),
         ("g", WHOLE, "n_recurrent(10, 8, 4)",
          r'''mistakes={"4 blocs de portes": 160, "PyTorch a deux vecteurs de biais par couche": 608}'''),
-        ("h", WHOLE, "n_recurrent(89, 128, 4) + n_recurrent(128, 128, 4) + 128 * 89 + 89",
-         r'''mistakes={"la deuxième couche LSTM reçoit 128 valeurs, pas 89": 2 * n_recurrent(89, 128, 4) + 128 * 89 + 89,
-          "compte comme PyTorch : deux vecteurs de biais par couche LSTM": 254_681,
-          "n'oublie pas la couche dense": n_recurrent(89, 128, 4) + n_recurrent(128, 128, 4)}'''),
-        ("i", WHOLE, "2 * 4 * 128",
-         r'''mistakes={"il y a deux couches LSTM": 512, "un vecteur de biais d'un LSTM a une tranche par bloc de portes": 256, "l'écart entre les deux décomptes exacts, pas avec 250 000": 5705}'''),
     ]),
     Paper("22.4", "Un pas de LSTM à la main", [
         ("a", DEC4, "I_224", r'''decimals=4, mistakes={"tu as rendu l'argument de la porte : applique la sigmoïde": 0.0, "n'oublie pas W_hh h_{t−1}": sigmoid(-0.5)}'''),
@@ -645,7 +640,7 @@ PART_A = Part("A", "Ta librairie sequences.py : vocabulaire, fenêtres, et ce qu
 
 La cellule suivante découpe le roman de Verne en mots. La première cellule de vérification construit le vocabulaire des caractères de Holmes, puis celui des 2 000 mots les plus fréquents de Verne (token inconnu compris), et vérifie, calculés par tes fonctions : a) le nombre de caractères distincts de Holmes, b) l'id de « e », c) l'encodage de « Watson », d) la part des mots de Verne remplacés par `<unk>`, e) le mot d'id 1 du vocabulaire de Verne. La seconde lance les tests (`-k "test_build_vocab_ or test_encode_ or test_decode_"`).
 
-Dans tes notes : avec un vocabulaire de 2 000 mots, quelle part du texte de Verne devient inconnue ? Pourquoi le livre préfère-t-il les caractères pour son générateur (fiche §22.9), et que proposent les modèles de langue actuels entre les deux ?""",
+Dans tes notes : avec un vocabulaire de 2 000 mots, quelle part du texte de Verne devient inconnue ? Pourquoi le générateur du §22.9 travaille-t-il sur des caractères, et que proposent les modèles de langue actuels entre les deux ?""",
        given=GIVEN_12, check=RELOAD + CHECK_12, solution=CHECK_12, record=RECORD_12,
        after=tests_after("22.12", 'mylearn.sequences.build_vocab("ab")', "TEST_SEQ",
                          "test_build_vocab_ or test_encode_ or test_decode_")),
@@ -1403,11 +1398,11 @@ La première cellule compare ta softmax à celle de SciPy, essaie le cas glouton
 
     Ex("22.21", "🐛", 2, 25, "Série temporelle piégée : fuite, mélange et batch_first",
        "réparer une prévision de série temporelle dont le score de test est trop beau, en suivant la règle des fenêtres de la fiche.",
-       "Ex 22.13 · ch. 8 (découpage) · ch. 12 (min-max) · 22.R3 · fiche §22.5, section « Au-delà du livre : prévoir une série temporelle »",
+       "Ex 22.13 · ch. 8 (découpage) · ch. 12 (min-max) · 22.R3 · fiche §22.5, §22.10",
        thread="taches solaires", tracks="R, C",
        body=r"""Un collègue prévoit les taches solaires à 6 mois à partir des 24 derniers mois, avec un petit LSTM. Ses 240 derniers mois de cibles servent de test, et il annonce un résultat spectaculaire. Sa fonction `prepare_21` et sa classe `Forecaster21` contiennent **quatre** bugs : trois fuites de données et un mauvais ordre des axes. Corrige-les **sur place**, dans la cellule, sans changer leurs signatures, la taille de fenêtre, l'horizon ni l'architecture.
 
-Le contrat que la version corrigée doit tenir (fiche, « Au-delà du livre », règles 2 et 3) : la cible de chaque fenêtre est la valeur `horizon` mois **après** sa dernière valeur ; les `n_test` dernières cibles sont le test, et le découpage suit le temps (aucun mélange) : une fenêtre de test peut lire la fin de la période d'entraînement, mais aucune fenêtre d'entraînement ne touche une cible de test ; le min-max s'ajuste sur la période d'entraînement, c'est-à-dire tout ce qui précède les `n_test` dernières valeurs ; le LSTM reçoit des fenêtres `(N, T, 1)`.
+Le contrat que la version corrigée doit tenir (fiche §22.10, règles 2 et 3) : la cible de chaque fenêtre est la valeur `horizon` mois **après** sa dernière valeur ; les `n_test` dernières cibles sont le test, et le découpage suit le temps (aucun mélange) : une fenêtre de test peut lire la fin de la période d'entraînement, mais aucune fenêtre d'entraînement ne touche une cible de test ; le min-max s'ajuste sur la période d'entraînement, c'est-à-dire tout ce qui précède les `n_test` dernières valeurs ; le LSTM reçoit des fenêtres `(N, T, 1)`.
 
 La vérification entraîne d'abord le pipeline actuel et affiche ses erreurs (le symptôme), puis donne quatre diagnostics, chacun sur une rampe (0, 1, 2…, 399) ou un mini-batch choisis pour qu'on lise d'où vient chaque nombre ; tant qu'un point échoue, les suivants attendent (⏳). Elle s'exécute dès le premier « Tout exécuter » : les diagnostics du code fautif sont ton point de départ.
 
@@ -1446,7 +1441,7 @@ Dans tes notes : pourquoi `output[:, -1]` n'est-il pas l'état final d'un résea
 
     Ex("22.23", "📦", 3, 45, "Prévoir les taches solaires avec nn.LSTM, face à la persistance",
        "préparer une série sans fuite, entraîner un LSTM many-to-one et le juger face à la persistance.",
-       "Ex 22.13 · Ex 22.21 · ch. 20 (boucle d'entraînement) · ✏️ 22.1 · fiche §22.5, §22.8.1, « Au-delà du livre »",
+       "Ex 22.13 · Ex 22.21 · ch. 20 (boucle d'entraînement) · ✏️ 22.1 · fiche §22.5, §22.8.1, §22.10",
        thread="taches solaires", tracks="R, C",
        body=r"""On prévoit la moyenne mensuelle des taches solaires **6 mois** à l'avance, à partir des **60** mois qui précèdent (cinq ans). L'entraînement utilise tout ce qui précède janvier 1986 (`SPOTS[:I86]`), la validation les cibles de janvier 1986 à décembre 2005 (`SPOTS[I86:I06]`) ; les mois suivants restent cachés pour le défi 🏆 22.29.
 
@@ -2000,25 +1995,25 @@ wb.record("22.26e", "B", mistakes=''' + letters("B", {
     "C": "regarde la loss d'entraînement des dernières epochs : monte-t-elle ?"}) + ")"
 
 PART_D = Part("D", "Générer du texte, comparer deux langues, lire une vidéo, prévoir le cycle solaire",
-              "Le générateur de caractères du livre, en PyTorch : tu l'écris et tu l'entraînes sur Holmes (22.25), tu lis "
+              "Le générateur de caractères du §22.9, en PyTorch : tu l'écris et tu l'entraînes sur Holmes (22.25), tu lis "
               "sa courbe de loss sur 20 epochs (22.26), tu compares l'anglais de Holmes et le français de Verne avec "
-              "le même réseau (22.27) ; puis le CNN-LSTM du livre, sur des vidéos de balle synthétiques (22.28), et le "
+              "le même réseau (22.27) ; puis le CNN-LSTM du §22.8.1, sur des vidéos de balle synthétiques (22.28), et le "
               "défi des taches solaires (22.29). Ces exercices utilisent ta librairie `sequences.py` (parties A et C).",
               exercises=[
     Ex("22.25", "📦", 3, 60, "Générer du Holmes caractère par caractère (deux LSTM, many-to-one)",
-       "écrire, entraîner et faire parler le générateur de texte du livre : deux couches LSTM, une couche dense, un caractère à la fois.",
+       "écrire, entraîner et faire parler un générateur de texte : deux couches LSTM, une couche dense, un caractère à la fois.",
        "Ex 22.12 · Ex 22.13 · Ex 22.20 · Ex 22.22 · ch. 20 (boucle d'entraînement) · fiche §22.9, §22.8.2",
        thread="Holmes", tracks="C",
        body=r"""Le générateur du §22.9 : il lit 40 caractères et prédit le suivant (many-to-one) ; on le fait ensuite écrire en lui redonnant sans cesse ses propres caractères. Les données : les fenêtres de 40 caractères de Holmes, une tous les 3 caractères, chacune avec le caractère qui la suit (ta `make_windows` avec `horizon=1, stride=3`) ; l'entraînement lit les `N_TRAIN_25` premiers caractères, la validation les 10 % de la fin.
 
 **Contrat**
 - `CharLSTM_25(vocab_size, hidden_size=128, num_layers=2)` : des ids `(N, T)` int64 passent en one-hot `(N, T, V)` (`F.one_hot(...).float()`), puis dans un `nn.LSTM(V, hidden_size, num_layers, batch_first=True)` ; un `nn.Linear(hidden_size, V)` lit la sortie du **dernier** pas et rend des logits `(N, V)` (pas de softmax : `F.cross_entropy` l'applique) ;
-- `train_25(model, X, y, epochs=2, batch_size=128, seed=0)` entraîne en place avec la cross-entropy, `torch.optim.RMSprop(lr=0.01, alpha=0.9)` (le réglage du code Keras du livre) et `clip_grad_norm_` à 1,0, dans un nouvel ordre à chaque epoch (un seul `torch.Generator().manual_seed(seed)`) ; chaque mini-batch va sur l'appareil du modèle ; elle rend la liste des loss moyennes de chaque epoch ;
+- `train_25(model, X, y, epochs=2, batch_size=128, seed=0)` entraîne en place avec la cross-entropy, `torch.optim.RMSprop(lr=0.01, alpha=0.9)` (le réglage du générateur décrit au §22.9) et `clip_grad_norm_` à 1,0, dans un nouvel ordre à chaque epoch (un seul `torch.Generator().manual_seed(seed)`) ; chaque mini-batch va sur l'appareil du modèle ; elle rend la liste des loss moyennes de chaque epoch ;
 - `generate_25(model, seed_text, n_chars, stoi, itos, temperature=1.0, rng=None)` encode l'amorce (ta `encode`), puis répète `n_chars` fois : le modèle lit les 40 derniers ids (tous, s'il y en a moins), en mode évaluation et sans autograd, et ta `sample_from_logits` tire l'id suivant (logits en `float64`) ; elle rend les `n_chars` **nouveaux** caractères (ta `decode`), sans l'amorce.
 
 La vérification contrôle l'architecture (nombre de paramètres, formes), prépare les données avec ta librairie, entraîne (une à deux minutes sur un CPU peu chargé en mode rapide, bien plus si d'autres programmes tournent : 240 000 caractères, 2 epochs), mesure la loss de validation (attendu : moins de `TARGET_25`, 2,1 nats en mode rapide, 1,6 en mode complet), puis fait écrire le réseau à trois températures. 🚀 Le mode complet (tout l'entraînement, 20 epochs) prend une demi-heure sur un CPU : un GPU Colab est conseillé ; 📈 22.26 lit son historique.
 
-Dans tes notes : que fait le texte à la température 0 (le choix du livre, le caractère le plus probable) ? Quelle température donne le texte le plus « Holmes » ? Pourquoi une fenêtre tous les 3 caractères, plutôt qu'à chaque caractère ?""",
+Dans tes notes : que fait le texte à la température 0 (le décodage glouton : le caractère le plus probable) ? Quelle température donne le texte le plus « Holmes » ? Pourquoi une fenêtre tous les 3 caractères, plutôt qu'à chaque caractère ?""",
        given=GIVEN_25, todo=TODO_25, check=CHECK_25, solution=SOLUTION_25 + "\n\n\n" + CHECK_25,
        note="À la température 0, le réseau finit presque toujours dans une boucle (« that that that… », ou « to the street to the street… ») : "
             "le caractère le plus probable après une suite donnée est toujours le même, et une suite qui revient "
@@ -2099,7 +2094,7 @@ Dans tes notes : pourquoi l'accuracy s'effondre-t-elle quand on mélange les ima
 
     Ex("22.29", "🏆", 4, 120, "Défi taches solaires : battre la persistance de 20 % à six mois",
        "construire la meilleure prévision à six mois des taches solaires, jugée sur une période qu'on ne voit qu'une fois.",
-       "Ex 22.23 · Ex 22.21 · ch. 8 et 15 (validation) · fiche « Au-delà du livre »", thread="taches solaires", tracks="C",
+       "Ex 22.23 · Ex 22.21 · ch. 8 et 15 (validation) · fiche §22.10", thread="taches solaires", tracks="C",
        body=r"""Le défi : prévoir la moyenne mensuelle des taches solaires **6 mois** à l'avance mieux que la persistance, avec la méthode de ton choix (un LSTM, un GRU, un modèle de scikit-learn, un mélange…).
 
 **Contrat**
@@ -2124,35 +2119,6 @@ Dans tes notes : quelle méthode as-tu retenue, pourquoi, et quels essais ont é
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 
-def header_cells(kind: str) -> list:
-    rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 22.Q1 à 22.Q12, 22.R1 à 22.R3, 22.1 à 22.5, 22.8 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★ | |"]
-    for part in PARTS:
-        for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if kind == "exercise":
-        title = "# 22 · Réseaux récurrents (RNN, LSTM, GRU) — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
-               "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
-               "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
-               "pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la "
-               "section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
-               "> Travaille dans **ta copie** (`mon_travail/ch22_rnn/03_notebook.ipynb`, créée par "
-               "`python tools/start_chapter.py 22`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
-               "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
-               "`00_setup/COLAB.md` §2.")
-    else:
-        title = "# 22 · Réseaux récurrents (RNN, LSTM, GRU) — solutions (notebook exécuté)"
-        how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
-               "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
-    return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
 
 
 def objectives_cell() -> list:
@@ -2170,6 +2136,519 @@ def objectives_cell() -> list:
                "$N = \\lfloor (T - w - h)/s \\rfloor + 1$. Température : $p = \\mathrm{softmax}(z/T)$.")]
 
 
+# ---------------------------------------------------------------------------
+# V6 (session 80, AMÉLIORATIONS §3 V6, audit A5): the tools come from wb.nbtools (challenge_report too); a mise en
+# bouche (a GRU that continues a wave alone, A5-41); the « Mode d'emploi + Contrat commun » once, in the head of part
+# A, three contract bullets per 🔨, the refusals folded, the tests in two tiers « cœur » / « robustesse » (markers core
+# / robust of tests/test_ch22_*.py, run_pytest_group(tiers=...); A5-09, A5-17, A5-T4); 🪞 « le même calcul, deux
+# écritures » at the end of 22.16 (A5-11); decoding_explorer before 22.20 (A5-07); predictions measured before the
+# experiments of 22.19 and 22.28 (A5-08), and the 🔮 22.14 and 22.24 now show what was measured; the manipulation
+# « gain / biais d'oubli » after 22.19 (A5-30); challenge_report and the RMSE by phase of the cycle in 22.29 (A5-20);
+# 22.3 h) and i) leave part 0 (A5-54: a variant of the solution); part 0 after the code parts; a bilan intermédiaire
+# after part B (chapter > 20 h). The provided cells are read from widgets_ch22.py.
+# ---------------------------------------------------------------------------
+_WIDGETS_TEXT = (Path(__file__).resolve().parent / "widgets_ch22.py").read_text(encoding="utf-8")
+
+
+def v6_cell(name: str) -> str:
+    """A provided cell of widgets_ch22.py (the block between its marker and the next one)."""
+    import re as _re
+    blocks = _re.split(r"^# === cell: (\w+) ===\n", _WIDGETS_TEXT.split("# === cells ===\n", 1)[1], flags=_re.M)
+    return dict(zip(blocks[1::2], blocks[2::2]))[name].strip("\n")
+
+
+def _swap(text: str, old: str, new: str, where: str) -> str:
+    """Replace ``old`` (present exactly once) by ``new``."""
+    assert text.count(old) == 1, f"{where}: {old[:70]!r} found {text.count(old)} times"
+    return text.replace(old, new)
+
+
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+# ---- the tools: wb.nbtools only (challenge_report added) ------------------------
+PART_A.given = _swap(TOOLS, '''from wb.nbtools import (StopCheck, as_numpy, checked, filled, fr, pair, refuses, returned, run_pytest_group, same,
+                        shape_text, verdict, written)''', '''from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, pair, refuses,  # noqa: F401
+                        returned, run_pytest_group, same, shape_text, verdict, written)   # ✅ / ❌ counted in your log''',
+                     "TOOLS")
+
+# ---- part A: the mode d'emploi and the common contract, once ---------------------
+PART_A.intro = (
+    "Tu écris en NumPy, dans `sequences.py`, ce qui transforme un texte ou une série en exemples : le vocabulaire et "
+    "l'encodage (22.12), les fenêtres et les paires « morceau, morceau décalé » (22.13) ; puis tu mesures ce que perd "
+    "une couche dense quand l'ordre d'une fenêtre disparaît (22.14). La cellule suivante importe PyTorch et les outils "
+    "des parties A à D, et charge les textes de Holmes et de Verne et la série des taches solaires. Ne recopie jamais "
+    "un nombre à la main : chaque réponse vérifiée est calculée par ton code.\n\n"
+    "> **Mode d'emploi de `mylearn`** (valable pour 22.12, 22.13, 22.15 à 22.17 et 22.20) : ouvre "
+    "`mon_travail/mylearn/sequences.py` ou `rnn.py` (créés par `python tools/start_chapter.py 22`), lis la docstring "
+    "de la fonction, remplace son `raise NotImplementedError(...)` par ton code et **enregistre**. NumPy et la "
+    "bibliothèque standard seulement : PyTorch et SciPy sont les **oracles** des tests. La première cellule de "
+    "vérification recharge ta librairie et l'essaie sur quelques cas ; la seconde lance les tests de l'exercice en "
+    "**deux niveaux** : le **cœur** (ta fonction calcule ce que calcule l'oracle : c'est lui qui décide si tu passes à "
+    "la suite), puis la **robustesse** (refus, copies, listes, cas limites), facultative pour continuer, journalisée "
+    "comme un palier 🌟. Dans un terminal : `python -m pytest tests/test_ch22_sequences.py tests/test_ch22_rnn.py -m "
+    "core -q`.\n>\n"
+    "> **Contrat commun** (vérifié par les tests de robustesse) : tes fonctions acceptent des listes comme des "
+    "tableaux et ne modifient **jamais** leurs entrées ; un argument « entier » refuse un `bool` (`True` n'est pas un "
+    "nombre de pas) et toute valeur < 1, avec `ValueError`. Dans `rnn.py`, en plus : les résultats sont de "
+    "**nouveaux** tableaux `float64` (même pour des entrées entières ou `float32`), jamais une vue d'un autre "
+    "résultat ; les poids sont dans la disposition de `mylearn`, `W_ih` de forme `(D, kH)` et `W_hh` de forme "
+    "`(H, kH)` (les `weight_ih.T` et `weight_hh.T` de PyTorch, $k$ = 1, 4 ou 3 blocs de $H$ colonnes, dans l'ordre de "
+    "PyTorch) ; un biais a la forme `(kH,)` et `None` vaut zéro ; tu vérifies toi-même les formes : celles que NumPy "
+    "diffuserait sans erreur (un biais `(1,)`, un `x_t` d'une ligne face à un état de deux) lèvent aussi `ValueError`.")
+PART_B.intro += "\n\n*Mode d'emploi et contrat commun : en tête de la partie A.*"
+
+HOWTO_LINK = "*Mode d'emploi et contrat commun : en tête de la partie A.*"
+
+
+def refusals(text: str) -> str:
+    """The refusals of an exercise, folded (they are checked by the optional robustness tier)."""
+    return ("<details><summary>Les refus que vérifient les tests de robustesse (facultatifs pour continuer)</summary>"
+            f"\n\n{text}\n\n</details>")
+
+
+def tiers_cell(ex_id: str, probe: str, test_file: str, keyword: str, what: str) -> str:
+    """The second check cell of a 🔨: the tests of the exercise, the heart first, then the robustness (A5-17)."""
+    return (f"if written(lambda: {probe}):\n"
+            f'    run_pytest_group({test_file}, "{keyword}", tiers=("core", "robust"), ex_id="{ex_id}", what="{what}")\n'
+            "else:\n"
+            f'    print("⏳ Ex {ex_id} : les tests attendent {what}.")')
+
+
+def robust_ids(check: str, ex_id: str) -> str:
+    """The refusals of a first check cell are counted under the optional step « <id>🌟 »."""
+    return check.replace(f'refuses("{ex_id}", ', f'refuses("{ex_id}🌟", ')
+
+
+CHECK_13_V6 = _swap(robust_ids(CHECK_13, "22.13"), '''        verdict("22.13", False, "make_windows laisse la série intacte.",''',
+                    '''        verdict("22.13🌟", False, "make_windows laisse la série intacte.",''', "22.13")
+CHECK_20_V6 = _swap(robust_ids(CHECK_20, "22.20"), '''    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)          # an overflow becomes an error, shown as ❌
+        probs_20 = S.temperature_softmax(logits_20.copy(), temperature=0.5)   # a copy: the expected values use logits_20
+    same("22.20", "temperature_softmax(logits, 0.5) contre scipy.special.softmax(logits / 0.5, axis=-1), lignes de ±1 000 comprises",
+         probs_20, softmax(logits_20 / 0.5, axis=-1))''', '''    probs_20 = S.temperature_softmax(logits_20[:1].copy(), temperature=0.5)   # a copy: the expected values use logits_20
+    same("22.20", "temperature_softmax(logits, 0.5) contre scipy.special.softmax(logits / 0.5, axis=-1)",
+         probs_20, softmax(logits_20[:1] / 0.5, axis=-1))
+    try:                                                         # robustness: a row of logits of ±1 000
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", RuntimeWarning)      # an overflow becomes an error
+            big_20 = np.asarray(S.temperature_softmax(logits_20.copy(), temperature=0.5))
+        stable_20 = big_20.shape == logits_20.shape and bool(np.allclose(big_20, softmax(logits_20 / 0.5, axis=-1)))
+    except (RuntimeWarning, ValueError, FloatingPointError):
+        stable_20 = False
+    verdict("22.20🌟", stable_20, "temperature_softmax reste juste et silencieuse sur la ligne [1000, 999, 0, -1000].",
+            "temperature_softmax sur la ligne [1000, 999, 0, -1000] : un dépassement ou des valeurs fausses ; retire le "
+            "maximum de chaque ligne avant l'exponentielle.")''', "22.20")
+CHECK_20_V6 = _swap(CHECK_20_V6, '''    verdict("22.20", set(np.unique(top_20).tolist()) == {1, 2, 3},''',
+                    '''    verdict("22.20🌟", set(np.unique(top_20).tolist()) == {1, 2, 3},''', "22.20")
+
+V6_LIBRARY = {   # id: (first check, probe, test file, keyword, what, body)
+    "22.12": (robust_ids(CHECK_12, "22.12"), 'mylearn.sequences.build_vocab("ab")', "TEST_SEQ",
+              "test_build_vocab_ or test_encode_ or test_decode_", "tes fonctions", HOWTO_LINK + r"""
+
+Écris `build_vocab(tokens, max_size=None, min_freq=1, unk_token=None)`, `encode(tokens, stoi, unk_token=None)` et `decode(ids, itos, sep="")`. **Contrat** :
+- `build_vocab` reçoit une `str` (ses caractères) ou un itérable de `str` (des mots) et rend `(stoi, itos)`, le dictionnaire token → id et la liste id → token ; les ids suivent l'effectif **décroissant** (à égalité, l'ordre de `sorted`) ; `unk_token`, s'il est donné, prend l'id 0 et **compte** dans `max_size` ;
+- `encode` rend un tableau `int64` ; un token absent de `stoi` devient `unk_token` s'il est donné ;
+- `decode` recolle les tokens avec `sep` entre eux : `decode(encode(texte, stoi), itos)` redonne le texte.
+
+""" + refusals("`build_vocab` refuse un texte vide, un token vide, un `max_size` ou un `min_freq` qui n'est pas un entier ≥ 1, et donne l'id 0 à `unk_token` même s'il apparaît dans le texte ; `encode` d'un texte vide rend un tableau de forme `(0,)`, et un token inconnu sans `unk_token`, ou un `unk_token` absent de `stoi`, lève `ValueError` (pas `KeyError`) ; `decode` refuse des ids négatifs ou ≥ `len(itos)` (Python lirait `itos[-1]` sans rien dire), des ids qui ne sont pas 1-D et des ids qui ne sont pas des entiers (`1.7`, `True`).") + """
+
+La cellule suivante découpe le roman de Verne en mots. La première cellule de vérification construit le vocabulaire des caractères de Holmes, puis celui des 2 000 mots les plus fréquents de Verne (token inconnu compris), et vérifie, calculés par tes fonctions : a) le nombre de caractères distincts de Holmes, b) l'id de « e », c) l'encodage de « Watson », d) la part des mots de Verne remplacés par `<unk>`, e) le mot d'id 1 du vocabulaire de Verne ; elle essaie aussi trois refus, pour le palier 🌟. La seconde lance les tests en deux niveaux.
+
+Dans tes notes : avec un vocabulaire de 2 000 mots, quelle part du texte de Verne devient inconnue ? Pourquoi le générateur du §22.9 travaille-t-il sur des caractères, et que proposent les modèles de langue actuels entre les deux ?"""),
+    "22.13": (CHECK_13_V6, "mylearn.sequences.make_windows(np.arange(5.0), 2)", "TEST_SEQ",
+              "test_make_windows_ or test_make_sequence_pairs_", "tes fonctions", HOWTO_LINK + r"""
+
+Écris `make_windows(series, window, horizon=1, stride=1)` et `make_sequence_pairs(seq, seq_len, stride=None)`. **Contrat** :
+- `make_windows` : l'exemple $i$ démarre en $i \cdot s$ ; son entrée est `series[start:start + w]` et sa cible la valeur `horizon` pas après la dernière valeur de la fenêtre ; elle rend `(X, y)`, `X` de forme `(N, w, D)` (D = 1 pour une série 1-D) et `y` de forme `(N,)` ou `(N, D)`, avec $N = \lfloor (T - w - h)/s \rfloor + 1$ (✏️ 22.1) ;
+- `make_sequence_pairs` : le morceau $i$ démarre en $i \cdot s$ (`stride=None` vaut `seq_len`, des morceaux sans recouvrement) ; `X[i]` contient `seq_len` valeurs et `Y[i]` les mêmes, décalées d'un pas (`Y[:, :-1] == X[:, 1:]`) ;
+- les deux rendent de **nouveaux** tableaux, du dtype de la série (des ids `int64` restent `int64`).
+
+""" + refusals("Une série qui n'est ni `(T,)` ni `(T, D)` (une série 3-D), une série trop courte pour un seul exemple, et une fenêtre, un horizon, une longueur ou un pas qui n'est pas un entier ≥ 1 (un `bool` non plus) lèvent `ValueError`.") + """
+
+La première cellule compare tes fenêtres des taches solaires à `sliding_window_view` de NumPy, essaie un pas de 12 et des paires de morceaux (et, pour le palier 🌟, trois refus) ; la seconde lance les tests en deux niveaux.
+
+Dans tes notes : pourquoi `make_windows` rend-elle des copies plutôt que des vues de la série (pense à ce qui arriverait si l'on normalisait ensuite `X` sur place) ? Combien d'exemples d'entraînement par morceau de 40 caractères donne `make_sequence_pairs`, contre combien pour une fenêtre de `make_windows` ?"""),
+    "22.15": (robust_ids(CHECK_15, "22.15"), "mylearn.rnn.rnn_cell_forward([[1.0]], [[0.0]], [[1.0]], [[1.0]])", "TEST_RNN",
+              "test_rnn_cell_forward_ or test_rnn_forward_", "tes fonctions", HOWTO_LINK + r"""
+
+Écris `rnn_cell_forward(x_t, h_prev, W_ih, W_hh, b_ih=None, b_hh=None, nonlinearity="tanh")` et `rnn_forward(x, W_ih, W_hh, b_ih=None, b_hh=None, h0=None, nonlinearity="tanh")`. **Contrat** :
+- la cellule calcule $h_t = f(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh})$, avec $f$ = tanh ou ReLU (`nonlinearity="tanh"` ou `"relu"`), et rend `h_t`, de forme `(N, H)` ;
+- `rnn_forward` applique la cellule à chaque pas de `x` `(N, T, D)`, en partant de `h0` (des zéros si `None`, sinon de forme `(N, H)`) ;
+- elle rend `(outputs, h_T)` : `outputs` `(N, T, H)` empile les états, `h_T` `(N, H)` est le dernier.
+
+""" + refusals("Une autre `nonlinearity` que `\"tanh\"` et `\"relu\"`, un poids dans la disposition de PyTorch (`(H, D)` au lieu de `(D, H)`) et toute forme incompatible, même diffusable, lèvent `ValueError` ; `h_T` est un tableau **à part**, pas une vue de `outputs` ; une séquence d'un seul pas fonctionne.") + """
+
+La première cellule copie les poids d'une `nn.RNN` (et d'une `nn.RNNCell` en ReLU) et compare tes sorties aux siennes (et essaie deux refus, pour le palier 🌟) ; la seconde lance les tests en deux niveaux."""),
+    "22.16": (robust_ids(CHECK_16, "22.16"),
+              "mylearn.rnn.lstm_cell_forward([[1.0]], [[0.0]], [[0.0]], np.ones((1, 4)), np.ones((1, 4)))", "TEST_RNN",
+              "test_lstm_cell_forward_ or test_lstm_forward_", "tes fonctions", HOWTO_LINK + r"""
+
+Écris `lstm_cell_forward(x_t, h_prev, c_prev, W_ih, W_hh, b_ih=None, b_hh=None)` et `lstm_forward(x, W_ih, W_hh, b_ih=None, b_hh=None, h0=None, c0=None)`. **Contrat** :
+- les colonnes de `W_ih` `(D, 4H)` et de `W_hh` `(H, 4H)` forment quatre blocs de $H$ dans l'ordre $i, f, g, o$ ; $i, f, o$ passent par une sigmoïde, $g$ par une tanh ; $c_t = f \odot c_{t-1} + i \odot g$ et $h_t = o \odot \tanh(c_t)$ (fiche §22.7.2) ;
+- `lstm_cell_forward` rend le couple `(h_t, c_t)`, dans cet ordre ; `c_prev` a la forme de `h_prev` ;
+- `lstm_forward` part de `h0` et `c0` (des zéros si `None`) et rend `(outputs, (h_T, c_T))`, comme `nn.LSTM` : la paire finale est un **tuple**.
+
+""" + refusals("Ta sigmoïde est **stable** : des pré-activations de ±1 000 ne déclenchent aucun `RuntimeWarning` ; un `W_ih` qui n'a pas $4H$ colonnes, et toute forme incompatible, lèvent `ValueError` ; `h_T` et `c_T` sont des tableaux à part, pas des vues de `outputs`.") + """
+
+La première cellule copie les poids d'une `nn.LSTM` et d'une `nn.LSTMCell` et compare tes résultats (et essaie un refus, pour le palier 🌟) ; la seconde lance les tests en deux niveaux. Quand le cœur est vert, la cellule 🪞 qui suit met ta fonction et `nn.LSTM` côte à côte.
+
+Dans tes notes : écris l'expression de `outputs[:, -1]` en fonction de `h_T`. Que deviendrait ta cellule si l'on oubliait la tanh de $h_t$ ?"""),
+    "22.17": (robust_ids(CHECK_17, "22.17"), "mylearn.rnn.gru_cell_forward([[1.0]], [[0.0]], np.ones((1, 3)), np.ones((1, 3)))",
+              "TEST_RNN", "test_gru_cell_forward_", "ta fonction", HOWTO_LINK + r"""
+
+Écris `gru_cell_forward(x_t, h_prev, W_ih, W_hh, b_ih=None, b_hh=None)`. **Contrat** :
+- `W_ih` `(D, 3H)` et `W_hh` `(H, 3H)` ont trois blocs de $H$ colonnes dans l'ordre $r, z, n$ ; $r$ et $z$ sont des sigmoïdes de la somme des deux contributions ;
+- le candidat est $n = \tanh\big(x_t W_{in} + b_{in} + r \odot (h_{t-1} W_{hn} + b_{hn})\big)$ : la porte $r$ multiplie **aussi** $b_{hn}$, c'est pourquoi les deux biais ne se fusionnent pas ;
+- elle rend $h_t = (1 - z) \odot n + z \odot h_{t-1}$, de forme `(N, H)`.
+
+""" + refusals("Un `W_hh` qui n'a pas $3H$ colonnes, et toute forme incompatible, lèvent `ValueError` ; la sigmoïde est stable, comme en 22.16.") + """
+
+La première cellule compare ta cellule à `nn.GRUCell`, puis à un cas où seul $b_{hn}$ est non nul (la porte $r$ vaut 0,5 et doit le multiplier) ; la seconde lance les tests en deux niveaux."""),
+    "22.20": (CHECK_20_V6, "mylearn.sequences.temperature_softmax([0.0, 1.0])", "TEST_SEQ",
+              "test_temperature_softmax_ or test_sample_from_logits_", "tes fonctions", HOWTO_LINK + r"""
+
+Écris `temperature_softmax(logits, temperature=1.0)` et `sample_from_logits(logits, temperature=1.0, top_k=None, rng=None)`. **Contrat** :
+- `temperature_softmax` calcule $\mathrm{softmax}(z / T)$ le long du **dernier** axe et rend un **nouveau** tableau `float64` de la forme des logits ;
+- `sample_from_logits` rend un `int` Python pour des logits `(V,)`, un tableau `int64` `(N,)` pour des logits `(N, V)`, chaque ligne tirée **indépendamment** ; avec `temperature=0`, aucun hasard : le **premier** indice du maximum ; avec `top_k`, les logits strictement plus petits que le $k$-ième plus grand sont retirés avant de tirer, ligne par ligne ;
+- le tirage utilise `rng` (un `np.random.Generator`) et lui seul : la même graine redonne les mêmes ids ; `rng=None` crée un nouveau générateur. La façon de tirer est libre : les tests ne regardent que les fréquences.
+
+""" + refusals("La softmax est **stable** : des logits de ±1 000 ne déclenchent aucun `RuntimeWarning` (on retire le maximum de **chaque ligne**) ; $T \\leq 0$ dans `temperature_softmax`, $T < 0$ dans `sample_from_logits` et un `top_k` qui n'est pas un entier de $[1, V]$ lèvent `ValueError` ; les ex aequo du $k$-ième logit restent, et `top_k = V` garde tout.") + """
+
+La première cellule compare ta softmax à celle de SciPy, essaie le cas glouton, les fréquences de 20 000 tirages et la reproductibilité (et, pour le palier 🌟, une ligne de ±1 000, le top-k avec ex aequo et trois refus) ; la seconde lance les tests en deux niveaux."""),
+}
+for _id, (_check, _probe, _file, _keyword, _what, _body) in V6_LIBRARY.items():
+    _ex = _BY_ID[_id]
+    _ex.body = _body
+    _ex.check, _ex.solution = RELOAD + _check, _check
+    _ex.after = [("check", tiers_cell(_id, _probe, _file, _keyword, _what)),
+                 ("solution", ref_check(tiers_cell(_id, _probe, _file, _keyword, _what)))]
+
+# ---- 🪞 the same computation, two writings, at the end of 22.16 (A5-11) ------------
+_BY_ID["22.16"].after += [
+    ("md", "#### 🪞 Le même calcul, deux écritures (fourni, rien à écrire)\n\n"
+           "Ta `lstm_forward` (NumPy, une trentaine de lignes) et `nn.LSTM` (PyTorch, une ligne), avec **les mêmes "
+           "poids** : PyTorch range ses matrices dans l'autre sens, `weight_ih_l0` de forme $(4H, D)$, d'où "
+           "`W_ih = weight_ih_l0.T`. Mêmes formes, mêmes nombres, au dernier chiffre près. Ce que PyTorch ajoute, ce "
+           "n'est pas un autre calcul : la vitesse (22.18 la mesure), l'autograd (22.19 s'en sert) et le GPU (le "
+           "tableau du §22.7.2 de la fiche).\n\n*Regarde la dernière ligne : l'écart entre les deux, de l'ordre de "
+           "10⁻¹⁶.*"),
+    ("code", v6_cell("mirror"))]
+
+# ---- 22.14 and 22.24: the existing 🔮 show what was measured ----------------------
+_K3_14 = 'mse_14["3 · un ordre au hasard propre à chaque fenêtre"]'
+_K4_14 = 'mse_14["4 · seulement les deux dernières valeurs, dans l\'ordre"]'
+_KP_14 = 'mse_14["persistance (la dernière valeur)"]'
+_KC_14 = 'mse_14["constante (la moyenne d\'entraînement)"]'
+_EX14 = _BY_ID["22.14"]
+_EX14.after[0] = ("code", guarded(
+    EXPERIMENT_14, ["shuffled_14", "two_beats_14", "c_vs_mean_14"],
+    "⏳ Ex 22.14 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+    measured={"shuffled_14": (f"{_K3_14} / {_KP_14}", 'lambda v: "A" if v < 1 else "B" if v <= 3 else "C"',
+                              'label="erreur de la variante 3 / persistance"'),
+              "two_beats_14": (f"bool({_K4_14} < {_KP_14})", None, 'label="la variante 4 bat la persistance"'),
+              "c_vs_mean_14": (f"{_K3_14} / {_KC_14}", 'lambda v: "vrai" if v < 0.7 else "faux"',
+                               'label="erreur de la variante 3 / constante"')}))
+
+EXPERIMENT_24_V6 = r'''stats_24 = {}
+with checked("22.24"):
+    for temperature_24 in (0, 0.3, 1.0, 2.0):
+        text_24 = generate_bigram_24(temperature_24)
+        words_24 = re.findall(r"[a-z]+", text_24.lower())
+        real_24 = np.mean([w in WORDS_24 for w in words_24]) if words_24 else 0.0
+        stats_24[temperature_24] = (len(set(text_24)), float(real_24))
+        print(f"T = {temperature_24} · {len(set(text_24))} caractères distincts · {real_24:.0%} de mots qui existent")
+        print("   ", repr(text_24[:110]))
+if len(stats_24) == 4:
+    wb.check("22.24a", greedy_distinct_24)
+    wb.check("22.24b", hot_distinct_24)
+    wb.check("22.24c", cool_real_24)
+else:
+    print("⏳ Ex 22.24 : tes prédictions se vérifient après l'expérience : écris d'abord sample_from_logits (22.20).")'''
+_RANGE_24 = 'lambda v: "A" if v <= 10 else "B" if v <= 40 else "C" if v <= 80 else "D"'
+_EX24 = _BY_ID["22.24"]
+_EX24.after[0] = ("code", guarded(
+    EXPERIMENT_24_V6, ["greedy_distinct_24", "hot_distinct_24", "cool_real_24"],
+    "⏳ Ex 22.24 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+    measured={"greedy_distinct_24": ("stats_24[0][0]", _RANGE_24, 'label="caractères distincts à T = 0"'),
+              "hot_distinct_24": ("stats_24[2.0][0]", _RANGE_24, 'label="caractères distincts à T = 2"'),
+              "cool_real_24": ("stats_24[0.3][1]", 'lambda v: "A" if v < 0.5 else "B" if v <= 0.9 else "C"',
+                               'unit="%", label="mots qui existent à T = 0,3"')}))
+
+# ---- 22.19: predictions before the experiment (A5-08), then the manipulation (A5-30) --
+_EX19 = _BY_ID["22.19"]
+_EX19.body = _swap(_EX19.body, "\n\nDans tes notes : à quelle distance le gradient du RNN par défaut a-t-il perdu un facteur $10^{6}$ ? Le LSTM par défaut fait-il beaucoup mieux, et pourquoi (que vaut $f$ au départ, fiche §22.7.2) ? Que change le biais d'oubli ?",
+                   r"""
+
+**Avant l'expérience** : écris ton hypothèse dans la cellule 📝, puis deux prédictions dans la cellule à compléter (la vérification les compare à la mesure) :
+a) `dist_pred_19` : à quelle distance du dernier pas le gradient du RNN tanh **par défaut** a-t-il perdu un facteur $10^6$ (sa courbe passe sous −6) : `"A"` moins de 20 pas, `"B"` de 20 à 50 pas, `"C"` plus de 50 pas ?
+b) `lstm_pred_19` : à la distance 40, le LSTM **par défaut** garde-t-il plus d'un millionième du gradient du dernier pas (`True` ou `False`) ?
+
+Dans tes notes, après l'expérience : explique ta prédiction b) avec la valeur de $f$ au départ (fiche §22.7.2). Que change le biais d'oubli ?""", "22.19")
+_EX19.hypothesis = True
+_EX19.todo = ('dist_pred_19 = ...   # a) where has the gradient of the default RNN lost 10**6: "A" < 20 steps, "B" 20 to 50, "C" > 50\n'
+              "lstm_pred_19 = ...   # b) at distance 40, does the default LSTM keep more than a millionth? True or False\n\n\n"
+              + TODO_19)
+_EX19.solution = 'dist_pred_19, lstm_pred_19 = "B", False\n\n\n' + SOLUTION_19 + "\n\n\n" + CHECK_19
+EXPERIMENT_19_V6 = _swap(EXPERIMENT_19, '''        print(f"{name_19:38s} distance 10 : {curve_19[10]:6.1f} · distance 40 : {curve_19[40]:6.1f} · distance 79 : {curve_19[79]:6.1f}")''',
+                         '''        print(f"{name_19:38s} distance 10 : {curve_19[10]:6.1f} · distance 40 : {curve_19[40]:6.1f} · distance 79 : {curve_19[79]:6.1f}")
+    rnn_curve_19 = decay_19["RNN tanh, initialisation par défaut"]
+    dist_19 = int(np.argmax(rnn_curve_19 < -6)) if np.any(rnn_curve_19 < -6) else T_19
+    wb.check("22.19a", dist_pred_19)
+    wb.check("22.19b", lstm_pred_19)''', "22.19")
+_EX19.after = [
+    ("code", guarded(EXPERIMENT_19_V6, ["dist_pred_19", "lstm_pred_19"],
+                     "⏳ Ex 22.19 : écris d'abord tes deux prédictions (dist_pred_19, lstm_pred_19), puis relance cette cellule.",
+                     measured={"dist_pred_19": ("dist_19", 'lambda v: "A" if v < 20 else "B" if v <= 50 else "C"',
+                                                'label="distance (en pas) où le RNN par défaut a perdu 10⁶"'),
+                               "lstm_pred_19": ('decay_19["LSTM, initialisation par défaut"][40]',
+                                                'lambda v: "vrai" if v > -6 else "faux"',
+                                                'label="log10 du rapport à la distance 40, LSTM par défaut"')})),
+    ("md", "#### 🎛️ Manipulation : la frontière entre fondre et exploser (fournie, rien à écrire)\n\n"
+           "Deux curseurs : le **gain** de la matrice $W_{hh}$ d'un RNN tanh (une matrice orthogonale multipliée par ce "
+           "nombre : toutes ses valeurs singulières valent le gain) et le **biais d'oubli** d'un LSTM ; les courbes sont "
+           "celles de ton expérience, sur 100 pas, pour des réseaux non entraînés. La longueur de la séquence reste fixe "
+           "(la règle des deux curseurs). Sans curseurs, quatre réglages fixes.\n\n"
+           "*Cherche le gain où la courbe bleue reste à peu près plate : la zone est-elle large ? Puis le biais d'oubli "
+           "qui garde la courbe verte au-dessus d'un millionième sur 100 pas.*"),
+    ("code", v6_cell("gradient"))]
+_EX19.record = '''wb.record("22.19a", "B", mistakes={"moins de 20 pas demanderait des facteurs de 0,5 ou moins à chaque pas : regarde la pente de la courbe du RNN par défaut": "A",
+          "plus de 50 pas demanderait des facteurs proches de 0,75 : regarde la pente de la courbe du RNN par défaut": "C"})
+wb.record("22.19b", False, mistakes={"à l'initialisation, la porte d'oubli vaut environ σ(0) = 0,5 : son chemin additif divise le gradient par deux à chaque pas": True})'''
+
+# ---- 22.28: predictions before the training (A5-08) -------------------------------
+_EX28 = _BY_ID["22.28"]
+_EX28.body = _swap(_EX28.body, "\n\nDans tes notes : pourquoi l'accuracy s'effondre-t-elle quand on mélange les images, alors que chaque image est intacte ? Que devient la classe d'une vidéo passée à l'envers, et pourquoi l'accuracy tombe-t-elle même sous un tiers ? Combien de poids aurait le LSTM s'il recevait la carte entière, $8 \\times 16 \\times 16$ valeurs par image ?",
+                   r"""
+
+**Avant l'entraînement** : écris ton hypothèse dans la cellule 📝, puis deux prédictions dans la cellule à compléter, après `params_28` (la réponse a) ; la vérification les compare à la mesure :
+b) `shuffled_pred_28` : aux images mélangées (le même ordre pour toutes les vidéos), l'accuracy reste-t-elle au-dessus de 80 % (`True` ou `False`) ?
+c) `reversed_pred_28` : aux images passées à l'envers, tombe-t-elle **sous le hasard**, un tiers (`True` ou `False`) ?
+
+Dans tes notes, après l'expérience : que garde le mélange des images, et que perd-il ? Que devient la classe d'une vidéo passée à l'envers ? Combien de poids aurait le LSTM s'il recevait la carte entière, $8 \times 16 \times 16$ valeurs par image ?""", "22.28")
+_EX28.hypothesis = True
+_EX28.todo = ("shuffled_pred_28 = ...   # b) frames shuffled (same order for every video): accuracy above 80 %? True or False\n"
+              "reversed_pred_28 = ...   # c) frames reversed: accuracy below chance (one third)? True or False\n\n\n" + TODO_28)
+_FIRST_28 = 'wb.check("22.28a", params_28)\n'
+assert CHECK_28.startswith(_FIRST_28)
+CHECK_28_V6 = _swap(CHECK_28[len(_FIRST_28):], '''          f"frames reversed: {acc_reversed_28:.3f}")''', '''          f"frames reversed: {acc_reversed_28:.3f}")
+    wb.check("22.28b", shuffled_pred_28)
+    wb.check("22.28c", reversed_pred_28)''', "22.28")
+_GUARDED_28 = _FIRST_28 + guarded(
+    CHECK_28_V6, ["shuffled_pred_28", "reversed_pred_28"],
+    "⏳ Ex 22.28 : écris d'abord tes deux prédictions (shuffled_pred_28, reversed_pred_28), puis relance cette cellule.",
+    measured={"shuffled_pred_28": ("acc_shuffled_28", 'lambda v: "vrai" if v > 0.8 else "faux"',
+                                   'unit="%", label="accuracy aux images mélangées"'),
+              "reversed_pred_28": ("acc_reversed_28", 'lambda v: "vrai" if v < 1 / 3 else "faux"',
+                                   'unit="%", label="accuracy aux images à l\'envers"')})
+_EX28.check = _GUARDED_28
+_EX28.solution = SOLUTION_28 + "\n\n\nshuffled_pred_28, reversed_pred_28 = False, True\n\n\n" + _GUARDED_28
+_EX28.record = RECORD_28 + '''
+wb.record("22.28b", False, mistakes={"chaque image est intacte, mais c'est leur ordre qui porte le mouvement : sans lui, monter et descendre se ressemblent": True})
+wb.record("22.28c", True, mistakes={"à l'envers, une balle qui monte devient une balle qui descend : le réseau donne la mauvaise pente avec assurance, et fait pire que le hasard": False})'''
+
+# ---- 22.29: a diagnosis, not a bare verdict (A5-20) ------------------------------
+_EX29 = _BY_ID["22.29"]
+_EX29.given = GIVEN_29 + r'''
+
+
+def phases_29(start, stop):
+    """The phase of the solar cycle of each target month, read AFTER THE FACT on the true series smoothed over 13
+    months: a diagnosis of your errors, never an input of your forecaster."""
+    smooth = np.convolve(np.pad(SERIES_29, 6, mode="edge"), np.ones(13) / 13, mode="valid")   # as long as the series
+    level = smooth[start:stop]
+    share = (level - level.min()) / (level.max() - level.min())
+    slope = np.gradient(smooth)[start:stop]
+    return np.where(share < 0.2, "minimum", np.where(share > 0.75, "pic", np.where(slope > 0, "montée", "descente")))
+
+
+def phase_report_29(preds, start, stop):
+    """Your RMSE and that of persistence by phase of the cycle, then the seasonal persistence (the value one cycle,
+    132 months, earlier) as a second baseline. Returns {phase: your RMSE / persistence RMSE}."""
+    truth = SERIES_29[start:stop]
+    persistence = SERIES_29[start - HORIZON_29:stop - HORIZON_29]
+    seasonal = SERIES_29[start - 132:stop - 132]
+    phase = phases_29(start, stop)
+
+    def rmse(values, mask):
+        return float(np.sqrt(np.mean((values[mask] - truth[mask]) ** 2)))
+
+    print(f"{'phase du cycle':15} {'mois':>5} {'ta RMSE':>9} {'persistance':>12} {'rapport':>8}")
+    ratios = {}
+    for name in ("montée", "pic", "descente", "minimum"):
+        mask = phase == name
+        if mask.any():
+            ratios[name] = rmse(preds, mask) / rmse(persistence, mask)
+            print(f"{name:15} {int(mask.sum()):5d} {rmse(preds, mask):9.1f} {rmse(persistence, mask):12.1f} {ratios[name]:8.2f}")
+    every = np.ones(len(truth), dtype=bool)
+    print(f"seconde baseline, la persistance saisonnière (la valeur d'un cycle plus tôt, 132 mois) : "
+          f"{rmse(seasonal, every) / rmse(persistence, every):.2f} de la RMSE de la persistance")
+    return ratios
+
+
+def phase_hints_29(ratios):
+    """The lead of challenge_report for the worst phase of the cycle."""
+    if not ratios:
+        return []
+    worst = max(ratios, key=ratios.get)
+    advice = {"montée": "dans les montées, la valeur d'il y a 6 mois est loin : donne au modèle la tendance sur un an",
+              "descente": "dans les descentes, la valeur d'il y a 6 mois est loin : donne au modèle la tendance sur un an",
+              "pic": "au pic, le bruit d'un mois à l'autre domine : des moyennes sur plusieurs mois en entrée le calment",
+              "minimum": "au minimum, les petites valeurs pèsent peu dans la loss : une racine carrée de la série rééquilibre"}
+    return [f"ta phase la plus faible : {worst} (rapport {fr(ratios[worst], 2)}) ; {advice[worst]}"]'''
+_OLD_29_PUBLIC = '''    elif public_29 > GOAL_29:
+        print(f"❌ Ex 22.29 : {public_29:.3f} sur la période publique : il faut au plus {fr(GOAL_29, 2)} avant de révéler le test caché.")
+    else:'''
+_NEW_29_PUBLIC = '''    elif public_29 > GOAL_29:
+        ratios_29 = phase_report_29(preds_29, I86, I06)
+        print("Le test caché n'est pas révélé tant que la période publique n'atteint pas l'objectif.")
+        challenge_report("22.29", "rapport à la persistance sur la période publique", public_29, GOAL_29,
+                         higher_is_better=False, hints=phase_hints_29(ratios_29), see="22.23, 22.21")
+    else:
+        phase_report_29(preds_29, I86, I06)'''
+_OLD_29_HIDDEN = '''        verdict("22.29", hidden_29 <= GOAL_29,
+                f"défi réussi : au plus {fr(GOAL_29, 2)} de la RMSE de la persistance sur les deux périodes."
+                + (f" 🌟 Palier atteint : au plus {fr(STAR_29, 2)} sur le test caché." if hidden_29 <= STAR_29 else ""),
+                f"pas encore : {hidden_29:.3f} sur le test caché, il faut au plus {fr(GOAL_29, 2)}. Le résultat est figé "
+                "pour cette session : repense ta méthode sur une validation prise dans train, sans la régler au plus près de la période publique.")'''
+_NEW_29_HIDDEN = '''        if hidden_29 <= GOAL_29:
+            verdict("22.29", True,
+                    f"défi réussi : au plus {fr(GOAL_29, 2)} de la RMSE de la persistance sur les deux périodes."
+                    + (f" 🌟 Palier atteint : au plus {fr(STAR_29, 2)} sur le test caché." if hidden_29 <= STAR_29 else ""), "")
+        else:
+            challenge_report("22.29", "rapport à la persistance sur le test caché", hidden_29, GOAL_29,
+                             higher_is_better=False, see="22.23",
+                             hints=[(hidden_29 - public_29 > 0.05,
+                                     f"écart public / caché de {fr(hidden_29 - public_29, 2)} : ta méthode colle à 1986-2005 ; "
+                                     "règle-la sur une validation prise dans train (ch. 15)"),
+                                    "le résultat est figé pour cette session : repense ta méthode, sans la régler sur le test caché"])'''
+for _old, _new in [(_OLD_29_PUBLIC, _NEW_29_PUBLIC), (_OLD_29_HIDDEN, _NEW_29_HIDDEN)]:
+    _EX29.check = _swap(_EX29.check, _old, _new, "22.29 check")
+    _EX29.solution = _swap(_EX29.solution, _old, _new, "22.29 solution")
+_EX29.body = _swap(_EX29.body, "Le défi est réussi avec un rapport d'au plus `GOAL_29` = 0,80 sur les deux périodes ; palier 🌟 : au plus `STAR_29` = 0,78 sur le test caché.",
+                   "Le défi est réussi avec un rapport d'au plus `GOAL_29` = 0,80 sur les deux périodes ; palier 🌟 : au plus `STAR_29` = 0,78 sur le test caché. Après le score public, la vérification affiche un **bilan par phase du cycle** (montée, pic, descente, minimum : ta RMSE face à celle de la persistance) et une seconde baseline, la **persistance saisonnière** (la valeur d'un cycle plus tôt, 132 mois) ; si un objectif n'est pas atteint, elle dit où chercher.",
+                   "22.29")
+
+# ---- 22.23: the third training loop of the part (A5-43) --------------------------
+_BY_ID["22.23"].body = _swap(_BY_ID["22.23"].body, "La vérification contrôle tes fenêtres de validation,",
+                             "C'est la troisième boucle d'entraînement que tu écris dans cette partie (après 21.22) : au ch. 23, tu l'écriras une fois pour toutes, puis tu la réutiliseras. La vérification contrôle tes fenêtres de validation,",
+                             "22.23")
+
+for _ex in _BY_ID.values():
+    check_unique_keys(_ex.record or "", f"record of {_ex.id}")
+
+
+# ---- the provided cells before an exercise ----------------------------------------
+def decoding_cells() -> list:
+    return [md("### 🎛️ Manipulation : température et top-k (fournie, rien à écrire)\n\n"
+               "Les six logits de la figure du §22.9 de la fiche (la voyelle suivante). À gauche, les probabilités après "
+               "la température et le top-k (en gris, ce qui est coupé), l'entropie en bits et la probabilité du plus "
+               "probable ; à droite, huit tirages avec ces réglages. Sans curseurs, quatre températures fixes.\n\n"
+               "*Essaie : descends la température vers 0,05, puis monte-la à 10 ; à partir de quelle température les huit "
+               "tirages ne donnent-ils plus que « e » ? Puis T = 3 et top-k = 2 : que reste-t-il du hasard ?*"),
+            code(v6_cell("decoding"))]
+
+
+EXTRA_BEFORE = {"22.20": decoding_cells}
+
+
+def _holmes_sample() -> str:
+    last = _HISTORY_26["history"][-1]
+    return last["samples"]["0.5"][:200]
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un petit réseau récurrent, un GRU de 16 valeurs d'état, apprend en quelques secondes une onde dont "
+               "l'amplitude respire ; puis il **continue seul** : à chaque pas, il lit les 30 dernières valeurs, prédit la "
+               "suivante et l'ajoute à ce qu'il lira au pas d'après. Ensuite, quelques lignes écrites caractère par "
+               "caractère par le générateur que tu entraîneras sur Holmes.\n\n"
+               "*Regarde la courbe orange après la ligne verticale : le réseau n'a jamais vu ces pas ; il les écrit à "
+               "partir de ses propres prédictions.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : les cellules en NumPy (22.15 à 22.17), la boucle "
+               "qui génère en relisant ses propres sorties (22.25), et une prévision jugée face à une baseline honnête "
+               "(22.23)."),
+            code(v6_cell("teaser").replace('"__HOLMES_SAMPLE__"', repr(_holmes_sample())))]
+
+
+def part_cells_v6(part: Part, kind: str) -> list:
+    """part_cells, with the provided cells of EXTRA_BEFORE inserted before their exercise."""
+    cells = [md(f"## Partie {part.key} · {part.title}\n\n{part.intro}")]
+    if part.given:
+        cells.append(code(part.given))
+    for ex in part.exercises:
+        if ex.id in EXTRA_BEFORE:
+            cells += EXTRA_BEFORE[ex.id]()
+        cells += exercise_cells(ex, kind)
+    return cells
+
+
+N_SHORT = sum(len(p.subs) for p in PAPER)
+PAPER_INTRO = (f"## Partie 0 · Tes réponses courtes : {N_SHORT} réponses à reporter (quiz, rappels, ✏️ 22.1 à 22.5, "
+               "🧮 22.8)\n\n"
+               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
+               "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
+               "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
+               "un vrai ou faux : `True` ou `False` ; un choix : la lettre seule, entre guillemets (`\"E\"`) ; une "
+               "forme : entre guillemets (`\"(3, 5, 1)\"`) ; un mot : entre guillemets (`\"fit\"`). Arrondis comme "
+               "l'énoncé le demande, et seulement à la fin du calcul. Les réponses pas encore remplies affichent ⏳. "
+               "Les questions « dans ta copie », les preuves ∂ 22.6 et 22.7, la réflexion (🗣️ 22.9, ⚖️ 22.10, "
+               "📄 22.11) et l'entretien se corrigent avec `05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 22.", "**22.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+def header_cells(kind: str) -> list:
+    rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
+    for part in PARTS:
+        for i, ex in enumerate(part.exercises):
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 22.Q1 à 22.Q12, 22.R1 à 22.R3, 22.1 à 22.5, 22.8 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
+    if kind == "exercise":
+        title = "# 22 · Réseaux récurrents (RNN, LSTM, GRU) — notebook d'exercices"
+        how = ("La mise en bouche montre la destination : un GRU qui continue une onde tout seul, à exécuter sans rien "
+               "écrire ; les manipulations 🎛️ et la cellule 🪞 aussi. Chaque exercice de code : un énoncé, une cellule "
+               "à compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
+               "(`wb.check`, ou les tests de ta librairie `mylearn`, en deux niveaux : le cœur, puis la robustesse "
+               "facultative). La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et "
+               "aux exercices papier. « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui "
+               "n'est pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans "
+               "la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
+               "`04_indices.md`. **Bilan intermédiaire** (chapitre de plus de 20 h) : à la fin de la partie B, fais un "
+               "commit, tes flashcards du jour et l'auto-évaluation du bilan.\n\n"
+               "> Travaille dans **ta copie** (`mon_travail/ch22_rnn/03_notebook.ipynb`, créée par "
+               "`python tools/start_chapter.py 22`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
+               "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
+               "`00_setup/COLAB.md` §2.")
+    else:
+        title = "# 22 · Réseaux récurrents (RNN, LSTM, GRU) — solutions (notebook exécuté)"
+        how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
+               "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). Les manipulations "
+               "montrent ici leurs scénarios fixes.")
+    return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+def midway_cells() -> list:
+    """The bilan intermédiaire of a chapter of more than 20 h (BIBLE §12, point 10), after part B."""
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Tu as écrit tes deux librairies jusqu'aux cellules RNN, LSTM et GRU, et mesuré le gradient qui fond. "
+               "Avant les modèles entraînés : 1) un commit de `mon_travail/` (« ch22 : cellules RNN, LSTM, GRU ») ; 2) les "
+               "flashcards du jour ; 3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin "
+               "de notebook. Si une robustesse est restée orange 🔸, c'est le bon moment pour y revenir, ou pour la "
+               "laisser.")]
+
+
 def footer_cells(kind: str) -> list:
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
@@ -2178,16 +2657,20 @@ def footer_cells(kind: str) -> list:
                "chemin additif du LSTM ?\n"
                "3. Sais-tu préparer une série temporelle sans fuite, et régler la température d'un générateur ?\n\n"
                "**Pour aller plus loin** : le billet de C. Olah sur les LSTM et celui d'A. Karpathy sur les RNN, "
-               "cités dans la fiche. La suite : le ch. 23, Keras, traduit en PyTorch.")]
+               "cités dans la fiche. Reviens à la mise en bouche : la boucle qui génère, c'est maintenant la tienne. "
+               "La suite : le ch. 23, le pipeline complet d'un projet PyTorch.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        cells += part_cells_v6(part, kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

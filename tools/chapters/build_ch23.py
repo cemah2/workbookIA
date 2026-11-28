@@ -10,7 +10,7 @@ Part 0 checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R
 23.1 to 23.7 and of the 🧮 estimate 23.8 (02_exercices.md). The reflection (🗣️ 23.9, ⚖️ 23.10, 📄 23.11) and the
 interview are corrected with 05_solutions.md.
 Parts A to D (exercises 23.12 to 23.29) come at the second generation session: tensors and Fashion-MNIST, the
-preprocessing pipeline and the book's MLP, the learner's own fit() loop with its history and error analysis,
+preprocessing pipeline and the reference MLP, the learner's own fit() loop with its history and error analysis,
 prediction, checkpoints, a pretrained torchvision model, callbacks written as plain PyTorch, and the
 reproducibility challenge. The chapter has no mylearn module: the notebook reuses
 mylearn.metrics.confusion_matrix (ch. 3) and mylearn.nn.regularization.EarlyStopping (ch. 20).
@@ -102,12 +102,12 @@ STOP_236C, BEST_236C = early_stopping(VAL_236, 3, 0.005)
 STOP_236E, BEST_236E = early_stopping(VAL_236, 5)
 
 
-# Ex 23.7: the book's schedule, a factor for LambdaLR (epochs counted from 0)
-def book_lambda(e):
+# Ex 23.7: the schedule of the statement, a factor for LambdaLR (epochs counted from 0)
+def schedule_lambda(e):
     return max(0.1, 1 - 0.01 * e)
 
 
-# Ex 23.8: the book's MLP on 60 000 images, 6PN operations per epoch, a CPU at 50 billion operations per second
+# Ex 23.8: the reference MLP on 60 000 images, 6PN operations per epoch, a CPU at 50 billion operations per second
 P_238, N_238 = dense(784, 784) + dense(784, 10), 60_000
 OPS_238 = 6 * P_238 * N_238
 SECONDS_238 = OPS_238 / 50e9'''
@@ -148,7 +148,7 @@ PAPER = [
           "une bibliothèque absente lève une ImportError, pas un avertissement": "D"}'''),
         ("b", TF, "True", r'''mistakes={"que fait Python d'une exception que personne ne rattrape ?": False}'''),
         ("c", TF, "False",
-         r'''mistakes={"relis les encadrés 🕰️ : des méthodes et des arguments du livre ont disparu": True}'''),
+         r'''mistakes={"relis les encadrés 🕰️ : des méthodes et des arguments de Keras 2 ont disparu": True}'''),
         ("d", LETTER, '"D"',
          r'''mistakes={"la dernière version est justement ce qui change d'une année à l'autre": "A",
           "faire taire les avertissements ne fige rien": "B",
@@ -284,7 +284,7 @@ PAPER = [
           "Flatten et ReLU n'ont pas de paramètres": 8}'''),
         ("e", TF, "True", r'''mistakes={"relis ce que vérifie load_state_dict": False}'''),
     ]),
-    Paper("23.Q12", "🕰️ Que devient le code Keras du livre en 2026 ?", [
+    Paper("23.Q12", "🕰️ Que devient le code Keras 2 en 2026 ?", [
         ("a", LETTER, '"B"',
          r'''mistakes={"ce sont les backends de Keras 2, en 2017": "A",
           "PyTorch n'est que l'un des backends de Keras 3": "C",
@@ -386,7 +386,7 @@ PAPER = [
          r'''mistakes={"un float32 fait 4 octets": 64 * 3 * 32 * 32, "4 octets par valeur, pas 8": 64 * 3 * 32 * 32 * 8,
           "il y a 3 canaux": 64 * 32 * 32 * 4}'''),
     ]),
-    Paper("23.3", "623 290 paramètres : refaire le compte du livre", [
+    Paper("23.3", "623 290 paramètres : refaire le compte", [
         ("a", WHOLE, "dense(784, 784)", r'''mistakes={"n'oublie pas les 784 biais": 784 * 784}'''),
         ("b", WHOLE, "dense(784, 10)", r'''mistakes={"n'oublie pas les 10 biais": 784 * 10}'''),
         ("c", WHOLE, "dense(784, 784) + dense(784, 10)",
@@ -462,24 +462,24 @@ PAPER = [
         ("g", WHOLE, "STOP_236A",
          r'''mistakes={"une règle qui ne recharge rien garde les poids de la dernière epoch entraînée": 7}'''),
     ]),
-    Paper("23.7", "Plannings de learning rate : le planning du livre avec LambdaLR", [
-        ("a", DEC2, "1.0 * book_lambda(25)",
+    Paper("23.7", "Plannings de learning rate : un planning de Keras avec LambdaLR", [
+        ("a", DEC2, "1.0 * schedule_lambda(25)",
          r'''decimals=2, mistakes={"relis la formule λ(e) = max(0,1 ; 1 − 0,01 e)": 0.25,
-          "pendant l'epoch 25, le planning a reçu 25 appels (epochs comptées depuis 0)": book_lambda(24)}'''),
-        ("b", WHOLE, "min(e for e in range(200) if book_lambda(e) <= 0.1)",
+          "pendant l'epoch 25, le planning a reçu 25 appels (epochs comptées depuis 0)": schedule_lambda(24)}'''),
+        ("b", WHOLE, "min(e for e in range(200) if schedule_lambda(e) <= 0.1)",
          r'''mistakes={"les epochs se comptent à partir de 0 dans cet exercice": 91}'''),
-        ("c", DEC4, "0.01 * book_lambda(50)",
-         r'''decimals=4, mistakes={"LambdaLR multiplie λ par le learning rate de l'optimiseur": book_lambda(50),
-          "pendant l'epoch 50, le planning a reçu 50 appels : λ(50)": 0.01 * book_lambda(49),
-          "les epochs se comptent à partir de 0 : c'est λ(50) qu'il faut": 0.01 * book_lambda(51)}'''),
-        ("d", WHOLE, "round(book_lambda(0) / 0.05)",
+        ("c", DEC4, "0.01 * schedule_lambda(50)",
+         r'''decimals=4, mistakes={"LambdaLR multiplie λ par le learning rate de l'optimiseur": schedule_lambda(50),
+          "pendant l'epoch 50, le planning a reçu 50 appels : λ(50)": 0.01 * schedule_lambda(49),
+          "les epochs se comptent à partir de 0 : c'est λ(50) qu'il faut": 0.01 * schedule_lambda(51)}'''),
+        ("d", WHOLE, "round(schedule_lambda(0) / 0.05)",
          r'''mistakes={"il faut 0,05 × λ(0) = 1": 1}'''),
         ("e", DEC4, "0.1 * 0.1 ** (65 // 30)",
          r'''decimals=4, mistakes={"⌊65/30⌋ = 2 paliers sont passés": 0.01, "deux paliers, pas trois": 0.0001}'''),
         ("f", DEC4, "0.1 * (1 + math.cos(math.pi * 25 / 100)) / 2",
          r'''decimals=4, mistakes={"le cosinus se calcule en radians": 0.1 * (1 + math.cos(math.radians(math.pi * 25 / 100))) / 2,
           "n'oublie pas de diviser 1 + cos par 2": 0.1 * (1 + math.cos(math.pi * 25 / 100))}'''),
-        ("g", WHOLE, "sum(book_lambda(e) <= 0.1 for e in range(100))",
+        ("g", WHOLE, "sum(schedule_lambda(e) <= 0.1 for e in range(100))",
          r'''mistakes={"de 90 à 99 inclus": 9}'''),
     ]),
     Paper("23.8", "Fermi : durée d'une epoch et poids d'un checkpoint", [
@@ -572,7 +572,7 @@ print(f"tools ready · torch {torch.__version__ if torch is not None else 'absen
       f"{len(X_TRAIN_ALL)} training and {len(X_TEST)} test images · N_TRAIN = {N_TRAIN}")'''
 
 # ---------------------------------------------------------------------------
-# Part A: environment, data, preprocessing, the book's MLP (23.12 to 23.16)
+# Part A: environment, data, preprocessing, the reference MLP (23.12 to 23.16)
 # ---------------------------------------------------------------------------
 GIVEN_12 = r'''IMAGES_12 = np.random.default_rng(2312).integers(0, 256, size=(4, 5, 6, 3), dtype=np.uint8)   # 4 RGB images, NHWC
 print(IMAGES_12.shape, IMAGES_12.dtype)'''
@@ -742,7 +742,7 @@ wb.record("23.13d", brightest_13, mistakes={"d) demande la classe la plus CLAIRE
           "compare toutes les classes : une autre a une moyenne encore plus grande": CLASSES[int(order_13[-2])]})'''
 
 GIVEN_14 = r'''def train_variant_14(images_train, y_train, images_val, y_val, scale, center, epochs=3, seed=2314):
-    """The book's MLP, Adam(1e-3), mini-batches of 256, trained on float32 pixels (x / scale - center[0]) / center[1]:
+    """The reference MLP, Adam(1e-3), mini-batches of 256, trained on float32 pixels (x / scale - center[0]) / center[1]:
     returns the mean training loss of each epoch and the validation accuracy of each epoch."""
     def prepare(images):
         x = (images.astype(np.float32) / scale - center[0]) / center[1]
@@ -917,7 +917,7 @@ wb.record("23.15c", std_15, decimals=4, mistakes={"les pixels divisés par 255, 
           "l'écart-type, pas la variance": std_15 ** 2})'''
 
 TODO_16 = r'''def make_mlp_16(n_hidden=784, n_classes=10):
-    """The book's MLP: nn.Flatten, nn.Linear(784, n_hidden), nn.ReLU, nn.Linear(n_hidden, n_classes), in an
+    """The reference MLP: nn.Flatten, nn.Linear(784, n_hidden), nn.ReLU, nn.Linear(n_hidden, n_classes), in an
     nn.Sequential; it returns logits (no softmax)."""
     raise NotImplementedError("make_mlp_16")
 
@@ -932,7 +932,7 @@ def count_params_16(model):
     raise NotImplementedError("count_params_16")'''
 
 SOLUTION_16 = r'''def make_mlp_16(n_hidden=784, n_classes=10):
-    """The book's MLP: nn.Flatten, nn.Linear(784, n_hidden), nn.ReLU, nn.Linear(n_hidden, n_classes), in an
+    """The reference MLP: nn.Flatten, nn.Linear(784, n_hidden), nn.ReLU, nn.Linear(n_hidden, n_classes), in an
     nn.Sequential; it returns logits (no softmax)."""
     return nn.Sequential(nn.Flatten(), nn.Linear(784, n_hidden), nn.ReLU(), nn.Linear(n_hidden, n_classes))
 
@@ -956,8 +956,8 @@ CHECK_16 = r'''with checked("23.16"):
                 "make_mlp_16 : Flatten, Linear, ReLU, Linear, sans softmax.",
                 f"attendu les couches Flatten, Linear, ReLU, Linear (sans softmax), reçu {kinds_16}.")
         verdict("23.16", count_params_16(mlp_16) == n_params(mlp_16) == 623_290,
-                "count_params_16 retrouve les 623 290 paramètres du livre.",
-                f"count_params_16 rend {count_params_16(mlp_16)} : attendu {n_params(mlp_16)} (le livre en compte 623 290).")
+                "count_params_16 retrouve les 623 290 paramètres du MLP de référence.",
+                f"count_params_16 rend {count_params_16(mlp_16)} : attendu {n_params(mlp_16)} (623 290 pour le MLP de référence).")
         wb.check("23.16a", count_params_16(make_mlp_16(n_hidden=100)), computed=True)
         with torch.inference_mode():
             out_16 = mlp_16(torch.zeros(7, 1, 28, 28))
@@ -984,10 +984,10 @@ RECORD_16 = r'''wb.record("23.16a", count_params_16(make_mlp_16(n_hidden=100)), 
 wb.record("23.16b", "(7, 10)", mistakes={"Flatten garde l'axe des exemples : une ligne de 10 logits par image": "(70,)",
           "la sortie a 10 logits par image, sans axe de canal": "(7, 1, 10)"})'''
 
-PART_A = Part("A", "L'environnement, les données, le prétraitement et le MLP du livre",
+PART_A = Part("A", "L'environnement, les données, le prétraitement et le MLP de référence",
               "Tu vérifies ton environnement et manipules des tenseurs d'images (23.12) ; tu charges et regardes "
               "Fashion-MNIST (23.13) ; tu prédis ce qui arrive quand on oublie la normalisation (23.14) ; tu réunis "
-              "tout le prétraitement en quatre fonctions (23.15) ; puis tu construis le MLP du livre (23.16).\n\n"
+              "tout le prétraitement en quatre fonctions (23.15) ; puis tu construis le MLP de référence (23.16).\n\n"
               "La cellule d'outils importe PyTorch, choisit le device, et charge Fashion-MNIST dans l'ordre des "
               "fichiers (`X_TRAIN_ALL`, `Y_TRAIN_ALL`, `X_TEST`, `Y_TEST` : les vérifications s'en servent). "
               "`N_TRAIN` est le nombre d'images d'entraînement des exercices qui entraînent longtemps (12 000 en mode "
@@ -1039,7 +1039,7 @@ Dans tes notes : quelles classes se ressemblent le plus, à l'œil ? Pourquoi le
     Ex("23.14", "🔮", 1, 10, "Oublier la conversion en float ou la normalisation : erreur ou entraînement lent ?",
        "prédire ce que coûte, en chiffres, un prétraitement oublié.",
        "Ex 23.13 · fiche §23.5.5, §23.5.6", thread="Fashion-MNIST", tracks="C", hypothesis=True,
-       body=r"""La fiche le dit : des pixels `uint8` donnés à une couche dense lèvent une erreur de type, et la normalisation aide l'optimisation. Mais de combien ? On entraîne trois fois le MLP du livre, 3 epochs avec Adam (learning rate 0,001, mini-batches de 256), sur les mêmes 12 000 images, avec des pixels en `float32` : (1) normalisés, $(x/255 - \mu)/\sigma$ ; (2) divisés par 255 seulement ; (3) **bruts**, de 0 à 255, sans aucune division. La fonction `train_variant_14`, donnée ci-dessous, rend la loss d'entraînement moyenne de chaque epoch et l'accuracy de validation après chaque epoch.
+       body=r"""La fiche le dit : des pixels `uint8` donnés à une couche dense lèvent une erreur de type, et la normalisation aide l'optimisation. Mais de combien ? On entraîne trois fois le MLP de référence, 3 epochs avec Adam (learning rate 0,001, mini-batches de 256), sur les mêmes 12 000 images, avec des pixels en `float32` : (1) normalisés, $(x/255 - \mu)/\sigma$ ; (2) divisés par 255 seulement ; (3) **bruts**, de 0 à 255, sans aucune division. La fonction `train_variant_14`, donnée ci-dessous, rend la loss d'entraînement moyenne de chaque epoch et l'accuracy de validation après chaque epoch.
 
 Prédis, **avant** d'exécuter :
 a) `raw_acc_14` : avec les pixels bruts, l'accuracy de validation après 3 epochs est `"A"` sous 50 %, `"B"` entre 50 et 70 %, `"C"` au-dessus de 70 % ;
@@ -1069,7 +1069,7 @@ L'expérience affiche les trois entraînements, puis essaie les pixels `uint8` s
        "écrire le prétraitement d'un projet une seule fois, en quatre fonctions réutilisables.",
        "Ex 23.13 · ch. 8 (stratification) · ch. 12 (statistiques apprises sur le train) · fiche §23.5.4 à §23.5.8",
        thread="Fashion-MNIST", tracks="R, M, C",
-       body=r"""Le livre réunit tout son prétraitement dans un seul listing (fiche §23.5.8). Tu l'écris en quatre fonctions, que les exercices suivants réutilisent.
+       body=r"""Tout le prétraitement au même endroit (fiche §23.5.8) : tu l'écris en quatre fonctions, que les exercices suivants réutilisent.
 
 **Contrat**
 - `split_15(X, y, val_size=0.1, seed=0)` rend `(X_tr, X_val, y_tr, y_val)` : le découpage **stratifié** (la même part de chaque classe des deux côtés) de `train_test_split` de scikit-learn, avec `random_state=seed` : les parties suivantes reprennent exactement ce découpage ;
@@ -1088,17 +1088,17 @@ Dans tes notes : pourquoi calcule-t-on `mean` et `std` sur `X_tr` seulement ? Po
             "l'ordre des mini-batches indépendant de tout ce qui a tiré des nombres avant (l'initialisation du "
             "modèle, un dropout) : changer le modèle ne change pas l'ordre des données."),
 
-    Ex("23.16", "📦", 1, 15, "Le MLP du livre avec nn.Sequential et nn.Flatten",
-       "construire le MLP du livre en PyTorch et compter ses paramètres.",
+    Ex("23.16", "📦", 1, 15, "Le MLP de référence avec nn.Sequential et nn.Flatten",
+       "construire le MLP de référence en PyTorch et compter ses paramètres.",
        "Ex 23.15 · ✏️ 23.3 · fiche §23.6 à §23.6.2", thread="Fashion-MNIST", tracks="R, M, C",
-       body=r"""Le modèle du livre, traduit (fiche §23.6.2).
+       body=r"""Le modèle de référence du chapitre, 784 → 784 → 10 (fiche §23.6.2).
 
 **Contrat**
 - `make_mlp_16(n_hidden=784, n_classes=10)` rend un `nn.Sequential` : `nn.Flatten`, `nn.Linear(784, n_hidden)`, `nn.ReLU`, `nn.Linear(n_hidden, n_classes)` ; il rend des **logits** (pas de softmax) ;
 - `make_lazy_mlp_16(n_hidden=784, n_classes=10)` rend le même réseau avec des `nn.LazyLinear`, qui découvrent leur taille d'entrée au premier passage ;
 - `count_params_16(model)` rend le nombre de paramètres d'un module.
 
-La vérification affiche ton modèle (`print`), compare ton compte à celui du livre, puis vérifie : a) le nombre de paramètres de `make_mlp_16(n_hidden=100)` ; b) la forme de la sortie pour un mini-batch de 7 images `(7, 1, 28, 28)`, en chaîne (`"(3, 5, 1)"`). Elle mesure aussi la loss de ton modèle **non entraîné**, et regarde ton modèle paresseux avant et après un premier passage.
+La vérification affiche ton modèle (`print`), compare ton compte au nombre attendu, puis vérifie : a) le nombre de paramètres de `make_mlp_16(n_hidden=100)` ; b) la forme de la sortie pour un mini-batch de 7 images `(7, 1, 28, 28)`, en chaîne (`"(3, 5, 1)"`). Elle mesure aussi la loss de ton modèle **non entraîné**, et regarde ton modèle paresseux avant et après un premier passage.
 
 Dans tes notes : pourquoi la loss d'un modèle non entraîné est-elle proche de $\ln 10$ ? Quel avantage et quel inconvénient vois-tu à `nn.LazyLinear` ?""",
        todo=TODO_16, check=CHECK_16, solution=SOLUTION_16 + "\n\n\n" + CHECK_16, record=RECORD_16,
@@ -1137,7 +1137,7 @@ def make_loaders(n_train=N_TRAIN, batch_size=256, seed=0):
 
 
 def make_mlp(n_hidden=784, n_classes=10, dropout=0.0):
-    """The book's MLP (a dropout after the ReLU if dropout > 0): it returns logits."""
+    """The reference MLP (a dropout after the ReLU if dropout > 0): it returns logits."""
     layers = [nn.Flatten(), nn.Linear(784, n_hidden), nn.ReLU()]
     if dropout > 0:
         layers.append(nn.Dropout(dropout))
@@ -1454,7 +1454,7 @@ CHECK_20 = r'''with checked("23.20"):
     C_20 = mylearn.metrics.confusion_matrix(y_true_20, y_pred_20, labels=list(range(10)))
     print(f"accuracy de validation : {np.trace(C_20) / C_20.sum():.4f}")
     off_20 = C_20.astype(float).copy()
-    np.fill_diagonal(off_20, np.nan)                               # the errors only, as in the book's heat map
+    np.fill_diagonal(off_20, np.nan)                               # the errors only, the heat map of the errors
     fig, ax = plt.subplots(figsize=(6.4, 5.2))
     image_20 = ax.imshow(off_20, cmap="Reds")
     ax.set_xticks(range(10), CLASSES, rotation=60, ha="right", fontsize=8)
@@ -1471,7 +1471,7 @@ CHECK_20 = r'''with checked("23.20"):
 
 # 23.19 and 23.27: the given history is built from tools/chapters/history_ch23.json (precomputed by history_ch23.py)
 _HISTORY_19 = json.loads(Path(__file__).with_name("history_ch23.json").read_text(encoding="utf-8"))
-GIVEN_19 = ("HISTORY_19 = {   # the book's MLP, 50 epochs of Adam on 54 000 images (tools/chapters/history_ch23.py)\n"
+GIVEN_19 = ("HISTORY_19 = {   # the reference MLP, 50 epochs of Adam on 54 000 images (tools/chapters/history_ch23.py)\n"
             + "".join(f'    "{key}": {_HISTORY_19[key]},\n' for key in ("train_loss", "train_acc", "val_loss", "val_acc"))
             + "}\n" + r'''
 fig, (ax_loss_19, ax_acc_19) = plt.subplots(1, 2, figsize=(11, 3.3))
@@ -1544,7 +1544,7 @@ Dans tes notes : lequel des trois bugs fausse les résultats, lequel coûte seul
 - `fit_18(model, train_loader, val_loader, loss_fn, optimizer, epochs, callbacks=(), device="cpu")` entraîne `model` sur place pendant au plus `epochs` epochs et rend l'historique `{"train_loss": [...], "train_acc": [...], "val_loss": [...], "val_acc": [...]}`, un `float` Python par epoch ;
 - à chaque epoch : `model.train()`, un pas d'optimiseur par mini-batch ; la loss et l'accuracy d'entraînement de l'epoch sont les moyennes sur ses mini-batches, pondérées par leur taille (calculées pendant l'epoch, comme Keras) ; puis `evaluate_18` sur `val_loader` ; puis chaque callback est appelé, `callback(epoch, history, model, optimizer)`, avec l'epoch comptée **à partir de 1** et l'historique déjà à jour ; si l'un d'eux rend `True`, l'entraînement s'arrête après cette epoch.
 
-La vérification essaie `evaluate_18` sur des mini-batches de tailles inégales et un modèle avec dropout, entraîne le MLP du livre 3 epochs (Adam, learning rate 0,001) et affiche ton historique, contrôle la pondération avec un learning rate nul, puis un callback qui arrête l'entraînement à l'epoch 2.
+La vérification essaie `evaluate_18` sur des mini-batches de tailles inégales et un modèle avec dropout, entraîne le MLP de référence 3 epochs (Adam, learning rate 0,001) et affiche ton historique, contrôle la pondération avec un learning rate nul, puis un callback qui arrête l'entraînement à l'epoch 2.
 
 Dans tes notes : pourquoi la loss d'entraînement affichée pour une epoch est-elle un peu plus haute que la loss du modèle de fin d'epoch sur ces mêmes images ? Pourquoi `fit_18` doit-il rappeler `model.train()` au début de **chaque** epoch ?""",
        todo=TODO_18, check=CHECK_18, solution=SOLUTION_18 + "\n\n\n" + CHECK_18,
@@ -1557,7 +1557,7 @@ Dans tes notes : pourquoi la loss d'entraînement affichée pour une epoch est-e
     Ex("23.19", "📈", 2, 20, "Lire l'historique : 3 epochs, puis 50",
        "lire un historique d'entraînement : meilleure epoch, overfitting, loss contre accuracy.",
        "Ex 23.18 · ch. 9 (overfitting) · fiche §23.8.1, §23.8.3", thread="Fashion-MNIST", tracks="R, C",
-       body=r"""Le livre lance 3 epochs, puis 100. Ta `fit_18` vient d'en faire 3 (`history_18`). `HISTORY_19`, calculé à l'avance par `tools/chapters/history_ch23.py`, en contient **50** : le MLP du livre (Adam, learning rate 0,001, mini-batches de 256) entraîné sur les 54 000 images d'entraînement et validé sur les 6 000 autres. La cellule suivante trace les deux historiques.
+       body=r"""Un essai court de 3 epochs, puis un long. Ta `fit_18` vient d'en faire 3 (`history_18`). `HISTORY_19`, calculé à l'avance par `tools/chapters/history_ch23.py`, en contient **50** : le MLP de référence (Adam, learning rate 0,001, mini-batches de 256) entraîné sur les 54 000 images d'entraînement et validé sur les 6 000 autres. La cellule suivante trace les deux historiques.
 
 Réponds en calculant sur `HISTORY_19` (des listes Python, une valeur par epoch, l'epoch 1 à l'indice 0) :
 a) `best_loss_epoch_19` : l'epoch de la plus petite loss de validation ;
@@ -1573,14 +1573,14 @@ Dans tes notes : que t'aurait fait conclure la 3ᵉ epoch seule (regarde ta cour
     Ex("23.20", "📦", 2, 25, "Analyser les erreurs : matrice de confusion et grille des confusions",
        "trouver où et pourquoi un classifieur se trompe, avec une matrice de confusion et les images mal classées.",
        "Ex 23.18 · ch. 3 (matrice de confusion, `mylearn.metrics`) · fiche §23.8.1", thread="Fashion-MNIST", tracks="C",
-       body=r"""L'accuracy dit **combien** le modèle se trompe ; la matrice de confusion dit **où**, et les images mal classées disent souvent **pourquoi** (fiche §23.8.1). La vérification entraîne le MLP du livre 5 epochs avec **ta** `fit_18`, puis se sert de tes trois fonctions.
+       body=r"""L'accuracy dit **combien** le modèle se trompe ; la matrice de confusion dit **où**, et les images mal classées disent souvent **pourquoi** (fiche §23.8.1). La vérification entraîne le MLP de référence 5 epochs avec **ta** `fit_18`, puis se sert de tes trois fonctions.
 
 **Contrat**
 - `predict_all_20(model, loader, device="cpu")` rend `(y_true, y_pred)`, deux tableaux NumPy `int64` `(N,)`, sur tous les exemples du loader, dans son ordre ; le modèle en mode évaluation, sans graphe de calcul ;
 - `top_confusions_20(C, k=3)` rend les $k$ plus grandes cases **hors diagonale** de la matrice de confusion `C` (lignes : classe réelle ; colonnes : classe prédite), en liste de triplets `(classe_réelle, classe_prédite, effectif)` d'entiers Python, par effectif décroissant (ex aequo : par classe réelle, puis par classe prédite) ;
 - `show_confusions_20(images, y_true, y_pred, true_class, pred_class, n=8)` affiche sur une ligne les $n$ premières images de la classe `true_class` prédites `pred_class`, avec un titre qui nomme les deux classes, et finit par `plt.show()`.
 
-La matrice se calcule avec **ta** `mylearn.metrics.confusion_matrix` du ch. 3 (ou la référence, si tu as sauté ce chapitre). La vérification affiche la carte des erreurs (la diagonale retirée, comme celle du livre), les trois confusions les plus fréquentes et les images de la première.
+La matrice se calcule avec **ta** `mylearn.metrics.confusion_matrix` du ch. 3 (ou la référence, si tu as sauté ce chapitre). La vérification affiche la carte des erreurs (la diagonale retirée), les trois confusions les plus fréquentes et les images de la première.
 
 Dans tes notes : quelles classes se confondent le plus, et dans quel sens ? En regardant les images, dirais-tu que le modèle se trompe « bêtement », ou que certaines images sont ambiguës, voire ont un label faux ?""",
        todo=TODO_20, check=CHECK_20, solution=SOLUTION_20 + "\n\n\n" + CHECK_20,
@@ -1595,7 +1595,7 @@ Dans tes notes : quelles classes se confondent le plus, et dans quel sens ? En r
 # ---------------------------------------------------------------------------
 # Part C: real-world images, prediction, checkpoints, a pretrained model (23.21 to 23.24)
 # ---------------------------------------------------------------------------
-REFERENCE_C = r'''# The reference model of part C: the book's MLP, 5 epochs of Adam on the 54 000 training images (about 10 s on a CPU)
+REFERENCE_C = r'''# The reference model of part C: the reference MLP, 5 epochs of Adam on the 54 000 training images (about 10 s on a CPU)
 def train_reference(epochs=5, seed=2321):
     torch.manual_seed(seed)
     model = make_mlp()
@@ -1935,7 +1935,7 @@ else:
                 head_opt_24.step()
         with torch.no_grad():
             acc_head_24 = (transfer_24.fc(feats_val_24).argmax(dim=1) == y_val_24).float().mean().item()
-        torch.manual_seed(2324)                              # the book's MLP on the SAME 2 000 images, for comparison
+        torch.manual_seed(2324)                              # the reference MLP on the SAME 2 000 images, for comparison
         mlp_24 = make_mlp()
         mlp_opt_24 = torch.optim.Adam(mlp_24.parameters(), lr=1e-3)
         x_mlp_24 = preprocess(X_TR[IDX_24])
@@ -1948,7 +1948,7 @@ else:
         with torch.inference_mode():
             acc_mlp_24 = (mlp_24.eval()(X_VAL_T[:1000]).argmax(dim=1) == y_val_24).float().mean().item()
         print(f"sur 1 000 images de validation : tête de ResNet-18 gelé {acc_head_24:.3f} "
-              f"(5 130 paramètres appris) · MLP du livre {acc_mlp_24:.3f} (623 290 paramètres appris)")
+              f"(5 130 paramètres appris) · MLP de référence {acc_mlp_24:.3f} (623 290 paramètres appris)")
         verdict("23.24", acc_head_24 > 0.75, "la nouvelle tête, seule entraînée, dépasse 75 % d'accuracy.",
                 f"la nouvelle tête ne fait que {acc_head_24:.3f} : la normalisation d'ImageNet est-elle appliquée ?")'''
 
@@ -1957,13 +1957,13 @@ PART_C = Part("C", "Prédire, sauvegarder, reprendre et réutiliser",
               "écris les fonctions de prédiction et le prétraitement qui voyage avec le modèle (23.22) ; tu reprends "
               "un entraînement interrompu au bit près (23.23) ; puis tu réutilises un ResNet-18 pré-entraîné "
               "(23.24).\n\nLa cellule suivante entraîne le modèle de référence de cette partie, `MODEL_C` : le MLP "
-              "du livre, 5 epochs d'Adam sur les 54 000 images d'entraînement, dans les deux modes (une dizaine de "
+              "de référence, 5 epochs d'Adam sur les 54 000 images d'entraînement, dans les deux modes (une dizaine de "
               "secondes). Les prédictions de 23.21 ne dépendent donc pas de ton code.",
               given=REFERENCE_C, exercises=[
     Ex("23.21", "🔮", 1, 10, "Prédire la réaction du MLP à des images « du monde réel »",
        "prédire la robustesse d'un MLP à de petits changements de ses images, avant de la mesurer.",
        "Ex 23.18 · fiche §23.8.2", thread="Fashion-MNIST", tracks="R, C", hypothesis=True,
-       body=r"""Le livre photographie des chiffres dans la rue et les prépare comme MNIST (fiche §23.8.2). Ici, on fabrique des images « du monde réel » reproductibles à partir des 6 000 images de validation : (1) les originales ; (2) décalées de **2 pixels** vers la droite (un vêtement mal centré) ; (3) inversées, $255 - x$ (un vêtement sombre sur fond clair) ; (4) en miroir gauche-droite. La cellule suivante en montre un exemple. On mesure l'accuracy de `MODEL_C` (88 à 89 % sur les originales) et sa confiance moyenne, la plus grande des 10 probabilités.
+       body=r"""Une photo prise dans la rue ne ressemble pas aux images du dataset (fiche §23.8.2). On fabrique ici des images « du monde réel » reproductibles à partir des 6 000 images de validation : (1) les originales ; (2) décalées de **2 pixels** vers la droite (un vêtement mal centré) ; (3) inversées, $255 - x$ (un vêtement sombre sur fond clair) ; (4) en miroir gauche-droite. La cellule suivante en montre un exemple. On mesure l'accuracy de `MODEL_C` (88 à 89 % sur les originales) et sa confiance moyenne, la plus grande des 10 probabilités.
 
 Prédis, **avant** d'exécuter :
 a) `shift_acc_21` : sur les images décalées de 2 pixels, l'accuracy est `"A"` au-dessus de 80 %, `"B"` de 60 à 80 %, `"C"` de 40 à 60 %, `"D"` sous 40 % ;
@@ -2009,7 +2009,7 @@ Dans tes notes : pourquoi le fichier JSON doit-il accompagner le fichier de poid
 
     Ex("23.23", "📦", 2, 30, "Reprendre un entraînement interrompu : checkpoint complet (modèle, optimiseur, epoch, générateurs aléatoires)",
        "sauvegarder un entraînement et le reprendre plus tard exactement là où il s'était arrêté.",
-       "Ex 23.18 · 🧮 23.8 · fiche §23.9 à §23.9.3, « Au-delà du livre : la reproductibilité »", thread="Fashion-MNIST",
+       "Ex 23.18 · 🧮 23.8 · fiche §23.9 à §23.9.3, §23.11 (la reproductibilité)", thread="Fashion-MNIST",
        tracks="R, M, C",
        body=r"""Un entraînement de plusieurs heures s'interrompt (une coupure, une session Colab qui expire). Avec un bon checkpoint, on le reprend comme s'il ne s'était jamais arrêté : mêmes poids, même état d'Adam, même ordre des mini-batches, mêmes masques de dropout.
 
@@ -2039,11 +2039,11 @@ Dans tes notes : enlève (dans une copie de ta fonction) l'état de l'optimiseur
 - `to_resnet_input_24(images, weights, size)` transforme des images `uint8` `(N, 28, 28)` en tenseur `float32` `(N, 3, size, size)` : les pixels divisés par 255, le canal gris recopié dans les 3 canaux, redimensionnés en `size × size` (`antialias=True`), puis normalisés avec la moyenne et l'écart-type d'ImageNet de `weights.transforms()` (ses attributs `mean` et `std`) ;
 - `extract_features_24(model, x, batch_size=250)` rend un tenseur `float32` `(N, 512)` : la sortie du réseau gelé **avant** `model.fc`, en mode évaluation, sans graphe de calcul, par mini-batches ; `model.fc` est inchangée après l'appel.
 
-`SIZE_24` vaut 112 en mode rapide (4 fois moins de calculs) et 224, la taille d'ImageNet, sinon. La vérification compte tes paramètres, contrôle ton prétraitement et tes features, entraîne la tête 20 epochs sur les features, puis le MLP du livre sur les **mêmes** 2 000 images, et compare.
+`SIZE_24` vaut 112 en mode rapide (4 fois moins de calculs) et 224, la taille d'ImageNet, sinon. La vérification compte tes paramètres, contrôle ton prétraitement et tes features, entraîne la tête 20 epochs sur les features, puis le MLP de référence sur les **mêmes** 2 000 images, et compare.
 
 Dans tes notes : le modèle pré-entraîné fait-il beaucoup mieux que le MLP ? Pourquoi, d'après toi (pense à ce que sont les images d'ImageNet) ? Dans quel cas le transfer learning donne-t-il un grand avantage ?""",
        given=GIVEN_24, todo=TODO_24, check=CHECK_24, solution=SOLUTION_24 + "\n\n\n" + CHECK_24,
-       note="La tête du ResNet gelé (5 130 paramètres appris) fait un peu mieux que le MLP du livre (623 290 "
+       note="La tête du ResNet gelé (5 130 paramètres appris) fait un peu mieux que le MLP de référence (623 290 "
             "paramètres appris) sur les mêmes 2 000 images : environ 86 % contre 83 à 84 % en mode rapide, un "
             "avantage modeste. Les features "
             "d'ImageNet ont été apprises sur des photos en couleur d'objets du monde, à 224 pixels ; des vêtements "
@@ -2192,7 +2192,7 @@ CHECK_25 = r'''with checked("23.25"):
     torch.manual_seed(2325)
     model_25 = make_mlp()
     optimizer_25 = torch.optim.SGD(model_25.parameters(), lr=0.05, momentum=0.9)
-    schedule_25 = torch.optim.lr_scheduler.LambdaLR(optimizer_25, lambda e: max(0.1, 1 - 0.05 * e))   # the book's shape
+    schedule_25 = torch.optim.lr_scheduler.LambdaLR(optimizer_25, lambda e: max(0.1, 1 - 0.05 * e))   # a linear decay with a floor
     checkpoint_25 = BestCheckpoint_25(WORK_DIR / "best_model_25.pt")
     stopping_25 = EarlyStoppingCallback_25(patience=4)
     started_25 = time.perf_counter()
@@ -2496,14 +2496,14 @@ PART_D = Part("D", "Callbacks, plannings, patience, fiche modèle et défi",
        "écrire les trois callbacks de Keras pour ta fonction `fit_18`, et les combiner dans un vrai entraînement.",
        "Ex 23.18 · Ex 23.23 · ✏️ 23.6, 23.7 · ch. 20 (`EarlyStopping` de mylearn) · fiche §23.10 à §23.10.3",
        thread="Fashion-MNIST", tracks="R, M, C",
-       body=r"""PyTorch n'a pas de callbacks ; ta `fit_18` en accepte (23.18) : des objets appelés `callback(epoch, history, model, optimizer)` à la fin de chaque epoch, dont un `True` arrête l'entraînement. Tu écris les trois du livre sous forme de classes : un objet garde son état (la meilleure valeur, le compteur) d'un appel à l'autre.
+       body=r"""PyTorch n'a pas de callbacks ; ta `fit_18` en accepte (23.18) : des objets appelés `callback(epoch, history, model, optimizer)` à la fin de chaque epoch, dont un `True` arrête l'entraînement. Tu écris les trois classiques sous forme de classes : un objet garde son état (la meilleure valeur, le compteur) d'un appel à l'autre.
 
 **Contrat**
 - `BestCheckpoint_25(path, monitor="val_loss", mode="min")` : quand `history[monitor][-1]` est **strictement** meilleur que toutes les valeurs précédentes (plus petit en mode `"min"`, plus grand en `"max"`), il sauve `model.state_dict()` dans `path` avec `torch.save`, et met à jour `best_` et `best_epoch_` (l'epoch reçue) ; il rend `False`. Avant le premier appel, `best_` vaut `inf` (`"min"`) ou `-inf` (`"max"`) et `best_epoch_` vaut `None` ;
 - `SchedulerCallback_25(scheduler)` ajoute à `history["lr"]` (créée au premier appel) le learning rate **utilisé pendant l'epoch**, `optimizer.param_groups[0]["lr"]` lu **avant** le pas du planning, puis fait un pas du planning : `scheduler.step(history["val_loss"][-1])` pour un `ReduceLROnPlateau`, `scheduler.step()` sinon ; il rend `False` ;
 - `EarlyStoppingCallback_25(patience, min_delta=0.0, monitor="val_loss")` fait avancer un `mylearn.nn.regularization.EarlyStopping(patience, min_delta)` (ta classe du ch. 20, mode « min »), rangé dans l'attribut `stopper`, avec `history[monitor][-1]`, et rend `True` quand il demande l'arrêt.
 
-La vérification essaie chaque callback sur des historiques écrits à la main, puis lance un vrai entraînement (SGD avec momentum, un planning linéaire avec plancher comme celui du livre, au plus 40 epochs) avec les trois, recharge le meilleur checkpoint et trace les courbes.
+La vérification essaie chaque callback sur des historiques écrits à la main, puis lance un vrai entraînement (SGD avec momentum, un planning linéaire avec plancher comme celui du §23.10.2, au plus 40 epochs) avec les trois, recharge le meilleur checkpoint et trace les courbes.
 
 Dans tes notes : dans quel ordre faut-il passer les callbacks à `fit_18`, et cet ordre compte-t-il ici ? Après l'arrêt, pourquoi recharger le fichier du meilleur checkpoint plutôt que garder le modèle tel quel ?""",
        todo=TODO_25, check=CHECK_25, solution=SOLUTION_25 + "\n\n\n" + CHECK_25,
@@ -2516,7 +2516,7 @@ Dans tes notes : dans quel ordre faut-il passer les callbacks à `fit_18`, et ce
     Ex("23.26", "🔬", 2, 30, "Planning de learning rate : constant, par paliers, cosinus ou plateau",
        "comparer quatre plannings de learning rate sur le même entraînement.",
        "Ex 23.25 · ✏️ 23.7 · ch. 19 (plannings) · fiche §23.10.2", thread="Fashion-MNIST", tracks="C",
-       body=r"""Quatre fois le même entraînement (le MLP du livre, SGD avec momentum 0,9 et learning rate de départ 0,05, la même graine, les mêmes données), avec quatre plannings ; 12 epochs en mode rapide, 20 sinon (`EPOCHS_26`).
+       body=r"""Quatre fois le même entraînement (le MLP de référence, SGD avec momentum 0,9 et learning rate de départ 0,05, la même graine, les mêmes données), avec quatre plannings ; 12 epochs en mode rapide, 20 sinon (`EPOCHS_26`).
 
 **Contrat** : `make_scheduler_26(name, optimizer, epochs)` rend le planning `name` pour `optimizer` :
 - `"constant"` : un `LambdaLR` de facteur 1 (le learning rate ne bouge pas) ;
@@ -2558,7 +2558,7 @@ Dans tes notes : que coûte une patience trop petite ici, et une patience trop g
     Ex("23.28", "🛠️", 2, 20, "Rédiger la fiche modèle",
        "documenter un modèle dans une fiche modèle complète, avec ses chiffres et ses limites.",
        "Ex 23.22 · Ex 23.23 · MP3 (fiche modèle) · fiche §23.9.5", thread="Fashion-MNIST", tracks="C",
-       body=r"""Le livre conseille de documenter le prétraitement et de faire suivre cette documentation au modèle (fiche §23.9.5). La forme standard est la **fiche modèle** (*model card*, Mitchell et coll., 2019), que tu as rencontrée au MP3. Rédige celle de `MODEL_C`, en Markdown, dans la chaîne `MODEL_CARD_28`. La cellule suivante affiche ce qu'il faut savoir du modèle (`CARD_FACTS_28`) et la liste des neuf sections de l'article (`REQUIRED_28`).
+       body=r"""Un modèle doit voyager avec la description de son prétraitement (fiche §23.9.5). La forme standard est la **fiche modèle** (*model card*, Mitchell et coll., 2019), que tu as rencontrée au MP3. Rédige celle de `MODEL_C`, en Markdown, dans la chaîne `MODEL_CARD_28`. La cellule suivante affiche ce qu'il faut savoir du modèle (`CARD_FACTS_28`) et la liste des neuf sections de l'article (`REQUIRED_28`).
 
 **Contrat** : `MODEL_CARD_28` contient les neuf sections de `REQUIRED_28`, comme titres `## ...`, dans cet ordre, et au moins 200 mots ; on y trouve la moyenne et l'écart-type du prétraitement (4 décimales), l'accuracy de validation (4 décimales, celle de `CARD_FACTS_28`), le nom du dataset et sa licence. Une f-string à triples guillemets (`f` devant trois guillemets) t'évite de recopier les nombres à la main. Sers-toi de ce que tu as mesuré : les confusions de 23.20, les images « du monde réel » de 23.21.
 
@@ -2572,7 +2572,7 @@ La vérification relit ta fiche, puis l'écrit dans `model_card_mlp_fashion.md`,
 
     Ex("23.29", "🏆", 4, 90, "Défi reproductibilité : un MLP Fashion-MNIST à au moins 88 % dont l'accuracy varie de moins de 0,5 point sur 5 graines, en moins de 3 min de CPU",
        "trouver une recette d'entraînement de MLP à la fois bonne, stable d'une graine à l'autre et rapide.",
-       "Ex 23.25 · Ex 23.26 · ch. 19 (plannings) · fiche §23.6.2, §23.8, « Au-delà du livre : la reproductibilité »",
+       "Ex 23.25 · Ex 23.26 · ch. 19 (plannings) · fiche §23.6.2, §23.8, §23.11 (la reproductibilité)",
        thread="Fashion-MNIST", tracks="C",
        body=r"""Un modèle n'est vraiment bon que si sa performance ne dépend pas de la chance d'une graine. Le défi : une recette `train_29(seed, x, y)` qui construit et entraîne un **MLP** (les couches de `ALLOWED_29` seulement : linéaires, activations, dropout, normalisations) sur les 54 000 images d'entraînement prétraitées, avec tout son hasard tiré de `seed`.
 
@@ -2581,7 +2581,7 @@ La vérification relit ta fiche, puis l'écrit dans `model_card_mlp_fashion.md`,
 - les cinq entraînements **en 3 minutes au plus**, en tout, sur le CPU (celui de Colab ou d'un portable), mesurés en temps réel : lance la cellule sur une machine au repos ;
 - d'abord sur la validation ; si c'est atteint, la cellule révèle le **test**, une seule fois par session (relancer la cellule montre le même résultat figé) : le défi est réussi si le test tient aussi les deux seuils.
 
-Point de départ : le MLP du livre avec Adam à learning rate constant, 8 epochs, fait environ 88 % en moyenne sur le test, mais une graine sur cinq tombe vers 87,4 % : un écart de plus d'un point entre graines. À toi de jouer sur l'architecture, l'optimiseur, le planning (23.26), le nombre d'epochs, la taille des mini-batches, la régularisation… en ne regardant que la validation.
+Point de départ : le MLP de référence avec Adam à learning rate constant, 8 epochs, fait environ 88 % en moyenne sur le test, mais une graine sur cinq tombe vers 87,4 % : un écart de plus d'un point entre graines. À toi de jouer sur l'architecture, l'optimiseur, le planning (23.26), le nombre d'epochs, la taille des mini-batches, la régularisation… en ne regardant que la validation.
 
 Dans tes notes : ta recette, les essais qui ont échoué, et ce qui a réduit l'écart entre graines.""",
        given=GIVEN_29, todo=TODO_29, check=CHECK_29, solution=SOLUTION_29 + "\n\n\n" + CHECK_29,
@@ -2599,27 +2599,335 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 NEXT_SESSION: list = []
 
 
+# =====================================================================================================================
+# V6 (session 80): what the pedagogical pass changes in this notebook. The exercises above keep their ids and their
+# checks; this block edits them in place, adds 🛠️ 23.30, the provided cells (mise en bouche, manipulation of 23.27,
+# bilan intermédiaire) and moves part 0 after the code parts.
+# =====================================================================================================================
+from chapter_kit import code, exercise_cells  # noqa: E402
+
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+
+def _replace(text: str, old: str, new: str, where: str) -> str:
+    assert text.count(old) == 1, (where, old[:70])
+    return text.replace(old, new)
+
+
+# ---- the tools: verdict, run_pytest_group and challenge_report come from wb.nbtools (checks.jsonl) ---------------
+PART_A.given = _replace(
+    PART_A.given,
+    "from wb.nbtools import StopCheck, as_numpy, checked, filled, fr, pair, refuses, returned, same, shape_text, verdict, written",
+    "from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, pair, refuses, returned,  # noqa: F401\n"
+    "                        run_pytest_group, same, shape_text, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)",
+    "TOOLS")
+
+# ---- 🔮 23.14 and 23.21: a wrong prediction shows what was measured (AMÉLIORATIONS §2.12) ------------------------
+_RAW, _NORM, _DIV = ('results_14["bruts, de 0 à 255 (en float32)"]', 'results_14["normalisés ((x/255 - μ)/σ)"]',
+                     'results_14["divisés par 255 seulement"]')
+_EX14 = _BY_ID["23.14"]
+_EX14.after[0] = ("code", guarded(
+    EXPERIMENT_14, ["raw_acc_14", "raw_nan_14", "raw_first_loss_14", "gap_14"],
+    "⏳ Ex 23.14 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+    measured={"raw_acc_14": (f"{_RAW}[1][-1]", 'lambda v: "A" if v < 0.5 else "B" if v <= 0.7 else "C"',
+                             'unit="%", label="accuracy mesurée avec les pixels bruts"'),
+              "raw_nan_14": (f"any(v != v for v in {_RAW}[0])", None, 'label="une loss nan"'),
+              "raw_first_loss_14": (f"{_RAW}[0][0] / {_NORM}[0][0]", 'lambda v: "vrai" if v > 10 else "faux"',
+                                    'label="rapport des loss de la 1re epoch"'),
+              "gap_14": (f"{_NORM}[1][-1] - {_DIV}[1][-1]", 'lambda v: "vrai" if v > 0.03 else "faux"',
+                         'unit="%", label="écart après 3 epochs"')}))
+
+EXPERIMENT_21_V6 = _replace(EXPERIMENT_21, "for name_21, transform_21 in TRANSFORMS_21.items():",
+                            "stats_21 = {}                                        # name: (accuracy, mean confidence)\n"
+                            "for name_21, transform_21 in TRANSFORMS_21.items():", "23.21")
+EXPERIMENT_21_V6 = _replace(EXPERIMENT_21_V6,
+                            '    print(f"{name_21:34s} accuracy {accuracy_21:6.1%} · confiance moyenne {confidence_21:.2f}")',
+                            '    stats_21[name_21] = (accuracy_21, confidence_21)\n'
+                            '    print(f"{name_21:34s} accuracy {accuracy_21:6.1%} · confiance moyenne {confidence_21:.2f}")',
+                            "23.21")
+_SHIFT, _INV, _MIR = ('stats_21["décalées de 2 pixels à droite"]', 'stats_21["inversées (255 - x : fond clair)"]',
+                      'stats_21["miroir gauche-droite"]')
+_EX21 = _BY_ID["23.21"]
+assert _EX21.after[0][0] == "code" and _EX21.after[0][1].startswith("if any(answer is")
+_EX21.after[0] = ("code", guarded(
+    EXPERIMENT_21_V6, ["shift_acc_21", "invert_chance_21", "invert_sure_21", "mirror_acc_21"],
+    "⏳ Ex 23.21 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+    measured={"shift_acc_21": (f"{_SHIFT}[0]", 'lambda v: "A" if v > 0.8 else "B" if v >= 0.6 else "C" if v >= 0.4 else "D"',
+                               'unit="%", label="accuracy mesurée (décalées)"'),
+              "invert_chance_21": (f"{_INV}[0]", 'lambda v: "vrai" if v < 0.1 else "faux"',
+                                   'unit="%", label="accuracy mesurée (inversées)"'),
+              "invert_sure_21": (f"{_INV}[1]", 'lambda v: "vrai" if v > 0.8 else "faux"',
+                                 'label="confiance moyenne (inversées)"'),
+              "mirror_acc_21": (f"{_MIR}[0]", 'lambda v: "vrai" if v > 0.8 else "faux"',
+                                'unit="%", label="accuracy mesurée (miroir)"')}))
+
+# ---- 🛠️ 23.28: one model-card template for the whole workbook (A5-53) ---------------------------------------------
+_EX28 = _BY_ID["23.28"]
+_EX28.body = _replace(
+    _EX28.body, "que tu as rencontrée au MP3. ",
+    "que tu as rencontrée au MP3 ; ton mini-projet MP5 en remplira une version courte, sur le modèle de "
+    "`projets/partie_5_classifieur_cifar10/depart/MODEL_CARD.md`. Ici, ce sont les neuf rubriques complètes de "
+    "l'article. ", "23.28")
+
+# ---- 🏆 23.29: a diagnosis, never a bare ❌ (A5-20, AMÉLIORATIONS §2.12) --------------------------------------------
+_OLD_29 = '''    if seconds_29 > BUDGET_29:
+        print(f"❌ Ex 23.29 : {seconds_29:.0f} s pour les cinq entraînements : il faut au plus {BUDGET_29:.0f} s.")
+    elif min(val_29) < GOAL_29 or spread_29 >= SPREAD_29:
+        print(f"❌ Ex 23.29 : sur la validation, il faut chaque accuracy ≥ {fr(GOAL_29 * 100, 0)} % et un écart < "
+              f"{fr(SPREAD_29 * 100, 1)} point avant de révéler le test.")'''
+_NEW_29 = '''    worst_29 = int(np.argmin(val_29))
+    train_acc_29 = accuracy_29(models_29[worst_29], X_TR_T29[:6000], Y_TR_T29[:6000])   # the same model, on its train
+    hint_end_29 = "un planning qui finit à très petit learning rate (cosinus, one-cycle) pose chaque modèle au fond de sa vallée"
+    if seconds_29 > BUDGET_29:
+        challenge_report("23.29", "temps des cinq entraînements, en secondes", seconds_29, BUDGET_29,
+                         higher_is_better=False, digits=0,
+                         hints=["moins d'epochs, des mini-batches plus grands (512) ou un réseau plus étroit",
+                                "lance la cellule sur une machine au repos : le temps est mesuré en temps réel"])
+    elif min(val_29) < GOAL_29:
+        print("Le test n'est pas révélé tant que la validation ne tient pas les deux seuils.")
+        challenge_report("23.29", "accuracy de validation de la moins bonne graine", min(val_29), GOAL_29, unit="%",
+                         train=train_acc_29, val=min(val_29), see="23.26", hints=[hint_end_29])
+    elif spread_29 >= SPREAD_29:
+        print("Le test n'est pas révélé tant que la validation ne tient pas les deux seuils.")
+        challenge_report("23.29", "écart entre la meilleure et la moins bonne graine (validation)", spread_29,
+                         SPREAD_29 - 1e-9, higher_is_better=False, unit="%", see="23.26",
+                         hints=[hint_end_29, "un label smoothing de 0,1 rend la fin de l'entraînement moins nerveuse"])'''
+_EX29 = _BY_ID["23.29"]
+_EX29.check = _replace(_EX29.check, _OLD_29, _NEW_29, "23.29")
+_EX29.solution = _replace(_EX29.solution, _OLD_29, _NEW_29, "23.29")
+
+# ---- 🎛️ the manipulation of 23.27 (A5-33): after its checks, so that it never gives an answer away ----------------
+PATIENCE_CELL = r'''# 🎛️ Manipulation (provided, not graded): patience and min_delta replayed on the validation loss of HISTORY_19
+from wb import widgets as wbw
+
+VAL_LOSS_W, VAL_ACC_W = np.array(HISTORY_19["val_loss"]), np.array(HISTORY_19["val_acc"])
+
+
+def replay_w(patience, min_delta):
+    """(stop_epoch or None, best_epoch), epochs counted from 1: the rule of the sheet (§23.10.3)."""
+    best, best_epoch, wait = np.inf, 0, 0
+    for epoch, loss in enumerate(VAL_LOSS_W, start=1):
+        if loss < best - min_delta:
+            best, best_epoch, wait = loss, epoch, 0
+        else:
+            wait += 1
+            if wait >= patience:
+                return epoch, best_epoch
+    return None, best_epoch
+
+
+def draw_patience(ax, patience=3, min_delta=0.0):
+    stop, best = replay_w(int(patience), float(min_delta))
+    end = stop or len(VAL_LOSS_W)
+    epochs = np.arange(1, len(VAL_LOSS_W) + 1)
+    ax.plot(epochs, VAL_LOSS_W, color=wb.plot.TEXT_MUTED, lw=1, alpha=0.5)            # the whole history, fixed
+    ax.plot(epochs[:end], VAL_LOSS_W[:end], color=wb.plot.CATEGORICAL[1], lw=2)       # the epochs actually trained
+    ax.axvspan(best, end, color=wb.plot.CATEGORICAL[2], alpha=0.18)                   # trained for nothing
+    ax.scatter([best], [VAL_LOSS_W[best - 1]], color=wb.plot.CATEGORICAL[0], zorder=3, s=36, marker="s")
+    if stop:
+        ax.axvline(stop, color=wb.plot.TEXT, lw=1, ls="--")
+    lost = 100 * (VAL_ACC_W.max() - VAL_ACC_W[best - 1])
+    ax.set_title(f"arrêt : {stop or 'jamais'} · rechargée : {best}\n{end - best} epochs pour rien · "
+                 f"{lost:.1f} pt sous la meilleure".replace(".", ","), fontsize=9)
+    ax.set_xlim(0, 31)
+    ax.set_ylim(0.27, 0.40)
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("loss de validation")
+
+
+wbw.explore(draw_patience, vary="patience", grid={"patience": [1, 2, 5, 10]},
+            patience=(1, 15), min_delta=(0.0, 0.02, 0.002))
+plt.show()'''
+_EX27 = _BY_ID["23.27"]
+_EX27.after += [
+    ("md", "#### 🎛️ Manipulation : patience et `min_delta` (fournie, rien à écrire)\n\n"
+           "La loss de validation de `HISTORY_19` rejouée sous deux curseurs. En orange, les epochs réellement "
+           "entraînées ; le carré bleu, l'epoch rechargée ; en vert, les epochs payées pour rien ; le titre donne "
+           "l'arrêt et ce que coûte le modèle rechargé en points d'accuracy de validation. Sans curseurs (ou sur "
+           "GitHub), quatre patiences fixes.\n\n"
+           "*Fais monter la patience de 1 à 15 : à partir de quand le modèle rechargé ne change-t-il plus, et "
+           "que coûte chaque cran de plus ? Puis pousse `min_delta` : quelle amélioration cesse de compter ?*"),
+    ("code", PATIENCE_CELL)]
+
+# ---- 🛠️ 23.30: reading the PyTorch documentation (A5-38), at the end of part A ----------------------------------
+TODO_30 = r'''batch_size_30 = ...   # a) the default value of batch_size of a DataLoader (an int)
+border_arg_30 = ...   # b) the name of the nn.Conv2d argument that says WHAT fills the border added by padding (a string)
+shape_30 = ...        # c) the shape returned by nn.CrossEntropyLoss(reduction="none") for logits (8, 10) and labels (8,),
+                      #    as a string, e.g. "(3, 5, 1)"'''
+
+CHECK_30 = r'''wb.check("23.30a", batch_size_30)
+wb.check("23.30b", border_arg_30)
+wb.check("23.30c", shape_text(shape_30))'''
+
+SOLUTION_30 = r'''import inspect
+
+# The signature at the top of each page gives the defaults; help(DataLoader) prints the same page.
+batch_size_30 = inspect.signature(DataLoader).parameters["batch_size"].default
+border_arg_30 = "padding_mode"                     # 'zeros' (default), 'reflect', 'replicate' or 'circular'
+assert border_arg_30 in inspect.signature(nn.Conv2d).parameters
+# The section « Shape » of nn.CrossEntropyLoss: output (N) with reduction="none", a scalar otherwise
+shape_30 = shape_text(tuple(nn.CrossEntropyLoss(reduction="none")(torch.zeros(8, 10), torch.zeros(8, dtype=torch.long)).shape))
+print(batch_size_30, border_arg_30, shape_30)'''
+
+RECORD_30 = r'''wb.record("23.30a", batch_size_30, mistakes={"64 est la taille la plus courante dans les exemples, pas la valeur par défaut : lis la signature en tête de la page": 64,
+          "32 est la valeur par défaut du fit() de Keras ; celle du DataLoader est dans sa signature": 32})
+wb.record("23.30b", border_arg_30, mistakes={"padding donne la LARGEUR de la bordure ; l'argument qui dit avec quoi la remplir vient plus loin dans la signature": "padding"})
+wb.record("23.30c", shape_30, mistakes={"avec reduction=\"none\", la loss n'est plus moyennée : une valeur par exemple (section Shape, « Output »)": "()",
+          "une loss par exemple, pas une par classe : la section Shape dit (N)": "(8, 10)"})'''
+
+PART_A.exercises.append(Ex(
+    "23.30", "🛠️", 1, 15, "Lire la documentation de PyTorch : une valeur par défaut, un argument, une forme",
+    "trouver une réponse dans la documentation de PyTorch au lieu de la deviner.",
+    "Ex 23.16 · fiche §23.4", thread="—", tracks="R, C",
+    body=r"""Trois réponses à trouver **dans la documentation**, sans deviner : c'est ainsi qu'on travaille avec une bibliothèque (fiche §23.4). Ouvre les trois pages, pour la version 2.11 du workbook :
+- [`torch.utils.data.DataLoader`](https://docs.pytorch.org/docs/2.11/data.html#torch.utils.data.DataLoader) ;
+- [`torch.nn.Conv2d`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.Conv2d.html) ;
+- [`torch.nn.CrossEntropyLoss`](https://docs.pytorch.org/docs/2.11/generated/torch.nn.CrossEntropyLoss.html).
+
+Sans réseau, `help(DataLoader)` dans une cellule affiche la même page. Dans chacune, lis la **signature** en tête (les valeurs par défaut), le paragraphe *Parameters* et la section *Shape*.
+
+a) `batch_size_30` : la valeur par défaut de `batch_size` d'un `DataLoader` (un entier).
+b) `border_arg_30` : le nom de l'argument de `nn.Conv2d` qui dit **avec quoi** remplir la bordure ajoutée par le padding (des zéros, un reflet, une répétition…), en chaîne.
+c) `shape_30` : la forme de ce que rend `nn.CrossEntropyLoss(reduction="none")` pour des logits `(8, 10)` et des labels `(8,)`, en chaîne (`"(3, 5, 1)"`).
+
+Dans tes notes : où, dans chaque page, as-tu trouvé la réponse ? Quelle autre valeur par défaut du `DataLoader` t'a surpris ?""",
+    todo=TODO_30, check=CHECK_30, solution=SOLUTION_30 + "\n\n\n" + CHECK_30, record=RECORD_30,
+    note="`DataLoader` a des valeurs par défaut prudentes et lentes : `batch_size=1`, aucun mélange (`shuffle` "
+         "désactivé), aucun processus de chargement en parallèle (`num_workers=0`) ; on règle donc toujours les "
+         "trois. La section *Shape* est la plus utile d'une page : elle donne les formes avec les lettres $N$, $C$, "
+         "$H$, $W$, et ce que change chaque option (ici, `reduction=\"none\"` garde une loss par exemple, utile pour "
+         "repérer les exemples les plus difficiles)."))
+
+# ---- 🔁 23.R3 retargeted: the size to flatten after convolutions (ch. 21), a trap of the part ----------------------
+_R3 = next(p for p in PAPER if p.id == "23.R3")
+_R3.title = "Ch. 21 : la taille à aplatir après des convolutions"
+_R3.subs = [
+    ("a", WHOLE, "28 - 3 + 1",
+     r'''mistakes={"sans padding, un noyau 3 × 3 perd une rangée de chaque côté": 28, "H - k + 1, pas H - k": 25}'''),
+    ("b", WHOLE, "(28 - 3 + 1) // 2",
+     r'''mistakes={"un pooling 2 × 2 de stride 2 divise la hauteur par 2": 26}'''),
+    ("c", WHOLE, "((28 - 3 + 1) // 2 + 2 * 1 - 3 + 1) // 2",
+     r'''mistakes={"13 / 2 = 6,5 : la partie entière, la dernière rangée est perdue": 7,
+          "la deuxième convolution a un padding de 1 : elle garde la hauteur 13": 5}'''),
+    ("d", WHOLE, "32 * 6 * 6",
+     r'''mistakes={"les canaux comptent aussi : 32 cartes de 6 × 6": 36,
+          "32 canaux, ceux de la DERNIÈRE convolution, pas 16": 16 * 6 * 6,
+          "la hauteur après le second pooling est 6, pas 7": 32 * 7 * 7}'''),
+    ("e", TF, "True",
+     r'''mistakes={"nn.LazyLinear découvre sa taille d'entrée au premier passage des données (fiche §23.6.2)": False}'''),
+]
+
+# ---- part 0 after the code parts, with level-4 titles for Colab's table of contents (BIBLE §12) ------------------
+N_SHORT = sum(len(p.subs) for p in PAPER)
+PAPER_INTRO = (f"## Partie 0 · Tes réponses courtes : {N_SHORT} réponses à reporter (quiz, rappels, ✏️ 23.1 à "
+               "23.7, 🧮 23.8)\n\n" + PAPER_INTRO.split("\n\n", 1)[1])
+
+
+def part0_cells(kind: str) -> list:
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 23.", "**23.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+# ---- the mise en bouche (A5-41, BIBLE §12): the destination in two minutes ----------------------------------------
+TEASER = r'''# Mise en bouche (provided, not graded): a small MLP trained on Fashion-MNIST in a few seconds
+import matplotlib.pyplot as plt
+import numpy as np
+
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:
+    torch = None
+if torch is None:
+    print("⏳ PyTorch absent sur cet ordinateur : ce chapitre se fait sur Colab (00_setup/INSTALL_LOCAL.md).")
+else:
+    images_t, labels_t = wb.datasets.load_fashion_mnist("train", seed=None)
+    x_t = torch.from_numpy((images_t[:8000].astype(np.float32) / 255 - 0.29) / 0.35).unsqueeze(1)
+    y_t = torch.from_numpy(labels_t[:8000])
+    with torch.random.fork_rng():                          # the notebook's random state is left untouched
+        torch.manual_seed(0)
+        model_t = nn.Sequential(nn.Flatten(), nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+        optimizer_t = torch.optim.Adam(model_t.parameters(), lr=2e-3)
+        losses_t = []
+        for epoch_t in range(2):                           # two epochs, mini-batches of 128
+            order_t = torch.randperm(7000)
+            for k in range(0, 7000, 128):
+                idx = order_t[k:k + 128]
+                loss_t = nn.functional.cross_entropy(model_t(x_t[idx]), y_t[idx])
+                optimizer_t.zero_grad()
+                loss_t.backward()
+                optimizer_t.step()
+                losses_t.append(loss_t.item())
+    model_t.eval()
+    with torch.inference_mode():                           # 1 000 images the model has never seen
+        probs_t = model_t(x_t[7000:]).softmax(dim=1)
+    acc_t = (probs_t.argmax(dim=1) == y_t[7000:]).float().mean().item()
+    fig = plt.figure(figsize=(11, 3.2))
+    ax_t = fig.add_axes([0.05, 0.18, 0.27, 0.7])
+    ax_t.plot(losses_t, color=wb.plot.CATEGORICAL[0], lw=1)
+    ax_t.set_title(f"loss des mini-batches · validation : {acc_t:.0%}".replace(".", ","), fontsize=9)
+    ax_t.set_xlabel("mise à jour")
+    for i in range(8):
+        ax = fig.add_axes([0.36 + 0.08 * i, 0.25, 0.07, 0.6])
+        k = 7000 + i
+        guess, sure = int(probs_t[i].argmax()), float(probs_t[i].max())
+        ax.imshow(images_t[k], cmap="gray_r")
+        ok = guess == int(labels_t[k])
+        ax.set_title(f"{wb.datasets.FASHION_CLASSES[guess]}\n{sure:.0%} {'✓' if ok else '✗'}".replace(".", ","),
+                     fontsize=7.5, color=wb.plot.GOOD if ok else wb.plot.BAD)
+        ax.axis("off")
+    plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un petit MLP apprend à reconnaître des vêtements en deux epochs, sous tes yeux : préparer les "
+               "images, une boucle d'entraînement, puis des prédictions avec leur probabilité, sur des images qu'il "
+               "n'a jamais vues.\n\n"
+               "*Regarde la courbe : la loss tombe dès les premières dizaines de mises à jour ; puis les erreurs, "
+               "souvent entre des hauts qui se ressemblent.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : le prétraitement (23.15), la boucle `fit()` "
+               "(23.18), la prédiction (23.22), et tout ce qui rend un entraînement sûr : validation, sauvegarde, "
+               "early stopping."),
+            code(TEASER)]
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Ta `fit_18` tourne, tu sais lire un historique et une matrice de confusion. Avant de sauvegarder et "
+               "de surveiller : 1) un commit de `mon_travail/` (« ch23 : ma fonction fit ») ; 2) les flashcards du "
+               "jour ; 3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin de "
+               "notebook.")]
+
+
+PART_A.intro = PART_A.intro.replace(
+    "puis tu construis le MLP de référence (23.16).",
+    "puis tu construis le MLP de référence (23.16) et tu cherches trois réponses dans la documentation (23.30).")
+assert "23.30" in PART_A.intro, PART_A.intro[-300:]
+
+
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 23.Q1 à 23.Q12, 23.R1 à 23.R3, 23.1 à 23.8 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if not PARTS:
-        rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
-                 for key, ids, title in NEXT_SESSION]
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 23.Q1 à 23.Q12, 23.R1 à 23.R3, 23.1 à 23.8 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
-               "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
-               "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
-               "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
-               "sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`.\n\n"
+        how = ("La mise en bouche montre la destination : un petit MLP entraîné sous tes yeux, à exécuter sans rien "
+               "écrire ; la manipulation 🎛️ de la partie D aussi. Chaque exercice de code : un énoncé, une cellule à "
+               "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
+               "(`wb.check`, ou des tests). La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, "
+               "aux rappels et aux exercices papier. « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
+               "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de "
+               "cellule 📝 se notent dans la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. "
+               "Bloqué 15 minutes ? `04_indices.md`.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch23_pytorch_1/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 23`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
                "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
@@ -2639,8 +2947,8 @@ def objectives_cell() -> list:
                "- Écrire ta propre fonction `fit()` (boucle, validation, historique), puis analyser les erreurs du "
                "modèle et prédire sur de nouvelles images.\n"
                "- Sauvegarder et recharger un modèle, reprendre un entraînement, réutiliser un modèle "
-               "pré-entraîné, et écrire en PyTorch les callbacks de Keras (meilleur checkpoint, planning de "
-               "learning rate, early stopping).\n\n"
+               "pré-entraîné, et programmer un meilleur checkpoint, un planning de learning rate et un early "
+               "stopping.\n\n"
                "**Rappel express.** Indice plat d'un élément $(i, j, k)$ de forme $(D_1, D_2, D_3)$ : "
                "$i\\,D_2 D_3 + j\\,D_3 + k$. Normalisation : $x' = (x/255 - \\mu_{\\text{train}})/"
                "\\sigma_{\\text{train}}$. Couche dense : $(n_{in} + 1)\\,n_{out}$ paramètres. Cross-entropy sur des "
@@ -2649,10 +2957,6 @@ def objectives_cell() -> list:
 
 
 def footer_cells(kind: str) -> list:
-    later = ("" if PARTS else
-             "\n\n*Les exercices de code 23.12 à 23.29 (parties A à D : le pipeline Fashion-MNIST, ta fonction "
-             "`fit()`, la sauvegarde, le modèle pré-entraîné et les callbacks) seront ajoutés à la prochaine session "
-             "de génération ; relance alors `python tools/start_chapter.py 23` pour obtenir le notebook complet.*")
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
                "1. Sais-tu préparer des images pour PyTorch (forme, type, normalisation, `DataLoader`) et "
@@ -2661,17 +2965,21 @@ def footer_cells(kind: str) -> list:
                "`torch.inference_mode()` ?\n"
                "3. Sais-tu sauvegarder un modèle pour le reprendre ou le livrer, avec son prétraitement, et "
                "programmer un meilleur checkpoint, un planning et un early stopping ?\n\n"
-               "**Pour aller plus loin** : les tutoriels « Learn the Basics » de PyTorch, cités dans la fiche. La "
-               "suite : le ch. 24, PyTorch en pratique 2 (CNN, RNN, augmentation de données)." + later)]
+               "**Pour aller plus loin** : les tutoriels « Learn the Basics » de PyTorch, cités dans la fiche. "
+               "Reviens à la mise en bouche : sa boucle, c'est maintenant ta `fit_18`. La suite : le ch. 24, PyTorch "
+               "en pratique 2 (CNN, RNN, augmentation de données), avec ta `fit()`.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

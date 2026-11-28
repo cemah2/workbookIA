@@ -104,7 +104,7 @@
 - e) :
 
 
-### 23.Q12 — 🕰️ Que devient le code Keras du livre en 2026 ?
+### 23.Q12 — 🕰️ Que devient le code Keras 2 en 2026 ?
 
 - a) :
 - b) :
@@ -133,7 +133,7 @@
 - e) :
 
 
-### 23.R3 — Ch. 2 : moyenne et écart-type du train pour normaliser les pixels
+### 23.R3 — Ch. 21 : la taille à aplatir après des convolutions
 
 - a) :
 - b) :
@@ -179,7 +179,7 @@ Mes calculs :
 Dans ta copie :
 
 
-### Ex 23.3 — 623 290 paramètres : refaire le compte du livre
+### Ex 23.3 — 623 290 paramètres : refaire le compte
 
 Mes calculs :
 
@@ -247,7 +247,7 @@ Mes calculs :
 Dans ta copie :
 
 
-### Ex 23.7 — Plannings de learning rate : le planning du livre avec LambdaLR
+### Ex 23.7 — Plannings de learning rate : un planning de Keras avec LambdaLR
 
 Mes calculs :
 
