@@ -1,14 +1,10 @@
 # PROGRESS : état de la génération du workbook
 
-*Tenu par Claude à chaque session (BIBLE §18). Dernière mise à jour : 2026-11-05, session 79 (finalisation : projet final, index des notions, deck Anki global, README final).*
+*Tenu par Claude à chaque session (BIBLE §18). Dernière mise à jour : 2026-11-28, session 80 (passe pédagogique : audits, plan, vague V1 fondations).*
 
 ## Prochaine étape
 
-➡️ **La génération du workbook est terminée** (session 79). La suite dépend de toi, avec les prompts de `docs/METHODE.md` :
-- étudier, puis renvoyer tes retours chapitre par chapitre (**P7**) ; le calibrage s'applique aux chapitres concernés ;
-- valider sur Colab les lignes encore « à faire » de la section « À valider sur Colab » (GPU, versions de Colab, modes complets 🚀), puis signaler le résultat (**P6**) ;
-- faire corriger ton travail, mini-projets et projet final compris (**P9**, sur `mon_travail/`) ;
-- choisir une licence pour le contenu original du dépôt (aucun fichier `LICENSE` pour l'instant : c'est ta décision, par exemple CC BY-NC-SA 4.0 pour les textes et MIT pour le code).
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vague V1 (fondations) faite en session 80. **Prochaine étape : vague V2, parties 0 et I** (0A, 0B, ch. 1 à 6, CP1, MP1) : animations et widgets, ✋ arrêts actifs, 🎯 en tête, annexe « Si tu lis Glassner », budget 9 000 mots, flashcards 15-20, paliers découpés ; puis V3 à V8.
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -661,6 +657,24 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (2026-11-28) : passe pédagogique, audits, plan et vague V1 (fondations) ✅
+
+**Fait** :
+- **Sept audits** (`docs/audit_s80/`) lus comme un apprenant, 376 propositions ; **plan** `docs/AMELIORATIONS.md` (diagnostic chiffré, 12 conventions, backlog en 8 vagues, écarts).
+- **Infrastructure visuelle** : `wb.anim` (GIF déterministes + PNG jumeau), `wb.widgets` (ipywidgets 8.1.9, repli en grille statique sous `WB_STATIC_WIDGETS`, posé par `run_all_notebooks.py`), `docs/VISUELS.md` (charte), démos `docs/visuels_demo/`.
+- **Conventions** dans la BIBLE (§7, §11, §12, §14) : ✋ Arrête-toi, 🎯 Où tu vas t'en servir, budget ≤ 9 000 mots visibles, annexe « Si tu lis Glassner », image avant formule, flashcards 15-20 ; champ `optional`/`optional_why` du contrat (`syllabus.py`, parcours, tableaux) ; `tests/infra/test_fiche_conventions.py` (liste `CONVERTED`, vide) ; `syllabus.py stats`.
+- **Annexes et figures** : `annexes/errata_livre.md` (190 encadrés extraits par `tools/extract_errata.py`), `tools/mermaid_png.py` (9 PNG), `wb.plot.ROLE`, `src/wb/figures.py`.
+- **Suivi de l'apprenant** : `wb.check` journalise dans `mon_travail/suivi/checks.jsonl` (seulement chez l'apprenant), bandeau de reprise dans `wb.setup()`, `wb.progress()`, `wb.chapter_report()`, `wb.journal()`, escalade vers les indices après 2 et 4 ❌, `why` de `record`, `tools/progress.py` (tableau de bord coché, `progression.svg`, 12 badges, `mon_travail/README.md`).
+- **Briques de widgets** : `lr_explorer`, `decoding_explorer`, `threshold_explorer`, `fit_explorer`, `histogram_by_layer` (`docs/visuels_demo/demo_briques.ipynb`) ; `guarded(..., measured=)`, `challenge_report`, `diagnose_steps`.
+- **Jour 1** : `00_setup/JOUR_1.md`, démo < 60 s qui finit sur 0A, `hello_ml.ipynb` (première prédiction en 20 min), README pour l'apprenant d'abord (schémas SVG), `docs/METHODE.md` = comment étudier, `docs/GENERATION.md` = comment le workbook est généré.
+- **Rétention** : `export_flashcards.py` (cartes image, `--due`, `--checkpoint`, tag `entretien`), révision cumulative `checkpoints/partie_1/06_revision.ipynb` (`tools/chapters/build_revision.py`).
+- Vérification finale : `syllabus.py check` 0 problème, `tests/infra` 985 passés, `answers.json` et documents générés à jour, `mon_travail/` intact.
+
+**Leçons** :
+- un audit « comme l'apprenant » par partie, en parallèle, converge en une heure sur un diagnostic que la relecture de conformité n'avait jamais produit : il faut lire pour apprendre, pas pour vérifier ;
+- l'outillage (animations, widgets, suivi) se construit avant le contenu, avec ses tests et son repli statique, sinon chaque chapitre réinvente le sien ;
+- quatre constructeurs sur des fichiers disjoints, avec la consigne « additif seulement » sur les fichiers partagés, n'ont produit aucun conflit.
 
 ## Session 79 (2026-11-05) : finalisation (P10) ✅
 

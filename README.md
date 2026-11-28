@@ -122,7 +122,7 @@ Préfère la commande du chapitre (`python -m pytest tests/test_ch18_backward.py
 | **Exercices** | **2 028** : 1 933 dans les 39 chapitres (0A, 0B, 1 à 29, B1 à B8), 82 dans les 6 examens blancs, 13 étapes du projet final |
 | **Par type** | 🧠 448 · 🔁 114 · ✏️ 250 · ∂ 71 · 🔨 197 · 📦 191 · 🔬 116 · 🔮 87 · 🐛 50 · 📈 47 · 🧮 37 · 🗣️ 45 · ⚖️ 39 · 📄 34 · 🎨 27 · 🏆 39 · 💼 190 · 🛠️ 46 |
 | **Vérifications automatiques** | 5 686 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
-| **Tests** | tests : non comptés (relance `python tools/repo_stats.py --write`) |
+| **Tests** | **6 012 tests** pytest : 5 003 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 009 pour l'outillage du workbook |
 | **Notebooks** | 110 : 78 dans les chapitres (exercices et solutions exécutées), 14 pour les examens blancs, 15 pour les mini-projets et le projet final, 3 pour la mise en place |
 | **Flashcards** | 967 cartes en 39 sous-paquets Anki |
 | **mylearn** | 38 modules, 273 fonctions et classes publiques aux signatures figées |
