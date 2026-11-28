@@ -121,7 +121,7 @@ def _draw_reparam(axes, t):
     box(c, 0.3, 4.6, 2.2, 1.3, "σ", C[0], fontsize=11)
     box(c, 0.3, 1.2, 2.2, 1.3, "ε", MUTED, fontsize=11)
     box(c, 4.4, 4.6, 2.2, 1.3, "z", C[2], fontsize=11)
-    box(c, 7.6, 4.6, 2.3, 1.3, "perte", INK, fontsize=9)
+    box(c, 7.6, 4.6, 2.3, 1.3, "loss", INK, fontsize=10)
     for y0 in (7.85, 5.25, 1.85):
         arrow(c, (2.5, y0), (4.4, 5.25), color=INK, lw=1.1)
     arrow(c, (6.6, 5.25), (7.6, 5.25), color=INK, lw=1.1)

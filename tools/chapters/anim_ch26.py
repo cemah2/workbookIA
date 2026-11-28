@@ -28,6 +28,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -77,7 +78,7 @@ def anim_remontee() -> None:
             "La table part de zéros : épisode 0" if t == 0 else
             f"Fin de l'épisode {t} : une case de plus a reçu sa valeur", fontsize=11, fontweight="bold")
         for ax, gamma in zip(axes, GAMMAS):
-            ax.set_xlim(-1.7, N_CELLS + 2.2)
+            ax.set_xlim(-1.7, N_CELLS + 3.3)
             ax.set_ylim(-0.75, 1.25)
             ax.axis("off")
             values = corridor_values(gamma, t)
@@ -98,7 +99,7 @@ def anim_remontee() -> None:
             ax.text(N_CELLS / 2, 1.2, "l'agent va droit au but à chaque épisode", ha="center", va="bottom",
                     fontsize=8, color=MUTED)
 
-    anim.gif(OUT / "anim_remontee_q.gif", draw, frames=N_CELLS + 1, fps=1.5, hold_last=2.5, size=(720, 330),
+    anim.gif(OUT / "anim_remontee_q.gif", draw, frames=N_CELLS + 1, fps=1.5, hold_last=1.9, size=(720, 330),
              setup=setup, colors=96)
 
 
@@ -184,11 +185,10 @@ def anim_falaise() -> None:
                 paths[f"{name} ({len(path) - 1} pas)"] = path
             else:
                 paths[f"{name} (pas encore d'arrivée)"] = []
-            notes.append(f"{name} : {falls:3d} chutes")
+            notes.append(f"{name} {falls:3d}")
         wbplot.show_env(env, paths, ax=ax, colors=[colours["SARSA"], colours["Q-learning"]])
-        ax.set_title(f"Épisode {episode} : le chemin glouton de chaque table", fontsize=11, fontweight="bold")
-        ax.text(6, 4.95, "   ·   ".join(notes) + "   (depuis le début)", ha="center", va="top", fontsize=9.5,
-                family="monospace", color=INK)
+        ax.set_title(f"Épisode {episode} : le chemin glouton de chaque table\n"
+                     f"chutes depuis le début : {' · '.join(notes)}", fontsize=10.5, family="monospace")
 
     anim.gif(OUT / "anim_falaise.gif", draw, frames=len(episodes), fps=2, hold_last=2.5, size=(720, 330),
              colors=96)
@@ -265,6 +265,7 @@ def figure_anki_policies() -> None:
         ax.bar(range(4), p, color=C[0])
         ax.set_xticks(range(4), [f"$a_{j}$\nQ = {fr(v, 1)}" for j, v in enumerate(q)], fontsize=8.5)
         ax.set_ylim(0, 1)
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: fr(v, 1)))
         ax.set_title(name, fontsize=10)
     axes[0].set_ylabel("probabilité")
     fig.tight_layout()

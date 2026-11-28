@@ -350,7 +350,7 @@ Le VAE a été proposé au même moment par deux équipes (Kingma et Welling ; R
 
 *À regarder : à droite, ε arrive par le bas comme une entrée de plus ; aucune flèche de gradient ne doit remonter vers lui.*
 
-![Animation : 200 tirages ε restent fixes à gauche ; au milieu, le nuage z = μ + σ ε se déplace quand μ change et s'étire quand σ change, un point orange suivi d'un panneau à l'autre ; à droite, le gradient remonte de la perte vers z, puis vers μ et σ, jamais vers ε](figures/anim_reparametrisation.gif)
+![Animation : 200 tirages ε restent fixes à gauche ; au milieu, le nuage z = μ + σ ε se déplace quand μ change et s'étire quand σ change, un point orange suivi d'un panneau à l'autre ; à droite, le gradient remonte de la loss vers z, puis vers μ et σ, jamais vers ε](figures/anim_reparametrisation.gif)
 
 *Regarde le point orange : il ne change jamais de place à gauche, et c'est μ et σ qui le déplacent à droite ; le hasard est tiré une fois, tout le reste se dérive. — [version fixe](figures/anim_reparametrisation.png)*
 
