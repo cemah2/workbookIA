@@ -559,7 +559,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 10 -->
 
 <!-- wb:section 11 -->
-## 11 — Apprentissage et raisonnement ⏱️ 12 h
+## 11 — Apprentissage et raisonnement ⏱️ 13 h
 
 - [ ] 11.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 11.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -591,7 +591,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 11.26 🔬 Tournoi : ε-greedy, optimiste, UCB et Thompson ★★★ 45 min
 - [ ] 11.27 🏆 Défi : battre UCB1 sur un banc de bandits de Bernoulli ★★★ 60 min
 - [ ] 11.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (18 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 11 -->
 
 <!-- wb:section CP2 -->
@@ -600,12 +600,12 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] CP2.1 🧠 Vrai ou faux justifiés : huit affirmations sur la partie II ★ 10 min
 - [ ] CP2.2 ✏️ Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote ★ 5 min
 - [ ] CP2.3 ✏️ Une itération de k-means et l'inertie obtenue ★★ 15 min
-- [ ] CP2.4 ✏️ Densité d'échantillons et hyper-orange en dimension d ★ 6 min
+- [ ] CP2.4 ✏️ Densité d'échantillons et écorce en dimension d ★ 6 min
 - [ ] CP2.5 ✏️ Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites ★ 8 min
 - [ ] CP2.6 ∂ Ridge en dimension 1 : dériver w* et interpréter λ ★★ 15 min
 - [ ] CP2.7 📈 Diagnostiquer trois paires de courbes d'apprentissage ★ 6 min
 - [ ] CP2.8 ✏️ Perceptron : une epoch sur NAND, puis pourquoi pas XOR ★★ 15 min
-- [ ] CP2.9 ✏️ Syllogismes et sophismes : valide, solide, nommer l'erreur ★ 5 min
+- [ ] CP2.9 ✏️ Bandits et induction : regret, exploration, échantillon biaisé ★ 5 min
 - [ ] CP2.10 🐛 La fuite cachée d'une validation croisée ★ 9 min
 - [ ] CP2.11 🔨 Coder epsilon_greedy_action et une moyenne incrémentale ★ 9 min
 - [ ] CP2.12 💼 Entretien : « comment savez-vous que votre modèle ne surapprend pas ? » ★ 5 min
@@ -614,7 +614,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP2 -->
 
 <!-- wb:section 12 -->
-## 12 — Préparation des données ⏱️ 23 h
+## 12 — Préparation des données ⏱️ 22 h
 
 - [ ] 12.Q1–Q11 🧠 Quiz (11 questions, 35 min)
 - [ ] 12.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -622,7 +622,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 12.2 ✏️ Min-max et z-score de cinq valeurs ★ 10 min
 - [ ] 12.3 ✏️ Mise à l'échelle univariée ou multivariée ★ 10 min
 - [ ] 12.4 ✏️ Réappliquer la transformation : −10 °C, −50 °C et retour aux voitures ★★ 15 min
-- [ ] 12.5 ✏️ Trois découpes d'un même tableau : échantillon, feature, élément ★★ 15 min
+- [ ] 12.5 ✏️ Trois découpes d'un même tableau : échantillon, feature, élément (facultatif) ★★ 15 min
 - [ ] 12.6 ∂ Montrer que la standardisation donne moyenne 0 et variance 1 ★★ 20 min
 - [ ] 12.7 ✏️ PCA à la main en 2D : covariance, axe principal, projection ★★★ 35 min
 - [ ] 12.8 ∂ Variance d'une projection et axe de variance maximale ★★★ 30 min
@@ -651,12 +651,13 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 12.31 🔬 Fuite de données par le prétraitement : scaler, imputation et TargetEncoder ajustés avant le découpage ★★★ 45 min
 - [ ] 12.32 🛠️ Une fonction de préparation documentée et son test anti-fuite ★★★ 30 min
 - [ ] 12.33 🏆 Défi : Penguins brut prêt pour l'entraînement, sans fuite ★★★★ 100 min
+- [ ] 12.34 ✏️ Fabriquer des features : lesquelles demandent un fit ? (facultatif) ★ 10 min
 - [ ] 12.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (26 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 12 -->
 
 <!-- wb:section 13 -->
-## 13 — Classifieurs ⏱️ 29 h
+## 13 — Classifieurs ⏱️ 27 h
 
 - [ ] 13.Q1–Q12 🧠 Quiz (12 questions, 39 min)
 - [ ] 13.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -684,8 +685,8 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 13.22 🔨 Coder la recherche du meilleur split ★★★ 45 min
 - [ ] 13.23 📦 Arbres scikit-learn : plot_tree, export_text et élagage ccp_alpha ★★★ 35 min
 - [ ] 13.24 🔨 Coder un arbre de décision récursif ★★★★ 150 min
-- [ ] 13.25 🔨 Préparer l'arbre pour les ensembles : poids, features tirées, importances ★★★ 50 min
-- [ ] 13.26 🔨 Arbre de régression : même squelette, autre critère ★★ 30 min
+- [ ] 13.25 🔨 Préparer l'arbre pour les ensembles : poids, features tirées, importances (prologue du ch. 14) ★★★ 50 min
+- [ ] 13.26 🔨 Arbre de régression : même squelette, autre critère (prologue du ch. 14) ★★ 30 min
 - [ ] 13.27 🔮 Naïve Bayes sur des nuages gaussiens puis sur des lunes ★ 10 min
 - [ ] 13.28 🔨 Coder GaussianNB avec log-densités et logsumexp ★★★ 40 min
 - [ ] 13.29 🔨 Coder MultinomialNB avec lissage ★★ 30 min
@@ -697,7 +698,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 13.35 🔬 Comparatif mylearn contre scikit-learn : accuracy et temps ★★★ 45 min
 - [ ] 13.36 🏆 Défi : 96 % sur MNIST avec un classifieur classique ★★★★ 100 min
 - [ ] 13.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (30 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 13 -->
 
 <!-- wb:section 14 -->

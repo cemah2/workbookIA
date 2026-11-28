@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2029 exercices** · **≈ 904 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2030 exercices** · **≈ 902 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -47,10 +47,10 @@
 | [8](#ch-8) | Entraînement et test | V1 ch. 8 | 47 | 16 h | 1 | `model_selection` |
 | [9](#ch-9) | Overfitting et underfitting | V1 ch. 9 | 50 | 17 h | 2 | `linear` |
 | [10](#ch-10) | Neurones | V1 ch. 10 | 41 | 13 h | 1 | `perceptron` |
-| [11](#ch-11) | Apprentissage et raisonnement | V1 ch. 11 | 46 | 12 h | 1 | `bandit` |
+| [11](#ch-11) | Apprentissage et raisonnement | V1 ch. 11 | 46 | 13 h | 1 | `bandit` |
 | [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 13 h |  | — |
-| [12](#ch-12) | Préparation des données | V1 ch. 12 | 52 | 23 h | 2 | `preprocessing` |
-| [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 29 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
+| [12](#ch-12) | Préparation des données | V1 ch. 12 | 53 | 22 h | 2 | `preprocessing` |
+| [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 27 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
 | [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 20 h | 2 | `ensemble` |
 | [15](#ch-15) | scikit-learn | V1 ch. 15 | 51 | 22 h | 2 | — |
 | [CP3](#ch-cp3) | Checkpoint III — ML classique | — | 14 | 11 h |  | — |
@@ -90,22 +90,22 @@
 | 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 46 h |
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 110 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 92 h |
-| III · ML classique | 47 | 12 | 27 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **220** | 106 h |
+| III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 103 h |
 | IV · Réseaux | 59 | 15 | 30 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **246** | 113 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **250** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2029** | **904 h** |
+| **Total** | **448** | **114** | **251** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2030** | **902 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2029 | 655 h | 904 h | 100 % |
-| Rapide | 1312 | 320 h | 547 h | 60 % |
-| Maths | 814 | 309 h | 558 h | 62 % |
-| Code | 891 | 456 h | 724 h | 80 % |
+| Complet | 2030 | 655 h | 902 h | 100 % |
+| Rapide | 1312 | 320 h | 545 h | 60 % |
+| Maths | 814 | 309 h | 556 h | 62 % |
+| Code | 892 | 456 h | 722 h | 80 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -291,16 +291,16 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 18–20 | 1 févr. 2027 → 21 févr. 2027 | 8 · Entraînement et test | 16 h |
 | 20–21 | 15 févr. 2027 → 28 févr. 2027 | 9 · Overfitting et underfitting | 17 h |
 | 21–23 | 22 févr. 2027 → 14 mars 2027 | 10 · Neurones | 13 h |
-| 23–24 | 8 mars 2027 → 21 mars 2027 | 11 · Apprentissage et raisonnement | 12 h |
+| 23–24 | 8 mars 2027 → 21 mars 2027 | 11 · Apprentissage et raisonnement | 13 h |
 | 24–25 | 15 mars 2027 → 28 mars 2027 | CP2 · Checkpoint II — Concepts | 13 h |
-| 25–28 | 22 mars 2027 → 18 avr. 2027 | 12 · Préparation des données | 23 h |
-| 28–30 | 12 avr. 2027 → 2 mai 2027 | 13 · Classifieurs | 29 h |
+| 25–27 | 22 mars 2027 → 11 avr. 2027 | 12 · Préparation des données | 22 h |
+| 27–30 | 5 avr. 2027 → 2 mai 2027 | 13 · Classifieurs | 27 h |
 | 30–32 | 26 avr. 2027 → 16 mai 2027 | 14 · Ensembles | 20 h |
-| 32–35 | 10 mai 2027 → 6 juin 2027 | 15 · scikit-learn | 22 h |
-| 35–36 | 31 mai 2027 → 13 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
+| 32–34 | 10 mai 2027 → 30 mai 2027 | 15 · scikit-learn | 22 h |
+| 34–36 | 24 mai 2027 → 13 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
 | 36–37 | 7 juin 2027 → 20 juin 2027 | 16 · Réseaux feed-forward | 13 h |
-| 37–39 | 14 juin 2027 → 4 juil. 2027 | 17 · Fonctions d'activation | 15 h |
-| 39–41 | 28 juin 2027 → 18 juil. 2027 | 18 · Rétropropagation | 27 h |
+| 37–38 | 14 juin 2027 → 27 juin 2027 | 17 · Fonctions d'activation | 15 h |
+| 38–41 | 21 juin 2027 → 18 juil. 2027 | 18 · Rétropropagation | 27 h |
 | 41–43 | 12 juil. 2027 → 1 août 2027 | 19 · Optimiseurs | 21 h |
 | 43–46 | 26 juil. 2027 → 22 août 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
 | 46–47 | 16 août 2027 → 29 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
@@ -308,21 +308,21 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 50–52 | 13 sept. 2027 → 3 oct. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
 | 52–54 | 27 sept. 2027 → 17 oct. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
 | 54–57 | 11 oct. 2027 → 7 nov. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 57–59 | 1 nov. 2027 → 21 nov. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 59–61 | 15 nov. 2027 → 5 déc. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 61–65 | 29 nov. 2027 → 2 janv. 2028 | 26 · Apprentissage par renforcement | 32 h |
-| 65–67 | 27 déc. 2027 → 16 janv. 2028 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 67–69 | 10 janv. 2028 → 30 janv. 2028 | 28 · Applications créatives | 20 h |
-| 69–70 | 24 janv. 2028 → 6 févr. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 70–71 | 31 janv. 2028 → 13 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 57–58 | 1 nov. 2027 → 14 nov. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 58–61 | 8 nov. 2027 → 5 déc. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 61–64 | 29 nov. 2027 → 26 déc. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 64–66 | 20 déc. 2027 → 9 janv. 2028 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 66–68 | 3 janv. 2028 → 23 janv. 2028 | 28 · Applications créatives | 20 h |
+| 68–69 | 17 janv. 2028 → 30 janv. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 69–71 | 24 janv. 2028 → 13 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
 | 71–73 | 7 févr. 2028 → 27 févr. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 73–75 | 21 févr. 2028 → 12 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 75–77 | 6 mars 2028 → 26 mars 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 73–74 | 21 févr. 2028 → 5 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 74–77 | 28 févr. 2028 → 26 mars 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
 | 77–79 | 20 mars 2028 → 9 avr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
 | 79–81 | 3 avr. 2028 → 23 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
 | 81–83 | 17 avr. 2028 → 7 mai 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 83–85 | 1 mai 2028 → 21 mai 2028 | B7 · Du notebook à la production | 18 h |
-| 85–87 | 15 mai 2028 → 4 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 83–84 | 1 mai 2028 → 14 mai 2028 | B7 · Du notebook à la production | 18 h |
+| 84–87 | 8 mai 2028 → 4 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
 | 87–91 | 29 mai 2028 → 2 juil. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
 Fin estimée : semaine 91 (2 juil. 2028), soit environ 1,8 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
@@ -1931,7 +1931,7 @@ Chapitre court (18 pages) et surtout descriptif : le livre décrit la structure 
 | **Livre** | vol. 1, ch. 11 « Learning and Reasoning », p. 394-430 |
 | **Dossier** | `chapitres/ch11_raisonnement/` |
 | **Exercices** | 46 : 🧠 12 · 🔁 3 · ✏️ 7 · ∂ 1 · 🔨 6 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **12 h** (lecture 1,1 h, exercices 11 h, 18 flashcards 0,6 h) |
+| **Temps d'étude** | **13 h** (lecture 1,1 h, exercices 11 h, 19 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 10, 8, 4 |
 | **Compétence 🛠️** | Journaliser une expérience de façon reproductible (graines, hyperparamètres, versions, résultats en JSON) |
@@ -2053,7 +2053,7 @@ Chapitre conceptuel (logique, philosophie des sciences, behaviorisme) : composit
 - Concevoir un protocole d'évaluation sans fuite et en estimer les coûts
 - Diagnostiquer l'underfitting et l'overfitting et raisonner sur la régularisation et le compromis biais-variance
 - Calculer et entraîner un perceptron à la main, expliquer sa limite (XOR)
-- Juger un raisonnement (validité, sophismes) et coder une stratégie d'exploration de bandit
+- Calculer le regret d'un bandit, coder une stratégie d'exploration, et distinguer déduction et induction (échantillon biaisé)
 - Réactiver les notions de la partie I (matrice de confusion, Bayes, entropie)
 
 **Examen blanc**
@@ -2063,12 +2063,12 @@ Chapitre conceptuel (logique, philosophie des sciences, behaviorisme) : composit
 | CP2.1 | 🧠 | Vrai ou faux justifiés : huit affirmations sur la partie II | ★ | 10 | 2,5 | 7, 8, 9, 10, 11 | RMC |
 | CP2.2 | ✏️ | Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote | ★ | 5 | 1 | 7 | RMC |
 | CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | ★★ | 15 | 2 | 7 | RMC |
-| CP2.4 | ✏️ | Densité d'échantillons et hyper-orange en dimension d | ★ | 6 | 1 | 7 | RMC |
+| CP2.4 | ✏️ | Densité d'échantillons et écorce en dimension d | ★ | 6 | 1 | 7 | RMC |
 | CP2.5 | ✏️ | Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites | ★ | 8 | 1,5 | 8 | RMC |
 | CP2.6 | ∂ | Ridge en dimension 1 : dériver w* et interpréter λ | ★★ | 15 | 2 | 9 | RMC |
 | CP2.7 | 📈 | Diagnostiquer trois paires de courbes d'apprentissage | ★ | 6 | 1,5 | 9 | RMC |
 | CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | ★★ | 15 | 2 | 10 | RMC |
-| CP2.9 | ✏️ | Syllogismes et sophismes : valide, solide, nommer l'erreur | ★ | 5 | 1 | 11 | RMC |
+| CP2.9 | ✏️ | Bandits et induction : regret, exploration, échantillon biaisé | ★ | 5 | 1 | 11 | RMC |
 | CP2.10 | 🐛 | La fuite cachée d'une validation croisée | ★ | 9 | 1,5 | 8, 9 | RMC |
 | CP2.11 | 🔨 | Coder epsilon_greedy_action et une moyenne incrémentale | ★ | 9 | 1 | 11 | RMC |
 | CP2.12 | 💼 | Entretien : « comment savez-vous que votre modèle ne surapprend pas ? » | ★ | 5 | 1 | 8, 9 | RMC |
@@ -2109,8 +2109,8 @@ Extensions : Validation croisée spatiale (folds par blocs géographiques) : le 
 | **Partie** | III · ML classique |
 | **Livre** | vol. 1, ch. 12 « Data Preparation », p. 431-487 |
 | **Dossier** | `chapitres/ch12_preparation/` |
-| **Exercices** | 52 : 🧠 11 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 5 · 📦 8 · 🔬 2 · 🔮 2 · 🐛 2 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **23 h** (lecture 5,8 h, exercices 17 h, 26 flashcards 0,9 h) |
+| **Exercices** | 53 : 🧠 11 · 🔁 3 · ✏️ 7 · ∂ 2 · 🔨 5 · 📦 8 · 🔬 2 · 🔮 2 · 🐛 2 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **22 h** (lecture 4,9 h, exercices 16 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 11, 9, 5 |
 | **Compétence 🛠️** | Écrire une fonction de préparation documentée (docstring NumPy) et un test pytest qui prouve l'absence de fuite |
@@ -2129,7 +2129,7 @@ Avant tout apprentissage, les données doivent être nettoyées, encodées et mi
 
 **Sections du livre couvertes** : 22 sections et sous-sections, toutes couvertes (§12.1 à §12.10 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,9 h) : 17 sections sur 22 ; sections laissées de côté : §12.1, §12.9, §12.9.1, §12.9.2, §12.9.3.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,1 h) : 17 sections sur 22 ; sections laissées de côté : §12.1, §12.9, §12.9.1, §12.9.2, §12.9.3.
 
 **Notions enseignées** : standardisation ; normalisation min-max ; encodage ordinal ; one-hot encoding ; imputation ; valeurs aberrantes ; sélection de features ; PCA ; variance expliquée ; whitening ; transformation inverse ; samplewise/featurewise/elementwise ; fuite de données ; t-SNE ; UMAP ; matrice de covariance ; dates avec pandas (to_datetime, dt) ; merge et pivot_table ; SQL de base (sqlite3, pd.read_sql)
 
@@ -2150,14 +2150,14 @@ Avant tout apprentissage, les données doivent être nettoyées, encodées et mi
 | 12.Q9 | 🧠 | Ce que fait (et ne fait pas) une PCA | ★ | 4 | — | 02 | — | RM | wb.check |
 | 12.Q10 | 🧠 | Quelle découpe pour ces données ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 12.Q11 | 🧠 | Où se cache la fuite ? | ★ | 4 | — | 02 | — | R | wb.check |
-| 12.R1 | 🔁 | Représentation, évaluation, optimisation — où placer la préparation ? | ★ | 5 | — | 02 | 11 | RMC | wb.check |
+| 12.R1 | 🔁 | La moyenne incrémentale, de mémoire, et le scaler qui apprend par morceaux | ★ | 5 | — | 02 | 11 | RMC | wb.check |
 | 12.R2 | 🔁 | Pourquoi la pénalité ridge dépend de l'échelle des features | ★ | 5 | — | 02 | 9 | RMC | wb.check |
 | 12.R3 | 🔁 | Descente de gradient dans une vallée très allongée | ★ | 5 | Rosenbrock | 02 | 5 | RMC | wb.check |
 | 12.1 | ✏️ | One-hot à la main sur Penguins | ★ | 10 | Penguins | 02 | 0A | RM | wb.check |
 | 12.2 | ✏️ | Min-max et z-score de cinq valeurs | ★ | 10 | — | 02 | 2 | RM | wb.check |
 | 12.3 | ✏️ | Mise à l'échelle univariée ou multivariée | ★ | 10 | — | 02 | 12.2 | M | wb.check |
 | 12.4 | ✏️ | Réappliquer la transformation : −10 °C, −50 °C et retour aux voitures | ★★ | 15 | — | 02 | 12.2 | RM | wb.check |
-| 12.5 | ✏️ | Trois découpes d'un même tableau : échantillon, feature, élément | ★★ | 15 | — | 02 | 12.2 | M | wb.check |
+| 12.5 | ✏️ | Trois découpes d'un même tableau : échantillon, feature, élément (facultatif) | ★★ | 15 | — | 02 | 12.2 | M | wb.check |
 | 12.6 | ∂ | Montrer que la standardisation donne moyenne 0 et variance 1 | ★★ | 20 | — | 02 | 2, 0B | M | manual |
 | 12.7 | ✏️ | PCA à la main en 2D : covariance, axe principal, projection | ★★★ | 35 | — | 02 | 12.2, 2, 0B | M | wb.check |
 | 12.8 | ∂ | Variance d'une projection et axe de variance maximale | ★★★ | 30 | — | 02 | 12.7 | M | manual |
@@ -2186,6 +2186,7 @@ Avant tout apprentissage, les données doivent être nettoyées, encodées et mi
 | 12.31 | 🔬 | Fuite de données par le prétraitement : scaler, imputation et TargetEncoder ajustés avant le découpage | ★★★ | 45 | synth | 03 | 12.16, 8 | RC | wb.check |
 | 12.32 | 🛠️ | Une fonction de préparation documentée et son test anti-fuite | ★★★ | 30 | Penguins | 03 | 12.26, 12.18 | C | pytest |
 | 12.33 | 🏆 | Défi : Penguins brut prêt pour l'entraînement, sans fuite | ★★★★ | 100 | Penguins | 03 | 12.32 | C | manual |
+| 12.34 | ✏️ | Fabriquer des features : lesquelles demandent un fit ? (facultatif) | ★ | 10 | — | 02 | 12.2 | C | wb.check |
 | 12.E1 | 💼 | Qu'est-ce qu'une fuite de données ? Donne deux exemples | ★★ | 10 | — | 02 | — | R | manual |
 | 12.E2 | 💼 | Standardisation ou normalisation min-max : laquelle, et pourquoi ? | ★★ | 10 | — | 02 | — | R | manual |
 | 12.E3 | 💼 | Comment traites-tu les valeurs manquantes ? | ★★ | 10 | — | 02 | — | R | manual |
@@ -2253,7 +2254,7 @@ class PCA:
 
 <details><summary>Notes de planification</summary>
 
-Composition : 🔨/📦 = 13 (> 10) : chapitre dense (22 sections et sous-sections), 🕰️ imposés par la bible (UMAP/t-SNE, set_output, fuite de données) et deux 📦 ajoutés à la relecture (12.14, 12.15, ci-dessous) ; aucun exercice n'est redondant (5 🔨 couvrent les 6 transformers du module, 8 📦 = pandas (12.11, 12.14), SQL (12.15), scalers robustes, cible transformée, sélection, eigen-chiffres, t-SNE/UMAP). Rappels : 11 (N−1), 9 (N−3), 5 (N−7), chacun relié au chapitre (étapes de l'apprentissage, pénalité ridge sensible à l'échelle, vallée allongée de la descente de gradient → 🔬 12.29, où le gradient de la MSE est fourni dans le squelette, le ch. 9 ne l'ayant pas forcément dérivé). Les 🔁 ont covers = [] : ils portent sur un chapitre antérieur. ✏️ à réponse numérique : check wb.check via une cellule « Vérifie tes calculs papier » du notebook. 🏆 : seuil vérifié par un assert dans la cellule, donc check = manual. mylearn : OrdinalEncoder ajouté (le livre numérote les catégories avant le one-hot, §12.3) ; SimpleImputer limité aux tableaux numériques (catégorielles imputées avec scikit-learn en 📦) et lève ValueError sur une colonne entièrement NaN (écart documenté : scikit-learn la supprime) ; PCA par SVD (np.linalg.svd présentée en boîte noire), comparée à scikit-learn au signe près. RobustScaler, VarianceThreshold, SelectKBest, TSNE, UMAP restent en 📦. ∂ 12.8 : maximisation sur une covariance diagonale (pas de trigonométrie, absente de 0B). 🧮 locaux : matrice de covariance, projection orthogonale, vecteurs propres (intuition). Données : penguins_raw a Region et Stage constantes (analogue du « nombre de têtes »), 11 sexes manquants, isotopes manquants ; California a des plafonds (cible 5,0, HouseAge 52) et des points aberrants (AveOccup ≈ 1 243). Budget CPU : t-SNE/UMAP sur 2 000 images en FAST_MODE ; UMAP (numba) peut être lent au premier appel (compilation) : à mesurer. Risque : l'effet de fuite du scaler seul est faible ; 12.31 le montre (écart minime), puis le compare à un TargetEncoder ajusté sur tout le jeu avant le découpage, sur une colonne à forte cardinalité sans lien avec la cible (effet spectaculaire). Attention : TargetEncoder.fit_transform fait déjà un cross-fitting interne ; la fuite apparaît avec fit(X, y) puis transform(X). La fuite par sélection de features sur du bruit est traitée en 8.25 et reprise avec un Pipeline en 15.24. Relecture indépendante (session 2) : ajout de 12.14 (pandas : dates, merge, pivot_table) et 12.15 (SQL avec sqlite3 et pd.read_sql), compétences attendues en entretien et absentes du livre ; 🔨/📦 passe à 13 (chapitre de préparation des données, écart assumé). 12.31 est réorienté sur les fuites par le prétraitement (scaler, imputation, TargetEncoder) : la fuite par sélection de features est déjà traitée en 8.25 et 15.24. Session 26 : notebook 12.11 à 12.33. 🏆 12.33 calibré : le sexe prédit par LogisticRegression(max_iter=1000) imposée, seule la préparation change ; données DATA_33 = RAW sans Sample Number, Individual ID, Comments et Date Egg, lignes mélangées (graine 1233) : le numéro A1/A2 d'un adulte dans son nid, la parité de Sample Number et l'ordre des lignes suivent le sexe, et la date de ponte retrouve le partenaire de nid (fuites par la saisie trouvées par les vérificateurs, jusqu'à 0,98) ; quatre règles vérifiées (une ligne par ligne, rien d'appris hors de raw_train, chaque ligne se prépare seule, lignes incomplètes comprises, arguments intacts) ; score public 3 × 5 folds, caché 10 × 5 folds révélé une fois ; objectif ≥ 0,92 caché, palier ≥ 0,93 (départ 0,894 ; standardisation par espèce avec isotopes 0,925 ; interactions espèce × mesures ajoutées 0,932). 12.20 : l'apprenant écrit prepare_20 (la matrice), car une accuracy de 1 sur des batches faciles laissait passer des colonnes d'îles inversées, un scaler appris sur tous les manchots ou ddof = 1. 12.28 : svd_solver="full" imposé (le solveur par défaut est aléatoire sur 5 000 × 784). 12.13 : 200 découpages 80/20 (prédictions indépendantes de la graine). 12.24 : 86 composantes pour 90 % (5 000 images), 87 (20 000).
+Composition : 🔨/📦 = 13 (> 10) : chapitre dense (22 sections et sous-sections), 🕰️ imposés par la bible (UMAP/t-SNE, set_output, fuite de données) et deux 📦 ajoutés à la relecture (12.14, 12.15, ci-dessous) ; aucun exercice n'est redondant (5 🔨 couvrent les 6 transformers du module, 8 📦 = pandas (12.11, 12.14), SQL (12.15), scalers robustes, cible transformée, sélection, eigen-chiffres, t-SNE/UMAP). Rappels : 11 (N−1), 9 (N−3), 5 (N−7), chacun relié au chapitre (étapes de l'apprentissage, pénalité ridge sensible à l'échelle, vallée allongée de la descente de gradient → 🔬 12.29, où le gradient de la MSE est fourni dans le squelette, le ch. 9 ne l'ayant pas forcément dérivé). Les 🔁 ont covers = [] : ils portent sur un chapitre antérieur. ✏️ à réponse numérique : check wb.check via une cellule « Vérifie tes calculs papier » du notebook. 🏆 : seuil vérifié par un assert dans la cellule, donc check = manual. mylearn : OrdinalEncoder ajouté (le livre numérote les catégories avant le one-hot, §12.3) ; SimpleImputer limité aux tableaux numériques (catégorielles imputées avec scikit-learn en 📦) et lève ValueError sur une colonne entièrement NaN (écart documenté : scikit-learn la supprime) ; PCA par SVD (np.linalg.svd présentée en boîte noire), comparée à scikit-learn au signe près. RobustScaler, VarianceThreshold, SelectKBest, TSNE, UMAP restent en 📦. ∂ 12.8 : maximisation sur une covariance diagonale (pas de trigonométrie, absente de 0B). 🧮 locaux : matrice de covariance, projection orthogonale, vecteurs propres (intuition). Données : penguins_raw a Region et Stage constantes (analogue du « nombre de têtes »), 11 sexes manquants, isotopes manquants ; California a des plafonds (cible 5,0, HouseAge 52) et des points aberrants (AveOccup ≈ 1 243). Budget CPU : t-SNE/UMAP sur 2 000 images en FAST_MODE ; UMAP (numba) peut être lent au premier appel (compilation) : à mesurer. Risque : l'effet de fuite du scaler seul est faible ; 12.31 le montre (écart minime), puis le compare à un TargetEncoder ajusté sur tout le jeu avant le découpage, sur une colonne à forte cardinalité sans lien avec la cible (effet spectaculaire). Attention : TargetEncoder.fit_transform fait déjà un cross-fitting interne ; la fuite apparaît avec fit(X, y) puis transform(X). La fuite par sélection de features sur du bruit est traitée en 8.25 et reprise avec un Pipeline en 15.24. Relecture indépendante (session 2) : ajout de 12.14 (pandas : dates, merge, pivot_table) et 12.15 (SQL avec sqlite3 et pd.read_sql), compétences attendues en entretien et absentes du livre ; 🔨/📦 passe à 13 (chapitre de préparation des données, écart assumé). 12.31 est réorienté sur les fuites par le prétraitement (scaler, imputation, TargetEncoder) : la fuite par sélection de features est déjà traitée en 8.25 et 15.24. Session 26 : notebook 12.11 à 12.33. 🏆 12.33 calibré : le sexe prédit par LogisticRegression(max_iter=1000) imposée, seule la préparation change ; données DATA_33 = RAW sans Sample Number, Individual ID, Comments et Date Egg, lignes mélangées (graine 1233) : le numéro A1/A2 d'un adulte dans son nid, la parité de Sample Number et l'ordre des lignes suivent le sexe, et la date de ponte retrouve le partenaire de nid (fuites par la saisie trouvées par les vérificateurs, jusqu'à 0,98) ; quatre règles vérifiées (une ligne par ligne, rien d'appris hors de raw_train, chaque ligne se prépare seule, lignes incomplètes comprises, arguments intacts) ; score public 3 × 5 folds, caché 10 × 5 folds révélé une fois ; objectif ≥ 0,92 caché, palier ≥ 0,93 (départ 0,894 ; standardisation par espèce avec isotopes 0,925 ; interactions espèce × mesures ajoutées 0,932). 12.20 : l'apprenant écrit prepare_20 (la matrice), car une accuracy de 1 sur des batches faciles laissait passer des colonnes d'îles inversées, un scaler appris sur tous les manchots ou ddof = 1. 12.28 : svd_solver="full" imposé (le solveur par défaut est aléatoire sur 5 000 × 784). 12.13 : 200 découpages 80/20 (prédictions indépendantes de la graine). 12.24 : 86 composantes pour 90 % (5 000 images), 87 (20 000). Session 80 (V4) : 🔁 12.R1 reciblé sur un calcul de mémoire, la moyenne incrémentale du ch. 11 et le scaler qui apprend par morceaux (A3-39) ; ✏️ 12.5 facultatif (A3-28, §12.9 réduite à un paragraphe) ; ✏️ 12.34 ajouté, facultatif (A3-42, feature engineering, §12.13).
 
 </details>
 
@@ -2267,7 +2268,7 @@ Composition : 🔨/📦 = 13 (> 10) : chapitre dense (22 sections et sous-sectio
 | **Livre** | vol. 1, ch. 13 « Classifiers », p. 488-538 |
 | **Dossier** | `chapitres/ch13_classifieurs/` |
 | **Exercices** | 56 : 🧠 12 · 🔁 3 · ✏️ 7 · ∂ 1 · 🔨 9 · 📦 5 · 🔬 4 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **29 h** (lecture 5,5 h, exercices 22 h, 30 flashcards 1,0 h) |
+| **Temps d'étude** | **27 h** (lecture 4,6 h, exercices 22 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 12, 10, 6 |
 | **Compétence 🛠️** | Mesurer le temps d'exécution (timeit, perf_counter) et vectoriser une boucle NumPy |
@@ -2286,7 +2287,7 @@ Tour d'horizon des classifieurs classiques qui servent de baseline avant tout r�
 
 **Sections du livre couvertes** : 10 sections et sous-sections, toutes couvertes (§13.1 à §13.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 5,5 h) : toutes les sections.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,6 h) : toutes les sections.
 
 **Notions enseignées** : kNN ; distances ; SVM ; marge ; noyau RBF ; astuce du noyau ; arbre de décision ; Gini ; entropie ; gain d'information ; arbre de régression ; élagage ; Naïve Bayes ; lissage de Laplace ; logsumexp ; régression logistique ; sigmoïde ; log-loss ; paramétrique vs non paramétrique ; TF-IDF (TfidfVectorizer)
 
@@ -2335,8 +2336,8 @@ Tour d'horizon des classifieurs classiques qui servent de baseline avant tout r�
 | 13.22 | 🔨 | Coder la recherche du meilleur split | ★★★ | 45 | Penguins | 03 | 13.20 | MC | pytest |
 | 13.23 | 📦 | Arbres scikit-learn : plot_tree, export_text et élagage ccp_alpha | ★★★ | 35 | Penguins | 03 | 13.19 | RC | wb.check |
 | 13.24 | 🔨 | Coder un arbre de décision récursif | ★★★★ | 150 | Penguins | 03 | 13.22 | MC | pytest |
-| 13.25 | 🔨 | Préparer l'arbre pour les ensembles : poids, features tirées, importances | ★★★ | 50 | synth | 03 | 13.24 | C | pytest |
-| 13.26 | 🔨 | Arbre de régression : même squelette, autre critère | ★★ | 30 | California | 03 | 13.24 | MC | pytest |
+| 13.25 | 🔨 | Préparer l'arbre pour les ensembles : poids, features tirées, importances (prologue du ch. 14) | ★★★ | 50 | synth | 03 | 13.24 | C | pytest |
+| 13.26 | 🔨 | Arbre de régression : même squelette, autre critère (prologue du ch. 14) | ★★ | 30 | California | 03 | 13.24 | MC | pytest |
 | 13.27 | 🔮 | Naïve Bayes sur des nuages gaussiens puis sur des lunes | ★ | 10 | synth | 03 | 13.12 | C | wb.check |
 | 13.28 | 🔨 | Coder GaussianNB avec log-densités et logsumexp | ★★★ | 40 | Penguins | 03 | 13.7 | MC | pytest |
 | 13.29 | 🔨 | Coder MultinomialNB avec lissage | ★★ | 30 | Holmes/Verne | 03 | 13.6, 13.28 | C | pytest |
@@ -2446,7 +2447,7 @@ class LogisticRegression:
 
 <details><summary>Notes de planification</summary>
 
-Composition : 🔨/📦 = 14 (> 10, justifié : chapitre dense) : 4 modules à écrire (neighbors, tree, naive_bayes, logistic) dont l'arbre qui doit servir tel quel au ch. 14 ; 📦 réduits à SVM (pas de SVM from scratch, conforme au brief), arbres/élagage, texte et régression logistique. 🧠 = 12. RÉGRESSION LOGISTIQUE : absente du livre jusqu'au ch. 15 (qui utilise RidgeClassifier). Placée ici, au §13.2 (classifieur paramétrique par excellence) : ∂ 13.8, 🔨 13.32, 📦 13.31, 💼 13.E5 ; reprise comme baseline des pipelines au ch. 15. Le module logistic.py est un AJOUT à l'architecture du brief (à valider) ; repli si refusé : supprimer le 🔨 13.32 (la version from scratch viendra alors au ch. 16-18 : un neurone sigmoïde + cross-entropy = régression logistique). sigmoid est FOURNI dans le stub logistic.py (pas d'exercice) pour ne pas doublonner 17.13, où l'apprenant code sa sigmoïde stable ; log_loss (probabilités) complète binary_cross_entropy_with_logits (ch. 18). Arbre : API figée dès maintenant pour le ch. 14 (sample_weight, max_features, splitter='random', random_state, feature_importances_, DecisionTreeRegressor pour le gradient boosting). Nœuds en dataclass Node (plus lisible qu'un tableau plat pour un débutant). Seuils au milieu de deux valeurs triées comme scikit-learn ; égalités : plus petit indice de feature ; NaN non géré (ValueError). Oracle : scikit-learn convertit X en float32 et tire l'ordre des features au hasard : comparaisons exactes seulement sur des données continues sans égalités. Vérifié : entropie des arbres scikit-learn en base 2, seuil 3,5 entre 3 et 4. Correction du livre : « naïf » = indépendance conditionnelle (🧠 13.Q11, 💼 13.E4). 🏆 13.36 : cible 96 % sur les 2 000 premières images de test avec ≤ 20 000 images d'entraînement ; vérifié : PCA(50) + SVC(C=5) = 96,8 % en 4 s, PCA + kNN ≈ 95,4 % (défi réel). 🧮 ajouté (non exigé avant le ch. 16) car la mémoire d'un kNN est un vrai critère de choix. Budget CPU : l'arbre mylearn en NumPy est lent sur 784 pixels ; le comparatif 13.35 travaille en FAST_MODE sur 1 000 images réduites par PCA(50). Ordre du notebook : par blocs (kNN → SVM → arbres → Naïve Bayes → logistique → synthèse), chaque bloc commençant par la version scikit-learn ou l'expérience, difficulté croissante dans le bloc ; un ordre strictement croissant sur tout le notebook est impossible à cause des prérequis (arbre ★★★★ avant l'arbre de régression ★★). Rappels : 12, 10, 6 (N−1, N−3, N−7). Chapitre lourd : 2 sessions de génération. CONSOLIDATION (session 2) : logistic.log_loss supprimée au profit de `from .info import log_loss` (ch. 6) ; logistic.sigmoid est fournie dans le stub (pas d'exercice). Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 13.30 (dialogue ou narration, TF-IDF ; la détection de langue est au MP1). Audit P5 (R9) : le prérequis ch. 8 de 13.18 vaut pour la validation croisée seulement ; `GridSearchCV` et `best_params_` sont expliqués dans l'énoncé (le ch. 15 y revient). R8 : 13.24 passe à 150 min et 13.32 à 70 min (estimation pour un débutant).
+Composition : 🔨/📦 = 14 (> 10, justifié : chapitre dense) : 4 modules à écrire (neighbors, tree, naive_bayes, logistic) dont l'arbre qui doit servir tel quel au ch. 14 ; 📦 réduits à SVM (pas de SVM from scratch, conforme au brief), arbres/élagage, texte et régression logistique. 🧠 = 12. RÉGRESSION LOGISTIQUE : absente du livre jusqu'au ch. 15 (qui utilise RidgeClassifier). Placée ici, au §13.2 (classifieur paramétrique par excellence) : ∂ 13.8, 🔨 13.32, 📦 13.31, 💼 13.E5 ; reprise comme baseline des pipelines au ch. 15. Le module logistic.py est un AJOUT à l'architecture du brief (à valider) ; repli si refusé : supprimer le 🔨 13.32 (la version from scratch viendra alors au ch. 16-18 : un neurone sigmoïde + cross-entropy = régression logistique). sigmoid est FOURNI dans le stub logistic.py (pas d'exercice) pour ne pas doublonner 17.13, où l'apprenant code sa sigmoïde stable ; log_loss (probabilités) complète binary_cross_entropy_with_logits (ch. 18). Arbre : API figée dès maintenant pour le ch. 14 (sample_weight, max_features, splitter='random', random_state, feature_importances_, DecisionTreeRegressor pour le gradient boosting). Nœuds en dataclass Node (plus lisible qu'un tableau plat pour un débutant). Seuils au milieu de deux valeurs triées comme scikit-learn ; égalités : plus petit indice de feature ; NaN non géré (ValueError). Oracle : scikit-learn convertit X en float32 et tire l'ordre des features au hasard : comparaisons exactes seulement sur des données continues sans égalités. Vérifié : entropie des arbres scikit-learn en base 2, seuil 3,5 entre 3 et 4. Correction du livre : « naïf » = indépendance conditionnelle (🧠 13.Q11, 💼 13.E4). 🏆 13.36 : cible 96 % sur les 2 000 premières images de test avec ≤ 20 000 images d'entraînement ; vérifié : PCA(50) + SVC(C=5) = 96,8 % en 4 s, PCA + kNN ≈ 95,4 % (défi réel). 🧮 ajouté (non exigé avant le ch. 16) car la mémoire d'un kNN est un vrai critère de choix. Budget CPU : l'arbre mylearn en NumPy est lent sur 784 pixels ; le comparatif 13.35 travaille en FAST_MODE sur 1 000 images réduites par PCA(50). Ordre du notebook : par blocs (kNN → SVM → arbres → Naïve Bayes → logistique → synthèse), chaque bloc commençant par la version scikit-learn ou l'expérience, difficulté croissante dans le bloc ; un ordre strictement croissant sur tout le notebook est impossible à cause des prérequis (arbre ★★★★ avant l'arbre de régression ★★). Rappels : 12, 10, 6 (N−1, N−3, N−7). Chapitre lourd : 2 sessions de génération. CONSOLIDATION (session 2) : logistic.log_loss supprimée au profit de `from .info import log_loss` (ch. 6) ; logistic.sigmoid est fournie dans le stub (pas d'exercice). Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 13.30 (dialogue ou narration, TF-IDF ; la détection de langue est au MP1). Audit P5 (R9) : le prérequis ch. 8 de 13.18 vaut pour la validation croisée seulement ; `GridSearchCV` et `best_params_` sont expliqués dans l'énoncé (le ch. 15 y revient). R8 : 13.24 passe à 150 min et 13.32 à 70 min (estimation pour un débutant). V4 (session 80, A3-11, A3-33) : 13.25 et 13.26 se font en PROLOGUE DU CH. 14 (leur code est construit par build_ch13.py, importé par build_ch14.py ; le notebook du ch. 13 ne garde que leur en-tête, qui y renvoie) ; ID, type, durée, parcours et stub inchangés, ils restent dans ce contrat (préfixe de chapitre) ; notebook réordonné : A tour d'horizon et régression logistique (13.12, 13.31, 13.32), B kNN, C SVM, D arbres, E Naïve Bayes, F synthèse ; partie 0 en fin de notebook.
 
 </details>
 
@@ -2593,7 +2594,7 @@ class GradientBoostingRegressor:
 
 <details><summary>Notes de planification</summary>
 
-Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie.
+Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part).
 
 </details>
 

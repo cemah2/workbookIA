@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2029 | 655 h | 0 (0,0 h) | 155 h | 94 h | **904 h** |
-| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 125 h | 94 h | **547 h** |
-| [Parcours orienté maths](#maths) | 814 | 309 h | 9 (0,4 h) | 155 h | 94 h | **558 h** |
-| [Parcours orienté code](#code) | 891 | 456 h | 186 (19 h) | 155 h | 94 h | **724 h** |
+| [Parcours complet](#complet) | 2030 | 655 h | 0 (0,0 h) | 153 h | 93 h | **902 h** |
+| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 124 h | 93 h | **545 h** |
+| [Parcours orienté maths](#maths) | 814 | 309 h | 9 (0,4 h) | 153 h | 93 h | **556 h** |
+| [Parcours orienté code](#code) | 892 | 456 h | 186 (19 h) | 153 h | 93 h | **722 h** |
 
-À 10 h par semaine : complet ≈ 90 semaines, rapide ≈ 55 semaines.
+À 10 h par semaine : complet ≈ 90 semaines, rapide ≈ 54 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2029 exercices, 655 h d'exercices, ≈ 904 h au total.**
+**2030 exercices, 655 h d'exercices, ≈ 902 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -51,7 +51,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 ### Partie III · ML classique
 
-- **12** Préparation des données (52 ex., 17 h) : 12.Q1–Q11, 12.R1–R3, 12.1–33, 12.E1–E5
+- **12** Préparation des données (53 ex., 16 h) : 12.Q1–Q11, 12.R1–R3, 12.1–4, 12.6–33, 12.E1–E5 · 12.5 (facultatif), 12.34 (facultatif)
 - **13** Classifieurs (56 ex., 22 h) : 13.Q1–Q12, 13.R1–R3, 13.1–36, 13.E1–E5
 - **14** Ensembles (47 ex., 16 h) : 14.Q1–Q11, 14.R1–R3, 14.1–28, 14.E1–E5
 - **15** scikit-learn (51 ex., 15 h) : 15.Q1–Q12, 15.R1–R3, 15.1–31, 15.E1–E5
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1312 exercices, 320 h d'exercices, ≈ 547 h au total.**
+**1312 exercices, 320 h d'exercices, ≈ 545 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -212,7 +212,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**814 exercices, 309 h d'exercices, ≈ 558 h au total.**
+**814 exercices, 309 h d'exercices, ≈ 556 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -242,7 +242,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 ### Partie III · ML classique
 
-- **12** Préparation des données (20 ex., 5,9 h) : 12.Q5, 12.Q7, 12.Q9, 12.R1–R3, 12.1–8, 12.16, 12.22–24, 12.27, 12.29
+- **12** Préparation des données (20 ex., 5,7 h) : 12.Q5, 12.Q7, 12.Q9, 12.R1–R3, 12.1–4, 12.6–8, 12.16, 12.22–24, 12.27, 12.29 · 12.5 (facultatif)
 - **13** Classifieurs (24 ex., 11 h) : 13.Q5–Q6, 13.Q9, 13.Q11, 13.R1–R3, 13.1–9, 13.16–17, 13.20, 13.22, 13.24, 13.26, 13.28, 13.32
 - **14** Ensembles (15 ex., 4,5 h) : 14.Q4, 14.Q9, 14.Q11, 14.R1–R3, 14.1–7, 14.13, 14.25
 - **15** scikit-learn (15 ex., 3,6 h) : 15.Q8, 15.R1–R3, 15.1–5, 15.9, 15.15, 15.17–20
@@ -299,7 +299,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**891 exercices, 456 h d'exercices, ≈ 724 h au total.**
+**892 exercices, 456 h d'exercices, ≈ 722 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -340,7 +340,7 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
 
 ### Partie III · ML classique
 
-- **12** Préparation des données (26 ex., 12 h) : 12.R1–R3, 12.11–33
+- **12** Préparation des données (27 ex., 12 h) : 12.R1–R3, 12.11–33 · 12.34 (facultatif)
   - corrigés à lire : 12.1–2, 12.4, 12.7
 - **13** Classifieurs (27 ex., 17 h) : 13.R1–R3, 13.12–32, 13.34–36
   - corrigés à lire : 13.1, 13.3–8
