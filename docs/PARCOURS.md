@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2031 | 653 h | 0 (0,0 h) | 99 h | 92 h | **844 h** |
-| [Parcours rapide](#rapide) | 1313 | 320 h | 58 (7,3 h) | 85 h | 92 h | **505 h** |
-| [Parcours orienté maths](#maths) | 815 | 307 h | 9 (0,4 h) | 99 h | 92 h | **499 h** |
-| [Parcours orienté code](#code) | 892 | 455 h | 186 (19 h) | 99 h | 92 h | **665 h** |
+| [Parcours complet](#complet) | 2032 | 652 h | 0 (0,0 h) | 95 h | 92 h | **839 h** |
+| [Parcours rapide](#rapide) | 1313 | 320 h | 58 (7,3 h) | 82 h | 92 h | **502 h** |
+| [Parcours orienté maths](#maths) | 816 | 307 h | 9 (0,4 h) | 95 h | 92 h | **495 h** |
+| [Parcours orienté code](#code) | 893 | 455 h | 186 (19 h) | 95 h | 92 h | **661 h** |
 
-À 10 h par semaine : complet ≈ 84 semaines, rapide ≈ 51 semaines.
+À 10 h par semaine : complet ≈ 84 semaines, rapide ≈ 50 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2031 exercices, 653 h d'exercices, ≈ 844 h au total.**
+**2032 exercices, 652 h d'exercices, ≈ 839 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -63,7 +63,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 - **17** Fonctions d'activation (43 ex., 11 h) : 17.Q1–Q6, 17.Q8–Q12, 17.R1–R3, 17.1–4, 17.6–24, 17.E1–E4 · 17.Q7 (facultatif), 17.5 (facultatif)
 - **18** Rétropropagation (50 ex., 18 h) : 18.Q1–Q12, 18.R1–R3, 18.1–30, 18.E1–E5
 - **19** Optimiseurs (48 ex., 14 h) : 19.Q1–Q12, 19.R1–R3, 19.1–28, 19.E1–E5
-- **20** Deep learning et premiers pas en PyTorch (51 ex., 18 h) : 20.Q1–Q12, 20.R1–R3, 20.1–31, 20.E1–E5
+- **20** Deep learning et premiers pas en PyTorch (52 ex., 18 h) : 20.Q1–Q12, 20.R1–R3, 20.1–5, 20.7–20, 20.22–32, 20.E1–E5 · 20.6 (facultatif), 20.21 (facultatif)
 - **CP4** Checkpoint IV — Réseaux de neurones (14 ex., 1,9 h) : CP4.1–14
 
 ### Partie V · Architectures
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1313 exercices, 320 h d'exercices, ≈ 505 h au total.**
+**1313 exercices, 320 h d'exercices, ≈ 502 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -212,7 +212,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**815 exercices, 307 h d'exercices, ≈ 499 h au total.**
+**816 exercices, 307 h d'exercices, ≈ 495 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -255,7 +255,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 - **18** Rétropropagation (20 ex., 8,9 h) : 18.R1, 18.1–9, 18.11–12, 18.14–16, 18.18, 18.22, 18.26–27, 18.30
   - corrigés à lire : 18.Q8
 - **19** Optimiseurs (18 ex., 6,7 h) : 19.Q6, 19.R1, 19.1–9, 19.12, 19.16–19, 19.23, 19.26
-- **20** Deep learning et premiers pas en PyTorch (18 ex., 8,2 h) : 20.1, 20.3–9, 20.12–13, 20.15–19, 20.22–23, 20.25
+- **20** Deep learning et premiers pas en PyTorch (19 ex., 8,3 h) : 20.1, 20.3–5, 20.7–9, 20.12–13, 20.15–19, 20.22–23, 20.25, 20.32 · 20.6 (facultatif)
   - corrigés à lire : 20.Q11
 - **CP4** Checkpoint IV — Réseaux de neurones (14 ex., 1,9 h) : CP4.1–14
 
@@ -299,7 +299,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**892 exercices, 455 h d'exercices, ≈ 665 h au total.**
+**893 exercices, 455 h d'exercices, ≈ 661 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -360,7 +360,7 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
   - corrigés à lire : 18.4
 - **19** Optimiseurs (15 ex., 8,2 h) : 19.13–22, 19.24–28
   - corrigés à lire : 19.1–2
-- **20** Deep learning et premiers pas en PyTorch (18 ex., 12 h) : 20.13–24, 20.26–31
+- **20** Deep learning et premiers pas en PyTorch (19 ex., 12 h) : 20.13–20, 20.22–24, 20.26–32 · 20.21 (facultatif)
   - corrigés à lire : 20.1
 - **CP4** Checkpoint IV — Réseaux de neurones (14 ex., 1,9 h) : CP4.1–14
 

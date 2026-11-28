@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2031 exercices** · **≈ 844 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2032 exercices** · **≈ 839 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -58,7 +58,7 @@
 | [17](#ch-17) | Fonctions d'activation | V1 ch. 17 | 43 | 13 h | 1 | `nn/activations` |
 | [18](#ch-18) | Rétropropagation | V1 ch. 18 | 50 | 19 h | 2 | `nn/backward`, `autograd_mini` |
 | [19](#ch-19) | Optimiseurs | V1 ch. 19 | 48 | 16 h | 2 | `optim` |
-| [20](#ch-20) | Deep learning et premiers pas en PyTorch | V2 ch. 20 | 51 | 24 h | 2 | `nn/regularization` |
+| [20](#ch-20) | Deep learning et premiers pas en PyTorch | V2 ch. 20 | 52 | 20 h | 2 | `nn/regularization` |
 | [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 14 | 11 h |  | — |
 | [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 29 h | 2 | `conv` |
 | [22](#ch-22) | Réseaux récurrents (RNN, LSTM, GRU) | V2 ch. 22 | 49 | 23 h | 2 | `rnn`, `sequences` |
@@ -91,21 +91,21 @@
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 93 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
-| IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **247** | 96 h |
+| IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **248** | 91 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2031** | **844 h** |
+| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2032** | **839 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2031 | 653 h | 844 h | 100 % |
-| Rapide | 1313 | 320 h | 505 h | 60 % |
-| Maths | 815 | 307 h | 499 h | 59 % |
-| Code | 892 | 455 h | 665 h | 79 % |
+| Complet | 2032 | 652 h | 839 h | 100 % |
+| Rapide | 1313 | 320 h | 502 h | 60 % |
+| Maths | 816 | 307 h | 495 h | 59 % |
+| Code | 893 | 455 h | 661 h | 79 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -302,30 +302,30 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 33–34 | 17 mai 2027 → 30 mai 2027 | 17 · Fonctions d'activation | 13 h |
 | 34–36 | 24 mai 2027 → 13 juin 2027 | 18 · Rétropropagation | 19 h |
 | 36–37 | 7 juin 2027 → 20 juin 2027 | 19 · Optimiseurs | 16 h |
-| 37–40 | 14 juin 2027 → 11 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
-| 40–41 | 5 juil. 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 41–44 | 12 juil. 2027 → 8 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 44–46 | 2 août 2027 → 22 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
+| 37–39 | 14 juin 2027 → 4 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 20 h |
+| 39–41 | 28 juin 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 41–43 | 12 juil. 2027 → 1 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
+| 43–46 | 26 juil. 2027 → 22 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
 | 46–48 | 16 août 2027 → 5 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
 | 48–51 | 30 août 2027 → 26 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 51–53 | 20 sept. 2027 → 10 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 53–55 | 4 oct. 2027 → 24 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 55–59 | 18 oct. 2027 → 21 nov. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 59–61 | 15 nov. 2027 → 5 déc. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 61–63 | 29 nov. 2027 → 19 déc. 2027 | 28 · Applications créatives | 20 h |
-| 63–64 | 13 déc. 2027 → 26 déc. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 64–65 | 20 déc. 2027 → 2 janv. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 65–67 | 27 déc. 2027 → 16 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 67–69 | 10 janv. 2028 → 30 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 73–75 | 21 févr. 2028 → 12 mars 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 75–77 | 6 mars 2028 → 26 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 77–79 | 20 mars 2028 → 9 avr. 2028 | B7 · Du notebook à la production | 18 h |
-| 79–81 | 3 avr. 2028 → 23 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 81–85 | 17 avr. 2028 → 21 mai 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 51–52 | 20 sept. 2027 → 3 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 52–55 | 27 sept. 2027 → 24 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 58–60 | 8 nov. 2027 → 28 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 60–62 | 22 nov. 2027 → 12 déc. 2027 | 28 · Applications créatives | 20 h |
+| 62–63 | 6 déc. 2027 → 19 déc. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 63–64 | 13 déc. 2027 → 26 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 65–66 | 27 déc. 2027 → 9 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 66–68 | 3 janv. 2028 → 23 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 68–70 | 17 janv. 2028 → 6 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 72–75 | 14 févr. 2028 → 12 mars 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 75–76 | 6 mars 2028 → 19 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 76–78 | 13 mars 2028 → 2 avr. 2028 | B7 · Du notebook à la production | 18 h |
+| 78–80 | 27 mars 2028 → 16 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 80–84 | 10 avr. 2028 → 14 mai 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 85 (21 mai 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 84 (14 mai 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -3317,8 +3317,8 @@ Composition standard ; ⚖️ inclus (coût énergétique des recherches d'hyper
 | **Partie** | IV · Réseaux |
 | **Livre** | vol. 2, ch. 20 « Deep Learning », p. 872-926 |
 | **Dossier** | `chapitres/ch20_deep_learning/` |
-| **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 3 · 📦 7 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **24 h** (lecture 5,2 h, exercices 18 h, 28 flashcards 0,9 h) |
+| **Exercices** | 52 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 3 · 📦 7 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **20 h** (lecture 1,2 h, exercices 18 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 19, 17, 13 |
 | **Compétence 🛠️** | Sauvegarder et recharger un modèle (state_dict, checkpoint avec l'optimiseur) et garantir la reproductibilité |
@@ -3337,7 +3337,7 @@ Le chapitre rassemble les pièces : architecture d'un réseau profond, tenseurs,
 
 **Sections du livre couvertes** : 21 sections et sous-sections, toutes couvertes (§20.1 à §20.8 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,2 h) : 16 sections sur 21 ; sections laissées de côté : §20.3, §20.4, §20.4.5, §20.4.6, §20.4.7.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 16 sections sur 21 ; sections laissées de côté : §20.3, §20.4, §20.4.5, §20.4.6, §20.4.7.
 
 **Notions enseignées** : architecture d'un réseau profond ; tenseurs PyTorch ; autograd PyTorch ; nn.Module ; Dataset / DataLoader ; boucle d'entraînement PyTorch ; device (CPU/GPU) ; dropout ; batchnorm ; layer norm ; pénalité L2 et weight decay ; early stopping ; connexions résiduelles ; survey des couches (conv, pooling, RNN, utilitaires) ; modèle pré-entraîné torchvision ; sauvegarde et reproductibilité ; explicabilité et dérive
 
@@ -3359,18 +3359,18 @@ Le chapitre rassemble les pièces : architecture d'un réseau profond, tenseurs,
 | 20.Q10 | 🧠 | VGG16 : ce qu'il reconnaît et ce qu'il ignore | ★ | 3 | — | 02 | — | – | wb.check |
 | 20.Q11 | 🧠 | Construire un réseau profond : par où commencer ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 20.Q12 | 🧠 | Explication complète ou explication satisfaisante ? | ★ | 3 | — | 02 | — | R | wb.check |
-| 20.R1 | 🔁 | Que fait weight_decay dans AdamW ? | ★ | 5 | — | 02 | 19 | R | wb.check |
-| 20.R2 | 🔁 | Pourquoi calcule-t-on la loss à partir des logits ? | ★ | 5 | — | 02 | 17 | R | wb.check |
+| 20.R1 | 🔁 | Le weight decay d'AdamW, et où va ε | ★ | 5 | — | 02 | 19 | R | wb.check |
+| 20.R2 | 🔁 | La loss sur les logits, et la dérivée d'une sigmoïde | ★ | 5 | — | 02 | 17 | R | wb.check |
 | 20.R3 | 🔁 | Limiter l'overfitting d'un arbre, et l'équivalent pour un réseau | ★ | 5 | — | 02 | 13 | R | wb.check |
 | 20.1 | ✏️ | Suivre la forme d'un tenseur couche après couche | ★ | 15 | — | 02 | 0A, 16 | RM | wb.check |
 | 20.2 | ✏️ | Dimensionner la couche de sortie et choisir la loss | ★ | 10 | — | 02 | 17, 18 | R | wb.check |
 | 20.3 | ✏️ | Dropout inversé à la main | ★★ | 15 | — | 02 | 2 | RM | wb.check |
 | 20.4 | ✏️ | Batchnorm à la main sur un mini-batch de quatre exemples | ★★ | 20 | — | 02 | 12, 19 | M | wb.check |
 | 20.5 | ∂ | Dropout : espérance, sous-réseaux et règle du test | ★★ | 20 | — | 02 | 20.3 | M | manual |
-| 20.6 | ✏️ | Compter les 138 millions de paramètres de VGG16 | ★★ | 20 | — | 02 | 16 | M | wb.check |
+| 20.6 | ✏️ | Compter les 138 millions de paramètres de VGG16 (facultatif) | ★★ | 20 | — | 02 | 16 | M | wb.check |
 | 20.7 | ✏️ | Connexion résiduelle et layer norm à la main | ★★ | 20 | — | 02 | 18 | M | wb.check |
 | 20.8 | ∂ | Le gradient de la batchnorm | ★★★ | 40 | — | 02 | 20.4, 18 | M | manual |
-| 20.9 | 🧮 | Fermi : entraîner VGG16 sur ImageNet chez soi ? | ★★ | 20 | — | 02 | 20.6, 18 | M | wb.check |
+| 20.9 | 🧮 | Fermi : entraîner VGG16 sur ImageNet chez soi ? | ★★ | 20 | — | 02 | 16, 18 | M | wb.check |
 | 20.10 | 🗣️ | Agents, superviseurs, directeur : expliquer l'apprentissage hiérarchique | ★ | 10 | — | 02 | — | R | manual |
 | 20.11 | ⚖️ | Refus de prêt automatisé : explication, dérive et biais | ★★★ | 40 | — | 02 | 3 | R | manual |
 | 20.12 | 📄 | Ioffe et Szegedy (2015), puis Santurkar et coll. (2018) : lecture critique | ★★★ | 45 | — | 02 | 20.4 | M | manual |
@@ -3382,7 +3382,7 @@ Le chapitre rassemble les pièces : architecture d'un réseau profond, tenseurs,
 | 20.18 | 📦 | Écrire sa classe nn.Module et compter ses paramètres | ★★ | 25 | MNIST | 03 | 20.15, 16 | RMC | wb.check |
 | 20.19 | 📦 | Dataset et DataLoader : MNIST en mini-batches | ★★ | 25 | MNIST | 03 | 20.13, 0A | RMC | wb.check |
 | 20.20 | 📦 | Zoo des couches : convolution, pooling, récurrente, utilitaires, bruit | ★★ | 30 | MNIST | 03 | 20.14, 20.18 | C | manual |
-| 20.21 | 🎨 | Reproduire la figure 20.17 : le plan de VGG16 couche par couche | ★★ | 30 | — | 03 | 20.18 | C | wb.check |
+| 20.21 | 🎨 | Le plan de VGG16 couche par couche (facultatif) | ★★ | 30 | — | 03 | 20.18 | C | wb.check |
 | 20.22 | 🔨 | batchnorm_forward et batchnorm_backward | ★★★ | 75 | synth | 03 | 18 | RMC | pytest |
 | 20.23 | 📦 | La boucle d'entraînement PyTorch complète sur MNIST | ★★★ | 45 | MNIST | 03 | 20.18, 20.19, 19 | RMC | wb.check |
 | 20.24 | 🐛 | Chasse aux bugs PyTorch : cinq erreurs classiques | ★★ | 30 | MNIST | 03 | 20.23 | RC | manual |
@@ -3393,6 +3393,7 @@ Le chapitre rassemble les pièces : architecture d'un réseau profond, tenseurs,
 | 20.29 | 🔬 | Ablation : qu'est-ce qui retarde l'overfitting ? | ★★★ | 60 | Fashion-MNIST | 03 | 20.28 | C | manual |
 | 20.30 | 🔬 | Un réseau de 30 couches : connexions résiduelles et layer norm | ★★★ | 45 | MNIST | 03 | 20.23 | C | manual |
 | 20.31 | 🏆 | Défi Fashion-MNIST : au moins 90 % avec un MLP de 300 k paramètres au plus | ★★★★ | 120 | Fashion-MNIST | 03 | 20.28 | C | manual |
+| 20.32 | 🔬 | Regarder les gradients couche par couche : ReLU contre sigmoïdes | ★★ | 25 | MNIST | 03 | 20.23, 17 | MC | wb.check |
 | 20.E1 | 💼 | Dropout : fonctionnement, et ce que change model.eval() | ★★ | 10 | — | 02 | 20.3, 20.28 | R | manual |
 | 20.E2 | 💼 | Batchnorm ou layer norm : différences et usages | ★★ | 10 | — | 02 | 20.Q6, 20.28 | R | manual |
 | 20.E3 | 💼 | Décrire une boucle d'entraînement PyTorch, étape par étape | ★★ | 10 | — | 02 | 20.23 | R | manual |
@@ -6091,7 +6092,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 20.3.2 | &nbsp;&nbsp;Output Layer | 20.Q3, 20.2, 20.23 |
 | 20.4 | Deep Learning Layer Survey | 20.Q4 |
 | 20.4.1 | &nbsp;&nbsp;Fully-Connected Layer | 20.Q4, 20.15, 20.18 |
-| 20.4.2 | &nbsp;&nbsp;Activation Functions | 20.Q4, 20.R2, 20.18 |
+| 20.4.2 | &nbsp;&nbsp;Activation Functions | 20.Q4, 20.R2, 20.18, 20.32 |
 | 20.4.3 | &nbsp;&nbsp;Dropout | 20.Q5, 20.R1, 20.R3, 20.3, 20.5, 20.16, 20.24–25, 20.28–29, 20.E1 |
 | 20.4.4 | &nbsp;&nbsp;Batch Normalization | 20.Q6, 20.4, 20.8, 20.12, 20.22, 20.24, 20.28–29, 20.E2 |
 | 20.4.5 | &nbsp;&nbsp;Convolution | 20.Q7, 20.6, 20.20 |
@@ -6101,7 +6102,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 20.5 | Layer and Symbol Summary | 20.Q9, 20.1, 20.14, 20.20–21 |
 | 20.6 | Some Examples | 20.Q10, 20.6, 20.9, 20.18, 20.21, 20.26 |
 | 20.7 | Building A Deep Learner | 20.Q11, 20.9, 20.17, 20.19, 20.23–25, 20.27–28, 20.31, 20.E3 |
-| 20.7.1 | &nbsp;&nbsp;Getting Started | 20.Q11, 20.7, 20.23, 20.29–31, 20.E4–E5 |
+| 20.7.1 | &nbsp;&nbsp;Getting Started | 20.Q11, 20.7, 20.23, 20.29–32, 20.E4–E5 |
 | 20.8 | Interpreting Results | 20.Q12, 20.10–11, 20.26 |
 | 20.8.1 | &nbsp;&nbsp;Satisfactory Explainability | 20.Q12, 20.11 |
 
