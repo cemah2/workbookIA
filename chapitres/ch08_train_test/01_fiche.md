@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 8 « Training and Testing », p. 310-336 (§8.1 à §8.6) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 16 h : lecture ≈ 2,6 h (fiche ≈ 60 min à 125 mots/min, le reste pour les 27 pages du volume si tu les lis), exercices ≈ 12,7 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
+| **Temps total estimé** | ≈ 16 h : lecture ≈ 2,8 h (fiche ≈ 65 min à 125 mots/min, le reste pour les 27 pages du volume si tu les lis), exercices ≈ 13 h, 19 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
 | **Prérequis** | 0A (classes Python, `rng.permutation`, pytest) · 0B (polynômes, sommes) · ch. 1 (généralisation, hyperparamètre, apprentissage supervisé) · ch. 2 (moyenne, écart-type, loi de Bernoulli, tirage sans remise, bootstrap, erreur type) · ch. 3 (accuracy, matrice de confusion) · ch. 5 (descente de gradient) · ch. 7 (centroïde le plus proche, plus proche voisin, seuil de moindre coût) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `model_selection.py` : `train_test_split` (8.13), `kfold_indices` (8.14), `stratified_kfold_indices` (8.21), `clone` et `cross_val_score` (8.22). Tous les chapitres suivants évaluent leurs modèles avec ces fonctions ; le MP2 utilise `kfold_indices` et `clone` |
@@ -127,7 +127,7 @@ Ce qui compte, c'est la performance du modèle une fois **déployé**, sur des d
 
 Aucune formule ne lit la performance future dans les paramètres d'un modèle : il faut la **mesurer**, sur des données nouvelles. C'est l'objet du jeu de test.
 
-> 🕰️ **Mise à jour (2026) — la légende du détecteur de chars** — **En 2018 :** l'histoire du détecteur de chars (chars photographiés par beau temps, forêts par temps couvert) se racontait comme un fait des années 1960. · **Aujourd'hui :** l'enquête de G. Branwen y voit une **légende urbaine** : son point de départ probable est une question hypothétique posée au début des années 1960 ; le phénomène, lui, est réel et étudié sous le nom d'**apprentissage de raccourcis** (Geirhos et coll., 2020), avec de nombreux cas documentés en imagerie médicale (⚖️ 8.9). · **Faut-il quand même l'apprendre ?** Oui : la leçon est juste, seule l'anecdote est douteuse ; cite plutôt un cas documenté en entretien. · *Sources :* repliées ci-dessous.
+> 🕰️ **Mise à jour (2026) — la légende du détecteur de chars** — **En 2018 :** l'histoire du détecteur de chars (chars photographiés au soleil, forêts sous les nuages) passait pour un fait. · **Aujourd'hui :** l'enquête de G. Branwen y voit une **légende urbaine** : son point de départ probable est une question hypothétique posée au début des années 1960 ; le phénomène, lui, est réel et étudié sous le nom d'**apprentissage de raccourcis** (Geirhos et coll., 2020), avec des cas documentés en imagerie médicale (⚖️ 8.9). · **Faut-il quand même l'apprendre ?** Oui : la leçon est juste, seule l'anecdote est douteuse ; cite plutôt un cas documenté en entretien. · *Sources :* repliées ci-dessous.
 >
 > <details><summary>Les détails, et les sources</summary>
 >
@@ -212,11 +212,11 @@ Les six formes, numérotées comme sur la figure :
 
 > ⚠️ **Piège classique — « le test déçoit : on réentraîne et on reteste »** — Une fois, c'est raisonnable ; dix fois, c'est se servir du test comme d'un jeu de validation : chaque retour est une décision prise en le regardant, et le dernier score devient optimiste. Garde une trace du nombre de fois où tu as consulté le test, et réserve si possible un **nouveau** jeu de test pour l'évaluation finale.
 
-> 🕰️ **Mise à jour (2026) — la taxonomie des fuites** — **En 2018 :** la fuite se définissait comme le fait d'apprendre du test, y compris de ses statistiques. · **Aujourd'hui :** S. Kapoor et A. Narayanan ont recensé en 2023 des fuites dans 294 articles de 17 disciplines (648 articles dans 30 disciplines dans leur liste de mai 2024) et les classent en trois familles : séparation imparfaite entre entraînement et test, features illégitimes, test hors de la distribution qui intéresse (📄 8.10). scikit-learn en fait une règle : jamais de `fit` sur le test, et un `Pipeline` pour réajuster chaque étape dans chaque fold (ch. 12 et 15). · **Faut-il quand même l'apprendre ?** Oui : c'est l'erreur qui invalide le plus de résultats publiés. · *Sources :* repliées ci-dessous.
+> 🕰️ **Mise à jour (2026) — la taxonomie des fuites** — **En 2018 :** la fuite se définissait comme le fait d'apprendre du test, y compris de ses statistiques. · **Aujourd'hui :** S. Kapoor et A. Narayanan ont recensé en 2023 des fuites dans 294 articles de 17 disciplines, et les classent en trois familles : séparation imparfaite entre entraînement et test, features illégitimes, test hors de la distribution qui intéresse (📄 8.10). Règle de scikit-learn : jamais de `fit` sur le test, et un `Pipeline` pour tout réajuster dans chaque fold (ch. 12 et 15). · **Faut-il quand même l'apprendre ?** Oui : c'est l'erreur qui invalide le plus de résultats publiés. · *Sources :* repliées ci-dessous.
 >
 > <details><summary>Les sources</summary>
 >
-> [S. Kapoor et A. Narayanan, « Leakage and the reproducibility crisis in machine-learning-based science », *Patterns* 4 (9), 100804, 2023](https://doi.org/10.1016/j.patter.2023.100804) et [leur liste mise à jour](https://reproducible.cs.princeton.edu/) : huit types de fuites dans les trois familles ; [scikit-learn 1.6, « Common pitfalls and recommended practices »](https://scikit-learn.org/1.6/common_pitfalls.html).
+> [S. Kapoor et A. Narayanan, « Leakage and the reproducibility crisis in machine-learning-based science », *Patterns* 4 (9), 100804, 2023](https://doi.org/10.1016/j.patter.2023.100804) et [leur liste mise à jour](https://reproducible.cs.princeton.edu/) (648 articles dans 30 disciplines en mai 2024) : huit types de fuites dans les trois familles ; [scikit-learn 1.6, « Common pitfalls and recommended practices »](https://scikit-learn.org/1.6/common_pitfalls.html).
 >
 > </details>
 
@@ -357,7 +357,7 @@ Tous les découpages précédents tirent les exemples au hasard, ce qui suppose 
 
 *À regarder : en (a), chaque groupe coloré a des membres orange et bleus au même tour ; en (b), un groupe entier valide à la fois ; en (c), l'orange est toujours à droite du bleu.*
 
-> 🕰️ **Mise à jour (2026) — les découpeurs de scikit-learn** — **En 2018 :** on découpait au hasard, en évoquant seulement des algorithmes « plus sophistiqués » pour garder chaque jeu représentatif. · **Aujourd'hui :** `sklearn.model_selection` propose un découpeur par structure de données : `KFold`, `StratifiedKFold`, `GroupKFold`, `StratifiedGroupKFold`, `TimeSeriesSplit` (avec `gap`), `RepeatedKFold`. Attention : avec un entier `cv`, `cross_val_score` de scikit-learn utilise `StratifiedKFold` pour un classifieur, **sans mélanger** ; ta `cross_val_score` utilise toujours `kfold_indices` sans mélange. · **Faut-il quand même l'apprendre ?** Oui : avant de découper, se demander si les exemples sont vraiment indépendants est l'un des réflexes les plus utiles du chapitre. · *Sources :* repliées ci-dessous.
+> 🕰️ **Mise à jour (2026) — les découpeurs de scikit-learn** — **En 2018 :** on découpait au hasard, en évoquant seulement des algorithmes « plus sophistiqués » pour garder chaque jeu représentatif. · **Aujourd'hui :** `sklearn.model_selection` propose un découpeur par structure de données : `StratifiedKFold`, `GroupKFold`, `StratifiedGroupKFold`, `TimeSeriesSplit` (avec `gap`), `RepeatedKFold`. Avec `cv=5`, le `cross_val_score` de scikit-learn prend `StratifiedKFold` pour un classifieur, et le tien `kfold_indices`. · **Faut-il quand même l'apprendre ?** Oui : avant de découper, se demander si les exemples sont vraiment indépendants est l'un des réflexes les plus utiles du chapitre. · *Sources :* repliées ci-dessous.
 >
 > <details><summary>Les détails, et les sources</summary>
 >

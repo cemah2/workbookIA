@@ -951,6 +951,8 @@ EXPERIMENT_17 = r'''with wb.attempt("8.17"):
         share_chosen_17 = np.mean(rows_17[:, 0] > rows_17[:, 1])
         share_fixed_17 = np.mean(rows_17[:, 2] > rows_17[:, 3])
         median_gap_17 = float(np.median(rows_17[:, 1]) - np.median(rows_17[:, 3]))   # chosen degree − degree 1, test
+        medians_17 = (f"R² de test médian {fr(np.median(rows_17[:, 1]))} (degré retenu) contre "
+                      f"{fr(np.median(rows_17[:, 3]))} (degré 1)")
         print(f"validation R² above test R²: chosen degree {share_chosen_17:.0%} of the repetitions, degree 1 {share_fixed_17:.0%}")
         print(f"medians: chosen degree, validation {np.median(rows_17[:, 0]):.3f} and test {np.median(rows_17[:, 1]):.3f}; "
               f"degree 1, validation {np.median(rows_17[:, 2]):.3f} and test {np.median(rows_17[:, 3]):.3f}")
@@ -1332,9 +1334,11 @@ wb.record("8.17b", fixed_17, mistakes={"un degré fixé d'avance n'a profité d'
 wb.record("8.17c", helps_17, mistakes={"sur 20 districts, le meilleur score de validation est surtout le plus chanceux : le degré retenu est-il vraiment meilleur ?": True})''',
        after=[("code", guarded(EXPERIMENT_17, ["chosen_17", "fixed_17", "helps_17"],
                                "⏳ Ex 8.17 : écris d'abord tes trois prédictions, puis relance cette cellule.",
-                               measured={"chosen_17": ("share_chosen_17", "lambda v: bool(v > 0.5)", 'unit="%"'),
-                                         "fixed_17": ("share_fixed_17", "lambda v: bool(0.4 <= v <= 0.6)", 'unit="%"'),
-                                         "helps_17": ("median_gap_17", "lambda v: bool(v > 0)")})),
+                               measured={"chosen_17": ("share_chosen_17", 'lambda v: "vrai" if v > 0.5 else "faux"',
+                                                       'unit="%"'),
+                                         "fixed_17": ("share_fixed_17", 'lambda v: "vrai" if 0.4 <= v <= 0.6 else "faux"',
+                                                      'unit="%"'),
+                                         "helps_17": ("medians_17", '"vrai" if median_gap_17 > 0 else "faux"')})),
               ("md", ("**À manipuler, une fois l'expérience faite : l'optimisme du meilleur de K réglages.** K réglages "
                      "ont **tous** la même accuracy réelle, 0,75 ; on garde celui dont le score de validation est le "
                      "plus haut. Fais glisser `K` (le nombre de réglages essayés), puis `n_val` (la taille du jeu de "
@@ -2002,7 +2006,7 @@ CHECK_27 = r'''with wb.attempt("8.27"):
                     (not result_27["choice"][1], "les mesures ne sont pas standardisées : la masse, en grammes, écrase "
                                                  "les autres pour un centroïde ou un plus proche voisin.")]
         challenge_report("8.27", "accuracy sur le test du ch. 1 :", result_27["test"], 0.90, digits=2,
-                         train=train_27, val=result_27["test"], hints=leads_27, see="8.12, 8.21, 8.22")
+                         hints=leads_27, see="8.12, 8.21, 8.22")
         challenge_report("8.27", "accuracy moyenne de ta méthode sur 20 autres découpages :", result_27["others"], 0.86,
                          hints=["une méthode qui tient choisit sur la validation croisée de chaque découpage, sans "
                                 "rien fixer d'après le test du ch. 1."])'''
@@ -2119,8 +2123,8 @@ RECORD_28 = "\n".join([
     'wb.record("8.28e", line_28e, why="repérer un groupe (un patient) coupé en deux par une k-fold mélangée", '
     + _others_28(2, 4, "la ligne {line} n'est pas la coupable : qui décide de quels scanners vont ensemble dans un fold ?",
                  {0: "il y a une fuite : les 4 scanners d'un patient peuvent-ils finir des deux côtés ?",
-                  3: "la ligne 3 ne fait qu'utiliser le découpeur ; c'est son choix, à la ligne 2, qui coupe les patients "
-                     "en deux (il fallait GroupKFold et groups=patient)"}) + ")",
+                  3: "la ligne 3 ne fait qu'appliquer un découpeur : la fuite vient du choix de ce découpeur, qui ignore "
+                     "à quel patient appartient chaque scanner"}) + ")",
     'wb.record("8.28f", line_28f, why="repérer une feature connue seulement après la prédiction", '
     + _others_28(3, 7, "la ligne {line} n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?",
                  {0: "il y a une fuite : chaque feature est-elle connue au moment où l'on doit prédire ?",
@@ -2136,7 +2140,7 @@ PART_D = Part("D", "Fuites, comparaisons honnêtes et défi",
     Ex("8.28", "🔬", 2, 20, "Le détective des fuites : six extraits de code",
        "reconnaître une fuite de données dans du vrai code, et désigner la ligne coupable.",
        "Ex 8.3 · fiche §8.3 (la radiographie des six fuites), §8.5.2 (données dépendantes)", tracks="C",
-       body=r"""Échauffement avant 8.24. Six extraits de code, de 4 à 7 lignes, écrits avec les outils de scikit-learn (`StandardScaler` apprend une moyenne et un écart-type dans `fit`, puis les applique dans `transform` ; `fit_transform` fait les deux sur les mêmes lignes). Ils ne s'exécutent pas : lis-les. Pour chacun, donne le **numéro de la ligne coupable** s'il contient une fuite de données, ou `0` s'il n'en contient pas. La coupable est la ligne où l'information du test (ou du futur) entre dans ce qui construit le modèle.
+       body=r"""À faire avant 8.24, pour t'exercer. Six extraits de code, de 4 à 7 lignes, écrits avec les outils de scikit-learn (`StandardScaler` apprend une moyenne et un écart-type dans `fit`, puis les applique dans `transform` ; `fit_transform` fait les deux sur les mêmes lignes). Ils ne s'exécutent pas : lis-les. Pour chacun, donne le **numéro de la ligne coupable** s'il contient une fuite de données, ou `0` s'il n'en contient pas. La coupable est la ligne où l'information du test (ou du futur) entre dans ce qui construit le modèle.
 
 """ + EXTRACTS_28 + r"""
 

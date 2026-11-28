@@ -219,6 +219,8 @@
    "title": "Connectome et émulation du cerveau : vrai ou faux justifié",
    "stars": 1,
    "minutes": 4,
+   "optional": true,
+   "optional_why": "fusionné dans Q7 (le connectome) ; le reste porte sur l'encadré replié « Pour la culture »",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -288,7 +290,7 @@
   {
    "id": "10.Q7",
    "type": "🧠",
-   "title": "Mark I, Minsky-Papert, renaissance : la chronologie",
+   "title": "Connectome, Mark I, Minsky-Papert, renaissance : l'histoire en bref",
    "stars": 1,
    "minutes": 3,
    "gpu": false,
@@ -296,6 +298,7 @@
    "file": "02",
    "prereq": [],
    "covers": [
+    "10.2",
     "10.3.2"
    ],
    "tracks": [
@@ -384,7 +387,7 @@
   {
    "id": "10.R3",
    "type": "🔁",
-   "title": "Matrice de confusion et accuracy d'un classifieur binaire",
+   "title": "Matrice de confusion, accuracy et sens du seuil d'un classifieur binaire",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -533,6 +536,8 @@
    "title": "Le théorème de convergence du perceptron, guidé pas à pas",
    "stars": 3,
    "minutes": 45,
+   "optional": true,
+   "optional_why": "preuve hors du besoin pratique ; l'énoncé, la figure de la marge et la preuve repliée de la fiche suffisent",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -609,6 +614,8 @@
    "title": "Rosenblatt (1958) : le perceptron dans le texte",
    "stars": 2,
    "minutes": 30,
+   "optional": true,
+   "optional_why": "lecture historique ; le cœur du chapitre est « un neurone = une droite », et son histoire est repliée",
    "gpu": false,
    "thread": "—",
    "file": "02",
@@ -665,7 +672,7 @@
     "rapide",
     "code"
    ],
-   "check": "manual"
+   "check": "wb.check"
   },
   {
    "id": "10.14",
@@ -754,7 +761,7 @@
     "code",
     "maths"
    ],
-   "check": "manual"
+   "check": "wb.check"
   },
   {
    "id": "10.18",
@@ -874,8 +881,7 @@
    "thread": "synth",
    "file": "03",
    "prereq": [
-    "10.21",
-    "10.7"
+    "10.21"
    ],
    "covers": [
     "10.3.2"

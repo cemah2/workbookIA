@@ -17,12 +17,12 @@ Relis le §8.2 de la fiche : le pseudo-code de la boucle et le rôle de l'optimi
 </details>
 <details><summary>Indice 2</summary>
 
-Pour a), que fait la boucle simplifiée du livre quand la prédiction et le label coïncident ? Pour b), de quoi a-t-on besoin pour savoir dans quel sens corriger ? Pour c), regarde le flux de test sur la figure du §8.3 de la fiche. Pour d), calcule la log loss du ch. 6 pour un e-mail bien classé avec une confiance de 0,6.
+Pour a), que fait la boucle simplifiée de l'énoncé quand la prédiction et le label coïncident ? Pour b), de quoi a-t-on besoin pour savoir dans quel sens corriger ? Pour c), regarde le flux de test sur la figure du §8.3 de la fiche. Pour d), calcule la log loss du ch. 6 pour un e-mail bien classé avec une confiance de 0,6.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Dans la boucle simplifiée du livre, seule une erreur déclenche une correction : quand la prédiction est juste, on passe à l'e-mail suivant sans rien changer. C'est B. b) Relis la phrase de la fiche (§8.2) sur ce dont l'optimiseur a besoin : combien d'ingrédients cite-t-elle ? Garde la proposition qui les contient tous. c) Suis le flux de test sur la figure du §8.3 de la fiche : l'erreur remonte-t-elle vers l'optimiseur, ou sert-elle seulement à compter ? d) Calcule la log loss $-\ln 0{,}6$ d'un e-mail bien classé avec une confiance de 0,6 : est-elle nulle ? Tant qu'une loss n'a pas atteint son minimum, que fait la descente de gradient (ch. 5) ?
+a) Dans la boucle simplifiée de l'énoncé, seule une erreur déclenche une correction : quand la prédiction est juste, on passe à l'e-mail suivant sans rien changer. C'est B. b) Relis la phrase de la fiche (§8.2) sur ce dont l'optimiseur a besoin : combien d'ingrédients cite-t-elle ? Garde la proposition qui les contient tous. c) Suis le flux de test sur la figure du §8.3 de la fiche : l'erreur remonte-t-elle vers l'optimiseur, ou sert-elle seulement à compter ? d) Calcule la log loss $-\ln 0{,}6$ d'un e-mail bien classé avec une confiance de 0,6 : est-elle nulle ? Tant qu'une loss n'a pas atteint son minimum, que fait la descente de gradient (ch. 5) ?
 
 </details>
 
@@ -246,21 +246,21 @@ a) $w_0 x - y = 0{,}5 \times 2 - 3 = -2$, donc $L(w_0) = (-2)^2 = 4$. b) Reporte
 
 </details>
 
-### 8.R3 — Ch. 1 : généralisation, définition et exemple
+### 8.R3 — Ch. 7 : le seuil de moindre coût, sa valeur et son jeu
 
 <details><summary>Indice 1</summary>
 
-Relis la définition de la généralisation au ch. 1 (§1.2 de la fiche) et l'exercice 1.14 (le mémoriseur).
+Relis l'encadré 🧮 du ch. 7 sur le seuil qui minimise le coût moyen (§7.2.1), puis l'encadré 💼 de la section 8.4 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pense à deux modèles des ch. 1 et 7 sur les manchots : l'un apprend une règle (des centroïdes), l'autre retient les manchots qu'il a vus.
+a) Le seuil compare le coût d'un faux positif à la somme des deux coûts. b) Que devient la région « positif » quand le seuil baisse ? Une fraude déjà détectée peut-elle cesser de l'être ? c) Le seuil est-il appris par `fit`, ou choisi en comparant plusieurs valeurs ? Dans ce second cas, sur quel jeu compare-t-on des réglages ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-Ta définition doit dire sur quels exemples on juge le modèle (ceux qu'il a vus, ou d'autres ?) et d'où viennent ces exemples. Pour l'exemple, compare le mémoriseur du ch. 1 (1.14) à un modèle qui résume les manchots en quelques nombres ou en quelques règles (le centroïde le plus proche du ch. 7, l'arbre de décision du ch. 1) : que fait chacun sur ses manchots d'entraînement, puis sur un manchot qu'il n'a jamais vu ? Pour la mesure, il te faut deux accuracies, calculées sur deux jeux différents : lesquels, et que regardes-tu entre elles ?
+a) $t^* = C_{FP} / (C_{FP} + C_{FN})$, avec $C_{FP} = 2$ (bloquer une transaction honnête) et $C_{FN} = 8$ (laisser passer une fraude) : fais le calcul, en vérifiant que le coût du faux positif est au numérateur. b) Le recall est la part des fraudes détectées : écris-le comme « fraudes au-dessus du seuil / toutes les fraudes », et regarde comment le numérateur change quand le seuil descend. c) Applique le critère de la section 8.4 de la fiche : un choix entre plusieurs valeurs se fait sur le jeu qui sert à choisir, ni sur celui qui sert à apprendre, ni sur celui qui sert à estimer. d) Relis « Pourquoi ne pas annoncer le score de validation du gagnant ? » en remplaçant les réglages par des seuils.
 
 </details>
 
@@ -402,7 +402,7 @@ a) Le trait de la boîte de C, vers 0,89, est au-dessus de ceux de B et de A : c
 
 <details><summary>Indice 1</summary>
 
-Relis l'analogie de l'examen dans le livre (§8.3), puis le §8.4 de la fiche.
+Pense à un examen dont un élève aurait eu le sujet la veille : que mesure alors sa note ? Puis relis la règle d'or de la section 8.3 et la section 8.4 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -664,7 +664,7 @@ def kfold_indices(n_samples, n_splits=5, shuffle=False, rng=None):
 
 </details>
 
-### Ex 8.15 — Reproduire la figure 8.13 : la rotation des folds 🎨
+### Ex 8.15 — Dessiner la rotation des folds 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -897,29 +897,23 @@ def cross_val_score(estimator, X, y, cv=5, scoring=None):
 
 <details><summary>Indice 1</summary>
 
-Deux boucles sur les graines, de 0 à `n_repeats - 1` ; dans chacune, un découpage, puis un score.
+Lis `holdout_scores_23`, fournie : `cv_means_23` a la même structure, une boucle sur les graines de 0 à `n_repeats - 1` ; seul le découpage et le score changent.
 
 </details>
 <details><summary>Indice 2</summary>
 
-`mylearn.model_selection.train_test_split(X, y, test_size=0.25, rng=np.random.default_rng(seed))` renvoie quatre tableaux ; `NearestCentroid().fit(X_train, y_train).score(X_test, y_test)` donne l'accuracy. Pour la 5-fold : `kfold_indices(len(X), 5, shuffle=True, rng=np.random.default_rng(seed))`, puis la moyenne de `cross_val_score(NearestCentroid(), X, y, cv=folds)`.
+Dans la boucle : `folds = mylearn.model_selection.kfold_indices(len(X), 5, shuffle=True, rng=np.random.default_rng(seed))`, un **nouveau** générateur par graine ; puis la moyenne de `cross_val_score(NearestCentroid(), X, y, cv=folds)`, ta fonction de 8.22. Range les moyennes dans une liste, et renvoie-la en tableau NumPy.
 
 </details>
 <details><summary>Indice 3</summary>
 
 ```python
-def holdout_scores_23(X, y, n_repeats):
-    scores = []
-    for seed in range(n_repeats):
-        X_train, X_test, y_train, y_test = mylearn.model_selection.train_test_split(
-            X, y, test_size=0.25, rng=np.random.default_rng(seed))      # a NEW generator for each seed
-        # append the accuracy of NearestCentroid fitted on the training part and scored on the test part
-    # return the n_repeats accuracies as a NumPy array
-
-
 def cv_means_23(X, y, n_repeats):
-    # for each seed: folds = kfold_indices(len(X), 5, shuffle=True, rng=np.random.default_rng(seed)),
-    #     then the MEAN of the 5 scores of cross_val_score(NearestCentroid(), X, y, cv=folds)
+    means = []
+    for seed in range(n_repeats):
+        folds = mylearn.model_selection.kfold_indices(len(X), 5, shuffle=True,
+                                                      rng=np.random.default_rng(seed))   # a NEW generator per seed
+        # append the MEAN of the 5 scores of mylearn.model_selection.cross_val_score(NearestCentroid(), X, y, cv=folds)
     # return the n_repeats means as a NumPy array
 ```
 Le piège : la même graine à chaque répétition, ou une k-fold sans `shuffle=True` ; tous les découpages seraient alors identiques, et la dispersion mesurée nulle.
@@ -960,32 +954,22 @@ def honest_24():
 
 <details><summary>Indice 1</summary>
 
-La corrélation de Pearson du ch. 2 se calcule pour toutes les colonnes à la fois, avec des données centrées. Ensuite, les deux fonctions ne diffèrent que par l'endroit où `top_k_25` est appelée : avant la boucle, sur toutes les lignes, ou dans la boucle, sur les lignes d'entraînement.
+Lis `selected_before_25`, fournie : elle appelle `top_k_25` **avant** la validation croisée, sur toutes les lignes. La version honnête ne diffère que par l'endroit où `top_k_25` est appelée.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Centre `X` colonne par colonne, et `y` ; sur ces données centrées, $r_j = \frac{\sum_i x_{ij} y_i}{\sqrt{\sum_i x_{ij}^2 \, \sum_i y_i^2}}$, puis `np.argsort(-np.abs(r))[:k]`. `selected_before_25` : `top_k_25` sur tout, puis `cross_val_score(NearestCentroid(), X[:, columns], y, cv=5)`. `selected_inside_25` : dans la boucle sur `kfold_indices(len(X), 5)`, `top_k_25(X[train_idx], y[train_idx], k)`.
+Fais la boucle toi-même sur `kfold_indices(len(X), 5)` (sans mélange, comme le `cv=5` de la version fournie) : dans chaque tour, la sélection, l'entraînement et le score n'utilisent que les lignes qui conviennent. Pour les colonnes retenues : `X[train_idx][:, columns]`.
 
 </details>
 <details><summary>Indice 3</summary>
 
 ```python
-def top_k_25(X, y, k):
-    Xc, yc = X - X.mean(axis=0), y - y.mean()                              # centred data
-    r = Xc.T @ yc / np.sqrt((Xc ** 2).sum(axis=0) * (yc ** 2).sum())       # Pearson r of every column at once
-    # return the indices of the k largest |r|: np.argsort of -np.abs(r), the first k
-
-
-def selected_before_25(X, y, k):
-    # columns = top_k_25 on ALL the rows; then the mean of
-    # mylearn.model_selection.cross_val_score(NearestCentroid(), X[:, columns], y, cv=5), as a float
-
-
 def selected_inside_25(X, y, k):
-    # for train_idx, val_idx in mylearn.model_selection.kfold_indices(len(X), 5):
-    #     columns = top_k_25(X[train_idx], y[train_idx], k)      <- the selection sees the training part only
-    #     NearestCentroid fitted on X[train_idx][:, columns], scored on X[val_idx][:, columns]
+    scores = []
+    for train_idx, val_idx in mylearn.model_selection.kfold_indices(len(X), 5):
+        columns = top_k_25(X[train_idx], y[train_idx], k)      # the selection sees the training part only
+        # NearestCentroid fitted on X[train_idx][:, columns], y[train_idx]; append its score on the validation part
     # return the mean of the 5 scores, as a float
 ```
 
@@ -1051,5 +1035,23 @@ def choose_27(X_train, y_train):
     # return the candidate with the best mean (np.argmax)
 ```
 Attention : ne travaille qu'avec `X_train` et `y_train`, jamais avec `X_peng` ni `TRAIN_CH1` : `grade_27` relance ta fonction sur 20 autres découpages, où les manchots de test ne sont plus les mêmes.
+
+</details>
+
+### Ex 8.28 — Le détective des fuites : six extraits de code 🔬
+
+<details><summary>Indice 1</summary>
+
+Regarde la radiographie des six fuites (section 8.3 de la fiche) : pour chaque extrait, cherche une flèche qui remonte du test, ou du futur, vers ce qui construit le modèle.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Pour chaque ligne, trois questions : un calcul apprend-il quelque chose (`fit`, `fit_transform`, un score qui sert à choisir) ? Sur quelles lignes (toutes, l'entraînement, le test) ? Et chaque feature est-elle connue au moment où l'on doit prédire ? La coupable est la ligne où l'information entre, pas celle qui affiche le score.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) La ligne 3 appelle `fit_transform` sur `X` entier, avant le découpage de la ligne 4 : la moyenne et l'écart-type ont donc vu les futurs patients du test ; c'est la coupable, réponse 3. Pour les autres, pose le même critère : b) sur quelles lignes le scaler apprend-il ? c) sur quel jeu chaque valeur de `k` est-elle notée avant d'être gardée ? d) les features et le découpeur respectent-ils l'ordre du temps ? e) quelle ligne décide que deux scanners du même patient peuvent finir dans deux folds différents ? f) chacune des quatre features est-elle connue au moment de l'expédition ?
 
 </details>

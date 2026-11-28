@@ -16883,13 +16883,107 @@
       },
       "source": "chapitres/ch08_train_test/05_solutions.ipynb"
     },
+    "8.28a": {
+      "hash": "cea51f2c971a0a9129828867562ace2557256e112f54501316662dc91c2553dc",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "1506aeebf63d22c86c321ece7edf4b05141210661a112fada960d0a77fd82919": "la ligne 5 ne calcule rien à partir des données de test ; cherche le calcul qui voit toutes les lignes avant le découpage",
+        "1a5383fc84689b995fa081899f9a42940f450cc90e7911386ae8f882c1498dd4": "la ligne 6 ne calcule rien à partir des données de test ; cherche le calcul qui voit toutes les lignes avant le découpage",
+        "a91bf7c87afeac6ce195b84a2af426474d2e3bdebabff98f4858a6551a265f64": "il y a une fuite : la moyenne et l'écart-type de la standardisation viennent de quelles lignes ?",
+        "caf7cfd82a57d19ab2e7b2c317b1bed366bac6b9933d361239a15b38bbc26e60": "la ligne 1 ne calcule rien à partir des données de test ; cherche le calcul qui voit toutes les lignes avant le découpage",
+        "d2cfc7dfb5fe77260c5706bdd4ef64244d5c42a37051f16d5c69ef7e32cd30ba": "la ligne 2 crée le scaler sans rien calculer : la fuite est là où il apprend ses statistiques",
+        "ef050b591b72d37da2dd0d36c235a3bad2755dbc162458772c689f61c1a03825": "le découpage est honnête ; ce qui fuit a eu lieu juste avant lui"
+      },
+      "sign": 1,
+      "why": "repérer une standardisation ajustée sur toutes les lignes avant le découpage",
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.28b": {
+      "hash": "f2419d180830f8af1a640b03e8a422d18b715ace84c2e3eb8ebbe7db2b79f34c",
+      "kind": "int",
+      "magnitude": null,
+      "mistakes": {
+        "0c5950bf47192f2b1db0eb02113073b6d2bd48f7e2b60d0a40beb553665d167f": "la ligne 1 est honnête : le scaler n'apprend que sur X_tr, puis s'applique tel quel au test ; cet extrait ne fuit pas",
+        "167d56040155483cec72bb29ce238df4b57fa0cf87ad03a27d3eb971a15b7655": "la ligne 4 est honnête : le scaler n'apprend que sur X_tr, puis s'applique tel quel au test ; cet extrait ne fuit pas",
+        "6743b20966dc225e2d5d2043f96f682d758e258d00b6c4f8e9c7e0764da9f656": "la ligne 5 est honnête : le scaler n'apprend que sur X_tr, puis s'applique tel quel au test ; cet extrait ne fuit pas",
+        "cb316986f5ffc36ef11025f507256b34c273ee055ed36e6bb693eba407fd7a0c": "la ligne 3 est honnête : le scaler n'apprend que sur X_tr, puis s'applique tel quel au test ; cet extrait ne fuit pas",
+        "d8dd6a6fba0d1e4883f899592165b3e35910ed750abd7ed3c2756343ff748183": "la ligne 2 est honnête : le scaler n'apprend que sur X_tr, puis s'applique tel quel au test ; cet extrait ne fuit pas"
+      },
+      "sign": 0,
+      "why": "reconnaître une standardisation honnête, ajustée sur l'entraînement seul",
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.28c": {
+      "hash": "86c2e8b18c7e701bfcc5d952cc0399e766457fabcfeecca5aa2a03499703152b",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "258d05b5d90a9c2783d5decea67fb119691af36309dbdc8fe5157f5c09c8de92": "afficher ce score n'est que la conséquence : la fuite est là où les candidats sont notés",
+        "2c4f7b0912e4d19f86c219045400d03c250306bdbcc852b16e3a433832fc372d": "la ligne 6 n'est pas la coupable : sur quel jeu les candidats sont-ils notés ?",
+        "3004d7d332b7f4eb2dcda5b14244e875da32fcebf5ec7e55b692730b144d9f1c": "il y a une fuite : sur quel jeu chaque valeur de k est-elle notée, puis choisie ?",
+        "6bde76a499bf5700d4b368259aa935c04a9c38410b451d90d70ec16e0028f844": "la ligne 1 n'est pas la coupable : sur quel jeu les candidats sont-ils notés ?",
+        "8a83b9b1577dcb0867b8130d3330528c8dca02335ff54c4c5801ef2d3c64d758": "la ligne 2 n'est pas la coupable : sur quel jeu les candidats sont-ils notés ?",
+        "9e85e575102598c342901990d0bb7002b3637d1238ffff23b447eab8785a3110": "la ligne 3 n'est pas la coupable : sur quel jeu les candidats sont-ils notés ?",
+        "e8e31e634b17460f3d3513d76a2eb9df8b4d045d7b238b077d89bbb8abe6676f": "la ligne 5 garde le meilleur, mais la fuite naît là où les candidats sont notés : sur quel jeu ?"
+      },
+      "sign": 1,
+      "why": "repérer un hyperparamètre choisi sur le jeu de test",
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.28d": {
+      "hash": "a031420b5f16e390183ad2154f8a8b255e664d2ee0e0118ba9277c11100c0791",
+      "kind": "int",
+      "magnitude": null,
+      "mistakes": {
+        "3b06333108274ab07e039c512b54a30828304df7535992aaf1562aa370ae77bf": "la ligne 4 est honnête : TimeSeriesSplit garde l'entraînement avant la validation, et les features ne regardent que les jours passés ; cet extrait ne fuit pas",
+        "656c64460377bda6e569af905c849630994e71a15c0469af6974186ac9046aae": "la ligne 1 est honnête : TimeSeriesSplit garde l'entraînement avant la validation, et les features ne regardent que les jours passés ; cet extrait ne fuit pas",
+        "7a6f31f95433dcff22f5f8b9e41dfd462f7e0805ced97af90af8436f551e8e01": "la ligne 2 est honnête : TimeSeriesSplit garde l'entraînement avant la validation, et les features ne regardent que les jours passés ; cet extrait ne fuit pas",
+        "8df9a88e2290ea472a8e71f52745fabbda114eb5dbc3e1591d55e6d30b0ca13f": "la ligne 3 est honnête : TimeSeriesSplit garde l'entraînement avant la validation, et les features ne regardent que les jours passés ; cet extrait ne fuit pas",
+        "aa85af46eb59348d9275116e31eab165a629915006ed8c71b7095988fe026309": "la ligne 5 est honnête : TimeSeriesSplit garde l'entraînement avant la validation, et les features ne regardent que les jours passés ; cet extrait ne fuit pas"
+      },
+      "sign": 0,
+      "why": "reconnaître un découpage chronologique honnête",
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.28e": {
+      "hash": "581112a2abb3867d429c068878f37d48504bbef98922273e48c56ba084d4950f",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "6c2fbeb0ea8cf393f54a169c8c86d0fa4ebdc9a3909bf0e81dcb17cd931f8763": "il y a une fuite : les 4 scanners d'un patient peuvent-ils finir des deux côtés ?",
+        "781316a25962727d47f69b68198aeb2ea21011747a6fbc80e63051465f2d3c01": "la ligne 1 n'est pas la coupable : qui décide de quels scanners vont ensemble dans un fold ?",
+        "8243649806fe0727fc1c2116b1729edd9217a0a95594cff2d6ed67a88d8c83d1": "la ligne 3 ne fait qu'utiliser le découpeur ; c'est son choix, à la ligne 2, qui coupe les patients en deux (il fallait GroupKFold et groups=patient)",
+        "f7d3a7a691a55aa7f78cb7a6e66710f235d1ac5b5d4d31d08ddcb9f6a0da3ddf": "la ligne 4 n'est pas la coupable : qui décide de quels scanners vont ensemble dans un fold ?"
+      },
+      "sign": 1,
+      "why": "repérer un groupe (un patient) coupé en deux par une k-fold mélangée",
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.28f": {
+      "hash": "37d4b40a82ed1dbf17f9a903ceb96ce6f8119089908e02091d2eb3de16e70abf",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "255022f0b948035e0b6ac399e41e937094a1520b9fb94b27efd7a2f2c2bdad65": "la ligne 6 n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?",
+        "323ad527c7d7280f616944c317c66f5aa8c9effe7c9f6ec1c2fe278566fe669d": "la ligne 7 n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?",
+        "69fb3f539ee821993681ac5c272ed7c1c5419a761282e5100adb82fe09bf786b": "la ligne 2 fabrique la cible avec des dates futures, ce qui est normal pour une cible ; regarde les features",
+        "8298bcf79c359b80019146df55f04b84d9c8d88e7910a55b550702662eef9fc5": "il y a une fuite : chaque feature est-elle connue au moment où l'on doit prédire ?",
+        "ba027e938b0df94bf9d5e7a41c54febff9e069d31921bfde8901d8ece6bff256": "la ligne 1 n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?",
+        "f38d6bd58896c7870840c28e6ea6ce9953486bd8e2a39b455cbbceb6a5d54cd6": "la ligne 4 n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?",
+        "fc64a0b70d0600100775bf1c2d25677a4fa7952dd94f1f1639d463446112b9af": "la ligne 5 n'est pas la coupable : quelle feature ne sera pas connue au moment de l'expédition ?"
+      },
+      "sign": 1,
+      "why": "repérer une feature connue seulement après la prédiction",
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
     "8.Q1a": {
       "hash": "b3fd6d8ba0417f6d3efc80c054bea03cb89b7430b7eba0772c0c7632190bbf1f",
       "kind": "str",
       "mistakes": {
         "02ecf91879e1be4936b33a0c35814a68bdfdcfa57ba5d2d8992c4cba0d676857": "une epoch ne s'arrête qu'après le passage de tous les exemples",
         "c67414022c86a7fa769951d05ec0b069ae2ab6150b34edda27bcab8a137469c1": "l'exemple reste dans le jeu d'entraînement : il resservira à l'epoch suivante",
-        "edff795395186f9183e2057944147d80878c9e0a2a3e4aeb5b711c0957a84e2f": "c'est le comportement d'un modèle qui minimise une loss (question d) ; la boucle simplifiée du livre ne corrige que les erreurs"
+        "edff795395186f9183e2057944147d80878c9e0a2a3e4aeb5b711c0957a84e2f": "c'est le comportement d'un modèle qui minimise une loss (question d) ; la boucle simplifiée de l'énoncé ne corrige que les erreurs"
       },
       "source": "chapitres/ch08_train_test/05_solutions.ipynb"
     },
@@ -17019,7 +17113,7 @@
       "hash": "8c2c174229db3749632bb5028a6402e66626c5f95dbe6657b3d5f725936132f5",
       "kind": "bool",
       "mistakes": {
-        "e81bc7f07d3eae6ca13e8c866267c20bb6cc0619f693fe507be9bb1c9a45a1ca": "relis le §8.3 : combien de fois le livre veut-il qu'on utilise le test ?"
+        "e81bc7f07d3eae6ca13e8c866267c20bb6cc0619f693fe507be9bb1c9a45a1ca": "relis la section 8.3 de la fiche : combien de fois se sert-on du test ?"
       },
       "source": "chapitres/ch08_train_test/05_solutions.ipynb"
     },
@@ -17057,7 +17151,7 @@
       "mistakes": {
         "6ebf824b63efbea756a47684e5ec2962c5707b62b0ec54efab1545b8a486b7c0": "la validation ne remplace pas le test : les deux coexistent",
         "93bb0adebef80ea941c964e11757548a167f131c07d94fce2dd599af19a859fa": "le jeu de validation PREND des données à l'entraînement : il n'en ajoute pas",
-        "b279c9a70e0fb568a9174115031dbc679a88f5c0fd26b87e7b8b503a9e3a7349": "relis le §8.4 : à quoi sert la boucle de la figure 8.9 ?"
+        "b279c9a70e0fb568a9174115031dbc679a88f5c0fd26b87e7b8b503a9e3a7349": "relis la section 8.4 de la fiche : à quoi sert la boucle de recherche d'hyperparamètres ?"
       },
       "source": "chapitres/ch08_train_test/05_solutions.ipynb"
     },
@@ -17253,6 +17347,37 @@
         "f0d8933c3f5e1ec516300ffb46b96555e51468646b3318c9948f2eecaecdb7e7": "c'est l'erreur w1·x − y : la loss est son carré"
       },
       "sign": 1,
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.R3a": {
+      "decimals": 2,
+      "hash": "bc2f8cc6e26c58068af7a090e32610d657b85f6b306d0b4d6fae3052b6ac9307",
+      "hash_coarse": "fd20f13c9d7c8b82890bd4391e437dfc205b2590df7c5c8c939d17f7c65991c9",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1d612bc4a8ed076053aebe6dd8962b8285a132c4d26a1c673cbce2c2c0cd3e66": "c'est le rapport des deux coûts : t* les compare à leur somme",
+        "274ce024f384ca36334ff4702c83fddb2df78c2d66d4e8ef2c657110e11e72ab": "t* = C_FP / (C_FP + C_FN) : le coût du faux positif est au numérateur"
+      },
+      "sign": 1,
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.R3b": {
+      "hash": "9fba1c18928a2655658c64a304be29d6a1c274bb51b197b435b0a35af9955373",
+      "kind": "bool",
+      "mistakes": {
+        "d1b94ce888716342faa715c7d54ab782d029dc4ec4585b90477fa4ce972c57d5": "baisser le seuil déclare plus de cas positifs : on en rate moins, le recall monte ou reste égal"
+      },
+      "source": "chapitres/ch08_train_test/05_solutions.ipynb"
+    },
+    "8.R3c": {
+      "hash": "3ad66c46b480f30f073ccf54e3d87ebae58ff4e4b2f9f22af3729b0338138f4e",
+      "kind": "str",
+      "mistakes": {
+        "95a03e92c6a4356647bbb2d1bc95e2bffa80d784a6518612dbaf7e3bf3766e55": "le seuil est un réglage comme un autre : choisi sur le test, il rendrait le score de test optimiste",
+        "9db5e3599aa662df896230289eb8b4a310e691d1a6be3dc7c91dde8ab297b318": "sur l'entraînement, les probabilités du modèle sont trop confiantes : le seuil serait mal réglé",
+        "ba4028068ba9bbeb8d120c93153fa523e8903896cf98027641fc004e2fa9ddd7": "le jeu compte : un seuil choisi sur le test fait du test un jeu de validation"
+      },
       "source": "chapitres/ch08_train_test/05_solutions.ipynb"
     },
     "9.1a": {
@@ -18945,7 +19070,7 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "573eaa4c80e867843036cb592f0f2028173cd0b38c8af19fcd9e4316465c6f19": "z = 0 n'est pas > 0 : le perceptron du livre sort −1",
+        "573eaa4c80e867843036cb592f0f2028173cd0b38c8af19fcd9e4316465c6f19": "z = 0 n'est pas > 0 : le perceptron de la fiche sort −1",
         "9bea8d239de13e6c65fc05960ff6b7faee9b82963fddef88803344e64df243bb": "le perceptron sort +1 ou −1, jamais 0"
       },
       "sign": -1,
@@ -19326,6 +19451,50 @@
       },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
     },
+    "10.13a": {
+      "decimals": 0,
+      "element_hashes": [
+        "ff4c1136c711b9b9d9bdaceccb25537d72b66895544edb046075fbf61307fd8b",
+        "fbc964bc3e4a76338ebd7a305f203c91ce773781c0c6a81300a9bb9afd756003",
+        "6551637224464a4a1df1727a1821b70b1017e2142119ba8aca70150113c1877d"
+      ],
+      "hash": "97b545731d8d2a3a6d80302c429f57d91d190f65bcd616bc12297fda8ca3b57c",
+      "integer": true,
+      "kind": "array",
+      "mistakes": {
+        "06460e377eaa8f9f2127141b8c5ad12307f7b0a403dff0a4d0accde3456001c5": "AND est séparable (une droite isole le coin (1, 1)) : la règle finit par le classer sans erreur",
+        "081fb9453752b9ce2b656e030b9e20824316fcae17b77ecff008204d249176d1": "XOR n'est pas linéairement séparable (∂ 10.4) : aucune epoch ne passe sans erreur, le perceptron ne converge pas",
+        "172f620ee639bc67a0fb59fea44b5276b30ed0271df6c1c26f5f9b6c4709ef39": "OR est séparable (une droite isole le coin (0, 0)) : la règle finit par le classer sans erreur",
+        "edabbfa476d2f3dc80904139e605102f5b5af8115ecaf76b721f250588719b60": "AND et OR sont séparables : sur eux, la règle s'arrête après une epoch sans erreur"
+      },
+      "shape": [
+        3
+      ],
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.13b": {
+      "decimals": 2,
+      "hash": "2473b3f8c2fc37f5d0d15db83ea61624f540f7ca60478733a94e8aa017b8e7ee",
+      "hash_coarse": "45cfca5f75b385fb6422ee0a0bc309c0567770c97d7cc755c1c5bdbca99a0b6c",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "101ac773c31b24c22b4485b9b3fbe68afefdfd80c171cd2b8e720f354bf5d936": "avec des poids nuls, toutes les sommes valent 0 et la réponse est la classe 0 : elle est juste pour (0, 0) et (1, 1)",
+        "756f54bdba1b4edfa2873bffd139e7e0296636190909faffc4b3f1e9201df58d": "à la fin de chaque epoch, les poids sont revenus à zéro : le perceptron répond la classe 0 partout, juste pour 2 entrées sur 4",
+        "c7edcd8c062744e7073edc6bb81d5540b61cc47eb40de62f39a34b0235fefcf2": "même un perceptron qui ne converge pas répond juste sur certaines entrées : avec des poids nuls, il répond la classe 0 partout"
+      },
+      "sign": 1,
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.13c": {
+      "hash": "6f6a43d1b704dad164d4397c1a2809457920d8ac0a0e4f446bb0e1be2207a0f3",
+      "kind": "str",
+      "mistakes": {
+        "c7dc257b75e2150eddc1d7385d9c29edac39279733ada0e3e9d5d022b91345f9": "dans cet ordre, les quatre corrections d'une epoch s'annulent : les poids ne grandissent pas, ils reviennent au même point",
+        "e4fdede937d53def7f7e96e6db8e78780b8e5ea1af95aa747322e6a83dde3169": "les poids ne se fixent jamais : chaque epoch fait quatre corrections, qui ramènent les poids au même point"
+      },
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
     "10.15a": {
       "decimals": 2,
       "element_coarse": [
@@ -19483,6 +19652,36 @@
         "dfa7e64e4e68eacde4cff5fff1050028a7bb045c37fe680834cf7edab8846609": "n'oublie pas les biais : chaque neurone a le sien"
       },
       "sign": 1,
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.17a": {
+      "hash": "36f502e4dc788f8ceeaf4d5262bee3e3310cfbc7ef30b069f1a6dd1fa30d73b0",
+      "kind": "bool",
+      "mistakes": {
+        "faf9705c9963eb1d90218859be2a793bea6e906e577ba4bc4e8701e80f3d5834": "partis de zéro, toutes les sommes z sont multipliées par η, donc leurs signes ne changent pas : mêmes erreurs, mêmes corrections, mêmes prédictions"
+      },
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.17b": {
+      "decimals": 2,
+      "hash": "608eacef34d1b5797e25947a64884857f85d640835503538a0a6fc31f1d62894",
+      "hash_coarse": "bbc83c0da9346b359a73efe8ead01377f08e3e99dcd144c7973a2f414475d013",
+      "kind": "float",
+      "magnitude": 2,
+      "mistakes": {
+        "15d247735236f43e12a56b119b978f9e7a003e50582ca93691c161537e409c68": "c'est le rapport inverse : les poids appris avec eta0 = 100 sont plus grands",
+        "6b0721332065edb8bbd234aa61403eb4c5865dcf6a0ec92dcf08f2fc703d63b1": "partis de zéro, chaque correction ajoute η·y·x : les poids sont la somme des corrections, donc multipliés par η",
+        "a9129015db452cc43b28952c3400cd352e50ae92d0db3d7ed4dbfac7bfd39ff9": "chaque correction est multipliée par η, pas par η² : les poids sont proportionnels à η"
+      },
+      "sign": 1,
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.17c": {
+      "hash": "a6387f93de5405ecc30783dff01b4464dfb80147e8d8465f01a49f878d6ffda1",
+      "kind": "bool",
+      "mistakes": {
+        "f1ba5d4a47790dca40f23e2c65abb61f40b7fc7707b10f7b6e81bb1dd3221f6e": "le départ aléatoire ne change pas avec η, alors que les corrections, si : les poids ne sont plus proportionnels à η"
+      },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
     },
     "10.18a": {
@@ -19723,7 +19922,7 @@
       "hash": "26b1a8a30ff088a0a581c9b6188579464b06060a891991f4f1743a3a2631f411",
       "kind": "bool",
       "mistakes": {
-        "a07c95112e077eb970355cfa65e21cc0d02124fa2774fb985f1acb67f7aa4530": "c'est la confusion que dénonce le livre : un réseau de neurones est un calcul, pas un cerveau"
+        "a07c95112e077eb970355cfa65e21cc0d02124fa2774fb985f1acb67f7aa4530": "c'est la confusion que dénonce la fiche (§10.3) : un réseau de neurones est un calcul, pas un cerveau"
       },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
     },
@@ -19780,7 +19979,7 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "1217cdcb0ba7b34002d848fbb1728d5aff725a1702d41b46ace17f4e404835cf": "le perceptron du livre sort +1 ou −1, jamais 0 (np.sign le ferait)",
+        "1217cdcb0ba7b34002d848fbb1728d5aff725a1702d41b46ace17f4e404835cf": "le perceptron de la fiche sort +1 ou −1, jamais 0 (np.sign le ferait)",
         "e1d19cff30be3de5a6edf82c2930211aa6235a379a73655174fdb6bc72ea8c05": "la sortie vaut +1 seulement si z > 0, strictement"
       },
       "sign": -1,
@@ -19790,7 +19989,7 @@
       "hash": "6f6cf1af1e7badfaf6e009909ae08e78a11b627ec8cbab186ba2fa4d432c77cd",
       "kind": "bool",
       "mistakes": {
-        "ce97bc840ae96c2c2a7923415da7adfe797c37bac3a42a01bd980c4ecc264822": "relis le §10.3.1 : le livre mentionne une variante de la sortie"
+        "ce97bc840ae96c2c2a7923415da7adfe797c37bac3a42a01bd980c4ecc264822": "relis le §10.3.1 de la fiche : elle mentionne une variante de la sortie"
       },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
     },
@@ -19830,6 +20029,14 @@
       "kind": "bool",
       "mistakes": {
         "841e89339440a0bf91c82bacf42c8b198cfd30cb868ef01f41042e62b3374956": "Minsky et Papert étudiaient les perceptrons à une couche ; un réseau à deux couches calcule XOR (✏️ 10.5)"
+      },
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.Q7e": {
+      "hash": "43891675f4c6ef7ceccd6864d6ce21bd848096ba7045066335ac7afa16d12369",
+      "kind": "bool",
+      "mistakes": {
+        "8ef6fdbae32a770c86f727881e390094913758c3ee5ee92654750c53cd1349ab": "le connectome diffère d'une personne à l'autre, et change avec l'expérience (fiche §10.2)"
       },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
     },
@@ -19902,7 +20109,7 @@
       "kind": "str",
       "mistakes": {
         "6c4492cbf0800a96994affa8ca6bc503bb9715fb4828c04ed7cb4aa5ad790eaa": "un biais n'a qu'un neurone : son nom n'aurait qu'une lettre",
-        "9cfaacf82a0cc274dc19cd571a02c285edb6d9f4598a514d4a1b2d000d674afb": "le livre nomme d'abord le neurone qui produit la sortie",
+        "9cfaacf82a0cc274dc19cd571a02c285edb6d9f4598a514d4a1b2d000d674afb": "la convention de la fiche nomme d'abord le neurone qui produit la sortie",
         "b3e3cce9ce4a4bc5212591affe09c2ce72bde6bd827d0ab1f8db8000f7c88182": "un poids multiplie une sortie, il ne multiplie pas deux sorties entre elles"
       },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
@@ -20068,6 +20275,41 @@
         "a7114cc8b18be0a1e07bfc1937694fcfa5041359f1f71f0b20ffe9fb72ec20ce": "c'est le recall : la precision divise par TP + FP, les +1 prédits"
       },
       "sign": 1,
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.R3h": {
+      "decimals": 2,
+      "hash": "a4e221e3196d3d278897ebd25622a2ba4be5b63ce14dc8c50470550a70b65b03",
+      "hash_coarse": "3fa38186486acbb289c2f2361f9673b3fddc15bdb13314fcbc2322eb25ff782c",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "531fdbbec3242da08768e2c6d66fa27df24b008c7743fbfeeeb659b4170645bf": "c'est le recall au seuil 0 : avec le seuil −0,5, le score −0,4 passe du côté +1",
+        "a33a1c75b498c1affde5b34a44d092c86eed6a55af4101046f17424eee81ed27": "c'est la precision au seuil −0,5 : le recall divise par les vrais +1, TP + FN"
+      },
+      "sign": 1,
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.R3i": {
+      "decimals": 2,
+      "hash": "fbb7b55f8bababc1fef5e3ec08c4344017bb8ed8da997af8e1d6f13bbcbcec8a",
+      "hash_coarse": "7b1dea9b8a4180c693d19b9f76a4a92c6a73ea82f5c24899c100ccb4ce87ab51",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "6abd268e0ea58bfa98eef70e37fe4b4b240b4d9724a9327f837b27ebea858dad": "c'est le recall au seuil −0,5 : la precision divise par les +1 prédits, TP + FP",
+        "f46aa53d0fb5517807b14c8dc1b8b468b837cb4518d100da9d075ae1980ea7b8": "c'est la precision au seuil 0 : avec le seuil −0,5, le score −0,2 d'un −1 passe aussi du côté +1"
+      },
+      "sign": 1,
+      "source": "chapitres/ch10_neurones/05_solutions.ipynb"
+    },
+    "10.R3j": {
+      "hash": "dc6c6c4d45a9c5bc746a01655361aab3aa62a487836298638d36adffccc359f7",
+      "kind": "str",
+      "mistakes": {
+        "233c643fdb4a92438f56a67c895c9a2fce1e96f4cf2db011b981772d29584575": "monter le seuil fait prédire +1 moins souvent : le recall baisse ou reste égal",
+        "c62befa273f2ac8cf41f2d68ee677c0505f7d1bcfb0159b663d6ed17b6e36eac": "le recall dépend du seuil : compare h) au recall du seuil 0"
+      },
       "source": "chapitres/ch10_neurones/05_solutions.ipynb"
     },
     "11.1a": {

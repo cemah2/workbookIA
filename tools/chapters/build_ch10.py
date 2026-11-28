@@ -6,10 +6,16 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/ch10_neurones/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes (all but Q3), of the recalls and of the ✏️ paper
-exercises 10.1, 10.2, 10.5 and 10.6. Parts A to C hold the code exercises 10.12 to 10.25: one neuron,
-then a small network, wired by hand (A), learning with scikit-learn then with your Perceptron class (B),
-debugging, measuring, combining and the "Mark I" challenge (C).
+Parts A to C hold the code exercises 10.12 to 10.25: one neuron, then a small network, wired by hand (A),
+learning with scikit-learn then with your Perceptron class (B), debugging, measuring, combining and the "Mark I"
+challenge (C). Part 0, AFTER the code parts (BIBLE §12, point 9), checks the short answers of the quizzes (all but
+Q3), of the recalls and of the ✏️ paper exercises 10.1, 10.2, 10.5 and 10.6.
+
+V3 (session 80): a « mise en bouche » opens the notebook; the two 🔮 (10.13, 10.17) are checked inside their
+experiment and print the measured value (``guarded(..., measured=)``); two provided manipulations (``wb.widgets``):
+one neuron w1 / w2 / b on the four gates after 10.13 (guarded by its predictions), two hidden neurons after 10.16;
+the boundary of your perceptrons is drawn in 10.21 and 10.22 (before / after the fix); the tools come from
+``wb.nbtools``; 10.25 prints ``challenge_report``; 10.7, 10.11 and Q3 are optional (contract).
 """
 
 from __future__ import annotations
@@ -19,7 +25,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells,  # noqa: E402,F401
+                         setup_cell, write_notebook)
 
 CHAPTER = "10"
 FOLDER = "chapitres/ch10_neurones"
@@ -102,7 +109,7 @@ PAPER = [
           "une unité a des poids, comme tout neurone artificiel": "C",
           "le mot neurone s'emploie pour tous les réseaux, impulsionnels ou non": "D"}'''),
         ("b", "True or False", "False",
-         r'''mistakes={"c'est la confusion que dénonce le livre : un réseau de neurones est un calcul, pas un cerveau": True}'''),
+         r'''mistakes={"c'est la confusion que dénonce la fiche (§10.3) : un réseau de neurones est un calcul, pas un cerveau": True}'''),
         ("c", 'the letter of your choice', '"B"',
          r'''mistakes={"la chimie est justement ce que le neurone artificiel laisse de côté": "A",
           "le neurone artificiel ne connaît pas le temps : il calcule une somme, c'est tout": "C",
@@ -127,11 +134,11 @@ PAPER = [
           "les entrées sont multipliées par leurs poids, pas entre elles": "D"}'''),
         ("b", "a number", "-1",
          r'''mistakes={"la sortie vaut +1 seulement si z > 0, strictement": 1,
-          "le perceptron du livre sort +1 ou −1, jamais 0 (np.sign le ferait)": 0}'''),
+          "le perceptron de la fiche sort +1 ou −1, jamais 0 (np.sign le ferait)": 0}'''),
         ("c", "True or False", "True",
-         r'''mistakes={"relis le §10.3.1 : le livre mentionne une variante de la sortie": False}'''),
+         r'''mistakes={"relis le §10.3.1 de la fiche : elle mentionne une variante de la sortie": False}'''),
     ]),
-    Paper("10.Q7", "Mark I, Minsky-Papert, renaissance : la chronologie", [
+    Paper("10.Q7", "Connectome, Mark I, Minsky-Papert, renaissance : l'histoire en bref", [
         ("a", 'the five letters in chronological order, e.g. "EDCBA"', '"BDEAC"',
          r'''mistakes={"le Mark I (1960) vient après le premier rapport de Rosenblatt (1957)": "BEDAC",
           "McCulloch et Pitts (1943) sont les premiers": "DBEAC",
@@ -145,6 +152,8 @@ PAPER = [
           "sans bruit, XOR reste impossible pour un perceptron": "D"}'''),
         ("d", "True or False", "False",
          r'''mistakes={"Minsky et Papert étudiaient les perceptrons à une couche ; un réseau à deux couches calcule XOR (✏️ 10.5)": True}'''),
+        ("e", "True or False", "False",
+         r'''mistakes={"le connectome diffère d'une personne à l'autre, et change avec l'expérience (fiche §10.2)": True}'''),
     ]),
     Paper("10.Q8", "Du perceptron au neurone moderne : les deux changements", [
         ("a", 'the two letters, in alphabetical order, e.g. "BE"', '"AC"',
@@ -166,7 +175,7 @@ PAPER = [
          r'''mistakes={"ajoute un biais par neurone de la seconde couche": 6,
           "la question ne porte que sur D et E : compte leurs poids d'entrée et leurs biais (A, B et C n'en font pas partie)": 9}'''),
         ("d", 'the letter of your choice', '"A"',
-         r'''mistakes={"le livre nomme d'abord le neurone qui produit la sortie": "B",
+         r'''mistakes={"la convention de la fiche nomme d'abord le neurone qui produit la sortie": "B",
           "un biais n'a qu'un neurone : son nom n'aurait qu'une lettre": "C",
           "un poids multiplie une sortie, il ne multiplie pas deux sorties entre elles": "D"}'''),
         ("e", "True or False", "True",
@@ -195,7 +204,7 @@ PAPER = [
         ("e", "True or False", "True",
          r'''mistakes={"le développement des carrés donne exactement la règle « +1 si w·x + b > 0 » d'un perceptron ; seuls ses poids viennent d'une formule": False}'''),
     ]),
-    Paper("10.R3", "Ch. 3 : matrice de confusion et accuracy d'un classifieur binaire", [
+    Paper("10.R3", "Ch. 3 : matrice de confusion, accuracy et sens du seuil d'un classifieur binaire", [
         ("a", "a whole number", "3",
          r'''mistakes={"un vrai positif est un +1 prédit +1 : compte-les parmi les quatre premiers": 4}'''),
         ("b", "a whole number", "2",
@@ -209,6 +218,15 @@ PAPER = [
          r'''decimals=2, mistakes={"c'est la precision : le recall divise par TP + FN, les vrais +1": 0.6}'''),
         ("g", "a number (1 decimal)", "3 / (3 + 2)",
          r'''decimals=1, mistakes={"c'est le recall : la precision divise par TP + FP, les +1 prédits": 0.75}'''),
+        ("h", "a number (2 decimals)", "4 / (4 + 0)",
+         r'''decimals=2, mistakes={"c'est le recall au seuil 0 : avec le seuil −0,5, le score −0,4 passe du côté +1": 0.75,
+          "c'est la precision au seuil −0,5 : le recall divise par les vrais +1, TP + FN": 4 / 7}'''),
+        ("i", "a number (2 decimals)", "4 / (4 + 3)",
+         r'''decimals=2, mistakes={"c'est la precision au seuil 0 : avec le seuil −0,5, le score −0,2 d'un −1 passe aussi du côté +1": 0.6,
+          "c'est le recall au seuil −0,5 : la precision divise par les +1 prédits, TP + FP": 1.0}'''),
+        ("j", 'the letter of your choice', '"A"',
+         r'''mistakes={"monter le seuil fait prédire +1 moins souvent : le recall baisse ou reste égal": "B",
+          "le recall dépend du seuil : compare h) au recall du seuil 0": "C"}'''),
     ]),
     # ---------------------------------------------------------------- paper exercises
     Paper("10.1", "Sortie d'un perceptron à quatre entrées, avec et sans biais", [
@@ -216,7 +234,7 @@ PAPER = [
          r'''decimals=2, mistakes={"le deuxième poids est négatif : −1 × 1 = −1": 2.0,
           "n'oublie pas le dernier terme, 0,25 × (−4)": 1.0}'''),
         ("b", "+1 or -1", "step(W_101 @ X1_101)",
-         r'''mistakes={"z = 0 n'est pas > 0 : le perceptron du livre sort −1": 1,
+         r'''mistakes={"z = 0 n'est pas > 0 : le perceptron de la fiche sort −1": 1,
           "le perceptron sort +1 ou −1, jamais 0": 0}'''),
         ("c", "a number", "float(W_101 @ X2_101)", "decimals=2"),
         ("d", "+1 or -1", "step(W_101 @ X2_101)", ""),
@@ -287,6 +305,7 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 10.1, 10.2, 10.5 et 10.6)\n\n"
+               f"**{sum(len(paper.subs) for paper in PAPER)} réponses courtes à reporter**, une par ligne, depuis ta copie de `06_mes_reponses.md`. "
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
@@ -320,70 +339,49 @@ except ImportError:          # PyTorch absent on this computer: the comparisons 
     torch = None
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def fitted(model, X, y):
-    """The model after model.fit(X, y): no chained call, so that a fit that forgets `return self` (the tests
-    report it) does not stop the check cells."""
-    model.fit(X, y)
-    return model
+from wb.nbtools import (challenge_report, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, said, verdict)   # ✅ / ❌ counted in your log (mon_travail/suivi/checks.jsonl)
 
 
 def learned(model, name):
     """A learned attribute of a fitted model (coef_, errors_...), or None with a ❌ message when fit did not set it."""
     if not hasattr(model, name):
-        print(f"❌ {type(model).__name__} n'a pas d'attribut {name} après fit : relis la docstring.")
+        said("10.21", "wrong", f"❌ {type(model).__name__} n'a pas d'attribut {name} après fit : relis la docstring.")
         return None
     return getattr(model, name)
 
 
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    print(f"{ex_id}:", np.round(value, 4).tolist() if isinstance(value, (np.ndarray, list)) else value)
+def plot_gate_boundaries(panels, title):
+    """One panel per (label, fitted model, X, y): the regions of decision_function > 0 (blue) and <= 0 (orange),
+    the boundary, and ✅ / ❌ on each input (labels 0 / 1 or -1 / +1: the larger one is the class +1)."""
+    grid = np.linspace(-0.5, 1.5, 161)
+    gx, gy = np.meshgrid(grid, grid)
+    points = np.column_stack([gx.ravel(), gy.ravel()])
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.3 * len(panels), 3.6), squeeze=False, layout="constrained")
+    for ax, (label, model, X, y) in zip(axes[0], panels):
+        X, y = np.asarray(X, dtype=float), np.asarray(y)
+        try:
+            scores = np.asarray(model.decision_function(points), dtype=float).reshape(gx.shape)
+            right = np.asarray(model.predict(X)) == y
+        except Exception as error:                     # an unfinished class: say it in the panel, draw nothing
+            ax.set_title(f"{label}\n({type(error).__name__})", fontsize=9)
+            ax.axis("off")
+            continue
+        ax.contourf(gx, gy, (scores > 0).astype(float), levels=[-0.5, 0.5, 1.5], colors=["#fdebd9", "#dbe9f6"])
+        if np.ptp(scores) > 0:
+            ax.contour(gx, gy, scores, levels=[0.0], colors="black", linewidths=1.5)
+        positive = y == np.max(y)
+        ax.scatter(*X[positive].T, s=90, edgecolor="black", zorder=3)
+        ax.scatter(*X[~positive].T, s=90, marker="s", edgecolor="black", zorder=3)
+        for (x1, x2), ok in zip(X, right):
+            ax.text(x1 + 0.08, x2 + 0.1, "✓" if ok else "✗", fontsize=9)
+        ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5), xticks=[0, 1], yticks=[0, 1], aspect="equal")
+        ax.set_title(f"{label}\n{int(right.sum())}/{len(y)} well classified", fontsize=9)
+    fig.suptitle(title, fontsize=10)
+    plt.show()
 
 
-TEST_FILE = "tests/test_ch10_perceptron.py"
-
-
-def run_mylearn_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.perceptron selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", TEST_FILE, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une fonction oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {TEST_FILE}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+TEST_FILE = "tests/test_ch10_perceptron.py"   # the tests of mylearn.perceptron (run by run_pytest_group with a keyword)
 
 
 GATES = {name: wb.synth.logic_gate(name) for name in ("and", "or", "nand", "xor")}   # X (4, 2) and labels 0 or 1
@@ -405,7 +403,7 @@ def solved(check: str, ex_id: str) -> str:
     (print_answer), and the tests run on the reference."""
     return (check.replace(f'with wb.attempt("{ex_id}"):\n', "if True:\n")
             .replace("wb.check(", "print_answer(")
-            .replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'))
+            .replace('run_pytest_group(TEST_FILE, "', 'run_pytest_group(TEST_FILE, impl="ref", keyword="'))
 
 
 MYLEARN_HOWTO = ("> **Mode d'emploi mylearn** (comme aux chapitres précédents) : ouvre "
@@ -437,7 +435,7 @@ CHECK_12 = r'''with wb.attempt("10.12"):
                 "l'astuce du biais : add_bias_column(X) @ [b, w1, w2] donne X @ w + b (le neurone AND de la fiche).",
                 f"attendu une matrice (4, 3), une colonne de 1 en tête, telle que add_bias_column(X) @ [b, w1, w2] "
                 f"= X @ w + b ; reçu la forme {X1_12.shape}.")
-    run_mylearn_tests("test_sign_step_ or test_add_bias_column_")'''
+    run_pytest_group(TEST_FILE, "test_sign_step_ or test_add_bias_column_")'''
 
 EXPERIMENT_13 = r'''history_13 = {}
 for name_13 in ("and", "or", "xor"):
@@ -451,12 +449,12 @@ for name_13 in ("and", "or", "xor"):
             errors_13.append(int(np.sum(model_13.predict(X_13) != y_13)))
             weights_13.append(np.r_[model_13.coef_[0], model_13.intercept_])
             norms_13.append(float(np.linalg.norm(weights_13[-1])))
-    history_13[name_13] = (errors_13, norms_13, weights_13)
+    history_13[name_13] = (errors_13, norms_13, weights_13, model_13.score(X_13, y_13))
     print(f"{name_13.upper():4s} errors after epochs 1 to 10: {errors_13[:10]} · accuracy after 20 epochs: "
           f"{model_13.score(X_13, y_13):.2f}")
 print("XOR, (w1, w2, b) after epochs 1 to 4:", [w.tolist() for w in history_13["xor"][2][:4]])
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
-for name_13, (errors_13, norms_13, _) in history_13.items():
+for name_13, (errors_13, norms_13, _, _) in history_13.items():
     axes[0].plot(range(1, 21), errors_13, marker="o", ms=3, label=name_13.upper())
     axes[1].plot(range(1, 21), norms_13, marker="o", ms=3, label=name_13.upper())
 axes[0].set(xlabel="epoch", ylabel="misclassified inputs (of 4)", title="Training errors after each epoch")
@@ -464,6 +462,50 @@ axes[1].set(xlabel="epoch", ylabel="norm of (w1, w2, b)", title="Size of the wei
 for ax in axes:
     ax.legend()
     ax.grid(alpha=0.3)
+plt.show()
+# what was measured, compared with your three predictions
+converged_13 = [history_13[g][0][-1] == 0 for g in ("and", "or", "xor")]
+seen_a_13 = " · ".join(f"{g.upper()} {'oui' if c else 'non'}" for g, c in zip(("and", "or", "xor"), converged_13))
+accuracy_seen_13 = float(history_13["xor"][3])
+norms_xor_13, weights_xor_13 = history_13["xor"][1], history_13["xor"][2]
+behaviour_13 = ("A" if norms_xor_13[-1] > 3 * max(norms_xor_13[:5]) + 1e-9
+                else "C" if np.allclose(weights_xor_13[-1], weights_xor_13[-2]) and history_13["xor"][0][-1] == 1
+                else "B")
+wb.check("10.13a", converges_13)
+wb.check("10.13b", xor_accuracy_13)
+wb.check("10.13c", xor_weights_13)'''
+
+WIDGET_GATE_MD = ("**Manipulation (fournie, rien à rendre) : un neurone, quatre portes.** Choisis une porte et règle "
+                  "$w_1$, $w_2$ et $b$ : la droite $w_1 x_1 + w_2 x_2 + b = 0$ se déplace, le côté $+1$ se colore en "
+                  "bleu, et chaque entrée reçoit ✓ ou ✗. Trouve des réglages pour AND, OR et NAND, puis essaie XOR : "
+                  "combien d'entrées au mieux ? Sans curseurs (GitHub, notebook de solutions), la grille montre une "
+                  "même droite, $w = (1, 1)$ et $b = -0.5$, face aux quatre portes.")
+
+WIDGET_GATE = r'''from wb import widgets as wbw
+
+GATE_TARGETS = {"AND": [0, 0, 0, 1], "OR": [0, 1, 1, 1], "NAND": [1, 1, 1, 0], "XOR": [0, 1, 1, 0]}
+
+
+def draw_gate(ax, gate="AND", w1=1.0, w2=1.0, b=-0.5):
+    """One neuron (output 1 if w1 x1 + w2 x2 + b > 0) against the four inputs of a gate."""
+    grid = np.linspace(-0.5, 1.5, 121)
+    gx, gy = np.meshgrid(grid, grid)
+    z = w1 * gx + w2 * gy + b
+    ax.contourf(gx, gy, (z > 0).astype(float), levels=[-0.5, 0.5, 1.5], colors=["#fdebd9", "#dbe9f6"])
+    if np.ptp(z) > 0:
+        ax.contour(gx, gy, z, levels=[0.0], colors="black", linewidths=1.5)
+    outputs = (X_GATE @ np.array([w1, w2]) + b > 0).astype(int)
+    targets = np.array(GATE_TARGETS[gate])
+    for (x1, x2), target, out in zip(X_GATE, targets, outputs):
+        ax.scatter(x1, x2, s=110, marker="o" if target else "s", color="#2a78d6" if target else "#eb6834",
+                   edgecolor="black", zorder=3)
+        ax.text(x1 + 0.08, x2 + 0.1, "✓" if out == target else "✗", fontsize=9)
+    ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5), xticks=[0, 1], yticks=[0, 1], aspect="equal")
+    ax.set_title(f"{gate}: {int(np.sum(outputs == targets))}/4 well classified", fontsize=10)
+
+
+wbw.explore(draw_gate, gate=list(GATE_TARGETS), w1=(-2.0, 2.0, 0.1), w2=(-2.0, 2.0, 0.1), b=(-3.0, 3.0, 0.1),
+            vary="gate")
 plt.show()'''
 
 CHECK_14 = r'''with wb.attempt("10.14"):
@@ -487,10 +529,9 @@ CHECK_14 = r'''with wb.attempt("10.14"):
             z_torch_14 = torch.nn.functional.linear(torch.tensor(X_doc_14), torch.tensor(w_doc_14)[None, :],
                                                     torch.tensor([-1.0], dtype=torch.float64))[:, 0].numpy()
             print("the same weighted sums with torch.nn.functional.linear:", z_torch_14.tolist())
-    run_mylearn_tests("test_neuron_forward_")'''
+    run_pytest_group(TEST_FILE, "test_neuron_forward_")'''
 
-DATA_15 = r'''# A layer of three neurons D, E, F fed by three neurons A, B, C (the network of figure 10.8 of the book, with
-# weights of our own). A weight is named source first, destination second: AD multiplies the output of A for D.
+DATA_15 = r'''# A layer of three neurons D, E, F fed by three neurons A, B, C (weights of our own). A weight is named source first, destination second: AD multiplies the output of A for D.
 WEIGHTS_15 = {"AD": 0.5, "AE": -1.0, "AF": 2.0,
               "BD": 1.5, "BE": 0.25, "BF": -0.5,
               "CD": -2.0, "CE": 1.0, "CF": 0.75}
@@ -616,6 +657,51 @@ with wb.attempt("10.16"):
         plt.legend(fontsize=8)
         plt.show()'''
 
+WIDGET_HIDDEN_MD = ("**Manipulation (fournie, rien à rendre) : deux neurones cachés, une bande.** Elle s'affiche une "
+                    "fois ton réseau de 10.16 écrit. Les deux neurones cachés C et D ont les poids de ✏️ 10.5 "
+                    "($(1, 1)$ et $(-1, -1)$) ; tu règles seulement leurs biais $b_C$ et $b_D$, et la porte du neurone "
+                    "de sortie (AND ou OR de C et D). Chaque biais fait glisser une droite ; regarde la région $+1$ "
+                    "(en bleu) devenir une **bande** entre les deux droites, et les quatre coins passer au ✓. Sans "
+                    "curseurs, la grille fait varier $b_C$ avec $b_D = 1.5$ et la sortie AND : un seul réglage "
+                    "classe les quatre coins.")
+
+WIDGET_HIDDEN = r'''from wb import widgets as wbw
+
+
+def draw_hidden(ax, b_c=-1.5, b_d=1.5, output="AND"):
+    """C = step(x1 + x2 + b_c), D = step(-x1 - x2 + b_d) (outputs 0 or 1), then AND or OR of C and D, against XOR."""
+    grid = np.linspace(-0.5, 1.5, 121)
+    gx, gy = np.meshgrid(grid, grid)
+
+    def network(x1, x2):
+        c, d = (x1 + x2 + b_c > 0), (-x1 - x2 + b_d > 0)
+        return (c & d) if output == "AND" else (c | d)
+
+    ax.contourf(gx, gy, network(gx, gy).astype(float), levels=[-0.5, 0.5, 1.5], colors=["#fdebd9", "#dbe9f6"])
+    ax.plot(grid, -b_c - grid, color="black", lw=1.3, ls="--")       # the line of C: x1 + x2 = -b_c
+    ax.plot(grid, b_d - grid, color="black", lw=1.3, ls=":")         # the line of D: x1 + x2 = b_d
+    outputs = network(X_GATE[:, 0], X_GATE[:, 1]).astype(int)
+    targets = np.array([0, 1, 1, 0])
+    for (x1, x2), target, out in zip(X_GATE, targets, outputs):
+        ax.scatter(x1, x2, s=110, marker="o" if target else "s", color="#2a78d6" if target else "#eb6834",
+                   edgecolor="black", zorder=3)
+        ax.text(x1 + 0.08, x2 + 0.1, "✓" if out == target else "✗", fontsize=9)
+    ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5), xticks=[0, 1], yticks=[0, 1], aspect="equal")
+    ax.set_title(f"XOR: {int(np.sum(outputs == targets))}/4 · C dashed, D dotted", fontsize=10)
+
+
+try:
+    ready_16 = xor_network_16(X_GATE) is not None
+except NotImplementedError:
+    ready_16 = False
+if not ready_16:
+    print("⏳ Ex 10.16 : la manipulation s'affiche une fois ton réseau xor_network_16 écrit.")
+else:
+    wbw.explore(draw_hidden, b_c=(-2.5, 0.5, 0.1), b_d=(-0.5, 2.5, 0.1), output=["AND", "OR"], vary="b_c",
+                grid={"b_c": [-2.5, -1.5, -0.5, 0.5]})
+    plt.show()'''
+
+
 PART_A = Part("A", "Un neurone, puis un petit réseau, câblés à la main",
               "Tu écris le seuil, l'astuce du biais et la passe avant d'un neurone dans `mylearn/perceptron.py`, "
               "puis tu les assembles : une couche entière sous forme de matrice, et un réseau de trois neurones qui "
@@ -631,7 +717,7 @@ PART_A = Part("A", "Un neurone, puis un petit réseau, câblés à la main",
        body=MYLEARN_HOWTO + r"""
 
 Écris dans ta librairie :
-- `sign_step(z)` : $+1$ là où $z > 0$, $-1$ partout ailleurs, **zéro compris** (la convention du livre) ; un tableau de flottants de la forme de `z`, en une ligne, sans boucle (`np.where`) ;
+- `sign_step(z)` : $+1$ là où $z > 0$, $-1$ partout ailleurs, **zéro compris** (la convention de la fiche) ; un tableau de flottants de la forme de `z`, en une ligne, sans boucle (`np.where`) ;
 - `add_bias_column(X)` : `X` précédé d'une colonne de 1, en flottants ; une `ValueError` si `X` n'a pas deux dimensions.
 
 La vérification essaie les exemples des docstrings, contrôle l'astuce du biais sur le neurone AND de la fiche ($\mathbf{w} = (1, 1)$, $b = -1{,}5$), puis lance les tests.
@@ -661,12 +747,30 @@ Puis exécute l'expérience.""",
 xor_accuracy_13 = ...  # b) 0, 0.25, 0.5 or 0.75
 xor_weights_13 = ...   # c) "A", "B" or "C"''',
        solution=r'''converges_13, xor_accuracy_13, xor_weights_13 = [True, True, False], 0.5, "B"   # the answers, for the record''',
-       after=[("code", guarded(EXPERIMENT_13, ["converges_13", "xor_accuracy_13", "xor_weights_13"],
-                               "⏳ Ex 10.13 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
-              ("md", "Dans tes notes : compare avec tes prédictions, puis explique chacun des trois résultats. Pour "
+       record=r'''wb.record("10.13a", converges_13, mistakes={
+    "XOR n'est pas linéairement séparable (∂ 10.4) : aucune epoch ne passe sans erreur, le perceptron ne converge pas": [True, True, True],
+    "AND est séparable (une droite isole le coin (1, 1)) : la règle finit par le classer sans erreur": [False, True, False],
+    "OR est séparable (une droite isole le coin (0, 0)) : la règle finit par le classer sans erreur": [True, False, False],
+    "AND et OR sont séparables : sur eux, la règle s'arrête après une epoch sans erreur": [False, False, False]})
+wb.record("10.13b", xor_accuracy_13, decimals=2, mistakes={
+    "à la fin de chaque epoch, les poids sont revenus à zéro : le perceptron répond la classe 0 partout, juste pour 2 entrées sur 4": 0.75,
+    "avec des poids nuls, toutes les sommes valent 0 et la réponse est la classe 0 : elle est juste pour (0, 0) et (1, 1)": 0.25,
+    "même un perceptron qui ne converge pas répond juste sur certaines entrées : avec des poids nuls, il répond la classe 0 partout": 0.0})
+wb.record("10.13c", xor_weights_13, mistakes={
+    "dans cet ordre, les quatre corrections d'une epoch s'annulent : les poids ne grandissent pas, ils reviennent au même point": "A",
+    "les poids ne se fixent jamais : chaque epoch fait quatre corrections, qui ramènent les poids au même point": "C"})''',
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle a mesuré."),
+              ("code", guarded(EXPERIMENT_13, ["converges_13", "xor_accuracy_13", "xor_weights_13"],
+                               "⏳ Ex 10.13 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"converges_13": "seen_a_13", "xor_accuracy_13": "accuracy_seen_13",
+                                         "xor_weights_13": "behaviour_13"})),
+              ("md", "**Ex 10.13, après l'expérience.** Dans tes notes : explique chacun des trois résultats. Pour "
                      "XOR, refais à la main une epoch dans l'ordre (0, 0), (0, 1), (1, 0), (1, 1), à partir de poids "
                      "nuls : que deviennent les poids, et qu'en déduis-tu pour l'accuracy ? Que fait la courbe d'AND "
-                     "autour de l'epoch 5, et pourquoi ?")],
+                     "autour de l'epoch 5, et pourquoi ?"),
+              ("md", WIDGET_GATE_MD),
+              ("code", guarded(WIDGET_GATE, ["converges_13", "xor_accuracy_13", "xor_weights_13"],
+                               "⏳ Ex 10.13 : la manipulation s'affiche une fois tes trois prédictions écrites."))],
        note="AND et OR sont appris (0 erreur après quelques epochs), XOR jamais : l'accuracy reste à 0,5 et les poids "
             "reviennent exactement à $(0, 0, 0)$ à la fin de **chaque** epoch (B). Dans cet ordre, les quatre "
             "corrections d'une epoch s'annulent : $-(0,0)$ et $b - 1$, puis $+(0,1)$ et $b + 1$, puis $+(1,0)$ et "
@@ -707,7 +811,7 @@ Dans tes notes : pourquoi appliquer l'activation une seule fois, au tableau enti
        "PyTorch.",
        "Ex 10.14 · Ex 10.5 · fiche §10.3.3 (convention AD, encadré 🧮 sur les matrices, encadré 🕰️ sur les conventions)",
        tracks="C, M",
-       body=r"""Une couche de trois neurones D, E et F reçoit les sorties de trois neurones A, B et C, comme sur la figure 10.8 du livre ; les poids (de notre invention) sont dans le dictionnaire `WEIGHTS_15`, nommés dans la convention du livre (`"AD"` : de A vers D), et les biais de D, E, F dans `BIASES_15`. `X_15` contient les sorties de A, B, C pour quatre exemples (une ligne par exemple).
+       body=r"""Une couche de trois neurones D, E et F reçoit les sorties de trois neurones A, B et C ; les poids (de notre invention) sont dans le dictionnaire `WEIGHTS_15`, nommés dans la convention de la fiche (`"AD"` : de A vers D), et les biais de D, E, F dans `BIASES_15`. `X_15` contient les sorties de A, B, C pour quatre exemples (une ligne par exemple).
 
 Écris :
 - `names_to_matrix_15(weights, sources, targets)` : la matrice $\mathbf{W}$ de forme `(len(sources), len(targets))`, avec `W[j, k] = weights[sources[j] + targets[k]]` (la convention de mylearn : une ligne par source, une colonne par neurone) ;
@@ -749,6 +853,7 @@ puis mesure l'accuracy de ton réseau sur 200 points bruités autour des quatre 
 Dans tes notes : décris la région $+1$. Pourquoi des frontières à mi-chemin des coins résistent-elles mieux au bruit que des frontières qui frôlent les coins ? Les poids de sortie de ✏️ 10.5 marchent-ils encore avec des entrées en ±1, et pour quelle plage de biais ?""",
        given=DATA_16, todo=TODO_16, check=RELOAD + CHECK_16,
        solution=SOLUTION_16 + solved(CHECK_16, "10.16"),
+       after=[("md", WIDGET_HIDDEN_MD), ("code", WIDGET_HIDDEN)],
        record=r'''wb.record("10.16a", [-1.0, 1.0, 1.0, -1.0], decimals=0, mistakes={"ce sont les sorties de XNOR : inverse le signe des poids et du biais du neurone de sortie": [1.0, -1.0, -1.0, 1.0],
                                                                     "les sorties demandées sont −1 et +1, pas 0 et 1 : le neurone de sortie passe par sign_step": [0.0, 1.0, 1.0, 0.0],
                                                                     "le neurone de sortie répond toujours −1 : avec des entrées en ±1, sa somme vaut −2, 0 ou 2 ; place son seuil entre 0 et 2": [-1.0, -1.0, -1.0, -1.0]})
@@ -795,7 +900,14 @@ print("zero start: coef_ for eta0 = 100 divided by coef_ for eta0 = 1:", np.roun
 print("random start: coef_ for eta0 = 100 divided by coef_ for eta0 = 1:", np.round(rows_17[5][2] / rows_17[4][2], 3))
 for start_17 in ("zero", "random"):
     same_17 = all(np.array_equal(predictions_17[(start_17, eta)], predictions_17[(start_17, 1.0)]) for eta in (0.01, 100.0))
-    print(f"{start_17} start: the three learning rates give the same test predictions: {same_17}")'''
+    print(f"{start_17} start: the three learning rates give the same test predictions: {same_17}")
+# what was measured, compared with your three predictions
+same_seen_17 = all(np.array_equal(predictions_17[("zero", eta)], predictions_17[("zero", 1.0)]) for eta in (0.01, 100.0))
+ratio_seen_17 = float(np.round(np.mean(rows_17[2][2] / rows_17[1][2]), 3))
+still_seen_17 = bool(np.allclose(rows_17[5][2], 100 * rows_17[4][2]))
+wb.check("10.17a", same_predictions_17)
+wb.check("10.17b", ratio_17)
+wb.check("10.17c", still_100_times_17)'''
 
 TODO_18 = r'''or_params_18 = ...     # a) [w1, w2, b] learned on OR, read in coef_[0] and intercept_[0]
 xor_accuracy_18 = ...  # b) training accuracy on XOR
@@ -941,6 +1053,9 @@ CHECK_21 = r'''with wb.attempt("10.21"):
     if learned(xor_21, "errors_") is not None:
         print("XOR, max_iter=10: errors_", xor_21.errors_, "· coef_", np.asarray(xor_21.coef_).tolist(),
               "· intercept_", xor_21.intercept_)
+        plot_gate_boundaries([("AND", and_21, *GATES["and"]), ("OR", or_21, *GATES["or"]),
+                              ("XOR, 10 epochs", xor_21, *GATES["xor"])],
+                             "Your perceptron: the boundary it learned on each gate (blue: the +1 side)")
     penguins_21 = fitted(mylearn.perceptron.Perceptron(max_iter=200), Z_train_17, y_train_17)
     oracle_21 = SklearnPerceptron(max_iter=200, shuffle=False, tol=None).fit(Z_train_17, y_train_17)
     if learned(penguins_21, "errors_") is not None:
@@ -958,7 +1073,7 @@ CHECK_21 = r'''with wb.attempt("10.21"):
         plt.title("Your perceptron, Adelie against Chinstrap: errors_")
         plt.grid(alpha=0.3)
         plt.show()
-    run_mylearn_tests("test_perceptron_")'''
+    run_pytest_group(TEST_FILE, "test_perceptron_")'''
 
 PART_B = Part("B", "Apprendre : scikit-learn, courbes d'erreurs, puis ta classe Perceptron",
               "Le perceptron apprend ses poids. Tu l'observes d'abord avec scikit-learn (le learning rate, la "
@@ -983,9 +1098,20 @@ Puis exécute l'expérience.""",
 ratio_17 = ...                    # b) a number
 still_100_times_17 = ...          # c) True or False''',
        solution=r'''same_predictions_17, ratio_17, still_100_times_17 = True, 100, False   # the answers, for the record''',
-       after=[("code", guarded(EXPERIMENT_17, ["same_predictions_17", "ratio_17", "still_100_times_17"],
-                               "⏳ Ex 10.17 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
-              ("md", "Dans tes notes : compare avec tes prédictions, puis explique chacun des trois résultats avec la "
+       record=r'''wb.record("10.17a", same_predictions_17, mistakes={
+    "partis de zéro, toutes les sommes z sont multipliées par η, donc leurs signes ne changent pas : mêmes erreurs, mêmes corrections, mêmes prédictions": False})
+wb.record("10.17b", float(ratio_17), decimals=2, mistakes={
+    "partis de zéro, chaque correction ajoute η·y·x : les poids sont la somme des corrections, donc multipliés par η": 1.0,
+    "c'est le rapport inverse : les poids appris avec eta0 = 100 sont plus grands": 0.01,
+    "chaque correction est multipliée par η, pas par η² : les poids sont proportionnels à η": 10000.0})
+wb.record("10.17c", still_100_times_17, mistakes={
+    "le départ aléatoire ne change pas avec η, alors que les corrections, si : les poids ne sont plus proportionnels à η": True})''',
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle a mesuré."),
+              ("code", guarded(EXPERIMENT_17, ["same_predictions_17", "ratio_17", "still_100_times_17"],
+                               "⏳ Ex 10.17 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"same_predictions_17": "same_seen_17", "ratio_17": "ratio_seen_17",
+                                         "still_100_times_17": "still_seen_17"})),
+              ("md", "**Ex 10.17, après l'expérience.** Dans tes notes : explique chacun des trois résultats avec la "
                      "règle de la fiche, en suivant ce que devient une correction quand $\\eta$ change. Le learning "
                      "rate d'une descente de gradient sur une loss (ch. 5) joue-t-il le même rôle ?")],
        note="Partis de zéro, les trois perceptrons ont des poids exactement proportionnels à `eta0` (rapport 100, à "
@@ -1284,6 +1410,18 @@ with wb.attempt("10.22"):
         verdict("10.22", not problem_22, f"{number_22}. {success_22}", f"{number_22}. {problem_22}")
         if problem_22:
             blocked_22 = number_22
+    try:                                              # the boundary before / after your fix, on AND, shuffled
+        colleague_22 = BuggyPerceptron22(shuffle=True, random_state=1).fit(GATES["and"][0].copy(), GATES["and"][1])
+        yours_22 = FixedPerceptron22(shuffle=True, random_state=1)
+        yours_22.fit(GATES["and"][0].copy(), GATES["and"][1])
+    except NotImplementedError:
+        raise
+    except Exception:
+        yours_22 = None
+    if yours_22 is not None:
+        plot_gate_boundaries([("the colleague's perceptron", colleague_22, *GATES["and"]),
+                              ("your FixedPerceptron22", yours_22, *GATES["and"])],
+                             "AND, shuffle=True: the boundary before and after your fixes")
     if blocked_22 is None:
         oracle_22 = SklearnPerceptron(max_iter=100, shuffle=False, tol=None).fit(Z_train_17, y_train_17)
         model_22 = fitted(FixedPerceptron22(), Z_train_17, y_train_17)
@@ -1608,13 +1746,15 @@ with wb.attempt("10.25"):
             else:
                 print(f"test (1 902 images): {result_25['test']:.4f} · mean test accuracy when trained on 4 other "
                       f"draws of 2 000 images: {result_25['others']:.4f}")
-                verdict("10.25", result_25["test"] >= 0.95, f"accuracy de test de {fr(result_25['test'], 4)} : objectif atteint.",
-                        f"accuracy de test de {fr(result_25['test'], 4)} : il faut au moins 0,95.")
-                verdict("10.25", result_25["others"] >= 0.945,
-                        f"entraînée sur 4 autres tirages de 2 000 images, ta méthode tient sur le test (moyenne "
-                        f"{fr(result_25['others'], 4)}).",
-                        f"entraînée sur 4 autres tirages de 2 000 images, ta méthode n'obtient que "
-                        f"{fr(result_25['others'], 4)} en moyenne sur le test : il faut au moins 0,945.")'''
+                leads_25 = [(result_25["cv"] < baseline_25 + 0.005,
+                             "ta méthode ne fait guère mieux que le point de départ en validation croisée : les poids "
+                             "de la dernière epoch dépendent des dernières corrections ; moyenne les poids successifs"),
+                            "mélanger les exemples à chaque epoch, et choisir le nombre d'epochs par validation croisée "
+                            "sur les 2 000 images (jamais sur le test)"]
+                challenge_report("10.25", "accuracy de test", result_25["test"], 0.95, digits=4, hints=leads_25,
+                                 see="10.19, 10.23")
+                challenge_report("10.25", "accuracy de test moyenne, entraînée sur 4 autres tirages",
+                                 result_25["others"], 0.945, digits=4, hints=leads_25[:1])'''
 
 PART_C = Part("C", "Déboguer, mesurer, combiner, et le défi « Mark I »",
               "Quatre bugs classiques à corriger (10.22), la borne de convergence mise à l'épreuve (10.23), trois "
@@ -1628,7 +1768,7 @@ PART_C = Part("C", "Déboguer, mesurer, combiner, et le défi « Mark I »",
        thread="portes logiques", tracks="C",
        body=r"""Un collègue a écrit `BuggyPerceptron22`, ci-dessous. Il est content : « sur AND, il converge en une seule epoch ! ». La cellule qui suit sa classe montre ce qu'il obtient. Quatre bugs s'y cachent : un test d'erreur trop strict, des labels mal codés, un biais qui n'apprend pas, un mélange qui désaligne les données (et modifie celles de l'appelant).
 
-Écris `FixedPerceptron22`, une copie corrigée de sa méthode `fit` (les autres méthodes sont héritées). La vérification lance quatre diagnostics, un par bug, dans cet ordre : le test d'erreur, les labels, le biais, le mélange ; chacun suppose les précédents corrigés, et n'est lancé que s'ils passent. Elle compare enfin tes poids à ceux de scikit-learn sur les manchots.
+Écris `FixedPerceptron22`, une copie corrigée de sa méthode `fit` (les autres méthodes sont héritées). La vérification lance quatre diagnostics, un par bug, dans cet ordre : le test d'erreur, les labels, le biais, le mélange ; chacun suppose les précédents corrigés, et n'est lancé que s'ils passent. Elle dessine ensuite la frontière apprise sur AND (exemples mélangés) par le perceptron du collègue et par le tien : relance-la après chaque correction pour voir la frontière changer. Elle compare enfin tes poids à ceux de scikit-learn sur les manchots.
 
 Dans tes notes : pour chaque bug, la ligne fautive, le symptôme et la correction. Pourquoi le premier diagnostic que voit ton collègue (« converge en une epoch ») est-il un piège ? Lequel des quatre bugs n'apparaît qu'avec `shuffle=True` ?""",
        given=GIVEN_22, todo=TODO_22, check=CHECK_22, solution=SOLUTION_22 + solved(CHECK_22, "10.22"),
@@ -1727,7 +1867,7 @@ a) ta part de l'encre ;
 b) l'accuracy du point de départ en validation croisée à 5 folds sur les 2 000 images d'entraînement ;
 puis donne la validation croisée de **ta** méthode. Le test (les 1 902 images de 3 et de 5 du test de MNIST) n'est révélé qu'**une fois** par session, quand tu mets `READY_25 = True` ; ta méthode est alors aussi entraînée sur 4 autres tirages de 2 000 images d'entraînement, et évaluée sur les mêmes images de test.
 
-**Objectif : une accuracy de test d'au moins 0,95, et d'au moins 0,945 en moyenne sur les 4 autres tirages.** Le point de départ n'y arrive pas. Pistes : la fiche (§10.3.2, encadré 🧮 sur la convergence) et l'encadré « Pour aller plus loin ».
+**Objectif : une accuracy de test d'au moins 0,95, et d'au moins 0,945 en moyenne sur les 4 autres tirages.** Le point de départ n'y arrive pas. Pistes : la fiche (§10.3.2, après le théorème de convergence) et ses lectures « Pour aller plus loin » ; en cas d'échec, la vérification fait le bilan et propose des pistes.
 
 Dans tes notes : ta méthode, son score en validation croisée, puis au test. Les 2 000 images sont-elles linéairement séparables, et qu'en disent les `errors_` du point de départ ? Pourquoi les poids de la **dernière** epoch sont-ils un mauvais choix ici ? Pourquoi la validation croisée sur les 2 000 images suffit-elle pour choisir, sans regarder le test ?""",
        given=GIVEN_25, todo=TODO_25, check=RELOAD + CHECK_25, solution=SOLUTION_25 + solved(CHECK_25, "10.25"),
@@ -1757,21 +1897,21 @@ PARTS = [PART_A, PART_B, PART_C]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 10.Q1, 10.Q2, 10.Q4 à 10.Q9, 10.R1 à 10.R3, 10.1, 10.2, 10.5, 10.6 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 10.Q1, 10.Q2, 10.Q4 à 10.Q9, 10.R1 à 10.R3, 10.1, 10.2, 10.5, 10.6 | vérifier tes réponses "
+                "courtes (en fin de notebook) | 🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 10 · Neurones — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait "
                "affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section "
                "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
+               "`04_indices.md`. La **partie 0**, en fin de notebook, vérifie tes réponses courtes aux quiz, aux "
+               "rappels et aux exercices papier.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch10_neurones/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 10`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -1781,6 +1921,56 @@ def header_cells(kind: str) -> list:
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
                "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+TEASER = r'''# Mise en bouche (provided, not graded): a perceptron learns to tell the 0s from the 1s of 8 x 8 images
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.linear_model import Perceptron
+
+digits_teaser = load_digits()                                   # 1 797 small images, bundled with scikit-learn
+keep_teaser = digits_teaser.target < 2                          # the 0s and the 1s only
+X_teaser, y_teaser = digits_teaser.data[keep_teaser] / 16, digits_teaser.target[keep_teaser]
+model_teaser = Perceptron(shuffle=False, tol=None, max_iter=20).fit(X_teaser[:200], y_teaser[:200])
+print(f"trained on 200 images, accuracy on the {len(y_teaser) - 200} others: "
+      f"{model_teaser.score(X_teaser[200:], y_teaser[200:]):.3f}")
+fig, axes = plt.subplots(1, 3, figsize=(9, 3))
+axes[0].imshow(X_teaser[0].reshape(8, 8), cmap="gray_r")
+axes[0].set_title(f"an input (label {y_teaser[0]})")
+axes[1].imshow(X_teaser[1].reshape(8, 8), cmap="gray_r")
+axes[1].set_title(f"an input (label {y_teaser[1]})")
+limit_teaser = np.abs(model_teaser.coef_).max()
+axes[2].imshow(model_teaser.coef_.reshape(8, 8), cmap="RdBu", vmin=-limit_teaser, vmax=limit_teaser)
+axes[2].set_title("the 64 learned weights")
+for ax in axes:
+    ax.set_xticks([])
+    ax.set_yticks([])
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12): where the chapter goes, in 2 minutes, nothing to write."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un seul neurone, 64 entrées (les pixels d'une petite image) et une règle qui corrige ses poids à "
+               "chaque erreur : il apprend à distinguer les 0 des 1. Exécute, puis regarde ses poids, rangés comme "
+               "l'image : les pixels du trait d'un 1 (au centre, en bleu) poussent vers « 1 », ceux de "
+               "l'anneau d'un 0 (en rouge) poussent vers « 0 ».\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la classe `Perceptron` (10.21), dans "
+               "`mylearn/perceptron.py`, vérifiée contre scikit-learn ; puis, dans le défi « Mark I » (10.25), un "
+               "perceptron qui distingue des 3 et des 5 manuscrits lus par 400 « photocellules »."),
+            code(TEASER)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 10.", "**10.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def objectives_cell() -> list:
@@ -1808,9 +1998,9 @@ def footer_cells(kind: str) -> list:
                "2. Sais-tu programmer et vérifier la règle d'apprentissage du perceptron, et dire quand elle "
                "converge ?\n"
                "3. Sais-tu expliquer pourquoi un perceptron ne calcule pas XOR, et comment on dépasse cette limite ?\n\n"
-               "**Pour aller plus loin** : le chapitre « The Perceptron » du livre libre de H. Daumé III, *A Course in "
-               "Machine Learning*, cité dans la fiche. La suite : le ch. 11 (apprentissage et raisonnement), où le "
-               "livre revient sur l'entraînement du perceptron, puis le ch. 13, où le SVM cherche la frontière de "
+               "**Pour aller plus loin** : le chapitre « The Perceptron » de *A Course in Machine Learning* "
+               "(H. Daumé III, en accès libre), cité dans la fiche. La suite : le ch. 11 (apprentissage et "
+               "raisonnement), puis le ch. 13, où le SVM cherche la frontière de "
                "**plus grande marge**, et les ch. 16 à 18, où les neurones s'assemblent en réseaux.")]
 
 
@@ -1818,9 +2008,10 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

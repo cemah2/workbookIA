@@ -109,9 +109,13 @@ Réponse rédigée (d) :
 Réponse rédigée (e) :
 
 
-### 8.R3 — Ch. 1 : généralisation, définition et exemple
+### 8.R3 — Ch. 7 : le seuil de moindre coût, sa valeur et son jeu
 
-Réponse rédigée :
+- a) :
+- b) :
+- c) :
+
+Réponse rédigée (d) :
 
 
 ## ✏️ ∂ 📈 Papier-crayon
