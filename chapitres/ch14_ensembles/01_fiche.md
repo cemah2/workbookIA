@@ -184,6 +184,8 @@ predict(x):
 
 ## 14.5 · Les forêts aléatoires, et ExtraTrees ⏩
 
+*L'ancien §14.6 (ExtraTrees) est fondu ici : la fiche passe du §14.5 au §14.7, d'où le saut de numéro (correspondance dans l'annexe repliée en fin de fiche).*
+
 **Décorréler les arbres.** Pour réduire la corrélation $\rho$ entre les arbres d'un bagging, la **forêt aléatoire** (*random forest*, Breiman, 2001) ajoute un second tirage, à **chaque nœud** : au lieu de chercher le meilleur split parmi les $p$ features, l'arbre n'en examine qu'un petit nombre, tirées **sans remise**, et garde la meilleure ; au nœud suivant, il tire un nouveau sous-ensemble (on parle de *feature bagging*). Une feature très forte ne peut plus s'imposer à la racine de tous les arbres : quand elle n'est pas tirée, l'arbre en essaie une autre, et les arbres deviennent plus différents. Chaque arbre est un peu moins bon, mais leur moyenne est meilleure.
 
 ```text
@@ -364,7 +366,7 @@ Quelques règles de départ, celles de la carte du chapitre : une **forêt aléa
 
 ## Guide de lecture et de travail
 
-**Lecture.** Toutes les sections sont marquées ⏩ (la 14.8 comprise) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et regarde les deux animations jusqu'à leur dernière image.
+**Lecture.** Toutes les sections numérotées sont marquées ⏩ (la 14.8 comprise) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et regarde les deux animations jusqu'à leur dernière image.
 
 **Parcours rapide.** Les quiz et les trois rappels, les exercices 14.1, 14.5 et 14.7, l'oral 🗣️ 14.8 et le cas ⚖️ 14.9, puis dans le notebook 14.11, 14.13, 14.15, 14.20 et 14.26, et l'entretien. Les autres parcours : `docs/PARCOURS.md`.
 

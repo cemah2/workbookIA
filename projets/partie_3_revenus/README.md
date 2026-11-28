@@ -17,6 +17,29 @@
 
 *À regarder : le rappel (barres vertes), 0,69 pour les femmes contre 0,80 pour les hommes, et 0,24 seulement avant 25 ans : un seul score global (PR-AUC 0,83, ROC-AUC 0,93 sur le test) cache pour qui le modèle se trompe. C'est la figure de MP3.7, et la question à laquelle ton pitch (MP3.8) doit répondre.*
 
+**La destination en quelques lignes.** Voilà ce que font ton `income.py` et ta librairie une fois écrits (ici la solution de référence, lancée depuis la racine du dépôt, en une quinzaine de secondes) :
+
+```python
+import sys; sys.path.insert(0, "projets/partie_3_revenus/solution")
+import numpy as np
+import wb; mylearn = wb.load_mylearn("ref")                    # à la fin du projet : ton mylearn et ton income.py
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold
+from data import load_census
+from income import build_pipeline, cross_validate_all, make_test_indices
+X, y = load_census()                                           # 48 842 personnes, 14 colonnes mixtes
+train = np.setdiff1d(np.arange(len(y)), make_test_indices(y))  # 20 % gelés avant tout (graine 2026)
+models = {"régression logistique": build_pipeline(LogisticRegression(max_iter=2000)),
+          "gradient boosting": build_pipeline(HistGradientBoostingClassifier(random_state=0), encoding="ordinal")}
+scores = cross_validate_all(models, X.iloc[train], y[train], StratifiedKFold(5, shuffle=True, random_state=0))
+for name, s in scores.items():
+    print(f"{name} : PR-AUC {np.mean(s['average_precision']):.3f} ± {np.std(s['average_precision'], ddof=1):.3f}")
+# régression logistique : PR-AUC 0.765 ± 0.006, puis gradient boosting : PR-AUC 0.829 ± 0.007
+```
+
+Deux pipelines, prétraitement compris, comparés sur les mêmes folds sans toucher au test : le gradient boosting à catégories natives gagne 0,06 de PR-AUC. Le reste du projet sert à **le prouver et à le nuancer** : un test gelé ouvert une seule fois, un seuil choisi hors fold, et l'audit ci-dessus, qui dit pour qui le modèle se trompe.
+
 ## Le contexte
 
 Un institut de statistique publie chaque année la part des personnes dont le revenu dépasse un seuil, par région, par métier, par sexe et par âge. Une partie des personnes interrogées ne répond pas à la question du revenu, mais répond aux autres. L'institut veut **compléter leur tranche de revenu** (au-dessus ou au-dessous de 50 000 dollars) à partir de leurs autres réponses : c'est une imputation, une pratique courante des enquêtes. La prédiction ne décide rien pour une personne ; elle entre dans des statistiques publiées. D'où deux exigences : un score honnête, et des erreurs qui ne faussent pas les statistiques d'un groupe. Une erreur qui pèse plus sur les femmes que sur les hommes fausse justement la statistique « part des femmes au-dessus du seuil ».

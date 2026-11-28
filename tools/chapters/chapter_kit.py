@@ -197,7 +197,8 @@ def exercise_cells(ex: Ex, kind: str) -> list:
 
 
 def part_cells(part: Part, kind: str) -> list:
-    cells = [md(f"## Partie {part.key} · {part.title}\n\n{part.intro}")]
+    heading = f"Partie {part.key} · {part.title}" if part.key not in ("", "Prologue") else part.title
+    cells = [md(f"## {heading}\n\n{part.intro}")]
     if part.given:
         cells.append(code(part.given))
     for ex in part.exercises:
@@ -206,6 +207,21 @@ def part_cells(part: Part, kind: str) -> list:
 
 
 _CHECK_LINE = re.compile(r'^(?P<indent>\s*)wb\.check\((?P<id>"[^"]+"),\s*(?P<name>\w+)\s*\)\s*$')
+
+
+def source_digest_of(cell_source: str, name: str) -> str:
+    """The sha256 that ``wb.nbtools.source_digest`` gives for the function ``name`` defined by ``cell_source`` (the
+    buggy function of a 🐛, as the notebook gives it): the check cell answers ⏳ while the learner has not touched
+    it (``untouched``, V4). Read from the decorator or ``def`` line to the end of the block, as ``inspect`` does."""
+    import ast
+    import hashlib
+    import inspect
+
+    lines = cell_source.splitlines(keepends=True)
+    node = next(n for n in ast.parse(cell_source).body if isinstance(n, ast.FunctionDef) and n.name == name)
+    start = node.decorator_list[0].lineno if node.decorator_list else node.lineno
+    text = "".join(inspect.getblock(lines[start - 1:]))
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
 
 
 def guarded(code_text: str, names: list[str], message: str, measured: dict | None = None) -> str:

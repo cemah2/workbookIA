@@ -964,11 +964,19 @@ def test_random_forest_classifier_feature_bagging_decorrelates_the_trees(en):
 
 
 def test_extra_trees_classifier_thresholds_are_random(en):
-    X, y = classification_data(38, 80, 1, 2)
+    # 81 examples, 40 and 41 per class: no cut leaves the same proportions on both sides, so every random threshold
+    # has a positive gain and every root is split, whatever the random stream (VL V4: with 80, a valid forest drew
+    # a zero-gain threshold and its root stayed a leaf)
+    X, y = classification_data(38, 81, 1, 2)
     values = np.unique(X[:, 0])
     midpoints = (values[:-1] + values[1:]) / 2
     model = fit(en.ExtraTreesClassifier(n_estimators=5, max_depth=1, max_features=None, random_state=2), X, y)
-    thresholds = [float(_sk_tree_like_root(t).threshold) for t in _trees(model, 5, en)]
+    roots = [_sk_tree_like_root(t) for t in _trees(model, 5, en)]
+    leaves = [k for k, r in enumerate(roots) if r.threshold is None]
+    assert not leaves, (f"expected every root to be split (max_depth=1, splitter='random'), but the root of tree(s) "
+                        f"{leaves} is a leaf: a random threshold drawn between the min and the max of the feature in "
+                        f"the node always has a positive gain here")
+    thresholds = [float(r.threshold) for r in roots]
     assert len(set(thresholds)) == 5 and not any(np.isclose(midpoints, t, rtol=0, atol=1e-12).any()
                                                 for t in thresholds), (
         f"expected 5 different random root thresholds (splitter='random'), none of them a midpoint between two "

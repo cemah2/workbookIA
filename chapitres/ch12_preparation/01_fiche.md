@@ -267,9 +267,9 @@ Après standardisation, chaque feature de l'entraînement a une moyenne 0 et un 
 
 > ⚠️ **Piège classique — ddof = 0 ou ddof = 1 ?** — `StandardScaler` divise par $n$ (ddof = 0, comme `np.std`), `pandas.Series.std()` par $n - 1$ : sur 2, 4, 9, 2,944 contre 3,606. Standardiser avec pandas ne redonne pas scikit-learn.
 
-![40 valeurs ordinaires et un point aberrant, mis à l'échelle par min-max, par standardisation et par la version robuste (médiane et écart interquartile)](figures/point_aberrant.png)
+![40 valeurs ordinaires et un point aberrant, mis à l'échelle par min-max, par standardisation et par la version robuste (médiane et écart interquartile), sur un même axe ; le point aberrant de la version robuste sort du cadre, à 43](figures/point_aberrant.png)
 
-*À regarder : la largeur du paquet bleu sur chaque ligne ; seule la version robuste lui laisse de la place.*
+*À regarder : sur un même axe, le paquet bleu fait 0,05 de large en min-max, 0,34 en standardisation, 2,24 en version robuste ; seule la robuste lui laisse de la place, le point aberrant partant au loin.*
 
 > 🕰️ **Mise à jour (2026) — des mises à l'échelle robustes** — **En 2018 :** on ne présentait que la normalisation min-max et la standardisation. · **Aujourd'hui :** scikit-learn propose aussi `RobustScaler` (retire la **médiane**, divise par l'**écart interquartile**, que quelques points aberrants ne déplacent presque pas), `PowerTransformer`, `QuantileTransformer` (chaque valeur envoyée sur son rang) et `MaxAbsScaler`. · **Faut-il quand même l'apprendre ?** Oui : min-max et standardisation restent les choix par défaut, et 📦 12.19 compare ces scalers sur les points aberrants de California. · *Source :* [scikit-learn, « Compare the effect of different scalers on data with outliers »](https://scikit-learn.org/1.6/auto_examples/preprocessing/plot_all_scaling.html).
 

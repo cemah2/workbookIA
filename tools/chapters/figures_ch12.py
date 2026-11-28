@@ -158,6 +158,7 @@ def fig_scaling() -> None:
 
 # ---------------------------------------------------------------------------- one outlier
 def fig_outlier() -> None:
+    """The three scalings on ONE axis (VL V4: with one axis per row, the blue bunch looked equally wide everywhere)."""
     rng = np.random.default_rng(1202)
     x = np.append(rng.normal(50, 5, 40), 400.0)
     minmax = pp.MinMaxScaler().fit_transform(x.reshape(-1, 1)).ravel()
@@ -165,17 +166,24 @@ def fig_outlier() -> None:
     q1, med, q3 = np.percentile(x, [25, 50, 75])
     robust = (x - med) / (q3 - q1)
     rows = [("min-max", minmax), ("standardisation", standard), ("robuste : (x − médiane) / IQR", robust)]
-    fig, axes = plt.subplots(3, 1, figsize=(10, 3.9))
+    edge = 8.0
+    fig, axes = plt.subplots(3, 1, figsize=(10, 3.9), sharex=True)
     for ax, (name, z) in zip(axes, rows):
         inl, out = z[:-1], z[-1]
         ax.scatter(inl, np.zeros_like(inl), s=22, color=C[0], alpha=0.7, edgecolor="none", label="40 valeurs ordinaires")
-        ax.scatter([out], [0], s=60, color=C[1], marker="D", label="le point aberrant")
+        if out <= edge:
+            ax.scatter([out], [0], s=60, color=C[1], marker="D", label="le point aberrant")
+        else:                                            # beyond the common axis: an arrow and its value
+            ax.scatter([edge - 0.1], [0], s=70, color=C[1], marker=">", label="le point aberrant (hors cadre)")
+            ax.text(edge - 0.3, 0.012, fr(out, 0), ha="right", va="bottom", fontsize=9, color=C[1])
+        ax.set_xlim(-3, edge)
+        ax.set_ylim(-0.02, 0.03)
+        ax.axvline(0, color=GREY, lw=0.6)
         ax.set_yticks([])
         ax.spines[["left", "top", "right"]].set_visible(False)
-        span = f"[{fr(inl.min(), 2)} ; {fr(inl.max(), 2)}]"
-        ax.set_title(f"{name} : les valeurs ordinaires occupent {span}, le point aberrant tombe à {fr(out, 1)}",
-                     fontsize=9.5, loc="left")
-    axes[0].legend(loc="center", fontsize=8.5, frameon=False)
+        ax.set_title(f"{name} : les 40 valeurs ordinaires occupent une largeur de {fr(np.ptp(inl), 2)}, "
+                     f"le point aberrant tombe à {fr(out, 1)}", fontsize=9.5, loc="left")
+    axes[0].legend(loc="upper center", fontsize=8.5, frameon=False, ncol=2)
     fig.tight_layout(h_pad=1.2)
     save(fig, "point_aberrant.png")
 

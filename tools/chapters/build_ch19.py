@@ -21,7 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, exercise_cells, guarded, md, paper_cells,  # noqa: E402,F401
+                         part_cells, setup_cell, write_notebook)
 
 CHAPTER = "19"
 FOLDER = "chapitres/ch19_optimiseurs"
@@ -287,7 +288,7 @@ PAPER = [
     ]),
     Paper("19.Q10", "Nesterov : regarder là où l'on va", [
         ("a", LETTER, '"B"',
-         r'''mistakes={"relis la formule du livre : où évalue-t-on ∇L ?": "A",
+         r'''mistakes={"relis la formule d'origine (§19.5.2) : où évalue-t-on ∇L ?": "A",
           "Nesterov regarde vers l'avant, pas en arrière": "C", "un seul gradient par pas": "D"}'''),
         ("b", TF, "False",
          r'''mistakes={"compte les hyperparamètres de la formule de Nesterov": True}'''),
@@ -312,7 +313,7 @@ PAPER = [
          r'''mistakes={"lr est le learning rate": "A", "momentum ajoute une vitesse au pas déjà normalisé": "C",
           "eps évite une division par zéro": "D"}'''),
         ("e", "a number", "0.99",
-         r'''decimals=2, mistakes={"c'est la valeur du cours de Hinton et du livre, pas le défaut de PyTorch": 0.9,
+         r'''decimals=2, mistakes={"c'est la valeur du cours de Hinton, pas le défaut de PyTorch": 0.9,
           "relis la valeur par défaut de alpha dans PyTorch": 0.999}'''),
         ("f", TF, "True",
          r'''mistakes={"relis la phrase sur l'algorithme d'origine d'Adadelta (§19.5.4)": False}'''),
@@ -331,9 +332,9 @@ PAPER = [
         ("d", TF, "False",
          r'''mistakes={"relis l'encadré sur le No Free Lunch : en moyenne sur quoi ?": True}'''),
         ("e", LETTER, '"C"',
-         r'''mistakes={"relis le bilan de la figure 19.49 : Adagrad met des milliers d'epochs": "A",
-          "relis le bilan de la figure 19.49 : Adadelta n'est pas en tête": "B",
-          "relis le bilan de la figure 19.49 : Adam arrive juste derrière": "D"}'''),
+         r'''mistakes={"relis le début du §19.6 : Adagrad rapetisse ses pas sans fin": "A",
+          "relis le début du §19.6 : Adadelta n'y est pas nommé": "B",
+          "la question demande qui peut battre Adam : relis le début du §19.6": "D"}'''),
     ]),
     # ---------------------------------------------------------------- recalls
     Paper("19.R1", "Ch. 18 : du delta au gradient d'un poids", [
@@ -1004,7 +1005,7 @@ else:
     print("⏳ Ex 19.19 : les tests attendent tes fonctions.")'''
 
 PART_A = Part("A", "Un pas constant sur une vallée, puis ta librairie optim.py",
-              "Prédire ce que fait un pas constant sur la vallée du livre (19.14), puis écrire toute ta librairie "
+              "Prédire ce que fait un pas constant sur une vallée gaussienne (19.14), puis écrire toute ta librairie "
               "`optim.py` : les plannings (19.15), SGD, Momentum et Nesterov (19.16), Adagrad, RMSprop et Adadelta "
               "(19.17), Adam et AdamW (19.18), le warmup avec le cosinus et le clipping (19.19). Fais d'abord les "
               "exercices papier ✏️ 19.1 à 19.5 : les tests comparent tes optimiseurs à ceux de PyTorch au dix-milliardième "
@@ -1015,7 +1016,7 @@ PART_A = Part("A", "Un pas constant sur une vallée, puis ta librairie optim.py"
     Ex("19.14", "🔮", 1, 15, "Pas constant sur une vallée : combien de pas pour le fond ?",
        "prédire, chiffres à l'appui, ce que fait un pas constant sur une vallée en forme de gaussienne renversée.",
        "ch. 5 (descente de gradient) · ✏️ 19.1 · fiche §19.2.2, §19.3.1", thread="synthétique", tracks="R, C", hypothesis=True,
-       body=r"""La vallée du livre (§19.3, figure 19.9) est une gaussienne renversée ; la nôtre s'écrit $L(w) = 1 - e^{-8w^2}$ : son fond est en $w = 0$ ($L = 0$), et elle devient presque plate loin du fond ($L \approx 1$ pour $|w| > 1$). On part de $w_0 = -0{,}6$, haut sur le flanc gauche ($L \approx 0{,}94$), et l'on fait des pas constants $w \leftarrow w - \eta\,L'(w)$ (`descend_14`, fournie). Le livre prend $\eta = 1/8$.
+       body=r"""La vallée de la fiche (§19.2.2) est une gaussienne renversée ; la nôtre s'écrit $L(w) = 1 - e^{-8w^2}$ : son fond est en $w = 0$ ($L = 0$), et elle devient presque plate loin du fond ($L \approx 1$ pour $|w| > 1$). On part de $w_0 = -0{,}6$, haut sur le flanc gauche ($L \approx 0{,}94$), et l'on fait des pas constants $w \leftarrow w - \eta\,L'(w)$ (`descend_14`, fournie). Le réglage classique est $\eta = 1/8$.
 
 Prédis, **avant** d'exécuter l'expérience (calcule d'abord la courbure du fond, $a = L''(0)$, et compare chaque $\eta$ à $1/a$ et $2/a$ : c'est la règle de la parabole de la fiche) :
 a) `steps_14` : avec $\eta = 1/8$, combien de pas avant que $|w| < 0{,}01$ pour la première fois ? (A) moins de 10 ; (B) de 10 à 50 ; (C) de 50 à 500 ; (D) jamais en 1 000 pas ;
@@ -1053,7 +1054,7 @@ eta1_14 = ...   # d) "A", "B", "C" or "D"''',
             "courbure d'un vrai réseau, on balaie $\\eta$ sur une échelle logarithmique (ch. 18)."),
 
     Ex("19.15", "🔨", 1, 15, "Plannings : exponential_decay_lr, step_decay_lr, bold_driver_lr",
-       "écrire trois plannings de learning rate du livre, en fonctions pures.",
+       "écrire deux plannings de learning rate en fonctions pures (un troisième, le bold driver, en palier 🌟).",
        "✏️ 19.1 · fiche §19.3.2, §19.3.3", tracks="C", mylearn="optim.py",
        body=mylearn_howto() + r"""
 
@@ -1082,7 +1083,7 @@ Dans tes notes : avec $\gamma = 0{,}9$ appliqué à chaque **mise à jour** (pas
 
 Écris `step` pour `SGD`, `Momentum` et `Nesterov`. **Contrat** propre à ces trois classes (avec $g$ le gradient, plus `weight_decay * p` s'il y a un weight decay) :
 - `SGD` : $p \leftarrow p - \eta\,g$ ;
-- `Momentum` : au **premier** pas, la vitesse vaut $b = g$ (une copie) ; ensuite $b \leftarrow \mu\,b + g$ ; puis $p \leftarrow p - \eta\,b$ ($\eta$ appliqué **après** la vitesse, la convention de PyTorch, pas celle du livre) ;
+- `Momentum` : au **premier** pas, la vitesse vaut $b = g$ (une copie) ; ensuite $b \leftarrow \mu\,b + g$ ; puis $p \leftarrow p - \eta\,b$ ($\eta$ appliqué **après** la vitesse, la convention de PyTorch, pas la convention classique $\Delta = \gamma\Delta - \eta g$) ;
 - `Nesterov` : la même vitesse, puis $p \leftarrow p - \eta\,(g + \mu\,b)$, avec la vitesse **déjà mise à jour** ;
 - chacune est comparée à `torch.optim.SGD(lr, momentum, dampening=0, nesterov=..., weight_decay)`.
 
@@ -1406,7 +1407,7 @@ wb.record("19.22b", FINAL_22[1], decimals=4)'''
 
 PART_B = Part("B", "Trop de momentum, les figures du chapitre, un Adam qui diverge",
               "Prédire si trop de momentum peut faire quitter la vallée (19.20), refaire avec ta librairie quatre figures du "
-              "livre (19.21), puis réparer un Adam écrit de mémoire (19.22).",
+              "chapitre (19.21), puis réparer un Adam écrit de mémoire (19.22).",
               exercises=[
     Ex("19.20", "🔮", 2, 15, "Trop de momentum : la bille quitte-t-elle la vallée ?",
        "prédire si, et pour quels momentums, la bille sort d'une vallée bornée, et comparer avec une parabole.",
@@ -1444,24 +1445,24 @@ far_20 = ...           # c) "A", "B", "C", "D" or "E"''',
             "géométrique : 99 fois son dernier pas."),
 
     Ex("19.21", "🎨", 2, 30, "Reproduire les figures du chapitre : pas constant, décroissant, momentum, Nesterov",
-       "refaire avec ta librairie quatre figures du livre sur la vallée, et comparer les trajectoires.",
+       "refaire avec ta librairie quatre trajectoires classiques sur la vallée, et les comparer.",
        "Ex 19.15 · Ex 19.16 · fiche §19.3.1, §19.3.2, §19.5.1, §19.5.2", thread="synthétique", tracks="C",
-       body=r"""Refais, sur la vallée de 19.14 et depuis $w_0 = -0{,}6$, quatre figures du livre, avec 15 pas chacune :
-a) un pas constant $\eta = 1/8$ (figure 19.14) ;
-b) une décroissance exponentielle depuis $\eta_0 = 1/8$, $\gamma = 0{,}8$ (figure 19.24) ;
-c) le momentum $\mu = 0{,}7$ avec la même décroissance (figure 19.39) ;
-d) Nesterov $\mu = 0{,}7$ avec la même décroissance (figures 19.42 à 19.44).
+       body=r"""Refais, sur la vallée de 19.14 et depuis $w_0 = -0{,}6$, quatre figures classiques de ce chapitre, avec 15 pas chacune :
+a) un pas constant $\eta = 1/8$ ;
+b) une décroissance exponentielle depuis $\eta_0 = 1/8$, $\gamma = 0{,}8$ ;
+c) le momentum $\mu = 0{,}7$ avec la même décroissance ;
+d) Nesterov $\mu = 0{,}7$ avec la même décroissance.
 
-Écris `trajectory_21(make_optimizer, steps, gamma=None, w0=-0.6)`, qui fait tourner **ton** optimiseur (créé par `make_optimizer([w])`, avec `w` un tableau de forme `(1,)`) et rend les `steps + 1` positions ; avec `gamma`, le learning rate du pas $k$ ($k = 0, 1, \dots$) vaut `exponential_decay_lr(k, base_lr, gamma)` (ta fonction de 19.15), `base_lr` étant le `lr` de l'optimiseur neuf. Puis écris `draw_21(ax_curve, ax_error, ws, title)`, qui dessine comme le livre : en haut, la vallée et les points $(w, L(w))$ colorés selon le pas et reliés par un trait fin ; en bas, l'erreur de chaque point en fonction de son numéro.
+Écris `trajectory_21(make_optimizer, steps, gamma=None, w0=-0.6)`, qui fait tourner **ton** optimiseur (créé par `make_optimizer([w])`, avec `w` un tableau de forme `(1,)`) et rend les `steps + 1` positions ; avec `gamma`, le learning rate du pas $k$ ($k = 0, 1, \dots$) vaut `exponential_decay_lr(k, base_lr, gamma)` (ta fonction de 19.15), `base_lr` étant le `lr` de l'optimiseur neuf. Puis écris `draw_21(ax_curve, ax_error, ws, title)`, qui dessine : en haut, la vallée et les points $(w, L(w))$ colorés selon le pas et reliés par un trait fin ; en bas, l'erreur de chaque point en fonction de son numéro.
 
-La vérification compare tes quatre trajectoires à un calcul indépendant, puis trace la figure avec ton `draw_21` (une colonne par cas). Attention : ton momentum suit PyTorch ($\eta$ appliqué après la vitesse), le livre applique $\eta$ dans le pas ; avec une décroissance, les deux ne coïncident plus (✏️ 19.2), et tes figures c) et d) peuvent différer un peu de celles du livre.
+La vérification compare tes quatre trajectoires à un calcul indépendant, puis trace la figure avec ton `draw_21` (une colonne par cas). Attention : ton momentum suit PyTorch ($\eta$ appliqué après la vitesse), la convention classique applique $\eta$ dans le pas ; avec une décroissance, les deux ne coïncident plus (✏️ 19.2), et tes figures c) et d) peuvent différer un peu de celles que tu trouveras ailleurs.
 
 Dans tes notes : quelle trajectoire se pose le plus près du fond en 15 pas ? Jusqu'où la bille dépasse-t-elle le fond en c) et en d), et combien de pas lui faut-il pour revenir à moins de 0,01 du fond ? Avec $\gamma = 0{,}8$, quelle est la somme de tous les learning rates de b), et que dit-elle de la distance que la bille peut encore parcourir ?""",
        todo=TODO_21, check=CHECK_21, solution=SOLUTION_21 + "\n" + CHECK_21,
        note="Après 15 pas : a) rebondit toujours ($w_{15} \\approx -0{,}043$, erreur 0,015) ; b) se pose sans dépasser "
             "($w_{15} \\approx -0{,}0016$) ; c) dépasse le fond jusqu'à $w \\approx 0{,}16$, repart de l'autre côté "
             "(jusqu'à $-0{,}05$) et n'est qu'à $w \\approx -0{,}007$ après 15 pas ; d) dépasse moins (jusqu'à $w \\approx "
-            "0{,}13$) et se pose dès le 5ᵉ pas ($|w| < 0{,}005$ ensuite), comme le livre (« environ sept pas ») : Nesterov "
+            "0{,}13$) et se pose dès le 5ᵉ pas ($|w| < 0{,}005$ ensuite) : Nesterov "
             "freine avant de dépasser. La somme des learning rates de b) vaut "
             "$\\eta_0/(1 - \\gamma) = 0{,}125/0{,}2 = 0{,}625$ : la bille ne peut plus parcourir qu'au plus $0{,}625 \\times "
             "\\max|L'| \\approx 0{,}625 \\times 2{,}43 \\approx 1{,}5$, et bien moins en fait, car le gradient devient vite minuscule au fond ; une décroissance plus rapide "
@@ -1685,7 +1686,7 @@ if len(RUNS_25) == 3:
 
 PART_C = Part("C", "Lire des courbes, les solveurs de scikit-learn, et trois façons de grouper les exemples",
               "Reconnaître des optimiseurs et des plannings sur des courbes de loss (19.23), régler les solveurs de "
-              "`MLPClassifier` (19.24), puis refaire l'expérience du livre : batch, stochastique et mini-batch sur les "
+              "`MLPClassifier` (19.24), puis refaire l'expérience classique : batch, stochastique et mini-batch sur les "
               "lunes (19.25). Les parties C et D se servent de tes fonctions des ch. 16 à 18 (`init_mlp`, `mlp_forward`, "
               "`relu`, `softmax_cross_entropy`, `mlp_backward`) : la référence ne les remplace que si leur **fichier** "
               "manque dans `mon_travail/mylearn/` ; un squelette pas encore rempli affiche ⏳ avec le nom de la fonction "
@@ -1749,9 +1750,9 @@ Dans tes notes : pourquoi `"adaptive"` donne-t-il ici exactement les mêmes nomb
             "`05_solutions.md`."),
 
     Ex("19.25", "🔬", 3, 45, "Batch, stochastique, mini-batch sur les lunes",
-       "refaire l'expérience du livre et comparer trois façons de grouper les exemples, aux epochs, aux mises à jour et au temps.",
+       "refaire une expérience classique et comparer trois façons de grouper les exemples, aux epochs, aux mises à jour et au temps.",
        "Ex 19.16 · Ex 18.19 · ch. 16 (`init_mlp`) · fiche §19.4, §19.4.1 à §19.4.3", thread="synthétique", tracks="C",
-       body=r"""Le banc d'essai du livre (§19.4) : 300 points de lunes (`X_25`, standardisés, 150 par classe), un réseau à trois couches cachées de 12, 13 et 13 neurones et deux sorties (`SIZES_25`), et un learning rate constant de 0,01. Écris `train_25(batch_size, max_epochs, lr=0.01, seed=0)`, qui suit **exactement** ce protocole :
+       body=r"""Le banc d'essai de la fiche (§19.4) : 300 points de lunes (`X_25`, standardisés, 150 par classe), un réseau à trois couches cachées de 12, 13 et 13 neurones et deux sorties (`SIZES_25`), et un learning rate constant de 0,01. Écris `train_25(batch_size, max_epochs, lr=0.01, seed=0)`, qui suit **exactement** ce protocole :
 1. `rng = np.random.default_rng(seed)`, puis `params = init_mlp(SIZES_25, "he_normal", rng)` (ta fonction du ch. 16) et un **seul** `SGD` (ta classe de 19.16) sur `flat(params)` ;
 2. à chaque epoch, pour chaque `idx` de `iterate_minibatches(len(X_25), batch_size, rng=rng)` (`mylearn.utils`) : la passe avant (`mlp_forward`, ReLU cachées, sortie linéaire), la cross-entropy softmax sur les logits (`softmax_cross_entropy`, ch. 18), la passe arrière (`mlp_backward`), puis `opt.step(flat(grads))` ;
 3. après chaque epoch, le nombre de points de `X_25` mal classés (l'argmax des deux logits) ; on s'arrête dès qu'il vaut 0, ou après `max_epochs`.
@@ -1760,7 +1761,7 @@ Elle rend un dictionnaire : `"errors"` (la liste des erreurs, une par epoch), `"
 
 La vérification fait d'abord deux petits contrôles (trois epochs d'un batch de 300 : 3 mises à jour ; une epoch de mini-batches de 32 : 10 mises à jour), puis lance les trois stratégies : batch (300 exemples, au plus 20 000 epochs), mini-batch (32, au plus 3 000 epochs) et stochastique (1, au plus 300 epochs) ; elle affiche les epochs, les mises à jour et le temps de chacune, et trace les erreurs en fonction des epochs puis des mises à jour. Le tout prend quelques secondes.
 
-Dans tes notes : classe les trois stratégies selon le nombre d'epochs, puis selon le nombre de mises à jour, puis selon le temps. Le classement change-t-il ? Compare tes nombres à ceux du livre (batch 20 000, stochastique 400, mini-batch 5 000 epochs) : qu'est-ce qui se ressemble, qu'est-ce qui diffère, et pourquoi tes nombres exacts dépendent-ils de ton implémentation ?""",
+Dans tes notes : classe les trois stratégies selon le nombre d'epochs, puis selon le nombre de mises à jour, puis selon le temps. Le classement change-t-il ? Compare ton classement à ce que dit la fiche (§19.4) : qu'est-ce qui se ressemble, qu'est-ce qui diffère, et pourquoi tes nombres exacts dépendent-ils de ton implémentation (l'initialisation, l'ordre des exemples) ?""",
        given=GIVEN_25, todo=TODO_25, check=CHECK_25, solution=SOLUTION_25 + "\n" + CHECK_25,
        note="Avec la référence : le batch atteint 0 erreur en 3 333 epochs (autant de mises à jour, environ 1,5 s), le "
             "mini-batch en 334 epochs (3 340 mises à jour, environ 0,6 s), le stochastique en 13 epochs (3 900 mises à jour, "
@@ -2080,7 +2081,7 @@ Dans tes notes : quel optimiseur finit le plus bas, et lequel a la plage de lear
 
     Ex("19.27", "🔬", 3, 60, "Huit optimiseurs sur MNIST, avec warmup, cosinus et clipping",
        "entraîner le même MLP sur MNIST avec tes huit optimiseurs, puis avec AdamW, un warmup, un cosinus et du clipping, et comparer.",
-       "Ex 19.18 · Ex 19.19 · Ex 18.19 · fiche §19.5, §19.6, sections au-delà du livre", thread="MNIST", tracks="C",
+       "Ex 19.18 · Ex 19.19 · Ex 18.19 · fiche §19.5 à §19.9", thread="MNIST", tracks="C",
        body=r"""Écris `train_27(make_optimizer, epochs=EPOCHS_27, schedule=None, clip=None, seed=0)`, qui entraîne le MLP `SIZES_27` (784-128-10, ReLU, sortie linéaire) sur `(X_27, Y_27)` (30 000 images et 3 epochs en mode rapide, 50 000 et 8 epochs en mode complet), en suivant **exactement** ce protocole :
 1. `rng = np.random.default_rng(seed)`, `params = init_mlp(SIZES_27, "he_normal", rng)`, puis `opt = make_optimizer(flat(params))`, créé **une fois** ; `total` = le nombre de mises à jour de tout l'entraînement (`epochs` fois le nombre de mini-batches de `BATCH_27` = 64) ;
 2. pour chaque mise à jour $k$ (de 0 à `total` − 1), dans l'ordre de `iterate_minibatches(len(X_27), BATCH_27, rng=rng)` : si `schedule` est donné, `opt.lr = schedule(k, total)` ; la passe avant, la cross-entropy softmax des logits, la passe arrière ; la norme globale des gradients (rendue par ta `clip_grad_norm` si `clip` est donné, qui les écrête au passage, calculée à la main sinon) ; puis `opt.step(...)` ;
@@ -2096,7 +2097,7 @@ Dans tes notes : quels optimiseurs finissent en tête, et avec quel écart ? Ada
 
     Ex("19.28", "🏆", 3, 90, "Défi : 98 % sur MNIST en cinq epochs",
        "atteindre 98 % sur le test de MNIST en cinq epochs au plus, avec ta librairie, en choisissant optimiseur et planning.",
-       "Ex 19.27 · Ex 18.29 · fiche §19.6, sections au-delà du livre", thread="MNIST", tracks="C",
+       "Ex 19.27 · Ex 18.29 · fiche §19.6 à §19.9", thread="MNIST", tracks="C",
        body=r"""Les 60 000 images d'entraînement de MNIST (`X_TRAIN_28`, valeurs dans $[0, 1]$, et leurs labels), et un **test caché** de 10 000 images. Au ch. 18, ton MLP NumPy avait 3 minutes pour atteindre 97 %. Avec tes optimiseurs et tes plannings, vise plus haut, et plus court : écris `train_28(X, y)`, qui entraîne un MLP avec **ta** librairie (`init_mlp`, `mlp_forward`, une loss de 18.14, `mlp_backward`, et les optimiseurs et plannings de ton `optim.py` ; NumPy, aucune autre bibliothèque d'apprentissage) et rend le couple `(params, activation)` : la liste des `(W, b)` (784 entrées, 10 sorties, les logits) et la fonction d'activation cachée que `mlp_forward` doit utiliser. Tu choisis l'architecture, l'optimiseur, le planning, la taille des mini-batches, le clipping.
 
 Règles : **au plus 5 epochs**, soit au plus 300 000 exemples passés dans `mlp_backward` (la vérification les compte : appelle-le par le module, `mylearn.nn.backward.mlp_backward(...)` ou `B = mylearn.nn.backward` puis `B.mlp_backward(...)`, et pas par un `from ... import` fait avant la cellule de vérification) ; au plus **3 minutes** d'entraînement sur ta machine ; le défi est réussi avec une accuracy d'au moins **98 %** sur le test caché ; palier 🌟 : au moins 98,5 %. Règle d'honneur : `train_28` entraîne vraiment le réseau (pas de poids préparés à l'avance dans une variable globale), ne lit jamais `X_HIDDEN_28`, et n'utilise pas le test caché pour régler ta méthode (garde, par exemple, les 10 000 dernières images d'entraînement comme validation pendant tes essais, comme en 19.27) ; la vérification ne le révèle qu'une fois par session et par architecture (et seulement si ton réseau dépasse 97 % sur des images d'entraînement), et fige le résultat.
@@ -2111,22 +2112,547 @@ Dans tes notes : ta démarche (ce que tu as essayé, dans quel ordre, avec quell
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 
+# ---------------------------------------------------------------------------
+# V5 (session 80, AMÉLIORATIONS §3 V5, audit A4): the tools come from wb.nbtools (the log checks.jsonl sees every
+# exercise), the « mise en bouche » race of four optimizers (A4-03, A4-19; the code is race_ch19.py, shared with the
+# GIF of the sheet), 19.14 and 19.20 that show what they measured, diagnose_steps against torch.optim in 19.16 to
+# 19.18 (A4-32), the bold driver and Adadelta as optional 🌟 steps of 19.15 and 19.17 (A4-23), « ta course » after
+# 19.18 (your classes, step by step against the race), the race again after 19.20 (μ up to 0.999), the warmup +
+# cosine manipulation before 19.19 (A4-34), part 0 after the code parts with the new 19.R1 d (A4-37: the sign of
+# the delta, a pitfall of the part).
+# ---------------------------------------------------------------------------
+RACE_SOURCE = (Path(__file__).resolve().parent / "race_ch19.py").read_text(encoding="utf-8").split("# --- notebook ---\n", 1)[1]
+
+TOOLS_V5 = PART_A_GIVEN
+TOOLS_V5 = TOOLS_V5[:TOOLS_V5.index("def verdict(ex_id, ok, success, failure):")] + TOOLS_V5[TOOLS_V5.index("def is_float(value):"):]
+TOOLS_V5 = TOOLS_V5.replace('''import contextlib
+import math
+import time
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPClassifier
+from wb.errors import MylearnMissingError
+''', '''import math
+import time
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPClassifier
+from wb import widgets as wbw
+from wb.errors import MylearnMissingError
+from wb.nbtools import (checked, diagnose_steps, filled, print_answer, refuses, run_pytest_group,  # noqa: F401
+                        said, same, verdict, written)    # ✅ / ❌ counted in your log (checks.jsonl)
+''')
+_OLD_TORCH_PATH = '''def torch_path(name, kwargs, w0, grad_fn, steps):
+    """The point reached by torch.optim after `steps` steps from w0, with gradients grad_fn(w) (float64)."""
+    w = torch.tensor(np.array(w0, dtype=float), dtype=torch.float64, requires_grad=True)
+    opt = torch_optimizer(name, [w], kwargs)
+    for _ in range(steps):
+        opt.zero_grad()
+        w.grad = torch.tensor(grad_fn(w.detach().numpy().copy()), dtype=torch.float64)
+        opt.step()
+    return w.detach().numpy().copy()
+'''
+_NEW_TORCH_PATH = '''def torch_path(name, kwargs, w0, grad_fn, steps, every=False):
+    """The point reached by torch.optim after `steps` steps from w0, with gradients grad_fn(w) (float64); with
+    every=True, the list of the points after each step (what diagnose_steps compares)."""
+    w = torch.tensor(np.array(w0, dtype=float), dtype=torch.float64, requires_grad=True)
+    opt = torch_optimizer(name, [w], kwargs)
+    points = []
+    for _ in range(steps):
+        opt.zero_grad()
+        w.grad = torch.tensor(grad_fn(w.detach().numpy().copy()), dtype=torch.float64)
+        opt.step()
+        points.append(w.detach().numpy().copy())
+    return points if every else points[-1]
+'''
+assert TOOLS_V5.count(_OLD_TORCH_PATH) == 1
+TOOLS_V5 = TOOLS_V5.replace(_OLD_TORCH_PATH, _NEW_TORCH_PATH)
+_OLD_TESTS = TOOLS_V5[TOOLS_V5.index('TEST_FILE = "tests/test_ch19_optim.py"'):TOOLS_V5.index("# The docstring example of each optimizer")]
+TOOLS_V5 = TOOLS_V5.replace(_OLD_TESTS, 'TEST_OPTIM = "tests/test_ch19_optim.py"           # the tests of mylearn/optim.py\n\n\n')
+_OLD_ROSEN = '''    w = np.array(ROSEN_START, dtype=float)
+    opt = cls([w], **SETTINGS[name])
+    with np.errstate(all="ignore"):                                      # a diverging run: no flood of warnings
+        for _ in range(100):
+            opt.step([rosen_grad(w)])
+    if torch is None:
+        print(f"ℹ️ Ex {ex_id} : {name} sur la fonction de Rosenbrock, 100 pas : {np.round(w, 8).tolist()} (PyTorch absent : "
+              "la comparaison est laissée aux tests).")
+    else:
+        same(ex_id, f"{name}, 100 pas sur la fonction de Rosenbrock, contre torch.optim", w,
+             torch_path(name, SETTINGS[name], ROSEN_START, rosen_grad, 100), rtol=1e-10, atol=1e-12)'''
+_NEW_ROSEN = '''    w = np.array(ROSEN_START, dtype=float)
+    opt = cls([w], **SETTINGS[name])
+    mine = []
+    with np.errstate(all="ignore"):                                      # a diverging run: no flood of warnings
+        for _ in range(100):
+            opt.step([rosen_grad(w)])
+            mine.append(w.copy())
+    if torch is None:
+        print(f"ℹ️ Ex {ex_id} : {name} sur la fonction de Rosenbrock, 100 pas : {np.round(w, 8).tolist()} (PyTorch absent : "
+              "la comparaison est laissée aux tests).")
+        return
+    betas = SETTINGS[name].get("betas", (None, None))
+    report = diagnose_steps(torch_path(name, SETTINGS[name], ROSEN_START, rosen_grad, 100, every=True), mine,
+                            start=ROSEN_START, rtol=1e-10, atol=1e-12, beta1=betas[0], beta2=betas[1],
+                            label=f"ton {name}")                      # the first step that differs, and why
+    verdict(ex_id, report.ok, f"{name}, 100 pas sur la fonction de Rosenbrock : chaque pas coïncide avec torch.optim.",
+            f"{name} contre torch.optim, 100 pas sur la fonction de Rosenbrock : {report.message}")'''
+assert TOOLS_V5.count(_OLD_ROSEN) == 1
+TOOLS_V5 = TOOLS_V5.replace(_OLD_ROSEN, _NEW_ROSEN)
+TOOLS_V5 = TOOLS_V5.replace("def check_optimizer(ex_id, name):", "def check_optimizer(ex_id, name):", 1)
+TOOLS_V5 = TOOLS_V5.replace(
+    '''    two parameters (one of them 0-d), the refusals, then 100 steps on the Rosenbrock function against torch.optim."""''',
+    '''    two parameters (one of them 0-d), the refusals, then 100 steps on the Rosenbrock function against torch.optim,
+    step by step: the first step that differs is named, with the likely cause (wb.nbtools.diagnose_steps)."""''')
+assert "def verdict" not in TOOLS_V5 and "run_optim_tests" not in TOOLS_V5
+
+
+def _v5_tests(text: str) -> str:
+    """run_optim_tests (a copy of the tools) -> run_pytest_group of wb.nbtools (counted in the log)."""
+    return (text.replace('run_optim_tests(impl="ref", keyword="', 'run_pytest_group(TEST_OPTIM, impl="ref", keyword="')
+                .replace('run_optim_tests("', 'run_pytest_group(TEST_OPTIM, "'))
+
+
+PART_A.given = TOOLS_V5
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+# ---- mise en bouche: the race (A4-03, A4-19) ---------------------------------
+RACE_WIDGET = r'''
+
+def race_widget(mu_max=0.9, landscape="vallée étroite", static_mus=None):
+    """The race: sliders and a « play » button in a live notebook; otherwise the four landscapes at their default
+    settings (or, with static_mus, one landscape for these values of μ)."""
+    if not wbw.is_interactive():
+        cases = ([(landscape, {**LANDSCAPES[landscape]["settings"], "mu": mu}) for mu in static_mus] if static_mus
+                 else [(name, LANDSCAPES[name]["settings"]) for name in LANDSCAPES])
+        fig = plt.figure(figsize=(14.4, 4.0 * ((len(cases) + 1) // 2)))
+        for sub, (name, settings) in zip(np.ravel(fig.subfigures((len(cases) + 1) // 2, 2)), cases):
+            draw_race(race_axes(sub), race(name, **settings), name, RACE_STEPS, settings)
+        return fig
+    import ipywidgets as W
+    s0 = LANDSCAPES[landscape]["settings"]
+    controls = {
+        "landscape": W.Dropdown(options=list(LANDSCAPES), value=landscape, description="paysage"),
+        "lr": W.FloatLogSlider(value=s0["lr"], base=10, min=-4, max=0, step=0.05, description="η SGD"),
+        "lr_momentum": W.FloatLogSlider(value=s0["lr_momentum"], base=10, min=-4, max=0, step=0.05, description="η moment."),
+        "mu": W.FloatSlider(value=min(s0["mu"], mu_max), min=0.0, max=mu_max, step=0.01 if mu_max <= 0.95 else 0.001,
+                            description="μ", readout_format=".3f"),
+        "lr_adam": W.FloatLogSlider(value=s0["lr_adam"], base=10, min=-3, max=0, step=0.05, description="η Adam"),
+        "beta1": W.FloatSlider(value=s0["beta1"], min=0.0, max=0.99, step=0.01, description="β₁"),
+        "beta2": W.FloatSlider(value=s0["beta2"], min=0.9, max=0.9999, step=0.0001, description="β₂", readout_format=".4f"),
+    }
+    step = W.IntSlider(value=0, min=0, max=RACE_STEPS, description="pas")
+    play = W.Play(value=0, min=0, max=RACE_STEPS, interval=150)
+    W.jslink((play, "value"), (step, "value"))
+    out, cache = W.Output(), {}
+
+    def redraw(_=None):
+        values = {k: c.value for k, c in controls.items()}
+        name = values.pop("landscape")
+        key = (name, *sorted(values.items()))
+        if key not in cache:
+            cache[key] = race(name, **values)
+        with out:
+            out.clear_output(wait=True)
+            fig = plt.figure(figsize=(7.2, 4.0))
+            draw_race(race_axes(fig), cache[key], name, step.value, values)
+            plt.show()
+
+    def on_landscape(change):                    # each landscape comes with its own settings
+        settings = LANDSCAPES[change["new"]]["settings"]
+        for k, c in controls.items():
+            if k != "landscape":
+                c.unobserve(redraw, names="value")
+                c.value = min(settings[k], mu_max) if k == "mu" else settings[k]
+                c.observe(redraw, names="value")
+        step.value = 0
+        redraw()
+
+    for k, c in controls.items():
+        c.observe(on_landscape if k == "landscape" else redraw, names="value")
+    step.observe(redraw, names="value")
+    display(W.VBox([W.HBox([controls["landscape"], play, step]),
+                    W.HBox([controls["lr"], controls["lr_momentum"], controls["mu"]]),
+                    W.HBox([controls["lr_adam"], controls["beta1"], controls["beta2"]]), out]))
+    redraw()
+
+
+race_widget()
+plt.show()'''
+
+TEASER = "# Mise en bouche (provided, not graded): four optimizers race on four landscapes\nimport matplotlib.pyplot as plt\nfrom wb import widgets as wbw\n\n" + RACE_SOURCE + RACE_WIDGET
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche : la course (5 minutes, rien à écrire)\n\n"
+               "Quatre billes partent du même point d'un paysage et font 60 pas : la descente vanille (SGD), le "
+               "momentum, Nesterov et Adam. Choisis le paysage, lance la lecture (▶) ou fais glisser le curseur des "
+               "pas, puis touche **un** réglage à la fois. Sept réglages et un menu, bien au-delà de la règle des deux "
+               "curseurs : c'est toute la course, et chaque scénario n'en touche qu'un. Dans un notebook exécuté sans "
+               "curseurs (ou sur GitHub), tu vois les quatre paysages après 60 pas.\n\n"
+               "1. **Vallée étroite** : pourquoi SGD zigzague-t-il d'un bord à l'autre, et pourquoi n'avance-t-il "
+               "presque pas le long du fond ? Monte son $\\eta$ à 0,11 : que se passe-t-il ?\n"
+               "2. Toujours sur la vallée, mets $\\mu$ à 0 : que deviennent le momentum et Nesterov ?\n"
+               "3. **Selle** : qui s'échappe en premier ? Et si tu baisses $\\eta$ d'Adam ?\n"
+               "4. **Plateau** : qui traverse ? Regarde la jauge $\\sqrt{\\hat v}$ d'Adam, puis baisse $\\beta_2$ à 0,99.\n"
+               "5. **Rosenbrock** : qui avance le plus vers $(1 ;\\ 1)$ (l'étoile) en 60 pas ?\n\n"
+               "*Regarde les jauges : la vitesse du momentum se remplit quand les gradients s'accordent et se vide quand "
+               "ils alternent ; pour Adam, $\\sqrt{\\hat v}$ garde la mémoire de la taille des gradients.*\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : les quatre mises à jour de la fonction `race` "
+               "sont tes `SGD`, `Momentum`, `Nesterov` (19.16) et `Adam` (19.18) ; après 19.18, la cellule « ta course » "
+               "refait cette course avec tes classes et la compare pas à pas."),
+            code(TEASER)]
+
+
+# ---- 19.14: what was measured --------------------------------------------------
+EX14 = _BY_ID["19.14"]
+_FATE_14 = 'lambda v: "B" if not np.isfinite(v) or abs(v) > 1e6 else "A" if abs(v) < 0.01 else "C" if abs(v) <= 1 else "D"'
+EX14.after = [(kind, guarded(EXPERIMENT_14, ["steps_14", "sides_14", "eta025_14", "eta1_14"],
+                             "⏳ Ex 19.14 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+                             measured={"steps_14": ("first_below_14(0.125)",
+                                                    'lambda v: "A" if v < 10 else "B" if v <= 50 else "C" if v <= 500 else "D"'),
+                                       "sides_14": ("side_changes_14(0.1)", "lambda v: v > 0"),
+                                       "eta025_14": ("float(descend_14(0.25, 1000)[-1])", _FATE_14),
+                                       "eta1_14": ("float(descend_14(1.0, 1000)[-1])", _FATE_14)}))
+              if kind == "code" else (kind, text) for kind, text in EX14.after]
+EX14.given = GIVEN_14 + r'''
+
+
+def first_below_14(eta):
+    """The first step where |w| < 0.01 (inf if never in 1 000 steps)."""
+    hits = np.flatnonzero(np.abs(descend_14(eta, 1000)) < 0.01)
+    return int(hits[0]) if hits.size else float("inf")
+
+
+def side_changes_14(eta):
+    """How many times the ball changes side (the sign of w) during the first 15 steps."""
+    ws = descend_14(eta, 15)
+    return int(np.sum(np.sign(ws[1:]) != np.sign(ws[:-1])))'''
+
+# ---- 19.15: two schedules, the bold driver as a 🌟 step (A4-23) -----------------
+EX15 = _BY_ID["19.15"]
+EX15.title = "Plannings : exponential_decay_lr et step_decay_lr (bold_driver_lr en palier 🌟)"
+EX15.minutes = 10
+_BOLD = ("- `bold_driver_lr` a trois cas, dans cet ordre : une loss plus basse que la précédente fait `lr * increase` ; une "
+         "loss plus haute que `prev_loss * (1 + tolerance)` fait `lr * decrease` ; sinon (une loss égale, ou une hausse dans "
+         "la tolérance), `lr` ne change pas ;\n")
+assert EX15.body.count(_BOLD) == 1
+EX15.body = (EX15.body.replace(_BOLD, "")
+             .replace("Écris `exponential_decay_lr(step, base_lr, gamma)`, `step_decay_lr(step, base_lr, step_size, gamma=0.1)` et "
+                      "`bold_driver_lr(lr, loss, prev_loss, increase=1.05, decrease=0.5, tolerance=0.0)`.",
+                      "Écris `exponential_decay_lr(step, base_lr, gamma)` et `step_decay_lr(step, base_lr, step_size, gamma=0.1)`.")
+             .replace("- les trois rendent un `float` Python", "- les deux rendent un `float` Python")
+             .replace(", `increase <= 1`, `decrease` hors de $]0, 1[$, `tolerance < 0`.", ".")
+             .replace("La vérification essaie les exemples des docstrings, quelques pas choisis, le type des valeurs rendues et "
+                      "cinq arguments invalides, puis lance les tests (`-k \"test_exponential_decay_lr_ or test_step_decay_lr_ or "
+                      "test_bold_driver_lr_\"`).",
+                      "La vérification essaie les exemples des docstrings, quelques pas choisis, le type des valeurs rendues et "
+                      "trois arguments invalides, puis lance les tests (`-k \"test_exponential_decay_lr_ or test_step_decay_lr_\"`).\n\n"
+                      "**Palier 🌟 (facultatif)** : `bold_driver_lr(lr, loss, prev_loss, increase=1.05, decrease=0.5, tolerance=0.0)`, "
+                      "un planning d'autrefois (fiche §19.3.3) : une loss plus basse que la précédente fait `lr * increase` ; une "
+                      "loss plus haute que `prev_loss * (1 + tolerance)` fait `lr * decrease` ; sinon (une loss égale, ou une hausse "
+                      "dans la tolérance), `lr` ne change pas ; `increase <= 1`, `decrease` hors de $]0, 1[$ et `tolerance < 0` "
+                      "lèvent `ValueError`. Sa cellule de vérification vient après celle de l'exercice."))
+assert "bold_driver_lr(lr, loss" in EX15.body and "test_bold_driver_lr_\"`)" not in EX15.body
+for _line in ('''    got_15 = [O.bold_driver_lr(1.0, loss=0.8, prev_loss=1.0), O.bold_driver_lr(1.0, loss=1.2, prev_loss=1.0),
+              O.bold_driver_lr(1.0, loss=1.05, prev_loss=1.0, tolerance=0.1), O.bold_driver_lr(0.2, loss=1.0, prev_loss=1.0)]
+    same("19.15", "bold_driver_lr : baisse, hausse, hausse dans la tolérance, loss égale", got_15, [1.05, 0.5, 1.0, 0.2], rtol=1e-12, atol=0)
+''', '''    refuses("19.15", "bold_driver_lr avec increase = 1", lambda: O.bold_driver_lr(1.0, 0.5, 1.0, increase=1.0))
+    refuses("19.15", "bold_driver_lr avec decrease = 1", lambda: O.bold_driver_lr(1.0, 0.5, 1.0, decrease=1.0))
+'''):
+    assert CHECK_15.count(_line) == 1
+    CHECK_15 = CHECK_15.replace(_line, "")
+CHECK_15 = (CHECK_15.replace('''    values_15 = [O.exponential_decay_lr(3, 1, 0.5), O.exponential_decay_lr(0, 1, 1), O.step_decay_lr(3, 1, 2),
+                 O.step_decay_lr(1, 2, 5, 1), O.bold_driver_lr(1, 0.5, 1.0), O.bold_driver_lr(2, 1.0, 1.0)]''',
+                             '''    values_15 = [O.exponential_decay_lr(3, 1, 0.5), O.exponential_decay_lr(0, 1, 1), O.step_decay_lr(3, 1, 2),
+                 O.step_decay_lr(1, 2, 5, 1)]''')
+            .replace("les trois plannings rendent des float Python", "les deux plannings rendent des float Python")
+            .replace('run_optim_tests("test_exponential_decay_lr_ or test_step_decay_lr_ or test_bold_driver_lr_")',
+                     'run_optim_tests("test_exponential_decay_lr_ or test_step_decay_lr_")'))
+assert "bold_driver" not in CHECK_15
+PALIER_15 = r'''# Palier 🌟 (facultatif): bold_driver_lr
+if written(lambda: mylearn.optim.bold_driver_lr(1.0, 0.8, 1.0)):
+    with checked("19.15🌟"):
+        O = mylearn.optim
+        got_15b = [O.bold_driver_lr(1.0, loss=0.8, prev_loss=1.0), O.bold_driver_lr(1.0, loss=1.2, prev_loss=1.0),
+                   O.bold_driver_lr(1.0, loss=1.05, prev_loss=1.0, tolerance=0.1), O.bold_driver_lr(0.2, loss=1.0, prev_loss=1.0)]
+        same("19.15🌟", "bold_driver_lr : baisse, hausse, hausse dans la tolérance, loss égale", got_15b, [1.05, 0.5, 1.0, 0.2], rtol=1e-12, atol=0)
+        refuses("19.15🌟", "bold_driver_lr avec increase = 1", lambda: O.bold_driver_lr(1.0, 0.5, 1.0, increase=1.0))
+        refuses("19.15🌟", "bold_driver_lr avec decrease = 1", lambda: O.bold_driver_lr(1.0, 0.5, 1.0, decrease=1.0))
+    run_optim_tests("test_bold_driver_lr_")
+else:
+    print("ℹ️ Palier 🌟 de 19.15 : bold_driver_lr n'est pas écrite (facultatif).")'''
+EX15.check, EX15.solution = _v5_tests(RELOAD + CHECK_15), _v5_tests(ref_check(CHECK_15, "19.15"))
+EX15.after = [("check", _v5_tests(PALIER_15)), ("solution", _v5_tests(ref_check(PALIER_15, "19.15🌟")))]
+
+# ---- 19.16 to 19.18: diagnose_steps (A4-32); Adadelta as a 🌟 step of 19.17 (A4-23) ----
+for _ex_id in ("19.16", "19.18"):
+    _BY_ID[_ex_id].check = _v5_tests(_BY_ID[_ex_id].check)
+    _BY_ID[_ex_id].solution = _v5_tests(_BY_ID[_ex_id].solution)
+EX17 = _BY_ID["19.17"]
+EX17.title = "Adagrad et RMSprop (Adadelta en palier 🌟)"
+EX17.minutes = 20
+CHECK_17 = optimizer_check("19.17", ("Adagrad", "RMSprop"), "test_adagrad_ or test_rmsprop_",
+                           "mylearn.optim.Adagrad([np.zeros(1)], lr=0.1).step([np.ones(1)])")
+PALIER_17 = r'''# Palier 🌟 (facultatif): Adadelta
+if written(lambda: mylearn.optim.Adadelta([np.zeros(1)]).step([np.ones(1)])):
+    with checked("19.17🌟"):
+        check_optimizer("19.17🌟", "Adadelta")
+    run_optim_tests("test_adadelta_")
+else:
+    print("ℹ️ Palier 🌟 de 19.17 : Adadelta n'est pas écrit (facultatif ; les courses de 19.26 et 19.27 se feront sans lui).")'''
+EX17.check, EX17.solution = _v5_tests(RELOAD + CHECK_17), _v5_tests(ref_check(CHECK_17, "19.17"))
+EX17.after = [("check", _v5_tests(PALIER_17)), ("solution", _v5_tests(ref_check(PALIER_17, "19.17🌟")))]
+_ADADELTA = ("- `Adadelta` : $v$ et $u$ partent de 0 ; $v \\leftarrow \\rho v + (1 - \\rho)\\,g^2$, $d = \\frac{\\sqrt{u + \\epsilon}}"
+             "{\\sqrt{v + \\epsilon}}\\,g$ (avec le $u$ **d'avant**), $u \\leftarrow \\rho u + (1 - \\rho)\\,d^2$, puis $p \\leftarrow p - "
+             "\\eta\\,d$ : `eps` **sous** les deux racines, et `lr` est un multiplicateur (1,0 par défaut) ;\n")
+assert EX17.body.count(_ADADELTA) == 1
+EX17.body = (EX17.body.replace(_ADADELTA, "")
+             .replace("Écris `step` pour `Adagrad`, `RMSprop` et `Adadelta`. **Contrat** propre à ces trois classes :",
+                      "Écris `step` pour `Adagrad` et `RMSprop`. **Contrat** propre à ces deux classes :")
+             .replace("- chacune est comparée à son équivalent de `torch.optim` (`Adagrad` avec `lr_decay=0`, `RMSprop` avec "
+                      "`momentum=0, centered=False`, `Adadelta`).",
+                      "- chacune est comparée à son équivalent de `torch.optim` (`Adagrad` avec `lr_decay=0`, `RMSprop` avec "
+                      "`momentum=0, centered=False`).")
+             .replace("La vérification fait les mêmes essais qu'en 19.16, puis lance les tests (`-k \"test_adagrad_ or test_rmsprop_ or "
+                      "test_adadelta_\"`).",
+                      "La vérification fait les mêmes essais qu'en 19.16, puis lance les tests (`-k \"test_adagrad_ or test_rmsprop_\"`).\n\n"
+                      "**Palier 🌟 (facultatif)** : `Adadelta` (fiche, annexe « Pour aller plus loin »), comparé à "
+                      "`torch.optim.Adadelta` : $v$ et $u$ partent de 0 ; $v \\leftarrow \\rho v + (1 - \\rho)\\,g^2$, "
+                      "$d = \\frac{\\sqrt{u + \\epsilon}}{\\sqrt{v + \\epsilon}}\\,g$ (avec le $u$ **d'avant**), "
+                      "$u \\leftarrow \\rho u + (1 - \\rho)\\,d^2$, puis $p \\leftarrow p - \\eta\\,d$ : `eps` **sous** les deux "
+                      "racines, et `lr` est un multiplicateur (1,0 par défaut). Sa cellule de vérification vient après celle de "
+                      "l'exercice ; les courses de 19.26 et 19.27 l'emmènent s'il est écrit.")
+             .replace("Et avec Adadelta, si le gradient vaut 1 ? Qu'est-ce qui fixe la taille des premiers pas d'Adadelta ?",
+                      "Et, si tu as fait le palier, avec Adadelta, si le gradient vaut 1 : qu'est-ce qui fixe la taille de ses premiers pas ?"))
+assert "Palier 🌟" in EX17.body and "test_adadelta_\"`)" not in EX17.body
+_STEP_NOTE = ("- tout se calcule en `float64`, et les résultats doivent coïncider avec `torch.optim` à $10^{-10}$ près "
+              "(en relatif) après 20 pas : une formule « presque » juste ne passe pas.")
+assert STEP_CONTRACT.count(_STEP_NOTE) == 1
+_BY_ID["19.16"].body = _BY_ID["19.16"].body.replace(
+    "La vérification essaie, pour chaque classe, l'exemple de sa docstring, trois pas sur deux paramètres dont un 0-D (en place, "
+    "gradients intacts), trois gradients refusés (rien ne doit bouger) et 100 pas sur la fonction de Rosenbrock comparés à "
+    "`torch.optim`, puis lance les tests",
+    "La vérification essaie, pour chaque classe, l'exemple de sa docstring, trois pas sur deux paramètres dont un 0-D (en place, "
+    "gradients intacts), trois gradients refusés (rien ne doit bouger) et 100 pas sur la fonction de Rosenbrock comparés **pas à "
+    "pas** à `torch.optim` : si un pas diffère, elle dit lequel, de combien, et la cause la plus probable (le premier pas faux : la "
+    "formule ; le deuxième : un tampon mal gardé ; un écart minuscule : la place de `eps` ; un facteur constant au premier pas "
+    "d'Adam : la correction de biais). Puis elle lance les tests")
+assert "pas à pas** à `torch.optim`" in _BY_ID["19.16"].body
+
+# ---- « ta course », after 19.18 ------------------------------------------------
+YOUR_RACE = r'''# Ta course (provided): the race of the mise en bouche, run by YOUR classes and compared step by step
+def your_race_18(landscape):
+    spec, s = LANDSCAPES[landscape], LANDSCAPES[landscape]["settings"]
+    O = mylearn.optim
+    makers = {"SGD": lambda p: O.SGD(p, lr=s["lr"]),
+              "momentum": lambda p: O.Momentum(p, lr=s["lr_momentum"], momentum=s["mu"]),
+              "Nesterov": lambda p: O.Nesterov(p, lr=s["lr_momentum"], momentum=s["mu"]),
+              "Adam": lambda p: O.Adam(p, lr=s["lr_adam"], betas=(s["beta1"], s["beta2"]), eps=1e-8)}
+    runs = {}
+    for name, make in makers.items():
+        w = np.array(spec["start"], dtype=float)
+        opt, path = make([w]), [w.copy()]
+        with np.errstate(all="ignore"):
+            for _ in range(RACE_STEPS):
+                opt.step([spec["grad"](*w)])
+                path.append(w.copy())
+        runs[name] = np.array(path)
+    return runs
+
+
+try:
+    mine_18 = your_race_18("vallée étroite")
+except (NotImplementedError, ImportError, MylearnMissingError):
+    print("⏳ Ta course attend tes classes SGD, Momentum, Nesterov (19.16) et Adam (19.18).")
+else:
+    ref_18 = race("vallée étroite", **LANDSCAPES["vallée étroite"]["settings"])
+    for name, path in mine_18.items():
+        report = diagnose_steps(ref_18[name]["path"][1:], path[1:], start=path[0], rtol=1e-9, atol=1e-12,
+                                label=f"ton {name}")
+        print(("✅ " if report.ok else "❌ ") + f"{name} : " + ("les 60 pas coïncident avec la course de la mise en bouche."
+                                                             if report.ok else report.message))
+    for name in ref_18:                                    # draw YOUR paths (the gauges are those of the race)
+        ref_18[name]["path"] = mine_18[name]
+        ref_18[name]["loss"] = np.array([LANDSCAPES["vallée étroite"]["loss"](*p) for p in mine_18[name]])
+    fig_18 = plt.figure(figsize=(7.2, 4.0))
+    draw_race(race_axes(fig_18), ref_18, "vallée étroite", RACE_STEPS, LANDSCAPES["vallée étroite"]["settings"])
+    fig_18.suptitle("ta course", x=0.98, ha="right", fontsize=10)
+    plt.show()'''
+_BY_ID["19.18"].after = _BY_ID["19.18"].after + [
+    ("md", "### 🏁 Ta course (cellule fournie, rien à vérifier)\n\n"
+           "Tes quatre classes `SGD`, `Momentum`, `Nesterov` et `Adam` refont la course de la mise en bouche sur la vallée "
+           "étroite. Chaque pas est comparé à celui de la mise en bouche : un premier pas faux, c'est la formule ; un "
+           "deuxième, un tampon mal gardé.\n\n"
+           "*Regarde les chemins : ce sont ceux de tes classes, et ils doivent être ceux de la mise en bouche.*"),
+    ("code", YOUR_RACE)]
+
+# ---- 19.20: what was measured, then the race with too much momentum -------------
+EX20 = _BY_ID["19.20"]
+EX20.after = [(kind, guarded(EXPERIMENT_20, ["escapes_20", "parabola_20b", "far_20"],
+                             "⏳ Ex 19.20 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                             measured={"escapes_20": "sum(bool(np.all(np.abs(p[-200:]) > 1)) for p in paths_20.values())",
+                                       "parabola_20b": "bool(abs(parabola_20[-1]) < 0.01)",
+                                       "far_20": ("float(abs(paths_20[0.99][-1]))",
+                                                  'lambda v: "A" if v < 1 else "B" if v < 2 else "C" if v < 5 else "D" if v < 10 else "E"')}))
+              if kind == "code" else (kind, text) for kind, text in EX20.after]
+EX20.after = EX20.after + [
+    ("md", "### 🎛️ Retour à la course : trop de momentum (manipulation, rien à écrire)\n\n"
+           "La mise en bouche bornait $\\mu$ à 0,9 pour ne pas te souffler 19.20. Ici, il monte jusqu'à 0,999. Sur le "
+           "**plateau**, la vallée de droite est bornée comme celle de 19.20 : monte $\\mu$ à 0,95 puis à 0,99, et regarde "
+           "le momentum et Nesterov franchir la vallée ; sur la **vallée étroite**, une parabole, monte aussi $\\mu$ : la "
+           "bille oscille plus longtemps, mais revient. Sans curseurs, le plateau pour $\\mu$ = 0,9 et 0,99.\n\n"
+           "*Regarde la jauge de la vitesse : sur le plat, rien ne la vide qu'un facteur $\\mu$ par pas.*"),
+    ("code", 'race_widget(mu_max=0.999, landscape="plateau", static_mus=[0.9, 0.99])\nplt.show()')]
+
+# ---- before 19.19: warmup + cosine (A4-34) ---------------------------------------
+SCHEDULE = r'''# Warmup + cosine (provided): a noisy descent on a loss that is steep far from its minimum
+STEPS_P = 300
+NOISE_P = np.random.default_rng(1919).normal(size=STEPS_P)
+
+
+def lr_schedule_p(warmup, lr_max):
+    t = np.arange(STEPS_P)
+    cosine = 0.5 * lr_max * (1 + np.cos(np.pi * (t - warmup) / (STEPS_P - warmup)))
+    return np.where(t < warmup, lr_max * t / max(warmup, 1), cosine)
+
+
+def draw_p(ax, warmup=20, lr_max=0.8):
+    lrs = lr_schedule_p(warmup, lr_max)
+    w, path = 3.0, [3.0]
+    with np.errstate(all="ignore"):
+        for k in range(STEPS_P):              # L(w) = w²/2 + w⁴/4: gentle near 0, very steep at w = 3
+            w = w - lrs[k] * (w + w ** 3 + 0.5 * NOISE_P[k])
+            path.append(w if np.isfinite(w) and abs(w) < 1e3 else np.nan)
+    path = np.array(path)
+    ax.plot(path, color="#2a78d6", lw=1.2, label="w (minimum en 0)")
+    ax.axhline(0, color="#52514e", lw=0.7)
+    gone = np.flatnonzero(np.isnan(path))
+    if gone.size:
+        ax.text(gone[0] + 3, 2.4, f"explose au pas {gone[0]}", color="#c62828", fontsize=9)
+    ax.set_xlim(0, STEPS_P), ax.set_ylim(-3.2, 3.2)
+    ax.set_xlabel("pas"), ax.set_ylabel("w")
+    twin = ax.twinx()
+    twin.plot(lrs, color="#eb6834", lw=1.5, ls="--", label="η (échelle de droite)")
+    twin.set_ylim(0, 2.0), twin.set_ylabel("η", color="#eb6834")
+    ax.legend(loc="lower right", fontsize=7.5), twin.legend(loc="upper right", fontsize=7.5)
+
+
+wbw.explore(draw_p, warmup=(0, 100, 5), lr_max=(0.1, 1.9), vary="warmup", grid={"warmup": [0, 5, 20, 60]},
+            title="Warmup puis cosinus sur L(w) = w²/2 + w⁴/4, départ w = 3, gradient bruité")
+plt.show()'''
+
+
+def schedule_cells() -> list:
+    return [md("### 🎛️ Le warmup et le cosinus, à la main (manipulation, rien à écrire)\n\n"
+               "Une loss douce près de son minimum mais très raide au départ ($L(w) = \\frac{w^2}{2} + \\frac{w^4}{4}$, "
+               "départ $w = 3$, gradient bruité), et le planning de 19.19 : $\\eta$ monte linéairement pendant le warmup, "
+               "puis suit une demi-arche de cosinus jusqu'à 0. Mets le warmup à 0 : le premier pas, à plein $\\eta$, là où la "
+               "pente vaut 30, envoie la bille au loin. Remonte-le : quelle durée suffit ? Puis monte $\\eta_{\\max}$ : la fin "
+               "du cosinus laisse-t-elle toujours la bille se poser malgré le bruit ?\n\n"
+               "*Regarde le tout début et la toute fin : le warmup protège les premiers pas, le cosinus pose la bille.*"),
+            code(SCHEDULE)]
+
+
+# ---- 19.26 and 19.27: the races go without an unwritten Adadelta -------------------
+_SKIP_ADADELTA = '''if not written(lambda: mylearn.optim.Adadelta([np.zeros(1)]).step([np.ones(1)])):
+    print("ℹ️ Adadelta (palier 🌟 de 19.17) n'est pas écrit : la course se fait sans lui.")
+    {names} = {skip}
+'''
+EX26 = _BY_ID["19.26"]
+_skip26 = _SKIP_ADADELTA.format(names="NAMES_26", skip='[n for n in NAMES_26 if n != "Adadelta"]')
+EX26.check, EX26.solution = _skip26 + EX26.check, EX26.solution.replace("BEST_26 = {}\n", _skip26 + "BEST_26 = {}\n", 1)
+EX26.body = (EX26.body.replace("La vérification contrôle trois pas de SGD, puis lance la course : pour chacun des huit optimiseurs,",
+                               "La vérification contrôle trois pas de SGD, puis lance la course : pour chacun des huit optimiseurs "
+                               "(sept si tu n'as pas fait le palier Adadelta de 19.17),"))
+assert "sept si tu n'as pas fait" in EX26.body
+EX27 = _BY_ID["19.27"]
+_skip27 = _SKIP_ADADELTA.format(names="CONFIGS_27", skip='{k: v for k, v in CONFIGS_27.items() if not k.startswith("Adadelta")}')
+_anchor27 = "HISTORIES_27 = {}\n"
+assert EX27.check.count(_anchor27) == 1 and EX27.solution.count(_anchor27) == 1
+EX27.check = EX27.check.replace(_anchor27, _skip27 + _anchor27)
+EX27.solution = EX27.solution.replace(_anchor27, _skip27 + _anchor27)
+
+# ---- part 0 at the end, with the new 19.R1 d (A4-37) -------------------------------
+_R1 = next(p for p in PAPER if p.id == "19.R1")
+_R1.title = "Ch. 18 : le signe du delta, puis le gradient d'un poids"
+_R1.subs[3] = ("d", "a number", "0.3 - 1.0",
+               r'''decimals=2, mistakes={"le delta de sortie est la prédiction MOINS la cible, pas l'inverse": 0.7,
+          "sans activation, le delta de sortie est ŷ − y : pas de facteur ½ (il disparaît en dérivant)": -0.35}''')
+PAPER_INTRO = ("## Partie 0 · Tes réponses courtes (quiz, rappels, ✏️ 19.1 à 19.6 et 🧮 19.9)\n\n"
+               f"{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter, une cellule par exercice. Fais d'abord les "
+               "quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta copie de "
+               "`06_mes_reponses.md`, de préférence au fil de la lecture de la fiche (la feuille de route dit quand). "
+               "Reporte ensuite chaque réponse courte ici : **la valeur** que tu as trouvée, pas l'expression Python, sinon "
+               "tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, le séparateur décimal est un **point**) ; un vrai "
+               "ou faux : `True` ou `False` ; un choix : la lettre seule, entre guillemets (`\"E\"`) ; une forme : entre "
+               "guillemets (`\"(3, 5)\"`). Arrondis comme l'énoncé le demande, et seulement à la fin du calcul. Les questions "
+               "« dans ta copie », les preuves ∂ 19.7 et 19.8, la réflexion (🗣️ 19.10, ⚖️ 19.11, 📄 19.12, 🛠️ 19.13) et "
+               "l'entretien se corrigent avec `05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 19.", "**19.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+EXTRA_BEFORE = {"19.19": schedule_cells}
+
+
+def part_cells_v5(part: Part, kind: str) -> list:
+    """part_cells, with the provided cells of EXTRA_BEFORE inserted before their exercise."""
+    cells = [md(f"## Partie {part.key} · {part.title}\n\n{part.intro}")]
+    if part.given:
+        cells.append(code(part.given))
+    for ex in part.exercises:
+        if ex.id in EXTRA_BEFORE:
+            cells += EXTRA_BEFORE[ex.id]()
+        cells += exercise_cells(ex, kind)
+    return cells
+
+
+PART_A.intro = ("Prédire ce que fait un pas constant sur une vallée gaussienne (19.14), puis écrire ta librairie "
+                "`optim.py` : les plannings (19.15), SGD, Momentum et Nesterov (19.16), Adagrad et RMSprop (19.17), Adam "
+                "et AdamW (19.18), le warmup avec le cosinus et le clipping (19.19) ; le bold driver et Adadelta sont deux "
+                "paliers 🌟 facultatifs. Fais d'abord les exercices papier ✏️ 19.1 à 19.5 : les tests comparent tes "
+                "optimiseurs à ceux de PyTorch au dix-milliardième près, et la vérification nomme le premier pas qui "
+                "diffère. La cellule suivante définit les outils des parties A à D (la vallée, la fonction de Rosenbrock, "
+                "`flat` pour aplatir les `(W, b)` d'un réseau). Ne recopie jamais un nombre à la main : chaque réponse est "
+                "calculée par ton code, et pas arrondie.")
+
+for _ex in _BY_ID.values():          # every remaining copy of run_optim_tests goes through wb.nbtools
+    _ex.check, _ex.solution = _v5_tests(_ex.check), _v5_tests(_ex.solution)
+    _ex.after = [(kind, _v5_tests(text)) for kind, text in _ex.after]
+
+
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 19.Q1 à 19.Q12, 19.R1 à 19.R3, 19.1 à 19.6, 19.9 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 19.Q1 à 19.Q12, 19.R1 à 19.R3, 19.1 à 19.6, 19.9 | tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 19 · Optimiseurs — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La mise en bouche montre la destination : une course de quatre optimiseurs, à manipuler sans rien "
+               "écrire ; les manipulations 🎛️ aussi ; la partie 0, en fin de notebook, vérifie tes réponses courtes aux "
+               "quiz, aux rappels et aux exercices papier. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
-               "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
+               "`mylearn`). Les paliers 🌟 (le bold driver en 19.15, Adadelta en 19.17) sont facultatifs. « Tout "
+               "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
                "pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la "
                "section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
                "`04_indices.md`.\n\n"
@@ -2138,7 +2664,8 @@ def header_cells(kind: str) -> list:
         title = "# 19 · Optimiseurs — solutions (notebook exécuté)"
         how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). Les manipulations "
+               "montrent ici leur grille fixe.")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
 
 
@@ -2169,17 +2696,18 @@ def footer_cells(kind: str) -> list:
                "3. Sais-tu dire la différence entre Adam avec `weight_decay` et AdamW, et ce que font le warmup, le "
                "cosinus et le clipping ?\n\n"
                "**Pour aller plus loin** : la synthèse de S. Ruder et l'article interactif de G. Goh sur le "
-               "momentum, cités dans la fiche. La suite : le ch. 20, où PyTorch fera tout cela avec "
-               "`torch.optim`.")]
+               "momentum, cités dans la fiche. Reviens à la mise en bouche : chaque bille est maintenant une de tes "
+               "classes. La suite : le ch. 20, où PyTorch fera tout cela avec `torch.optim`.")]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        cells += part_cells_v5(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_ch13 import tree_prologue_part  # noqa: E402  (13.25 and 13.26, the prologue: A3-11)
-from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, source_digest_of, write_notebook  # noqa: E402
 
 CHAPTER = "14"
 FOLDER = "chapitres/ch14_ensembles"
@@ -558,8 +558,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from wb.nbtools import (checked, filled, fitted, fr, print_answer, returned,  # noqa: F401
-                        run_pytest_group, said, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
+from wb.nbtools import (StopCheck, checked, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, said, untouched, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
 
 
 def rmse(y_true, y_pred):
@@ -1595,6 +1595,8 @@ SOLUTION_23 = r'''def adaboost_23(X, y, n_rounds=40):
 '''
 
 CHECK_23 = r'''with checked("14.23"):
+    if untouched("14.23", adaboost_23, "DIGEST_23", "adaboost_23"):
+        raise StopCheck                                  # the colleague's version: ⏳, nothing logged as ❌
     try:
         with np.errstate(all="ignore"):
             result_23 = adaboost_23(X_23, Y_23)
@@ -1644,6 +1646,8 @@ CHECK_23 = r'''with checked("14.23"):
                     and np.allclose(alphas_23, oracle_23.estimator_weights_),
                     "mêmes poids des souches et mêmes prédictions que l'AdaBoostClassifier de scikit-learn.",
                     "tes poids de souches ou tes prédictions diffèrent de ceux de l'AdaBoostClassifier de scikit-learn.")'''
+
+CHECK_23 = CHECK_23.replace("DIGEST_23", source_digest_of(TODO_23, "adaboost_23"))
 
 # ---- 14.24 -----------------------------------------------------------------
 CHECK_24 = r'''with checked("14.24"):

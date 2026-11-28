@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, source_digest_of, write_notebook  # noqa: E402
 
 CHAPTER = "15"
 FOLDER = "chapitres/ch15_sklearn"
@@ -616,7 +616,7 @@ from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, PolynomialFeature
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 from wb import widgets as wbw
-from wb.nbtools import challenge_report, checked, filled, fr, print_answer, returned, said, verdict
+from wb.nbtools import StopCheck, challenge_report, checked, filled, fr, print_answer, returned, said, untouched, verdict
 
 
 def as_float(value):
@@ -839,6 +839,8 @@ LEGACY_12 = r'''def study_12(x, y, colors, features, labels):
     return {"y_left": float(np.ravel(y_left)[0]), "onehot_columns": onehot.shape[1], "best_alpha": best["alpha"],
             "best_score": search.best_score_, "train_scores": list(train_scores), "rmse": float(rmse)}'''
 
+TODO_12 = "# The 2018 notebook: fix it (and keep what it computes)\n" + LEGACY_12
+
 SOLUTION_12 = r'''def study_12(x, y, colors, features, labels):
     """A notebook written in 2018 for scikit-learn 0.19, turned into a function. It must run with scikit-learn 1.6 and
     give the same results as in 2018 (REPORT_12)."""
@@ -878,6 +880,8 @@ def crash_point_12(exc):
 
 
 with checked("15.12"):
+    if untouched("15.12", study_12, "DIGEST_12", "study_12"):
+        raise StopCheck                                  # the 2018 code as given: ⏳, nothing logged as ❌
     try:
         result_12 = study_12(x_12, y_12, colors_12, features_12, labels_12)
         crash_12 = None
@@ -1037,8 +1041,9 @@ Dans tes notes : pourquoi le test de d) ne ressemble-t-il pas à l'entraînement
 Répare-la **sans changer ce qu'elle calcule** : elle doit tourner sans erreur et rendre les mêmes résultats que `REPORT_12`. Méthode : exécute la cellule de vérification, lis le message de l'erreur (son type, sa dernière ligne), cherche le paramètre ou l'attribut dans la documentation de **ta** version (`scikit-learn.org/1.6/`), corrige, recommence. La vérification numérote six points, dans l'ordre du programme ; tant qu'une erreur arrête le programme, les points suivants attendent (⏳) ; quand il tourne, elle compare chaque résultat au rapport, dans l'ordre (un point ne se teste que si les précédents passent ; le point 6 porte sur la recherche : son meilleur score et ses scores d'entraînement). Quand les six points passent, elle relève a) le meilleur score de la recherche et b) la RMSE de la droite.
 
 Dans tes notes : pour chaque point, le message reçu, la correction, et la version de scikit-learn qui a changé les choses (les notes de version le disent).""",
-       given=GIVEN_12, todo="# The 2018 notebook: fix it (and keep what it computes)\n" + LEGACY_12, check=CHECK_12,
-       solution=SOLUTION_12 + as_printed(CHECK_12, "15.12"), record=RECORD_12,
+       given=GIVEN_12, todo=TODO_12, check=CHECK_12.replace("DIGEST_12", source_digest_of(TODO_12, "study_12")),
+       solution=SOLUTION_12 + as_printed(CHECK_12.replace("DIGEST_12", source_digest_of(TODO_12, "study_12")), "15.12"),
+       record=RECORD_12,
        note="Six corrections : `predict(np.array([[x.min()]]))` (une matrice d'un exemple, `ValueError` sinon) ; "
             "`OneHotEncoder(sparse_output=False)` (`sparse` renommé en 1.2, retiré en 1.4 : `TypeError`) ; "
             "`best_params_` (`best_parameters_` n'a jamais existé : `AttributeError`) ; `return_train_score=True` "

@@ -392,7 +392,9 @@ PAPER = [
          r'''decimals=2, mistakes={"en répondant toujours A, sur quels exemples se trompe-t-on ?": 0.1}'''),
         ("e", "a number with 3 decimals", "0.1 * 0.9 + 0.9 * 0.1",
          r'''decimals=3, mistakes={"on se trompe de deux façons (vrai A et tiré B, vrai B et tiré A) : additionne-les": 0.09,
-          "c'est la probabilité de tomber juste ; on demande celle de se tromper": 0.82}'''),
+          "c'est la probabilité de tomber juste ; on demande celle de se tromper": 0.82,
+          "tu n'as compté qu'une sorte d'erreur (« répondre A se trompe 10 % du temps ») : la règle peut aussi répondre B devant un exemple A ; additionne les deux cas": 0.1,
+          "c'est le taux de la règle « toujours répondre A » : ici la réponse est tirée au hasard, A une fois sur dix seulement": 0.9}'''),
         ("f", "a number", "gini([50, 30, 20])",
          r'''decimals=2, mistakes={"c'est la somme des carrés ; Gini, c'est 1 moins cette somme": 0.38}'''),
         ("g", "a number with 3 decimals", "entropy_bits([0.5, 0.3, 0.2])",
@@ -2501,7 +2503,12 @@ CHECK_36 = r'''with wb.attempt("13.36"):
         raise NotImplementedError("N_TRAIN_36")
     if not 1 <= int(N_TRAIN_36) <= 20_000:
         said("13.36", "wrong", f"❌ Ex 13.36 : {N_TRAIN_36} images d'entraînement : le défi en demande de 1 à 20 000.")
+    elif globals().get("TEST_MEASURES_36", 0) >= 3:      # the test is a final measure, not a tuning tool
+        said("13.36", "pending", "⏳ Ex 13.36 : le test a déjà été mesuré 3 fois dans cette session. Règle ta méthode "
+             "par validation croisée sur l'entraînement ; redémarre le noyau seulement pour une méthode vraiment "
+             "nouvelle (règle d'honneur).")
     else:
+        TEST_MEASURES_36 = globals().get("TEST_MEASURES_36", 0) + 1
         X_train_36, y_train_36 = wb.datasets.load_mnist("train", n=int(N_TRAIN_36), flatten=True, seed=1336)
         model_36 = build_model_36()
         if returned("13.36", "build_model_36", model_36):
@@ -2515,6 +2522,9 @@ CHECK_36 = r'''with wb.attempt("13.36"):
             train_36 = model_36.score(X_train_36[:2000] / 255.0, y_train_36[:2000])
             challenge_report("13.36", "accuracy sur les 2 000 images de test", accuracy_36, 0.96, unit="%",
                              train=train_36, val=accuracy_36,
+                             advice_overfit="baisse C ou γ, augmente k, limite la profondeur, ou prends plus d'images "
+                                            "d'entraînement",
+                             advice_underfit="plus de composantes PCA, un noyau plus souple (RBF) ou un C plus grand",
                              hints=[(int(N_TRAIN_36) < 20_000, "tu peux aller jusqu'à 20 000 images d'entraînement"),
                                     (train_36 - accuracy_36 < 0.02, "un SVM RBF ou un kNN après une PCA (ch. 12) "
                                      "sépare mieux les chiffres qu'un modèle linéaire"),
@@ -2608,7 +2618,7 @@ wb.record("13.35b", results_35["GaussianNB", "scikit-learn"][0], decimals=4)''',
        "Ex 13.18, 13.14 · ch. 12 (PCA, mise à l'échelle) · ch. 8 (validation croisée)", thread="MNIST", tracks="C",
        body=r"""**Objectif** : au moins **96 %** d'accuracy sur les 2 000 premières images de test de MNIST, avec au plus **20 000** images d'entraînement, sans réseau de neurones : un classifieur de ce chapitre (kNN, SVM, arbre, Naïve Bayes, régression logistique), avec la préparation du ch. 12 si tu veux (PCA, mise à l'échelle). Écris `N_TRAIN_36`, le nombre d'images d'entraînement, et `build_model_36()`, qui rend un modèle scikit-learn **neuf** (souvent un pipeline) qui reçoit des pixels dans $[0, 1]$.
 
-Règles : les 2 000 images de test ne servent qu'à la mesure finale ; règle tes hyperparamètres par validation croisée sur l'entraînement (dans une cellule à toi, sur un sous-ensemble si c'est long). La vérification charge `N_TRAIN_36` images d'entraînement, entraîne ton modèle, mesure les temps et l'accuracy. Ce défi se corrige avec `05_solutions.md`.
+Règles : les 2 000 images de test ne servent qu'à la mesure finale ; règle tes hyperparamètres par validation croisée sur l'entraînement (dans une cellule à toi, sur un sous-ensemble si c'est long). La vérification mesure le test **trois fois au plus** par session ; au-delà, elle répond ⏳ : redémarrer le noyau pour mesurer encore n'est permis que pour une méthode vraiment nouvelle (règle d'honneur : un réglage choisi sur le test donne un score trop beau, ch. 8). La vérification charge `N_TRAIN_36` images d'entraînement, entraîne ton modèle, mesure les temps et l'accuracy. Ce défi se corrige avec `05_solutions.md`.
 
 Dans tes notes : les modèles essayés, leurs réglages et leurs scores de validation croisée ; le temps d'entraînement et de prédiction du modèle retenu ; ce que tu essaierais pour aller plus loin.""",
        given=GIVEN_36, todo=TODO_36, check=CHECK_36, solution=SOLUTION_36 + CHECK_36.replace('with wb.attempt("13.36"):\n', "if True:\n"),
@@ -3004,7 +3014,7 @@ def as_float32(X):
 RELOAD_14 = RELOAD.replace('chapter="13"', 'chapter="14"')
 
 
-def tree_prologue_part(key: str = "0′", title: str = "Prologue : l'arbre de décision prêt pour les ensembles") -> Part:
+def tree_prologue_part(key: str = "Prologue", title: str = "Prologue · l'arbre de décision prêt pour les ensembles") -> Part:
     """The Part that opens the notebook of ch. 14 with 13.25 and 13.26 (their statements, checks and solutions are
     those of ch. 13; the check cells reload mylearn with chapter="14")."""
     exercises = []

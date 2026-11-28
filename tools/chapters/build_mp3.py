@@ -183,6 +183,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.model_selection import StratifiedKFold
+from wb.nbtools import filled                  # the shared tools of the notebooks (the guardrails below are the project's)
 
 N_FOLDS = 5                                    # folds of every comparison and of the out-of-fold predictions
 TEST_SEED, FOLD_SEED, SEARCH_SEED = 2026, 0, 0 # seeds of the test set, of the folds, of the random search
@@ -215,11 +216,6 @@ def verdict(step, ok, success, failure):
     if not ok and _CURRENT[0] is not None:
         FAILED[_CURRENT[0]].append(failure)
     return bool(ok)
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None)."""
-    return all(value is not ... and value is not None for value in values)
 
 
 def ready(*names):
@@ -285,7 +281,9 @@ def committed(path):
     if log is None:
         return None, "ne peut pas être vérifié : git est introuvable"
     if log.returncode != 0:
-        return None, "ne peut pas être vérifié : le dossier n'est pas dans un dépôt git"
+        return None, ("ne peut pas être vérifié : ce dossier n'est pas dans un dépôt git (une archive téléchargée au "
+                      "lieu d'un clone ?) ; lance `git init` à la racine du workbook (00_setup/INSTALL_LOCAL.md), puis "
+                      "le commit de la consigne d")
     if not log.stdout.strip():
         return False, "n'est pas encore commité"
     if status.stdout.strip():
@@ -596,6 +594,10 @@ MP33_CHECK = r'''if ready("X_train", "y_train", "folds") and income_ok():
         print(f"\nla fuite (prétraitement appris sur tout l'entraînement) : PR-AUC "
               f"{np.mean(leaky[MAIN]):.5f} contre {np.mean(honest[MAIN]):.5f} dans le pipeline "
               f"(écart {np.mean(leaky[MAIN]) - np.mean(honest[MAIN]):+.5f})")
+        print("ℹ️ Un écart presque nul ici : des médianes et des moyennes apprises sur 31 000 lignes bougent à peine "
+              "d'un fold à l'autre, et la cible n'y entre pas. Une étape qui regarde la cible (encodage par la cible, "
+              "sélection de features) fuit beaucoup plus : souviens-toi de 12.31. Le pipeline rend la validation "
+              "honnête par construction, quel que soit le prétraitement.")
         checks_done()'''
 
 # ---------------------------------------------------------------------------
@@ -1149,6 +1151,15 @@ MP38_CHECK = r'''if ready("final_pipeline", "vault", "test_scores", "results") a
     check_document("MP3.8", PROJECT / "DATA_CARD.md", {
         "La provenance": ("provenance",), "La licence": ("licence", "license"), "La composition": ("composition",),
         "Les biais": ("biais", "bias")})
+    pitch = (PROJECT / "PITCH.md").read_text(encoding="utf-8") if (PROJECT / "PITCH.md").exists() else ""
+    if verdict("MP3.8", bool(pitch) and "TODO" not in pitch, "PITCH.md : plus aucun « TODO ».",
+               "PITCH.md : remplace chaque « TODO » par ton texte (consigne d)."):
+        numbered = len(re.findall(r"(?m)^\s*\d+\.", pitch))
+        verdict("MP3.8", 0 < numbered <= 15, f"PITCH.md : {numbered} lignes, de quoi tenir en 3 minutes.",
+                f"PITCH.md : {numbered} lignes numérotées ; 15 au plus pour tenir en 3 minutes.")
+        verdict("MP3.8", re.search(r"intervalle|interval|±|\[\s*0[,.]\d", pitch, re.IGNORECASE) is not None,
+                "PITCH.md : le score du test avec son intervalle.",
+                "PITCH.md : donne le score du test avec son intervalle à 95 % (ligne 5 du gabarit).")
     state, detail = committed(PROJECT / "test_indices.npy")
     verdict("MP3.8", bool(state), f"test_indices.npy est commité ({detail}).", f"test_indices.npy {detail}.")
     descriptions = {opening["description"] for opening in vault.openings()}

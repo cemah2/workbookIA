@@ -190,9 +190,24 @@ def note(ex_id: str, status: str) -> dict:
     first = status == "correct" and chapter not in _correct_chapters
     if status == "correct":
         _correct_chapters.add(chapter)
-    row = _append({"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt})
+    fields = {"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt}
+    run = _cell_run()
+    if run is not None:
+        fields["run"] = run     # the execution of the cell: two verdicts of one run share it (verdict_done)
+    row = _append(fields)
     return {"attempt": attempt, "streak": _streak.get(ex_id, 0), "first_of_chapter": first,
             "recovered_after": before if status == "correct" else 0, "logged": row is not None}
+
+
+def _cell_run() -> int | None:
+    """The execution count of the notebook cell that is running (IPython), or None outside a notebook."""
+    try:
+        from IPython import get_ipython
+    except ImportError:
+        return None
+    shell = get_ipython()
+    count = getattr(shell, "execution_count", None) if shell is not None else None
+    return int(count) if isinstance(count, int) else None
 
 
 def log_event(event: str, **fields) -> dict | None:
@@ -401,7 +416,9 @@ VERDICT_RUN_SECONDS = 180      # the verdicts of one run of a verification cell 
 def verdict_done(ex_id: str, rows: list[dict]) -> bool:
     """An exercise checked by ``verdict``/``run_pytest_group`` only (no answer in ``answers.json``): done when its
     last verdict is ✅ and no ❌ of the same id falls within VERDICT_RUN_SECONDS before it (the same run of its
-    verification cell, which may print several verdicts and the tests)."""
+    verification cell, which may print several verdicts and the tests). When both rows carry the ``run`` of their
+    cell (the IPython execution count), a different ``run`` is a different execution, whatever the delay (V4: a ❌
+    then a ✅ of 13.36 rerun 116 s apart)."""
     own = [r for r in checks(rows) if r["id"] == ex_id and r["status"] != "pending"]
     if not own or own[-1]["status"] != "correct":
         return False
@@ -410,6 +427,8 @@ def verdict_done(ex_id: str, rows: list[dict]) -> bool:
         return True
     for r in own[:-1]:
         t = _parse_time(r.get("t", ""))
+        if "run" in r and "run" in own[-1] and r["run"] != own[-1]["run"]:
+            continue
         if r["status"] == "wrong" and t is not None and (last - t).total_seconds() <= VERDICT_RUN_SECONDS:
             return False
     return True

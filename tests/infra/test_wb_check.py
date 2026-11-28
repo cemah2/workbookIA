@@ -876,6 +876,7 @@ def test_check_paper_prints_one_line_while_nothing_is_reported(capsys, monkeypat
     out = capsys.readouterr().out
     assert out.strip() == "⏳ 7.Q2 : 3 réponses à reporter depuis ta copie de 06_mes_reponses.md (remplace les `...`)."
     assert [r.status for r in results] == ["pending"] * 3
+    assert isinstance(results, list) and results._ipython_display_() is None   # VL V4: not echoed under the cell
     wb.check_paper("7.Q2", "abc", [..., ..., 12345])          # partly filled: one line per letter, as before
     lines = capsys.readouterr().out.strip().splitlines()
     assert len(lines) >= 3 and lines[0].startswith("⏳ Ex 7.Q2a") and any(l.startswith("❌ Ex 7.Q2c") for l in lines)

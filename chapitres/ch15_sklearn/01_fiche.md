@@ -181,6 +181,8 @@ Avec $n$ exemples et $K$ classes, les trois méthodes renvoient :
 
 ## 15.5 · Clustering, PCA, ensembles : ce que tu as déjà codé
 
+*Les anciens §15.7 et §15.8 sont fondus ici : la fiche passe du §15.6 au §15.9, d'où le saut de numéro (correspondance dans l'annexe repliée en fin de fiche).*
+
 Tu as écrit le k-means (ch. 7), la PCA (ch. 12) et les ensembles (ch. 14) : dans scikit-learn, ce sont des estimateurs comme les autres. Un tableau, trois pièges.
 
 | ce que tu as codé | l'objet scikit-learn | à la création | les attributs à lire après `fit` |
@@ -313,7 +315,7 @@ search.score(X_test, y_test)                 # le test, une seule fois, à la fi
 
 ### 15.9.4 · La recherche aléatoire
 
-`RandomizedSearchCV` s'emploie comme `GridSearchCV`, avec deux différences : on lui donne `param_distributions` au lieu de `param_grid`, et `n_iter`, le nombre de combinaisons à essayer (10 par défaut). Pour chaque hyperparamètre, on donne soit une **liste** (une valeur tirée uniformément dans la liste), soit une **distribution** de `scipy.stats`, dans laquelle il tire une valeur nouvelle à chaque essai. Avec des listes seulement, les combinaisons sont tirées **sans remise** ; dès qu'une entrée est une distribution, même discrète (`randint`), **avec remise** : des doublons deviennent possibles. Fixe `random_state`.
+`RandomizedSearchCV` s'emploie comme `GridSearchCV`, avec deux différences : on lui donne `param_distributions` au lieu de `param_grid`, et `n_iter`, le nombre de combinaisons à essayer (10 par défaut). Pour chaque hyperparamètre, on donne soit une **liste** (une valeur tirée uniformément dans la liste), soit une **distribution** de `scipy.stats`, dans laquelle il tire une valeur nouvelle à chaque essai. Avec des listes seulement, les combinaisons sont tirées **sans remise** (si `n_iter` dépasse leur nombre, un `UserWarning` le dit et la recherche n'essaie que les combinaisons qui existent) ; dès qu'une entrée est une distribution, même discrète (`randint`), **avec remise** : des doublons deviennent possibles. Fixe `random_state`.
 
 ```python
 from scipy.stats import loguniform, randint
@@ -427,7 +429,7 @@ Il **mélange** les lignes avant de couper (`shuffle=True` par défaut) : sur de
 
 Le **guide utilisateur** explique chaque méthode avec ses maths et ses pièges, et la page « *Common pitfalls and recommended practices* » résume les erreurs les plus fréquentes (prétraitement incohérent entre entraînement et test, fuite de données, hasard mal contrôlé). Prends l'habitude d'y aller **avant** les forums. Les quatre sections suivantes traitent ce que tout professionnel doit savoir en plus.
 
-## 15.13 · Les données hétérogènes : ColumnTransformer
+## 15.13 · Les données hétérogènes : ColumnTransformer ⏩
 
 Les données réelles mêlent des nombres et des catégories, avec des valeurs manquantes : les manchots bruts du ch. 12 en sont un bon exemple. Chaque type de colonne demande sa préparation (imputer puis standardiser les nombres, encoder les catégories), et tout doit rester dans un pipeline pour la validation croisée. C'est le rôle de `ColumnTransformer` : il applique à chaque groupe de colonnes son propre transformateur, puis met les résultats côte à côte.
 
@@ -469,7 +471,7 @@ Ce qu'il faut savoir :
 
 📦 15.28 te fait construire ce pipeline sur les manchots bruts, et 🏆 15.31 s'en sert pour prédire leur sexe.
 
-## 15.14 · Seuil de décision, calibration et classes déséquilibrées
+## 15.14 · Seuil de décision, calibration et classes déséquilibrées ⏩
 
 **Le seuil.** `predict` tranche à un seuil fixe : score 0, ou probabilité 0,5 à deux classes. Ce seuil n'a rien de sacré. Si un faux négatif coûte bien plus cher qu'un faux positif (un dépistage, une fraude), on baisse le seuil pour gagner du recall au prix de la precision, comme au ch. 3 ; si chaque alerte coûte une intervention, on le monte.
 
@@ -488,7 +490,7 @@ Le seuil est un **hyperparamètre de décision**, à choisir sur une validation 
 
 **Les classes déséquilibrées.** Avec 1 % de positifs, prédire toujours « négatif » donne 99 % d'accuracy : l'accuracy ne dit plus rien. On mesure plutôt le recall, la precision, la *balanced accuracy* ou l'aire sous la courbe precision-recall (`average_precision_score`, ch. 3). Trois leviers : **repondérer** les erreurs (`class_weight="balanced"`, qui donne à la classe $c$ le poids $n / (K\, n_c)$, avec $n_c$ ses exemples et $K$ le nombre de classes) ; **rééchantillonner** l'entraînement (sous-échantillonner la classe fréquente, ou suréchantillonner la rare) ; **déplacer le seuil**. Dans les trois cas, on garde des folds **stratifiés**, et l'on ne rééchantillonne que l'entraînement de chaque fold, jamais la validation ni le test. 📦 15.26 compare ces leviers.
 
-## 15.15 · Sauvegarder un modèle et ses versions
+## 15.15 · Sauvegarder un modèle et ses versions ⏩
 
 Pour réutiliser un modèle hors du notebook, on le **sérialise** : on écrit l'objet, avec tout ce qu'il a appris, dans un fichier. Le plus simple est `joblib` :
 
@@ -573,7 +575,7 @@ L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class Mo
 
 ## Guide de lecture et de travail
 
-**Lecture.** Les sections marquées ⏩ sont celles du **parcours rapide** (§15.2 à §15.4, §15.6, §15.9 à §15.9.3, §15.9.5 à §15.9.7, §15.10 et §15.12) ; les autres parcours lisent toute la fiche. Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et garde la documentation de scikit-learn 1.6 ouverte dans un onglet pendant le notebook.
+**Lecture.** Les sections marquées ⏩ sont celles du **parcours rapide** (§15.2 à §15.4, §15.6, §15.9 à §15.9.3, §15.9.5 à §15.9.7, §15.10, §15.12 à §15.15 : le mini-projet MP3 s'appuie sur les trois dernières) ; les autres parcours lisent toute la fiche. Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et garde la documentation de scikit-learn 1.6 ouverte dans un onglet pendant le notebook.
 
 **Parcours rapide.** Tous les quiz et les trois rappels, les exercices 15.1 et 15.2, l'oral 🗣️ 15.6 et le cas ⚖️ 15.7, puis, dans le notebook, 15.9, 15.10, 15.12, 15.17, 15.18, 15.22, 15.24, 15.25, 15.26, 15.28 et 15.30, sans oublier les cinq questions d'entretien. **Parcours maths** et **parcours code** : la liste exacte est dans `docs/PARCOURS.md`. Si tu sautes un exercice dont un autre a besoin, lis son corrigé.
 

@@ -106,7 +106,7 @@ Un classifieur simple fournit surtout une **baseline**. Un réseau de neurones q
 
 Ce que suppose un algorithme pour généraliser s'appelle son **biais inductif** (*inductive bias*) : tous les classifieurs en ont un (le kNN suppose que des points proches ont la même classe), et la vraie différence entre les deux familles est le nombre de paramètres, **fixé d'avance** ou **croissant avec les données**.
 
-### 13.2.1 · La régression logistique, le classifieur paramétrique de référence
+### 13.2.1 · La régression logistique, le classifieur paramétrique de référence ⏩
 
 C'est la première baseline de tout problème de classification tabulaire, et une question d'entretien classique. Elle prolonge le perceptron du ch. 10 : même score linéaire $z = \mathbf{w} \cdot \mathbf{x} + b$, même frontière $\mathbf{w} \cdot \mathbf{x} + b = 0$ (🔁 13.R2), mais au lieu de seuiller $z$ en 0 ou 1, elle le transforme en **probabilité**.
 
@@ -145,7 +145,7 @@ et la descente de gradient du ch. 5 fait le reste. La log-loss est **convexe** :
 
 > ⚠️ **Piège classique — la régularisation par défaut de scikit-learn** — `LogisticRegression()` pénalise **par défaut** (`C=1.0`, l'inverse de la force de pénalité : petit C, forte pénalité, comme pour les SVM). Ses poids sont plus petits que ceux d'une descente sans pénalité ; pour comparer, `C=np.inf`. Un `ConvergenceWarning` demande de standardiser ou d'augmenter `max_iter`.
 
-> 🕰️ **Mise à jour (2026) — la régression logistique, baseline n° 1** — **En 2018 :** souvent absente des présentations des classifieurs, qui lui préféraient `RidgeClassifier` (encore au ch. 15). · **Aujourd'hui :** `LogisticRegression` est la baseline par défaut des problèmes tabulaires et le point de départ des modèles de scoring (crédit, fraude, médecine) ; à plus de deux classes, elle optimise directement la loss **multinomiale** (softmax, ch. 17), et la version 1.8 remplace `penalty` par `l1_ratio`. · **Faut-il quand même l'apprendre ?** Oui : c'est un neurone sigmoïde entraîné avec une cross-entropy, la brique des réseaux des ch. 16 à 18. · *Source :* [`LogisticRegression` (scikit-learn 1.6)](https://scikit-learn.org/1.6/modules/generated/sklearn.linear_model.LogisticRegression.html).
+> 🕰️ **Mise à jour (2026) — la régression logistique, baseline n° 1** — **En 2018 :** souvent absente des présentations des classifieurs, qui lui préféraient `RidgeClassifier` (encore au ch. 15). · **Aujourd'hui :** `LogisticRegression` est la baseline par défaut des problèmes tabulaires et le point de départ des modèles de scoring (crédit, fraude, médecine) ; à plus de deux classes, elle optimise directement la loss **multinomiale** (softmax, ch. 17), et la version 1.8 remplace `penalty` par `l1_ratio` (le workbook installe la 1.6.1 ; lire la documentation de sa version : ch. 15). · **Faut-il quand même l'apprendre ?** Oui : c'est un neurone sigmoïde entraîné avec une cross-entropy, la brique des réseaux des ch. 16 à 18. · *Source :* [`LogisticRegression` (scikit-learn 1.6)](https://scikit-learn.org/1.6/modules/generated/sklearn.linear_model.LogisticRegression.html).
 
 ## 13.3 · Les k plus proches voisins ⏩
 
@@ -482,7 +482,7 @@ Le tableau compare les cinq classifieurs du chapitre, pour $n$ exemples de $p$ f
 
 ## Guide de lecture et de travail
 
-**Lecture.** Toutes les sections sont marquées ⏩ (la 13.2.1 comprise) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
+**Lecture.** Toutes les sections numérotées sont marquées ⏩ (la 13.2.1 comprise) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
 
 **Parcours rapide.** Les quiz, les rappels, 13.1, 13.2, 13.10, 13.11, puis dans le notebook 13.12, 13.31, 13.13, 13.14, 13.16, 13.19, 13.23, 13.30 et 13.33, et l'entretien. Les autres parcours : `docs/PARCOURS.md`.
 

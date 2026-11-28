@@ -535,10 +535,11 @@ def progression_block(stats: list[dict], track: str, rows: list[dict]) -> str:
     checks = progress.checks(rows)
     n_ok = len(progress.correct_ids(rows))
     last = checks[-1]["t"][:10] if checks else "—"
+    n_sessions = len(progress.sessions(checks))
     lines = [f"![Progression par partie]({'suivi/progression.svg'})", "",
              f"**{done:.0f} h / {total:.0f} h** du parcours {track} (estimation : heures des chapitres × part des cases "
              f"cochées) · **{n_ok} vérifications ✅** · dernière séance : {last} · "
-             f"{len(progress.sessions(checks))} séances enregistrées."]
+             f"{n_sessions} séance{'s' if n_sessions > 1 else ''} enregistrée{'s' if n_sessions > 1 else ''}."]
     return "\n".join(lines)
 
 

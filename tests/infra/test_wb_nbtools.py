@@ -746,6 +746,24 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     assert "il n'apprend pas assez" in text                                 # no gap train / val: underfitting
     challenge_report("16.24", "accuracy", 84.0, 90.0, train=85.0, val=84.0)  # percentages given as such
     assert "il n'apprend pas assez" in out(capsys)
+    # V4, 13.36: a training score already perfect is variance, and a SVM gets its own advice (no epochs)
+    challenge_report("13.36", "accuracy de test", 0.958, 0.96, unit="%", train=1.0, val=0.958,
+                     advice_overfit="baisse γ ou C", advice_underfit="plus de composantes")
+    text = out(capsys)
+    assert "l'entraînement est déjà parfait, l'écart vient de la variance ; baisse γ ou C." in text
+    assert "n'apprend pas assez" not in text and "epochs" not in text
+
+
+def test_untouched_answers_pending_while_the_given_function_is_unchanged(capsys, monkeypatch):
+    from wb.nbtools import source_digest, untouched
+
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    digest = source_digest(_descent)
+    assert digest is not None and len(digest) == 64
+    assert untouched("14.23", _descent, digest, "_descent") is True
+    assert out(capsys).startswith("⏳ Ex 14.23 : pas encore corrigé (_descent est encore la version donnée)")
+    assert untouched("14.23", _descent, "0" * 64, "_descent") is False and out(capsys) == ""
+    assert untouched("14.23", len, digest, "len") is False      # a builtin has no source: the check runs
 
 
 def _descent(x0, lr, n, k=1.0, sign=-1, momentum=None, keep_buffer=True):

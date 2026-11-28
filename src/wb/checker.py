@@ -1108,6 +1108,14 @@ def check(ex_id, value, decimals: int | None = None, *, quiet: bool = False, com
     return done(passed, status, message + note, icon)
 
 
+class PaperResults(list):
+    """The results of ``check_paper``: a list, which a notebook does not echo under the verdicts when the call ends
+    its cell (VL V4: 21 « [CheckResult(…), …] » under the cells of a Part 0)."""
+
+    def _ipython_display_(self) -> None:
+        return None
+
+
 def check_paper(ex_id: str, letters: str, values) -> list[CheckResult]:
     """Check the answers of a paper exercise of Part 0 (``7.Q2a`` … ``7.Q2e``), one ``check`` per letter.
 
@@ -1124,7 +1132,7 @@ def check_paper(ex_id: str, letters: str, values) -> list[CheckResult]:
         n = len(letters)
         what = "réponse à reporter" if n == 1 else "réponses à reporter"
         print(f"⏳ {ex_id} : {n} {what} depuis ta copie de 06_mes_reponses.md (remplace les `...`).")
-    return results
+    return PaperResults(results)
 
 
 # The messages of a None used as a value (a forgotten `return`), and only them: PyTorch's "got (dtype=NoneType,

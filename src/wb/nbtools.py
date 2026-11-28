@@ -123,6 +123,29 @@ def returned(ex_id: str, name: str, value) -> bool:
     return True
 
 
+def source_digest(fn) -> str | None:
+    """The sha256 of the source of ``fn`` (``inspect.getsource``, stripped), or None when it cannot be read."""
+    import hashlib
+    import inspect
+
+    try:
+        text = inspect.getsource(fn)
+    except (OSError, TypeError):
+        return None
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
+
+
+def untouched(ex_id: str, fn, digest: str, what: str) -> bool:
+    """True, with a ⏳ line, while the buggy function of a 🐛 is still the one the notebook gives (its source has
+    the sha256 ``digest``): a « Run all » on an empty notebook then logs no ❌ (V4, 14.23 and 15.12). False as soon
+    as the source changed, or when it cannot be read (the check then runs as usual)."""
+    if source_digest(fn) != digest:
+        return False
+    said(ex_id, "pending", f"⏳ Ex {ex_id} : pas encore corrigé ({what} est encore la version donnée) : corrige-la, "
+                           "puis relance cette cellule.")
+    return True
+
+
 # ---------------------------------------------------------------------------
 # Protected blocks
 # ---------------------------------------------------------------------------
@@ -785,14 +808,17 @@ def _share_scale(*values) -> float:
 
 def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_better: bool = True,
                      unit: str = "", digits: int = 3, train=None, val=None, params: dict | None = None,
-                     seconds_per_epoch=None, budget_seconds=None, hints=(), see: str = "") -> bool:
+                     seconds_per_epoch=None, budget_seconds=None, hints=(), see: str = "",
+                     advice_overfit: str | None = None, advice_underfit: str | None = None) -> bool:
     """The report of a 🏆 challenge: the criterion, what was measured, the gap to the target, and the leads.
 
     One ✅ line when the target is reached. Otherwise a ❌ line with the gap, then one line per diagnosis the
     numbers allow, never a bare verdict:
 
-    - ``train`` / ``val`` (the metric on both sets): a large gap means the model learns by heart (regularise,
-      augment); both low means it lacks capacity or epochs;
+    - ``train`` / ``val`` (the metric on both sets): a large gap, or a training score already perfect (≥ 0,99 for
+      a score to maximise), means the model learns by heart (variance: regularise, augment); both low means it
+      lacks capacity or epochs. ``advice_overfit`` / ``advice_underfit`` replace the default advice, written for a
+      network (a SVM has no epochs: « baisse γ ou C, augmente k » for chapter 13, V4);
     - ``params`` (``{"conv1": 1_234, "fc": 1_180_160}``): the layer that holds more than half of the parameters;
     - ``seconds_per_epoch`` and ``budget_seconds``: how many epochs the budget allows;
     - ``hints``: texts, or ``(condition, text)`` pairs printed when the condition (a bool or a callable) holds;
@@ -815,12 +841,16 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
         tr, va = float(train) / scale, float(val) / scale
         tr_s, va_s = _shown_value(train, digits, unit), _shown_value(val, digits, unit)
         overfit_gap = (tr - va) if higher_is_better else (va - tr)
+        perfect = higher_is_better and tr >= 0.99 and va < tr       # V4: 100 % / 95,8 % is variance, not a lack
+        overfit = advice_overfit or "régularise (dropout, weight decay) ou augmente les données"
+        underfit = advice_underfit or "plus de capacité, d'epochs ou un learning rate mieux réglé"
         if overfit_gap > 0.05:
-            lines.append(f"train / validation : {tr_s} / {va_s} : le modèle apprend par cœur ; régularise "
-                         "(dropout, weight decay) ou augmente les données.")
+            lines.append(f"train / validation : {tr_s} / {va_s} : le modèle apprend par cœur ; {overfit}.")
+        elif perfect:
+            lines.append(f"train / validation : {tr_s} / {va_s} : l'entraînement est déjà parfait, l'écart vient de "
+                         f"la variance ; {overfit}.")
         else:
-            lines.append(f"train / validation : {tr_s} / {va_s} : il n'apprend pas assez ; plus de capacité, "
-                         "d'epochs ou un learning rate mieux réglé.")
+            lines.append(f"train / validation : {tr_s} / {va_s} : il n'apprend pas assez ; {underfit}.")
     if params:
         total = sum(int(v) for v in params.values())
         if total > 0:

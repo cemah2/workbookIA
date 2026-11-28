@@ -319,6 +319,11 @@ def test_an_exercise_checked_by_its_tests_only_is_done_from_its_verdicts():
     later = [row("7.13", "wrong", "00:00"), row("7.13", "correct", "20:00")]
     assert progress.done_exercises("7", later)["7.13"] is True               # fixed, then run again
     assert progress.done_exercises("7", [row("7.13", "wrong", "00:00")])["7.13"] is False
+    # V4 (13.36 rerun 116 s later): the run of the cell, when logged, decides; without it, the 180 s window
+    rerun = [dict(row("7.13", "wrong", "00:00"), run=12), dict(row("7.13", "correct", "01:56"), run=13)]
+    assert progress.done_exercises("7", rerun)["7.13"] is True
+    one_run = [dict(row("7.13", "wrong", "00:00"), run=12), dict(row("7.13", "correct", "00:05"), run=12)]
+    assert progress.done_exercises("7", one_run)["7.13"] is False
 
 
 def test_a_missed_prediction_still_counts_as_done():
