@@ -441,8 +441,9 @@ def anim_permutation() -> anim.GifInfo:
         ax.set_ylabel("part des permutations")
         p = (1 + int(np.sum(np.abs(stats[:n]) >= observed))) / (n + 1)
         fig.suptitle("Test par permutation : 20 désaccords, B en gagne 15 et A 5, soit D = +10", fontsize=11)
-        ax.text(-20.5, 0.285, f"p-valeur = (orange + 1) / (n + 1)\n          = {fr(p, 3)}", ha="left", va="top",
-                fontsize=9.5, family="monospace", color=wbplot.TEXT)
+        ax.text(-20.5, 0.285, f"p-valeur = (barres orange + 1) / (n + 1) = {fr(p, 3)}", ha="left", va="top",
+                fontsize=9.5, family="monospace", color=wbplot.TEXT, zorder=5,
+                bbox={"facecolor": "white", "edgecolor": MUTED, "boxstyle": "round,pad=0.3"})
 
     return anim.gif(OUT / "anim_permutation.gif", draw, frames=len(SHOWN_PERM), fps=3, hold_last=2.0,
                     size=(720, 400), colors=64, setup=setup)
