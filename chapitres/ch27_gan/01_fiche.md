@@ -233,7 +233,7 @@ Le plus petit GAN qui soit : des nombres tirés d'une gaussienne, un générateu
 
 *Regarde la loss de droite : dès l'epoch 5 elle est collée à 1,386, alors que l'histogramme des faux n'a pas fini de se recaler. — [version fixe](figures/anim_gan_1d.png)*
 
-Les faux partent d'une petite tache près de 0, glissent vers les vrais, **dépassent** la cible en s'étalant (à l'epoch 1, le discriminateur n'a vu de faux que d'un côté, il pousse tout vers l'autre), puis reviennent se caler. Pendant ce temps, $D(x)$ s'aplatit vers $\frac{1}{2}$ : quand les deux histogrammes se superposent, il ne sait plus trancher. Sur un nuage de points 2D, on voit la même trajectoire : une traînée près de l'origine qui rejoint le centre, le dépasse, s'allonge, puis revient (🎨 27.15).
+Les faux partent d'une petite tache près de 0, glissent vers les vrais, **dépassent** la cible en s'étalant (au début, le discriminateur n'a vu de faux que d'un côté de la cible : il apprend « de ce côté-là, c'est faux » et pousse tout vers l'autre), puis reviennent se caler. Pendant ce temps, $D(x)$ s'aplatit vers $\frac{1}{2}$ : quand les deux histogrammes se superposent, il ne sait plus trancher. Sur un nuage de points 2D, on voit la même trajectoire : une traînée près de l'origine qui rejoint le centre, le dépasse, s'allonge, puis revient (🎨 27.15).
 
 On entraîne par mini-batches, mais le discriminateur de ces exemples reçoit **un** point et rend **une** probabilité : le mini-batch ne fait que moyenner les gradients. Il ne peut donc pas remarquer qu'un mini-batch entier est trop serré ; lui donner une statistique du mini-batch, c'est un remède contre l'effondrement de mode (§27.7.2).
 

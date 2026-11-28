@@ -49518,6 +49518,7 @@
       "magnitude": 0,
       "mistakes": {
         "066e3a0308e8b85688aea512cf39bac19c459a0171a840368875bc00326c75f2": "un cas bien classé a encore une loss non nulle (−ln 0,9 > 0), donc un gradient",
+        "18423f5a81bdf65009d8851e2562c1bb6c3830e071144b2c6fd60d6a156b8c76": "un verdict juste a encore une cross-entropy non nulle : il donne lui aussi un gradient",
         "948f293e202a10e8d825c66087bfb0ce527c37564eec0c26bde90bf981c67350": "les quatre cas entrent dans la cross-entropy du mini-batch",
         "b1aa7136c42f3aad03c7e1eda6657d1a3a1118c77a78afb3945ebdf227d8a830": "même un vrai bien reconnu donne un gradient : aucun cas n'est sauté"
       },
