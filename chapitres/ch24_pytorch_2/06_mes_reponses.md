@@ -167,7 +167,7 @@ Mes calculs :
 Dans ta copie :
 
 
-### Ex 24.2 — Formes et paramètres du CNN à pooling du livre
+### Ex 24.2 — Formes et paramètres d'un CNN à pooling
 
 Mes calculs :
 

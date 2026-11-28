@@ -73,6 +73,27 @@
 | `EarlyStopping(monitor="val_loss", patience=…, min_delta=…)`, qui garde les poids de la **dernière** epoch (en 2.0, une epoch de trop) | ton `mylearn.nn.regularization.EarlyStopping` + le meilleur checkpoint rechargé à la fin | `EarlyStopping(..., restore_best_weights=True, start_from_epoch=…)` | §23.10.3 |
 | les callbacks tout faits de `fit()` | quelques lignes dans ta boucle, ou les callbacks de Lightning | `keras.callbacks` | §23.10 |
 
+## 7. Les couches d'images et l'API fonctionnelle (ch. 24)
+
+| Keras 2 | PyTorch | Keras 3 | Fiche |
+|---|---|---|---|
+| `Conv2D(16, (5, 5), activation="relu", input_shape=(28, 28, 1))` (le nombre de canaux d'entrée est deviné, une activation en option) | `nn.Conv2d(1, 16, 5)` puis `nn.ReLU()` : les deux nombres de canaux, pas d'activation ; `nn.LazyConv2d(16, 5)` devine le premier | `keras.layers.Conv2D(16, 5, activation="relu")` | §24.4.3 |
+| `padding="same"` avec `strides=2` | `padding="same"` refusé avec un stride de 2 : `padding=k // 2` | même argument | §24.4.3 |
+| `Flatten()` | `nn.Flatten()` (garde l'axe 0 des exemples) | `Flatten()` | §24.4.1 |
+| `MaxPooling2D(2)`, `AveragePooling2D(2)` | `nn.MaxPool2d(2)`, `nn.AvgPool2d(2)` ; `nn.AdaptiveAvgPool2d(1)` pour la moyenne sur toute l'image | mêmes couches ; `GlobalAveragePooling2D` | §24.4.1 |
+| `Cropping2D(cropping=1)` | une tranche, `x[..., 1:-1, 1:-1]`, ou `v2.CenterCrop` sur les données | même couche | §24.4.1 |
+| `UpSampling2D(size=2)` | `nn.Upsample(scale_factor=2, mode="nearest")` | même couche | §24.4.1 |
+| `ZeroPadding2D(padding=1)` | `nn.ZeroPad2d(1)`, ou l'argument `padding` de `nn.Conv2d` | même couche | §24.4.1 |
+| `BatchNormalization()` | `nn.BatchNorm2d(C)` (le nombre de canaux) | même couche | §24.4.1 |
+| `GaussianNoise(0.1)` (à l'entraînement seulement) | pas de module : `x + 0.1 * torch.randn_like(x)` si `self.training` | même couche | §24.4.1 |
+| `Dropout(0.2)` ; `SpatialDropout2D` | `nn.Dropout(0.2)` ; `nn.Dropout2d(p)` éteint des canaux entiers | mêmes couches | §24.2.6, §24.4.1 |
+| `kernel_constraint=maxnorm(3)` | après `optimizer.step()`, sous `torch.no_grad()` : `torch.renorm(w, p=2, dim=0, maxnorm=3)` | `keras.constraints.MaxNorm` | §24.2.6 (replié) |
+| `Input(shape=(784,))` (API fonctionnelle) | rien : la forme se lit à l'appel ; `model(torch.zeros(1, 784))` vérifie les formes | `keras.Input(shape=(784,))` | §24.6.1 |
+| `h = dense_1(inp)` ; deux couches lisent la même sortie | `h = self.dense_1(x)` dans `forward()` ; deux variables calculées à partir du même tenseur | idem | §24.6 |
+| `Add()([a, b])`, `Concatenate()([a, b])` | `a + b`, `torch.cat([a, b], dim=1)` | mêmes couches | §24.6 |
+| `Model(inp, out)` ; un modèle utilisé comme une couche | la classe `nn.Module` elle-même ; un module rangé comme attribut d'un autre | `keras.Model(inputs, outputs)`, ou une sous-classe avec `call` | §24.6 |
+| `layer.trainable = False` | `layer.requires_grad_(False)`, et `layer.eval()` s'il contient une batchnorm ou du dropout | `layer.trainable = False` | §24.6 |
+
 ## Pour aller plus loin
 
 - [Le guide de migration vers Keras 3](https://keras.io/guides/migrating_to_keras_3/) et [l'API des callbacks de Keras](https://keras.io/api/callbacks/).

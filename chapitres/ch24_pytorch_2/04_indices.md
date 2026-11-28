@@ -40,7 +40,7 @@ Une epoch fait $\lceil N/B \rceil$ mises à jour. Le bruit du gradient d'un mini
 </details>
 <details><summary>Indice 3</summary>
 
-a) $50\,000 / 64 = 781{,}25$, arrondi au-dessus : 782 mises à jour (le dernier mini-batch, incomplet, compte aussi). Pour b), le même calcul avec 256 ; pour c), le rapport $\sqrt{400}/\sqrt{16}$ ; pour d), compare le nombre de pas par epoch et leur bruit dans les deux cas ; pour e), relis ce que montre la fig. 24.5 du livre.
+a) $50\,000 / 64 = 781{,}25$, arrondi au-dessus : 782 mises à jour (le dernier mini-batch, incomplet, compte aussi). Pour b), le même calcul avec 256 ; pour c), le rapport $\sqrt{400}/\sqrt{16}$ ; pour d), compare le nombre de pas par epoch et leur bruit dans les deux cas ; pour e), relis le troisième mécanisme du §24.2.2 de la fiche (le temps).
 
 </details>
 
@@ -48,7 +48,7 @@ a) $50\,000 / 64 = 781{,}25$, arrondi au-dessus : 782 mises à jour (le dernier 
 
 <details><summary>Indice 1</summary>
 
-Relis les §24.2.4 à §24.2.6 de la fiche, et l'encadré « Le livre, corrigé » sur le masque.
+Relis les §24.2.4 à §24.2.6 de la fiche, et le piège « quand le masque change-t-il ? ».
 
 </details>
 <details><summary>Indice 2</summary>
@@ -58,7 +58,7 @@ Un réseau plus capable apprend plus vite les détails du train. Vérifie dans l
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le livre annonce que le modèle sur-apprendra plus vite, et l'observe : (D). Pour b), lis le sens de `p` dans la documentation ou la fiche ; pour c), relis à quel moment un nouveau masque est tiré ; pour d), calcule $2{,}0/(1 - 0{,}2)$ ; pour e), relis ce que fait le module en mode évaluation dans un dropout **inversé**.
+a) On peut annoncer que le modèle sur-apprendra plus vite, et l'observe : (D). Pour b), lis le sens de `p` dans la documentation ou la fiche ; pour c), relis à quel moment un nouveau masque est tiré ; pour d), calcule $2{,}0/(1 - 0{,}2)$ ; pour e), relis ce que fait le module en mode évaluation dans un dropout **inversé**.
 
 </details>
 
@@ -76,7 +76,7 @@ Chaque fold est un entraînement complet. Un jeu de validation doit ressembler a
 </details>
 <details><summary>Indice 3</summary>
 
-a) 5 folds, donc 5 entraînements de 40 minutes : $5 \times 40 = 200$ minutes. Pour b), regarde de quel hôpital viennent les 2 000 dernières radios ; pour c), demande-toi ce que verrait le scaler s'il était ajusté avant le découpage ; pour d), cherche le découpage qu'utilise `cross_val_score` pour un classifieur ; pour e), relis les scores du livre aux §24.3.2 et §24.3.3 de la fiche, et son explication.
+a) 5 folds, donc 5 entraînements de 40 minutes : $5 \times 40 = 200$ minutes. Pour b), regarde de quel hôpital viennent les 2 000 dernières radios ; pour c), demande-toi ce que verrait le scaler s'il était ajusté avant le découpage ; pour d), cherche le découpage qu'utilise `cross_val_score` pour un classifieur ; pour e), relis la fin du §24.3.3 de la fiche, et son explication.
 
 </details>
 
@@ -102,7 +102,7 @@ a) `KerasClassifier` a été retiré de Keras et n'a jamais enveloppé un `nn.Mo
 
 <details><summary>Indice 1</summary>
 
-Relis le tableau du §24.4.1 de la fiche et l'encadré « Le livre, corrigé » sur la batchnorm.
+Relis le §24.4.1 de la fiche, son piège sur la batchnorm, et l'annexe `annexes/keras_vers_pytorch.md`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -166,7 +166,7 @@ La batchnorm normalise chaque canal ; regarde ce qu'elle fait de la moyenne. Les
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le listing 24.44 place la batchnorm juste après la convolution, écrite sans activation, puis une couche ReLU : (C). Pour b), demande-toi ce que devient un biais constant après la soustraction de la moyenne ; pour c), écris le rapport $\frac{(H/2)(W/2)(3C)(3C)}{H\,W\,C\,C}$ ; pour d), relis le tableau du §24.4.4 (accuracy et temps par epoch) ; pour e), relis la fin du §24.4.5.
+a) Le §24.4.4 de la fiche place la batchnorm juste après la convolution, écrite sans activation, puis une couche ReLU : (C). Pour b), demande-toi ce que devient un biais constant après la soustraction de la moyenne ; pour c), écris le rapport $\frac{(H/2)(W/2)(3C)(3C)}{H\,W\,C\,C}$ ; pour d), relis le tableau du §24.4.4 (accuracy et temps par epoch) ; pour e), relis la fin du §24.4.5.
 
 </details>
 
@@ -174,7 +174,7 @@ a) Le listing 24.44 place la batchnorm juste après la convolution, écrite sans
 
 <details><summary>Indice 1</summary>
 
-Relis les §24.5.2 à §24.5.4 de la fiche.
+Relis les §24.5.2 et §24.5.3 de la fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -184,7 +184,7 @@ Le scaler apprend un minimum et un maximum : sur quelles données a-t-on le droi
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le scaler apprend un minimum et un maximum : comme tout prétraitement, il ne doit voir que le train, (D). Pour b), place 500, 12 et le nombre de variables dans $(N, T, D)$ ; pour c), demande-toi dans quelle unité une RMSE se lit ; pour d), demande-toi ce que ferait un scaler réajusté sur le test ; pour e), relis pourquoi le livre ne met pas d'activation ; pour f), relis la fin du §24.5.4.
+a) Le scaler apprend un minimum et un maximum : comme tout prétraitement, il ne doit voir que le train, (D). Pour b), place 500, 12 et le nombre de variables dans $(N, T, D)$ ; pour c), demande-toi dans quelle unité une RMSE se lit ; pour d), demande-toi ce que ferait un scaler réajusté sur le test ; pour e), relis pourquoi la fiche ne met pas d'activation ; pour f), relis la fin du §24.5.3.
 
 </details>
 
@@ -202,7 +202,7 @@ Relis les §24.5.8 à §24.5.10 de la fiche et la figure des sorties de `nn.LSTM
 </details>
 <details><summary>Indice 3</summary>
 
-a) `return_sequences=True` rend la sortie de chaque pas, de forme $(N, T, H)$ : c'est (D), `output`. Pour b), cherche ce qui donne la sortie du dernier pas de la **dernière** couche ; pour c), relis ce que fait `nn.Linear` sur un tenseur à trois dimensions ; pour d), relis l'encadré « Le livre, corrigé » du §24.5.9 ; pour e), demande-toi ce que devient le graphe du batch précédent après son `backward()` ; pour f), relis le début du §24.5.9.
+a) `return_sequences=True` rend la sortie de chaque pas, de forme $(N, T, H)$ : c'est (D), `output`. Pour b), cherche ce qui donne la sortie du dernier pas de la **dernière** couche ; pour c), relis ce que fait `nn.Linear` sur un tenseur à trois dimensions ; pour d), relis le §24.5.9 ; pour e), demande-toi ce que devient le graphe du batch précédent après son `backward()` ; pour f), relis le début du §24.5.9.
 
 </details>
 
@@ -220,7 +220,7 @@ Un module est un objet qui porte ses poids : l'appeler deux fois réutilise les 
 </details>
 <details><summary>Indice 3</summary>
 
-a) `self.fc` est un seul objet, avec un seul jeu de poids : les deux appels utilisent les mêmes poids, (C). Pour b), cherche l'opération qui additionne deux tenseurs valeur par valeur ; pour c), ajoute les tailles de l'axe 1 ; pour d), relis ce que `requires_grad_(False)` n'arrête pas ; pour e), relis l'encadré « Le livre, corrigé » du §24.6.2 ; pour f), relis l'encadré 🕰️ sur l'API fonctionnelle.
+a) `self.fc` est un seul objet, avec un seul jeu de poids : les deux appels utilisent les mêmes poids, (C). Pour b), cherche l'opération qui additionne deux tenseurs valeur par valeur ; pour c), ajoute les tailles de l'axe 1 ; pour d), relis ce que `requires_grad_(False)` n'arrête pas ; pour e), relis le §24.6.1 ; pour f), relis l'encadré 🕰️ sur l'API fonctionnelle.
 
 </details>
 
@@ -304,7 +304,7 @@ a) $2^{27} = 134\,217\,728$ combinaisons. Pour b), divise ce nombre de secondes 
 
 </details>
 
-### Ex 24.2 — Formes et paramètres du CNN à pooling du livre ✏️
+### Ex 24.2 — Formes et paramètres d'un CNN à pooling ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -550,7 +550,7 @@ Commence par : « Le signe classique : un score de validation croisée bien au-d
 
 <details><summary>Indice 1</summary>
 
-Relis l'encadré « Le livre, corrigé » du §24.4.1 de la fiche, l'encadré sur la batchnorm gelée du §24.6, et le ch. 20.
+Relis le piège sur la batchnorm du §24.4.1 de la fiche, l'encadré sur la batchnorm gelée du §24.6, et le ch. 20.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -598,7 +598,7 @@ Pour les notes : compte les pas d'une epoch, $\lceil 6\,000 / B \rceil$, pour ch
 
 <details><summary>Indice 1</summary>
 
-Relis les §24.2.4 et §24.2.5 de la fiche : ce que le livre a vu sur MNIST, et pourquoi. Ici, Fashion-MNIST est plus difficile, et l'entraînement ne dure que 15 epochs sur 6 000 images : qu'est-ce qu'un modèle de 600 000 paramètres, ou de 26 000, peut faire de 6 000 images en 15 epochs ?
+Relis les §24.2.4 et §24.2.5 de la fiche : ce qu'on voit sur MNIST, et pourquoi. Ici, Fashion-MNIST est plus difficile, et l'entraînement ne dure que 15 epochs sur 6 000 images : qu'est-ce qu'un modèle de 600 000 paramètres, ou de 26 000, peut faire de 6 000 images en 15 epochs ?
 
 </details>
 <details><summary>Indice 2</summary>
@@ -825,7 +825,7 @@ def make_deep_cnn_20(batchnorm=False, p_drop=0.0, widths=(16, 32, 64)):
 
 <details><summary>Indice 1</summary>
 
-Relis les §24.4.4 et §24.4.5 de la fiche, et l'encadré « Le livre, corrigé — ce que fait la batchnorm » du §24.4.1 : à quoi sert-elle d'abord ? `run_21` ressemble beaucoup à `run_11`.
+Relis les §24.4.4 et §24.4.5 de la fiche, et le piège « la batchnorm n'est pas d'abord une régularisation » du §24.4.1 : à quoi sert-elle d'abord ? `run_21` ressemble beaucoup à `run_11`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -858,6 +858,12 @@ Pour a) : dans des photos d'animaux et de véhicules, combien regardent vers la 
 <details><summary>Indice 3</summary>
 
 Pose chaque prédiction comme une comparaison entre deux lignes du tableau de l'expérience : la ligne de la transformation et la ligne « aucune », la différence étant à comparer au seuil de la question ; pour d) et e), deux baisses entre elles. Écris tes cinq réponses avant de lancer la cellule.
+
+</details>
+
+<details><summary>Indice pour f) (la manipulation)</summary>
+
+Pour chaque lettre, demande-toi si une photo du **test** pourrait ressembler à la vignette : un chat tourné vers la gauche, oui ; un chat la tête en bas ?
 
 </details>
 
@@ -898,7 +904,7 @@ Relis le §24.4.7 de la fiche (le `ShapeStream`, ses deux pièges) et, en 0A, le
 </details>
 <details><summary>Indice 2</summary>
 
-`draw_shape_24`, une recette adaptée du livre. En coordonnées unitaires (ligne, colonne), entre 0,2 et 0,8 : le « Z » est la barre du haut, la diagonale et la barre du bas ; le « plus », deux segments qui se croisent au centre ; les « trois barres », verticales, aux colonnes 0,25, 0,5 et 0,75 ; le « U carré », le côté gauche, le bas et le côté droit ; le « cercle », un polygone fermé de 24 côtés, de centre $(0{,}5 ; 0{,}5)$ et de rayon 0,3 (25 points sur `np.linspace(0, 2π, 25)`, le dernier égal au premier après le bruit). Tire le label s'il manque (`rng.integers(5)`), le facteur d'agrandissement (`rng.uniform(0.8, 1.1)`) et le décalage (`rng.uniform(-0.1, 0.1, size=2)`) ; pour chaque ligne brisée, ajoute à chaque point un bruit normal d'écart-type 0,03 (`rng.normal(0, 0.03, size=(n, 2))`), applique $(p - 0{,}5) \times$ facteur $+ 0{,}5 +$ décalage (l'agrandissement se fait autour du centre), multiplie par `size - 1`, puis trace chaque segment avec `stroke_24(image, p, q, width=size / 32)`. `worker_share_24` : une division entière et un reste. `ShapeStream_24.__iter__` : la graine de `np.random.default_rng` vient de `torch.randint(2**31, ())`, et `get_worker_info()` dit si l'on est dans un worker (`info.id`, `info.num_workers`).
+`draw_shape_24`, une recette possible. En coordonnées unitaires (ligne, colonne), entre 0,2 et 0,8 : le « Z » est la barre du haut, la diagonale et la barre du bas ; le « plus », deux segments qui se croisent au centre ; les « trois barres », verticales, aux colonnes 0,25, 0,5 et 0,75 ; le « U carré », le côté gauche, le bas et le côté droit ; le « cercle », un polygone fermé de 24 côtés, de centre $(0{,}5 ; 0{,}5)$ et de rayon 0,3 (25 points sur `np.linspace(0, 2π, 25)`, le dernier égal au premier après le bruit). Tire le label s'il manque (`rng.integers(5)`), le facteur d'agrandissement (`rng.uniform(0.8, 1.1)`) et le décalage (`rng.uniform(-0.1, 0.1, size=2)`) ; pour chaque ligne brisée, ajoute à chaque point un bruit normal d'écart-type 0,03 (`rng.normal(0, 0.03, size=(n, 2))`), applique $(p - 0{,}5) \times$ facteur $+ 0{,}5 +$ décalage (l'agrandissement se fait autour du centre), multiplie par `size - 1`, puis trace chaque segment avec `stroke_24(image, p, q, width=size / 32)`. `worker_share_24` : une division entière et un reste. `ShapeStream_24.__iter__` : la graine de `np.random.default_rng` vient de `torch.randint(2**31, ())`, et `get_worker_info()` dit si l'on est dans un worker (`info.id`, `info.num_workers`).
 
 </details>
 <details><summary>Indice 3</summary>
@@ -921,7 +927,7 @@ def worker_share_24(n, worker_id, num_workers):
 
 <details><summary>Indice 1</summary>
 
-Relis les §24.5.2 à §24.5.4 de la fiche : l'ordre des trois étapes de préparation, et la règle des colonnes (`reshape(-1, 1)` en entrée du scaler, `.ravel()` en sortie). La RMSE se calcule **après** `inverse_transform`, sur les prédictions comme sur les cibles.
+Relis les §24.5.2 et §24.5.3 de la fiche : l'ordre des trois étapes de préparation, et la règle des colonnes (`reshape(-1, 1)` en entrée du scaler, `.ravel()` en sortie). La RMSE se calcule **après** `inverse_transform`, sur les prédictions comme sur les cibles.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -949,7 +955,7 @@ def rmse_25(model, scaler, X, y):
 
 <details><summary>Indice 1</summary>
 
-Relis les §24.5.5 à §24.5.7 de la fiche et le ✏️ 24.5 (le nombre de fenêtres et de pas par epoch). `run_26` réutilise tes fonctions de 24.25 : seule la façon de compter les epochs est nouvelle.
+Relis les §24.5.3 à §24.5.7 de la fiche et le ✏️ 24.5 (le nombre de fenêtres et de pas par epoch). `run_26` réutilise tes fonctions de 24.25 : seule la façon de compter les epochs est nouvelle.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1033,7 +1039,7 @@ def freeze_28(module):
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : précision mixte et compilation » de la fiche : la boucle de précision mixte, et les règles d'une mesure honnête (chauffer, mesurer chaque pas, la médiane, synchroniser le GPU).
+Relis le §24.7 de la fiche (précision mixte et compilation) : la boucle de précision mixte, et les règles d'une mesure honnête (chauffer, mesurer chaque pas, la médiane, synchroniser le GPU).
 
 </details>
 <details><summary>Indice 2</summary>

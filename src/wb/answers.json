@@ -45380,6 +45380,16 @@
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
     },
+    "24.22f": {
+      "hash": "5ebeb462f5b359b1a34f8f80a13c7aae276703ff0ef4796395f39ece8c72b2ea",
+      "kind": "str",
+      "mistakes": {
+        "0c47a2143167728323277280ef494641dc2dbe14968530ac7767454b9397712f": "le miroir gauche-droite donne des photos que CIFAR-10 contient déjà (des animaux tournés des deux côtés)",
+        "41d4a2f737e44fe6d1d2adc830ae87635d9be595802e59226528cc824c8986c5": "une rotation de 10° donne une photo un peu penchée, qu'on peut rencontrer",
+        "444f32c88657a7e5efe71d9024405b07d7df71775dbb012f6cb968b2a884b06c": "un recadrage décalé de quelques pixels cadre la photo un peu autrement : rien d'implausible"
+      },
+      "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
+    },
     "24.23a": {
       "decimals": 1,
       "hash": "fe3c83ff24cd9956206d8fa33b993715ebe76a8fdbc4bedad170170a348209dc",
@@ -45566,7 +45576,7 @@
       "kind": "str",
       "mistakes": {
         "64adc1c798d00ed24dd5d28a389968250929d48f916f6e51934966df6ebc22ec": "changer plusieurs choses à la fois empêche de savoir laquelle a agi",
-        "666fcf852e08384cf8afad490cdc5d0712507a6f9a60b39310a31b1bb8548fb5": "le livre cherche un réglage assez bon, pas le meilleur exact",
+        "666fcf852e08384cf8afad490cdc5d0712507a6f9a60b39310a31b1bb8548fb5": "on cherche un réglage assez bon, pas le meilleur exact",
         "c08103d63f0fd7c64a6f2a657344ccefe980fb63745df71bad7fef8c4de5bcd5": "les objectifs se contredisent souvent : on ne peut pas tous les servir à la fois"
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
@@ -45653,7 +45663,7 @@
       "kind": "str",
       "mistakes": {
         "a41d7eaee37254a9789225f7adf72db0f4cacf127fddeb45b4b8aced6f0656a0": "un masque fixe éteindrait toujours les mêmes neurones : ce serait un réseau plus petit",
-        "d3e94276b8aca7b4c4ca6ed32ba93c1ea2fde80599d5983496f8e39d22ca9e3b": "relis l'encadré « Le livre, corrigé » : le masque ne dure pas une epoch",
+        "d3e94276b8aca7b4c4ca6ed32ba93c1ea2fde80599d5983496f8e39d22ca9e3b": "relis le piège du §24.2.6 : le masque ne dure pas une epoch",
         "f8262e77723f226fb231d3d372ce3d183abc4e64bea54bf2863f7c0d07bdb4ca": "chaque exemple du mini-batch a son propre masque"
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
@@ -45726,8 +45736,8 @@
       "hash": "2456758613c4c4b38571333e735e9e97a158cca823f880a2ee31cb646ad97409",
       "kind": "str",
       "mistakes": {
-        "670de6f0421e0bcfcddcc151f7864edb5c67393a005b76e5f62e4d316849d727": "relis les scores du livre aux §24.3.2 et §24.3.3 de la fiche",
-        "c24750ccbc383d9e1469d061ac9ac92c4e595c2852c7a0d5c48c9ceea221030f": "compare les deux scores du livre, avec et sans normalisation"
+        "670de6f0421e0bcfcddcc151f7864edb5c67393a005b76e5f62e4d316849d727": "relis la fin du §24.3.3 de la fiche : des pixels déjà divisés par 255",
+        "c24750ccbc383d9e1469d061ac9ac92c4e595c2852c7a0d5c48c9ceea221030f": "avec des pixels déjà divisés par 255, la normalisation change-t-elle beaucoup ?"
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
     },
@@ -45748,7 +45758,7 @@
       "mistakes": {
         "100fcf20a5a57e94c7692a1d116034205a6c36da93cb6dc3f360675e312faa44": "pense à la valeur par défaut, pas à un choix courant",
         "c874455b06bfe62250461e5b1525af243026a551b45052c68bce26bc407a7225": "c'est un réglage par défaut de scikit-learn, pas un calcul : relis l'encadré 🕰️ de la recherche",
-        "e0304514e9ddb6c62996e5a542d9ce5d5286e632a97a38ddb97b68e1446bf1b3": "c'était la valeur par défaut en 2017, dans le livre ; relis l'encadré 🕰️"
+        "e0304514e9ddb6c62996e5a542d9ce5d5286e632a97a38ddb97b68e1446bf1b3": "c'était la valeur par défaut en 2017 ; relis l'encadré 🕰️ du §24.3.4"
       },
       "sign": 1,
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
@@ -45842,7 +45852,7 @@
       "hash": "7d51c56b967f793267272990d012a2201e8afd55ae7e0a104d18e620a69b36d5",
       "kind": "str",
       "mistakes": {
-        "2ec681396dd90458a78488e41510e1ce9301f774602e07beccbaa911b7b1d6f3": "relis l'encadré « Le livre, corrigé » : ce ne sont pas les poids",
+        "2ec681396dd90458a78488e41510e1ce9301f774602e07beccbaa911b7b1d6f3": "relis le piège du §24.4.1 : ce ne sont pas les poids",
         "67947ae8097eb7b5cf0c4905e915a2ecf2e2787d7be60cd76b9f6b3ebe91ca46": "la batchnorm agit pendant la passe avant, pas sur les gradients",
         "cab4c5a1e76b48b549710129dfdd43b5192124075f5cfd4e6b67f46725a78739": "la batchnorm agit dans le réseau, sur les sorties d'une couche"
       },
@@ -46099,7 +46109,7 @@
       "hash": "066b407bdaeca3a54fdf97dedba71ee159e10ba8903e8a844e284687e3f05301",
       "kind": "str",
       "mistakes": {
-        "7f42da2f6c9629f874b7109755310f578c6211b3f2005f4e66c9db1556a39e90": "relis l'encadré « Le livre, corrigé » du §24.5.9 : deux exemples consécutifs d'un batch sont indépendants",
+        "7f42da2f6c9629f874b7109755310f578c6211b3f2005f4e66c9db1556a39e90": "relis le §24.5.9 : deux exemples consécutifs d'un batch sont indépendants",
         "c1fd52e6731a28af9173af4f2e4b649a9ae530608895a64ba5940509c803ccf0": "chaque ligne a son propre état"
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
@@ -46160,7 +46170,7 @@
       "hash": "c72d2a558f8895073dbe566faee82bb7a9a9dbccd13651414062014dd03e28ff",
       "kind": "str",
       "mistakes": {
-        "4a39ebb4de7f0cdf171fece41b8b0c1e943e1903c7cc973254477fa08ede1f30": "relis l'encadré « Le livre, corrigé » du §24.6.2 : le modèle se construit-il ?",
+        "4a39ebb4de7f0cdf171fece41b8b0c1e943e1903c7cc973254477fa08ede1f30": "relis le §24.6.1 : le modèle se construit-il ?",
         "4fa86dc726f01ed9d1d526f8e800d9d14df20ec0a1f7b1980fa270540976aca4": "qu'attend une convolution 2D en entrée ?"
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"

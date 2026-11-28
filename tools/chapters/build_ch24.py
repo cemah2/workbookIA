@@ -209,7 +209,7 @@ PAPER = [
          r'''mistakes={"un pooling résume des blocs, il ne retire pas seulement les bords": "A",
           "un pooling rétrécit l'image": "B", "un pooling rétrécit l'image, il ne l'agrandit pas": "C",
           "un pooling garde la forme d'une image": "E"}'''),
-        ("e", TF, "False", r'''mistakes={"relis quand ce bruit est actif dans le tableau du §24.4.1": True}'''),
+        ("e", TF, "False", r'''mistakes={"relis quand ce bruit est actif (§24.4.1 : « si self.training »)": True}'''),
         ("f", LETTER, '"C"',
          r'''mistakes={"relis le piège du §24.4.1 : ce ne sont pas les poids": "A",
           "la batchnorm agit pendant la passe avant, pas sur les gradients": "B",
@@ -3130,7 +3130,7 @@ PART_D = Part("D", "Des séries et un LSTM",
     Ex("24.25", "📦", 3, 45, "Sommes de sinus et LSTM minuscule : fenêtres, scaler, RMSE",
        "préparer une série pour un LSTM sans fuite, l'entraîner, et mesurer sa RMSE dans les unités de la série, "
        "contre la persistance.",
-       "ch. 22 (`make_windows`, persistance) · ch. 12 (`MinMaxScaler`) · ✏️ 24.5 · 24.Q10 · fiche §24.5.1 à §24.5.4",
+       "ch. 22 (`make_windows`, persistance) · ch. 12 (`MinMaxScaler`) · ✏️ 24.5 · 24.Q10 · fiche §24.5.1 à §24.5.3",
        thread="synthétique", tracks="C",
        body=r"""**Contrat**
 - `prepare_25(train_series, test_series, window)` rend `(scaler, X_train, y_train, X_test, y_test)` : un `SeriesScaler` ajusté sur la colonne `train_series.reshape(-1, 1)` **seule**, les deux séries mises à l'échelle avec lui, puis découpées par `make_windows(..., window)` ; `X` en tenseurs `float32` $(N, w, 1)$, `y` en tenseurs `float32` $(N,)$ ;
@@ -3147,7 +3147,7 @@ Dans tes notes : le réseau bat-il la persistance, et pour quelle fenêtre ? Que
 
     Ex("24.26", "🔬", 3, 45, "Fenêtre, profondeur ou données : qu'est-ce qui aide vraiment ?",
        "mesurer séparément l'effet de la fenêtre, de la profondeur et de la quantité de données, à calcul égal.",
-       "Ex 24.25 · ✏️ 24.5 · fiche §24.5.4 à §24.5.7", thread="synthétique", tracks="C",
+       "Ex 24.25 · ✏️ 24.5 · fiche §24.5.3 à §24.5.7", thread="synthétique", tracks="C",
        body=r"""Sur la série « toujours montante » (la série agitée dont chaque descente est retournée), on est tenté de jouer sur deux leviers à la fois : plus de couches, puis plus de données avec une fenêtre plus large. Tu les sépares, à **calcul égal** : chaque run fait le même nombre de pas d'optimisation (`STEPS_26`), si bien que plus de données ne veut pas dire plus de calcul.
 
 **Contrat** : `run_26(n_train, window, sizes=(3,), steps=STEPS_26, seed=2426)` entraîne sur les `n_train` premiers points de `upsloping(sum_of_sines(..., **BUSY))` et rend `{"rmse": RMSE de test, "persistence": RMSE de la persistance, "epochs": epochs faites}` : `prepare_25` avec, pour test, `upsloping(sum_of_sines(200, D_THETA, TEST_START_26, **BUSY))` ; le modèle, construit juste après `torch.manual_seed(seed)`, est `TinyForecaster(sizes[0])` si `sizes` a une seule taille, `Stacked(sizes)` sinon ; `fit_25` avec des mini-batches de 32, un learning rate de 0,01, et le nombre d'epochs qui fait au moins `steps` pas.
@@ -3961,7 +3961,7 @@ _EX22.after[0] = ("code", guarded(
                                 'lambda v: "vrai" if v >= 0.05 else "faux"', 'unit="%", label="baisse mesurée"'),
               "gray_loss_22": ('acc_22["retournement haut-bas"] - acc_22["niveaux de gris"]',
                                'lambda v: "vrai" if v < 0 else "faux"',
-                               'unit="%", label="baisse du retournement moins baisse du gris"'),
+                               'unit="%", label="baisse du gris moins baisse du retournement"'),
               "rot_vs_flip_22": ('acc_22["retournement haut-bas"] - acc_22["rotation de 90°"]',
                                  'lambda v: "vrai" if v > 0 else "faux"',
                                  'unit="%", label="baisse de la rotation moins baisse du retournement"')}))
@@ -4006,7 +4006,7 @@ def draw_noise(ax, B=32):
     left.scatter(*full, marker="x", s=90, color=wb.plot.TEXT, label="vrai gradient")
     left.set_xlim(full[0] - 4, full[0] + 4)
     left.set_ylim(full[1] - 2.5, full[1] + 2.5)
-    left.set_title(f"B = {B} : écart-type {spread:.2f}".replace(".", ","), fontsize=9)
+    left.set_title(f"écart-type {spread:.2f}".replace(".", ","), fontsize=9)
     left.legend(fontsize=7, loc="lower left")
     right.contour(G1_N, G2_N, LOSS_N, levels=12, colors=wb.plot.TEXT_MUTED, linewidths=0.6)
     w, path, order = START_N.copy(), [START_N.copy()], rng.permutation(N_N)
@@ -4016,7 +4016,7 @@ def draw_noise(ax, B=32):
     path = np.array(path)
     right.plot(path[:, 0], path[:, 1], "-", color=wb.plot.CATEGORICAL[0], lw=1, marker="o", ms=2)
     right.scatter(*W_TRUE_N, marker="*", s=80, color=wb.plot.CATEGORICAL[2])
-    right.set_title(f"une epoch : {math.ceil(N_N / B)} pas", fontsize=9)
+    right.set_title(f"{math.ceil(N_N / B)} pas / epoch", fontsize=9)
     right.set_xticks([])
     right.set_yticks([])
 
