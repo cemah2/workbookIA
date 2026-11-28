@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2030 | 655 h | 0 (0,0 h) | 122 h | 93 h | **870 h** |
-| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 102 h | 93 h | **523 h** |
-| [Parcours orienté maths](#maths) | 814 | 309 h | 9 (0,4 h) | 122 h | 93 h | **524 h** |
-| [Parcours orienté code](#code) | 892 | 456 h | 186 (19 h) | 122 h | 93 h | **690 h** |
+| [Parcours complet](#complet) | 2030 | 654 h | 0 (0,0 h) | 114 h | 93 h | **861 h** |
+| [Parcours rapide](#rapide) | 1312 | 320 h | 58 (7,3 h) | 96 h | 93 h | **516 h** |
+| [Parcours orienté maths](#maths) | 814 | 308 h | 9 (0,4 h) | 114 h | 93 h | **515 h** |
+| [Parcours orienté code](#code) | 892 | 455 h | 186 (19 h) | 114 h | 93 h | **681 h** |
 
-À 10 h par semaine : complet ≈ 87 semaines, rapide ≈ 52 semaines.
+À 10 h par semaine : complet ≈ 86 semaines, rapide ≈ 52 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2030 exercices, 655 h d'exercices, ≈ 870 h au total.**
+**2030 exercices, 654 h d'exercices, ≈ 861 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -53,8 +53,8 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 - **12** Préparation des données (53 ex., 16 h) : 12.Q1–Q11, 12.R1–R3, 12.1–4, 12.6–33, 12.E1–E5 · 12.5 (facultatif), 12.34 (facultatif)
 - **13** Classifieurs (56 ex., 22 h) : 13.Q1–Q12, 13.R1–R3, 13.1–36, 13.E1–E5
-- **14** Ensembles (47 ex., 16 h) : 14.Q1–Q11, 14.R1–R3, 14.1–28, 14.E1–E5
-- **15** scikit-learn (51 ex., 15 h) : 15.Q1–Q12, 15.R1–R3, 15.1–31, 15.E1–E5
+- **14** Ensembles (47 ex., 16 h) : 14.Q1–Q11, 14.R1–R3, 14.1, 14.3–28, 14.E1–E5 · 14.2 (facultatif)
+- **15** scikit-learn (51 ex., 14 h) : 15.Q1–Q12, 15.R1–R3, 15.1–12, 15.14, 15.17–31, 15.E1–E5 · 15.13 (facultatif), 15.15 (facultatif), 15.16 (facultatif)
 - **CP3** Checkpoint III — ML classique (14 ex., 1,9 h) : CP3.1–14
 
 ### Partie IV · Réseaux
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1312 exercices, 320 h d'exercices, ≈ 523 h au total.**
+**1312 exercices, 320 h d'exercices, ≈ 516 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -212,7 +212,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**814 exercices, 309 h d'exercices, ≈ 524 h au total.**
+**814 exercices, 308 h d'exercices, ≈ 515 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -244,8 +244,8 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 - **12** Préparation des données (20 ex., 5,7 h) : 12.Q5, 12.Q7, 12.Q9, 12.R1–R3, 12.1–4, 12.6–8, 12.16, 12.22–24, 12.27, 12.29 · 12.5 (facultatif)
 - **13** Classifieurs (24 ex., 11 h) : 13.Q5–Q6, 13.Q9, 13.Q11, 13.R1–R3, 13.1–9, 13.16–17, 13.20, 13.22, 13.24, 13.26, 13.28, 13.32
-- **14** Ensembles (15 ex., 4,5 h) : 14.Q4, 14.Q9, 14.Q11, 14.R1–R3, 14.1–7, 14.13, 14.25
-- **15** scikit-learn (15 ex., 3,6 h) : 15.Q8, 15.R1–R3, 15.1–5, 15.9, 15.15, 15.17–20
+- **14** Ensembles (15 ex., 4,2 h) : 14.Q4, 14.Q9, 14.Q11, 14.R1–R3, 14.1, 14.3–7, 14.13, 14.25 · 14.2 (facultatif)
+- **15** scikit-learn (15 ex., 3,3 h) : 15.Q8, 15.R1–R3, 15.1–5, 15.9, 15.17–20 · 15.15 (facultatif)
 - **CP3** Checkpoint III — ML classique (14 ex., 1,9 h) : CP3.1–14
 
 ### Partie IV · Réseaux
@@ -299,7 +299,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**892 exercices, 456 h d'exercices, ≈ 690 h au total.**
+**892 exercices, 455 h d'exercices, ≈ 681 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -346,7 +346,7 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
   - corrigés à lire : 13.1, 13.3–8
 - **14** Ensembles (22 ex., 12 h) : 14.R1–R3, 14.10–28
   - corrigés à lire : 14.1, 14.3, 14.5–7
-- **15** scikit-learn (31 ex., 12 h) : 15.Q2–Q4, 15.Q7, 15.R1–R3, 15.8–31
+- **15** scikit-learn (31 ex., 11 h) : 15.Q2–Q4, 15.Q7, 15.R1–R3, 15.8–12, 15.14, 15.17–31 · 15.13 (facultatif), 15.15 (facultatif), 15.16 (facultatif)
   - corrigés à lire : 15.1–6
 - **CP3** Checkpoint III — ML classique (14 ex., 1,9 h) : CP3.1–14
 

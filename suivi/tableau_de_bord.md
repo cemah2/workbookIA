@@ -702,12 +702,12 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 13 -->
 
 <!-- wb:section 14 -->
-## 14 — Ensembles ⏱️ 20 h
+## 14 — Ensembles ⏱️ 18 h
 
 - [ ] 14.Q1–Q11 🧠 Quiz (11 questions, 35 min)
 - [ ] 14.R1–R3 🔁 Rappels (3 questions, 15 min)
 - [ ] 14.1 ✏️ Dépouiller un vote pondéré ★ 10 min
-- [ ] 14.2 ✏️ Additionner les voix de trois droites, région par région ★★ 15 min
+- [ ] 14.2 ✏️ Additionner les voix de trois droites, région par région (facultatif) ★★ 15 min
 - [ ] 14.3 ∂ Probabilité d'être oublié par un bootstrap : vers 36,8 % ★★ 20 min
 - [ ] 14.4 ∂ Ajuster les résidus, c'est descendre le gradient de la MSE ★★ 20 min
 - [ ] 14.5 ✏️ Quand la majorité de votants indépendants se trompe ★★ 25 min
@@ -735,11 +735,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 14.27 🛠️ Un benchmark reproductible : graines, versions et tableau de résultats ★★ 25 min
 - [ ] 14.28 🏆 Défi : RMSE ≤ 0,45 sur California ★★★★ 100 min
 - [ ] 14.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 14 -->
 
 <!-- wb:section 15 -->
-## 15 — scikit-learn ⏱️ 22 h
+## 15 — scikit-learn ⏱️ 15 h
 
 - [ ] 15.Q1–Q12 🧠 Quiz (12 questions, 38 min)
 - [ ] 15.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -755,10 +755,10 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 15.10 🔮 predict_proba : prédire ce que valent les probabilités de trois classifieurs ★ 10 min
 - [ ] 15.11 📦 Datasets synthétiques, fetch_* et train_test_split stratifié ★ 15 min
 - [ ] 15.12 🐛 Faire tourner le code de 2018 avec scikit-learn 1.6 ★★ 25 min
-- [ ] 15.13 📦 Clustering avec scikit-learn : KMeans (le coude du livre), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens ★★ 25 min
+- [ ] 15.13 📦 Clustering avec scikit-learn : KMeans (le coude), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens (facultatif) ★★ 25 min
 - [ ] 15.14 📦 Transformateurs : test hors de [0, 1] et inverse_transform ★★ 20 min
-- [ ] 15.15 📦 PCA de 3D vers 2D et blanchiment ★★ 20 min
-- [ ] 15.16 🔬 Cinq spirales : quel ensemble les démêle ? ★★ 30 min
+- [ ] 15.15 📦 PCA de 3D vers 2D et blanchiment (facultatif) ★★ 20 min
+- [ ] 15.16 🔬 Cinq spirales : quel ensemble les démêle ? (facultatif) ★★ 30 min
 - [ ] 15.17 📦 cross_validate, KFold, StratifiedKFold et RidgeClassifierCV ★★ 25 min
 - [ ] 15.18 📦 GridSearchCV : best_params_, cv_results_ et score d'entraînement ★★ 25 min
 - [ ] 15.19 📦 RandomizedSearchCV avec des distributions ★★ 25 min
@@ -775,7 +775,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 15.30 🛠️ Sauvegarder, recharger et versionner un pipeline ★★ 20 min
 - [ ] 15.31 🏆 Défi : prédire le sexe des manchots depuis le fichier brut ★★★★ 100 min
 - [ ] 15.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (25 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 15 -->
 
 <!-- wb:section CP3 -->

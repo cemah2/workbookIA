@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2030 exercices** · **≈ 870 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2030 exercices** · **≈ 861 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -51,8 +51,8 @@
 | [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 13 h |  | — |
 | [12](#ch-12) | Préparation des données | V1 ch. 12 | 53 | 18 h | 2 | `preprocessing` |
 | [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 24 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
-| [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 20 h | 2 | `ensemble` |
-| [15](#ch-15) | scikit-learn | V1 ch. 15 | 51 | 22 h | 2 | — |
+| [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 18 h | 2 | `ensemble` |
+| [15](#ch-15) | scikit-learn | V1 ch. 15 | 51 | 15 h | 2 | — |
 | [CP3](#ch-cp3) | Checkpoint III — ML classique | — | 14 | 11 h |  | — |
 | [16](#ch-16) | Réseaux feed-forward | V1 ch. 16 | 41 | 13 h | 1 | `nn/layers` |
 | [17](#ch-17) | Fonctions d'activation | V1 ch. 17 | 43 | 15 h | 1 | `nn/activations` |
@@ -90,22 +90,22 @@
 | 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 46 h |
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 93 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
-| III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 96 h |
+| III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
 | IV · Réseaux | 59 | 15 | 30 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **246** | 113 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **251** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2030** | **870 h** |
+| **Total** | **448** | **114** | **251** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2030** | **861 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2030 | 655 h | 870 h | 100 % |
-| Rapide | 1312 | 320 h | 523 h | 60 % |
-| Maths | 814 | 309 h | 524 h | 60 % |
-| Code | 892 | 456 h | 690 h | 79 % |
+| Complet | 2030 | 654 h | 861 h | 100 % |
+| Rapide | 1312 | 320 h | 516 h | 60 % |
+| Maths | 814 | 308 h | 515 h | 60 % |
+| Code | 892 | 455 h | 681 h | 79 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -295,35 +295,35 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 21–23 | 22 févr. 2027 → 14 mars 2027 | CP2 · Checkpoint II — Concepts | 13 h |
 | 23–25 | 8 mars 2027 → 28 mars 2027 | 12 · Préparation des données | 18 h |
 | 25–27 | 22 mars 2027 → 11 avr. 2027 | 13 · Classifieurs | 24 h |
-| 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 20 h |
-| 29–31 | 19 avr. 2027 → 9 mai 2027 | 15 · scikit-learn | 22 h |
-| 31–32 | 3 mai 2027 → 16 mai 2027 | CP3 · Checkpoint III — ML classique | 11 h |
-| 32–34 | 10 mai 2027 → 30 mai 2027 | 16 · Réseaux feed-forward | 13 h |
-| 34–35 | 24 mai 2027 → 6 juin 2027 | 17 · Fonctions d'activation | 15 h |
-| 35–38 | 31 mai 2027 → 27 juin 2027 | 18 · Rétropropagation | 27 h |
-| 38–40 | 21 juin 2027 → 11 juil. 2027 | 19 · Optimiseurs | 21 h |
-| 40–42 | 5 juil. 2027 → 25 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
-| 42–44 | 19 juil. 2027 → 8 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 44–47 | 2 août 2027 → 29 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 47–49 | 23 août 2027 → 12 sept. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
-| 49–51 | 6 sept. 2027 → 26 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
-| 51–54 | 20 sept. 2027 → 17 oct. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 54–55 | 11 oct. 2027 → 24 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 58–61 | 8 nov. 2027 → 5 déc. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 61–63 | 29 nov. 2027 → 19 déc. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 63–65 | 13 déc. 2027 → 2 janv. 2028 | 28 · Applications créatives | 20 h |
-| 65–66 | 27 déc. 2027 → 9 janv. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 66–68 | 3 janv. 2028 → 23 janv. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 68–69 | 17 janv. 2028 → 30 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 73–76 | 21 févr. 2028 → 19 mars 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 76–78 | 13 mars 2028 → 2 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 78–80 | 27 mars 2028 → 16 avr. 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 80–81 | 10 avr. 2028 → 23 avr. 2028 | B7 · Du notebook à la production | 18 h |
-| 81–83 | 17 avr. 2028 → 7 mai 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 83–87 | 1 mai 2028 → 4 juin 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 18 h |
+| 29–30 | 19 avr. 2027 → 2 mai 2027 | 15 · scikit-learn | 15 h |
+| 30–31 | 26 avr. 2027 → 9 mai 2027 | CP3 · Checkpoint III — ML classique | 11 h |
+| 31–33 | 3 mai 2027 → 23 mai 2027 | 16 · Réseaux feed-forward | 13 h |
+| 33–34 | 17 mai 2027 → 30 mai 2027 | 17 · Fonctions d'activation | 15 h |
+| 34–37 | 24 mai 2027 → 20 juin 2027 | 18 · Rétropropagation | 27 h |
+| 37–39 | 14 juin 2027 → 4 juil. 2027 | 19 · Optimiseurs | 21 h |
+| 39–42 | 28 juin 2027 → 25 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
+| 42–43 | 19 juil. 2027 → 1 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 43–46 | 26 juil. 2027 → 22 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
+| 46–48 | 16 août 2027 → 5 sept. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
+| 48–50 | 30 août 2027 → 19 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
+| 50–53 | 13 sept. 2027 → 10 oct. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
+| 53–54 | 4 oct. 2027 → 17 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 54–57 | 11 oct. 2027 → 7 nov. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 57–60 | 1 nov. 2027 → 28 nov. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 60–62 | 22 nov. 2027 → 12 déc. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 62–64 | 6 déc. 2027 → 26 déc. 2027 | 28 · Applications créatives | 20 h |
+| 64–65 | 20 déc. 2027 → 2 janv. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 65–67 | 27 déc. 2027 → 16 janv. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 67–69 | 10 janv. 2028 → 30 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 69–70 | 24 janv. 2028 → 6 févr. 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 72–75 | 14 févr. 2028 → 12 mars 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 75–77 | 6 mars 2028 → 26 mars 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 77–79 | 20 mars 2028 → 9 avr. 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 79–80 | 3 avr. 2028 → 16 avr. 2028 | B7 · Du notebook à la production | 18 h |
+| 80–82 | 10 avr. 2028 → 30 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 82–87 | 24 avr. 2028 → 4 juin 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
 Fin estimée : semaine 87 (4 juin 2028), soit environ 1,7 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
@@ -2461,7 +2461,7 @@ Composition : 🔨/📦 = 14 (> 10, justifié : chapitre dense) : 4 modules à �
 | **Livre** | vol. 1, ch. 14 « Ensembles », p. 539-562 |
 | **Dossier** | `chapitres/ch14_ensembles/` |
 | **Exercices** | 47 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 4 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **20 h** (lecture 3,2 h, exercices 16 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **18 h** (lecture 1,0 h, exercices 16 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 13, 11, 7 |
 | **Compétence 🛠️** | Rendre un benchmark reproductible : graines, versions des bibliothèques, tableau de résultats généré par le code |
@@ -2479,7 +2479,7 @@ Un groupe d'apprenants imparfaits peut battre chacun de ses membres : vote, bagg
 
 **Sections du livre couvertes** : 7 sections et sous-sections, toutes couvertes (§14.1 à §14.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,2 h) : toutes les sections.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : toutes les sections.
 
 **Notions enseignées** : ensemble ; vote pondéré ; vote souple ; bootstrap ; out-of-bag ; bagging ; forêt aléatoire ; ExtraTrees ; souche ; AdaBoost ; SAMME ; gradient boosting ; learning rate (boosting) ; early stopping (boosting) ; XGBoost ; LightGBM ; HistGradientBoosting ; importance par permutation ; stacking
 
@@ -2500,15 +2500,15 @@ Un groupe d'apprenants imparfaits peut battre chacun de ses membres : vote, bagg
 | 14.Q9 | 🧠 | Ce que repondère AdaBoost | ★ | 3 | — | 02 | — | RM | wb.check |
 | 14.Q10 | 🧠 | Bagging ou boosting ? | ★ | 4 | — | 02 | — | R | wb.check |
 | 14.Q11 | 🧠 | Gradient boosting : corriger les résidus | ★ | 4 | — | 02 | — | RM | wb.check |
-| 14.R1 | 🔁 | L'impureté de Gini d'un nœud | ★ | 5 | — | 02 | 13 | RMC | wb.check |
+| 14.R1 | 🔁 | De mémoire, le gradient de la log-loss ; un nœud pondéré | ★ | 5 | — | 02 | 13 | RMC | wb.check |
 | 14.R2 | 🔁 | Induction et généralisation | ★ | 5 | — | 02 | 11 | RMC | wb.check |
 | 14.R3 | 🔁 | Un-contre-tous et un-contre-un | ★ | 5 | — | 02 | 7 | RMC | wb.check |
 | 14.1 | ✏️ | Dépouiller un vote pondéré | ★ | 10 | — | 02 | 7 | RM | wb.check |
-| 14.2 | ✏️ | Additionner les voix de trois droites, région par région | ★★ | 15 | synth | 02 | 14.1, 10 | M | wb.check |
+| 14.2 | ✏️ | Additionner les voix de trois droites, région par région (facultatif) | ★★ | 15 | synth | 02 | 14.1, 10 | M | wb.check |
 | 14.3 | ∂ | Probabilité d'être oublié par un bootstrap : vers 36,8 % | ★★ | 20 | — | 02 | 2, 0B | M | wb.check |
 | 14.4 | ∂ | Ajuster les résidus, c'est descendre le gradient de la MSE | ★★ | 20 | — | 02 | 5, 9 | M | manual |
 | 14.5 | ✏️ | Quand la majorité de votants indépendants se trompe | ★★ | 25 | — | 02 | 3, 14.1 | RM | wb.check |
-| 14.6 | ✏️ | Une itération d'AdaBoost à la main | ★★★ | 30 | synth | 02 | 14.2, 13 | M | wb.check |
+| 14.6 | ✏️ | Une itération d'AdaBoost à la main | ★★★ | 30 | synth | 02 | 14.1, 13 | M | wb.check |
 | 14.7 | ✏️ | Deux itérations de gradient boosting sur cinq points | ★★★ | 35 | — | 02 | 14.4, 13 | RM | wb.check |
 | 14.8 | 🗣️ | Bagging et boosting expliqués en 5 lignes | ★ | 10 | — | 02 | 14.1 | R | manual |
 | 14.9 | ⚖️ | Un jury de modèles biaisés reste biaisé | ★★ | 20 | — | 02 | 14.5 | R | manual |
@@ -2594,7 +2594,7 @@ class GradientBoostingRegressor:
 
 <details><summary>Notes de planification</summary>
 
-Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part).
+Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part). V4 (session 80) : ✏️ 14.2 facultatif (A3-29), d'où le prérequis de 14.6 ramené à 14.1 ; 🔁 14.R1 reciblé sur le gradient de la log-loss de mémoire (A3-39 ; d et e, le Gini pondéré, gardés) ; §14.6 ExtraTrees fondu dans §14.5 (A3-44), le gradient boosting devient §14.8 ; flashcards 25 → 20.
 
 </details>
 
@@ -2608,9 +2608,9 @@ Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 20
 | **Livre** | vol. 1, ch. 15 « Scikit-learn », p. 563-654 |
 | **Dossier** | `chapitres/ch15_sklearn/` |
 | **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 4 · 📦 13 · 🔬 3 · 🔮 2 · 🐛 2 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **22 h** (lecture 6,3 h, exercices 15 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **15 h** (lecture 1,2 h, exercices 14 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
-| **Rappels 🔁** | ch. 14, 12, 8 |
+| **Rappels 🔁** | ch. 14, 13, 8 |
 | **Compétence 🛠️** | Lire la documentation officielle et les avertissements de dépréciation pour moderniser du code ; sérialiser un pipeline avec ses versions |
 
 Le livre passe à la pratique avec scikit-learn : estimateurs, clustering, transformateurs, PCA, ensembles, validation croisée, recherche d'hyperparamètres et pipelines. Écrit pour la version 0.19 (2017), son code ne tourne plus tel quel : chaque fragment est modernisé pour scikit-learn 1.6 (ColumnTransformer, set_output, DecisionBoundaryDisplay…). Tu compares tes implémentations mylearn à la bibliothèque et tu construis des pipelines complets, sans fuite, sur des données réelles.
@@ -2627,7 +2627,7 @@ Le livre passe à la pratique avec scikit-learn : estimateurs, clustering, trans
 
 **Sections du livre couvertes** : 24 sections et sous-sections, toutes couvertes (§15.1 à §15.12 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 5,0 h) : 17 sections sur 24 ; sections laissées de côté : §15.1, §15.5, §15.6.1, §15.7, §15.8, §15.9.4, §15.11.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 17 sections sur 24 ; sections laissées de côté : §15.1, §15.5, §15.6.1, §15.7, §15.8, §15.9.4, §15.11.
 
 **Notions enseignées** : API scikit-learn ; get_params/set_params/clone ; decision_function ; predict_proba ; silhouette ; cross_validate ; StratifiedKFold ; GridSearchCV ; RandomizedSearchCV ; cv_results_ ; PolynomialFeatures ; Pipeline ; ColumnTransformer ; set_output ; DecisionBoundaryDisplay ; seuil de décision ; persistance joblib ; lecture de dépréciations ; classes déséquilibrées : class_weight, rééchantillonnage
 
@@ -2650,7 +2650,7 @@ Le livre passe à la pratique avec scikit-learn : estimateurs, clustering, trans
 | 15.Q11 | 🧠 | Pipeline : step__param et absence de fuite | ★ | 4 | — | 02 | — | R | wb.check |
 | 15.Q12 | 🧠 | Datasets, train_test_split et documentation | ★ | 3 | — | 02 | — | R | wb.check |
 | 15.R1 | 🔁 | Forêt aléatoire ou gradient boosting ? | ★ | 5 | — | 02 | 14 | RMC | wb.check |
-| 15.R2 | 🔁 | Où ajuster le scaler dans une validation croisée ? | ★ | 5 | — | 02 | 12 | RMC | wb.check |
+| 15.R2 | 🔁 | Le meilleur seuil d'un arbre, de mémoire | ★ | 5 | — | 02 | 13 | RMC | wb.check |
 | 15.R3 | 🔁 | Combien de modèles pour une validation croisée à 5 folds ? | ★ | 5 | — | 02 | 8 | RMC | wb.check |
 | 15.1 | ✏️ | Compter les modèles entraînés par une recherche en grille | ★ | 10 | — | 02 | 8 | RM | wb.check |
 | 15.2 | ✏️ | De decision_function à predict_proba | ★ | 10 | — | 02 | 13 | RM | wb.check |
@@ -2664,10 +2664,10 @@ Le livre passe à la pratique avec scikit-learn : estimateurs, clustering, trans
 | 15.10 | 🔮 | predict_proba : prédire ce que valent les probabilités de trois classifieurs | ★ | 10 | Penguins | 03 | 15.2, 15.9 | RC | wb.check |
 | 15.11 | 📦 | Datasets synthétiques, fetch_* et train_test_split stratifié | ★ | 15 | synth | 03 | 15.9 | C | wb.check |
 | 15.12 | 🐛 | Faire tourner le code de 2018 avec scikit-learn 1.6 | ★★ | 25 | synth | 03 | 15.9 | RC | wb.check |
-| 15.13 | 📦 | Clustering avec scikit-learn : KMeans (le coude du livre), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens | ★★ | 25 | synth | 03 | 7, 15.9 | C | wb.check |
+| 15.13 | 📦 | Clustering avec scikit-learn : KMeans (le coude), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens (facultatif) | ★★ | 25 | synth | 03 | 7, 15.9 | C | wb.check |
 | 15.14 | 📦 | Transformateurs : test hors de [0, 1] et inverse_transform | ★★ | 20 | synth | 03 | 15.3 | C | wb.check |
-| 15.15 | 📦 | PCA de 3D vers 2D et blanchiment | ★★ | 20 | synth | 03 | 12 | MC | wb.check |
-| 15.16 | 🔬 | Cinq spirales : quel ensemble les démêle ? | ★★ | 30 | synth | 03 | 14, 15.9 | C | wb.check |
+| 15.15 | 📦 | PCA de 3D vers 2D et blanchiment (facultatif) | ★★ | 20 | synth | 03 | 12 | MC | wb.check |
+| 15.16 | 🔬 | Cinq spirales : quel ensemble les démêle ? (facultatif) | ★★ | 30 | synth | 03 | 14, 15.9 | C | wb.check |
 | 15.17 | 📦 | cross_validate, KFold, StratifiedKFold et RidgeClassifierCV | ★★ | 25 | Penguins | 03 | 8, 15.9 | RMC | wb.check |
 | 15.18 | 📦 | GridSearchCV : best_params_, cv_results_ et score d'entraînement | ★★ | 25 | synth | 03 | 15.17, 15.1 | RMC | wb.check |
 | 15.19 | 📦 | RandomizedSearchCV avec des distributions | ★★ | 25 | synth | 03 | 15.18 | MC | wb.check |
@@ -2709,7 +2709,7 @@ Le livre passe à la pratique avec scikit-learn : estimateurs, clustering, trans
 
 <details><summary>Notes de planification</summary>
 
-Composition : 📦 = 13 (> 10, justifié : 12 au premier jet, 13 après la relecture indépendante, voir plus bas), 🔨 = 0 (pas de module, conforme au brief) : le chapitre fait 92 pages de pratique de la bibliothèque, chaque 📦 couvre une section distincte. ✏️ = 4 + 🧮 1 (estimation de Fermi du coût d'une recherche, idée des « 54 jours » du livre). 🧠 = 12, 🔬 = 3, 🐛 = 2 : l'un répare le code de 2018 (predict scalaire, load_boston, best_parameters_, mean_train_score, sns.set), l'autre montre pourquoi cross_val_score refuse un objet mylearn (pas de get_params) et fait écrire un adaptateur BaseEstimator dans le notebook (jamais dans mylearn, qui reste sans scikit-learn). Erreurs du livre à signaler dans la fiche : best_parameters_ (→ best_params_), RidgeClassifierCV.score qui « ferait la CV », PCA qui « déterminerait quelles features supprimer », « tout transformer a inverse_transform » (faux), decision_function binaire de forme (n,), et le §15.9.1 qui renvoie au ch. 8 pour la fuite (session 31 : le renvoi est juste, le ch. 8 définit la fuite ; la fiche précise seulement que le cas du prétraitement est au §12.10). La régression logistique (introduite au ch. 13) sert de baseline dans les pipelines (15.28, 15.31). 🏆 : prédire le sexe depuis penguins_raw (session 32 : sans Sample Number, Individual ID, Comments ni Date Egg, lignes mélangées, graine 1531) ; build_31() rend une recherche d'hyperparamètres sur un Pipeline qui contient un ColumnTransformer, notée par validation croisée imbriquée ; objectif sur le score caché (5 folds × 6, graine 1531, révélé une fois par session) : accuracy ≥ 0,92 et log loss ≤ 0,21, palier ≤ 0,195 ; repères : baseline (médiane + StandardScaler + one-hot, régression logistique, C réglé à la log loss) 0,918 / 0,220, régression logistique sur z-scores par espèce 0,923 / 0,205, corrigé (z-scores par espèce + vote souple régression logistique et SVC) 0,931 / 0,192 ; contrôle sur des sexes mélangés : 0,44. ✏️ 15.4 s'appuie sur le coefficient binomial introduit en 14.5. Rappels : 14, 12, 8. Deux sessions de génération (≈ 50 exercices, notebook long). Relecture indépendante (session 2) : ajout de 15.26 (classes déséquilibrées) ; 15.13 réorienté vers DBSCAN et le clustering hiérarchique (k-means est fait au ch. 7) ; 15.27 compare six familles scikit-learn (mylearn contre scikit-learn est fait en 13.35) ; 📦 passe à 13. Lecture ramenée à 5 h (95 pages très pratiques, parcourues avec le notebook). Session 31 : terme retenu « transformateur » (glossaire, ch. 12) au lieu de « transformer » dans les textes et le titre de 15.14 ; « successive halving » (glossaire, MP2) ; vérifications des quiz et des rappels par wb.check (partie 0). Session 32 : 🔮 15.10 porte sur les valeurs des probabilités (désaccords predict / argmax de predict_proba d'un SVC sur une grille, feuilles pures d'un arbre sans limite, confiance de Naïve Bayes contre la régression logistique) ; 🔮 15.20 sur trois surfaces de validation inventées (un seul hyperparamètre utile, deux, un pic sur la grille) et la formule 1 − (1 − q)^n ; 🐛 15.12 : six points, dont OneHotEncoder(sparse=…) et mean_squared_error(squared=False), absents de la fiche, et une panne silencieuse (cv=3 de 0.19), diagnostics testés sur les 64 combinaisons ; 🐛 15.29 : trois bugs (nom de l'argument, ordre d'héritage, modèle construit dans __init__), testés sur les 8 combinaisons, oracle by_hand_29 (le KNeighborsClassifier de l'apprenant, 13.14, entraîné à la main dans chaque fold), d'où le prérequis 13.14 ; 15.17 d) avec PolynomialFeatures(3) (sinon le score d'entraînement de RidgeClassifierCV égalait celui de la validation croisée à la 4ᵉ décimale) ; 15.28 e) sans réponse dépendant d'une égalité (4 candidats ex aequo) ; titre de 15.10 changé.
+Composition : 📦 = 13 (> 10, justifié : 12 au premier jet, 13 après la relecture indépendante, voir plus bas), 🔨 = 0 (pas de module, conforme au brief) : le chapitre fait 92 pages de pratique de la bibliothèque, chaque 📦 couvre une section distincte. ✏️ = 4 + 🧮 1 (estimation de Fermi du coût d'une recherche, idée des « 54 jours » du livre). 🧠 = 12, 🔬 = 3, 🐛 = 2 : l'un répare le code de 2018 (predict scalaire, load_boston, best_parameters_, mean_train_score, sns.set), l'autre montre pourquoi cross_val_score refuse un objet mylearn (pas de get_params) et fait écrire un adaptateur BaseEstimator dans le notebook (jamais dans mylearn, qui reste sans scikit-learn). Erreurs du livre à signaler dans la fiche : best_parameters_ (→ best_params_), RidgeClassifierCV.score qui « ferait la CV », PCA qui « déterminerait quelles features supprimer », « tout transformer a inverse_transform » (faux), decision_function binaire de forme (n,), et le §15.9.1 qui renvoie au ch. 8 pour la fuite (session 31 : le renvoi est juste, le ch. 8 définit la fuite ; la fiche précise seulement que le cas du prétraitement est au §12.10). La régression logistique (introduite au ch. 13) sert de baseline dans les pipelines (15.28, 15.31). 🏆 : prédire le sexe depuis penguins_raw (session 32 : sans Sample Number, Individual ID, Comments ni Date Egg, lignes mélangées, graine 1531) ; build_31() rend une recherche d'hyperparamètres sur un Pipeline qui contient un ColumnTransformer, notée par validation croisée imbriquée ; objectif sur le score caché (5 folds × 6, graine 1531, révélé une fois par session) : accuracy ≥ 0,92 et log loss ≤ 0,21, palier ≤ 0,195 ; repères : baseline (médiane + StandardScaler + one-hot, régression logistique, C réglé à la log loss) 0,918 / 0,220, régression logistique sur z-scores par espèce 0,923 / 0,205, corrigé (z-scores par espèce + vote souple régression logistique et SVC) 0,931 / 0,192 ; contrôle sur des sexes mélangés : 0,44. ✏️ 15.4 s'appuie sur le coefficient binomial introduit en 14.5. Rappels : 14, 12, 8. Deux sessions de génération (≈ 50 exercices, notebook long). Relecture indépendante (session 2) : ajout de 15.26 (classes déséquilibrées) ; 15.13 réorienté vers DBSCAN et le clustering hiérarchique (k-means est fait au ch. 7) ; 15.27 compare six familles scikit-learn (mylearn contre scikit-learn est fait en 13.35) ; 📦 passe à 13. Lecture ramenée à 5 h (95 pages très pratiques, parcourues avec le notebook). Session 31 : terme retenu « transformateur » (glossaire, ch. 12) au lieu de « transformer » dans les textes et le titre de 15.14 ; « successive halving » (glossaire, MP2) ; vérifications des quiz et des rappels par wb.check (partie 0). Session 32 : 🔮 15.10 porte sur les valeurs des probabilités (désaccords predict / argmax de predict_proba d'un SVC sur une grille, feuilles pures d'un arbre sans limite, confiance de Naïve Bayes contre la régression logistique) ; 🔮 15.20 sur trois surfaces de validation inventées (un seul hyperparamètre utile, deux, un pic sur la grille) et la formule 1 − (1 − q)^n ; 🐛 15.12 : six points, dont OneHotEncoder(sparse=…) et mean_squared_error(squared=False), absents de la fiche, et une panne silencieuse (cv=3 de 0.19), diagnostics testés sur les 64 combinaisons ; 🐛 15.29 : trois bugs (nom de l'argument, ordre d'héritage, modèle construit dans __init__), testés sur les 8 combinaisons, oracle by_hand_29 (le KNeighborsClassifier de l'apprenant, 13.14, entraîné à la main dans chaque fold), d'où le prérequis 13.14 ; 15.17 d) avec PolynomialFeatures(3) (sinon le score d'entraînement de RidgeClassifierCV égalait celui de la validation croisée à la 4ᵉ décimale) ; 15.28 e) sans réponse dépendant d'une égalité (4 candidats ex aequo) ; titre de 15.10 changé. Session 80 (V4) : fiche convertie (feuille de route, 🎯, six ✋, §15.5, §15.7 et §15.8 réunis en un tableau « ce que tu as codé ↔ l'objet ↔ l'attribut », sections « au-delà » numérotées 15.13 à 15.16, 🕰️ réduits à ceux qui changent un résultat, annexe « Si tu lis Glassner ») ; 15.13, 15.15 et 15.16 facultatifs (visites des ch. 7, 12 et 14) ; 🔁 15.R2 recentré sur un calcul de mémoire du ch. 13 (le meilleur seuil d'un arbre sur six points, A3-39), d'où le rappel du ch. 13 au lieu du ch. 12 ; GIF anim_pipeline_cv, figures pipeline_anatomie, column_transformer, arbre_modele (aussi dans annexes/quel_modele_quand.md) ; widgets grille contre hasard (après 15.20) et threshold_explorer sur MODEL_25 (après 15.25) ; flashcards 25 → 18.
 
 </details>
 
