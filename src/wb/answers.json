@@ -31500,7 +31500,7 @@
       "kind": "str",
       "mistakes": {
         "2a644b7ace55978efe9b526e52ca86ee9b554c0ae424bb775f61d6238d61dfb3": "clone reçoit-il des données ?",
-        "9f5c65ed7b3c164534904f9b39b1ee233eb75ce330af29f1fe53e938e4545127": "relis l'encadré sur clone (§15.9.3) : la copie garde-t-elle ce que l'objet a appris ?",
+        "9f5c65ed7b3c164534904f9b39b1ee233eb75ce330af29f1fe53e938e4545127": "relis le §15.9.3 (comment la recherche fabrique ses modèles) : la copie garde-t-elle ce que l'objet a appris ?",
         "f225f864c7c16a8d5e08ae6f0555570670f9191a39cc6782841ae612a12640b0": "quel objet renvoie clone, et quelle méthode renvoie un dictionnaire ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
@@ -31546,7 +31546,7 @@
       "hash": "97833ac4b0429aa67831dfef048705aa83196a739df0460a1efd7ad06dc61895",
       "kind": "bool",
       "mistakes": {
-        "63a3c4cd381f7606e16ef0cefa06be400ade835843d8915b4860d412e48f718a": "relis l'encadré « des données toujours en deux dimensions » (§15.4.3)"
+        "63a3c4cd381f7606e16ef0cefa06be400ade835843d8915b4860d412e48f718a": "relis le §15.4.3 : un nombre seul a-t-il deux dimensions ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },
@@ -31563,7 +31563,7 @@
       "kind": "str",
       "mistakes": {
         "82624803b06b9d4f15014ba9d17b8c56fea62be358604aaee8b9c5074bf1112a": "une ligne par exemple, ou une ligne par classe ?",
-        "c262c02ed8e0bbda2ba465835a5126933e08f39547ce102d83e186745862f52d": "à deux classes, decision_function renvoie-t-il un score par classe ? Relis l'encadré ⚠️ du §15.4.4",
+        "c262c02ed8e0bbda2ba465835a5126933e08f39547ce102d83e186745862f52d": "à deux classes, decision_function renvoie-t-il un score par classe ? Relis le tableau du §15.4.4",
         "ff0b6b77562c75d3393ddb4d7becbd7926a267d29b0daac12a2345b1df34386e": "combien de scores un classifieur binaire renvoie-t-il par exemple ? Relis le tableau du §15.4.4"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
@@ -31650,7 +31650,7 @@
       "hash": "b009dccfb078cea8d308c51d8842b012a32c82d59837143a47e8751bc3426538",
       "kind": "bool",
       "mistakes": {
-        "06ecc282017ba8e5c403ec1c52b76e3944e4b349edc72facec7bd63beab5ce00": "relis l'encadré sur l'inertie et la silhouette : quelle valeur de k donne la plus petite inertie possible ?"
+        "06ecc282017ba8e5c403ec1c52b76e3944e4b349edc72facec7bd63beab5ce00": "relis le piège « choisir k par l'inertie » du §15.5 : quelle valeur de k donne la plus petite inertie possible ?"
       },
       "source": "chapitres/ch15_sklearn/05_solutions.ipynb"
     },

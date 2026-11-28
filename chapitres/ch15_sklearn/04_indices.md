@@ -53,7 +53,7 @@ Relis le §15.4.1 (ce que fait le constructeur) et le §15.4.2 (ce que fait `fit
 </details>
 <details><summary>Indice 2</summary>
 
-Un hyperparamètre, c'est toi qui le fixes avant l'apprentissage ; un attribut qui finit par `_` est appris par `fit`. Pour d), relis l'encadré sur `clone` (§15.9.3).
+Un hyperparamètre, c'est toi qui le fixes avant l'apprentissage ; un attribut qui finit par `_` est appris par `fit`. Pour d), relis « Comment la recherche fabrique ses modèles » (§15.9.3).
 
 </details>
 <details><summary>Indice 3</summary>
@@ -84,7 +84,7 @@ a) Pour qu'on puisse écrire `.predict(...)` juste après `.fit(...)`, `fit` doi
 
 <details><summary>Indice 1</summary>
 
-Relis le tableau du §15.4.4 et l'encadré ⚠️ qui le suit.
+Relis le tableau du §15.4.4 et le paragraphe qui le suit.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -161,7 +161,7 @@ Relis le §15.5 de la fiche : les lignes AdaBoost et forêt du tableau, et le pi
 </details>
 <details><summary>Indice 2</summary>
 
-Pour b) et c), relis l'encadré 🕰️ et le commentaire de la dernière ligne du code. Pour d) et e), relis l'encadré ⚠️ : `n_estimators` est-il un nombre exact, et comment AdaBoost pondère-t-il ses membres ?
+Pour b) et c), relis la ligne AdaBoost du tableau du §15.5. Pour d) et e), relis le piège qui suit le tableau : `n_estimators` est-il un nombre exact, et comment AdaBoost pondère-t-il ses membres ?
 
 </details>
 <details><summary>Indice 3</summary>
@@ -366,7 +366,7 @@ a) $\binom{2 + 2}{2} = \binom{4}{2} = 6$ : $1$, $x$, $y$, $x^2$, $xy$, $y^2$. b)
 
 <details><summary>Indice 1</summary>
 
-Relis les deux encadrés 🧮 du §15.9.2 (le nombre d'entraînements, la probabilité qu'au moins un essai soit bon) et l'encadré 🕰️ du §15.9.4 sur le successive halving.
+Relis les deux encadrés 🧮 du §15.9.2 (le nombre d'entraînements, la probabilité qu'au moins un essai soit bon) et le paragraphe « Au-delà » du §15.9.4 sur le successive halving (détaillé dans un encadré replié en fin de fiche).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -904,7 +904,7 @@ La ligne clé de la préparation : `prep_28 = ColumnTransformer([("num", numeric
 
 <details><summary>Indice 1</summary>
 
-Relis la section « brancher ton propre estimateur » de la fiche et l'encadré sur `get_params`, `set_params` et `clone` (§15.9.3) : ce que `BaseEstimator` lit pour fabriquer `get_params`, ce que `ClassifierMixin` déclare, dans quel ordre on les hérite, et ce qu'un constructeur a le droit de faire.
+Relis le §15.16 de la fiche (brancher ton propre estimateur) et « Comment la recherche fabrique ses modèles » (§15.9.3) : ce que `BaseEstimator` lit pour fabriquer `get_params`, ce que `ClassifierMixin` déclare, dans quel ordre on les hérite, et ce qu'un constructeur a le droit de faire.
 
 </details>
 <details><summary>Indice 2</summary>

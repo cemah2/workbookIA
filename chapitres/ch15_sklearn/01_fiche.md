@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 15 « Scikit-learn », p. 563-654 (§15.1 à §15.12) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 15,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 13,7 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9 h |
+| **Temps total estimé** | ≈ 15,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 13,7 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9,4 h |
 | **Prérequis** | 0A (héritage) · ch. 3 (precision, recall, calibration) · ch. 7 · ch. 8 (validation croisée, fuite, `clone`) · ch. 9 (Ridge, features polynomiales) · ch. 12 (transformateurs, `Pipeline`) · ch. 13 · ch. 14 |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module nouveau : tu compares ta librairie à scikit-learn, et tu répares dans le notebook un adaptateur qui la branche sur `cross_val_score` (🐛 15.29) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir où se fait chaque `fit` quand on enchaîne, évalue et règle des modèles avec scikit-learn, et le prouver par le code. **Temps :** ≈ 15,5 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 9 h.
+**Objectif en une phrase :** savoir où se fait chaque `fit` quand on enchaîne, évalue et règle des modèles avec scikit-learn, et le prouver par le code. **Temps :** ≈ 15,5 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 9,4 h.
 
 1. ☐ **Lis** §15.1 à §15.4 → quiz Q1 à Q5 → papier ✏️ 15.2 → **notebook** : la mise en bouche, puis la partie A (15.9 à 15.12 : un estimateur, ses trois sorties, les datasets, le code de 2018).
 2. ☐ **Lis** §15.5 et §15.6 → quiz Q6 à Q9, rappel R1 → papier ✏️ 15.3 → notebook partie B (15.13 à 15.16, facultatifs sauf 15.14 : ce que tu as déjà codé, côté scikit-learn).
