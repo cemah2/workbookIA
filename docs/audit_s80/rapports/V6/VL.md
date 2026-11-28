@@ -28,7 +28,7 @@ Les 6 ✋ (5 × 5 ; 9 positions ; 75 poids + 1 biais ; 16 448 ; 7 cases dont 2 e
 4. **Détail — légende de `anim_filtres_apprennent`** : « pendant les cent premières mises à jour » alors que l'animation va jusqu'à la mise à jour 564 (PNG jumeau). *Correction :* « Regarde les douze petits carrés : pendant la première centaine de mises à jour, le bruit s'organise en bords et en taches pendant que la loss chute ; ensuite, jusqu'à la 564ᵉ, plus rien ne bouge beaucoup. »
 5. **Gênant (local seulement) — la « mise en bouche (2 minutes) » télécharge CIFAR-10 au premier lancement** : ici 12 min (le message annonce « ≈ 145 Mo depuis Hugging Face » puis la barre affiche 170 M à 270 ko/s, repli torchvision). *Correction (markdown de la mise en bouche) :* « Au tout premier lancement, cette cellule télécharge CIFAR-10 (≈ 150 Mo : quelques secondes sur Colab, jusqu'à dix minutes sur une connexion lente) ; lance-la, puis va lire l'essentiel de la fiche pendant le téléchargement. »
 6. **Gênant — règle de coche incohérente dans le tableau de bord** : 21.13 (🔮, 2 prédictions sur 3 fausses) et 21.20 (🔮, 1 fausse) sont cochés, 21.26 (🔬, 1 prédiction fausse, tout le code ✅) ne l'est pas. *Correction :* dans `wb.progress`, compter un 🔮/🔬 « fait » dès que toutes ses prédictions sont enregistrées (justes ou fausses) et que ses vérifications de code sont ✅ — ou écrire la règle en tête du tableau : « un 🔬 n'est coché que si tes prédictions sont justes ».
-7. **Détail — diagnostic du défi 21.32 générique** : « 77 % dans « 8 » (18 496 sur 24 170) … un pooling moyen global » alors que mon réseau en a déjà un, et « 8 » est l'indice du `Sequential`, illisible pour un débutant ; « tu frôles le budget de temps : … moins d'epochs » pour une boucle réglée sur 80 % du budget. *Correction :* nommer la couche par son type (« la couche 8, `Conv2d(32, 64, 3)` ») et ne proposer le pooling moyen global que si aucun `AdaptiveAvgPool2d` n'est présent ; pour le temps : « tu utilises 80 % du budget : c'est permis ; pour gagner en accuracy, une epoch de plus vaut moins qu'une batchnorm ou un planning du lr ».
+7. **Détail — diagnostic du défi 21.32 générique** : « 77 % dans « 8 » (18 496 sur 24 170) … un pooling moyen global » alors que mon réseau en a déjà un, et « 8 » est l'indice du `Sequential`, illisible pour un débutant ; « tu frôles le budget de temps : … moins d'epochs » pour une boucle réglée sur 80 % du budget. *Correction :* nommer la couche par son type, comme le fait déjà le défi 24.31 (« 7 Linear ») : construire `params` avec `f"{name} {type(child).__name__}"` dans la cellule de 21.32 et ne proposer le pooling moyen global que si aucun `AdaptiveAvgPool2d` n'est présent ; pour le temps : « tu utilises 80 % du budget : c'est permis ; pour gagner en accuracy, une epoch de plus vaut moins qu'une batchnorm ou un planning du lr ».
 8. **Détail — 21.24 affiche un ❌ rouge dans un « Run all » vierge** (« ❌ Ex 21.24 : point 1 : conv1 reçoit … »). *Correction :* tant que la classe n'a pas été modifiée (source identique à celle fournie), afficher « 🐛 Ex 21.24 : voici ce que voit le premier point en panne ; répare la classe, puis relance » au lieu de ❌.
 9. **Gênant — première victoire tardive.** La feuille de route fait lire §21.1 à §21.3.5 (≈ 35 min) puis écrire 21.12 (30 min) avant tout ✅, alors que Q3 à Q5 se reportent dans la partie 0 en 2 minutes. *Correction (feuille de route, étape 3) :* « → quiz Q3 à Q5, **reportés tout de suite dans la partie 0 du notebook (ton premier ✅ en 2 minutes)** → papier ✏️ 21.2, 21.3, 21.5 → … ».
 10. **Détail — repli statique de la 🎛️ k/s/p/d** : la question 1 b (« avec k = 5, quel padding garde 9 ? ») n'a aucun des quatre scénarios fixes. *Correction :* ajouter le scénario `k = 5, s = 1, p = 2, d = 1` (H_out = 9) aux scénarios statiques.
@@ -87,3 +87,62 @@ Les 5 ✋ ont une réponse juste et faisable (6 fenêtres ; $h_2 \approx 0{,}707
 
 **Verdict ch. 23 :** oui : le plus fluide des quatre, grâce au GIF de la boucle, aux ✋ concrets et à un notebook rapide aux messages ciblés.
 
+## Ch. 24 — PyTorch (2) : améliorer, valider, CNN, LSTM
+
+### Fiche
+
+**12 689 mots : la plus longue des quatre** (l'en-tête annonce pourtant la même lecture, ≈ 1 h 10, que les autres ; à 125 mots/min c'est ≈ 1 h 40). Les 6 ✋ sont justes (469 et ÷ 4 ; 136 ; 4 640 ; le miroir ; `(16, 10, 8)` et `(3, 16, 8)` ; ≈ 1 et ≈ 0). GIF `anim_residuel` (0,72²⁰ ≈ 1,4 × 10⁻³ contre 0,76 avec ponts) et `anim_sorties_lstm` (output se remplit, h_n à la fin, tout double en bidirectionnel) : utiles, légendes « Regarde / Suis » ; la figure fixe en double de la seconde est bien repliée.
+
+### Notebook, flashcards, suivi
+
+- Bandeau : « 📍 Ch. 24 : 0/30 ✅ · … ch. 23 · Prochain : 24.Q1 ». Rempli partiellement (24.12, 24.22, 24.31 deux fois) : **85 s** (24.22 : 51 s).
+- 🔮 24.12 (B, False, False, True) : 4 ✅, chaque verdict avec sa mesure (« loss finale de B / son minimum : 1,133 »). 🔮 24.22 : a) fausse exprès (True) → « baisse mesurée : −0,05 %, soit faux … compare la ligne « miroir gauche-droite » à « aucune » » ; e) faux sans le vouloir (rotation 90° pire que le retournement).
+- **Défi 24.31, modèle volontairement trop gros** (545 098 paramètres) : « ❌ nombre de paramètres … 96 % dans « 7 Linear » (524 416 sur 545 098) … un pooling moyen global à la place d'une grosse couche dense · des largeurs 16, 32, 64 » : diagnostic exact et actionnable. **Puis petit modèle naïf** (5 418 paramètres, 1 epoch) : « 💡 Deux ❌ de suite : ouvre l'indice 1 » (très bien), « train / validation : 22,66 % / 22,48 % : il n'apprend pas assez ; plus d'epochs… », **mais aussi** « 86 % dans « 3 Conv2d » … une couche plus étroite, un pooling moyen global » (voir 24-2).
+- Widgets en repli : 🎛️ bruit du gradient selon B, 🎛️ augmentations à cocher, 🎛️ (ch. 23) patience : grilles fixes lisibles.
+- Flashcards (18) : actives, « Calcule » de tête (469 ; 4 ; 61 ; 1 168).
+
+### Constats
+
+1. **Gênant — fiche la plus longue de la partie, temps annoncé sous-estimé.** 12 689 mots pour « ≈ 1 h 10 » (comme les fiches de 9 900 mots). *Correction :* relancer `syllabus.py build` et reporter le temps réel (≈ 1 h 40) dans l'en-tête et la feuille de route ; et replier les sections non ⏩ qui ne servent qu'en lecture (§24.4.7 « Des données synthétiques », §24.5.9 « Les RNN stateful », §24.5.11 « Générer du texte », §24.7 « Précision mixte et compilation ») sous `<details><summary>§24.x · … (facultatif, ≈ N min)</summary>`, avec une phrase-clé hors repli.
+2. **Gênant — bilan du défi 24.31 contradictoire quand le modèle sous-apprend** : il dit « il n'apprend pas assez » puis « 86 % dans « 3 Conv2d » : c'est là qu'il faut regarder (une couche plus étroite, un pooling moyen global) » à un réseau de 5 418 paramètres qui a déjà un pooling moyen global. *Correction (`challenge_report` de `wb.nbtools`) :* n'afficher la ligne « paramètres : … une couche plus étroite » que si le nombre de paramètres dépasse ≈ 80 % du plafond ou si le diagnostic est « overfit » ; ne proposer le pooling moyen global que si aucun `AdaptiveAvgPool2d` n'est présent. Test associé dans `tests/infra/test_wb_nbtools.py`.
+3. **Détail — numérotation qui saute** : §24.5.3 puis §24.5.6 (pas de 24.5.4 ni 24.5.5), comme 23.1 → 23.1.3. *Correction :* une note sous le titre « *(les §24.5.4 et 24.5.5 du livre, propres à Keras, sont résumés dans l'annexe « Si tu lis Glassner »)* », ou renuméroter.
+4. **Détail — GIF `anim_residuel`** : on lit « avec raccourcis, chaque facteur vaut 1 + ∂F/∂x, proche de 1 » et l'image montre un gradient qui baisse encore un peu (0,76) ; le débutant se demande pourquoi 1 + quelque chose est plus petit que 1. *Correction (texte du §24.6.2) :* « … chaque facteur vaut $1 + \partial F/\partial x$ ; si $\partial F/\partial x$ est petit (positif ou négatif, ici ≈ −0,014), le facteur reste proche de 1 et le produit de vingt facteurs, $0{,}986^{20} \approx 0{,}76$, ne fond pas. »
+5. **Détail — 🐛 24.19 et 🐛 21.24 affichent ❌ dans un « Run all » vierge** (même remarque qu'en 21-8). *Correction :* la même (« 🐛 voici le premier point en panne ; répare, puis relance »).
+
+**Verdict ch. 24 :** plutôt oui pour le notebook (🔮 et défi bien instrumentés), à moitié pour la fiche, qui reste le plus long texte de la partie.
+
+## Checkpoint 5 — examen, synthèse, MP5
+
+### Ce que j'ai fait
+
+- **Examen** (notebook) : CP5.5 `rnn_forward` et CP5.6 `fit_early_stopping` écrits « de mémoire », partie B avec `EXAM_OVER = True`, feuille CP5.1 et CP5.2 reportée (CP5.2f = 15 faux exprès). Notebook complet en **20,8 s**. Vérifications de CP5.6 remarquables (arrêt après 1 + patience avec `lr = 0`, fichier `path` = meilleure epoch, poids rechargés, 2 epochs avec `max_epochs = 2`). CP5.2f → « Piste : un pooling 2 × 2 agrandit aussi le champ, de (2 − 1) × l'écart courant » : exactement mon oubli.
+- **Synthèse** : les 22 formules relues ; justes (taille de sortie, transposée avec $p_{out}$, $6PN$, $n - w - h + 1$ fenêtres…), une ambiguïté de notation (CP5-2).
+- **MP5** : « Run all » du kit vierge en **7,8 s**, que des ⏳ ; `test_cifarkit.py` affiche « ⏳ pas encore écrit : channel_stats ». Je n'ai pas codé `cifarkit` (30 `NotImplementedError`) faute de temps.
+- **Suivi final** : `progress.py` → 37 exercices ✅, `progression.svg` 21 h / 812 h, 4/12 badges (dont « 100 ✅ »), section CP5 du tableau cochée pour CP5.1.
+
+### Constats
+
+1. **Détail — « 🎉 Premier ✅ du ch. CP5 ! »** : un checkpoint n'est pas un chapitre. *Correction (`wb.progress`) :* « 🎉 Premier ✅ du checkpoint 5 ! » quand l'identifiant commence par `CP`.
+2. **Détail — synthèse, lettre D à deux sens dans deux lignes voisines** : n° 13 « $G\,(H\,D + H^2 + 2H)$ » (D = features) et n° 14 « `output` : `(N, T, D·H)` … `(D·L, N, H)` » (D = nombre de sens). *Correction :* n° 14 « `output` : `(N, T, S·H)` avec `batch_first=True` ; `h_n`, `c_n` : `(S·L, N, H)`, S = 2 en bidirectionnel, 1 sinon » ; et au n° 13, ajouter « (pour les couches au-dessus de la première, $D = S\,H$) ».
+3. **Gênant — MP5, message d'attente trompeur** : à l'étape 2, « ⏳ il manque X_train, base_mlp, base_cnn : exécute d'abord les cellules des étapes précédentes, vérifications comprises » alors que je les avais exécutées : c'est MP5.1 (`stratified_split`…) qui n'est pas écrite. *Correction :* quand les cellules précédentes ont tourné mais ont affiché ⏳, dire « ⏳ l'étape 2 attend l'étape 1 : écris d'abord les fonctions de `cifarkit` marquées ⏳ plus haut (`stratified_split`, …), puis relance l'étape 1 ».
+4. **Détail — taille du téléchargement annoncée** : le README de MP5 et la mise en bouche du ch. 21 annoncent « environ 145 Mo depuis le Hugging Face Hub » ; ici le repli torchvision a téléchargé 170 Mo en 12 min (voir 21-5). *Correction :* « environ 150 Mo (Hugging Face, sinon le serveur de Toronto, plus lent) ».
+5. **Détail (positif) — l'examen est bien instrumenté** : les deux questions de code se vérifient contre `nn.RNN` et par des cas limites, la feuille se reporte en 2 minutes ; rien à corriger, sinon que l'énoncé de CP5.6 tient en un paragraphe très dense. *Correction (facultative) :* mettre la 3ᵉ puce du contrat de CP5.6 en deux puces (« sauvegarde si strictement meilleur » / « arrêt après `patience` epochs de suite sans progrès »).
+
+**Verdict CP5 :** oui : examen et kit MP5 se prennent en main sans friction ; la synthèse est dense mais c'est son rôle.
+
+## Note de méthode (pour l'orchestrateur)
+
+Sous `prlimit --as=2500000000`, les notebooks échouent (`MemoryError: Unable to allocate 179 MiB`) : la limite porte sur l'espace d'adressage, que torch et les arènes de glibc gonflent. Avec `MALLOC_ARENA_MAX=1` en plus (même commande), tous les notebooks de la partie V ont tourné sous la limite. `run_all_notebooks.py` refuse `mon_travail/` : pour exécuter « comme dans Jupyter » (cwd = dossier du notebook, journal de suivi actif), j'ai utilisé un petit lanceur nbclient dans mon scratchpad.
+
+## Résumé (10 lignes)
+
+1. Les quatre chapitres sont nettement plus fluides qu'un mur de texte : 23 ✋ tous justes, GIF utiles placés avant leurs formules, légendes « Regarde… ».
+2. Mais les fiches restent longues (9 900 à 12 700 mots ; le ch. 24 annonce 1 h 10 pour ≈ 1 h 40 de lecture) : replier les 26 encadrés 🕰️ du corps est le gain le plus simple.
+3. Deux trous pour un débutant : la rétropropagation d'une convolution (§21.7.2) et la jacobienne du §22.6, sans exemple chiffré (✋ et cas scalaire proposés).
+4. Notebooks rapides : « Run all » vierge 35-37 s, remplis 23-240 s ; 🎉 premier ✅ dès le premier exercice, mais ≈ 1 h 15 après l'ouverture au ch. 21 (reporter Q3-Q5 tout de suite).
+5. Les messages des 🔮 sont excellents (valeur mesurée + piste) ; mes 18 réponses fausses (7 exprès, 11 sans le vouloir) ont toutes reçu une piste juste.
+6. Défis : 24.31 trop gros → diagnostic exact (« 96 % dans 7 Linear ») ; petit modèle naïf → conseil contradictoire « couche plus étroite » (24-2) ; 22.29 naïf → bilan utile, à compléter quand le rapport dépasse 1.
+7. La robustesse de `sequences.py` exige des refus non écrits dans la docstring (18 ❌ pour un code conforme) : l'annoncer dans le notebook.
+8. Widgets en repli statique : lisibles et utiles partout ; un scénario manque pour une question (21-10).
+9. Flashcards actives ; les « Calcule » se font de tête, sauf ln 4 (23-5).
+10. Suivi : bandeau de reprise, tableau coché, SVG et badges fonctionnent ; règle de coche des 🔮/🔬 incohérente (21-6).
