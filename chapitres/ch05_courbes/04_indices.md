@@ -12,7 +12,7 @@
 
 <details><summary>Indice 1</summary>
 
-Relis le §5.1 de la fiche (et du livre) : il dit en quelques phrases ce que la dérivée et le gradient nous apprennent, et quel algorithme du ch. 18 s'en sert.
+Relis le §5.1 de la fiche : il dit en quelques phrases ce que la dérivée et le gradient nous apprennent, et quel algorithme du ch. 18 s'en sert.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -22,7 +22,7 @@ Pour la question 2, pense à ce qu'on règle pendant l'entraînement (les entré
 </details>
 <details><summary>Indice 3</summary>
 
-1. La dérivée (une variable) et le gradient (plusieurs) mesurent la **pente locale** : de combien la sortie change quand on bouge un peu l'entrée, donc dans quel sens aller pour monter ou pour descendre. Pour les autres : 2. ce que l'entraînement fait varier, ce sont les entrées de la surface ; ce qu'il cherche à rendre petit, c'est sa sortie ; 3. le nom de l'algorithme est dans la fiche §5.1, avec son nom anglais ; 4. relis le début du livre (§5.1) : qu'annonce l'auteur sur les équations ? 5. compte les combinaisons à essayer avec des millions de poids, puis demande-toi ce que la pente t'apprend à chaque pas, et que le hasard ne t'apprend pas.
+1. La dérivée (une variable) et le gradient (plusieurs) mesurent la **pente locale** : de combien la sortie change quand on bouge un peu l'entrée, donc dans quel sens aller pour monter ou pour descendre. Pour les autres : 2. ce que l'entraînement fait varier, ce sont les entrées de la surface ; ce qu'il cherche à rendre petit, c'est sa sortie ; 3. le nom de l'algorithme est dans la fiche §5.1, avec son nom anglais ; 4. de quoi une différence finie a-t-elle besoin pour approcher une pente (fiche, « Calculer une dérivée sur ordinateur ») ? 5. compte les combinaisons à essayer avec des millions de poids, puis demande-toi ce que la pente t'apprend à chaque pas, et que le hasard ne t'apprend pas.
 
 </details>
 
@@ -35,12 +35,12 @@ Relis le §5.2 de la fiche : la fonction vue comme une table, et ce qui change e
 </details>
 <details><summary>Indice 2</summary>
 
-Compte les nombres qu'on donne et ceux qu'on reçoit. Pour la question 4, cherche dans le livre la condition « tant que… » ; puis pense aux étapes d'un entraînement qui tirent quelque chose au hasard (0A).
+Compte les nombres qu'on donne et ceux qu'on reçoit. Pour la question 4, relis la définition « déterministe » de la fiche §5.2 ; puis pense aux étapes d'un entraînement qui tirent quelque chose au hasard (0A).
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. Une courbe $y = f(x)$ reçoit un nombre et en rend un : 1 entrée, 1 sortie ; une surface $z = f(x, y)$ en reçoit deux et en rend un : 2 entrées, 1 sortie. Compte de la même façon pour les autres : 2. combien de nombres le modèle reçoit-il, et combien en rend-il ? Compare avec les deux cas de 1 ; 3. qu'est-ce qu'on change quand on entraîne (ce sont les entrées), et combien de nombres la loss renvoie-t-elle ? 4. relis la phrase du livre (§5.2) qui pose la condition « tant que… » ; puis cherche, dans une boucle d'entraînement (0A, ch. 1), une étape où le programme tire quelque chose au sort exprès ; 5. combien de valeurs différentes une entrée réelle peut-elle prendre ?
+1. Une courbe $y = f(x)$ reçoit un nombre et en rend un : 1 entrée, 1 sortie ; une surface $z = f(x, y)$ en reçoit deux et en rend un : 2 entrées, 1 sortie. Compte de la même façon pour les autres : 2. combien de nombres le modèle reçoit-il, et combien en rend-il ? Compare avec les deux cas de 1 ; 3. qu'est-ce qu'on change quand on entraîne (ce sont les entrées), et combien de nombres la loss renvoie-t-elle ? 4. relis la définition « déterministe » de la fiche §5.2 (mêmes entrées, mêmes sorties) ; puis cherche, dans une boucle d'entraînement (0A, ch. 1), une étape où le programme tire quelque chose au sort exprès ; 5. combien de valeurs différentes une entrée réelle peut-elle prendre ?
 
 </details>
 
@@ -66,7 +66,7 @@ Dessine chaque courbe à main levée. Peux-tu la tracer sans lever le crayon ? A
 
 <details><summary>Indice 1</summary>
 
-Relis « Extrema globaux et locaux » dans la fiche (§5.3), et l'encadré ⚠️ sur la phrase du livre.
+Relis « Extrema globaux et locaux » dans la fiche (§5.3), et l'encadré ⚠️ « un seul » maximum global.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -318,7 +318,7 @@ Factorise $f'(x)$ pour trouver ses zéros. Sur un intervalle fermé, le maximum 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$ s'annule en $x = -1$ et en $x = 1$ : la liste est $[-1, 1]$. Pour les autres : b) remplace $x$ par $-1$, puis par 1, dans $x^3 - 3x$ ; c) $f''(x) = 6x$, au plus petit des deux points, puis relis l'encadré 🧮 (dérivée seconde) pour interpréter son signe ; d) et e) compare la valeur au maximum local et les valeurs aux deux bornes, $f(-2{,}5)$ et $f(2{,}5)$ : garde la plus grande, et son abscisse ; f) même comparaison sur $[-2 ; 2]$, puis compte les points qui atteignent la valeur maximale ; g) résous $f''(x) = 0$ ; h) le signe de $f'$ sur chaque intervalle donne le tableau ; depuis $x = 0{,}5$, calcule le signe de $f'(0{,}5)$, puis suis la marche du livre de chaque côté, jusqu'au changement de sens.
+a) $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$ s'annule en $x = -1$ et en $x = 1$ : la liste est $[-1, 1]$. Pour les autres : b) remplace $x$ par $-1$, puis par 1, dans $x^3 - 3x$ ; c) $f''(x) = 6x$, au plus petit des deux points, puis relis l'encadré 🧮 (dérivée seconde) pour interpréter son signe ; d) et e) compare la valeur au maximum local et les valeurs aux deux bornes, $f(-2{,}5)$ et $f(2{,}5)$ : garde la plus grande, et son abscisse ; f) même comparaison sur $[-2 ; 2]$, puis compte les points qui atteignent la valeur maximale ; g) résous $f''(x) = 0$ ; h) le signe de $f'$ sur chaque intervalle donne le tableau ; depuis $x = 0{,}5$, calcule le signe de $f'(0{,}5)$, puis suis la marche « à gauche, puis à droite » de chaque côté, jusqu'au changement de sens.
 
 </details>
 
@@ -384,7 +384,7 @@ $\frac{\partial f}{\partial x} = -2(a - x) - 4bx\,(y - x^2)$. En $(1 + u, 1)$, $
 
 <details><summary>Indice 1</summary>
 
-Reprends l'image du livre (§5.4) : un drap figé, de l'eau versée dessus. Que fait l'eau ? Qu'est-ce que le gradient, dans cette image ?
+Reprends l'image de la fiche (§5.4) : un drap figé, de l'eau versée dessus. Que fait l'eau ? Qu'est-ce que le gradient, dans cette image ?
 
 </details>
 <details><summary>Indice 2</summary>
@@ -483,7 +483,7 @@ Le nom de la technique : la vérification du gradient (*gradient checking*). Ave
 </details>
 <details><summary>Indice 2</summary>
 
-Une différence centrée par coordonnée : quel pas, quelle précision de calcul, quelle mesure de l'écart ? Relis « Au-delà du livre (2) » et l'encadré 🕰️ de « Au-delà du livre (3) ».
+Une différence centrée par coordonnée : quel pas, quelle précision de calcul, quelle mesure de l'écart ? Relis « Les arrondis et le choix du pas » et « La différentiation automatique » (`gradcheck` et le `float64`).
 
 </details>
 <details><summary>Indice 3</summary>

@@ -475,7 +475,7 @@
   {
    "id": "6.R1",
    "type": "🔁",
-   "title": "Un pas de descente de gradient à la main",
+   "title": "Le pas de descente n'est pas un pas fixe",
    "stars": 1,
    "minutes": 5,
    "gpu": false,

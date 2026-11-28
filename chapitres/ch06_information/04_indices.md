@@ -228,11 +228,11 @@ Bits : $\log_2$ ; nats : $\ln$. Pour passer de $L$ nats à des bits, divise par 
 
 ## 🔁 Rappels
 
-### 6.R1 — Ch. 5 : un pas de descente de gradient à la main
+### 6.R1 — Ch. 5 : le pas de descente n'est pas un pas fixe
 
 <details><summary>Indice 1</summary>
 
-La règle du ch. 5 : $w_{t+1} = w_t - \eta\,f'(w_t)$, appliquée trois fois.
+La règle du ch. 5 : $w_{t+1} = w_t - \eta\,f'(w_t)$, appliquée trois fois. Le pas est $\eta\,f'(w_t)$ : il dépend de la pente, pas seulement de $\eta$.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -242,7 +242,7 @@ Dérive $(w - 3)^2$ avec la règle de la chaîne. Pour le facteur, écris $w_{t+
 </details>
 <details><summary>Indice 3</summary>
 
-1. $f'(w) = 2(w - 3)$, donc $f'(0) = 2 \times (0 - 3) = -6$ : c'est le modèle. 2. Applique $w_1 = w_0 - \eta\,f'(w_0)$ avec ces nombres, puis calcule $f(w_0)$ et $f(w_1)$. 3. Même règle, deux fois, avec la dérivée **recalculée** au nouveau point. Pour le facteur, écris $w_{t+1} - 3 = (w_t - 3) - 2\eta\,(w_t - 3)$ et mets $w_t - 3$ en facteur. 4. Quel $\eta$ annule ce facteur ? Vérifie en faisant le pas depuis $w_0 = 0$. 5. Pendant l'entraînement, quelle quantité cherche-t-on à rendre petite, et que modifie-t-on pour y arriver ?
+1. $f'(w) = 2(w - 3)$, donc $f'(0) = 2 \times (0 - 3) = -6$ : c'est le modèle. 2. Applique $w_1 = w_0 - \eta\,f'(w_0)$ avec ces nombres, puis calcule $f(w_0)$ et $f(w_1)$. 3. Même règle, deux fois, avec la dérivée **recalculée** au nouveau point ; la taille de chaque pas est $\eta$ fois cette dérivée, qui diminue en approchant du minimum. Pour le facteur, écris $w_{t+1} - 3 = (w_t - 3) - 2\eta\,(w_t - 3)$ et mets $w_t - 3$ en facteur. 4. Quel $\eta$ annule ce facteur ? Vérifie en faisant le pas depuis $w_0 = 0$. 5. Pendant l'entraînement, quelle quantité cherche-t-on à rendre petite, et que modifie-t-on pour y arriver ?
 
 </details>
 

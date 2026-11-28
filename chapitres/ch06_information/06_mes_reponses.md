@@ -106,7 +106,7 @@
 
 ## 🔁 Rappels
 
-### 6.R1 — Ch. 5 : un pas de descente de gradient à la main
+### 6.R1 — Ch. 5 : le pas de descente n'est pas un pas fixe
 
 - 1 :
 - 2 :

@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, guarded, md, paper_cells,  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells,  # noqa: E402
                          part_cells, setup_cell, write_notebook)
 
 CHAPTER = "6"
@@ -194,7 +194,7 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ 6.1 à 6.6)\n\n"
-               "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
+               "**45 réponses courtes à reporter.** Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
                "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
                "(par exemple `42`, `0.125`, `[1, 2, 3]` ou `True`), pas l'expression Python, sinon tu ne vérifies "
                "rien. En Python, le séparateur décimal est un **point** (`0.125`) ; `0,125` sans guillemets "
@@ -296,7 +296,9 @@ EXPERIMENT_14 = r'''with wb.attempt("6.14"):
     ax.set(xlabel="entropy (bits per letter)", xlim=(3.5, 5.5))
     ax.invert_yaxis()
     plt.show()
-    print(f"your predictions: a) {prediction_6_14a}   b) {prediction_6_14b}   c) {prediction_6_14c}")
+    wb.check("6.14a", prediction_6_14a)
+    wb.check("6.14b", prediction_6_14b)
+    wb.check("6.14c", prediction_6_14c)
     wb.check("6.14d", entropies_14["Holmes, 26 letters"], computed=True)
     wb.check("6.14e", entropies_14["Verne, 26 letters"], computed=True)
     wb.check("6.14f", entropies_14["Verne, 42 letters"], computed=True)'''
@@ -422,8 +424,8 @@ wb.record("6.13d", four_13, decimals=4, mistakes={
        note=r"« the » n'apparaît pas une seule fois dans Verne : sans lissage, sa probabilité serait nulle ; avec un "
             r"lissage de 1, il compte comme s'il apparaissait une fois. « and » apparaît deux fois (dans des noms "
             r"anglais). « de » et « et » sont parmi les mots les plus fréquents du français, et, ici, les seuls du "
-            r"vocabulaire à apparaître souvent : ils se partagent presque toute la masse. Le lissage est l'astuce du "
-            r"livre (§6.8.1) : il ajoute à chaque code une occurrence des mots de l'autre livre, pour qu'aucun mot "
+            r"vocabulaire à apparaître souvent : ils se partagent presque toute la masse. Le lissage est l'astuce de la "
+            r"fiche (§6.8) : ajouter à chaque code une occurrence des mots de l'autre texte, pour qu'aucun mot "
             r"n'ait une probabilité nulle (🐛 6.17)."),
 
     Ex("6.14", "🔮", 2, 15, "Qui a l'entropie par lettre la plus haute : Holmes ou Verne ?",
@@ -438,20 +440,21 @@ a) `prediction_6_14a` : sur les 26 lettres, l'entropie de Holmes est-elle plus h
 b) `prediction_6_14b` : sur les 42 lettres, l'entropie de Holmes est-elle plus haute que celle de Verne ? (`True` ou `False`)
 c) `prediction_6_14c` : l'entropie de Holmes sur les 26 lettres est la plus proche de quelle valeur : 3, 4, 4,7 ou 5 bits ?
 
-Écris ton hypothèse (cellule 📝), puis tes trois prédictions. Ensuite seulement, exécute l'**Expérience** : elle calcule avec tes fonctions d) l'entropie de Holmes sur 26 lettres, e) celle de Verne sur 26 lettres, f) celle de Verne sur 42 lettres.
+Écris ton hypothèse (cellule 📝), puis tes trois prédictions. Ensuite seulement, exécute la cellule de vérification : c'est l'**expérience**. Elle calcule avec tes fonctions d) l'entropie de Holmes sur 26 lettres, e) celle de Verne sur 26 lettres, f) celle de Verne sur 42 lettres, puis compare chaque prédiction à ce qu'elle a mesuré.
 
 Dans tes notes, après l'expérience : explique ce que tu observes sur 26 lettres, puis sur 42. Que vaut l'entropie la plus grande possible sur 26 lettres ?""",
        todo=r'''prediction_6_14a = ...   # a) True or False
 prediction_6_14b = ...   # b) True or False
 prediction_6_14c = ...   # c) 3, 4, 4.7 or 5''',
-       check=r'''wb.check("6.14a", prediction_6_14a)
-wb.check("6.14b", prediction_6_14b)
-wb.check("6.14c", prediction_6_14c)''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("check", RELOAD + guarded(EXPERIMENT_14, ["prediction_6_14a", "prediction_6_14b", "prediction_6_14c"],
-                                         "✍️ Écris d'abord tes trois prédictions dans la cellule du dessus."))],
+       check=RELOAD + guarded(EXPERIMENT_14, ["prediction_6_14a", "prediction_6_14b", "prediction_6_14c"],
+                              "⏳ Ex 6.14 : écris d'abord tes trois prédictions dans la cellule du dessus, puis relance "
+                              "cette cellule : elle est l'expérience.",
+                              measured={"prediction_6_14a": ("entropies_14['Holmes, 26 letters'] > entropies_14['Verne, 26 letters']", None, "label='Holmes plus haute que Verne sur 26 lettres'"),
+                                        "prediction_6_14b": ("entropies_14['Holmes, 42 letters'] > entropies_14['Verne, 42 letters']", None, "label='Holmes plus haute que Verne sur 42 lettres'"),
+                                        "prediction_6_14c": ("entropies_14['Holmes, 26 letters']", "min([3, 4, 4.7, 5], key=lambda c: abs(c - entropies_14['Holmes, 26 letters']))", "unit='bits', digits=2")}),
        solution=r'''prediction_6_14a, prediction_6_14b, prediction_6_14c = True, False, 4
 ''' + EXPERIMENT_14.replace('with wb.attempt("6.14"):\n', "if True:\n").replace(
+           '    wb.check("6.14a", prediction_6_14a)\n    wb.check("6.14b", prediction_6_14b)\n    wb.check("6.14c", prediction_6_14c)\n'
            '    wb.check("6.14d", entropies_14["Holmes, 26 letters"], computed=True)\n'
            '    wb.check("6.14e", entropies_14["Verne, 26 letters"], computed=True)\n'
            '    wb.check("6.14f", entropies_14["Verne, 42 letters"], computed=True)', ""),
@@ -473,8 +476,8 @@ wb.record("6.14f", entropies_14["Verne, 42 letters"], decimals=4, mistakes={"c'e
 
     Ex("6.15", "🎨", 2, 20, "Fréquences des lettres en anglais et en français",
        "tracer côte à côte les distributions des lettres de deux textes, triées, pour les comparer d'un coup d'œil.",
-       "Ex 6.13 · fiche §6.6 · livre §6.6 (figures 6.6 et 6.7)", thread="Holmes/Verne", tracks="C",
-       body=r"""Le livre trace les fréquences des lettres de *Treasure Island* (figures 6.6 et 6.7). Fais-le pour Holmes **et** Verne, côte à côte. Les deux distributions sont fournies, sur les 26 lettres (`p_holmes_15`, `p_verne_15`).
+       "Ex 6.13 · fiche §6.6", thread="Holmes/Verne", tracks="C",
+       body=r"""Trace les fréquences des lettres de Holmes **et** de Verne, côte à côte. Les deux distributions sont fournies, sur les 26 lettres (`p_holmes_15`, `p_verne_15`).
 
 Écris `draw_letters_15(ax, alphabet, p_holmes, p_verne)` qui trace, sur l'axe `ax`, des **barres horizontales groupées** :
 - une ligne par lettre, deux barres par ligne (Holmes et Verne, deux couleurs) ;
@@ -580,7 +583,7 @@ run_info_tests("test_cross_entropy_ or test_kl_divergence_ or test_js_divergence
 
     Ex("6.17", "🐛", 2, 20, "La cross-entropy infinie : la lettre qui manque",
        "diagnostiquer une cross-entropy infinie, et la corriger par un lissage placé au bon endroit.",
-       "Ex 6.16 · fiche §6.8 (lissage de Laplace) · livre §6.8.2", thread="Holmes/Verne", tracks="C",
+       "Ex 6.16 · fiche §6.8 (lissage de Laplace)", thread="Holmes/Verne", tracks="C",
        body=r"""Une collègue veut savoir combien de bits par lettre coûte l'envoi de Verne avec un code construit sur les lettres de Holmes. Pour garder les accents du français, elle prend l'alphabet `LETTERS_FR` (42 lettres). Son code, ci-dessous, affiche… `inf`. Trouve pourquoi, puis corrige.
 a) `n_missing_17` : combien de lettres de `LETTERS_FR` apparaissent dans Verne mais jamais dans Holmes ?
 b) `worst_count_17` : le nombre d'apparitions, dans Verne, de la plus fréquente de ces lettres ;
@@ -629,8 +632,8 @@ wb.record("6.17d", ce_fixed_17, decimals=4, mistakes={"tu as lissé aussi Verne 
 
     Ex("6.18", "🔬", 2, 25, "Coder le français avec le code de l'anglais, et l'inverse",
        "mesurer le surcoût d'un code fait pour une autre langue, dans les deux sens, et voir l'asymétrie de la KL.",
-       "Ex 6.13 · Ex 6.16 · fiche §6.8, §6.9 · livre §6.8.2, §6.9", thread="Holmes/Verne", tracks="R, C",
-       body=r"""Le livre envoie *Treasure Island* avec le code de *Huckleberry Finn*. Fais de même avec deux langues. Sur les 26 lettres (`LETTERS`, accents ignorés, toutes présentes dans les deux livres), avec tes fonctions (4 décimales) :
+       "Ex 6.13 · Ex 6.16 · fiche §6.8, §6.9", thread="Holmes/Verne", tracks="R, C",
+       body=r"""La fiche envoie le temps d'une ville avec le code d'une autre. Fais de même avec deux langues. Sur les 26 lettres (`LETTERS`, accents ignorés, toutes présentes dans les deux livres), avec tes fonctions (4 décimales) :
 a) `ce_verne_holmes_18` : le nombre de bits par lettre pour envoyer Verne avec le code idéal de Holmes, $H(p_{\text{Verne}}, q_{\text{Holmes}})$ ;
 b) `ce_holmes_verne_18` : l'inverse, Holmes avec le code de Verne ;
 c) `kl_verne_holmes_18` : $\mathrm{KL}(\text{Verne} \,\|\, \text{Holmes})$, le surcoût de a) par rapport au code idéal de Verne ;
@@ -681,19 +684,19 @@ wb.record("6.18f", kl_halves_18, decimals=5, mistakes={"c'est KL(seconde moitié
             r"« h » (6,7 % de ses lettres), de « w » et de « y », que le français rend rares : le code de Verne leur "
             r"donne des mots longs, et ils reviennent souvent. Dans l'autre sens, les lettres que le français préfère "
             r"(« u », « q ») ne sont pas si rares en anglais. Entre les deux moitiés de Holmes, la KL est quasi nulle "
-            r"(4 dix-millièmes de bit) : même auteur, même langue, même distribution. Tout cela pour 26 lettres ; le "
-            r"livre trouve des écarts du même ordre entre deux romans anglais, mais sur des **mots** (0,29 et 0,5 bit "
-            r"par mot)."),
+            r"(4 dix-millièmes de bit) : même auteur, même langue, même distribution. Tout cela pour 26 lettres ; entre "
+            r"deux romans anglais comparés sur leurs **mots**, on trouve des écarts du même ordre (0,29 et 0,5 bit "
+            r"par mot, annexe de la fiche)."),
 
     Ex("6.19", "📦", 2, 20, "scipy.stats.entropy et un vrai compresseur (zlib)",
        "utiliser `scipy.stats.entropy` et un compresseur de la bibliothèque standard, et voir qu'un compresseur exploite le contexte.",
-       "Ex 6.13 · fiche §6.7, au-delà du livre (2) (🧮 compression) · livre §6.2.2", thread="Holmes", tracks="C",
+       "Ex 6.13 · fiche §6.7, au-delà du livre (2) (🧮 compression)", thread="Holmes", tracks="C",
        body=r"""1. `scipy.stats.entropy(pk, qk=None, base=None)` calcule l'entropie, et la KL si on lui donne `qk`. Lis sa documentation (`help(scipy.stats.entropy)`) : accepte-t-elle des **comptes** au lieu de probabilités ? Quelle base utilise-t-elle par défaut ?
 a) `h_chars_19` : l'entropie, en bits par caractère, de la distribution de **tous** les caractères de Holmes, tels quels (majuscules, espaces, ponctuation, retours à la ligne, sans passer en minuscules), avec `scipy.stats.entropy` appliquée aux comptes de `collections.Counter(holmes)` (4 décimales).
 
 2. Le module `zlib` de la bibliothèque standard comprime sans perte (fiche, 🧮 compression) : `zlib.compress(data, 9)` prend des octets (`holmes.encode("utf-8")`) et renvoie des octets, au niveau de compression 9 (le plus fort).
 b) `zlib_bits_19` : le nombre de **bits** du texte comprimé, divisé par le nombre de **caractères** de Holmes (1 décimale) ;
-c) `shuffled_bits_19` : la même mesure sur Holmes **mélangé** : exactement les mêmes caractères, dans un ordre aléatoire, `"".join(np.random.default_rng(19).permutation(list(holmes)))` (1 décimale) ;
+c) `shuffled_bits_19` : la même mesure sur Holmes **mélangé** : exactement les mêmes caractères, dans un ordre aléatoire, `"".join(np.random.default_rng(19).permutation(list(holmes)))` (arrondi à l'unité : le chiffre exact dépend de la version de zlib) ;
 d) `zlib_wins_19` : sur le vrai texte, zlib fait-il mieux que l'entropie a) ? (`True` ou `False`)
 
 Dans tes notes : comment zlib peut-il descendre sous l'entropie a), qui suppose chaque caractère tiré indépendamment des autres ? Pourquoi fait-il moins bien sur le texte mélangé, qui a pourtant exactement la même distribution de caractères ?""",
@@ -718,7 +721,8 @@ print("scipy.stats.entropy([0.5, 0.5]) without base:", scipy.stats.entropy([0.5,
                                                     "c'est en nats, la base par défaut de SciPy : passe base=2": scipy.stats.entropy(list(counts_19.values()))})
 wb.record("6.19b", zlib_bits_19, decimals=1, mistakes={"tu as divisé par le nombre d'OCTETS : on demande des bits par CARACTÈRE": 8 * len(zlib.compress(holmes.encode("utf-8"), 9)) / len(holmes.encode("utf-8")),
                                                        "c'est le nombre d'octets par caractère : un octet vaut 8 bits": len(zlib.compress(holmes.encode("utf-8"), 9)) / len(holmes)})
-wb.record("6.19c", shuffled_bits_19, decimals=1)
+wb.record("6.19c", shuffled_bits_19, decimals=0, mistakes={"c'est le vrai texte (b) : on demande le texte mélangé, où zlib ne trouve plus de répétitions utiles": round(zlib_bits_19),
+                                                              "c'est l'entropie des caractères (a), arrondie : zlib fait PLUS mal que l'entropie sur le texte mélangé": round(h_chars_19)})
 wb.record("6.19d", True)''',
        note=r"zlib descend à environ 3,1 bits par caractère, sous l'entropie des caractères pris un par un "
             r"(4,49) : il repère les suites déjà vues (des mots entiers, « Sherlock Holmes », « said he ») et les "
@@ -727,8 +731,9 @@ wb.record("6.19d", True)''',
             r"distribution de caractères, mais plus aucune répétition : zlib n'a plus rien d'utile à exploiter. "
             r"Il passe même au-dessus de l'entropie : il code encore de courtes répétitions dues au hasard, qui "
             r"coûtent plus cher que les caractères qu'elles remplacent ; il code des octets UTF-8 (575 794 octets "
-            r"pour 562 203 caractères), et des longueurs de mots de code entières. Les valeurs de zlib peuvent "
-            r"varier très légèrement d'une version de la bibliothèque à l'autre : d'où la seule décimale."),
+            r"pour 562 203 caractères), et des longueurs de mots de code entières. Les valeurs de zlib varient "
+            r"un peu d'une version de la bibliothèque à l'autre (zlib-ng donne 5,18 sur le texte mélangé, zlib "
+            r"5,11) : d'où la seule décimale en b) et l'unité en c)."),
 ])
 
 
@@ -1008,7 +1013,12 @@ EXPERIMENT_25 = r'''with wb.attempt("6.25"):
     print("bits per letter        code of Holmes   code of Verne")
     for text_name in texts_25:
         print(f"{text_name:6s} letters      {rates_25[(text_name, 'Holmes')]:12.4f}   {rates_25[(text_name, 'Verne')]:12.4f}")
-    print(f"your predictions: a) {prediction_6_25a}   b) {prediction_6_25b}   c) {prediction_6_25c}   d) {prediction_6_25d}")
+    extra_25 = rates_25[("Verne", "Holmes")] - rates_25[("Verne", "Verne")]
+    extra_back_25 = rates_25[("Holmes", "Verne")] - rates_25[("Holmes", "Holmes")]
+    wb.check("6.25a", prediction_6_25a)
+    wb.check("6.25b", prediction_6_25b)
+    wb.check("6.25c", prediction_6_25c)
+    wb.check("6.25d", prediction_6_25d)
     wb.check("6.25e", rates_25[("Verne", "Holmes")], computed=True)
     wb.check("6.25f", rates_25[("Verne", "Holmes")] - rates_25[("Verne", "Verne")], computed=True)'''
 
@@ -1095,8 +1105,8 @@ Dans tes notes : quelles lettres ont les mots de code les plus courts, et les pl
 
     Ex("6.24", "🔬", 3, 30, "Compresser Holmes : code fixe, Morse, Huffman et entropie",
        "comparer le coût d'un même texte avec un code fixe, le Morse, le code de Huffman et la borne de l'entropie.",
-       "Ex 6.23 · Ex 6.4 · fiche §6.6, §6.7 · livre §6.6", thread="Holmes", tracks="M, C",
-       body=r"""Toutes les lettres a–z de Holmes, dans l'ordre, sans espaces ni ponctuation (`holmes_letters_24`, comme le livre avec *Treasure Island*), envoyées de plusieurs façons. Le code fixe coûte 5 symboles par lettre.
+       "Ex 6.23 · Ex 6.4 · fiche §6.6, §6.7", thread="Holmes", tracks="M, C",
+       body=r"""Toutes les lettres a–z de Holmes, dans l'ordre, sans espaces ni ponctuation (`holmes_letters_24`), envoyées de plusieurs façons. Le code fixe coûte 5 symboles par lettre.
 a) `morse_24` : le nombre moyen de points et de traits par lettre avec le Morse (`MORSE`, fourni) (4 décimales) ;
 b) `morse_total_24` : le nombre total de symboles en Morse pour tout le texte, en comptant un silence entre deux lettres qui se suivent (✏️ 6.4 d) ;
 c) `huffman_24` : le nombre moyen de bits par lettre avec le code de Huffman construit sur les lettres de Holmes : encode tout le texte avec tes fonctions et divise la longueur par le nombre de lettres (4 décimales) ;
@@ -1144,7 +1154,7 @@ wb.record("6.24f", True)''',
             r"points et traits par lettre), sous l'entropie ! Ce n'est pas une contradiction : il utilise un "
             r"**troisième** symbole, le silence, sans lequel on ne peut pas le lire. Un symbole parmi trois porte "
             r"jusqu'à $\log_2 3 \approx 1{,}58$ bit : 3,55 symboles par lettre valent jusqu'à 5,6 bits. Comparer des "
-            r"points et des traits à des bits, comme le fait le livre, avantage le Morse."),
+            r"points et des traits à des bits avantage le Morse."),
 
     Ex("6.25", "🔮", 3, 30, "Le code de Huffman de Holmes pour envoyer Verne",
        "prévoir puis mesurer ce que coûte un code de Huffman fait pour une autre langue, et le relier à la KL.",
@@ -1155,23 +1165,25 @@ b) `prediction_6_25b` : coûte-t-il plus de 5 bits par lettre, le prix du code f
 c) `prediction_6_25c` : le surcoût par lettre est le plus proche de quelle valeur : 0,02, 0,2 ou 2 bits ?
 d) `prediction_6_25d` : dans l'autre sens (Holmes avec le code de Verne), le surcoût est-il plus grand ? (`True` ou `False`)
 
-Écris ton hypothèse (cellule 📝), puis tes quatre prédictions. Ensuite seulement, exécute l'**Expérience** : elle encode les deux textes avec les deux codes, avec tes fonctions, et vérifie e) le nombre de bits par lettre de Verne avec le code de Holmes et f) le surcoût par rapport au code de Verne.
+Écris ton hypothèse (cellule 📝), puis tes quatre prédictions. Ensuite seulement, exécute la cellule de vérification : c'est l'**expérience**. Elle encode les deux textes avec les deux codes, avec tes fonctions, compare chaque prédiction à ce qu'elle a mesuré, et vérifie e) le nombre de bits par lettre de Verne avec le code de Holmes et f) le surcoût par rapport au code de Verne.
 
 Dans tes notes : compare f) à $\mathrm{KL}(\text{Verne} \,\|\, \text{Holmes})$ de 6.18 c). Pourquoi ne sont-ils pas exactement égaux ?""",
        todo=r'''prediction_6_25a = ...   # a) True or False
 prediction_6_25b = ...   # b) True or False
 prediction_6_25c = ...   # c) 0.02, 0.2 or 2
 prediction_6_25d = ...   # d) True or False''',
-       check=r'''wb.check("6.25a", prediction_6_25a)
-wb.check("6.25b", prediction_6_25b)
-wb.check("6.25c", prediction_6_25c)
-wb.check("6.25d", prediction_6_25d)''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("check", RELOAD + guarded(EXPERIMENT_25, ["prediction_6_25a", "prediction_6_25b", "prediction_6_25c",
-                                                         "prediction_6_25d"],
-                                         "✍️ Écris d'abord tes quatre prédictions dans la cellule du dessus."))],
+       check=RELOAD + guarded(EXPERIMENT_25, ["prediction_6_25a", "prediction_6_25b", "prediction_6_25c",
+                                              "prediction_6_25d"],
+                              "⏳ Ex 6.25 : écris d'abord tes quatre prédictions dans la cellule du dessus, puis relance "
+                              "cette cellule : elle est l'expérience.",
+                              measured={"prediction_6_25a": ("extra_25 > 0", None, "label='plus cher avec le code de Holmes'"),
+                                        "prediction_6_25b": ("rates_25[('Verne', 'Holmes')] > 5", None, "label='plus de 5 bits par lettre'"),
+                                        "prediction_6_25c": ("extra_25", "min([0.02, 0.2, 2], key=lambda c: abs(np.log(c) - np.log(extra_25)))", "unit='bit', digits=3"),
+                                        "prediction_6_25d": ("extra_back_25 > extra_25", None, "label='surcoût plus grand dans l\\'autre sens'")}),
        solution=r'''prediction_6_25a, prediction_6_25b, prediction_6_25c, prediction_6_25d = True, False, 0.2, True
 ''' + EXPERIMENT_25.replace('with wb.attempt("6.25"):\n', "if True:\n").replace(
+           '    wb.check("6.25a", prediction_6_25a)\n    wb.check("6.25b", prediction_6_25b)\n'
+           '    wb.check("6.25c", prediction_6_25c)\n    wb.check("6.25d", prediction_6_25d)\n'
            '    wb.check("6.25e", rates_25[("Verne", "Holmes")], computed=True)\n'
            '    wb.check("6.25f", rates_25[("Verne", "Holmes")] - rates_25[("Verne", "Verne")], computed=True)', ""),
        record=r'''wb.record("6.25a", True)
@@ -1190,7 +1202,7 @@ wb.record("6.25f", rates_25[("Verne", "Holmes")] - rates_25[("Verne", "Verne")],
 
     Ex("6.26", "🔬", 3, 40, "Le contexte local réduit la surprise : les bigrammes",
        "mesurer combien de bits par lettre fait gagner la connaissance de la lettre précédente, sur des données non vues.",
-       "Ex 6.22 · fiche §6.2, au-delà du livre (2) (🧮 entropie conditionnelle) · livre §6.2.2", thread="Holmes/Verne",
+       "Ex 6.22 · fiche §6.2, au-delà du livre (2) (🧮 entropie conditionnelle)", thread="Holmes/Verne",
        tracks="M, C",
        body=r"""Un modèle **unigramme** donne à chaque lettre sa fréquence, la même quelle que soit la lettre d'avant. Un modèle **bigramme** prédit une lettre **sachant la précédente** : c'est le contexte local du §6.2.2 (fiche, 🧮 entropie conditionnelle). On apprend les deux sur la première moitié des lettres de Holmes (`train_26`) et on les juge sur la seconde (`test_26`), comme on évalue un modèle sur des données qu'il n'a pas vues (ch. 8).
 1. Le modèle unigramme : la distribution `char_distribution(train_26, alphabet=LETTERS, smoothing=1)`.
@@ -1252,7 +1264,7 @@ wb.record("6.26d", bi_verne_26, decimals=4, mistakes={"c'est le modèle UNIGRAMM
     Ex("6.27", "🏆", 3, 60, "Passer sous la barre de Huffman lettre à lettre",
        "dépasser le code de Huffman des lettres en codant des blocs de lettres, sur des données que le code n'a pas vues.",
        "Ex 6.24 · Ex 6.26 · fiche §6.6, au-delà du livre (2)", thread="Holmes", tracks="C",
-       body=r"""Le livre s'arrête au code de Huffman des **lettres**. Le contexte local (6.26) permet de faire mieux : coder des **blocs** de lettres. Les règles :
+       body=r"""Le code de Huffman des **lettres** n'est pas la fin de l'histoire. Le contexte local (6.26) permet de faire mieux : coder des **blocs** de lettres. Les règles :
 - le code est construit sur la première moitié des lettres de Holmes (`TRAIN_27`), et l'on envoie la seconde (`TEST_27`) : l'émetteur et le récepteur partagent la première moitié, comme un contexte global ;
 - tu écris `split_27(letters)`, qui découpe une chaîne de lettres en une liste de blocs de 1 à 8 lettres dont la concaténation redonne exactement la chaîne, et `model_27(train_blocks)`, qui renvoie `(symbols, probs)` : la distribution à partir de laquelle `huffman_code` construit le code. `model_27` ne reçoit **que** les blocs de la première moitié ; ni `model_27` ni `split_27` ne lisent `TEST_27` (ou le texte de Holmes) ;
 - chaque bloc de la seconde moitié doit avoir un mot de code : ton modèle doit donner une probabilité non nulle à tout bloc qui peut apparaître (lissage de Laplace, 6.17), y compris un bloc plus court à la fin du texte ;
@@ -1295,25 +1307,110 @@ print(f"letter by letter: {baseline_27[0]:.4f} bits per letter")
             r"arithmétique (fiche, 🕰️ « prédire, c'est compresser »)."),
 ])
 
+
+# ---------------------------------------------------------------------------
+# Manipulations (wb.widgets): provided cells, never graded (AMÉLIORATIONS §2.7)
+# ---------------------------------------------------------------------------
+WIDGET_COIN_MD = ("**À manipuler : l'entropie d'une pièce** (fiche §6.7, avant 6.12). Fais glisser `p_pile` de 0,01 à 0,99 : "
+                  "les deux barres sont les probabilités des faces, le nombre écrit au-dessus de chacune est sa surprise "
+                  "−log₂ p, et la ligne du bas, la moyenne pondérée, est l'entropie en bits par lancer ; le point orange se "
+                  "déplace sur la courbe grise H(p). Regarde où la moyenne est la plus haute, et ce qui arrive à la surprise "
+                  "de la face rare quand p s'approche de 0 : énorme, mais presque jamais payée. (Sans interface, la cellule "
+                  "affiche quatre valeurs de `p_pile`.)")
+
+WIDGET_COIN = r'''from wb import widgets as wbw
+
+grid_coin = np.linspace(0.001, 0.999, 400)
+curve_coin = -(grid_coin * np.log2(grid_coin) + (1 - grid_coin) * np.log2(1 - grid_coin))
+
+
+def draw_coin(ax, p_pile=0.8):
+    """The two faces of a coin: probabilities as bars, surprise of each face, the entropy as their mean, and the
+    current point on the curve H(p) drawn at the right of the same axes."""
+    probs = np.array([p_pile, 1 - p_pile])
+    surprises = -np.log2(probs)
+    entropy_bits = float(np.sum(probs * surprises))
+    ax.bar([0, 1], probs, width=0.55, color=["C0", "C1"])
+    for x, prob, bits in zip([0, 1], probs, surprises):
+        ax.text(x, prob + 0.03, f"{bits:.2f} bits", ha="center", fontsize=9)
+    ax.text(1.5, 1.33, f"H = {p_pile:.2f} × {surprises[0]:.2f} + {1 - p_pile:.2f} × {surprises[1]:.2f}", ha="center",
+            fontsize=9, color="0.3")
+    ax.text(1.5, 1.18, f"= {entropy_bits:.3f} bit par lancer", ha="center", fontsize=11, weight="bold")
+    curve_x = 1.9 + 1.5 * grid_coin                           # the curve H(p), at the right of the bars
+    ax.plot(curve_x, curve_coin, color="0.55", lw=1.5)
+    ax.plot([1.9 + 1.5 * p_pile], [entropy_bits], "o", color="C1", ms=8)
+    ax.plot([1.9, 3.4], [0, 0], color="0.55", lw=0.8)
+    ax.text(2.65, -0.1, "p_pile de 0 à 1 →", ha="center", fontsize=8, color="0.4")
+    ax.text(1.85, 1.04, "H(p)", ha="right", fontsize=8, color="0.4")
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels([f"pile\np = {p_pile:.2f}", f"face\np = {1 - p_pile:.2f}"])
+    ax.set(xlim=(-0.5, 3.5), ylim=(-0.18, 1.45), ylabel="probability")
+
+
+wbw.explore(draw_coin, p_pile=(0.01, 0.99, 0.01), grid={"p_pile": [0.05, 0.25, 0.5, 0.9]})
+plt.show()'''
+
+WIDGET_CODE_MD = ("**À manipuler : le coût du mauvais code** (fiche §6.8 et §6.9, avant 6.16). Les données suivent `p` (les "
+                  "barres bleues, fixes : le temps de la ville sèche de la fiche). Le code est fait pour `q` (orange) : "
+                  "`q_sec` fixe la probabilité que le code donne au jour « sec », le reste se répartit entre les trois "
+                  "autres issues selon la ville pluvieuse. Lis sous la figure H(p), H(p, q) et le surcoût KL(p ‖ q) : "
+                  "cherche le réglage qui annule le surcoût, puis coche `echange` pour inverser les rôles (q devient les "
+                  "données, p le code) et compare les deux KL. (Sans interface, la cellule affiche quatre valeurs de `q_sec`.)")
+
+WIDGET_CODE = r'''P_DRY = np.array([0.8, 0.15, 0.04, 0.01])          # the data: the weather of a dry town (fiche §6.8)
+RAINY_REST = np.array([0.3, 0.25, 0.15])             # how the rainy town shares bruine / averse / orage
+WEATHER = ["sec", "bruine", "averse", "orage"]
+
+
+def draw_code(ax, q_sec=0.3, echange=False):
+    """Data p (fixed) sent with a code made for q; H(p), H(p, q) and KL(p || q) written under the bars."""
+    q = np.concatenate([[q_sec], (1 - q_sec) * RAINY_REST / RAINY_REST.sum()])
+    data, code = (q, P_DRY) if echange else (P_DRY, q)
+    h = float(-np.sum(data * np.log2(data)))
+    h_cross = float(-np.sum(data * np.log2(code)))
+    x = np.arange(4)
+    ax.bar(x - 0.2, data, width=0.4, color="C0", label="données p" if not echange else "données (= q)")
+    ax.bar(x + 0.2, code, width=0.4, color="C1", label="code q" if not echange else "code (= p)")
+    for xi, d, c in zip(x, data, code):
+        ax.text(xi + 0.2, c + 0.02, f"{-np.log2(c):.1f} b", ha="center", fontsize=8, color="C1")
+    ax.set_xticks(x)
+    ax.set_xticklabels(WEATHER)
+    ax.set(ylim=(0, 1.22), ylabel="probability")
+    ax.text(0.02, 0.96, f"H(données) = {h:.3f}   H(données, code) = {h_cross:.3f}", transform=ax.transAxes,
+            fontsize=8, color="0.3", va="top")
+    ax.text(0.02, 0.86, f"surcoût KL = {h_cross - h:.3f} bit par jour", transform=ax.transAxes, fontsize=9.5,
+            weight="bold", va="top")
+    ax.legend(loc="center right", fontsize=7.5)
+
+
+wbw.explore(draw_code, q_sec=(0.05, 0.95, 0.01), echange=bool, vary="q_sec", grid={"q_sec": [0.1, 0.3, 0.6, 0.8]})
+plt.show()'''
+
+
+def insert_widget(cells: list, index: int, text: str, code_text: str) -> list:
+    """The two cells of a manipulation (Markdown, then code) spliced into a part at `index`."""
+    return cells[:index] + [md(text), code(code_text)] + cells[index:]
+
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
     rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 6.1 à 6.6 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |"]
+            "| 0 | 6.1 à 6.6 | vérifier tes exercices papier ✏️ (en fin de notebook) | ✏️ | ★ à ★★ | |"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             title = ex.title.replace("|", "\\|")          # a "|" in a title must not split the table row
             rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
     if kind == "exercise":
         title = "# 6 · Théorie de l'information — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
+        how = ("Chaque exercice de code : un énoncé, une cellule à "
                "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
                "(`wb.check`, ou les tests de ta librairie `mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « dans tes notes » qui n'ont pas de "
                "cellule 📝 se notent dans la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. "
-               "Bloqué 15 minutes ? `04_indices.md`.\n\n"
+               "Bloqué 15 minutes ? `04_indices.md`. La **partie 0** (tes réponses papier à reporter) est en fin de "
+               "notebook. Deux cellules **à manipuler** (curseurs, avant 6.12 et 6.16) ne sont pas notées.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch06_information/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 6`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -1353,13 +1450,29 @@ def footer_cells(kind: str) -> list:
                "rétropropage.")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the paper answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith("**Ex 6.") and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
-        cells += part_cells(part, kind)
+        part_cells_ = part_cells(part, kind)
+        if part is PART_A:                       # intro, given, then the coin before 6.12
+            part_cells_ = insert_widget(part_cells_, 2, WIDGET_COIN_MD, WIDGET_COIN)
+        elif part is PART_B:                     # intro, then the bad code before 6.16
+            part_cells_ = insert_widget(part_cells_, 1, WIDGET_CODE_MD, WIDGET_CODE)
+        cells += part_cells_
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

@@ -130,13 +130,13 @@ Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_soluti
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 6.R1 — Ch. 5 : un pas de descente de gradient à la main 🔁 ★ ⏱️ 5 min
+### 6.R1 — Ch. 5 : le pas de descente n'est pas un pas fixe 🔁 ★ ⏱️ 5 min
 *Ch. 5 (§5.3, §5.4) · parcours R, M*
 
-Soit $f(w) = (w - 3)^2 + 1$. On part de $w_0 = 0$ avec un learning rate $\eta = 0{,}1$.
+Soit $f(w) = (w - 3)^2 + 1$. On part de $w_0 = 0$ avec un learning rate $\eta = 0{,}1$. Un camarade affirme : « avec $\eta = 0{,}1$, $w$ avance de 0,1 à chaque pas ».
 1. Calcule $f'(w)$, puis $f'(0)$.
-2. Fais un pas de descente : que vaut $w_1$ ? Compare $f(w_0)$ et $f(w_1)$.
-3. Fais deux pas de plus : $w_2$ et $w_3$. De quel facteur la distance au minimum est-elle multipliée à chaque pas ?
+2. Fais un pas de descente : que vaut $w_1$ ? De combien $w$ a-t-il avancé : 0,1, ou autre chose ? Compare $f(w_0)$ et $f(w_1)$.
+3. Fais deux pas de plus : $w_2$ et $w_3$. Écris la taille des trois pas ($w_1 - w_0$, $w_2 - w_1$, $w_3 - w_2$) : le camarade a-t-il raison ? De quel facteur la distance au minimum est-elle multipliée à chaque pas, et pourquoi le pas rétrécit-il ?
 4. Quel learning rate atteint le minimum en un seul pas depuis $w_0$ ?
 5. Quand on entraîne un réseau de neurones, quelle quantité joue le rôle de $f$, et quelles quantités jouent le rôle de $w$ ?
 

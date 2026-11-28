@@ -14,46 +14,46 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_solutions.md`.
 
 ### 5.Q1 — Pourquoi dérivée et gradient sont au cœur de l'apprentissage 🧠 ⏱️ 3 min
-*Fiche §5.1 · livre §5.1 · parcours R*
+*Fiche §5.1 · parcours R*
 
 1. Que nous apprennent la dérivée et le gradient sur une courbe ou une surface ?
 2. Quand on entraîne un réseau, quelle « surface » cherche-t-on à descendre ? Quelles sont ses entrées et sa sortie ?
 3. Quel algorithme, détaillé au ch. 18, calcule le gradient pour un réseau de neurones ?
-4. Vrai ou faux : ce chapitre du livre donne les formules de calcul des dérivées.
+4. Vrai ou faux : pour suivre la pente d'une fonction sur ordinateur, il faut connaître la formule de sa dérivée.
 5. Pourquoi ne pas chercher les meilleurs poids en essayant des valeurs au hasard ?
 
 ### 5.Q2 — Une fonction, une table d'entrées et de sorties 🧠 ⏱️ 3 min
-*Fiche §5.2 · livre §5.2*
+*Fiche §5.2*
 
 1. Combien de nombres en entrée, et combien en sortie, pour une courbe ? Pour une surface ?
 2. Un modèle prédit le prix d'un appartement à partir de 8 features. Sa fonction est-elle une courbe, une surface, ou autre chose ?
 3. La loss d'un réseau à 1 million de poids, calculée sur un dataset fixé : combien d'entrées, combien de sorties ?
 4. Vrai ou faux : une fonction renvoie toujours la même sortie pour les mêmes entrées. Cite un cas, en entraînement, où l'on introduit du hasard volontairement.
-5. Pourquoi le livre parle-t-il d'une table « potentiellement infinie » ?
+5. Pourquoi peut-on voir une fonction comme une table d'entrées et de sorties « potentiellement infinie » ?
 
 ### 5.Q3 — Continue, lisse, univoque : reconnaître les courbes 🧠 ⏱️ 3 min
-*Fiche §5.2 · livre §5.2, §5.3 · parcours R, M*
+*Fiche §5.2 · parcours R, M*
 
-Pour chaque courbe, dis quelle règle du livre elle enfreint (continuité, absence de point anguleux, une seule valeur par abscisse, pas de tangente verticale), ou si elle les respecte toutes.
+Pour chaque courbe, dis quelle règle elle enfreint (continuité, absence de point anguleux, une seule valeur par abscisse, pas de tangente verticale), ou si elle les respecte toutes.
 1. La partie entière, $y = \lfloor x \rfloor$ (le plus grand entier inférieur ou égal à $x$).
 2. $y = |x - 1|$.
 3. Le cercle $x^2 + y^2 = 4$.
 4. $y = \sqrt[3]{x}$ (racine cubique), autour de $x = 0$.
 5. $y = x^2 + \sin x$.
-6. Pourquoi le livre tient-il à ces règles ? Que deviendrait l'algorithme qui suit la pente sans elles ?
+6. Pourquoi tient-on à ces règles ? Que deviendrait l'algorithme qui suit la pente sans elles ?
 
 ### 5.Q4 — Minimum local ou minimum global ? 🧠 ⏱️ 3 min
-*Fiche §5.3 · livre §5.3 · parcours R*
+*Fiche §5.3 · parcours R*
 
 1. $f(x) = \cos x$ sur tous les réels : que vaut son maximum global ? En combien de points est-il atteint ?
-2. Le livre écrit qu'il n'y a « qu'un seul » maximum global. Corrige cette phrase.
+2. On lit parfois qu'une fonction n'a « qu'un seul » maximum global. Corrige cette phrase.
 3. $f(x) = x^3$ sur tous les réels : a-t-elle un minimum global ? Un minimum local ?
 4. $f(x) = (x^2 - 4)^2$ : où sont ses minima globaux, et que valent-ils ? A-t-elle un maximum local ?
 5. Sur l'intervalle $[0 ; 3]$, $f(x) = x^2 - 2x$ : où sont son minimum global et son maximum global ?
 6. Une descente qui s'arrête dans un creux a-t-elle trouvé le minimum global ?
 
 ### 5.Q5 — Le signe de la dérivée indique le chemin 🧠 ⏱️ 3 min
-*Fiche §5.3 · livre §5.3 · parcours R, M*
+*Fiche §5.3 · parcours R, M*
 
 1. En $x = 2$, $f'(2) = -3$. Pour trouver des valeurs **plus grandes** de $f$, faut-il aller à droite ou à gauche ?
 2. Même question pour des valeurs plus petites.
@@ -63,7 +63,7 @@ Pour chaque courbe, dis quelle règle du livre elle enfreint (continuité, absen
 6. Vrai ou faux : une dérivée grande en valeur absolue signale une pente raide.
 
 ### 5.Q6 — Dérivée nulle : sommet, creux ou plateau ? 🧠 ⏱️ 3 min
-*Fiche §5.3 · livre §5.3 · parcours M*
+*Fiche §5.3 · parcours M*
 
 Les quatre fonctions suivantes ont une dérivée nulle en $x = 0$. Pour chacune : maximum, minimum, ni l'un ni l'autre (ou les deux ?)
 1. $f(x) = -x^2$.
@@ -71,10 +71,10 @@ Les quatre fonctions suivantes ont une dérivée nulle en $x = 0$. Pour chacune 
 3. $f(x) = x^3$.
 4. $f(x) = 5$ (constante).
 5. Que vaut $f''(0)$ pour chacune des trois premières ? Dans quels cas la dérivée seconde permet-elle de conclure ?
-6. Le livre appelle *plateau* tout point de pente nulle qui n'est ni un sommet ni un creux. Comment appelle-t-on, en mathématiques, un tel point isolé, comme celui de la question 3 ?
+6. On appelle parfois *plateau* tout point de pente nulle qui n'est ni un sommet ni un creux. Comment appelle-t-on, en mathématiques, un tel point isolé, comme celui de la question 3 ?
 
 ### 5.Q7 — Le gradient : une direction et une longueur 🧠 ⏱️ 3 min
-*Fiche §5.4 · livre §5.4 · parcours R, M*
+*Fiche §5.4 · parcours R, M*
 
 Soit $f(x, y) = 3x - 4y + 1$.
 1. Que vaut $\nabla f$, en tout point ?
@@ -85,7 +85,7 @@ Soit $f(x, y) = 3x - 4y + 1$.
 6. Vrai ou faux : pour descendre le plus vite, on se déplace dans le sens du gradient.
 
 ### 5.Q8 — Point selle : un gradient nul sans extremum 🧠 ⏱️ 3 min
-*Fiche §5.4 · livre §5.4 · parcours R*
+*Fiche §5.4 · parcours R*
 
 1. Qu'est-ce qu'un point selle ?
 2. $f(x, y) = y^2 - x^2$ en $(0, 0)$ : que vaut le gradient ? Que fait $f$ le long de l'axe des $x$ ? Le long de l'axe des $y$ ?
@@ -95,25 +95,25 @@ Soit $f(x, y) = 3x - 4y + 1$.
 6. Existe-t-il des points selles pour une fonction d'une seule variable ? Quel est l'équivalent le plus proche ?
 
 ### 5.Q9 — La fonction max(0, x) a un coin en 0 : est-ce grave ? 🧠 ⏱️ 3 min
-*Fiche §5.2, §5.3 · livre §5.2, §5.3 · parcours M*
+*Fiche §5.2, §5.3 · parcours M*
 
 On note $\mathrm{relu}(x) = \max(0, x)$, la fonction d'activation ReLU (ch. 17).
 1. Que vaut sa pente juste à gauche de 0 ? Juste à droite ?
-2. Quelle règle du livre ReLU enfreint-elle en 0 ?
+2. Quelle règle de régularité ReLU enfreint-elle en 0 ?
 3. Que donne la pente centrée $\frac{\mathrm{relu}(h) - \mathrm{relu}(-h)}{2h}$ en 0, pour tout $h > 0$ ?
 4. Quelle valeur PyTorch donne-t-il à la dérivée de `torch.relu` en 0, et selon quelle règle ?
 5. Ce choix compte-t-il pour l'entraînement d'un réseau ? Que répond la théorie, et qu'ont observé Bertoin et coll. (2021) ?
 6. Cite une autre fonction anguleuse utilisée en machine learning.
 
 ### 5.Q10 — Ce que fait un réseau quand il « descend le gradient » 🧠 ⏱️ 3 min
-*Fiche §5.1, §5.4 · livre §5.1, §5.4 · parcours R*
+*Fiche §5.1, §5.4 · parcours R*
 
 1. Dans l'image du paysage, quelles sont les « coordonnées » du point qui se déplace ? Quelle est son « altitude » ?
 2. Écris la mise à jour d'un poids $w$ avec le learning rate $\eta$ et la dérivée partielle $\frac{\partial L}{\partial w}$.
 3. Pourquoi n'estime-t-on pas ce gradient par des différences finies pour un réseau d'un million de poids ?
 4. Que se passe-t-il quand le gradient devient presque nul, alors que la loss est encore élevée ?
 5. Vrai ou faux : la descente de gradient garantit de trouver le minimum global de la loss.
-6. Quel chapitre du livre détaille la façon de calculer ce gradient ? Lequel compare les façons de descendre ?
+6. Quel chapitre du workbook détaille la façon de calculer ce gradient ? Lequel compare les façons de descendre ?
 
 <a id="rappels"></a>
 
@@ -160,7 +160,7 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 **Objectif :** approcher une dérivée par des sécantes symétriques de plus en plus courtes, et comparer avec la sécante avant.
 **Prérequis :** 0B (§101.5.1) · fiche §5.3 · **Fil rouge :** synthétique · **Parcours :** R, M
 
-Soit $f(x) = \frac{1}{x}$, au point $a = 2$. La **sécante symétrique** passe par les points de la courbe d'abscisses $2 - h$ et $2 + h$ (la construction du livre, figure 5.8).
+Soit $f(x) = \frac{1}{x}$, au point $a = 2$. La **sécante symétrique** passe par les points de la courbe d'abscisses $2 - h$ et $2 + h$ (la construction de la fiche §5.3 : deux points qui glissent vers la cible).
 
 a) Sa pente pour $h = 1$ (3 décimales).
 b) Sa pente pour $h = 0{,}5$ (4 décimales).
@@ -212,7 +212,7 @@ d) Sur l'intervalle $[-2{,}5 ; 2{,}5]$, la valeur du maximum global (3 décimale
 e) L'abscisse où il est atteint.
 f) Sur l'intervalle $[-2 ; 2]$, en combien de points $f$ atteint-elle son maximum global ?
 g) L'abscisse où $f''$ s'annule (le point d'inflexion).
-h) Dresse le tableau de variations de $f$ sur tous les réels. $f$ y a-t-elle un maximum global ? Applique la construction du livre (marcher à gauche, puis à droite) depuis le point de départ $x = 0{,}5$ : quels sont « son » maximum local et « son » minimum local ? (réponds dans ta copie)
+h) Dresse le tableau de variations de $f$ sur tous les réels. $f$ y a-t-elle un maximum global ? Applique la construction « marcher à gauche, puis à droite » de la fiche §5.3 depuis le point de départ $x = 0{,}5$ : quels sont « son » maximum local et « son » minimum local ? (réponds dans ta copie)
 
 ### Ex 5.5 — Point selle : x² − y² vu dans deux directions ✏️ ★★ ⏱️ 20 min
 **Objectif :** reconnaître un point selle par la courbure dans plusieurs directions, et voir ce qu'en fait la descente de gradient.
@@ -230,7 +230,7 @@ g) Trois pas depuis $(0{,}5 ; 0)$ exactement, avec le même $\eta$ : le point at
 
 ### Ex 5.6 — Pourquoi la différence centrée est plus précise (calcul exact sur x³) ∂ ★★ ⏱️ 25 min
 **Objectif :** démontrer, par un calcul exact, que l'erreur de la différence centrée est en $h^2$ et celle de la différence avant en $h$.
-**Prérequis :** Ex 5.1 · fiche, au-delà du livre (1) · **Parcours :** M
+**Prérequis :** Ex 5.1 · fiche, « Calculer une dérivée sur ordinateur » · **Parcours :** M
 
 Soit $f(x) = x^3$ et un point $a$ ; $f'(a) = 3a^2$. On note $D_+(h) = \frac{f(a + h) - f(a)}{h}$ (avant), $D_-(h) = \frac{f(a) - f(a - h)}{h}$ (arrière) et $D_0(h) = \frac{f(a + h) - f(a - h)}{2h}$ (centrée).
 1. Développe $(a + h)^3$ et $(a - h)^3$.
@@ -258,7 +258,7 @@ Soit $f(x, y) = (a - x)^2 + b\,(y - x^2)^2$, avec $a$ et $b > 0$ des constantes.
 ## 🗣️ 🧮 📄 Réflexion
 
 ### Ex 5.8 — Le gradient expliqué avec de l'eau sur un drap 🗣️ ★ ⏱️ 10 min
-**Objectif :** expliquer le gradient et la descente de gradient à un débutant, avec l'image du livre, et en dire les limites.
+**Objectif :** expliquer le gradient et la descente de gradient à un débutant, avec l'image du drap et de l'eau, et en dire les limites.
 **Prérequis :** fiche §5.4 · **Parcours :** R
 
 Une amie n'a jamais entendu parler de dérivées. Explique-lui ce qu'est le gradient et comment un réseau « apprend en descendant », en **cinq lignes au plus**, avec l'image du drap et de l'eau. Contraintes :
@@ -271,7 +271,7 @@ Relis-toi à voix haute, puis compare avec la réponse modèle de `05_solutions.
 
 ### Ex 5.9 — Fermi : le prix d'un gradient numérique pour un million de paramètres 🧮 ★★ ⏱️ 15 min
 **Objectif :** estimer le coût d'un gradient par différences finies pour un réseau, et le comparer à la différentiation automatique.
-**Prérequis :** Ex 5.2 · fiche §5.4 et au-delà du livre (3) · **Parcours :** M
+**Prérequis :** Ex 5.2 · fiche §5.4 et « La différentiation automatique » · **Parcours :** M
 
 Un réseau a $P = 10^6$ paramètres. Calculer sa loss sur un mini-batch de 64 exemples coûte environ $2P$ opérations par exemple (une multiplication et une addition par poids). Donne des ordres de grandeur, en justifiant chaque étape.
 1. Combien d'opérations pour **une** évaluation de la loss sur le mini-batch ?
@@ -312,7 +312,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Les réseaux de neurones ont des loss non convexes. Les minima locaux sont-ils un vrai problème en pratique ? »
 
 ### 5.E3 — Comment vérifier un gradient calculé ? 💼 ★★ ⏱️ 10 min
-*Fiche, au-delà du livre (1) à (3) · prérequis 5.15 · parcours R*
+*Fiche, les trois sections sans numéro (différences finies, arrondis, différentiation automatique) · prérequis 5.15 · parcours R*
 
 « Vous avez écrit vous-même le calcul du gradient d'une loss. Comment vérifiez-vous qu'il est juste ? »
 

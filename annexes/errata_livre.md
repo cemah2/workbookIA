@@ -9,7 +9,7 @@
 - [Chapitre 1 — Introduction au machine learning et au deep learning](#ch1) (0)
 - [Chapitre 2 — Hasard et statistiques de base](#ch2) (6)
 - [Chapitre 3 — Probabilités et mesure de la qualité](#ch3) (4)
-- [Chapitre 4 — Règle de Bayes](#ch4) (3)
+- [Chapitre 4 — Règle de Bayes](#ch4) (4)
 - [Chapitre 5 — Courbes et surfaces](#ch5) (4)
 - [Chapitre 6 — Théorie de l'information](#ch6) (6)
 - [Chapitre 7 — Classification](#ch7) (8)
@@ -75,6 +75,7 @@ Aucune coquille relevée pour l'instant.
 | §4.2.1 | *trois raccourcis* | (1) Le nom « fréquentiste » vient de la définition de la probabilité comme **fréquence** à long terme, et non de « la valeur la plus fréquente parmi les mesures » (§4.2.1). Pour estimer une grandeur à partir de mesures bruitées, un fréquentiste prend d'ailleurs souvent leur **moyenne**, pas leur mode. (2) Un bayésien n'a pas besoin de nier l'existence d'une vraie valeur (§4.2.2) : sa distribution décrit son incertitude sur elle. (3) Le livre ajoute que l'approche bayésienne suivrait naturellement une grandeur qui change avec le temps. Ce n'est vrai que si le modèle **prévoit** ce changement. Avec la boucle du §4.6 et un biais supposé fixe, le posterior se resserre lancer après lancer et réagit de moins en moins à un changement : après 2 000 lancers, il faut des centaines de nouveaux lancers pour le déplacer nettement. | ch. 4, « 4.2 · Fréquentiste et bayésien : deux façons de penser les probabilités » |
 | fig. 4.17 | *une coquille* | Une phrase du §4.5 parle des « 100 planètes avec de la vie ». Le reste du texte, la légende de la figure 4.17 et les calculs du livre en comptent bien 101 (100 détectées et 1 manquée) : le recall vaut $\frac{100}{101}$. | ch. 4, « 4.5 · Trouver la vie ailleurs : Bayes et la matrice de confusion » |
 | §4.7 | *une incohérence* | Au §4.7, le texte décrit l'hypothèse n° 1 comme une pièce de biais 0,2 (vraisemblances 0,2 et 0,8), alors que la grille annoncée, et les figures 4.30 et 4.31, utilisent 0,25. C'est 0,25 qui compte. | ch. 4, « 4.7 · Plusieurs hypothèses » |
+| §4.7 | renvoi au « ch. 3 » pour la fonction de masse (pmf) | La fonction de masse d'une loi discrète est introduite au ch. 2 (§2.2) ; le ch. 3 porte sur les probabilités conditionnelles et la matrice de confusion. | ch. 4, « 4.7 · Plusieurs hypothèses » |
 
 <a id="ch5"></a>
 

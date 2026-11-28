@@ -14,9 +14,9 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_solutions.md`.
 
 ### 4.Q1 — Deux écoles pour une même probabilité 🧠 ⏱️ 3 min
-*Fiche §4.1, §4.2 · livre §4.1, §4.2 · parcours R*
+*Fiche §4.1, §4.2· parcours R*
 
-1. D'après la fiche (§4.1), quel atout de l'approche bayésienne la rend utile en machine learning ? Illustre-le par un exemple de ton choix, qui n'est pas dans le livre.
+1. D'après la fiche (§4.1), quel atout de l'approche bayésienne la rend utile en machine learning ? Illustre-le par un exemple de ton choix, autre que ceux de la fiche.
 2. Donne, en une phrase, la définition fréquentiste d'une probabilité.
 3. Donne, en une phrase, la définition bayésienne.
 4. « La probabilité que le biais de cette pièce dépasse 0,6 vaut 0,2. » Laquelle des deux écoles peut écrire cette phrase ? Pourquoi l'autre la refuse-t-elle ?
@@ -44,7 +44,7 @@ Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_soluti
 6. Vrai ou faux : avec la boucle du §4.6 et un modèle où la grandeur est fixe, l'approche bayésienne suit sans effort une grandeur qui change avec le temps.
 
 ### 4.Q4 — Biais d'une pièce : le vocabulaire 🧠 ⏱️ 3 min
-*Fiche §4.3 · livre §4.3*
+*Fiche §4.3*
 
 1. Qu'appelle-t-on le biais d'une pièce ?
 2. Une pièce a un biais de 0,15. Combien de faces attends-tu en moyenne sur 200 lancers ?
@@ -54,7 +54,7 @@ Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_soluti
 6. Quelle loi du ch. 2 décrit un seul lancer d'une pièce de biais $\theta$ ?
 
 ### 4.Q5 — Une seule face change déjà le verdict 🧠 ⏱️ 3 min
-*Fiche §4.4 · livre §4.4 · parcours R*
+*Fiche §4.4· parcours R*
 
 Deux pièces d'aspect identique : l'une équilibrée, l'autre de biais 0,8. Tu en prends une au hasard (une chance sur deux) et tu la lances une fois : face.
 1. Sans calcul : après cette face, laquelle des deux pièces est la plus probable ?
@@ -65,7 +65,7 @@ Deux pièces d'aspect identique : l'une équilibrée, l'autre de biais 0,8. Tu e
 6. Vrai ou faux : après une seule face, on est sûr d'avoir la pièce truquée.
 
 ### 4.Q6 — Prior, vraisemblance, évidence, posterior : qui est qui ? 🧠 ⏱️ 3 min
-*Fiche §4.4.1, §4.4.2 · livre §4.4.1, §4.4.2 · parcours R, M*
+*Fiche §4.4.1, §4.4.2· parcours R, M*
 
 Un détecteur de fumée sonne. On note $F$ l'hypothèse « il y a un feu » et $S$ l'observation « le détecteur sonne ».
 1. Que représente $P(F)$ ? Quel est son nom dans la règle de Bayes ?
@@ -76,7 +76,7 @@ Un détecteur de fumée sonne. On note $F$ l'hypothèse « il y a un feu » et $
 6. Pourquoi le mot « évidence » est-il un faux ami ?
 
 ### 4.Q7 — La vraisemblance n'a pas à sommer à 1 🧠 ⏱️ 3 min
-*Fiche §4.4.2, §4.7 · livre §4.4.2, §4.7 · parcours M*
+*Fiche §4.4.2, §4.7· parcours M*
 
 Trois hypothèses sur le biais d'une pièce : 0,2 ; 0,5 et 0,9.
 1. Écris les trois vraisemblances de l'observation « face ». Que vaut leur somme ?
@@ -87,17 +87,18 @@ Trois hypothèses sur le biais d'une pièce : 0,2 ; 0,5 et 0,9.
 6. Quel terme de la règle de Bayes « répare » le fait que les vraisemblances ne somment pas à 1 ?
 
 ### 4.Q8 — Sonde spatiale : ne pas inverser la condition 🧠 ⏱️ 3 min
-*Fiche §4.5 · livre §4.5 · parcours R*
+*Fiche §4.5 · parcours R*
 
-1. La sonde du livre détecte la vie sur 100 des 101 planètes habitées de son test. Quelle probabilité conditionnelle cela mesure-t-il ? Comment s'appelle-t-elle au ch. 3 ?
+Un vaisseau cherche des planètes à exploiter, sans jamais toucher à une planète habitée ; sa sonde a été testée sur 1 000 planètes connues, dont 101 habitées.
+1. La sonde détecte la vie sur 100 des 101 planètes habitées de son test. Quelle probabilité conditionnelle cela mesure-t-il ? Comment s'appelle-t-elle au ch. 3 ?
 2. Le capitaine veut connaître $P(\text{vie} \mid \text{détecté})$. Comment s'appelle-t-elle au ch. 3 ?
 3. Quel ingrédient faut-il en plus pour passer de l'une à l'autre ?
-4. Le livre trouve $P(\text{vie} \mid \text{rien détecté}) \approx 0{,}001$. Est-ce le taux de faux négatifs (FNR) de la sonde ? Que vaut ce FNR, et quel nom porte $P(\text{vie} \mid \text{rien détecté})$ au ch. 3 ?
+4. Avec un prior de 10 % de planètes habitées, on trouve $P(\text{vie} \mid \text{rien détecté}) \approx 0{,}001$. Est-ce le taux de faux négatifs (FNR) de la sonde ? Que vaut ce FNR, et quel nom porte $P(\text{vie} \mid \text{rien détecté})$ au ch. 3 ?
 5. Pourquoi $P(\text{vie} \mid \text{détecté})$, environ 0,77, est-elle bien plus loin de 1 que $P(\text{pas de vie} \mid \text{rien détecté})$ ?
 6. Que deviendrait $P(\text{vie} \mid \text{détecté})$ dans une région où presque aucune planète n'est habitée ?
 
 ### 4.Q9 — La boucle posterior → prior 🧠 ⏱️ 3 min
-*Fiche §4.6, §4.6.1 · livre §4.6, §4.6.1 · parcours R*
+*Fiche §4.6, §4.6.1· parcours R*
 
 1. Pourquoi le posterior d'une observation peut-il servir de prior pour la suivante ?
 2. Quelle hypothèse sur les observations faut-il pour que la boucle soit correcte ?
@@ -107,7 +108,7 @@ Trois hypothèses sur le biais d'une pièce : 0,2 ; 0,5 et 0,9.
 6. Pour 1 000 lancers d'une pièce, faut-il faire 1 000 tours de boucle ? Que suffit-il de connaître ?
 
 ### 4.Q10 — Plus de lancers, plus de certitude ? 🧠 ⏱️ 3 min
-*Fiche §4.6.2, §4.7 · livre §4.6.2, §4.7 · parcours R*
+*Fiche §4.6.2, §4.7· parcours R*
 
 1. En général, que devient le posterior quand les lancers s'accumulent ?
 2. Vrai ou faux : avec 30 lancers, le posterior désigne toujours la bonne pièce.
@@ -236,7 +237,7 @@ g) Pourquoi les deux méthodes donnent-elles le même résultat, et pourquoi l'o
 **Objectif :** mettre à jour une distribution sur cinq hypothèses, lancer après lancer.
 **Prérequis :** Ex 4.5 · fiche §4.7 · **Fil rouge :** synthétique · **Parcours :** M
 
-L'archéologue du livre pense que les pièces très truquées sont rares. Pour une pièce de son coffre, elle retient cinq hypothèses sur le biais, $\theta \in \{0 ;\ 0{,}25 ;\ 0{,}5 ;\ 0{,}75 ;\ 1\}$, avec le prior $[0{,}1 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}2 ;\ 0{,}1]$. On lance la pièce : face, puis pile, puis face. Donne les listes dans l'ordre des $\theta$ croissants.
+L'archéologue de la fiche (§4.7) pense que les pièces très truquées sont rares. Pour une pièce de son coffre, elle retient cinq hypothèses sur le biais, $\theta \in \{0 ;\ 0{,}25 ;\ 0{,}5 ;\ 0{,}75 ;\ 1\}$, avec le prior $[0{,}1 ;\ 0{,}2 ;\ 0{,}4 ;\ 0{,}2 ;\ 0{,}1]$. On lance la pièce : face, puis pile, puis face. Donne les listes dans l'ordre des $\theta$ croissants.
 
 a) Le posterior après la première face (liste, 2 décimales).
 b) Le posterior après face puis pile (liste, 3 décimales).

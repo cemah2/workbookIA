@@ -387,7 +387,7 @@ mean_22 = posterior_22.mean()                                # 14 / 22
 p_above_half_22 = posterior_22.sf(0.5)                       # 1 - cdf(0.5)
 interval_22 = list(posterior_22.interval(0.95))              # equal tails: ppf(0.025), ppf(0.975)
 ```
-**Pourquoi** : le prior uniforme est $\mathrm{Beta}(1, 1)$ ; chaque face ajoute 1 à $a$ et chaque pile 1 à $b$. La moyenne $\frac{14}{22}$ est tirée vers 0,5 par rapport au mode $\frac{13}{20} = 0{,}65$ : le prior uniforme compte comme une face et une pile « fictives » (règle de succession de Laplace). La grille de 1 001 points donne exactement la densité Beta normalisée, à $10^{-17}$ près : la loi Beta est la limite continue des figures du livre.
+**Pourquoi** : le prior uniforme est $\mathrm{Beta}(1, 1)$ ; chaque face ajoute 1 à $a$ et chaque pile 1 à $b$. La moyenne $\frac{14}{22}$ est tirée vers 0,5 par rapport au mode $\frac{13}{20} = 0{,}65$ : le prior uniforme compte comme une face et une pile « fictives » (règle de succession de Laplace). La grille de 1 001 points donne exactement la densité Beta normalisée, à $10^{-17}$ près : la loi Beta est la limite continue de la grille d'hypothèses.
 **Erreurs fréquentes** : prendre $\mathrm{Beta}(13, 7)$ (sans le prior) ; utiliser `cdf(0.5)`, qui donne la probabilité à gauche (0,095) ; prendre `pdf(0.5)` pour une probabilité.
 **Variante** : avec un prior $\mathrm{Beta}(10, 10)$ (« la pièce est probablement presque équilibrée »), le posterior est $\mathrm{Beta}(23, 17)$ : compare sa moyenne et son intervalle à ceux de b et d. (Moyenne $\frac{23}{40} = 0{,}575$ au lieu de 0,636 ; intervalle d'environ 0,421 à 0,722 au lieu de 0,430 à 0,819 : plus étroit, et tiré vers 0,5. Ce prior compte comme 9 faces et 9 piles fictives de plus que le prior uniforme.)
 

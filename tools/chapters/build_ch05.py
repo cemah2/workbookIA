@@ -479,6 +479,8 @@ prediction_5_12c = ...   # True or False
 prediction_5_12d = ...   # True or False''',
        solution=r'''prediction_5_12a, prediction_5_12b, prediction_5_12c, prediction_5_12d = 5, 8, True, True''',
        record=r'''wb.record("5.12a", prediction_5_12a, mistakes={"le pas le plus petit n'est pas le meilleur : en dessous d'un certain h, l'erreur d'arrondi ε/h domine et grandit": 15,
+                                                     "tout près : le meilleur pas est là où la troncature (en h²) et l'arrondi (en ε/h) se croisent ; regarde la courbe mesurée": 6,
+                                                     "tout près : un cran trop grand, la troncature en h² baisse encore d'un facteur 100 au pas suivant": 4,
                                                      "trop grand : l'erreur de troncature, en h², baisse encore beaucoup entre h = 0,1 et h = 0,001": 1,
                                                      "c'est le meilleur pas de la différence AVANT : la centrée, dont la troncature baisse en h², s'arrête plus tôt": 8})
 wb.record("5.12b", prediction_5_12b, mistakes={"le pas le plus petit n'est pas le meilleur : en dessous d'un certain h, l'erreur d'arrondi ε/h domine": 15,

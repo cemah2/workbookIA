@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 5 « Curves and Surfaces », p. 205-230 (§5.1 à §5.4) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 14 h : lecture ≈ 2,6 h (fiche ≈ 1 h à 125 mots/min, le reste pour les 26 pages du volume si tu les lis), exercices ≈ 10,8 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 6,6 h |
+| **Temps total estimé** | ≈ 14 h : lecture ≈ 2,5 h (fiche ≈ 55 min à 125 mots/min, le reste pour les 26 pages du volume si tu les lis), exercices ≈ 10,8 h, 20 flashcards ≈ 0,7 h ; parcours rapide ≈ 6,5 h |
 | **Prérequis** | 0B (dérivée, règles de dérivation, règle de la chaîne, variations, dérivées partielles, gradient, lignes de niveau, un pas de descente de gradient, norme et produit scalaire) · ch. 1 (learning rate et boucle d'entraînement, 1.16 et 1.17 ; série des taches solaires et moyenne mobile, 1.12) · ch. 2 (loi normale) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `calculus.py` : 6 fonctions (dérivées première et seconde numériques, gradient numérique, descente de gradient, extrema d'une courbe échantillonnée, nature d'un point critique), écrites dans le notebook (5.11, 5.14, 5.15, 5.18, 5.24) ; elles resservent au ch. 18 (vérifier une rétropropagation) et au ch. 19 (les optimiseurs et leurs trajectoires) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir calculer une pente et un gradient, à la main et sur ordinateur, les lire sur une courbe ou une carte, et faire descendre une fonction pas à pas en choisissant le learning rate. **Temps :** ≈ 14 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 6,6 h.
+**Objectif en une phrase :** savoir calculer une pente et un gradient, à la main et sur ordinateur, les lire sur une courbe ou une carte, et faire descendre une fonction pas à pas en choisissant le learning rate. **Temps :** ≈ 14 h, soit 6 séances de 2 h 30 ; parcours rapide ≈ 6,5 h.
 
 1. ☐ **Lis** §5.1 à §5.3 (fonctions, extrema, dérivée, suivre la pente) → quiz Q1 à Q6 et Q9, rappels R1 à R3 → papier ✏️ 5.1, 5.3, 5.4, les questions 1 à 6 de ∂ 5.6.
 2. ☐ **Notebook**, partie A (5.11 à 5.14) : tes dérivées numériques, la prédiction 🔮 5.12 **avant** de lire « Les arrondis et le choix du pas » ; puis lis cette section, fais la question 7 de ∂ 5.6, et termine la partie A.
