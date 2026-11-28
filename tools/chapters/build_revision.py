@@ -61,9 +61,15 @@ def strip_html(text: str) -> str:
 
 
 def fiche_heading(chapter_dir: Path, section: str) -> str | None:
-    """The heading line « ## 3.7 · Mesurer la qualité … » (or ###) of a section, without its ⏩ marker."""
+    """The heading line « ## 3.7 · Mesurer la qualité … » (or ###) of a section, without its ⏩ marker.
+
+    ``"2.3 > Mesurer la dispersion"`` names an unnumbered subsection: the first heading after §2.3 that starts with
+    these words (« ### Mesurer la dispersion de données : variance, écart-type, ddof »)."""
     text = (chapter_dir / "01_fiche.md").read_text(encoding="utf-8")
-    m = re.search(rf"^#{{2,4}} {re.escape(section)} · (.+?)\s*$", text, re.M)
+    number, _, title = (part.strip() for part in section.partition(">"))
+    m = re.search(rf"^#{{2,4}} {re.escape(number)} · (.+?)\s*$", text, re.M)
+    if m and title:
+        m = re.compile(rf"^#{{2,4}} {re.escape(title)}.*?\s*$", re.M).search(text, m.end())
     if not m:
         return None
     return re.sub(r"\s*⏩\s*$", "", m.group(0)).strip()
@@ -136,8 +142,11 @@ def _fiche_rel(chapter_dir: Path) -> str:
     return f"chapitres/{chapter_dir.name}/01_fiche.md"
 
 
-def _section_label(heading: str) -> str:
-    return re.sub(r"^#{2,4} ", "", heading)
+def _section_label(heading: str, section: str = "") -> str:
+    """« 3.7 · Mesurer la qualité … » ; an unnumbered subsection gets the number of its section in front."""
+    label = re.sub(r"^#{2,4} ", "", heading)
+    number = section.partition(">")[0].strip()
+    return label if not number or label.startswith(number) else f"{number} · {label}"
 
 
 def revision_cells(bank: dict, root: Path = ROOT) -> tuple[list, list]:
@@ -177,10 +186,10 @@ répondu. Chaque question renvoie à la section de la fiche et à la carte ou au
         chapter_dir = find_chapter_dir(q["chapter"], root / "chapitres")
         heading = fiche_heading(chapter_dir, q["section"])
         link, anchor = _fiche_link(chapter_dir, heading)
-        label = _section_label(heading)
+        label = _section_label(heading, q["section"])
         pointer = f"[fiche ch. {q['chapter']}, §{label}]({link}#{anchor})"
         var = f"answer_{number}" if q["kind"] == "value" else f"knew_{number}"
-        header = f"#### {q['id']} · ch. {q['chapter']}, §{q['section']}"
+        header = f"#### {q['id']} · ch. {q['chapter']}, §{label if '>' in q['section'] else q['section']}"
         if q["kind"] == "value":
             decimals = q["decimals"]
             rounding = f" ({decimals} décimale{'s' if decimals > 1 else ''})" if decimals else " (nombre entier)"

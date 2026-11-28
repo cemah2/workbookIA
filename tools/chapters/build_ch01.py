@@ -849,7 +849,7 @@ a) `tree_train_acc` : son accuracy sur le jeu d'entraînement (`tree.score(X, y)
 b) `tree_test_acc` : son accuracy sur le jeu de test (2 décimales).
 c) `root_feature` : le nom de la feature de la **première** question de l'arbre (lis `rules`, affiché par la cellule fournie).
 d) `root_threshold` : le seuil de cette première question (1 décimale).
-e) `gain_vs_expert` : combien de manchots du jeu de test l'arbre classe-t-il correctement **en plus** des règles de la biologiste (1.15) ? (un entier)""",
+e) `gain_vs_expert` : combien de manchots du jeu de test l'arbre classe-t-il correctement **en plus** des règles de la biologiste (1.15) ? (un entier : un nombre de manchots, pas de points de pourcentage ; le jeu de test en compte 100, la différence des deux accuracy × 100)""",
        given=r'''from sklearn.tree import DecisionTreeClassifier, export_text
 
 tree = DecisionTreeClassifier(max_depth=2, random_state=0)   # hyperparameters: chosen by you
@@ -1183,6 +1183,7 @@ X_te, y_te = wb.datasets.load_mnist("test", flatten=True, normalize=True)       
 
 mlp = MLPClassifier(hidden_layer_sizes=(128,), max_iter=30, random_state=0)   # 784 -> 128 -> 10
 mlp.fit(X_tr, y_tr)                                                            # training: a few seconds
+print("(un ConvergenceWarning au-dessus est attendu : 30 passages seulement, arrêtés exprès)")
 predictions_23 = mlp.predict(X_te)''',
        todo=r'''n_params = ...        # a) weights + biases
 n_layers = ...        # b)

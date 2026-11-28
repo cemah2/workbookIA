@@ -145,8 +145,15 @@ def test_static_grids_keep_the_title_the_drawing_writes_and_compare_does_not_rep
 
     fig = wbw.explore(titled, h=[0.1, 1.0], kind=["exp"])
     assert titles(fig) == ["h = 0.1\nmesurée 0.1", "h = 1\nmesurée 1.0"]
-    fig = wbw.compare(titled, {"h": 0.5, "kind": "exp"}, {"h": 0.5, "kind": "log"}, labels=("exp", "h = 0.5 : log"))
-    assert titles(fig) == ["exp : h = 0.5\nmesurée 0.5", "h = 0.5 : log\nmesurée 0.5"]
+    fig = wbw.compare(titled, {"h": 0.5, "kind": "exp"}, {"h": 0.25, "kind": "log"}, labels=("exp", "h = 0.25 : log"))
+    assert titles(fig) == ["exp : h = 0.5\nmesurée 0.5", "h = 0.25 : log\nmesurée 0.25"]
+
+    def same_title(ax, h=0.1):
+        ax.plot([0, 1], [0, h])
+        ax.set_title("une explication fixe")
+
+    fig = wbw.explore(same_title, h=[0.1, 1.0])
+    assert titles(fig) == ["h = 0.1", "h = 1"] and fig._suptitle.get_text() == "une explication fixe"
 
 
 def test_stepper_strip_shows_the_first_steps_and_the_last():

@@ -387,6 +387,8 @@ Filtre anti-spam : $\frac{2 \times 8}{16 + 2 + 4} = \frac{16}{22} \approx 0{,}72
 
 ![Lignes de même F1, et F1 comparé à la moyenne ordinaire](figures/f1.png)
 
+*À regarder : à gauche, les lignes de même F1 sont des coudes : avec une precision de 0,2, même un recall de 1 ne donne que 0,33 ; à droite, le F1 (bleu) colle à la plus petite des deux mesures, loin de la moyenne ordinaire quand elles diffèrent.*
+
 Le **F-beta** généralise le F1 en donnant plus de poids au recall ($\beta > 1$) ou à la precision ($\beta < 1$) :
 
 $$F_\beta = \frac{(1 + \beta^2)\,P R}{\beta^2 P + R} = \frac{(1 + \beta^2)\,TP}{(1 + \beta^2)\,TP + \beta^2 FN + FP}.$$
@@ -469,6 +471,8 @@ Plus la maladie est rare, plus les faux positifs l'emportent, même avec un bon 
 
 ![Precision et NPV d'un même test selon la prévalence](figures/prevalence.png)
 
+*À regarder : le **même** test ; à 2 % de malades, sa precision tombe à 0,27 alors que sa NPV reste au-dessus de 0,99 : la prévalence pèse sur la precision, presque pas sur la NPV.*
+
 Trois conséquences pratiques :
 1. un test de dépistage positif appelle un **test de confirmation**, plus fiable (et souvent plus coûteux) ;
 2. la precision mesurée dans un hôpital, où la prévalence est élevée, ne vaut pas pour un **dépistage de masse** : recalcule-la avec la prévalence de la population visée (3.7, 3.10, 3.21) ;
@@ -537,6 +541,8 @@ La figure ci-dessous garde les mêmes lois de scores pour les positifs et les n�
 
 ![Mêmes scores, deux prévalences : courbes ROC et precision-recall](figures/roc_pr.png)
 
+*À regarder : les deux ROC se superposent (AUC 0,86 et 0,85), les deux courbes PR non (AP 0,86 et 0,18) : c'est la PR qui voit que les positifs sont rares.*
+
 > 🕰️ **Mise à jour (2026) — la courbe precision-recall** — **En 2018 :** precision et recall pour un seul seuil. · **Aujourd'hui :** quand la classe positive est rare et que la qualité des alertes compte (fraude, maladies rares, recherche d'information), la courbe precision-recall et l'average precision montrent ce que la ROC cache (Saito et Rehmsmeier, 2015). L'AP n'est pas « meilleure » en général : elle dépend de la prévalence, et McDermott et coll. (2024) réfutent sa supériorité générale sur l'AUC en cas de déséquilibre. Montre les deux courbes. · **Faut-il quand même l'apprendre ?** Oui : classe positive rare, courbe PR à côté de la ROC ; `mylearn.metrics` la programme (3.26).
 > <details><summary>En pratique, et les sources</summary>
 >
@@ -549,6 +555,8 @@ La figure ci-dessous garde les mêmes lois de scores pour les positifs et les n�
 La §3.1 présente une probabilité comme un degré de confiance. Un modèle est **calibré** (*calibrated*) si ses probabilités sont honnêtes : parmi tous les cas auxquels il donne environ 0,8, à peu près 80 % sont vraiment positifs. On le vérifie avec un **diagramme de fiabilité** (*reliability diagram*). On découpe $[0, 1]$ en intervalles de même largeur (souvent 10) ; dans chaque intervalle non vide, on place la probabilité moyenne annoncée (en abscisse) et la fréquence observée des positifs (en ordonnée). Un modèle calibré suit la diagonale.
 
 ![Diagramme de fiabilité d'un modèle calibré et d'un modèle trop sûr de lui](figures/calibration.png)
+
+*À regarder : la courbe orange est **au-dessus** de la diagonale à gauche et **en dessous** à droite : le modèle trop sûr de lui exagère dans les deux sens, ce que confirme son histogramme entassé près de 0 et de 1.*
 
 On résume par le **score de Brier** (*Brier score*), l'écart quadratique moyen entre la probabilité annoncée $p_i$ et le résultat $y_i$ (0 ou 1) :
 

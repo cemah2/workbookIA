@@ -592,7 +592,7 @@ b) `p_gentoo_given_biscoe` : $P(\text{Gentoo} \mid \text{Biscoe})$ (3 décimales
 c) `p_dream_given_chinstrap` : $P(\text{Dream} \mid \text{Chinstrap})$ (2 décimales) ;
 d) `p_adelie_and_dream` : la probabilité jointe $P(\text{Adelie}, \text{Dream})$ (3 décimales) ;
 e) `p_adelie_given_dream` : $P(\text{Adelie} \mid \text{Dream})$ (3 décimales) ;
-f) `independent_14` : l'espèce et l'île sont-elles indépendantes ? (`True` ou `False` ; justifie-le dans tes notes par un calcul, fiche §3.6) ;
+f) `independent_14` : l'espèce et l'île sont-elles indépendantes ? (`True` ou `False` ; justifie-le dans tes notes par un calcul, fiche §3.6 : compare une case **nulle** de la table au produit de ses deux marginales) ;
 g) `normalize_14` : la valeur de l'argument `normalize` de `pd.crosstab` qui donne, dans chaque **ligne** de la table, $P(\text{île} \mid \text{espèce})$ (une chaîne).
 
 Calcule b à e à partir de la table (`.loc`, sommes de lignes ou de colonnes), pas en recopiant des nombres à la main : c'est ainsi qu'on évite les fautes de frappe.""",
@@ -739,7 +739,8 @@ Puis les tests de `confusion_matrix`.""",
             "un label absent de labels lève bien une ValueError.",
             "confusion_matrix(species, expert_pred, labels=[\"Adelie\", \"Gentoo\"]) doit lever une ValueError : les "
             "Chinstrap n'ont ni ligne ni colonne.")
-    wb.plot.plot_confusion_matrix(C_15, class_names=["Adelie", "Chinstrap", "Gentoo"], title="Expert rules (1.15), 342 penguins")
+    fig, ax = plt.subplots(figsize=(4.6, 4))         # large enough to read the nine numbers (c)
+    wb.plot.plot_confusion_matrix(C_15, class_names=["Adelie", "Chinstrap", "Gentoo"], ax=ax, title="Expert rules (1.15), 342 penguins")
     plt.show()
     run_pytest_group(TEST_METRICS, "test_confusion_matrix_")
 wb.check("3.15c", gentoo_as_chinstrap)''',
@@ -747,7 +748,8 @@ wb.check("3.15c", gentoo_as_chinstrap)''',
 C_15_ordered = mylearn.metrics.confusion_matrix(species, expert_pred, labels=["Gentoo", "Chinstrap", "Adelie"])
 print(C_15, C_15_ordered, sep="\n\n")
 gentoo_as_chinstrap = int(C_15[2, 1])   # row = truth (Gentoo, 3rd label), column = prediction (Chinstrap, 2nd label)
-wb.plot.plot_confusion_matrix(C_15, class_names=["Adelie", "Chinstrap", "Gentoo"], title="Expert rules (1.15), 342 penguins")
+fig, ax = plt.subplots(figsize=(4.6, 4))
+wb.plot.plot_confusion_matrix(C_15, class_names=["Adelie", "Chinstrap", "Gentoo"], ax=ax, title="Expert rules (1.15), 342 penguins")
 plt.show()
 run_pytest_group(TEST_METRICS, "test_confusion_matrix_", impl="ref")''',
        record=r'''wb.record("3.15a", C_15)
@@ -1154,7 +1156,7 @@ wb.record("3.20c", best_cost_t, mistakes={"on prédit Gentoo quand flipper >= t 
 
 a) `precision_21` : la precision mesurée sur $n = 100\,000$ personnes, avec `rng = np.random.default_rng(21)` (4 décimales) ; par exemple avec ta fonction `classification_rates` de 3.19 (convertis d'abord les booléens en 0/1 avec `.astype(int)`), ou directement en comptant ;
 b) écris `theoretical_precision(prevalence, sensitivity, specificity)`, la precision attendue (fréquences naturelles, fiche §3.8), puis `theory_21` : ses valeurs pour une prévalence de 0,1 % et de 10 % (liste, 3 décimales) ;
-c) `half_21` : la prévalence pour laquelle la precision vaut exactement 0,5 (4 décimales) : un positif a alors autant de chances d'être malade que sain. Résous l'équation à la main, ou cherche-la sur une grille de prévalences (un pas d'au plus 0,000 01, et la prévalence dont la precision est la plus proche de 0,5) ;
+c) `half_21` : la prévalence pour laquelle la precision vaut exactement 0,5 (4 décimales) : un positif a alors autant de chances d'être malade que sain. Résous l'équation à la main (écris : vrais positifs = faux positifs, soit $0{,}99\,p = 0{,}02\,(1 - p)$), ou cherche-la sur une grille de prévalences (un pas d'au plus 0,000 01, et la prévalence dont la precision est la plus proche de 0,5) ;
 d) `double_21` : juste après le premier test (avec le même générateur, sans le recréer), fais passer un **second** test indépendant, de mêmes caractéristiques, à toute la population : `u2 = rng.random(n)`, puis la même règle qu'au point 2. Quelle est la precision parmi les personnes positives **aux deux** tests (3 décimales) ?
 
 La vérification trace la precision théorique en fonction de la prévalence, avec ton point simulé. Dans tes notes : pourquoi un second test change-t-il autant la precision ? (Le ch. 4, règle de Bayes, y reviendra.)""",

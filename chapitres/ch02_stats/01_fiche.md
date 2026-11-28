@@ -118,11 +118,15 @@ Sur de vraies données, la moyenne et la médiane racontent déjà quelque chose
 
 ![Masse et longueur de nageoire des manchots : moyenne et médiane](figures/moyenne_mediane.png)
 
+*À regarder : à gauche, la longue queue des manchots lourds tire la moyenne (trait plein) à droite de la médiane (pointillés) ; à droite, aucune des deux ne tombe sur une bosse : deux espèces mêlées, un seul nombre ne suffit pas.*
+
 ### Des comptages à une distribution de probabilité
 
 Une **distribution de probabilité** (*probability distribution*) discrète est une liste de nombres positifs ou nuls de somme 1, un par issue possible. Les comptages des manchots par île (168, 124, 52) n'en sont pas une : leur somme vaut 344. Divisés par 344 (on dit qu'on les **normalise**), ils deviennent 0,488, 0,360 et 0,151 : les probabilités qu'un manchot tiré au hasard vienne de chaque île.
 
 ![Comptages des manchots par île, puis probabilités, puis roue](figures/distribution_discrete.png)
+
+*À regarder : les trois panneaux ont les mêmes proportions ; seul l'axe change, des effectifs (344 en tout) aux probabilités (somme 1), puis aux parts de la roue.*
 
 On peut voir la distribution comme une roue de loterie dont chaque part est proportionnelle à sa probabilité : faire tourner la roue, c'est **tirer** une île.
 
@@ -344,6 +348,8 @@ L'écart-type de la distribution bootstrap estime l'**erreur type** (*standard e
 
 ![Distribution bootstrap d'une moyenne et intervalle à 95 %](figures/bootstrap.png)
 
+*À regarder : la bande verte, l'intervalle à 95 %, est centrée sur la moyenne de l'échantillon (22,0), pas sur la vraie moyenne (25) ; elle la contient, de justesse.*
+
 Sur la figure, 40 temps de trajet simulés (on connaît donc la vraie moyenne, 25 minutes, ce qui n'arrive jamais en vrai) donnent une moyenne de 22,0 minutes et un intervalle à 95 % de 19,0 à 25,2 minutes : il contient ici la vraie valeur, de justesse.
 
 > 🧮 **Rappel maths — ce que veut dire « intervalle de confiance à 95 % »** — Une fois l'intervalle calculé, la vraie valeur est dedans ou pas : il n'y a plus rien d'aléatoire. Le « 95 % » décrit la **méthode** : si l'on refaisait toute l'enquête un grand nombre de fois, en construisant chaque fois un intervalle de la même façon, environ 95 % de ces intervalles contiendraient la vraie valeur (et 5 %, soit un sur vingt, la rateraient). La phrase courante « on est confiant à 95 % que la moyenne est entre 19,0 et 25,2 » est un raccourci acceptable si on l'entend ainsi. Un intervalle est d'autant plus **large** que les données sont dispersées, que l'échantillon est petit (sa largeur diminue environ comme $\frac{1}{\sqrt{n}}$, 0B, 101.7.5) et que le niveau de confiance demandé est élevé (un intervalle à 99 % est plus large qu'un intervalle à 80 %).
@@ -368,6 +374,8 @@ Tu le programmeras en 2.22, tu compareras la taille des rééchantillons en 2.23
 Une donnée décrite par $d$ nombres est un **point** d'un espace à $d$ dimensions, chaque nombre donnant la position le long d'un axe (0B, 101.3). Un manchot décrit par ses 4 mesures est un point d'un espace à 4 dimensions ; une image de MNIST, avec ses $28 \times 28 = 784$ pixels, un point d'un espace à 784 dimensions ; une image couleur de CIFAR-10 ($32 \times 32$ pixels × 3 couleurs) un point d'un espace à 3 072 dimensions.
 
 ![Une image de MNIST et le vecteur de ses 784 pixels](figures/image_point.png)
+
+*À regarder : la même image, ses lignes mises bout à bout : pour le modèle, c'est une liste de 784 nombres, un point d'un espace à 784 dimensions.*
 
 Au-delà de trois axes, on ne dessine plus, mais on calcule : la distance entre deux images de MNIST est la formule de 0B avec 784 termes au lieu de 2, et il en va de même pour le produit scalaire et la norme.
 
@@ -438,6 +446,8 @@ En pratique : `df.cov(numeric_only=True)` et `df.corr(numeric_only=True)` en pan
 En 1973, le statisticien Francis Anscombe publie quatre petits jeux de 11 points $(x, y)$ qui ont les **mêmes** statistiques : moyenne de $x$ égale à 9, moyenne de $y$ à 7,50, mêmes variances, corrélation 0,816 et même droite de régression $y = 3 + 0{,}5\,x$. Leurs nuages n'ont pourtant rien en commun : un nuage allongé ordinaire, une courbe, une droite parfaite dérangée par un point isolé, et une colonne verticale plus un point extrême.
 
 ![Le quartet d'Anscombe](figures/anscombe.png)
+
+*À regarder : la même droite orange et le même r = 0,82 sur les quatre ; seul le I mérite une droite (II est une courbe, III une droite et un point aberrant, IV un seul point qui fait tout).*
 
 La leçon : les statistiques résument, elles ne remplacent pas un **graphique**. Avant de calculer une moyenne ou une corrélation, trace l'histogramme de chaque variable et le nuage de chaque paire de variables. Tu redessines le quartet en 2.30, tu lis l'article en 2.12 et tu fabriques ton propre jeu « mêmes statistiques, autre dessin » en 2.32.
 

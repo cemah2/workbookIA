@@ -133,7 +133,7 @@ Une autre façon de définir un extremum local part d'un point de départ : on m
 
 ### Tangente et dérivée
 
-> ✋ **Arrête-toi — la sécante de l'exponentielle** — $f(x) = e^x$ a une pente exactement égale à 1 en 0. La sécante qui passe par les points d'abscisses $-1$ et $1$ a-t-elle une pente plus grande ou plus petite que 1 ? Et celle qui passe par $-0{,}1$ et $0{,}1$ : à ton avis, à combien près de 1 ?
+> ✋ **Arrête-toi — la sécante de l'exponentielle** — $f(x) = e^x$ a une pente exactement égale à 1 en 0. La droite qui passe par les points d'abscisses $-1$ et $1$ de la courbe (une *sécante*) a-t-elle une pente plus grande ou plus petite que 1 ? Et celle qui passe par $-0{,}1$ et $0{,}1$ : à ton avis, à combien près de 1 ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -258,6 +258,8 @@ Au sommet d'une colline, au fond d'une cuvette ou sur une plaine, le plan tangen
 
 ![Les quatre sortes de points critiques](figures/points_critiques.png)
 
+*À regarder : le point orange est au même endroit sur les quatre surfaces, avec un gradient nul ; seule la forme autour décide : creux, sommet, plat, ou col qui monte dans une direction et descend dans l'autre (la selle).*
+
 Pour savoir lequel, on regarde la **courbure** autour du point, dans plusieurs directions (la dérivée seconde le long de chaque direction) : positive partout, c'est un minimum ; négative partout, un maximum ; positive dans une direction et négative dans une autre, un point selle ; nulle, on ne peut pas conclure. Il faut regarder **plusieurs** directions, pas seulement les axes. *Mini-exemple* : $f(x, y) = xy$ est nulle sur les deux axes, donc plate dans leurs directions ; mais le long de la diagonale $y = x$, elle vaut $x^2$ (elle monte), et le long de $y = -x$, elle vaut $-x^2$ (elle descend) : $(0, 0)$ est un point selle. `classify_critical_point` (5.24) regarde ainsi les axes et les diagonales : cela suffit pour $xy$, pas pour toutes les selles (variante de 5.24). L'outil complet, la matrice des dérivées secondes (la **matrice hessienne**), sera utile au ch. 19.
 
 Que fait une descente de gradient près d'un point selle ? Elle y est **attirée** le long des directions qui montent (la cuvette la ramène vers le col) et **repoussée** le long de celles qui descendent ; comme la pente y est presque nulle, elle avance à tout petits pas, et la loss semble ne plus bouger.
@@ -295,6 +297,8 @@ et la **montée de gradient** remplace le signe moins par un plus. On s'arrête 
 La fonction de **Rosenbrock**, $f(x, y) = (a - x)^2 + b\,(y - x^2)^2$, est l'exemple classique de ce problème (avec $a = 1$ et $b = 100$). Son minimum, $(a, a^2) = (1, 1)$, est au fond d'une vallée étroite et courbe (∂ 5.7) : la pente est très forte en travers de la vallée, très faible le long de son fond. La descente tombe vite dans la vallée, puis en suit le fond, à petits pas. Elle te servira de banc d'essai jusqu'au ch. 19 (🏆 5.25).
 
 ![Descente de gradient dans la vallée de Rosenbrock](figures/rosenbrock.png)
+
+*À regarder : à droite, f tombe de plus de 100 à environ 5 en quelques pas (la chute dans la vallée), puis il faut 3 000 pas pour la suivre vers (1, 1), sans l'atteindre.*
 
 > ⚠️ **Piège classique — les limites de l'image de l'eau** — L'eau coule en continu ; la descente de gradient fait des **pas** de taille finie, qui peuvent enjamber la vallée et repartir de l'autre côté (c'est l'oscillation). L'eau a de l'**inertie** et accumule de la vitesse dans une pente régulière ; la descente simple n'en a aucune. Le **momentum** du ch. 19 ajoute justement cette inertie. Enfin, l'eau ne voit que son voisinage, comme la descente : ni l'une ni l'autre ne savent où est le point le plus bas du paysage.
 

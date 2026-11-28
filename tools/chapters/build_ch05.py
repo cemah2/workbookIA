@@ -701,7 +701,7 @@ print("F =", POINTS_17["F"])'''
 ARROWS_17 = r'''fig, ax = plt.subplots(figsize=(6.5, 5.5))
 draw_map_17(ax)
 GX_17, GY_17 = np.meshgrid(np.linspace(-2, 2, 15), np.linspace(-2, 2, 15))
-ax.quiver(GX_17, GY_17, 3 * GX_17 ** 2 - 3, -3 * GY_17 ** 2 + 3, color="white")   # the gradient at each point
+ax.quiver(GX_17, GY_17, 3 * GX_17 ** 2 - 3, -3 * GY_17 ** 2 + 3, color="black", alpha=0.7)   # the gradient at each point
 ax.set_title("the gradient of g, drawn on its level lines")
 plt.show()'''
 
@@ -773,7 +773,7 @@ wb.record("5.15b", grad_W_15, decimals=4, mistakes={"tu as divisé par h au lieu
        body=r"""Un collègue a écrit son propre gradient numérique, `gradient_colleague` (cellule ci-dessous). Il l'a essayé sur des points à virgule, comme $(0{,}1 ;\ 0{,}2)$ : les valeurs sont justes. Puis il lance une descente de gradient depuis le point $(-1, 1)$, écrit sans virgule, `np.array([-1, 1])`. La cellule affiche ce que renvoie sa fonction dans les deux cas.
 
 a) `exact_16` : le vrai gradient de Rosenbrock en $(-1, 1)$ (une liste ; avec `rosenbrock_gradient`, ou à la main avec ∂ 5.7) ;
-b) `after_16` : que contient `start_16` **après** l'appel de la cellule ? (une liste de deux entiers : affiche-le) ;
+b) `after_16` : que contient `start_16` **après** l'appel de la cellule ? (une liste de deux entiers : affiche-le ; oui, il a changé, et ce n'est pas une erreur de ta part) ;
 c) `changed_16` : crée un point à virgule, `point_16 = np.array([0.1, 0.2])`, et appelle **une fois** `gradient_colleague(rosenbrock, point_16)`. Combien de ses deux coordonnées ont changé ? (un entier ; compare-les aux valeurs d'origine avec `==` : `print` arrondit l'affichage) ;
 d) corrige : écris `gradient_fixed_16(f, x, h=1e-5)`, la fonction du collègue en changeant le moins de lignes possible. La vérification l'appelle sur le point entier $(-1, 1)$ (le gradient obtenu est vérifié) et sur un point à virgule, et contrôle qu'aucun des deux points n'est modifié.
 

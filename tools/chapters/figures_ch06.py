@@ -137,64 +137,6 @@ def _huffman_tree(symbols, probs):
     return heap[0][2]
 
 
-def fig_huffman() -> None:
-    """A Huffman tree for a toy alphabet of six symbols: weights, bits on the edges, codewords at the leaves."""
-    symbols = ["A", "B", "C", "D", "E", "F"]
-    probs = [0.32, 0.26, 0.17, 0.12, 0.08, 0.05]
-    weight = dict(zip(symbols, probs))
-    tree = _huffman_tree(symbols, probs)
-    positions, codes = {}, {}
-    leaves = []
-
-    spacing = 1.7                                       # room for two lines of text under each leaf
-
-    def walk(node, depth, prefix):
-        if isinstance(node, str):
-            leaves.append(node)
-            positions[id(node), node] = (spacing * (len(leaves) - 1), -depth)
-            codes[node] = prefix
-            return spacing * (len(leaves) - 1)
-        left = walk(node[0], depth + 1, prefix + "0")
-        right = walk(node[1], depth + 1, prefix + "1")
-        positions[id(node), None] = ((left + right) / 2, -depth)
-        node_x = (left + right) / 2
-        return node_x
-
-    def x_of(node):
-        if isinstance(node, str):
-            return positions[id(node), node][0]
-        return positions[id(node), None][0]
-
-    walk(tree, 0, "")
-    fig, ax = plt.subplots(figsize=(8.5, 5.2))
-
-    def draw(node, depth):
-        x, y = x_of(node), -depth
-        if isinstance(node, str):
-            ax.add_patch(Circle((x, y), 0.3, color=C[0]))
-            ax.text(x, y, node, ha="center", va="center", color="white", fontsize=11, weight="bold")
-            ax.text(x, y - 0.55, f"p = {fr(weight[node], 2)}\n{codes[node]}", ha="center", va="top", fontsize=9)
-            return
-        ax.add_patch(Circle((x, y), 0.3, color="0.85"))
-        ax.text(x, y, fr(node[2], 2), ha="center", va="center", fontsize=8)
-        for child, bit in ((node[0], "0"), (node[1], "1")):
-            cx, cy = x_of(child), -(depth + 1)
-            ax.plot([x, cx], [y - 0.3, cy + 0.3], color="0.4", lw=1)
-            ax.text((x + cx) / 2 + (-0.12 if bit == "0" else 0.12), (y + cy) / 2, bit, color=C[1],
-                    ha="center", va="center", fontsize=10, weight="bold")
-            draw(child, depth + 1)
-
-    draw(tree, 0)
-    mean = sum(weight[s] * len(codes[s]) for s in symbols)
-    ax.set_xlim(-0.9, spacing * (len(symbols) - 1) + 0.9)
-    ax.set_ylim(-max(len(c) for c in codes.values()) - 1.4, 0.6)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.set_title(f"Code de Huffman de six symboles\nlongueur moyenne {fr(mean, 2)} bits, "
-                 f"entropie {fr(entropy_bits(probs), 2)} bits, code fixe 3 bits", fontsize=11)
-    save(fig, "huffman_arbre.png")
-
-
 def fig_cross_entropy() -> None:
     """Two distributions on four outcomes: the terms of KL(p || q) and of KL(q || p)."""
     outcomes = ["sec", "bruine", "averse", "orage"]
@@ -320,7 +262,7 @@ def _huffman_steps(symbols, probs):
 def anim_huffman() -> anim.GifInfo:
     """Huffman as a queue of merges (A1-50): the sorted queue at the top; the two least probable groups light up,
     merge into a node (its sum written) that goes back into the queue; at the end the bits settle on the branches
-    and the codeword of each symbol is written. Same six symbols as huffman_arbre.png."""
+    and the codeword of each symbol is written. Six symbols A to F (the static tree huffman_arbre.png, shown nowhere, was removed in V2)."""
     symbols, probs = HUFF_SYMBOLS, HUFF_PROBS
     weight = dict(zip(symbols, probs))
     tree = _huffman_tree(symbols, probs)
@@ -502,7 +444,6 @@ def main() -> int:
     fig_map()
     fig_surprise()
     fig_morse()
-    fig_huffman()
     print(" ", anim_huffman())
     fig_cross_entropy()
     fig_scale()

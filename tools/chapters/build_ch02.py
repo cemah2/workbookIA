@@ -316,7 +316,7 @@ adelie_w = measured.loc[measured["species"] == "Adelie", "flipper_length_mm"].to
 grid_w = np.linspace(160, 230, 500)
 
 
-def draw_normal(ax, mu=180.0, sigma=12.0):
+def draw_normal(ax, mu=190.0, sigma=6.5):      # the values of 2.3: the second panel fits the histogram
     """The Adelie flippers (density histogram, fixed) and the normal law N(mu, sigma²) with its 1, 2, 3 sigma bands."""
     ax.hist(adelie_w, bins=16, density=True, color="0.8", edgecolor="white", label="151 Adelie flippers")
     pdf = scipy_stats.norm(mu, sigma).pdf(grid_w)
@@ -330,7 +330,7 @@ def draw_normal(ax, mu=180.0, sigma=12.0):
     ax.legend(loc="upper left", fontsize=8)
 
 
-wbw.explore(draw_normal, mu=(165.0, 215.0, 0.5), sigma=(2.0, 20.0, 0.5), vary="sigma", grid={"sigma": [3, 6, 12, 20]})
+wbw.explore(draw_normal, mu=(165.0, 215.0, 0.5), sigma=(2.0, 20.0, 0.5), vary="sigma", grid={"sigma": [3, 6.5, 12, 20]})
 plt.show()'''
 
 WIDGET_CORRELATION = r'''from wb import widgets as wbw
@@ -726,7 +726,7 @@ plt.show()''',
                      "l'histogramme gris des nageoires des Adélie ne bouge pas. Regarde ce qui se passe quand "
                      "la courbe épouse l'histogramme : σ est une **largeur**, pas « les 68 % » ; les 68 % sont ce "
                      "qui tombe sous la cloche à moins d'une largeur du sommet. (Sans interface, la cellule "
-                     "affiche quatre valeurs de σ.)"),
+                     "affiche quatre valeurs de σ, μ = 190 : c'est le deuxième panneau, σ = 6,5, qui épouse l'histogramme.)"),
               ("code", WIDGET_NORMAL)],
        note="Les tirages se massent là où la densité est haute (panneau 2) : c'est ce que « densité » veut dire. "
             "$\\mathcal{N}(-1, 0{,}5^2)$ monte jusqu'à 0,8 ; une normale d'écart-type inférieur à 0,4 environ "

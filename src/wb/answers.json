@@ -14692,7 +14692,7 @@
       "kind": "int",
       "magnitude": 1,
       "mistakes": {
-        "1081fb22d2112a69a2d3f21859b18b152e98d64bf521c0a74ced7c7e72c91204": "c'est le seuil r > 2 du livre (l'orange sort de la boîte) : ici, on demande r > 2,5",
+        "1081fb22d2112a69a2d3f21859b18b152e98d64bf521c0a74ced7c7e72c91204": "c'est le seuil r > 2 (l'orange sort de la boîte) : ici, on demande r > 2,5",
         "38379b6aed2f4f9d03db1a1be9d64be7aa6787bd4f78255e917b1f6d0ffd9f14": "r = √d − 1 : n'oublie pas de retirer le rayon d'un ballon",
         "bd17c0e357215cce2c432a12e0c698804662fa9f332c26129497991d00fd1492": "en dimension 12, r = √12 − 1 ≈ 2,46 : pas encore 2,5"
       },
@@ -14845,6 +14845,28 @@
       ],
       "source": "chapitres/ch07_classification/05_solutions.ipynb"
     },
+    "7.12a": {
+      "hash": "030d788fb7f5e804fc8a62df4bd6f89759990f6d4c0911c8e52fa6ca9f0eb02a",
+      "kind": "str",
+      "mistakes": {
+        "57740f066802a67f564c2dceed9fa2269cd5e76dbec6be14aa3c55e27a273a5f": "k-means ne voit pas les formes : à la fin, chaque point rejoint le centre le plus proche, et la frontière entre deux centres est leur médiatrice",
+        "c0ac49f9f715b4a654fa69d1347e1745c628e9c42d3cdfc30c14b5ba837f0aaf": "un cercle demanderait qu'un centre soit entouré par l'autre cluster : avec deux centres, la frontière est la médiatrice de leur segment"
+      },
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
+    "7.12b": {
+      "decimals": 2,
+      "hash": "08d1838a65f0522cadc76c8c6b36a7b7cf461851b358c774f0a6ed2a2f28d821",
+      "hash_coarse": "264c21320c3cf5d5d25fb818ee24ff30688d37cd66b108bfcb244315eb542f50",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "2c255abf1f4005901db98b211dddb09a27f33428fed5787207cfe9bb247b4680": "aucune droite ne sépare deux lunes entrelacées : une partie de chaque lune passe de l'autre côté",
+        "9e2e59fed15b5ba66c390da811f80d18370a263119bd088db1d50c32afd288f7": "une droite coupe chaque lune en deux, mais pas au hasard : la plupart des points restent du côté de leur lune"
+      },
+      "sign": 1,
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
     "7.14a": {
       "decimals": 4,
       "hash": "dbfe469e6a91a2fc3fa57a766cc31c6d298226887a4c8a8fb6a59f2896089430",
@@ -14983,6 +15005,29 @@
       ],
       "source": "chapitres/ch07_classification/05_solutions.ipynb"
     },
+    "7.16a": {
+      "hash": "d5f0391029a9b186d4b52225cde555a97668803d792be771b586c2c9ad72b8a0",
+      "kind": "str",
+      "mistakes": {
+        "0cca5497f6d8ff5cf8ce8c84dbeaeccec74dfe38d3ca9e30ed1b92c87e72d1b9": "B est au bord, à droite : le centroïde de « tout le reste » tombe loin d'elle, son classifieur binaire reste bon ; cherche la classe entourée par les trois autres",
+        "34e50585f0102681416cb8e2b111888ea62eebe2c52dfe840c667997003a42d7": "A est au bord, à gauche : le centroïde de « tout le reste » tombe loin d'elle, son classifieur binaire reste bon ; cherche la classe entourée par les trois autres",
+        "38c83042929584b8ba798edfbe473377da1698ee7303c5fdc9faef9408cffa5d": "cette classe est au bord, en haut : son classifieur binaire reste bon ; cherche la classe entourée par les trois autres"
+      },
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
+    "7.16b": {
+      "decimals": 2,
+      "hash": "503c9d91cb7a3a3b551875324881d38c54dfd84149dfcb93ec5149ce649797f3",
+      "hash_coarse": "a0d087ef6606058376f3d6bfe409f56722ddcc630cbfdaa9acebb3a98874e6f5",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "2c1754be8f78564257d64cf047926f7506404523c432d2980bed76ccb3de545a": "la classe sacrifiée garde une petite zone au centre, où les trois autres scores sont négatifs : un peu plus de la moitié de ses points",
+        "7437c637b658bc77b6e155d85ff0d63cf1fa1c9634e4e11799cb7e48befbfb50": "le classifieur binaire de la classe sacrifiée compare deux centroïdes presque confondus : il ne reste pas aussi bon qu'avant"
+      },
+      "sign": 1,
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
     "7.17a": {
       "decimals": 4,
       "hash": "3d98aeb511aa084d7ac3b2bd9b4e355909974bc756422494361f35f6390d42da",
@@ -15039,6 +15084,35 @@
         "29181337e671bf6626aea4d11effe89027a5b779902b0bf0d57bb4f1485ce5b7": "Gentoo est l'espèce la mieux regroupée (tous dans un même cluster) : lis la plus petite part",
         "abc07a8b63315a29caf9c6ee88df903af414df4cf308a232f8d4505bee81e662": "Chinstrap n'est pas la plus partagée : compare la part de chaque espèce dans son cluster principal"
       },
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
+    "7.19a": {
+      "hash": "be8a47dbb0e39f277e2e12d5071d3dd5d87294a8b4065924709d5cb021ed5afa",
+      "kind": "bool",
+      "mistakes": {
+        "97a4a84f2acee5b26f0224efae274d262491388cb51da37d5ea9b1ea5fd45d77": "chaque coordonnée ajoute un terme positif à la somme des carrés : la distance moyenne grandit"
+      },
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
+    "7.19b": {
+      "hash": "2fa60a638fdf49c05ca891ff9090cd98044b025d04a75674b1e93e32915da7f8",
+      "kind": "bool",
+      "mistakes": {
+        "c082fee13a7e6d7af82efc78c76e990d4ecf58c273b4caf5fbb8201c4b5a2915": "avec 500 points seulement, les voisins s'éloignent : la place à remplir grandit bien plus vite que le nombre de points"
+      },
+      "source": "chapitres/ch07_classification/05_solutions.ipynb"
+    },
+    "7.19c": {
+      "decimals": 2,
+      "hash": "9850effbb139c337c870b408d68eca94789df4617a41227002208e57463c19c2",
+      "hash_coarse": "0d0f04412c5688a5734bf1d5b71293795e57f13494d6d16e062753aff1578cc5",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "528f4ec9c657e389852b8bbb3d38c42ced48e3d06cd91e5b3134b0f455536907": "le rapport monte plus haut : en dimension 100, le plus proche voisin est presque aussi loin que la moyenne",
+        "98cd80ce7b6a3a821b167ecd3a2a3f69420965bb6a1075f4324c0002df9ef606": "en dimension 100, le plus proche voisin n'est plus « proche » : il est presque aussi loin que la moyenne des autres points"
+      },
+      "sign": 1,
       "source": "chapitres/ch07_classification/05_solutions.ipynb"
     },
     "7.20a": {
@@ -15384,7 +15458,7 @@
       "hash": "d935b4ffcd9143d9cd40a822c1ba33f4aeda1235894297225802891ec3736cc6",
       "kind": "str",
       "mistakes": {
-        "4ce76d5031ee3b2937c74aa705abec83dd0cb5b279ec05ba26f65121bdd723a9": "le livre donne la valeur réelle (actual value) comme un autre nom du label",
+        "4ce76d5031ee3b2937c74aa705abec83dd0cb5b279ec05ba26f65121bdd723a9": "la valeur réelle (actual value) est un autre nom du label",
         "4ef79991ac627b1d82e15d6d7cf11b87ca8ff1a6c7427be055494238ed91202c": "la vérité terrain est la classe que l'on tient pour juste, celle de l'expert",
         "d4f5bcbe9acb78241bbea31d7cd2a28cf3b2a82d642e85c7584551629a77dbd6": "le label (étiquette) est la classe fixée par l'expert"
       },
@@ -15455,7 +15529,7 @@
       "hash": "bd525834c8ef8aca28271d9c33762b15d1f3c1c66ceb8e5e40c73625f796dd01",
       "kind": "bool",
       "mistakes": {
-        "293443f723f0a3b18a5236b9c259b72ee7832aa39d98191d368c69d115cd62ce": "regarde la figure 7.3 du livre, ou le panneau (b) de la figure des trois situations de la fiche"
+        "293443f723f0a3b18a5236b9c259b72ee7832aa39d98191d368c69d115cd62ce": "regarde le panneau (b) de la figure des trois situations de la fiche"
       },
       "source": "chapitres/ch07_classification/05_solutions.ipynb"
     },
@@ -15766,7 +15840,7 @@
       "hash": "bcbf9f7418d37c63fc87421bf0f74e4fd1ecc97d1cb092ab20040e6b37626d00",
       "kind": "bool",
       "mistakes": {
-        "a08d52094ea6363189fcf6a7e630e6496bf07793da7b2bc0488e7df3cf9c81ee": "relis les valeurs du livre, ou calcule √10 − 1"
+        "a08d52094ea6363189fcf6a7e630e6496bf07793da7b2bc0488e7df3cf9c81ee": "relis la concentration des distances : le plus proche et le plus lointain se rapprochent, en proportion"
       },
       "source": "chapitres/ch07_classification/05_solutions.ipynb"
     },

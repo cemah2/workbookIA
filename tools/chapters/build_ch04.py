@@ -553,7 +553,7 @@ wb.record("4.15e", other_posterior_15, decimals=4, mistakes={"c'est le posterior
 # ---------------------------------------------------------------------------
 # Part B: the posterior-prior loop, underflow, probes (4.16 to 4.20)
 # ---------------------------------------------------------------------------
-DRAW_17 = r'''fig, axes = plt.subplots(3, 1, figsize=(12, 7.5), sharex=True)
+DRAW_17 = r'''fig, axes = plt.subplots(3, 1, figsize=(12, 8.5))     # no sharex: each panel shows the letters of its own flips
 for ax, (label, sequence) in zip(axes, SEQUENCES_17.items()):
     draw_stacked_17(ax, sequence)
     ax.set_title(f"30 flips, {label} (rigged coin: bias 0.2)", fontsize=10)
@@ -818,7 +818,7 @@ decided_19 = ...   # b) [number of decided cells for n = 40, for n = 1000]''',
         ax.set_xlabel("bias of the rigged coin")
         ax.set_ylabel("share of heads in the flips")
         ax.set_title(f"P(fair | {n} flips)")
-    fig.colorbar(image, ax=axes, shrink=0.8)
+    fig.colorbar(image, ax=axes, shrink=0.8, label="P(fair) : 1 = the fair coin")
     plt.show()
 wb.check("4.19b", decided_19)''',
        solution=r'''def grid_19(n):
@@ -844,7 +844,7 @@ for ax, (n, grid) in zip(axes, grids_19.items()):
     ax.set_xlabel("bias of the rigged coin")
     ax.set_ylabel("share of heads in the flips")
     ax.set_title(f"P(fair | {n} flips)")
-fig.colorbar(image, ax=axes, shrink=0.8)
+fig.colorbar(image, ax=axes, shrink=0.8, label="P(fair) : 1 = the fair coin")
 plt.show()''',
        record=r'''wb.record("4.19a", grids_19[40], decimals=5)
 wb.record("4.19b", decided_19, mistakes={"tu as compté les cases INDÉCISES : on demande les cases tranchées": [100 - k for k in decided_19],
@@ -1093,7 +1093,7 @@ wb.record("4.21c", prediction_4_21c, mistakes={"le prior multiplie le posterior 
                                measured={"prediction_4_21a": ("closer_21", None, "label='le MAP après 100 lancers est'"),
                                          "prediction_4_21b": ("order_21", None, "label='ordre de grandeur mesuré'"),
                                          "prediction_4_21c": ("gap_21 < 1e-9", None,
-                                                              "label=f'identiques (écart maximal mesuré : {gap_21:.0e})'")})),
+                                                              "label=f'posteriors identiques ? écart maximal mesuré {gap_21:.0e}'")})),
               ("md", "Avec `history_21` (une ligne par nombre de lancers, de 0 à 3 000) et `maps_21` (le MAP après chaque "
                      "nombre de lancers), calculés par l'expérience (elle n'a affiché que l'ordre de grandeur de e) ; "
                      "à toi la valeur exacte) :\n"
@@ -1120,7 +1120,7 @@ wb.record("4.21e", stays_21, mistakes={"c'est le DERNIER nombre de lancers où l
                      "valeurs de `n` côte à côte."),
               ("code", WIDGET_POSTERIOR),
               ("md", "Même pièce, même dix premiers lancers, deux priors : à gauche l'uniforme, à droite la bosse "
-                     "trompeuse. Compare les deux posteriors, puis pousse `n` à 200 des deux côtés : le prior compte "
+                     "trompeuse. Compare les deux posteriors, puis, avec les curseurs, pousse `n` à 200 des deux côtés (sans interface, la cellule montre n = 10) : le prior compte "
                      "au début, les données finissent par gagner."),
               ("code", WIDGET_PRIOR)],
        note="Après 100 lancers (33 faces), le MAP vaut 0,42 : déjà plus près de 0,3 que de 0,8, mais encore nettement "

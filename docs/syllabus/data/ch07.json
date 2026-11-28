@@ -600,7 +600,9 @@
    "tracks": [
     "maths"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "géométrie de la grande dimension (hyper-orange) : une curiosité, aucune décision de métier n'en dépend"
   },
   {
    "id": "7.6",
@@ -620,7 +622,9 @@
    "tracks": [
     "maths"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "volume de la boule par récurrence : une curiosité de la grande dimension, hors du besoin du MP2"
   },
   {
    "id": "7.7",
@@ -923,7 +927,7 @@
   {
    "id": "7.21",
    "type": "🎨",
-   "title": "Reproduire les figures 7.27 et 7.30 (boule/cube, hyper-orange)",
+   "title": "Tracer le rapport boule/cube et le rayon de l'hyper-orange",
    "stars": 2,
    "minutes": 25,
    "gpu": false,
@@ -940,7 +944,9 @@
     "maths",
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "trace les deux curiosités de ∂ 7.5 et ∂ 7.6, eux-mêmes facultatifs"
   },
   {
    "id": "7.22",

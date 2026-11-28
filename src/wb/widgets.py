@@ -235,16 +235,24 @@ def _grid_figure(fn: Callable, settings: Sequence, titles: Sequence[str], *, tit
     n = len(settings)
     fig, axes = plt.subplots(1, n, figsize=(panel[0] * n, panel[1] + (0.35 if title else 0.0)),
                              squeeze=False, sharey=sharey, layout="constrained")
+    owns = []
     for ax, params, label in zip(axes[0], settings, titles):
         if isinstance(params, dict):
             _call(fn, ax, params)
         else:
             _call(fn, ax, {}, tuple(params))
-        own = ax.get_title()        # the numbers the drawing put in its own title stay, under the setting
-        if own and own != label:
+        owns.append(ax.get_title())
+    # The title the drawing writes stays (V2, apprenant simulé: « troncature, arrondi, mesurée » were overwritten):
+    # under the setting when it changes from panel to panel (it holds numbers), once above the panels when it is
+    # the same everywhere (a fixed explanation).
+    common = owns[0] if n > 1 and owns[0] and all(o == owns[0] for o in owns) else ""
+    for ax, own, label in zip(axes[0], owns, titles):
+        if own and own != label and not common:
             ax.set_title(f"{label}\n{own}", fontsize=9.5)
         else:
             ax.set_title(label, fontsize=10.5)
+    if common:
+        title = f"{common} · {title}" if title else common
     if title:
         # The title gets its own band above the panels: with a fixed aspect ratio (a drawing of cells, a
         # square map) the constrained layout leaves the panel titles at the top of the box, under the suptitle.

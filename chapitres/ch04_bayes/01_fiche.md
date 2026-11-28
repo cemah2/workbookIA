@@ -116,7 +116,7 @@ Une archéologue a trouvé, dans une épave, un jeu fait de deux pièces identiq
 >
 > <details><summary>Réponse</summary>
 >
-> Environ 65 % (0,643 exactement). Face est 1,8 fois plus probable avec la pièce truquée (0,9 contre 0,5) ; la cote « truquée contre équilibrée » passe de 1 contre 1 à 1,8 contre 1, et $\frac{1{,}8}{2{,}8} \approx 0{,}64$. Une seule face ne fait pas 90 % : la pièce équilibrée donne face une fois sur deux, elle aussi.
+> Environ 65 % (0,643 exactement). Face est 1,8 fois plus probable avec la pièce truquée (0,9 contre 0,5) : parmi les mondes où l'on voit face, la part « truquée » pèse $0{,}5 \times 0{,}9 = 0{,}45$ et la part « équilibrée » $0{,}5 \times 0{,}5 = 0{,}25$, d'où $\frac{0{,}45}{0{,}45 + 0{,}25} \approx 0{,}64$ (le mur qui suit dessine ces deux aires). Une seule face ne fait pas 90 % : la pièce équilibrée donne face une fois sur deux, elle aussi.
 >
 > </details>
 
@@ -234,7 +234,7 @@ Généralisons le jeu de l'épave : une pièce équilibrée et une pièce truqu�
 
 ![Probabilité de chaque pièce après chacun de 40 lancers](figures/barres_lancers.png)
 
-Une grille de biais et de proportions de faces, sur 30 puis 1 000 lancers (tu la calcules en 🔬 4.19), montre trois choses :
+Une grille de biais et de proportions de faces, sur 40 puis 1 000 lancers (tu la calcules en 🔬 4.19), montre trois choses :
 - quand les deux pièces ont des biais très différents, quelques lancers suffisent ; quand ils sont proches, il en faut beaucoup plus (combien ? c'est la question du 🔮 4.12) ;
 - une série inhabituelle (beaucoup de faces avec une pièce qui en donne peu) peut faire pencher la balance du mauvais côté, mais de moins en moins souvent quand les lancers s'accumulent ;
 - plus les observations sont nombreuses, plus le posterior se rapproche de 0 ou de 1… y compris quand **aucune** des deux hypothèses ne décrit bien la pièce. Bayes choisit la **moins mauvaise** des hypothèses proposées ; il ne dit pas si elles sont bonnes.
@@ -253,6 +253,8 @@ Sur cette figure, la pièce a un biais de 0,7, qui ne fait pas partie des cinq h
 Avec 500 hypothèses régulièrement espacées entre 0 et 1, on obtient presque une courbe. Le posterior se resserre autour du vrai biais et prend une forme en cloche. Ce n'est pas exactement une gaussienne, c'est une loi Beta (Compléments (2)), mais elle en devient très proche quand $n$ grandit. Sa largeur diminue comme $1/\sqrt{n}$, comme l'erreur d'une moyenne au ch. 2 : il faut quatre fois plus de lancers pour la diviser par deux. Tu le manipules dans le notebook, entre 4.21 et 4.22 : un curseur pour le nombre de lancers, un autre pour le prior.
 
 ![500 hypothèses : le posterior se resserre comme 1/√n](figures/concentration.png)
+
+*À regarder : à droite, en échelle log, la largeur du posterior suit la droite en 1/√n : de 10 à 1 000 lancers (× 100), elle n'est divisée que par 10.*
 
 Essayons enfin un **prior trompeur**, une bosse centrée sur 0,8 alors que la pièce a un biais de 0,3. Les données finissent par l'emporter ; à quelle vitesse ? Tu le prédiras, puis le mesureras, en 🔮 4.21. Une règle à retenir : **ne donne jamais un prior exactement nul à une hypothèse que tu n'es pas certain d'exclure**. Aucune quantité de données ne la ressuscitera (∂ 4.7) ; un prior très petit, lui, peut être rattrapé.
 
@@ -290,6 +292,8 @@ Beaucoup de modèles de ML font ce calcul : les modèles de langage, par exemple
 Multiplions les hypothèses jusqu'à obtenir une courbe continue. Avec un prior **uniforme** sur $[0, 1]$, après $h$ faces et $t$ piles, le posterior est proportionnel à $\theta^h (1 - \theta)^t$ : c'est la densité d'une **loi Beta** de paramètres $a = h + 1$ et $b = t + 1$.
 
 ![Lois Beta et intervalle de crédibilité sur une grille](figures/beta_credible.png)
+
+*À regarder : à gauche, chaque face ou pile déforme la loi Beta (une seule face suffit à la pencher) ; à droite, les barres grises des deux queues pèsent 2,5 % chacune, et l'intervalle bleu entre elles contient le MAP 0,6.*
 
 > 🧮 **Rappel maths — la loi Beta** — Une variable continue sur $[0, 1]$ suit la loi $\mathrm{Beta}(a, b)$ (avec $a > 0$ et $b > 0$) si sa densité (ch. 2) vaut
 > $$f(\theta) = \frac{\theta^{a-1}(1 - \theta)^{b-1}}{B(a, b)},$$

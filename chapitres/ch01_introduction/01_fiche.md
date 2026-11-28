@@ -140,9 +140,9 @@ Sans son label, chaque ligne est un **vecteur** de features (0B) : le manchot A 
 
 **Une étape d'entraînement.** Le modèle reçoit les features d'un échantillon et **prédit** un label $\hat{y}$ ; on **compare** avec le vrai label $y$ ; on **corrige** ses réglages internes, ses **paramètres**, pour qu'il se trompe moins la prochaine fois. On résume l'écart entre $\hat{y}$ et $y$ par un seul nombre, la **loss** (*perte*, 0B ; on trouve aussi **erreur** ou **coût**) : 0 quand $\hat{y} = y$, et d'autant plus grand que $\hat{y}$ s'éloigne de $y$. **Entraîner** (*train*) le modèle, c'est répéter ces étapes sur tous les échantillons du **jeu d'entraînement** (*training set*).
 
-![Une droite part à plat au milieu d'un nuage de points ; échantillon après échantillon, l'erreur verticale se dessine en rouge et la droite pivote un peu vers le point ; après 20 epochs elle traverse le nuage et la loss est tombée de 4,4 à 0,09](figures/anim_predire_corriger.gif)
+![Une droite part à plat au milieu d'un nuage de points ; échantillon après échantillon, l'erreur verticale se dessine en rouge et la droite pivote un peu vers le point ; après 20 epochs elle traverse le nuage et la loss est tombée de 4,6 à 0,11](figures/anim_predire_corriger.gif)
 
-*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu dans sa direction ; c'est la répétition, 24 corrections par epoch pendant 20 epochs, qui finit par poser la droite sur le nuage. — [version fixe](figures/anim_predire_corriger.png)*
+*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu dans sa direction ; c'est la répétition, 24 corrections par epoch pendant 20 epochs, qui finit par poser la droite sur le nuage. — [version fixe : la droite après 20 epochs, sans les étapes](figures/anim_predire_corriger.png)*
 
 ![Schéma : La version pour ordinateur : échantillons, features, labels (carte Mermaid rendue en image)](figures/mermaid_la_version_pour_ordinateur_echantillons.png)
 

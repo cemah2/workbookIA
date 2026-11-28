@@ -9,6 +9,14 @@
 Part 0 checks the short answers of the quizzes (all but Q11), of the recalls R2 and R3, of the
 ✏️ paper exercises 9.1, 9.4, 9.5 and 9.7, of ∂ 9.2, 9.3 and 9.6 and of the 📈 reading 9.9.
 Parts A to D (exercises 9.12 to 9.31) come with the second generation session.
+
+Session 80 (wave V3, A2-01, A2-30, A2-18, A2-19, A2-10, A2-45): Part 0 moves to the end, with level-4 titles;
+a « mise en bouche » opens the notebook; the two 🔮 (9.13, 9.19) are checked inside their experiment and print
+the measured value (``guarded(..., measured=)``); four provided manipulations (``wb.widgets``): ``fit_explorer``
+degree / alpha after 9.13 (guarded by its predictions), the regularisation paths L1 / L2 after 9.19 (guarded),
+the learning curve before 9.21, the double descent p/n after 9.30; the tools come from ``wb.nbtools``; 9.23
+carries the coordinate descent pseudo-code (60 min); 9.31 is « one model, one validation curve » (45 min,
+``challenge_report``); 9.6, 9.7, 9.25, 9.26, 9.27 and Q11 are optional (contract).
 """
 
 from __future__ import annotations
@@ -131,7 +139,7 @@ PAPER = [
         ("d", "True or False", "False",
          r'''mistakes={"cherche, parmi les trois modèles, un contre-exemple à cette phrase": True}'''),
     ]),
-    Paper("9.Q2", "Walter et sa moustache : qu'est-ce qui a été mal appris ?", [
+    Paper("9.Q2", "La moustache de Walter : qu'est-ce qui a été mal appris ?", [
         ("a", 'the letter of your choice', '"C"',
          r'''mistakes={"les prénoms ont bien été retenus : on les a même ressortis": "A",
           "c'est le lien entre l'apparence et le prénom qui a trompé, pas la mémoire de l'apparence": "B",
@@ -139,7 +147,7 @@ PAPER = [
         ("b", 'the letter of your choice', '"B"',
          r'''mistakes={"pendant le mariage, chaque invité déjà rencontré était reconnu": "A"}'''),
         ("c", "True or False", "True",
-         r'''mistakes={"relis le §9.5 du livre : ce qu'on aurait pu remarquer d'autre chez Walter": False}'''),
+         r'''mistakes={"relis la section 9.5 de la fiche : pourquoi de petits poids, répartis sur plusieurs indices, résistent mieux": False}'''),
         ("d", 'the letter of your choice', '"D"',
          r'''mistakes={"le learning rate règle la taille des pas, pas ce que le modèle remarque": "A",
           "un test plus grand ne changerait pas ce qui a été appris": "B",
@@ -192,7 +200,7 @@ PAPER = [
         ("b", 'the letter of your choice', '"B"',
          r'''mistakes={"l'erreur d'entraînement continue en général de baisser": "A",
           "le test n'est pas consulté pendant l'entraînement": "C",
-          "28 epochs est la valeur d'une figure du livre, pas une règle": "D"}'''),
+          "28 epochs n'est qu'un exemple, pas une règle : l'overfitting commence quand la validation remonte durablement": "D"}'''),
         ("c", "a whole number", "5",
          r'''fractional="un nombre d'epochs est entier",
           mistakes={"compte les epochs sans amélioration nécessaires pour que l'attente atteigne la patience": 4,
@@ -649,18 +657,51 @@ for degree_13 in range(16):
     day2_13.append(mean_squared_error(tempo_day2, pred2_13))
 for degree_13 in range(16):
     print(f"degree {degree_13:2d}: MSE day 1 {train_13[degree_13]:.2e} · day 2 {day2_13[degree_13]:.2e}")
+count_13 = int(sum(day2_13[d] < day2_13[1] for d in range(16)))
+best_13 = int(np.argmin(day2_13))
+slice_13 = "ABCD"[(best_13 >= 3) + (best_13 >= 7) + (best_13 >= 12)]
+first_13 = next(d for d in range(1, 16) if day2_13[d] > day2_13[0])
 print("a) degrees with a smaller MSE on day 2 than degree 1:", [d for d in range(16) if day2_13[d] < day2_13[1]],
-      "->", sum(day2_13[d] < day2_13[1] for d in range(16)))
-print("b) degree of the smallest MSE on day 2:", int(np.argmin(day2_13)))
-print("c) smallest degree whose MSE on day 2 is larger than that of the constant:",
-      next(d for d in range(1, 16) if day2_13[d] > day2_13[0]))
+      "->", count_13)
+print("b) degree of the smallest MSE on day 2:", best_13)
+print("c) smallest degree whose MSE on day 2 is larger than that of the constant:", first_13)
 print("   smallest degree with a zero training MSE (< 1e-10):", next(d for d in range(16) if train_13[d] < 1e-10))
+wb.check("9.13a", prediction_13a)
+wb.check("9.13b", prediction_13b)
+wb.check("9.13c", prediction_13c)
 fig, ax = plt.subplots(figsize=(7, 3.8))
 ax.semilogy(range(16), np.maximum(train_13, 1e-12), "o-", label="day 1 (training; below 1e-12 drawn at 1e-12)")
 ax.semilogy(range(16), day2_13, "s-", label="day 2 (test)")
 ax.axhline(0.04 ** 2, color="gray", ls="--", lw=1, label="variance of the daily hesitations (0.04²)")
 ax.set(xlabel="degree", ylabel="MSE (log scale)", title="The 16 polynomials: training and test errors")
 ax.legend(fontsize=8)
+plt.show()'''
+
+MEASURED_13 = {"prediction_13a": "count_13", "prediction_13b": ("best_13", "slice_13"),
+               "prediction_13c": "first_13"}
+
+WIDGET_FIT_MD = ("**🎛️ Manipulation (fournie, rien à écrire) : le widget de la partie.** Deux boutons de la même "
+                 "capacité : le **degré** du polynôme (1 à 15) et la **pénalité** `alpha` de Ridge (de $10^{-6}$ à "
+                 "100, en échelle log). À gauche, la courbe ajustée sur la première journée (ronds) et le lendemain "
+                 "(carrés) ; à droite, les deux MSE en fonction du degré, et le point où tu es. Coche « nouveau "
+                 "tirage » : une autre journée, d'autres hésitations. Regarde : au degré 12, la courbe saute d'un "
+                 "tirage à l'autre ; au degré 1, elle bouge à peine. C'est la **variance**, que la section 9.6 de la "
+                 "fiche nomme ; monte `alpha` au degré 12 et regarde-la fondre. Sans curseur (notebook exécuté, "
+                 "GitHub) : quatre degrés, la courbe des erreurs et trois nouveaux tirages au degré 12.")
+
+WIDGET_FIT = r'''from sklearn.preprocessing import StandardScaler
+from wb import widgets as wbw
+
+
+def new_day(seed):
+    """Another day of the shop: the same 16 hours, new hesitations of the owner (the variance, seen)."""
+    rng = np.random.default_rng(seed)
+    return x_day1, tempo_ideal(hour_day1) + rng.normal(0, 0.04, len(hour_day1))
+
+
+SHOP_MODEL = make_pipeline(PolynomialFeatures(degree=12, include_bias=False), StandardScaler(), Ridge(alpha=1e-6))
+wbw.fit_explorer(SHOP_MODEL, x_day1, tempo_day1, X_val=x_day2, y_val=tempo_day2, resample=new_day,
+                 polynomialfeatures__degree=(1, 15), ridge__alpha=(1e-6, 100.0), grid={"polynomialfeatures__degree": [1, 4, 8, 12]})
 plt.show()'''
 
 GIVEN_14 = r'''REF_MODELS_14 = {degree: make_pipeline(PolynomialFeatures(degree, include_bias=False), LinearRegression())
@@ -761,7 +802,7 @@ CHECK_17 = r'''with wb.attempt("9.17"):
     same_b_17 = all(abs(float(models_17[alpha].intercept_) - oracles_17[alpha].intercept_) < 1e-7 for alpha in ALPHAS_17)
     verdict("9.17", same_w_17 and same_b_17,
             "les mêmes poids et la même ordonnée à l'origine que Ridge de scikit-learn, pour les trois valeurs de alpha.",
-            "tes poids diffèrent de ceux de Ridge de scikit-learn : relis l'encadré 🧮 « Ridge en forme fermée »."
+            "tes poids diffèrent de ceux de Ridge de scikit-learn : relis « Ridge en forme fermée » (annexe « 📚 Pour aller plus loin » de la fiche)."
             if not same_w_17 else
             "tes poids sont justes, mais pas ton ordonnée à l'origine : elle vaut ȳ − x̄ · w, sans pénalité (centre X et y).")
     day2_17 = [mse(tempo_day2, model.predict(Z_day2_17)) for model in models_17.values()]
@@ -780,7 +821,8 @@ CHECK_17 = r'''with wb.attempt("9.17"):
     run_pytest_group(TEST_FILE, "test_ridge_")'''
 
 PART_A = Part("A", "Underfitting, overfitting et les premiers modèles linéaires",
-              "Deux fils rouges dans cette partie. La **boutique** du livre (§9.3) : `tempo_ideal` est le tempo "
+              "Deux fils rouges dans cette partie. Une **boutique** dont la propriétaire règle le tempo de la musique au "
+              "fil de la journée : `tempo_ideal` est le tempo "
               "que vise la propriétaire heure par heure, que personne ne connaît ; `hour_day1` et `tempo_day1` "
               "sont ses 16 réglages d'une journée (toutes les demi-heures de 9 h à 16 h 30), `hour_day2` et "
               "`tempo_day2` les 15 réglages du lendemain (au quart d'heure), qui servent de test ; `x_day1` et "
@@ -797,7 +839,7 @@ PART_A = Part("A", "Underfitting, overfitting et les premiers modèles linéaire
     Ex("9.12", "📦", 1, 15, "Le tempo de la boutique : polynômes de degré 1, 4 et 15",
        "ajuster trois polynômes avec scikit-learn et comparer leurs erreurs sur le jour d'entraînement et sur le "
        "lendemain.",
-       "ch. 8 (entraînement et test, `PolyFit`) · livre §9.3 (la boutique, figures 9.2 à 9.5) · fiche §9.2",
+       "ch. 8 (entraînement et test, `PolyFit`) · fiche §9.2 et la carte du chapitre (trois ajustements)",
        thread="synthétique (la boutique)", tracks="R, C",
        body=r"""Pour chaque degré $d$ parmi 1, 4 et 15, construis avec scikit-learn le modèle `make_pipeline(PolynomialFeatures(d, include_bias=False), LinearRegression())` et entraîne-le sur la première journée (`x_day1.reshape(-1, 1)`, `tempo_day1`). Ici, `mean_squared_error` et `LinearRegression` sont ceux de scikit-learn (les tiens viendront en 9.14 et 9.16).
 - `models_12` : le dictionnaire `{degré: modèle entraîné}` ;
@@ -807,7 +849,7 @@ b) `day2_mse_12` : la liste des trois MSE sur le lendemain.
 
 La vérification dessine ensuite les trois courbes, avec les réglages des deux journées.
 
-Dans tes notes : quelle courbe joue le rôle de chacune des figures 9.3, 9.4 et 9.5 du livre ? Pourquoi le degré 15 passe-t-il exactement par les 16 réglages ? Que propose-t-il pour 16 h 15, et pourquoi justement près d'un bord ?""",
+Dans tes notes : quelle courbe sous-apprend, laquelle surapprend, laquelle convient (compare-les à la carte du chapitre) ? Pourquoi le degré 15 passe-t-il exactement par les 16 réglages ? Que propose-t-il pour 16 h 15, et pourquoi justement près d'un bord ?""",
        todo=TODO_12, check=CHECK_12, solution=SOLUTION_12 + solved(CHECK_12, "9.12"),
        record=r'''raw_12 = {d: make_pipeline(PolynomialFeatures(d, include_bias=False), LinearRegression())
           .fit(hour_day1.reshape(-1, 1), tempo_day1) for d in (1, 4, 15)}       # the raw hours: a classic slip
@@ -823,11 +865,11 @@ wb.record("9.12b", day2_mse_12, decimals=5, mistakes={
     "c'est la RMSE (la racine) : la question demande la MSE": np.sqrt(day2_mse_12).tolist(),
     "avec les heures brutes (9 à 16,5), les puissances jusqu'à 15 dépassent 10¹⁸ et le calcul perd sa précision : travaille avec x_day2": raw_day2_12})''',
        note="Le degré 1 rate la forme de la journée (le calme du matin, l'entrain de la fin d'après-midi) : ses "
-            "deux MSE sont proches et hautes, c'est l'underfitting, le rôle de la figure 9.4 du livre. Le degré 4 "
-            "suit la forme sans suivre chaque hésitation : la plus petite MSE du lendemain, le rôle de la figure "
-            "9.5. Le degré 15 a 16 coefficients (avec l'ordonnée à l'origine) pour 16 réglages : il passe "
+            "deux MSE sont proches et hautes, c'est l'underfitting. Le degré 4 "
+            "suit la forme sans suivre chaque hésitation : la plus petite MSE du lendemain, le bon compromis. "
+            "Le degré 15 a 16 coefficients (avec l'ordonnée à l'origine) pour 16 réglages : il passe "
             "exactement par chacun (MSE d'entraînement de l'ordre de $10^{-25}$, c'est-à-dire 0 aux arrondis "
-            "près), et le lendemain sa MSE est la plus grande des trois, c'est l'overfitting de la figure 9.3. "
+            "près), et le lendemain sa MSE est la plus grande des trois, c'est l'overfitting. "
             "Entre deux réglages il oscille, surtout près des bords, où rien ne le retient : pour 16 h 15, il "
             "propose −1,27, un tempo impossible, et ce seul réglage fait 99 % de sa MSE du lendemain."),
 
@@ -844,9 +886,6 @@ Puis exécute l'expérience ; les questions à noter viennent après elle.""",
        todo=r"""prediction_13a = ...   # a) how many degrees (0 to 15) have a smaller MSE on day 2 than degree 1? (0 to 15)
 prediction_13b = ...   # b) "A", "B", "C" or "D": the slice of the degree with the smallest MSE on day 2
 prediction_13c = ...   # c) the smallest degree whose MSE on day 2 is larger than that of the constant (1 to 15)""",
-       check=r"""wb.check("9.13a", prediction_13a)
-wb.check("9.13b", prediction_13b)
-wb.check("9.13c", prediction_13c)""",
        solution=r"""prediction_13a, prediction_13b, prediction_13c = 10, "B", 14   # the answers, for the record""",
        record=r"""wb.record("9.13a", prediction_13a, fractional="un nombre de degrés est entier", mistakes={
     "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui": 11})
@@ -857,12 +896,17 @@ wb.record("9.13b", prediction_13b, mistakes={
 wb.record("9.13c", prediction_13c, fractional="un degré est un nombre entier", mistakes={
     "au degré 15, la MSE du lendemain dépasse bien celle de la constante, mais un degré plus petit la dépasse déjà : relis le tableau": 15,
     "aux degrés 12 et 13, la MSE du lendemain (environ 0,011) reste sous celle de la constante (0,030) : relis le tableau": 12})""",
-       after=[("code", guarded(EXPERIMENT_13, ["prediction_13a", "prediction_13b", "prediction_13c"],
-                               "⏳ Ex 9.13 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle mesure."),
+              ("code", guarded(EXPERIMENT_13, ["prediction_13a", "prediction_13b", "prediction_13c"],
+                               "⏳ Ex 9.13 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured=MEASURED_13)),
               ("md", "**Ex 9.13, après l'expérience.** Dans tes notes : compare ton esquisse aux deux courbes. À "
                      "partir de quel degré la MSE d'entraînement est-elle nulle, et pourquoi celui-là ? Pourquoi ne "
                      "remonte-t-elle jamais quand le degré augmente ? Et pourquoi la MSE du lendemain ne descend-elle "
-                     "pas sous la ligne pointillée ?")],
+                     "pas sous la ligne pointillée ?"),
+              ("md", WIDGET_FIT_MD),
+              ("code", guarded(WIDGET_FIT, ["prediction_13a", "prediction_13b", "prediction_13c"],
+                               "⏳ Ex 9.13 : la manipulation s'affiche une fois tes trois prédictions écrites."))],
        note="a) **10** : les degrés 2 à 11 font tous mieux que le degré 1 (0,0084), avec des MSE du lendemain "
             "entre 0,0025 et 0,0036 : le fond de la vallée est large et plat. b) **B** : le minimum est au degré "
             "4, mais de peu, et le degré exact qui gagne dépend des hésitations de ces deux journées. c) **14** : "
@@ -967,7 +1011,7 @@ wb.record("9.16", r2_16, decimals=4, mistakes={
 
     Ex("9.17", "🔨", 2, 30, "Ridge en forme fermée, intercept non pénalisé",
        "écrire la régression Ridge par les équations normales pénalisées, sans pénaliser l'ordonnée à l'origine.",
-       "Ex 9.14 · Ex 9.16 · ∂ 9.3 · fiche §9.5 (encadré 🧮 « Ridge en forme fermée »)",
+       "Ex 9.14 · Ex 9.16 · ∂ 9.3 · fiche §9.5 (Ridge ; la forme fermée est dans l'annexe « 📚 Pour aller plus loin »)",
        thread="synthétique (la boutique)", tracks="R, C, M", mylearn="linear.py",
        body=MYLEARN_SHORT + r"""
 
@@ -1002,7 +1046,7 @@ wb.record("9.17", day2_17, decimals=4, mistakes={
 # ---------------------------------------------------------------------------
 # Part B: choosing the capacity (9.18 to 9.23)
 # ---------------------------------------------------------------------------
-PART_B_GIVEN = r'''# The wind at the top of a mountain (book §9.6.1): one measurement a day for a year, an ideal curve plus noise
+PART_B_GIVEN = r'''# The wind at the top of a mountain: one measurement a day for a year, an ideal curve plus noise
 def wind_ideal(day):
     """The ideal wind speed (m/s) on day `day` (0 to 364): the same every year, without the daily noise."""
     t = np.asarray(day, dtype=float) / 365
@@ -1113,6 +1157,11 @@ print("b) Ridge: degrees whose coefficient changes sign:", signs_19, "->", len(s
 print("c) Lasso: degree of the last nonzero coefficient:", last_19)
 print("d) Lasso: degrees whose coefficient becomes nonzero again after being 0:", back_19)
 print("   Ridge: the norm of w decreases all along:", bool(np.all(np.diff(np.linalg.norm(ridge_path_19, axis=1)) <= 1e-12)))
+all_shrink_19, n_signs_19, stay_zero_19 = not grows_19, len(signs_19), not back_19
+wb.check("9.19a", prediction_19a)
+wb.check("9.19b", prediction_19b)
+wb.check("9.19c", prediction_19c)
+wb.check("9.19d", prediction_19d)
 fig, axes = plt.subplots(1, 2, figsize=(13, 4))
 for j in range(6):
     axes[0].plot(ridge_alphas_19, ridge_path_19[:, j], label=f"$x^{j + 1}$")
@@ -1121,6 +1170,49 @@ for ax, name in zip(axes, ["Ridge", "Lasso"]):
     ax.axhline(0, color="black", lw=0.8)
     ax.set(xscale="log", xlabel="alpha (log scale)", ylabel="coefficient", title=f"{name}: the 6 coefficients")
     ax.legend(fontsize=8, ncol=2)
+plt.show()'''
+
+MEASURED_19 = {"prediction_19a": "all_shrink_19", "prediction_19b": "n_signs_19", "prediction_19c": "last_19",
+               "prediction_19d": "stay_zero_19"}
+
+WIDGET_PATH_MD = ("**🎛️ Manipulation (fournie, rien à écrire) : L1 contre L2 sur un même curseur.** Huit features "
+                  "(trois inutiles, deux très corrélées), 100 exemples ; un seul curseur, la force $\\lambda$ de la "
+                  "pénalité posée sur la même loss $\\frac{1}{2n}\\sum_i (y_i - \\hat{y}_i)^2$ pour les deux "
+                  "(scikit-learn : `Lasso(alpha=λ)` et `Ridge(alpha=2nλ)`). Les fines lignes sont les chemins des "
+                  "huit poids, bleus pour Ridge, orange pour le Lasso ; les points, leur valeur au $\\lambda$ "
+                  "choisi. Regarde le titre : le Lasso met les poids à zéro **un par un**, Ridge n'en annule aucun "
+                  "et les rapetisse tous. Sans curseur : quatre valeurs de $\\lambda$.")
+
+WIDGET_PATH = r'''from wb import plot as wbplot
+from wb import widgets as wbw
+
+rng_path = np.random.default_rng(940)
+X_path = rng_path.normal(size=(100, 8))
+X_path[:, 1] = X_path[:, 0] + 0.4 * rng_path.normal(size=100)          # two strongly correlated features
+y_path = X_path @ np.array([2.0, 1.0, 0.0, -1.5, 0.0, 0.7, 0.0, 0.0]) + rng_path.normal(0, 1.0, 100)
+Z_path = (X_path - X_path.mean(axis=0)) / X_path.std(axis=0)
+LOG_LAMBDAS = np.linspace(-3, 1, 81)
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    PATHS = {"Ridge (L2)": np.array([Ridge(alpha=2 * 100 * 10 ** k).fit(Z_path, y_path).coef_ for k in LOG_LAMBDAS]),
+             "Lasso (L1)": np.array([Lasso(alpha=10 ** k, max_iter=100_000).fit(Z_path, y_path).coef_ for k in LOG_LAMBDAS])}
+
+
+def draw_paths(ax, log10_lambda=-1.0):
+    i = int(np.argmin(np.abs(LOG_LAMBDAS - log10_lambda)))
+    for (name, path), colour in zip(PATHS.items(), wbplot.CATEGORICAL[:2]):
+        ax.plot(10.0 ** LOG_LAMBDAS, path, color=colour, lw=1, alpha=0.55)
+        ax.plot([10.0 ** LOG_LAMBDAS[i]] * 8, path[i], "o", color=colour, ms=6, label=name)
+    ax.axvline(10.0 ** LOG_LAMBDAS[i], color=wbplot.TEXT_MUTED, ls=":")
+    ax.axhline(0, color="black", lw=0.8)
+    zeros = {name: int(np.sum(np.abs(path[i]) < 1e-10)) for name, path in PATHS.items()}
+    ax.set(xscale="log", xlim=(10 ** -3, 10), ylim=(-2, 3), xlabel="λ (log scale)", ylabel="weight")
+    ax.set_title(f"λ = {10 ** LOG_LAMBDAS[i]:.3g} · zero weights: Ridge {zeros['Ridge (L2)']}/8, "
+                 f"Lasso {zeros['Lasso (L1)']}/8", fontsize=10)
+    ax.legend(fontsize=8, loc="upper right")
+
+
+wbw.explore(draw_paths, log10_lambda=(-3.0, 1.0, 0.05), grid={"log10_lambda": [-2.0, -1.0, -0.5, 0.0]})
 plt.show()'''
 
 GIVEN_20 = r'''SPLIT_20 = np.random.default_rng(920).permutation(365)
@@ -1227,6 +1319,68 @@ CHECK_20 = r'''with wb.attempt("9.20"):
         axes[1].set(xlabel="day", ylabel="wind (m/s)", ylim=(-3, 16), title="Degree 12, trained by gradient descent")
         axes[1].legend(fontsize=7)
         plt.show()'''
+
+WIDGET_LEARNING_MD = ("**🎛️ Manipulation avant 9.21 (fournie, rien à écrire) : acheter des données, ou pas ?** Deux "
+                      "modèles sur une même courbe cachée bruitée (bruit $\\sigma^2 = 0{,}16$, la ligne grise) : une "
+                      "droite (bleu) et un polynôme de degré 9 (orange) ; trait plein, l'erreur d'entraînement ; "
+                      "tiretés, la validation (médianes sur 30 tirages). Fais glisser $n$, le nombre d'exemples "
+                      "d'entraînement, et lis le titre : pour chaque modèle, l'écart qui reste entre les deux erreurs dit "
+                      "si plus de données aiderait encore. Regarde la droite : ses deux courbes se rejoignent vite, "
+                      "**loin au-dessus du bruit** ; ce n'est pas un manque de données. Sans curseur : quatre valeurs "
+                      "de $n$.")
+
+WIDGET_LEARNING = r'''from wb import plot as wbplot
+from wb import widgets as wbw
+
+
+def hidden_curve(x):
+    """The curve of this manipulation (not California): smooth, with a bend that a line cannot follow."""
+    return 1.5 * x - x ** 3 + 0.5 * np.sin(4.0 * x)
+
+
+SIZES_LC = np.unique(np.round(np.geomspace(20, 450, 25)).astype(int))
+rng_lc = np.random.default_rng(930)
+x_val_lc = rng_lc.uniform(-1.5, 1.5, 1000)
+y_val_lc = hidden_curve(x_val_lc) + rng_lc.normal(0, 0.4, 1000)
+CURVES_LC = {}
+for degree_lc in (1, 9):
+    rows_lc = []
+    for n_lc in SIZES_LC:
+        errors_lc = []
+        for _ in range(30):
+            x_lc = rng_lc.uniform(-1.5, 1.5, n_lc)
+            y_lc = hidden_curve(x_lc) + rng_lc.normal(0, 0.4, n_lc)
+            coef_lc = np.polynomial.polynomial.polyfit(x_lc, y_lc, degree_lc)
+            errors_lc.append((mse(y_lc, np.polynomial.polynomial.polyval(x_lc, coef_lc)),
+                              mse(y_val_lc, np.polynomial.polynomial.polyval(x_val_lc, coef_lc))))
+        rows_lc.append(np.median(errors_lc, axis=0))
+    CURVES_LC[degree_lc] = np.array(rows_lc)
+
+
+def verdict_lc(train, val):
+    """More data would still help when the validation error stays well above the training error."""
+    return "yes" if val - train > 0.15 * val else "no"
+
+
+def draw_learning(ax, n=20):
+    k = int(np.searchsorted(SIZES_LC, n, side="right"))      # the sizes up to n
+    k = max(k, 1)
+    words = []
+    for degree, colour, name in [(1, wbplot.CATEGORICAL[0], "line"), (9, wbplot.CATEGORICAL[1], "degree 9")]:
+        train, val = CURVES_LC[degree][:k, 0], CURVES_LC[degree][:k, 1]
+        ax.plot(SIZES_LC[:k], train, "-", color=colour, lw=2, label=f"{name}: training")
+        ax.plot(SIZES_LC[:k], val, "--", color=colour, lw=2, label=f"{name}: validation")
+        ax.plot([SIZES_LC[k - 1]] * 2, [train[-1], val[-1]], "o", color=colour, ms=6)
+        words.append(f"{name}: more data helps? {verdict_lc(train[-1], val[-1])}")
+    ax.axhline(0.16, color=wbplot.TEXT_MUTED, ls=":", lw=1.2)
+    ax.set(xscale="log", yscale="log", xlim=(18, 500), ylim=(0.04, 3), xlabel="training examples n (log scale)",
+           ylabel="MSE (median, log scale)")
+    ax.set_title(f"n = {SIZES_LC[k - 1]} · " + " · ".join(words), fontsize=9.5)
+    ax.legend(fontsize=7, loc="upper right", ncol=2)
+
+
+wbw.explore(draw_learning, n=(20, 450), grid={"n": [20, 50, 150, 450]})
+plt.show()'''
 
 GIVEN_21 = r'''class ZScore(BaseEstimator, TransformerMixin):
     """The z-score of ch. 2 as a step of a scikit-learn pipeline: fit learns the mean and the standard deviation of
@@ -1342,13 +1496,13 @@ CHECK_23 = r'''with wb.attempt("9.23"):
     coef_23 = np.asarray(model_23.coef_, dtype=float)
     verdict("9.23", coef_23.shape == (10,) and np.allclose(coef_23, oracle_23.coef_, atol=1e-6),
             "les mêmes poids que le Lasso de scikit-learn, zéros compris.",
-            "tes poids diffèrent de ceux du Lasso de scikit-learn : relis le pseudo-code de la fiche (§9.5).")
+            "tes poids diffèrent de ceux du Lasso de scikit-learn : relis le pseudo-code de l'énoncé.")
     print("your weights:", np.round(coef_23, 3).tolist(), f"({getattr(model_23, 'n_iter_', '?')} passes)")
     wb.check("9.23", int(np.sum(coef_23 == 0)), computed=True)
     run_pytest_group(TEST_FILE, "test_soft_threshold_ or test_lasso_")'''
 
 PART_B = Part("B", "Choisir la capacité : validation, early stopping et régularisation",
-              "Nouveau fil rouge, le **vent au sommet d'une montagne** (livre §9.6.1) : une mesure par jour "
+              "Nouveau fil rouge, le **vent au sommet d'une montagne** (fiche §9.6.1) : une mesure par jour "
               "pendant un an. `f_year` est la courbe idéale (`wind_ideal`), que la scientifique ne connaît "
               "pas ; `wind_year` les 365 mesures, la courbe idéale plus un bruit d'écart-type `NOISE_STD` = "
               "1,5 m/s (variance 2,25) ; `x_year` les jours ramenés dans $[-1, 1]$. California revient en 9.21 "
@@ -1363,7 +1517,7 @@ PART_B = Part("B", "Choisir la capacité : validation, early stopping et régula
 
 Écris `validation_curve_18(make_model, values, x, y, folds)` : pour chaque valeur `v` de `values`, et pour chaque paire de `folds`, entraîne un **nouveau** modèle `make_model(v)` sur la partie d'entraînement du fold, puis mesure sa MSE sur cette partie et sur la partie de validation ; fais ensuite la moyenne de chacune des deux MSE sur les 5 folds. La fonction renvoie deux listes `(train_mse, val_mse)`, une valeur par élément de `values`.
 
-La vérification trace deux courbes : en fonction du degré (1 à 15, avec `alpha = 1e-7`, presque sans pénalité, la valeur de la figure 9.10 du livre), puis de `alpha` (de $10^{-8}$ à $10^{3}$, au degré 15). Elle vérifie :
+La vérification trace deux courbes : en fonction du degré (1 à 15, avec `alpha = 1e-7`, presque sans pénalité), puis de `alpha` (de $10^{-8}$ à $10^{3}$, au degré 15). Elle vérifie :
 a) le degré de la plus petite MSE de validation ;
 b) la valeur de `alpha` de la plus petite MSE de validation ;
 c) les valeurs de tes courbes aux deux réglages choisis : `[MSE d'entraînement, MSE de validation]` au degré choisi, puis à l'`alpha` choisi (quatre nombres) ;
@@ -1416,8 +1570,6 @@ Puis exécute l'expérience ; les questions à noter viennent après elle.""",
 prediction_19b = ...   # b) with Ridge: how many of the 6 coefficients change sign at least once? (0 to 6)
 prediction_19c = ...   # c) with the Lasso: the degree (1 to 6) of the last coefficient to become 0
 prediction_19d = ...   # d) True or False: with the Lasso, does EACH coefficient that became 0 stay 0 for larger alphas?''',
-       check=r'''for letter_19, answer_19 in zip("abcd", [prediction_19a, prediction_19b, prediction_19c, prediction_19d]):
-    wb.check(f"9.19{letter_19}", answer_19)''',
        solution=r'''prediction_19a, prediction_19b, prediction_19c, prediction_19d = False, 3, 1, False   # the answers''',
        record=r'''wb.record("9.19a", prediction_19a, mistakes={
     "la norme baisse, mais chaque coefficient ? Regarde les courbes de x² et de x⁵ sur le chemin de Ridge": True})
@@ -1430,11 +1582,16 @@ wb.record("9.19c", prediction_19c, fractional="un degré est un nombre entier", 
     "le coefficient de x² résiste longtemps, mais un autre résiste plus longtemps encore": 2})
 wb.record("9.19d", prediction_19d, mistakes={
     "regarde la courbe de x⁵ sur le chemin du Lasso : elle s'annule, puis repart avant de s'annuler à nouveau": True})''',
-       after=[("code", guarded(EXPERIMENT_19, ["prediction_19a", "prediction_19b", "prediction_19c", "prediction_19d"],
-                               "⏳ Ex 9.19 : écris d'abord tes quatre prédictions, puis relance cette cellule.")),
+       after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle mesure."),
+              ("code", guarded(EXPERIMENT_19, ["prediction_19a", "prediction_19b", "prediction_19c", "prediction_19d"],
+                               "⏳ Ex 9.19 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+                               measured=MEASURED_19)),
               ("md", "**Ex 9.19, après l'expérience.** Dans tes notes : pourquoi un coefficient de Ridge peut-il "
                      "grandir alors que la pénalité augmente ? Pourquoi le coefficient de $x$ résiste-t-il le plus "
-                     "longtemps au Lasso ?")],
+                     "longtemps au Lasso ?"),
+              ("md", WIDGET_PATH_MD),
+              ("code", guarded(WIDGET_PATH, ["prediction_19a", "prediction_19b", "prediction_19c", "prediction_19d"],
+                               "⏳ Ex 9.19 : la manipulation s'affiche une fois tes quatre prédictions écrites."))],
        note="a) **False** : la norme baisse tout au long du chemin, mais la valeur absolue de cinq des six "
             "coefficients remonte à un moment ; celui de $x^2$ dépasse même sa valeur sans pénalité. b) **3** : "
             "les coefficients de $x^3$, $x^5$ et $x^6$ changent de signe. c) **1** : le coefficient de $x$ "
@@ -1468,6 +1625,7 @@ puis elle trace la courbe de validation sur 1 000 epochs, et compare, sur les 30
 
 Dans tes notes : pourquoi faut-il une **copie** des poids (`theta.copy()`) ? Pourquoi la patience de 1 s'arrête-t-elle trop tôt ? Que montre d) sur `min_delta` ?""",
        given=GIVEN_20, todo=TODO_20, check=CHECK_20, solution=SOLUTION_20 + solved(CHECK_20, "9.20"),
+       after=[("md", WIDGET_LEARNING_MD), ("code", WIDGET_LEARNING)],
        record=r'''stop_b_20, kept_b_20, theta_b_20, losses_b_20 = runs_20["b"]
 from_zero_20 = "les epochs se numérotent à partir de 1 : la première epoch est l'epoch 1, pas l'epoch 0"
 wb.record("9.20a", list(runs_20["a"][:2]), mistakes={
@@ -1572,13 +1730,27 @@ wb.record("9.22c", last_feature_22, mistakes={
             "une **somme** de 15 184 carrés, le Lasso une somme divisée par $2n$ ; ses `alpha` sont donc bien plus "
             "petits pour un effet comparable."),
 
-    Ex("9.23", "🔨", 3, 90, "Lasso par descente de coordonnées et soft_threshold",
+    Ex("9.23", "🔨", 3, 60, "Lasso par descente de coordonnées et soft_threshold",
        "écrire le seuillage doux et le Lasso par descente de coordonnées, et les vérifier contre scikit-learn.",
-       "Ex 9.14 · ∂ 9.6 · Ex 9.16 · fiche §9.5 (encadré 🧮 sur le Lasso)", thread="synthétique",
+       "Ex 9.14 · Ex 9.16 · fiche §9.5 (le Lasso et le seuillage doux) · ∂ 9.6 (facultatif)", thread="synthétique",
        tracks="R, M, C", mylearn="linear.py",
        body=MYLEARN_SHORT + r"""
 
-Écris `soft_threshold(z, gamma)` puis la classe `Lasso` (lis leurs docstrings, et le pseudo-code de l'encadré 🧮 de la fiche §9.5) :
+Le MP2 utilise ton `Lasso` : cet exercice n'est pas facultatif. Le **seuillage doux** $S(z, \gamma) = \operatorname{signe}(z)\max(|z| - \gamma, 0)$ (fiche §9.5) est le minimum de $\frac{1}{2}(w - z)^2 + \gamma|w|$. Avec plusieurs features, la **descente de coordonnées** règle les poids un par un, chacun par un seuillage doux, les autres étant fixés, et recommence jusqu'à ce que plus rien ne bouge (scikit-learn fait de même, avec un critère d'arrêt plus fin) :
+
+```text
+centrer X et y ; w ← 0 ; résidu r ← y                  # r = y − X w, tenu à jour
+répéter (au plus max_iter passes) :
+    pour chaque feature j :
+        ρ_j ← x_jᵀ (r + x_j w_j) / n                   # x_j face au résidu calculé sans la feature j
+        z_j ← x_jᵀ x_j / n
+        nouveau ← S(ρ_j, α) / z_j                       # 0 si la colonne j est nulle
+        r ← r − x_j (nouveau − w_j) ; w_j ← nouveau
+    s'arrêter si le plus grand changement d'un poids pendant la passe est < tol
+b ← moyenne(y) − moyenne(X) · w
+```
+
+Écris `soft_threshold(z, gamma)` puis la classe `Lasso` (lis leurs docstrings) :
 - `soft_threshold` : sans boucle ni `if` sur les valeurs (`np.sign`, `np.abs`, `np.maximum`) ; le résultat garde la forme de `z` (un tableau de dimension 0 pour un nombre) et vaut **exactement** 0 sur $[-\gamma, \gamma]$ ; une `ValueError` si `gamma < 0` ;
 - `Lasso.fit` : une `ValueError` si `alpha <= 0` (dans `fit`, comme pour `Ridge`) ; avec `fit_intercept=True`, centre `X` et `y` ; pars de $\mathbf{w} = \mathbf{0}$ et du résidu $\mathbf{r} = \mathbf{y}_c$, puis fais des passes sur les coordonnées comme dans le pseudo-code, en tenant le **résidu à jour** à chaque changement de poids (ne recalcule pas $\mathbf{X}\mathbf{w}$ en entier) ;
 - une colonne nulle ($z_j = 0$) reçoit $w_j = 0$, **sans** division par zéro ;
@@ -1596,8 +1768,8 @@ Dans tes notes : quelles features le Lasso a-t-il gardées ? Combien de passes l
             "met les sept autres exactement à 0 ; avec `alpha` = 0,1, quatre features inutiles gardent de petits "
             "poids, que le bruit rend un peu utiles sur ces 60 exemples. Le seuillage doux rend 0 dès que "
             "$|\\rho_j| \\leq \\alpha$ : la valeur exacte 0, par un `max`. Une descente de gradient sur la valeur "
-            "absolue oscille autour de 0 sans jamais y tomber exactement. La référence suit le pseudo-code de la "
-            "fiche ; elle saute les colonnes nulles (`if z[j] == 0.0: continue`), dont le poids reste 0."),
+            "absolue oscille autour de 0 sans jamais y tomber exactement. La référence suit le pseudo-code de "
+            "l'énoncé ; elle saute les colonnes nulles (`if z[j] == 0.0: continue`), dont le poids reste 0."),
 ])
 
 # ---------------------------------------------------------------------------
@@ -1607,7 +1779,7 @@ TODO_24 = r'''DEGREE_24 = 8
 
 
 def family_24(alpha, n_sets=50, n_points=30, seed=924):
-    """The book's experiment (§9.6.1 to 9.6.3) on the noisy year: n_sets subsamples of n_points days, drawn without
+    """The experiment of the fiche (§9.6.1) on the noisy year: n_sets subsamples of n_points days, drawn without
     replacement with ONE generator rng = np.random.default_rng(seed); on each one, PolyRidge(DEGREE_24, alpha) fitted
     on (x_year[days], wind_year[days]). Returns the array (n_sets, 365) of the predictions of the n_sets models on
     the 365 days (x_year)."""
@@ -1617,7 +1789,7 @@ SOLUTION_24 = r'''DEGREE_24 = 8
 
 
 def family_24(alpha, n_sets=50, n_points=30, seed=924):
-    """The book's experiment (§9.6.1 to 9.6.3) on the noisy year: n_sets subsamples of n_points days, drawn without
+    """The experiment of the fiche (§9.6.1) on the noisy year: n_sets subsamples of n_points days, drawn without
     replacement with ONE generator rng = np.random.default_rng(seed); on each one, PolyRidge(DEGREE_24, alpha) fitted
     on (x_year[days], wind_year[days]). Returns the array (n_sets, 365) of the predictions of the n_sets models on
     the 365 days (x_year)."""
@@ -1722,8 +1894,8 @@ with wb.attempt("9.25"):
                         dtype=float)
     fig, axes = plt.subplots(2, 2, figsize=(13, 8.5))
     try:
-        draw_family_25(axes[0, 0], strong_25, f_year, "(a) alpha = 1: the 50 curves (figure 9.13)", ylim=(-2, 16))
-        draw_family_25(axes[0, 1], weak_25, f_year, "(b) alpha = 1e-5, at the scale of (a) (figure 9.15)", ylim=(-2, 16))
+        draw_family_25(axes[0, 0], strong_25, f_year, "(a) alpha = 1: the 50 curves", ylim=(-2, 16))
+        draw_family_25(axes[0, 1], weak_25, f_year, "(b) alpha = 1e-5, at the scale of (a)", ylim=(-2, 16))
         draw_family_25(axes[1, 0], weak_25, f_year, "(c) alpha = 1e-5, the whole vertical scale")
         draw_u_25(axes[1, 1], ALPHAS_25, stats_25[:, 0], stats_25[:, 1], NOISE_STD ** 2)
     except NotImplementedError:
@@ -1732,7 +1904,7 @@ with wb.attempt("9.25"):
     fig.tight_layout()
     n_lines_25 = [n_curves_25(ax) for ax in axes.ravel()]
     verdict("9.25", min(n_lines_25[:3]) >= 52 and n_lines_25[3] >= 3 and axes[1, 1].get_xscale() == "log",
-            "quatre panneaux : les deux familles du livre, la seconde à toute l'échelle, et le U.",
+            "quatre panneaux : les deux familles, la seconde à toute l'échelle, et le U.",
             f"attendu au moins 52 courbes dans chaque famille (50 modèles, le modèle moyen, la courbe idéale) et au moins "
             f"3 courbes, en échelle log, pour le U ; reçu {n_lines_25} courbes et l'échelle "
             f"« {axes[1, 1].get_xscale()} ».")
@@ -1741,7 +1913,7 @@ with wb.attempt("9.25"):
     print(f"smallest expected error at alpha = {ALPHAS_25[best_25]:g}: bias² {stats_25[best_25, 0]:.3f} + variance "
           f"{stats_25[best_25, 1]:.3f} + noise {NOISE_STD ** 2:.2f}")'''
 
-GIVEN_26 = r'''SLOPES = np.linspace(-2, 2, 201)              # the grid of the book: slopes and intercepts from -2 to 2
+GIVEN_26 = r'''SLOPES = np.linspace(-2, 2, 201)              # the grid: slopes and intercepts from -2 to 2
 INTERCEPTS = np.linspace(-2, 2, 201)
 rng_26 = np.random.default_rng(926)
 X_26 = rng_26.uniform(-1, 1, 5)
@@ -1791,7 +1963,7 @@ TODO_27 = r'''def sample_lines_27(posterior, slopes, intercepts, n_lines, rng):
 
 
 def bayes_figure_27(x, y, slopes, intercepts, noise_std, prior_std, n_lines, rng):
-    """Figure 9.20 of the book with your own settings: a first row for the prior, then one row per point. Four
+    """The Bayesian updates as a figure, with your own settings: a first row for the prior, then one row per point. Four
     columns: the points seen so far (the new one in red), the likelihood of the new point, the posterior, and
     n_lines lines drawn from it. Returns the matplotlib figure."""
     raise NotImplementedError'''
@@ -1806,7 +1978,7 @@ SOLUTION_27 = r'''def sample_lines_27(posterior, slopes, intercepts, n_lines, rn
 
 
 def bayes_figure_27(x, y, slopes, intercepts, noise_std, prior_std, n_lines, rng):
-    """Figure 9.20 of the book with your own settings: a first row for the prior, then one row per point. Four
+    """The Bayesian updates as a figure, with your own settings: a first row for the prior, then one row per point. Four
     columns: the points seen so far (the new one in red), the likelihood of the new point, the posterior, and
     n_lines lines drawn from it. Returns the matplotlib figure."""
     x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
@@ -1868,7 +2040,7 @@ CHECK_27 = r'''with wb.attempt("9.27"):
         raise
     if returned("9.27", "bayes_figure_27", fig_27):
         verdict("9.27", len(fig_27.axes) >= 4 * len(X_27) + 2,
-                f"{len(X_27) + 1} lignes de panneaux, comme la figure 9.20 du livre.",
+                f"{len(X_27) + 1} lignes de panneaux : le prior, puis une ligne par point.",
                 f"attendu au moins {4 * len(X_27) + 2} panneaux (le prior et ses droites, puis 4 panneaux par point) ; "
                 f"reçu {len(fig_27.axes)}.")
         plt.show()
@@ -1877,9 +2049,10 @@ CHECK_27 = r'''with wb.attempt("9.27"):
 
 PART_C = Part("C", "Biais, variance et droites bayésiennes",
               "Retour au vent de la partie B : `x_year`, `wind_year` (une année de mesures bruitées) et `f_year` "
-              "(la courbe idéale). On refait l'expérience du livre (§9.6.1 à 9.6.3) pour **mesurer** le biais² et "
+              "(la courbe idéale). On refait l'expérience de la fiche (§9.6.1) pour **mesurer** le biais² et "
               "la variance d'une famille de modèles, puis on ajuste une droite à la manière bayésienne (§9.7). "
-              "Les deux exercices 🎨 reproduisent des figures du livre avec d'autres données et d'autres réglages.",
+              "Les deux exercices 🎨, facultatifs, dessinent ces familles et ces mises à jour avec tes propres réglages. "
+              "La section 9.7 et ses exercices (9.26, 9.27) sont facultatifs.",
               exercises=[
     Ex("9.24", "🔨", 3, 45, "Biais et variance mesurés : 50 sous-échantillons de 30 points",
        "mesurer le biais² et la variance d'une famille de modèles, avec une forte et une minuscule pénalité.",
@@ -1888,7 +2061,7 @@ PART_C = Part("C", "Biais, variance et droites bayésiennes",
        body=MYLEARN_SHORT + r"""
 
 1. Écris `bias_variance_decomposition(predictions, f_true)` (lis sa docstring ; encadrés 🧮 de la fiche §9.6) : une ligne de `predictions` par modèle, une colonne par point ; le modèle moyen est la moyenne des lignes ; le biais² est la moyenne, sur les points, de (modèle moyen − $f$)², la variance la moyenne, sur les points, de la variance des modèles, avec **ddof = 0** (on divise par le nombre de modèles). Elle renvoie un tuple de deux `float` Python, et lève une `ValueError` si les formes ne collent pas ou s'il y a moins de 2 modèles. Avec ces définitions, biais² + variance vaut exactement l'erreur quadratique moyenne des modèles face à $f$.
-2. Dans le notebook, écris `family_24(alpha, n_sets=50, n_points=30, seed=924)` : l'expérience du livre sur l'année de vent. Crée **un seul** générateur `rng = np.random.default_rng(seed)` ; pour chacun des `n_sets` sous-échantillons, tire `days = rng.choice(365, size=n_points, replace=False)`, entraîne `PolyRidge(DEGREE_24, alpha)` (le degré vaut 8) sur `(x_year[days], wind_year[days])`, et range ses prédictions sur les 365 jours (`x_year`) dans la ligne correspondante d'un tableau `(n_sets, 365)`.
+2. Dans le notebook, écris `family_24(alpha, n_sets=50, n_points=30, seed=924)` : l'expérience de la fiche (§9.6.1) sur l'année de vent. Crée **un seul** générateur `rng = np.random.default_rng(seed)` ; pour chacun des `n_sets` sous-échantillons, tire `days = rng.choice(365, size=n_points, replace=False)`, entraîne `PolyRidge(DEGREE_24, alpha)` (le degré vaut 8) sur `(x_year[days], wind_year[days])`, et range ses prédictions sur les 365 jours (`x_year`) dans la ligne correspondante d'un tableau `(n_sets, 365)`.
 
 La vérification essaie l'exemple de la docstring, puis calcule avec tes deux fonctions le biais² et la variance de la famille face à la courbe idéale `f_year` :
 a) pour `alpha = 1` (forte pénalité) : `[biais², variance]` ;
@@ -1908,8 +2081,8 @@ Dans tes notes : quel terme change le plus entre a) et b) ? Où, dans l'année, 
             "variance 6,217. La variance est multipliée par neuf, le biais² divisé par trois et demi : c'est "
             "surtout la variance qui paie la pénalité minuscule. Jour par jour, elle se concentre aux deux bords "
             "de l'année : un sous-échantillon de 30 jours tirés au hasard laisse souvent un trou près d'un bord, "
-            "et le polynôme, que rien n'y retient, s'envole (la figure 9.15 du livre a besoin d'une seconde "
-            "échelle pour la même raison). Le biais² de b) n'est pas nul, pour trois raisons. (1) Avec 50 jeux, le "
+            "et le polynôme, que rien n'y retient, s'envole (9.25 a besoin d'une seconde échelle pour la même "
+            "raison). Le biais² de b) n'est pas nul, pour trois raisons. (1) Avec 50 jeux, le "
             "modèle moyen reste lui-même bruité : environ variance / 50 ≈ 0,12 se range dans le biais² mesuré. "
             "(2) Les 50 sous-échantillons puisent dans la **même** année bruitée (fiche §9.6.1) : en moyenne, les "
             "modèles suivent aussi le bruit de cette année-là, qui n'est pas la courbe idéale. (3) La famille "
@@ -1921,12 +2094,12 @@ Dans tes notes : quel terme change le plus entre a) et b) ? Où, dans l'année, 
             "mesure sur 50 jeux va de 6 à 104 dans 8 cas sur 10 (médiane 17). La conclusion tient (la pénalité "
             "minuscule fait exploser la variance), pas le chiffre."),
 
-    Ex("9.25", "🎨", 3, 40, "Reproduire les figures 9.13 et 9.15, puis la courbe en U",
-       "dessiner les deux familles de courbes du livre et la courbe en U du compromis biais-variance, avec tes "
-       "propres mesures.",
-       "Ex 9.24 · livre §9.6.2 à 9.6.4 (figures 9.13 et 9.15) · fiche §9.6", thread="synthétique (le vent)",
+    Ex("9.25", "🎨", 3, 40, "Reproduire les deux familles de courbes, puis la courbe en U",
+       "dessiner les deux familles de courbes et la courbe en U du compromis biais-variance, avec tes propres "
+       "mesures.",
+       "Ex 9.24 · fiche §9.6 (l'animation des deux faisceaux, la figure du U)", thread="synthétique (le vent)",
        tracks="C",
-       body=r"""Les figures 9.13 et 9.15 du livre superposent les 50 courbes d'une famille : rigide (forte pénalité), puis souple (pénalité minuscule), avec, pour la seconde, une échelle verticale élargie, tant ses courbes s'envolent aux bords. Reproduis-les avec **ta** famille de 9.24, puis ajoute ce que le livre ne montre pas : la courbe en U.
+       body=r"""L'animation de la fiche (§9.6) superpose les courbes d'une famille : rigide (forte pénalité), puis souple (pénalité minuscule). Dessine-les avec **ta** famille de 9.24 (les 50 courbes du vent ; pour la seconde, une échelle verticale élargie, tant ses courbes s'envolent aux bords), puis ajoute la courbe en U.
 
 Écris :
 - `draw_family_25(ax, predictions, f_true, title, ylim=None)` : sur `ax`, toutes les courbes de la famille (une ligne de `predictions` par modèle : traits fins et transparents, par exemple `lw=0.7, alpha=0.35`), le modèle moyen et la courbe idéale, en fonction des jours 0 à 364 ; puis le titre, les étiquettes des axes, et les limites verticales `ylim` si elles sont données ;
@@ -1950,7 +2123,7 @@ Dans tes notes : où est le creux du U ? Pourquoi le biais² mesuré n'est-il pa
             "s'en rapprocher. Le compromis biais-variance décrit une tendance, pas une loi valable pour chaque "
             "valeur. Par rapport à la figure de la fiche (un sinus, 20 points tirés à chaque jeu avec un bruit "
             "neuf, 200 jeux, des puissances de $x$ non standardisées), on a ici 50 sous-échantillons d'**une "
-            "seule** année bruitée, comme dans le livre : les jeux partagent leur bruit, ce qui s'écarte du cadre "
+            "seule** année bruitée : les jeux partagent leur bruit, ce qui s'écarte du cadre "
             "de l'encadré 🧮."),
 
     Ex("9.26", "🔨", 3, 45, "Le posterior des droites sur une grille pente-ordonnée",
@@ -1980,10 +2153,10 @@ Dans tes notes : la croix de la droite simulée tombe-t-elle au centre de la tac
             "référence forme les deux grilles avec `np.meshgrid`, ajoute le log du prior et la somme des logs des "
             "vraisemblances, retranche le maximum, puis normalise."),
 
-    Ex("9.27", "🎨", 3, 40, "Reproduire la figure 9.20 : prior, vraisemblances, posteriors et droites tirées",
+    Ex("9.27", "🎨", 3, 40, "Reproduire la suite prior, vraisemblances, posteriors et droites tirées",
        "dessiner les mises à jour bayésiennes successives d'une droite et des droites tirées du posterior.",
-       "Ex 9.26 · livre §9.7 (figures 9.18 à 9.20) · fiche §9.7", thread="synthétique", tracks="M, C",
-       body=r"""La figure 9.20 du livre déroule la règle de Bayes point par point : la vraisemblance d'un nouveau point, le posterior qui devient le prior suivant, et des droites tirées au hasard dans ce posterior. Reproduis-la avec tes propres réglages : trois points (`X_27`, `Y_27`) simulés autour de la droite $y = 0{,}4\,x - 0{,}6$, un bruit d'écart-type `NOISE_27` = 0,15 et un prior d'écart-type `PRIOR_27` = 0,8, sur la grille de 9.26.
+       "Ex 9.26 · fiche §9.7 (facultative)", thread="synthétique", tracks="M, C",
+       body=r"""Déroule en figure la règle de Bayes point par point : la vraisemblance d'un nouveau point, le posterior qui devient le prior suivant, et des droites tirées au hasard dans ce posterior. Avec tes propres réglages : trois points (`X_27`, `Y_27`) simulés autour de la droite $y = 0{,}4\,x - 0{,}6$, un bruit d'écart-type `NOISE_27` = 0,15 et un prior d'écart-type `PRIOR_27` = 0,8, sur la grille de 9.26.
 
 Écris :
 - `sample_lines_27(posterior, slopes, intercepts, n_lines, rng)` : `n_lines` droites tirées au hasard dans la grille, chaque case avec la probabilité que lui donne `posterior` (par exemple `rng.choice(posterior.size, size=n_lines, p=...)` sur la table aplatie, puis `np.unravel_index` pour retrouver la ligne et la colonne de chaque case tirée) ; elle renvoie un tableau `(n_lines, 2)` de `(pente, ordonnée)` ;
@@ -2000,8 +2173,8 @@ Dans tes notes : comment la tache du posterior évolue-t-elle d'un point à l'au
             "droites tirées se ressemblent de plus en plus. Après trois points, elles passent toutes près des "
             "trois points, et la tache entoure la droite simulée sans forcément être centrée sur elle. La "
             "référence calcule la vraisemblance d'un point directement, avec la formule de la fiche, et la "
-            "montre ramenée à 1 à son maximum, comme le livre (encadré ⚠️ de la fiche : c'est une "
-            "vraisemblance, pas une distribution sur les droites)."),
+            "montre ramenée à 1 à son maximum (fiche §9.7 : c'est une vraisemblance, pas une distribution sur les "
+            "droites)."),
 ])
 
 # ---------------------------------------------------------------------------
@@ -2448,6 +2621,54 @@ CHECK_30 = r'''with wb.attempt("9.30"):
             ax.legend(fontsize=8)
             plt.show()'''
 
+WIDGET_DD_MD = ("**🎛️ Manipulation après 9.30 (fournie, rien à écrire) : le curseur $p/n$.** La même expérience en "
+                "plus petit et sur d'autres données (30 points, de 1 à 120 features aléatoires, 10 tirages), "
+                "précalculée : fais glisser le nombre $p$ de features. Le point suit la médiane de l'erreur de test "
+                "(orange) et de l'erreur d'entraînement (bleu) ; le titre donne $p/n$ et la norme médiane des poids. "
+                "Regarde ce qui se passe à $p = n$ : l'erreur de test et la norme des poids culminent ensemble, puis "
+                "redescendent ensemble. Sans curseur : quatre valeurs de $p$.")
+
+WIDGET_DD = r'''from wb import plot as wbplot
+from wb import widgets as wbw
+
+rng_dd = np.random.default_rng(950)
+N_DD, P_MAX_DD = 30, 120
+X_dd, X_dd_test = rng_dd.normal(size=(N_DD, 3)), rng_dd.normal(size=(1000, 3))
+direction_dd = np.array([1.0, -1.0, 0.5])
+y_dd = np.sin(X_dd @ direction_dd) + rng_dd.normal(0, 0.2, N_DD)
+y_dd_test = np.sin(X_dd_test @ direction_dd) + rng_dd.normal(0, 0.2, 1000)
+P_DD = np.arange(1, P_MAX_DD + 1)
+test_dd, train_dd, norm_dd = (np.empty((10, P_MAX_DD)) for _ in range(3))
+for draw_dd in range(10):
+    V_dd, c_dd = rng_dd.normal(0, 1 / np.sqrt(3), (3, P_MAX_DD)), rng_dd.normal(0, 1, P_MAX_DD)
+    F_dd, F_dd_test = np.maximum(0, X_dd @ V_dd + c_dd), np.maximum(0, X_dd_test @ V_dd + c_dd)
+    for j_dd, p_dd in enumerate(P_DD):
+        w_dd = np.linalg.pinv(F_dd[:, :p_dd]) @ y_dd
+        test_dd[draw_dd, j_dd] = mse(y_dd_test, F_dd_test[:, :p_dd] @ w_dd)
+        train_dd[draw_dd, j_dd] = mse(y_dd, F_dd[:, :p_dd] @ w_dd)
+        norm_dd[draw_dd, j_dd] = np.linalg.norm(w_dd)
+TEST_DD, TRAIN_DD, NORM_DD = (np.median(a, axis=0) for a in (test_dd, train_dd, norm_dd))
+
+
+def draw_double_descent(ax, p=10):
+    blue, orange = wbplot.CATEGORICAL[:2]
+    ax.plot(P_DD, TEST_DD, color=orange, lw=1, alpha=0.4)
+    ax.plot(P_DD, np.maximum(TRAIN_DD, 1e-4), color=blue, lw=1, alpha=0.4)
+    ax.plot(P_DD[:p], TEST_DD[:p], color=orange, lw=2, label="test")
+    ax.plot(P_DD[:p], np.maximum(TRAIN_DD[:p], 1e-4), color=blue, lw=2, label="training (below 1e-4 drawn at 1e-4)")
+    ax.plot([p], [TEST_DD[p - 1]], "o", color=orange, ms=8)
+    ax.axvline(N_DD, color=wbplot.TEXT_MUTED, ls=":", lw=1.2)
+    ax.text(N_DD * 1.04, 30, "p = n", fontsize=9, color=wbplot.TEXT_MUTED)
+    ax.set(yscale="log", xlim=(0, P_MAX_DD), ylim=(1e-4, 100), xlabel="number of random features p",
+           ylabel="MSE (median of 10 draws, log)")
+    ax.set_title(f"p = {p}, p/n = {p / N_DD:.2f} · test MSE {TEST_DD[p - 1]:.2f} · norm of w {NORM_DD[p - 1]:.1f}",
+                 fontsize=9.5)
+    ax.legend(fontsize=8, loc="lower left")
+
+
+wbw.explore(draw_double_descent, p=(1, P_MAX_DD), grid={"p": [10, 30, 60, 120]})
+plt.show()'''
+
 GIVEN_31 = r'''SPLIT_31 = np.random.default_rng(931).permutation(len(y_cal))
 TEST_31, TRAIN_31 = SPLIT_31[:len(y_cal) // 5], SPLIT_31[len(y_cal) // 5:]   # 3 796 test districts, 15 184 for you
 TEST_STATE_31 = {"first": None}                                               # the test is revealed once per session
@@ -2534,14 +2755,19 @@ CHECK_31 = r'''with wb.attempt("9.31"):
         print(f"⏳ Ex 9.31 : c'est encore le point de départ (RMSE de {fr(BASELINE_31, 4)} en validation croisée) : "
               "à toi de construire mieux ; le test ne se révèle que pour ta propre méthode.")
     elif result_31 is not None:
-        verdict("9.31", result_31["cv"] <= 0.53, f"RMSE de {fr(result_31['cv'], 4)} en validation croisée : objectif atteint.",
-                f"RMSE de {fr(result_31['cv'], 4)} en validation croisée : il faut au plus 0,53.")
+        challenge_report("9.31", "RMSE en validation croisée", result_31["cv"], 0.53, higher_is_better=False, digits=4,
+                         hints=[(result_31["cv"] > 0.56, "à peine mieux que le point de départ : as-tu ajouté les "
+                                 "features polynomiales (degré 2 ou 3), standardisées avec les districts reçus ?"),
+                                (result_31["cv"] <= 0.56, "proche : essaie le degré 3 et une grille de alpha plus "
+                                 "large (0,01 à 100), choisie par validation croisée dans build_31")],
+                         see="9.17, 9.18, 9.28")
         if result_31["test"] is None:
             print(f"⏳ Ex 9.31 : {reason_31}.")
         else:
             print(f"RMSE on the 3 796 test districts: {result_31['test']:.4f}")
-            verdict("9.31", result_31["test"] <= 0.52, f"RMSE de test de {fr(result_31['test'], 4)} : objectif atteint.",
-                    f"RMSE de test de {fr(result_31['test'], 4)} : il faut au plus 0,52.")
+            challenge_report("9.31", "RMSE sur le test", result_31["test"], 0.52, higher_is_better=False, digits=4,
+                             hints=["le test est révélé une seule fois : ta note reste celle-ci ; le MP2 refait "
+                                    "l'exercice avec un protocole complet"])
             if result_31["test"] <= 0.49:
                 print("🌟 Ex 9.31 : moins de 0,49 sur le test : le palier bonus est atteint.")'''
 
@@ -2644,9 +2870,9 @@ wb.record("9.29a", table_29, decimals=4, mistakes={
     Ex("9.30", "🔬", 3, 45, "Double descente avec des features aléatoires",
        "observer la double descente : l'erreur de test qui culmine au seuil d'interpolation, puis redescend avec "
        "beaucoup plus de paramètres que d'exemples.",
-       "Ex 9.16 · 📄 9.11 (Belkin et coll., 2019) · fiche §9.6.4 (🕰️ double descente, 🧮 norme minimale)",
+       "Ex 9.16 · 📄 9.11 (Belkin et coll., 2019) · fiche §9.6.4 (🕰️ double descente ; la norme minimale dans l'annexe « 📚 Pour aller plus loin »)",
        thread="synthétique", tracks="M, C",
-       body=r"""On reprend, en petit, l'expérience de Belkin et ses collègues (📄 9.11). Les données : 40 points d'entraînement à 5 entrées (`X_tr_30`, `y_tr_30`), et 2 000 points de test (`X_te_30`, `y_te_30`), d'une fonction non linéaire plus un bruit d'écart-type 0,3. Le modèle : $p$ **features aléatoires** $\max(0,\ \mathbf{x} \cdot \mathbf{v}_k + c_k)$, $k = 1, \dots, p$, dont les $\mathbf{v}_k$ et les $c_k$ sont tirés au hasard une fois pour toutes (on ne les apprend pas), puis une régression linéaire sur ces $p$ colonnes, sans ordonnée à l'origine. Quand $p > n = 40$, une infinité de poids passent par les 40 points (en pratique, à partir d'un $p$ un peu plus grand que 40 : une feature nulle sur les 40 points n'ajoute rien) : on prend celui de **plus petite norme** (encadré 🧮 de la fiche §9.6.4).
+       body=r"""On reprend, en petit, l'expérience de Belkin et ses collègues (📄 9.11). Les données : 40 points d'entraînement à 5 entrées (`X_tr_30`, `y_tr_30`), et 2 000 points de test (`X_te_30`, `y_te_30`), d'une fonction non linéaire plus un bruit d'écart-type 0,3. Le modèle : $p$ **features aléatoires** $\max(0,\ \mathbf{x} \cdot \mathbf{v}_k + c_k)$, $k = 1, \dots, p$, dont les $\mathbf{v}_k$ et les $c_k$ sont tirés au hasard une fois pour toutes (on ne les apprend pas), puis une régression linéaire sur ces $p$ colonnes, sans ordonnée à l'origine. Quand $p > n = 40$, une infinité de poids passent par les 40 points (en pratique, à partir d'un $p$ un peu plus grand que 40 : une feature nulle sur les 40 points n'ajoute rien) : on prend celui de **plus petite norme** (fiche §9.6.4, et l'annexe « 📚 Pour aller plus loin »).
 
 Écris :
 - `relu_features_30(X, V, c)` : le tableau `max(0, X @ V + c)` (une colonne par colonne de `V`) ;
@@ -2657,6 +2883,7 @@ La vérification essaie tes deux premières fonctions (et compare la seconde à 
 
 Dans tes notes : décris les trois régimes de la courbe. Pourquoi l'erreur explose-t-elle à $p = n$ (pense à la norme des poids) ? Pourquoi redescend-elle ensuite ? Que deviendrait le pic avec une petite pénalité Ridge ?""",
        given=GIVEN_30, todo=TODO_30, check=RELOAD + CHECK_30, solution=SOLUTION_30 + solved(CHECK_30, "9.30"),
+       after=[("md", WIDGET_DD_MD), ("code", WIDGET_DD)],
        note="Trois régimes. Avec peu de features ($p \\ll n$), le modèle est rigide : une erreur de test vers 2,4, "
             "pas mieux qu'une constante (2,3). Près de $p = n = 40$, il a juste assez de paramètres pour passer par "
             "les 40 points : la solution est unique et doit, pour y arriver, prendre de très grands poids (la "
@@ -2672,19 +2899,19 @@ Dans tes notes : décris les trois régimes de la courbe. Pourquoi l'erreur expl
             "disparaît. C'est l'observation de Belkin et coll., et la nuance de Curth et coll. (fiche) : la "
             "complexité qui compte, ici, n'est pas le nombre $p$ de paramètres, mais la norme des poids."),
 
-    Ex("9.31", "🏆", 3, 90, "Défi California : le meilleur modèle linéaire régularisé",
+    Ex("9.31", "🏆", 3, 45, "Défi California : le meilleur modèle linéaire régularisé",
        "construire, avec les seules données d'entraînement, un modèle linéaire régularisé qui bat nettement les "
        "moindres carrés sur les 8 mesures brutes.",
-       "Ex 9.23 · Ex 9.17 · ch. 8 (validation croisée, test une seule fois) · fiche §9.5 et §9.6.4",
+       "Ex 9.17 · Ex 9.18 · ch. 8 (validation croisée, test une seule fois) · fiche §9.5",
        thread="California", tracks="C",
-       body=r"""Prédis la valeur médiane des logements des districts de California avec un **modèle linéaire régularisé** : des features que tu construis à partir des 8 mesures (puissances, produits, logarithmes, distances… : tout ce qui se calcule ligne par ligne), puis `Ridge` ou `Lasso` (les tiens ou ceux de scikit-learn), avec une force de régularisation choisie sur les seules données d'entraînement. Pas d'autre famille de modèles (ni arbres, ni voisins, ni réseaux) : le défi porte sur les features et la régularisation. Les règles :
+       body=r"""Prédis la valeur médiane des logements des districts de California avec **un seul modèle et une courbe de validation** (45 minutes ; le protocole complet, avec ses zones, ses figures et son coffre de test, c'est le mini-projet MP2) : les features polynomiales des 8 mesures, standardisées avec les seuls districts reçus, puis **ta** `Ridge`, avec `alpha` choisi par une validation croisée **à l'intérieur** de `build_31` (comme en 9.18). Pas d'autre famille de modèles (ni arbres, ni voisins, ni réseaux). Les règles :
 - tu écris `build_31(X_train, y_train)`, qui renvoie un modèle **entraîné** (avec une méthode `predict`), construit à partir des **seuls** districts qu'elle reçoit (toute statistique, comme un z-score, se calcule sur eux) ;
 - `grade_31` (fourni) mesure ta **méthode** par une validation croisée à 5 folds sur les 15 184 districts d'entraînement (`TRAIN_31`) : elle appelle `build_31` sur chaque partie d'entraînement et note la partie de validation ;
 - le test (`TEST_31`, 3 796 districts) n'est révélé qu'**une fois** par session, quand tu mets `READY_31 = True` : si tu changes ensuite d'avis, ta note reste celle de la première révélation.
 
-**Objectif : une RMSE d'au plus 0,53 en validation croisée et d'au plus 0,52 sur le test.** Le point de départ fourni, les moindres carrés sur les 8 mesures brutes, fait environ 0,58. Palier bonus 🌟 : au plus 0,49 sur le test (il faut des features mieux pensées ; un indice : la valeur d'un logement dépend beaucoup de l'endroit où il se trouve).
+**Objectif : une RMSE d'au plus 0,53 en validation croisée et d'au plus 0,52 sur le test.** Le point de départ fourni, les moindres carrés sur les 8 mesures brutes, fait environ 0,58. Un échec affiche un diagnostic (l'écart à l'objectif et les pistes) ; le degré et la grille de `alpha` sont les deux réglages à essayer. Palier bonus 🌟, pour qui veut aller plus loin : au plus 0,49 sur le test (des features mieux pensées : la valeur d'un logement dépend beaucoup de l'endroit où il se trouve) ; c'est le terrain du MP2.
 
-Dans tes notes : ta méthode (features, régularisation, choix de `alpha`), ta RMSE, et le temps de calcul. Pourquoi les features de degré 3 aident-elles ici, alors qu'en 9.28 elles posaient problème ?""",
+Dans tes notes : ta méthode (degré, grille de `alpha`, valeur retenue), ta RMSE, et le temps de calcul. Pourquoi les features de degré 3 aident-elles ici, alors qu'en 9.28 elles posaient problème ?""",
        given=GIVEN_31, todo=TODO_31, check=RELOAD + CHECK_31, solution=SOLUTION_31 + solved(CHECK_31, "9.31"),
        note="Les moindres carrés sur les 8 mesures brutes font 0,58. Les features de degré 3 (164 colonnes, "
             "standardisées avec les districts d'entraînement) et ta `Ridge`, avec `alpha` choisi par validation "

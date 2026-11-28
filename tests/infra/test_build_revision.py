@@ -140,7 +140,9 @@ def test_build_refuses_an_unknown_part(capsys):
 
 
 @pytest.mark.parametrize("section, expected", [("3.7", "## 3.7 · Mesurer la qualité d'un classifieur"),
-                                               ("101.5.3", "### 101.5.3 · Règle de la chaîne"), ("99.1", None)])
+                                               ("101.5.3", "### 101.5.3 · Règle de la chaîne"), ("99.1", None),
+                                               ("2.3 > Mesurer la dispersion",
+                                                "### Mesurer la dispersion de données : variance, écart-type, ddof")])
 def test_fiche_heading_lookup(section, expected):
-    folder = "ch03_probabilites" if section.startswith("3") else "ch00b_maths"
+    folder = {"3": "ch03_probabilites", "2": "ch02_stats"}.get(section[0], "ch00b_maths")
     assert build_revision.fiche_heading(ROOT / "chapitres" / folder, section) == expected

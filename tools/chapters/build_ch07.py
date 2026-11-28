@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells,  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells,  # noqa: E402
                          setup_cell, write_notebook)
 
 CHAPTER = "7"
@@ -371,7 +371,7 @@ PAPER = [
           "tu as utilisé la valeur arrondie de f) : garde sa valeur exacte jusqu'au bout": 9.62,
           "tu as arrondi f) avant de t'en servir : garde toutes ses décimales jusqu'à la fin du calcul": 9.63}'''),
     ]),
-    Paper("7.5", "Le rayon de l'hyper-orange : r(d) = √d − 1", [
+    Paper("7.5", "Le rayon de l'hyper-orange : r(d) = √d − 1 (facultatif)", [
         ("a", "r(2), 3 decimals", "math.sqrt(2) - 1",
          r'''decimals=3, mistakes={"le rayon de l'orange est √d − 1 : il faut retirer le rayon d'un ballon": math.sqrt(2),
           "c'est le diamètre de l'orange : on demande son rayon": 2 * (math.sqrt(2) - 1)}'''),
@@ -394,7 +394,7 @@ PAPER = [
          r'''decimals=3, mistakes={"le rayon de l'orange est √d − 1 : il faut retirer le rayon d'un ballon": math.sqrt(50),
           "c'est le diamètre de l'orange : on demande son rayon": 2 * (math.sqrt(50) - 1)}'''),
     ]),
-    Paper("7.6", "Boule dans un cube : rapport des volumes par récurrence", [
+    Paper("7.6", "Boule dans un cube : rapport des volumes par récurrence (facultatif)", [
         ("a", "V4, 3 decimals", "V[4]",
          r'''decimals=3, mistakes={"la récurrence saute de deux dimensions : V4 = (2π/4) V2, pas (2π/4) V3": 2 * math.pi / 4 * V[3]}'''),
         ("b", "V5, 3 decimals", "V[5]",
@@ -419,7 +419,8 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 7.1 à 7.4, ∂ 7.5 et 7.6)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               f"**{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter**, groupées par exercice (∂ 7.5 et 7.6 "
+               "sont facultatifs : saute leurs cellules si tu ne les as pas faits). Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
                "Python, le séparateur décimal est un **point** ; `0,375` sans guillemets serait un couple de deux "
@@ -565,6 +566,13 @@ CHECK_13 = r'''with wb.attempt("7.13"):
                 "tes distances ne sont pas celles de la double boucle (forme (300, 200) attendue) : relis la docstring.")
         print(f"double loop: {loop_time_13 * 1000:.0f} ms · yours: {fast_time_13 * 1000:.2f} ms, "
               f"about {loop_time_13 / max(fast_time_13, 1e-9):.0f} times faster")
+        cloud_13 = rng_13.normal(size=(50, 30)) + 3.0                    # each point against itself: distance 0
+        lowest_13 = float(np.min(mylearn.cluster.pairwise_sq_distances(cloud_13, cloud_13)))
+        verdict("7.13", lowest_13 >= 0.0,
+                "aucune distance négative, même d'un point à lui-même : les arrondis sont bien remplacés par 0.",
+                f"ta matrice contient {lowest_13:.1e} ".replace(".", ",").replace("-", "−")
+                + "(la distance d'un point à lui-même, calculée par l'identité) : les arrondis laissent de minuscules "
+                  "valeurs négatives ; remplace-les par 0 (np.maximum(D, 0.0)) avant toute racine carrée.")
     run_pytest_group(TEST_CLUSTER, "test_pairwise_sq_distances_")'''
 
 EGGS_14 = r'''def make_egg_classes(n, seed):
@@ -774,7 +782,7 @@ agree_12 = ...   # b) 0.5, 0.75 or 1.0''',
        record=r'''wb.record("7.12a", shape_12, mistakes={
     "k-means ne voit pas les formes : à la fin, chaque point rejoint le centre le plus proche, et la frontière entre deux centres est leur médiatrice": "A",
     "un cercle demanderait qu'un centre soit entouré par l'autre cluster : avec deux centres, la frontière est la médiatrice de leur segment": "C"})
-wb.record("7.12b", agree_12, mistakes={
+wb.record("7.12b", agree_12, decimals=2, mistakes={
     "une droite coupe chaque lune en deux, mais pas au hasard : la plupart des points restent du côté de leur lune": 0.5,
     "aucune droite ne sépare deux lunes entrelacées : une partie de chaque lune passe de l'autre côté": 1.0})''',
        note="La frontière est une **droite** (B) et elle coupe chaque lune en deux : seuls 73 % des points sont "
@@ -974,7 +982,7 @@ recall_16 = ...       # b) 0.9, 0.6 or 0.3''',
     "A est au bord, à gauche : le centroïde de « tout le reste » tombe loin d'elle, son classifieur binaire reste bon ; cherche la classe entourée par les trois autres": "A",
     "B est au bord, à droite : le centroïde de « tout le reste » tombe loin d'elle, son classifieur binaire reste bon ; cherche la classe entourée par les trois autres": "B",
     "cette classe est au bord, en haut : son classifieur binaire reste bon ; cherche la classe entourée par les trois autres": "C"})
-wb.record("7.16b", recall_16, mistakes={
+wb.record("7.16b", recall_16, decimals=2, mistakes={
     "le classifieur binaire de la classe sacrifiée compare deux centroïdes presque confondus : il ne reste pas aussi bon qu'avant": 0.9,
     "la classe sacrifiée garde une petite zone au centre, où les trois autres scores sont négatifs : un peu plus de la moitié de ses points": 0.3})''',
        note="La classe **D**, au milieu des trois autres, est sacrifiée : son recall passe de 0,84 à 0,59 "
@@ -1344,7 +1352,7 @@ ratio_19 = ...        # c) 0.05, 0.3 or 0.8''',
 ''' + strip_checks(EXPERIMENT_19),
        record=r'''wb.record("7.19a", mean_grows_19, mistakes={"chaque coordonnée ajoute un terme positif à la somme des carrés : la distance moyenne grandit": False})
 wb.record("7.19b", nn_grows_19, mistakes={"avec 500 points seulement, les voisins s'éloignent : la place à remplir grandit bien plus vite que le nombre de points": False})
-wb.record("7.19c", ratio_19, mistakes={
+wb.record("7.19c", ratio_19, decimals=2, mistakes={
     "en dimension 100, le plus proche voisin n'est plus « proche » : il est presque aussi loin que la moyenne des autres points": 0.05,
     "le rapport monte plus haut : en dimension 100, le plus proche voisin est presque aussi loin que la moyenne": 0.3})''',
        note="Les deux distances grandissent (a et b : `True`), mais pas au même rythme. La distance moyenne grandit "
@@ -2340,20 +2348,218 @@ def cluster_31(X):
             "elle n'est pas du bruit (7.30)."),
 ])
 
+# ---------------------------------------------------------------------------
+# Manipulations (session 80, wave V3): given cells, never TODO, never checked, after the exercise they light up
+# ---------------------------------------------------------------------------
+WIDGET_EGGS_MD = ("🎛️ **À manipuler : le seuil sur la carte des œufs** (fiche §7.2.1 ; cellules fournies, non notées). "
+                  "Une autre ferme, la carte de la fiche : 2 000 œufs mirés, dont 400 dessinés (ronds orange : fécondés ; "
+                  "carrés bleus : non fécondés), la probabilité d'être fécondé en fond, la frontière au seuil $t$ en trait plein et celle "
+                  "du seuil de moindre coût $t^* = \\frac{C_{FP}}{C_{FP} + C_{FN}}$ en pointillés ($C_{FP} = 1$). "
+                  "Dans l'ordre : (1) fais glisser $t$ de 0,05 à 0,95 et suis FN, FP et le coût moyen dans le titre : "
+                  "le coût est au plus bas quand le trait plein rejoint les pointillés (à l'échantillon près) ; (2) mets $C_{FN} = 1$ : $t^*$ "
+                  "remonte à 0,5, le seul cas où 0,5 est le bon seuil. La seconde cellule montre les mêmes œufs sous "
+                  "cinq angles (densités des scores, matrice, ROC, precision-recall, coût) : la brique "
+                  "`threshold_explorer` du ch. 3, ici avec les probabilités de la carte comme scores. Sans curseurs "
+                  "(notebook lu sur GitHub ou exécuté en bloc), chaque cellule affiche une grille de réglages.")
+
+WIDGET_EGGS = r'''from wb import widgets as wbw
+
+PRIOR_W, COST_FP_W = 0.4, 1.0                                              # the map of the sheet (§7.2.1)
+FERT_W = scipy.stats.multivariate_normal([59.0, 59.0], [[4.5, 1.2], [1.2, 3.0]])     # fertilised eggs
+UNFERT_W = scipy.stats.multivariate_normal([62.5, 56.5], [[5.5, 0.6], [0.6, 3.6]])   # the others
+
+
+def p_fertilised_w(X):
+    """P(fertilised | x) by Bayes' rule, for every row of X."""
+    f_1, f_0 = FERT_W.pdf(X), UNFERT_W.pdf(X)
+    return PRIOR_W * f_1 / (PRIOR_W * f_1 + (1 - PRIOR_W) * f_0)
+
+
+rng_w = np.random.default_rng(7151)
+truth_w = (rng_w.random(2000) < PRIOR_W).astype(int)                       # 2000 candled eggs (400 drawn)
+eggs_w = np.where(truth_w[:, None] == 1, FERT_W.rvs(2000, random_state=rng_w), UNFERT_W.rvs(2000, random_state=rng_w))
+p_eggs_w = p_fertilised_w(eggs_w)
+grid_x_w, grid_y_w = np.meshgrid(np.linspace(52, 70, 160), np.linspace(51, 64, 130))
+p_grid_w = p_fertilised_w(np.column_stack([grid_x_w.ravel(), grid_y_w.ravel()])).reshape(grid_x_w.shape)
+
+
+def draw_egg_map(ax, t=0.5, cost_fn=9.0):
+    """The map, the boundary at t (solid) and at t* (dotted); FN, FP and the mean cost in the title."""
+    t_star = COST_FP_W / (COST_FP_W + cost_fn)
+    declared = p_eggs_w >= t
+    fn = int(np.sum(~declared & (truth_w == 1)))                           # fertilised eggs sold
+    fp = int(np.sum(declared & (truth_w == 0)))                            # non-fertilised eggs kept
+    cost = (fn * cost_fn + fp * COST_FP_W) / len(truth_w)
+    ax.contourf(grid_x_w, grid_y_w, p_grid_w, levels=np.linspace(0, 1, 11), cmap="RdBu_r", alpha=0.3)
+    ax.contour(grid_x_w, grid_y_w, p_grid_w, levels=[t], colors="black", linewidths=2.0)
+    ax.contour(grid_x_w, grid_y_w, p_grid_w, levels=[t_star], colors="black", linewidths=1.4, linestyles=":")
+    shown = np.arange(len(truth_w)) < 400
+    ax.scatter(*eggs_w[shown & (truth_w == 1)].T, s=10, marker="o", color=wb.plot.CATEGORICAL[1])
+    ax.scatter(*eggs_w[shown & (truth_w == 0)].T, s=9, marker="s", color=wb.plot.CATEGORICAL[0])
+    ax.set(xlim=(52, 70), ylim=(51, 64), xlabel="poids (g)", ylabel="longueur (mm)")
+    ax.set_title(f"t* = {fr(t_star, 2)} · FN = {fn}, FP = {fp}\ncoût moyen : {fr(cost, 3)} par œuf",
+                 fontsize=9)
+
+
+wbw.explore(draw_egg_map, t=(0.05, 0.95, 0.05), cost_fn=(1.0, 20.0, 1.0), vary="t", grid={"t": [0.1, 0.3, 0.5, 0.8]})
+plt.show()'''
+
+WIDGET_EGGS_ROC = r'''wbw.threshold_explorer(scores=p_eggs_w, labels=truth_w, t=0.5, prevalence=float(truth_w.mean()), cost_fn=9.0,
+                       vary="cost_fn", title="Les 2 000 œufs : la probabilité de la carte comme score, sous cinq angles")
+plt.show()'''
+
+WIDGET_LLOYD_MD = ("🎛️ **À manipuler : l'algorithme de Lloyd, une demi-étape à la fois** (fiche §7.5 ; cellules "
+                   "fournies, non notées). Quatre groupes de 40 points, $k = 4$. Le bouton « ▶ pas suivant » avance "
+                   "d'une **demi-étape** : ① affectation (les points prennent la couleur du centre le plus proche ; "
+                   "les traits gris sont les frontières entre les régions des centres), puis ② mise à jour (chaque "
+                   "centre glisse vers la moyenne de ses points, flèche). L'inertie $J$ est dans le titre : regarde-la "
+                   "ne jamais remonter. Choisis le **départ** dans la ligne `START_W` (un menu déroulant sur Colab) et "
+                   "relance la cellule : avec « deux centres dans un même groupe », l'algorithme s'en sort, lentement ; "
+                   "avec « trois centres en bas », il s'arrête dans un **minimum local** dont il ne sortira jamais. La "
+                   "seconde cellule compare les trois arrivées : c'est ce que corrigent k-means++ et `n_init` (fiche). "
+                   "Sans curseurs, la première cellule montre quatre demi-étapes, la seconde les trois arrivées.")
+
+WIDGET_LLOYD = r'''from sklearn.cluster import kmeans_plusplus
+from wb import widgets as wbw
+
+rng_w = np.random.default_rng(2024)
+X_w = np.vstack([rng_w.normal(m, 0.7, (40, 2)) for m in [(0, 0), (5, 0.5), (0.5, 5), (5.5, 5.5)]])   # four groups
+STARTS_W = {"k-means++": kmeans_plusplus(X_w, 4, random_state=3)[0],
+            "deux centres dans un même groupe": np.array([[-0.7, -0.4], [0.7, -0.4], [5.0, 0.5], [3.0, 5.2]]),
+            "trois centres en bas": np.array([[0.0, -0.8], [2.5, 0.0], [5.0, 0.8], [3.0, 5.2]])}
+
+
+def lloyd_half_steps(X, centres):
+    """[(centres, labels or None, previous centres or None, J, what)] half-step by half-step, until nothing moves."""
+    states = [(centres, None, None, None, "départ")]
+    while True:
+        labels = ((X[:, None, :] - centres[None, :, :]) ** 2).sum(axis=2).argmin(axis=1)
+        if states[-1][1] is not None and np.array_equal(labels, states[-1][1]):
+            return states
+        states.append((centres, labels, None, float(((X - centres[labels]) ** 2).sum()), "① affectation"))
+        new = np.array([X[labels == j].mean(axis=0) for j in range(len(centres))])
+        states.append((new, labels, centres, float(((X - new[labels]) ** 2).sum()), "② mise à jour"))
+        centres = new
+
+
+STATES_W = {name: lloyd_half_steps(X_w, start) for name, start in STARTS_W.items()}
+LAST_W = max(len(states) for states in STATES_W.values()) - 1
+GRID_W = np.stack(np.meshgrid(np.linspace(-2.5, 8, 140), np.linspace(-2.5, 8, 140)), axis=-1).reshape(-1, 2)
+
+
+def draw_lloyd(ax, i, start):
+    """The state after i half-steps from the chosen start (the last state once the algorithm has stopped)."""
+    states = STATES_W[start]
+    centres, labels, previous, J, what = states[min(i, len(states) - 1)]
+    done = i >= len(states) - 1
+    if done:                                     # the arrival: no arrow, the regions of the final centres
+        previous = None
+    used = centres if previous is None else previous
+    region = ((GRID_W[:, None, :] - used[None, :, :]) ** 2).sum(axis=2).argmin(axis=1).reshape(140, 140)
+    ax.contour(np.linspace(-2.5, 8, 140), np.linspace(-2.5, 8, 140), region, levels=[0.5, 1.5, 2.5],
+               colors="gray", linewidths=0.8)
+    colours = wb.plot.CATEGORICAL[:4]
+    if labels is None:
+        ax.scatter(*X_w.T, s=10, color="gray")
+    else:
+        for j in range(4):
+            ax.scatter(*X_w[labels == j].T, s=10, color=colours[j])
+    if previous is not None:
+        for a, b in zip(previous, centres):
+            ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="->", color="black", lw=1.2))
+    ax.scatter(*centres.T, marker="X", s=160, c=colours, edgecolor="black", zorder=5)
+    ax.set(xlim=(-2.5, 8), ylim=(-2.5, 8), aspect="equal", xticks=[], yticks=[])
+    ax.set_title(f"{'arrêt : plus rien ne bouge' if done else what}\nJ = {'—' if J is None else fr(J, 1)}", fontsize=9)
+
+
+START_W = "trois centres en bas"   # @param ["k-means++", "deux centres dans un même groupe", "trois centres en bas"]
+wbw.stepper(lambda ax, i: draw_lloyd(ax, i, START_W), n_steps=LAST_W, label="demi-étape", static_steps=[0, 1, 2, LAST_W],
+            title=f"Départ : {START_W}")
+plt.show()'''
+
+WIDGET_LLOYD_END = r'''def draw_arrival(ax, start="k-means++"):
+    """Where Lloyd's algorithm stops, from each start."""
+    draw_lloyd(ax, LAST_W, start)
+
+
+wbw.slider_plot(draw_arrival, start=list(STARTS_W))
+plt.show()'''
+
+WIDGET_DBSCAN_MD = ("🎛️ **À manipuler : le rayon `eps` de DBSCAN** (fiche §7.5, « Quand k-means échoue » ; cellule "
+                    "fournie, non notée). Les données de 7.18 ; le titre compte les clusters, les points de bruit (en "
+                    "gris) et l'ARI. Fais glisser `eps` de 0,05 à 0,6 : trop petit, presque tout devient du bruit ; trop "
+                    "grand, les deux lunes fusionnent ; entre les deux, aucun `eps` ne convient à la fois aux lunes et "
+                    "au grand groupe étalé. Monte ensuite `min_samples` : il faut plus de voisins pour être un point "
+                    "cœur, et le bruit grossit. Sans curseurs, quatre valeurs d'`eps`.")
+
+WIDGET_DBSCAN = r'''from wb import widgets as wbw
+
+
+def draw_dbscan(ax, eps=0.2, min_samples=5):
+    """DBSCAN on X_18: clusters in colour, noise in grey; counts and ARI (on the non-noise points of group_18)."""
+    labels = DBSCAN(eps=eps, min_samples=int(min_samples)).fit_predict(X_18)
+    real = group_18 != -1
+    ari = adjusted_rand_score(group_18[real], labels[real])
+    show_clusters(ax, X_18, labels)
+    ax.set_title(f"{len(set(labels.tolist()) - {-1})} clusters, {int(np.sum(labels == -1))} points de bruit\n"
+                 f"ARI {fr(ari, 2)}", fontsize=9)
+
+
+wbw.explore(draw_dbscan, eps=(0.05, 0.6, 0.01), min_samples=(2, 20), vary="eps", grid={"eps": [0.1, 0.2, 0.3, 0.45]})
+plt.show()'''
+
+WIDGET_CONCENTRATION_MD = ("🎛️ **À manipuler : la concentration des distances** (fiche §7.6.1 ; cellule fournie, non "
+                           "notée). L'histogramme des distances entre 300 points tirés uniformément dans $[0, 1]^d$, "
+                           "divisées par leur moyenne (1 = la distance moyenne) ; le titre donne le contraste "
+                           "$\\frac{d_{\\max} - d_{\\min}}{d_{\\min}}$ de 7.20. Fais glisser $d$ de 1 à 500 : "
+                           "l'histogramme se resserre en un pic autour de 1, et le contraste s'effondre : le plus proche "
+                           "et le plus lointain se ressemblent. Coche ensuite `mnist` : 300 images de 784 pixels gardent "
+                           "un histogramme large, parce qu'elles ont de la structure. Sans curseurs, quatre valeurs de $d$.")
+
+WIDGET_CONCENTRATION = r'''from wb import widgets as wbw
+
+digits_w, _ = wb.datasets.load_mnist("train", n=300, flatten=True, normalize=True, seed=1)
+UNIFORM_W = np.random.default_rng(7200).random((300, 500))
+
+
+def draw_concentration(ax, d=2, mnist=False):
+    """Histogram of the pairwise distances divided by their mean; the contrast (d_max - d_min) / d_min in the title."""
+    X = digits_w.astype(float) if mnist else UNIFORM_W[:, :int(d)]
+    distances = pdist(X)
+    ax.hist(distances / distances.mean(), bins=60, range=(0, 2.5), density=True, color=wb.plot.CATEGORICAL[0])
+    contrast = (distances.max() - distances.min()) / distances.min()
+    ax.set(xlim=(0, 2.5), ylim=(0, 12), xlabel="distance / distance moyenne")
+    ax.set_title(("MNIST (784 pixels) · " if mnist else "") + f"contraste {fr(contrast, 2)}", fontsize=9)
+
+
+wbw.explore(draw_concentration, d=(1, 500), mnist=False, vary="d", grid={"d": [2, 10, 100, 500]})
+plt.show()'''
+
+
+def widget_before(cells: list, header: str, text: str, *codes: str) -> list:
+    """The cells of a manipulation (one Markdown, then the code cells) spliced just before the cell that starts with
+    `header` (the header of the next exercise), or at the end when `header` is None."""
+    block = [md(text)] + [code(c) for c in codes]
+    if header is None:
+        return cells + block
+    index = next(k for k, cell in enumerate(cells) if "".join(cell["source"]).startswith(header))
+    return cells[:index] + block + cells[index:]
+
+
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 7.Q1 à 7.Q11, 7.R1 à 7.R3, 7.1 à 7.6 | vérifier tes réponses courtes | 🧠 🔁 ✏️ ∂ | ★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")          # a "|" in a title must not split the table row
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 7.Q1 à 7.Q11, 7.R1 à 7.R3, 7.1 à 7.6 | vérifier tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ ∂ | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 7 · Classification — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait "
@@ -2402,13 +2608,31 @@ def footer_cells(kind: str) -> list:
                "validation fixe les seuils et les hyperparamètres comme $k$.")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, AMÉLIORATIONS §2.12)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith("**") and source.endswith("**") and " — " in source:
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
-        cells += part_cells(part, kind)
+        part_cells_ = part_cells(part, kind)
+        if part is PART_A:                       # after 7.15: the threshold on the map of the eggs
+            part_cells_ = widget_before(part_cells_, "### Ex 7.16 —", WIDGET_EGGS_MD, WIDGET_EGGS, WIDGET_EGGS_ROC)
+        elif part is PART_B:                     # before 7.17 (after the 🔮 7.12): Lloyd half-step by half-step
+            part_cells_ = widget_before(part_cells_, "### Ex 7.17 —", WIDGET_LLOYD_MD, WIDGET_LLOYD, WIDGET_LLOYD_END)
+            part_cells_ = widget_before(part_cells_, "### Ex 7.19 —", WIDGET_DBSCAN_MD, WIDGET_DBSCAN)
+            part_cells_ = widget_before(part_cells_, "### Ex 7.21 —", WIDGET_CONCENTRATION_MD, WIDGET_CONCENTRATION)
+        cells += part_cells_
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

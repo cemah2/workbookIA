@@ -107,7 +107,7 @@ PAPER = [
         ("f", "GPT-2, 50 257 tokens", "math.ceil(math.log2(50257))",
          r'''mistakes={"15 chiffres binaires ne donnent que 32 768 numéros : il en faut 50 257": 15},
           fractional=FRACTIONAL_CODE'''),
-        ("g", "bits to send the 105 849 words of Holmes with the code of d)", "105849 * math.ceil(math.log2(7819))",
+        ("g", "bits to send the 105 849 words of Holmes with the code of d) (an integer, without spaces; 1_000_000 is allowed)", "105849 * math.ceil(math.log2(7819))",
          r'''mistakes={"le code de d) utilise un nombre ENTIER de bits par mot : arrondis log2 au-dessus avant de multiplier": round(105849 * math.log2(7819))},
           fractional="le code de d) utilise un nombre entier de bits par mot : multiplie le nombre de mots par cette longueur entière"'''),
         ("h", "the largest vocabulary with 14 bits", "2 ** 14",
@@ -444,7 +444,7 @@ prediction_6_14c = ...   # c) 3, 4, 4.7 or 5''',
            '    wb.check("6.14e", entropies_14["Verne, 26 letters"], computed=True)\n'
            '    wb.check("6.14f", entropies_14["Verne, 42 letters"], computed=True)', ""),
        record=r'''wb.record("6.14a", True)
-wb.record("6.14b", False)
+wb.record("6.14b", False, mistakes={"sur 42 lettres, les accents de Verne deviennent des symboles à part : sa distribution s'étale et son entropie monte, alors que celle de Holmes, presque sans accents, ne bouge pas": True})
 wb.record("6.14c", 4.0, decimals=1, choices=[3, 4, 4.7, 5], mistakes={"c'est l'entropie maximale sur 26 lettres, log2 26 ≈ 4,70 : les lettres ne sont pas équiprobables, l'entropie est plus basse": 4.7,
                                                "c'est le nombre de bits d'un code fixe pour 26 lettres : l'entropie est plus basse que ce prix": 5,
                                                "trop bas : avec 26 lettres assez souvent utilisées, la surprise moyenne dépasse 3 bits": 3})
@@ -711,7 +711,7 @@ wb.record("6.19c", shuffled_bits_19, decimals=0, mistakes={"c'est le vrai texte 
 wb.record("6.19d", True)''',
        note=r"zlib descend à environ 3,1 bits par caractère, sous l'entropie des caractères pris un par un "
             r"(4,49) : il repère les suites déjà vues (des mots entiers, « Sherlock Holmes », « said he ») et les "
-            r"remplace par une référence courte. C'est le contexte local du §6.2.2 : l'entropie « lettre à lettre » "
+            r"remplace par une référence courte. C'est le contexte local de la fiche (§6.2, *Le contexte*) : l'entropie « lettre à lettre » "
             r"n'est un plancher que pour un code qui ignore ce contexte. Mélangé, le texte garde exactement la même "
             r"distribution de caractères, mais plus aucune répétition : zlib n'a plus rien d'utile à exploiter. "
             r"Il passe même au-dessus de l'entropie : il code encore de courtes répétitions dues au hasard, qui "
@@ -1175,7 +1175,7 @@ prediction_6_25d = ...   # d) True or False''',
            '    wb.check("6.25e", rates_25[("Verne", "Holmes")], computed=True)\n'
            '    wb.check("6.25f", rates_25[("Verne", "Holmes")] - rates_25[("Verne", "Verne")], computed=True)', ""),
        record=r'''wb.record("6.25a", True)
-wb.record("6.25b", False)
+wb.record("6.25b", False, mistakes={"le code de Holmes reste fait pour un alphabet proche : les lettres fréquentes du français (e, a, s) y ont aussi des mots courts ; le surcoût se compte en dixièmes de bit, pas en bits": True})
 wb.record("6.25c", 0.2, decimals=2, choices=[0.02, 0.2, 2], mistakes={"trop petit : les deux langues n'ont pas du tout les mêmes fréquences de lettres": 0.02,
                                                "trop grand : ce serait plus que la moitié du coût d'une lettre ; les deux codes restent assez proches": 2})
 wb.record("6.25d", True)
@@ -1343,7 +1343,7 @@ WIDGET_CODE_MD = ("**À manipuler : le coût du mauvais code** (fiche §6.8 et �
                   "`q_sec` fixe la probabilité que le code donne au jour « sec », le reste se répartit entre les trois "
                   "autres issues selon la ville pluvieuse. Lis sous la figure H(p), H(p, q) et le surcoût KL(p ‖ q) : "
                   "cherche le réglage qui annule le surcoût, puis coche `echange` pour inverser les rôles (q devient les "
-                  "données, p le code) et compare les deux KL. (Sans interface, la cellule affiche quatre valeurs de `q_sec`.)")
+                  "données, p le code) et compare les deux KL. (Sans interface, la cellule affiche quatre valeurs de `q_sec`, sans échange : l'asymétrie ne se voit qu'avec l'interface, case `echange`.)")
 
 WIDGET_CODE = r'''P_DRY = np.array([0.8, 0.15, 0.04, 0.01])          # the data: the weather of a dry town (fiche §6.8)
 RAINY_REST = np.array([0.3, 0.25, 0.15])             # how the rainy town shares bruine / averse / orage
@@ -1368,7 +1368,7 @@ def draw_code(ax, q_sec=0.3, echange=False):
             fontsize=8, color="0.3", va="top")
     ax.text(0.02, 0.86, f"surcoût KL = {h_cross - h:.3f} bit par jour", transform=ax.transAxes, fontsize=9.5,
             weight="bold", va="top")
-    ax.legend(loc="center right", fontsize=7.5)
+    ax.legend(loc="upper right", fontsize=7.5)
 
 
 wbw.explore(draw_code, q_sec=(0.05, 0.95, 0.01), echange=bool, vary="q_sec", grid={"q_sec": [0.1, 0.3, 0.6, 0.8]})
