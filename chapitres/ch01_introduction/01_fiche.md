@@ -64,6 +64,10 @@ Comme dans tout le workbook : $x$ en italique est un nombre, $\mathbf{x}$ en gra
 
 <details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
 
+![Schéma : L'essentiel en 10 lignes (carte Mermaid rendue en image)](figures/mermaid_l_essentiel_en_10_lignes.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
     ML["machine learning : apprendre à partir d'exemples"]
@@ -82,6 +86,8 @@ flowchart TD
     DL -.-> SSL
     DL -.-> RL
 ```
+
+</details>
 
 </details>
 

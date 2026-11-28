@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2028 exercices** · **≈ 923 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2028 exercices** · **≈ 918 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -34,10 +34,10 @@
 
 | ID | Chapitre | Livre | Exercices | Temps | Génération | mylearn |
 |---|---|---|---|---|---|---|
-| [0A](#ch-0a) | Python, notebooks et outils | — | 84 | 28 h | 2 | `_example`, `utils` |
-| [0B](#ch-0b) | Maths du lycée au ML | — | 74 | 21 h | 2 | `linalg_basics` |
+| [0A](#ch-0a) | Python, notebooks et outils | — | 84 | 26 h | 2 | `_example`, `utils` |
+| [0B](#ch-0b) | Maths du lycée au ML | — | 74 | 20 h | 2 | `linalg_basics` |
 | [1](#ch-1) | Introduction au machine learning et au deep learning | V1 ch. 1 | 43 | 14 h | 1 | — |
-| [2](#ch-2) | Hasard et statistiques de base | V1 ch. 2 | 52 | 19 h | 2 | `stats` |
+| [2](#ch-2) | Hasard et statistiques de base | V1 ch. 2 | 52 | 18 h | 2 | `stats` |
 | [3](#ch-3) | Probabilités et mesure de la qualité | V1 ch. 3 | 49 | 19 h | 2 | `metrics` |
 | [4](#ch-4) | Règle de Bayes | V1 ch. 4 | 43 | 16 h | 1 | `bayes` |
 | [5](#ch-5) | Courbes et surfaces | V1 ch. 5 | 42 | 14 h | 1 | `calculus` |
@@ -87,8 +87,8 @@
 
 | Partie | 🧠 | 🔁 | ✏️ | ∂ | 🔨 | 📦 | 🔬 | 🔮 | 🐛 | 📈 | 🧮 | 🗣️ | ⚖️ | 📄 | 🎨 | 🏆 | 💼 | 🛠️ | Total | Temps d'étude |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 49 h |
-| I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 111 h |
+| 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 46 h |
+| I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 110 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 14 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **245** | 106 h |
 | III · ML classique | 47 | 12 | 27 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **220** | 106 h |
 | IV · Réseaux | 59 | 15 | 30 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **246** | 113 h |
@@ -96,16 +96,16 @@
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **250** | **71** | **197** | **191** | **116** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2028** | **923 h** |
+| **Total** | **448** | **114** | **250** | **71** | **197** | **191** | **116** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2028** | **918 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2028 | 669 h | 923 h | 100 % |
-| Rapide | 1312 | 322 h | 553 h | 60 % |
-| Maths | 814 | 316 h | 571 h | 62 % |
-| Code | 890 | 466 h | 740 h | 80 % |
+| Complet | 2028 | 665 h | 918 h | 100 % |
+| Rapide | 1312 | 322 h | 551 h | 60 % |
+| Maths | 814 | 315 h | 569 h | 62 % |
+| Code | 890 | 462 h | 735 h | 80 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -278,54 +278,54 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 
 | Semaines | Période | Chapitre | Temps |
 |---|---|---|---|
-| 1–3 | 5 oct. 2026 → 25 oct. 2026 | 0A · Python, notebooks et outils | 28 h |
-| 3–5 | 19 oct. 2026 → 8 nov. 2026 | 0B · Maths du lycée au ML | 21 h |
-| 5–7 | 2 nov. 2026 → 22 nov. 2026 | 1 · Introduction au machine learning et au deep learning | 14 h |
-| 7–9 | 16 nov. 2026 → 6 déc. 2026 | 2 · Hasard et statistiques de base | 19 h |
-| 9–11 | 30 nov. 2026 → 20 déc. 2026 | 3 · Probabilités et mesure de la qualité | 19 h |
-| 11–12 | 14 déc. 2026 → 27 déc. 2026 | 4 · Règle de Bayes | 16 h |
-| 12–14 | 21 déc. 2026 → 10 janv. 2027 | 5 · Courbes et surfaces | 14 h |
-| 14–15 | 4 janv. 2027 → 17 janv. 2027 | 6 · Théorie de l'information | 17 h |
-| 15–17 | 11 janv. 2027 → 31 janv. 2027 | CP1 · Checkpoint I — Fondations | 11 h |
-| 17–19 | 25 janv. 2027 → 14 févr. 2027 | 7 · Classification | 21 h |
-| 19–20 | 8 févr. 2027 → 21 févr. 2027 | 8 · Entraînement et test | 17 h |
-| 20–23 | 15 févr. 2027 → 14 mars 2027 | 9 · Overfitting et underfitting | 22 h |
-| 23–24 | 8 mars 2027 → 21 mars 2027 | 10 · Neurones | 14 h |
-| 24–26 | 15 mars 2027 → 4 avr. 2027 | 11 · Apprentissage et raisonnement | 18 h |
-| 26–27 | 29 mars 2027 → 11 avr. 2027 | CP2 · Checkpoint II — Concepts | 13 h |
+| 1–3 | 5 oct. 2026 → 25 oct. 2026 | 0A · Python, notebooks et outils | 26 h |
+| 3–5 | 19 oct. 2026 → 8 nov. 2026 | 0B · Maths du lycée au ML | 20 h |
+| 5–6 | 2 nov. 2026 → 15 nov. 2026 | 1 · Introduction au machine learning et au deep learning | 14 h |
+| 6–8 | 9 nov. 2026 → 29 nov. 2026 | 2 · Hasard et statistiques de base | 18 h |
+| 8–10 | 23 nov. 2026 → 13 déc. 2026 | 3 · Probabilités et mesure de la qualité | 19 h |
+| 10–12 | 7 déc. 2026 → 27 déc. 2026 | 4 · Règle de Bayes | 16 h |
+| 12–13 | 21 déc. 2026 → 3 janv. 2027 | 5 · Courbes et surfaces | 14 h |
+| 13–15 | 28 déc. 2026 → 17 janv. 2027 | 6 · Théorie de l'information | 17 h |
+| 15–16 | 11 janv. 2027 → 24 janv. 2027 | CP1 · Checkpoint I — Fondations | 11 h |
+| 16–18 | 18 janv. 2027 → 7 févr. 2027 | 7 · Classification | 21 h |
+| 18–20 | 1 févr. 2027 → 21 févr. 2027 | 8 · Entraînement et test | 17 h |
+| 20–22 | 15 févr. 2027 → 7 mars 2027 | 9 · Overfitting et underfitting | 22 h |
+| 22–24 | 1 mars 2027 → 21 mars 2027 | 10 · Neurones | 14 h |
+| 24–25 | 15 mars 2027 → 28 mars 2027 | 11 · Apprentissage et raisonnement | 18 h |
+| 25–27 | 22 mars 2027 → 11 avr. 2027 | CP2 · Checkpoint II — Concepts | 13 h |
 | 27–29 | 5 avr. 2027 → 25 avr. 2027 | 12 · Préparation des données | 23 h |
 | 29–32 | 19 avr. 2027 → 16 mai 2027 | 13 · Classifieurs | 29 h |
 | 32–34 | 10 mai 2027 → 30 mai 2027 | 14 · Ensembles | 20 h |
-| 34–37 | 24 mai 2027 → 20 juin 2027 | 15 · scikit-learn | 22 h |
-| 37–38 | 14 juin 2027 → 27 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
-| 38–39 | 21 juin 2027 → 4 juil. 2027 | 16 · Réseaux feed-forward | 13 h |
-| 39–41 | 28 juin 2027 → 18 juil. 2027 | 17 · Fonctions d'activation | 15 h |
-| 41–43 | 12 juil. 2027 → 1 août 2027 | 18 · Rétropropagation | 27 h |
+| 34–36 | 24 mai 2027 → 13 juin 2027 | 15 · scikit-learn | 22 h |
+| 36–37 | 7 juin 2027 → 20 juin 2027 | CP3 · Checkpoint III — ML classique | 11 h |
+| 37–39 | 14 juin 2027 → 4 juil. 2027 | 16 · Réseaux feed-forward | 13 h |
+| 39–40 | 28 juin 2027 → 11 juil. 2027 | 17 · Fonctions d'activation | 15 h |
+| 40–43 | 5 juil. 2027 → 1 août 2027 | 18 · Rétropropagation | 27 h |
 | 43–45 | 26 juil. 2027 → 15 août 2027 | 19 · Optimiseurs | 21 h |
-| 45–48 | 9 août 2027 → 5 sept. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
-| 48–49 | 30 août 2027 → 12 sept. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 49–52 | 6 sept. 2027 → 3 oct. 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 52–54 | 27 sept. 2027 → 17 oct. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
+| 45–47 | 9 août 2027 → 29 août 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
+| 47–48 | 23 août 2027 → 5 sept. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 48–51 | 30 août 2027 → 26 sept. 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
+| 51–54 | 20 sept. 2027 → 17 oct. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
 | 54–56 | 11 oct. 2027 → 31 oct. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
 | 56–59 | 25 oct. 2027 → 21 nov. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
 | 59–60 | 15 nov. 2027 → 28 nov. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
 | 60–63 | 22 nov. 2027 → 19 déc. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 63–67 | 13 déc. 2027 → 16 janv. 2028 | 26 · Apprentissage par renforcement | 32 h |
-| 67–69 | 10 janv. 2028 → 30 janv. 2028 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 69–71 | 24 janv. 2028 → 13 févr. 2028 | 28 · Applications créatives | 20 h |
-| 71–72 | 7 févr. 2028 → 20 févr. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 72–73 | 14 févr. 2028 → 27 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 73–75 | 21 févr. 2028 → 12 mars 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 75–77 | 6 mars 2028 → 26 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 77–79 | 20 mars 2028 → 9 avr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 79–81 | 3 avr. 2028 → 23 avr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 81–83 | 17 avr. 2028 → 7 mai 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 83–85 | 1 mai 2028 → 21 mai 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 85–87 | 15 mai 2028 → 4 juin 2028 | B7 · Du notebook à la production | 18 h |
-| 87–89 | 29 mai 2028 → 18 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 89–93 | 12 juin 2028 → 16 juil. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 63–66 | 13 déc. 2027 → 9 janv. 2028 | 26 · Apprentissage par renforcement | 32 h |
+| 66–68 | 3 janv. 2028 → 23 janv. 2028 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 68–70 | 17 janv. 2028 → 6 févr. 2028 | 28 · Applications créatives | 20 h |
+| 70–71 | 31 janv. 2028 → 13 févr. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 71–72 | 7 févr. 2028 → 20 févr. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 72–74 | 14 févr. 2028 → 5 mars 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 74–76 | 28 févr. 2028 → 19 mars 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 76–78 | 13 mars 2028 → 2 avr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 78–80 | 27 mars 2028 → 16 avr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 80–82 | 10 avr. 2028 → 30 avr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 82–84 | 24 avr. 2028 → 14 mai 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 84–86 | 8 mai 2028 → 28 mai 2028 | B7 · Du notebook à la production | 18 h |
+| 86–88 | 22 mai 2028 → 11 juin 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 88–92 | 5 juin 2028 → 9 juil. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 93 (16 juil. 2028), soit environ 1,8 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 92 (9 juil. 2028), soit environ 1,8 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -343,7 +343,7 @@ Fin estimée : semaine 93 (16 juil. 2028), soit environ 1,8 an à ce rythme. La 
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/ch00a_python/` |
 | **Exercices** | 84 : 🧠 12 · ✏️ 8 · 🔨 29 · 📦 15 · 🔬 1 · 🔮 3 · 🐛 3 · 📈 1 · 🗣️ 1 · 🏆 1 · 💼 5 · 🛠️ 5 |
-| **Temps d'étude** | **28 h** (lecture 5,0 h, exercices 22 h, 30 flashcards 1,0 h) |
+| **Temps d'étude** | **26 h** (lecture 5,0 h, exercices 20 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. — |
 | **Compétence 🛠️** | Versionner son travail avec git (commits propres, .gitignore) et le tester avec pytest |
@@ -424,15 +424,15 @@ Le chapitre qui rend tout le reste possible : prendre en main Colab ou Jupyter e
 | 0A.39 | 🔨 | Sauvegarder et recharger des résultats : json et pickle | ★★ | 20 | Penguins | 03 | 0A.38 | C | wb.check |
 | 0A.40 | 🔨 | Arguments variables : *args, **kwargs et keyword-only | ★★ | 26 | — | 03 | 0A.6, 0A.23 | C | wb.check |
 | 0A.41 | 🔨 | Fonctions en argument : lambda, key= et Callable | ★★ | 20 | Penguins | 03 | 0A.40 | C | wb.check |
-| 0A.42 | 🔨 | Fermetures : une fabrique de fonctions | ★★ | 26 | — | 03 | 0A.41 | C | wb.check |
-| 0A.43 | 🔮 | Le piège des lambdas créées dans une boucle | ★★ | 15 | — | 03 | 0A.42 | C | wb.check |
+| 0A.42 | 🔨 | Fermetures : une fabrique de fonctions (facultatif) | ★★ | 26 | — | 03 | 0A.41 | C | wb.check |
+| 0A.43 | 🔮 | Le piège des lambdas créées dans une boucle (facultatif) | ★★ | 15 | — | 03 | 0A.42 | C | wb.check |
 | 0A.44 | 🔨 | Fonctions récursives : parcourir un arbre de dictionnaires (profondeur, nombre de feuilles) | ★★ | 25 | — | 03 | 0A.18, 0A.23 | RMC | wb.check |
-| 0A.45 | 🔨 | Expressions régulières : identifiants et dates de Penguins brut | ★★ | 26 | Penguins | 03 | 0A.15, 0A.38 | C | wb.check |
-| 0A.46 | 🔨 | itertools et heapq : paires de features, grille, top-k | ★★ | 26 | Penguins | 03 | 0A.41 | C | wb.check |
+| 0A.45 | 🔨 | Expressions régulières : identifiants et dates de Penguins brut (facultatif) | ★★ | 26 | Penguins | 03 | 0A.15, 0A.38 | C | wb.check |
+| 0A.46 | 🔨 | itertools et heapq : paires de features, grille, top-k (facultatif) | ★★ | 26 | Penguins | 03 | 0A.41 | C | wb.check |
 | 0A.47 | 🔨 | Une classe RunningStats : __init__, attributs, méthodes, puis la même en @dataclass | ★★ | 26 | Penguins | 03 | 0A.23 | RMC | wb.check |
-| 0A.48 | 🔨 | Méthodes spéciales : une classe Vector2D qui s'additionne | ★★ | 30 | — | 03 | 0A.47 | C | wb.check |
+| 0A.48 | 🔨 | Méthodes spéciales : une classe Vector2D qui s'additionne (facultatif) | ★★ | 30 | — | 03 | 0A.47 | C | wb.check |
 | 0A.49 | 🔨 | Héritage et super() : un mini-estimateur fit/predict appelable | ★★ | 30 | Penguins | 03 | 0A.47 | RMC | wb.check |
-| 0A.50 | 🔨 | Générateurs et itérables : un mini-Dataset de manchots | ★★ | 30 | Penguins | 03 | 0A.49 | C | wb.check |
+| 0A.50 | 🔨 | Générateurs et itérables : un mini-Dataset de manchots (facultatif) | ★★ | 30 | Penguins | 03 | 0A.49 | C | wb.check |
 | 0A.51 | 📦 | Réductions par axe, tri, argmax et unique | ★★ | 26 | Penguins | 03 | 0A.7, 0A.35 | RMC | wb.check |
 | 0A.52 | 📦 | Broadcasting : standardiser toutes les colonnes d'un coup | ★★ | 26 | Penguins | 03 | 0A.8, 0A.51 | RMC | wb.check |
 | 0A.53 | 📦 | reshape, transposée et empilement | ★★ | 20 | — | 03 | 0A.52 | RMC | wb.check |
@@ -502,7 +502,7 @@ Chapitre-cours sans équivalent dans le livre : 01_fiche.md tient lieu de cours 
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/ch00b_maths/` |
 | **Exercices** | 74 : 🧠 12 · 🔁 3 · ✏️ 23 · ∂ 6 · 🔨 7 · 📦 5 · 🔬 2 · 🔮 3 · 🐛 2 · 📈 2 · 🧮 1 · 🗣️ 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 2,5 h, exercices 17 h, 30 flashcards 1,0 h) |
+| **Temps d'étude** | **20 h** (lecture 2,5 h, exercices 17 h, 30 flashcards 1,0 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 0A, 0A, 0A |
 | **Compétence 🛠️** | Écrire des formules en LaTeX dans un notebook ou un fichier Markdown |
@@ -550,7 +550,7 @@ Le bagage mathématique du workbook, construit à partir du lycée : notations (
 | 0B.4 | ✏️ | Moyenne pondérée, somme pondérée et moyenne mobile à la main | ★ | 15 | — | 02 | 0B.3 | RM | wb.check |
 | 0B.5 | ✏️ | Ensembles : union, intersection, complémentaire et cardinal | ★ | 10 | — | 02 | — | M | wb.check |
 | 0B.6 | ✏️ | Droites et paraboles : pente, ordonnée à l'origine, racines, sommet | ★ | 15 | — | 02 | — | RM | wb.check |
-| 0B.7 | ✏️ | Cosinus : cercle, période et planning en cosinus | ★ | 15 | — | 02 | — | M | wb.check |
+| 0B.7 | ✏️ | Cosinus : cercle, période et planning en cosinus (facultatif) | ★ | 15 | — | 02 | — | M | wb.check |
 | 0B.8 | ✏️ | Vecteurs : somme, multiple, norme et distance entre deux manchots | ★ | 10 | Penguins | 02 | — | RM | wb.check |
 | 0B.9 | ✏️ | Transposée et produit matrice-vecteur : deux lectures | ★ | 15 | — | 02 | 0B.R2, 0B.8 | RM | wb.check |
 | 0B.10 | ✏️ | Taux d'accroissement : de la sécante à la tangente | ★ | 15 | — | 02 | 0B.6 | RM | wb.check |
@@ -589,7 +589,7 @@ Le bagage mathématique du workbook, construit à partir du lycée : notations (
 | 0B.43 | 🔨 | linalg_basics (4) : matmul et vérification des formes | ★★ | 25 | — | 03 | 0B.42, 0B.20 | RMC | wb.check+pytest |
 | 0B.44 | 🔮 | AB = BA ? (AB)ᵀ = BᵀAᵀ ? Prédire, puis tester | ★★ | 15 | — | 03 | 0B.43 | RMC | wb.check |
 | 0B.45 | 🐛 | Le produit qui n'en est pas un : *, @, (n,) et (n, 1) | ★★ | 20 | — | 03 | 0B.44 | RC | wb.check |
-| 0B.46 | 📦 | Inverse et systèmes : np.linalg.inv et np.linalg.solve | ★★ | 15 | — | 03 | 0B.21, 0B.43 | MC | wb.check |
+| 0B.46 | 📦 | Inverse et systèmes : np.linalg.inv et np.linalg.solve (facultatif) | ★★ | 15 | — | 03 | 0B.21, 0B.43 | MC | wb.check |
 | 0B.47 | 🔨 | Pentes numériques : vérifier tes dérivées à la main | ★★ | 20 | — | 03 | 0B.22, 0B.23 | MC | wb.check |
 | 0B.48 | 📈 | Lire les variations : f, f′ et les points où f′ s'annule | ★★ | 15 | synth | 03 | 0B.47 | MC | wb.check |
 | 0B.49 | 📈 | Carte de lignes de niveau et flèches du gradient | ★★ | 20 | synth | 03 | 0B.25, 0B.48 | MC | wb.check |
@@ -597,7 +597,7 @@ Le bagage mathématique du workbook, construit à partir du lycée : notations (
 | 0B.51 | 🔨 | Dérivées partielles numériques et somme sur les chemins | ★★ | 25 | — | 03 | 0B.29, 0B.47 | MC | wb.check |
 | 0B.52 | 🔬 | Simuler des dés : fréquences, indépendance, loi des grands nombres | ★★ | 25 | synth | 03 | 0B.26, 0A | RMC | wb.check |
 | 0B.53 | 🔨 | Espérance et variance : le calcul exact contre la simulation | ★★ | 20 | synth | 03 | 0B.27, 0B.52 | RMC | wb.check |
-| 0B.54 | 🏆 | L'ordre des produits : calculer A·B·C·v des dizaines de fois plus vite | ★★★ | 40 | synth | 03 | 0B.30, 0B.46 | MC | wb.check |
+| 0B.54 | 🏆 | L'ordre des produits : calculer A·B·C·v des dizaines de fois plus vite | ★★★ | 40 | synth | 03 | 0B.30, 0B.43 | MC | wb.check |
 | 0B.E1 | 💼 | Qu'est-ce qu'un gradient, et à quoi sert-il pour entraîner un modèle ? | ★★ | 10 | — | 02 | 0B.25 | R | manual |
 | 0B.E2 | 💼 | Produit scalaire et similarité cosinus : à quoi servent-ils en ML ? | ★★ | 10 | — | 02 | 0B.41 | R | manual |
 | 0B.E3 | 💼 | Pourquoi manipuler des log-probabilités plutôt que des probabilités ? | ★★ | 10 | — | 02 | 0B.15, 0B.26 | R | manual |
@@ -670,7 +670,7 @@ Premier tour d'horizon : ce que veut dire « apprendre à partir d'exemples », 
 
 **Sections du livre couvertes** : 19 sections et sous-sections, toutes couvertes (§1.1 à §1.8 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,5 h) : 10 sections sur 19 ; sections laissées de côté : §1.3, §1.3.2, §1.4, §1.4.1, §1.4.2, §1.4.3, §1.5, §1.6, §1.8.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,4 h) : 10 sections sur 19 ; sections laissées de côté : §1.3, §1.3.2, §1.4, §1.4.1, §1.4.2, §1.4.3, §1.5, §1.6, §1.8.
 
 **Notions enseignées** : vocabulaire du machine learning ; boucle d'entraînement ; learning rate ; généralisation ; jeu de test ; familles d'apprentissage ; fils rouges du workbook ; panorama 2026
 
@@ -753,7 +753,7 @@ Chapitre d'introduction conceptuel : composition volontairement allégée par ra
 | **Livre** | vol. 1, ch. 2 « Randomness and Basic Statistics », p. 46-96 |
 | **Dossier** | `chapitres/ch02_stats/` |
 | **Exercices** | 52 : 🧠 12 · 🔁 3 · ✏️ 7 · ∂ 1 · 🔨 8 · 📦 2 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **19 h** (lecture 4,5 h, exercices 13 h, 28 flashcards 0,9 h) |
+| **Temps d'étude** | **18 h** (lecture 4,5 h, exercices 13 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 1, 0A, 0B |
 | **Compétence 🛠️** | Écrire une docstring au format NumPy et un test pytest de cas limite |
@@ -795,7 +795,7 @@ Le vocabulaire statistique qu'on retrouve partout en machine learning : tendance
 | 2.Q11 | 🧠 | Une image est un point dans un espace à 784 dimensions | ★ | 3 | — | 02 | — | M | manual |
 | 2.Q12 | 🧠 | Covariance, corrélation et quartet d'Anscombe | ★ | 4 | — | 02 | — | R | manual |
 | 2.R1 | 🔁 | Supervisé ou non supervisé : quatre tâches sur Penguins | ★ | 5 | — | 02 | 1 | R | manual |
-| 2.R2 | 🔁 | NumPy : moyenne par colonne avec axis | ★ | 5 | — | 02 | 0A | RC | manual |
+| 2.R2 | 🔁 | NumPy et pandas : axis, et le piège de ddof | ★ | 5 | — | 02 | 0A | RC | manual |
 | 2.R3 | 🔁 | Espérance et variance d'un dé équilibré | ★ | 5 | — | 02 | 0B | RM | manual |
 | 2.1 | ✏️ | Moyenne, médiane et mode d'une liste de salaires | ★ | 10 | — | 02 | 0B | RM | wb.check |
 | 2.2 | ✏️ | De la casse de voitures à la distribution de probabilité | ★ | 10 | — | 02 | — | M | wb.check |
@@ -819,9 +819,9 @@ Le vocabulaire statistique qu'on retrouve partout en machine learning : tendance
 | 2.20 | 🔮 | Le pelage des animaux : une variable qui dépend d'une autre | ★★ | 15 | synth | 03 | 2.19 | C | wb.check |
 | 2.21 | 🔨 | Tirer avec ou sans remise | ★★ | 20 | synth | 03 | 2.Q9 | RMC | wb.check+pytest |
 | 2.22 | 🔨 | Bootstrap : distribution et intervalle de confiance | ★★ | 30 | Penguins | 03 | 2.21, 2.15 | RMC | wb.check+pytest |
-| 2.23 | 🔬 | Bootstraps de 20 (livre) ou de n (aujourd'hui) ? | ★★ | 30 | synth | 03 | 2.22 | MC | manual |
+| 2.23 | 🔬 | Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ? | ★★ | 30 | synth | 03 | 2.22 | MC | manual |
 | 2.24 | 📦 | Comparer avec scipy.stats.bootstrap | ★★ | 15 | Penguins | 03 | 2.22 | RC | wb.check |
-| 2.25 | 📦 | Distances entre chiffres dans l'espace à 784 dimensions | ★★ | 25 | MNIST | 03 | 0B, 2.11 | MC | wb.check |
+| 2.25 | 📦 | Distances entre chiffres dans l'espace à 784 dimensions (facultatif) | ★★ | 25 | MNIST | 03 | 0B, 2.11 | MC | wb.check |
 | 2.26 | 🔨 | Covariance et corrélation | ★★ | 25 | Penguins | 03 | 2.7, 2.15 | RMC | wb.check+pytest |
 | 2.27 | 📈 | Deviner la corrélation d'un nuage de points | ★★ | 20 | synth | 03 | 2.26 | RM | wb.check |
 | 2.28 | 🔨 | Matrices de covariance et de corrélation des manchots | ★★ | 25 | Penguins | 03 | 2.26 | MC | wb.check+pytest |
@@ -886,7 +886,7 @@ Composition standard respectée (🧠 12, 🔁 3, ✏️/∂ 8, 🔨/📦 10, �
 | **Livre** | vol. 1, ch. 3 « Probability », p. 97-152 |
 | **Dossier** | `chapitres/ch03_probabilites/` |
 | **Exercices** | 49 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 7 · 📦 2 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **19 h** (lecture 5,0 h, exercices 13 h, 30 flashcards 1,0 h) |
+| **Temps d'étude** | **19 h** (lecture 4,8 h, exercices 13 h, 30 flashcards 1,0 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 2, 0B, 0A |
 | **Compétence 🛠️** | Lire la documentation officielle de scikit-learn (paramètres, conventions, version) avant d'utiliser une fonction |
@@ -905,7 +905,7 @@ Les probabilités simples, conditionnelles, jointes et marginales, vues comme de
 
 **Sections du livre couvertes** : 19 sections et sous-sections, toutes couvertes (§3.1 à §3.8 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,9 h) : 13 sections sur 19 ; sections laissées de côté : §3.2, §3.3, §3.4, §3.5, §3.6, §3.7.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,7 h) : 13 sections sur 19 ; sections laissées de côté : §3.2, §3.3, §3.4, §3.5, §3.6, §3.7.
 
 **Notions enseignées** : probabilité conditionnelle ; probabilité jointe ; probabilité marginale ; table de contingence ; matrice de confusion ; accuracy ; precision ; recall ; spécificité ; F1 ; F-beta ; moyennes macro/micro/pondérée ; MCC ; balanced accuracy ; prévalence (base rate) ; seuil de décision ; courbe ROC ; AUC ; courbe precision-recall ; average precision ; calibration ; score de Brier
 
@@ -927,7 +927,7 @@ Les probabilités simples, conditionnelles, jointes et marginales, vues comme de
 | 3.Q10 | 🧠 | Precision ou recall : le moteur de recherche du wiki | ★ | 4 | — | 02 | — | R | manual |
 | 3.Q11 | 🧠 | Tricher sur une seule mesure | ★ | 3 | — | 02 | — | R | manual |
 | 3.Q12 | 🧠 | F1 et test « fiable à 99 % » | ★ | 4 | — | 02 | — | R | manual |
-| 3.R1 | 🔁 | Deux cartes rouges de suite : avec ou sans remise | ★ | 5 | — | 02 | 2 | RM | manual |
+| 3.R1 | 🔁 | ddof, np.std et le piège qu'on oublie | ★ | 5 | — | 02 | 2 | RM | manual |
 | 3.R2 | 🔁 | Ensembles : intersection, union, complémentaire | ★ | 5 | — | 02 | 0B | RM | manual |
 | 3.R3 | 🔁 | pandas : value_counts(normalize=True) et groupby | ★ | 5 | — | 02 | 0A | RC | manual |
 | 3.1 | ✏️ | Fléchettes et aires : probabilités simples et conditionnelles | ★ | 15 | — | 02 | 0B | M | wb.check |
@@ -1014,9 +1014,9 @@ Chapitre dense : composition standard respectée (🧠 12, 🔁 3, ✏️/∂ 8,
 | **Livre** | vol. 1, ch. 4 « Bayes Rule », p. 153-204 |
 | **Dossier** | `chapitres/ch04_bayes/` |
 | **Exercices** | 43 : 🧠 10 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 4 · 📦 2 · 🔬 3 · 🔮 2 · 🐛 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **16 h** (lecture 4,4 h, exercices 11 h, 22 flashcards 0,7 h) |
+| **Temps d'étude** | **16 h** (lecture 4,4 h, exercices 11 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
-| **Rappels 🔁** | ch. 3, 1, 0B |
+| **Rappels 🔁** | ch. 3, 0B |
 | **Compétence 🛠️** | Refactoriser du code copié-collé en une fonction documentée et testée |
 
 Deux façons de penser les probabilités (fréquentiste et bayésienne), puis la règle de Bayes, retrouvée à partir de la règle du produit et nommée terme par terme (prior, vraisemblance, évidence, posterior). Tu l'appliques à une pièce peut-être truquée, à une sonde qui cherche la vie, puis en boucle (le posterior devient le prior) sur 2, 5 puis 500 hypothèses, jusqu'à retrouver la loi Beta. Tu codes mylearn.bayes en log-probabilités et tu compares intervalle de crédibilité et intervalle bootstrap.
@@ -1054,7 +1054,7 @@ Deux façons de penser les probabilités (fréquentiste et bayésienne), puis la
 | 4.Q9 | 🧠 | La boucle posterior → prior | ★ | 3 | — | 02 | — | R | manual |
 | 4.Q10 | 🧠 | Plus de lancers, plus de certitude ? | ★ | 3 | — | 02 | — | R | manual |
 | 4.R1 | 🔁 | Precision = P(malade \| test positif) | ★ | 5 | — | 02 | 3 | RM | manual |
-| 4.R2 | 🔁 | Un filtre anti-spam apprend-il avec des labels ? | ★ | 5 | — | 02 | 1 | R | manual |
+| 4.R2 | 🔁 | Indépendants, ou indépendants sachant la classe ? | ★ | 5 | — | 02 | 3 | R | manual |
 | 4.R3 | 🔁 | Trois faces de suite avec une pièce truquée | ★ | 5 | — | 02 | 0B | RM | manual |
 | 4.1 | ✏️ | Une face : la pièce est-elle équilibrée ? | ★ | 10 | synth | 02 | 3 | RM | wb.check |
 | 4.2 | ✏️ | Une pile : le verdict s'inverse | ★ | 10 | synth | 02 | 4.1 | M | wb.check |
@@ -1072,7 +1072,7 @@ Deux façons de penser les probabilités (fréquentiste et bayésienne), puis la
 | 4.14 | 🔨 | evidence et bayes_posterior | ★★ | 20 | synth | 03 | 4.1 | RMC | wb.check+pytest |
 | 4.15 | 📦 | Bayes chez les manchots : l'espèce sachant l'île | ★★ | 20 | Penguins | 03 | 4.14, 3 | RC | wb.check |
 | 4.16 | 🔨 | La boucle posterior-prior : update_discrete | ★★ | 30 | synth | 03 | 4.14 | RMC | wb.check+pytest |
-| 4.17 | 🎨 | Reproduire les trente lancers de la figure 4.24 | ★★ | 25 | synth | 03 | 4.16 | C | manual |
+| 4.17 | 🎨 | Reproduire trente lancers en barres empilées | ★★ | 25 | synth | 03 | 4.16 | C | manual |
 | 4.18 | 🐛 | Le posterior qui s'évanouit : underflow | ★★ | 20 | synth | 03 | 4.16 | RMC | wb.check |
 | 4.19 | 🔬 | La grille biais × proportion de faces | ★★ | 30 | synth | 03 | 4.16 | C | wb.check |
 | 4.20 | 🔬 | Envoyer des sondes jusqu'à la décision | ★★ | 25 | synth | 03 | 4.4, 4.16 | C | wb.check |
@@ -1125,7 +1125,7 @@ Composition standard (🧠 10, 🔁 3, ✏️/∂ 8, 🔨/📦 6, 🔬 3, 🔮 2
 | **Livre** | vol. 1, ch. 5 « Curves and Surfaces », p. 205-230 |
 | **Dossier** | `chapitres/ch05_courbes/` |
 | **Exercices** | 42 : 🧠 10 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **14 h** (lecture 2,6 h, exercices 11 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **14 h** (lecture 2,5 h, exercices 11 h, 20 flashcards 0,7 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 4, 2, 0B |
 | **Compétence 🛠️** | Écrire des tests de propriétés paramétrés (pytest.mark.parametrize) |
@@ -1144,7 +1144,7 @@ Les outils de géométrie qui font apprendre les réseaux : courbes régulières
 
 **Sections du livre couvertes** : 4 sections et sous-sections, toutes couvertes (§5.1 à §5.4 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,2 h) : 3 sections sur 4 ; sections laissées de côté : §5.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,1 h) : 3 sections sur 4 ; sections laissées de côté : §5.2.
 
 **Notions enseignées** : dérivée numérique ; différence centrée ; choix du pas h ; dérivée seconde ; extrema locaux et globaux ; gradient numérique ; descente de gradient ; montée de gradient ; learning rate ; points critiques ; point selle ; lignes de niveau ; autograd (aperçu)
 
@@ -1166,7 +1166,7 @@ Les outils de géométrie qui font apprendre les réseaux : courbes régulières
 | 5.Q10 | 🧠 | Ce que fait un réseau quand il « descend le gradient » | ★ | 3 | — | 02 | — | R | manual |
 | 5.R1 | 🔁 | Mettre à jour un prior après une observation | ★ | 5 | — | 02 | 4 | R | manual |
 | 5.R2 | 🔁 | Où la courbe en cloche atteint-elle son maximum ? | ★ | 5 | — | 02 | 2 | RM | manual |
-| 5.R3 | 🔁 | Règle de la chaîne : dériver (3x + 1)² | ★ | 5 | — | 02 | 0B | RM | manual |
+| 5.R3 | 🔁 | Pas fixe ou pas de descente sur (3x + 1)² | ★ | 5 | — | 02 | 0B | RM | manual |
 | 5.1 | ✏️ | La sécante qui se resserre sur la tangente | ★ | 10 | synth | 02 | 0B | RM | wb.check |
 | 5.2 | ✏️ | Gradient à la main et direction de plus grande pente | ★ | 15 | synth | 02 | 0B | RM | wb.check |
 | 5.3 | ✏️ | Trois pas de descente de gradient à la main | ★★ | 15 | synth | 02 | 5.1 | RM | wb.check |
@@ -1178,7 +1178,7 @@ Les outils de géométrie qui font apprendre les réseaux : courbes régulières
 | 5.9 | 🧮 | Fermi : le prix d'un gradient numérique pour un million de paramètres | ★★ | 15 | — | 02 | 5.2 | M | manual |
 | 5.10 | 📄 | Dauphin et coll. (2014) : les points selles en grande dimension | ★★ | 30 | — | 02 | 5.5 | – | manual |
 | 5.11 | 🔨 | Dérivées numériques : première et seconde | ★★ | 25 | synth | 03 | 5.1 | RMC | wb.check+pytest |
-| 5.12 | 🔮 | Quel pas h choisir ? Prédire la courbe d'erreur | ★★ | 15 | synth | 03 | 5.11 | MC | manual |
+| 5.12 | 🔮 | Quel pas h choisir ? Prédire la courbe d'erreur | ★★ | 15 | synth | 03 | 5.11 | MC | wb.check |
 | 5.13 | 🔬 | Erreur de troncature contre erreur d'arrondi | ★★ | 25 | synth | 03 | 5.12 | MC | wb.check |
 | 5.14 | 🔨 | Les maxima des cycles solaires | ★★ | 30 | taches solaires | 03 | 5.11, 1.12 | C | wb.check+pytest |
 | 5.15 | 🔨 | numerical_gradient sur la vallée de Rosenbrock | ★★ | 25 | Rosenbrock | 03 | 5.11, 5.2 | RMC | wb.check+pytest |
@@ -1187,8 +1187,8 @@ Les outils de géométrie qui font apprendre les réseaux : courbes régulières
 | 5.18 | 🔨 | gradient_descent, et sa version qui monte | ★★ | 30 | synth | 03 | 5.15, 5.3 | RMC | wb.check+pytest |
 | 5.19 | 🔬 | Learning rate sur un bol : trop petit, juste, trop grand | ★★ | 25 | synth | 03 | 5.18, 1.17 | C | manual |
 | 5.20 | 🔮 | Démarrer pile sur un point selle | ★★ | 15 | synth | 03 | 5.18, 5.5 | C | wb.check |
-| 5.21 | 📦 | Le même gradient avec torch.autograd | ★★ | 20 | Rosenbrock | 03 | 5.15 | RC | wb.check |
-| 5.22 | 🎨 | L'eau qui descend la surface (figure 5.18) | ★★ | 30 | Rosenbrock | 03 | 5.18 | C | manual |
+| 5.21 | 📦 | Le même gradient avec torch.autograd (facultatif) | ★★ | 20 | Rosenbrock | 03 | 5.15 | RC | wb.check |
+| 5.22 | 🎨 | L'eau qui descend la surface | ★★ | 30 | Rosenbrock | 03 | 5.18 | C | manual |
 | 5.23 | 🛠️ | Tests de propriétés paramétrés avec pytest | ★★ | 20 | — | 03 | 5.15 | C | manual |
 | 5.24 | 🔨 | Minimum, maximum, selle ou plat : classify_critical_point | ★★★ | 35 | synth | 03 | 5.11, 5.15, 5.5 | MC | wb.check+pytest |
 | 5.25 | 🏆 | Atteindre le fond de la vallée de Rosenbrock | ★★★ | 60 | Rosenbrock | 03 | 5.18, 5.19 | C | manual |
@@ -1255,7 +1255,7 @@ Mesurer l'information au sens de Shannon : la surprise d'un événement en bits,
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§6.1 à §6.9 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,5 h) : 9 sections sur 14 ; sections laissées de côté : §6.1, §6.1.1, §6.2, §6.2.1, §6.2.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,4 h) : 9 sections sur 14 ; sections laissées de côté : §6.1, §6.1.1, §6.2, §6.2.1, §6.2.2.
 
 **Notions enseignées** : information de Shannon ; bits et nats ; codes de longueur fixe ; codes adaptatifs ; code de Huffman ; entropie ; cross-entropy ; divergence KL ; divergence de Jensen-Shannon ; lissage de Laplace ; log loss ; perplexité ; entropie conditionnelle
 
@@ -1277,7 +1277,7 @@ Mesurer l'information au sens de Shannon : la surprise d'un événement en bits,
 | 6.Q10 | 🧠 | Le mauvais code coûte plus cher | ★ | 3 | — | 02 | — | R | manual |
 | 6.Q11 | 🧠 | KL : positive, asymétrique, nulle quand… ? | ★ | 3 | — | 02 | — | RM | manual |
 | 6.Q12 | 🧠 | Bits, nats et la loss d'un LLM | ★ | 4 | — | 02 | — | R | manual |
-| 6.R1 | 🔁 | Un pas de descente de gradient à la main | ★ | 5 | — | 02 | 5 | RM | manual |
+| 6.R1 | 🔁 | Le pas de descente n'est pas un pas fixe | ★ | 5 | — | 02 | 5 | RM | manual |
 | 6.R2 | 🔁 | Événements indépendants : P(A, B) = P(A) P(B) | ★ | 5 | — | 02 | 3 | RM | manual |
 | 6.R3 | 🔁 | Logarithmes : log₂ 8, log₂ ¼ et log(ab) | ★ | 5 | — | 02 | 0B | RM | manual |
 | 6.1 | ✏️ | Combien de bits pour une pièce, un dé, une lettre E ? | ★ | 10 | — | 02 | 0B | RM | wb.check |
@@ -5732,10 +5732,10 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 
 | § | Section du livre | Exercices |
 |---|---|---|
-| 3.1 | Why This Chapter Is Here | 3.Q1, 3.28, 3.E5 |
+| 3.1 | Why This Chapter Is Here | 3.Q1, 3.R1, 3.28, 3.E5 |
 | 3.2 | Dart Throwing | 3.Q2, 3.1, 3.12 |
 | 3.3 | Simple Probability | 3.Q2, 3.1, 3.12 |
-| 3.4 | Conditional Probability | 3.Q3, 3.R1, 3.1, 3.3, 3.13–14 |
+| 3.4 | Conditional Probability | 3.Q3, 3.1, 3.3, 3.13–14 |
 | 3.5 | Joint Probability | 3.Q4, 3.R2, 3.3–4, 3.14 |
 | 3.6 | Marginal Probability | 3.Q5, 3.R3, 3.3–4, 3.14 |
 | 3.7 | Measuring Correctness | 3.Q6 |
@@ -5758,7 +5758,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 
 | § | Section du livre | Exercices |
 |---|---|---|
-| 4.1 | Why This Chapter Is Here | 4.Q1, 4.R2 |
+| 4.1 | Why This Chapter Is Here | 4.Q1 |
 | 4.2 | Frequentist and Bayesian Probability | 4.Q1, 4.11, 4.E2, 4.E4 |
 | 4.2.1 | &nbsp;&nbsp;The Frequentist Approach | 4.Q2, 4.13 |
 | 4.2.2 | &nbsp;&nbsp;The Bayesian Approach | 4.Q3 |
@@ -5769,7 +5769,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 4.4.2 | &nbsp;&nbsp;Notes on Bayes' Rule | 4.Q6–Q7, 4.3, 4.10, 4.14, 4.23, 4.E3 |
 | 4.5 | Finding Life Out There | 4.Q8, 4.R1, 4.4, 4.8, 4.20, 4.E1 |
 | 4.6 | Repeating Bayes' Rule | 4.Q9, 4.5, 4.8, 4.16, 4.20, 4.26 |
-| 4.6.1 | &nbsp;&nbsp;The Posterior-Prior Loop | 4.Q9, 4.5, 4.7, 4.16, 4.18 |
+| 4.6.1 | &nbsp;&nbsp;The Posterior-Prior Loop | 4.Q9, 4.R2, 4.5, 4.7, 4.16, 4.18 |
 | 4.6.2 | &nbsp;&nbsp;Example: Which Coin Do We Have? | 4.Q10, 4.12, 4.17, 4.19 |
 | 4.7 | Multiple Hypotheses | 4.Q7, 4.Q10, 4.6–7, 4.15, 4.18, 4.21–22, 4.24–26 |
 

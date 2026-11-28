@@ -32,7 +32,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end setup -->
 
 <!-- wb:section 0A -->
-## 0A — Python, notebooks et outils ⏱️ 28 h
+## 0A — Python, notebooks et outils ⏱️ 26 h
 
 - [ ] 0A.Q1–Q12 🧠 Quiz (12 questions, 37 min)
 - [ ] 0A.1 ✏️ Évaluer des expressions à la main : //, %, **, conversions ★ 10 min
@@ -76,15 +76,15 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 0A.39 🔨 Sauvegarder et recharger des résultats : json et pickle ★★ 20 min
 - [ ] 0A.40 🔨 Arguments variables : *args, **kwargs et keyword-only ★★ 26 min
 - [ ] 0A.41 🔨 Fonctions en argument : lambda, key= et Callable ★★ 20 min
-- [ ] 0A.42 🔨 Fermetures : une fabrique de fonctions ★★ 26 min
-- [ ] 0A.43 🔮 Le piège des lambdas créées dans une boucle ★★ 15 min
+- [ ] 0A.42 🔨 Fermetures : une fabrique de fonctions (facultatif) ★★ 26 min
+- [ ] 0A.43 🔮 Le piège des lambdas créées dans une boucle (facultatif) ★★ 15 min
 - [ ] 0A.44 🔨 Fonctions récursives : parcourir un arbre de dictionnaires (profondeur, nombre de feuilles) ★★ 25 min
-- [ ] 0A.45 🔨 Expressions régulières : identifiants et dates de Penguins brut ★★ 26 min
-- [ ] 0A.46 🔨 itertools et heapq : paires de features, grille, top-k ★★ 26 min
+- [ ] 0A.45 🔨 Expressions régulières : identifiants et dates de Penguins brut (facultatif) ★★ 26 min
+- [ ] 0A.46 🔨 itertools et heapq : paires de features, grille, top-k (facultatif) ★★ 26 min
 - [ ] 0A.47 🔨 Une classe RunningStats : __init__, attributs, méthodes, puis la même en @dataclass ★★ 26 min
-- [ ] 0A.48 🔨 Méthodes spéciales : une classe Vector2D qui s'additionne ★★ 30 min
+- [ ] 0A.48 🔨 Méthodes spéciales : une classe Vector2D qui s'additionne (facultatif) ★★ 30 min
 - [ ] 0A.49 🔨 Héritage et super() : un mini-estimateur fit/predict appelable ★★ 30 min
-- [ ] 0A.50 🔨 Générateurs et itérables : un mini-Dataset de manchots ★★ 30 min
+- [ ] 0A.50 🔨 Générateurs et itérables : un mini-Dataset de manchots (facultatif) ★★ 30 min
 - [ ] 0A.51 📦 Réductions par axe, tri, argmax et unique ★★ 26 min
 - [ ] 0A.52 📦 Broadcasting : standardiser toutes les colonnes d'un coup ★★ 26 min
 - [ ] 0A.53 📦 reshape, transposée et empilement ★★ 20 min
@@ -103,11 +103,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 0A.66 🔨 utils.iterate_minibatches : découper un dataset en mini-batches ★★★ 39 min
 - [ ] 0A.67 🏆 Enquête : dix questions sur les manchots, dix réponses vérifiées ★★★ 45 min
 - [ ] 0A.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (30 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 0A -->
 
 <!-- wb:section 0B -->
-## 0B — Maths du lycée au ML ⏱️ 21 h
+## 0B — Maths du lycée au ML ⏱️ 20 h
 
 - [ ] 0B.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 0B.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -117,7 +117,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 0B.4 ✏️ Moyenne pondérée, somme pondérée et moyenne mobile à la main ★ 15 min
 - [ ] 0B.5 ✏️ Ensembles : union, intersection, complémentaire et cardinal ★ 10 min
 - [ ] 0B.6 ✏️ Droites et paraboles : pente, ordonnée à l'origine, racines, sommet ★ 15 min
-- [ ] 0B.7 ✏️ Cosinus : cercle, période et planning en cosinus ★ 15 min
+- [ ] 0B.7 ✏️ Cosinus : cercle, période et planning en cosinus (facultatif) ★ 15 min
 - [ ] 0B.8 ✏️ Vecteurs : somme, multiple, norme et distance entre deux manchots ★ 10 min
 - [ ] 0B.9 ✏️ Transposée et produit matrice-vecteur : deux lectures ★ 15 min
 - [ ] 0B.10 ✏️ Taux d'accroissement : de la sécante à la tangente ★ 15 min
@@ -156,7 +156,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 0B.43 🔨 linalg_basics (4) : matmul et vérification des formes ★★ 25 min
 - [ ] 0B.44 🔮 AB = BA ? (AB)ᵀ = BᵀAᵀ ? Prédire, puis tester ★★ 15 min
 - [ ] 0B.45 🐛 Le produit qui n'en est pas un : *, @, (n,) et (n, 1) ★★ 20 min
-- [ ] 0B.46 📦 Inverse et systèmes : np.linalg.inv et np.linalg.solve ★★ 15 min
+- [ ] 0B.46 📦 Inverse et systèmes : np.linalg.inv et np.linalg.solve (facultatif) ★★ 15 min
 - [ ] 0B.47 🔨 Pentes numériques : vérifier tes dérivées à la main ★★ 20 min
 - [ ] 0B.48 📈 Lire les variations : f, f′ et les points où f′ s'annule ★★ 15 min
 - [ ] 0B.49 📈 Carte de lignes de niveau et flèches du gradient ★★ 20 min
@@ -204,7 +204,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 1 -->
 
 <!-- wb:section 2 -->
-## 2 — Hasard et statistiques de base ⏱️ 19 h
+## 2 — Hasard et statistiques de base ⏱️ 18 h
 
 - [ ] 2.Q1–Q12 🧠 Quiz (12 questions, 37 min)
 - [ ] 2.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -230,9 +230,9 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 2.20 🔮 Le pelage des animaux : une variable qui dépend d'une autre ★★ 15 min
 - [ ] 2.21 🔨 Tirer avec ou sans remise ★★ 20 min
 - [ ] 2.22 🔨 Bootstrap : distribution et intervalle de confiance ★★ 30 min
-- [ ] 2.23 🔬 Bootstraps de 20 (livre) ou de n (aujourd'hui) ? ★★ 30 min
+- [ ] 2.23 🔬 Bootstraps de 20 (en 2018) ou de n (aujourd'hui) ? ★★ 30 min
 - [ ] 2.24 📦 Comparer avec scipy.stats.bootstrap ★★ 15 min
-- [ ] 2.25 📦 Distances entre chiffres dans l'espace à 784 dimensions ★★ 25 min
+- [ ] 2.25 📦 Distances entre chiffres dans l'espace à 784 dimensions (facultatif) ★★ 25 min
 - [ ] 2.26 🔨 Covariance et corrélation ★★ 25 min
 - [ ] 2.27 📈 Deviner la corrélation d'un nuage de points ★★ 20 min
 - [ ] 2.28 🔨 Matrices de covariance et de corrélation des manchots ★★ 25 min
@@ -241,7 +241,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 2.31 🛠️ Docstring et test pytest pour zscore ★★ 30 min
 - [ ] 2.32 🏆 Mêmes statistiques, autre dessin : fabrique ton quartet ★★★ 60 min
 - [ ] 2.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (28 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 2 -->
 
 <!-- wb:section 3 -->
@@ -303,7 +303,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 4.14 🔨 evidence et bayes_posterior ★★ 20 min
 - [ ] 4.15 📦 Bayes chez les manchots : l'espèce sachant l'île ★★ 20 min
 - [ ] 4.16 🔨 La boucle posterior-prior : update_discrete ★★ 30 min
-- [ ] 4.17 🎨 Reproduire les trente lancers de la figure 4.24 ★★ 25 min
+- [ ] 4.17 🎨 Reproduire trente lancers en barres empilées ★★ 25 min
 - [ ] 4.18 🐛 Le posterior qui s'évanouit : underflow ★★ 20 min
 - [ ] 4.19 🔬 La grille biais × proportion de faces ★★ 30 min
 - [ ] 4.20 🔬 Envoyer des sondes jusqu'à la décision ★★ 25 min
@@ -314,7 +314,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 4.25 🔨 Intervalle de crédibilité contre intervalle bootstrap ★★★ 35 min
 - [ ] 4.26 🏆 Le détective de pièces : vingt pièces, le moins de lancers possible ★★★ 60 min
 - [ ] 4.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (22 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 4 -->
 
 <!-- wb:section 5 -->
@@ -342,8 +342,8 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 5.18 🔨 gradient_descent, et sa version qui monte ★★ 30 min
 - [ ] 5.19 🔬 Learning rate sur un bol : trop petit, juste, trop grand ★★ 25 min
 - [ ] 5.20 🔮 Démarrer pile sur un point selle ★★ 15 min
-- [ ] 5.21 📦 Le même gradient avec torch.autograd ★★ 20 min
-- [ ] 5.22 🎨 L'eau qui descend la surface (figure 5.18) ★★ 30 min
+- [ ] 5.21 📦 Le même gradient avec torch.autograd (facultatif) ★★ 20 min
+- [ ] 5.22 🎨 L'eau qui descend la surface ★★ 30 min
 - [ ] 5.23 🛠️ Tests de propriétés paramétrés avec pytest ★★ 20 min
 - [ ] 5.24 🔨 Minimum, maximum, selle ou plat : classify_critical_point ★★★ 35 min
 - [ ] 5.25 🏆 Atteindre le fond de la vallée de Rosenbrock ★★★ 60 min
