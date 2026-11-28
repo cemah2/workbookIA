@@ -290,7 +290,7 @@ $\alpha$, $\gamma$ et $\varepsilon$ se règlent par l'expérience : ils dépende
 
 Tout cela suppose que les valeurs de l'état suivant soient justes. D'où viendraient-elles, puisque la table part de zéros ? On ne s'en préoccupe pas. Au début, l'agent joue presque au hasard ; si les récompenses sont nulles sauf à la victoire, toutes les cibles valent 0. Puis une victoire arrive : la dernière action reçoit une valeur positive. La prochaine fois qu'une action mène à l'état qui précède la victoire, sa cible contient cette valeur, multipliée par $\gamma$ : l'information **remonte** la chaîne des états.
 
-> ✋ **Arrête-toi — jusqu'où remonte la valeur ?** — Avant de regarder l'animation : avec $\gamma = 0{,}5$, une case située sept pas avant la dernière case avant le but recevra-t-elle plus ou moins de 1 % de la valeur du but ?
+> ✋ **Arrête-toi — jusqu'où remonte la valeur ?** — Avant de regarder l'animation : la valeur du but remonte un couloir en perdant un facteur $\gamma = 0{,}5$ à chaque case. Sept cases plus loin, en reste-t-il plus ou moins de 1 % ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -313,7 +313,7 @@ Le Q-learning répond ainsi aux deux difficultés du §26.3.5 : l'attribution du
 
 ### 26.6.5 · Le Q-learning en action ⏩
 
-Sur Flippers avec camion (une chance sur dix, à chaque coup, qu'une tuile au hasard se retourne), un Q-learning à $\alpha = 0{,}95$, $\gamma = 0{,}2$ et $\varepsilon = 0{,}1$ raccourcit ses parties au fil de l'entraînement : après quelques milliers de parties, la plupart des plateaux se jouent en une dizaine de coups ou moins, mais pas encore au minimum, et beaucoup de cases restent à 0. Tu refais cette expérience (🔬 26.25), puis tu balaies $\alpha$, $\gamma$ et $\varepsilon$ pour voir lesquels de ces trois réglages étaient mauvais (🔬 26.27).
+Sur Flippers avec camion (une chance sur dix, à chaque coup, qu'une tuile se retourne), un Q-learning à $\alpha = 0{,}95$, $\gamma = 0{,}2$ et $\varepsilon = 0{,}1$, mesuré après 300, 3 000 et 6 000 parties, raccourcit ses parties au fil de l'entraînement, sans atteindre le minimum ; beaucoup de cases restent à 0. Tu refais cette expérience (🔬 26.25), puis tu balaies $\alpha$, $\gamma$ et $\varepsilon$ pour voir lesquels de ces réglages étaient mauvais (🔬 26.27).
 
 ## 26.7 · SARSA ⏩
 
@@ -388,7 +388,7 @@ L'usage le plus visible du RL aujourd'hui est l'ajustement des grands modèles d
 
 *À regarder : la colonne du milieu. Le RLHF apprend un modèle de récompense puis fait du RL avec PPO ; DPO s'en passe et n'est plus qu'une loss supervisée ; GRPO revient au RL, avec des récompenses qu'on peut vérifier (la réponse est-elle juste ?).*
 
-Le **RLHF** (*reinforcement learning from human feedback*, InstructGPT, 2022) entraîne un **modèle de récompense** sur des réponses classées par des personnes, puis ajuste le modèle de langage par PPO pour maximiser cette note, tenu près du modèle de départ par une pénalité de divergence KL (le terme du VAE au ch. 25). Un agent optimise ce qu'on récompense, pas ce qu'on voulait : c'est le **piratage de la récompense** (*reward hacking*), comme ce bateau de course virtuel qui tournait en rond pour ramasser les mêmes bonus sans jamais finir la course (OpenAI, 2016), ou un modèle de langage qui apprend à flatter l'évaluateur ; d'où la pénalité KL, et la surveillance de mesures qu'on ne récompense pas (⚖️ 26.11, 💼 26.E5).
+Le **RLHF** (*reinforcement learning from human feedback*, InstructGPT, 2022) entraîne un **modèle de récompense** sur des réponses classées par des personnes, puis ajuste le modèle de langage par PPO pour maximiser cette note, tenu près du modèle de départ par une pénalité KL (le terme du VAE au ch. 25). Or un agent optimise ce qu'on récompense, pas ce qu'on voulait : c'est le **piratage de la récompense** (*reward hacking*), comme ce bateau de course virtuel qui tournait en rond pour ramasser les mêmes bonus (OpenAI, 2016), ou un modèle de langage qui flatte l'évaluateur ; d'où la laisse KL, et des mesures qu'on surveille sans les récompenser (⚖️ 26.11, 💼 26.E5).
 
 ## 26.12 · Rapporter un résultat de RL
 

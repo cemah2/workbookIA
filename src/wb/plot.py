@@ -593,6 +593,9 @@ def show_env(env, path=None, *, ax=None, title: str | None = None, colors=None, 
                 ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=len(paths),
                           frameon=False)
     elif image is not None:
+        if type(base).__name__.startswith("CartPole"):           # the scene sits in a band: crop the empty sky
+            height = image.shape[0]
+            image = image[int(0.22 * height):int(0.84 * height)]
         ax.imshow(image, interpolation="nearest")
     elif type(base).__name__.startswith("CartPole"):
         _draw_cartpole(ax, env)

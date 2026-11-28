@@ -47727,7 +47727,7 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "aac6d9a311798420387567758e600fcfff1d9d1320bc688c8559c1db6d79ee9b": "le TFR du coup 3 ne compte pas les récompenses d'avant"
+        "aac6d9a311798420387567758e600fcfff1d9d1320bc688c8559c1db6d79ee9b": "le retour total du coup 3 ne compte pas les récompenses d'avant"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -47847,7 +47847,7 @@
       "magnitude": 8,
       "mistakes": {
         "67411c071a410d2deee1f67466df134341bfa3e26c80353a139a054518f7faab": "multiplie par 16 actions",
-        "ca8ab55476d2c570340224393ca6e18dbd887f9be5ba484e99028f2ec02e864d": "c'est le compte du livre, avec 9 colonnes"
+        "ca8ab55476d2c570340224393ca6e18dbd887f9be5ba484e99028f2ec02e864d": "9 colonnes, c'est le morpion 3 × 3 : il faut une colonne par case"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48023,7 +48023,7 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "3af1520b33867ff8949d80f1092d2d01a4fbe99c872ae1ad6411dbb38e5d77fb": "dans la version du livre, l'exploration ne tire jamais la gloutonne"
+        "3af1520b33867ff8949d80f1092d2d01a4fbe99c872ae1ad6411dbb38e5d77fb": "dans la variante « parmi les autres », l'exploration ne tire jamais la gloutonne"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48035,7 +48035,7 @@
       "kind": "float",
       "magnitude": -2,
       "mistakes": {
-        "cf4b12c134d04e1d76df35fd1fb4d581b9b3431623a4bd7eef23f5c36e06d115": "le livre tire parmi les trois autres actions"
+        "cf4b12c134d04e1d76df35fd1fb4d581b9b3431623a4bd7eef23f5c36e06d115": "la variante tire parmi les trois autres actions seulement"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48047,7 +48047,7 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "0b1baa1f87be2958670bcc4b8295b7ec8374750f5a5c6d4c410e907b6ae22e40": "c'est la « softmax » du livre : la vraie passe par l'exponentielle"
+        "0b1baa1f87be2958670bcc4b8295b7ec8374750f5a5c6d4c410e907b6ae22e40": "c'est la normalisation Q / ΣQ de h) : la vraie softmax passe par l'exponentielle"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48080,7 +48080,7 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "3045181c8853c13ea5759ceac0930f58ded7837acb9e159011ba392117531c2c": "c'est la vraie softmax : le livre divise les valeurs par leur somme"
+        "3045181c8853c13ea5759ceac0930f58ded7837acb9e159011ba392117531c2c": "c'est la vraie softmax : h) divise les valeurs par leur somme"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48395,7 +48395,7 @@
       "mistakes": {
         "b3ab87506659d49382924252d3b87c864ef9321f3fd048d87a64b3717c59ba5e": "le RL utilise souvent des réseaux : relis ce que l'agent reçoit à la place d'un label",
         "e7a01a2fcf29b6d23096e137a380649ed4eab3cdaceb1f23c8bd16997046c3e1": "un agent apprend de ses propres essais : ce sont des données",
-        "f980ee6b3cb789a11bbae3d361c9d575f1f6cb70d583ec9812e4b27de13a2062": "relis les exemples du livre : ascenseurs, cultures, robot"
+        "f980ee6b3cb789a11bbae3d361c9d575f1f6cb70d583ec9812e4b27de13a2062": "relis les exemples du §26.2 : ascenseurs, cultures, robot"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48421,7 +48421,7 @@
       "hash": "aae1009769550ad2fe427e6fbcb46eb8425c7738fb6d0975df7b676f5c57b754",
       "kind": "bool",
       "mistakes": {
-        "5e18e0a15c529c4ab6f3ba994abbcc182a3dfeb7abcce36be7d69f2e919bc967": "relis le §26.1 : le livre parle d'une approche générale"
+        "5e18e0a15c529c4ab6f3ba994abbcc182a3dfeb7abcce36be7d69f2e919bc967": "relis le §26.1 : le RL est un cadre général, pas un algorithme"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48429,7 +48429,7 @@
       "hash": "815e2cc567394fc9f0a37db0ad0d19084b17efc98b8dd4299da90468a6c1396c",
       "kind": "str",
       "mistakes": {
-        "058abbfe11b2acc9a9cb25603ca2be8c4a26a88e14e8f2f3eac71610d9261f5a": "le livre dit qu'il n'existe souvent pas de réponse objectivement juste",
+        "058abbfe11b2acc9a9cb25603ca2be8c4a26a88e14e8f2f3eac71610d9261f5a": "le §26.2 le dit : il n'existe souvent pas de réponse objectivement juste",
         "6c50f3158a74bf560c34ff93e58ef1ce8db38297bb49c8f15835ee967555814f": "relis le §26.2 : le critère est celui qu'on choisit"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48457,7 +48457,7 @@
       "hash": "36b02c79e58855cee76dff7e1c459ea6bcf76f24293ed833b9ecd783f4f09be7",
       "kind": "bool",
       "mistakes": {
-        "8c8eff2702bd5a83c26ac2926988c3d61ff6bd988a334a8ff1e405e15670d987": "relis ce que le livre dit des informations privées de l'agent"
+        "8c8eff2702bd5a83c26ac2926988c3d61ff6bd988a334a8ff1e405e15670d987": "relis ce que le §26.3.1 dit des informations privées de l'agent"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48558,7 +48558,7 @@
       "hash": "8539037aa57e4ab26c0d2facc33bcb0d7b3bbcb6d376f573806d7ca23aab4d43",
       "kind": "bool",
       "mistakes": {
-        "720c3462ddc2cc3e977e7af1b900d17f2958124acd68a743391f7b6aa85d10b1": "relis le §26.3.4 : lequel des quatre cas le livre dit-il le plus simple ?"
+        "720c3462ddc2cc3e977e7af1b900d17f2958124acd68a743391f7b6aa85d10b1": "relis le §26.3.4 : quel cas est le plus simple à simuler ?"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48653,7 +48653,7 @@
       "kind": "str",
       "mistakes": {
         "196b839283c6ce0218d1744753ab66b629da79ec3780ca96c325436a84971438": "c'est le rôle du learning rate α",
-        "1a4fac511d44d8088b472055c66d3b3fa2ad172517f8d520e856bd2ed1a06430": "c'est l'interprétation du livre, que la fiche corrige"
+        "1a4fac511d44d8088b472055c66d3b3fa2ad172517f8d520e856bd2ed1a06430": "c'est le piège du §26.3.7 : γ n'est pas une confiance dans l'environnement"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48700,7 +48700,7 @@
       "hash": "09335fee63f2e9fe741acb2e117e428f4721b16c0c105f5e0a52d153047c5392",
       "kind": "bool",
       "mistakes": {
-        "afed92b0e69bf6e03a78811171bf3a634aebace3b136fc47892903575197516c": "relis les résultats du livre sans camion, après 6 000 parties"
+        "afed92b0e69bf6e03a78811171bf3a634aebace3b136fc47892903575197516c": "relis le §26.5 : sans hasard, le L-learning semble apprendre"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48764,7 +48764,7 @@
       "hash": "61411985752285ae4705dd2fe19cc199894c213318e9f89f3d4ccc8bd8cd466f",
       "kind": "bool",
       "mistakes": {
-        "abfa163c21a49bf6d87d6ebc6b4ee3c12944c41aad9b5bf6f96fe6f619453248": "c'est la version du livre que la fiche corrige"
+        "abfa163c21a49bf6d87d6ebc6b4ee3c12944c41aad9b5bf6f96fe6f619453248": "c'est la variante « parmi les autres actions », pas la définition standard (piège du §26.6.2)"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },
@@ -48896,7 +48896,7 @@
       "kind": "int",
       "magnitude": 1,
       "mistakes": {
-        "4396028dad007ee73dbe02c3eeb2aceaa2e5edc75e16f481e5d23e2d270f1450": "c'est le nombre du livre, pour un plateau de 9 cases"
+        "4396028dad007ee73dbe02c3eeb2aceaa2e5edc75e16f481e5d23e2d270f1450": "9 colonnes, c'est le morpion 3 × 3 : un plateau de 16 cases a 16 actions"
       },
       "sign": 1,
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
@@ -48915,7 +48915,7 @@
       "kind": "str",
       "mistakes": {
         "5565f74f0c52e7296e59a7a13fd948857859af9f4677a81a9f16325ab3a470c9": "DQN garde toutes les transitions récentes",
-        "83750c0604e2e54b76cd51c1f73f4ec3552c42eb6bf30afbb97fa033ac7233f7": "c'est plutôt la version du livre, pas celle de DQN"
+        "83750c0604e2e54b76cd51c1f73f4ec3552c42eb6bf30afbb97fa033ac7233f7": "c'est le rejeu de séquences entières, pas la mémoire de DQN"
       },
       "source": "chapitres/ch26_rl/05_solutions.ipynb"
     },

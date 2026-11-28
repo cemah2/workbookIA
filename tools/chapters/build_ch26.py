@@ -2599,9 +2599,9 @@ _EX16.after[0] = ("code", guarded(
     EXPERIMENT_16, ["optimal_16", "all_won_16", "zeros_16"],
     "⏳ Ex 26.16 : écris d'abord tes trois prédictions dans la cellule précédente.",
     measured={"optimal_16": (f'float(np.mean([r["optimal"] for r in {_ROWS} if r["truck"] == 0]))',
-                             'lambda v: v >= 0.9', 'unit="%", label="joués au minimum, sans camion (moyenne)"'),
+                             'lambda v: "vrai" if v >= 0.9 else "faux"', 'unit="%", label="joués au minimum, sans camion (moyenne)"'),
               "all_won_16": (f'float(min(r["won"] for r in {_ROWS} if r["truck"] > 0))',
-                             'lambda v: v >= 1.0', 'unit="%", label="gagnés, au pire des cinq graines"'),
+                             'lambda v: "vrai" if v >= 1.0 else "faux"', 'unit="%", label="gagnés, au pire des cinq graines"'),
               "zeros_16": (f'float(np.mean([r["zero_cells"] for r in {_ROWS} if r["truck"] > 0]))',
                            'lambda v: "A" if v < 0.25 else ("B" if v <= 0.75 else "C")',
                            'unit="%", label="cases à 0, avec camion"')}))
