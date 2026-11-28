@@ -424,7 +424,9 @@ def _frn(value, digits: int = 2) -> str:
         return str(int(value)).replace("-", "−")
     if not math.isfinite(value):
         return "∞" if value > 0 else "−∞"
-    if abs(value) >= 1000 or (0 < abs(value) < 0.001):
+    if abs(value) >= 1000:
+        text = f"{value:,.0f}".replace(",", "\u202f")        # 1 234 (narrow no-break space)
+    elif 0 < abs(value) < 0.001:
         text = f"{value:.2g}"
     else:
         text = f"{value:.{digits}f}".rstrip("0").rstrip(".") if digits else f"{value:.0f}"
@@ -729,7 +731,8 @@ def decoding_explorer(logits, vocab, samples=None, *, T: float = 1.0, top_k: int
     kept. Right: continuations drawn with these settings: ``samples`` is a dict ``{(T, top_k, top_p): [...]}`` of
     precomputed texts or a cheap callable ``samples(T, top_k, top_p) -> list[str]``; without it, ``n_samples``
     next tokens are drawn from the filtered distribution (fixed ``seed``). Static: one row per value of ``vary``
-    (``"T"``, ``"top_k"`` or ``"top_p"``; values in ``grid``). Reused in 17.19, 22.20, 28.5, B3, B4.
+    (``"T"``, ``"top_k"`` or ``"top_p"``; values in ``grid``). Reused in 17.19, 22.20, 28.5, B3, B4; the
+    « score → sigmoïde » of 0B is ``decoding_explorer([score, 0.0], ["positif", "négatif"])`` (a two-class softmax).
     """
     logits = np.asarray(logits, dtype=float).ravel()
     vocab = list(vocab)

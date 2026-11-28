@@ -28,6 +28,7 @@ def _figure(heavy=False):
 
 
 def test_save_is_deterministic_puts_french_ticks_and_quantizes_heavy_files(tmp_path, capsys):
+    plt.close("all")
     a = wbf.save(_figure(), tmp_path / "a.png")
     b = wbf.save(_figure(), tmp_path / "sub" / "b.png", quiet=True)
     assert a.read_bytes() == b.read_bytes()

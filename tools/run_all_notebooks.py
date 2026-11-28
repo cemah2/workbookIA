@@ -331,6 +331,8 @@ def main(argv=None) -> int:
     os.environ.setdefault("WB_STATIC_WIDGETS", "1")
     # nobody at the keyboard either: a cell that acts for the learner (the demo's « Commencer 0A ») only simulates
     os.environ.setdefault("WB_HEADLESS", "1")
+    # the verdicts of these runs are nobody's progress: never written to mon_travail/suivi/checks.jsonl (wb.progress)
+    os.environ.setdefault("WB_CHECKS_LOG", "0")
     os.environ.setdefault("WB_ROOT", str(ROOT))
     engine = pick_engine(args.engine)
     runner = run_nbclient if engine == "nbclient" else run_inprocess

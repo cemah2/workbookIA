@@ -63,6 +63,8 @@ __all__ = [
     "challenge_report",
     "StepDiagnosis",
     "diagnose_steps",
+    "revision_check",
+    "revision_self",
 ]
 
 # Errors that mean "the learner's code is not written yet": ⏳, never ❌.
@@ -674,16 +676,17 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
     counts = [line for line in lines if "Exit: " not in line and _SUMMARY.search(line)]
     summary = (counts[-1].strip("= ") if counts else lines[-1].strip("=! ")[:300] if lines
                else result.stderr.strip()[-300:])
-    print("pytest:", summary)
     group = GroupResult(passed=_count(summary, "passed"), failed=_count(summary, "failed"),
                         errors=_count(summary, "errors?"), pending=sum(f[1] for f in failures), summary=summary)
-    if impl == "learner":
+    if impl == "learner" and progress.is_active():
         _tests_progress(rel, keyword, group)
+    print("pytest:", summary)
     return group
 
 
 def _tests_progress(rel: str, keyword: str | None, group: GroupResult) -> None:
-    """« 7/12 tests passent (+3 depuis la dernière exécution) » when some fail (A0-37), from the learner's log."""
+    """« 📈 7/12 tests passent (+3 depuis la dernière exécution) » when some fail (A0-37), before pytest's summary;
+    the counts go to the learner's log (``event: tests``), where the badges and the README read them."""
     total = group.passed + group.failed + group.errors
     if total == 0 or group.passed == total:
         if total:
@@ -709,7 +712,8 @@ def _shown_value(value, digits: int = 3, unit: str = "") -> str:
     if isinstance(value, (bool, np.bool_)):
         return "vrai" if value else "faux"
     if unit == "%" and isinstance(value, (int, float, np.integer, np.floating)):
-        return fr(100 * float(value), max(digits - 2, 0)) + " %"
+        text = f"{100 * float(value):.2f}".rstrip("0").rstrip(".")         # 87,4 % · 90 % · 0,03 %
+        return (text or "0").replace(".", ",") + " %"
     if isinstance(value, (int, np.integer)):
         return str(int(value))
     if isinstance(value, (float, np.floating)):
@@ -732,8 +736,10 @@ def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", 
 
     result = check(ex_id, prediction, quiet=True)
     if result.status not in ("correct", "wrong"):
-        icon = "⏳" if result.status == "pending" else "❓"
-        said(ex_id, result.status, f"{icon} Ex {ex_id} : {result.message}")
+        if result.status == "pending":
+            said(ex_id, "pending", f"⏳ Ex {ex_id} : {result.message}")
+        else:                                            # unknown id, wrong type: not an attempt to count
+            print(f"❓ Ex {ex_id} : {result.message}")
         return result
     shown = _shown_value(measured, digits, unit)
     if callable(choice):
@@ -945,3 +951,48 @@ def diagnose_steps(ref, mine, names=None, *, start=None, rtol: float = 1e-6, ato
     if ex_id:
         said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} s'écarte de la référence : {message}")
     return result
+
+
+# ---------------------------------------------------------------------------------------- cumulative revision
+def _fiche_pointer(fiche: str, section: str) -> str:
+    """« fiche ch. 3, §3.7 · Mesurer la qualité d'un classifieur (chapitres/ch03_probabilites/01_fiche.md) »."""
+    folder = Path(fiche).parent.name
+    m = re.fullmatch(r"ch(\d+)([ab]?)(?:_.*)?", folder)
+    chapter = f"{int(m.group(1))}{m.group(2).upper()}" if m else folder.split("_")[0].upper()
+    return f"fiche ch. {chapter}, §{section} ({fiche})"
+
+
+def revision_check(ex_id: str, value, *, fiche: str, section: str, decimals: int | None = None):
+    """``wb.check`` for a question of a cumulative revision (``checkpoints/partie_N/06_revision.ipynb``): a ❌ adds
+    the section of the fiche to reread, the way the ⏳ says what to do. Returns the :class:`CheckResult`."""
+    from wb.checker import check
+
+    result = check(ex_id, value, decimals)
+    if result.status == "wrong":
+        print(f"   📖 À relire avant la synthèse : {_fiche_pointer(fiche, section)}.")
+    return result
+
+
+def revision_self(ex_id: str, knew, *, fiche: str, section: str) -> bool | None:
+    """Self-assessment of a question whose answer is a text (compared with the solutions notebook): ``knew`` is
+    True (« je savais »), False (« je ne savais pas ») or ``...`` (not done yet). The verdict is logged in the
+    learner's journal as an event ``revision`` (never a value), so that ``tools/progress.py`` can count it.
+    Returns ``knew`` as a bool, or None when it is not filled."""
+    if knew is None or knew is Ellipsis or isinstance(knew, str) and knew.strip() in ("", "..."):
+        print(f"⏳ Ex {ex_id} : pas encore fait (réponds d'abord, compare avec le corrigé, puis mets True ou False).")
+        return None
+    if isinstance(knew, str):
+        text = knew.strip().lower()
+        if text not in ("true", "false", "oui", "non", "vrai", "faux"):
+            print(f"❌ Ex {ex_id} : réponds par True (je savais) ou False (je ne savais pas), pas par un texte.")
+            return None
+        knew = text in ("true", "oui", "vrai")
+    knew = bool(knew)
+    if knew:
+        print(f"✅ Ex {ex_id} : su. Garde la carte dans Anki, elle reviendra d'elle-même.")
+    else:
+        print(f"📖 Ex {ex_id} : à revoir : {_fiche_pointer(fiche, section)} ; relis la section, puis la carte.")
+    log = getattr(progress, "log_event", None)
+    if callable(log):
+        log("revision", id=str(ex_id), knew=knew)
+    return knew

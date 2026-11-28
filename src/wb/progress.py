@@ -36,7 +36,6 @@ STATUSES = ("correct", "wrong", "pending")
 PAPER_TYPES = ("🧠", "🔁", "✏️", "∂", "🧮", "🗣️", "⚖️", "📄", "💼")   # exercises answered on paper (file 02)
 SESSION_GAP = dt.timedelta(minutes=25)   # two verdicts further apart than this belong to two work sessions
 _ID = re.compile(r"^([^.]+)\.([A-Z]?\d+)([a-z]*)$")
-_JOURNAL_ENTRY = re.compile(r"^### (\d{4}-\d{2}-\d{2})", re.M)
 
 # In-memory state of this kernel: attempts and consecutive ❌ per exercise id, seeded from the log once.
 _attempts: dict[str, int] = {}
@@ -164,7 +163,8 @@ def _seed(ex_id: str) -> None:
 
 
 def note(ex_id: str, status: str) -> dict:
-    """Count a verdict (and log it when the log is active). Returns what the message may say::
+    """Count and log a verdict (only when the log is active, in the learner's repository). Returns what the
+    message may say::
 
         {"attempt": 3, "streak": 2, "first_of_chapter": False, "recovered_after": 0, "logged": True}
 
@@ -176,8 +176,9 @@ def note(ex_id: str, status: str) -> dict:
     if status not in STATUSES:
         raise ValueError(f"status must be one of {STATUSES}, got {status!r}")
     active = is_active()
-    if active:
-        _seed(ex_id)
+    if not active:      # outside the learner's repository nothing is counted: the messages stay those of BIBLE §13
+        return {"attempt": 0, "streak": 0, "first_of_chapter": False, "recovered_after": 0, "logged": False}
+    _seed(ex_id)
     attempt = _attempts.get(ex_id, 0) + (status != "pending")   # a ⏳ is not an attempt
     _attempts[ex_id] = attempt
     before = _streak.get(ex_id, 0)
@@ -186,11 +187,10 @@ def note(ex_id: str, status: str) -> dict:
     elif status == "correct":
         _streak[ex_id] = 0
     chapter = chapter_of(ex_id)
-    first = status == "correct" and active and chapter not in _correct_chapters
+    first = status == "correct" and chapter not in _correct_chapters
     if status == "correct":
         _correct_chapters.add(chapter)
-    row = _append({"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt}) \
-        if active else None
+    row = _append({"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt})
     return {"attempt": attempt, "streak": _streak.get(ex_id, 0), "first_of_chapter": first,
             "recovered_after": before if status == "correct" else 0, "logged": row is not None}
 
@@ -205,8 +205,8 @@ def anki_done(chapter: str | None = None) -> None:
     chapter = None if chapter is None else str(chapter)
     row = log_event("anki", chapter=chapter)
     if row is None:
-        print("ℹ️ Révision notée pour cette session seulement : ce notebook n'est pas ta copie de mon_travail/ "
-              "(python tools/start_chapter.py --init crée mon_travail/suivi/).")
+        print("ℹ️ Révision non notée : ce notebook n'est pas ta copie de mon_travail/ "
+              "(python tools/start_chapter.py --init crée mon_travail/suivi/, où le journal est tenu).")
     else:
         print(f"🗂️ Révision Anki notée ({row['t'][:10]}" + (f", ch. {chapter}" if chapter else "") + ").")
 

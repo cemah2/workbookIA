@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
-import json
 import re
 import sys
 from pathlib import Path
@@ -113,9 +112,8 @@ def line_ids(line: str) -> list[str]:
 # ---------------------------------------------------------------------------
 # The dashboard: ticks and the global table
 # ---------------------------------------------------------------------------
-def tick_lines(text: str, done: set[str], ticked_by_hand: set[str] = frozenset(),
-               verifiable: set[str] | None = None) -> tuple[str, int]:
-    """Tick the exercise lines whose ids are all done (or ticked in a part file); never untick. Returns (text, n).
+def tick_lines(text: str, done: set[str], verifiable: set[str] | None = None) -> tuple[str, int]:
+    """Tick the exercise lines whose ids are all done; never untick. Returns (text, n).
 
     ``verifiable``: the ids that ``wb.check`` can verify (``answers.json``); on a grouped line (« 7.Q1–Q11 »), a
     question without a check (a free answer) does not hold the tick back, but a line without any verifiable id (a
@@ -128,10 +126,34 @@ def tick_lines(text: str, done: set[str], ticked_by_hand: set[str] = frozenset()
             ids = line_ids(line)
             if verifiable is not None:
                 ids = [i for i in ids if i in verifiable]
-            key = match.group(2).rstrip()
-            if (ids and all(i in done for i in ids)) or key in ticked_by_hand:
+            if ids and all(i in done for i in ids):
                 line = line.replace("- [ ]", "- [x]", 1)
                 n += 1
+        out.append(line)
+    return "".join(out), n
+
+
+def _line_key(line: str):
+    """What identifies a dashboard line across copies: its ids, else its text without the box."""
+    ids = line_ids(line)
+    return tuple(ids) if ids else re.sub(r"^- \[[ xX]\] ", "", line.rstrip())
+
+
+def merge_ticks(text: str, part_texts: list[str]) -> tuple[str, int]:
+    """Bring into the dashboard the lines ticked in the part files (``tdb/partie_*.md``): the learner's line
+    replaces the untouched one (its tick and the note written after it). Never unticks. Returns (text, n)."""
+    ticked = {}
+    for part in part_texts:
+        for line in part.splitlines():
+            match = TICK.match(line.rstrip())
+            if match and match.group(1) != " ":
+                ticked[_line_key(line)] = line.rstrip()
+    out, n = [], 0
+    for line in text.splitlines(keepends=True):
+        match = TICK.match(line.rstrip("\n"))
+        if match and match.group(1) == " " and _line_key(line) in ticked:
+            line = ticked[_line_key(line)] + ("\n" if line.endswith("\n") else "")
+            n += 1
         out.append(line)
     return "".join(out), n
 
@@ -139,12 +161,6 @@ def tick_lines(text: str, done: set[str], ticked_by_hand: set[str] = frozenset()
 def sections_of(text: str) -> dict[str, str]:
     """``{section id: its text (between the markers)}``."""
     return {m.group(1): m.group(2) for m in SECTION.finditer(text)}
-
-
-def ticked_keys(text: str) -> set[str]:
-    """The text (after the box) of every line ticked in ``text``."""
-    return {m.group(2).rstrip() for m in (TICK.match(line.rstrip()) for line in text.splitlines())
-            if m and m.group(1) != " "}
 
 
 def part_of_section(cid: str) -> str | None:
@@ -231,11 +247,10 @@ def update_dashboard(root: Path, done: set[str], rows: list[dict], dry_run: bool
         return {"ticked": 0, "parts": 0, "missing": True}
     text = path.read_text(encoding="utf-8")
     tdb = suivi / "tdb"
-    by_hand: set[str] = set()
-    if tdb.is_dir():
-        for part_file in sorted(tdb.glob("partie_*.md")):
-            by_hand |= ticked_keys(part_file.read_text(encoding="utf-8"))
-    text, n = tick_lines(text, done, by_hand, verifiable_ids(root))
+    parts = [f.read_text(encoding="utf-8") for f in sorted(tdb.glob("partie_*.md"))] if tdb.is_dir() else []
+    text, n_hand = merge_ticks(text, parts)
+    text, n = tick_lines(text, done, verifiable_ids(root))
+    n += n_hand
     text = write_progression_table(text, rows)
     parts_written = 0
     if not dry_run:

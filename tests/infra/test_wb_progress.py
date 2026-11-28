@@ -1,7 +1,6 @@
 """Tests of wb.progress: the learner's log (written only in mon_travail/), the hint escalation, the banner."""
 
 import json
-import os
 import sys
 from pathlib import Path
 

@@ -66,9 +66,20 @@ def test_expand_ids_and_line_ids():
 
 def test_tick_lines_never_unticks():
     text = "- [x] 1.1 ✏️ a\n- [ ] 1.2 ✏️ b\n- [ ] 1.Q1–Q2 🧠 Quiz\n- [ ] 1.3 ✏️ c\n"
-    out, n = tool.tick_lines(text, {"1.2", "1.Q1"}, ticked_by_hand={"1.3 ✏️ c"})
-    assert n == 2 and out == "- [x] 1.1 ✏️ a\n- [x] 1.2 ✏️ b\n- [ ] 1.Q1–Q2 🧠 Quiz\n- [x] 1.3 ✏️ c\n"
+    out, n = tool.tick_lines(text, {"1.2", "1.Q1"})
+    assert n == 1 and out == "- [x] 1.1 ✏️ a\n- [x] 1.2 ✏️ b\n- [ ] 1.Q1–Q2 🧠 Quiz\n- [ ] 1.3 ✏️ c\n"
     assert tool.tick_lines(out, set())[0] == out
+    out, n = tool.tick_lines(text, {"1.Q1"}, verifiable={"1.Q1"})      # 1.Q2 has no check: it does not hold back
+    assert n == 1 and "- [x] 1.Q1–Q2" in out
+
+
+def test_merge_ticks_takes_the_learner_line_with_its_note():
+    text = "- [ ] 1.2 ✏️ b ★ 10 min\n- [ ] 1.3 ✏️ c\n- [ ] Flashcards importées dans Anki (20 cartes)\n- [x] 1.4 ✏️ d\n"
+    part = "- [x] 1.2 ✏️ b ★ 10 min → 25 min\n- [ ] 1.3 ✏️ c\n- [x] Flashcards importées dans Anki (20 cartes)\n- [ ] 1.4 ✏️ d\n"
+    out, n = tool.merge_ticks(text, [part])
+    assert n == 2
+    assert out == ("- [x] 1.2 ✏️ b ★ 10 min → 25 min\n- [ ] 1.3 ✏️ c\n- [x] Flashcards importées dans Anki (20 cartes)\n"
+                   "- [x] 1.4 ✏️ d\n")
 
 
 def test_run_ticks_the_dashboard_draws_the_svg_and_the_badges(learner_repo):

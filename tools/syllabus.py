@@ -1096,7 +1096,7 @@ def build_syllabus(chapters: dict) -> str:
     years_txt = f"{years:.1f}".replace(".", ",") + (" an" if years < 2 else " ans")
     lines += ["", f"Fin estimée : semaine {last['end_week']} ({fdate(last['end'])}), soit environ "
               f"{years_txt} à ce rythme. La génération garde deux chapitres "
-              "d'avance sur l'étude (METHODE §1).", "",
+              "d'avance sur l'étude (GENERATION §1).", "",
               '<a id="plan-détaillé"></a>', "", "## 6. Plan détaillé", ""]
     for part, ids in PARTS.items():
         lines += [f"## Partie {part} · {PART_TITLES[part]}", ""]

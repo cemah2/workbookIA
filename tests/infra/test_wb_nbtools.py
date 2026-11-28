@@ -102,8 +102,8 @@ def test_checked_names_the_file_and_chapter_of_an_earlier_function_not_written(t
 
 def test_checked_an_exception_of_the_learner_becomes_one_line(capsys):
     run_checked(raise_(IndexError("index 3 is out of bounds for axis 0 with size 3")))
-    assert out(capsys) == ("❌ Ex 21.4 : ton code lève IndexError : index 3 is out of bounds for axis 0 with size 3\n"
-                           "suite\n")
+    assert out(capsys) == ("❌ Ex 21.4 : ton code lève IndexError : index 3 is out of bounds for axis 0 with size 3"
+                           " (voir annexes/erreurs_frequentes.md#python-et-numpy)\nsuite\n")
 
 
 def test_checked_an_attribute_read_on_none_hints_at_the_return(capsys):
@@ -395,7 +395,8 @@ def test_own_code_lets_the_learners_own_code_and_its_errors_through(capsys):
         print(f"value {value}")
     assert out(capsys) == "value 6\n"
     run_checked(lambda: own_code_raising(), ex_id="B8.13")
-    assert out(capsys) == "❌ Ex B8.13 : ton code lève ZeroDivisionError : division by zero\nsuite\n"
+    assert out(capsys) == ("❌ Ex B8.13 : ton code lève ZeroDivisionError : division by zero "
+                           "(voir annexes/erreurs_frequentes.md#python-et-numpy)\nsuite\n")
     with pytest.raises(NotImplementedError):          # code not written yet goes up (checked prints ⏳)
         with own_code("B8.13", "train_13", {"wbr.answer": _reference_answer}):
             raise NotImplementedError("train_13")
@@ -688,14 +689,14 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     text = out(capsys)
     assert ok is False
     lines = text.splitlines()
-    assert lines[0] == "❌ Ex 21.32 : accuracy de validation 87,4 %, objectif ≥ 90,0 % (écart 2,6 %). Bilan :"
-    assert "train / validation : 99,0 % / 87,4 % : le modèle apprend par cœur" in text
+    assert lines[0] == "❌ Ex 21.32 : accuracy de validation 87,4 %, objectif ≥ 90 % (écart 2,6 %). Bilan :"
+    assert "train / validation : 99 % / 87,4 % : le modèle apprend par cœur" in text
     assert "99 % dans « fc1 » (1 180 160 sur 1 186 394)" in text
     assert "38,0 s / epoch : tu n'as droit qu'à 4 epoch(s) dans le budget de 3 min" in text
     assert "piste : un pooling moyen global" in text and "une epoch de plus" in text and "jamais imprimé" not in text
     assert "revois Ex 21.23, 21.26" in text
     assert challenge_report("21.32", "accuracy de validation", 0.91, 0.90, unit="%") is True
-    assert out(capsys) == "✅ Ex 21.32 : accuracy de validation 91,0 % ≥ 90,0 % : objectif atteint.\n"
+    assert out(capsys) == "✅ Ex 21.32 : accuracy de validation 91 % ≥ 90 % : objectif atteint.\n"
     challenge_report("22.29", "RMSE", 31.2, 25.0, higher_is_better=False, train=30.5, val=31.2)
     text = out(capsys)
     assert "RMSE 31,200, objectif ≤ 25,000 (écart 6,200)" in text

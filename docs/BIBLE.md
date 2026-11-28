@@ -73,7 +73,7 @@ dl-workbook/
 ├── .gitignore                    ← *.pdf, données lourdes, checkpoints, caches
 ├── docs/
 │   ├── BIBLE.md                  ← ce document (source de vérité)
-│   ├── METHODE.md
+│   ├── METHODE.md                ← comment étudier (l'apprenant) ; GENERATION.md : la construction avec Claude (P0-P11)
 │   ├── SYLLABUS.md               ← plan détaillé de tous les chapitres (session 2)
 │   ├── PARCOURS.md               ← parcours complet, rapide, orienté maths, orienté code
 │   └── AUDIT_*.md                ← rapports d'audit
@@ -263,7 +263,7 @@ Sections, dans cet ordre : 🧠 Quiz → 🔁 Rappels → ✏️/∂ Papier-cray
 6. Fin : bilan, auto-évaluation (3 questions), « pour aller plus loin ».
 7. **« Run all » doit aller jusqu'au bout sans planter**, même si rien n'est rempli : les TODO lèvent `NotImplementedError`, que les cellules de vérification capturent en affichant « ⏳ pas encore fait ».
 8. L'échafaudage (squelettes, noms de variables fournis) est fort en partie 0 et I, puis diminue progressivement. À partir de la partie III, l'énoncé d'un 🔨/📦 donne le **contrat** (signature, ce que la fonction reçoit et renvoie, conventions et cas d'erreur que vérifient les tests) ; la **méthode** (l'algorithme pas à pas, les fonctions NumPy utiles) passe dans les indices 1 et 2, et la cellule TODO ne donne plus que la signature et la docstring.
-9. **Partie 0** (les réponses papier à reporter) : placée **après** les parties de code, ou à la fin de la partie dont elle vérifie la section ; titres en `#### 21.Q1` pour la table des matières de Colab ; un Markdown annonce « N réponses courtes à reporter » ; les ID et les checks ne changent pas (session 80, AMÉLIORATIONS §2.12).
+9. **Partie 0** (les réponses papier à reporter) : placée **après** les parties de code, ou à la fin de la partie dont elle vérifie la section ; titres de niveau 4 (`#### N.Q1`) pour la table des matières de Colab ; un Markdown annonce « N réponses courtes à reporter » ; les ID et les checks ne changent pas (session 80, AMÉLIORATIONS §2.12).
 10. **Mise en bouche** : en tête du notebook, une cellule fournie, non notée, qui montre la destination en 2 minutes, avec la phrase « à la fin du chapitre, tu auras écrit ceci toi-même » ; recommandée à partir de la partie II, obligatoire pour les chapitres de plus de 20 h, qui ont aussi un **bilan intermédiaire** (commit, flashcards, auto-évaluation) au milieu.
 11. Au moins **une manipulation `wb.widgets`** par chapitre technique (dispensé : B7) : une cellule **fournie**, jamais TODO, jamais vérifiée, placée avant l'exercice qu'elle éclaire, précédée d'un 🔮 quand le geste surprend ; le notebook de solutions n'enregistre que la grille statique du repli (jamais une vue `application/vnd.jupyter.widget-view+json`).
 12. **Retour d'une prédiction fausse** : `guarded` et `wb.check` affichent la valeur mesurée (« tu as prédit B ; mesuré : 0,03 %, soit C ») puisque l'expérience vient de tourner ; un 🏆 qui échoue imprime un diagnostic (`wb.nbtools.challenge_report`), jamais un simple ❌.
