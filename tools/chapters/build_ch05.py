@@ -250,7 +250,7 @@ def filled(*values):
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_CALCULUS = "tests/test_ch05_calculus.py"   # run_pytest_group(TEST_CALCULUS, "<-k keyword>") runs the tests of mylearn.calculus
+TEST_CALCULUS = "tests/test_ch05_calculus.py"   # the test file that run_pytest_group reads for mylearn.calculus
 
 
 def error_name(func, *args, **kwargs):

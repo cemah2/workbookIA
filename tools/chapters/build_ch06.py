@@ -228,7 +228,7 @@ def filled(*values):
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_INFO = "tests/test_ch06_info.py"   # run_pytest_group(TEST_INFO, "<-k keyword>") runs the tests of mylearn.info
+TEST_INFO = "tests/test_ch06_info.py"   # the test file that run_pytest_group reads for mylearn.info
 
 
 LETTERS = "abcdefghijklmnopqrstuvwxyz"            # the 26 letters, without accents

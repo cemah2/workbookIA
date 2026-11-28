@@ -2907,7 +2907,7 @@ from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_trav
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_UTILS = "tests/test_ch00a_utils.py"   # run_pytest_group(TEST_UTILS, "<-k keyword>") runs the tests of mylearn.utils'''
+TEST_UTILS = "tests/test_ch00a_utils.py"   # the test file that run_pytest_group reads for mylearn.utils'''
 
 MYLEARN_HOWTO = ("> **Mode d'emploi mylearn** (comme en 0A.26) : ouvre `mon_travail/mylearn/utils.py` (créé par "
                  "`python tools/start_chapter.py 0A`), lis la docstring de la fonction, remplace le "

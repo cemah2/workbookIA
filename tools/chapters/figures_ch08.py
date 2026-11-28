@@ -248,7 +248,7 @@ def draw_pipeline(ax, leaks=(1, 2, 3, 4, 5, 6), labels=True):
     """The honest pipeline (grey arrows) and the leaks of ``leaks`` (red dashed arrows, numbered)."""
     light_train, light_test, light_future = "#dbe9f6", "#eeeeee", "#fdf1d6"
     ax.set_xlim(0, 16)
-    ax.set_ylim(0, 7.4)
+    ax.set_ylim(0.2 if not labels else -1.9, 7.4)
     ax.axis("off")
     _box(ax, (1.5, 3.7), "données\nbrutes", "white", width=2.1, height=1.2)
     _box(ax, (4.5, 3.7), "découpage", "white", width=2.0, height=1.0)
@@ -269,7 +269,7 @@ def draw_pipeline(ax, leaks=(1, 2, 3, 4, 5, 6), labels=True):
     for x in xs[1:]:                      # what fit learnt goes down to the test lane: the honest direction
         _arrow(ax, (x, 5.05), (x, 2.15), color=MUTED, lw=1.0, ls=(0, (1, 2)))
     if labels:
-        ax.text(10.8, 3.75, "ce que fit a appris descend vers le test (pointillés gris) : c'est le bon sens",
+        ax.text(10.8, 0.7, "pointillés gris : ce que fit a appris descend vers le test, c'est le bon sens",
                 ha="center", va="center", fontsize=8.5, color=MUTED, style="italic")
     if 1 in leaks:
         _leak(ax, (7.7, 2.15), (9.2, 5.05), 1, (8.15, 3.0), rad=-0.1)
@@ -278,9 +278,9 @@ def draw_pipeline(ax, leaks=(1, 2, 3, 4, 5, 6), labels=True):
     if 3 in leaks:
         _leak(ax, (15.0, 2.15), (15.0, 5.05), 3, (15.45, 3.6), rad=0.25)
     if 4 in leaks:
-        _leak(ax, (4.0, 3.15), (6.5, 1.15), 4, (4.25, 2.15), rad=0.25)
+        _leak(ax, (6.3, 2.1), (6.3, 5.1), 4, (5.75, 3.0), rad=-0.35)
     if 5 in leaks:
-        _leak(ax, (5.0, 3.15), (6.6, 1.1), 5, (5.7, 2.6), rad=-0.35)
+        _leak(ax, (6.9, 2.15), (6.9, 5.05), 5, (6.75, 3.95), rad=-0.15)
     if 6 in leaks:
         _leak(ax, (1.5, 6.1), (1.5, 4.3), 6, (1.95, 5.2))
 
@@ -295,9 +295,9 @@ def fig_leaks() -> None:
     draw_pipeline(ax)
     ax.set_title("Radiographie d'un pipeline : chaque flèche rouge remonte du test (ou du futur) vers ce qui "
                  "construit le modèle", fontsize=10.5)
-    text = "\n".join(f"{k}  {name}" for k, name in enumerate(LEAK_NAMES, start=1))
-    ax.text(0.15, 0.25, text, ha="left", va="bottom", fontsize=8.6, color=BAD, linespacing=1.35,
-            transform=ax.transData)
+    for k, name in enumerate(LEAK_NAMES):
+        ax.text(0.3 + 8.0 * (k // 3), -0.45 - 0.5 * (k % 3), f"{k + 1}  {name}", ha="left", va="center",
+                fontsize=8.6, color=BAD)
     save(fig, "radiographie_fuites.png")
 
 

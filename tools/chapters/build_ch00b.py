@@ -902,7 +902,7 @@ p1, p2 = [40, 190], [48, 196]      # two penguins: (bill length, flipper length)
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_LINALG = "tests/test_ch00b_linalg_basics.py"   # run_pytest_group(TEST_LINALG, "<-k keyword>") runs the tests of mylearn.linalg_basics
+TEST_LINALG = "tests/test_ch00b_linalg_basics.py"   # the test file that run_pytest_group reads for mylearn.linalg_basics
 
 
 def error_message(func, *args):
@@ -943,12 +943,12 @@ Vérifications, avec les deux manchots de 0B.8, `p1` et `p2` : a) `vector_add(p1
     wb.check("0B.38c", lb.scalar_multiply(0.5, lb.vector_add(p1, p2)))
     wb.check("0B.38d", lb.hadamard([1, 2, 2], [2, 0, -1]))
     wb.check("0B.38e", error_name(lb.vector_add, [1, 2], [1, 2, 3]))
-    run_pytest_group(TEST_LINALG, "vector_add or vector_subtract or scalar_multiply or hadamard or elementwise")''',
+    run_pytest_group(TEST_LINALG, "vector_add or vector_subtract or scalar_multiply or hadamard or elementwise or different_lengths")''',
        solution=r'''lb = mylearn.linalg_basics
 print(lb.vector_add(p1, p2), lb.vector_subtract(p1, p2), lb.scalar_multiply(0.5, lb.vector_add(p1, p2)),
       lb.hadamard([1, 2, 2], [2, 0, -1]), error_name(lb.vector_add, [1, 2], [1, 2, 3]))
 print("with lists, + concatenates:", p1 + p2)
-run_pytest_group(TEST_LINALG, "vector_add or vector_subtract or scalar_multiply or hadamard or elementwise", impl="ref")''',
+run_pytest_group(TEST_LINALG, "vector_add or vector_subtract or scalar_multiply or hadamard or elementwise or different_lengths", impl="ref")''',
        record=r'''wb.record("0B.38a", lb.vector_add(p1, p2), mistakes={"sur des listes, + les COLLE : additionne composante par composante": p1 + p2})
 wb.record("0B.38b", lb.vector_subtract(p1, p2))
 wb.record("0B.38c", lb.scalar_multiply(0.5, lb.vector_add(p1, p2)), decimals=1)

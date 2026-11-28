@@ -6,10 +6,17 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/ch08_train_test/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes (all but Q8), of the recalls R1 and R2, of the
-✏️ paper exercises 8.1 to 8.5, of ∂ 8.6 and of the 📈 reading 8.8. Parts A to D hold the code
-exercises 8.11 to 8.27: splitting (A), choosing a hyperparameter on a validation set (B),
-cross-validation in mylearn (C), leaks, honest comparisons and the challenge (D).
+Parts A to D hold the code exercises 8.11 to 8.28: splitting (A), choosing a hyperparameter on a
+validation set (B), cross-validation in mylearn (C), leaks, honest comparisons and the challenge (D).
+Part 0, AFTER the code parts (BIBLE §12, point 9), checks the short answers of the quizzes (all but Q8),
+of the three recalls, of the ✏️ paper exercises 8.1 to 8.5, of ∂ 8.6 and of the 📈 reading 8.8.
+
+Session 80 (wave V3): a « mise en bouche » in the first cells; two provided manipulations (``wb.widgets``):
+the standard error of an accuracy after 8.11, the optimism of the best of K settings after the experiment
+of 🔮 8.17 (guarded by its predictions); the 🔮 8.12 and 8.17 show the measured value
+(``guarded(..., measured=)``); the tools come from ``wb.nbtools``; 8.23 and 8.25 give their simulation loops
+(only one function to write); the 🏆 8.27 reports with ``challenge_report``; the optional 🔬 8.28 « le
+détective des fuites » (six extracts of code, the guilty line of each).
 """
 
 from __future__ import annotations
@@ -62,7 +69,7 @@ PAPER = [
     # ---------------------------------------------------------------- quizzes
     Paper("8.Q1", "La boucle d'entraînement : prédire, comparer, corriger", [
         ("a", 'the letter of your choice, e.g. "E"', '"B"',
-         r'''mistakes={"c'est le comportement d'un modèle qui minimise une loss (question d) ; la boucle simplifiée du livre ne corrige que les erreurs": "A",
+         r'''mistakes={"c'est le comportement d'un modèle qui minimise une loss (question d) ; la boucle simplifiée de l'énoncé ne corrige que les erreurs": "A",
           "l'exemple reste dans le jeu d'entraînement : il resservira à l'epoch suivante": "C",
           "une epoch ne s'arrête qu'après le passage de tous les exemples": "D"}'''),
         ("b", 'the letter of your choice', '"C"',
@@ -114,7 +121,7 @@ PAPER = [
         ("a", "True or False", "False",
          r'''mistakes={"choisir en regardant le test, c'est déjà s'en servir pour construire le modèle": True}'''),
         ("b", "True or False", "True",
-         r'''mistakes={"relis le §8.3 : combien de fois le livre veut-il qu'on utilise le test ?": False}'''),
+         r'''mistakes={"relis la section 8.3 de la fiche : combien de fois se sert-on du test ?": False}'''),
         ("c", "True or False", "False",
          r'''mistakes={"ces deux nombres transforment les données d'entraînement : ils font partie du modèle, au sens large": True}'''),
         ("d", "True or False", "True",
@@ -132,7 +139,7 @@ PAPER = [
         ("a", 'the letter of your choice', '"D"',
          r'''mistakes={"le jeu de validation PREND des données à l'entraînement : il n'en ajoute pas": "A",
           "la validation ne remplace pas le test : les deux coexistent": "B",
-          "relis le §8.4 : à quoi sert la boucle de la figure 8.9 ?": "C"}'''),
+          "relis la section 8.4 de la fiche : à quoi sert la boucle de recherche d'hyperparamètres ?": "C"}'''),
         ("b", "a whole number", "int(0.6 * 500)",
          r'''mistakes={"60 % + 20 % : c'est le réentraînement final, une fois la recherche terminée ; pendant la recherche, la validation ne fait que noter": 400,
           "c'est la taille de la validation (ou du test)": 100}'''),
@@ -194,6 +201,17 @@ PAPER = [
          r'''decimals=2, mistakes={"on retranche η × L'(w0), et L'(w0) est négatif : w doit augmenter": 0.1}'''),
         ("d", "a number (2 decimals at most)", "(0.9 * 2 - 3) ** 2",
          r'''decimals=2, mistakes={"c'est l'erreur w1·x − y : la loss est son carré": -1.2}'''),
+    ]),
+    Paper("8.R3", "Ch. 7 : le seuil de moindre coût, sa valeur et son jeu", [
+        ("a", "a number (2 decimals)", "2 / (2 + 8)",
+         r'''decimals=2, mistakes={"t* = C_FP / (C_FP + C_FN) : le coût du faux positif est au numérateur": 0.8,
+          "c'est le rapport des deux coûts : t* les compare à leur somme": 0.25}'''),
+        ("b", "True or False", "True",
+         r'''mistakes={"baisser le seuil déclare plus de cas positifs : on en rate moins, le recall monte ou reste égal": False}'''),
+        ("c", 'the letter of your choice', '"B"',
+         r'''mistakes={"sur l'entraînement, les probabilités du modèle sont trop confiantes : le seuil serait mal réglé": "A",
+          "le seuil est un réglage comme un autre : choisi sur le test, il rendrait le score de test optimiste": "C",
+          "le jeu compte : un seuil choisi sur le test fait du test un jeu de validation": "D"}'''),
     ]),
     # ---------------------------------------------------------------- paper exercises
     Paper("8.1", "Découper 344 manchots : hold-out, validation et folds", [
@@ -329,16 +347,19 @@ PAPER = [
     ]),
 ]
 
+N_PAPER = sum(len(paper.subs) for paper in PAPER)
+
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 8.1 à 8.5, ∂ 8.6 et 📈 8.8)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
-               "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
+               f"**{N_PAPER} réponses courtes à reporter**, à la fin du notebook pour ne pas retarder le code. "
+               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, au fil des "
+               "sections de la fiche, dans ta copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.375` (en "
                "Python, le séparateur décimal est un **point** ; `0,375` sans guillemets serait un couple de deux "
                "nombres) ; un vrai ou faux : `True` ou `False` ; un choix : la lettre seule, entre guillemets "
                "(`\"E\"`) ; plusieurs choix : les lettres collées (`\"AC\"`) ; plusieurs nombres : une liste "
                "(`[2, 5]`). Arrondis comme l'énoncé le demande, et seulement à la fin du calcul. Les réponses pas "
-               "encore remplies affichent ⏳. Les questions « dans ta copie », le quiz Q8, le rappel R3, la "
-               "réflexion et l'entretien se corrigent avec `05_solutions.md`.")
+               "encore remplies affichent ⏳. Les questions « dans ta copie », le quiz Q8, la réflexion et "
+               "l'entretien se corrigent avec `05_solutions.md`.")
 
 # ---------------------------------------------------------------------------
 # Part A: splitting (8.11 to 8.15)
@@ -365,37 +386,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def fitted(model, X, y=None):
-    """The model after model.fit(X) or model.fit(X, y): no chained call, so that a fit that forgets
-    `return self` (the tests report it) does not stop the check cells."""
-    if y is None:
-        model.fit(X)
-    else:
-        model.fit(X, y)
-    return model
+from wb.nbtools import (challenge_report, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, said, verdict)   # ✅ / ❌ counted in your log (mon_travail/suivi/checks.jsonl)
 
 
 def split_pairs(ex_id, name, splits, n_splits):
@@ -403,11 +395,11 @@ def split_pairs(ex_id, name, splits, n_splits):
     if not returned(ex_id, name, splits):
         return False
     if not isinstance(splits, (list, tuple)):
-        print(f"❌ Ex {ex_id} : {name} doit renvoyer une liste de paires (train_idx, val_idx), pas un objet de type "
-              f"{type(splits).__name__} (un générateur ne se relit pas : renvoie une liste).")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {name} doit renvoyer une liste de paires (train_idx, val_idx), pas un "
+                             f"objet de type {type(splits).__name__} (un générateur ne se relit pas : renvoie une liste).")
         return False
     if len(splits) != n_splits or not all(isinstance(pair, (tuple, list)) and len(pair) == 2 for pair in splits):
-        print(f"❌ Ex {ex_id} : {name} doit renvoyer une liste de {n_splits} paires (train_idx, val_idx).")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {name} doit renvoyer une liste de {n_splits} paires (train_idx, val_idx).")
         return False
     return True
 
@@ -423,32 +415,7 @@ def as_letters(value):
     return value
 
 
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    print(f"{ex_id}:", np.round(value, 4).tolist() if isinstance(value, (np.ndarray, list)) else value)
-
-
-TEST_FILE = "tests/test_ch08_model_selection.py"
-
-
-def run_mylearn_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.model_selection selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", TEST_FILE, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une fonction oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {TEST_FILE}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+TEST_FILE = "tests/test_ch08_model_selection.py"     # the tests of mylearn.model_selection (run_pytest_group)
 
 
 class OneNN:
@@ -489,7 +456,7 @@ def solved(check: str, ex_id: str) -> str:
     (print_answer), and the tests run on the reference."""
     return (check.replace(f'with wb.attempt("{ex_id}"):\n', "if True:\n")
             .replace("wb.check(", "print_answer(")
-            .replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'))
+            .replace('run_pytest_group(TEST_FILE, "', 'run_pytest_group(TEST_FILE, impl="ref", keyword="'))
 
 
 MYLEARN_HOWTO = ("> **Mode d'emploi mylearn** (comme aux chapitres précédents) : ouvre "
@@ -530,6 +497,27 @@ plt.ylabel("count")
 plt.legend()
 plt.show()'''
 
+WIDGET_SE = r'''# Provided manipulation (nothing to write, nothing checked): how precise is an accuracy measured on n test examples?
+from wb import widgets as wbw
+
+
+def draw_standard_error(ax, n_test=100, accuracy=0.9):
+    """The 95 % interval accuracy ± 1.96 SE on a ruler from 0.5 to 1, and the same interval with 4 times more examples."""
+    se = math.sqrt(accuracy * (1 - accuracy) / n_test)
+    se4 = math.sqrt(accuracy * (1 - accuracy) / (4 * n_test))
+    for y, half, label, colour in [(1.0, 1.96 * se, f"n = {n_test}", "tab:blue"),
+                                   (0.0, 1.96 * se4, f"n = {4 * n_test} (4 times more)", "gray")]:
+        ax.plot([accuracy - half, accuracy + half], [y, y], lw=6, color=colour, solid_capstyle="butt")
+        ax.plot(accuracy, y, "o", color="black", ms=6)
+        ax.text(0.505, y + 0.32, f"{label}: ± {100 * half:.1f} points", fontsize=9, color=colour)
+    ax.set(xlim=(0.5, 1.0), ylim=(-0.6, 1.8), yticks=[], xlabel="accuracy (95 % interval)")
+    ax.set_title(f"accuracy {accuracy:.2f}: dividing the uncertainty by 2 takes 4 times more examples", fontsize=9)
+
+
+wbw.explore(draw_standard_error, n_test=(20, 5000), accuracy=(0.55, 0.99, 0.01), vary="n_test",
+            grid={"n_test": [25, 100, 400, 1600]})
+plt.show()'''
+
 CHECK_11 = r'''wb.check("8.11a", n_test_11a)
 wb.check("8.11b", chinstrap_11b)
 wb.check("8.11c", chinstrap_11c)
@@ -541,6 +529,7 @@ shuffled_12 = np.random.default_rng(812).permutation(species)   # the species, s
 print("the first five penguins, true and shuffled species:", species[:5].tolist(), shuffled_12[:5].tolist())'''
 
 EXPERIMENT_12 = r'''accuracies_12 = {}
+interval_12 = lambda v: "A" if v == 1 else "B" if v >= 0.9 else "C" if v >= 0.5 else "D"   # the four intervals
 for name_12, labels_12 in [("true species", species), ("shuffled species", shuffled_12)]:
     model_12 = OneNN().fit(Z_12[TRAIN_CH1], labels_12[TRAIN_CH1])
     accuracies_12[(name_12, "train")] = model_12.score(Z_12[TRAIN_CH1], labels_12[TRAIN_CH1])
@@ -555,9 +544,13 @@ ax.bar(names_12, list(accuracies_12.values()), color=["tab:blue", "tab:orange", 
 ax.set_ylim(0, 1.05)
 ax.set_ylabel("accuracy")
 ax.set_title("1-NN: training (blue) and test (orange) accuracy")
-plt.show()'''
+plt.show()
+wb.check("8.12a", prediction_12a)
+wb.check("8.12b", prediction_12b)
+wb.check("8.12c", prediction_12c)
+wb.check("8.12d", prediction_12d)'''
 
-DATA_15 = r'''# 20 samples and 5 folds, as in figure 8.13 of the book; then shuffled; then stratified on 20 labels
+DATA_15 = r'''# 20 samples and 5 folds, not shuffled; then shuffled; then stratified on 20 labels
 LABELS_15 = np.array([0] * 12 + [1] * 8)                  # 12 samples of class 0, then 8 of class 1'''
 
 TODO_15 = r'''def fold_matrix_15(splits, n):
@@ -609,7 +602,7 @@ CHECK_15 = r'''with wb.attempt("8.15"):
             stratified_15 = None
         fig, axes = plt.subplots(2 if stratified_15 is None else 3, 1, figsize=(8, 4.8 if stratified_15 is None else 7))
         try:
-            draw_folds_15(axes[0], splits_15, 20, "5-fold, no shuffle (figure 8.13 of the book)")
+            draw_folds_15(axes[0], splits_15, 20, "5-fold, no shuffle")
         except NotImplementedError:
             plt.close(fig)                                  # no empty figure before draw_folds_15 is written
             raise
@@ -654,7 +647,13 @@ wb.record("8.11e", range_11e)''',
             "qui revient ici au même). Sans stratification, la graine 42 en donne 18, et les graines 0 à 99 "
             "donnent de 6 à 25 Chinstrap : un test de 67 manchots peut contenir deux fois trop ou deux fois trop "
             "peu d'une classe rare. Avec `shuffle=False`, les 67 dernières lignes sont toutes des Chinstrap : "
-            "le modèle s'entraînerait sur une seule Chinstrap et serait testé sur elles seules."),
+            "le modèle s'entraînerait sur une seule Chinstrap et serait testé sur elles seules.",
+       after=[("md", "**À manipuler (2 minutes, rien à écrire) : l'incertitude d'une accuracy.** Ton test de a) "
+                     "compte 67 manchots. À quelle précision une accuracy mesurée sur si peu d'exemples est-elle "
+                     "connue ? Fais glisser `n_test` (et `accuracy`) : la barre bleue est l'intervalle à 95 % "
+                     "(fiche §8.3, encadré sur l'erreur type), la grise celui d'un test **quatre fois** plus grand. "
+                     "Regarde de combien la barre rétrécit quand `n_test` est multiplié par 4."),
+              ("code", WIDGET_SE)]),
 
     Ex("8.12", "🔮", 1, 15, "Le modèle qui apprend par cœur : accuracy d'entraînement et de test",
        "prévoir l'accuracy d'un modèle qui retient tous ses exemples, sur l'entraînement et sur le test, avec de "
@@ -671,14 +670,12 @@ b) test, vraies espèces ;
 c) entraînement, espèces mélangées ;
 d) test, espèces mélangées.
 
-Puis exécute l'expérience. Dans tes notes : pourquoi c) vaut-il ce qu'il vaut ? Que dit l'expérience du score d'entraînement d'un modèle très flexible ? À quoi correspond la valeur de d) (le niveau du hasard affiché par l'expérience) ?""",
+Puis exécute l'expérience : elle vérifie tes prédictions et affiche, pour chacune, l'accuracy mesurée. Dans tes notes : pourquoi c) vaut-il ce qu'il vaut ? Que dit l'expérience du score d'entraînement d'un modèle très flexible ? À quoi correspond la valeur de d) (le niveau du hasard affiché par l'expérience) ?""",
        given=DATA_12,
        todo=r'''prediction_12a = ...   # "A", "B", "C" or "D": training accuracy, true species
 prediction_12b = ...   # test accuracy, true species
 prediction_12c = ...   # training accuracy, shuffled species
 prediction_12d = ...   # test accuracy, shuffled species''',
-       check=r'''for letter_12, answer_12 in zip("abcd", [prediction_12a, prediction_12b, prediction_12c, prediction_12d]):
-    wb.check(f"8.12{letter_12}", answer_12)''',
        solution=r'''prediction_12a, prediction_12b, prediction_12c, prediction_12d = "A", "B", "A", "D"   # the answers, for the record''',
        record=r'''wb.record("8.12a", prediction_12a, mistakes={"chaque manchot d'entraînement est dans la mémoire du modèle : quel est son plus proche voisin ?": "B"})
 wb.record("8.12b", prediction_12b, mistakes={"sur des manchots nouveaux, le plus proche voisin peut se tromper": "A",
@@ -687,7 +684,12 @@ wb.record("8.12c", prediction_12c, mistakes={"le label d'un manchot d'entraînem
                                              "quel est le plus proche voisin d'un manchot d'entraînement ?": "B"})
 wb.record("8.12d", prediction_12d, mistakes={"le label d'un manchot de test n'a plus aucun lien avec ses mesures : que vaut copier celui d'un voisin ?": "C"})''',
        after=[("code", guarded(EXPERIMENT_12, ["prediction_12a", "prediction_12b", "prediction_12c", "prediction_12d"],
-                               "⏳ Ex 8.12 : écris d'abord tes quatre prédictions, puis relance cette cellule."))],
+                               "⏳ Ex 8.12 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+                               measured={f"prediction_12{letter}": (f'accuracies_12[("{name}", "{part}")]', "interval_12")
+                                         for letter, name, part in [("a", "true species", "train"),
+                                                                    ("b", "true species", "test"),
+                                                                    ("c", "shuffled species", "train"),
+                                                                    ("d", "shuffled species", "test")]}))],
        note="Sur l'entraînement, le plus proche voisin d'un manchot est lui-même (distance nulle, et aucun manchot "
             "n'a exactement les mêmes quatre mesures qu'un autre) : l'accuracy vaut **exactement 1**, avec les "
             "vraies espèces comme avec des espèces tirées au hasard. Sur le test, les vraies espèces donnent 0,99, "
@@ -722,7 +724,7 @@ Dans tes notes : pourquoi faut-il tirer les indices **une seule fois** pour tous
                                                         rng=np.random.default_rng(813))
     if returned("8.13", "train_test_split", parts_13):
         if len(parts_13) != 4:
-            print(f"❌ Ex 8.13 : attendu 4 tableaux [X_train, X_test, y_train, y_test], reçu {len(parts_13)}.")
+            said("8.13", "wrong", f"❌ Ex 8.13 : attendu 4 tableaux [X_train, X_test, y_train, y_test], reçu {len(parts_13)}.")
         else:
             X_tr_13, X_te_13, y_tr_13, y_te_13 = (np.asarray(part) for part in parts_13)
             counts_13 = {name: int(np.sum(y_te_13 == name)) for name in ("Adelie", "Chinstrap", "Gentoo")}
@@ -738,13 +740,13 @@ Dans tes notes : pourquoi faut-il tirer les indices **une seule fois** pour tous
                     "X_test et y_test restent alignés : chaque ligne garde l'espèce de son manchot.",
                     "une ligne de X_test n'a pas l'espèce de son manchot : les lignes de X et de y doivent être prises "
                     "avec les mêmes indices.")
-    run_mylearn_tests("test_train_test_split_")''',
+    run_pytest_group(TEST_FILE, "test_train_test_split_")''',
        solution=r'''parts_13 = mylearn.model_selection.train_test_split(X_peng, species, test_size=0.2, stratify=species,
                                                     rng=np.random.default_rng(813))
 X_tr_13, X_te_13, y_tr_13, y_te_13 = parts_13
 print("stratified test part of the penguins:", len(X_te_13), "penguins,",
       {name: int(np.sum(y_te_13 == name)) for name in ("Adelie", "Chinstrap", "Gentoo")})
-run_mylearn_tests(impl="ref", keyword="test_train_test_split_")''',
+run_pytest_group(TEST_FILE, impl="ref", keyword="test_train_test_split_")''',
        note="Dans la référence (`solutions/mylearn_ref/model_selection.py`, à lire **après** avoir réussi les "
             "tests), une fonction auxiliaire calcule $n_{\\text{test}}$ et ses contrôles ; avec `stratify`, les "
             "quotas par classe viennent du plus fort reste, puis `rng.permutation` tire les lignes de chaque classe ; "
@@ -781,28 +783,28 @@ Dans tes notes : que se passe-t-il si l'on applique `kfold_indices(333, 5)` **sa
         for i_14, (_, val_14) in enumerate(splits_14):
             names_14, counts_14 = np.unique(species[np.asarray(val_14)], return_counts=True)
             print(f"fold {i_14 + 1}: {len(val_14)} penguins,", dict(zip(names_14.tolist(), counts_14.tolist())))
-    run_mylearn_tests("test_kfold_indices_")''',
+    run_pytest_group(TEST_FILE, "test_kfold_indices_")''',
        solution=r'''for i_14, (train_14, val_14) in enumerate(mylearn.model_selection.kfold_indices(len(species), n_splits=5)):
     names_14, counts_14 = np.unique(species[val_14], return_counts=True)
     print(f"fold {i_14 + 1}: {len(val_14)} penguins,", dict(zip(names_14.tolist(), counts_14.tolist())))
-run_mylearn_tests(impl="ref", keyword="test_kfold_indices_")''',
+run_pytest_group(TEST_FILE, impl="ref", keyword="test_kfold_indices_")''',
        note="333 = 5 × 66 + 3 : trois folds de 67 et deux de 66. Sans mélange, sur les manchots triés par espèce, "
             "les deux premiers folds ne contiennent que des Adélie, le troisième 12 Adélie et 55 Gentoo, le "
             "quatrième 64 Gentoo et 2 Chinstrap, le dernier 66 Chinstrap : au dernier tour, le modèle "
             "s'entraîne avec seulement deux Chinstrap et doit reconnaître toutes les autres. Il faut mélanger "
             "(`shuffle=True`) ou stratifier (8.21)."),
 
-    Ex("8.15", "🎨", 2, 20, "Reproduire la figure 8.13 : la rotation des folds",
+    Ex("8.15", "🎨", 2, 20, "Dessiner la rotation des folds",
        "dessiner la rotation des folds d'une validation croisée à partir des indices, et la comparer avec un "
        "mélange et une stratification.",
-       "Ex 8.14 · livre §8.5.1 (figure 8.13)", tracks="C",
-       body=r"""La figure 8.13 du livre montre les 5 tours d'une validation croisée à 5 folds : à chaque tour, un fold sert de validation et les autres d'entraînement. Reproduis-la à partir de **tes** indices.
+       "Ex 8.14 · fiche §8.5.1 (l'animation de la rotation des folds)", tracks="C",
+       body=r"""L'animation de la fiche (§8.5.1) montre les tours d'une validation croisée : à chaque tour, un fold sert de validation et les autres d'entraînement. Dessine cette rotation, en figure fixe, à partir de **tes** indices.
 
 Écris :
 - `fold_matrix_15(splits, n)` : un tableau d'entiers de forme `(len(splits), n)`, qui vaut 1 en ligne `i`, colonne `j` quand l'échantillon `j` est dans le fold de validation du tour `i`, et 0 sinon ;
 - `draw_folds_15(ax, splits, n, title)` : le dessin de cette matrice sur `ax`, un tour par ligne, deux couleurs (par exemple `ax.imshow(..., cmap=ListedColormap(["tab:blue", "tab:orange"]), aspect="auto")`, avec `from matplotlib.colors import ListedColormap`), des graduations lisibles et le titre.
 
-La vérification contrôle ta matrice pour 20 échantillons et 5 folds, puis dessine trois versions : la figure du livre, la même après un mélange, et une validation croisée **stratifiée** à 4 folds sur 12 échantillons d'une classe et 8 d'une autre (elle utilise ta fonction de 8.21 si tu l'as déjà écrite, et affiche ⏳ sinon : reviens alors ici après 8.21).
+La vérification contrôle ta matrice pour 20 échantillons et 5 folds, puis dessine trois versions : la rotation sans mélange, la même après un mélange, et une validation croisée **stratifiée** à 4 folds sur 12 échantillons d'une classe et 8 d'une autre (elle utilise ta fonction de 8.21 si tu l'as déjà écrite, et affiche ⏳ sinon : reviens alors ici après 8.21).
 
 Dans tes notes : combien de 1 dans chaque colonne de la matrice, et pourquoi ? Dans la version stratifiée, combien d'échantillons de chaque classe chaque fold reçoit-il ?""",
        given=DATA_15, todo=TODO_15, check=RELOAD + CHECK_15,
@@ -871,7 +873,7 @@ CHECK_16 = r'''with wb.attempt("8.16"):
     if returned("8.16", "predict", pred_16):
         pred_16 = np.asarray(pred_16, dtype=float).ravel()
         if pred_16.shape != (1,):
-            print(f"❌ Ex 8.16 : predict doit renvoyer une valeur par ligne de X (ici une seule), reçu une forme {pred_16.shape}.")
+            said("8.16", "wrong", f"❌ Ex 8.16 : predict doit renvoyer une valeur par ligne de X (ici une seule), reçu une forme {pred_16.shape}.")
         else:
             wb.check("8.16a", float(pred_16[0]), computed=True)
     params_16 = vars(PolyFit(degree=3))
@@ -884,11 +886,11 @@ CHECK_16 = r'''with wb.attempt("8.16"):
     model_16 = fitted(PolyFit(degree=2), X_cal[:300], y_cal[:300])
     many_16 = model_16.predict(X_cal[300:305])
     if returned("8.16", "predict", many_16) and np.shape(many_16) != (5,):
-        print(f"❌ Ex 8.16 : predict doit renvoyer une prédiction par ligne de X : forme (5,) attendue pour 5 "
+        said("8.16", "wrong", f"❌ Ex 8.16 : predict doit renvoyer une prédiction par ligne de X : forme (5,) attendue pour 5 "
               f"districts, reçu {np.shape(many_16)}.")
     r2_16 = model_16.score(X_cal[300:], y_cal[300:])
     if returned("8.16", "score", r2_16) and not isinstance(r2_16, (int, float)):
-        print(f"❌ Ex 8.16 : score doit renvoyer un nombre (le R²), reçu un objet de type {type(r2_16).__name__}.")
+        said("8.16", "wrong", f"❌ Ex 8.16 : score doit renvoyer un nombre (le R²), reçu un objet de type {type(r2_16).__name__}.")
     elif r2_16 is not None:
         wb.check("8.16b", r2_16, computed=True)
         oracle_16 = make_pipeline(PolynomialFeatures(2), LinearRegression()).fit(X_cal[:300], y_cal[:300])
@@ -931,12 +933,13 @@ DATA_17 = r'''def repeat_17(n_repeats=300):
 EXPERIMENT_17 = r'''with wb.attempt("8.17"):
     trial_17 = fitted(PolyFit(degree=2), X_cal[:40], y_cal[:40]).score(X_cal[40:60], y_cal[40:60])
     if not isinstance(trial_17, (int, float)):        # np.float64 is a float
-        print(f"❌ Ex 8.17 : l'expérience utilise ta classe PolyFit, dont score renvoie {type(trial_17).__name__} "
+        said("8.17", "wrong", f"❌ Ex 8.17 : l'expérience utilise ta classe PolyFit, dont score renvoie {type(trial_17).__name__} "
               "au lieu d'un nombre : termine d'abord 8.16.")
     else:
         rows_17 = repeat_17()
         share_chosen_17 = np.mean(rows_17[:, 0] > rows_17[:, 1])
         share_fixed_17 = np.mean(rows_17[:, 2] > rows_17[:, 3])
+        median_gap_17 = float(np.median(rows_17[:, 1]) - np.median(rows_17[:, 3]))   # chosen degree − degree 1, test
         print(f"validation R² above test R²: chosen degree {share_chosen_17:.0%} of the repetitions, degree 1 {share_fixed_17:.0%}")
         print(f"medians: chosen degree, validation {np.median(rows_17[:, 0]):.3f} and test {np.median(rows_17[:, 1]):.3f}; "
               f"degree 1, validation {np.median(rows_17[:, 2]):.3f} and test {np.median(rows_17[:, 3]):.3f}")
@@ -948,7 +951,30 @@ EXPERIMENT_17 = r'''with wb.attempt("8.17"):
         ax.axvline(0, color="black", lw=1)
         ax.set(xlabel="validation R² − test R² (clipped to ±0.6)", ylabel="repetitions", title="300 repetitions")
         ax.legend(fontsize=8)
-        plt.show()'''
+        plt.show()
+        wb.check("8.17a", chosen_17)
+        wb.check("8.17b", fixed_17)
+        wb.check("8.17c", helps_17)'''
+
+WIDGET_OPTIMISM = r'''# Provided manipulation (nothing to write, nothing checked): the optimism of the best of K equivalent settings
+from wb import widgets as wbw
+
+
+def draw_best_of_k(ax, K=1, n_val=150):
+    """2 000 simulated searches: K settings that ALL have an accuracy of 0.75, each scored on n_val validation
+    examples; the histogram of the best validation score of each search."""
+    rng = np.random.default_rng(817)
+    best = (rng.binomial(n_val, 0.75, size=(2000, K)) / n_val).max(axis=1)
+    ax.hist(best, bins=np.linspace(0.6, 0.95, 36), color="tab:orange", alpha=0.8)
+    ax.axvline(0.75, color="black", ls="--", lw=1.5, label="true accuracy of every setting: 0.75")
+    ax.axvline(best.mean(), color="tab:blue", lw=2, label=f"mean best score: {best.mean():.3f}")
+    ax.set(xlim=(0.6, 0.95), ylim=(0, 900), xlabel="best validation score of the search", ylabel="searches")
+    ax.set_title(f"K = {K}, n_val = {n_val}: optimism {100 * (best.mean() - 0.75):+.1f} points", fontsize=9)
+    ax.legend(fontsize=7, loc="upper right")
+
+
+wbw.explore(draw_best_of_k, K=(1, 50), n_val=(50, 2000), vary="K", grid={"K": [1, 5, 20, 50]})
+plt.show()'''
 
 TODO_18 = r'''def select_degree_18(X, y, degrees):
     """Choose the degree of PolyFit on a validation set, then refit it and test it once.
@@ -984,7 +1010,7 @@ CHECK_18 = r'''with wb.attempt("8.18"):
     result_18 = select_degree_18(X_cal, y_cal, degrees_18)
     if returned("8.18", "select_degree_18", result_18):
         if not (isinstance(result_18, (tuple, list)) and len(result_18) == 3):
-            print("❌ Ex 8.18 : select_degree_18 doit renvoyer un triplet (val_scores, best_degree, test_score).")
+            said("8.18", "wrong", "❌ Ex 8.18 : select_degree_18 doit renvoyer un triplet (val_scores, best_degree, test_score).")
         else:
             val_18, best_18, test_18 = result_18
             wb.check("8.18a", best_18)
@@ -1002,7 +1028,7 @@ CHECK_18 = r'''with wb.attempt("8.18"):
                 ax.legend(fontsize=8)
                 plt.show()
             else:
-                print(f"❌ Ex 8.18 : val_scores doit contenir un R² par degré ({len(degrees_18)} valeurs).")'''
+                said("8.18", "wrong", f"❌ Ex 8.18 : val_scores doit contenir un R² par degré ({len(degrees_18)} valeurs).")'''
 
 DATA_19 = r'''sunspots = wb.datasets.load_sunspots()                       # monthly sunspot numbers since 1749 (ch. 1 and 5)
 smooth_19 = sunspots["sunspots"].rolling(12).mean()            # mean of the last 12 months: the past only
@@ -1039,7 +1065,7 @@ else:
                 table_19[(model_name_19, cv_name_19)] = sklearn_cross_val_score(model_19, X_19, y_19, cv=cv_19,
                                                                                 groups=groups_used_19).mean()
     except Exception as error_19:   # noqa: BLE001 - a wrong splitter or groups of the wrong length
-        print(f"❌ Ex 8.19 : la validation croisée a échoué ({type(error_19).__name__}: {error_19}). "
+        said("8.19", "wrong", f"❌ Ex 8.19 : la validation croisée a échoué ({type(error_19).__name__}: {error_19}). "
               "Vérifie tes découpeurs et la longueur de groups_19 (un groupe par échantillon).")
     else:
         print(pd.Series(table_19).unstack().round(3))
@@ -1214,14 +1240,14 @@ CHECK_20 = r'''with wb.attempt("8.20"):
     names_20 = [getattr(test, "__name__", repr(test)) for test in tests_20]
     good_20 = None
     if not all(callable(test) for test in tests_20):
-        print("❌ Ex 8.20 : TESTS_20 doit être une liste de fonctions de test, pas de leurs noms ni de leurs résultats.")
+        said("8.20", "wrong", "❌ Ex 8.20 : TESTS_20 doit être une liste de fonctions de test, pas de leurs noms ni de leurs résultats.")
     elif not all(name.startswith("test_") for name in names_20):
-        print(f"❌ Ex 8.20 : pytest ne lance que les fonctions dont le nom commence par test_ : renomme "
+        said("8.20", "wrong", f"❌ Ex 8.20 : pytest ne lance que les fonctions dont le nom commence par test_ : renomme "
               f"{[name for name in names_20 if not name.startswith('test_')]}.")
     else:
         good_20 = wb.run_pytest(tests_20, subject=split_ok, name="train_test_split", quiet=True)
         if "NameError" in good_20.output:
-            print("❌ Ex 8.20 : un de tes tests utilise un nom que le fichier de test ne connaît pas (il n'importe que "
+            said("8.20", "wrong", "❌ Ex 8.20 : un de tes tests utilise un nom que le fichier de test ne connaît pas (il n'importe que "
                   "math, numpy sous le nom np, et pytest) : importe ce qu'il te faut dans le test lui-même.")
         verdict("8.20", good_20.ok, f"tes {good_20.passed} tests passent sur la version juste (split_ok).",
                 f"un de tes tests échoue sur la version juste : ce test-là est faux ({good_20.summary}).")
@@ -1282,19 +1308,28 @@ a) `chosen_17` : le $R^2$ de validation du degré retenu dépassera son $R^2$ de
 b) `fixed_17` : pour le degré 1, choisi d'avance, la part des répétitions où le $R^2$ de validation dépasse le $R^2$ de test sera comprise **entre 40 % et 60 %** ;
 c) `helps_17` : le $R^2$ de test **médian** du degré retenu sera plus haut que celui du degré 1.
 
-Puis exécute l'expérience. Dans tes notes : explique a) et b) avec ∂ 8.6. Pourquoi choisir le degré sur 20 districts de validation peut-il donner, en test, un moins bon modèle que de fixer le degré 1 d'avance ? Que faudrait-il changer dans la procédure ?""",
+Puis exécute l'expérience : elle vérifie tes prédictions et affiche ce qu'elle a mesuré. Dans tes notes : explique a) et b) avec ∂ 8.6. Pourquoi choisir le degré sur 20 districts de validation peut-il donner, en test, un moins bon modèle que de fixer le degré 1 d'avance ? Que faudrait-il changer dans la procédure ?""",
        given=DATA_17,
        todo=r'''chosen_17 = ...   # a) True or False
 fixed_17 = ...    # b) True or False
 helps_17 = ...    # c) True or False''',
-       check=r'''for letter_17, answer_17 in zip("abc", [chosen_17, fixed_17, helps_17]):
-    wb.check(f"8.17{letter_17}", answer_17)''',
        solution=r'''chosen_17, fixed_17, helps_17 = True, True, False   # the answers, for the record''',
        record=r'''wb.record("8.17a", chosen_17, mistakes={"le degré retenu a été choisi PARCE QUE son score de validation était le plus haut (∂ 8.6)": False})
 wb.record("8.17b", fixed_17, mistakes={"un degré fixé d'avance n'a profité d'aucune sélection : sa validation et son test sont deux mesures honnêtes": False})
 wb.record("8.17c", helps_17, mistakes={"sur 20 districts, le meilleur score de validation est surtout le plus chanceux : le degré retenu est-il vraiment meilleur ?": True})''',
        after=[("code", guarded(EXPERIMENT_17, ["chosen_17", "fixed_17", "helps_17"],
-                               "⏳ Ex 8.17 : écris d'abord tes trois prédictions, puis relance cette cellule."))],
+                               "⏳ Ex 8.17 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"chosen_17": ("share_chosen_17", "lambda v: bool(v > 0.5)", 'unit="%"'),
+                                         "fixed_17": ("share_fixed_17", "lambda v: bool(0.4 <= v <= 0.6)", 'unit="%"'),
+                                         "helps_17": ("median_gap_17", "lambda v: bool(v > 0)")})),
+              ("md", "**À manipuler, une fois l'expérience faite : l'optimisme du meilleur de K réglages.** K réglages "
+                     "ont **tous** la même accuracy réelle, 0,75 ; on garde celui dont le score de validation est le "
+                     "plus haut. Fais glisser `K` (le nombre de réglages essayés), puis `n_val` (la taille du jeu de "
+                     "validation) : regarde où tombe le meilleur score par rapport au trait noir, et ce que devient "
+                     "l'écart quand la validation grandit. Ce que tu vois n'est pas une tricherie : c'est le "
+                     "hasard, et le choix du maximum."),
+              ("code", guarded(WIDGET_OPTIMISM, ["chosen_17", "fixed_17", "helps_17"],
+                               "⏳ Ex 8.17 : la manipulation s'ouvre une fois tes trois prédictions écrites."))],
        note="Le $R^2$ de validation du degré retenu dépasse son $R^2$ de test dans 64 % des répétitions, contre "
             "49 % pour le degré 1 : choisir le maximum de douze scores bruités retient en partie le plus "
             "chanceux (∂ 8.6), et ce bonus disparaît sur le test. Pire, le $R^2$ de test médian du degré retenu "
@@ -1305,10 +1340,10 @@ wb.record("8.17c", helps_17, mistakes={"sur 20 districts, le meilleur score de v
             "moyenne, pas une loi pour chaque découpage."),
 
     Ex("8.18", "🔨", 2, 30, "Boucle de sélection sur un jeu de validation : le degré du polynôme",
-       "programmer la boucle de la figure 8.9 : choisir un hyperparamètre sur la validation, réentraîner, tester "
+       "programmer la boucle de recherche d'hyperparamètres : choisir un réglage sur la validation, réentraîner, tester "
        "une seule fois.",
        "Ex 8.16 · Ex 8.13 · fiche §8.4", thread="California", tracks="R, C",
-       body=r"""Écris `select_degree_18(X, y, degrees)`, la boucle de recherche d'hyperparamètres du livre (figure 8.9), avec **ta** fonction `mylearn.model_selection.train_test_split` (8.13) et **ta** classe `PolyFit` (8.16). Procédure imposée, pour que tout le monde trouve les mêmes nombres (les 400 districts sont déjà dans un ordre aléatoire, d'où `shuffle=False`) :
+       body=r"""Écris `select_degree_18(X, y, degrees)`, la boucle de recherche d'hyperparamètres de la fiche (§8.4), avec **ta** fonction `mylearn.model_selection.train_test_split` (8.13) et **ta** classe `PolyFit` (8.16). Procédure imposée, pour que tout le monde trouve les mêmes nombres (les 400 districts sont déjà dans un ordre aléatoire, d'où `shuffle=False`) :
 1. `X_rest, X_test, y_rest, y_test = train_test_split(X, y, test_size=0.2, shuffle=False)` : le test, mis de côté ;
 2. `X_train, X_val, y_train, y_val = train_test_split(X_rest, y_rest, test_size=0.25, shuffle=False)` : soit 60 / 20 / 20 ;
 3. pour chaque degré de `degrees`, un `PolyFit` **neuf** entraîné sur l'entraînement et noté ($R^2$) sur la validation ;
@@ -1410,7 +1445,7 @@ CHECK_21 = r'''with wb.attempt("8.21"):
                 "chaque fold contient exactement les manchots prévus par la docstring (tri stable, puis une carte par fold).",
                 "les manchots de tes folds ne sont pas ceux de la règle de la docstring : trie les indices par label avec "
                 "un tri stable (np.argsort(..., kind=\"stable\")), puis donne au fold i les positions i, i + k, i + 2k…")
-    run_mylearn_tests("test_stratified_kfold_indices_")'''
+    run_pytest_group(TEST_FILE, "test_stratified_kfold_indices_")'''
 
 CHECK_22 = r'''with wb.attempt("8.22"):
     model_22 = NearestCentroid(shrink_threshold=0.5)
@@ -1438,7 +1473,7 @@ CHECK_22 = r'''with wb.attempt("8.22"):
         if folds_22 is None or not split_pairs("8.22", "stratified_kfold_indices (8.21)", folds_22, 5):
             pass
         elif not all(np.array_equal(np.sort(np.asarray(val)), np.sort(order_22[i::5])) for i, (_, val) in enumerate(folds_22)):
-            print("❌ Ex 8.22 : b) utilise tes folds de 8.21, qui ne suivent pas encore la règle de la docstring de "
+            said("8.22", "wrong", "❌ Ex 8.22 : b) utilise tes folds de 8.21, qui ne suivent pas encore la règle de la docstring de "
                   "stratified_kfold_indices : corrige d'abord 8.21 (ses tests disent ce qui ne va pas).")
         else:
             stratified_22 = mylearn.model_selection.cross_val_score(NearestCentroid(), A_22, species, cv=folds_22)
@@ -1452,28 +1487,24 @@ CHECK_22 = r'''with wb.attempt("8.22"):
                     "tes scores diffèrent de ceux de scikit-learn sur les mêmes folds : relis la docstring.")
         print("scikit-learn's cross_val_score with cv=5 (StratifiedKFold for a classifier):",
               np.round(sklearn_cross_val_score(NearestCentroid(), A_22, species, cv=5), 3))
-    run_mylearn_tests("test_clone_ or test_cross_val_score_")'''
+    run_pytest_group(TEST_FILE, "test_clone_ or test_cross_val_score_")'''
 
-TODO_23 = r'''def holdout_scores_23(X, y, n_repeats):
-    """Test accuracy of NearestCentroid on n_repeats random hold-out splits (test_size=0.25, seeds 0, 1, ...)."""
-    raise NotImplementedError
-
-
-def cv_means_23(X, y, n_repeats):
-    """Mean accuracy of a shuffled 5-fold cross-validation of NearestCentroid, repeated n_repeats times (seeds 0, 1, ...)."""
-    raise NotImplementedError'''
-
-SOLUTION_23 = r'''def holdout_scores_23(X, y, n_repeats):
-    """Test accuracy of NearestCentroid on n_repeats random hold-out splits (test_size=0.25, seeds 0, 1, ...)."""
+GIVEN_23 = r'''def holdout_scores_23(X, y, n_repeats):
+    """Test accuracy of NearestCentroid on n_repeats random hold-out splits (test_size=0.25, seeds 0, 1, ...).
+    Provided: it uses YOUR train_test_split (8.13)."""
     scores = []
     for seed in range(n_repeats):
         X_train, X_test, y_train, y_test = mylearn.model_selection.train_test_split(
             X, y, test_size=0.25, rng=np.random.default_rng(seed))
-        scores.append(NearestCentroid().fit(X_train, y_train).score(X_test, y_test))
-    return np.array(scores)
+        model = NearestCentroid().fit(X_train, y_train)
+        scores.append(model.score(X_test, y_test))
+    return np.array(scores)'''
 
+TODO_23 = r'''def cv_means_23(X, y, n_repeats):
+    """Mean accuracy of a shuffled 5-fold cross-validation of NearestCentroid, repeated n_repeats times (seeds 0, 1, ...)."""
+    raise NotImplementedError'''
 
-def cv_means_23(X, y, n_repeats):
+SOLUTION_23 = r'''def cv_means_23(X, y, n_repeats):
     """Mean accuracy of a shuffled 5-fold cross-validation of NearestCentroid, repeated n_repeats times (seeds 0, 1, ...)."""
     means = []
     for seed in range(n_repeats):
@@ -1492,7 +1523,7 @@ CHECK_23 = r'''with wb.attempt("8.23"):
     if returned("8.23", "holdout_scores_23", holdout_23) and returned("8.23", "cv_means_23", cv_23):
         holdout_23, cv_23 = np.asarray(holdout_23, dtype=float), np.asarray(cv_23, dtype=float)
         if holdout_23.shape != (200,) or cv_23.shape != (200,):
-            print(f"❌ Ex 8.23 : attendu 200 valeurs par fonction, reçu les formes {holdout_23.shape} et {cv_23.shape}.")
+            said("8.23", "wrong", f"❌ Ex 8.23 : attendu 200 valeurs par fonction, reçu les formes {holdout_23.shape} et {cv_23.shape}.")
         else:
             for name_23, values_23 in [("hold-out (25 % test)", holdout_23), ("mean of a 5-fold", cv_23)]:
                 print(f"{name_23:21s}: mean {values_23.mean():.3f}, std {values_23.std():.3f}, "
@@ -1575,18 +1606,17 @@ wb.record("8.22b", float(np.mean(stratified_22)), decimals=4, mistakes={"c'est l
             "pas de zéro (un réseau qui reprend ses poids, un `warm_start`), et l'objet passé à la fonction "
             "ressortirait modifié : `clone` garantit un modèle neuf à chaque tour."),
 
-    Ex("8.23", "🔬", 3, 40, "Variabilité de l'évaluation : hold-out répétés contre k-fold",
+    Ex("8.23", "🔬", 2, 25, "Variabilité de l'évaluation : hold-out répétés contre k-fold",
        "mesurer combien une estimation de l'accuracy dépend du découpage, avec un hold-out et avec une "
        "validation croisée.",
        "Ex 8.22 · Ex 8.13 · Ex 8.14 · ch. 2 (dispersion) · fiche §8.5.1", thread="Penguins", tracks="M, C",
-       body=r"""Combien une accuracy estimée dépend-elle du hasard du découpage ? Écris, avec **tes** fonctions de `mylearn.model_selection` et `NearestCentroid` de scikit-learn :
-- `holdout_scores_23(X, y, n_repeats)` : pour chaque graine `seed` de 0 à `n_repeats - 1`, `train_test_split(X, y, test_size=0.25, rng=np.random.default_rng(seed))`, puis l'accuracy de `NearestCentroid` entraîné sur l'entraînement et noté sur le test ; renvoie les `n_repeats` accuracies ;
-- `cv_means_23(X, y, n_repeats)` : pour chaque graine, `kfold_indices(len(X), 5, shuffle=True, rng=np.random.default_rng(seed))`, puis la **moyenne** des 5 scores de `cross_val_score` ; renvoie les `n_repeats` moyennes.
+       body=r"""Combien une accuracy estimée dépend-elle du hasard du découpage ? Ce qui compte ici, c'est la **lecture** du résultat : la boucle du hold-out est fournie, `holdout_scores_23(X, y, n_repeats)` (elle utilise **ta** `train_test_split` : pour chaque graine `seed` de 0 à `n_repeats - 1`, un découpage 75 / 25, puis l'accuracy de `NearestCentroid` sur le test). Écris sa jumelle, avec **tes** fonctions de `mylearn.model_selection` :
+- `cv_means_23(X, y, n_repeats)` : pour chaque graine, `kfold_indices(len(X), 5, shuffle=True, rng=np.random.default_rng(seed))`, puis la **moyenne** des 5 scores de `cross_val_score(NearestCentroid(), X, y, cv=folds)` ; renvoie les `n_repeats` moyennes (un tableau NumPy).
 
 La vérification lance les deux fonctions 200 fois chacune sur la longueur et l'épaisseur du bec (brutes), compare les moyennes et les dispersions, et superpose les deux histogrammes.
 
 Dans tes notes : entre quelles valeurs l'accuracy d'un hold-out peut-elle tomber, selon le tirage ? Pourquoi la moyenne d'une 5-fold varie-t-elle beaucoup moins ? Combien d'entraînements chaque méthode coûte-t-elle ? Cette faible dispersion veut-elle dire que l'accuracy du modèle sur de **nouveaux** manchots est connue à ce point près (fiche, « la dispersion des folds n'est pas une erreur type ») ?""",
-       todo=TODO_23, check=RELOAD + CHECK_23,
+       given=GIVEN_23, todo=TODO_23, check=RELOAD + CHECK_23,
        solution=SOLUTION_23 + solved(CHECK_23, "8.23"),
        note="Sur 200 tirages, l'accuracy d'un hold-out va d'environ 0,79 à 0,96 (écart-type 0,035) : un seul "
             "découpage peut faire paraître le modèle médiocre ou excellent. La moyenne d'une 5-fold reste entre "
@@ -1694,7 +1724,7 @@ with wb.attempt("8.24"):
     result_24 = honest_24()
     if returned("8.24", "honest_24", result_24):
         if not (isinstance(result_24, (tuple, list)) and len(result_24) == 2):
-            print("❌ Ex 8.24 : honest_24 doit renvoyer un couple (model_name, test_accuracy).")
+            said("8.24", "wrong", "❌ Ex 8.24 : honest_24 doit renvoyer un couple (model_name, test_accuracy).")
         else:
             print("honest study:", result_24[0], "· test accuracy", round(float(result_24[1]), 3))
             wb.check("8.24b", result_24[0])
@@ -1705,23 +1735,8 @@ X_25 = rng_25.normal(size=(60, 1000))                  # 60 samples, 1000 featur
 y_25 = rng_25.permutation(np.repeat([0, 1], 30))       # labels drawn at random: there is nothing to learn
 print(X_25.shape, "· labels:", np.bincount(y_25).tolist())'''
 
-TODO_25 = r'''def top_k_25(X, y, k):
-    """Indices of the k columns of X whose correlation with y is the largest in absolute value."""
-    raise NotImplementedError
-
-
-def selected_before_25(X, y, k):
-    """Select the k features on ALL the rows, then the mean of cross_val_score(NearestCentroid(), ..., cv=5)."""
-    raise NotImplementedError
-
-
-def selected_inside_25(X, y, k):
-    """For each split of kfold_indices(len(X), 5): select the k features on the training part only, fit
-    NearestCentroid on them, score it on the validation part. Returns the mean of the 5 scores."""
-    raise NotImplementedError'''
-
-SOLUTION_25 = r'''def top_k_25(X, y, k):
-    """Indices of the k columns of X whose correlation with y is the largest in absolute value."""
+GIVEN_25 = r'''def top_k_25(X, y, k):
+    """Indices of the k columns of X whose correlation with y is the largest in absolute value (provided)."""
     Xc = X - X.mean(axis=0)
     yc = y - y.mean()
     r = (Xc * yc[:, None]).sum(axis=0) / np.sqrt((Xc ** 2).sum(axis=0) * (yc ** 2).sum())
@@ -1729,12 +1744,16 @@ SOLUTION_25 = r'''def top_k_25(X, y, k):
 
 
 def selected_before_25(X, y, k):
-    """Select the k features on ALL the rows, then the mean of cross_val_score(NearestCentroid(), ..., cv=5)."""
-    columns = top_k_25(X, y, k)                                   # the leak: the validation rows take part
-    return float(np.mean(mylearn.model_selection.cross_val_score(NearestCentroid(), X[:, columns], y, cv=5)))
+    """Select the k features on ALL the rows, then the mean of YOUR cross_val_score (provided: the leaky version)."""
+    columns = top_k_25(X, y, k)                                   # the validation rows take part in the choice
+    return float(np.mean(mylearn.model_selection.cross_val_score(NearestCentroid(), X[:, columns], y, cv=5)))'''
 
+TODO_25 = r'''def selected_inside_25(X, y, k):
+    """For each split of kfold_indices(len(X), 5): select the k features on the training part only, fit
+    NearestCentroid on them, score it on the validation part. Returns the mean of the 5 scores."""
+    raise NotImplementedError'''
 
-def selected_inside_25(X, y, k):
+SOLUTION_25 = r'''def selected_inside_25(X, y, k):
     """For each split of kfold_indices(len(X), 5): select the k features on the training part only, fit
     NearestCentroid on them, score it on the validation part. Returns the mean of the 5 scores."""
     scores = []
@@ -1753,7 +1772,7 @@ CHECK_25 = r'''with wb.attempt("8.25"):
     if not (returned("8.25", "selected_before_25", before_25) and returned("8.25", "selected_inside_25", inside_25)):
         pass
     elif not all(isinstance(value, (int, float)) for value in (before_25, inside_25)):
-        print(f"❌ Ex 8.25 : les deux fonctions doivent renvoyer une accuracy moyenne (un nombre), reçu "
+        said("8.25", "wrong", f"❌ Ex 8.25 : les deux fonctions doivent renvoyer une accuracy moyenne (un nombre), reçu "
               f"{type(before_25).__name__} et {type(inside_25).__name__}.")
     else:
         print(f"k = 20: selection before the cross-validation {float(before_25):.3f}, inside {float(inside_25):.3f}")
@@ -1837,7 +1856,7 @@ with wb.attempt("8.26"):
     if not (returned("8.26", "permutation_pvalue_26", p_value_26) and returned("8.26", "paired_bootstrap_26", interval_26)):
         pass
     elif not isinstance(p_value_26, (int, float)) or np.shape(interval_26) != (2,):
-        print(f"❌ Ex 8.26 : permutation_pvalue_26 doit renvoyer un nombre et paired_bootstrap_26 deux bornes [low, high] ; "
+        said("8.26", "wrong", f"❌ Ex 8.26 : permutation_pvalue_26 doit renvoyer un nombre et paired_bootstrap_26 deux bornes [low, high] ; "
               f"reçu {type(p_value_26).__name__} et un objet de forme {np.shape(interval_26)}.")
     else:
         print(f"comparison 1 (A, then B): p-value {float(p_value_26):.4f}, 95 % interval of B − A:",
@@ -1961,12 +1980,19 @@ CHECK_27 = r'''with wb.attempt("8.27"):
         print(f"⏳ Ex 8.27 : {reason_27}." if "révélé" in reason_27 else f"❌ Ex 8.27 : {reason_27}.")
     else:
         print(f"test of ch. 1 (100 penguins): {result_27['test']:.2f} · mean of the 20 other splits: {result_27['others']:.3f}")
-        verdict("8.27", result_27["test"] >= 0.90, f"accuracy de {fr(result_27['test'], 2)} sur le test : objectif atteint.",
-                f"accuracy de {fr(result_27['test'], 2)} sur le test : il faut au moins 0,90.")
-        verdict("8.27", result_27["others"] >= 0.86,
-                f"ta méthode tient sur 20 autres découpages (moyenne {fr(result_27['others'], 3)}).",
-                f"sur 20 autres découpages, ta méthode n'obtient que {fr(result_27['others'], 3)} en moyenne : il faut "
-                "au moins 0,86.")'''
+        chosen_27 = PairModel(*result_27["choice"]).fit(X_peng[TRAIN_CH1], sex[TRAIN_CH1])
+        train_27 = chosen_27.score(X_peng[TRAIN_CH1], sex[TRAIN_CH1])        # the training accuracy of your choice
+        leads_27 = [(result_27["choice"][2] == "1-NN" and train_27 > 0.97,
+                     "ton choix est un 1-NN, dont l'accuracy d'entraînement est presque parfaite : il apprend par cœur "
+                     "(8.12). Classe les candidats sur des données qu'ils n'ont pas vues : une validation croisée sur "
+                     "les manchots d'entraînement (8.21, 8.22)."),
+                    (not result_27["choice"][1], "les mesures ne sont pas standardisées : la masse, en grammes, écrase "
+                                                 "les autres pour un centroïde ou un plus proche voisin.")]
+        challenge_report("8.27", "accuracy sur le test du ch. 1 :", result_27["test"], 0.90, digits=2,
+                         train=train_27, val=result_27["test"], hints=leads_27, see="8.12, 8.21, 8.22")
+        challenge_report("8.27", "accuracy moyenne de ta méthode sur 20 autres découpages :", result_27["others"], 0.86,
+                         hints=["une méthode qui tient choisit sur la validation croisée de chaque découpage, sans "
+                                "rien fixer d'après le test du ch. 1."])'''
 
 PART_D = Part("D", "Fuites, comparaisons honnêtes et défi",
               "Trois expériences sur les pièges de l'évaluation, puis un défi. Les manchots reviennent, avec le "
@@ -2016,15 +2042,16 @@ wb.record("8.24c", result_24[1], decimals=4, mistakes={"c'est le score annoncé 
             "ce test) : les Gentoo ne vivent qu'à Biscoe et les Chinstrap qu'à Dream, mais les Adélie vivent sur "
             "les trois îles, et leurs mesures ne disent pas laquelle."),
 
-    Ex("8.25", "🔬", 3, 40, "Sélectionner des features avant la validation croisée : 90 % sur du bruit",
+    Ex("8.25", "🔬", 2, 25, "Sélectionner des features avant la validation croisée : 90 % sur du bruit",
        "mesurer l'optimisme d'une sélection de features faite avant la validation croisée, sur des données "
        "sans aucun signal.",
        "Ex 8.22 · ch. 2 (corrélation) · fiche §8.5 (« seulement si tout est refait dans la boucle »)",
        thread="synthétique", tracks="R, C",
-       body=r"""`X_25` contient 60 échantillons de 1 000 features tirées d'une loi normale, et `y_25` des labels 0 ou 1 tirés au hasard : il n'y a **rien** à apprendre, et un modèle honnête doit faire environ 50 %. Écris :
+       body=r"""`X_25` contient 60 échantillons de 1 000 features tirées d'une loi normale, et `y_25` des labels 0 ou 1 tirés au hasard : il n'y a **rien** à apprendre, et un modèle honnête doit faire environ 50 %. Deux fonctions sont fournies :
 - `top_k_25(X, y, k)` : les indices des `k` colonnes de `X` dont la corrélation de Pearson avec `y` (ch. 2) est la plus grande en valeur absolue (ici, $k$ compte les features retenues, comme le paramètre `k` de `SelectKBest` dans scikit-learn ; la validation croisée garde 5 folds) ;
-- `selected_before_25(X, y, k)` : la sélection des `k` features sur **toutes** les lignes, puis la moyenne de **ta** `cross_val_score(NearestCentroid(), X[:, columns], y, cv=5)` ;
-- `selected_inside_25(X, y, k)` : pour chaque paire de **ta** `kfold_indices(len(X), 5)`, la sélection sur la partie d'entraînement **seulement**, puis `NearestCentroid` entraîné sur ces colonnes et noté sur la partie de validation ; la moyenne des 5 scores.
+- `selected_before_25(X, y, k)` : la sélection des `k` features sur **toutes** les lignes, puis la moyenne de **ta** `cross_val_score(NearestCentroid(), X[:, columns], y, cv=5)`.
+
+Écris la version honnête, `selected_inside_25(X, y, k)` : pour chaque paire `(train_idx, val_idx)` de **ta** `kfold_indices(len(X), 5)`, la sélection `top_k_25` sur la partie d'entraînement **seulement**, puis `NearestCentroid` entraîné sur ces colonnes et noté sur la partie de validation ; renvoie la moyenne des 5 scores (un nombre). Ce qui compte ensuite, c'est de lire le résultat.
 
 La vérification contrôle, pour $k = 20$ :
 a) le score de la sélection faite avant la validation croisée ;
@@ -2032,7 +2059,7 @@ b) celui de la sélection faite dans chaque tour ;
 puis trace les deux scores pour $k$ = 5, 10, 20, 50 et 100.
 
 Dans tes notes : d'où viennent les 90 % de a) ? Pourquoi le score de a) monte-t-il avec $k$ ? Que dirais-tu d'un article qui annonce 90 % de bonnes prédictions avec 60 patients et 1 000 gènes ? Comment `Pipeline` de scikit-learn (ch. 15) évite-t-il ce piège ?""",
-       given=DATA_25, todo=TODO_25, check=RELOAD + CHECK_25,
+       given=DATA_25 + "\n\n\n" + GIVEN_25, todo=TODO_25, check=RELOAD + CHECK_25,
        solution=SOLUTION_25 + solved(CHECK_25, "8.25"),
        record=r'''wb.record("8.25a", before_25, decimals=4, mistakes={"c'est le score de la sélection faite dans chaque tour (question b)": inside_25})
 wb.record("8.25b", inside_25, decimals=4, mistakes={"c'est le score de la sélection faite sur toutes les lignes (question a)": before_25})''',

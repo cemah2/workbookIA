@@ -340,7 +340,7 @@ def fr(value, decimals=2):
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_METRICS = "tests/test_ch03_metrics.py"   # run_pytest_group(TEST_METRICS, "<-k keyword>") runs the tests of mylearn.metrics
+TEST_METRICS = "tests/test_ch03_metrics.py"   # the test file that run_pytest_group reads for mylearn.metrics
 
 
 def error_name(func, *args, **kwargs):

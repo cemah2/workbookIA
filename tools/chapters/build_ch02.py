@@ -246,7 +246,7 @@ def fr(value, decimals=2):
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_STATS = "tests/test_ch02_stats.py"   # run_pytest_group(TEST_STATS, "<-k keyword>") runs the tests of mylearn.stats
+TEST_STATS = "tests/test_ch02_stats.py"   # the test file that run_pytest_group reads for mylearn.stats
 
 
 def error_name(func, *args, **kwargs):

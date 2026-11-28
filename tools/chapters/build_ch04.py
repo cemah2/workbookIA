@@ -273,7 +273,7 @@ def filled(*values):
 
 from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
 
-TEST_BAYES = "tests/test_ch04_bayes.py"   # run_pytest_group(TEST_BAYES, "<-k keyword>") runs the tests of mylearn.bayes
+TEST_BAYES = "tests/test_ch04_bayes.py"   # the test file that run_pytest_group reads for mylearn.bayes
 
 
 def error_name(func, *args, **kwargs):
