@@ -1264,7 +1264,10 @@ def _draw_hist_strip(strip_axes, stats: dict, activation: str, gain: float) -> N
     lo, hi = _ACTIVATIONS[activation][2]
     bins = np.linspace(lo, hi, 25)
     for layer, (ax, h) in enumerate(zip(strip_axes, stats["activations"])):
-        ax.hist(h[(h >= lo) & (h <= hi)], bins=bins, color=P.CATEGORICAL[0])   # fixed range: what leaves it is gone
+        kept = h[(h >= lo) & (h <= hi)]                      # fixed range: what leaves it is gone
+        if activation == "relu":                             # the exact zeros would flatten every other bar (VL V5)
+            kept = kept[kept > 0]
+        ax.hist(kept, bins=bins, color=P.CATEGORICAL[0])
         ax.set_xlim(lo, hi)
         ax.set_xticks([])
         ax.set_yticks([])
@@ -1272,8 +1275,8 @@ def _draw_hist_strip(strip_axes, stats: dict, activation: str, gain: float) -> N
         ax.set_title(f"{layer + 1}", fontsize=7.5, fontweight="normal", pad=2)
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
-    strip_axes[0].set_ylabel(f"g = {_frn(gain, 2)}", rotation=0, ha="right", va="center", fontsize=10,
-                             fontweight="bold")
+    label = f"g = {_frn(gain, 2)}" + ("\n(sans les 0)" if activation == "relu" else "")
+    strip_axes[0].set_ylabel(label, rotation=0, ha="right", va="center", fontsize=10, fontweight="bold")
 
 
 def _draw_std_curves(ax, runs: list, activation: str) -> None:

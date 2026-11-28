@@ -115,7 +115,7 @@ def test_check_logs_status_and_never_the_value(forced_log, answers, capsys):
     rows = [json.loads(line) for line in forced_log.read_text(encoding="utf-8").splitlines()]
     assert [r["status"] for r in rows] == ["wrong", "correct", "pending", "wrong"]
     assert [r["attempt"] for r in rows] == [1, 2, 0, 1]
-    assert all(set(r) == {"id", "status", "t", "chapter", "attempt"} for r in rows)
+    assert all(set(r) == {"id", "status", "t", "chapter", "attempt", "session"} for r in rows)
     assert all(r["chapter"] == "18" for r in rows)
     text = forced_log.read_text(encoding="utf-8")
     assert "hash" not in text and "maybe" not in text and "Bravo" not in text
@@ -237,6 +237,43 @@ def test_resume_banner_does_not_propose_a_missed_prediction_again(forced_log):
     banner = progress.resume_banner()
     assert "Prochain : 4.21" not in banner and f"Prochain : {list(answers)[len(before) + 1]}" in banner
     assert "Dernier 🔮 raté : 4.21c → note dans la cellule 📝" in banner and "relis l'énoncé" not in banner
+
+
+def test_resume_banner_speaks_of_the_chapter_being_opened(forced_log, capsys, tmp_path):
+    """VL V5: opening ch. 19 showed « ch. 17 : 15/35 ✅ · Prochain : 17.Q1 ». The chapter of the notebook (its
+    folder, or the chapter= of load_mylearn on Colab) decides; the last session keeps its own chapter."""
+    q1 = progress.verifiable("17")["17.Q1"]
+    _write_log(forced_log, [{"id": a, "status": "correct", "t": "2026-11-26T10:00:00", "chapter": "17", "attempt": 1}
+                            for a in q1])
+    banner = progress.resume_banner(chapter="19")
+    assert banner.startswith("📍 Ch. 19 : 0/") and "ch. 17" in banner and "Prochain : 19." in banner
+    assert "17.Q" not in banner
+    assert progress.resume_banner(chapter="17") == progress.resume_banner()       # the same chapter: unchanged
+    assert progress.chapter_of_path(ROOT / "mon_travail" / "ch19_optimiseurs") == "19"
+    assert progress.chapter_of_path(tmp_path) is None
+    # Colab: wb.setup could not read the folder and spoke of ch. 17; load_mylearn(chapter="19") completes it, once
+    wb.core.resume_banner(None)
+    assert wb.core.BANNER_CHAPTER == "17"
+    from wb import impl
+    impl._chapter_banner("19")
+    impl._chapter_banner("19")
+    out = capsys.readouterr().out
+    assert out.count("📍 Ch. 19") == 1 and wb.core.BANNER_CHAPTER == "19"
+
+
+def test_two_kernels_with_the_same_run_number_are_two_executions():
+    """VL V5: 16.24 ❌ then ✅ 93 s later in a new kernel, both with run = 35: the ✅ of the second kernel counts."""
+    def row(status, t, session):
+        return {"id": "7.13", "status": status, "t": f"2026-11-28T10:{t}", "chapter": "7", "attempt": 1, "run": 35,
+                "session": session}
+    assert progress.done_exercises("7", [row("wrong", "00:00", "aaaa1111"), row("correct", "01:33", "bbbb2222")])["7.13"]
+    assert not progress.done_exercises("7", [row("wrong", "00:00", "aaaa1111"), row("correct", "00:05", "aaaa1111")])["7.13"]
+
+
+def test_a_logged_verdict_carries_the_session_of_its_kernel(forced_log):
+    progress.note("18.98a", "wrong")
+    rows = progress.read_log()
+    assert rows[-1]["session"] == progress.SESSION and len(progress.SESSION) == 8
 
 
 def test_banner_is_none_without_log(no_log):

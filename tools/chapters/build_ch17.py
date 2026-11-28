@@ -1882,8 +1882,7 @@ KINKS_MD = ("### 🎛️ Combien de coudes ? (manipulation, rien à écrire)\n\n
             "`n_neurons` règle $n$ (1 à 8), `seed` tire d'autres poids, la case `no_activation` retire les ReLU. Chaque coude de la sortie porte le numéro du neurone qui le crée : "
             "là où **sa** pré-activation $w_k x + b_k$ change de signe. Cherche combien de coudes peut avoir la "
             "sortie de $n$ neurones (et pourquoi parfois moins), puis coche `no_activation` et fais varier $n$. "
-            "Trois réglages, au-delà de la règle des deux curseurs : le storyboard (audit A4-14) les réunit pour "
-            "comparer d'un coup d'œil.\n\n"
+            "Touche **un** réglage à la fois.\n\n"
             "*Regarde les numéros : un neurone ajouté, un pli de plus, à un endroit qui ne dépend que de ses deux "
             "poids ; sans activation, une droite, quel que soit $n$.*")
 KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
@@ -1910,7 +1909,11 @@ KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
 
 _ = wbw.explore(draw_kinks, n_neurons=(1, 8), seed=(0, 9), no_activation=False, vary="n_neurons",
                 grid={"n_neurons": [1, 2, 4, 8]}, sharey=True)
-plt.show()'''
+plt.show()
+if not wbw.is_interactive():          # without sliders: the same grid with no_activation ticked
+    _ = wbw.explore(draw_kinks, n_neurons=(1, 8), seed=(0, 9), no_activation=True, vary="n_neurons",
+                    grid={"n_neurons": [1, 2, 4, 8]}, sharey=True)
+    plt.show()'''
 
 # ---- the temperature after 🔮 17.19 (A4-13, temperature only) ----------------
 TEMPERATURE_MD = ("### 🎛️ Tourne le bouton de la température (manipulation, rien à écrire)\n\n"
@@ -1934,8 +1937,8 @@ SATURATION_MD = ("### 🎛️ Le curseur de la saturation (manipulation, rien à
                  "courbe de l'activation (menu `activation`) ; l'encadré donne la part des pentes sous 0,05, la pente "
                  "moyenne, et le produit de cette pente moyenne sur `layers` couches (1 à 20), ce qu'il resterait d'un "
                  "gradient si chaque couche lui ressemblait. Cherche l'écart-type où la moitié des neurones de la "
-                 "sigmoïde sont saturés, puis compare avec tanh. Trois réglages, au-delà de la règle des deux "
-                 "curseurs, comme le demande le storyboard (audit A4-05). ReLU et GELU sont le sujet de 🔬 17.23.\n\n"
+                 "sigmoïde sont saturés, puis compare avec tanh, en touchant **un** réglage à la fois. ReLU et GELU "
+                 "sont le sujet de 🔬 17.23.\n\n"
                  "*Regarde l'encadré quand tu élargis : la part rose grandit, et le produit sur dix couches perd "
                  "plusieurs ordres de grandeur.*")
 SATURATION_CODE = r'''QUANTILES = special.ndtri((np.arange(4000) + 0.5) / 4000)      # 4 000 evenly spread draws of N(0, 1)
@@ -1968,7 +1971,12 @@ def draw_saturation(ax, spread=1.0, activation="sigmoid", layers=10):
 
 _ = wbw.explore(draw_saturation, spread=(0.1, 10.0), activation=["sigmoid", "tanh"], layers=(1, 20),
                 vary="spread", grid={"spread": [0.5, 1.0, 3.0, 8.0]}, sharey=True)
-plt.show()'''
+plt.show()
+if not wbw.is_interactive():          # without sliders: the same spreads under tanh
+    _ = wbw.explore(lambda ax, spread=1.0, layers=10: draw_saturation(ax, spread, "tanh", layers),
+                    spread=(0.1, 10.0), layers=(1, 20), vary="spread", grid={"spread": [0.5, 1.0, 3.0, 8.0]},
+                    sharey=True, title="activation = tanh, layers = 10")
+    plt.show()'''
 
 _EX11 = _BY_ID["17.11"]
 _MEASURED_11 = {

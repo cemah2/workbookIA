@@ -124,6 +124,24 @@ def run_pytest(tests, *, subject=None, name: str | None = None, extra=(), preamb
                           summary, output)
     if not quiet:
         if not result.ok:
-            print(output)
+            print(readable_output(output))
         print(f"pytest : {summary}")
     return result
+
+
+_RULE = re.compile(r"([=_!*-])\1{59,}")
+_COLLECT_NAME = re.compile(r"NameError: name '(\w+)' is not defined")
+
+
+def readable_output(output: str) -> str:
+    """pytest's output for a notebook: separator lines of COLUMNS=1000 characters cut to 60 (the reasons keep
+    their full length), and a collection error said in one French line first (VL V5, 17.22: a list defined outside
+    the test file)."""
+    text = _RULE.sub(lambda m: m.group(1) * 60, output)
+    if "ERROR collecting" in output or "errors during collection" in output:
+        name = _COLLECT_NAME.search(output)
+        what = (f"`{name.group(1)}` n'existe pas dans le fichier de test (seules tes fonctions de test, et ce que "
+                "l'énoncé fournit, y sont copiées : écris la valeur directement dans le test ou dans "
+                "`@pytest.mark.parametrize(...)`)") if name else "le fichier de test ne se lit pas (voir l'erreur ci-dessous)"
+        text = f"❌ pytest n'a pas pu lire tes tests : {what}.\n" + text
+    return text

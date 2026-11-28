@@ -705,3 +705,42 @@ def test_fold_rules_on_fake_cells():
             '    print("⏳ Ex 18.12 : les tests attendent ta fonction.")')
     assert kit.use_tests_if_written(text) == ('tests_if_written(lambda: f([1.0]), T, "test_f_",\n'
                                               '                 waiting="⏳ Ex 18.12 : les tests attendent ta fonction.")')
+
+
+# ---------------------------------------------------------------------------
+# V5 (VL): no workshop jargon in what the learner reads
+# ---------------------------------------------------------------------------
+WORKSHOP_JARGON = re.compile(r"\bA\d-\d\d\b|[Ss]toryboard|VISUELS ?§|règle des deux curseurs|audit (?:A\d|P\d|s80)"
+                             r"|\(V\d, A\d")
+
+
+def _learner_files():
+    """The files a learner reads: the chapters already converted, every checkpoint and every project."""
+    files = []
+    data = syllabus.load()
+    for cid in CONVERTED:
+        folder = ROOT / "chapitres" / data[cid]["dir"]
+        files += [p for p in folder.iterdir() if p.suffix in (".md", ".ipynb", ".csv")]
+    for top in ("checkpoints", "projets"):
+        files += [p for p in (ROOT / top).rglob("*") if p.suffix in (".md", ".ipynb", ".csv")
+                  and "mon_travail" not in p.parts]
+    return files
+
+
+def test_no_workshop_jargon_for_the_learner():
+    """« règle des deux curseurs », « storyboard (audit A4-05) », « V5, A4-45 » are words of the generation, not of
+    the course (VL V5: chapters 17 to 20 and MP4)."""
+    found = []
+    for path in _learner_files():
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            m = WORKSHOP_JARGON.search(line)
+            if m:
+                found.append(f"{path.relative_to(ROOT)}:{n} « {m.group(0)} »")
+    assert not found, f"expected no workshop jargon in the learner's files, found {len(found)}: {found[:5]}"
+
+
+def test_workshop_jargon_rule_on_fake_lines():
+    for bad in ("au-delà de la règle des deux curseurs", "le storyboard (audit A4-05)", "(fourni ; V5, A4-45)"):
+        assert WORKSHOP_JARGON.search(bad)
+    for ok in ("un audit d'équité", "la ligne A4 du tableau", "le ch. 4-12"):
+        assert not WORKSHOP_JARGON.search(ok)

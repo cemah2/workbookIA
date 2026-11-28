@@ -1039,7 +1039,7 @@ Puis exécute l'expérience : elle affiche les losses, trace les deux méthodes 
        given=GIVEN_13,
        todo=r'''accepted_13 = ...      # a) "A", "B", "C" or "D"
 small_beats_13 = ...   # b) True or False
-ratio_13 = ...         # c) "A", "B", "C" or "D"''',
+ratio_13 = ...         # "A", "B", "C" or "D"''',
        solution=r'''accepted_13, small_beats_13, ratio_13 = "B", True, "D"   # the answers, for the record''',
        after=[("code", guarded(EXPERIMENT_13, ["accepted_13", "small_beats_13", "ratio_13"],
                                "⏳ Ex 18.13 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
@@ -2576,8 +2576,8 @@ def touch_cells() -> list:
                "augmenter ce poids fait monter la loss ($\\partial L/\\partial w > 0$) ; **bleu tireté**, il la fait "
                "baisser ; l'épaisseur dit de combien. Le bouton « un pas de descente » bouge les huit poids à la "
                "fois, chacun de $-0{,}1 \\times \\partial L/\\partial w$ : la loss baisse à chaque clic. Le bouton « un "
-               "poids au hasard » fait ce que ferait un apprentissage sans gradient. Huit curseurs, c'est plus que "
-               "la règle des deux : c'est le geste même du chapitre, tous les poids qui bougent ensemble.\n\n"
+               "poids au hasard » fait ce que ferait un apprentissage sans gradient. Huit curseurs, parce que c'est "
+               "le geste même du chapitre : tous les poids bougent ensemble.\n\n"
                "*Regarde quel fil est le plus épais au départ : c'est le poids que le premier pas déplace le plus.*"),
             code(TOUCH)]
 
@@ -2593,16 +2593,15 @@ def lr_cells() -> list:
             code('wbw.lr_explorer("1d", a=2.0)\nplt.show()\n# wbw.lr_explorer("2d"); plt.show()')]
 
 
-# ---- 18.13 reduced to its question c) (A4-22) --------------------------------
+# ---- 18.13 reduced to one prediction (its id stays 18.13c) --------------------------------
 EX13 = _BY_ID["18.13"]
 EX13.minutes = 15
 EX13.body = r"""Sur les 1 500 points de lunes standardisés (§18.11.1), un réseau à couches cachées ReLU et sortie logit, entraîné avec la cross-entropy binaire, **2-32-32-1** (1 185 paramètres). La cellule suivante définit la **méthode très lente** (`slow_method_13` : à chaque essai, un seul paramètre tiré au hasard change de $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$, et le changement n'est gardé que si la loss de tout l'entraînement baisse : une passe avant par essai), et la descente de gradient sur tout le batch (`gradient_descent_13`, $\eta = 0{,}5$ : un pas coûte environ trois passes avant). Les deux partent des mêmes poids ; l'expérience fait la même chose sur le petit réseau 2-4-4-1 (37 paramètres), pour comparer.
 
-Prédis, **avant** d'exécuter l'expérience :
-c) `ratio_13` : pour le réseau 2-32-32-1, à coût à peu près égal (3 000 essais contre 1 000 pas de gradient), la loss de la méthode lente divisée par celle de la descente de gradient : (A) moins de 1 ; (B) de 1 à 10 ; (C) de 10 à 100 ; (D) plus de 100.
+Prédis, **avant** d'exécuter l'expérience, `ratio_13` : pour le réseau 2-32-32-1, à coût à peu près égal (3 000 essais contre 1 000 pas de gradient), la loss de la méthode lente divisée par celle de la descente de gradient : (A) moins de 1 ; (B) de 1 à 10 ; (C) de 10 à 100 ; (D) plus de 100.
 
-Puis exécute l'expérience : elle affiche les losses des deux réseaux, trace les deux méthodes en fonction de leur coût en passes avant, et vérifie ta prédiction (les questions a et b de la première version de l'exercice sont devenues la discussion « dans tes notes »)."""
-EX13.todo = r'''ratio_13 = ...         # c) "A", "B", "C" or "D"'''
+Puis exécute l'expérience : elle affiche les losses des deux réseaux, trace les deux méthodes en fonction de leur coût en passes avant, et vérifie ta prédiction."""
+EX13.todo = r'''ratio_13 = ...         # "A", "B", "C" or "D"'''
 EX13.solution = r'''ratio_13 = "D"   # the answer, for the record'''
 EX13.record = r'''wb.record("18.13c", "D", mistakes={"à coût égal, la descente de gradient fait-elle vraiment moins bien sur 1 185 paramètres ?": "A",
                                    "regarde l'échelle logarithmique : combien de décades séparent les deux courbes à la fin ?": "B",
@@ -2672,8 +2671,16 @@ def draw_g(ax, lr=0.3, bug="aucun"):
     ax.legend(fontsize=8, loc="upper right")
 
 
-wbw.explore(draw_g, lr=(0.01, 10.0), bug=["aucun", "signe de la mise à jour", "zero_grad oublié", "départ minuscule"],
-            vary="bug", title="Fabrique toi-même les courbes de 18.22")
+if wbw.is_interactive():
+    wbw.explore(draw_g, lr=(0.01, 10.0), bug=["aucun", "signe de la mise à jour", "zero_grad oublié", "départ minuscule"],
+                vary="bug", title="Fabrique toi-même les courbes de 18.22")
+else:                                   # without sliders: the four settings the statement advises
+    fig, axes = plt.subplots(1, 4, figsize=(13.2, 3.4), layout="constrained")
+    for ax, (bug, lr) in zip(axes, [("aucun", 0.01), ("signe de la mise à jour", 0.3), ("zero_grad oublié", 3.0),
+                                    ("départ minuscule", 3.0)]):
+        draw_g(ax, lr=lr, bug=bug)
+        ax.set_title(f"η = {lr:g}, bug : {bug}".replace(".", ","), fontsize=10)
+    fig.suptitle("Fabrique toi-même les courbes de 18.22 (les réglages conseillés)", fontweight="bold")
 plt.show()'''
 
 EX22 = _BY_ID["18.22"]
@@ -2683,7 +2690,9 @@ EX22.after = EX22.after + [
            "curseur pour $\\eta$ et un menu de bugs. Cherche la forme de chaque courbe de 18.22 : un $\\eta$ qui "
            "fait exploser la loss, un $\\eta$ qui rampe, l'erreur de signe, les gradients jamais remis à zéro "
            "(essaie $\\eta = 0{,}3$ puis $\\eta = 3$), et le départ minuscule (un plateau, puis la chute : essaie "
-           "$\\eta = 3$).\n\n"
+           "$\\eta = 3$). À $\\eta = 0{,}3$, oublier `zero_grad` agit comme un élan (ch. 19) : le bug ne se voit "
+           "qu'avec un grand $\\eta$. Sans curseurs (sur GitHub, dans un notebook exécuté), tu vois les quatre "
+           "réglages conseillés.\n\n"
            "*Regarde le pointillé : c'est l'entraînement sain ; chaque bug s'en écarte d'une façon qui lui est "
            "propre.*"),
     ("code", CURVES)]
@@ -2743,10 +2752,9 @@ _OLD_29 = '''        verdict("18.29", test_29 >= 0.97,
                 "défi réussi : au moins 97 % sur les 10 000 images du test caché." + (" 🌟 Palier atteint : au moins 98 %." if test_29 >= 0.98 else ""),
                 "pas encore : il faut au moins 97 % sur le test caché.")'''
 _NEW_29 = '''        if challenge_report("18.29", "accuracy sur le test caché", test_29, 0.97, unit="%", train=train_acc_29, val=test_29,
-                            params={f"couche {k + 1}": int(np.size(W) + np.size(b)) for k, (W, b) in enumerate(params_29)},
                             hints=[(seconds_29 > 0.8 * TIME_LIMIT_29, "le temps est presque épuisé : des batches plus grands (128, 256) font plus d'exemples par seconde"),
                                                            (train_acc_29 < 0.98, "l'accuracy d'entraînement plafonne : plus d'epochs, un réseau plus large, ou un learning rate mieux réglé (18.23)"),
-                                                           "standardise les pixels (division par 255, puis centrage) et vérifie ton initialisation (He, ch. 16)"],
+                                                           "les pixels sont déjà entre 0 et 1 : centre-les (soustrais leur moyenne) et vérifie ton initialisation (He, ch. 16)"],
                             see="18.19, 18.23") and test_29 >= 0.98:
             print("🌟 Ex 18.29 : palier atteint : au moins 98 %.")'''
 assert EX29.check.count(_OLD_29) == 1 and EX29.solution.count(_OLD_29) == 1

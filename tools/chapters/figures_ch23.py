@@ -7,7 +7,8 @@ Writes small PNG files into chapitres/ch23_pytorch_1/figures/. Every figure is c
 copied from the book): the two memory layouts of a colour image, a tensor of twelve values seen through
 several shapes, a sample of Fashion-MNIST, the pipeline of a PyTorch training, four learning-rate schedules
 and an early stopping. None of them uses the numbers of an exercise: the shapes, schedules and losses differ
-from those of 02_exercices.md.
+from those of 02_exercices.md. The animations (reshape against permute, the token in the loop of fit()) and the
+images of the flashcards come from anim_ch23.py (V6, session 80).
 """
 
 from __future__ import annotations
@@ -285,6 +286,9 @@ def main() -> int:
     figure_pipeline()
     figure_schedules()
     figure_early_stopping()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import anim_ch23                      # V6 (session 80): the two animations and the flashcard images
+    anim_ch23.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 

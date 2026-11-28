@@ -198,6 +198,21 @@ def _forget(alias: str) -> None:
     importlib.invalidate_caches()
 
 
+def _chapter_banner(chapter: str) -> None:
+    """The banner of ``wb.setup`` spoke of another chapter (Colab, where the folder is unknown): give this
+    chapter's lines once (VL V5)."""
+    try:
+        from wb import core, progress
+
+        if not progress.is_active() or core.BANNER_CHAPTER in (None, chapter):
+            return
+        banner = core.resume_banner(chapter)
+        if banner:
+            print(banner)
+    except Exception:  # noqa: BLE001 - a banner never stops the loading
+        pass
+
+
 def load_mylearn(
     impl: str | None = None,
     *,
@@ -272,6 +287,8 @@ def load_mylearn(
             _attach_lazy_getattr(importlib.import_module(f"{alias}.{init_file.parent.name}"))
         except Exception:  # a broken subpackage: its own import will say why, later, inside wb.attempt
             pass
+    if impl == "learner" and chapter is not None and not path:
+        _chapter_banner(str(chapter))
     if verbose:
         print(f"📦 mylearn chargé depuis {pkg_dir} (implémentation : {impl})")
     return module

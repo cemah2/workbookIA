@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import v5_cells  # noqa: E402
+from chapter_kit import source_digest_of, v5_cells  # noqa: E402
 from chapter_kit import Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
 
 CHAPTER = "16"
@@ -1740,8 +1740,8 @@ import warnings
 import matplotlib.pyplot as plt
 import numpy as np
 from wb import widgets as wbw
-from wb.nbtools import (checked, filled, fr, print_answer, returned, run_pytest_group, tests_if_written,  # noqa: F401
-                        verdict, written)
+from wb.nbtools import (checked, filled, fr, print_answer, returned, run_pytest_group, said, source_digest,  # noqa: F401
+                        tests_if_written, verdict, written)
 # ✅ / ❌ of these tools are counted in your log (checks.jsonl)
 
 try:
@@ -1844,7 +1844,19 @@ GAIN_MD = ("### 🎛️ Le gain d'une couche, sur vingt couches (manipulation, r
            "puis passe à tanh : à quel gain les histogrammes se collent-ils à $\\pm 1$ ?\n\n"
            "*Regarde la courbe d'écart-type : une droite qui monte ou qui descend, c'est un même facteur à "
            "chaque couche.*")
-GAIN_CODE = '_ = wbw.histogram_by_layer(activation="relu", grid=[0.5, 1.0, 2.0, 4.0])\nplt.show()'
+GAIN_CODE = ('_ = wbw.histogram_by_layer(activation="relu", grid=[0.5, 1.0, 2.0, 4.0])\nplt.show()\n'
+             'if not wbw.is_interactive():          # without sliders (GitHub, an executed notebook): tanh too\n'
+             '    _ = wbw.histogram_by_layer(activation="tanh", grid=[0.5, 1.0, 2.0, 4.0],\n'
+             '                               title="La même chose avec tanh : à quel gain les histogrammes se collent-ils à ±1 ?")\n'
+             '    plt.show()')
+
+# ---- 🐛 16.20 untouched: ⏳, never ❌, on a « Run all » of an empty notebook (VL V5) ----------------
+EX20 = _BY_ID["16.20"]
+_D20 = (source_digest_of(TODO_20, "init_20"), source_digest_of(TODO_20, "forward_20"))
+EX20.check = (f'if source_digest(init_20) == "{_D20[0]}" and source_digest(forward_20) == "{_D20[1]}":\n'
+              '    said("16.20", "pending", "⏳ Ex 16.20 : le code du collègue n\'est pas encore corrigé (trois erreurs '
+              'à trouver) : corrige-le, puis relance cette cellule.")\n'
+              'else:\n' + "\n".join(("    " + line) if line.strip() else line for line in EX20.check.splitlines()))
 
 EX23 = _BY_ID["16.23"]
 EX23.after = EX23.after + [("md", GAIN_MD), ("code", GAIN_CODE)]

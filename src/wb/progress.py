@@ -27,6 +27,7 @@ import json
 import os
 import random
 import re
+import uuid
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -162,6 +163,9 @@ def _seed(ex_id: str) -> None:
         _correct_chapters.update(r["chapter"] for r in read_log() if r.get("status") == "correct" and r.get("chapter"))
 
 
+SESSION = uuid.uuid4().hex[:8]      # one per kernel: two kernels may give a cell the same execution count (VL V5)
+
+
 def note(ex_id: str, status: str) -> dict:
     """Count and log a verdict (only when the log is active, in the learner's repository). Returns what the
     message may say::
@@ -190,7 +194,8 @@ def note(ex_id: str, status: str) -> dict:
     first = status == "correct" and chapter not in _correct_chapters
     if status == "correct":
         _correct_chapters.add(chapter)
-    fields = {"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt}
+    fields = {"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt,
+              "session": SESSION}
     run = _cell_run()
     if run is not None:
         fields["run"] = run     # the execution of the cell: two verdicts of one run share it (verdict_done)
@@ -357,6 +362,22 @@ def chapter_dir(chapter: str) -> Path | None:
     return Path(folder) if "/" in folder else Path("chapitres") / folder
 
 
+def chapter_of_path(path: str | Path) -> str | None:
+    """The chapter whose folder holds ``path`` (``mon_travail/ch19_optimiseurs/…`` -> ``"19"``), or None."""
+    root = _repo_root()
+    if root is None:
+        return None
+    names = set(Path(path).resolve().parts)
+    for data_file in sorted((root / "docs" / "syllabus" / "data").glob("*.json")):
+        try:
+            data = json.loads(data_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and data.get("dir") in names:
+            return str(data.get("id"))
+    return None
+
+
 def hints_file(chapter: str) -> str | None:
     """The hints of a chapter, ``chapitres/ch18_backprop/04_indices.md`` (None for a checkpoint or the demo)."""
     folder = chapter_dir(chapter)
@@ -427,6 +448,8 @@ def verdict_done(ex_id: str, rows: list[dict]) -> bool:
         return True
     for r in own[:-1]:
         t = _parse_time(r.get("t", ""))
+        if "session" in r and "session" in own[-1] and r["session"] != own[-1]["session"]:
+            continue                # another kernel: another execution, even with the same run number (VL V5)
         if "run" in r and "run" in own[-1] and r["run"] != own[-1]["run"]:
             continue
         if r["status"] == "wrong" and t is not None and (last - t).total_seconds() <= VERDICT_RUN_SECONDS:
@@ -563,20 +586,28 @@ def _last_wrong(chapter: str, rows: list[dict]) -> str | None:
     return None
 
 
-def resume_banner(rows: list[dict] | None = None) -> str | None:
+def resume_banner(rows: list[dict] | None = None, chapter: str | None = None) -> str | None:
     """Two or three lines to resume: last session, the chapter's count, the next exercise, the last ❌, Anki.
 
+    ``chapter``: the chapter of the notebook being opened (``wb.setup`` reads it from the folder, ``load_mylearn``
+    from its ``chapter=``); the count, the next exercise and the last ❌ are then this chapter's, and the last session
+    is named with its own chapter when it differs (VL V5: the banner of ch. 19 spoke of ch. 17).
     None when the log does not exist yet (nothing to resume) or is empty.
     """
     rows = read_log() if rows is None else rows
     rows_checks = checks(rows)
     if not rows_checks:
         return None
-    chapter = _last_chapter(rows)
+    last = _last_chapter(rows)
+    chapter = str(chapter) if chapter else last
     last_t = rows_checks[-1].get("t", "")
     done = done_exercises(chapter, rows)
     n_done, n_total = sum(done.values()), len(done)
-    first = f"📍 Dernière séance : {last_t[:10]} ({_days_ago(last_t)}) · ch. {chapter} : {n_done}/{n_total} ✅"
+    if chapter == last:
+        first = f"📍 Dernière séance : {last_t[:10]} ({_days_ago(last_t)}) · ch. {chapter} : {n_done}/{n_total} ✅"
+    else:
+        first = (f"📍 Ch. {chapter} : {n_done}/{n_total} ✅ · dernière séance : {last_t[:10]} ({_days_ago(last_t)}), "
+                 f"ch. {last}")
     anki = [r for r in rows if r.get("event") == "anki"]
     if anki:
         first += f" · Anki : {_days_ago(anki[-1].get('t', ''))}"

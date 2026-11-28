@@ -4,7 +4,7 @@ build_ch20.py (everything after the marker line « # --- notebook --- »).
 A mini-batch of B examples × 8 features (the first row is « ton exemple », always the same), its batchnorm and its
 layer norm, side by side, in training or in evaluation mode, with running statistics after a number of training
 steps (momentum 0.1, batches of 32), γ and β. The numbers are those of PyTorch's conventions (biased variance to
-normalize, unbiased variance for the running statistic, eps = 1e-5). Static fallback: four scenarios (a batch of 2
+normalize, unbiased variance for the running statistic, eps = 1e-5). Static fallback: five scenarios (one example, refused, a batch of 2
 and of 64 in training mode, one example in evaluation after 200 steps, and after 0 step).
 
     python tools/chapters/norm_ch20.py      # writes the static fallback to the scratchpad given as argument
@@ -103,15 +103,16 @@ def draw_norms(axes, batch=8, mode="train", steps=200, gamma=1.0, beta=0.0):
           f"ton ex. : μ = {fr1(mu_l[0])}, σ² = {fr1(var_l[0])}\n(sur ses 8 features)\nta sortie f3 : {fr1(ln[0, WATCH])}")
 
 
-SCENARIOS = [dict(batch=2, mode="train"), dict(batch=64, mode="train"),
+SCENARIOS = [dict(batch=1, mode="train"), dict(batch=2, mode="train"), dict(batch=64, mode="train"),
              dict(batch=1, mode="eval", steps=200), dict(batch=1, mode="eval", steps=0)]
-SCENARIO_TITLES = ["entraînement, mini-batch de 2", "entraînement, mini-batch de 64",
+SCENARIO_TITLES = ["entraînement, mini-batch d'un seul exemple : la batchnorm refuse",
+                   "entraînement, mini-batch de 2", "entraînement, mini-batch de 64",
                    "évaluation d'un seul exemple, après 200 pas d'entraînement",
                    "évaluation d'un seul exemple, modèle jamais entraîné (0 pas)"]
 
 
 def norm_widget():
-    """Sliders in a live notebook (batch size, mode, steps already trained, γ, β); otherwise four scenarios."""
+    """Sliders in a live notebook (batch size, mode, steps already trained, γ, β); otherwise five scenarios."""
     if not wbw.is_interactive():
         fig = plt.figure(figsize=(11.5, 3.25 * len(SCENARIOS)), layout="constrained")
         for sub, setting, title in zip(fig.subfigures(len(SCENARIOS), 1), SCENARIOS, SCENARIO_TITLES):

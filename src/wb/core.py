@@ -262,21 +262,38 @@ def setup(
         plot.set_style()
     if verbose:
         print(environment_report(CONFIG))
-        banner = resume_banner()
+        banner = resume_banner(_folder_chapter())
         if banner:
             print(banner)
     return CONFIG
 
 
-def resume_banner() -> str | None:
+BANNER_CHAPTER: str | None = None     # the chapter the last banner spoke of (load_mylearn completes it if needed)
+
+
+def _folder_chapter() -> str | None:
+    """The chapter of the folder the notebook runs in (Jupyter, VS Code: the notebook's folder), or None (Colab)."""
+    try:
+        from wb import progress
+
+        return progress.chapter_of_path(Path.cwd())
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def resume_banner(chapter: str | None = None) -> str | None:
     """The two or three lines « where to resume » read from the learner's log (``wb.progress``), or None when
     there is no log (the notebooks of ``chapitres/``, the solutions, the tests: nothing to resume)."""
+    global BANNER_CHAPTER
     try:
         from wb import progress
 
         if not progress.is_active():
             return None
-        return progress.resume_banner()
+        banner = progress.resume_banner(chapter=chapter)
+        if banner:
+            BANNER_CHAPTER = str(chapter) if chapter else progress._last_chapter(progress.read_log())
+        return banner
     except Exception as exc:  # noqa: BLE001 - a banner never stops the setup
         return f"ℹ️ bandeau de reprise indisponible ({type(exc).__name__}: {str(exc)[:80]})"
 

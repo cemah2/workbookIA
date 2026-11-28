@@ -787,7 +787,7 @@ if minifw_ok():
         moons_model.train()
     checks_done()'''
 
-MP45_ANIM_MD = r'''**Pour ton README : la frontière qui apprend** (fourni, rien à vérifier ; V5, A4-45). La cellule suivante réentraîne le réseau des lunes avec **ta** couche `Sequential` et **ton** `AdamW`, à learning rate constant, photographie la frontière de décision après quelques epochs et écrit `figures/anim_frontiere.gif` (et sa dernière image, `anim_frontiere.png`) avec `wb.anim`. Mets le GIF en tête de ton README de portfolio : c'est l'image qu'un recruteur retient. À toi de la rendre plus parlante (les points d'entraînement, la loss en sous-titre, plus d'epochs au début, où tout se joue).'''
+MP45_ANIM_MD = r'''**Pour ton README : la frontière qui apprend** (fourni, rien à vérifier). La cellule suivante réentraîne le réseau des lunes avec **ta** couche `Sequential` et **ton** `AdamW`, à learning rate constant, photographie la frontière de décision après quelques epochs et écrit `figures/anim_frontiere.gif` (et sa dernière image, `anim_frontiere.png`) avec `wb.anim`. Mets le GIF en tête de ton README de portfolio : c'est l'image qu'un recruteur retient. À toi de la rendre plus parlante (les points d'entraînement, la loss en sous-titre, plus d'epochs au début, où tout se joue).'''
 
 MP45_ANIM = r'''# The decision boundary while the network learns, as a GIF for your README (provided)
 from wb import anim

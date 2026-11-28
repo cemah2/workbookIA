@@ -53,6 +53,7 @@ markers = [
     "mylearn: test of the mylearn library (depends on --impl)",
     "core: the heart of an exercise: the function computes the right thing (run first by run_pytest_group tiers)",
     "robust: refusals, copies and edge cases of an exercise (optional to go on; A5-17)",
+    "palier: an optional 🌟 step of an exercise: skipped (not failed) while its function is not written",
 ]
 filterwarnings = [
     "ignore::DeprecationWarning:jupyter_client.*",

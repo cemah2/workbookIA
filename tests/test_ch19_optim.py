@@ -968,3 +968,9 @@ def test_clip_grad_norm_of_zero_gradients(optim):
 @pytest.mark.parametrize("max_norm", [0.0, -1.0], ids=["zero", "negative"])
 def test_clip_grad_norm_refuses_a_non_positive_max_norm(optim, max_norm):
     assert_raises(ValueError, optim.clip_grad_norm, [np.ones(2)], max_norm, why=f"max_norm = {max_norm}")
+
+
+# The optional 🌟 steps of 19.15 (bold driver) and 19.17 (Adadelta): skipped, not failed, while not written (VL V5)
+for _name, _test in list(globals().items()):
+    if _name.startswith(("test_adadelta_", "test_bold_driver_lr_")) and callable(_test):
+        globals()[_name] = pytest.mark.palier(_test)

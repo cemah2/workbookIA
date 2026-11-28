@@ -953,3 +953,23 @@ def test_numeric_grad_matches_the_analytic_gradient_and_restores_the_array():
         numeric_grad(lambda: 0.0, np.ones(3, dtype=int))               # an int array cannot take x + eps
     with pytest.raises(TypeError, match="float NumPy array"):
         numeric_grad(lambda: 0.0, [1.0, 2.0])
+
+
+NAMES_22 = ["relu"]          # defined outside the test function: run_pytest does not copy it
+
+
+@pytest.mark.parametrize("name", NAMES_22)
+def _param_test_22(name):
+    assert name
+
+
+def test_run_pytest_says_a_collection_error_in_one_line(capsys):
+    """VL V5 (17.22): a name defined outside the tests made a wall of 1 000-character rules, then the NameError."""
+    from wb.testing import readable_output, run_pytest
+
+    result = run_pytest([_param_test_22])
+    out = capsys.readouterr().out
+    assert not result.ok
+    assert "❌ pytest n'a pas pu lire tes tests : `NAMES_22` n'existe pas" in out
+    assert "=" * 61 not in out and "_" * 61 not in out
+    assert readable_output("=" * 900 + " 1 failed " + "=" * 900).count("=") == 120

@@ -273,7 +273,12 @@ def pytest_runtest_makereport(item, call):
     report = outcome.get_result()
     if report.when != "call" or call.excinfo is None:
         return
-    if call.excinfo.errisinstance(NotImplementedError):
+    if call.excinfo.errisinstance(NotImplementedError) and item.get_closest_marker("palier") is not None:
+        # an optional 🌟 step not written yet is not a failure of the library (VL V5: 18 failures for Adadelta)
+        report.outcome = "skipped"
+        report.longrepr = (str(item.path), item.location[1] or 0,
+                           "Skipped: ⏳ palier 🌟 facultatif, pas encore écrit")
+    elif call.excinfo.errisinstance(NotImplementedError):
         message = str(call.excinfo.value) or "fonction pas encore écrite"
         report.longrepr = _PendingRepr(f"⏳ pas encore implémenté : {message}")
     elif call.excinfo.errisinstance(AssertionError):

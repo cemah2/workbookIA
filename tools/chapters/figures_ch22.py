@@ -8,6 +8,7 @@ copied from the book): the windows of a short series, a recurrent cell rolled an
 product of gradient factors, the LSTM cell, the five input/output structures and a softmax at four
 temperatures. None of them uses the numbers of an exercise: the series, the sizes and the logits differ
 from those of 02_exercices.md (the windows are those of the example of the sheet: T = 10, w = 3, h = 2).
+The animations and the figures added in V6 (session 80) are drawn by anim_ch22.py, called at the end.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -255,6 +257,8 @@ def main() -> int:
     figure_lstm()
     figure_structures()
     figure_temperature()
+    import anim_ch22                     # V6 (session 80): the GIFs and the new figures
+    anim_ch22.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 
