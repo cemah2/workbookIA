@@ -6,8 +6,9 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/ch01_introduction/03_notebook.ipynb
 
-Part 0 checks the ✏️ paper exercises (1.1 to 1.4); parts A to D are the notebook
-exercises 1.9 to 1.25 (no mylearn module in this chapter).
+Parts A to D are the notebook exercises 1.9 to 1.25 (no mylearn module in this chapter); Part 0, placed
+after them (BIBLE §12), checks the ✏️ paper exercises (1.1 to 1.4). Session 80 (V2): the 🔮 1.14 and 1.19 show
+the measured value, 1.16 is split in two checked steps, two ``wb.widgets`` manipulations follow 1.17.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (STARS, Ex, Paper, Part, badge, md, paper_cells, part_cells,  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, part_cells,  # noqa: E402
                          setup_cell, write_notebook)
 
 CHAPTER = "1"
@@ -93,10 +94,35 @@ PAPER_CONTEXT = '''# The paper exercises only use the numbers of their statement
 import numpy as np'''
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ de 1.1 à 1.4)\n\n"
-               "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
-               "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
-               "(par exemple `42`, `0.125` ou `[7, -2]`), pas l'expression Python, sinon tu ne vérifies rien. "
-               "Arrondis comme l'énoncé le demande. Les réponses pas encore remplies affichent ⏳.")
+               "**23 réponses courtes à reporter.** Fais d'abord les exercices ✏️ de `02_exercices.md` **sur "
+               "papier**, dans ta copie de `06_mes_reponses.md` (la fiche te dit quand : 1.1 et 1.2 avec la "
+               "partie B, 1.3 et 1.4 avec la partie C). Reporte ensuite chaque réponse ici : **la valeur** que tu "
+               "as trouvée (par exemple `42`, `0.125` ou `[7, -2]`), pas l'expression Python, sinon tu ne "
+               "vérifies rien. Arrondis comme l'énoncé le demande. Les réponses pas encore remplies affichent ⏳.")
+
+
+def paper_cells(kind: str) -> list:
+    """Part 0, placed after the code parts (BIBLE §12): level-4 headings for the table of contents of Colab."""
+    cells = [md(PAPER_INTRO)]
+    if kind == "solution":
+        cells.append(code(PAPER_CONTEXT))
+    for paper in PAPER:
+        cells.append(md(f"#### Ex {paper.id} — {paper.title}"))
+        stem = f"answer_{paper.id.replace('.', '_')}"
+        if kind == "exercise":
+            lines = [f"# Ex {paper.id}: the values you found on paper"]
+            lines += [f"{stem}{letter} = ...  # {letter}) {hint}" for letter, hint, _, _ in paper.subs]
+            names = ", ".join(f"{stem}{letter}" for letter, *_ in paper.subs)
+            lines += ["", f"for letter, answer in zip(\"{paper.letters}\", [{names}]):",
+                      f"    wb.check(f\"{paper.id}{{letter}}\", answer)"]
+            cells.append(code("\n".join(lines)))
+        else:
+            lines = []
+            for letter, _, expr, options in paper.subs:
+                args = f", {options}" if options else ""
+                lines.append(f'wb.record("{paper.id}{letter}", {expr}{args})')
+            cells.append(code("\n".join(lines), tags=["answer"]))
+    return cells
 
 # ---------------------------------------------------------------------------
 # Part A: the four common threads (1.9 to 1.13)
@@ -432,6 +458,58 @@ def predict_with(rule, X):
 
 print(f"training set: {len(train)} penguins · test set: {len(test)} penguins")'''
 
+EXPERIMENT_14 = r'''# Experiment: the memorizer on the penguins it learned, then on the 100 it never saw
+def category_14(acc):
+    """The category of the statement for an accuracy: parfaite, bonne, moyenne or mauvaise."""
+    return "parfaite" if acc == 1 else "bonne" if acc >= 0.8 else "moyenne" if acc >= 0.5 else "mauvaise"
+
+
+memorizer = Memorizer().fit(X_train, y_train)
+train_acc_14 = accuracy(y_train, memorizer.predict(X_train))
+test_acc_14 = accuracy(y_test, memorizer.predict(X_test))
+print(f"accuracy on the training set: {train_acc_14:.1%}   on the test set: {test_acc_14:.1%}")
+fig, ax = plt.subplots(figsize=(4.6, 3.2))
+bars = ax.bar(["training set\n(penguins learned)", "test set\n(never seen)"], [100 * train_acc_14, 100 * test_acc_14],
+              color=[wb.plot.ROLE["data"], wb.plot.ROLE["target"]], width=0.55)
+ax.bar_label(bars, fmt="%.0f %%", fontsize=11, fontweight="bold")
+ax.set_ylim(0, 112)
+ax.set_ylabel("accuracy (%)")
+ax.set_title("The Memorizer: the same model, two scores")
+plt.show()'''
+
+WIDGET_17 = r'''from wb import widgets as wbw
+
+
+def draw_fit(ax, eta=0.01, epochs=20):
+    """The line after `epochs` epochs of YOUR train_line (1.16) at learning rate eta, and its final loss."""
+    w, b, losses = train_line(x_line, y_line, eta, epochs)
+    grid = np.linspace(-3, 3, 2)
+    ax.scatter(x_line, y_line, s=12, color=wb.plot.ROLE["data"], label="the 50 samples")
+    ax.plot(grid, 2 * grid + 1, "--", color=wb.plot.TEXT_MUTED, lw=1, label="y = 2x + 1 (used to make the data)")
+    ax.plot(grid, predict_line(w, b, grid), color=wb.plot.ROLE["model"], lw=2.2, label=f"after {epochs} epoch(s)")
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-8, 10)                                            # fixed: a line that explodes leaves the frame
+    exploded = not np.isfinite(losses[-1]) or losses[-1] > 1e6
+    ax.text(0.97, 0.04, f"eta = {eta:g}\nloss = {losses[-1]:.3g}" + ("\n💥 explosion" if exploded else ""),
+            transform=ax.transAxes, ha="right", va="bottom", family="monospace", fontsize=9,
+            color=wb.plot.BAD if exploded else wb.plot.TEXT)
+    ax.legend(loc="upper left", fontsize=7.5)
+
+
+try:
+    train_line(x_line, y_line, 0.01, 1)
+except NotImplementedError:
+    print("⏳ Ex 1.17 : la manipulation utilise predict_line et train_line (1.16) : écris-les d'abord.")
+else:
+    wbw.explore(draw_fit, eta=(0.0005, 0.6), epochs=(1, 40), vary="eta", grid={"eta": [0.001, 0.01, 0.1, 0.5]})
+    plt.show()'''
+
+EXPERIMENT_19 = r'''# Experiment: what the tree answers for the two visitors
+answers_19 = [str(species) for species in tree.predict(visitors)]
+print("the tree answers:", dict(zip(visitors.index, answers_19)))
+print("classes:", list(tree.classes_))
+print(pd.DataFrame(tree.predict_proba(visitors).round(3), index=visitors.index, columns=tree.classes_))'''
+
 PART_B = Part("B", "Apprendre à partir d'exemples étiquetés",
               "Fiche §1.1.2 et §1.2. Les 333 manchots complets sont tirés au sort une fois pour toutes : 233 pour "
               "apprendre (le **jeu d'entraînement**) et 100 mis de côté (le **jeu de test**), qui ne servent qu'à "
@@ -448,7 +526,7 @@ PART_B = Part("B", "Apprendre à partir d'exemples étiquetés",
 a) sur le **jeu d'entraînement** (les manchots qu'il a appris) ;
 b) sur le **jeu de test** (100 manchots qu'il n'a jamais vus).
 
-Écris ton hypothèse (cellule 📝), puis tes deux prédictions ; la vérification ne regarde que tes prédictions. Ensuite seulement, exécute l'**Expérience**.""",
+Écris ton hypothèse (cellule 📝), puis tes deux prédictions. La cellule **Expérience** ne tourne qu'une fois tes deux prédictions remplies : elle entraîne le mémoriseur, dessine ses deux accuracy en barres et compare chacune avec ta prédiction.""",
        given=r'''class Memorizer:
     """Learns by heart: a table (4 measures -> species). Unknown penguin: the most frequent species."""
 
@@ -461,19 +539,20 @@ b) sur le **jeu de test** (100 manchots qu'il n'a jamais vus).
         return np.array([self.table_.get(tuple(row), self.default_) for row in X.to_numpy()])''',
        todo=r'''prediction_1_14a = ...   # a) on the training set: "parfaite", "bonne", "moyenne" or "mauvaise"
 prediction_1_14b = ...   # b) on the test set''',
-       check=r'''wb.check("1.14a", prediction_1_14a)
-wb.check("1.14b", prediction_1_14b)''',
-       solution=r'''prediction_1_14a = "parfaite"
-prediction_1_14b = "mauvaise"''',
+       check=guarded(EXPERIMENT_14 + '''
+wb.check("1.14a", prediction_1_14a)
+wb.check("1.14b", prediction_1_14b)''', ["prediction_1_14a", "prediction_1_14b"],
+                     "⏳ Ex 1.14 : écris d'abord tes deux prédictions (prediction_1_14a et prediction_1_14b), puis relance cette cellule : l'expérience ne tourne qu'après.",
+                     measured={"prediction_1_14a": ("train_acc_14", "category_14(train_acc_14)", 'unit="%"'),
+                               "prediction_1_14b": ("test_acc_14", "category_14(test_acc_14)", 'unit="%"')}),
+       solution='''prediction_1_14a = "parfaite"
+prediction_1_14b = "mauvaise"
+''' + EXPERIMENT_14,
        record=r'''wb.record("1.14a", prediction_1_14a, mistakes={"chaque manchot d'entraînement est DANS la table : le mémoriseur ne peut pas se tromper sur eux": "bonne"})
 wb.record("1.14b", prediction_1_14b, mistakes={"un manchot du test a-t-il exactement les mêmes 4 mesures qu'un manchot appris ? Que répond alors le mémoriseur ?": "bonne",
                                                 "retrouver un manchot appris est facile ; mais les manchots du test sont nouveaux": "parfaite",
                                                 "regarde ce que le mémoriseur répond pour un manchot inconnu, et la part de cette espèce dans le test": "moyenne"})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", r'''memorizer = Memorizer().fit(X_train, y_train)
-print("accuracy on the training set:", accuracy(y_train, memorizer.predict(X_train)))
-print("accuracy on the test set:    ", accuracy(y_test, memorizer.predict(X_test)))'''),
-              ("md", "c) `n_seen` : combien de manchots du jeu de test figurent dans la table du mémoriseur (`tuple(row) in memorizer.table_`) ?  \n"
+       after=[("md", "c) `n_seen` : combien de manchots du jeu de test figurent dans la table du mémoriseur (`tuple(row) in memorizer.table_`) ?  \n"
                      "d) `default_species` : l'espèce qu'il répond alors pour eux. Compare l'accuracy sur le test avec la part de cette espèce dans `y_test`."),
               ("todo", r'''n_seen = ...            # c)
 default_species = ...   # d)'''),
@@ -571,14 +650,16 @@ wb.record("1.15c", worst_species, mistakes={"regarde les LIGNES du tableau (les 
 $$w \leftarrow w + \eta\,(y - \hat{y})\,x \qquad b \leftarrow b + \eta\,(y - \hat{y})$$
 où $\eta$ est le **learning rate**. Un passage complet sur les 50 échantillons est une **epoch**. Pour suivre l'entraînement, on calcule après chaque epoch la **loss** : l'erreur quadratique moyenne $L = \frac{1}{n}\sum_i (\hat{y}_i - y_i)^2$ sur tous les échantillons (0B, 101.1.3).
 
-Écris les quatre fonctions, puis vérifie :
-a) `mse(0, 0, x_line, y_line)` : la loss avant tout entraînement (3 décimales) ;
+Deux paliers. **Palier 1** : `predict_line` et `mse`, vérifiés par
+a) `mse(0, 0, x_line, y_line)` : la loss avant tout entraînement (3 décimales).
+
+**Palier 2** : `train_step` et `train_line`, vérifiés par
 b) `train_step(0.0, 0.0, x_line[0], y_line[0], 0.01)` : les nouveaux $(w, b)$ après **une seule** correction (4 décimales) ;
 c) $(w, b)$ après **une** epoch avec $\eta = 0{,}01$ (4 décimales) ;
 d) $(w, b)$ après **20** epochs avec $\eta = 0{,}01$ (3 décimales) ;
 e) la loss après ces 20 epochs (4 décimales).
 
-La vérification trace la droite après 0, 1 et 20 epochs, et la loss epoch par epoch. Les données ont été fabriquées avec $w = 2$ et $b = 1$, plus du bruit : retrouves-tu ces valeurs ?""",
+La vérification du palier 2 trace la droite après 0, 1 et 20 epochs, et la loss epoch par epoch. Les données ont été fabriquées avec $w = 2$ et $b = 1$, plus du bruit : retrouves-tu ces valeurs ?""",
        given=r'''X_line, y_line = wb.synth.make_linear(n=50, w=(2.0,), b=1.0, noise=0.5, seed=0)   # y ≈ 2x + 1 + noise
 x_line = X_line[:, 0]                                                              # a 1-D array of 50 numbers
 print(np.round(x_line[:3], 3), np.round(y_line[:3], 3))''',
@@ -589,10 +670,25 @@ print(np.round(x_line[:3], 3), np.round(y_line[:3], 3))''',
 
 def mse(w, b, x, y):
     """Mean squared error of the line (w, b) on the samples (x, y)."""
-    raise NotImplementedError("mse() is not written yet")
+    raise NotImplementedError("mse() is not written yet")''',
+       check=r'''with wb.attempt("1.16a"):
+    wb.check("1.16a", mse(0, 0, x_line, y_line))
+    verdict("1.16", np.allclose(predict_line(2.0, 1.0, np.array([0.0, 1.0, -1.5])), [1.0, 3.0, -2.0]),
+            "predict_line calcule bien w x + b, sur un tableau comme sur un nombre.",
+            "predict_line(2, 1, [0, 1, -1.5]) devrait donner [1, 3, -2].")''',
+       solution=r'''def predict_line(w, b, x):
+    """The prediction y_hat = w x + b (x can be a number or a NumPy array)."""
+    return w * x + b
 
 
-def train_step(w, b, x_i, y_i, eta):
+def mse(w, b, x, y):
+    """Mean squared error of the line (w, b) on the samples (x, y)."""
+    return float(np.mean((predict_line(w, b, x) - y) ** 2))
+
+
+print(mse(0, 0, x_line, y_line))''',
+       after=[("md", "**Palier 2 : la boucle.** Une correction par échantillon (`train_step`), puis les epochs (`train_line`)."),
+              ("todo", r'''def train_step(w, b, x_i, y_i, eta):
     """One correction on one sample (x_i, y_i): returns the new (w, b)."""
     raise NotImplementedError("train_step() is not written yet")
 
@@ -602,9 +698,8 @@ def train_line(x, y, eta, n_epochs):
 
     Returns (w, b, losses): losses[k] is the MSE after k epochs (losses[0]: before training).
     """
-    raise NotImplementedError("train_line() is not written yet")''',
-       check=r'''with wb.attempt("1.16"):
-    wb.check("1.16a", mse(0, 0, x_line, y_line))
+    raise NotImplementedError("train_line() is not written yet")'''),
+              ("check", r'''with wb.attempt("1.16"):
     wb.check("1.16b", list(train_step(0.0, 0.0, x_line[0], y_line[0], 0.01)))
     wb.check("1.16c", list(train_line(x_line, y_line, 0.01, 1)[:2]))
     w_16, b_16, losses_16 = train_line(x_line, y_line, 0.01, 20)
@@ -623,18 +718,8 @@ def train_line(x, y, eta, n_epochs):
     axes[1].plot(losses_16, marker="o")
     axes[1].set_xlabel("epoch")
     axes[1].set_ylabel("loss (MSE)")
-    plt.show()''',
-       solution=r'''def predict_line(w, b, x):
-    """The prediction y_hat = w x + b (x can be a number or a NumPy array)."""
-    return w * x + b
-
-
-def mse(w, b, x, y):
-    """Mean squared error of the line (w, b) on the samples (x, y)."""
-    return float(np.mean((predict_line(w, b, x) - y) ** 2))
-
-
-def train_step(w, b, x_i, y_i, eta):
+    plt.show()'''),
+              ("solution", r'''def train_step(w, b, x_i, y_i, eta):
     """One correction on one sample (x_i, y_i): returns the new (w, b)."""
     error = y_i - predict_line(w, b, x_i)
     return w + eta * error * x_i, b + eta * error
@@ -655,7 +740,7 @@ def train_line(x, y, eta, n_epochs):
 
 
 w_16, b_16, losses_16 = train_line(x_line, y_line, 0.01, 20)
-print(mse(0, 0, x_line, y_line), train_step(0.0, 0.0, x_line[0], y_line[0], 0.01))
+print(train_step(0.0, 0.0, x_line[0], y_line[0], 0.01))
 print(train_line(x_line, y_line, 0.01, 1)[:2], (w_16, b_16), losses_16[-1])
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
 axes[0].scatter(x_line, y_line, s=14, color="0.5")
@@ -667,13 +752,13 @@ axes[0].legend()
 axes[1].plot(losses_16, marker="o")
 axes[1].set_xlabel("epoch")
 axes[1].set_ylabel("loss (MSE)")
-plt.show()''',
-       record=r'''wb.record("1.16a", mse(0, 0, x_line, y_line), decimals=3)
+plt.show()'''),
+              ("record", r'''wb.record("1.16a", mse(0, 0, x_line, y_line), decimals=3)
 step_16 = train_step(0.0, 0.0, x_line[0], y_line[0], 0.01)
 wb.record("1.16b", list(step_16), decimals=4, mistakes={"le signe de l'erreur : c'est y − ŷ (la vraie valeur MOINS la prédiction)": [-v for v in step_16]})
 wb.record("1.16c", list(train_line(x_line, y_line, 0.01, 1)[:2]), decimals=4)
 wb.record("1.16d", [w_16, b_16], decimals=3)
-wb.record("1.16e", losses_16[-1], decimals=4)''',
+wb.record("1.16e", losses_16[-1], decimals=4)''')],
        note="Après une epoch, la droite est déjà proche ; après 20, $w \\approx 2{,}04$ et $b \\approx 1{,}01$ : pas "
             "exactement 2 et 1, car le bruit déplace un peu la meilleure droite. Remarque : quand la prédiction est "
             "juste, l'erreur vaut 0 et la correction aussi ; plus l'erreur est grande, plus on corrige. La règle "
@@ -738,7 +823,20 @@ for eta in ETAS_17:
                "son niveau final), mais elle reste au-dessus de celle de $\\eta = 0{,}01$ (0,25) : les grands pas font "
                "osciller la droite autour de la meilleure position sans jamais s'y poser. $\\eta = 0{,}01$ finit le plus bas.\n"
                "4. Il faut de grands pas au début pour avancer vite, et de petits pas à la fin pour se poser au "
-               "fond : réduire $\\eta$ au fil des epochs combine les deux (les plannings de learning rate du ch. 19).")],
+               "fond : réduire $\\eta$ au fil des epochs combine les deux (les plannings de learning rate du ch. 19)."),
+              ("md", "**🎛️ Manipulation (fournie, rien à écrire)** : le learning rate dans la main. Deux curseurs, "
+                     "$\\eta$ (échelle logarithmique) et le nombre d'epochs ; la droite et sa loss se redessinent "
+                     "avec **ton** `train_line`. Regarde à partir de quel $\\eta$ la droite cesse de se poser sur "
+                     "les points, puis à partir duquel elle part n'importe où (le titre passe en 💥) : la frontière "
+                     "entre « trop pressé » et « explosion » est étroite. Sans curseurs (notebook exécuté, GitHub), "
+                     "la cellule affiche quatre valeurs de $\\eta$ côte à côte."),
+              ("code", WIDGET_17),
+              ("md", "**🎛️ La même idée, épurée.** Sur la plus simple des loss, une parabole $L = \\tfrac{a}{2}x^2$, "
+                     "chaque pas multiplie l'écart au minimum par un seul nombre, $1 - \\eta a$ : entre 0 et 1 on "
+                     "glisse, entre −1 et 0 on oscille en convergeant, au-delà de −1 on diverge. Appuie sur "
+                     "« ▶ un pas » et change $\\eta$ ; tu démontreras ce facteur au ch. 5 et tu retrouveras cette "
+                     "manipulation au ch. 18."),
+              ("code", "from wb import widgets as wbw\n\nwbw.lr_explorer(\"1d\")\nplt.show()")],
        note="Le learning rate est un **hyperparamètre** : c'est toi qui le choisis, par essais successifs. Trop petit, "
             "l'entraînement traîne ; trop grand, il oscille ou diverge. Il n'existe pas de valeur universelle : elle "
             "dépend du modèle et des données (ici, de la taille des $x$)."),
@@ -797,26 +895,25 @@ wb.record("1.18e", gain_vs_expert)''',
 
 a) pour l'empereur ; b) pour le poussin.
 
-Écris ton hypothèse (cellule 📝), puis tes deux prédictions, et seulement ensuite l'**Expérience**.""",
+Écris ton hypothèse (cellule 📝), puis tes deux prédictions. La cellule **Expérience** ne tourne qu'ensuite : elle demande sa réponse à l'arbre, la compare à la tienne, et affiche `predict_proba`, la « confiance » de l'arbre pour chaque espèce (dans l'ordre de `tree.classes_`).""",
        given=r'''visitors = pd.DataFrame([[80.0, 22.0, 340.0, 30000.0],     # an emperor penguin (2 made-up measures)
                          [20.0, 9.0, 90.0, 900.0]],           # a tiny imaginary chick
                         columns=MEASURES, index=["emperor", "chick"])
 visitors''',
        todo=r'''prediction_1_19a = ...   # a) the emperor: "Adelie", "Chinstrap", "Gentoo" or "inconnu"
 prediction_1_19b = ...   # b) the chick''',
-       check=r'''wb.check("1.19a", prediction_1_19a)
-wb.check("1.19b", prediction_1_19b)''',
-       solution=r'''prediction_1_19a = "Chinstrap"   # flipper > 206.5, then bill depth > 17.65
-prediction_1_19b = "Adelie"      # flipper <= 206.5, then bill length <= 43.35''',
+       check=guarded(EXPERIMENT_19 + '''
+wb.check("1.19a", prediction_1_19a)
+wb.check("1.19b", prediction_1_19b)''', ["prediction_1_19a", "prediction_1_19b"],
+                     "⏳ Ex 1.19 : écris d'abord tes deux prédictions (prediction_1_19a et prediction_1_19b), puis relance cette cellule : l'expérience ne tourne qu'après.",
+                     measured={"prediction_1_19a": "answers_19[0]", "prediction_1_19b": "answers_19[1]"}),
+       solution='''prediction_1_19a = "Chinstrap"   # flipper > 206.5, then bill depth > 17.65
+prediction_1_19b = "Adelie"      # flipper <= 206.5, then bill length <= 43.35
+''' + EXPERIMENT_19,
        record=r'''wb.record("1.19a", prediction_1_19a, mistakes={"un classifieur ne peut répondre qu'avec les classes vues à l'entraînement": "inconnu",
                                                 "suis les règles jusqu'au bout : après la nageoire, l'arbre pose une seconde question": "Gentoo"})
 wb.record("1.19b", prediction_1_19b, mistakes={"un classifieur ne peut répondre qu'avec les classes vues à l'entraînement": "inconnu"})''',
-       after=[("md", "**Expérience** : exécute la cellule. `predict_proba` donne, pour chaque visiteur, la « confiance » "
-                     "de l'arbre pour chaque espèce (dans l'ordre de `tree.classes_`)."),
-              ("code", r'''print(tree.predict(visitors))
-print(tree.classes_)
-print(tree.predict_proba(visitors).round(3))'''),
-              ("md", "c) `proba_emperor` : la probabilité que l'arbre donne à sa réponse pour l'empereur (2 décimales)."),
+       after=[("md", "c) `proba_emperor` : la probabilité que l'arbre donne à sa réponse pour l'empereur (2 décimales)."),
               ("todo", r'''proba_emperor = ...   # c)'''),
               ("check", r'''wb.check("1.19c", proba_emperor)'''),
               ("solution", r'''proba_emperor = float(tree.predict_proba(visitors)[0].max())
@@ -863,7 +960,16 @@ def train_and_evaluate_20():
             "n'a pas été entraîné sur features_20.")
     verdict("1.20", 0 < accuracy_fixed < 1,
             "un score réaliste, mesuré sur des manchots jamais vus.",
-            "l'accuracy attendue est une proportion entre 0 et 1, et un score de 1 (100 %) cache encore une erreur.")''',
+            "l'accuracy attendue est une proportion entre 0 et 1, et un score de 1 (100 %) cache encore une erreur.")
+    # The leak, made visible: how much each feature weighs in the colleague's tree and in yours
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), sharey=True)
+    for ax, model, names, title in [(axes[0], model_20, FEATURES_20, "the colleague's tree"),
+                                    (axes[1], model_fixed, used_20, "your tree")]:
+        ax.barh(names, model.feature_importances_, color=wb.plot.ROLE["data"])
+        ax.set_xlim(0, 1.05)
+        ax.set_xlabel("feature importance (share of the decisions)")
+        ax.set_title(title)
+    plt.show()''',
        solution=r'''features_20 = MEASURES          # species_code is the label in disguise: it must go
 
 
@@ -875,7 +981,15 @@ def train_and_evaluate_20():
 
 
 model_fixed, accuracy_fixed = train_and_evaluate_20()
-print(model_fixed.tree_.n_node_samples[0], list(model_fixed.feature_names_in_), accuracy_fixed)''',
+print(model_fixed.tree_.n_node_samples[0], list(model_fixed.feature_names_in_), accuracy_fixed)
+fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), sharey=True)
+for ax, model, names, title in [(axes[0], model_20, FEATURES_20, "the colleague's tree"),
+                                (axes[1], model_fixed, features_20, "the fixed tree")]:
+    ax.barh(names, model.feature_importances_, color=wb.plot.ROLE["data"])
+    ax.set_xlim(0, 1.05)
+    ax.set_xlabel("feature importance (share of the decisions)")
+    ax.set_title(title)
+plt.show()''',
        after=[("todo_md", "📝 **Mes réponses** (1.20) : …"),
               ("solution_md", "**Réponses (1.20)** : 1. **Fuite du label** : `species_code` n'est que l'espèce écrite "
                "en chiffres ; l'arbre n'a qu'à la lire. 2. **Test vu à l'entraînement** : `fit` reçoit les 333 "
@@ -1240,16 +1354,19 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 1.1 à 1.4 | vérifier tes exercices papier ✏️ | ✏️ | ★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {ex.title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 1.1 à 1.4 | vérifier tes exercices papier ✏️ (en fin de notebook) | ✏️ | ★ | |")
     if kind == "exercise":
         title = "# 1 · Introduction au machine learning et au deep learning — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
+        how = ("Chaque exercice de code : un énoncé, une cellule à "
                "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
-               "(`wb.check`, ou des ✅/❌ pour les expériences). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
+               "(`wb.check`, ou des ✅/❌ pour les expériences). Ton premier ✅ arrive à l'exercice 1.9, en dix "
+               "minutes ; la partie 0, en fin de notebook, vérifie tes exercices papier quand tu les as faits. "
+               "Deux cellules 🎛️ (après 1.17) sont des manipulations fournies : rien à écrire, des curseurs à "
+               "bouger. « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « pourquoi ? » qui n'ont pas de cellule 📝 se notent dans la section "
                "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch01_introduction/03_notebook.ipynb`, créée par "
@@ -1296,9 +1413,9 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += paper_cells(kind)
     cells += footer_cells(kind)
     return cells
 

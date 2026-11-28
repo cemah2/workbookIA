@@ -5,6 +5,13 @@
 
 Writes small PNG files into chapitres/ch00b_maths/figures/. Every figure is
 computed (never copied from the book) and uses the workbook style.
+
+Session 80 (V2, A1-16/18/21): three animations written with ``wb.anim`` (deterministic, with their PNG twins):
+``anim_produit_matriciel.gif`` (a row of A × a column of B → one cell of AB, four cells, then the formula),
+``anim_somme_chemins.gif`` (a « dx » ball that splits, is multiplied along each edge and whose two copies
+add up in z : 8 + 3 = 11) and ``anim_secante_tangente.gif`` (the secant of x² at a = 1 turns into the tangent
+as h → 0). Two Anki images (``anki_gradient.png``, ``anki_chemins.png``) for the « image » flashcards.
+None of them uses the numbers of an exercise of the chapter.
 """
 
 from __future__ import annotations
@@ -17,32 +24,19 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from wb import anim  # noqa: E402
+from wb import figures as wbf  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch00b_maths" / "figures"
 C = wbplot.CATEGORICAL
-DPI = 110
-
-
-def french_number(value: float, _pos=None) -> str:
-    """Tick label with a French decimal comma and a true minus sign: 0,5 and −2."""
-    return f"{value:g}".replace(".", ",").replace("-", "\u2212")
-
-
-def save(fig, name: str) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for ax in fig.axes:  # decimal commas on every linear axis (log axes keep their powers of 10)
-        for axis in (ax.xaxis, ax.yaxis):
-            if axis.get_scale() == "linear":
-                axis.set_major_formatter(FuncFormatter(french_number))
-    fig.savefig(OUT / name, dpi=DPI, bbox_inches="tight")
-    plt.close(fig)
-    print(f"  {name}")
+INK, MUTED = wbplot.TEXT, wbplot.TEXT_MUTED
+save = wbf.saver(OUT)
+fr = wbf.fr
 
 
 def axes_through_origin(ax) -> None:
@@ -355,12 +349,290 @@ def fig_law_of_large_numbers() -> None:
     save(fig, "grands_nombres.png")
 
 
+# =====================================================================================================
+# Animations (wb.anim) — session 80, V2
+# =====================================================================================================
+MM_A = np.array([[1, 2, 0], [3, 1, 2]])            # (2, 3)
+MM_B = np.array([[2, 1], [0, 3], [1, 2]])          # (3, 2)
+MM_AB = MM_A @ MM_B                                # [[2, 7], [8, 10]]
+
+
+def _cell_text(ax, x, y, text, *, color=INK, bold=False, size=13):
+    ax.text(x, y, text, ha="center", va="center", fontsize=size, color=color,
+            fontweight="bold" if bold else "normal")
+
+
+def anim_matmul() -> anim.GifInfo:
+    """Row i of A (blue) × column j of B (orange) → cell (i, j) of AB (green), one product after the other."""
+    cw, ch = 1.0, 0.72                              # cell width and height (data units)
+    ax_x, ax_y = 1.2, 1.25                          # bottom-left corner of A
+    b_x, b_y = 5.2, 3.35                            # bottom-left corner of B
+    ab_x, ab_y = 5.2, 1.25                          # bottom-left corner of AB
+    cells = [(0, 0), (0, 1), (1, 0), (1, 1)]
+    # one frame per product (k = 0, 1, 2) and one for the sum, for each cell, then a final frame
+    frames = [(c, k) for c in cells for k in range(4)] + [(None, None)]
+
+    def grid(ax, x0, y0, rows, cols, values, label, *, face, done=None, bold_row=None, bold_col=None,
+             active_k=None, orient="row"):
+        for r in range(rows):
+            for c in range(cols):
+                x, y = x0 + c * cw, y0 + (rows - 1 - r) * ch
+                lit = (orient == "row" and bold_row == r) or (orient == "col" and bold_col == c)
+                strong = lit and active_k is not None and ((orient == "row" and c == active_k)
+                                                            or (orient == "col" and r == active_k))
+                shown = done is None or done[r, c]
+                fc = face if lit else "white"
+                ax.add_patch(plt.Rectangle((x, y), cw, ch, facecolor=fc, alpha=0.9 if strong else (0.35 if lit else 1),
+                                           edgecolor=MUTED, lw=1))
+                if shown:
+                    _cell_text(ax, x + cw / 2, y + ch / 2, str(int(values[r, c])),
+                               color=INK if (strong or not lit) else INK, bold=strong, size=14 if strong else 13)
+        ax.text(x0 + cols * cw / 2, y0 - 0.22, label, ha="center", va="top", fontsize=10.5, color=MUTED)
+
+    def draw(ax, t):
+        cell, k = frames[t]
+        final = cell is None
+        if final:                                   # the last frame keeps the last cell lit: it is the still PNG
+            cell, k = cells[-1], 3
+        ax.set_xlim(0, 10)
+        ax.set_ylim(-0.3, 6.5)
+        ax.axis("off")
+        ax.set_title("Produit matriciel : une case de AB = une ligne de A · une colonne de B", fontsize=11)
+        done = np.zeros((2, 2), dtype=bool)
+        for c in cells:
+            if cells.index(c) < cells.index(cell) or (c == cell and k == 3):
+                done[c] = True
+        i, j = cell
+        active = k if k < 3 else None
+        grid(ax, ax_x, ax_y, 2, 3, MM_A, "A, forme (2, 3)", face=C[0], bold_row=i, active_k=active, orient="row")
+        grid(ax, b_x, b_y, 3, 2, MM_B, "", face=C[1], bold_col=j, active_k=active, orient="col")
+        ax.text(b_x + 2 * cw + 0.2, b_y + 1.5 * ch, "B, forme (3, 2)", ha="left", va="center", fontsize=10.5, color=MUTED)
+        grid(ax, ab_x, ab_y, 2, 2, MM_AB, "AB, forme (2, 2)", face=C[2], done=done, bold_row=None, orient="row")
+        # the target cell: green frame, the number drops in at k == 3
+        x, y = ab_x + j * cw, ab_y + (1 - i) * ch
+        ax.add_patch(plt.Rectangle((x, y), cw, ch, facecolor=C[2] if k == 3 else "none",
+                                   alpha=0.35 if k == 3 else 1, edgecolor=C[2], lw=2.5))
+        parts = [f"{MM_A[i, kk]}×{MM_B[kk, j]}" for kk in range(min(k, 2) + 1)]
+        line = f"case ({i + 1}, {j + 1}) : " + " + ".join(parts) + (f" = {MM_AB[i, j]}" if k == 3 else "")
+        ax.text(0.5, 0.5, line, fontsize=12.5, family="monospace", color=INK, va="center")
+        if not final:
+            ax.text(0.5, 6.15, f"ligne {i + 1} de A", color=C[0], fontsize=11, fontweight="bold", va="center")
+            ax.text(2.6, 6.15, f"× colonne {j + 1} de B", color=C[1], fontsize=11, fontweight="bold", va="center")
+            ax.text(5.4, 6.15, f"→ case ({i + 1}, {j + 1}) de AB", color=C[2], fontsize=11, fontweight="bold",
+                    va="center")
+        else:
+            ax.text(0.5, 6.15, "(2, 3) × (3, 2) → (2, 2) : les dimensions intérieures (3) s'annulent",
+                    fontsize=11, fontweight="bold", va="center", color=INK)
+            ax.text(0.5, -0.15, r"$(\mathbf{A}\mathbf{B})_{ij} = \sum_{k} A_{ik}\,B_{kj}$   :  ligne i de A · colonne j de B",
+                    fontsize=12, color=INK, va="center")
+        ax.text(9.8, 0.5, f"{int(done.sum())}/4", fontsize=10, family="monospace", color=MUTED, va="center",
+                ha="right")
+
+    return anim.gif(OUT / "anim_produit_matriciel.gif", draw, frames=len(frames), fps=3, hold_last=2.0,
+                    size=(700, 440))
+
+
+# ----------------------------------------------------------------------------------------------- chemins
+CH_NODES = {"x": (1.0, 2.0), "u": (4.0, 3.3), "v": (4.0, 0.7), "z": (7.0, 2.0)}
+# z = u·v with u = x², v = 3x + 1, at x = 1: u = 1, v = 4 ; du/dx = 2, dv/dx = 3, ∂z/∂u = v = 4, ∂z/∂v = u = 1
+CH_EDGES = [("x", "u", "du/dx = 2", 2, C[0]), ("x", "v", "dv/dx = 3", 3, C[1]),
+            ("u", "z", "∂z/∂u = v = 4", 4, C[0]), ("v", "z", "∂z/∂v = u = 1", 1, C[1])]
+
+
+def _lerp(p, q, s):
+    return (p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s)
+
+
+def anim_chain_paths() -> anim.GifInfo:
+    """A « dx » ball leaves x, splits, is multiplied by the derivative written on each edge, and the two
+    copies add up in z: 8 + 3 = 11 (one term per path, a product along each path)."""
+    n_move = 5
+    # phases: 0-1 ball at x ; 2-6 x→u and x→v ; 7-8 hold ; 9-13 u→z, v→z ; 14-15 hold ; 16-19 sum
+    total = 20
+
+    def ball(ax, pos, text, color, size=0.34):
+        ax.add_patch(plt.Circle(pos, size, facecolor=color, edgecolor="white", lw=1.5, zorder=5))
+        ax.text(pos[0], pos[1], text, ha="center", va="center", fontsize=10, color="white",
+                fontweight="bold", zorder=6)
+
+    def draw(ax, t):
+        ax.set_xlim(-0.2, 9.6)
+        ax.set_ylim(-0.9, 4.3)
+        ax.axis("off")
+        ax.set_title("Somme sur les chemins : z = u·v, u = x², v = 3x + 1, en x = 1", fontsize=11)
+        for name, (x, y) in CH_NODES.items():
+            ax.add_patch(plt.Circle((x, y), 0.4, facecolor=wbplot.SURFACE, edgecolor=MUTED, lw=1.8, zorder=3))
+            ax.text(x, y, name, ha="center", va="center", fontsize=15, zorder=4)
+        for a, b, label, _, color in CH_EDGES:
+            (x0, y0), (x1, y1) = CH_NODES[a], CH_NODES[b]
+            d = np.array([x1 - x0, y1 - y0])
+            d = d / np.linalg.norm(d) * 0.45
+            ax.annotate("", xy=(x1 - d[0], y1 - d[1]), xytext=(x0 + d[0], y0 + d[1]),
+                        arrowprops=dict(arrowstyle="->", color=color, lw=2), zorder=2)
+            above = (y0 + y1) / 2 > 2.0
+            ax.text((x0 + x1) / 2, (y0 + y1) / 2 + (0.6 if above else -0.7), label, color=color,
+                    ha="center", fontsize=10.5)
+        stop = 0.78                                  # the balls stop just before a node, which stays readable
+        near_u, near_v = _lerp(CH_NODES["x"], CH_NODES["u"], stop), _lerp(CH_NODES["x"], CH_NODES["v"], stop)
+        near_z_top, near_z_bot = (6.25, 2.55), (6.25, 1.45)
+        line = ""
+        if t <= 1:
+            ball(ax, CH_NODES["x"], "dx", MUTED)
+            line = "une petite variation dx part de x"
+        elif t <= 6:
+            s = (t - 1) / n_move * stop
+            ball(ax, _lerp(CH_NODES["x"], CH_NODES["u"], s), "dx·2", C[0])
+            ball(ax, _lerp(CH_NODES["x"], CH_NODES["v"], s), "dx·3", C[1])
+            line = "elle se dédouble : un chemin par u, un chemin par v"
+        elif t <= 8:
+            ball(ax, near_u, "2", C[0])
+            ball(ax, near_v, "3", C[1])
+            line = "arrivée en u : dx × 2 = 2  ·  en v : dx × 3 = 3"
+        elif t <= 13:
+            s = (t - 8) / n_move
+            ball(ax, _lerp(near_u, near_z_top, s), "2·4", C[0])
+            ball(ax, _lerp(near_v, near_z_bot, s), "3·1", C[1])
+            line = "chaque copie est multipliée par la dérivée de son arête"
+        elif t <= 15:
+            ball(ax, near_z_top, "8", C[0])
+            ball(ax, near_z_bot, "3", C[1])
+            line = "arrivée en z : 2 × 4 = 8 par le haut, 3 × 1 = 3 par le bas"
+        else:
+            ball(ax, (6.25, 2.0), "11", C[2], size=0.42)
+            line = "elles s'additionnent : dz/dx = 8 + 3 = 11"
+            ax.text(7.55, 2.0, "dz/dx = 4×2 + 1×3\n      = 8 + 3 = 11", fontsize=11, fontweight="bold",
+                    color=C[2], va="center", family="monospace")
+        ax.text(4.0, -0.65, line, ha="center", fontsize=11, color=INK, family="monospace")
+        ax.text(0.0, 4.1, "un terme par chemin, un produit le long de chaque chemin", fontsize=10, color=MUTED,
+                va="top")
+
+    return anim.gif(OUT / "anim_somme_chemins.gif", draw, frames=total, fps=4, hold_last=2.5, size=(700, 400))
+
+
+# ------------------------------------------------------------------------------------------------- sécante
+SEC_H = [2.0, 1.5, 1.0, 0.7, 0.5, 0.3, 0.2, 0.1, 0.05, 0.02, 0.01]
+
+
+def anim_secant() -> anim.GifInfo:
+    """The secant of x² between a = 1 and a + h turns into the tangent as h shrinks: slope 3 → 2,5 → … → 2."""
+    f = lambda x: x ** 2  # noqa: E731
+    a = 1.0
+    xs = np.linspace(-0.6, 3.4, 300)
+    frames = len(SEC_H) + 1
+
+    def draw(ax, t):
+        ax.set_xlim(-0.6, 3.4)
+        ax.set_ylim(-1, 9.5)
+        ax.set_xlabel("x")
+        ax.plot(xs, f(xs), color=MUTED, lw=1.8)
+        ax.plot([a], [f(a)], "o", color=C[0], ms=9, zorder=5)
+        ax.text(a - 0.08, f(a) + 0.45, "a = 1", color=C[0], fontsize=10, ha="right")
+        if t < len(SEC_H):
+            h = SEC_H[t]
+            slope = (f(a + h) - f(a)) / h
+            ax.plot(xs, f(a) + slope * (xs - a), "--", color=C[1], lw=1.8)
+            ax.plot([a + h], [f(a + h)], "o", color=C[1], ms=8, zorder=5)
+            ax.plot([a, a + h], [f(a), f(a)], color=C[1], lw=1, alpha=0.7)
+            ax.plot([a + h, a + h], [f(a), f(a + h)], color=C[1], lw=1, alpha=0.7)
+            ax.text(a + h / 2, f(a) - 0.5, "h", color=C[1], fontsize=10, ha="center")
+            ax.set_title(f"La sécante entre a et a + h, h = {fr(h, 2)}", fontsize=11)
+            ax.text(0.03, 0.96, f"h     = {fr(h, 2)}\npente = (f(a+h) − f(a)) / h = {fr(slope, 2)}",
+                    transform=ax.transAxes, va="top", family="monospace", fontsize=10.5, color=INK)
+        else:
+            ax.plot(xs, f(a) + 2 * (xs - a), color=C[0], lw=2.2)
+            ax.set_title("h → 0 : la sécante devient la tangente", fontsize=11)
+            ax.text(0.03, 0.96, "h     → 0\npente → 2 = f′(1)", transform=ax.transAxes, va="top",
+                    family="monospace", fontsize=10.5, color=C[0], fontweight="bold")
+            ax.text(0.03, 0.80, "h = 1 : pente 3  ·  h = 0,5 : 2,5  ·  h = 0,1 : 2,1  ·  h = 0,01 : 2,01",
+                    transform=ax.transAxes, va="top", fontsize=9.5, color=MUTED)
+
+    return anim.gif(OUT / "anim_secante_tangente.gif", draw, frames=frames, fps=3, hold_last=2.0, size=(640, 400))
+
+
+# =====================================================================================================
+# Anki images (flashcards « image »)
+# =====================================================================================================
+def fig_map() -> None:
+    """The map of the chapter: seven sections, each with the ML gesture it prepares (first image of the sheet)."""
+    rows = [("101.1 · Nombres, Σ et Π, suites qᵏ", "la loss est une moyenne ; qᵏ : un gradient qui fond ou explose"),
+            ("101.2 · exp, log, sigmoïde", "les log-probabilités ; un score devient une probabilité"),
+            ("101.3 · Vecteurs, produit scalaire", "un neurone calcule w · x + b ; la similarité cosinus"),
+            ("101.4 · Matrices et formes", "une couche calcule Z = XW + b ; (m, n)(n, p) → (m, p)"),
+            ("101.5 · Dérivées, règle de la chaîne", "dL/dw : de combien corriger un poids"),
+            ("101.6 · Gradient, chemins", "la descente de gradient ; la rétropropagation (ch. 18)"),
+            ("101.7 · Probabilités, espérance", "une accuracy est une fréquence ; la loss, une espérance")]
+    fig, ax = plt.subplots(figsize=(9.6, 4.4))
+    ax.axis("off")
+    n = len(rows)
+    for k, (title, use) in enumerate(rows):
+        y = n - 1 - k
+        ax.add_patch(plt.Rectangle((0, y + 0.12), 4.6, 0.76, facecolor=wbplot.SEQUENTIAL[0], edgecolor=C[0], lw=1.4))
+        ax.text(0.15, y + 0.5, title, ha="left", va="center", fontsize=10.5, color=INK)
+        ax.annotate("", xy=(5.15, y + 0.5), xytext=(4.65, y + 0.5), arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.4))
+        ax.text(5.25, y + 0.5, use, ha="left", va="center", fontsize=10, color=C[1])
+        if k < n - 1:
+                ax.text(0.15, n + 0.55, "Au lycée", fontsize=11, fontweight="bold", color=C[0], va="center")
+    ax.text(5.25, n + 0.55, "Dans le workbook", fontsize=11, fontweight="bold", color=C[1], va="center")
+    ax.set_xlim(-0.1, 11.4)
+    ax.set_ylim(0, n + 0.9)
+    save(fig, "carte_chapitre.png")
+
+
+def fig_anki_gradient() -> None:
+    """Level lines of a bowl, a point and three arrows A, B, C: which one is −∇f ? (B, perpendicular, inward)."""
+    f = lambda x, y: x ** 2 + 3 * y ** 2  # noqa: E731
+    xs, ys = np.meshgrid(np.linspace(-3, 3, 200), np.linspace(-2, 2, 200))
+    fig, ax = plt.subplots(figsize=(4.6, 3.4))
+    ax.contour(xs, ys, f(xs, ys), levels=[1, 3, 6, 10], colors=[MUTED], linewidths=1)
+    p = np.array([2.0, 1.0])
+    g = np.array([2 * p[0], 6 * p[1]])
+    g = g / np.linalg.norm(g)
+    arrows = {"A": g, "B": -g, "C": np.array([-g[1], g[0]])}
+    for name, d in arrows.items():
+        ax.annotate("", xy=p + 0.9 * d, xytext=p, arrowprops=dict(arrowstyle="->", color=C[1], lw=2))
+        ax.text(*(p + 1.12 * d), name, color=C[1], fontsize=12, fontweight="bold", ha="center", va="center")
+    ax.plot(*p, "o", color=INK, ms=6)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    fig.tight_layout()
+    save(fig, "anki_gradient.png")
+
+
+def fig_anki_chain() -> None:
+    """The graph x → u, v → z with the derivatives on the edges: what is dz/dx ? (3·2 + 5·4 = 26)."""
+    fig, ax = plt.subplots(figsize=(4.8, 2.6))
+    ax.axis("off")
+    nodes = {"x": (0.5, 1.0), "u": (2.5, 1.8), "v": (2.5, 0.2), "z": (4.5, 1.0)}
+    for name, (x, y) in nodes.items():
+        ax.add_patch(plt.Circle((x, y), 0.26, facecolor=wbplot.SURFACE, edgecolor=MUTED, lw=1.6))
+        ax.text(x, y, name, ha="center", va="center", fontsize=13)
+    edges = [("x", "u", "2", C[0]), ("x", "v", "4", C[1]), ("u", "z", "3", C[0]), ("v", "z", "5", C[1])]
+    for a, b, label, color in edges:
+        (x0, y0), (x1, y1) = nodes[a], nodes[b]
+        d = np.array([x1 - x0, y1 - y0])
+        d = d / np.linalg.norm(d) * 0.3
+        ax.annotate("", xy=(x1 - d[0], y1 - d[1]), xytext=(x0 + d[0], y0 + d[1]),
+                    arrowprops=dict(arrowstyle="->", color=color, lw=1.8))
+        above = (y0 + y1) / 2 > 1.0
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2 + (0.22 if above else -0.3), label, color=color, ha="center",
+                fontsize=12, fontweight="bold")
+    ax.text(2.5, -0.55, "dérivée locale écrite sur chaque flèche", ha="center", fontsize=9.5, color=MUTED)
+    ax.set_xlim(0, 5.1)
+    ax.set_ylim(-0.7, 2.3)
+    save(fig, "anki_chemins.png")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures of chapter 0B -> {OUT.relative_to(ROOT)}")
     for draw in [fig_functions, fig_geometric, fig_exp_log, fig_moving_average, fig_cosine, fig_vectors,
-                 fig_dot_product, fig_matmul, fig_tangent, fig_extremum, fig_contour, fig_chain_graph, fig_law_of_large_numbers]:
+                 fig_dot_product, fig_matmul, fig_tangent, fig_extremum, fig_contour, fig_chain_graph,
+                 fig_law_of_large_numbers, fig_map, fig_anki_gradient, fig_anki_chain]:
         draw()
+    print("Animations (wb.anim) :")
+    for make in [anim_matmul, anim_chain_paths, anim_secant]:
+        make()
     return 0
 
 

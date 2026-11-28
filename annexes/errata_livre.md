@@ -7,7 +7,7 @@
 ## Sommaire
 
 - [Chapitre 1 — Introduction au machine learning et au deep learning](#ch1) (0)
-- [Chapitre 2 — Hasard et statistiques de base](#ch2) (4)
+- [Chapitre 2 — Hasard et statistiques de base](#ch2) (6)
 - [Chapitre 3 — Probabilités et mesure de la qualité](#ch3) (2)
 - [Chapitre 4 — Règle de Bayes](#ch4) (3)
 - [Chapitre 5 — Courbes et surfaces](#ch5) (4)
@@ -52,6 +52,8 @@ Aucune coquille relevée pour l'instant.
 | §2.2 | Le livre présente une variable aléatoire comme une procédure qui reçoit une distribution et renvoie une valeur tirée selon elle (§2.2). | C'est le point de vue du programmeur : une fonction de tirage. En mathématiques, une variable aléatoire est une fonction qui associe un nombre à chaque issue possible ; la distribution est sa loi, pas son entrée. Les deux visions se rejoignent en pratique : on choisit une loi, puis on tire des valeurs. | ch. 2, « Variable aléatoire, tirage, loi discrète et densité » |
 | §2.3.2 | Le livre présente l'écart-type d'une normale comme la demi-largeur de la bande centrale qui contient 68 % de l'aire (§2.3.2). | C'est une **propriété** de la loi normale, pas une définition. L'écart-type se définit pour n'importe quelle loi comme la racine de la variance (0B, 101.7.4, et ci-dessous) ; pour une loi uniforme sur $[0, 1]$, par exemple, $\sigma \approx 0{,}289$ et la bande de ± 1 écart-type ne contient que 57,7 % des tirages. | ch. 2, « 2.3.2 · La loi normale » |
 | §2.8.1 | Le livre présente la covariance à partir de la façon dont $y$ change quand on passe d'un point au **suivant**, de gauche à droite (§2.8.1). | La définition compare pourtant chaque point au **centre** du nuage $(\bar{x}, \bar{y})$, pas à son voisin : dans un nuage croissant mais bruité, $y$ monte ou descend au hasard d'un point au suivant, et la covariance est pourtant nettement positive. | ch. 2, « 2.8.1 · La covariance » |
+| §2.8.2 | Après des points en arc de cercle de covariance nulle (figure 2.24), le livre affirme qu'une corrélation nulle signifie qu'on ne peut rien prédire, et appelle « corrélation non linéaire » toute valeur de $r$ autre que ±1. | Une corrélation nulle veut dire « aucun lien **en ligne droite** » : sur l'arc de cercle ou sur une parabole, $y$ se prédit très bien à partir de $x$. Le $r$ de Pearson mesure la part linéaire du lien ; $\lvert r \rvert < 1$ dit seulement que les points ne sont pas tous alignés. | ch. 2, « 2.8.2 · La corrélation », ⚠️ « deux contresens » |
+| §2.9 | Pour le quartet d'Anscombe, le livre donne des écarts-types de 3,16 pour $x$ et 1,94 pour $y$ ; les tableaux habituels donnent des variances de 11 et 4,125. | Ce n'est pas une contradiction : $\sqrt{11} \approx 3{,}32$ et $\sqrt{4{,}125} \approx 2{,}03$ avec $n - 1$ ; 3,16 et 1,94 sont les écarts-types avec le diviseur $n$ ($\sqrt{10}$ et $\sqrt{3{,}75}$). Encore la question de ddof (📄 2.12). | ch. 2, « 2.9 · Le quartet d'Anscombe » |
 
 <a id="ch3"></a>
 

@@ -550,7 +550,7 @@
   {
    "id": "2.R2",
    "type": "🔁",
-   "title": "NumPy : moyenne par colonne avec axis",
+   "title": "NumPy et pandas : axis, et le piège de ddof",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -1117,7 +1117,9 @@
     "maths",
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "la malédiction de la dimension revient au ch. 7 et au ch. 13 ; rien ne l'attend avant"
   },
   {
    "id": "2.26",

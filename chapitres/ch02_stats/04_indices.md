@@ -246,21 +246,21 @@ Tâche 1 : pour chaque manchot d'entraînement, on connaît son espèce (le labe
 
 </details>
 
-### 2.R2 — 0A : NumPy, moyenne par colonne avec `axis`
+### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de ddof
 
 <details><summary>Indice 1</summary>
 
-`axis=0` fait « disparaître » l'axe des lignes : on moyenne **verticalement**, une valeur par colonne.
+`axis=0` fait « disparaître » l'axe des lignes : on moyenne **verticalement**, une valeur par colonne ; pandas réduit les colonnes par défaut. Pour la question 4, relis l'encadré 🕰️ « diviser par n ou par n − 1 » de la fiche : NumPy et pandas n'ont pas le même `ddof` par défaut.
 
 </details>
 <details><summary>Indice 2</summary>
 
-La forme de `X` est (nombre de lignes, nombre de colonnes). `axis=0` donne un résultat de la longueur d'une ligne, `axis=1` un résultat de la longueur d'une colonne ; sans `axis`, toutes les valeurs sont moyennées ensemble.
+La forme de `X` est (nombre de lignes, nombre de colonnes). `axis=0` donne un résultat de la longueur d'une ligne, `axis=1` un résultat de la longueur d'une colonne. Pour l'écart-type de la première colonne : la moyenne de 1, 2, 6, les trois écarts, la somme de leurs carrés, puis une division par $n$ d'un côté et par $n - 1$ de l'autre, et la racine.
 
 </details>
 <details><summary>Indice 3</summary>
 
-`X.shape` vaut `(3, 2)` ; `X.mean(axis=0)` donne 2 valeurs (la moyenne de 1, 2, 6, puis celle de 10, 20, 60) ; `X.mean(axis=1)` donne 3 valeurs ; `X.mean()` divise la somme 99 par 6.
+`X.shape` vaut `(3, 2)` ; `X.mean(axis=0)` donne 2 valeurs (la moyenne de 1, 2, 6, puis celle de 10, 20, 60), et `df.mean()` les mêmes, étiquetées 0 et 1 ; `X.mean(axis=1)` donne 3 valeurs. Question 4 : la somme des carrés des écarts de la première colonne vaut 14 ; divise-la par 3 puis par 2, prends les racines, et attribue chacune à NumPy ou à pandas.
 
 </details>
 

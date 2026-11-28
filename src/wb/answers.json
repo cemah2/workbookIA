@@ -5806,6 +5806,9 @@
       "source": "chapitres/ch01_introduction/05_solutions.ipynb"
     },
     "1.1b": {
+      "alt_coarse": [
+        "416015ef88d69781678192f46d49ba6c00d616e77e44157728fb8d71958b55f2"
+      ],
       "decimals": 2,
       "hash": "7d752a6206db15772fafb1fcec6ee215e2c4fa009930b814f19e96151fff8e7d",
       "hash_coarse": "d3bd852b876e0fabfcbb44fd3735153b98c0d9edbb68bbc56edbd5bf01fdcc7b",

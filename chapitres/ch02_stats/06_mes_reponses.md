@@ -123,7 +123,7 @@
 - 3 :
 - 4 :
 
-### 2.R2 — 0A : NumPy, moyenne par colonne avec `axis`
+### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de ddof
 
 - 1 :
 - 2 :

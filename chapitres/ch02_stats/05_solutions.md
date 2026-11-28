@@ -55,8 +55,8 @@
 ### 2.R1 — Ch. 1 : supervisé ou non supervisé, quatre tâches sur Penguins
 1. Supervisé, **classification** (l'espèce est une catégorie). 2. Supervisé, **régression** (la masse est une quantité). 3. Non supervisé, **clustering**. 4. Non supervisé, **réduction de dimension**.
 
-### 2.R2 — 0A : NumPy, moyenne par colonne avec `axis`
-1. `(3, 2)`. 2. `array([ 3., 30.])` : une moyenne par colonne. 3. `array([ 5.5, 11. , 33. ])` : une moyenne par ligne. 4. `np.float64(16.5)` : $\frac{99}{6}$. 5. `axis=0` : on « écrase » l'axe des échantillons, il reste une valeur par feature.
+### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de ddof
+1. `(3, 2)`. 2. `array([ 3., 30.])` : une moyenne par colonne ; `df.mean()` donne les mêmes valeurs, dans une `Series` indexée par les noms des colonnes (0 et 1). 3. `array([ 5.5, 11. , 33. ])` : une moyenne par ligne. 4. **Non.** Première colonne : moyenne 3, écarts −2, −1, 3, somme des carrés 14. NumPy divise par $n$ (`ddof=0`) : $\sqrt{14/3} \approx$ **2,16** ; pandas divise par $n - 1$ (`ddof=1`) : $\sqrt{14/2} \approx$ **2,65**. Même donnée, deux « écarts-types » : précise toujours `ddof` (fiche, 🕰️ ; le 🐛 2.29 en fait un cas d'école). 5. `axis=0` : on « écrase » l'axe des échantillons, il reste une valeur par feature.
 
 ### 2.R3 — 0B : espérance et variance d'un dé équilibré
 1. $\mathbb{E}[X] = \frac{1 + 2 + \ldots + 8}{8} = \frac{36}{8} = $ **4,5**. 2. $\mathbb{E}[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36 + 49 + 64}{8} = \frac{204}{8} = $ **25,5**. 3. $\mathrm{Var}(X) = 25{,}5 - 4{,}5^2 = $ **5,25** et $\sigma = \sqrt{5{,}25} \approx$ **2,29**. 4. $4{,}5 + 4{,}5 = $ **9** (l'espérance d'une somme est la somme des espérances, 0B).

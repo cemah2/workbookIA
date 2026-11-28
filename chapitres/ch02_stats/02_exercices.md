@@ -157,14 +157,14 @@ Pour chaque tâche, dis si elle relève de l'apprentissage supervisé ou non sup
 3. Former des groupes de manchots sans utiliser leur espèce.
 4. Résumer les quatre mesures de chaque manchot par deux nombres, pour pouvoir les dessiner.
 
-### 2.R2 — 0A : NumPy, moyenne par colonne avec `axis` 🔁 ★ ⏱️ 5 min
-*0A (NumPy, réductions par axe) · parcours R, C*
+### 2.R2 — 0A : NumPy et pandas, `axis`, et le piège de ddof 🔁 ★ ⏱️ 5 min
+*0A (NumPy, réductions par axe ; pandas) · fiche, encadré 🕰️ « diviser par n ou par n − 1 » · parcours R, C*
 
-Soit `X = np.array([[1, 10], [2, 20], [6, 60]])`. Sans exécuter de code :
+Soit `X = np.array([[1, 10], [2, 20], [6, 60]])` et `df = pd.DataFrame(X)`. Sans exécuter de code :
 1. Que vaut `X.shape` ?
-2. Que renvoie `X.mean(axis=0)` ?
+2. Que renvoie `X.mean(axis=0)` ? Et `df.mean()` ?
 3. Que renvoie `X.mean(axis=1)` ?
-4. Que renvoie `X.mean()` ?
+4. `X.std(axis=0)` et `df.std()` donnent-ils les mêmes nombres ? Calcule les deux pour la **première** colonne (2 décimales) et dis lequel divise par $n - 1$. C'est le piège qu'on oublie le plus vite de ce chapitre.
 5. Dans un dataset où chaque ligne est un échantillon, quel `axis` donne la moyenne de chaque feature ?
 
 ### 2.R3 — 0B : espérance et variance d'un dé équilibré 🔁 ★ ⏱️ 5 min

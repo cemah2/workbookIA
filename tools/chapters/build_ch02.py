@@ -201,9 +201,11 @@ PAPER = [
     ]),
 ]
 
+N_PAPER = sum(len(paper.subs) for paper in PAPER)
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ de 2.1 à 2.7)\n\n"
-               "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
-               "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
+               f"**{N_PAPER} réponses courtes à reporter**, à la fin du notebook pour ne pas retarder le code : "
+               "fais les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
+               "`06_mes_reponses.md`, au fil des sections de la fiche. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
                "(par exemple `42`, `0.125`, `[7, -2]` ou `\"texte\"`), pas l'expression Python, sinon tu ne vérifies "
                "rien. Arrondis comme l'énoncé le demande. Les réponses pas encore remplies affichent ⏳. "
                "L'exercice ∂ 2.8 se corrige avec `05_solutions.md`.")
@@ -293,31 +295,82 @@ MYLEARN_SHORT = ("> **mylearn** : dans `mon_travail/mylearn/stats.py`, mêmes r�
 
 RELOAD = 'mylearn = wb.load_mylearn("learner", missing_ok=True, fallback="ref", chapter="2")   # reload your saved file\n'
 
-SNIPPETS_2_14 = r'''print("a)", np.random.default_rng(7).integers(1, 7, size=10))
-print("  ", np.random.default_rng(7).integers(1, 7, size=10))
+SNIPPETS_2_14 = r"""def same_lines(label, first, second):
+    print(f"{label}) {first}\n   {second}")
+    return bool(np.array_equal(first, second))
 
+
+same_a = same_lines("a", np.random.default_rng(7).integers(1, 7, size=10), np.random.default_rng(7).integers(1, 7, size=10))
 rng = np.random.default_rng(7)
-print("b)", rng.integers(1, 7, size=10))
-print("  ", rng.integers(1, 7, size=10))
-
-print("c)", np.random.default_rng().integers(1, 7, size=10))
-print("  ", np.random.default_rng().integers(1, 7, size=10))
-
+same_b = same_lines("b", rng.integers(1, 7, size=10), rng.integers(1, 7, size=10))
+same_c = same_lines("c", np.random.default_rng().integers(1, 7, size=10), np.random.default_rng().integers(1, 7, size=10))
 np.random.seed(0)
-print("d)", np.random.default_rng().integers(1, 7, size=10))
+first_d = np.random.default_rng().integers(1, 7, size=10)
 np.random.seed(0)
-print("  ", np.random.default_rng().integers(1, 7, size=10))
-
+same_d = same_lines("d", first_d, np.random.default_rng().integers(1, 7, size=10))
 rng = np.random.default_rng(7)
 first, rest = rng.random(3), rng.random(5)
-print("e)", np.concatenate([first, rest]).round(3))
-print("  ", np.random.default_rng(7).random(8).round(3))
-
+same_e = same_lines("e", np.concatenate([first, rest]).round(3), np.random.default_rng(7).random(8).round(3))
 rng = np.random.default_rng(7)
 noise = rng.normal(size=3)       # a new line added at the top of an experiment...
-print("f)", rng.permutation(6))
+first_f = rng.permutation(6)
 rng = np.random.default_rng(7)
-print("  ", rng.permutation(6))  # ...compared with the old version, without it'''
+same_f = same_lines("f", first_f, rng.permutation(6))   # ...compared with the old version, without it
+print()
+wb.check("2.14a", prediction_2_14a)
+wb.check("2.14b", prediction_2_14b)
+wb.check("2.14c", prediction_2_14c)
+wb.check("2.14d", prediction_2_14d)
+wb.check("2.14e", prediction_2_14e)
+wb.check("2.14f", prediction_2_14f)"""
+
+
+WIDGET_NORMAL = r'''from wb import widgets as wbw
+
+adelie_w = measured.loc[measured["species"] == "Adelie", "flipper_length_mm"].to_numpy()   # 151 Adelie flippers
+grid_w = np.linspace(160, 230, 500)
+
+
+def draw_normal(ax, mu=180.0, sigma=12.0):
+    """The Adelie flippers (density histogram, fixed) and the normal law N(mu, sigma²) with its 1, 2, 3 sigma bands."""
+    ax.hist(adelie_w, bins=16, density=True, color="0.8", edgecolor="white", label="151 Adelie flippers")
+    pdf = scipy_stats.norm(mu, sigma).pdf(grid_w)
+    ax.plot(grid_w, pdf, color="C1", lw=2.2, label=f"N(μ = {mu:.0f}, σ = {sigma:.1f})")
+    for k, alpha in ((3, 0.1), (2, 0.18), (1, 0.3)):
+        band = (grid_w >= mu - k * sigma) & (grid_w <= mu + k * sigma)
+        ax.fill_between(grid_w[band], pdf[band], color="C1", alpha=alpha, lw=0)
+    ax.axvline(mu, color="C1", lw=1, ls=":")
+    ax.set(xlim=(160, 230), ylim=(0, 0.14), xlabel="flipper_length_mm", ylabel="density",
+           title="μ places the top, σ is a WIDTH (the bands: ± 1, 2, 3 σ)")
+    ax.legend(loc="upper left", fontsize=8)
+
+
+wbw.explore(draw_normal, mu=(165.0, 215.0, 0.5), sigma=(2.0, 20.0, 0.5), vary="sigma", grid={"sigma": [3, 6, 12, 20]})
+plt.show()'''
+
+WIDGET_CORRELATION = r'''from wb import widgets as wbw
+
+
+def draw_cloud(ax, r=0.5, parabola=False):
+    """200 points whose correlation is r (seed fixed); with `parabola`, y is a function of x and yet r ≈ 0."""
+    rng = np.random.default_rng(3)
+    x, e = rng.normal(0, 1, 200), rng.normal(0, 1, 200)
+    if parabola:
+        y = (x ** 2 - 1) / np.sqrt(2) + 0.25 * e              # y depends strongly on x...
+    else:
+        y = r * x + np.sqrt(1 - r ** 2) * e                   # ...here, a straight-line link of strength r
+    measured_r = np.corrcoef(x, y)[0, 1]
+    ax.scatter(x, y, s=10, color="C1" if parabola else "C0", alpha=0.75)
+    ax.set(xlim=(-3.5, 3.5), ylim=(-3.5, 4.5), xlabel="x", ylabel="y",
+           title=f"measured r = {measured_r:+.2f}" + ("  (and yet y depends on x)" if parabola else ""))
+
+
+wbw.explore(draw_cloud, r=(-1.0, 1.0, 0.05), vary="r", grid={"r": [-0.9, -0.4, 0.4, 0.95]})
+plt.show()'''
+
+WIDGET_PARABOLA = r'''wbw.compare(draw_cloud, {"r": 0.0, "parabola": False}, {"r": 0.0, "parabola": True},
+            labels=("r = 0 : aucun lien", "r ≈ 0… et pourtant y dépend de x"), r=(-1.0, 1.0, 0.05), parabola=bool)
+plt.show()'''
 
 
 PART_A = Part("A", "Résumer des données : centre, dispersion, histogramme, lois",
@@ -422,16 +475,17 @@ rng = np.random.default_rng(7)
 print(rng.permutation(6))        # ...compared with the old version, without it
 ```
 
-Écris ton hypothèse (cellule 📝), puis tes six prédictions ; la vérification ne regarde que tes prédictions. Ensuite seulement, exécute l'**Expérience**.""",
+Écris ton hypothèse (cellule 📝), puis tes six prédictions. La cellule de vérification **exécute alors les six cas** et compare chaque paire de lignes à ta prédiction : elle ne tourne pas tant qu'une prédiction manque.""",
        todo=r'''prediction_2_14a = ...   # True if the two lines will be identical, False otherwise
 prediction_2_14b = ...
 prediction_2_14c = ...
 prediction_2_14d = ...
 prediction_2_14e = ...
 prediction_2_14f = ...''',
-       check=r'''for letter, prediction in zip("abcdef", [prediction_2_14a, prediction_2_14b, prediction_2_14c,
-                                         prediction_2_14d, prediction_2_14e, prediction_2_14f]):
-    wb.check(f"2.14{letter}", prediction)''',
+       check=guarded(SNIPPETS_2_14, [f"prediction_2_14{letter}" for letter in "abcdef"],
+                     "⏳ Ex 2.14 : écris d'abord tes six prédictions, puis relance cette cellule.",
+                     measured={f"prediction_2_14{letter}": (f"same_{letter}", None, "label='lignes identiques'")
+                               for letter in "abcdef"}),
        solution=r'''prediction_2_14a, prediction_2_14b, prediction_2_14c = True, False, False
 prediction_2_14d, prediction_2_14e, prediction_2_14f = False, True, False''',
        record=r'''wb.record("2.14a", prediction_2_14a, mistakes={"deux générateurs créés avec la même graine partent du même état : ils produisent la même suite": False})
@@ -440,9 +494,8 @@ wb.record("2.14c", prediction_2_14c, mistakes={"sans graine, NumPy en prend une 
 wb.record("2.14d", prediction_2_14d, mistakes={"np.random.seed ne règle que l'état global de l'ANCIENNE interface (np.random.rand…) ; regarde ce que reçoit default_rng() entre ses parenthèses": True})
 wb.record("2.14e", prediction_2_14e, mistakes={"un générateur produit UNE suite de nombres ; demander 3 puis 5 nombres, ou 8 d'un coup, parcourt-il la même suite ?": False})
 wb.record("2.14f", prediction_2_14f, mistakes={"même graine, mais pas le même ordre d'appels : la ligne ajoutée a déjà consommé des nombres de la suite": True})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", guarded(SNIPPETS_2_14, [f"prediction_2_14{letter}" for letter in "abcdef"],
-                               "⏳ Ex 2.14 : écris d'abord tes six prédictions, puis relance cette cellule."))],
+       after=[("solution_md", "**Expérience** : les six cas, exécutés."),
+              ("solution", SNIPPETS_2_14)],
        note="Une graine fixe le point de départ d'**un** générateur ; chaque appel avance dans la suite (b), et "
             "c'est l'ordre des appels qui compte (f) ; ici, leur découpage ne change rien (e), mais ce n'est pas "
             "garanti pour toutes les méthodes. Sans graine, chaque générateur part "
@@ -683,6 +736,13 @@ def draw_gallery(rng):
 
 draw_gallery(np.random.default_rng(0))
 plt.show()''',
+       after=[("md", "**À manipuler : μ et σ d'une loi normale.** Fais glisser `mu` et `sigma` : la cloche se "
+                     "déplace avec μ et s'élargit avec σ, et les trois bandes (± 1, 2, 3 σ) la suivent ; "
+                     "l'histogramme gris des nageoires des Adélie ne bouge pas. Regarde ce qui se passe quand "
+                     "la courbe épouse l'histogramme : σ est une **largeur**, pas « les 68 % » ; les 68 % sont ce "
+                     "qui tombe sous la cloche à moins d'une largeur du sommet. (Sans interface, la cellule "
+                     "affiche quatre valeurs de σ.)"),
+              ("code", WIDGET_NORMAL)],
        note="Les tirages se massent là où la densité est haute (panneau 2) : c'est ce que « densité » veut dire. "
             "$\\mathcal{N}(-1, 0{,}5^2)$ monte jusqu'à 0,8 ; une normale d'écart-type inférieur à 0,4 environ "
             "dépasserait 1, et c'est permis, puisque seule l'aire compte. Les fréquences sur 1 000 tirages s'écartent un peu des "
@@ -767,6 +827,45 @@ plt.show()'''),
 # ---------------------------------------------------------------------------
 # Part B: drawing at random (2.19 to 2.21)
 # ---------------------------------------------------------------------------
+EXP_20 = r'''with wb.attempt("2.20"):
+    rng_20 = np.random.default_rng(0)
+    animal_20 = mylearn.stats.sample_categorical(P_ANIMALS, size=20_000, rng=rng_20)   # step 1: the animals
+    fur_20 = rng_20.normal(FUR_MEAN[animal_20], FUR_STD[animal_20])                   # step 2: each fur, given its animal
+    share_above_20 = float(np.mean(fur_20 > 7))
+    share_above_dog_20 = float(np.mean(fur_20[animal_20 == 0] > 7))
+    print(f"mean fur: {fur_20.mean():.2f} cm · P(fur > 7 cm) ≈ {share_above_20:.3f} · "
+          f"P(fur > 7 cm | dog) ≈ {share_above_dog_20:.3f}")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.5))
+    axes[0].hist(fur_20, bins=80, color="0.5")
+    axes[0].set_title("All the animals")
+    for k, name in enumerate(ANIMALS):
+        axes[1].hist(fur_20[animal_20 == k], bins=40, alpha=0.6, label=name)
+    axes[1].set_title("By animal")
+    axes[1].legend()
+    for ax in axes:
+        ax.set_xlabel("fur length (cm)")
+    plt.show()
+    wb.check("2.20a", pred_mean_fur)
+    wb.check("2.20b", pred_bumps)
+    wb.check("2.20c", pred_above_7)
+    wb.check("2.20d", pred_above_7_dog)'''
+
+SHUFFLE_20 = r"""if fur_20 is None:
+    print("⏳ Ex 2.20 : exécute d'abord l'expérience de a) à d) (elle utilise ton sample_categorical de 2.19).")
+else:
+    shuffled_fur_20 = np.random.default_rng(1).permutation(fur_20)     # the furs, in a random order
+    hamster_shuffled_20 = float(shuffled_fur_20[animal_20 == 2].mean())
+    print(f"mean fur of the hamsters: {fur_20[animal_20 == 2].mean():.2f} cm before shuffling, "
+          f"{hamster_shuffled_20:.2f} cm after")
+    fig, ax = plt.subplots(figsize=(7, 3.5))
+    for k, name in enumerate(ANIMALS):
+        ax.hist(shuffled_fur_20[animal_20 == k], bins=40, alpha=0.5, density=True, label=name)
+    ax.set(title="After shuffling: the same law for every animal", xlabel="fur length (cm)", ylabel="density")
+    ax.legend()
+    plt.show()
+    wb.check("2.20e", pred_hamster_shuffled)"""
+
+
 PART_B = Part("B", "Tirer au hasard : roue, dépendance, avec ou sans remise",
               "Fiche §2.3.4, §2.4 et §2.5. Tu programmes la roue de loterie de la fiche (un tirage dans une loi "
               "catégorielle), tu simules une variable qui dépend d'une autre, puis les tirages avec et sans remise, "
@@ -841,7 +940,7 @@ b) `pred_bumps` : le nombre de bosses de l'histogramme de tous les pelages (un e
 c) `pred_above_7` : la probabilité qu'un animal tiré au hasard ait un pelage de plus de 7 cm (2 décimales) ;
 d) `pred_above_7_dog` : la même probabilité, **sachant** que l'animal tiré est un chien (2 décimales).
 
-Comparer c et d, c'est voir la dépendance : connaître l'animal change la loi du pelage. Écris ton hypothèse, puis tes quatre prédictions ; ensuite seulement, exécute l'**Expérience** : elle tire 20 000 animaux avec ton `sample_categorical` (2.19), puis leurs pelages.""",
+Comparer c et d, c'est voir la dépendance : connaître l'animal change la loi du pelage. Écris ton hypothèse, puis tes quatre prédictions ; la cellule de vérification lance alors l'**expérience** (20 000 animaux tirés avec ton `sample_categorical` de 2.19, puis leurs pelages) et te dit ce qu'elle a mesuré.""",
        given=r'''ANIMALS = ["dog", "cat", "hamster"]
 P_ANIMALS = np.array([0.5, 0.3, 0.2])        # step 1: which animal?
 FUR_MEAN = np.array([7.0, 3.0, 1.0])         # step 2: its fur length (cm), drawn from the normal law of its animal
@@ -851,10 +950,11 @@ animal_20 = fur_20 = None                    # filled by the experiment below'''
 pred_bumps = ...         # b) an integer
 pred_above_7 = ...       # c)
 pred_above_7_dog = ...   # d)''',
-       check=r'''wb.check("2.20a", pred_mean_fur)
-wb.check("2.20b", pred_bumps)
-wb.check("2.20c", pred_above_7)
-wb.check("2.20d", pred_above_7_dog)''',
+       check=guarded(EXP_20, ['pred_mean_fur', 'pred_bumps', 'pred_above_7', 'pred_above_7_dog'],
+                     "⏳ Ex 2.20 : écris d'abord tes quatre prédictions, puis relance cette cellule.",
+                     measured={"pred_mean_fur": ("fur_20.mean()", None, "unit='cm', digits=2"),
+                               "pred_above_7": ("share_above_20", None, "digits=3"),
+                               "pred_above_7_dog": ("share_above_dog_20", None, "digits=3")}),
        solution=r'''pred_mean_fur = 0.5 * 7 + 0.3 * 3 + 0.2 * 1     # the expected value: 4.6 cm
 pred_bumps = 3
 pred_above_7 = 0.5 * 0.5                         # a dog (0.5), whose fur is above its mean (0.5)
@@ -863,46 +963,20 @@ pred_above_7_dog = 0.5''',
 wb.record("2.20b", pred_bumps, mistakes={"compare les intervalles moyenne ± 3 écarts-types des trois animaux : se chevauchent-ils ?": 1})
 wb.record("2.20c", pred_above_7, decimals=2, mistakes={"tu as raisonné comme si l'animal était forcément un chien : ici, il peut être n'importe lequel ; combine la probabilité de tirer chaque animal et celle que son pelage dépasse 7 cm": 0.5})
 wb.record("2.20d", pred_above_7_dog, decimals=2, mistakes={"sachant que c'est un chien, ne multiplie plus par la probabilité de tirer un chien : seule compte la loi de son pelage": 0.25})''',
-       after=[("md", "**Expérience** : exécute la cellule et compare avec tes prédictions."),
-              ("code", guarded(r'''with wb.attempt("2.20"):
-    rng_20 = np.random.default_rng(0)
-    animal_20 = mylearn.stats.sample_categorical(P_ANIMALS, size=20_000, rng=rng_20)   # step 1: the animals
-    fur_20 = rng_20.normal(FUR_MEAN[animal_20], FUR_STD[animal_20])                   # step 2: each fur, given its animal
-    print(f"mean fur: {fur_20.mean():.2f} cm · P(fur > 7 cm) ≈ {np.mean(fur_20 > 7):.3f} · "
-          f"P(fur > 7 cm | dog) ≈ {np.mean(fur_20[animal_20 == 0] > 7):.3f}")
-    fig, axes = plt.subplots(1, 2, figsize=(12, 3.5))
-    axes[0].hist(fur_20, bins=80, color="0.5")
-    axes[0].set_title("All the animals")
-    for k, name in enumerate(ANIMALS):
-        axes[1].hist(fur_20[animal_20 == k], bins=40, alpha=0.6, label=name)
-    axes[1].set_title("By animal")
-    axes[1].legend()
-    for ax in axes:
-        ax.set_xlabel("fur length (cm)")
-    plt.show()''', ['pred_mean_fur', 'pred_bumps', 'pred_above_7', 'pred_above_7_dog'],
-                               "⏳ Ex 2.20 : écris d'abord tes quatre prédictions, puis relance cette cellule.")),
+       after=[("solution_md", "**Expérience** : 20 000 animaux, puis leurs pelages."),
+              ("solution", EXP_20),
               ("md", "e) On mélange maintenant les pelages au hasard, sans toucher aux animaux (`rng.permutation(fur_20)`) : "
                      "chaque animal reçoit le pelage d'un animal quelconque, et les deux colonnes deviennent "
                      "**indépendantes**. Prévois, **avant** d'exécuter la cellule d'après, `pred_hamster_shuffled` : la "
                      "longueur moyenne du pelage des « hamsters » après ce mélange (1 décimale)."),
               ("todo", "pred_hamster_shuffled = ...   # e)"),
-              ("check", 'wb.check("2.20e", pred_hamster_shuffled)'),
+              ("check", guarded(SHUFFLE_20, ['pred_hamster_shuffled'],
+                                "⏳ Ex 2.20 : écris d'abord ta prédiction e), puis relance cette cellule.",
+                                measured={"pred_hamster_shuffled": ("hamster_shuffled_20", None, "unit='cm', digits=2")})),
               ("solution", "pred_hamster_shuffled = 4.6   # after shuffling, a hamster gets the fur of any animal: the overall mean"),
               ("record", 'wb.record("2.20e", pred_hamster_shuffled, decimals=1, mistakes={"le mélange sépare chaque pelage de son '
                          'animal : un « hamster » reçoit maintenant le pelage d\'un animal quelconque": 1.0})'),
-              ("code", guarded(r'''if fur_20 is None:
-    print("⏳ Ex 2.20 : exécute d'abord l'expérience de a) à d) (elle utilise ton sample_categorical de 2.19).")
-else:
-    shuffled_fur_20 = np.random.default_rng(1).permutation(fur_20)     # the furs, in a random order
-    print(f"mean fur of the hamsters: {fur_20[animal_20 == 2].mean():.2f} cm before shuffling, "
-          f"{shuffled_fur_20[animal_20 == 2].mean():.2f} cm after")
-    fig, ax = plt.subplots(figsize=(7, 3.5))
-    for k, name in enumerate(ANIMALS):
-        ax.hist(shuffled_fur_20[animal_20 == k], bins=40, alpha=0.5, density=True, label=name)
-    ax.set(title="After shuffling: the same law for every animal", xlabel="fur length (cm)", ylabel="density")
-    ax.legend()
-    plt.show()''', ['pred_hamster_shuffled'],
-                               "⏳ Ex 2.20 : écris d'abord ta prédiction e), puis relance cette cellule."))],
+              ("solution", SHUFFLE_20)],
        note="$\\mathbb{E}[\\text{pelage}] = 0{,}5 \\times 7 + 0{,}3 \\times 3 + 0{,}2 \\times 1 = 4{,}6$ cm : "
             "l'espérance pondère la moyenne de chaque animal par sa probabilité. Les trois bosses ne se "
             "chevauchent pas (hamster : de 0,4 à 1,6 cm ; chat : de 1,8 à 4,2 cm ; chien : de 4,6 à 9,4 cm, à ± 3 "
@@ -1356,6 +1430,10 @@ def plot_quartet_and(x_new, y_new, name):
         ax.set_title(f"{label}: y = {intercept:.2f} + {slope:.2f} x")
     plt.show()'''
 
+GENTOO_28 = r"""gentoo_28 = measured[measured["species"] == "Gentoo"]
+r_gentoo_28 = float(np.corrcoef(gentoo_28["bill_length_mm"], gentoo_28["bill_depth_mm"])[0, 1])
+wb.check("2.28c", prediction_gentoo)"""
+
 PART_D = Part("D", "Grande dimension, covariance et corrélation, ddof, Anscombe",
               "Fiche §2.7 à §2.9. Tu mesures des distances entre images de MNIST, tu écris covariance et "
               "corrélation et tu les appliques aux manchots, d'abord tous ensemble puis espèce par espèce, tu traques "
@@ -1493,6 +1571,14 @@ wb.record("2.26b", st.correlation(flipper, mass), decimals=3, mistakes={"garde l
 wb.record("2.26c", st.covariance(flipper / 10, mass / 1000), decimals=3,
           mistakes={"les deux unités changent : la nageoire est divisée par 10 ET la masse par 1 000": st.covariance(flipper / 10, mass)})
 wb.record("2.26d", st.correlation(bill_length, bill_depth), decimals=3, mistakes={"le signe compte : regarde le sens du nuage de droite": -st.correlation(bill_length, bill_depth)})''',
+       after=[("md", "**À manipuler : ce que mesure $r$.** Fais glisser `r` de −1 à 1 : le nuage se serre autour "
+                     "d'une droite croissante ou décroissante, et s'arrondit vers 0. Entraîne ton œil avant 2.27. "
+                     "(Sans interface, la cellule affiche quatre valeurs de `r`.)"),
+              ("code", WIDGET_CORRELATION),
+              ("md", "**Et ce que $r$ ne mesure pas.** À gauche, aucun lien ; à droite, coche `parabola` : $y$ se "
+                     "déduit presque de $x$ et pourtant $r \\approx 0$, parce que la corrélation ne mesure que le "
+                     "lien **en ligne droite**."),
+              ("code", WIDGET_PARABOLA)],
        note="La nageoire et la masse sont très liées ($r = 0{,}871$) : on peut prédire l'une à partir de l'autre avec "
             "une droite (la régression, ch. 9). Leur covariance, 9 796 mm·g, n'est pas interprétable seule : en cm et "
             "en kg, elle est divisée par $10 \\times 1\\,000$ et vaut 0,980, alors que la corrélation ne bouge pas. "
@@ -1584,7 +1670,10 @@ wb.record("2.28b", set(most_negative), mistakes={"c'est la paire la plus liée e
                      "c) `prediction_gentoo` : **avant de calculer**, prédis le signe de cette corrélation chez les seuls "
                      "Gentoo : `+1` si elle est positive, `-1` si elle est négative."),
               ("todo", 'prediction_gentoo = ...   # c) +1 (positive) or -1 (negative), BEFORE computing d'),
-              ("check", 'wb.check("2.28c", prediction_gentoo)'),
+              ("check", guarded(GENTOO_28, ['prediction_gentoo'],
+                                "⏳ Ex 2.28 : écris d'abord ta prédiction c), puis relance cette cellule.",
+                                measured={"prediction_gentoo": ("r_gentoo_28", "'+1' if r_gentoo_28 > 0 else '-1'",
+                                                                "digits=2, label='r mesuré chez les Gentoo'")})),
               ("solution", 'prediction_gentoo = +1'),
               ("record", 'wb.record("2.28c", prediction_gentoo, mistakes={"chez des manchots d\'une même espèce, un gros oiseau a-t-il un '
                          'bec plus fin, ou un bec plus grand dans tous les sens ? Le signe global vient peut-être d\'ailleurs": -1})'),
@@ -2016,19 +2105,20 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 2.1 à 2.7 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {ex.title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 2.1 à 2.7 | vérifier tes exercices papier ✏️ (en fin de notebook) | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 2 · Hasard et statistiques de base — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
+        how = ("Chaque exercice de code : un énoncé, une cellule à "
                "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
                "(`wb.check`, ou les tests de ta librairie `mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « pourquoi ? » qui n'ont pas de "
                "cellule 📝 se notent dans la section « Notes sur le notebook » de ta copie de `06_mes_reponses.md`. "
-               "Bloqué 15 minutes ? `04_indices.md`.\n\n"
+               "Bloqué 15 minutes ? `04_indices.md`. La **partie 0** (tes réponses papier à reporter) est en fin de "
+               "notebook. Deux cellules **à manipuler** (curseurs, avant 2.18 et 2.27) ne sont pas notées.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch02_stats/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 2`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -2068,13 +2158,24 @@ def footer_cells(kind: str) -> list:
                "la matrice de covariance au ch. 12 (analyse en composantes principales).")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the paper answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith("**Ex 2.") and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
