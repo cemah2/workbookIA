@@ -1,6 +1,6 @@
 """The animation and the flashcard images of chapter 28 (V7, session 80), called by figures_ch28.py (used by Claude).
 
-- ``anim_transfert_style.gif`` (A6-40): a style transfer started from a noise, one image every 25 steps: the
+- ``anim_transfert_style.gif`` (A6-40): a style transfer started from a noise, images at steps 0, 25, 50, 100, 150, 200, 300, 400, 500: the
   generated image in the middle, the photo and the painting it imitates on the left (they never move), and on the
   right the three weighted terms (content, style, smoothness), each divided by its value at step 0, on a log scale
   without numbers, with the current step marked. The images come from data/precomputed/ch28/transfer.npz
@@ -62,7 +62,7 @@ def anim_transfer() -> None:
                        fontsize=10, color=INK, family="monospace")
         for k, (name, color, ls) in enumerate(TERMS):
             ax_l.plot(steps, rel[:, k], color=color, ls=ls, lw=1.6, alpha=0.25)
-            ax_l.plot(steps[:step + 1], rel[:step + 1, k], color=color, ls=ls, lw=2, label=name)
+            ax_l.plot(steps[:step + 1], rel[:step + 1, k], color=color, ls=ls, lw=2)
             ax_l.plot([step], [rel[step, k]], "o", color=color, ms=5)
         ax_l.set_yscale("log")
         ax_l.set_ylim(low, 1.6)
@@ -71,11 +71,14 @@ def anim_transfer() -> None:
         ax_l.minorticks_off()
         ax_l.set_xlabel("pas d'optimisation des pixels", fontsize=8.5)
         ax_l.set_title("les trois termes\n(÷ leur valeur au départ)", fontsize=9, color=INK)
-        ax_l.legend(fontsize=7.5, loc="lower left", frameon=False)
+        for k, (name, color, _) in enumerate(TERMS):            # labels on the curves, not a legend over them
+            ax_l.text(steps[-1] * 0.55, rel[int(len(steps) * 0.55), k] * 1.9, name, color=color, fontsize=8,
+                      ha="center", va="bottom")
         ax_l.tick_params(labelsize=8)
 
-    info = anim.gif(OUT / "anim_transfert_style.gif", draw, frames=len(frames), fps=3.5, hold_last=2.0,
-                    size=(720, 330), setup=setup, colors=192)
+    shown = [0, 1, 2, 4, 6, 8, 12, 16, 20]      # the noise images weigh: steps 0, 25, 50, then every 50, then 100
+    info = anim.gif(OUT / "anim_transfert_style.gif", draw, frames=[k for k in shown if k < len(frames)], fps=2,
+                    hold_last=2.0, size=(720, 330), setup=setup, colors=96)
     print(f"  ({info.n_frames} images)")
 
 
@@ -86,7 +89,7 @@ def anki_pixels() -> None:
         ax.imshow(img)
         ax.axis("off")
         ax.set_title(title, fontsize=11, color=INK)
-    fig.savefig(OUT / "anki_pixels.png", dpi=DPI, bbox_inches="tight")
+    fig.savefig(OUT / "anki_pixels.png", dpi=90, bbox_inches="tight")
     plt.close(fig)
 
 

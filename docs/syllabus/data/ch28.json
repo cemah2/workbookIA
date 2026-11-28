@@ -805,7 +805,7 @@
   {
    "id": "28.14",
    "type": "🎨",
-   "title": "Une galerie couche par couche (fig. 28.7)",
+   "title": "Une galerie couche par couche",
    "stars": 2,
    "minutes": 25,
    "gpu": false,
@@ -861,7 +861,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : le deep dream, technique historique ; la fiche le résume (§28.3), la partie A garde le gradient sur l'image"
   },
   {
    "id": "28.17",
@@ -881,7 +883,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : régler un deep dream (couches, masque), après 📦 28.16"
   },
   {
    "id": "28.18",
@@ -924,7 +928,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "atelier : prédire des reconstructions par couche, détail du transfert de style"
   },
   {
    "id": "28.20",
@@ -945,7 +951,9 @@
     "rapide",
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "atelier : lire les courbes d'un transfert de style"
   },
   {
    "id": "28.21",
@@ -966,12 +974,14 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "atelier : déboguer un transfert de style"
   },
   {
    "id": "28.22",
    "type": "🎨",
-   "title": "Reconstructions de contenu et de style couche par couche (fig. 28.19, 28.23, 28.24)",
+   "title": "Reconstructions de contenu et de style couche par couche",
    "stars": 3,
    "minutes": 45,
    "gpu": true,
@@ -988,7 +998,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : reconstructions couche par couche, détail du transfert de style"
   },
   {
    "id": "28.23",
@@ -1012,7 +1024,9 @@
     "maths",
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : le transfert de style complet, technique historique (la diffusion l'a remplacé, bonus B5)"
   },
   {
    "id": "28.24",
@@ -1033,7 +1047,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : régler un transfert de style, après 📦 28.23"
   },
   {
    "id": "28.25",
@@ -1055,7 +1071,9 @@
     "maths",
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : une variante de la loss de style, après 📦 28.23"
   },
   {
    "id": "28.26",
@@ -1076,7 +1094,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : documenter une galerie de transferts de style"
   },
   {
    "id": "28.27",
@@ -1097,7 +1117,9 @@
    "tracks": [
     "code"
    ],
-   "check": "wb.check"
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "atelier : le LSTM mot à mot sur Verne, après 📦 24.30 ; les Transformers (B2 à B4) font la génération de texte moderne"
   },
   {
    "id": "28.28",
@@ -1118,7 +1140,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : mesurer les stratégies de décodage sur le modèle de 📦 28.27 ; la fiche (§28.5) et sa manipulation en donnent l'essentiel"
   },
   {
    "id": "28.29",
@@ -1138,7 +1162,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "atelier : défi de transfert de style, après 📦 28.23"
   },
   {
    "id": "28.E1",

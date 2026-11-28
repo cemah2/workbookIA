@@ -8,7 +8,8 @@ from the book): gradient ascent on the input through a frozen network, the Gram 
 its invariance when the positions are shuffled, the three losses of style transfer, the total variation of a clean,
 a noisy and a smoothed photo (a free photo shipped with scikit-learn), and the next-word distribution under
 temperature, top-k and top-p. None of them uses the numbers of an exercise: the maps, the photo crop and the
-vocabulary differ from those of 02_exercices.md and of the notebook.
+vocabulary differ from those of 02_exercices.md and of the notebook. The animation of the style transfer and the
+images of the flashcards are drawn by anim_ch28.py (called by main), from data/precomputed/ch28/transfer.npz.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -215,6 +217,9 @@ def main() -> int:
     figure_transfer()
     figure_tv()
     figure_decoding()
+    import anim_ch28                     # the animation and the flashcard images (V7, session 80)
+
+    anim_ch28.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}: {', '.join(sorted(p.name for p in OUT.glob('*.png')))}")
     return 0
 

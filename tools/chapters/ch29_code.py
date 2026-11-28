@@ -16,7 +16,8 @@ from types import SimpleNamespace
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from wb.nbtools import StopCheck, checked, filled, fr, returned, same, verdict
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, returned, run_pytest_group, same,
+                        untouched, verdict)
 
 try:
     import torch
@@ -194,7 +195,7 @@ def watch_leaks(fn, X, y, groups):
     return result, events
 
 
-# 29.15: the sections a data card must have (the sheet, « Au-delà du livre : documenter et télécharger »)
+# 29.15: the sections a data card must have (the sheet, §29.8 « Documenter et télécharger »)
 CARD_SECTIONS = ["Provenance", "Contenu", "Licence", "Usage prévu", "Limites et biais", "Téléchargement"]
 
 
@@ -293,7 +294,7 @@ CHECK_7 = r'''with checked("29.7"):
     wb.check("29.7c", boston_7, computed=True)
 wb.check("29.7b", minority_7)'''
 
-RECORD_7 = r'''wb.record("29.7a", 1797, mistakes={"c'est le nombre du livre : mesure X.shape[0] sur les données chargées": 5620})
+RECORD_7 = r'''wb.record("29.7a", 1797, mistakes={"c'est la taille du dataset complet de l'UCI : mesure X.shape[0] sur les données chargées": 5620})
 wb.record("29.7b", 0.373, decimals=3, mistakes={"c'est la part de la classe majoritaire : prends la plus petite": 0.627,
                                                 "une part entre 0 et 1, pas un effectif": 212.0})
 wb.record("29.7c", False, mistakes={"load_boston a été retiré en 1.2 : un ImportError doit donner False": True})'''
@@ -307,7 +308,7 @@ XF_TEST, YF_TEST = wb.datasets.load_fashion_mnist("test")
 MODEL_M = train_mlp(XM_TRAIN, YM_TRAIN) if torch is not None else None
 MODEL_F = train_mlp(XF_TRAIN, YF_TRAIN) if torch is not None else None'''
 
-TODO_8 = r'''mnist_8 = ...     # a) the MNIST test accuracy of MODEL_M: "A" below 0.90, "B" from 0.90 to 0.97, "C" above 0.97
+TODO_8 = r'''mnist_8 = ...     # a) the MNIST test accuracy of MODEL_M: "A" below 0.85, "B" from 0.85 to 0.95, "C" above 0.95
 drop_8 = ...      # b) the points lost by MODEL_F on Fashion-MNIST: "A" fewer than 5, "B" from 5 to 15, "C" more than 15
 crossed_8 = ...   # c) MODEL_M (trained on digits) on the Fashion-MNIST test: "A" below 0.2, "B" 0.2 to 0.5, "C" above 0.5'''
 
@@ -333,7 +334,7 @@ wb.check("29.8b", drop_8)
 wb.check("29.8c", crossed_8)'''
 
 RECORD_8 = r'''wb.record("29.8a", "B", mistakes={"deux epochs sur 10 000 images, un petit réseau dense : on n'atteint pas les 98 % habituels": "C",
-                                   "même un petit réseau dense dépasse 90 % sur MNIST": "A"})
+                                   "même un petit réseau dense dépasse 85 % sur MNIST": "A"})
 wb.record("29.8b", "B", mistakes={"regarde les deux accuracies : l'écart dépasse 5 points": "A",
                                   "regarde les deux accuracies : l'écart reste sous 15 points": "C"})
 wb.record("29.8c", "A", mistakes={"un modèle de chiffres ne sait rien des vêtements : il fait à peu près le hasard": "B",
@@ -541,6 +542,49 @@ else:
 # ---------------------------------------------------------------------------------------------------------------------
 # Part B
 # ---------------------------------------------------------------------------------------------------------------------
+WIDGET_B = r'''# 🎛️ Provided manipulation (nothing to fill in): a rare class, and what the accuracy hides
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score
+from wb import widgets as wbw
+
+
+def imbalance_scores_b(share, n=20_000, seed=29):
+    """Accuracy and F1 of the rare class, on a test half, for a model that always answers the majority class and for
+    a logistic regression; two overlapping clouds in 2D, the rare class being a share `share` of the examples."""
+    rng = np.random.default_rng(seed)
+    n_rare = int(round(share * n))
+    X = np.vstack([rng.normal(0.0, 1.0, (n - n_rare, 2)), rng.normal(1.6, 1.0, (n_rare, 2))])
+    y = np.r_[np.zeros(n - n_rare, dtype=int), np.ones(n_rare, dtype=int)]
+    order = rng.permutation(n)
+    X, y = X[order], y[order]
+    X_tr, y_tr, X_te, y_te = X[: n // 2], y[: n // 2], X[n // 2:], y[n // 2:]
+    pred = LogisticRegression().fit(X_tr, y_tr).predict(X_te)
+    return {"majoritaire": (float((y_te == 0).mean()), 0.0),
+            "régression logistique": (float((pred == y_te).mean()), float(f1_score(y_te, pred)))}
+
+
+SHARES_B = [0.5, 0.2, 0.1, 0.05, 0.02, 0.01]
+SCORES_B = {share: imbalance_scores_b(share) for share in SHARES_B}     # computed once: the drawing only reads them
+
+
+def draw_imbalance(ax, part_rare=0.5):
+    """Two groups of bars (accuracy, F1 of the rare class) for the two models, at the share part_rare."""
+    scores = SCORES_B[part_rare]
+    for k, (name, color, hatch) in enumerate([("majoritaire", "#52514e", "//"), ("régression logistique", "#2a78d6", "")]):
+        values = scores[name]
+        bars = ax.bar(np.arange(2) + (k - 0.5) * 0.38, values, width=0.36, color=color, hatch=hatch,
+                      edgecolor="white", label="toujours la classe majoritaire" if k == 0 else name)
+        for bar, v in zip(bars, values):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 0.02, fr(v, 2), ha="center", fontsize=9)
+    ax.set_xticks([0, 1], ["accuracy", "F1 de la classe rare"])
+    ax.set_ylim(0, 1.12)
+    ax.set_title(f"classe rare : {fr(100 * part_rare, 0)} % des exemples", fontsize=10)
+    ax.legend(loc="upper right", fontsize=7.5, frameon=False)
+
+
+wbw.slider_plot(draw_imbalance, part_rare=[0.5, 0.2, 0.05, 0.01])
+plt.show()'''
+
 GIVEN_12 = r'''ADULT_12 = wb.datasets.load_adult()     # the 1994 US census (48 842 people), data/cards/adult.md
 ADULT_12.head(3)'''
 
@@ -1078,7 +1122,24 @@ with checked("29.16"):
     verdict("29.16", len(left_c16) == 0, "aucun quasi-doublon de l'entraînement ne reste dans le test.",
             f"{len(left_c16)} ligne(s) de test ont encore leur quasi-doublon dans l'entraînement.")
     verdict("29.16", len(clean_c16) >= 1150, f"{len(clean_c16)} lignes gardées sur {len(FRUITS_16)}.",
-            f"seulement {len(clean_c16)} lignes gardées : as-tu jeté plus que les défauts ?")'''
+            f"seulement {len(clean_c16)} lignes gardées : as-tu jeté plus que les défauts ?")
+mine_16 = [exact_16, near_16, missing_16, constant_16, leak_16, units_16, labels_16, rare_16]
+if filled(*mine_16):                   # the report of the challenge: how many defects, and where to look for the others
+    keys_r16 = ["exact_duplicates", "near_duplicates", "missing_code_column", "constant_column", "leaking_column",
+                "units_column", "invalid_labels", "rare_class"]
+    truth_r16 = wb.datasets.trap_dataset_answers()
+    found_r16 = [str(a).strip().lower().replace(" ", "") == str(truth_r16[k]).lower() for a, k in zip(mine_16, keys_r16)]
+    leads_r16 = ["a) doublons exacts : duplicated() compte chaque répétition une fois",
+                 "b) quasi-doublons : un merge du test sur l'entraînement, sans id_lot, split ni poids_g, puis les poids à 1 g près",
+                 "c) manquants codés : les minimums de describe()",
+                 "d) colonne sans information : nunique()",
+                 "e) colonne qui trahit le label : un crosstab de chaque colonne texte contre fruit",
+                 "f) unités : les maximums de describe()",
+                 "g) labels mal écrits : value_counts() de fruit, espaces comprises",
+                 "h) classe rare : value_counts() des seuls labels bien écrits"]
+    challenge_report("29.16", "défauts trouvés", sum(found_r16), 8, digits=0,
+                     hints=[(not ok, lead) for ok, lead in zip(found_r16, leads_r16)],
+                     see="29.12 (le profil), 29.13 (les doublons entre découpages)")'''
 
 EXPERIMENT_16 = r'''# What the defects change: the same forest, trained on "train" and scored on "test", before and after cleaning
 from sklearn.ensemble import RandomForestClassifier
