@@ -12,12 +12,12 @@
 
 <details><summary>Indice 1</summary>
 
-Relis le premier paragraphe du §20.2 de la fiche : le livre y signale une ambiguïté de vocabulaire.
+Relis le premier paragraphe du §20.2 de la fiche : il signale une ambiguïté de vocabulaire.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour c), demande-toi lequel des quatre modèles n'est pas fait d'une pile de couches de neurones. Pour d), regarde ce que chaque couche reçoit en entrée, et ce que cela change pour les motifs qu'elle peut détecter (figure 20.1 du livre).
+Pour c), demande-toi lequel des quatre modèles n'est pas fait d'une pile de couches de neurones. Pour d), regarde ce que chaque couche reçoit en entrée, et ce que cela change pour les motifs qu'elle peut détecter.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -40,7 +40,7 @@ Le nombre de dimensions est la longueur de la forme ; le nombre d'éléments est
 </details>
 <details><summary>Indice 3</summary>
 
-a) La forme `(32, 3, 28, 28)` a 4 nombres : 4 dimensions. Pour b), multiplie les quatre tailles ; pour c), retire la dimension des exemples ; pour d), relis la définition du livre (« même longueur ») ; pour e), retiens que `1.0` est un réel et que PyTorch n'est pas NumPy.
+a) La forme `(32, 3, 28, 28)` a 4 nombres : 4 dimensions. Pour b), multiplie les quatre tailles ; pour c), retire la dimension des exemples ; pour d), relis la définition du §20.2.1 (« même longueur ») ; pour e), retiens que `1.0` est un réel et que PyTorch n'est pas NumPy.
 
 </details>
 
@@ -53,12 +53,12 @@ Relis les §20.3.1 et §20.3.2 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-La couche d'entrée ne calcule rien : que contient-elle ? Pour c), compte les couches qui ne sont ni l'entrée (784) ni la sortie (10). Pour d), rappelle-toi où le livre dessine les entrées.
+La couche d'entrée ne calcule rien : que contient-elle ? Pour c), compte les couches qui ne sont ni l'entrée (784) ni la sortie (10). Pour d), rappelle-toi où l'on dessine les entrées.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : la couche d'entrée n'est qu'une mémoire où l'on dépose les données. Pour b), demande-toi ce qui produit les scores de sortie ; pour c), il reste les couches de 256 et de 128 neurones ; pour d), rappelle-toi où le livre dessine les entrées, et dans quel sens se lit la pile.
+a) Faux : la couche d'entrée n'est qu'une mémoire où l'on dépose les données. Pour b), demande-toi ce qui produit les scores de sortie ; pour c), il reste les couches de 256 et de 128 neurones ; pour d), rappelle-toi où l'on dessine les entrées, et dans quel sens se lit la pile.
 
 </details>
 
@@ -84,7 +84,7 @@ a) Chacun des 3 neurones reçoit les 4 sorties : $4 \times 3 = 12$ poids. Pour b
 
 <details><summary>Indice 1</summary>
 
-Relis le §20.4.3 de la fiche, ses formules et l'encadré « Le livre, corrigé ».
+Relis le §20.4.3 de la fiche, ses formules et son piège classique.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -94,7 +94,7 @@ Un masque est tiré à chaque passe avant ; une epoch de $B$ mini-batches fait $
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : c'est la description du livre, pas ce que fait PyTorch. Pour b), compte les passes avant d'une epoch ; pour c), divise par la probabilité de garder un neurone, $1 - p$ ; pour d), relis ce que fait le dropout en évaluation.
+a) Faux : c'est une description répandue, pas ce que fait PyTorch. Pour b), compte les passes avant d'une epoch ; pour c), divise par la probabilité de garder un neurone, $1 - p$ ; pour d), relis ce que fait le dropout en évaluation.
 
 </details>
 
@@ -102,7 +102,7 @@ a) Faux : c'est la description du livre, pas ce que fait PyTorch. Pour b), compt
 
 <details><summary>Indice 1</summary>
 
-Relis le §20.4.4 de la fiche, ses formules et l'encadré « Le livre, corrigé ».
+Relis le §20.4.4 de la fiche, ses formules et son piège classique.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -148,7 +148,7 @@ La récurrence répète la même opération à chaque élément d'une séquence 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : le livre insiste sur la différence. Pour b), demande-toi pour laquelle des quatre tâches l'ordre des éléments, et ce qui les précède, change la réponse. Pour c), demande-toi si une couche dense garde quoi que ce soit d'une entrée à la suivante.
+a) Faux : c'est un faux ami (§20.4.5 à 20.4.7). Pour b), demande-toi pour laquelle des quatre tâches l'ordre des éléments, et ce qui les précède, change la réponse. Pour c), demande-toi si une couche dense garde quoi que ce soit d'une entrée à la suivante.
 
 </details>
 
@@ -174,7 +174,7 @@ a) Une bordure de 1 pixel à gauche et à droite : $8 + 2 = 10$. Pour b), multip
 
 <details><summary>Indice 1</summary>
 
-Relis le §20.6 de la fiche et son encadré « Le livre, corrigé ».
+Relis le §20.6 de la fiche et son piège classique.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -197,7 +197,7 @@ Relis les §20.7 et §20.7.1 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-La démarche du livre a cinq étapes, dans l'ordre ; il nomme l'hyperparamètre le plus important à l'étape 4. Les noms MLP, CNN et RNN viennent du type de couche dominant.
+La démarche du §20.7 a cinq étapes, dans l'ordre ; elle nomme l'hyperparamètre le plus important à l'étape 4. Les noms MLP, CNN et RNN viennent du type de couche dominant.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -220,7 +220,7 @@ Une explication complète montre tous les calculs ; une explication satisfaisant
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : l'exemple des chaussettes bleues est complet et inacceptable. Pour b), demande-toi ce que la banque apprend, après coup, d'un dossier qu'elle a refusé ; pour c), cherche le terme du livre pour un système qu'on ne peut pas expliquer ; pour d), demande-toi si le monde a pu changer depuis la mesure.
+a) Faux : l'exemple des chaussettes bleues est complet et inacceptable. Pour b), demande-toi ce que la banque apprend, après coup, d'un dossier qu'elle a refusé ; pour c), cherche le terme de la fiche pour un système qu'on ne peut pas expliquer ; pour d), demande-toi si le monde a pu changer depuis la mesure.
 
 </details>
 
@@ -228,11 +228,11 @@ a) Faux : l'exemple des chaussettes bleues est complet et inacceptable. Pour b),
 
 ## 🔁 Rappels
 
-### 20.R1 — Ch. 19 : que fait weight_decay dans AdamW ?
+### 20.R1 — Ch. 19 : le weight decay d'AdamW, et où va ε
 
 <details><summary>Indice 1</summary>
 
-Relis la section AdamW de la fiche du ch. 19.
+Relis le §19.7 (AdamW) et le §19.5.5 (Adam) de la fiche du ch. 19, puis la formule de la batchnorm au §20.4.4 de cette fiche.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -242,25 +242,25 @@ AdamW rétrécit d'abord le poids d'un facteur $1 - \eta\lambda$, puis fait le p
 </details>
 <details><summary>Indice 3</summary>
 
-a) $2 \times (1 - 0{,}01 \times 0{,}1)$. Pour b), relis ce qui distingue AdamW d'`Adam(weight_decay=...)` ; pour c), ouvre la documentation de `torch.optim.AdamW` (ou la fiche du ch. 19).
+a) $2 \times (1 - 0{,}01 \times 0{,}1)$. Pour b), relis ce qui distingue AdamW d'`Adam(weight_decay=...)` ; pour c), écris les deux dénominateurs tels que PyTorch les calcule : le pas d'Adam divise par $\sqrt{\hat v} + \epsilon$, la batchnorm par $\sqrt{\sigma^2 + \epsilon}$ ; reste à lire où est $\epsilon$ dans chacun.
 
 </details>
 
-### 20.R2 — Ch. 17 : pourquoi calcule-t-on la loss à partir des logits ?
+### 20.R2 — Ch. 17 : la loss sur les logits, et la dérivée d'une sigmoïde
 
 <details><summary>Indice 1</summary>
 
-Relis, au ch. 17, la softmax stable, puis l'encadré « Piège classique » du §20.3.2 de cette fiche.
+Relis, au ch. 17, la softmax stable et la dérivée de la sigmoïde, puis l'encadré « Piège classique » du §20.3.2 de cette fiche.
 
 </details>
 <details><summary>Indice 2</summary>
 
-$\mathrm{log\_softmax}(\mathbf{z})_k = z_k - \log\sum_j e^{z_j}$, et $\log\sum_j e^{z_j} = z_{\max} + \log\sum_j e^{z_j - z_{\max}}$. Calculer d'abord la softmax puis son logarithme ferait apparaître $e^{-1000}$, qui vaut 0 en `float32`.
+$\mathrm{log\_softmax}(\mathbf{z})_k = z_k - \log\sum_j e^{z_j}$, et $\log\sum_j e^{z_j} = z_{\max} + \log\sum_j e^{z_j - z_{\max}}$. Calculer d'abord la softmax puis son logarithme ferait apparaître $e^{-1000}$, qui vaut 0 en `float32`. Pour c) : $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, une formule **en $z$** qui s'écrit avec la sortie $a = \sigma(z)$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Faux : elle attend des logits. Pour b), écris la composante $z_2 - \log(e^{z_1} + e^{z_2})$ et estime le logarithme quand un terme écrase l'autre ; pour c), une softmax donne des probabilités ; pour d), demande-toi ce que vaut $\log(0)$.
+a) Faux : elle attend des logits. Pour b), écris la composante $z_2 - \log(e^{z_1} + e^{z_2})$ et estime le logarithme quand un terme écrase l'autre ; pour c), $a(1 - a)$ avec $a = 0{,}8$, sans recalculer de sigmoïde ; pour d), demande-toi ce que vaut $\log(0)$.
 
 </details>
 
@@ -273,7 +273,7 @@ Relis, au ch. 13, la section sur l'overfitting des arbres, puis la définition d
 </details>
 <details><summary>Indice 2</summary>
 
-Un arbre surapprend quand il est trop profond. Un réseau surapprend quand il a trop de capacité pour ses données : les gestes qui régularisent réduisent cette capacité ou ajoutent du bruit. Le livre appelle régularisation toute technique qui retarde l'overfitting.
+Un arbre surapprend quand il est trop profond. Un réseau surapprend quand il a trop de capacité pour ses données : les gestes qui régularisent réduisent cette capacité ou ajoutent du bruit. Le ch. 9 appelle régularisation toute technique qui retarde l'overfitting.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -398,7 +398,7 @@ a) $224/2^5 = 7$. Pour b), $(9 \times 3 + 1) \times 64$ ; pour c), fais un table
 
 <details><summary>Indice 1</summary>
 
-Relis la layer norm (fiche §20.4.8) et la section sur les connexions résiduelles.
+Relis la layer norm (fiche §20.4.8) et les connexions résiduelles (§20.11).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -550,7 +550,7 @@ Une ouverture possible : « Les deux appliquent la même formule, une standardis
 
 <details><summary>Indice 1</summary>
 
-Relis la section « PyTorch en pratique » de la fiche, et la figure de la boucle.
+Relis le §20.9 de la fiche (PyTorch en pratique), et la carte du chapitre (la boucle).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -568,7 +568,7 @@ Une ouverture possible : « Je crée le modèle, je l'envoie sur le device, je c
 
 <details><summary>Indice 1</summary>
 
-Relis les §20.7.1 de la fiche, la section sur la régularisation, et le ch. 9.
+Relis les §20.7.1 et §20.10 de la fiche, et le ch. 9.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -586,7 +586,7 @@ Une ouverture possible : « Avant de corriger, je regarde les courbes d'entraîn
 
 <details><summary>Indice 1</summary>
 
-Relis la section sur les connexions résiduelles de la fiche, et ✏️ 20.7.
+Relis le §20.11 de la fiche (les connexions résiduelles), et ✏️ 20.7.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -649,7 +649,7 @@ Pour a), pars de $(2, 3, 5, 5)$ et demande-toi quels axes `ZeroPad2d(1)` touche,
 
 <details><summary>Indice 1</summary>
 
-Relis, dans la fiche, la section « PyTorch en pratique », point 1 (l'autograd), puis ta solution de ✏️ 18.4 (ou son corrigé, dans `05_solutions.md` du ch. 18, si ton parcours ne l'a pas fait) : PyTorch calcule les mêmes nombres.
+Relis, dans la fiche, le §20.9 (PyTorch en pratique), point 1 (l'autograd), puis ta solution de ✏️ 18.4 (ou son corrigé, dans `05_solutions.md` du ch. 18, si ton parcours ne l'a pas fait) : PyTorch calcule les mêmes nombres.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -700,7 +700,7 @@ Dans `dropout_backward`, la copie de `dout` quand `mask` vaut `None`, sinon `dou
 
 <details><summary>Indice 1</summary>
 
-Relis la layer norm (fiche §20.4.8 et ✏️ 20.7), la pénalité L2 et l'early stopping (section « régulariser un réseau » ; ch. 9), puis la docstring d'`EarlyStopping` et ses attributs.
+Relis la layer norm (fiche §20.4.8 et ✏️ 20.7), la pénalité L2 et l'early stopping (§20.10 ; ch. 9), puis la docstring d'`EarlyStopping` et ses attributs.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -731,7 +731,7 @@ def step(self, value, params=None):
 
 <details><summary>Indice 1</summary>
 
-Relis, dans la fiche, la section « PyTorch en pratique », point 2 (`nn.Module`), et l'exemple de la classe `MLP`.
+Relis, dans la fiche, le §20.9 (PyTorch en pratique), point 2 (`nn.Module`), et l'exemple de la classe `MLP`.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -759,7 +759,7 @@ Pour a), `params_222_18 = n_params(MLP18([2, 2, 2]))` ; de même pour b) et c).
 
 <details><summary>Indice 1</summary>
 
-Relis, dans la fiche, la section « PyTorch en pratique », point 3 (`Dataset` et `DataLoader`), et les méthodes spéciales `__len__` et `__getitem__` (0A).
+Relis, dans la fiche, le §20.9 (PyTorch en pratique), point 3 (`Dataset` et `DataLoader`), et les méthodes spéciales `__len__` et `__getitem__` (0A).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -782,7 +782,7 @@ Pour a) et b) : `sizes = [len(y) for _, y in make_loader_19(MNISTData19(X_19, Y_
 
 <details><summary>Indice 1</summary>
 
-Relis les §20.4.5 à §20.4.8 de la fiche et leur tableau : chaque couche du livre a son nom dans PyTorch.
+Relis les §20.4.5 à §20.4.8 de la fiche et leur tableau : chaque couche y a son nom dans PyTorch.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -807,11 +807,11 @@ Dans `Zoo20`, la couche dense reçoit $16 \times 7 \times 7$ valeurs : 28 pixels
 
 </details>
 
-### Ex 20.21 — Reproduire la figure 20.17 : le plan de VGG16 couche par couche 🎨
+### Ex 20.21 — Le plan de VGG16 couche par couche 🎨
 
 <details><summary>Indice 1</summary>
 
-Relis la description de VGG16 (fiche §20.6) et ✏️ 20.6, qui en fait le compte. La figure 20.17 du livre montre une boîte par couche, de gauche à droite.
+Relis la description de VGG16 (fiche §20.6) et ✏️ 20.6, qui en fait le compte. Le plan attendu : une boîte par couche, de gauche à droite.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -865,7 +865,7 @@ def batchnorm_backward(dout, cache):
 
 <details><summary>Indice 1</summary>
 
-Relis, dans la fiche, la section « PyTorch en pratique », point 4 (la boucle), et la figure de la boucle : cinq gestes par mini-batch, dans un ordre fixe.
+Relis, dans la fiche, le §20.9 (PyTorch en pratique), point 4 (la boucle), et la carte du chapitre : cinq gestes par mini-batch, dans un ordre fixe.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -892,6 +892,30 @@ def train_one_epoch_23(model, loader, loss_fn, optimizer, device):
 
 </details>
 
+### Ex 20.32 — Regarder les gradients couche par couche : ReLU contre sigmoïdes 🔬
+
+<details><summary>Indice 1</summary>
+
+Trois gestes : effacer les gradients d'avant, une passe avant et une passe arrière, puis lire `.grad` sur le poids de chaque couche dense. Relis le §20.9 de la fiche (l'autograd : `backward()` **ajoute** au gradient) et le tableau mylearn ↔ PyTorch.
+
+</details>
+<details><summary>Indice 2</summary>
+
+`model.modules()` parcourt toutes les couches dans l'ordre où elles ont été créées (le modèle lui-même d'abord) ; garde celles pour lesquelles `isinstance(layer, nn.Linear)` est vrai. La norme d'un tenseur : `g.norm()`, un tenseur 0-D ; `.item()` en fait un `float`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+def layer_grad_norms_32(model, X, y):
+    model.zero_grad()
+    nn.functional.cross_entropy(model(X), y).backward()
+    # one norm per nn.Linear, from the input to the output: .weight.grad, then .norm().item()
+```
+La variante par *hook* : `handles = [layer.register_full_backward_hook(lambda m, gin, gout: seen.append(gout[0].norm().item())) for layer in linears]`, puis `backward()` et `h.remove()` pour chaque poignée ; un hook voit le gradient de la **sortie** de la couche (pas celui de son poids), et les couches défilent de la sortie vers l'entrée.
+
+</details>
+
 ### Ex 20.24 — Chasse aux bugs PyTorch : cinq erreurs classiques 🐛
 
 <details><summary>Indice 1</summary>
@@ -914,7 +938,7 @@ La correction du point 1 : `x = torch.flatten(x, start_dim=1)`. Pour les autres 
 
 <details><summary>Indice 1</summary>
 
-Relis, dans la fiche, l'encadré « Piège classique — oublier `model.eval()` » et la section sur la régularisation ; au ch. 9, la forme d'une courbe de validation qui surapprend.
+Relis, dans la fiche, l'encadré « Piège classique — oublier `model.eval()` » (§20.9) et le §20.10 ; au ch. 9, la forme d'une courbe de validation qui surapprend.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -950,7 +974,7 @@ Pour a), pense à ce que deviennent des photos de 32 × 32 pixels agrandies à 2
 
 <details><summary>Indice 1</summary>
 
-Relis, dans la fiche, la section « PyTorch en pratique », point 5 (sauvegarder), et l'encadré sur la reproductibilité : un entraînement dépend des poids, de l'optimiseur, de l'ordre des données et du hasard du dropout.
+Relis, dans la fiche, le §20.9 (PyTorch en pratique), point 5 (sauvegarder), et l'encadré sur la reproductibilité : un entraînement dépend des poids, de l'optimiseur, de l'ordre des données et du hasard du dropout.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1028,7 +1052,7 @@ model = nn.Sequential(*layers, nn.Linear(256, 10)).to(DEVICE)
 
 <details><summary>Indice 1</summary>
 
-Relis la section de la fiche sur les connexions résiduelles et ✏️ 20.7 : le gradient qui traverse $L$ couches est un produit de $L$ facteurs.
+Relis le §20.11 de la fiche (les connexions résiduelles) et ✏️ 20.7 : le gradient qui traverse $L$ couches est un produit de $L$ facteurs.
 
 </details>
 <details><summary>Indice 2</summary>

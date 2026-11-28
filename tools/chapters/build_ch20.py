@@ -3019,6 +3019,11 @@ with checked("20.32"):
     nn.functional.cross_entropy(probe_32(X_32), Y_32).backward()
     want_32 = [m.weight.grad.norm().item() for m in probe_32.modules() if isinstance(m, nn.Linear)]
     if returned("20.32", "layer_grad_norms_32", norms_32):
+        if isinstance(norms_32, (list, tuple)) and len(norms_32) == 2 * len(want_32):
+            print("💡 Ex 20.32 : deux fois trop de normes : garde le poids (.weight) de chaque nn.Linear, pas ses biais.")
+        elif (isinstance(norms_32, (list, tuple)) and len(norms_32) == len(want_32)
+              and np.allclose(as_numpy(list(norms_32)[::-1]), want_32, rtol=1e-6)):
+            print("💡 Ex 20.32 : tes normes sont dans l'ordre inverse : de l'entrée vers la sortie, comme model.modules() parcourt les couches.")
         ok_32 = same("20.32", "les normes d'un réseau de 4 couches denses (sigmoïdes), de l'entrée vers la sortie",
                      norms_32, want_32, rtol=1e-6, atol=0.0)
         again_32 = layer_grad_norms_32(probe_32, X_32, Y_32)

@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 20 « Deep Learning », p. 872-926 (§20.1 à §20.8) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 21 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 19 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 11,5 h |
+| **Temps total estimé** | ≈ 19,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 18 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 11,4 h |
 | **Prérequis** | 0A (classes, héritage, méthodes spéciales `__len__`, `__getitem__`, `__call__` ; `iterate_minibatches`) · ch. 2 (espérance d'une variable de Bernoulli) · ch. 9 (overfitting, early stopping, régularisation L2) · ch. 12 (standardisation) · ch. 16 (couches denses, `init_mlp`, `mlp_forward`) · ch. 17 (softmax, logits) · ch. 18 (rétropropagation, `mlp_backward`, réseau minuscule de ✏️ 18.4) · ch. 19 (optimiseurs, AdamW, moyenne mobile exponentielle) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `nn/regularization.py` : `dropout_forward` et `dropout_backward` (20.16), `layer_norm`, `l2_penalty` et la classe `EarlyStopping` (20.17), `batchnorm_forward` et `batchnorm_backward` (20.22, formes `(N, D)` et `(N, C, H, W)`) ; ton mini-projet MP4 les appelle |
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de ta librairie NumPy à PyTorch sans rien perdre de ce que tu comprends, et savoir régulariser un réseau. **Temps :** ≈ 21 h ; parcours rapide ≈ 11,5 h.
+**Objectif en une phrase :** passer de ta librairie NumPy à PyTorch sans rien perdre de ce que tu comprends, et savoir régulariser un réseau. **Temps :** ≈ 19,5 h ; parcours rapide ≈ 11,4 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche, ton réseau des lunes refait en PyTorch (5 minutes, rien à écrire).
 2. ☐ **Lis** §20.1 à §20.3 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q3 → papier ✏️ 20.1 et 20.2.
@@ -192,7 +192,7 @@ La **batchnorm** (*batch normalization*, S. Ioffe et C. Szegedy, 2015) modifie l
 >
 > <details><summary>Réponse</summary>
 >
-> Moyenne 5, écarts −3, −1, −1, 5, variance $(9 + 1 + 1 + 25)/4 = 9$, écart-type 3 : $-1$, $-\tfrac13$, $-\tfrac13$, $\tfrac53$. C'est la première ligne du tableau ci-dessous.
+> Moyenne 5, écarts −3, −1, −1, 5, variance $(9 + 1 + 1 + 25)/4 = 9$, écart-type 3 : $-1$, $-\tfrac13$, $-\tfrac13$, $\tfrac53$. C'est la troisième colonne du tableau ci-dessous.
 >
 > </details>
 
@@ -245,7 +245,7 @@ La convolution, le pooling et les couches récurrentes ont leurs chapitres (21 e
 | dense | `nn.Linear(n_in, n_out)` | `(N, n_in)` → `(N, n_out)` | oui, $n_{in} n_{out} + n_{out}$ | 16, 20 |
 | convolution | `nn.Conv2d(C_in, C_out, k, padding=…)` | `(N, C_in, H, W)` → `(N, C_out, H′, W′)` ; avec `padding=(k − 1)/2` (k impair, stride 1), $H′ = H$ | oui, $(k^2 C_{in} + 1) C_{out}$ | 21 |
 | pooling | `nn.MaxPool2d(k)`, `nn.AvgPool2d(k)` | $H \times W$ → $\lfloor H/k \rfloor \times \lfloor W/k \rfloor$, canaux inchangés | non | 21 |
-| récurrente | `nn.RNN`, `nn.LSTM`, `nn.GRU` | une séquence `(N, L, D)` → `(N, L, H)` | oui | 22 |
+| récurrente | `nn.RNN`, `nn.LSTM`, `nn.GRU` | une séquence `(N, L, D)` → `(N, L, H)` (avec `batch_first=True`) | oui | 22 |
 | flatten | `nn.Flatten()` (`start_dim=1`) | tout sauf l'axe 0 mis à plat | non | 20 |
 | reshape | `x.reshape(...)`, `nn.Unflatten` | au choix, même nombre d'éléments | non | 20 |
 | cropping | une tranche `x[..., a:b, c:d]` | plus petite | non | 20 |

@@ -736,7 +736,7 @@
    "stars": 2,
    "minutes": 20,
    "optional": true,
-   "optional_why": "VGG16 est un détour hérité du livre, repris au ch. 21 avec torchvision ; le ch. 20 reste « PyTorch, régularisation, résiduel »",
+   "optional_why": "VGG16, un réseau de 2014, est repris au ch. 21 avec torchvision ; le ch. 20 reste « PyTorch, régularisation, résiduel »",
    "gpu": false,
    "thread": "—",
    "file": "02",

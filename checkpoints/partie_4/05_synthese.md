@@ -72,6 +72,12 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 23 | Pénalité L2 | $\frac{\lambda}{2}\sum\lVert\mathbf{W}\rVert^2$, gradient $\lambda\mathbf{W}$ (le `weight_decay` de SGD) | le Ridge du ch. 9 pénalise $\alpha\lVert\mathbf{w}\rVert^2$, sans le ½, et l'ajoute à une **somme** de carrés : pour le même minimum qu'avec une loss moyenne, $\lambda = 2\alpha/n$ ; avec Adam, préférer AdamW | 20 | `nn.regularization.l2_penalty` |
 | 24 | Connexion résiduelle | $\mathbf{x} \leftarrow \mathbf{x} + F(\mathbf{x})$, dérivée $\mathbf{I} + F'$ ; pre-LN : $\mathbf{x} + F(\text{LN}(\mathbf{x}))$ | le gradient garde une voie directe : on entraîne des centaines de couches | 20 | |
 
+**Les formes, d'un coup d'œil** (formules 1 et 11 ; le cheat-sheet du ch. 18, §18.12.10) : redessine-le de mémoire avant l'examen, avec $n = 6$ exemples, 4 entrées et 3 neurones.
+
+![Une couche dense pour n = 6 exemples, 4 entrées, 3 neurones, chaque bloc dessiné à l'échelle : à l'aller X (6, 4) @ W (4, 3) + b = Z (6, 3) ; au retour dW = Xᵀ (4, 6) @ Δ (6, 3), db = 1ᵀ @ Δ, dX = Δ @ Wᵀ (3, 4)](../../chapitres/ch18_backprop/figures/formes_retropropagation.png)
+
+*À regarder : chaque gradient a exactement la forme de son tableau ($d\mathbf{W}$ comme $\mathbf{W}$, $d\mathbf{X}$ comme $\mathbf{X}$), et la dimension commune d'un produit est toujours celle qui disparaît : trois produits qu'on retrouve sans les apprendre (CP4.1, CP4.2).*
+
 ## 3. Diagnostiquer un entraînement
 
 | Ce que tu vois | La cause probable | Ce que tu fais |

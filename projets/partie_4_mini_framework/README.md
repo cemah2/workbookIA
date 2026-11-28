@@ -27,6 +27,26 @@ Le package `minifw/` a quatre modules ; leurs docstrings sont le contrat (le kit
 
 Le contrat de chaque couche : `forward(x)` calcule la sortie d'un mini-batch et garde ce que la passe arrière demandera ; `backward(dout)` reçoit $\partial L / \partial(\text{sortie})$, range les gradients des paramètres **dans** la couche et rend $\partial L / \partial x$ ; `parameters()` et `gradients()` rendent les tableaux **eux-mêmes**, dans le même ordre, si bien que `mylearn.optim.AdamW(model.parameters()).step(model.gradients())` met le modèle à jour sur place ; l'attribut `training` règle `Dropout` et `BatchNorm1d`.
 
+Les formes d'une couche dense, à l'aller et au retour (le cheat-sheet du ch. 18) : la passe arrière de `Dense` tient dans ces trois produits.
+
+![Une couche dense pour n = 6 exemples, 4 entrées, 3 neurones, chaque bloc dessiné à l'échelle : à l'aller X (6, 4) @ W (4, 3) + b = Z (6, 3) ; au retour dW = Xᵀ (4, 6) @ Δ (6, 3), db = 1ᵀ @ Δ, dX = Δ @ Wᵀ (3, 4)](../../chapitres/ch18_backprop/figures/formes_retropropagation.png)
+
+*À regarder : chaque gradient a exactement la forme de son tableau ; `Dense.backward` range $d\mathbf{W} = \mathbf{X}^\top\boldsymbol{\Delta}$ et $d\mathbf{b}$ dans la couche, et rend $d\mathbf{X} = \boldsymbol{\Delta}\mathbf{W}^\top$ à la couche d'avant.*
+
+**Ta librairie, minifw, PyTorch.** Le tableau du §20.9 de la fiche du ch. 20, avec la colonne de ce projet : chaque ligne est une pièce que tu as déjà écrite, que `minifw` emballe, et que PyTorch fait à ta place.
+
+| Ta librairie (ch. 0A à 20) | Dans minifw | Dans PyTorch |
+|---|---|---|
+| `init_weights`, `dense_forward` (ch. 16) | `Dense(n_in, n_out, rng=rng)` et son `forward` | `nn.Linear(n_in, n_out)` (`weight` rangé `(n_out, n_in)`) |
+| `mlp_forward(..., return_cache=True)` (ch. 16) | `Sequential(...)(X)`, chaque couche garde son cache | `logits = model(X)`, le graphe de l'autograd |
+| `dense_backward`, `mlp_backward` (ch. 18) | `model.backward(dout)` : les gradients rangés dans les couches | `loss.backward()` : un `p.grad` par paramètre (qui s'**ajoute** : `zero_grad()`) |
+| `softmax_cross_entropy` (ch. 18) | `SoftmaxCrossEntropy()(logits, y)` → `(loss, dout)` | `nn.CrossEntropyLoss()(logits, y)` |
+| `AdamW(params, lr)`, `opt.step(grads)` (ch. 19) | `AdamW(model.parameters()).step(model.gradients())` | `torch.optim.AdamW(model.parameters())`, `optimizer.step()` |
+| `cosine_lr`, `clip_grad_norm` (ch. 19) | dans `fit` | `torch.optim.lr_scheduler`, `torch.nn.utils.clip_grad_norm_` |
+| `dropout_forward`, `batchnorm_forward(..., training)` (ch. 20) | `Dropout`, `BatchNorm1d`, réglés par `model.train()` / `model.eval()` | `nn.Dropout`, `nn.BatchNorm1d`, réglés par `model.train()` / `model.eval()` |
+| `iterate_minibatches(n, batch_size, rng=rng)` (0A) | `iterate_minibatches` de `train.py` | `DataLoader(TensorDataset(X, y), batch_size, shuffle=True, generator=g)` |
+| `EarlyStopping.step(val_loss)` (ch. 20) | dans `fit`, avec `state_dict()` | la même classe, avec `copy.deepcopy(model.state_dict())` |
+
 ## Le protocole
 
 1. **Les tests d'abord** : chaque couche, la loss, le réseau entier et un pas d'AdamW sont comparés à PyTorch en `float64`, avec les mêmes poids (`nn.Linear` range $\mathbf{W}$ transposée). Tes tests doivent aussi **attraper des erreurs** : le notebook les relance contre six versions fautives de `minifw` (des mutants), et en attend au moins cinq attrapées.
@@ -48,7 +68,7 @@ Le contrat de chaque couche : `forward(x)` calcule la sortie d'un mini-batch et 
 2. `test_minifw.py` : au moins **dix** tests pytest : l'équivalence avec PyTorch (les sorties et les gradients de chaque couche, en entraînement et en évaluation, le réseau entier, un pas d'AdamW), et les propriétés que PyTorch ne vérifie pas pour toi (le masque du dropout, l'ordre des paramètres, `state_dict`, le planning de `fit`) ; ensemble, ils attrapent au moins cinq des six mutants.
 3. `mp4_mini_framework.ipynb` : propre, exécuté de bout en bout en mode complet, avec tes observations : les lunes (la frontière de décision), Fashion-MNIST (les courbes, la matrice de confusion).
 4. Un tableau de résultats, dans le README et dans `results.json` : minifw contre PyTorch (accuracy de validation et de test, temps par epoch, nombre de paramètres), l'ablation, les graines et les versions ; `test_log.json` (une seule ouverture du test).
-5. Le **README de portfolio** (`README.md`, le modèle est dans le kit) : l'objectif, l'architecture du code, les tests, les résultats chiffrés, les figures légendées (`figures/moons_frontiere.png`, `figures/fashion_courbes.png`, `figures/fashion_confusion.png`), les limites, ce que tu as appris.
+5. Le **README de portfolio** (`README.md`, le modèle est dans le kit) : l'objectif, l'architecture du code, les tests, les résultats chiffrés, les figures légendées (en tête, l'animation `figures/anim_frontiere.gif` de la frontière qui apprend ; puis `figures/moons_frontiere.png`, `figures/fashion_courbes.png`, `figures/fashion_confusion.png`), les limites, ce que tu as appris.
 
 ## Les étapes
 
@@ -58,7 +78,7 @@ Le contrat de chaque couche : `forward(x)` calcule la sortie d'un mini-batch et 
 | MP4.2 | Les couches `Dense`, `Activation`, `Dropout` et `BatchNorm1d`, sur ta librairie, comparées à PyTorch | `layers.py` | 90 min |
 | MP4.3 | Les losses sur les logits et le conteneur `Sequential` ; un réseau entier comparé à PyTorch, un gradient vérifié par différences finies | `losses.py`, `model.py` | 60 min |
 | MP4.4 | Tes tests d'équivalence avec PyTorch ; les six mutants | `test_minifw.py` | 90 min |
-| MP4.5 | La boucle d'entraînement : mini-batches, AdamW, warmup + cosinus, clipping, early stopping ; les lunes | `train.py`, `figures/moons_frontiere.png` | 60 min |
+| MP4.5 | La boucle d'entraînement : mini-batches, AdamW, warmup + cosinus, clipping, early stopping ; les lunes | `train.py`, `figures/moons_frontiere.png`, `figures/anim_frontiere.gif` (la frontière pendant l'entraînement, cellule fournie) | 60 min |
 | MP4.6 | Fashion-MNIST : un entraînement identique à PyTorch, minifw contre PyTorch, l'ablation, le choix, le test ouvert une fois | `build_mlp`, `FINAL`, `results.json`, deux figures | 105 min |
 | MP4.7 | Le README, les figures, les limites ; le notebook relancé de zéro en mode complet ; commit | le projet complet | 45 min |
 

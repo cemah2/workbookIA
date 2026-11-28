@@ -93,13 +93,13 @@
 
 ## 🔁 Rappels
 
-### 20.R1 — Ch. 19 : que fait weight_decay dans AdamW ?
+### 20.R1 — Ch. 19 : le weight decay d'AdamW, et où va ε
 
 - a) :
 - b) :
 - c) :
 
-### 20.R2 — Ch. 17 : pourquoi calcule-t-on la loss à partir des logits ?
+### 20.R2 — Ch. 17 : la loss sur les logits, et la dérivée d'une sigmoïde
 
 - a) :
 - b) :
@@ -384,6 +384,7 @@ Les réponses aux questions « dans tes notes » du notebook qui n'ont pas de ce
 - **20.21** :
 - **20.22** :
 - **20.23** :
+- **20.32** :
 - **20.24** :
 - **20.25** :
 - **20.26** :

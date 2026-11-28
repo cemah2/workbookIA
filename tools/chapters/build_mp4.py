@@ -787,6 +787,52 @@ if minifw_ok():
         moons_model.train()
     checks_done()'''
 
+MP45_ANIM_MD = r'''**Pour ton README : la frontière qui apprend** (fourni, rien à vérifier ; V5, A4-45). La cellule suivante réentraîne le réseau des lunes avec **ta** couche `Sequential` et **ton** `AdamW`, à learning rate constant, photographie la frontière de décision après quelques epochs et écrit `figures/anim_frontiere.gif` (et sa dernière image, `anim_frontiere.png`) avec `wb.anim`. Mets le GIF en tête de ton README de portfolio : c'est l'image qu'un recruteur retient. À toi de la rendre plus parlante (les points d'entraînement, la loss en sous-titre, plus d'epochs au début, où tout se joue).'''
+
+MP45_ANIM = r'''# The decision boundary while the network learns, as a GIF for your README (provided)
+from wb import anim
+
+if not minifw_ok() or "X_mv" not in globals():
+    pending("MP4.5", "le GIF de la frontière attend la vérification de l'étape MP4.5.")
+else:
+    from minifw import Dense, ReLU, Sequential, SoftmaxCrossEntropy, iterate_minibatches
+    from mylearn.optim import AdamW
+    rng_a = np.random.default_rng(SEED)
+    anim_model = Sequential(Dense(2, 32, rng=rng_a), ReLU(), Dense(32, 32, rng=rng_a), ReLU(), Dense(32, 2, rng=rng_a))
+    opt_a, loss_a, rng_b = AdamW(anim_model.parameters(), lr=1e-2, weight_decay=1e-4), SoftmaxCrossEntropy(), np.random.default_rng(2)
+    xs_a, ys_a = np.linspace(-1.8, 2.8, 150), np.linspace(-1.4, 1.9, 120)
+    grid_a = np.stack(np.meshgrid(xs_a, ys_a), axis=-1).reshape(-1, 2)
+    keep_a, shots_a = [0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 16, 20], {}
+    for epoch_a in range(max(keep_a) + 1):
+        if epoch_a in keep_a:                                  # a photo of the boundary, in evaluation mode
+            anim_model.eval()
+            logits_a = anim_model(grid_a)
+            acc_a = float(np.mean(anim_model(X_mv).argmax(axis=1) == y_mv))
+            shots_a[epoch_a] = ((logits_a[:, 1] - logits_a[:, 0]).reshape(len(ys_a), len(xs_a)), acc_a)
+            anim_model.train()
+        if epoch_a == max(keep_a):
+            break
+        for idx in iterate_minibatches(len(X_m), 32, rng_b):  # one epoch: forward, loss, backward, step
+            _, dout_a = loss_a(anim_model(X_m[idx]), y_m[idx])
+            anim_model.backward(dout_a)
+            opt_a.step(anim_model.gradients())
+
+    def draw_frontier(ax, epoch):
+        score, acc = shots_a[epoch]
+        ax.contourf(xs_a, ys_a, score > 0, levels=[-0.5, 0.5, 1.5], colors=["#dfeaf8", "#fbe1d6"])
+        ax.contour(xs_a, ys_a, score, levels=[0.0], colors="#0b0b0b", linewidths=1.2)
+        ax.scatter(X_mv[:, 0], X_mv[:, 1], c=np.where(y_mv == 1, "#eb6834", "#2a78d6"), s=12, edgecolor="white", lw=0.4)
+        ax.set_xlim(xs_a[0], xs_a[-1])
+        ax.set_ylim(ys_a[0], ys_a[-1])
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(f"minifw 2-32-32-2 · epoch {epoch} · validation {acc:.0%}".replace("%", " %"), fontsize=12)
+
+    FIGURES.mkdir(exist_ok=True)
+    print(anim.gif(FIGURES / "anim_frontiere.gif", draw_frontier, frames=keep_a, fps=2, hold_last=2.5, size=(640, 420)))
+    print("Dans ton README : ![…](figures/anim_frontiere.gif), puis une ligne « Regarde… — [version fixe](figures/anim_frontiere.png) ».")'''
+
+
 # ---------------------------------------------------------------------------
 # MP4.6
 # ---------------------------------------------------------------------------
@@ -1185,7 +1231,7 @@ def build(kind: str) -> list:
     cells += [md(MP42_MD), code(MP42_CHECK), notes_cell("MP4.2", exercise)]
     cells += [md(MP43_MD), code(MP43_CHECK), notes_cell("MP4.3", exercise)]
     cells += [md(MP44_MD), code(MP44_CHECK), notes_cell("MP4.4", exercise)]
-    cells += [md(MP45_MD), code(MP45_CHECK), notes_cell("MP4.5", exercise)]
+    cells += [md(MP45_MD), code(MP45_CHECK), md(MP45_ANIM_MD), code(MP45_ANIM), notes_cell("MP4.5", exercise)]
     cells += [md(MP46_MD), code(MP46_TODO if exercise else MP46_SOLUTION), code(MP46_DATA), code(MP46_TWIN),
               code(MP46_MAIN), code(MP46_ABLATION), code(MP46_TODO_FINAL if exercise else MP46_SOLUTION_FINAL),
               code(MP46_TEST), notes_cell("MP4.6", exercise)]

@@ -39222,6 +39222,42 @@
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
+    "20.32a": {
+      "decimals": 4,
+      "hash": "5234b5fa8e15d38b73b2465a3d10559d498ea49100408ad138673b793b77bada",
+      "hash_coarse": "990430778ff7cdf2dada7906b3b68c40cec9a6f8f42b478a224f10f366f0ae19",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "4497289951cfb7de0d34599fbdd7b43444796a28610c49cadbcabeded4d5d95a": "le rapport se lit première couche / dernière : tu as divisé dans l'autre sens"
+      },
+      "sign": -1,
+      "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
+    },
+    "20.32b": {
+      "decimals": 4,
+      "hash": "515884f6a2deed81aa3905719dd9e4b115da2fdac9ff445f3690bfa34bb5238b",
+      "hash_coarse": "993f5839005bc39e3a5a85b4ed604d91030a7bea8fb74e63b99f5712d231ef0c",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "1131cbadbb5539ee7fa5f3a0926d941f42ba02ad191754440090a9d054a33421": "le rapport se lit première couche / dernière : tu as divisé dans l'autre sens"
+      },
+      "sign": -1,
+      "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
+    },
+    "20.32c": {
+      "decimals": 4,
+      "hash": "3e177a45081339d1543b6f99cae6480e669786da51158e106bc9bec960ee188f",
+      "hash_coarse": "d9d440ef66035b1ff9da61c5fb6f03c79c6005f0d89d34f2cb82ebb6ee611386",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "727fcd0f504dafa60722860f241bbfdecbf5033d490d4a31fda62dbcca21b4a0": "le rapport se lit première couche / dernière : tu as divisé dans l'autre sens"
+      },
+      "sign": 1,
+      "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
+    },
     "20.Q1a": {
       "hash": "fd4a6e0b0c328fa6a398256f41624e453aa2b859c2487fc3dbdb084d30ac05d9",
       "kind": "bool",
@@ -39234,7 +39270,7 @@
       "hash": "33609730f43e8017ccec22651a0f9dbf43442bf84fd30c59e780371674f70ee1",
       "kind": "bool",
       "mistakes": {
-        "3bd1caad9ea604b0d4886659d90f9718c7e139084554e222b49bd38338bd91a4": "le livre signale que certains auteurs réservent « machine learning » aux méthodes sans réseaux"
+        "3bd1caad9ea604b0d4886659d90f9718c7e139084554e222b49bd38338bd91a4": "relis le §20.2 : certains auteurs réservent « machine learning » aux méthodes sans réseaux"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39298,7 +39334,7 @@
       "hash": "4a9c2342829bb6b2c1a8ec52a4b1215254f770750e25fe4ceb7797ee592ce9ec",
       "kind": "bool",
       "mistakes": {
-        "d314df34a0f0c0da75ab3fa97448a92077a10ed425114e62b115a5b521b8e71a": "relis la définition du livre (§20.2.1) : un tenseur est-il « troué » ?"
+        "d314df34a0f0c0da75ab3fa97448a92077a10ed425114e62b115a5b521b8e71a": "relis la définition du §20.2.1 : un tenseur est-il « troué » ?"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39345,7 +39381,7 @@
       "kind": "str",
       "mistakes": {
         "0081321b03d99c8bd2cec102209964adbfe56e477d2408ec5f1a8f7ec40c77d6": "« plus haute » parle de position dans la pile, pas de taille",
-        "4053424e52d125f8d788e5105dbd9029f45db299f163c9ad440c430ab6d25dbb": "le livre dessine les entrées en bas : où est le haut ?",
+        "4053424e52d125f8d788e5105dbd9029f45db299f163c9ad440c430ab6d25dbb": "on dessine les entrées en bas : où est le haut ?",
         "a054c9e7915b367ca17ff425e09f6950a850145f66fa6209c40720a97b2493e3": "toutes les couches sont entraînées en même temps"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
@@ -39394,7 +39430,7 @@
       "hash": "96f31816619629aa1dea1a4a63b451408c447ce32cec961abfdcbc757f5e043e",
       "kind": "bool",
       "mistakes": {
-        "4dc371ce3aa9318485e3c9a02fae9050663ba5c128af47e4b6c5536a45390ef0": "c'est ce que dit le livre ; relis l'encadré « Le livre, corrigé » du §20.4.3"
+        "4dc371ce3aa9318485e3c9a02fae9050663ba5c128af47e4b6c5536a45390ef0": "relis le piège classique du §20.4.3 : un nouveau masque à chaque passe avant"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39438,7 +39474,7 @@
       "hash": "952d4009581785c535312c91fb794a7d517933554090c26adb6719b62c5904f4",
       "kind": "bool",
       "mistakes": {
-        "cb3e918620d0e8e6267b1f99033b13b045fc7aa3105c93cc579d91950d35f128": "c'est ce que dit le livre ; relis l'encadré « Le livre, corrigé » du §20.4.4"
+        "cb3e918620d0e8e6267b1f99033b13b045fc7aa3105c93cc579d91950d35f128": "relis le piège classique du §20.4.4 : γ et β sont appris par la rétropropagation"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39518,7 +39554,7 @@
       "hash": "b4350e80de52fcc0a7b1aa611aee223d01b127669ab8195ef4fce898d19dfa14",
       "kind": "bool",
       "mistakes": {
-        "d0ff48adc6674446dbd1edcddfad33b079d6c06d2988f34173167c21602e7972": "relis le §20.4.7 : le livre insiste sur la différence"
+        "d0ff48adc6674446dbd1edcddfad33b079d6c06d2988f34173167c21602e7972": "relis le §20.4.5 à 20.4.7 : c'est un faux ami"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39623,7 +39659,7 @@
       "kind": "str",
       "mistakes": {
         "1bac0f58228c382bb4c2e49e66d0e8409d004e1880e5d7ae9696606e06710f3c": "le concours mesure l'erreur sur des images qui ne servent pas à l'entraînement",
-        "2f631433c0741578dab8de3298f898cf850b2fa81b07898846faa42e940bb10c": "relis l'encadré « Le livre, corrigé » du §20.6 : quelle erreur le concours mesure-t-il ?",
+        "2f631433c0741578dab8de3298f898cf850b2fa81b07898846faa42e940bb10c": "relis le piège classique du §20.6 : quelle erreur le concours mesure-t-il ?",
         "b675072692f1137b4ad9251c42086a8a0556f0d85a3f912e21cf029cc6f76126": "c'est une accuracy, pas une precision"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
@@ -39651,8 +39687,8 @@
       "kind": "str",
       "mistakes": {
         "7b359bc388d4def04fd3226334d3a1f5ed9b6322a0c5b47ab1701c2ddfb9272d": "une graine ne s'optimise pas",
-        "9f32e6e529178a964f17cb0883ea319c16e4754bd853cfb4b71125f82895e78c": "relis le §20.7 : le livre nomme un hyperparamètre de l'optimiseur",
-        "ad1a1cd19a3aab5444d560d99974f51acebd74188e849c42b1a07d56141b17fe": "la taille des mini-batches compte, mais le livre en nomme un autre"
+        "9f32e6e529178a964f17cb0883ea319c16e4754bd853cfb4b71125f82895e78c": "relis le §20.7 : c'est un hyperparamètre de l'optimiseur",
+        "ad1a1cd19a3aab5444d560d99974f51acebd74188e849c42b1a07d56141b17fe": "la taille des mini-batches compte, mais le §20.7 en nomme un autre"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39660,7 +39696,7 @@
       "hash": "f3c8f29d255432a424949e175dd59bef9a8bdb322175167c415121e147c14c23",
       "kind": "bool",
       "mistakes": {
-        "86525abd4592a183707f59559d832ba6aa90be65dff22429f2975ddd91d5f6de": "relis le §20.7 : le livre parle d'expérience et d'essais"
+        "86525abd4592a183707f59559d832ba6aa90be65dff22429f2975ddd91d5f6de": "relis le §20.7 : on parle d'expérience et d'essais"
       },
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
@@ -39732,15 +39768,13 @@
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
     "20.R1c": {
-      "decimals": 3,
-      "hash": "8701c65b07940e396fd01a0e28a28e6ad64ac0c22b34cdc745a8848892f2dd9a",
-      "hash_coarse": "806901cd36d22deefb4eaeb45bf6cdce41756a625c1af51c01d8d6736ab33c37",
-      "kind": "float",
-      "magnitude": -2,
+      "hash": "1ae5ed17af167e8a77b47304ed5b2b4fae1e05a3d354ba8f24d6f07489ac148f",
+      "kind": "str",
       "mistakes": {
-        "3b51a1a455e9864f84d62cb22152307850e85a71835f6ac1e7fa69254c2bb763": "c'est la valeur par défaut d'Adam (0), pas d'AdamW"
+        "0008eb5e47c1e3dbc2a5dab75b98ba9fc017acf5629accf3bd2bfa2e85d76820": "c'est l'inverse : Adam écrit √v̂ + ε, la batchnorm √(σ² + ε)",
+        "3403d0450a1b8aaf7897dec3f9408c85ccb504871795b91b074aca164d1dab5d": "Adam de PyTorch ajoute ε APRÈS la racine, √v̂ + ε (ch. 19)",
+        "8e73b1d37c52a5a57acffe2a94c50f74d5245405bd8b28ea0473966266b85c2c": "la batchnorm met ε SOUS la racine, √(σ² + ε) (§20.4.4)"
       },
-      "sign": 1,
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
     "20.R2a": {
@@ -39763,9 +39797,15 @@
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },
     "20.R2c": {
-      "hash": "45b8cb18157c5d5fd4352d442c1123b89a869e276c0c2600c55207da0d5e94d9",
-      "kind": "int",
-      "magnitude": 0,
+      "decimals": 2,
+      "hash": "97ddc123a2c3e91927a86f57382a5fc9c86828d95f0c3e8d4fd4f14b6ab470af",
+      "hash_coarse": "4ff001657e30ad70834899449f9c865da64360b44b1c82ff7f5e8ec90e4f2505",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "0565622b9966c859c6ddefd093a7d70889899d2ee2d72a1038c92b19cde8381e": "σ′ se calcule en z : σ′(z) = a(1 − a) avec a = σ(z) = 0,8 ; tu as calculé σ′(0,8)",
+        "57efeaf7c0d8e7f787bccda9e6f8e7fa2ad210baa034d5cd388c2580ca3e6f68": "σ′(z) = a(1 − a) : n'oublie pas le facteur a"
+      },
       "sign": 1,
       "source": "chapitres/ch20_deep_learning/05_solutions.ipynb"
     },

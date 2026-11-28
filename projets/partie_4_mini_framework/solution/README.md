@@ -79,6 +79,10 @@ Fashion-MNIST : les 50 000 premières images d'entraînement pour apprendre, les
 
 **Le test** : le modèle retenu, réentraîné (meilleure epoch : la 9ᵉ, validation 0,8976), fait **0,8932** d'accuracy et 0,326 de loss sur le test, au-dessus de l'objectif de 88 %.
 
+![La frontière de décision de minifw 2-32-32-2 sur les deux demi-lunes, photographiée de l'epoch 0 à l'epoch 20 : d'abord presque droite, elle se plie autour des deux croissants (validation 98 % à la fin)](figures/anim_frontiere.gif)
+
+*Regarde la frontière se plier, epoch après epoch, jusqu'à suivre les deux croissants. — [version fixe](figures/anim_frontiere.png)*
+
 ![Les deux demi-lunes : à gauche, la frontière de décision de minifw 2-32-32-2 (validation 99,5 %) ; à droite, ses courbes de loss, avec l'epoch dont l'early stopping garde les poids](figures/moons_frontiere.png)
 
 *Les deux demi-lunes, pour la mise au point : la frontière apprise par un MLP minifw 2-32-32-2, et ses courbes de loss ; l'early stopping garde les poids de l'epoch 16.*

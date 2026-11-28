@@ -30,6 +30,10 @@ TODO : l'entraînement identique à PyTorch (l'écart des poids après deux epoc
 |---|---|---|
 | TODO | | |
 
+![La frontière de décision de minifw sur les deux demi-lunes, epoch après epoch](figures/anim_frontiere.gif)
+
+*TODO : une phrase qui dit quoi regarder. — [version fixe](figures/anim_frontiere.png)*
+
 ![Les deux demi-lunes : la frontière apprise par minifw et ses courbes de loss](figures/moons_frontiere.png)
 
 ![Fashion-MNIST : les courbes de minifw et de PyTorch](figures/fashion_courbes.png)

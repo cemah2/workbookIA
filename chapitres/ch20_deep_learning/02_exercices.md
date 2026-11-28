@@ -16,7 +16,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 20.Q1 — Deep learning et machine learning : qui contient qui ? 🧠 ⏱️ 3 min
-*Fiche §20.1, §20.2 · livre §20.1, §20.2 · parcours R*
+*Fiche §20.1, §20.2 · parcours R*
 
 a) Vrai ou faux : dans l'usage le plus courant, le deep learning est une partie du machine learning.
 b) Vrai ou faux : tous les auteurs emploient « machine learning » dans ce sens.
@@ -24,7 +24,7 @@ c) Lequel de ces modèles n'est **pas** un réseau profond ? (A) un MLP 784-256-
 d) Pourquoi parle-t-on d'apprentissage **hiérarchique** ? (A) les couches sont rangées par nombre de neurones décroissant ; (B) chaque couche travaille sur les résultats de la précédente, donc sur des motifs de plus en plus grands et abstraits ; (C) le réseau apprend d'abord les classes les plus fréquentes ; (D) les poids sont triés par ordre d'importance.
 
 ### 20.Q2 — Tenseurs : nombre de dimensions, taille, forme 🧠 ⏱️ 3 min
-*Fiche §20.2.1 · livre §20.2.1 · parcours R*
+*Fiche §20.2.1 · parcours R*
 
 Un mini-batch d'images a la forme `(32, 3, 28, 28)` dans PyTorch.
 
@@ -35,15 +35,15 @@ d) Vrai ou faux : dans un tenseur, toutes les lignes d'une même dimension ont l
 e) Le type de `torch.tensor([1.0, 2.0])` : (A) `torch.float64` ; (B) `torch.float32` ; (C) `torch.int64` ; (D) `torch.float16`.
 
 ### 20.Q3 — Couche d'entrée, couche de sortie : laquelle contient des neurones ? 🧠 ⏱️ 3 min
-*Fiche §20.3, §20.3.1, §20.3.2 · livre §20.3 · parcours R*
+*Fiche §20.3, §20.3.1, §20.3.2 · parcours R*
 
 a) Vrai ou faux : la couche d'entrée contient des neurones.
 b) Vrai ou faux : la couche de sortie contient des neurones.
 c) Un MLP dense 784-256-128-10 (784 entrées, 10 sorties) : son nombre de couches cachées.
-d) Dans le vocabulaire du livre, une couche « plus haute » qu'une autre est : (A) plus proche de l'entrée ; (B) plus proche de la sortie ; (C) plus large ; (D) entraînée plus tard.
+d) Dans le vocabulaire des schémas, une couche « plus haute » qu'une autre est : (A) plus proche de l'entrée ; (B) plus proche de la sortie ; (C) plus large ; (D) entraînée plus tard.
 
 ### 20.Q4 — Couche dense et couche d'activation séparée 🧠 ⏱️ 3 min
-*Fiche §20.4, §20.4.1, §20.4.2 · livre §20.4.1, §20.4.2 · parcours R*
+*Fiche §20.4, §20.4.1, §20.4.2 · parcours R*
 
 a) Une couche dense de 3 neurones reçoit les 4 sorties de la couche précédente : son nombre de poids, sans les biais.
 b) Son nombre de paramètres, biais compris.
@@ -51,7 +51,7 @@ c) Vrai ou faux : `nn.Sequential(nn.Linear(4, 3), nn.ReLU())` calcule la même c
 d) Que doit recevoir `nn.CrossEntropyLoss` ? (A) les probabilités, après une softmax ; (B) les logits, scores bruts de la dernière couche ; (C) la classe prédite par le réseau ; (D) la sigmoïde de chaque score.
 
 ### 20.Q5 — Vrai ou faux : le dropout tire ses neurones une fois par epoch 🧠 ⏱️ 3 min
-*Fiche §20.4.3 · livre §20.4.3 · parcours R*
+*Fiche §20.4.3 · parcours R*
 
 a) Vrai ou faux : dans PyTorch, `nn.Dropout` tire les neurones à couper une seule fois par epoch.
 b) Une epoch de 500 mini-batches, en mode entraînement : combien de fois une couche `nn.Dropout` tire-t-elle un nouveau masque (un masque couvre tout le mini-batch) ?
@@ -59,7 +59,7 @@ c) Avec $p = 0{,}2$, par quel facteur `nn.Dropout` multiplie-t-il les activation
 d) En mode évaluation (`model.eval()`), `nn.Dropout` : (A) coupe une proportion $p$ des neurones ; (B) multiplie toutes les activations par $1 - p$ ; (C) rend son entrée inchangée ; (D) coupe les mêmes neurones qu'au dernier mini-batch d'entraînement.
 
 ### 20.Q6 — Vrai ou faux : la batchnorm n'a aucun paramètre 🧠 ⏱️ 3 min
-*Fiche §20.4.4 · livre §20.4.4 · parcours R*
+*Fiche §20.4.4 · parcours R*
 
 a) Vrai ou faux : une couche de batchnorm n'a aucun paramètre appris.
 b) Le nombre de paramètres appris de `nn.BatchNorm1d(64)`.
@@ -67,7 +67,7 @@ c) Le nombre de **valeurs** stockées dans ses statistiques glissantes (moyennes
 d) En mode évaluation, elle normalise avec : (A) la moyenne et la variance du mini-batch courant ; (B) ses statistiques glissantes ; (C) rien, elle rend son entrée ; (D) les statistiques du premier mini-batch d'entraînement.
 
 ### 20.Q7 — Convolution et pooling en un coup d'œil 🧠 ⏱️ 3 min
-*Fiche §20.4.5, §20.4.6 · livre §20.4.5, §20.4.6 · parcours R*
+*Fiche §20.4.5, §20.4.6 · parcours R*
 
 a) Le nombre de paramètres de `nn.Conv2d(1, 2, kernel_size=3)` : deux filtres 3 × 3 sur une image en niveaux de gris, avec un biais par filtre.
 b) Un max pooling 2 × 2 (blocs disjoints) sur une image de 512 × 512 pixels : la largeur de l'image de sortie.
@@ -75,14 +75,14 @@ c) Un pooling 3 × 3 (blocs disjoints) sur une image de 30 × 30 : sa largeur de
 d) Vrai ou faux : un filtre 3 × 3 (stride de 1) avec un zero-padding de 1 pixel garde à une image de 5 × 4 pixels sa taille de 5 × 4.
 
 ### 20.Q8 — Récurrence n'est pas récursion 🧠 ⏱️ 3 min
-*Fiche §20.4.7 · livre §20.4.7*
+*Fiche §20.4.7*
 
 a) Vrai ou faux : « récurrent » et « récursif » sont deux mots pour la même idée.
 b) Laquelle de ces tâches demande une mémoire de ce qui précède ? (A) classer une photo ; (B) prédire le mot suivant d'une phrase ; (C) estimer le prix d'une maison d'après ses features ; (D) détecter un chat dans une image.
 c) Vrai ou faux : une couche dense traite chaque entrée sans rien garder de l'entrée précédente.
 
 ### 20.Q9 — Aplatir, remodeler, rogner, rembourrer, suréchantillonner, bruiter 🧠 ⏱️ 3 min
-*Fiche §20.4.8, §20.5 · livre §20.4.8, §20.5*
+*Fiche §20.4.8, §20.5*
 
 a) `nn.ZeroPad2d(1)` sur une image de 8 × 8 : la largeur de sortie.
 b) `nn.Upsample(scale_factor=2)` sur une image de 7 × 7 : la largeur de sortie.
@@ -91,24 +91,24 @@ d) Laquelle de ces couches a des paramètres appris ? (A) l'aplatissement ; (B) 
 e) Vrai ou faux : une couche de bruit ajoute aussi son bruit en évaluation.
 
 ### 20.Q10 — VGG16 : ce qu'il reconnaît et ce qu'il ignore 🧠 ⏱️ 3 min
-*Fiche §20.6 · livre §20.6*
+*Fiche §20.6*
 
 a) Le nombre de couches de convolution de VGG16.
 b) Son nombre de couches denses.
 c) Le nombre de classes qu'il distingue.
-d) Les « 92,7 % de bonnes réponses » que le livre lui attribue sont : (A) une accuracy top-1 ; (B) une accuracy top-5 ; (C) une accuracy sur les données d'entraînement ; (D) une precision (au sens du ch. 3).
+d) Les « 92,7 % de bonnes réponses » qu'on attribue souvent à VGG à ILSVRC 2014 sont : (A) une accuracy top-1 ; (B) une accuracy top-5 ; (C) une accuracy sur les données d'entraînement ; (D) une precision (au sens du ch. 3).
 e) Vrai ou faux : devant un objet qui n'est dans aucune de ses classes, VGG16 peut répondre par un nom de catégorie nouveau.
 
 ### 20.Q11 — Construire un réseau profond : par où commencer ? 🧠 ⏱️ 3 min
-*Fiche §20.7, §20.7.1 · livre §20.7 · parcours R*
+*Fiche §20.7, §20.7.1 · parcours R*
 
 a) La première étape : (A) choisir l'architecture ; (B) regarder et préparer les données ; (C) régler le learning rate ; (D) entraîner un grand réseau pour voir.
-b) L'hyperparamètre que le livre juge le plus important : (A) le nombre d'epochs ; (B) la taille des mini-batches ; (C) le learning rate ; (D) la graine aléatoire.
+b) L'hyperparamètre que le §20.7 juge le plus important : (A) le nombre d'epochs ; (B) la taille des mini-batches ; (C) le learning rate ; (D) la graine aléatoire.
 c) Vrai ou faux : il existe une recette qui garantit la bonne architecture pour un problème donné.
 d) Un réseau fait surtout de couches de convolution s'appelle : (A) un MLP ; (B) un CNN ; (C) un RNN ; (D) un GAN.
 
 ### 20.Q12 — Explication complète ou explication satisfaisante ? 🧠 ⏱️ 3 min
-*Fiche §20.8, §20.8.1 · livre §20.8 · parcours R*
+*Fiche §20.8, §20.8.1 · parcours R*
 
 a) Vrai ou faux : montrer tous les calculs du réseau, neurone par neurone, donne toujours une explication satisfaisante.
 b) Une banque refuse les dossiers que son modèle juge risqués. Pourquoi ne peut-elle pas vérifier, plus tard, que ces refus étaient justifiés ? (A) les données sont trop volumineuses ; (B) elle n'observe jamais si les dossiers refusés auraient remboursé ; (C) le réseau a trop de couches ; (D) la loi lui interdit de garder les dossiers.
@@ -121,21 +121,21 @@ d) Vrai ou faux : un modèle de crédit qui avait 95 % d'accuracy sur son jeu de
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 20.R1 — Ch. 19 : que fait weight_decay dans AdamW ? 🔁 ★ ⏱️ 5 min
-*Ch. 19 (fiche, section AdamW) · parcours R*
+### 20.R1 — Ch. 19 : le weight decay d'AdamW, et où va ε 🔁 ★ ⏱️ 5 min
+*Ch. 19 (fiche §19.5.5 et §19.7) et fiche §20.4.4 · parcours R*
 
 `torch.optim.AdamW` commence chaque pas par $w \leftarrow w\,(1 - \eta\lambda)$, puis fait le pas d'Adam.
 
 a) Au premier pas (les moyennes $m$ et $v$ d'Adam valent 0), un poids vaut $w = 2$ et son gradient est nul ; $\eta = 0{,}01$ et $\lambda = 0{,}1$ (`weight_decay=0.1`). La valeur de $w$ après ce pas d'AdamW (avec $m = v = 0$ et un gradient nul, le pas d'Adam est nul).
 b) Vrai ou faux : dans AdamW, le weight decay passe par les moyennes mobiles $m$ et $v$.
-c) La valeur par défaut de `weight_decay` dans `torch.optim.AdamW`.
+c) Le petit $\epsilon$ qui évite une division par zéro : où `torch.optim.Adam` l'ajoute-t-il, et où `nn.BatchNorm1d` ? (A) Adam hors de la racine, $\sqrt{\hat v} + \epsilon$, la batchnorm sous la racine, $\sqrt{\sigma^2 + \epsilon}$ ; (B) les deux sous la racine ; (C) les deux hors de la racine ; (D) Adam sous la racine, la batchnorm hors.
 
-### 20.R2 — Ch. 17 : pourquoi calcule-t-on la loss à partir des logits ? 🔁 ★ ⏱️ 5 min
+### 20.R2 — Ch. 17 : la loss sur les logits, et la dérivée d'une sigmoïde 🔁 ★ ⏱️ 5 min
 *Ch. 17 (fiche, softmax stable) et ch. 18 (fiche, la loss d'un classifieur) · parcours R*
 
 a) Vrai ou faux : `nn.CrossEntropyLoss` attend des probabilités.
 b) Pour les logits $(1000, 0)$, la deuxième composante de `log_softmax` (arrondie à l'entier).
-c) La somme des sorties d'une softmax, quels que soient les logits.
+c) Une sigmoïde sort $a = \sigma(z) = 0{,}8$. Sa dérivée $\sigma'(z)$ (2 décimales). (C'est elle qui multiplie le gradient à chaque couche de sigmoïdes : 🔬 20.32.)
 d) Pourquoi la loss fait-elle elle-même la softmax ? (A) c'est plus rapide à écrire ; (B) calculer `log_softmax` d'un coup évite les dépassements et le logarithme de 0 ; (C) la softmax n'a pas de dérivée ; (D) PyTorch n'a pas de fonction softmax.
 
 ### 20.R3 — Ch. 13 : limiter l'overfitting d'un arbre, et l'équivalent pour un réseau 🔁 ★ ⏱️ 5 min
@@ -143,7 +143,7 @@ d) Pourquoi la loss fait-elle elle-même la softmax ? (A) c'est plus rapide à �
 
 a) Un `DecisionTreeClassifier` sans limite apprend par cœur ses données d'entraînement. Quel hyperparamètre réduire en premier ? (A) `max_depth` ; (B) `random_state` ; (C) `n_jobs` ; (D) `criterion`.
 b) Lequel de ces gestes régularise un réseau de neurones ? (A) doubler le nombre de neurones de chaque couche ; (B) ajouter du dropout ; (C) entraîner plus d'epochs ; (D) supprimer le jeu de validation.
-c) Vrai ou faux : l'early stopping est une régularisation, au sens du livre (toute technique qui retarde l'overfitting).
+c) Vrai ou faux : l'early stopping est une régularisation, au sens du ch. 9 (toute technique qui retarde l'overfitting).
 
 <a id="papier"></a>
 
@@ -157,7 +157,7 @@ Calculatrice autorisée. Écris la démarche dans ta copie de `06_mes_reponses.m
 
 Les formes s'écrivent entre guillemets, comme PyTorch les affiche sans `torch.Size` : `"(32, 784)"`.
 
-a) Le livre remodèle un tenseur de forme $10 \times 3 \times 5$ (§20.4.8). Son nombre d'éléments.
+a) On remodèle un tenseur de forme $10 \times 3 \times 5$. Son nombre d'éléments.
 b) On le remodèle en deux dimensions en gardant la première : sa nouvelle forme.
 c) Un mini-batch MNIST de forme `(32, 1, 28, 28)` traverse `nn.Flatten()` : la forme de sortie.
 d) Puis `nn.Linear(784, 128)` : la forme de sortie.
@@ -189,7 +189,7 @@ Dans ta copie : pour la question c), quelle forme et quel dtype doivent avoir le
 **Objectif :** appliquer le dropout inversé à la main, en passe avant et en passe arrière, et vérifier qu'il garde l'espérance.
 **Prérequis :** ch. 2 (variable de Bernoulli) · fiche §20.4.3 · **Parcours :** R, M
 
-a) Le livre applique un dropout de 20 % à une couche de 100 neurones. Combien de neurones sont coupés, en moyenne, à chaque passe avant ?
+a) On applique un dropout de 20 % à une couche de 100 neurones. Combien de neurones sont coupés, en moyenne, à chaque passe avant ?
 
 On applique maintenant un dropout de $p = 0{,}4$ aux activations $\mathbf{a} = (2, -1, 0{,}5, 3, 4)$. Comme ta librairie, on tire cinq nombres uniformes $\mathbf{u} = (0{,}1 ;\ 0{,}7 ;\ 0{,}35 ;\ 0{,}9 ;\ 0{,}5)$ et l'on **garde** le neurone $i$ quand $u_i \ge p$.
 
@@ -239,7 +239,7 @@ Une activation $a$ fixée, un masque $m \sim \mathrm{Bernoulli}(1 - p)$ avec $0 
 
 ### Ex 20.6 — Compter les 138 millions de paramètres de VGG16 ✏️ ★★ ⏱️ 20 min
 **Objectif :** compter les paramètres d'un vrai réseau, couche par couche, et voir où ils se concentrent.
-**Prérequis :** ch. 16 (compter les paramètres d'une couche dense) · fiche §20.4.5, §20.6 · **Parcours :** M
+**Prérequis :** ch. 16 (compter les paramètres d'une couche dense) · fiche §20.4.5, §20.6 · **Parcours :** M · *facultatif : VGG16, un réseau de 2014, est repris au ch. 21 avec torchvision ; le ch. 20 reste « PyTorch, régularisation, résiduel »*
 
 VGG16 reçoit des images en couleur de 224 × 224 pixels. Ses 13 convolutions ont toutes des filtres 3 × 3 avec un biais par filtre et un zero-padding de 1 ; elles forment 5 blocs de 64, 64 | 128, 128 | 256, 256, 256 | 512, 512, 512 | 512, 512, 512 filtres, chaque bloc suivi d'un max pooling 2 × 2. Viennent ensuite un aplatissement et trois couches denses de 4 096, 4 096 et 1 000 neurones. Rappel : une convolution de $C_{out}$ filtres $k \times k$ sur $C_{in}$ canaux a $(k^2 C_{in} + 1)\,C_{out}$ paramètres.
 
@@ -256,7 +256,7 @@ Dans ta copie : pourquoi les convolutions, qui font l'essentiel des calculs, ont
 
 ### Ex 20.7 — Connexion résiduelle et layer norm à la main ✏️ ★★ ⏱️ 20 min
 **Objectif :** calculer une layer norm à la main et chiffrer ce que change une connexion résiduelle pour le gradient.
-**Prérequis :** ch. 18 (règle de la chaîne) · fiche §20.4.8, section sur les connexions résiduelles · **Parcours :** M
+**Prérequis :** ch. 18 (règle de la chaîne) · fiche §20.4.8, §20.11 · **Parcours :** M
 
 Un exemple a les features $\mathbf{x} = (1, 2, 3, 6)$. On prend $\epsilon = 0$, $\boldsymbol\gamma = \mathbf{1}$, $\boldsymbol\beta = \mathbf{0}$.
 
@@ -293,7 +293,7 @@ Quel est l'ordre de grandeur de son coût pour les $m$ valeurs ($O(m)$ ou $O(m^2
 
 ### Ex 20.9 — Fermi : entraîner VGG16 sur ImageNet chez soi ? 🧮 ★★ ⏱️ 20 min
 **Objectif :** estimer en ordre de grandeur le calcul et la mémoire qu'a demandés l'entraînement de VGG16.
-**Prérequis :** Ex 20.6 · ch. 18 (coût d'une passe arrière) · fiche §20.6 · **Parcours :** M
+**Prérequis :** ch. 16 (compter les paramètres) · ch. 18 (coût d'une passe arrière) · fiche §20.6 · **Parcours :** M
 
 Une passe avant de VGG16 coûte environ 15,5 milliards d'opérations (multiplications-additions) par image ; on compte qu'une passe avant et une passe arrière en coûtent ensemble 3 fois autant (3 × 15,5 milliards). ImageNet a 1,28 million d'images d'entraînement, et VGG16 a été entraîné pendant environ 74 epochs.
 
@@ -321,7 +321,7 @@ Dans ta copie, en 6 lignes au plus et sans formule, explique à un ami ce qu'est
 
 Une banque en ligne accorde ses petits prêts avec un MLP entraîné sur ses dossiers de 2019 à 2022 : 40 features, dont le code postal, l'âge, le type de contrat de travail, l'historique bancaire. Le réseau rend une probabilité de défaut ; au-dessus de 15 %, le prêt est refusé, sans intervention humaine. Léa, 24 ans, en CDD depuis 14 mois, reçoit un refus et demande pourquoi. Réponds dans ta copie.
 
-1. La banque lui envoie la liste des 40 valeurs de son dossier et les poids du réseau. Est-ce une explication complète ? Satisfaisante ? Rédige en trois phrases ce que serait, pour Léa, une explication **satisfaisante** au sens du livre.
+1. La banque lui envoie la liste des 40 valeurs de son dossier et les poids du réseau. Est-ce une explication complète ? Satisfaisante ? Rédige en trois phrases ce que serait, pour Léa, une explication **satisfaisante** au sens du §20.8.1.
 2. Le code postal n'est pas une donnée « sensible », mais il peut en être une **variable de substitution** (*proxy*). Explique comment un modèle peut discriminer selon une caractéristique qu'il ne voit pas. Comment le vérifierais-tu avec une matrice de confusion par groupe (ch. 3) ?
 3. Les données vont de 2019 à 2022. Cite deux changements économiques qui pourraient rendre le modèle faux aujourd'hui. Comment détecterais-tu cette **dérive** sans attendre les défauts de paiement ?
 4. La banque n'a observé que les remboursements des prêts **accordés**. Explique pourquoi ce biais de sélection l'empêche de savoir si ses refus sont justifiés. Propose une façon (coûteuse) de le corriger.
@@ -350,7 +350,7 @@ Lis S. Ioffe et C. Szegedy, « Batch Normalization: Accelerating Deep Network Tr
 Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis compare avec la « réponse modèle en 60 secondes » de `05_solutions.md`.
 
 ### 20.E1 — Dropout : fonctionnement, et ce que change model.eval() 💼 ★★ ⏱️ 10 min
-*Fiche §20.4.3, section PyTorch en pratique · parcours R*
+*Fiche §20.4.3, §20.9 · parcours R*
 
 « Expliquez le dropout. Que se passe-t-il quand on appelle `model.eval()`, et que se passe-t-il si on l'oublie ? »
 
@@ -360,17 +360,17 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Quelle est la différence entre la batchnorm et la layer norm ? Pourquoi les Transformers utilisent-ils la seconde ? »
 
 ### 20.E3 — Décrire une boucle d'entraînement PyTorch, étape par étape 💼 ★★ ⏱️ 10 min
-*Fiche, section PyTorch en pratique · parcours R*
+*Fiche §20.9 · parcours R*
 
 « Décrivez-moi une boucle d'entraînement PyTorch, étape par étape. Que fait chaque ligne, et dans quel ordre doivent-elles venir ? »
 
 ### 20.E4 — Ton modèle surapprend : que fais-tu, et dans quel ordre ? 💼 ★★ ⏱️ 10 min
-*Fiche §20.7.1, section sur la régularisation · parcours R*
+*Fiche §20.7.1, §20.10 · parcours R*
 
 « Votre modèle a 99 % d'accuracy en entraînement et 85 % en validation. Que faites-vous, et dans quel ordre ? »
 
 ### 20.E5 — Pourquoi les connexions résiduelles rendent-elles les réseaux très profonds entraînables ? 💼 ★★ ⏱️ 10 min
-*Fiche, section sur les connexions résiduelles · parcours R*
+*Fiche §20.11 · parcours R*
 
 « Pourquoi les connexions résiduelles permettent-elles d'entraîner des réseaux de cent couches ou plus ? »
 
@@ -390,9 +390,10 @@ Ces exercices sont dans `03_notebook.ipynb`.
 | 20.18 | Écrire sa classe nn.Module et compter ses paramètres | 📦 | ★★ | 25 |
 | 20.19 | Dataset et DataLoader : MNIST en mini-batches | 📦 | ★★ | 25 |
 | 20.20 | Zoo des couches : convolution, pooling, récurrente, utilitaires, bruit | 📦 | ★★ | 30 |
-| 20.21 | Reproduire la figure 20.17 : le plan de VGG16 couche par couche | 🎨 | ★★ | 30 |
+| 20.21 | Le plan de VGG16 couche par couche (facultatif) | 🎨 | ★★ | 30 |
 | 20.22 | batchnorm_forward et batchnorm_backward | 🔨 | ★★★ | 75 |
 | 20.23 | La boucle d'entraînement PyTorch complète sur MNIST | 📦 | ★★★ | 45 |
+| 20.32 | Regarder les gradients couche par couche : ReLU contre sigmoïdes | 🔬 | ★★ | 25 |
 | 20.24 | Chasse aux bugs PyTorch : cinq erreurs classiques | 🐛 | ★★ | 30 |
 | 20.25 | Courbes train/validation : overfitting, eval() oublié, fuite | 📈 | ★★ | 20 |
 | 20.26 | Un modèle ImageNet face à des images qu'il n'a jamais vues | 🔮 | ★★ | 25 |
