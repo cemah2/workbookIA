@@ -4028,8 +4028,8 @@ plt.show()'''
 AUG_MD = ("### 🎛️ Manipulation : des augmentations à cocher (fournie, non notée)\n\n"
           "Une photo de CIFAR-10 et huit tirages des transformations que tu coches : recadrage décalé (avec sa marge), "
           "miroir gauche-droite, rotation (jusqu'à l'angle du curseur), luminosité et contraste, retournement "
-          "haut-bas. Change `tirage` pour huit nouvelles versions. Cette manipulation a six réglages, au-delà de la "
-          "règle des deux curseurs : ce sont les cases que coche une vraie politique d'augmentation.\n\n"
+          "haut-bas. Change `tirage` pour huit nouvelles versions : six réglages, ce sont les cases que coche une vraie "
+          "politique d'augmentation.\n\n"
           "*Regarde chaque vignette et demande-toi : une photo comme celle-ci pourrait-elle arriver dans le test ?*")
 
 AUG_CELL = '''# 🎛️ Manipulation (provided, not graded): eight random versions of one photo, with the transformations you tick

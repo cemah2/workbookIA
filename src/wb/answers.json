@@ -45844,7 +45844,7 @@
       "hash": "13d37357aa4014b86ad713789580af7c2c1dbef993c243c351b0bc56ab27e6b2",
       "kind": "bool",
       "mistakes": {
-        "2fdbc6fda75ce239ead67d95aa052ed87686bf19849b4877c8c7d14772823d9b": "relis quand ce bruit est actif dans le tableau du §24.4.1"
+        "2fdbc6fda75ce239ead67d95aa052ed87686bf19849b4877c8c7d14772823d9b": "relis quand ce bruit est actif (§24.4.1 : « si self.training »)"
       },
       "source": "chapitres/ch24_pytorch_2/05_solutions.ipynb"
     },
