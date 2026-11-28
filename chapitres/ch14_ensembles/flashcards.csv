@@ -1,5 +1,5 @@
 front;back;tags
-Recruteur : « bagging ou boosting, quelle différence ? »;Bagging : membres forts, indépendants, sur des bootstraps, moyennés : réduit la variance. Boosting : membres faibles en série, chacun corrige les précédents : réduit le biais.;dlwb::ch14::bilan dlwb::entretien
+Recruteur : « bagging ou boosting, quelle différence ? »;Bagging : membres forts, indépendants, sur des bootstraps, moyennés : réduit la variance. Boosting : membres faibles en série, chacun corrige les précédents : réduit le biais.;dlwb::ch14::bilan dlwb::entretien dlwb::cle
 Recruteur : « ajouter des arbres à une forêt la fait-il surapprendre ? »;Non : la variance baisse jusqu'au plancher \(\rho\sigma^2\), seul le temps augmente. Un gradient boosting, lui, surapprend sans early stopping.;dlwb::ch14::foret dlwb::entretien
 Recruteur : « XGBoost ou réseau de neurones sur un tableau de données ? »;D'abord un gradient boosting : meilleur en général sur le tabulaire, rapide, peu de préparation. Un réseau pour du texte, des images, d'énormes volumes.;dlwb::ch14::tabulaire dlwb::entretien
 Recruteur : « peut-on se fier à <code>feature_importances_</code> ? »;Pas seule : calculée sur l'entraînement, elle favorise les features à forte cardinalité. Confirmer par permutation sur la validation, features corrélées permutées ensemble.;dlwb::ch14::importance dlwb::entretien

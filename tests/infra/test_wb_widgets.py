@@ -155,6 +155,14 @@ def test_static_grids_keep_the_title_the_drawing_writes_and_compare_does_not_rep
     fig = wbw.explore(same_title, h=[0.1, 1.0])
     assert titles(fig) == ["h = 0.1", "h = 1"] and fig._suptitle.get_text() == "une explication fixe"
 
+    def says_its_setting(ax, k=1):
+        ax.plot([0, 1], [0, k])
+        ax.set_title(f"k = {k}\ntrain 1,000")
+
+    assert wbw._fmt(1000.0) == "1000" and wbw._fmt(0.25) == "0.25" and wbw._fmt(1.0) == "1"
+    fig = wbw.explore(says_its_setting, k=[1, 15])
+    assert titles(fig) == ["k = 1\ntrain 1,000", "k = 15\ntrain 1,000"]      # the setting is not written twice
+
 
 def test_stepper_strip_shows_the_first_steps_and_the_last():
     assert titles(wbw.stepper(step, 20)) == ["pas 0", "pas 1", "pas 2", "pas 20"]

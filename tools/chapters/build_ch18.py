@@ -20,7 +20,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, exercise_cells, guarded, md, paper_cells,  # noqa: E402,F401
+                         part_cells, setup_cell, write_notebook)
 
 CHAPTER = "18"
 FOLDER = "chapitres/ch18_backprop"
@@ -87,9 +88,9 @@ PAPER = [
         ("a", TF, "False",
          r'''mistakes={"relis le §18.1 : qui calcule les gradients dans un projet réel ?": True}'''),
         ("b", LETTER, '"D"',
-         r'''mistakes={"relis les quatre raisons du livre : la littérature et les échanges en font partie": "A",
-          "relis les quatre raisons du livre : le diagnostic d'un réseau qui apprend mal en fait partie": "B",
-          "relis les quatre raisons du livre : les idées qui s'appuient sur elle en font partie": "C"}'''),
+         r'''mistakes={"relis les quatre raisons du §18.1 : la littérature et les échanges en font partie": "A",
+          "relis les quatre raisons du §18.1 : le diagnostic d'un réseau qui apprend mal en fait partie": "B",
+          "relis les quatre raisons du §18.1 : les idées qui s'appuient sur elle en font partie": "C"}'''),
         ("c", TF, "False",
          r'''mistakes={"relis le début du §18.1 : un réseau n'est qu'un assemblage de petits calculs": True}'''),
     ]),
@@ -102,7 +103,7 @@ PAPER = [
          r'''decimals=2, mistakes={"deux sens possibles, tirés au hasard : lequel fait baisser l'erreur ?": 0.25,
           "une proportion entre 0 et 1 : combien de sens possibles, et combien de bons ?": 1.0}'''),
         ("c", TF, "True",
-         r'''mistakes={"relis la p. 714 : un poids sert à tous les exemples": False}'''),
+         r'''mistakes={"relis le §18.2 : un poids sert à tous les exemples": False}'''),
         ("d", LETTER, '"B"',
          r'''mistakes={"relis la fin du §18.2.1 : l'astuce du biais du ch. 10": "A",
           "le biais aussi doit être appris": "C", "c'est l'entrée du biais qui vaut 1, pas le biais lui-même": "D"}'''),
@@ -115,10 +116,10 @@ PAPER = [
          r'''mistakes={"une pente positive : que fait l'erreur quand le poids augmente ?": 1,
           "il faut choisir un sens : +1 ou −1": 0}'''),
         ("c", TF, "True",
-         r'''mistakes={"relis la fin du §18.2.2 : c'est justement le pari du livre, à petits pas": False}'''),
+         r'''mistakes={"relis la fin du §18.2.2 : c'est justement le pari de la descente de gradient, à petits pas": False}'''),
         ("d", LETTER, '"B"',
          r'''mistakes={"les activations usuelles ont une dérivée (presque) partout": "A",
-          "le livre remet les activations au §18.10": "C", "relis le ch. 17 : un réseau sans activation s'effondre": "D"}'''),
+          "les activations reviennent au §18.10": "C", "relis le ch. 17 : un réseau sans activation s'effondre": "D"}'''),
     ]),
     Paper("18.Q4", "Le delta d'un neurone : signe et effet sur l'erreur", [
         ("a", LETTER, '"A"',
@@ -190,7 +191,7 @@ PAPER = [
         ("c", TF, "True",
          r'''mistakes={"deux classes équilibrées : quelle accuracy pour un réseau qui répond toujours pareil ?": False}'''),
         ("d", LETTER, '"B"',
-         r'''mistakes={"relis la p. 785 : le livre, d'après Dauphin et coll., penche pour une autre explication": "A",
+         r'''mistakes={"relis le §18.11.1 : d'après Dauphin et coll., une autre explication est bien plus fréquente": "A",
           "le réseau finit par repartir : rien n'est cassé": "C", "c'est un comportement de la surface de la loss": "D"}'''),
         ("e", TF, "True",
          r'''mistakes={"η multiplie chaque correction : que vaut-elle pour η = 0 ?": False}'''),
@@ -215,7 +216,7 @@ PAPER = [
           "c'est σ′(0), la dérivée de la sigmoïde ; on demande celle de ReLU": 0.25, "c'est σ(0) ; on demande la dérivée de ReLU": 0.5}'''),
         ("c", LETTERS, '"ACD"',
          r'''mistakes={"il en manque une : relis les remèdes du §18.12.4": "AC", "il en manque une : relis la fin du §18.12.4": "CD",
-          "il en manque une : relis les remèdes proposés par le livre et par la fiche": "AD",
+          "il en manque une : relis les remèdes du §18.12.4": "AD",
           "un grand learning rate pousse les poids loin de 0": "ABCD", "plus de sigmoïdes, c'est plus de neurones qui peuvent saturer": "ACDE"}'''),
         ("d", TF, "True",
          r'''mistakes={"pour z > 0, la pente de ReLU vaut 1 : y a-t-il un plateau ?": False}'''),
@@ -1000,7 +1001,7 @@ with checked("18.17"):
 
 PART_A = Part("A", "Les losses et la passe arrière d'une couche",
               "Écrire les losses de ta librairie avec leur gradient (18.12, 18.14), mesurer ce que coûte vraiment "
-              "la méthode très lente du livre (18.13), écrire la passe arrière d'une couche dense (18.15), puis "
+              "la méthode très lente (18.13), écrire la passe arrière d'une couche dense (18.15), puis "
               "l'outil qui vérifie tout gradient (18.16) et t'en servir pour démasquer trois gradients faux "
               "(18.17). La cellule suivante définit les outils des parties A à D. Ne recopie jamais un nombre à "
               "la main : chaque réponse est calculée par ton code, et pas arrondie.",
@@ -1024,9 +1025,9 @@ Dans tes notes : que calculerait `np.mean((y_pred - y_true) ** 2)` pour une pré
             "fonction refuse des formes différentes."),
 
     Ex("18.13", "🔮", 2, 20, "La méthode très lente : combien d'essais pour progresser ?",
-       "mesurer ce que coûte la méthode « essayer un poids au hasard » du livre, face à la descente de gradient, sur un petit et sur un gros réseau.",
+       "mesurer ce que coûte la méthode « essayer un poids au hasard », face à la descente de gradient, sur un petit et sur un gros réseau.",
        "ch. 16 (passe avant d'un MLP) · fiche §18.2.1, §18.2.2", thread="synthétique", tracks="C", hypothesis=True,
-       body=r"""Sur les 1 500 points de lunes standardisés du livre (§18.11.1), deux réseaux à couches cachées ReLU et sortie linéaire (le logit), entraînés avec la cross-entropy binaire : le réseau du livre, 2-4-4-1 (37 paramètres), et un réseau plus gros, 2-32-32-1 (1 185 paramètres). La cellule suivante définit la **méthode très lente** du §18.2.1 (`slow_method_13` : à chaque essai, un seul paramètre tiré au hasard change de $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$, et le changement n'est gardé que si la loss de tout l'entraînement baisse : une passe avant par essai), et la descente de gradient sur tout le batch (`gradient_descent_13`, $\eta = 0{,}5$ : un pas coûte environ trois passes avant). Les deux partent des mêmes poids.
+       body=r"""Sur les 1 500 points de lunes standardisés (§18.11.1), deux réseaux à couches cachées ReLU et sortie linéaire (le logit), entraînés avec la cross-entropy binaire : le réseau de la fiche, 2-4-4-1 (37 paramètres), et un réseau plus gros, 2-32-32-1 (1 185 paramètres). La cellule suivante définit la **méthode très lente** du §18.2.1 (`slow_method_13` : à chaque essai, un seul paramètre tiré au hasard change de $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$, et le changement n'est gardé que si la loss de tout l'entraînement baisse : une passe avant par essai), et la descente de gradient sur tout le batch (`gradient_descent_13`, $\eta = 0{,}5$ : un pas coûte environ trois passes avant). Les deux partent des mêmes poids.
 
 Prédis, **avant** d'exécuter l'expérience :
 a) `accepted_13` : pour le réseau 2-4-4-1, la part des 3 000 essais acceptés : (A) moins de 25 % ; (B) de 25 % à 45 % ; (C) de 45 % à 55 % ; (D) plus de 55 % ;
@@ -1230,7 +1231,7 @@ else:
     print("⏳ Ex 18.18 : les tests attendent ta fonction.")'''
 
 # ---- 18.19 -----------------------------------------------------------------
-PART_B_GIVEN = r'''X_MOONS, y_MOONS = moons_18()                     # the 1 500 standardized moons of the book's experiment
+PART_B_GIVEN = r'''X_MOONS, y_MOONS = moons_18()                     # the 1 500 standardized moons of §18.11.1
 EPOCHS_19 = 40
 print("moons:", X_MOONS.shape, "· classes:", np.bincount(y_MOONS).tolist())'''
 
@@ -1459,9 +1460,9 @@ wb.record("18.21c", moving_21, mistakes={"regarde la troisième figure de la pre
                                          "relis la troisième figure de la première ligne : combien de courbes ne sont pas plates ?": 3})'''
 
 PART_B = Part("B", "Rétropropager tout un réseau, puis l'entraîner",
-              "Écrire la rétropropagation de tout un MLP (18.18), puis entraîner le réseau 2-4-4-1 du livre sur les "
+              "Écrire la rétropropagation de tout un MLP (18.18), puis entraîner le réseau 2-4-4-1 sur les "
               "lunes avec trois learning rates (18.19), refaire l'expérience avec scikit-learn (18.20) et tracer ce "
-              "que le livre montre dans ses figures 18.49 à 18.57 (18.21). La cellule suivante crée les 1 500 lunes "
+              "les courbes, la frontière et les poids de sortie de chaque learning rate (18.21). La cellule suivante crée les 1 500 lunes "
               "standardisées et fixe le nombre d'epochs.",
               given=PART_B_GIVEN, exercises=[
     Ex("18.18", "🔨", 3, 45, "mlp_backward : rétropropager à travers tout le réseau",
@@ -1487,13 +1488,13 @@ Dans tes notes : pourquoi la dérivée doit-elle être évaluée en $z$ (gardé 
             "gradient déjà multiplié."),
 
     Ex("18.19", "🔨", 3, 45, "Entraîner le réseau 2-4-4-1 à 37 poids sur les lunes",
-       "écrire la boucle d'entraînement du livre avec ta librairie, et la lancer avec trois learning rates.",
+       "écrire la boucle d'entraînement du §18.11.1 avec ta librairie, et la lancer avec trois learning rates.",
        "Ex 18.18 · Ex 18.14 · ch. 16 (`init_mlp`, `mlp_forward`) · 0A (`iterate_minibatches`) · fiche §18.9, §18.11.1, §18.12.5",
        thread="synthétique", tracks="R, C",
-       body=r"""Le réseau du livre (§18.11.1) : 2 entrées, deux couches cachées de 4 neurones ReLU, une sortie linéaire, le **logit** ; 28 poids et 9 biais. Écris `train_19(X, y, lr, epochs, seed=0, batch_size=1)`, qui l'entraîne avec **ta** librairie. **Contrat** (le protocole est imposé, pour que tes nombres soient ceux de la vérification) :
+       body=r"""Le réseau de la fiche (§18.11.1) : 2 entrées, deux couches cachées de 4 neurones ReLU, une sortie linéaire, le **logit** ; 28 poids et 9 biais. Écris `train_19(X, y, lr, epochs, seed=0, batch_size=1)`, qui l'entraîne avec **ta** librairie. **Contrat** (le protocole est imposé, pour que tes nombres soient ceux de la vérification) :
 - un seul générateur, `rng = np.random.default_rng(seed)`, crée d'abord les poids par `init_mlp([2, 4, 4, 1], "he_normal", rng)` (ch. 16), puis mélange les exemples à chaque epoch par `iterate_minibatches(len(X), batch_size, rng=rng)` (0A) ;
 - pour chaque mini-batch : `mlp_forward` avec `relu` (ch. 17), la cross-entropy binaire **sur les logits** (Ex 18.14) contre les labels mis en colonne `(n, 1)`, `mlp_backward` avec `relu_derivative` (Ex 18.18), puis la mise à jour $\mathbf{W} \leftarrow \mathbf{W} - \eta\,d\mathbf{W}$, $\mathbf{b} \leftarrow \mathbf{b} - \eta\,d\mathbf{b}$ de toutes les couches ;
-- avec `batch_size=1`, c'est la descente de gradient **stochastique** du livre : une mise à jour par exemple ;
+- avec `batch_size=1`, c'est la descente de gradient **stochastique** : une mise à jour par exemple ;
 - après chaque epoch, sur **tout** `(X, y)` : la loss moyenne, l'accuracy (logit $> 0$ ⇒ classe 1) et les 5 paramètres de la couche de sortie (ses 4 poids, puis son biais), dans le dictionnaire `history` décrit par la docstring.
 
 La vérification entraîne le réseau 40 epochs avec $\eta = 0{,}5$, $0{,}05$ et $0{,}01$ (une trentaine de secondes), garde les trois entraînements dans `RUNS_19` pour 18.20 et 18.21, puis vérifie quatre valeurs calculées par ton code : a) l'accuracy après la première epoch avec $\eta = 0{,}05$ ; b) la loss après la première epoch avec $\eta = 0{,}01$ ; c) la même avec $\eta = 0{,}05$ ; d) la même avec $\eta = 0{,}5$. Seules des valeurs de la première epoch sont vérifiées : après des dizaines de milliers de mises à jour, deux implémentations justes, qui n'arrondissent pas dans le même ordre, finissent par s'écarter.
@@ -1501,11 +1502,11 @@ La vérification entraîne le réseau 40 epochs avec $\eta = 0{,}5$, $0{,}05$ et
 Dans tes notes : compare les trois entraînements à ce que décrit la fiche (§18.11.1). Quels phénomènes retrouves-tu ? Lesquels tes chiffres changent-ils ?""",
        todo=TODO_19, check=CHECK_19, solution=SOLUTION_19 + "\n\n" + CHECK_19.replace('with checked("18.19"):\n', "if True:\n").replace("wb.check(", "print_answer("),
        record=RECORD_19,
-       note="Les trois régimes du livre se retrouvent. Avec $\\eta = 0{,}5$, le réseau répond toujours la même classe "
+       note="Les trois régimes du §18.11.1 se retrouvent. Avec $\\eta = 0{,}5$, le réseau répond toujours la même classe "
             "(accuracy 0,5) ; avec $\\eta = 0{,}05$, il dépasse 0,99 dès la 4ᵉ epoch et finit par séparer parfaitement "
             "les lunes ; avec $\\eta = 0{,}01$, il plafonne longtemps vers 0,88 avant de repartir et de finir lui aussi "
-            "à 1. 🎨 18.21 te fera lire les détails sur les courbes. Nos epochs ne sont pas celles du livre : autres "
-            "points, autres poids de départ, autre initialisation."),
+            "à 1. 🎨 18.21 te fera lire les détails sur les courbes. Les chiffres exacts dépendent des points, des "
+            "poids de départ et de l'initialisation."),
 
     Ex("18.20", "📦", 2, 20, "La même expérience avec MLPClassifier(solver='sgd')",
        "retrouver avec scikit-learn les trois régimes du learning rate, en réglant `MLPClassifier` comme ta boucle.",
@@ -1525,7 +1526,7 @@ Dans tes notes : les deux courbes de loss ne coïncident pas, même quand les de
             "`history[\"loss\"]` est la loss de tout l'entraînement **après** l'epoch ; les graines et l'ordre des "
             "exemples ne sont pas non plus les mêmes."),
 
-    Ex("18.21", "🎨", 2, 30, "Reproduire les figures 18.49 à 18.57 (η = 0,5 ; 0,05 ; 0,01)",
+    Ex("18.21", "🎨", 2, 30, "Trois learning rates en images (η = 0,5 ; 0,05 ; 0,01)",
        "tracer, pour chaque learning rate, les courbes d'apprentissage, la frontière et les poids de sortie, puis y lire trois faits.",
        "Ex 18.19 · ch. 15 (`plot_decision_boundary`) · fiche §18.11.1", thread="synthétique", tracks="C",
        body=r"""Avec les trois entraînements de `RUNS_19` (Ex 18.19 ; `RUNS_19[lr]` est le couple `(params, history)`), trace une figure de trois lignes (une par learning rate) et trois colonnes : la loss et l'accuracy par epoch, la frontière de décision du réseau entraîné (`wb.plot.plot_decision_boundary(NetModel_21(params), X_MOONS, y_MOONS, ax=..., title=...)`), et les 5 paramètres de la couche de sortie par epoch. Puis calcule trois valeurs dans `RUNS_19` (par du code, pas à l'œil) :
@@ -1541,7 +1542,7 @@ Dans tes notes : à $\eta = 0{,}5$, pourquoi certains paramètres de sortie ne b
             "couche se fige aussi. Seul le biais de sortie bouge : chaque exemple le pousse "
             "vers sa propre classe, d'un pas de $\\eta\\,(\\sigma(b) - y)$, et il saute d'un bord à l'autre (jusqu'à "
             "2 d'une epoch à l'autre) autour de 0, la valeur qui minimise la loss d'un réseau constant ($\\log 2$). "
-            "C'est la figure du livre où « un poids de sortie saute ». À $\\eta = 0{,}01$, pendant le plateau "
+            "C'est là qu'« un poids de sortie saute ». À $\\eta = 0{,}01$, pendant le plateau "
             "(18 epochs sous 0,9), la frontière est presque une droite qui coupe les deux lunes : les deux couches "
             "cachées ne font pas encore leur coude. Le premier neurone de la dernière couche cachée est mort dès le "
             "départ dans les trois entraînements (son poids de sortie reste à 0,639) : un cas de ReLU morte, que "
@@ -2359,19 +2360,530 @@ Dans tes notes : ta démarche (ce que tu as essayé, dans quel ordre, avec quell
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 
+# ---------------------------------------------------------------------------
+# V5 (session 80, AMÉLIORATIONS §3 V5, audit A4): the tools come from wb.nbtools (the log checks.jsonl sees every
+# exercise), the « mise en bouche » (A4-18), the manipulations « touche un poids » (A4-11), lr_explorer (A4-02) and
+# the loss-curve generator (A4-33), 18.13 reduced to its question c) (A4-22), the LR range test after 18.23 (A4-40),
+# the « bilan intermédiaire » 18a / 18b after 18.18 (A4-47), 18.27 that shows what it measured, 18.29 that prints
+# challenge_report, part 0 after the code parts with the new 18.30 (A4-30) and the new 18.R3 (A4-37: the shapes of
+# ch. 16, a pitfall of the part).
+# ---------------------------------------------------------------------------
+TOOLS_V5 = r'''# Tools for the notebook exercises (parts A to D)
+import time
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import special
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPClassifier
+from wb import nbtools
+from wb import widgets as wbw
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, print_answer, refuses,  # noqa: F401
+                        run_pytest_group, said, same, verdict, written)   # ✅ / ❌ counted in your log (checks.jsonl)
+
+try:
+    import torch
+except ImportError:                       # the comparisons with PyTorch are then left to the tests
+    torch = None
+
+TEST_BACKWARD = "tests/test_ch18_backward.py"            # the tests of mylearn/nn/backward.py
+TEST_AUTOGRAD = "tests/test_ch18_autograd_mini.py"       # the tests of mylearn/autograd_mini.py
+
+
+def pair(ex_id, label, result):
+    """The (loss, grad) of a loss of your mylearn: (float, array), or None after one ❌ line (wrong shape of result)."""
+    try:
+        loss, grad = nbtools.pair(ex_id, label, result, names=("loss", "grad"), floats=("loss",))
+    except StopCheck:
+        return None
+    return loss, np.asarray(grad, dtype=float)
+
+
+def numeric_grad(f, array, eps=1e-6):
+    """Central finite differences of the scalar function f() with respect to every entry of `array` (changed in place,
+    then restored). The oracle of the checks: it does not use your gradient_check."""
+    grad = np.zeros_like(array, dtype=float)
+    for idx in np.ndindex(array.shape):
+        old = array[idx]
+        array[idx] = old + eps
+        plus = f()
+        array[idx] = old - eps
+        minus = f()
+        array[idx] = old
+        grad[idx] = (plus - minus) / (2 * eps)
+    return grad
+
+
+def relative_error(a, b):
+    """max |a - b| / max(|a| + |b|, 1e-12), entry by entry (the measure of gradient_check)."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    return float(np.max(np.abs(a - b) / np.maximum(np.abs(a) + np.abs(b), 1e-12)))
+
+
+def moons_18(n=1500, seed=1819):
+    """The moons of §18.11.1: about 1 500 points, standardized."""
+    X, y = wb.synth.make_moons(n=n, noise=0.1, seed=seed)
+    return (X - X.mean(axis=0)) / X.std(axis=0), y
+
+
+print("tools ready · PyTorch", "available" if torch is not None
+      else "absent (the PyTorch oracle tests are skipped: run them on Colab; the other tests still run)")'''
+
+
+def _v5_tests(text: str) -> str:
+    """run_mylearn_tests (a copy of the tools, ch. 16-18) -> run_pytest_group of wb.nbtools (counted in the log)."""
+    for module, const in (("backward", "TEST_BACKWARD"), ("autograd_mini", "TEST_AUTOGRAD")):
+        text = (text.replace(f'run_mylearn_tests(impl="ref", module="{module}", keyword=',
+                             f'run_pytest_group({const}, impl="ref", keyword=')
+                    .replace(f'run_mylearn_tests("{module}", keyword=', f'run_pytest_group({const}, '))
+    return text
+
+
+PART_A.given = TOOLS_V5
+for _part in (PART_A, PART_B, PART_C, PART_D):
+    for _ex in _part.exercises:
+        _ex.check, _ex.solution = _v5_tests(_ex.check), _v5_tests(_ex.solution)
+        _ex.after = [(kind, _v5_tests(text)) for kind, text in _ex.after]
+_BY_ID = {ex.id: ex for part in (PART_A, PART_B, PART_C, PART_D) for ex in part.exercises}
+
+# ---- mise en bouche (A4-18) -------------------------------------------------
+TEASER = r'''# Mise en bouche (provided, not graded): the 2-4-4-1 network of this chapter learns the moons, in 30 lines
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import special
+
+X_t, y_t = wb.synth.make_moons(n=1500, noise=0.1, seed=1819)
+X_t = (X_t - X_t.mean(axis=0)) / X_t.std(axis=0)
+rng_t = np.random.default_rng(18)
+params_t = [[rng_t.normal(0, np.sqrt(2 / a), (a, b)), np.zeros(b)] for a, b in [(2, 4), (4, 4), (4, 1)]]
+
+
+def forward_t(X):                                   # ReLU hidden layers, a linear output: the logit
+    a, cache = X, []
+    for layer, (W, b) in enumerate(params_t):
+        z = a @ W + b
+        cache.append((a, z))
+        a = np.maximum(z, 0.0) if layer < 2 else z
+    return a, cache
+
+
+grid_t = np.stack(np.meshgrid(np.linspace(-2.2, 2.2, 120), np.linspace(-2.2, 2.2, 120)), axis=-1).reshape(-1, 2)
+shots_t, keep_t = {}, [1, 2, 3, 5, 8, 12, 20, 40]
+for epoch in range(1, 41):
+    order = rng_t.permutation(len(X_t))
+    for start in range(0, len(X_t), 16):            # mini-batches of 16, learning rate 0.1
+        idx = order[start:start + 16]
+        z, cache = forward_t(X_t[idx])
+        g = (special.expit(z) - y_t[idx, None]) / len(idx)      # the gradient of the cross-entropy on the logits
+        for layer in (2, 1, 0):                     # the backward pass: deltas, gradients, then the layer before
+            a, z_l = cache[layer]
+            delta = g if layer == 2 else g * (z_l > 0)
+            g = delta @ params_t[layer][0].T
+            params_t[layer][0] -= 0.1 * (a.T @ delta)
+            params_t[layer][1] -= 0.1 * delta.sum(axis=0)
+    if epoch in keep_t:
+        shots_t[epoch] = (forward_t(grid_t)[0].reshape(120, 120) > 0, np.mean((forward_t(X_t)[0][:, 0] > 0) == y_t))
+fig_t, axes_t = plt.subplots(1, 8, figsize=(17, 2.6), layout="constrained")
+for ax, (epoch, (region, acc)) in zip(axes_t, shots_t.items()):
+    ax.contourf(np.linspace(-2.2, 2.2, 120), np.linspace(-2.2, 2.2, 120), region, levels=[-0.5, 0.5, 1.5],
+                colors=["#dfeaf8", "#fbe1d6"])
+    ax.scatter(X_t[::6, 0], X_t[::6, 1], c=np.where(y_t[::6] == 1, "#eb6834", "#2a78d6"), s=4)
+    ax.set_title(f"epoch {epoch} · acc. {acc:.2f}".replace(".", ","), fontsize=9.5)
+    ax.set_xticks([]), ax.set_yticks([])
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Le réseau 2-4-4-1 du chapitre (37 paramètres, deux couches cachées ReLU, une sortie logit) apprend "
+               "les lunes en trois secondes. Exécute, puis suis la frontière d'une image à l'autre : à l'epoch 1 elle "
+               "coupe presque droit, vers l'epoch 12 elle se plie, à la fin elle épouse les deux croissants.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : la loss et son gradient (18.14), la passe "
+               "arrière (18.15, 18.18), la boucle (18.19), dans ta librairie `mylearn`, vérifiées contre PyTorch. "
+               "Les sept lignes de la boucle `for layer in (2, 1, 0)` sont la rétropropagation tout entière : "
+               "reviens les lire après 18.18, tu y reconnaîtras ton code."),
+            code(TEASER)]
+
+
+# ---- « touche un poids, regarde la loss » (A4-11) ----------------------------
+TOUCH = r'''# Touche un poids, regarde la loss (provided): the tiny network X, Y -> A, B -> C, D of the sheet, no activation
+X_T = np.array([2.0, -1.0])                       # the example of the animation of the sheet (§18.8)
+Y_T = np.array([0.0, 1.0])                        # its label
+NAMES_T = ["XA", "XB", "YA", "YB", "AC", "AD", "BC", "BD"]
+START_T = [1.0, 0.5, 0.5, -1.0, 0.5, -0.5, -0.5, 0.5]
+
+
+def tiny_t(w):
+    """Loss ½ Σ (out − y)² and its 8 partial derivatives, in the order of NAMES_T (rows of W1, then of W2)."""
+    W1, W2 = np.reshape(w[:4], (2, 2)), np.reshape(w[4:], (2, 2))
+    h = X_T @ W1
+    out = h @ W2
+    d2 = out - Y_T
+    d1 = W2 @ d2
+    return 0.5 * float(np.sum(d2 ** 2)), np.concatenate([np.outer(X_T, d1).ravel(), np.outer(h, d2).ravel()]), h, out
+
+
+def draw_t(ax, w, title):
+    loss, g, h, out = tiny_t(w)
+    pos = {"X": (0, 1), "Y": (0, 0), "A": (1, 1), "B": (1, 0), "C": (2, 1), "D": (2, 0)}
+    for k, name in enumerate(NAMES_T):
+        (x0, y0), (x1, y1) = pos[name[0]], pos[name[1]]
+        rising = g[k] > 0                         # increasing this weight makes the loss go up: decrease it
+        ax.plot([x0, x1], [y0, y1], "-" if rising else "--", lw=0.8 + 6 * abs(g[k]) / max(1e-9, np.abs(g).max()),
+                color="#eb6834" if rising else "#2a78d6", alpha=0.75, zorder=1)
+        ax.text(x0 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.3 + 0.07, f"{w[k]:+.2f}", fontsize=7.5, ha="center",
+                family="monospace", zorder=3)
+    values = {"X": X_T[0], "Y": X_T[1], "A": h[0], "B": h[1], "C": out[0], "D": out[1]}
+    for name, (x, y) in pos.items():
+        ax.scatter([x], [y], s=520, color="white", edgecolor="#52514e", zorder=2)
+        ax.text(x, y, f"{name}\n{values[name]:.2f}", ha="center", va="center", fontsize=7.5, zorder=4)
+    ax.set_xlim(-0.3, 2.3), ax.set_ylim(-0.35, 1.35), ax.axis("off")
+    ax.set_title(f"{title}\nloss = {loss:.4f}".replace(".", ","), fontsize=9.5)
+
+
+def descend_t(w, steps, lr=0.1):
+    w = np.array(w, dtype=float)
+    for _ in range(steps):
+        w = w - lr * tiny_t(w)[1]
+    return w
+
+
+if wbw.is_interactive():                          # sliders and buttons in a live notebook
+    import ipywidgets as W
+    sliders_t = [W.FloatSlider(value=v, min=-2, max=2, step=0.05, description=n, continuous_update=False,
+                               layout=W.Layout(width="230px")) for n, v in zip(NAMES_T, START_T)]
+    out_t, rng_t2 = W.Output(), np.random.default_rng(1811)
+
+    def redraw_t(_=None):
+        with out_t:
+            out_t.clear_output(wait=True)
+            fig, ax = plt.subplots(figsize=(6.4, 3.4))
+            w = [s.value for s in sliders_t]
+            draw_t(ax, w, "orange plein : ∂L/∂w > 0 (baisse ce poids) · bleu tireté : ∂L/∂w < 0")
+            plt.show()
+
+    def step_t(_):
+        new = descend_t([s.value for s in sliders_t], 1)
+        for s, v in zip(sliders_t, new):
+            s.unobserve(redraw_t, names="value"); s.value = float(np.clip(v, -2, 2)); s.observe(redraw_t, names="value")
+        redraw_t()
+
+    def random_t(_):
+        k = int(rng_t2.integers(8))
+        sliders_t[k].value = float(np.clip(sliders_t[k].value + rng_t2.choice([-0.3, 0.3]), -2, 2))
+
+    for s in sliders_t:
+        s.observe(redraw_t, names="value")
+    b1, b2 = W.Button(description="un pas de descente (η = 0,1)"), W.Button(description="un poids au hasard (±0,3)")
+    b1.on_click(step_t), b2.on_click(random_t)
+    display(W.VBox([W.HBox(sliders_t[:4]), W.HBox(sliders_t[4:]), W.HBox([b1, b2]), out_t]))
+    redraw_t()
+else:                                             # the static fallback: the start, then 1 and 5 steps of descent
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.4), layout="constrained")
+    for ax, steps in zip(axes, (0, 1, 5)):
+        draw_t(ax, descend_t(START_T, steps), "départ" if steps == 0 else f"après {steps} pas de descente (η = 0,1)")
+    fig.suptitle("Orange plein : augmenter ce poids fait monter la loss · bleu tireté : la fait baisser · "
+                 "épaisseur ∝ |∂L/∂w|", fontsize=10)
+    plt.show()'''
+
+
+def touch_cells() -> list:
+    return [md("### 🎛️ Touche un poids, regarde la loss (manipulation, rien à écrire)\n\n"
+               "Le réseau minuscule de la fiche (le même que son animation, §18.8) : huit curseurs, un par poids. "
+               "Bouge-en un et regarde la loss ; puis coche mentalement la couleur de son fil : **orange plein**, "
+               "augmenter ce poids fait monter la loss ($\\partial L/\\partial w > 0$) ; **bleu tireté**, il la fait "
+               "baisser ; l'épaisseur dit de combien. Le bouton « un pas de descente » bouge les huit poids à la "
+               "fois, chacun de $-0{,}1 \\times \\partial L/\\partial w$ : la loss baisse à chaque clic. Le bouton « un "
+               "poids au hasard » fait ce que ferait un apprentissage sans gradient. Huit curseurs, c'est plus que "
+               "la règle des deux : c'est le geste même du chapitre, tous les poids qui bougent ensemble.\n\n"
+               "*Regarde quel fil est le plus épais au départ : c'est le poids que le premier pas déplace le plus.*"),
+            code(TOUCH)]
+
+
+# ---- lr_explorer (A4-02), between 18.12 and 18.13 ----------------------------
+def lr_cells() -> list:
+    return [md("### 🎛️ Le learning rate sur une parabole (manipulation, rien à écrire)\n\n"
+               "La descente sur $L = \\frac{a}{2}w^2$ (encadré du §18.11) : fais varier $\\eta$, avance d'un pas à la "
+               "fois, regarde le facteur $1 - \\eta a$ affiché. Trouve les deux valeurs de $\\eta$ où le verdict "
+               "change, puis compare-les à $a$ ; essaie ensuite la vallée à deux courbures (`mode=\"2d\"`, "
+               "décommente la dernière ligne) : laquelle des deux pentes fixe le $\\eta$ maximal ?\n\n"
+               "*Regarde le facteur 1 − ηa : tant qu'il reste entre −1 et 1, la bille finit au fond.*"),
+            code('wbw.lr_explorer("1d", a=2.0)\nplt.show()\n# wbw.lr_explorer("2d"); plt.show()')]
+
+
+# ---- 18.13 reduced to its question c) (A4-22) --------------------------------
+EX13 = _BY_ID["18.13"]
+EX13.minutes = 15
+EX13.body = r"""Sur les 1 500 points de lunes standardisés (§18.11.1), un réseau à couches cachées ReLU et sortie logit, entraîné avec la cross-entropy binaire, **2-32-32-1** (1 185 paramètres). La cellule suivante définit la **méthode très lente** (`slow_method_13` : à chaque essai, un seul paramètre tiré au hasard change de $m \sim \mathcal{N}(0 ;\ 0{,}1^2)$, et le changement n'est gardé que si la loss de tout l'entraînement baisse : une passe avant par essai), et la descente de gradient sur tout le batch (`gradient_descent_13`, $\eta = 0{,}5$ : un pas coûte environ trois passes avant). Les deux partent des mêmes poids ; l'expérience fait la même chose sur le petit réseau 2-4-4-1 (37 paramètres), pour comparer.
+
+Prédis, **avant** d'exécuter l'expérience :
+c) `ratio_13` : pour le réseau 2-32-32-1, à coût à peu près égal (3 000 essais contre 1 000 pas de gradient), la loss de la méthode lente divisée par celle de la descente de gradient : (A) moins de 1 ; (B) de 1 à 10 ; (C) de 10 à 100 ; (D) plus de 100.
+
+Puis exécute l'expérience : elle affiche les losses des deux réseaux, trace les deux méthodes en fonction de leur coût en passes avant, et vérifie ta prédiction (les questions a et b de la première version de l'exercice sont devenues la discussion « dans tes notes »)."""
+EX13.todo = r'''ratio_13 = ...         # c) "A", "B", "C" or "D"'''
+EX13.solution = r'''ratio_13 = "D"   # the answer, for the record'''
+EX13.record = r'''wb.record("18.13c", "D", mistakes={"à coût égal, la descente de gradient fait-elle vraiment moins bien sur 1 185 paramètres ?": "A",
+                                   "regarde l'échelle logarithmique : combien de décades séparent les deux courbes à la fin ?": "B",
+                                   "regarde l'échelle logarithmique : compte les décades qui séparent les deux courbes à la fin": "C"})'''
+EX13.after = [("code", guarded(EXPERIMENT_13.replace('wb.check("18.13a", accepted_13)\nwb.check("18.13b", small_beats_13)\n', ""),
+                               ["ratio_13"], "⏳ Ex 18.13 : écris d'abord ta prédiction, puis relance cette cellule.",
+                               measured={"ratio_13": ('results_13[str(LARGE_13)][1][-1] / results_13[str(LARGE_13)][2][1000]',
+                                                      'lambda v: "A" if v < 1 else "B" if v < 10 else "C" if v < 100 else "D"')})),
+              ("md", "Dans tes notes : sur le petit réseau, quelle part des essais est acceptée (affichée) ? Pourquoi "
+                     "pas la moitié, alors que le sens est tiré à pile ou face ? Combien d'essais faudrait-il, au moins, "
+                     "pour toucher une fois chacun des 1 185 paramètres du gros réseau, et pour un réseau d'un million "
+                     "de paramètres ? Qu'est-ce qui, dans le coût d'un pas de gradient, ne dépend pas du nombre de "
+                     "paramètres ?")]
+EX13.note = ("Sur le réseau 2-32-32-1, 3 000 essais touchent chaque paramètre deux ou trois fois seulement, et la loss "
+             "reste à 0,18, contre 0,0010 après 1 000 pas de gradient, à coût à peu près égal : un rapport de 180 (de 150 "
+             "à 180 sur les graines d'initialisation 1813 à 1817, chacune avec la graine d'essais 10 × graine + 1). Sur "
+             "le petit réseau, la méthode lente n'est pas ridicule (36,5 % d'essais acceptés : près d'un minimum, la loss "
+             "monte dans les deux sens dès que le pas $m$ dépasse le creux) ; elle s'effondre quand les paramètres se "
+             "comptent par milliers. Le coût d'un pas de gradient est de trois passes avant **quel que soit** le nombre "
+             "de paramètres ; celui de la méthode lente grandit avec lui : au moins un essai par paramètre.")
+
+# ---- 18.22: the loss-curve generator, after the exercise (A4-33) -------------
+CURVES = r'''# A loss-curve generator (provided): a 2-8-8-1 network on 300 moons, 100 full-batch epochs, and one bug at a time
+X_g, y_g = wb.synth.make_moons(n=300, noise=0.1, seed=7)
+X_g = (X_g - X_g.mean(axis=0)) / X_g.std(axis=0)
+
+
+def curve_g(lr, bug):
+    rng = np.random.default_rng(0)
+    scale = 0.02 if bug == "départ minuscule" else 1.0          # tiny weights: tiny gradients at the start
+    P = [[rng.normal(0, scale * np.sqrt(2 / a), (a, b)), np.zeros(b)] for a, b in [(2, 8), (8, 8), (8, 1)]]
+    acc = [[np.zeros_like(W), np.zeros_like(b)] for W, b in P]
+    losses = []
+    for _ in range(100):
+        a, cache = X_g, []
+        for layer, (W, b) in enumerate(P):
+            z = a @ W + b
+            cache.append((a, z))
+            a = np.maximum(z, 0) if layer < 2 else z
+        losses.append(float(np.mean(np.maximum(a, 0) - y_g[:, None] * a + np.log1p(np.exp(-np.abs(a))))))
+        if not np.isfinite(losses[-1]) or losses[-1] > 20:
+            break                                                 # it blew up
+        g = (special.expit(a) - y_g[:, None]) / len(X_g)
+        for layer in (2, 1, 0):
+            a_in, z_l = cache[layer]
+            delta = g if layer == 2 else g * (z_l > 0)
+            dW, db = a_in.T @ delta, delta.sum(axis=0)
+            g = delta @ P[layer][0].T
+            if bug == "zero_grad oublié":                          # the gradients pile up from step to step
+                acc[layer][0] += dW
+                acc[layer][1] += db
+                dW, db = acc[layer]
+            sign = -1.0 if bug == "signe de la mise à jour" else 1.0
+            P[layer][0] = P[layer][0] - sign * lr * dW
+            P[layer][1] = P[layer][1] - sign * lr * db
+    return losses
+
+
+def draw_g(ax, lr=0.3, bug="aucun"):
+    ax.plot(curve_g(0.3, "aucun"), color="#52514e", lw=1, ls=":", label="référence : η = 0,3, sans bug")
+    losses = curve_g(lr, bug)
+    ax.plot(losses, color="#2a78d6", lw=2, label=f"η = {lr:.3g}, bug : {bug}".replace(".", ","))
+    if len(losses) < 100:
+        ax.text(len(losses), 1.15, "  explose", color="#c62828", fontsize=9, va="top")
+    ax.set_xlim(0, 100), ax.set_ylim(0, 1.2)
+    ax.set_xlabel("epoch"), ax.set_ylabel("loss d'entraînement")
+    ax.legend(fontsize=8, loc="upper right")
+
+
+wbw.explore(draw_g, lr=(0.01, 10.0), bug=["aucun", "signe de la mise à jour", "zero_grad oublié", "départ minuscule"],
+            vary="bug", title="Fabrique toi-même les courbes de 18.22")
+plt.show()'''
+
+EX22 = _BY_ID["18.22"]
+EX22.after = EX22.after + [
+    ("md", "### 🎛️ Fabrique les courbes toi-même (manipulation, rien à écrire)\n\n"
+           "Maintenant que tu les as lues, produis-les : un vrai petit réseau, entraîné 100 epochs, avec un "
+           "curseur pour $\\eta$ et un menu de bugs. Cherche la forme de chaque courbe de 18.22 : un $\\eta$ qui "
+           "fait exploser la loss, un $\\eta$ qui rampe, l'erreur de signe, les gradients jamais remis à zéro "
+           "(essaie $\\eta = 0{,}3$ puis $\\eta = 3$), et le départ minuscule (un plateau, puis la chute : essaie "
+           "$\\eta = 3$).\n\n"
+           "*Regarde le pointillé : c'est l'entraînement sain ; chaque bug s'en écarte d'une façon qui lui est "
+           "propre.*"),
+    ("code", CURVES)]
+
+# ---- 18.23: the LR range test, at the end of the exercise (A4-40) -------------
+RANGE_TEST = r'''# LR range test (provided): ONE short training whose learning rate grows by the same factor at every step
+lrs_rt = np.geomspace(1e-3, 30.0, 150)                     # from 0.001 to 30: x 1.07 per step
+params_rt = init_13(SMALL_13, seed=1823)                   # the 2-4-4-1 network of 18.13 (gradient_13 is provided)
+losses_rt = []
+for lr_rt in lrs_rt:
+    losses_rt.append(loss_13(params_rt))
+    grads_rt = gradient_13(params_rt)
+    params_rt = [[W - lr_rt * dW, b - lr_rt * db] for (W, b), (dW, db) in zip(params_rt, grads_rt)]
+losses_rt = np.array(losses_rt)
+smooth_rt = np.convolve(losses_rt, np.ones(5) / 5, mode="same")
+steepest_rt = lrs_rt[5 + int(np.argmin(np.diff(smooth_rt[5:-5])))]
+blowup_rt = lrs_rt[int(np.argmax(losses_rt > 2 * losses_rt[0]))] if np.any(losses_rt > 2 * losses_rt[0]) else lrs_rt[-1]
+fig_rt, ax_rt = plt.subplots(figsize=(7, 3.4))
+ax_rt.plot(lrs_rt, np.minimum(losses_rt, 3 * losses_rt[0]), color="#2a78d6", lw=1.8)
+ax_rt.axvline(steepest_rt, color="#1baf7a", ls="--", lw=1.2, label=f"pente la plus forte : η ≈ {steepest_rt:.2g}")
+ax_rt.axvline(blowup_rt, color="#c62828", ls=":", lw=1.2, label=f"la loss double : η ≈ {blowup_rt:.2g}")
+ax_rt.set_xscale("log"), ax_rt.set_xlabel("learning rate η (croissant à chaque pas)"), ax_rt.set_ylabel("loss")
+ax_rt.legend(fontsize=8)
+plt.show()
+print(f"steepest descent near lr = {steepest_rt:.3g}; the loss doubles near lr = {blowup_rt:.3g}")'''
+
+EX23 = _BY_ID["18.23"]
+EX23.after = EX23.after + [
+    ("md", "### Pour finir : le *LR range test* (cellule fournie, rien à vérifier)\n\n"
+           "Ton balayage a coûté 30 entraînements. Le geste moderne n'en coûte qu'**un** : on augmente $\\eta$ à "
+           "chaque pas, d'un facteur constant (de $10^{-3}$ à 30 en 150 pas), et l'on trace la loss en fonction de "
+           "$\\eta$ (L. N. Smith ; c'est le *LR finder* de fastai). La loss ne bouge pas tant que $\\eta$ est trop "
+           "petit, chute dans la plage utile, puis explose. On retient en général un $\\eta$ un peu avant la pente "
+           "la plus forte, nettement avant l'explosion.\n\n"
+           "Dans tes notes : la plage que lit cette courbe recouvre-t-elle le meilleur $\\eta$ de ton balayage ? "
+           "Pourquoi ce test ne remplace-t-il pas une vérification sur plusieurs graines ? (Attention : ici les pas "
+           "portent sur tout le batch, en 18.23 sur un exemple à la fois ; les $\\eta$ ne se comparent pas un pour un.)"),
+    ("code", RANGE_TEST)]
+
+# ---- 18.27: what was measured; 18.29: challenge_report -----------------------
+EX27 = _BY_ID["18.27"]
+_GAP_CHOICE = 'lambda v: "A" if v == 0 else "B" if v < 1e-12 else "C" if v <= 1e-6 else "D"'
+_MEASURED_27 = '({}) if "grads_27" in globals() else float("nan")'      # nan while Value or mlp_backward is not written
+EX27.after = [(kind, guarded(EXPERIMENT_27, ["exact_27", "finite_27", "kink_27"],
+                             "⏳ Ex 18.27 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                             measured={"exact_27": (_MEASURED_27.format("gap_27(grads_27['mlp_backward'], grads_27['Value'])"), _GAP_CHOICE),
+                                       "finite_27": (_MEASURED_27.format("gap_27(grads_27['mlp_backward'], grads_27['differences'])"), _GAP_CHOICE),
+                                       "kink_27": (_MEASURED_27.replace("grads_27", "kink_error_27").format("kink_error_27"),
+                                                   'lambda v: "A" if v < 1e-7 else "B" if abs(v - 1 / 3) < 0.1 else "C"')}))
+              if kind == "code" and "four_gradients_27(W1_27" in text else (kind, text) for kind, text in EX27.after]
+
+EX29 = _BY_ID["18.29"]
+_OLD_29 = '''        verdict("18.29", test_29 >= 0.97,
+                "défi réussi : au moins 97 % sur les 10 000 images du test caché." + (" 🌟 Palier atteint : au moins 98 %." if test_29 >= 0.98 else ""),
+                "pas encore : il faut au moins 97 % sur le test caché.")'''
+_NEW_29 = '''        if challenge_report("18.29", "accuracy sur le test caché", test_29, 0.97, unit="%", train=train_acc_29, val=test_29,
+                            params={f"couche {k + 1}": int(np.size(W) + np.size(b)) for k, (W, b) in enumerate(params_29)},
+                            hints=[(seconds_29 > 0.8 * TIME_LIMIT_29, "le temps est presque épuisé : des batches plus grands (128, 256) font plus d'exemples par seconde"),
+                                                           (train_acc_29 < 0.98, "l'accuracy d'entraînement plafonne : plus d'epochs, un réseau plus large, ou un learning rate mieux réglé (18.23)"),
+                                                           "standardise les pixels (division par 255, puis centrage) et vérifie ton initialisation (He, ch. 16)"],
+                            see="18.19, 18.23") and test_29 >= 0.98:
+            print("🌟 Ex 18.29 : palier atteint : au moins 98 %.")'''
+assert EX29.check.count(_OLD_29) == 1 and EX29.solution.count(_OLD_29) == 1
+EX29.check, EX29.solution = EX29.check.replace(_OLD_29, _NEW_29), EX29.solution.replace(_OLD_29, _NEW_29)
+
+# ---- bilan intermédiaire 18a / 18b (A4-47), before 18.19 ---------------------
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire : fin de 18a, début de 18b\n\n"
+               "🎉 **Première victoire** : ton `mlp_backward` passe ses tests. Avec tes losses, `dense_backward` et "
+               "`gradient_check`, c'est tout le moteur de la mise en bouche, écrit par toi et vérifié contre "
+               "PyTorch et les différences finies. La moitié **18a** (l'algorithme à la main, puis en NumPy) est "
+               "finie ; **18b** (entraîner, diagnostiquer, l'autograd) commence avec 18.19, où ton réseau apprendra "
+               "les lunes : la seconde victoire.\n\n"
+               "1. **Commit** : `git add mon_travail && git commit -m \"ch18a: losses, dense_backward, gradient_check, "
+               "mlp_backward\"`.\n"
+               "2. **Flashcards** : les cartes du ch. 18 sur les deltas, les formes et la vérification (tag "
+               "`dlwb::ch18`).\n"
+               "3. **Auto-évaluation** (0 à 3) : sais-tu écrire de mémoire $d\\mathbf{W} = \\mathbf{X}^\\top"
+               "\\boldsymbol{\\Delta}$, $d\\mathbf{X} = \\boldsymbol{\\Delta}\\mathbf{W}^\\top$ et leurs formes ? "
+               "expliquer pourquoi la dérivée de l'activation se prend en $z$ ? dire en une minute ce que "
+               "remonte la rétropropagation ?")]
+
+
+EX19 = _BY_ID["18.19"]
+EX19.after = EX19.after + [("md", "🎉 **Seconde victoire** (si la vérification est verte) : la frontière de 18.21 sera "
+                                  "celle de **ton** réseau, entraîné par **ton** `mlp_backward`. Reviens à la mise en "
+                                  "bouche : chaque ligne de sa boucle a maintenant son équivalent dans ta librairie.")]
+
+# ---- part 0 at the end, with 18.30 and the new 18.R3 -------------------------
+PAPER_CONTEXT += '''
+
+# 18.30: the network of 18.4 (same weights), another example (2 ; 1), label (0 ; 1); the forward pass is given
+X_1830, Y_1830 = np.array([2.0, 1.0]), np.array([0.0, 1.0])
+H_1830 = X_1830 @ W1_184
+OUT_1830 = H_1830 @ W2_184
+D2_1830 = OUT_1830 - Y_1830
+D1_1830 = W2_184 @ D2_1830'''
+
+_R3 = next(p for p in PAPER if p.id == "18.R3")
+_R3.title = "Ch. 16 : les formes de la passe avant"
+_R3.subs = [
+    ("a", "a list of 2 numbers, e.g. [3, 5]", "[784, 128]",
+     r'''mistakes={"une ligne par neurone de départ, une colonne par neurone d'arrivée : (n_in, n_out), pas l'inverse": [128, 784],
+          "les poids d'une couche relient ses entrées à ses neurones : le batch n'y apparaît pas": [32, 128]}'''),
+    ("b", "a list of 2 numbers", "[32, 128]",
+     r'''mistakes={"une ligne par exemple, une colonne par neurone : (n, n_out)": [128, 32],
+          "Z a une colonne par neurone de la couche, pas par entrée": [32, 784]}'''),
+    ("c", "a whole number", "128",
+     r'''mistakes={"un biais par neurone de la couche, pas par entrée": 784, "le biais ne dépend pas du batch : un par neurone": 32}'''),
+    ("d", TF, "True",
+     r'''mistakes={"relis le ch. 16 : b, de forme (n_out,), est recopié sur chaque ligne de XW (la diffusion)": False}'''),
+]
+
+_I4 = next(i for i, p in enumerate(PAPER) if p.id == "18.4")
+PAPER.insert(_I4, Paper("18.30", "Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite", [
+    ("a", LIST2, "D2_1830.tolist()",
+     r'''decimals=4, mistakes={"le delta de sortie est la prédiction MOINS la cible, pas l'inverse": (-D2_1830).tolist(),
+                       "le delta de sortie est la prédiction moins la cible : retire la cible": OUT_1830.tolist()}'''),
+    ("b", LIST2, "D1_1830.tolist()",
+     r'''decimals=4, mistakes={"δ_A somme les deux chemins qui partent de A : AC·δ_C + AD·δ_D, pas un seul": [float(W2_184[0, 0] * D2_1830[0]), float(W2_184[1, 0] * D2_1830[0])],
+                       "δ_A suit les poids qui PARTENT de A (AC, AD), pas ceux qui arrivent en C (AC, BC)": (W2_184.T @ D2_1830).tolist(),
+                       "le signe des deltas de sortie : prédiction moins cible": (-D1_1830).tolist()}'''),
+    ("c", "a number", "float(H_1830[0] * D2_1830[0])",
+     r'''decimals=4, mistakes={"le gradient d'un poids : la sortie de DÉPART (A_o) fois le delta d'ARRIVÉE (δ_C)": float(X_1830[0] * D2_1830[0]),
+                       "c'est un produit, pas une somme : A_o × δ_C": float(H_1830[0] + D2_1830[0]),
+                       "le delta d'arrivée est celui de C (δ_C), pas celui de A": float(H_1830[0] * D1_1830[0])}'''),
+    ("d", "a number", "float(X_1830[0] * D1_1830[1])",
+     r'''decimals=4, mistakes={"XB arrive en B : X fois δ_B, pas δ_A": float(X_1830[0] * D1_1830[0]),
+                       "XB part de X : X (= 2) fois δ_B, pas Y fois δ_B": float(X_1830[1] * D1_1830[1]),
+                       "la sortie de départ est celle de X, pas celle de B": float(H_1830[1] * D1_1830[1])}'''),
+]))
+
+PAPER_INTRO = ("## Partie 0 · Tes réponses courtes (quiz, rappels, ✏️ 18.1 à 18.5, 18.30 et 🧮 18.9)\n\n"
+               f"{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter, une cellule par exercice. Fais "
+               "d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta copie de "
+               "`06_mes_reponses.md`, de préférence au fil de la lecture de la fiche (la feuille de route dit "
+               "quand). Reporte ensuite chaque réponse courte ici : **la valeur** que tu as trouvée, pas un calcul "
+               "Python. Garde les valeurs exactes et n'arrondis qu'à la fin. Les questions « dans ta copie », les "
+               "preuves ∂ 18.6 à 18.8, la réflexion (🗣️ 18.10, 📄 18.11) et l'entretien se corrigent avec "
+               "`05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 18.", "**18.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+EXTRA_BEFORE = {"18.12": touch_cells, "18.13": lr_cells, "18.19": midway_cells}
+
+
+def part_cells_v5(part: Part, kind: str) -> list:
+    """part_cells, with the provided cells of EXTRA_BEFORE inserted before their exercise."""
+    cells = [md(f"## Partie {part.key} · {part.title}\n\n{part.intro}")]
+    if part.given:
+        cells.append(code(part.given))
+    for ex in part.exercises:
+        if ex.id in EXTRA_BEFORE:
+            cells += EXTRA_BEFORE[ex.id]()
+        cells += exercise_cells(ex, kind)
+    return cells
+
+
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 18.Q1 à 18.Q12, 18.R1 à 18.R3, 18.1 à 18.5, 18.9 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 18.Q1 à 18.Q12, 18.R1 à 18.R3, 18.1 à 18.5, 18.30, 18.9 | tes réponses courtes (en fin de "
+                "notebook) | 🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 18 · Rétropropagation — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La mise en bouche montre la destination ; les manipulations 🎛️ se manipulent sans rien écrire ; la "
+               "partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "
+               "papier. Le chapitre se fait en deux moitiés : **18a** (le papier, puis les parties A et 18.18) et "
+               "**18b** (18.19 à la fin), séparées par un bilan intermédiaire. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est "
@@ -2386,7 +2898,8 @@ def header_cells(kind: str) -> list:
         title = "# 18 · Rétropropagation — solutions (notebook exécuté)"
         how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). Les manipulations "
+               "montrent ici leur grille fixe.")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
 
 
@@ -2416,7 +2929,7 @@ def footer_cells(kind: str) -> list:
                "1. Sais-tu dérouler à la main la passe avant, les deltas et un pas de mise à jour d'un petit réseau ?\n"
                "2. Sais-tu écrire les gradients d'une couche dense pour un mini-batch, et vérifier leurs formes ?\n"
                "3. Sais-tu vérifier un gradient par différences finies, et reconnaître un learning rate mal réglé ?\n\n"
-               "**Pour aller plus loin** : le chapitre 2 du livre de M. Nielsen, les notes de CS231n et micrograd "
+               "**Pour aller plus loin** : le chapitre 2 de *Neural Networks and Deep Learning* de M. Nielsen, les notes de CS231n et micrograd "
                "d'A. Karpathy, cités dans la fiche. La suite : le ch. 19, où les optimiseurs remplaceront la mise à "
                "jour $w \\leftarrow w - \\eta g$.")]
 
@@ -2425,9 +2938,10 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
-        cells += part_cells(part, kind)
+        cells += part_cells_v5(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

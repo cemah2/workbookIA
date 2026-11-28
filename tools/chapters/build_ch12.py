@@ -1718,8 +1718,9 @@ def draw_angle(ax, angle=0.0, standardized=True):
     ax.scatter(feet[:, 0], feet[:, 1], s=5, color="#eb6834")
     ax.set(xlim=(-limit, limit), ylim=(-limit, limit), aspect="equal", xticks=[], yticks=[])
     variance = float(u @ sigma @ u)
-    ax.set_title(f"u = ({u[0]:.2f}, {u[1]:.2f}) · u\u1d40\u03a3u = {variance:.2f}\n"
-                 f"{variance / np.trace(sigma):.0%} of the total variance", fontsize=9.5)
+    title = (f"u = ({u[0]:.2f} ; {u[1]:.2f}) · u\u1d40\u03a3u = {variance:.2f}\n"
+             f"{100 * variance / np.trace(sigma):.0f} % de la variance totale")
+    ax.set_title(title.replace(".", ","), fontsize=9.5)      # French decimal commas
 
 
 wbw.explore(draw_angle, angle=(0.0, 180.0, 5.0), standardized=True, vary="angle",
@@ -2791,7 +2792,7 @@ def draw_outlier(ax, outlier=30.0):
     x = np.append(ORDINARY_W, outlier)
     q1, median, q3 = np.percentile(x, [25, 50, 75])
     rows = [("min-max", (x - x.min()) / (x.max() - x.min())), ("z-score", (x - x.mean()) / x.std()),
-            ("robust", (x - median) / (q3 - q1))]
+            ("robuste", (x - median) / (q3 - q1))]
     spans = []
     for k, (name, z) in enumerate(rows):
         y = 2 - k
@@ -2800,10 +2801,10 @@ def draw_outlier(ax, outlier=30.0):
         ax.scatter([shown], [y], s=55, marker="D" if z[-1] <= 7.6 else ">", color="#eb6834", zorder=3)
         if z[-1] > 7.6:
             ax.text(7.4, y + 0.22, f"{z[-1]:.0f}", ha="right", fontsize=8, color="#eb6834")
-        spans.append(f"{name} {np.ptp(z[:-1]):.2f}")
+        spans.append(f"{name} {np.ptp(z[:-1]):.2f}".replace(".", ","))
     ax.set(xlim=(-3, 8), ylim=(-0.6, 2.6), yticks=[2, 1, 0], yticklabels=[r[0] for r in rows])
     ax.axvline(0, color="#52514e", lw=0.6)
-    ax.set_title("spread of the 40 values\n" + " · ".join(spans), fontsize=8.5)
+    ax.set_title("étendue des 40 valeurs\n" + " · ".join(spans), fontsize=8.5)
 
 
 wbw.explore(draw_outlier, outlier=(10.0, 1000.0), grid={"outlier": [10.0, 30.0, 100.0, 1000.0]})
@@ -2840,7 +2841,7 @@ def draw_tsne(ax, perplexity=30):
     for digit in range(10):
         ax.text(*np.median(embedding[y_w == digit], axis=0), str(digit), fontsize=11, weight="bold")
     ax.set(xticks=[], yticks=[])
-    ax.set_title(f"trustworthiness {trust:.3f}", fontsize=9.5)
+    ax.set_title(f"trustworthiness {trust:.3f}".replace(".", ","), fontsize=9.5)
 
 
 wbw.explore(draw_tsne, perplexity=PERPLEXITIES_W, grid={"perplexity": [2, 30, 100]})

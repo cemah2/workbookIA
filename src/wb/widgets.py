@@ -180,6 +180,8 @@ def _fmt(value) -> str:
     if isinstance(value, bool):
         return "oui" if value else "non"
     if isinstance(value, (float, np.floating)):
+        if float(value).is_integer() and abs(value) < 1e6:
+            return str(int(value))                    # 1000, not « 1e+03 » (V4, the outlier of ch. 12)
         return f"{value:.3g}"
     return str(value)
 
@@ -247,7 +249,9 @@ def _grid_figure(fn: Callable, settings: Sequence, titles: Sequence[str], *, tit
     # the same everywhere (a fixed explanation).
     common = owns[0] if n > 1 and owns[0] and all(o == owns[0] for o in owns) else ""
     for ax, own, label in zip(axes[0], owns, titles):
-        if own and own != label and not common:
+        if own and label in own.split("\n") and not common:
+            ax.set_title(own, fontsize=9.5)          # the drawing already says the setting (V4: « k = 1 » twice)
+        elif own and own != label and not common:
             ax.set_title(f"{label}\n{own}", fontsize=9.5)
         else:
             ax.set_title(label, fontsize=10.5)

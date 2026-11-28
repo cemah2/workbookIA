@@ -587,17 +587,17 @@
   {
    "id": "18.R3",
    "type": "🔁",
-   "title": "Représentation, évaluation, optimisation dans un MLP",
+   "title": "Les formes de la passe avant",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
    "thread": "—",
    "file": "02",
    "prereq": [
-    "11"
+    "16"
    ],
    "covers": [
-    "18.1"
+    "18.12.1"
    ],
    "tracks": [
     "rapide"
@@ -874,7 +874,7 @@
    "type": "🔮",
    "title": "La méthode très lente : combien d'essais pour progresser ?",
    "stars": 2,
-   "minutes": 20,
+   "minutes": 15,
    "gpu": false,
    "thread": "synth",
    "file": "03",
@@ -1064,7 +1064,7 @@
   {
    "id": "18.21",
    "type": "🎨",
-   "title": "Reproduire les figures 18.49 à 18.57 (η = 0,5 ; 0,05 ; 0,01)",
+   "title": "Trois learning rates en images (η = 0,5 ; 0,05 ; 0,01)",
    "stars": 2,
    "minutes": 30,
    "gpu": false,
@@ -1258,6 +1258,29 @@
     "code"
    ],
    "check": "manual"
+  },
+  {
+   "id": "18.30",
+   "type": "✏️",
+   "title": "Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "18.2"
+   ],
+   "covers": [
+    "18.6",
+    "18.7",
+    "18.8"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
   },
   {
    "id": "18.E1",
@@ -1507,7 +1530,7 @@
  "recall_from": [
   "17",
   "15",
-  "11"
+  "16"
  ],
  "interview_themes": [
   "Expliquer la rétropropagation en une minute",
