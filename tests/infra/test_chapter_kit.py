@@ -88,6 +88,19 @@ def test_header_and_table_row_mark_a_gpu_exercise():
     assert _ex("21.12", title="a | b").table_row() == "|  | 21.12 | a \\| b | 🔬 | ★★★ | 40 |"
 
 
+def test_header_and_table_row_mark_an_optional_exercise(monkeypatch):
+    """BIBLE §11 (session 80): « (facultatif) » in the table of cell 0, « facultatif : why » in the header."""
+    monkeypatch.setattr(chapter_kit, "_CONTRACT", {
+        "9.23": {"optional": True, "optional_why": "forme fermée hors du besoin du MP2", "gpu": True},
+        "9.1": {"optional": False, "optional_why": "ignorée quand optional est faux"}})
+    optional, required = _ex("9.23"), _ex("9.1")
+    assert optional.optional and not required.optional
+    assert optional.header().splitlines()[0] == (f"### Ex 9.23 — Un titre 🔬 ★★★ ⏱️ 40 min {ROCKET}"
+                                                 " · *facultatif : forme fermée hors du besoin du MP2*")
+    assert optional.table_row("B") == f"| B | 9.23 | Un titre {ROCKET} (facultatif) | 🔬 | ★★★ | 40 |"
+    assert "facultatif" not in required.header() and "facultatif" not in required.table_row()
+
+
 def test_header_shows_the_thread_of_the_contract_in_words(monkeypatch):
     monkeypatch.setattr(chapter_kit, "_CONTRACT", {"9.1": {"thread": "synth"}, "9.2": {"thread": "MNIST"},
                                                    "9.3": {"thread": "synth/MNIST"}, "9.4": {"thread": "—"}})
@@ -97,3 +110,33 @@ def test_header_shows_the_thread_of_the_contract_in_words(monkeypatch):
     assert "Fil rouge" not in _ex("9.4").header()
     assert "**Fil rouge :** Penguins" in _ex("9.2", thread="Penguins").header()      # the builder's choice wins
     assert "**Fil rouge :** synthétique" in _ex("9.4", thread="synth").header()
+
+
+def test_guarded_measured_rewrites_the_checks_into_predicted():
+    code = guarded("hits = 309\nchanges = 11\nwb.check(\"19.14a\", steps)\nwb.check(\"19.14b\", sides)",
+                   ["steps", "sides"], "⏳ attends",
+                   measured={"steps": ("hits", "lambda v: 'A' if v < 10 else 'C'"), "sides": "changes > 0"})
+    lines = code.splitlines()
+    assert lines[3] == "    from wb.nbtools import predicted"
+    assert "    predicted(\"19.14a\", steps, hits, lambda v: 'A' if v < 10 else 'C')" in lines
+    assert "    predicted(\"19.14b\", sides, changes > 0)" in lines
+    assert "wb.check(" not in code
+    ast.parse(code)
+    code = guarded("wb.check(\"3.1\", p)", ["p"], "⏳", measured={"p": ("share", "None", "unit='%'")})
+    assert "predicted(\"3.1\", p, share, None, unit='%')" in code
+    with pytest.raises(ValueError, match="not prediction variables"):
+        guarded("wb.check(\"3.1\", p)", ["p"], "⏳", measured={"q": "1"})
+    with pytest.raises(ValueError, match="no line"):
+        guarded("print(p)", ["p"], "⏳", measured={"p": "1"})
+    plain = guarded("wb.check(\"3.1\", p)", ["p"], "⏳")
+    assert "predicted" not in plain and "wb.check(\"3.1\", p)" in plain       # without measured: unchanged
+
+
+def test_guarded_measured_prints_the_measured_value(capsys, monkeypatch):
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    import wb
+
+    code = guarded("hits = 309\nwb.check(\"19.14a\", steps)", ["steps"], "⏳",
+                   measured={"steps": ("hits", "lambda v: 'A' if v < 10 else 'B' if v < 50 else 'C' if v < 500 else 'D'")})
+    exec(code, {"wb": wb, "steps": "B"})
+    assert "❌ Ex 19.14a : tu as prédit B ; mesuré : 309, soit C." in capsys.readouterr().out

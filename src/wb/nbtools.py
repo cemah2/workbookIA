@@ -22,6 +22,7 @@ notebook has already imported ``torch``.
 from __future__ import annotations
 
 import contextlib
+import math
 import os
 import re
 import subprocess
@@ -31,6 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
+from wb import progress
 from wb.checker import NONE_TYPE_ERROR, attempt
 from wb.errors import MylearnMissingError
 
@@ -55,6 +57,12 @@ __all__ = [
     "print_answer",
     "GroupResult",
     "run_pytest_group",
+    "error_anchor",
+    "said",
+    "predicted",
+    "challenge_report",
+    "StepDiagnosis",
+    "diagnose_steps",
 ]
 
 # Errors that mean "the learner's code is not written yet": ⏳, never ❌.
@@ -84,7 +92,15 @@ def verdict(ex_id: str, ok, success: str, failure: str) -> None:
     It returns None (as the copies of chapters 12 to 20), so that a call on the last line of a cell displays
     nothing more; :func:`same` returns its own verdict.
     """
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+    said(ex_id, "correct" if ok else "wrong", f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+
+
+def said(ex_id: str, status: str, line: str) -> None:
+    """Print a verdict line and count it in the learner's log (``wb.progress``: the hint to read after two ❌ in a
+    row, the first ✅ of a chapter); every ✅ / ❌ / ⏳ line of this module goes through it."""
+    print(line)
+    for extra in progress.after_check(ex_id, status):
+        print(extra)
 
 
 def filled(*values) -> bool:
@@ -100,7 +116,7 @@ def fr(x, digits: int = 3) -> str:
 def returned(ex_id: str, name: str, value) -> bool:
     """False, with a ❌ line, when the function ``name`` returned None (a forgotten return); True otherwise."""
     if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
         return False
     return True
 
@@ -170,7 +186,7 @@ def checked(ex_id: str):
             elsewhere = _pending_elsewhere(exc)
             if elsewhere is None:
                 raise
-            print(f"⏳ Ex {ex_id} : pas encore fait : {elsewhere}.")
+            said(ex_id, "pending", f"⏳ Ex {ex_id} : pas encore fait : {elsewhere}.")
         except _NOT_WRITTEN:
             raise
         except StopCheck:
@@ -190,7 +206,34 @@ def checked(ex_id: str):
             else:
                 hint = ""
             shown = message[:300] or "(sans message)"
-            print(f"❌ Ex {ex_id} : ton code lève {type(exc).__name__} : {shown}{hint}")
+            anchor = error_anchor(exc)
+            where = f" (voir annexes/erreurs_frequentes.md#{anchor})" if anchor else ""
+            said(ex_id, "wrong", f"❌ Ex {ex_id} : ton code lève {type(exc).__name__} : {shown}{hint}{where}")
+
+
+# The section of annexes/erreurs_frequentes.md that explains an error, by its type and message (A0-36): the first
+# pattern that matches wins, so the frameworks come before the generic Python errors.
+_ERROR_SECTIONS = (
+    (re.compile(r"torch|tensor|cuda|autograd|grad\b|device|requires_grad|DataLoader|Module", re.I), "pytorch"),
+    (re.compile(r"sklearn|estimator|NotFitted|fit\(|transform|Pipeline|n_features|feature names", re.I), "scikit-learn"),
+    (re.compile(r"DataFrame|Series|pandas|loc\[|iloc|groupby|KeyError", re.I), "pandas"),
+    (re.compile(r"broadcast|shape|axis|ndarray|numpy|dtype|matmul|dimension|index \d+ is out of bounds|"
+                r"NameError|TypeError|ZeroDivisionError|IndexError|ValueError|RecursionError|AttributeError", re.I),
+     "python-et-numpy"),
+)
+
+
+def error_anchor(exc: BaseException) -> str | None:
+    """The anchor of ``annexes/erreurs_frequentes.md`` for an exception of the learner's code, or None.
+
+    >>> error_anchor(ValueError("operands could not be broadcast together with shapes (3,) (4,)"))
+    'python-et-numpy'
+    """
+    text = f"{type(exc).__module__}.{type(exc).__name__}: {exc}"
+    for pattern, anchor in _ERROR_SECTIONS:
+        if pattern.search(text):
+            return anchor
+    return None
 
 
 def written(probe) -> bool:
@@ -248,15 +291,15 @@ def same(ex_id: str, label: str, got, want, rtol: float = 1e-9, atol: float = 1e
     single precision is told so: its values print like the expected ones.
     """
     if got is None:
-        print(f"❌ Ex {ex_id} : {label} renvoie None : as-tu oublié le return ?")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} renvoie None : as-tu oublié le return ?")
         return False
     arr = as_numpy(got)
     if arr is None:
-        print(f"❌ Ex {ex_id} : {label} : attendu un tableau de nombres, reçu un objet {type(got).__name__}.")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} : attendu un tableau de nombres, reçu un objet {type(got).__name__}.")
         return False
     want = as_numpy(want)
     if arr.shape != want.shape:
-        print(f"❌ Ex {ex_id} : {label} : attendu la forme {want.shape}, reçu {_describe(got, arr)}.")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} : attendu la forme {want.shape}, reçu {_describe(got, arr)}.")
         return False
     close = np.isclose(arr, want, rtol=rtol, atol=atol, equal_nan=True)
     ok = bool(close.all())
@@ -301,7 +344,7 @@ def pair(ex_id: str, label: str, result, names=("out", "mask"), floats=()):
     """
     names = tuple(names)
     if result is None:
-        print(f"❌ Ex {ex_id} : {label} renvoie None : as-tu oublié le return ?")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} renvoie None : as-tu oublié le return ?")
         raise StopCheck
     if not isinstance(result, (tuple, list)) or len(result) != len(names):
         if isinstance(result, (tuple, list)):
@@ -310,8 +353,8 @@ def pair(ex_id: str, label: str, result, names=("out", "mask"), floats=()):
             what = f"un {type(result).__name__}"
             if hasattr(result, "shape"):
                 what += f" de forme {tuple(np.shape(result))}"
-        print(f"❌ Ex {ex_id} : {label} doit rendre le {_count_word(len(names))} ({', '.join(names)}), "
-              f"reçu {what}.")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} doit rendre le {_count_word(len(names))} ({', '.join(names)}), "
+             f"reçu {what}.")
         raise StopCheck
     values = list(result)
     for i, name in enumerate(names):
@@ -319,8 +362,8 @@ def pair(ex_id: str, label: str, result, names=("out", "mask"), floats=()):
             continue
         value = values[i]
         if isinstance(value, bool) or not isinstance(value, (float, np.floating)):
-            print(f"❌ Ex {ex_id} : {label} : {name} doit être un float Python, reçu {type(value).__name__} "
-                  "(convertis avec float(...)).")
+            said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} : {name} doit être un float Python, reçu "
+                 f"{type(value).__name__} (convertis avec float(...)).")
             raise StopCheck
         values[i] = float(value)
     return tuple(values)
@@ -334,12 +377,13 @@ def refuses(ex_id: str, label: str, call, error=ValueError) -> bool:
     except _NOT_WRITTEN:              # before `except error`: NotImplementedError is a RuntimeError
         raise
     except error as exc:
-        print(f"✅ Ex {ex_id} : {label} : {error.__name__} levée ({str(exc)[:120]}).")
+        said(ex_id, "correct", f"✅ Ex {ex_id} : {label} : {error.__name__} levée ({str(exc)[:120]}).")
         return True
     except Exception as exc:
-        print(f"❌ Ex {ex_id} : {label} : attendu {error.__name__}, reçu {type(exc).__name__} : {str(exc)[:160]}")
+        said(ex_id, "wrong",
+             f"❌ Ex {ex_id} : {label} : attendu {error.__name__}, reçu {type(exc).__name__} : {str(exc)[:160]}")
         return False
-    print(f"❌ Ex {ex_id} : {label} : attendu {error.__name__}, mais rien n'a été levé.")
+    said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} : attendu {error.__name__}, mais rien n'a été levé.")
     return False
 
 
@@ -631,5 +675,273 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
     summary = (counts[-1].strip("= ") if counts else lines[-1].strip("=! ")[:300] if lines
                else result.stderr.strip()[-300:])
     print("pytest:", summary)
-    return GroupResult(passed=_count(summary, "passed"), failed=_count(summary, "failed"),
-                       errors=_count(summary, "errors?"), pending=sum(f[1] for f in failures), summary=summary)
+    group = GroupResult(passed=_count(summary, "passed"), failed=_count(summary, "failed"),
+                        errors=_count(summary, "errors?"), pending=sum(f[1] for f in failures), summary=summary)
+    if impl == "learner":
+        _tests_progress(rel, keyword, group)
+    return group
+
+
+def _tests_progress(rel: str, keyword: str | None, group: GroupResult) -> None:
+    """« 7/12 tests passent (+3 depuis la dernière exécution) » when some fail (A0-37), from the learner's log."""
+    total = group.passed + group.failed + group.errors
+    if total == 0 or group.passed == total:
+        if total:
+            progress.log_event("tests", file=rel, keyword=keyword or "", passed=group.passed, total=total)
+        return
+    previous = [r for r in progress.read_log()
+                if r.get("event") == "tests" and r.get("file") == rel and (r.get("keyword") or "") == (keyword or "")]
+    delta = ""
+    if previous:
+        gain = group.passed - int(previous[-1].get("passed", 0))
+        delta = f" ({gain:+d} depuis la dernière exécution)" if gain else " (comme à la dernière exécution)"
+    print(f"📈 {group.passed}/{total} tests passent{delta}.")
+    progress.log_event("tests", file=rel, keyword=keyword or "", passed=group.passed, total=total)
+
+
+# ---------------------------------------------------------------------------
+# Feedback of the experiments: 🔮 predictions, 🏆 challenges, optimizer steps
+# (docs/AMELIORATIONS.md §2.12 ; A3-46, A5-20, A4-31, A4-32)
+# ---------------------------------------------------------------------------
+def _shown_value(value, digits: int = 3, unit: str = "") -> str:
+    """A measured value for a message: a float with a decimal comma, a percentage when ``unit == "%"`` (the
+    value is then a share in 0 … 1), a bool as « vrai » / « faux », anything else as text."""
+    if isinstance(value, (bool, np.bool_)):
+        return "vrai" if value else "faux"
+    if unit == "%" and isinstance(value, (int, float, np.integer, np.floating)):
+        return fr(100 * float(value), max(digits - 2, 0)) + " %"
+    if isinstance(value, (int, np.integer)):
+        return str(int(value))
+    if isinstance(value, (float, np.floating)):
+        text = fr(float(value), digits) if 1e-3 <= abs(value) < 1e6 or value == 0 else f"{float(value):.3g}".replace(".", ",")
+        return text + (f" {unit}" if unit else "")
+    return str(value)
+
+
+def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", digits: int = 3,
+              label: str = "mesuré"):
+    """``wb.check`` for a 🔮 prediction, once the experiment has run: the verdict also says **what was measured**.
+
+    ``measured`` is the value the experiment produced (a number, a share with ``unit="%"``, a bool, a text);
+    ``choice`` is the option that this measurement corresponds to (``"C"``), or a function ``measured -> option``
+    (the thresholds of the statement), so that a wrong prediction reads « tu as prédit B ; mesuré : 0,03 %,
+    soit C », followed by the hint of ``wb.check``; a right one « ✅ … (mesuré : 0,03 %) ». A prediction not
+    written yet, or an unknown ID, prints what ``wb.check`` would. Returns the :class:`wb.checker.CheckResult`.
+    """
+    from wb.checker import check
+
+    result = check(ex_id, prediction, quiet=True)
+    if result.status not in ("correct", "wrong"):
+        icon = "⏳" if result.status == "pending" else "❓"
+        said(ex_id, result.status, f"{icon} Ex {ex_id} : {result.message}")
+        return result
+    shown = _shown_value(measured, digits, unit)
+    if callable(choice):
+        choice = choice(measured)
+    if result.passed:
+        said(ex_id, "correct", f"✅ Ex {ex_id} : {result.message.rstrip('.')} ({label} : {shown}).")
+    else:
+        mine = _shown_value(prediction, digits, unit) if not isinstance(prediction, str) else prediction
+        also = f", soit {choice}" if choice is not None else ""
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {result.message}")
+    return result
+
+
+def _share_scale(*values) -> float:
+    """100 when the metrics are percentages (a value above 1), else 1 (shares in 0 … 1)."""
+    return 100.0 if any(v is not None and abs(float(v)) > 1 for v in values) else 1.0
+
+
+def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_better: bool = True,
+                     unit: str = "", digits: int = 3, train=None, val=None, params: dict | None = None,
+                     seconds_per_epoch=None, budget_seconds=None, hints=(), see: str = "") -> bool:
+    """The report of a 🏆 challenge: the criterion, what was measured, the gap to the target, and the leads.
+
+    One ✅ line when the target is reached. Otherwise a ❌ line with the gap, then one line per diagnosis the
+    numbers allow, never a bare verdict:
+
+    - ``train`` / ``val`` (the metric on both sets): a large gap means the model learns by heart (regularise,
+      augment); both low means it lacks capacity or epochs;
+    - ``params`` (``{"conv1": 1_234, "fc": 1_180_160}``): the layer that holds more than half of the parameters;
+    - ``seconds_per_epoch`` and ``budget_seconds``: how many epochs the budget allows;
+    - ``hints``: texts, or ``(condition, text)`` pairs printed when the condition (a bool or a callable) holds;
+    - ``see``: the exercises that showed the way out (« 21.23, 21.26 »).
+
+    Returns True when the target is reached. Percentages: give shares in 0 … 1 with ``unit="%"``.
+    """
+    measured_f, target_f = float(measured), float(target)
+    ok = measured_f >= target_f if higher_is_better else measured_f <= target_f
+    sign = "≥" if higher_is_better else "≤"
+    shown, goal = _shown_value(measured_f, digits, unit), _shown_value(target_f, digits, unit)
+    if ok:
+        said(ex_id, "correct", f"✅ Ex {ex_id} : {criterion} {shown} {sign} {goal} : objectif atteint.")
+        return True
+    gap = _shown_value(abs(target_f - measured_f), digits, unit)
+    said(ex_id, "wrong", f"❌ Ex {ex_id} : {criterion} {shown}, objectif {sign} {goal} (écart {gap}). Bilan :")
+    lines = []
+    if train is not None and val is not None:
+        scale = _share_scale(train, val) if unit != "%" else 1.0
+        tr, va = float(train) / scale, float(val) / scale
+        tr_s, va_s = _shown_value(train, digits, unit), _shown_value(val, digits, unit)
+        overfit_gap = (tr - va) if higher_is_better else (va - tr)
+        if overfit_gap > 0.05:
+            lines.append(f"train / validation : {tr_s} / {va_s} : le modèle apprend par cœur ; régularise "
+                         "(dropout, weight decay) ou augmente les données.")
+        else:
+            lines.append(f"train / validation : {tr_s} / {va_s} : il n'apprend pas assez ; plus de capacité, "
+                         "d'epochs ou un learning rate mieux réglé.")
+    if params:
+        total = sum(int(v) for v in params.values())
+        if total > 0:
+            name, count = max(params.items(), key=lambda kv: int(kv[1]))
+            share = int(count) / total
+            where = f"paramètres : {fr(100 * share, 0)} % dans « {name} » ({int(count):,} sur {total:,})".replace(",", " ")
+            if share > 0.5:
+                where += " : c'est là qu'il faut regarder (une couche plus étroite, un pooling moyen global)."
+            else:
+                where += " : répartis sans couche dominante."
+            lines.append(where)
+    if seconds_per_epoch is not None:
+        text = f"temps : {fr(float(seconds_per_epoch), 1)} s / epoch"
+        if budget_seconds is not None and float(seconds_per_epoch) > 0:
+            allowed = int(float(budget_seconds) // float(seconds_per_epoch))
+            text += (f" : tu n'as droit qu'à {allowed} epoch(s) dans le budget de {_minutes(float(budget_seconds))}"
+                     + (" ; réduis la largeur ou la taille des images." if allowed < 5 else "."))
+        lines.append(text)
+    for hint in hints:
+        if isinstance(hint, str):
+            lines.append(f"piste : {hint}")
+            continue
+        condition, text = hint
+        if condition() if callable(condition) else bool(condition):
+            lines.append(f"piste : {text}")
+    if see:
+        lines.append(f"revois Ex {see} : la parade y est montrée.")
+    for line in lines:
+        print(f"   · {line}")
+    return False
+
+
+@dataclass
+class StepDiagnosis:
+    """The result of :func:`diagnose_steps`: ``first_bad`` is the index of the first step that differs (None when
+    all agree), ``rel_gap`` its relative gap, ``pattern`` one of ``ok``, ``tiny``, ``constant_factor``,
+    ``sign``, ``first_step``, ``buffer``, ``later``; ``message`` says it in French."""
+
+    first_bad: int | None
+    rel_gap: float
+    pattern: str
+    message: str
+    factor: float | None = None
+
+    @property
+    def ok(self) -> bool:
+        return self.first_bad is None
+
+    def __bool__(self) -> bool:
+        return self.ok
+
+
+def diagnose_steps(ref, mine, names=None, *, start=None, rtol: float = 1e-6, atol: float = 1e-8,
+                   beta1: float | None = None, beta2: float | None = None, ex_id: str | None = None,
+                   label: str = "ton optimiseur") -> StepDiagnosis:
+    """Compare the parameter after each step of the learner's optimiser (``mine``) with the reference (``ref``:
+    ``torch.optim`` or the solution), both sequences of arrays, one per step, and name **the first step that
+    differs, the relative gap and the likely cause**:
+
+    - ``tiny``: the gap is below 1e-4 relative: the place of eps (inside or outside the square root) or the
+      order of two operations, not the algorithm;
+    - ``constant_factor``: the first wrong update has the right direction but another size (a sum instead of a
+      mean, a learning rate applied twice; with ``beta1`` and ``beta2``, the factor of the missing bias
+      correction is recognised);
+    - ``sign``: the first wrong update goes the other way (the gradient is added, not subtracted);
+    - ``first_step``: the first step is already wrong: the update formula itself (``start``, the parameter before
+      the first step, lets the two previous patterns be told apart on that step);
+    - ``buffer``: the first step is right and the second is not: a buffer (momentum, variance) is not kept
+      between the steps, or is updated after being used;
+    - ``later``: the steps diverge later (a counter, a schedule, a threshold).
+
+    ``names`` labels the steps (default « pas 1 », « pas 2 »…). With ``ex_id``, prints one ✅ / ❌ line.
+    """
+    ref_steps = [as_numpy(r) for r in ref]
+    my_steps = [as_numpy(m) for m in mine]
+    if not ref_steps:
+        raise ValueError("expected at least one step")
+    if any(m is None for m in my_steps):
+        raise ValueError("mine must hold arrays (or tensors), not None: a forgotten return?")
+    n = min(len(ref_steps), len(my_steps))
+    names = list(names) if names is not None else [f"pas {i + 1}" for i in range(max(len(ref_steps), len(my_steps)))]
+    first_bad = None
+    for i in range(n):
+        if my_steps[i].shape != ref_steps[i].shape or not np.allclose(my_steps[i], ref_steps[i], rtol=rtol, atol=atol):
+            first_bad = i
+            break
+    if first_bad is None:
+        if len(my_steps) != len(ref_steps):
+            message = (f"les {n} premiers pas coïncident, mais {label} en fournit {len(my_steps)} au lieu de "
+                       f"{len(ref_steps)}.")
+            result = StepDiagnosis(n, 0.0, "later", message)
+        else:
+            result = StepDiagnosis(None, 0.0, "ok", f"les {n} pas coïncident avec la référence.")
+        if ex_id:
+            said(ex_id, "correct" if result.ok else "wrong", f"{'✅' if result.ok else '❌'} Ex {ex_id} : {result.message}")
+        return result
+    i = first_bad
+    r, m = ref_steps[i], my_steps[i]
+    if r.shape != m.shape:
+        message = f"au {names[i]}, {label} rend la forme {m.shape} au lieu de {r.shape}."
+        result = StepDiagnosis(i, float("inf"), "first_step" if i == 0 else "later", message)
+        if ex_id:
+            said(ex_id, "wrong", f"❌ Ex {ex_id} : {message}")
+        return result
+    rel_gap = float(np.max(np.abs(m - r)) / max(float(np.max(np.abs(r))), atol))
+    gap_text = f"{rel_gap:.2g}".replace(".", ",")
+    factor = None
+    cosine = None
+    prev = (as_numpy(start) if i == 0 else ref_steps[i - 1]) if (i > 0 or start is not None) else None
+    if prev is not None and prev.shape == r.shape:
+        d_ref, d_my = (r - prev).ravel(), (m - (prev if i == 0 else my_steps[i - 1])).ravel()
+        norm_ref, norm_my = float(np.linalg.norm(d_ref)), float(np.linalg.norm(d_my))
+        if norm_ref > atol and norm_my > atol:
+            cosine = float(np.dot(d_my, d_ref) / (norm_ref * norm_my))
+            factor = float(np.dot(d_my, d_ref) / norm_ref ** 2)
+    colinear = i == 0 and cosine is not None and abs(cosine) > 0.999     # only the first step is read this way
+    if rel_gap < 1e-4:
+        pattern = "tiny"
+        message = (f"l'écart apparaît au {names[i]} mais reste minuscule ({rel_gap:.1e} en relatif) : ce n'est pas "
+                   "l'algorithme ; regarde la place de eps (dans la racine ou dehors) ou l'ordre de deux opérations.")
+    elif colinear and factor < 0:
+        pattern = "sign"
+        message = (f"au {names[i]}, la mise à jour part dans l'autre sens (facteur {fr(factor, 2).replace('-', '−')}) : le gradient est "
+                   "ajouté au lieu d'être retranché.")
+    elif colinear and abs(factor - 1) > 1e-3:
+        pattern = "constant_factor"
+        message = (f"au {names[i]}, la mise à jour va dans la bonne direction mais vaut {fr(factor, 3)} fois celle "
+                   "de la référence :")
+        candidates = []
+        if beta1 is not None:
+            candidates += [1 - beta1, 1 / (1 - beta1)]
+            if beta2 is not None:
+                candidates += [(1 - beta1) / math.sqrt(1 - beta2), math.sqrt(1 - beta2) / (1 - beta1)]
+        if any(abs(factor - c) <= 0.02 * max(1.0, abs(c)) for c in candidates):
+            message += " c'est le facteur de la correction de biais, oubliée (ou appliquée deux fois)."
+        else:
+            message += (" une somme au lieu d'une moyenne, un learning rate appliqué deux fois, un coefficient "
+                        "oublié ?")
+    elif i == 0:
+        pattern = "first_step"
+        message = (f"le premier pas est déjà faux (écart relatif {gap_text}) : c'est la formule de la mise à "
+                   "jour elle-même ; refais-la à la main sur un scalaire.")
+    elif i == 1:
+        pattern = "buffer"
+        message = (f"le premier pas est juste, l'écart apparaît au {names[1]} (écart relatif {gap_text}) : un "
+                   "tampon (moment, variance, vitesse) n'est pas gardé entre les pas, ou il est mis à jour après "
+                   "avoir servi.")
+    else:
+        pattern = "later"
+        message = (f"les {i} premiers pas sont justes, l'écart apparaît au {names[i]} (écart relatif {gap_text}) : "
+                   "un compteur de pas, un planning ou un seuil qui change de régime à ce moment-là.")
+    result = StepDiagnosis(i, rel_gap, pattern, message, factor)
+    if ex_id:
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {label} s'écarte de la référence : {message}")
+    return result

@@ -13,6 +13,8 @@
 >>> tok = wb.text.load_tokenizer("gpt2")         # texts, frozen splits and real tokenizers (B2)
 >>> wb.anim.gif(path, draw, frames=12)           # deterministic GIF + still PNG for a sheet (docs/VISUELS.md)
 >>> wb.widgets.explore(draw, T=(0.1, 10.0))      # sliders in a live notebook, a static grid otherwise
+>>> wb.progress()                        # this session and this chapter (mon_travail/suivi/checks.jsonl)
+>>> wb.chapter_report("18"); wb.journal(); wb.anki_done()   # the chapter's balance, a recall question, Anki
 
 Importing ``wb`` is light: PyTorch is only imported by ``setup()`` (if
 installed) and by the functions that need it.
@@ -23,6 +25,8 @@ from wb._versions import __version__
 from wb.checker import attempt, check, record
 from wb.core import Config, by_mode, ensure, environment_report, get_device, is_colab, repo_root, seed_everything, setup, timer
 from wb.impl import load_mylearn
+from wb import progress  # noqa: E402  (the learner's log; the module is callable: wb.progress() is its summary)
+from wb.progress import anki_done, chapter_report, journal
 from wb import nbtools  # noqa: E402  (after wb.checker, which it uses)
 from wb.testing import run_pytest
 
@@ -43,6 +47,10 @@ __all__ = [
     "record",
     "load_mylearn",
     "run_pytest",
+    "progress",
+    "chapter_report",
+    "journal",
+    "anki_done",
     "datasets",
     "synth",
     "plot",
@@ -52,3 +60,4 @@ __all__ = [
     "anim",
     "widgets",
 ]
+

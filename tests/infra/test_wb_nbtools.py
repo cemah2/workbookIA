@@ -648,3 +648,108 @@ def test_run_pytest_group_on_the_stubs_and_the_reference(capsys):
     assert text.splitlines()[1].startswith("   pas encore implémenté : ")
     ref = run_pytest_group("tests/test_ch20_regularization.py", keyword, impl="ref", root=ROOT)
     assert ref.ok and out(capsys).startswith("pytest: 1 passed")
+
+
+# ---------------------------------------------------------------------------
+# Feedback of the experiments (V1c): predicted, challenge_report, diagnose_steps
+# ---------------------------------------------------------------------------
+from wb.nbtools import StepDiagnosis, challenge_report, diagnose_steps, predicted  # noqa: E402
+
+
+def test_predicted_tells_what_was_measured(capsys, monkeypatch):
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    thresholds = lambda v: "A" if v < 10 else "B" if v < 50 else "C" if v < 500 else "D"   # noqa: E731
+    result = predicted("19.14a", "B", 309, thresholds)                     # the recorded answer is C
+    text = out(capsys)
+    assert not result.passed
+    assert "❌ Ex 19.14a : tu as prédit B ; mesuré : 309, soit C." in text
+    assert "Piste" in text                                                  # the hint of wb.check follows
+    assert predicted("19.14a", "C", 309, "C").passed
+    text = out(capsys)
+    assert text.startswith("✅ Ex 19.14a") and "(mesuré : 309)" in text and "soit" not in text   # never the option
+    predicted("19.14b", False, True)                                        # a boolean prediction
+    text = out(capsys)
+    assert "tu as prédit faux ; mesuré : vrai." in text and "soit" not in text
+    predicted("19.14a", ..., 309)
+    assert out(capsys).startswith("⏳ Ex 19.14a : pas encore fait")
+    predicted("19.14a", "B", 0.0003, unit="%")
+    assert "mesuré : 0,03 %" in out(capsys)
+    predicted("99.99", "B", 1)
+    assert out(capsys).startswith("❓ Ex 99.99")
+
+
+def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    ok = challenge_report("21.32", "accuracy de validation", 0.874, 0.90, unit="%", train=0.99, val=0.874,
+                          params={"conv1": 1_234, "fc1": 1_180_160, "fc2": 5_000}, seconds_per_epoch=38,
+                          budget_seconds=180, hints=["un pooling moyen global", (False, "jamais imprimé"),
+                                                     (lambda: True, "une epoch de plus ne suffira pas")],
+                          see="21.23, 21.26")
+    text = out(capsys)
+    assert ok is False
+    lines = text.splitlines()
+    assert lines[0] == "❌ Ex 21.32 : accuracy de validation 87,4 %, objectif ≥ 90,0 % (écart 2,6 %). Bilan :"
+    assert "train / validation : 99,0 % / 87,4 % : le modèle apprend par cœur" in text
+    assert "99 % dans « fc1 » (1 180 160 sur 1 186 394)" in text
+    assert "38,0 s / epoch : tu n'as droit qu'à 4 epoch(s) dans le budget de 3 min" in text
+    assert "piste : un pooling moyen global" in text and "une epoch de plus" in text and "jamais imprimé" not in text
+    assert "revois Ex 21.23, 21.26" in text
+    assert challenge_report("21.32", "accuracy de validation", 0.91, 0.90, unit="%") is True
+    assert out(capsys) == "✅ Ex 21.32 : accuracy de validation 91,0 % ≥ 90,0 % : objectif atteint.\n"
+    challenge_report("22.29", "RMSE", 31.2, 25.0, higher_is_better=False, train=30.5, val=31.2)
+    text = out(capsys)
+    assert "RMSE 31,200, objectif ≤ 25,000 (écart 6,200)" in text
+    assert "il n'apprend pas assez" in text                                 # no gap train / val: underfitting
+    challenge_report("16.24", "accuracy", 84.0, 90.0, train=85.0, val=84.0)  # percentages given as such
+    assert "il n'apprend pas assez" in out(capsys)
+
+
+def _descent(x0, lr, n, k=1.0, sign=-1, momentum=None, keep_buffer=True):
+    x, v, out_ = np.array(x0, float), np.zeros(2), []
+    for _ in range(n):
+        g = x.copy()                                                        # L = ‖x‖² / 2
+        if momentum is None:
+            x = x + sign * lr * k * g
+        else:
+            v = (momentum * v if keep_buffer else 0.0) + g
+            x = x - lr * v
+        out_.append(x.copy())
+    return out_
+
+
+X0 = [1.0, -2.0]
+
+
+def test_diagnose_steps_names_the_first_step_the_gap_and_the_cause(capsys, monkeypatch):
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    ref = _descent(X0, 0.1, 6)
+    d = diagnose_steps(ref, _descent(X0, 0.1, 6))
+    assert isinstance(d, StepDiagnosis) and d.ok and bool(d) and d.pattern == "ok" and d.first_bad is None
+    d = diagnose_steps(ref, _descent(X0, 0.1, 6, k=2.0), start=X0)
+    assert d.pattern == "constant_factor" and d.first_bad == 0 and d.factor == pytest.approx(2.0)
+    assert "2,000 fois celle de la référence" in d.message
+    d = diagnose_steps(ref, _descent(X0, 0.1, 6, k=0.1), start=X0, beta1=0.9)
+    assert d.pattern == "constant_factor" and "correction de biais" in d.message
+    d = diagnose_steps(ref, _descent(X0, 0.1, 6, sign=+1), start=X0)
+    assert d.pattern == "sign" and "ajouté au lieu d'être retranché" in d.message
+    d = diagnose_steps(ref, _descent(X0, 0.1, 6, k=2.0))                   # without start: the first step is wrong
+    assert d.pattern == "first_step" and d.first_bad == 0 and d.rel_gap == pytest.approx(1 / 9, rel=1e-6)
+    d = diagnose_steps(ref, [r * (1 + 1e-5) for r in ref])                   # above rtol, far below 1e-4
+    assert d.pattern == "tiny" and "eps" in d.message
+    with_momentum = _descent(X0, 0.1, 6, momentum=0.9)
+    d = diagnose_steps(with_momentum, _descent(X0, 0.1, 6, momentum=0.9, keep_buffer=False), ex_id="19.16")
+    assert d.pattern == "buffer" and d.first_bad == 1
+    assert out(capsys).startswith("❌ Ex 19.16 : ton optimiseur s'écarte de la référence : le premier pas est juste, "
+                                  "l'écart apparaît au pas 2")
+    d = diagnose_steps(ref, ref[:4] + [ref[4] * 3, ref[5]], names=[f"epoch {i}" for i in range(1, 7)])
+    assert d.pattern == "later" and d.first_bad == 4 and "epoch 5" in d.message
+    d = diagnose_steps(ref, ref[:3])
+    assert d.pattern == "later" and not d.ok and "fournit 3 au lieu de 6" in d.message
+    d = diagnose_steps(ref, [np.zeros(3)] + ref[1:])
+    assert d.pattern == "first_step" and "forme (3,)" in d.message
+    diagnose_steps(ref, ref, ex_id="19.17")
+    assert out(capsys) == "✅ Ex 19.17 : les 6 pas coïncident avec la référence.\n"
+    with pytest.raises(ValueError, match="at least one step"):
+        diagnose_steps([], [])
+    with pytest.raises(ValueError, match="forgotten return"):
+        diagnose_steps(ref, [None] * 6)

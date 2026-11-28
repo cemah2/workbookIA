@@ -12,6 +12,10 @@
 
 ## 1. Carte mentale
 
+![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
   G["Un graphe sans boucle (ch. 16)<br/>ordre topologique<br/>couches denses : z = xW + b"]
@@ -34,6 +38,8 @@ flowchart TD
   R -->|"nn.Dropout, nn.BatchNorm1d"| T
   I -.->|"la variance des signaux, couche après couche"| D
 ```
+
+</details>
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« la rétropropagation devient `loss.backward()` : PyTorch enregistre le graphe pendant la passe avant et le parcourt à l'envers, en **ajoutant** les gradients dans `.grad`, d'où `zero_grad()` à chaque pas, 20.15 »).
 

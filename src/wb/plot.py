@@ -30,6 +30,34 @@ SURFACE = "#fcfcfb"
 GOOD = "#008300"
 BAD = "#c62828"
 
+# Semantic palette (session 80, docs/VISUELS.md §1): one colour per *role*, built on CATEGORICAL, so that a role
+# keeps its colour from one chapter to the next (figures, animations and widgets). Blue is the reference: the data
+# when they face a model, else the main series; orange is what moves or is being learnt: the model, the current
+# point, the backward pass; aqua the third series (the truth, the validation); yellow a highlight. ``fixed`` is
+# the frozen landmark of an animation (TEXT_MUTED). Only the first four colours of CATEGORICAL are used (the
+# accessible ones). The colours themselves do not change: ROLE names them.
+ROLE = {
+    "data": CATEGORICAL[0],       # the observations, the reference series (blue)
+    "model": CATEGORICAL[1],      # the prediction, the curve being fitted, the alternative (orange)
+    "target": CATEGORICAL[2],     # the truth, the validation series (aqua)
+    "highlight": CATEGORICAL[3],  # one thing to look at (yellow)
+    "forward": CATEGORICAL[0],    # the forward pass (blue, as ch18/figures/deux_passes.png)
+    "backward": CATEGORICAL[1],   # the backward pass, the gradient (orange)
+    "current": CATEGORICAL[1],    # the moving point of an animation or a widget (orange)
+    "error": BAD,                 # an error, a wrong prediction
+    "good": GOOD,                 # a correct prediction, a reached target
+    "fixed": TEXT_MUTED,          # what never moves: the parabola, the input image, the tangent
+    "noise": TEXT_MUTED,          # random noise, a baseline
+}
+
+
+def role_color(role: str) -> str:
+    """The colour of a role of ``ROLE`` (``role_color("backward")``), with the list of roles on a wrong name."""
+    try:
+        return ROLE[role]
+    except KeyError:
+        raise KeyError(f"unknown role {role!r}; roles: {', '.join(ROLE)}") from None
+
 
 def _plt():
     import matplotlib.pyplot as plt

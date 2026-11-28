@@ -406,8 +406,12 @@ def make_entry(
     fractional: str | None = None,
     choices: list | None = None,
     prediction: bool = False,
+    why: str | None = None,
 ) -> dict:
     """Build the (hash-only) answer entry for ``value``. Used by :func:`record`.
+
+    ``why`` (optional): what a ✅ proves, in one clause after « tu sais » (« calculer un delta de sortie »), printed
+    after the praise; it is stored in clear (it never says the answer).
 
     ``prediction``: the answer is a prediction of a 🔮 (written before the experiment): a classic wrong value is
     reported as « Prédiction ratée », not as « Erreur classique » (a missed prediction is not a mistake of calculation).
@@ -514,6 +518,10 @@ def make_entry(
         if norm not in offered:
             raise ValueError(f"Ex {ex_id}: the right answer is not among the `choices` {list(choices)}")
         entry["choices"] = offered
+    if why is not None:
+        if not isinstance(why, str) or len(why.split()) < 2 or len(why) > 160:
+            raise ValueError(f"Ex {ex_id}: `why` is a short clause that completes « tu sais … », got {why!r}")
+        entry["why"] = why.strip().rstrip(".")
     if source:
         entry["source"] = source
     return entry
@@ -1047,21 +1055,31 @@ def check(ex_id, value, decimals: int | None = None, *, quiet: bool = False, com
     ``computed=True`` when the check cell computes the value with the learner's
     function (instead of a value typed in): no rounding advice then.
     """
+    from wb import progress
+
     ex_id = str(ex_id)
     label = f"Ex {ex_id}"
 
     def done(passed: bool, status: str, message: str, icon: str) -> CheckResult:
+        # the verdict is counted and logged (mon_travail/suivi/checks.jsonl, when the notebook is the learner's
+        # copy); after a ❌, the count of consecutive ❌ may add the hint to read; after a ✅, the first of the chapter
+        logged = "wrong" if status == "type" else status          # a wrong type is a failed attempt
+        extra = progress.after_check(ex_id, logged) if logged in progress.STATUSES else []
         if not quiet:
             print(f"{icon} {label} : {message}")
+            for line in extra:
+                print(line)
         return CheckResult(ex_id, passed, status, message)
 
     if value is None and computed:   # the value comes from the learner's function, which returned nothing
         return done(False, "wrong", "ta fonction a renvoyé None : as-tu oublié le `return` ?", "❌")
     if value is None:                # a placeholder, or a function of the learner without `return`
         return done(False, "pending", "pas encore fait (remplace `None` par ta réponse ; si cette valeur vient "
-                    "d'une fonction que tu as écrite, vérifie qu'elle se termine par `return`).", "⏳")
+                    "d'une fonction que tu as écrite, vérifie qu'elle se termine par `return`)."
+                    + progress.paper_hint(ex_id), "⏳")
     if any(value is pending for pending in _PENDING_VALUES):
-        return done(False, "pending", "pas encore fait (remplace `...` par ta réponse).", "⏳")
+        return done(False, "pending", "pas encore fait (remplace `...` par ta réponse)." + progress.paper_hint(ex_id),
+                    "⏳")
 
     entry = _get_entry(ex_id, answers_path)
     if entry is None:
@@ -1079,6 +1097,8 @@ def check(ex_id, value, decimals: int | None = None, *, quiet: bool = False, com
 
     passed, status, message = check_entry(ex_id, entry, value, computed=computed)
     icon = "✅" if passed else "❌"
+    if passed and entry.get("why"):
+        message = f"{message} Ce que tu viens de prouver : tu sais {entry['why']}."
     return done(passed, status, message + note, icon)
 
 
@@ -1102,30 +1122,38 @@ def attempt(ex_id: str | None = None):
     ``'NoneType' object has no attribute 'transform'``…), shown as one ❌ line.
     Other bugs still show their traceback.
     """
+    from wb import progress
     from wb.errors import MylearnMissingError
 
     where = f"Ex {ex_id} : " if ex_id else ""
+
+    def said(status: str, line: str) -> None:
+        print(line)
+        if ex_id:
+            for extra in progress.after_check(ex_id, status):
+                print(extra)
+
     try:
         yield
     except NotImplementedError as exc:
         detail = f" ({exc})" if str(exc) else ""
-        print(f"⏳ {where}pas encore fait{detail}.")
+        said("pending", f"⏳ {where}pas encore fait{detail}.")
     except MylearnMissingError as exc:
-        print(f"⏳ {where}pas encore fait ({exc}).")
+        said("pending", f"⏳ {where}pas encore fait ({exc}).")
     except ImportError as exc:  # includes ModuleNotFoundError
         if not (exc.name or "").startswith("mylearn"):
             raise
-        print(f"⏳ {where}pas encore fait (module {exc.name} absent ou incomplet : lance tools/start_chapter.py).")
+        said("pending", f"⏳ {where}pas encore fait (module {exc.name} absent ou incomplet : lance tools/start_chapter.py).")
     except TypeError as exc:      # a None where a result was expected: almost always a forgotten `return`
         if not NONE_TYPE_ERROR.search(str(exc)):
             raise
-        print(f"❌ {where}une valeur vaut None là où un résultat était attendu : une de tes fonctions a-t-elle "
-              f"oublié son `return` ? (TypeError: {exc})")
+        said("wrong", f"❌ {where}une valeur vaut None là où un résultat était attendu : une de tes fonctions a-t-elle "
+             f"oublié son `return` ? (TypeError: {exc})")
     except AttributeError as exc:  # the other form: `fit` without `return self`, then `.transform(...)`
         if "'NoneType' object has no attribute" not in str(exc):
             raise
-        print(f"❌ {where}une valeur vaut None là où un résultat était attendu : une de tes fonctions (ou "
-              f"méthodes, comme fit qui doit rendre self) a-t-elle oublié son `return` ? (AttributeError: {exc})")
+        said("wrong", f"❌ {where}une valeur vaut None là où un résultat était attendu : une de tes fonctions (ou "
+             f"méthodes, comme fit qui doit rendre self) a-t-elle oublié son `return` ? (AttributeError: {exc})")
 
 
 # ---------------------------------------------------------------------------
@@ -1176,6 +1204,7 @@ def record(
     fractional: str | None = None,
     choices: list | None = None,
     prediction: bool = False,
+    why: str | None = None,
 ) -> dict:
     """Record the right answer of an exercise (solutions notebooks only).
 
@@ -1185,13 +1214,14 @@ def record(
     is not a whole number, e.g. ``"arrondis log2 N à l'entier supérieur"``.
     ``choices`` lists the values a multiple-choice statement offers (numbers only).
     ``prediction=True`` marks the prediction of a 🔮: its classic wrong value says « Prédiction ratée ».
+    ``why`` says what a ✅ proves (« calculer un delta de sortie »), shown as « Ce que tu viens de prouver : tu sais … ».
     The function checks that the right value passes and a wrong value fails,
     then prints the ``WB_ANSWER`` line harvested by ``tools/build_answers.py``.
     """
     ex_id = str(ex_id)
     entry = make_entry(ex_id, value, decimals, kind=kind, ordered=ordered,
                        mistakes=mistakes, source=source, fractional=fractional, choices=choices,
-                       prediction=prediction)
+                       prediction=prediction, why=why)
     ok, _, message = check_entry(ex_id, entry, value)
     if not ok:
         raise AssertionError(f"Ex {ex_id}: the right value does not pass its own check ({message})")

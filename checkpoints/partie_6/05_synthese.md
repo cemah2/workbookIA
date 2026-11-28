@@ -12,6 +12,10 @@
 
 ## 1. Carte mentale
 
+![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
   AE["Représenter (ch. 25)<br/>autoencodeur, goulot<br/>espace latent, débruitage"]
@@ -32,6 +36,8 @@ flowchart TD
   DATA --> GAN
   DATA --> RL
 ```
+
+</details>
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« le discriminateur d'un GAN et le VGG16 du transfert de style sont tous deux un réseau qui sert de loss : l'un apprend en même temps, l'autre est gelé, 28.R1 »).
 

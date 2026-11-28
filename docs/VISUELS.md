@@ -32,6 +32,14 @@ matplotlib (DejaVu Sans, présente partout : Colab, Linux, Windows, macOS, donc 
 | 4 | jaune | `#eda100` | une quatrième série, un surlignage |
 | 5-8 | magenta, vert, violet, rouge | `#e87ba4` `#008300` `#4a3aa7` `#e34948` | figures fixes à plus de quatre classes seulement |
 
+**Palette sémantique** `wb.plot.ROLE` (session 80, A0-46) : les mêmes couleurs, nommées par **rôle**, pour qu'un
+rôle garde sa couleur d'un chapitre à l'autre : `data` bleu (les observations, la référence), `model` orange (la
+prédiction, la courbe qu'on ajuste, l'alternative), `target` vert d'eau (la vérité, la validation), `highlight`
+jaune ; `forward` bleu et `backward` orange (les deux passes du ch. 18) ; `current` orange (le point qui bouge) ;
+`error` = `BAD`, `good` = `GOOD` ; `fixed` et `noise` = `TEXT_MUTED` (le repère gelé, le bruit). Un modèle seul (une
+courbe de loss, une frontière) garde le bleu de la série principale ; face aux données, il prend l'orange de ce qui
+bouge. `wb.plot.role_color("backward")` donne la couleur et liste les rôles sur un nom inconnu.
+
 Encre `TEXT = #0b0b0b`, texte secondaire `TEXT_MUTED = #52514e` (le repère fixe d'une animation, les
 tangentes, ce qui ne bouge pas), `GOOD = #008300`, `BAD = #c62828` ; dégradés `wb.plot.sequential_cmap()`
 (bleus) pour une grandeur positive, `wb.plot.diverging_cmap()` (bleu-gris-rouge) pour une grandeur signée

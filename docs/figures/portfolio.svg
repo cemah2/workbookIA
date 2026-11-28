@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='880' height='506' viewBox='0 0 880 506' role='img' aria-label='Ton portfolio se construit : un livrable montrable par partie'>
+<rect width='880' height='506' fill='white'/>
+<text x='24' y='30' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='16' font-weight='bold' fill='#0b0b0b'>Ton portfolio se construit (ce qui devient montrable à chaque partie)</text>
+<line x1='70' y1='52' x2='70' y2='492' stroke='#52514e' stroke-width='2'/>
+<circle cx='70' cy='72' r='9' fill='#2a78d6' stroke='white' stroke-width='2'/>
+<text x='22' y='77' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>0A</text>
+<text x='92' y='77' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>un dépôt propre, des tests qui passent</text>
+<circle cx='70' cy='123' r='9' fill='#eb6834' stroke='white' stroke-width='2'/>
+<text x='22' y='128' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>I</text>
+<text x='92' y='128' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>MP1 : un détecteur de langue from scratch</text>
+<circle cx='70' cy='173' r='9' fill='#1baf7a' stroke='white' stroke-width='2'/>
+<text x='22' y='178' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>II</text>
+<text x='92' y='178' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>MP2 : un protocole d'évaluation honnête</text>
+<circle cx='70' cy='224' r='9' fill='#eda100' stroke='white' stroke-width='2'/>
+<text x='22' y='229' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>III</text>
+<text x='92' y='229' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>MP3 : un pipeline tabulaire, une model card</text>
+<circle cx='70' cy='274' r='9' fill='#2a78d6' stroke='white' stroke-width='2'/>
+<text x='22' y='279' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>IV</text>
+<text x='92' y='279' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>MP4 : un mini-framework validé contre PyTorch</text>
+<circle cx='70' cy='325' r='9' fill='#eb6834' stroke='white' stroke-width='2'/>
+<text x='22' y='330' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>V</text>
+<text x='92' y='330' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>MP5 : un classifieur d'images livré en ligne de commande</text>
+<circle cx='70' cy='376' r='9' fill='#1baf7a' stroke='white' stroke-width='2'/>
+<text x='22' y='381' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>VI</text>
+<text x='92' y='381' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>MP6 : un banc d'essai génératif</text>
+<circle cx='70' cy='426' r='9' fill='#eda100' stroke='white' stroke-width='2'/>
+<text x='22' y='431' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>B7</text>
+<text x='92' y='431' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>une API et un paquet installable</text>
+<circle cx='70' cy='477' r='9' fill='#2a78d6' stroke='white' stroke-width='2'/>
+<text x='22' y='482' text-anchor='middle' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' font-weight='bold' fill='#0b0b0b'>PF</text>
+<text x='92' y='482' font-family='DejaVu Sans, Verdana, Arial, sans-serif' font-size='13' fill='#0b0b0b'>ton projet de bout en bout, soutenu</text>
+</svg>

@@ -4,6 +4,9 @@ Colab exécute les notebooks dans ton navigateur, sur une machine de Google, ave
 
 ## 1. Première ouverture
 
+> 🧭 **Premier jour ?** Suis [`JOUR_1.md`](JOUR_1.md) : les six étapes, clic par clic, de la page GitHub à ta copie du
+> chapitre 0A, en 45 minutes. Cette page est la référence détaillée ; elle n'est pas à lire d'une traite.
+
 1. Connecte-toi à ton compte Google.
 2. Ouvre la démo : [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cemah2/workbookIA/blob/main/00_setup/demo.ipynb)
    (ou, sur <https://colab.research.google.com> : *Fichier → Ouvrir un notebook → GitHub*, saisis `cemah2/workbookIA`, choisis `00_setup/demo.ipynb`).
@@ -24,19 +27,29 @@ Rien n'est installé : Colab a déjà tout. Si un jour Colab retire une biblioth
 
 ## 2. Démarrer un chapitre
 
-Tes copies de travail vont dans `mon_travail/`, dans ton Drive. Dans n'importe quel notebook où le setup a tourné, crée une cellule et exécute :
+Tes copies de travail vont dans `mon_travail/`, dans ton Drive. Pour le chapitre 0A, la **dernière cellule de la démo** fait tout (`--init`, puis la copie de 0A). Pour les chapitres suivants, dans n'importe quel notebook où le setup a tourné, crée une cellule et exécute :
 
 ```python
-!python /content/drive/MyDrive/workbookIA/tools/start_chapter.py 3
+import subprocess, sys
+print(subprocess.run([sys.executable, "tools/start_chapter.py", "3"], cwd=ROOT, capture_output=True, text=True).stdout)
 ```
 
-Puis, dans Google Drive, ouvre `workbookIA/mon_travail/ch03_…/03_notebook.ipynb` → clic droit → *Ouvrir avec → Google Colaboratory*. Ce notebook est **ta copie** : Colab l'enregistre automatiquement dans ton Drive. Le badge « Open in Colab » d'un notebook, lui, ouvre la version du dépôt sur GitHub : ce que tu y écris n'est pas enregistré (sauf *Fichier → Enregistrer une copie*), et Claude ne peut pas le corriger.
+(`!python /content/drive/MyDrive/workbookIA/tools/start_chapter.py 3` fait la même chose en une ligne.) Le script liste les fichiers copiés, imprime **le plan du chapitre en cinq lignes** et le chemin de ta copie.
+
+**Ouvrir ta copie** (trois clics, le repli tant qu'un lien direct n'est pas disponible) : <https://drive.google.com> → **Mon Drive › workbookIA › mon_travail › ch03_… › `03_notebook.ipynb`** → clic droit → **Ouvrir avec → Google Colaboratory**. Ce notebook est **ta copie** : Colab l'enregistre automatiquement dans ton Drive, et son adresse commence par `colab.research.google.com/drive/`. Le badge « Open in Colab » d'un notebook, lui, ouvre la version du dépôt sur GitHub (adresse `/github/`) : ce que tu y écris n'est pas enregistré (sauf *Fichier → Enregistrer une copie*), et Claude ne peut pas le corriger. Pour y revenir plus tard : <https://colab.research.google.com> → **Récents**, ou **Fichier → Ouvrir un notebook → Google Drive**.
 
 La première fois (ou avec `--init`), `start_chapter.py` crée aussi `mon_travail/suivi/` : ton tableau de bord, ton journal et ton auto-évaluation, que tu modifies dans Colab (section suivante). Les modèles de `suivi/` sont tenus par Claude : n'y écris pas.
 
 ### Modifier tes fichiers `.py` et `.md` dans Colab
 
-Ta librairie (`mon_travail/mylearn/*.py`), tes réponses (`06_mes_reponses.md`) et ton suivi ne sont pas des notebooks : Google Drive ne sait pas les modifier, et *Fichier → Ouvrir un notebook* ne les montre pas. Dans Colab, ouvre le panneau **Fichiers** (icône 📁 à gauche), puis `drive/MyDrive/workbookIA/mon_travail/…`, et **double-clique** sur le fichier : il s'ouvre dans un éditeur à droite, enregistré dans ton Drive (`Ctrl+S`). Relance ensuite la cellule de vérification : elle recharge ta librairie `mylearn`.
+Ta librairie (`mon_travail/mylearn/*.py`), tes réponses (`06_mes_reponses.md`) et ton suivi ne sont pas des notebooks : Google Drive ne sait pas les modifier, et *Fichier → Ouvrir un notebook* ne les montre pas. Dans Colab même, clic par clic :
+
+1. **Le panneau Fichiers** : l'icône 📁 dans la barre verticale à gauche (sous la clé 🔑 et la loupe). Il montre `/content` ; si `drive` n'y est pas, la cellule de setup n'a pas encore tourné dans cette session.
+2. **Descendre** : `drive` → `MyDrive` → `workbookIA` → `mon_travail` → `mylearn` (un clic sur le triangle ouvre un dossier ; le panneau est étroit : agrandis-le en tirant sa bordure droite).
+3. **Double-clic** sur le fichier (`stats.py`) : il s'ouvre dans un **éditeur à droite du notebook**, avec coloration et numéros de ligne. Modifie, puis **`Ctrl+S`** : le point devant le nom de l'onglet disparaît, le fichier est enregistré dans ton Drive. Sans `Ctrl+S`, rien n'est enregistré.
+4. **Relance la cellule de vérification** du notebook : elle recharge ta librairie `mylearn` (le message « module rechargé » le confirme), puis les tests.
+
+Un fichier Markdown (`06_mes_reponses.md`) s'édite de la même façon ; l'éditeur ne le met pas en forme, c'est normal : il sera lu par toi et par Claude (P9) tel quel.
 
 > ⚠️ Travaille toujours dans `mon_travail/`. Si tu modifies un fichier ailleurs (par exemple `chapitres/`), le prochain `git pull` pourra refuser de s'exécuter.
 

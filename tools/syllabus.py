@@ -105,17 +105,50 @@ def exercise_chapter(ex_id: str) -> str:
     return ex_id.split(".")[0]
 
 
+FICHE_VISIBLE_WORDS_MAX = 9000   # budget of a converted sheet (AMÉLIORATIONS §2.5): words outside <details>
+_DETAILS = re.compile(r"<details\b.*?</details>", re.S | re.I)
+
+
+def fiche_words(text: str) -> dict[str, int]:
+    """Words of a sheet, ``visible`` (outside the ``<details>`` blocks) and ``folded`` (inside them).
+
+    Words are counted as ``wc -w`` does (``str.split``). The folded annexes (« Pour aller plus loin », « Si tu lis
+    Glassner ») and the answers of the ✋ boxes are not read by everyone: the reading time and the budget of
+    9 000 words (AMÉLIORATIONS §2.5) count the visible words only. ``tests/infra/test_fiche_conventions.py`` uses
+    this same counter.
+    """
+    total = len(text.split())
+    visible = len(_DETAILS.sub(" ", text).split())
+    return {"visible": visible, "folded": total - visible, "total": total}
+
+
 def fiche_minutes(ch: dict, root: Path = ROOT) -> int:
     """Reading time of the chapter sheet: FICHE_MINUTES until the chapter is published, then its length.
 
-    A published sheet counts its words (as ``wc -w`` does) at FICHE_WORDS_PER_MINUTE, rounded to 5 minutes so
-    that a small edit of the sheet does not change the generated documents.
+    A published sheet counts its visible words (``fiche_words``: outside the ``<details>`` blocks) at
+    FICHE_WORDS_PER_MINUTE, rounded to 5 minutes so that a small edit of the sheet does not change the generated
+    documents.
     """
     path = root / "chapitres" / ch.get("dir", "") / "01_fiche.md"
     if is_cp(ch["id"]) or not published(ch, root) or not path.exists():
         return FICHE_MINUTES
-    words = len(path.read_text(encoding="utf-8").split())
+    words = fiche_words(path.read_text(encoding="utf-8"))["visible"]
     return 5 * round(words / FICHE_WORDS_PER_MINUTE / 5)
+
+
+def is_optional(ex: dict) -> bool:
+    """An optional exercise (``"optional": true`` in the contract, AMÉLIORATIONS §2.2): listed everywhere with the
+    suffix « (facultatif) », kept with its tests, hints, solution and checks, but outside the study time of every
+    track. Never removed, never renumbered."""
+    return bool(ex.get("optional"))
+
+
+OPTIONAL_SUFFIX = " (facultatif)"
+
+
+def title_shown(ex: dict) -> str:
+    """The title of an exercise as the generated documents show it: suffixed « (facultatif) » when optional."""
+    return ex["title"] + (OPTIONAL_SUFFIX if is_optional(ex) else "")
 
 
 def reading_minutes(ch: dict, root: Path = ROOT) -> int:
@@ -132,8 +165,8 @@ def reading_minutes(ch: dict, root: Path = ROOT) -> int:
 
 
 def minutes_of(ch: dict) -> dict:
-    """Study time of a chapter, in minutes, by component."""
-    ex = sum(e["minutes"] for e in ch["exercises"])
+    """Study time of a chapter, in minutes, by component (optional exercises count for nothing)."""
+    ex = sum(e["minutes"] for e in ch["exercises"] if not is_optional(e))
     if is_cp(ch["id"]):
         mp = (ch.get("miniproject") or {}).get("hours", 0) * 60
         synth = SYNTHESIS_MINUTES if ch.get("synthesis") else 0
@@ -176,6 +209,8 @@ def track_plan(chapters: dict, track: str) -> dict[str, dict]:
     worked solution is read (SOLUTION_READING of their time) · reading: the whole
     reading, except in the fast track, which reads only the book sections covered by
     its exercises · flashcards, synthesis and mini-projects are common to all tracks.
+    Optional exercises (``is_optional``) stay in ``ids`` but count for no time, as an
+    exercise or as a solution to read.
     """
     exercises = {ex["id"]: ex for ch in chapters.values() for ex in ch["exercises"]}
     selected = {eid for eid, ex in exercises.items() if track == "complet" or track in ex["tracks"]}
@@ -194,8 +229,9 @@ def track_plan(chapters: dict, track: str) -> dict[str, dict]:
             reading, project = 0, m["project"] + m["reading"]
         elif track == "rapide":
             reading = rapide_reading(ch)
-        ex_min = sum(exercises[i]["minutes"] for i in ids)
-        sol_min = round(SOLUTION_READING * sum(exercises[i]["minutes"] for i in read))
+        ex_min = sum(exercises[i]["minutes"] for i in ids if not is_optional(exercises[i]))
+        sol_min = round(SOLUTION_READING * sum(exercises[i]["minutes"] for i in read
+                                               if not is_optional(exercises[i])))
         plan[cid] = {"ids": ids, "read": read, "exercises": ex_min, "solutions": sol_min,
                      "reading": reading, "flashcards": m["flashcards"], "project": project,
                      "total": ex_min + sol_min + reading + m["flashcards"] + project}
@@ -364,6 +400,16 @@ def validate_chapter(ch: dict, all_ids: dict) -> tuple[list[str], list[str]]:
             errors.append(f"{eid}: answers.json checks it with wb.check, but its check field says {ex['check']!r}")
         if t == "🔁" and RECALL_PREFIX.match(ex["title"]):
             errors.append(f"{eid}: a recall title has no « Ch. N : » prefix (added at publication from prereq)")
+        if "optional" in ex and not isinstance(ex["optional"], bool):
+            errors.append(f"{eid}: optional must be a boolean (true/false), got {ex['optional']!r}")
+        if is_optional(ex):
+            why = ex.get("optional_why")
+            if not isinstance(why, str) or not why.strip() or "\n" in why.strip():
+                errors.append(f"{eid}: an optional exercise needs optional_why (one line that says why)")
+            if cp:
+                errors.append(f"{eid}: a checkpoint or final project item cannot be optional")
+            if ex["title"].endswith(OPTIONAL_SUFFIX):
+                errors.append(f"{eid}: the title must not carry « (facultatif) », it is added at publication")
         for p in ex["prereq"]:
             pc = exercise_chapter(p)
             if pc not in ORDER:
@@ -413,6 +459,9 @@ def validate(chapters: dict, check_stubs: bool = True) -> list[str]:
             for track in ex["tracks"]:
                 if track not in dep["tracks"]:
                     problems.append(f"{ex['id']}: track {track!r} lacks its code prerequisite {p}")
+            if is_optional(dep) and not is_optional(ex):
+                problems.append(f"{ex['id']}: its code prerequisite {p} is optional, but {ex['id']} is not "
+                                f"(an optional exercise may only be required by optional exercises)")
     for cid, ch in chapters.items():  # checkpoints and final project belong to every track
         if is_cp(cid):
             for ex in ch["exercises"]:
@@ -430,6 +479,9 @@ def validate(chapters: dict, check_stubs: bool = True) -> list[str]:
                 problems.append(f"{label}: no exercise writes it (mylearn field)")
             elif rank(exercise_chapter(eid)) > rank(cid):
                 problems.append(f"{label}: written by {eid}, after {cid}")
+            elif is_optional(exercises[eid]):
+                problems.append(f"{label}: written by {eid}, which is optional (a mini-project only calls "
+                                f"functions that every learner writes)")
             else:
                 missing = [t for t in TRACKS if t not in exercises[eid]["tracks"]]
                 if missing:
@@ -744,6 +796,33 @@ def render_scaffolding(chapters: dict, root: Path = ROOT) -> list[str]:
     return lines
 
 
+def fiche_words_report(chapters: dict, root: Path = ROOT) -> list[tuple[str, int, int]]:
+    """(chapter id, visible words, folded words) of every published sheet (AMÉLIORATIONS §2.5)."""
+    rows = []
+    for cid, ch in chapters.items():
+        path = root / "chapitres" / ch.get("dir", "") / "01_fiche.md"
+        if is_cp(cid) or not published(ch, root) or not path.exists():
+            continue
+        words = fiche_words(path.read_text(encoding="utf-8"))
+        rows.append((cid, words["visible"], words["folded"]))
+    return rows
+
+
+def render_fiche_words(chapters: dict, root: Path = ROOT) -> list[str]:
+    """The words of each sheet, visible and folded, with the sheets above the budget marked (stats, build)."""
+    rows = fiche_words_report(chapters, root)
+    lines = [f"Mots des fiches publiées : visibles (hors <details>, comptés dans le temps de lecture) et repliés ; "
+             f"budget {FICHE_VISIBLE_WORDS_MAX} mots visibles (AMÉLIORATIONS §2.5) :", "",
+             "| Chapitre | Visibles | Repliés | Lecture | Budget |", "|---|---|---|---|---|"]
+    for cid, visible, folded in rows:
+        minutes = 5 * round(visible / FICHE_WORDS_PER_MINUTE / 5)
+        over = "⚠️ dépassé" if visible > FICHE_VISIBLE_WORDS_MAX else "✅"
+        lines.append(f"| {cid} | {visible} | {folded} | {minutes} min | {over} |")
+    over = sum(1 for _, v, _ in rows if v > FICHE_VISIBLE_WORDS_MAX)
+    lines += ["", f"{len(rows)} fiches, {over} au-dessus du budget."]
+    return lines
+
+
 def render_chapter(ch: dict, chapters: dict) -> list[str]:
     cid = ch["id"]
     t = minutes_of(ch)
@@ -806,7 +885,7 @@ def render_chapter(ch: dict, chapters: dict) -> list[str]:
     for ex in ch["exercises"]:
         gpu = " 🚀" if ex.get("gpu") else ""
         prereq = ", ".join(ex["prereq"]) or "—"
-        out.append(f"| {ex['id']} | {ex['type']} | {md_cell(ex['title'])}{gpu} | {stars(ex['stars'])} | "
+        out.append(f"| {ex['id']} | {ex['type']} | {md_cell(title_shown(ex))}{gpu} | {stars(ex['stars'])} | "
                    f"{ex['minutes']} | {md_cell(ex.get('thread', '—'))} | {ex['file']} | {prereq} | "
                    f"{tracks_code(ex)} | {ex.get('check', '')} |")
     out.append("")
@@ -946,6 +1025,10 @@ def build_syllabus(chapters: dict) -> str:
         "orienté code ; le parcours complet contient tout (voir `docs/PARCOURS.md`).",
         "- **Vérification** : `wb.check` (réponse vérifiée par empreinte) · `pytest` (fonction mylearn "
         "comparée à un oracle) · `manual` (réponse rédigée, corrigée avec les solutions).",
+        "- **Facultatif** : un exercice marqué « (facultatif) » (champ `optional` du contrat, avec sa raison "
+        "`optional_why`) reste listé avec ses tests, ses indices, sa solution et son `wb.check`, mais ne compte "
+        "dans le temps d'aucun parcours ; on peut le sauter sans manquer un prérequis (vérifié : aucun exercice "
+        "obligatoire ni mini-projet ne s'appuie sur son code). Un ID ne disparaît jamais (BIBLE §11).",
         "- **Temps d'étude** = lecture (livre + fiche) + exercices + première passe des flashcards "
         f"({FLASHCARD_MINUTES} min/carte) ; checkpoints = examen + synthèse ({SYNTHESIS_MINUTES} min) + "
         "mini-projet.",
@@ -1083,6 +1166,7 @@ def build_parcours(chapters: dict) -> str:
                      f"{fmt_hours(t['flashcards'] + t['project'])} | **{fmt_hours(t['total'])}** |")
     lines += ["", f"À {HOURS_PER_WEEK} h par semaine : complet ≈ {totals['complet']['total'] / 60 / HOURS_PER_WEEK:.0f} "
               f"semaines, rapide ≈ {totals['rapide']['total'] / 60 / HOURS_PER_WEEK:.0f} semaines.", ""]
+    exercises = {ex["id"]: ex for ch in chapters.values() for ex in ch["exercises"]}
     for key in ("complet",) + TRACKS:
         title, text = TRACK_TEXT[key]
         plan = track_plan(chapters, key)
@@ -1099,8 +1183,11 @@ def build_parcours(chapters: dict) -> str:
                 if not row["ids"]:
                     lines.append(f"- **{cid}** {ch['title']} : lecture de la fiche seulement")
                     continue
+                required = [i for i in row["ids"] if not is_optional(exercises[i])]
+                optional = [i for i in row["ids"] if is_optional(exercises[i])]
                 lines.append(f"- **{cid}** {ch['title']} ({len(row['ids'])} ex., "
-                             f"{fmt_hours(row['exercises'])}) : {compress_ids(row['ids'])}")
+                             f"{fmt_hours(row['exercises'])}) : {compress_ids(required)}"
+                             + (" · " + ", ".join(i + OPTIONAL_SUFFIX for i in optional) if optional else ""))
                 if row["read"]:
                     lines.append(f"  - corrigés à lire : {compress_ids(row['read'])}")
             lines.append("")
@@ -1144,7 +1231,7 @@ def build_dashboard(chapters: dict) -> str:
             else:
                 for e in exs:
                     gpu = " 🚀" if e.get("gpu") else ""
-                    lines.append(f"- [ ] {e['id']} {e['type']} {e['title']} {stars(e['stars'])} "
+                    lines.append(f"- [ ] {e['id']} {e['type']} {title_shown(e)} {stars(e['stars'])} "
                                  f"{e['minutes']} min{gpu}")
         mp = ch.get("miniproject")
         if mp:
@@ -1261,6 +1348,8 @@ def main(argv=None) -> int:
         print("\n".join(render_totals(chapters)))
         print()
         print("\n".join(render_scaffolding(chapters)))
+        print()
+        print("\n".join(render_fiche_words(chapters)))
         return 0
     problems = validate(chapters)
     if problems:
@@ -1276,6 +1365,11 @@ def main(argv=None) -> int:
     readme = ROOT / "README.md"
     readme.write_text(update_readme(chapters, readme.read_text(encoding="utf-8")), encoding="utf-8")
     update_manifest(chapters)
+    words = fiche_words_report(chapters)
+    over = [cid for cid, visible, _ in words if visible > FICHE_VISIBLE_WORDS_MAX]
+    print(f"Fiches : {sum(v for _, v, _ in words)} mots visibles, {sum(f for _, _, f in words)} repliés ; "
+          f"{len(over)} fiche(s) au-dessus de {FICHE_VISIBLE_WORDS_MAX} mots visibles"
+          + (f" ({', '.join(over)})" if over else "") + " (détail : syllabus.py stats).")
     print("✅ docs/SYLLABUS.md, docs/PARCOURS.md, suivi/tableau_de_bord.md, annexes/index_notions.md, "
           "README.md (plan et parcours), MANIFEST.json générés.")
     return 0

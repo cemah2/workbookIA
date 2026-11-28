@@ -92,3 +92,22 @@ def test_decision_boundary_with_arbitrary_labels():
     assert len(ax.collections) > 0
     names = np.where(y == 1, "Gentoo", "Adelie")
     plot.plot_decision_boundary(LogisticRegression().fit(X, names), X, names, resolution=30)
+
+
+def test_role_palette_names_the_existing_colours():
+    """wb.plot.ROLE (session 80, docs/VISUELS.md §1): roles on the first four colours of CATEGORICAL and the
+    semantic constants; the colours themselves do not change."""
+    import pytest
+
+    from wb import plot
+
+    assert plot.CATEGORICAL[:4] == ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+    assert plot.ROLE["data"] == plot.ROLE["forward"] == plot.CATEGORICAL[0]
+    assert plot.ROLE["model"] == plot.ROLE["backward"] == plot.ROLE["current"] == plot.CATEGORICAL[1]
+    assert plot.ROLE["target"] == plot.CATEGORICAL[2] and plot.ROLE["highlight"] == plot.CATEGORICAL[3]
+    assert plot.ROLE["error"] == plot.BAD and plot.ROLE["good"] == plot.GOOD
+    assert plot.ROLE["fixed"] == plot.ROLE["noise"] == plot.TEXT_MUTED
+    assert set(plot.ROLE.values()) <= set(plot.CATEGORICAL[:4]) | {plot.BAD, plot.GOOD, plot.TEXT_MUTED}
+    assert plot.role_color("backward") == "#eb6834"
+    with pytest.raises(KeyError, match="unknown role 'gradient'; roles: data, model"):
+        plot.role_color("gradient")

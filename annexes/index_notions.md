@@ -1,5 +1,7 @@
 # Index des notions
 
+> **Mode d'emploi (3 lignes).** Cet index se **cherche**, il ne se lit pas : Ctrl+F (⌘F) sur le mot, en français ou en anglais. Tu cherches *où c'est enseigné et exercé* : tu es au bon endroit (section de la fiche, exercices) ; tu cherches *ce que ça veut dire* : le [glossaire](glossaire.md) ; *la formule* : le [formulaire](formulaire.md). Les cartes Anki d'une notion portent le tag `dlwb::chXX` du chapitre qui l'enseigne.
+
 > **Généré** par `python tools/syllabus.py build` (`tools/build_index.py`) à partir du glossaire (`annexes/glossaire.md`), du contrat de chaque chapitre (`docs/syllabus/data/*.json` : notions enseignées, concepts, notions mobilisées, exercices), des fiches et des énoncés des exercices : on ne l'édite pas à la main.
 
 **1566 notions**, et **1604 renvois** depuis l'autre langue, un synonyme ou un mot commun à plusieurs entrées, dans l'ordre alphabétique (accents ignorés). Pour chaque notion :

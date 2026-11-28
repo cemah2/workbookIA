@@ -2,72 +2,27 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cemah2/workbookIA/blob/main/00_setup/demo.ipynb)
 
-Un cahier d'exercices complet, en français, pour étudier le livre **« Deep Learning: From Basics to Practice »** d'Andrew Glassner (2018, 2 volumes), le mettre à jour (2026) et le compléter par huit chapitres bonus modernes (transfer learning, Transformers, LLM, diffusion, explicabilité, mise en production, RL moderne).
+Un cours complet de machine learning et de deep learning en français, à faire **seul, sans professeur et sans GPU**, pour une **reconversion** vers les métiers de l'IA et de la data : 39 chapitres, six mini-projets et un projet final, du calcul à la main jusqu'au modèle livré. Chaque chapitre apporte de la compréhension (intuition, maths, code), une librairie construite de tes propres mains (`mylearn`), des réflexes professionnels (tests, git, reproductibilité) et des questions d'entretien. On part du niveau lycée en maths et du niveau débutant en Python : les chapitres 0A et 0B posent tout ce qui sert ensuite.
 
-Objectif : une **reconversion professionnelle** vers les métiers de l'IA et de la data. Chaque chapitre apporte de la compréhension (intuition, maths, code), une librairie construite de ses propres mains (`mylearn`), des réflexes professionnels (tests, git, reproductibilité) et des questions d'entretien. Le workbook part du niveau lycée en maths et du niveau débutant en Python : les chapitres 0A et 0B posent tout ce qui sert ensuite.
+Le workbook accompagne le livre **« Deep Learning: From Basics to Practice »** d'Andrew Glassner (2018), le met à jour (2026) et le prolonge par huit chapitres bonus (transfer learning, Transformers, LLM, diffusion, explicabilité, production, RL moderne) ; les fiches sont un cours à part entière, lisibles sans le livre.
 
-> Le livre n'est pas inclus dans ce dépôt (droits d'auteur). Les exercices et les fiches sont originaux ; ils renvoient aux sections du livre sous la forme « (livre §18.5) ». Voir [Crédits et licences](#crédits-et-licences).
+## 🚀 Commencer en 3 étapes (45 minutes)
 
-**Pour un recruteur** : ce dépôt montre un parcours complet, du calcul à la main jusqu'au modèle livré. Le plus parlant : les [six mini-projets de portfolio](#portfolio--mini-projets-et-projet-final), la librairie [`mylearn`](#ta-librairie-mylearn) écrite en NumPy et testée contre scikit-learn et PyTorch, et le [projet final](projets/projet_final/).
+1. **Clique sur le badge** ci-dessus : la démo s'ouvre dans Google Colab (rien à installer). Autorise l'accès à Google Drive quand il est demandé : le dépôt y est copié, ton travail y sera sauvegardé.
+2. **Exécution → Tout exécuter** : en moins d'une minute, tu vois les données, un premier curseur à bouger, et `wb.check` qui te dit ✅ ou ❌ sans jamais donner la réponse.
+3. **La dernière cellule** prépare ta copie du chapitre 0A et t'indique où l'ouvrir. Avant de t'y mettre, fais [`hello_ml.ipynb`](00_setup/hello_ml.ipynb) (20 minutes) : ta première prédiction, pour savoir où tout cela mène.
 
-## En chiffres
+Le pas à pas, clic par clic, avec « ce que tu dois voir » à chaque étape : [`00_setup/JOUR_1.md`](00_setup/JOUR_1.md). Sur ton ordinateur plutôt que sur Colab : [`00_setup/INSTALL_LOCAL.md`](00_setup/INSTALL_LOCAL.md) (une heure, puis `python 00_setup/check_env.py`, qui t'annonce la commande suivante).
 
-<!-- wb:readme chiffres -->
-| | |
-|---|---|
-| **Exercices** | **2 028** : 1 933 dans les 39 chapitres (0A, 0B, 1 à 29, B1 à B8), 82 dans les 6 examens blancs, 13 étapes du projet final |
-| **Par type** | 🧠 448 · 🔁 114 · ✏️ 250 · ∂ 71 · 🔨 197 · 📦 191 · 🔬 116 · 🔮 87 · 🐛 50 · 📈 47 · 🧮 37 · 🗣️ 45 · ⚖️ 39 · 📄 34 · 🎨 27 · 🏆 39 · 💼 190 · 🛠️ 46 |
-| **Vérifications automatiques** | 5 671 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
-| **Tests** | **5 879 tests** pytest : 5 003 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 876 pour l'outillage du workbook |
-| **Notebooks** | 107 : 78 dans les chapitres (exercices et solutions exécutées), 12 pour les examens blancs, 15 pour les mini-projets et le projet final, 2 pour la mise en place |
-| **Flashcards** | 967 cartes en 39 sous-paquets Anki |
-| **mylearn** | 38 modules, 273 fonctions et classes publiques aux signatures figées |
-| **Index et glossaire** | 1 566 notions et 1 604 renvois, 1 262 termes au glossaire |
+## 🔁 La boucle d'un chapitre
 
-*Compté le 2026-11-28 par `python tools/repo_stats.py --write` : exercices du contrat (`docs/syllabus/data/*.json`), réponses de `src/wb/answers.json`, cartes acceptées par `export_flashcards.py --check`, tests de `pytest --collect-only --impl=ref`, fichiers `.ipynb` hors `mon_travail/`, stubs de `MANIFEST.json`, en-tête de l'index.*
-<!-- wb:end chiffres -->
+![La boucle d'un chapitre : lire la fiche, papier, notebook, tests, flashcards, journal](docs/figures/boucle_chapitre.svg)
 
----
+`python tools/start_chapter.py 18` copie le notebook et les squelettes `mylearn` du chapitre dans `mon_travail/` (jamais rien d'écrasé) et imprime le plan du chapitre en cinq lignes. Puis la boucle : la **fiche** (`01_fiche.md`, bloc par bloc, c'est le cours), le **papier** (quiz 🧠, rappels 🔁, calculs ✏️ dans `06_mes_reponses.md`, vérifiés dans le notebook), le **notebook** (ta copie : prédire 🔮 avant d'exécuter, coder, `wb.check`), les **tests** (`pytest tests/test_ch18_*.py` compare ta librairie à NumPy, scikit-learn ou PyTorch), les **flashcards** (`export_flashcards.py --chapter 18`, puis `--due` pour les rappels), le **journal** (trois lignes). Bloqué ? Les indices en trois niveaux (`04_indices.md`), puis les solutions ; `wb.check` t'envoie vers l'indice au deuxième ❌.
 
-## 🚀 Démarrage rapide sur Google Colab (recommandé)
+À la fin d'une partie, `start_chapter.py CP1` copie la révision cumulative, l'examen blanc et le kit du mini-projet ; `start_chapter.py PF` copie le kit du projet final. Comment étudier (choisir son parcours en cinq questions, une séance type, une semaine type, quand sauter, quand on décroche, demander de l'aide à Claude en mode tuteur) : [`docs/METHODE.md`](docs/METHODE.md).
 
-1. Clique sur le badge **Open in Colab** ci-dessus (notebook `00_setup/demo.ipynb`).
-2. Lance la première cellule (**setup**) et autorise l'accès à Google Drive. Le dépôt est cloné dans `Mon Drive/workbookIA` ; aux ouvertures suivantes, la même cellule fait un `git pull` pour récupérer les mises à jour.
-3. Menu **Exécution → Tout exécuter** : tout doit aller jusqu'au bout.
-
-Guide détaillé (GPU, sauvegarde de ton travail, mises à jour, problèmes fréquents) : [`00_setup/COLAB.md`](00_setup/COLAB.md).
-
-## 💻 Démarrage en local (ordinateur sans GPU)
-
-Pas à pas pour grand débutant, Windows, Mac et Linux : [`00_setup/INSTALL_LOCAL.md`](00_setup/INSTALL_LOCAL.md). En résumé (Linux/macOS, Python 3.13) :
-
-```bash
-git clone https://github.com/cemah2/workbookIA.git
-cd workbookIA
-python3 -m venv .venv && source .venv/bin/activate
-pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu   # sur Mac : sans --index-url
-pip install -r requirements.txt
-pip install -e .
-python 00_setup/check_env.py        # tout doit être ✅ (un ⚠️ normal : mylearn pas encore créé)
-python tools/start_chapter.py --init  # crée ta librairie mon_travail/mylearn et tes fichiers de suivi
-jupyter lab                         # ouvre 00_setup/demo.ipynb
-```
-
-Ensuite : `python tools/start_chapter.py 0A` pour commencer le premier chapitre.
-
-## 🔁 Routine pour chaque chapitre
-
-1. `python tools/start_chapter.py 18` : copie le notebook et les squelettes `mylearn` du chapitre dans `mon_travail/` et complète tes fichiers de suivi, sans jamais écraser ton travail (sur Colab : [00_setup/COLAB.md §2](00_setup/COLAB.md#2-démarrer-un-chapitre)).
-2. Ouvre la fiche (`01_fiche.md`) et suis son **ordre conseillé** : un bloc du livre, la partie de la fiche qui lui correspond (la fiche entière compte 1 à 2 heures de lecture), puis les quiz 🧠, les rappels 🔁 et les exercices papier ✏️ et ∂ de ce bloc, sans le livre.
-3. Écris tes réponses papier dans `mon_travail/<chapitre>/06_mes_reponses.md`, puis passe au bloc suivant.
-4. Notebook (ta copie, `mon_travail/<chapitre>/03_notebook.ipynb`), dans l'ordre conseillé par la fiche : à chaque 🔮, écris ta prédiction **avant** d'exécuter. `wb.check` te dit si ta réponse est juste sans la révéler.
-5. `python -m pytest tests/test_ch18_<module>.py -q` (la commande exacte est dans le notebook) : tes fonctions `mylearn` comparées à des bibliothèques de confiance ; `python -m pytest tests/ -q -m mylearn` teste toute ta librairie.
-6. Corrige avec les indices (`04_indices.md`) puis les solutions, réponds aux questions 💼 à voix haute, importe les flashcards du chapitre dans Anki (`python tools/export_flashcards.py --chapter 18`, pas à pas dans [`annexes/anki.md`](annexes/anki.md)).
-7. Note ta séance dans `mon_travail/suivi/journal.md`, ton niveau dans `mon_travail/suivi/auto_evaluation.md`, et coche tes exercices dans `mon_travail/suivi/tableau_de_bord.md`.
-
-À la fin d'une partie, `python tools/start_chapter.py CP1` (puis `CP2`…) copie l'examen blanc, ta copie et le kit de départ du mini-projet ; le déroulé est dans le `README.md` du checkpoint. Pour finir, `python tools/start_chapter.py PF` copie le kit du projet final (`projets/projet_final/depart/`) dans `mon_travail/projet_final/`, qui deviendra ton propre dépôt git (le pas à pas est dans [`projets/projet_final/README.md`](projets/projet_final/README.md), section « Démarrer »). La méthode complète (comment étudier, comment demander de l'aide à Claude en mode tuteur) est dans [`docs/METHODE.md`](docs/METHODE.md).
-
-## 📚 Plan et statuts
+## 📚 Le plan
 
 <!-- wb:readme plan -->
 | Partie | Chapitres | Checkpoint : examen blanc, synthèse, mini-projet |
@@ -85,7 +40,7 @@ Ensuite : `python tools/start_chapter.py 0A` pour commencer le premier chapitre.
 ✅ publié · 🛠️ en cours de génération · 📅 planifié. Les liens des chapitres mènent à leur fiche (`01_fiche.md`) ; le dossier contient aussi les exercices, le notebook, les indices, les solutions, ta feuille de réponses et les flashcards.
 <!-- wb:end plan -->
 
-Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes, calendrier indicatif) est dans [`docs/SYLLABUS.md`](docs/SYLLABUS.md) ; l'historique de la génération dans [`suivi/PROGRESS.md`](suivi/PROGRESS.md).
+Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes, calendrier indicatif) est dans [`docs/SYLLABUS.md`](docs/SYLLABUS.md).
 
 ## 🧭 Quatre parcours
 
@@ -100,11 +55,13 @@ Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes
 Les temps comptent la lecture (livre et fiche), les exercices, les corrigés des prérequis hors parcours, les flashcards, les synthèses, les mini-projets et le projet final, communs aux quatre parcours (détail : [`docs/PARCOURS.md`](docs/PARCOURS.md), généré par `python tools/syllabus.py build`).
 <!-- wb:end parcours -->
 
-Chaque exercice indique ses parcours (R, M, C) ; les checkpoints, les mini-projets et le projet final font partie des quatre.
+Chaque exercice indique ses parcours (R, M, C) ; les checkpoints, les mini-projets et le projet final font partie des quatre. Les ID des exercices sont stables : on change de parcours en cours de route sans rien perdre (« Choisir son parcours en cinq questions », [`docs/METHODE.md` §1](docs/METHODE.md)).
 
-## Portfolio : mini-projets et projet final
+## 🏆 Portfolio : mini-projets et projet final
 
-Chaque partie se termine par un mini-projet prêt pour un portfolio : cahier des charges, kit de départ (`depart/`), solution de référence (`solution/`), grille d'évaluation, README type, et des tests qui vérifient ton code.
+Chaque partie se termine par un mini-projet prêt pour un portfolio : cahier des charges, kit de départ (`depart/`), solution de référence (`solution/`), grille d'évaluation, README type, et des tests qui vérifient ton code. Ton dépôt `mon_travail/` est ton portfolio : `start_chapter.py --init` y crée un `README.md` « Mon parcours » que `python tools/progress.py` remplit (progression, badges, mini-projets faits, fonctions `mylearn` qui passent leurs tests).
+
+![Ton portfolio se construit : un livrable montrable par partie, de 0A au projet final](docs/figures/portfolio.svg)
 
 | Mini-projet | Ce qu'il montre |
 |---|---|
@@ -130,7 +87,7 @@ Il n'y a pas de solution de référence : le projet est le tien, et la grille se
 
 Le lien entre ces compétences et les métiers visés (data analyst, data scientist, ML engineer, AI engineer) est dans [`annexes/metiers.md`](annexes/metiers.md).
 
-## Ta librairie mylearn
+## 🧪 Ta librairie mylearn
 
 Chapitre après chapitre, tu écris ta propre librairie de machine learning dans `mon_travail/mylearn/` : statistiques, métriques, k-means, régressions, arbres et forêts, couches, activations, rétropropagation, optimiseurs, convolution, RNN, VAE, Q-learning, tokenizer BPE, attention, diffusion, explicabilité… `start_chapter.py` y copie les squelettes (signatures, docstrings, `raise NotImplementedError`) et `pytest` compare ton code à des bibliothèques de confiance (NumPy, SciPy, scikit-learn, PyTorch). Les signatures sont figées dans [`docs/SYLLABUS.md`](docs/SYLLABUS.md), qui montre aussi le graphe des modules (un module réutilise ceux des chapitres précédents).
 
@@ -138,11 +95,47 @@ Préfère la commande du chapitre (`python -m pytest tests/test_ch18_backward.py
 
 **Tu as sauté un chapitre ?** Pas de problème : quand un module d'un chapitre **précédent** te manque (par exemple `tree.py` du ch. 13, que `ensemble.py` du ch. 14 réutilise), les notebooks et les tests prennent la version de référence (`solutions/mylearn_ref/`) à sa place, avec un message. Les modules du chapitre que tu étudies ne sont jamais remplacés : une vérification ✅ vient toujours de ton code. Pour écrire toi-même un module sauté : `python tools/start_chapter.py 13`.
 
-## 🗂️ Structure du dépôt
+## ⭐ Règles d'or
+
+1. **Essaie vraiment avant de regarder une solution.** L'effort de récupération est ce qui fait apprendre.
+2. **Règle des 15 minutes** : bloqué 15 min → indice 1 ; encore 5 min → indice 2, puis l'indice 3 (le mode d'emploi de `04_indices.md`).
+3. **Prédis avant d'exécuter** (🔮) : écris ton hypothèse, puis compare.
+4. **Travaille uniquement dans `mon_travail/`** : les autres dossiers sont mis à jour par `git pull`.
+5. **Une séance = une entrée de journal et au moins un ✅.** Même courte.
+6. **Révise tes flashcards chaque jour**, même 10 minutes ; le paquet Rappels (`--due`) à la fin de chaque chapitre.
+7. **Quand tu décroches : reprends par Anki et un exercice ★**, pas par le chapitre entier.
+8. **Commite ton travail** régulièrement (`mon_travail/`) : ton dépôt GitHub est ton portfolio.
+
+---
+
+## Pour un recruteur, pour un mainteneur
+
+**Pour un recruteur** : ce dépôt montre un parcours complet, du calcul à la main jusqu'au modèle livré. Le plus parlant : les [six mini-projets de portfolio](#-portfolio--mini-projets-et-projet-final), la librairie [`mylearn`](#-ta-librairie-mylearn) écrite en NumPy et testée contre scikit-learn et PyTorch, le [projet final](projets/projet_final/), et le `README.md` « Mon parcours » du dépôt de l'apprenant.
+
+> Le livre n'est pas inclus dans ce dépôt (droits d'auteur). Les exercices et les fiches sont originaux ; ils renvoient aux sections du livre sous la forme « (livre §18.5) ». Voir [Crédits et licences](#crédits-et-licences). L'historique de la génération est dans [`suivi/PROGRESS.md`](suivi/PROGRESS.md), la méthode de génération dans [`docs/GENERATION.md`](docs/GENERATION.md).
+
+### En chiffres
+
+<!-- wb:readme chiffres -->
+| | |
+|---|---|
+| **Exercices** | **2 028** : 1 933 dans les 39 chapitres (0A, 0B, 1 à 29, B1 à B8), 82 dans les 6 examens blancs, 13 étapes du projet final |
+| **Par type** | 🧠 448 · 🔁 114 · ✏️ 250 · ∂ 71 · 🔨 197 · 📦 191 · 🔬 116 · 🔮 87 · 🐛 50 · 📈 47 · 🧮 37 · 🗣️ 45 · ⚖️ 39 · 📄 34 · 🎨 27 · 🏆 39 · 💼 190 · 🛠️ 46 |
+| **Vérifications automatiques** | 5 671 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
+| **Tests** | **5 879 tests** pytest : 5 003 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 876 pour l'outillage du workbook |
+| **Notebooks** | 107 : 78 dans les chapitres (exercices et solutions exécutées), 12 pour les examens blancs, 15 pour les mini-projets et le projet final, 2 pour la mise en place |
+| **Flashcards** | 967 cartes en 39 sous-paquets Anki |
+| **mylearn** | 38 modules, 273 fonctions et classes publiques aux signatures figées |
+| **Index et glossaire** | 1 566 notions et 1 604 renvois, 1 262 termes au glossaire |
+
+*Compté le 2026-11-28 par `python tools/repo_stats.py --write` : exercices du contrat (`docs/syllabus/data/*.json`), réponses de `src/wb/answers.json`, cartes acceptées par `export_flashcards.py --check`, tests de `pytest --collect-only --impl=ref`, fichiers `.ipynb` hors `mon_travail/`, stubs de `MANIFEST.json`, en-tête de l'index.*
+<!-- wb:end chiffres -->
+
+### 🗂️ Structure du dépôt
 
 ```
 workbookIA/
-├── 00_setup/            installation (Colab, local), check_env.py, notebook de démonstration
+├── 00_setup/            le premier jour (JOUR_1.md), la démo, hello_ml.ipynb, check_env.py, guides Colab et local
 ├── chapitres/           un dossier par chapitre (ch00a_python … ch29_datasets, b1_transfer … b8_rl_moderne) :
 │                        01_fiche, 02_exercices, 03_notebook, 04_indices, 05_solutions (.md et .ipynb exécuté),
 │                        06_mes_reponses, flashcards.csv, figures/
@@ -154,27 +147,28 @@ workbookIA/
 ├── solutions/mylearn_ref/     implémentation de référence de mylearn
 ├── tests/               tests de mylearn (test_chXX_<module>.py) et de l'outillage (tests/infra/)
 ├── data/                datasets légers versionnés et leurs fiches (data/cards/)
-├── docs/                BIBLE.md (la spécification), METHODE.md, SYLLABUS.md et PARCOURS.md (générés), syllabus/data/
+├── docs/                METHODE.md (comment étudier), BIBLE.md (la spécification), GENERATION.md, SYLLABUS.md et PARCOURS.md (générés)
 ├── suivi/               PROGRESS.md (génération), modèles de ton tableau de bord, journal, auto-évaluation, remédiation
 ├── tools/               scripts (voir Outils) ; tools/chapters/ : un script de construction par chapitre
 ├── exports/             decks Anki générés (non versionné)
-└── mon_travail/         TON espace : copies des notebooks, ta librairie mylearn, ton suivi (Claude n'y écrit jamais)
+└── mon_travail/         TON espace : copies des notebooks, ta librairie mylearn, ton suivi (les mises à jour n'y touchent jamais)
 ```
 
-## 🧰 Outils
+### 🧰 Outils
 
 | Commande | Rôle |
 |---|---|
 | `python 00_setup/check_env.py` | vérifie ton installation |
-| `python tools/start_chapter.py 18` | démarre un chapitre, un checkpoint (`CP1`) ou le projet final (`PF`) ; `--init` crée `mon_travail/mylearn` et tes fichiers de suivi |
+| `python tools/start_chapter.py 18` | démarre un chapitre (copie ta version du notebook, imprime le plan en cinq lignes), un checkpoint (`CP1`) ou le projet final (`PF`) ; `--init` crée `mon_travail/mylearn` et tes fichiers de suivi |
+| `python tools/progress.py` | coche ton tableau de bord d'après tes ✅, dessine ta progression et tes badges dans `mon_travail/README.md` |
 | `python -m pytest tests/test_ch18_<module>.py -q` | teste ton module du chapitre (`tests/ -m mylearn` : toute ta librairie ; `--impl=ref` : la référence) |
-| `python tools/export_flashcards.py` | fusionne les flashcards en un deck Anki à sous-paquets (`--chapter 3` : un chapitre ; `--apkg` : un paquet `.apkg`, avec genanki) |
+| `python tools/export_flashcards.py` | fusionne les flashcards en un deck Anki à sous-paquets (`--chapter 3` : un chapitre ; `--due` : les rappels à faire ; `--checkpoint 1` : la synthèse d'une partie ; `--tag entretien` : l'oral ; `--apkg` : un paquet `.apkg`, avec genanki) |
 | `python tools/syllabus.py check` | vérifie le contrat (exercices, prérequis, parcours, stubs) ; `build` régénère le SYLLABUS, les parcours, le tableau de bord, l'index des notions et les tableaux de ce README |
 | `python tools/repo_stats.py --write` | recompte les chiffres de ce README |
 | `python tools/run_all_notebooks.py` | outil de génération : exécute les notebooks du dépôt (jamais tes copies de `mon_travail/`) et mesure leur durée |
 | `python tools/build_answers.py` | outil de génération : construit `src/wb/answers.json` à partir des notebooks de solutions exécutés |
 
-## 📎 Annexes
+### 📎 Annexes
 
 | Annexe | Contenu |
 |---|---|
@@ -183,26 +177,17 @@ workbookIA/
 | [Formulaire](annexes/formulaire.md) | toutes les formules, par chapitre, et les conventions des bibliothèques |
 | [Cheatsheets](annexes/cheatsheets/) | NumPy, pandas, scikit-learn, PyTorch, git |
 | [Erreurs fréquentes](annexes/erreurs_frequentes.md) | les messages d'erreur et les bugs classiques, avec leur cause et leur remède |
-| [Anki](annexes/anki.md) | importer le deck global ou un chapitre, réviser au fil du parcours, suspendre les chapitres pas encore étudiés |
+| [Errata du livre](annexes/errata_livre.md) | si tu lis Glassner en parallèle : les coquilles et les corrections du livre, chapitre par chapitre |
+| [Anki](annexes/anki.md) | importer le deck global ou un chapitre, les rappels `--due`, la synthèse d'une partie, le contrat Anki du workbook |
 | [Ressources](annexes/ressources.md) | documentation officielle, cours et livres vérifiés |
 | [Métiers](annexes/metiers.md) | les compétences du workbook, métier par métier |
 | [Fiches des datasets](data/cards/) | provenance, licence, biais et limites de chaque dataset |
 
-## ⭐ Règles d'or
-
-1. **Essaie vraiment avant de regarder une solution.** L'effort de récupération est ce qui fait apprendre.
-2. **Règle des 15 minutes** : bloqué 15 min → indice 1 ; encore 5 min → indice 2, puis l'indice 3 (le mode d'emploi de `04_indices.md`).
-3. **Prédis avant d'exécuter** (🔮) : écris ton hypothèse, puis compare.
-4. **Travaille uniquement dans `mon_travail/`** : les autres dossiers sont mis à jour par `git pull`.
-5. **FAST_MODE d'abord** : tout tourne sur CPU en quelques minutes ; le mode complet est optionnel (🚀 : GPU Colab conseillé).
-6. **Révise tes flashcards chaque jour**, même 10 minutes.
-7. **Commite ton travail** régulièrement (`mon_travail/`) : ton dépôt GitHub est ton portfolio.
-
-## Versions
+### Versions
 
 Python 3.13 et les versions préinstallées sur Colab (PyTorch 2.11, scikit-learn 1.6, NumPy 2.1, pandas 2.2…) : détail et justification dans [`docs/BIBLE.md` §21](docs/BIBLE.md#21-versions-figées). Les extras de `pyproject.toml` (`torch`, `hf`, `rl`…) installent les dépendances d'un groupe de chapitres ; `anki`, celle de l'export `.apkg` des flashcards (genanki, facultatif).
 
-## Crédits et licences
+### Crédits et licences
 
 - **Le livre** : Andrew Glassner, *Deep Learning: From Basics to Practice*, 2 volumes, 2018. Le workbook n'en recopie aucun passage : les fiches sont des résumés originaux, les exercices sont originaux, et les idées d'exemples reprises (la pièce truquée, Flippers, le réseau minuscule du ch. 18…) sont réécrites. Les PDF du livre ne sont jamais versionnés. Le code et les figures du livre sont publiés par l'auteur sous licence MIT ; ses dépôts de notebooks ne sont plus en ligne, mais des copies existent : [volume 1](https://github.com/bssrdf/DeepLearningBookCode-Volume1) et [volume 2](https://github.com/bssrdf/DeepLearningBookCode-Volume2) (voir aussi les [ressources de l'auteur](https://github.com/blueberrymusic/DeepLearningBook-Resources)).
 - **Les datasets** : chacun a sa fiche dans [`data/cards/`](data/cards/), avec sa provenance et sa licence. Palmer Penguins (CC0), MNIST (CC BY-SA 3.0), Fashion-MNIST (MIT), CIFAR-10 (sans licence formelle, citer le rapport technique), California Housing (recensement américain de 1990, via StatLib), *Adult* et 20 Newsgroups (CC BY 4.0, UCI), les taches solaires (SILSO, **CC BY-NC 4.0** : usage non commercial), *The Adventures of Sherlock Holmes* et *Le Tour du monde en quatre-vingts jours* (domaine public, Project Gutenberg), des photos sous CC BY 2.0 et des tableaux du domaine public ([`data/cards/images.md`](data/cards/images.md)). L'exemple de calibrage du projet final décrit Bike Sharing (UCI, CC BY 4.0), qui n'est pas versionné.

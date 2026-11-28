@@ -11,6 +11,10 @@
 
 ## 1. Carte mentale
 
+![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
   C["Convolution (ch. 21)<br/>noyau partagé, canaux<br/>padding, stride, dilatation"]
@@ -31,6 +35,8 @@ flowchart TD
   G -.->|"des courbes à lire"| W
   C -.->|"Conv1d : une convolution sur le temps"| S
 ```
+
+</details>
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« une convolution 1D sur le temps lit aussi une séquence : un noyau de taille $k$ regarde $k$ pas d'un coup, en parallèle, là où un RNN avance pas à pas, 21.20, 22.R1 »).
 

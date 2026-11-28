@@ -110,6 +110,7 @@ dl-workbook/
 
 **Règles anti-conflit** (Claude et l'apprenant travaillent dans le même dépôt) :
 - Claude **n'écrit jamais** dans `mon_travail/`. Il ne fait qu'y lire, pour corriger le travail de l'apprenant (prompt P9).
+- Les outils que **l'apprenant lance lui-même** (`wb.check` et son journal `mon_travail/suivi/checks.jsonl`, `wb.setup`, `tools/progress.py`, `start_chapter.py`) écrivent dans `mon_travail/` **pour son compte, sur sa machine** : ce n'est pas Claude qui écrit, c'est l'apprenant par son outil. Ces écritures n'ont lieu que si `mon_travail/` est le dépôt de l'apprenant (jamais depuis `chapitres/`, les tests, `run_all_notebooks.py` ou une session de génération) et ne contiennent jamais une réponse ni une empreinte (session 80, AMÉLIORATIONS §2.1 et §2.9).
 - `python tools/start_chapter.py 18` copie le notebook d'exercices et les nouveaux stubs mylearn vers `mon_travail/`, **sans jamais écraser un fichier existant**.
 - Un stub mylearn publié n'est plus jamais modifié. Une fonctionnalité nouvelle va dans un nouveau fichier. En cas d'erreur dans un stub, on publie une version corrigée sous un autre nom et on documente le correctif dans le chapitre.
 - Le notebook d'exercices importe `mylearn` (le code de l'apprenant) ; le notebook de solutions importe `mylearn_ref as mylearn`.
@@ -210,7 +211,7 @@ Si un téléchargement est bloqué dans l'environnement de génération : utilis
 | 🗣️ | Explication façon Feynman (expliquer en 5 lignes à un débutant) | 02_exercices |
 | ⚖️ | Cas pratique, éthique, biais | 02_exercices |
 | 📄 | Lecture d'un article fondateur (abstract + une figure, questions guidées) | 02_exercices |
-| 🎨 | Reproduire une figure du livre | notebook |
+| 🎨 | Reproduire une figure (depuis la session 80 ; « … du livre » auparavant) | notebook |
 | 🏆 | Défi à objectif chiffré | notebook |
 | 💼 | Question d'entretien | 02_exercices (section dédiée) |
 | 🛠️ | Compétence pro (git, docstring, test, README, refactoring) | notebook ou 02 |
@@ -229,21 +230,26 @@ Si un téléchargement est bloqué dans l'environnement de génération : utilis
 ```
 Les ID (`chapitre.numéro`) sont **stables** : ils ne changent jamais une fois publiés.
 
+**Exercice facultatif** (session 80, AMÉLIORATIONS §2.2). Un exercice n'est jamais supprimé ni renuméroté ; il peut devenir **facultatif** dans le contrat (`docs/syllabus/data/chXX.json`) : `"optional": true` avec `"optional_why": "une ligne"` (obligatoire). Effets (`tools/syllabus.py`) : il sort du **temps** de tous les parcours, reste listé partout avec le suffixe « (facultatif) » (SYLLABUS, PARCOURS, tableau de bord, tableau des exercices du notebook) et garde ses tests, ses indices, sa solution et son `wb.check` ; dans le notebook, son en-tête porte « ⏱️ 90 min · *facultatif : pourquoi* ». `syllabus.py check` refuse un facultatif qui est prérequis de code d'un exercice obligatoire ou qu'un `requires` de checkpoint nomme. Un exercice facultatif a `prereq` et `tracks` comme les autres (les parcours disent qui le voit, `optional` dit qu'on peut le sauter).
+
 **Règles de rappel espacé** : chaque chapitre N contient 3 questions 🔁, idéalement tirées de N−1, N−3 et d'un chapitre plus ancien (≈ N−7 ou partie 0).
 
 ## 12. Modèles de fichiers
 
 ### 01_fiche.md
-1. En-tête : titre, sections du livre couvertes, temps total estimé, prérequis.
-2. Objectifs d'apprentissage (4–8, verbes d'action : calculer, implémenter, expliquer, choisir, diagnostiquer…).
-3. L'essentiel en 10 lignes (résumé original, jamais recopié du livre).
-4. Concepts clés, avec une intuition, une formule si besoin et un mini-exemple chiffré.
+1. En-tête : titre, sections du livre couvertes (une ligne « Livre : vol. 1, ch. 18, p. … » : la **seule** mention du livre dans le corps de la fiche, voir le point 12), temps total estimé, prérequis.
+2. Objectifs d'apprentissage (4–8, verbes d'action : calculer, implémenter, expliquer, choisir, diagnostiquer…), puis l'encadré **🎯 Où tu vas t'en servir** (cinq lignes, gabarit au §14), avant « L'essentiel en 10 lignes ».
+3. L'essentiel en 10 lignes (résumé original, jamais recopié du livre), suivi ou accompagné de la **première image** de la fiche (la « carte du chapitre », souvent une figure existante remontée) : une figure ou un visuel précède toute formule qui introduit un concept clé ; une section qui ouvre par une formule est réécrite.
+4. Concepts clés, avec une intuition, une formule si besoin et un mini-exemple chiffré ; devant chaque concept clé, un encadré **✋ Arrête-toi** (au moins **quatre** par fiche, gabarit au §14) placé **avant** la formule ou la figure qui répond, la réponse repliée dans un `<details>` ; la question ne reprend ni les nombres ni le cas d'un exercice et ne révèle l'issue d'aucun 🔮.
 5. Encadrés 🧮 *Rappel maths* nécessaires.
-6. Encadrés 🕰️ *Mise à jour* (voir §14).
-7. Pièges classiques ⚠️.
+6. Encadrés 🕰️ *Mise à jour* (voir §14) : 120 mots au plus dans le corps, le reste replié.
+7. Pièges classiques ⚠️ : une erreur du livre qui est un vrai piège reste dans le corps sous la forme « ⚠️ **Piège classique — sujet** », **sans dire « le livre »**.
 8. Liens avec les autres chapitres 🔗.
-9. Guide de lecture : dans quel ordre lire le livre et faire les exercices ; les sections lues par le parcours rapide sont marquées ⏩ (liste dans le SYLLABUS).
+9. Guide de lecture, en **feuille de route de 8 lignes** (objectif en une phrase, temps, six étapes ☐ « lis … → quiz … → papier … → notebook … → entretien → flashcards ») ; les sections **de la fiche** lues par le parcours rapide sont marquées ⏩ (liste dans le SYLLABUS) ; « Lire les formules » va dans un `<details>`.
 10. Pour aller plus loin (3–5 ressources de qualité, vérifiées).
+11. Au moins **une animation GIF** par chapitre technique (`figures/anim_<sujet>.gif` et son PNG jumeau, légende « *Regarde… — [version fixe]* » ; charte `docs/VISUELS.md`) ; dispensés : ch. 1, 11, 29 et B7 (une dispense de plus se justifie au §22). Toute figure touchée reçoit sa légende d'une ligne (« *À regarder : …* »).
+12. **Annexes repliées en fin de fiche** : « 📚 Pour aller plus loin — sujet (≈ N min) » pour ce qui dépasse le budget (démonstrations, formes fermées, variantes, histoire), et « 📖 Si tu lis Glassner — chapitre N (vol. V, p. …) » qui reçoit tout ce qui parle du livre : la correspondance sections du livre ↔ sections de la fiche, les encadrés « Le livre, corrigé » tels quels avec leur page, et le renvoi « Coquilles et renvois : `annexes/errata_livre.md#chN` » (les coquilles pures y sont : page · le livre dit · il faut lire).
+13. **Budget : au plus 9 000 mots visibles** (hors contenu des `<details>`) ; le temps de lecture de l'en-tête (125 mots/min) se calcule sur les mots visibles, `syllabus.py build` reporte « visibles » et « repliés ». Ces règles (points 2, 4, 6, 7, 9, 11 à 13) sont vérifiées par `tests/infra/test_fiche_conventions.py` pour chaque fiche de sa liste `CONVERTED`, qui grandit vague après vague (AMÉLIORATIONS §2.3 à §2.8, §2.12 ; session 80).
 
 ### 02_exercices.md
 Sections, dans cet ordre : 🧠 Quiz → 🔁 Rappels → ✏️/∂ Papier-crayon → 🧮/🗣️/⚖️/📄 Réflexion → 💼 Entretien → liste des exercices du notebook (renvoi).
@@ -257,6 +263,10 @@ Sections, dans cet ordre : 🧠 Quiz → 🔁 Rappels → ✏️/∂ Papier-cray
 6. Fin : bilan, auto-évaluation (3 questions), « pour aller plus loin ».
 7. **« Run all » doit aller jusqu'au bout sans planter**, même si rien n'est rempli : les TODO lèvent `NotImplementedError`, que les cellules de vérification capturent en affichant « ⏳ pas encore fait ».
 8. L'échafaudage (squelettes, noms de variables fournis) est fort en partie 0 et I, puis diminue progressivement. À partir de la partie III, l'énoncé d'un 🔨/📦 donne le **contrat** (signature, ce que la fonction reçoit et renvoie, conventions et cas d'erreur que vérifient les tests) ; la **méthode** (l'algorithme pas à pas, les fonctions NumPy utiles) passe dans les indices 1 et 2, et la cellule TODO ne donne plus que la signature et la docstring.
+9. **Partie 0** (les réponses papier à reporter) : placée **après** les parties de code, ou à la fin de la partie dont elle vérifie la section ; titres en `#### 21.Q1` pour la table des matières de Colab ; un Markdown annonce « N réponses courtes à reporter » ; les ID et les checks ne changent pas (session 80, AMÉLIORATIONS §2.12).
+10. **Mise en bouche** : en tête du notebook, une cellule fournie, non notée, qui montre la destination en 2 minutes, avec la phrase « à la fin du chapitre, tu auras écrit ceci toi-même » ; recommandée à partir de la partie II, obligatoire pour les chapitres de plus de 20 h, qui ont aussi un **bilan intermédiaire** (commit, flashcards, auto-évaluation) au milieu.
+11. Au moins **une manipulation `wb.widgets`** par chapitre technique (dispensé : B7) : une cellule **fournie**, jamais TODO, jamais vérifiée, placée avant l'exercice qu'elle éclaire, précédée d'un 🔮 quand le geste surprend ; le notebook de solutions n'enregistre que la grille statique du repli (jamais une vue `application/vnd.jupyter.widget-view+json`).
+12. **Retour d'une prédiction fausse** : `guarded` et `wb.check` affichent la valeur mesurée (« tu as prédit B ; mesuré : 0,03 %, soit C ») puisque l'expérience vient de tourner ; un 🏆 qui échoue imprime un diagnostic (`wb.nbtools.challenge_report`), jamais un simple ❌.
 
 ### 04_indices.md
 Pour **chaque** exercice, trois niveaux dans des blocs `<details>` repliés : **Indice 1** (la direction, quel concept mobiliser) → **Indice 2** (la méthode, les étapes) → **Indice 3** (presque la solution : pseudo-code ou première ligne).
@@ -270,7 +280,7 @@ Pour chaque exercice : la réponse, la démarche détaillée (le *pourquoi*, pas
 Modèle vide avec un titre par exercice papier, où l'apprenant écrit ses réponses. Il sert de support à la correction (P9).
 
 ### flashcards.csv
-Format d'import Anki : séparateur `;`, colonnes `front;back;tags`, HTML autorisé, maths en `\( … \)`. Tags : `dlwb::chXX::concept`. 15 à 30 cartes, une idée par carte, des questions actives (pas « Qu'est-ce que X ? » en série).
+Format d'import Anki : séparateur `;`, colonnes `front;back;tags`, HTML autorisé, maths en `\( … \)`. Tags : `dlwb::chXX::concept`. 15 à 30 cartes, une idée par carte, des questions actives (pas « Qu'est-ce que X ? » en série). **Depuis la session 80 (AMÉLIORATIONS §2.8), pour toute fiche convertie** : **15 à 20 cartes**, verso ≤ 25 mots, dont au moins **3 cartes « calcule »** (recto : un mini-cas chiffré ; verso : le résultat et la ligne de calcul ; tag `dlwb::chXX::calcule`), au moins **2 cartes « image »** (recto : `<img src="figures/anki_<sujet>.png">` sans légende et une question ; verso : la figure légendée ou le diagnostic ; tag `dlwb::chXX::image` ; le PNG vient de `figures_chXX.py`), et le tag `dlwb::entretien` sur toute carte qui prépare un 💼 (recto : la question du recruteur ; verso : la réponse en 60 secondes). `export_flashcards.py --check` le vérifie.
 
 ## 13. Vérification automatique : `wb.check`
 
@@ -283,14 +293,40 @@ Format d'import Anki : séparateur `;`, colonnes `front;back;tags`, HTML autoris
 ## 14. Encadrés standard
 
 ```markdown
-> 🕰️ **Mise à jour (2026) — sujet** — **Le livre :** … · **Aujourd'hui :** … · **Faut-il quand même l'apprendre ?** Oui/Non, parce que … · *Source :* [lien]
+> 🕰️ **Mise à jour (2026) — sujet** — **En 2018 :** … · **Aujourd'hui :** … · **Faut-il quand même l'apprendre ?** Oui/Non, parce que … · *Source :* [lien]
 > 🧮 **Rappel maths — sujet** — …        (**Rappel outil — sujet** pour une fonction d'une bibliothèque)
 > 💼 **En entreprise** — …
-> ⚠️ **Piège classique — sujet** — …     (**Le livre, corrigé — sujet** pour une erreur ou une simplification du livre)
+> ⚠️ **Piège classique — sujet** — …     (aussi pour une erreur du livre qui est un vrai piège : sans dire « le livre »)
 > 🔗 **Lien avec le ch. X** — …
 > 📐 **Conventions de la fiche** — …   (notations du chapitre, et tout écart au §6, signalé une fois en tête de fiche)
 ```
 Le sujet, dans le gras après un tiret cadratin, dit en quelques mots de quoi parle l'encadré. Le tableau des pièges de la fiche a pour en-tête `| Piège | Exemple | Ce qu'il faut faire |`.
+
+Depuis la session 80 (AMÉLIORATIONS §2.3, §2.4, §2.6) : le champ « **Le livre :** » du 🕰️ s'écrit « **En 2018 :** » (l'année du livre) ; l'encadré « **Le livre, corrigé — sujet** » ne vit plus dans le corps d'une fiche convertie mais dans son annexe « 📖 Si tu lis Glassner » (§12, point 12), et ce qu'il corrigeait d'important devient un ⚠️ **Piège classique**. Deux encadrés s'ajoutent, dont le texte est le gabarit exact :
+
+```markdown
+> ✋ **Arrête-toi — sujet** — Une question d'une ligne : un calcul de tête, un choix fermé, une prédiction.
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> La réponse, et en deux lignes pourquoi (jamais plus).
+>
+> </details>
+```
+
+Au moins quatre par fiche, un par concept clé, placé **avant** la formule ou la figure qui répond, jamais sur la même ligne que sa réponse ; en 0A la réponse peut être « tape-le » (Python répond) ; la question ne reprend ni les nombres ni le cas d'un exercice et ne révèle l'issue d'aucun 🔮. Les mini-exemples déjà présents fournissent la matière : on pose la question, on replie le calcul.
+
+```markdown
+> 🎯 **Où tu vas t'en servir**
+> - **Mini-projet :** MP2.3 : ton `kfold_indices` choisit α ; MP2.6 : le coffre de test que tu scelles ici.
+> - **Entretien :** « comment as-tu découpé tes données ? » (💼 E1), « pourquoi pas le score de validation du gagnant ? » (E3).
+> - **Métier :** la première question d'un lead data sur un modèle : le protocole, avant le score.
+> - **Ce que tu sauras montrer :** une validation croisée écrite à la main et comparée à scikit-learn fold par fold.
+> - **Si tu n'as que 20 minutes ce soir :** ✏️ 8.3, 🔮 8.17, les dix premières flashcards.
+```
+
+En tête de fiche, juste après les objectifs d'apprentissage et avant « L'essentiel en 10 lignes » : cinq lignes, toujours ces cinq libellés, dans cet ordre ; les ID cités existent (vérifié contre le syllabus) ; la ligne « 20 minutes » ne cite que des exercices ★ ou ★★ du chapitre.
 Toute affirmation 🕰️ est **vérifiée par recherche web au moment de la génération**, avec une source (documentation officielle, article, référence reconnue). Au-delà de la liste indicative du §8, Claude signale **toute** notion du chapitre dépassée ou qui se fait autrement aujourd'hui : API, bonnes pratiques, conventions, jeux de données retirés…
 
 ## 15. Règles pédagogiques
@@ -771,3 +807,4 @@ On privilégie la documentation officielle (PyTorch, scikit-learn, Hugging Face)
 | 2026-11-05 | **Projet final (session 79)** : cahier des charges `projets/projet_final/README.md` (13 étapes au format des exercices, règle du test scellé, budget, jalons, parcours rapide, correction), `GRILLE.md` (62 critères observables avec « Comment le vérifier » et colonne de preuve, pénalités et seuils du contrat ; copie générée `depart/docs/grille.md` pour l'auto-évaluation, qui tient lieu de `06_mes_reponses.md`), `04_indices.md` (l'indice 3 : un exemple sur un autre dataset, un squelette ou une liste de contrôle), `SOUTENANCE.md` (plan, démonstration ; banque de 104 questions 💼 des 21 chapitres mobilisés, générée par `tools/chapters/build_pf.py`, sans les réponses), `exemple/` (cadrage et protocole sur Bike Sharing, UCI, CC BY 4.0, faits vérifiés sur l'archive, aucun résultat). **Choix** : le kit `depart/` est un dépôt modèle généralisé de `cifarprod` (paquet `projet`, configuration et ligne de commande fournies, `evaluate.open_sealed_test` fourni : SHA-256 du découpage lu dans `docs/protocole.md`, seconde ouverture refusée, chaque ouverture notée dans `experiments/test_access.jsonl` avec le commit du tag `protocole`) ; tests de structure verts dès le départ, tests `todo` sautés en ⏳ tant que leurs fonctions manquent (`PF_STRICT=1` les fait échouer) ; les chemins des livrables sont ceux du contrat ; les notebooks du kit appartiennent au dépôt de l'apprenant : setup autonome (sans `wb` ni `mylearn`), le test ne s'ouvre qu'avec `OPEN_TEST = True` ; `start_chapter.py PF` copie `depart/` dans `mon_travail/projet_final/` (un dépôt git imbriqué, exclu par `.git/info/exclude`), sans stubs `mylearn` ni données, journaux ou artefacts. | Contrat `pf.json` (inchangé) ; BIBLE §7, §15, §16, §17 ; `tests/infra/test_final_project.py` ; apprenant simulé de bout en bout (tag, ouverture unique, refus de la seconde). |
 | 2026-11-05 | **Relecture indépendante du projet final (session 79, VPF)** : 172 renvois vérifiés (deux corrigés : 12.28 → 12.26 et 15.28 ; les learning rates et le résultat de B1.17) ; faits de Bike Sharing revérifiés sur l'archive UCI (exacts ; la page annonce 17 389 instances, corrige les saisons), Bike Sharing interdit comme dataset du projet. **Test scellé** : le notebook 03 répète toute l'évaluation sur la validation tant que `OPEN_TEST = False`, n'ouvre le test que si les trois modèles prédisent, ne le rouvre jamais en relance (🔒, `ALLOW_REOPEN` journalisé) ; une ligne effacée du journal du test compte comme un test consulté (−3, vu par `git log -p`) ; le commit de chaque run doit descendre du tag (`git merge-base --is-ancestor`) ; les expériences vérifient le découpage contre le SHA-256 du protocole. Marqueur `data` : un test de données sauté faute de dataset ne fait pas échouer `PF_STRICT=1` (CI). `set_seed` passe en PF.5 ; `summarize_runs` groupe par commande, modèle et config sans graine ; l'indice 3 de PF.10 donne un test qui peut échouer ; `.gitignore` exclut tout `data/` sauf la data card et le découpage. Seconde passe sur les constats de l'apprenant simulé VL (Spambase) : `projet train` journalise sans `save_artifact` ; baselines et modèle notés sur la même validation (`get_scorer`, `best_val`) et entraînés sur les mêmes exemples ; `proba` et métrique principale de probabilités ; `open_sealed_test` commite sa ligne et note `runs_descend_from_tag` ; tag annoté ; `test_predictions.csv` ; 422 sans l'entrée ; `model_params` inconnu refusé ; torch CPU d'abord ; contrôle PF.1 de la grille réécrit ; « test scellé » au glossaire. Contrat inchangé. | Rapports VPF et VL ; kit essayé vide, strict et sur l'implémentation simulée de F1 (répétition, ouverture unique, relance refusée) ; `syllabus.py check`, `pytest tests/infra`. |
 | 2026-11-05 | **Apprenant simulé du projet final (session 79, VL)** : projet complet en FAST_MODE sur Spambase (UCI, CC BY 4.0, 4 601 courriels, archive figée par SHA-256) avec le kit `depart/`, de `start_chapter.py PF` au README et à la model card ; test scellé ouvert une fois ; résultat honnête (MLP F0,5 0,941 [0,918 ; 0,960] contre HistGradientBoosting 0,943, différence appariée −0,001 [−0,019 ; +0,017] : critère non atteint, et dit). 20 constats appliqués par le relecteur : `train` journalise sans `save_artifact` (PF.6 ne dépend plus de PF.11), baselines et modèle sur les mêmes exemples et la même validation, métrique de probabilités possible, clé inconnue de `model_params` refusée, 422 sans l'entrée, `open_sealed_test` commite sa propre ligne de journal, tag annoté et daté ; ce que l'outil ne garantit pas (lire le test sans l'outil) est dit au README et cherché par la grille et P9. | Indépendance : l'apprenant ne voit pas l'exemple avant d'avoir écrit son cadrage. |
+| 2026-11-28 | **Passe pédagogique ouverte (session 80)** : sept audits (`docs/audit_s80/A0.md` … `A6.md`, ≈ 370 propositions), le plan `docs/AMELIORATIONS.md` (invariants, conventions, backlog en huit vagues), l'infrastructure visuelle livrée (`wb.anim`, `wb.widgets`, `docs/VISUELS.md`, démonstrations). **Conventions inscrites dans cette bible** : règle `mon_travail/` des outils de l'apprenant (§7) ; champ `optional` / `optional_why` du contrat, hors du temps des parcours, jamais supprimé (§11) ; 🎨 « Reproduire une figure » (§11) ; structure de fiche : 🎯 en tête, ✋ au moins quatre, image avant la première formule clé, budget de 9 000 mots visibles, feuille de route de 8 lignes, annexes repliées « Pour aller plus loin » et « Si tu lis Glassner », une seule mention du livre dans le corps, coquilles dans `annexes/errata_livre.md`, GIF et widget par chapitre technique (§12) ; partie 0 après le code, mise en bouche, retour d'une prédiction fausse (§12) ; flashcards 15-20 avec cartes « calcule », « image » et tag `entretien` (§12) ; gabarits ✋ et 🎯, 🕰️ « En 2018 : », ⚠️ Piège sans « le livre » (§14). Vérifiées par `tests/infra/test_fiche_conventions.py` sur la liste `CONVERTED` (vide à l'ouverture) et par `syllabus.py check`. Rendu PNG des cartes Mermaid (`tools/mermaid_png.py`) ; palette sémantique `wb.plot.ROLE`. | L'apprenant étudie sans le livre, seul : un cours qui se voit, se manipule et accompagne ; rien n'est supprimé ni renuméroté (AMÉLIORATIONS §1, §2.1). |

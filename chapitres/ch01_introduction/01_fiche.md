@@ -112,6 +112,10 @@ Sans son label, chaque ligne est un **vecteur** de features (0B) : le manchot A 
 
 **Une étape d'entraînement** (la figure 1.8 du livre). Le modèle reçoit les features d'un échantillon et **prédit** un label $\hat{y}$ ; on **compare** avec le vrai label $y$ ; on **corrige** ses réglages internes, ses **paramètres**, pour qu'il se trompe moins la prochaine fois. On résume l'écart entre $\hat{y}$ et $y$ par un seul nombre, la **loss** (*perte*, 0B ; on trouve aussi **erreur** ou **coût**) : 0 quand $\hat{y} = y$, et d'autant plus grand que $\hat{y}$ s'éloigne de $y$. **Entraîner** (*train*) le modèle, c'est répéter ces étapes sur tous les échantillons du **jeu d'entraînement** (*training set*).
 
+![Schéma : La version pour ordinateur : échantillons, features, labels (carte Mermaid rendue en image)](figures/mermaid_la_version_pour_ordinateur_echantillons.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart LR
     X["features de l'échantillon"] --> M["modèle (paramètres)"]
@@ -120,6 +124,8 @@ flowchart LR
     C -- "erreur (loss)" --> U["corriger les paramètres<br/>d'un pas de taille η"]
     U --> M
 ```
+
+</details>
 
 **Le learning rate.** De combien corriger ? Cette taille de pas s'appelle le **learning rate** (*taux d'apprentissage*), noté $\eta$ (0B). Pense au réglage d'une douche :
 - tourner le robinet d'un cran à la fois est sûr, mais on grelotte longtemps ;
@@ -229,11 +235,17 @@ Le vocabulaire :
 - l'**environnement** est tout le reste (l'appartement, les meubles, le chat) ;
 - à chaque pas, l'agent choisit une **action** ; l'environnement change éventuellement d'**état** et renvoie une **récompense** (*reward*) : un nombre, positif si l'action était bonne, négatif si elle était mauvaise.
 
+![Schéma : Apprentissage par renforcement (carte Mermaid rendue en image)](figures/mermaid_apprentissage_par_renforcement.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart LR
     A["agent"] -- "action" --> E["environnement"]
     E -- "récompense + nouvel état" --> A
 ```
+
+</details>
 
 **Différence avec le supervisé** : aucun label ne dit ce qu'il fallait faire ; seulement une évaluation de ce qui a été fait, parfois bien plus tard (une partie gagnée après cent coups). Il faut donc aussi **explorer** : essayer de temps en temps autre chose que ce qui a marché jusqu'ici (1.22). Autres exemples : un programme qui apprend à jouer au go, une voiture autonome, le réglage d'un chauffage selon les réactions des occupants.
 
@@ -310,6 +322,10 @@ En 2018, le deep learning, c'était surtout des réseaux convolutifs pour les im
 
 Où ranger ces systèmes sur la carte du chapitre ? Un LLM est un **modèle génératif** (§1.5) construit par **deep learning** (§1.7), pré-entraîné de façon **auto-supervisée**, puis ajusté avec du supervisé et du **renforcement** ; un modèle de diffusion est lui aussi un générateur profond (Q11, E4).
 
+![Schéma : Panorama 2026 : où en est l'IA ? (carte Mermaid rendue en image)](figures/mermaid_panorama_2026_ou_en_est_l_ia.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
     ML["machine learning : apprendre à partir d'exemples"]
@@ -328,6 +344,8 @@ flowchart TD
     DL -.-> SSL
     DL -.-> RL
 ```
+
+</details>
 
 > ⚖️ **Reconnaissance faciale : une application encadrée** — Le livre cite la reconnaissance des visages sur les réseaux sociaux comme une application parmi d'autres (§1.1.1). En Europe, c'est aujourd'hui l'un des usages les plus encadrés :
 >

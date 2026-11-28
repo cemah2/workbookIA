@@ -171,6 +171,37 @@ def check_tests(quick: bool) -> None:
     report("ok" if proc.returncode == 0 else "fail", f"pytest --impl=ref : {last}")
 
 
+def next_command() -> str:
+    """The command to run next: --init when mylearn is missing, else the chapter in progress read from the
+    learner's journal (mon_travail/suivi/checks.jsonl, written by wb.check), else chapter 0A."""
+    if not (ROOT / "mon_travail" / "mylearn" / "__init__.py").exists():
+        return "python tools/start_chapter.py --init, puis python tools/start_chapter.py 0A"
+    journal = ROOT / "mon_travail" / "suivi" / "checks.jsonl"
+    current = None
+    if journal.exists():
+        try:
+            sys.path.insert(0, str(ROOT / "tools"))
+            import syllabus
+
+            order = [c for c in syllabus.ORDER if not syllabus.is_cp(c) and c != "PF"]
+            ranks = {}
+            for line in journal.read_text(encoding="utf-8").splitlines():
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                chapter = str(entry.get("chapter", ""))
+                if entry.get("status") == "correct" and chapter in order:
+                    ranks[chapter] = order.index(chapter)
+            if ranks:
+                current = max(ranks, key=ranks.get)
+        except Exception:
+            current = None
+    chapter = current or "0A"
+    return f"python tools/start_chapter.py {chapter}" + (" (ton chapitre en cours, d'après ton journal)" if current
+                                                        else "")
+
+
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):  # emoji on Windows consoles and pipes
         sys.stdout.reconfigure(errors="replace")
@@ -187,7 +218,10 @@ def main(argv=None) -> int:
     if results["fail"]:
         print("❌ Corrige les problèmes ci-dessus (voir 00_setup/INSTALL_LOCAL.md).")
         return 1
-    print("✅ Environnement prêt. Ouvre 00_setup/demo.ipynb pour la démonstration.")
+    print("✅ Environnement prêt.")
+    print(f"👉 Prochaine commande : {next_command()}")
+    print("   Première fois ? Le pas à pas du premier jour : 00_setup/JOUR_1.md (la démo 00_setup/demo.ipynb, "
+          "puis 00_setup/hello_ml.ipynb).")
     return 0
 
 

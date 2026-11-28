@@ -329,6 +329,8 @@ def main(argv=None) -> int:
     os.environ["WB_FAST_MODE"] = "0" if args.full else "1"
     # no one moves a slider here: wb.widgets draws its static grids (the outputs kept in the solutions)
     os.environ.setdefault("WB_STATIC_WIDGETS", "1")
+    # nobody at the keyboard either: a cell that acts for the learner (the demo's « Commencer 0A ») only simulates
+    os.environ.setdefault("WB_HEADLESS", "1")
     os.environ.setdefault("WB_ROOT", str(ROOT))
     engine = pick_engine(args.engine)
     runner = run_nbclient if engine == "nbclient" else run_inprocess

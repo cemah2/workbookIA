@@ -262,7 +262,23 @@ def setup(
         plot.set_style()
     if verbose:
         print(environment_report(CONFIG))
+        banner = resume_banner()
+        if banner:
+            print(banner)
     return CONFIG
+
+
+def resume_banner() -> str | None:
+    """The two or three lines « where to resume » read from the learner's log (``wb.progress``), or None when
+    there is no log (the notebooks of ``chapitres/``, the solutions, the tests: nothing to resume)."""
+    try:
+        from wb import progress
+
+        if not progress.is_active():
+            return None
+        return progress.resume_banner()
+    except Exception as exc:  # noqa: BLE001 - a banner never stops the setup
+        return f"ℹ️ bandeau de reprise indisponible ({type(exc).__name__}: {str(exc)[:80]})"
 
 
 def by_mode(fast, full):

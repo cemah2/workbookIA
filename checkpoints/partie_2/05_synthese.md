@@ -12,6 +12,10 @@
 
 ## 1. Carte mentale
 
+![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
   C["Classer (ch. 7)<br/>frontières et seuil<br/>un-contre-tous, un-contre-un<br/>centroïde le plus proche"]
@@ -32,6 +36,8 @@ flowchart TD
   L -->|"la loi de l'effet"| B
   P -.->|"k, λ, le seuil : choisis sur la validation"| R
 ```
+
+</details>
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« trop de features pour trop peu d'exemples : 5 000 gènes mesurés pour 300 patients, le phénomène de Hughes »).
 

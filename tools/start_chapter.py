@@ -25,6 +25,8 @@ What is copied (NEVER overwriting an existing file):
       sections published by Claude (<!-- wb:section ID --> ... <!-- wb:end ID -->)
       are APPENDED to your copy if missing. Your ticks and notes are never touched;
       a section of the dashboard that changed in the model since your copy is reported.
+  templates/README_mon_travail.md         -> mon_travail/README.md (once: « Mon parcours », the page a recruiter
+      reads; its blocks are filled by python tools/progress.py from mon_travail/suivi/checks.jsonl)
 
 A chapter still being generated contains a file EN_COURS.md: its notebook is not
 copied yet (a half-written copy would never be completed, since your files are
@@ -52,10 +54,12 @@ STUBS = ROOT / "templates" / "mylearn_stubs"
 WORK = ROOT / "mon_travail"
 CHAPTER_FILES = ("03_notebook.ipynb", "06_mes_reponses.md")
 CHECKPOINT_FILES = ("02_examen_notebook.ipynb", "04_mes_reponses.md")   # the learner's copies of a checkpoint
+REVISION_NOTEBOOK = "06_revision.ipynb"   # copied too when the checkpoint has one (tools/chapters/build_revision.py)
 PROJECT_STARTER = "depart"   # sub-folder of a mini-project copied for the learner (the solution never is)
 FINAL_PROJECT = "projet_final"   # projets/projet_final/depart -> mon_travail/projet_final (the learner's repository)
 IN_PROGRESS = "EN_COURS.md"   # marker of a chapter that is still being generated
 TRACKERS = ("tableau_de_bord.md", "auto_evaluation.md", "journal.md")
+LEARNER_README = "README_mon_travail.md"   # templates/ -> mon_travail/README.md (« Mon parcours », filled by progress.py)
 SECTION = re.compile(r"<!-- wb:section (\S+) -->.*?<!-- wb:end \1 -->\n?", re.S)
 
 
@@ -260,6 +264,56 @@ def chapter_test_files(chapter_id: str, root: Path = ROOT) -> list[str]:
     return files
 
 
+PLAN_STEPS = 3            # steps of the fiche's « Ordre conseillé » shown by the plan
+PLAN_WIDTH = 110          # characters per line of the plan
+
+
+def chapter_plan(chapter_dir: Path) -> list[str]:
+    """The plan of a chapter in five lines, read from its fiche: title, time, the first steps of the advised order.
+
+    Returns [] when the fiche is missing; a step longer than PLAN_WIDTH characters is cut on a word.
+    """
+    fiche = chapter_dir / "01_fiche.md"
+    if not fiche.exists():
+        return []
+    text = fiche.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    title = next((line.lstrip("# ").strip() for line in lines if line.startswith("# ")), chapter_dir.name)
+    plan = [f"📋 {title}"]
+    time = re.search(r"\*\*Temps total estimé\*\* *\| *([^|]+)\|", text)
+    if time:
+        plan.append(f"   ⏱️ {time.group(1).strip()}")
+    steps = []
+    start = next((i for i, line in enumerate(lines) if line.startswith("**Ordre conseillé")), None)
+    if start is not None:
+        for line in lines[start + 1:]:
+            m = re.match(r"\s*(\d+)\. (.*)", line)
+            if m and len(steps) < PLAN_STEPS:
+                step = re.sub(r"\*\*|`", "", m.group(2)).strip()
+                if len(step) > PLAN_WIDTH:
+                    step = step[:PLAN_WIDTH].rsplit(" ", 1)[0] + "…"
+                steps.append(f"   {m.group(1)}. {step}")
+            elif steps and not m and line.strip():
+                break
+    plan += steps
+    plan.append("   📍 Premier geste : « L'essentiel en 10 lignes » de la fiche, puis le premier exercice du notebook.")
+    return plan[:6]
+
+
+def colab_path(rel: str) -> str:
+    """How to open a file of mon_travail/ from Google Drive (the fallback of the Colab link, AMELIORATIONS A0-10)."""
+    crumbs = " › ".join(["Mon Drive", "workbookIA", *rel.split("/")])
+    return f"{crumbs} → clic droit → Ouvrir avec → Google Colaboratory"
+
+
+def _on_colab() -> bool:
+    try:
+        from wb.core import is_colab
+    except Exception:
+        return False
+    return is_colab()
+
+
 def start_chapter(chapter: str | None, *, root: Path = ROOT, dry_run: bool = False,
                   out=print, force: bool = False) -> int:
     chapters = root / "chapitres"
@@ -288,7 +342,10 @@ def start_chapter(chapter: str | None, *, root: Path = ROOT, dry_run: bool = Fal
             out(f"❌ Le checkpoint {chapter_id} n'existe pas encore dans checkpoints/.")
             out("   Astuce : `git pull` pour récupérer les derniers checkpoints.")
             return 1
-        for name in CHECKPOINT_FILES:
+        names = list(CHECKPOINT_FILES)
+        if (checkpoint_dir / REVISION_NOTEBOOK).exists():      # the cumulative revision (a week after the last chapter)
+            names.insert(0, REVISION_NOTEBOOK)
+        for name in names:
             dst = f"checkpoints/{checkpoint_dir.name}/{name}"
             results.append((f"mon_travail/{dst}", copy_no_overwrite(checkpoint_dir / name, work / dst, dry_run)))
         projects = sorted(d for d in (root / "projets").glob(f"partie_{part}_*") if d.is_dir() and starter_files(d))
@@ -316,6 +373,9 @@ def start_chapter(chapter: str | None, *, root: Path = ROOT, dry_run: bool = Fal
         status = copy_no_overwrite(stubs / rel, work / "mylearn" / rel, dry_run)
         results.append((f"mon_travail/mylearn/{rel}", status))
     results += sync_trackers(root / "suivi", work / "suivi", dry_run)
+    if (root / "templates" / LEARNER_README).exists():   # « Mon parcours »: progression, badges, mini-projects
+        results.append(("mon_travail/README.md",
+                        copy_no_overwrite(root / "templates" / LEARNER_README, work / "README.md", dry_run)))
 
     icons = {"copied": "✅ copié  ", "kept": "🔒 conservé", "missing": "⚠️ absent ",
              "appended": "➕ complété", "later": "⏳ plus tard", "changed": "ℹ️ à revoir"}
@@ -351,6 +411,9 @@ def start_chapter(chapter: str | None, *, root: Path = ROOT, dry_run: bool = Fal
                 "python -m pytest -q")
             return 0
         if checkpoint_dir is not None:
+            if (checkpoint_dir / REVISION_NOTEBOOK).exists():
+                out(f"👉 Une semaine après le dernier chapitre, avant la synthèse : la révision cumulative, "
+                    f"mon_travail/checkpoints/{checkpoint_dir.name}/{REVISION_NOTEBOOK} (20 questions, 40 min)")
             out(f"👉 Lis checkpoints/{checkpoint_dir.name}/README.md : la synthèse d'abord, puis l'examen blanc, dans "
                 f"mon_travail/checkpoints/{checkpoint_dir.name}/ (le notebook et ta copie)")
             for project in projects:
@@ -360,16 +423,24 @@ def start_chapter(chapter: str | None, *, root: Path = ROOT, dry_run: bool = Fal
             out("👉 Teste toute ta librairie : python -m pytest tests/ -q -m mylearn")
             return 0
         folder = find_chapter_dir(chapter_id, chapters).name
+        for line in chapter_plan(chapters / folder):
+            out(line)
         if any(status == "later" for _, status in results):
             out(f"👉 Lis chapitres/{folder}/01_fiche.md et écris tes réponses dans mon_travail/{folder}/06_mes_reponses.md")
         else:
             out(f"👉 Commence par chapitres/{folder}/01_fiche.md (« Ordre conseillé »), puis ta copie "
                 f"mon_travail/{folder}/03_notebook.ipynb")
+            if _on_colab():
+                out(f"   Sur Colab, ta copie s'ouvre depuis Google Drive : {colab_path(f'mon_travail/{folder}/03_notebook.ipynb')}")
+                out("   (pas par le badge « Open in Colab », qui ouvre la version du dépôt, non enregistrée)")
         tests = chapter_test_files(chapter_id, root)
         if tests:
             out(f"👉 Teste ton code du chapitre : python -m pytest {' '.join(tests)} -q")
             return 0
     out("👉 Teste toute ta librairie : python -m pytest tests/ -q -m mylearn")
+    if chapter_id is None:
+        out("👉 Ta progression (tableau de bord coché, progression.svg, badges, mon_travail/README.md) : "
+            "python tools/progress.py, après quelques exercices vérifiés dans ta copie d'un notebook")
     return 0
 
 

@@ -12,6 +12,10 @@
 
 ## 1. Carte mentale
 
+![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
   D["Données (ch. 1)<br/>échantillons, features, labels<br/>entraînement et test"]
@@ -34,6 +38,8 @@ flowchart TD
   Q -->|"juger le modèle entraîné"| L
   D -->|"le modèle apprend sur l'entraînement"| L
 ```
+
+</details>
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« la precision, c'est la règle de Bayes avec la prévalence comme prior »).
 

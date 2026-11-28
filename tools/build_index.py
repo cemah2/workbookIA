@@ -55,6 +55,7 @@ ROOT = syllabus.ROOT
 OUTPUT = "annexes/index_notions.md"
 GLOSSARY = "annexes/glossaire.md"
 MAX_EXERCISES = 10              # exercises listed per entry (the count of the others follows)
+MODE_D_EMPLOI = ("> **Mode d'emploi (3 lignes).** Cet index se **cherche**, il ne se lit pas : Ctrl+F (⌘F) sur le mot, en français ou en anglais. Tu cherches *où c'est enseigné et exercé* : tu es au bon endroit (section de la fiche, exercices) ; tu cherches *ce que ça veut dire* : le [glossaire](glossaire.md) ; *la formule* : le [formulaire](formulaire.md). Les cartes Anki d'une notion portent le tag `dlwb::chXX` du chapitre qui l'enseigne.")   # the three lines of use at the top (A0-35)
 MAX_TAUGHT = 3                  # chapters listed as « enseignée » (the others go to « approfondie »)
 MAX_SAID = 100                  # a notion named by more statements is only looked for in its own chapters
 MAX_GROUP = 12                  # entries listed by the cross-reference of a head word (« attention → voir … »)
@@ -698,6 +699,8 @@ def build_index(chapters: dict, root: Path = ROOT) -> str:
     n_entries, n_cross = len(entries), len(cross)
     head = [
         "# Index des notions",
+        "",
+        MODE_D_EMPLOI,
         "",
         "> **Généré** par `python tools/syllabus.py build` (`tools/build_index.py`) à partir du glossaire "
         "(`annexes/glossaire.md`), du contrat de chaque chapitre (`docs/syllabus/data/*.json` : notions enseignées, "

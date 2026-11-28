@@ -1,0 +1,292 @@
+"""Tests of wb.progress: the learner's log (written only in mon_travail/), the hint escalation, the banner."""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+import wb
+from wb import checker as C
+
+progress = sys.modules["wb.progress"]
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _reset():
+    progress._attempts.clear()
+    progress._streak.clear()
+    progress._seeded.clear()
+    progress._correct_chapters.clear()
+    progress._log_cache.update(path=None, mtime=None, rows=[])
+    progress.set_root(None)
+
+
+@pytest.fixture
+def forced_log(tmp_path, monkeypatch):
+    """The log forced to a file of tmp_path (WB_CHECKS_LOG), counters reset."""
+    path = tmp_path / "checks.jsonl"
+    monkeypatch.setenv("WB_CHECKS_LOG", str(path))
+    _reset()
+    yield path
+    _reset()
+
+
+@pytest.fixture
+def no_log(monkeypatch):
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    _reset()
+    yield
+    _reset()
+
+
+def _entries():
+    """Three answers recorded in this process (RECORDED), so that wb.check finds them."""
+    C.RECORDED.clear()
+    C.record("18.98a", 0.5, decimals=2, why="calculer un delta de sortie")   # ids absent from answers.json
+    C.record("18.99", 3)
+    C.record("18.97", True)
+    yield
+    C.RECORDED.clear()
+
+
+answers = pytest.fixture(_entries)
+
+
+# ---------------------------------------------------------------- where the log goes
+def test_ids():
+    assert progress.base_id("18.4a") == "18.4"
+    assert progress.base_id("0A.Q3") == "0A.Q3"
+    assert progress.base_id("15.17h") == "15.17"
+    assert progress.chapter_of("CP1.6a") == "CP1"
+    assert progress.chapter_of("demo.1") == "demo"
+
+
+def test_env_variable_forces_or_disables_the_log(tmp_path, monkeypatch):
+    monkeypatch.setenv("WB_CHECKS_LOG", str(tmp_path / "x.jsonl"))
+    assert progress.log_path() == tmp_path / "x.jsonl"
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    assert progress.log_path() is None and not progress.is_active()
+
+
+def _fake_repo(tmp_path):
+    (tmp_path / "src" / "wb").mkdir(parents=True)
+    (tmp_path / "src" / "wb" / "__init__.py").write_text("")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "chapitres" / "ch18_backprop").mkdir(parents=True)
+    (tmp_path / "mon_travail" / "ch18_backprop").mkdir(parents=True)
+    return tmp_path
+
+
+def test_silent_from_the_repository_outside_mon_travail(tmp_path, monkeypatch):
+    repo = _fake_repo(tmp_path)
+    monkeypatch.delenv("WB_CHECKS_LOG", raising=False)
+    monkeypatch.setenv("WB_ROOT", str(repo))
+    monkeypatch.setattr(wb.core, "is_colab", lambda: False)
+    _reset()
+    monkeypatch.chdir(repo / "mon_travail" / "ch18_backprop")
+    assert progress.log_path() is None, "no mon_travail/suivi yet: silent"
+    (repo / "mon_travail" / "suivi").mkdir()
+    assert progress.log_path() == repo / "mon_travail" / "suivi" / "checks.jsonl"
+    monkeypatch.chdir(repo / "chapitres" / "ch18_backprop")
+    assert progress.log_path() is None, "the notebook of chapitres/ never writes the log"
+    monkeypatch.chdir(repo)
+    assert progress.log_path() is None, "the tests and the tools run from the root: silent"
+    monkeypatch.chdir(tmp_path.parent)
+    assert progress.log_path() == repo / "mon_travail" / "suivi" / "checks.jsonl", "outside the repository (Colab)"
+    monkeypatch.chdir(repo / "chapitres" / "ch18_backprop")
+    monkeypatch.setattr(wb.core, "is_colab", lambda: True)
+    assert progress.log_path() is not None, "on Colab the learner's notebook runs from /content"
+    _reset()
+
+
+def test_check_writes_nothing_when_the_log_is_off(no_log, answers, capsys):
+    wb.check("18.99", 3)
+    assert "✅" in capsys.readouterr().out
+    assert progress.read_log() == []
+
+
+# ---------------------------------------------------------------- the rows
+def test_check_logs_status_and_never_the_value(forced_log, answers, capsys):
+    wb.check("18.99", 4)
+    wb.check("18.99", 3)
+    wb.check("18.97", ...)
+    wb.check("18.97", "maybe")          # a wrong type is a failed attempt
+    rows = [json.loads(line) for line in forced_log.read_text(encoding="utf-8").splitlines()]
+    assert [r["status"] for r in rows] == ["wrong", "correct", "pending", "wrong"]
+    assert [r["attempt"] for r in rows] == [1, 2, 0, 1]
+    assert all(set(r) == {"id", "status", "t", "chapter", "attempt"} for r in rows)
+    assert all(r["chapter"] == "18" for r in rows)
+    text = forced_log.read_text(encoding="utf-8")
+    assert "hash" not in text and "maybe" not in text and "Bravo" not in text
+    assert "Premier ✅ du ch. 18" in capsys.readouterr().out
+
+
+def test_nbtools_verdicts_are_logged(forced_log, capsys):
+    from wb.nbtools import checked, refuses, same, verdict
+
+    verdict("21.6", True, "ok", "ko")
+    same("21.7", "f", [1.0, 2.0], [1.0, 2.5])
+    with checked("21.8"):
+        raise ValueError("operands could not be broadcast together")
+    refuses("21.9", "g", lambda: None)
+    statuses = [r["status"] for r in progress.read_log()]
+    assert statuses == ["correct", "wrong", "wrong", "wrong"]
+    out = capsys.readouterr().out
+    assert "annexes/erreurs_frequentes.md#python-et-numpy" in out
+
+
+def test_attempt_logs_pending(forced_log, capsys):
+    with wb.attempt("18.12"):
+        raise NotImplementedError
+    assert [r["status"] for r in progress.read_log()] == ["pending"]
+
+
+# ---------------------------------------------------------------- escalation
+def test_second_and_fourth_wrong_in_a_row_point_to_the_hints(forced_log, answers, capsys):
+    outs = []
+    for value in (1, 2, 4, 5, 6):
+        wb.check("18.99", value)
+        outs.append(capsys.readouterr().out)
+    assert "indice" not in outs[0]
+    assert "indice 1 de 18.99" in outs[1] and "chapitres/ch18_backprop/04_indices.md" in outs[1]
+    assert "indice" not in outs[2]
+    assert "indice 2 de 18.99" in outs[3] and "P8" in outs[3]
+    assert "indice" not in outs[4]
+    wb.check("18.99", 3)
+    out = capsys.readouterr().out
+    assert "✅" in out and "6ᵉ essai" in out and "journal" in out
+
+
+def test_streak_survives_a_restart_of_the_kernel(forced_log, answers, capsys):
+    wb.check("18.99", 1)
+    _reset()                                   # a new kernel reads the log
+    wb.check("18.99", 2)
+    assert "indice 1" in capsys.readouterr().out
+
+
+def test_hint_never_names_the_answer_and_cp_has_no_hint_file(forced_log, capsys):
+    C.RECORDED.clear()
+    C.record("CP1.99", 7)              # an id absent from answers.json
+    capsys.readouterr()
+    wb.check("CP1.99", 1)
+    wb.check("CP1.99", 2)
+    out = capsys.readouterr().out
+    assert "Deux ❌" in out and "04_indices" not in out and "7" not in out
+    C.RECORDED.clear()
+
+
+def test_why_is_printed_after_a_success_and_stored_in_clear(answers, no_log, capsys):
+    wb.check("18.98a", 0.5)
+    assert "Ce que tu viens de prouver : tu sais calculer un delta de sortie." in capsys.readouterr().out
+    assert C.RECORDED["18.98a"]["why"] == "calculer un delta de sortie"
+    with pytest.raises(ValueError):
+        C.make_entry("x.1", 3, why="ok")
+
+
+def test_pending_of_a_paper_exercise_says_where_the_answer_comes_from(no_log, capsys):
+    wb.check("0B.3a", ...)
+    out = capsys.readouterr().out
+    assert "Réponse papier" in out and "mon_travail/ch00b_maths/06_mes_reponses.md" in out
+    wb.check("18.12a", ...)
+    assert "Réponse papier" not in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- banner and reports
+def _write_log(path, rows):
+    with path.open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(row) + "\n")
+
+
+def test_resume_banner_and_progress(forced_log, capsys):
+    answers = progress.verifiable("18")
+    q1 = answers["18.Q1"]
+    rows = [{"id": a, "status": "correct", "t": "2026-11-26T10:00:00", "chapter": "18", "attempt": 1} for a in q1]
+    rows.append({"id": "18.9", "status": "wrong", "t": "2026-11-26T10:30:00", "chapter": "18", "attempt": 1})
+    rows.append({"id": "18.9", "status": "wrong", "t": "2026-11-26T10:31:00", "chapter": "18", "attempt": 2})
+    rows.append({"event": "anki", "t": "2026-11-25T09:00:00", "chapter": "18"})
+    _write_log(forced_log, rows)
+    banner = progress.resume_banner()
+    assert "2026-11-26" in banner and f"ch. 18 : 1/{len(answers)} ✅" in banner
+    assert "Prochain : 18.Q2" in banner
+    assert "Dernier ❌ : 18.9 → indice 1 (chapitres/ch18_backprop/04_indices.md)" in banner
+    assert "Anki : il y a" in banner
+    assert wb.core.resume_banner() == banner
+    counts = progress.progress()
+    out = capsys.readouterr().out
+    assert counts["chapter"] == {"id": "18", "done": 1, "total": len(answers), "correct": len(q1), "wrong": 1,
+                                 "pending": 0}
+    assert "📊" in out and "Prochain : 18.Q2" in out
+    report = progress.chapter_report("18")
+    out = capsys.readouterr().out
+    assert report["done"] == 1 and "🧠 1/" in out and "Bilan du ch. 18" in out and "Objectif du chapitre" in out
+
+
+def test_banner_is_none_without_log(no_log):
+    assert progress.resume_banner() is None and wb.core.resume_banner() is None
+
+
+def test_anki_done_and_recall_question(forced_log, capsys):
+    wb.anki_done("18")
+    rows = progress.read_log()
+    assert rows[-1]["event"] == "anki" and rows[-1]["chapter"] == "18"
+    chapter, question, answer = progress.recall_question("18", seed=1)
+    assert chapter == "18" and question and answer and "<b>" not in answer
+    assert progress.recall_question("CP1", seed=1)[0] in ("1", "2", "3", "4", "5", "6")
+
+
+def test_journal_writes_the_entry_of_the_day_once(forced_log, capsys):
+    journal = forced_log.parent / "journal.md"
+    journal.write_text("# Journal\n\n## Mes séances\n\n<!-- Nouvelle entrée ci-dessous, la plus récente en haut -->\n",
+                       encoding="utf-8")
+    _write_log(forced_log, [{"id": "18.4a", "status": "correct", "t": progress._now(), "chapter": "18", "attempt": 1}])
+    question = wb.journal()
+    assert question
+    text = journal.read_text(encoding="utf-8")
+    assert text.count("### ") == 1 and "Rappel du jour" in text and "18.4" in text
+    wb.journal()
+    assert journal.read_text(encoding="utf-8").count("### ") == 1
+    out = capsys.readouterr().out
+    assert "flashcard du ch. 18" in out
+    progress.recall_answer()
+    assert "Réponse de la carte" in capsys.readouterr().out
+
+
+def test_time_spent_counts_sessions():
+    import datetime as dt
+
+    rows = [{"t": "2026-11-26T10:00:00"}, {"t": "2026-11-26T10:40:00"}, {"t": "2026-11-26T15:00:00"}]
+    assert progress.sessions(rows) == [(dt.datetime(2026, 11, 26, 10), dt.datetime(2026, 11, 26, 10)),
+                                       (dt.datetime(2026, 11, 26, 10, 40), dt.datetime(2026, 11, 26, 10, 40)),
+                                       (dt.datetime(2026, 11, 26, 15), dt.datetime(2026, 11, 26, 15))]
+    rows = [{"t": "2026-11-26T10:00:00"}, {"t": "2026-11-26T10:20:00"}, {"t": "2026-11-26T10:30:00"}]
+    assert progress.fmt_delta(progress.time_spent(rows)) == "32 min"
+
+
+def test_run_pytest_group_prints_the_test_progress(forced_log, capsys, tmp_path):
+    from wb.nbtools import run_pytest_group
+
+    test_file = tmp_path / "test_fake_group.py"
+    test_file.write_text("def test_a(): pass\ndef test_b(): assert False, 'expected b'\n", encoding="utf-8")
+    conftest = tmp_path / "conftest.py"
+    conftest.write_text("", encoding="utf-8")
+    run_pytest_group(test_file, root=tmp_path, args=["-p", "no:cacheprovider"])
+    out = capsys.readouterr().out
+    assert "📈 1/2 tests passent." in out
+    test_file.write_text("def test_a(): pass\ndef test_b(): pass\n", encoding="utf-8")
+    run_pytest_group(test_file, root=tmp_path)
+    out = capsys.readouterr().out
+    assert "tests passent" not in out                   # all green: pytest's summary says it
+    events = [r for r in progress.read_log() if r.get("event") == "tests"]
+    assert [e["passed"] for e in events] == [1, 2]
+
+
+def test_error_anchor():
+    from wb.nbtools import error_anchor
+
+    assert error_anchor(ValueError("operands could not be broadcast together")) == "python-et-numpy"
+    assert error_anchor(RuntimeError("Expected all tensors to be on the same device")) == "pytorch"
+    assert error_anchor(KeyError("species")) == "pandas"
+    assert error_anchor(Exception("something else entirely")) is None

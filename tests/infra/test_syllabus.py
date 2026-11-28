@@ -53,6 +53,83 @@ def test_check_refuses_a_mini_project_function_that_a_track_does_not_write(chapt
     assert any(p.startswith("MP1 requires metrics.not_a_function") and "no exercise" in p for p in problems), problems
 
 
+def test_optional_exercises_count_for_no_time_and_stay_listed(chapters):
+    """AMÉLIORATIONS §2.2: an optional exercise leaves the study time of every track, keeps its place in the
+    lists with the suffix « (facultatif) » (SYLLABUS, PARCOURS, dashboard), and is never removed."""
+    import copy
+
+    chs = copy.deepcopy(chapters)
+    ex = next(e for e in chs["9"]["exercises"] if e["type"] == "🔬" and not e.get("gpu"))
+    before = {k: syllabus.track_totals(chapters)[k]["total"] for k in ("complet",) + syllabus.TRACKS}
+    minutes_before = syllabus.minutes_of(chapters["9"])["total"]
+    ex["optional"], ex["optional_why"] = True, "expérience hors du besoin du MP2"
+    assert syllabus.validate(chs, check_stubs=False) == []
+    assert syllabus.minutes_of(chs["9"])["total"] == minutes_before - ex["minutes"]
+    after = syllabus.track_totals(chs)
+    for key in ("complet",) + syllabus.TRACKS:
+        if key == "complet" or key in ex["tracks"]:
+            assert after[key]["total"] == before[key] - ex["minutes"], key
+        else:
+            assert after[key]["total"] == before[key], key
+        assert after[key]["n"] == syllabus.track_totals(chapters)[key]["n"]       # still listed
+    plan = syllabus.track_plan(chs, "complet")["9"]
+    assert ex["id"] in plan["ids"]
+    shown = f"{ex['id']} | 🔬 | {ex['title']} (facultatif) |"
+    assert shown in syllabus.build_syllabus(chs), f"expected « {shown} » in the SYLLABUS"
+    assert f"{ex['id']} (facultatif)" in syllabus.build_parcours(chs)
+    assert f"- [ ] {ex['id']} 🔬 {ex['title']} (facultatif) " in syllabus.build_dashboard(chs)
+    assert "**Facultatif**" in syllabus.build_syllabus(chs)                      # the legend of the conventions
+
+
+def test_check_refuses_an_optional_exercise_that_others_depend_on(chapters):
+    """`optional` is a boolean with a one-line `optional_why`; a code prerequisite of a required exercise, a
+    function a mini-project calls and a checkpoint item cannot be optional."""
+    import copy
+
+    chs = copy.deepcopy(chapters)
+    exercises = {e["id"]: e for ch in chs.values() for e in ch["exercises"]}
+    all_ids = {e["id"]: cid for cid, ch in chs.items() for e in ch["exercises"]}
+    # the field itself
+    ex = exercises["9.1"]
+    ex["optional"] = "oui"
+    errors, _ = syllabus.validate_chapter(chs["9"], all_ids)
+    assert any(e.startswith("9.1:") and "boolean" in e for e in errors), errors
+    ex["optional"] = True
+    errors, _ = syllabus.validate_chapter(chs["9"], all_ids)
+    assert any(e.startswith("9.1:") and "optional_why" in e for e in errors), errors
+    ex["optional_why"] = "une raison"
+    ex["title"] += " (facultatif)"
+    errors, _ = syllabus.validate_chapter(chs["9"], all_ids)
+    assert any(e.startswith("9.1:") and "(facultatif)" in e for e in errors), errors
+    # a code prerequisite of a required exercise: 3.16 (metrics) is reused by notebook exercises of ch. 3
+    chs = copy.deepcopy(chapters)
+    exercises = {e["id"]: e for ch in chs.values() for e in ch["exercises"]}
+    exercises["3.16"].update(optional=True, optional_why="essai")
+    dependents = [e["id"] for e in exercises.values() if "3.16" in e["prereq"] and e["file"] == "03"]
+    assert dependents, "the test needs an exercise whose code prerequisite is 3.16"
+    problems = syllabus.validate(chs, check_stubs=False)
+    assert any(p.startswith(f"{dependents[0]}:") and "3.16 is optional" in p for p in problems), problems
+    # a function called by a mini-project (MP1 calls 3.28's calibration_curve)
+    chs = copy.deepcopy(chapters)
+    exercises = {e["id"]: e for ch in chs.values() for e in ch["exercises"]}
+    exercises["3.28"].update(optional=True, optional_why="essai")
+    problems = syllabus.validate(chs, check_stubs=False)
+    assert any(p.startswith("MP1 requires metrics.calibration_curve") and "optional" in p for p in problems), problems
+    # a checkpoint item
+    chs = copy.deepcopy(chapters)
+    chs["CP1"]["exercises"][0].update(optional=True, optional_why="essai")
+    errors, _ = syllabus.validate_chapter(chs["CP1"], all_ids)
+    assert any("cannot be optional" in e for e in errors), errors
+
+
+def test_fiche_words_counts_the_visible_words_apart_from_the_folded_ones():
+    """The reading time and the budget of 9 000 words count the words outside the <details> blocks."""
+    text = ("un deux trois\n\n<details><summary>📚 Pour aller plus loin</summary>\n\nquatre cinq\n\n</details>\n"
+            "six\n<details>\nsept huit neuf dix\n</details>")
+    assert syllabus.fiche_words(text) == {"visible": 4, "folded": 14, "total": 18}   # tags count, as wc -w
+    assert syllabus.fiche_words("rien de replié") == {"visible": 3, "folded": 0, "total": 3}
+
+
 def test_mylearn_owners_reads_every_format_of_the_field():
     fake = {"X": {"exercises": [
         {"id": "X.1", "mylearn": "metrics.py:accuracy,precision"},
@@ -68,8 +145,8 @@ def test_mylearn_owners_reads_every_format_of_the_field():
 
 def test_reading_time_of_a_published_sheet_follows_its_length(chapters):
     ch3, ch12 = chapters["3"], chapters["12"]
-    words = len((ROOT / "chapitres" / ch3["dir"] / "01_fiche.md").read_text(encoding="utf-8").split())
-    assert syllabus.fiche_minutes(ch3) == 5 * round(words / syllabus.FICHE_WORDS_PER_MINUTE / 5)
+    words = syllabus.fiche_words((ROOT / "chapitres" / ch3["dir"] / "01_fiche.md").read_text(encoding="utf-8"))
+    assert syllabus.fiche_minutes(ch3) == 5 * round(words["visible"] / syllabus.FICHE_WORDS_PER_MINUTE / 5)
     assert syllabus.reading_minutes(ch3) == (ch3["reading_minutes"] - syllabus.FICHE_MINUTES
                                              + syllabus.fiche_minutes(ch3))
     if not syllabus.published(ch12):                      # a sheet not written yet keeps the estimate

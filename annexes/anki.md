@@ -1,6 +1,6 @@
 # Réviser avec Anki : importer les flashcards du workbook
 
-Chaque chapitre publié a son fichier `flashcards.csv` (15 à 30 cartes, BIBLE §12). L'outil `tools/export_flashcards.py` les rassemble en **un seul deck** pour [Anki](https://apps.ankiweb.net/), rangé en **sous-paquets** par partie et par chapitre :
+Chaque chapitre publié a son fichier `flashcards.csv` (15 à 30 cartes, BIBLE §12 ; les chapitres repris par la passe pédagogique de 2026 en ont 15 à 20, dont des cartes « calcule », des cartes image et des cartes d'entretien). L'outil `tools/export_flashcards.py` les rassemble en **un seul deck** pour [Anki](https://apps.ankiweb.net/), rangé en **sous-paquets** par partie et par chapitre :
 
 ```
 Deep Learning Workbook
@@ -28,6 +28,9 @@ Dans un terminal, à la racine du dépôt. Sur Colab, une cellule `!python /cont
 | `python tools/export_flashcards.py --chapter 18` | `dlwb_anki_ch18_backprop.csv` : les cartes d'un chapitre | à la fin de chaque chapitre (routine conseillée) |
 | `python tools/export_flashcards.py` | `dlwb_anki.csv` : toutes les cartes | pour rattraper plusieurs chapitres, ou sur un nouvel ordinateur |
 | `python tools/export_flashcards.py --apkg` | `dlwb_anki.apkg` : un paquet Anki (toutes les cartes, ou un chapitre avec `--chapter`) | si tu préfères un double-clic à la fenêtre d'import |
+| `python tools/export_flashcards.py --tag entretien` | `dlwb_anki_entretien.csv` : les cartes d'entretien de tous les chapitres (recto : la question du recruteur ; verso : la réponse en 60 secondes) | avant un entretien, ou pour réviser l'oral à part |
+| `python tools/export_flashcards.py --due` | `dlwb_anki_rappels.csv` : le paquet **Rappels** (section 5) | à la fin de chaque chapitre |
+| `python tools/export_flashcards.py --checkpoint 1` | `dlwb_anki_synthese_partie_1.csv` : le paquet de synthèse d'une partie (section 5) | avant l'examen blanc |
 | `python tools/export_flashcards.py --check` | aucun : vérifie seulement les fichiers | après une mise à jour du dépôt |
 
 Le CSV d'un chapitre et le CSV global rangent une même carte dans **le même sous-paquet** : tu peux importer chapitre par chapitre, puis le deck global, sans rien déplacer.
@@ -65,11 +68,26 @@ Une réimportation d'un `.apkg` plus récent met à jour les cartes déjà prés
 - **Sur iPhone (AnkiMobile)** : ouvre le fichier depuis l'app **Fichiers**, puis « Ouvrir avec » AnkiMobile.
 - **Importe sur un seul appareil**, puis synchronise : un même CSV importé sur l'ordinateur **et** sur le téléphone donne des doublons à la synchronisation (ses cartes n'ont pas d'identifiant fixe, contrairement à celles du `.apkg`).
 
+### Les cartes image
+
+Certaines cartes montrent une figure du chapitre (recto : l'image sans sa légende et une question ; verso : le diagnostic). Dans le CSV, l'image est référencée par son nom de fichier (`ch18_backprop__anki_graphe.png`), et l'outil copie les fichiers dans `exports/media/`. Anki ne lit pas d'image depuis un chemin : il faut **copier le contenu de `exports/media/` dans le dossier `collection.media` de ton profil** (*Outils > Vérifier les médias* indique son emplacement ; sur Windows `%APPDATA%\Anki2\<profil>\collection.media`, sur macOS `~/Library/Application Support/Anki2/<profil>/collection.media`, sur Linux `~/.local/share/Anki2/<profil>/collection.media`), une fois, avant ou après l'import. Avec `--apkg`, rien à faire : le paquet emporte les images.
+
 ## 5. Réviser au fil du parcours
 
 - **Un chapitre à la fois** : clique sur le sous-paquet du chapitre que tu étudies (par exemple *Ch. 18 Rétropropagation*). Un clic sur *Partie IV* révise toute la partie, un clic sur *Deep Learning Workbook* tout ce que tu as importé.
 - **Chaque jour** : fais tes révisions sur le paquet racine *Deep Learning Workbook* : Anki mélange les chapitres et te présente les cartes dues, ce qui entretient les chapitres anciens (la répétition espacée, c'est ce qui rend les flashcards rentables).
-- **Nouvelles cartes par jour** : dans les options du paquet racine (roue dentée > *Options*), règle « Nouvelles cartes/jour » vers 20 : un chapitre (≈ 25 cartes) entre en un ou deux jours.
+- **Nouvelles cartes par jour** : dans les options du paquet racine (roue dentée > *Options*), règle « Nouvelles cartes/jour » vers 20 : un chapitre (15 à 25 cartes) entre en un ou deux jours.
+- **Le paquet Rappels (`--due`)** : Anki espace les révisions, mais ne choisit pas *quoi* rappeler quand un chapitre se termine. `python tools/export_flashcards.py --due` relit ton journal `mon_travail/suivi/checks.jsonl` (écrit par `wb.check`), trouve le chapitre le plus avancé N, et réunit les **cartes clés** (les cinq premières du fichier, ou celles taguées `dlwb::cle`) des chapitres N − 1, N − 3 et N − 7 dans le sous-paquet *Rappels::après ch. N* (tag `dlwb::rappel::chN`). Les chapitres que tu n'as pas encore commencés en sont exclus. Sans journal, `--due 9` fait la même chose pour « je viens de finir le ch. 9 ». Révise ce paquet le jour même, puis laisse Anki l'espacer : ce sont les cartes que les rappels 🔁 des chapitres suivants visent déjà.
+- **Le paquet de synthèse (`--checkpoint N`)** : avant l'examen blanc de la partie N, un seul paquet *Partie N::Synthèse* : les cartes de comparaison entre chapitres du checkpoint (`checkpoints/partie_N/flashcards_synthese.csv`, quand il existe) et les cartes clés de chaque chapitre de la partie (tag `dlwb::synthese::cpN`). À réviser la semaine de l'examen, avec le notebook `06_revision.ipynb` du checkpoint.
+- **L'oral (`--tag entretien`)** : les cartes taguées `dlwb::entretien` ont pour recto une question de recruteur et pour verso la réponse en 60 secondes ; révise-les à voix haute, sans retourner la carte avant d'avoir parlé.
+
+### Le contrat Anki du workbook
+
+1. **Dix minutes par jour**, sur le paquet racine, de préférence avant la séance (le rappel prépare le travail) ; 20 nouvelles cartes par jour au plus.
+2. **À la fin d'un chapitre** : `--chapter N` (ses cartes), puis `--due` (les rappels), le même jour. **Avant un checkpoint** : `--checkpoint N`.
+3. **Une carte qu'on relit sans la récupérer n'apprend rien** : marque-la « À revoir » honnêtement ; si un verso est trop long pour être récupéré, coupe-le en deux cartes dans ta collection (le dépôt ramène peu à peu les versos à 25 mots).
+4. **Quand tu décroches** (une semaine ou plus sans réviser) : ne supprime rien et ne remets pas les compteurs à zéro. Suspends les sous-paquets des chapitres que tu ne reprendras pas tout de suite (section 6), garde le paquet racine, et reprends avec 10 minutes par jour : Anki réduit les intervalles tout seul. Le bandeau de reprise de `wb.setup()` t'affiche « Anki : il y a N jours » si tu notes tes révisions avec `wb.anki_done()`.
+5. **Les cartes ne remplacent ni les exercices ni le journal** : elles entretiennent ce que les exercices ont construit.
 
 ## 6. Suspendre les chapitres pas encore étudiés
 

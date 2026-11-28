@@ -1,5 +1,7 @@
 # Glossaire français ↔ anglais
 
+> **Mode d'emploi (3 lignes).** Ce glossaire se **cherche**, il ne se lit pas : Ctrl+F (⌘F) sur le mot, en français ou en anglais. Tu cherches *ce que ça veut dire* : tu es au bon endroit ; tu cherches *où c'est enseigné et exercé* : [`index_notions.md`](index_notions.md) ; *la formule* : [`formulaire.md`](formulaire.md). La carte Anki d'un terme porte le tag `dlwb::chXX` de son chapitre (colonne Ch.).
+
 Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage professionnel. Dans le chapitre qui définit un terme, à sa première occurrence, il est écrit « terme retenu (*autre langue*) » ; ensuite, et dans les autres chapitres, seul le terme retenu est employé, sans glose. Chaque nouveau terme d'un chapitre est ajouté ici.
 
 **Colonne « Retenu »** : le terme utilisé dans le workbook. **Ch.** : chapitre où il est introduit (complété au fil de la génération).

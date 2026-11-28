@@ -237,3 +237,294 @@ def test_run_all_notebooks_runs_the_demo_in_static_mode(monkeypatch, tmp_path):
     outputs = [o for c in nb["cells"] for o in c.get("outputs", [])]
     assert sum("image/png" in o.get("data", {}) for o in outputs) == 3
     assert not [o for o in outputs if o["output_type"] == "stream" and o["name"] == "stderr"]
+
+
+# ============================================================================ the five shared bricks (V1c)
+# docs/AMELIORATIONS.md §2.7: lr_explorer, decoding_explorer, threshold_explorer, fit_explorer,
+# histogram_by_layer. Each one: a static grid without error (one figure, no leak), deterministic bytes, one
+# setting drawn in less than two seconds, and live controls that redraw and close their figures.
+import io  # noqa: E402
+import time  # noqa: E402
+
+LOGITS = np.array([3.0, 2.2, 1.5, 1.0, 0.4, 0.0, -0.5, -1.0, -1.5, -2.0])
+VOCAB = ["chat", "chien", "oiseau", "poisson", "cheval", "vache", "souris", "lion", "ours", "loup"]
+BRIQUES_NB = ROOT / "docs" / "visuels_demo" / "demo_briques.ipynb"
+
+
+def _moons():
+    from sklearn.datasets import make_moons
+
+    return make_moons(200, noise=0.3, random_state=0)
+
+
+def _tempo(seed, n=30):
+    rng = np.random.default_rng(seed)
+    x = np.sort(rng.uniform(0, 1, n))
+    return x, np.sin(2 * np.pi * x) + 0.3 * rng.normal(size=n)
+
+
+def _knn():
+    from sklearn.neighbors import KNeighborsClassifier
+
+    return KNeighborsClassifier(n_neighbors=15)
+
+
+def _ridge():
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+    return make_pipeline(PolynomialFeatures(degree=3), StandardScaler(), Ridge(alpha=1e-3))
+
+
+def _png(fig) -> bytes:
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=60, metadata={"Software": None})
+    return buf.getvalue()
+
+
+BRICKS = {
+    "lr_1d": lambda: wbw.lr_explorer("1d"),
+    "lr_2d": lambda: wbw.lr_explorer("2d"),
+    "decoding": lambda: wbw.decoding_explorer(LOGITS, VOCAB),
+    "threshold": lambda: wbw.threshold_explorer(),
+    "fit": lambda: wbw.fit_explorer(_knn(), *_moons(), n_neighbors=(1, 101, 2)),
+    "histogram": lambda: wbw.histogram_by_layer(grid=[0.5, 2.0]),
+}
+
+ONE_SETTING = {
+    "lr_1d": lambda: wbw.lr_explorer("1d", grid=[0.3]),
+    "lr_2d": lambda: wbw.lr_explorer("2d", grid=[0.03]),
+    "decoding": lambda: wbw.decoding_explorer(LOGITS, VOCAB, grid={"T": [1.0]}),
+    "threshold": lambda: wbw.threshold_explorer(grid={"t": [1.0]}),
+    "fit": lambda: wbw.fit_explorer(_knn(), *_moons(), grid={"n_neighbors": [15]}, n_neighbors=(1, 101, 2)),
+    "histogram": lambda: wbw.histogram_by_layer(grid=[1.0]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(BRICKS))
+def test_brick_static_grid_draws_one_figure_without_error(name):
+    plt.close("all")
+    fig = BRICKS[name]()
+    assert fig is not None and fig.axes, f"{name}: expected a figure with panels"
+    assert plt.get_fignums() == [fig.number], f"{name}: expected exactly one open figure (no leak)"
+    assert fig._suptitle is not None and fig._suptitle.get_text(), f"{name}: expected a title that says what to look at"
+
+
+@pytest.mark.parametrize("name", sorted(BRICKS))
+def test_brick_static_grid_is_deterministic(name):
+    first, second = _png(BRICKS[name]()), _png(BRICKS[name]())
+    plt.close("all")
+    assert first == second, f"{name}: two static renders must give the same bytes (seeded draws, no clock)"
+
+
+@pytest.mark.parametrize("name", sorted(ONE_SETTING))
+def test_brick_draws_one_setting_in_less_than_two_seconds(name):
+    ONE_SETTING[name]()                     # warm-up: imports (scipy, scikit-learn) and the font cache
+    plt.close("all")
+    t0 = time.perf_counter()
+    ONE_SETTING[name]()
+    elapsed = time.perf_counter() - t0
+    plt.close("all")
+    assert elapsed < 2.0, f"{name}: one update took {elapsed:.2f} s, expected < 1 s on a quiet CPU (2 s here)"
+
+
+# ------------------------------------------------------------------------------------- the maths behind them
+def test_descent_path_and_lr_verdicts():
+    path = wbw.descent_path(lambda x: 2 * x, 1.0, 0.25, 3)       # factor 1 − 0.5 = 0.5
+    assert np.allclose(path, [1.0, 0.5, 0.25, 0.125])
+    assert wbw._verdict_factor(0.5)[0] == "converge en glissant"
+    assert wbw._verdict_factor(-0.5)[0] == "converge en oscillant"
+    assert wbw._verdict_factor(-1.0)[0] == "oscille sans fin"
+    assert wbw._verdict_factor(-1.2)[0] == "diverge"
+    titles_1d = titles(wbw.lr_explorer("1d", a=2.0))
+    assert titles_1d == ["η = 0,2", "η = 0,75", "η = 0,95", "η = 1,05"]       # glides, oscillates, slowly, diverges
+    with pytest.raises(ValueError, match="mode"):
+        wbw.lr_explorer("3d")
+
+
+def test_decode_distribution_filters_like_the_apis():
+    d = wbw.decode_distribution([2.0, 1.0, 0.0], T=1.0)
+    p = np.exp([2.0, 1.0, 0.0]) / np.exp([2.0, 1.0, 0.0]).sum()
+    assert np.allclose(d["p"], p) and d["kept"].all() and d["p_max"] == pytest.approx(p[0])
+    assert d["entropy_bits"] == pytest.approx(float(-(p * np.log2(p)).sum()))
+    cold = wbw.decode_distribution([2.0, 1.0, 0.0], T=0.01)
+    assert cold["p_max"] > 0.999 and cold["entropy_bits"] < 0.01                 # T → 0: argmax
+    hot = wbw.decode_distribution([2.0, 1.0, 0.0], T=100.0)
+    assert hot["entropy_bits"] == pytest.approx(np.log2(3), abs=1e-3)           # T → ∞: uniform
+    top2 = wbw.decode_distribution([2.0, 1.0, 0.0], top_k=2)
+    assert top2["kept"].tolist() == [True, True, False] and top2["p"].sum() == pytest.approx(1.0)
+    assert np.allclose(top2["p"][:2], p[:2] / p[:2].sum())
+    nucleus = wbw.decode_distribution([2.0, 1.0, 0.0], top_p=0.5)              # p[0] ≈ 0.665 already ≥ 0.5
+    assert nucleus["kept"].tolist() == [True, False, False]
+    nucleus = wbw.decode_distribution([2.0, 1.0, 0.0], top_p=0.7)              # needs the second one (0.91)
+    assert nucleus["kept"].tolist() == [True, True, False]
+    assert wbw.decode_distribution([2.0, 1.0, 0.0], top_p=1.0)["kept"].all()
+    for bad in (dict(T=0.0), dict(top_p=0.0), dict(top_p=1.5), dict(top_k=0)):
+        with pytest.raises(ValueError):
+            wbw.decode_distribution([2.0, 1.0, 0.0], **bad)
+    with pytest.raises(ValueError, match="one word per logit"):
+        wbw.decoding_explorer([1.0, 2.0], ["a"])
+
+
+def test_decoding_explorer_grids_and_precomputed_samples():
+    fig = wbw.decoding_explorer(LOGITS, VOCAB, vary="top_k")
+    labels = [t.get_text() for ax in fig.axes for t in ax.texts if t.get_text().startswith("top-k =")]
+    assert labels == ["top-k = 1", "top-k = 2", "top-k = 5", "top-k = 10"]
+    samples = {(0.5, None, 1.0): ["le chat dort", "le chat mange"], (2.0, None, 1.0): ["un loup hurle"]}
+    fig = wbw.decoding_explorer(LOGITS, VOCAB, samples, vary="T")
+    texts = " ".join(t.get_text() for ax in fig.axes for t in ax.texts)
+    assert "le chat dort" in texts and "un loup hurle" in texts                 # the precomputed continuations
+    assert "T = 0,5" in texts and "T = 2" in texts                               # the grid takes the keys' values
+    calls = []
+
+    def samples_fn(T, top_k, top_p):
+        calls.append((T, top_k, top_p))
+        return [f"T={T}"]
+
+    wbw.decoding_explorer(LOGITS, VOCAB, samples_fn, grid={"T": [0.5, 2.0]})
+    assert calls == [(0.5, None, 1.0), (2.0, None, 1.0)]
+
+
+def test_confusion_rates_and_the_threshold_of_least_cost():
+    r = wbw.confusion_rates(tpr=0.8, fpr=0.1, prevalence=0.5)
+    assert r["tp"] == pytest.approx(0.4) and r["fp"] == pytest.approx(0.05) and r["fn"] == pytest.approx(0.1)
+    assert r["precision"] == pytest.approx(0.4 / 0.45) and r["recall"] == 0.8
+    assert r["f1"] == pytest.approx(2 * 0.4 / (0.8 + 0.05 + 0.1))
+    model = wbw._ScoreModel(2.0)
+    assert model.best_threshold(0.5, 1.0, 1.0) == pytest.approx(1.0)            # equal costs, balanced: midpoint
+    # the closed form is the argmin of the expected cost on a fine grid
+    ts = np.linspace(-3, 5, 8001)
+    for prevalence, c_fp, c_fn in ((0.1, 1.0, 1.0), (0.5, 1.0, 10.0), (0.01, 5.0, 1.0)):
+        cost = c_fp * (1 - prevalence) * model.fpr(ts) + c_fn * prevalence * (1 - model.tpr(ts))
+        assert model.best_threshold(prevalence, c_fp, c_fn) == pytest.approx(ts[np.argmin(cost)], abs=2e-3)
+    rng = np.random.default_rng(0)
+    y = (rng.random(400) < 0.3).astype(int)
+    s = rng.normal(1.5 * y, 1.0)
+    emp = wbw._ScoreModel(2.0, scores=s, labels=y)
+    assert emp.tpr(-10) == 1.0 and emp.fpr(10) == 0.0
+    t_star = emp.best_threshold(0.3, 1.0, 1.0)
+    assert 0.0 < t_star < 1.5
+    fig = wbw.threshold_explorer(scores=s, labels=y, prevalence=0.3)
+    assert len(fig.axes) == 12                                                   # 3 thresholds × 4 panels
+    for bad in (dict(prevalence=0.0), dict(cost_fp=0.0), dict(vary="zz")):
+        with pytest.raises(ValueError):
+            wbw.threshold_explorer(**bad)
+    with pytest.raises(ValueError, match="separation"):
+        wbw.threshold_explorer(scores=s, labels=y, vary="separation")
+
+
+def test_threshold_explorer_varies_one_parameter_per_grid():
+    fig = wbw.threshold_explorer(vary="prevalence")
+    labels = [t.get_text() for ax in fig.axes for t in ax.texts if t.get_text().startswith("prévalence")]
+    assert labels == ["prévalence = 50 %", "prévalence = 10 %", "prévalence = 1 %"]
+    titles_ = [ax.get_title() for ax in fig.axes[::4]]
+    assert titles_ == ["négatifs 50 % · positifs 50 %", "négatifs 90 % · positifs 10 %", "négatifs 99 % · positifs 1 %"]
+
+
+def test_fit_explorer_regression_classification_and_errors():
+    x, y = _tempo(0)
+    fig = wbw.fit_explorer(_ridge(), x, y, resample=_tempo, polynomialfeatures__degree=(1, 15),
+                           ridge__alpha=(1e-6, 100.0))
+    heads = [ax.get_title().splitlines()[0] for ax in fig.axes]
+    assert heads[:4] == ["degree = 1, alpha = 0,001", "degree = 6, alpha = 0,001", "degree = 10, alpha = 0,001",
+                         "degree = 15, alpha = 0,001"]                           # the estimator's alpha is kept
+    assert heads[4] == "le U de la validation" and heads[5].startswith("nouveau tirage n° 1")
+    assert len(fig.axes) == 8
+    assert all("MSE train" in ax.get_title() for ax in fig.axes[:4])
+    fig = wbw.fit_explorer(_knn(), *_moons(), n_neighbors=(1, 101, 2))
+    heads = [ax.get_title().splitlines()[0] for ax in fig.axes]
+    assert heads[:4] == ["n_neighbors = 1", "n_neighbors = 35", "n_neighbors = 67", "n_neighbors = 101"]
+    assert len(fig.axes) == 5 and "taux d'erreur" in fig.axes[0].get_title()      # no resample: no new draws
+    assert fig.axes[4].get_lines()[2].get_markersize() == 11                     # the current point (k = 15)
+    with pytest.raises(KeyError, match="not a parameter"):
+        wbw.fit_explorer(_knn(), *_moons(), k=(1, 10))
+    with pytest.raises(ValueError, match="one or two"):
+        wbw.fit_explorer(_knn(), *_moons())
+    X, y = _moons()
+    with pytest.raises(ValueError, match="two features"):
+        wbw.fit_explorer(_knn(), X[:, :1], y, n_neighbors=(1, 10))
+    with pytest.raises(ValueError, match="one feature"):
+        wbw.fit_explorer(_ridge(), X, y, ridge__alpha=(0.1, 1.0))
+
+
+def test_layer_statistics_follow_the_gain():
+    none = wbw.layer_statistics(1.0, "none", n_layers=10, width=200, n_samples=400, seed=1)
+    assert len(none["activations"]) == 10 and none["std"].shape == (10,)
+    assert np.allclose(none["std"], 1.0, atol=0.15)                              # g = 1, linear: the std holds
+    assert none["saturated"].max() == 0.0
+    shrink = wbw.layer_statistics(0.5, "none", n_layers=10, width=200, n_samples=400, seed=1)
+    assert shrink["std"][-1] < 0.1 and np.allclose(shrink["theory"], np.sqrt(0.5) ** np.arange(1, 11))
+    relu_he = wbw.layer_statistics(2.0, "relu", n_layers=10, width=200, n_samples=400, seed=1)
+    assert 0.5 < relu_he["std"][-1] < 2.0                                        # He: ReLU holds with g = 2
+    assert 0.4 < relu_he["saturated"].mean() < 0.6                               # half the units are off
+    tanh_big = wbw.layer_statistics(4.0, "tanh", n_layers=10, width=200, n_samples=400, seed=1)
+    assert tanh_big["saturated"][-1] > 0.1 and tanh_big["std"][-1] < 1.0
+    again = wbw.layer_statistics(1.0, "none", n_layers=10, width=200, n_samples=400, seed=1)
+    assert np.array_equal(again["std"], none["std"])                             # seeded
+    with pytest.raises(ValueError, match="activation"):
+        wbw.layer_statistics(1.0, "swish")
+    with pytest.raises(ValueError, match="gain"):
+        wbw.layer_statistics(0.0, "tanh")
+
+
+def test_histogram_by_layer_has_one_strip_per_gain():
+    fig = wbw.histogram_by_layer(grid=[0.5, 2.0], n_layers=8)
+    assert len(fig.axes) == 2 * 8 + 2
+    assert [ax.get_ylabel() for ax in fig.axes[::8]][:2] == ["g = 0,5", "g = 2"]
+
+
+# ------------------------------------------------------------------------------------------------- live
+def test_live_bricks_redraw_and_close_their_figures(monkeypatch, capsys):
+    W = pytest.importorskip("ipywidgets")
+    monkeypatch.setattr(wbw, "STATIC", False)
+    plt.close("all")
+    box = wbw.lr_explorer("1d")
+    controls = box.children[0].children
+    assert isinstance(controls[0], W.FloatSlider) and controls[0].description == "η"
+    buttons = [c for c in controls if isinstance(c, W.Button)]
+    assert [b.description for b in buttons] == ["▶ un pas", "⏩ tous les pas", "↺"]
+    buttons[0].click()
+    buttons[1].click()
+    controls[0].value = 0.9
+    assert plt.get_fignums() == [], "every redraw closes its figure"
+    box = wbw.decoding_explorer(LOGITS, VOCAB)
+    sliders = box.children[0].children
+    assert [s.description for s in sliders] == ["T", "top-k", "top-p"]
+    sliders[1].value = 3
+    box = wbw.threshold_explorer()
+    assert [s.description for s in box.children[0].children] == ["t", "prévalence", "C_FP", "C_FN", "séparation"]
+    box = wbw.fit_explorer(_knn(), *_moons(), n_neighbors=(1, 101, 2))
+    slider, = box.children[0].children
+    assert isinstance(slider, W.IntSlider) and slider.value == 15 and slider.step == 2
+    slider.value = 31
+    x, y = _tempo(0)
+    box = wbw.fit_explorer(_ridge(), x, y, resample=_tempo, polynomialfeatures__degree=(1, 15))
+    degree, new_draw = box.children[0].children
+    assert isinstance(new_draw, W.Checkbox)
+    new_draw.value = True
+    box = wbw.histogram_by_layer(n_layers=6)
+    gain, activation = box.children[0].children
+    assert isinstance(activation, W.Dropdown)
+    activation.value = "relu"
+    assert plt.get_fignums() == []
+    capsys.readouterr()
+
+
+# --------------------------------------------------------------------------------------- the demo notebook
+def test_demo_briques_notebook_stores_static_grids_without_errors():
+    nb = json.loads(BRIQUES_NB.read_text(encoding="utf-8"))
+    images, stderr, widget_views = 0, [], 0
+    for cell in nb["cells"]:
+        for output in cell.get("outputs", []):
+            assert output["output_type"] != "error", "expected no saved error in demo_briques.ipynb"
+            widget_views += "application/vnd.jupyter.widget-view+json" in output.get("data", {})
+            if output["output_type"] == "stream" and output["name"] == "stderr":
+                stderr.append("".join(output["text"]))
+            images += "image/png" in output.get("data", {})
+    assert widget_views == 0, "expected static grids, not widget views: run it with tools/run_all_notebooks.py --inplace"
+    assert images == 10, "expected ten static grids (two per brick)"
+    assert stderr == [], f"expected no red output, got {stderr}"
+    source = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    for brick in ("lr_explorer", "decoding_explorer", "threshold_explorer", "fit_explorer", "histogram_by_layer"):
+        assert f"wbw.{brick}(" in source, f"the demo must call {brick}"

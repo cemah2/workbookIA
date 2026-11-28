@@ -11,6 +11,10 @@
 
 ## 1. Carte mentale
 
+![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
+
+<details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
+
 ```mermaid
 flowchart TD
   B["Données brutes (ch. 12)<br/>types, valeurs manquantes<br/>doublons, points aberrants"]
@@ -30,6 +34,8 @@ flowchart TD
   P -->|"des scores honnêtes"| D
   P -.->|"réappris dans chaque fold : pas de fuite"| E
 ```
+
+</details>
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« tout ce qui apprend des données va dans le pipeline : un `StandardScaler` appris sur tout le dataset a vu les folds de validation, et un `SelectKBest` appris sur tout le dataset trouve du signal dans du bruit pur, 15.24 »).
 

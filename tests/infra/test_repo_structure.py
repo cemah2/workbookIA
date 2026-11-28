@@ -229,6 +229,8 @@ def _markdown_images():
     for path in sorted(set(files)):
         if "mon_travail" in path.parts or "depart" in path.parts:   # a starter kit's README names the figures
             continue                                                  # the learner will produce
+        if "audit_s80" in path.parts:                                # the audit reports quote image syntax as examples
+            continue
         text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)   # not the examples
         for target in re.findall(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", text):
             if "://" not in target:

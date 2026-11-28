@@ -12,6 +12,7 @@ the learner types the values found on paper (``answer_0B_1a = ...``) and
 from __future__ import annotations
 
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,6 +26,7 @@ from nbbuild import badge, code, md, setup_cell, write_notebook  # noqa: E402,F4
 STARS = {1: "★", 2: "★★", 3: "★★★", 4: "★★★★"}
 ROCKET = "🚀"                      # an exercise whose contract has "gpu": true (BIBLE §11, §12: GPU Colab advised)
 
+OPTIONAL_SUFFIX = " (facultatif)"      # an exercise whose contract has "optional": true (BIBLE §11, AMÉLIORATIONS §2.2)
 THREAD_SHOWN = {"synth": "synthétique"}   # the contracts keep the key "synth"; the headers show the word
 
 _CONTRACT: dict | None = None
@@ -77,6 +79,17 @@ class Ex:
         return bool(contract_entry(self.id).get("gpu"))
 
     @property
+    def optional(self) -> bool:
+        """True when the contract marks the exercise optional (``"optional": true``, BIBLE §11): it stays in the
+        notebook with its checks, suffixed « (facultatif) » in the table and « facultatif : why » in its header."""
+        return bool(contract_entry(self.id).get("optional"))
+
+    @property
+    def optional_why(self) -> str:
+        """The one-line reason of the contract (``optional_why``), empty when the exercise is not optional."""
+        return str(contract_entry(self.id).get("optional_why") or "") if self.optional else ""
+
+    @property
     def thread_shown(self) -> str:
         """The « Fil rouge » of the header (BIBLE §11): the one given to ``Ex``, else the contract's; « — » for none."""
         thread = self.thread if self.thread != "—" else contract_entry(self.id).get("thread") or "—"
@@ -87,13 +100,16 @@ class Ex:
         fil = f" · **Fil rouge :** {thread}" if thread != "—" else ""
         lib = f" · **mylearn :** `{self.mylearn}`" if self.mylearn else ""
         rocket = f" {ROCKET}" if self.gpu else ""
-        return (f"### Ex {self.id} — {self.title} {self.type} {STARS[self.stars]} ⏱️ {self.minutes} min{rocket}\n"
+        optional = f" · *facultatif : {self.optional_why}*" if self.optional else ""
+        return (f"### Ex {self.id} — {self.title} {self.type} {STARS[self.stars]} ⏱️ {self.minutes} min{rocket}"
+                f"{optional}\n"
                 f"**Objectif :** {self.goal}  \n**Prérequis :** {self.prereq}{fil}{lib}"
                 + (f" · **Parcours :** {self.tracks}" if self.tracks else ""))
 
     def table_row(self, part_key: str = "") -> str:
         """The row of the exercise in the table of cell 0: ``| A | 21.26 | Titre 🚀 | 🔬 | ★★★ | 40 |``."""
-        title = self.title.replace("|", "\\|") + (f" {ROCKET}" if self.gpu else "")
+        title = (self.title.replace("|", "\\|") + (f" {ROCKET}" if self.gpu else "")
+                 + (OPTIONAL_SUFFIX if self.optional else ""))
         return f"| {part_key} | {self.id} | {title} | {self.type} | {STARS[self.stars]} | {self.minutes} |"
 
 
@@ -190,15 +206,57 @@ def part_cells(part: Part, kind: str) -> list:
     return cells
 
 
-def guarded(code_text: str, names: list[str], message: str) -> str:
+_CHECK_LINE = re.compile(r'^(?P<indent>\s*)wb\.check\((?P<id>"[^"]+"),\s*(?P<name>\w+)\s*\)\s*$')
+
+
+def guarded(code_text: str, names: list[str], message: str, measured: dict | None = None) -> str:
     """Wrap an experiment cell of a 🔮 so that it runs only once the learner's predictions are filled in.
 
     `names` are the prediction variables (left to `...` in the exercise notebook): while one of them is
     still `...` (or `None`, which `wb.check` also treats as "not done"), the cell prints `message` instead of
     running, so "Run all" on an empty notebook shows no result before the learner has predicted it. The
     identity tests also work for arrays.
+
+    `measured` makes a wrong prediction **teach** (AMÉLIORATIONS §2.12, A3-46): it maps a prediction variable to
+    the Python expression (source text) of the value the experiment measured, or to a pair
+    ``(value_expression, choice_expression)`` where the second gives the option that value corresponds to (a
+    letter, or a ``lambda v: ...`` of the thresholds of the statement). The line ``wb.check("ID", name)`` of
+    the cell then becomes ``predicted("ID", name, value, choice)`` (``wb.nbtools.predicted``), which prints
+    « tu as prédit B ; mesuré : 0,03 %, soit C » and the hint of ``wb.check``. A name of `measured` without its
+    ``wb.check`` line raises ValueError (the rewriting would silently do nothing). Extra keyword arguments of
+    ``predicted`` (``unit="%"``) are written as a third element of the pair.
     """
-    body = "\n".join(("    " + line) if line.strip() else "" for line in code_text.splitlines())
+    lines = code_text.splitlines()
+    if measured:
+        unknown = set(measured) - set(names)
+        if unknown:
+            raise ValueError(f"measured names {sorted(unknown)} are not prediction variables {names}")
+        seen = set()
+        for k, line in enumerate(lines):
+            match = _CHECK_LINE.match(line)
+            if not match or match.group("name") not in measured:
+                continue
+            name = match.group("name")
+            spec = measured[name]
+            if isinstance(spec, str):
+                value, choice, extra = spec, None, ""
+            else:
+                spec = tuple(spec)
+                value = spec[0]
+                choice = spec[1] if len(spec) > 1 else None
+                extra = spec[2] if len(spec) > 2 else ""
+            args = f'{match.group("id")}, {name}, {value}'
+            if choice is not None:
+                args += f", {choice}"
+            if extra:
+                args += f", {extra}"
+            lines[k] = f'{match.group("indent")}predicted({args})'
+            seen.add(name)
+        missing = set(measured) - seen
+        if missing:
+            raise ValueError(f"no line `wb.check(\"<id>\", <name>)` found for the measured names {sorted(missing)}")
+        lines.insert(0, "from wb.nbtools import predicted")
+    body = "\n".join(("    " + line) if line.strip() else "" for line in lines)
     return (f"if any(answer is ... or answer is None for answer in [{', '.join(names)}]):\n"
             f"    print({message!r})\nelse:\n{body}")
 
