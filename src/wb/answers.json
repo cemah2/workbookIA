@@ -32538,7 +32538,7 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "c32b2ad16e1d3200dbe66e91a06caa79014a299c362bed48db214158546af8df": "c'est la dernière sortie de la règle du livre (t = 9)"
+        "c32b2ad16e1d3200dbe66e91a06caa79014a299c362bed48db214158546af8df": "c'est la dernière sortie de la règle des horodatages (t = 9)"
       },
       "sign": 1,
       "source": "chapitres/ch16_feedforward/05_solutions.ipynb"
@@ -33030,7 +33030,7 @@
       "hash": "83de5bd42e0cf77b56452a43f11fb0b8602b95efd2abe568cd67b824b8379170",
       "kind": "bool",
       "mistakes": {
-        "0d2010db273ab793f649c1d15b832b4f1565eddf2c429505aac0690419878ab7": "relis la fin du §16.2 : à quel cas le livre réserve-t-il le mot feedback ?"
+        "0d2010db273ab793f649c1d15b832b4f1565eddf2c429505aac0690419878ab7": "relis la fin du §16.2 : à quel cas réserve-t-on le mot feedback ?"
       },
       "source": "chapitres/ch16_feedforward/05_solutions.ipynb"
     },
@@ -33111,6 +33111,14 @@
       },
       "source": "chapitres/ch16_feedforward/05_solutions.ipynb"
     },
+    "16.Q5d": {
+      "hash": "515024887652f42d6c1465be009a905caba241a5a74f602f76da1a30c471c8db",
+      "kind": "bool",
+      "mistakes": {
+        "a0f05723618d246b91d537ec83a25f2b156c0ae525d211681f2142d2b0467040": "un parent peut renvoyer exactement la même valeur, qui est pourtant nouvelle : qu'est-ce qui le dit, sinon l'horodatage ?"
+      },
+      "source": "chapitres/ch16_feedforward/05_solutions.ipynb"
+    },
     "16.Q6a": {
       "hash": "9f23270a8b3244f440434099c5647232e232616ecbbdfbe834f75ff882e151f9",
       "kind": "bool",
@@ -33183,7 +33191,7 @@
       "hash": "21e228f2c1f433d2bb4ecfc88fd9f7ef0ff8d50f186a817157ff18a56e2f64a7",
       "kind": "bool",
       "mistakes": {
-        "4b4e6fbffc0a4e5908d697f63a2e14114dff4a8a26af12561c636e6f676b87bf": "relis la figure 16.4 : chaque arête porte son propre poids, a priori différent"
+        "4b4e6fbffc0a4e5908d697f63a2e14114dff4a8a26af12561c636e6f676b87bf": "relis le §16.4 : chaque arête porte son propre poids, a priori différent"
       },
       "source": "chapitres/ch16_feedforward/05_solutions.ipynb"
     },

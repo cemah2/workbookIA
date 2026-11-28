@@ -42,6 +42,7 @@
 - a) :
 - b) :
 - c) :
+- d) :
 
 
 ### 16.Q6 — Horodatage : quand un nœud doit-il recalculer sa sortie ?

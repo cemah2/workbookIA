@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 16.Q1 — Qu'est-ce qui rend un réseau « feed-forward » ? 🧠 ⏱️ 3 min
-*Fiche §16.1, §16.2 · livre §16.1, §16.2 · parcours R*
+*Fiche §16.1, §16.2 · parcours R*
 
 a) Vrai ou faux : dans un réseau feed-forward, une donnée qui a quitté un nœud n'y revient jamais, quel que soit le chemin suivi.
 b) Un MLP « 784-128-10 » a combien de couches de neurones qui calculent (avec des poids et des biais) ? (A) 3 ; (B) 2 ; (C) 1 ; (D) 128.
@@ -23,7 +23,7 @@ c) Vrai ou faux : dans un MLP, les neurones d'une même couche s'échangent leur
 d) Vrai ou faux : on dit que le réseau traite les données de façon hiérarchique, parce que chaque couche construit sur ce qu'a calculé la précédente.
 
 ### 16.Q2 — Vocabulaire des graphes : nœuds, arêtes, parents, descendants 🧠 ⏱️ 3 min
-*Fiche §16.2 · livre §16.2 · parcours R*
+*Fiche §16.2 · parcours R*
 
 Un graphe orienté a cinq nœuds A, B, C, D, E et les arêtes A → C, B → C, C → D, C → E et B → E.
 
@@ -34,14 +34,14 @@ d) Vrai ou faux : B est un ancêtre de D.
 e) Vrai ou faux : sur un dessin de réseau sans pointes de flèches, la convention est que les données vont de gauche à droite, ou de bas en haut.
 
 ### 16.Q3 — Vrai ou faux : la passe arrière crée une boucle de rétroaction 🧠 ⏱️ 3 min
-*Fiche §16.2 · livre §16.2 · parcours R*
+*Fiche §16.2 · parcours R*
 
 a) Vrai ou faux : la passe arrière de l'entraînement (ch. 18), qui fait circuler une information des sorties vers les entrées, crée une boucle de rétroaction dans le graphe du réseau.
-b) Vrai ou faux : le livre réserve le mot *feedback* (rétroaction) au cas où une boucle du graphe permet à un nœud de recevoir sa propre sortie.
+b) Vrai ou faux : on réserve le mot *feedback* (rétroaction) au cas où une boucle du graphe permet à un nœud de recevoir sa propre sortie.
 c) Le sifflement qui monte quand un micro s'approche du haut-parleur qui le diffuse illustre : (A) une passe arrière ; (B) une rétroaction qui s'emballe ; (C) un flux synchrone ; (D) un horodatage.
 
 ### 16.Q4 — Pourquoi des graphes sans boucle, et où est l'exception des RNN ? 🧠 ⏱️ 3 min
-*Fiche §16.2 · livre §16.2 · parcours R*
+*Fiche §16.2 · parcours R*
 
 a) Vrai ou faux : dans un graphe orienté acyclique, deux chemins différents peuvent mener d'un même nœud à un autre.
 b) Un réseau récurrent (RNN) reçoit à chaque pas de temps sa propre sortie du pas précédent. Pour le ramener à un DAG, on : (A) supprime la boucle ; (B) le déroule dans le temps, une copie du réseau par pas de temps ; (C) inverse le sens de toutes les arêtes ; (D) on ne peut pas.
@@ -49,14 +49,15 @@ c) Vrai ou faux : tout graphe orienté acyclique fini et non vide a au moins un 
 d) Le plus grand nombre d'arêtes d'un graphe orienté acyclique à 4 nœuds, sans arête en double ni arête d'un nœud vers lui-même.
 
 ### 16.Q5 — Réseau synchrone ou asynchrone : reconnaître les deux 🧠 ⏱️ 3 min
-*Fiche §16.3 · livre §16.3*
+*Fiche §16.3*
 
 a) Pour chacun des quatre systèmes, S s'il est synchrone, A s'il est asynchrone, dans l'ordre (`"SSSS"`) : 1) un orchestre où tous les musiciens jouent en suivant la battue du chef ; 2) des collègues qui font avancer un projet par un fil d'e-mails ; 3) un tableur qui recalcule une cellule dès qu'une des cellules dont elle dépend change ; 4) un jeu où tous les joueurs révèlent leur coup en même temps, au coup de gong.
 b) Vrai ou faux : dans un système synchrone, on règle la période de l'horloge sur le nœud le plus rapide.
 c) Vrai ou faux : un système synchrone est un cas particulier de système asynchrone.
+d) Vrai ou faux : un nœud asynchrone reconnaît une valeur nouvelle à son horodatage, pas à sa valeur : une valeur identique à la précédente peut être nouvelle.
 
 ### 16.Q6 — Horodatage : quand un nœud doit-il recalculer sa sortie ? 🧠 ⏱️ 3 min
-*Fiche §16.3 · livre §16.3*
+*Fiche §16.3 (encadré replié) · facultatif : fusionné dans Q5 d) ; le reste porte sur l'encadré replié*
 
 Un nœud à trois entrées ne calcule que lorsque ses trois entrées sont nouvelles. Il a calculé sa dernière sortie à $t = 10$.
 
@@ -66,14 +67,14 @@ c) Vrai ou faux : l'horodatage d'une valeur note le moment où le nœud qui la r
 d) Vrai ou faux : ses trois entrées portent des horodatages postérieurs à 10, mais leurs valeurs sont exactement celles du dernier calcul ; il doit quand même recalculer.
 
 ### 16.Q7 — Dans un programme, qui garantit l'ordre d'évaluation ? 🧠 ⏱️ 3 min
-*Fiche §16.3.1 · livre §16.3.1*
+*Fiche §16.3.1*
 
 a) Dans un programme NumPy qui calcule un MLP couche par couche, qu'est-ce qui garantit qu'une couche ne lit pas ses entrées avant qu'elles soient prêtes ? (A) un horodatage attaché à chaque valeur ; (B) l'ordre des instructions du programme ; (C) une horloge maître du processeur, réglée sur la couche la plus lente ; (D) rien : l'ordre est aléatoire.
 b) Vrai ou faux : sur GPU, PyTorch lance les calculs de façon asynchrone, et pour chronométrer correctement une opération, il faut appeler `torch.cuda.synchronize()` avant de lire l'heure.
 c) Vrai ou faux : dans `h = np.tanh(x @ W1)` suivi de `y = h @ W2`, Python calcule `h` avant `y`.
 
 ### 16.Q8 — Un neurone, trois enfants : combien de poids ? 🧠 ⏱️ 3 min
-*Fiche §16.4 · livre §16.4 · parcours R*
+*Fiche §16.4 · parcours R*
 
 a) Un neurone R envoie sa sortie à trois neurones de la couche suivante. Le nombre de poids portés par ces trois arêtes.
 b) Vrai ou faux : ces trois poids sont forcément égaux, puisque les trois arêtes transportent la même valeur.
@@ -81,7 +82,7 @@ c) Une couche de 4 neurones est entièrement connectée à une couche de 3 neuro
 d) Vrai ou faux : sur un schéma de réseau où aucun poids n'est écrit, chaque arête porte quand même son propre poids.
 
 ### 16.Q9 — Pourquoi pas le même poids partout au départ ? 🧠 ⏱️ 3 min
-*Fiche §16.4.1 · livre §16.4.1 · parcours R*
+*Fiche §16.4.1 · parcours R*
 
 a) Vrai ou faux : si tous les neurones d'une couche cachée ont les mêmes poids entrants et le même biais, ils calculent la même sortie pour chaque exemple.
 b) Pourquoi des poids tous égaux posent-ils problème ? (A) les calculs sont plus lents ; (B) les neurones reçoivent les mêmes corrections, restent identiques pendant tout l'entraînement, et la couche se comporte comme un seul neurone ; (C) les poids deviennent négatifs ; (D) la loss ne peut plus être calculée.
@@ -89,7 +90,7 @@ c) Vrai ou faux : des poids tirés au hasard, avec des biais tous nuls, suffisen
 d) L'écart-type de la loi uniforme sur $[-0{,}05 ;\ 0{,}05]$ (3 décimales).
 
 ### 16.Q10 — LeCun, Glorot, He : quel fan-in, pour quelle activation ? 🧠 ⏱️ 3 min
-*Fiche §16.4.1 · livre §16.4.1 · parcours R, M*
+*Fiche §16.4.1 · parcours R, M*
 
 Une couche dense a 400 entrées et 100 neurones.
 
@@ -161,7 +162,7 @@ Dans ta copie : dans le réseau de e), quelle couche porte le plus de paramètre
 **Objectif :** calculer à la main la sortie d'un petit réseau, lire un poids dans une matrice et voir ce que fait une activation.
 **Prérequis :** 0B (produit matriciel) · ch. 10 (neurone, biais) · fiche §16.4 et section sur la passe avant · **Parcours :** R, M
 
-D'abord un seul neurone, comme à la figure 16.3 du livre : trois valeurs $(R, G, B) = (0{,}2 ;\ 0{,}6 ;\ 0{,}4)$ arrivent par des arêtes de poids $(1 ;\ -0{,}5 ;\ 2)$, et le neurone a un biais de $0{,}1$.
+D'abord un seul neurone, aux arêtes pondérées (fiche §16.4) : trois valeurs $(R, G, B) = (0{,}2 ;\ 0{,}6 ;\ 0{,}4)$ arrivent par des arêtes de poids $(1 ;\ -0{,}5 ;\ 2)$, et le neurone a un biais de $0{,}1$.
 
 a) La somme pondérée de ce neurone.
 
@@ -214,8 +215,8 @@ f) La longueur (en arêtes) du plus long chemin d'une entrée à la sortie.
 Dans ta copie : écris le déroulé de Kahn pour a), étape par étape (les nœuds prêts, le nœud rangé, les comptes de parents qui changent). Range maintenant les nœuds « couche par couche » : d'abord toutes les entrées, puis tous les nœuds dont **tous** les parents sont déjà rangés, et ainsi de suite. Quel ordre obtiens-tu, et est-ce celui de a) ?
 
 ### Ex 16.5 — Simuler un réseau asynchrone avec horodatage ✏️ ★★ ⏱️ 20 min
-**Objectif :** appliquer la règle des horodatages du livre à un nœud qui additionne trois entrées, et mesurer ce que coûterait une règle naïve.
-**Prérequis :** fiche §16.3 · **Parcours :** M
+**Objectif :** appliquer la règle des horodatages à un nœud qui additionne trois entrées, et mesurer ce que coûterait une règle naïve.
+**Prérequis :** fiche §16.3 (l'encadré replié) · **Parcours :** M · *facultatif : flux asynchrone et horodatages, une notion d'ingénierie des systèmes hors du fil du chapitre*
 
 Un nœud S additionne trois entrées P, Q et R. Il a fait son dernier calcul à $t = 1$, avec $P = 3$, $Q = 5$ et $R = 2$ (sortie 10). Il ne recalcule que lorsque ses trois entrées portent un horodatage postérieur à son dernier calcul ; il calcule alors aussitôt, au moment où arrive la dernière, et note ce moment. Les messages suivants arrivent, chacun horodaté par son expéditeur :
 
@@ -229,7 +230,7 @@ c) Le nombre de calculs que fait S entre $t = 2$ et $t = 10$ inclus.
 d) Une règle naïve fait recalculer S à chaque fois qu'une de ses entrées **change de valeur**. Le nombre de calculs qu'elle ferait entre $t = 2$ et $t = 10$.
 e) Avec la règle naïve, la dernière sortie calculée.
 
-Dans ta copie : la sortie de la règle naïve à $t = 9$ est-elle l'une des sorties de la règle du livre ? Et celle de e) ? Pourquoi les deux règles ne donnent-elles pas les mêmes valeurs intermédiaires ? Quel message de la table montre que comparer les valeurs ne suffit pas ?
+Dans ta copie : la sortie de la règle naïve à $t = 9$ est-elle l'une des sorties de la règle des horodatages ? Et celle de e) ? Pourquoi les deux règles ne donnent-elles pas les mêmes valeurs intermédiaires ? Quel message de la table montre que comparer les valeurs ne suffit pas ?
 
 ### Ex 16.6 — Symétrie : pourquoi une initialisation constante ne se brise jamais ∂ ★★ ⏱️ 20 min
 **Objectif :** démontrer que deux neurones qui partent identiques reçoivent les mêmes corrections, et en déduire ce que vaut une couche initialisée par une constante.
@@ -292,7 +293,7 @@ Dans ta copie : ces estimations sont-elles optimistes ou pessimistes par rapport
 **Objectif :** expliquer à un débutant ce qu'est un réseau feed-forward, avec une image juste et ses limites.
 **Prérequis :** fiche §16.1 à §16.4 · **Parcours :** R
 
-Un ami qui ne connaît pas le machine learning te demande ce qu'est « un réseau de neurones à propagation avant ». Explique-le-lui en **cinq phrases** au plus, avec l'image de la chaîne d'usine du livre :
+Un ami qui ne connaît pas le machine learning te demande ce qu'est « un réseau de neurones à propagation avant ». Explique-le-lui en **cinq phrases** au plus, avec l'image de la chaîne d'usine (fiche §16.2) :
 - ce qui entre et ce qui sort, et ce que sont les postes de travail ;
 - pourquoi les pièces ne reviennent jamais en arrière ;
 - ce que sont les poids, et ce que veut dire « apprendre » ;
@@ -350,7 +351,7 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 16.12 | Compter les paramètres par programme : count_parameters | 🔨 | ★ | 10 |
 | 16.13 | La couche dense : dense_forward | 🔨 | ★ | 15 |
 | 16.14 | Dix façons d'initialiser : init_weights | 🔨 | ★★ | 25 |
-| 16.15 | Reproduire les figures 16.5 et 16.6, puis comparer Glorot et He | 🎨 | ★★ | 20 |
+| 16.15 | Deux densités d'initialisation à leur vraie échelle, puis Glorot contre He | 🎨 | ★★ | 20 |
 | 16.16 | Ordre topologique d'un graphe : topological_order | 🔨 | ★★ | 25 |
 | 16.17 | Empiler les couches : init_mlp et mlp_forward | 🔨 | ★★ | 30 |
 | 16.18 | Relire un MLPClassifier de scikit-learn avec ton mlp_forward | 📦 | ★★ | 25 |

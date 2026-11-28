@@ -58,7 +58,7 @@ Une boucle est une suite d'arêtes qui revient à son point de départ. Parcouri
 </details>
 <details><summary>Indice 3</summary>
 
-a) La passe arrière parcourt les arêtes du même graphe dans l'autre sens, sans en ajouter : le graphe n'a toujours aucune boucle, et aucun nœud ne reçoit sa propre sortie, donc l'affirmation est fausse. b) À quel cas le livre réserve-t-il le mot *feedback* ? c) Dans l'effet Larsen, le son ressort du haut-parleur, rentre dans le micro, ressort du haut-parleur : quel nom porte ce circuit ?
+a) La passe arrière parcourt les arêtes du même graphe dans l'autre sens, sans en ajouter : le graphe n'a toujours aucune boucle, et aucun nœud ne reçoit sa propre sortie, donc l'affirmation est fausse. b) À quel cas réserve-t-on le mot *feedback* ? c) Dans l'effet Larsen, le son ressort du haut-parleur, rentre dans le micro, ressort du haut-parleur : quel nom porte ce circuit ?
 
 </details>
 
@@ -89,12 +89,12 @@ Le critère du §16.3 : y a-t-il un signal commun (une horloge, un gong) qui dé
 </details>
 <details><summary>Indice 2</summary>
 
-Pour b), demande-toi ce qui arriverait au nœud le plus lent si l'horloge battait plus vite que lui. Pour c), relis le passage où le livre dit lequel des deux cas est le plus général.
+Pour b), demande-toi ce qui arriverait au nœud le plus lent si l'horloge battait plus vite que lui. Pour c), relis la phrase du §16.3 qui dit lequel des deux cas est le plus général. Pour d), un parent peut-il renvoyer exactement la même valeur, et faut-il alors recalculer ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Dans le système 1, tous les musiciens suivent la même battue : un signal commun cadence tout, c'est le synchrone, d'où un S en première lettre. Pour les trois autres, cherche le signal commun : un tableur attend-il un battement pour recalculer ? Des collègues attendent-ils un signal pour répondre à un e-mail ? Des joueurs qui révèlent leur coup au gong ? b) Le plus lent doit avoir fini avant le battement suivant : sur qui règle-t-on la période ? c) Un système synchrone est-il un système où les mises à jour tombent ensemble ?
+a) Dans le système 1, tous les musiciens suivent la même battue : un signal commun cadence tout, c'est le synchrone, d'où un S en première lettre. Pour les trois autres, cherche le signal commun : un tableur attend-il un battement pour recalculer ? Des collègues attendent-ils un signal pour répondre à un e-mail ? Des joueurs qui révèlent leur coup au gong ? b) Le plus lent doit avoir fini avant le battement suivant : sur qui règle-t-on la période ? c) Un système synchrone est-il un système où les mises à jour tombent ensemble ? d) Que compare la règle des horodatages : les heures ou les valeurs ?
 
 </details>
 
@@ -402,7 +402,7 @@ a) $669\,706 \times 4 = 2\,678\,824$ octets, soit environ 2,7 Mo. b) Calcule $78
 
 <details><summary>Indice 1</summary>
 
-Pars de l'image du livre (§16.2) : les matières premières, les machines, les produits finis. À quoi correspond chacun dans un réseau ?
+Pars de l'image de l'usine (fiche §16.2) : les matières premières, les machines, les produits finis. À quoi correspond chacun dans un réseau ?
 
 </details>
 <details><summary>Indice 2</summary>
@@ -616,7 +616,7 @@ def init_weights(n_in, n_out, method="he_normal", rng=None, *, scale=0.05):
 
 </details>
 
-### Ex 16.15 — Reproduire les figures 16.5 et 16.6, puis comparer Glorot et He 🎨
+### Ex 16.15 — Deux densités d'initialisation à leur vraie échelle, puis Glorot contre He 🎨
 
 <details><summary>Indice 1</summary>
 

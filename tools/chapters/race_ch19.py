@@ -33,7 +33,7 @@ LANDSCAPES = {
         loss=lambda x, y: 0.5 * (0.2 * x ** 2 + 20 * y ** 2), grad=lambda x, y: np.array([0.2 * x, 20 * y]),
         start=(-4.5, 1.0), box=(-5.0, 1.5, -1.5, 1.5), levels=[0.05, 0.2, 0.5, 1, 2, 4, 7, 11, 16],
         settings=dict(lr=0.095, lr_momentum=0.02, mu=0.9, lr_adam=0.3, beta1=0.9, beta2=0.999),
-        note="courbures 0,2 et 20 : conditionnement 100"),
+        note="courbures 0,2 et 20 : conditionnement 100", minimum=(0.0, 0.0)),
     "selle": dict(
         loss=lambda x, y: 0.5 * (x ** 2 - y ** 2), grad=lambda x, y: np.array([x, -y]),
         start=(-2.0, 0.05), box=(-2.5, 2.5, -2.5, 2.5), levels=np.linspace(-3, 3, 13),
@@ -44,12 +44,12 @@ LANDSCAPES = {
         grad=lambda x, y: np.array([-2 * (1 - x) - 400 * x * (y - x ** 2), 200 * (y - x ** 2)]),
         start=(-1.2, 1.0), box=(-1.6, 1.6, -0.6, 1.8), levels=np.logspace(-1, 3, 13),
         settings=dict(lr=0.001, lr_momentum=0.001, mu=0.9, lr_adam=0.1, beta1=0.9, beta2=0.999),
-        note="minimum en (1 ; 1), au fond d'une vallée courbe"),
+        note="minimum en (1 ; 1), au fond d'une vallée courbe", minimum=(1.0, 1.0)),
     "plateau": dict(
         loss=lambda x, y: _plateau_h(x) + 0.5 * y ** 2, grad=lambda x, y: np.array([_plateau_dh(x), y]),
         start=(-2.8, 0.6), box=(-3.2, 3.2, -1.0, 1.0), levels=[0.02, 0.1, 0.25, 0.4, 0.5, 0.55, 0.7, 0.9, 1.2],
         settings=dict(lr=0.3, lr_momentum=0.1, mu=0.9, lr_adam=0.1, beta1=0.9, beta2=0.999),
-        note="une pente, un plateau, puis une vallée en x = 2"),
+        note="une pente, un plateau, puis une vallée en x = 2", minimum=(2.0, 0.0)),
 }
 
 
@@ -99,12 +99,13 @@ def draw_race(axes, runs, landscape, step, settings, title=True):
     gx, gy = np.meshgrid(np.linspace(x0, x1, 160), np.linspace(y0, y1, 120))
     ax_map.contour(gx, gy, spec["loss"](gx, gy), levels=spec["levels"], colors="#9e9e9e", linewidths=0.6)
     ax_map.plot(*spec["start"], "x", color="#52514e", ms=7, mew=1.5)
+    if spec.get("minimum") is not None:
+        ax_map.plot(*spec["minimum"], "*", color="#0b0b0b", ms=11, zorder=1)
     for name, run in runs.items():
         p = run["path"][: step + 1]
         inside = np.all(np.isfinite(p), axis=1) & (p[:, 0] >= x0) & (p[:, 0] <= x1) & (p[:, 1] >= y0) & (p[:, 1] <= y1)
         q = np.where(inside[:, None], p, np.nan)
-        ax_map.plot(q[:, 0], q[:, 1], RACE_STYLES[name], color=RACE_COLORS[name], lw=1.3, alpha=0.8)
-        ax_map.plot(q[:, 0], q[:, 1], RACE_MARKERS[name], color=RACE_COLORS[name], ms=2.2, alpha=0.6)
+        ax_map.plot(q[:, 0], q[:, 1], RACE_STYLES[name], color=RACE_COLORS[name], lw=1.4)
         if inside[-1]:
             ax_map.plot(*p[-1], RACE_MARKERS[name], color=RACE_COLORS[name], ms=8, mec="#0b0b0b", mew=0.8)
     ax_map.set_xlim(x0, x1)

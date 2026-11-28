@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
 
 CHAPTER = "16"
 FOLDER = "chapitres/ch16_feedforward"
@@ -120,7 +120,7 @@ MESSAGES_165 = [(2, "P", 1), (3, "Q", 4), (5, "R", 2), (6, "P", 7), (8, "Q", 0),
 
 
 def stamped_165():
-    """The rule of the book: recompute when the three inputs are stamped after the last computation."""
+    """The rule of the time stamps: recompute when the three inputs are stamped after the last computation."""
     values, stamps, last, outputs = {"P": 3, "Q": 5, "R": 2}, {"P": 1, "Q": 1, "R": 1}, 1, []
     for t, name, value in MESSAGES_165:
         values[name], stamps[name] = value, t
@@ -181,7 +181,7 @@ PAPER = [
         ("a", TF, "False",
          r'''mistakes={"la passe arrière parcourt les arêtes à l'envers : un nœud reçoit-il pour autant sa propre sortie comme entrée ?": True}'''),
         ("b", TF, "True",
-         r'''mistakes={"relis la fin du §16.2 : à quel cas le livre réserve-t-il le mot feedback ?": False}'''),
+         r'''mistakes={"relis la fin du §16.2 : à quel cas réserve-t-on le mot feedback ?": False}'''),
         ("c", LETTER, '"B"',
          r'''mistakes={"le son du haut-parleur revient dans le micro, qui le renvoie au haut-parleur : est-ce un parcours du graphe à l'envers, ou une boucle ?": "A",
           "y a-t-il une horloge dans cet exemple ?": "C", "y a-t-il des messages horodatés dans cet exemple ?": "D"}'''),
@@ -235,7 +235,7 @@ PAPER = [
         ("a", "a whole number", "3",
          r'''mistakes={"une arête par enfant, et un poids par arête": 1}'''),
         ("b", TF, "False",
-         r'''mistakes={"relis la figure 16.4 : chaque arête porte son propre poids, a priori différent": True}'''),
+         r'''mistakes={"relis le §16.4 : chaque arête porte son propre poids, a priori différent": True}'''),
         ("c", "a whole number", "4 * 3",
          r'''mistakes={"chaque neurone de la première couche est relié à CHACUN des 3 neurones de la suivante": 7,
           "on ne compte pas les biais ici": 15, "relis la question : on compte les poids, pas les neurones": 3}'''),
@@ -416,7 +416,7 @@ PAPER = [
         ("d", "a whole number", "len(naive_165())",
          r'''mistakes={"à t = 5, R arrive avec sa valeur d'avant : la règle naïve ne voit aucun changement": 7}'''),
         ("e", "a number", "naive_165()[-1][1]",
-         r'''mistakes={"c'est la dernière sortie de la règle du livre (t = 9)": 10}'''),
+         r'''mistakes={"c'est la dernière sortie de la règle des horodatages (t = 9)": 10}'''),
     ]),
     Paper("16.7", "Conserver la variance : retrouver les règles de LeCun, Glorot et He", [
         ("a", "a number", "256 * (1 / 256) * 1",
@@ -831,7 +831,7 @@ else:
 TODO_15 = r'''def draw_15(rng):
     """Draw three panels with matplotlib (do not call plt.show()):
     (1) the histogram (density=True) of 20,000 draws of U(-0.05, 0.05) and its true density;
-    (2) the same for N(0, (0.05/3)**2), the normal law of figure 16.6;
+    (2) the same for N(0, (0.05/3)**2), the normal law "almost zero at +-0.05";
     (3) the histograms of the weights of a 512 x 512 layer initialised with "glorot_normal" and "he_normal".
     Use mylearn.nn.layers.init_weights for every draw, with the generator rng. Return the figure."""
     raise NotImplementedError("draw_15")
@@ -844,7 +844,7 @@ ratio_15 = ...    # c) for a square layer (n_in = n_out), the std of He divided 
 SOLUTION_15 = r'''def draw_15(rng):
     """Draw three panels with matplotlib (do not call plt.show()):
     (1) the histogram (density=True) of 20,000 draws of U(-0.05, 0.05) and its true density;
-    (2) the same for N(0, (0.05/3)**2), the normal law of figure 16.6;
+    (2) the same for N(0, (0.05/3)**2), the normal law "almost zero at +-0.05";
     (3) the histograms of the weights of a 512 x 512 layer initialised with "glorot_normal" and "he_normal".
     Use mylearn.nn.layers.init_weights for every draw, with the generator rng. Return the figure."""
     sigma = 0.05 / 3
@@ -936,14 +936,14 @@ Dans tes notes : pourquoi un tirage de 1 000 × 1 000 poids donne-t-il un écart
             "graine fixée à l'intérieur donnerait les mêmes poids à toutes les couches de même forme, et "
             "l'appelant ne pourrait plus faire varier le hasard (🛠️ 16.21)."),
 
-    Ex("16.15", "🎨", 2, 20, "Reproduire les figures 16.5 et 16.6, puis comparer Glorot et He",
+    Ex("16.15", "🎨", 2, 20, "Deux densités d'initialisation à leur vraie échelle, puis Glorot contre He",
        "dessiner des lois d'initialisation avec leurs vraies densités, et voir ce qui sépare Glorot et He.",
        "Ex 16.14 · ch. 2 (densités) · fiche §16.4.1 (encadré sur les densités)", thread="synthétique", tracks="C",
-       body=r"""Les figures 16.5 et 16.6 du livre montrent une loi uniforme sur $[-0{,}05 ;\ 0{,}05]$ et une loi normale presque nulle aux mêmes bornes, sans échelle verticale. Refais-les avec leurs **vraies** hauteurs, puis ajoute un troisième panneau.
+       body=r"""Une loi uniforme sur $[-0{,}05 ;\ 0{,}05]$ et une loi normale « presque nulle » aux mêmes bornes se dessinent souvent sans échelle verticale, comme si leur hauteur importait peu. Dessine-les avec leurs **vraies** hauteurs, puis ajoute un troisième panneau.
 
 Écris `draw_15(rng)`, qui dessine trois panneaux côte à côte et rend la figure (sans appeler `plt.show()`) :
 1. l'histogramme (`density=True`) de 20 000 tirages de $\mathcal{U}(-0{,}05 ;\ 0{,}05)$, et sa densité théorique tracée par-dessus ;
-2. la même chose pour $\mathcal{N}(0 ;\ (0{,}05/3)^2)$, la loi de la figure 16.6 (son écart-type est $0{,}05/3$) ;
+2. la même chose pour $\mathcal{N}(0 ;\ (0{,}05/3)^2)$, la loi normale presque nulle en $\pm 0{,}05$ (son écart-type est $0{,}05/3$) ;
 3. les histogrammes des poids d'une couche de 512 × 512 initialisée avec `"glorot_normal"`, puis avec `"he_normal"`, sur les mêmes axes.
 
 Tous les tirages passent par **ton** `init_weights`, avec le générateur `rng`. Calcule aussi, par la formule (pas en lisant la figure) :
@@ -951,7 +951,7 @@ a) `height_15` : la hauteur de la densité de $\mathcal{U}(-0{,}05 ;\ 0{,}05)$ ;
 b) `peak_15` : la hauteur du pic de la densité de $\mathcal{N}(0 ;\ (0{,}05/3)^2)$ ;
 c) `ratio_15` : pour une couche carrée ($n_{in} = n_{out}$), l'écart-type de He divisé par celui de Glorot.
 
-Dans tes notes : la légende du livre parle de « probabilités » presque nulles en $\pm 0{,}05$ ; que vaut la probabilité qu'un poids de la loi normale dépasse 0,05 en valeur absolue ? Sur le troisième panneau, d'où vient l'écart entre les deux histogrammes, et lequel conviendrait à une couche ReLU ?""",
+Dans tes notes : on lit souvent, sous une telle figure, des « probabilités » presque nulles en $\pm 0{,}05$ ; que vaut la probabilité qu'un poids de la loi normale dépasse 0,05 en valeur absolue ? Sur le troisième panneau, d'où vient l'écart entre les deux histogrammes, et lequel conviendrait à une couche ReLU ?""",
        todo=TODO_15, check=CHECK_15, solution=SOLUTION_15 + as_printed(CHECK_15, "16.15"),
        record=r'''wb.record("16.15a", height_15, decimals=2,
           mistakes={"la hauteur h d'une densité uniforme sur un intervalle de longueur 2a vérifie h × 2a = 1": 20,
@@ -1495,7 +1495,7 @@ wb.check("16.22d", glorot_flat_22)'''
 GIVEN_23 = r'''X_23 = X_STD[:512]                                    # 512 standardized images
 SIZES_23 = [784] + [256] * 20                         # 20 dense layers of 256 neurons
 ACTIVATIONS_23 = {"relu": relu, "tanh": np.tanh}
-METHODS_23 = ["normal", "lecun_normal", "glorot_normal", "he_normal"]   # "normal": N(0, 0.05²), as in the book'''
+METHODS_23 = ["normal", "lecun_normal", "glorot_normal", "he_normal"]   # "normal": N(0, 0.05²), a fixed scale'''
 
 TODO_23 = r'''def profile_23(activation, method, X, rng):
     """Initialise a network of sizes SIZES_23 with YOUR init_weights (method; scale=0.05 for "normal") and zero
@@ -1640,7 +1640,7 @@ PART_D = Part("D", "Diagnostiquer les activations",
     Ex("16.22", "📈", 2, 20, "Lire des histogrammes d'activations couche par couche",
        "reconnaître une initialisation à la forme des histogrammes de ses activations, et y lire l'évanouissement et la saturation.",
        "Ex 16.17 · fiche, section sur le diagnostic", thread="MNIST", tracks="M",
-       body=r"""La figure fournie montre, pour 1 000 images MNIST standardisées, les histogrammes des activations tanh des six couches cachées d'un réseau 784-256-256-256-256-256-256-10 (biais nuls), pour trois initialisations rangées dans le désordre : les panneaux P, Q et R. Les trois initialisations sont $\mathcal{N}(0 ;\ 0{,}05^2)$ (une échelle fixe, comme l'exemple du livre), Glorot normale, et $\mathcal{N}(0 ;\ 1)$. Elle est tracée par la cellule fournie : tu n'as rien à écrire, seulement à lire.
+       body=r"""La figure fournie montre, pour 1 000 images MNIST standardisées, les histogrammes des activations tanh des six couches cachées d'un réseau 784-256-256-256-256-256-256-10 (biais nuls), pour trois initialisations rangées dans le désordre : les panneaux P, Q et R. Les trois initialisations sont $\mathcal{N}(0 ;\ 0{,}05^2)$ (une échelle fixe, indépendante de la largeur), Glorot normale, et $\mathcal{N}(0 ;\ 1)$. Elle est tracée par la cellule fournie : tu n'as rien à écrire, seulement à lire.
 
 Réponds en lisant la figure (pas en calculant) :
 a) `panels_22` : les panneaux de $\mathcal{N}(0 ;\ 0{,}05^2)$, de Glorot et de $\mathcal{N}(0 ;\ 1)$, dans cet ordre (trois lettres collées, par exemple `"PQR"`) ;
@@ -1727,19 +1727,191 @@ Dans tes notes : ce que tu as essayé, dans l'ordre, et ce que chaque essai a ch
 PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 
+# ---------------------------------------------------------------------------
+# V5 (session 80, AMÉLIORATIONS §3 V5, audit A4): the tools come from wb.nbtools (the log checks.jsonl sees every
+# exercise), a « mise en bouche » (A4-18: a MLPClassifier learns the moons, and its predictions are redone with
+# X @ W + b), the manipulation histogram_by_layer after 16.23 (A4-07), the 🔮 16.11 and 16.19 that show what they
+# measured, Q5 d) (Q6 and ✏️ 16.5 optional, A4-20), part 0 after the code parts (AMÉLIORATIONS §2.12).
+# ---------------------------------------------------------------------------
+TOOLS_V5 = r'''# Tools for the notebook exercises (parts A to D), and a sample of MNIST
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from wb import widgets as wbw
+from wb.nbtools import checked, filled, fr, print_answer, returned, run_pytest_group, verdict, written  # noqa: F401
+# ✅ / ❌ of these tools are counted in your log (checks.jsonl)
+
+try:
+    import torch
+except ImportError:                       # the comparisons with PyTorch are then skipped
+    torch = None
+
+TEST_LAYERS = "tests/test_ch16_layers.py"                # the tests of mylearn/nn/layers.py
+
+
+def shape_of(compute):
+    """The shape of compute() written as in the exercises, e.g. "(64, 128)", or "erreur" if it raises."""
+    try:
+        return str(tuple(np.shape(compute())))
+    except Exception:
+        return "erreur"
+
+
+def relu(z):
+    """ReLU, used as a black box until chapter 17."""
+    return np.maximum(0.0, z)
+
+
+X_MNIST, Y_MNIST = wb.datasets.load_mnist("train", n=2000, flatten=True, seed=1616)   # raw pixels 0..255 (uint8)
+X_STD = (X_MNIST.astype(float) - X_MNIST.mean()) / X_MNIST.std()                        # one mean, one std for all
+print(X_MNIST.shape, X_MNIST.dtype, "· standardized:", round(float(X_STD.mean()), 3), round(float(X_STD.std()), 3))'''
+
+
+def _v5_tests(text: str) -> str:
+    """run_mylearn_tests (a copy of the tools, ch. 16-18) -> run_pytest_group of wb.nbtools (counted in the log)."""
+    return (text.replace('run_mylearn_tests(impl="ref", module="layers", keyword=', 'run_pytest_group(TEST_LAYERS, impl="ref", keyword=')
+            .replace('run_mylearn_tests("layers", keyword=', 'run_pytest_group(TEST_LAYERS, '))
+
+
+PART_A.given = TOOLS_V5
+for _part in PARTS:
+    for _ex in _part.exercises:
+        _ex.check, _ex.solution = _v5_tests(_ex.check), _v5_tests(_ex.solution)
+        _ex.after = [(kind, _v5_tests(text)) for kind, text in _ex.after]
+        assert "run_mylearn_tests" not in _ex.check + _ex.solution, _ex.id
+_BY_ID = {ex.id: ex for part in PARTS for ex in part.exercises}
+
+# ---- mise en bouche (A4-18) -------------------------------------------------
+TEASER = r'''# Mise en bouche (provided, not graded): a small network learns the moons, then its predictions are redone by hand
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPClassifier
+
+X_t, y_t = wb.synth.make_moons(n=600, noise=0.15, seed=1600)
+X_t = (X_t - X_t.mean(axis=0)) / X_t.std(axis=0)
+axis_t = np.linspace(-2.4, 2.4, 100)
+grid_t = np.stack(np.meshgrid(axis_t, axis_t), axis=-1).reshape(-1, 2)
+clf_t = MLPClassifier(hidden_layer_sizes=(16, 16), max_iter=1, warm_start=True, learning_rate_init=0.01, random_state=16)
+shots_t = {}
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", ConvergenceWarning)          # one epoch per call, on purpose
+    for epoch in range(1, 151):
+        clf_t.fit(X_t, y_t)
+        if epoch in (1, 5, 20, 150):
+            shots_t[epoch] = (clf_t.predict(grid_t).reshape(100, 100), clf_t.score(X_t, y_t))
+
+a_t = grid_t                                                     # the forward pass of the trained network, by hand
+for layer, (W, b) in enumerate(zip(clf_t.coefs_, clf_t.intercepts_)):
+    z_t = a_t @ W + b                                            # (n, n_in) @ (n_in, n_out) + (n_out,)
+    a_t = np.maximum(z_t, 0.0) if layer < len(clf_t.coefs_) - 1 else z_t
+mine_t = (a_t[:, 0] > 0).astype(int)                             # a positive logit: class 1
+print("forward pass by hand == clf.predict on the 10,000 points of the grid:", bool(np.all(mine_t == clf_t.predict(grid_t))))
+
+fig_t, axes_t = plt.subplots(1, 4, figsize=(13, 3.1), layout="constrained")
+for ax, (epoch, (region, acc)) in zip(axes_t, shots_t.items()):
+    ax.contourf(axis_t, axis_t, region, levels=[-0.5, 0.5, 1.5], colors=["#dfeaf8", "#fbe1d6"])
+    ax.scatter(X_t[::3, 0], X_t[::3, 1], c=np.where(y_t[::3] == 1, "#eb6834", "#2a78d6"), s=5)
+    ax.set_title(f"epoch {epoch} · accuracy {acc:.2f}".replace(".", ","), fontsize=9.5)
+    ax.set_xticks([]), ax.set_yticks([])
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un réseau 2-16-16-1 de scikit-learn (le `MLPClassifier` du ch. 1) apprend les lunes ; exécute, puis "
+               "suis la frontière d'une image à l'autre. La boucle qui suit refait ensuite **toutes** ses prédictions "
+               "sans lui, avec ses poids `coefs_` et ses biais `intercepts_` et une seule ligne par couche : "
+               "`z = a @ W + b`, puis ReLU.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : cette passe avant (16.13, 16.17), "
+               "l'initialisation qui donne au réseau son point de départ (16.14), et la relecture d'un "
+               "`MLPClassifier` par ton code (16.18). Comment il **apprend** ses poids, ce sera le ch. 18."),
+            code(TEASER)]
+
+
+# ---- the manipulation after 16.23 (A4-07) -----------------------------------
+GAIN_MD = ("### 🎛️ Le gain d'une couche, sur vingt couches (manipulation, rien à écrire)\n\n"
+           "Le réseau de 16.23, réduit à son principe : vingt couches de 256 neurones, des entrées de variance 1, "
+           "des poids de variance $g / n_{in}$. Le curseur règle le **gain** $g = n_{in}\\,\\mathrm{Var}(w)$ "
+           "(0,25 à 4), le menu l'activation. En haut, l'histogramme des activations de chaque couche ; en bas, "
+           "l'écart-type par couche (échelle logarithmique, pointillé : le facteur prédit) et la part des "
+           "neurones dont la pente est presque nulle. Cherche le gain qui garde ReLU à plat (relie-le à He), "
+           "puis passe à tanh : à quel gain les histogrammes se collent-ils à $\\pm 1$ ?\n\n"
+           "*Regarde la courbe d'écart-type : une droite qui monte ou qui descend, c'est un même facteur à "
+           "chaque couche.*")
+GAIN_CODE = '_ = wbw.histogram_by_layer(activation="relu", grid=[0.5, 1.0, 2.0, 4.0])\nplt.show()'
+
+EX23 = _BY_ID["16.23"]
+EX23.after = EX23.after + [("md", GAIN_MD), ("code", GAIN_CODE)]
+
+# ---- 🔮 16.11 and 16.19 show what they measured ------------------------------
+EX11 = _BY_ID["16.11"]
+EX11.after = [(kind, guarded(EXPERIMENT_11, ["shape_a_11", "shape_b_11", "shape_c_11", "shape_d_11", "shape_e_11", "shape_f_11"],
+                             "⏳ Ex 16.11 : écris d'abord tes six prédictions, puis relance cette cellule.",
+                             measured={f"shape_{x}_11": f'found_11["{x}"]' for x in "abcdef"}))
+              if kind == "code" and "found_11" in text else (kind, text) for kind, text in EX11.after]
+
+EX19 = _BY_ID["16.19"]
+_LOSS_19 = 'results_19["constant 0.5"][1] / results_19["random (glorot_normal)"][1]'
+_NOISE_19 = ('lambda v: "A" if results_19["constant 0.5 + noise 1e-4"][3] < 1e-3 else '
+             '("B" if abs(v - results_19["constant 0.5"][1]) < abs(v - results_19["random (glorot_normal)"][1]) else "C")')
+EX19.after = [(kind, guarded(EXPERIMENT_19, ["twins_19", "loss_19_choice", "noise_19"],
+                             "⏳ Ex 16.19 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                             measured={"twins_19": 'bool(results_19["constant 0.5"][3] < 1e-5)',
+                                       "loss_19_choice": (_LOSS_19, 'lambda v: "A" if v < 0.5 else "B" if v <= 2 else "C"'),
+                                       "noise_19": ('results_19["constant 0.5 + noise 1e-4"][1]', _NOISE_19)}))
+              if kind == "code" and "results_19" in text else (kind, text) for kind, text in EX19.after]
+
+# ---- part 0 at the end, with Q5 d) (Q6 and 16.5 optional, A4-20) -------------
+_Q5 = next(p for p in PAPER if p.id == "16.Q5")
+_Q5.subs = _Q5.subs + [
+    ("d", TF, "True",
+     r'''mistakes={"un parent peut renvoyer exactement la même valeur, qui est pourtant nouvelle : qu'est-ce qui le dit, sinon l'horodatage ?": False}''')]
+for _paper in PAPER:
+    if _paper.id in ("16.Q6", "16.5"):
+        _paper.title += " (facultatif)"
+
+PAPER_INTRO = ("## Partie 0 · Tes réponses courtes (quiz, rappels, ✏️ 16.1 à 16.5, ∂ 16.7 et 🧮 16.8)\n\n"
+               f"{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter, une cellule par exercice ; 16.Q6 et "
+               "✏️ 16.5 sont facultatifs. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` "
+               "**sur papier**, dans ta copie de `06_mes_reponses.md`, au fil de la lecture de la fiche (la feuille de "
+               "route dit quand). Reporte ensuite chaque réponse courte ici : **la valeur** que tu as trouvée, pas "
+               "l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, le séparateur "
+               "décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; un vrai ou "
+               "faux : `True` ou `False` ; un choix : la lettre seule, entre guillemets (`\"E\"`) ; des nœuds ou une "
+               "suite de codes : les lettres collées, dans l'ordre (`\"XYZ\"`) ; une forme NumPy : entre guillemets "
+               "(`\"(4, 7)\"`, `\"(7,)\"`), ou `\"erreur\"` ; plusieurs nombres : une liste (`[4, 7]`). Arrondis comme "
+               "l'énoncé le demande, et seulement à la fin du calcul. Les réponses pas encore remplies affichent ⏳. "
+               "Les questions « dans ta copie », la preuve ∂ 16.6, les démonstrations de ∂ 16.7, la réflexion "
+               "(🗣️ 16.9, 📄 16.10) et l'entretien se corrigent avec `05_solutions.md`.")
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 AFTER the code parts, level-4 titles for Colab's table of contents (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 16.", "**16.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 16.Q1 à 16.Q10, 16.R1 à 16.R3, 16.1 à 16.5, 16.7, 16.8 | vérifier tes réponses courtes | 🧠 🔁 ✏️ ∂ 🧮 | "
-            "★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 16.Q1 à 16.Q10, 16.R1 à 16.R3, 16.1 à 16.5, 16.7, 16.8 | tes réponses courtes (en fin de "
+                "notebook ; 16.Q6 et 16.5 facultatifs) | 🧠 🔁 ✏️ ∂ 🧮 | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 16 · Réseaux feed-forward — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La mise en bouche montre la destination ; la manipulation 🎛️ (après 16.23) se manipule sans rien "
+               "écrire ; la partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux "
+               "exercices papier. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait "
@@ -1754,7 +1926,8 @@ def header_cells(kind: str) -> list:
         title = "# 16 · Réseaux feed-forward — solutions (notebook exécuté)"
         how = ("Les réponses des exercices, exécutées. Les démarches détaillées (le *pourquoi*, les erreurs "
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
-               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
+               "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`). La manipulation "
+               "montre ici sa grille fixe.")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
 
 
@@ -1796,9 +1969,10 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

@@ -17,7 +17,7 @@ a) **BC** : les arêtes B → E et C → E. b) **CDE** : A → C, puis C → D e
 **À retenir** : un parent est au bout d'une arête, un ancêtre au bout d'un chemin ; les nœuds sans parent sont les entrées du graphe.
 
 ### 16.Q3 — Vrai ou faux : la passe arrière crée une boucle de rétroaction
-a) **Faux** : la passe arrière parcourt les arêtes du même DAG à l'envers, sans en ajouter ; aucun nœud ne reçoit sa propre sortie. b) **Vrai** : le livre réserve *feedback* aux boucles. c) **B** : le son du haut-parleur revient dans le micro, qui le renvoie au haut-parleur : une boucle, qui s'emballe.
+a) **Faux** : la passe arrière parcourt les arêtes du même DAG à l'envers, sans en ajouter ; aucun nœud ne reçoit sa propre sortie. b) **Vrai** : on réserve *feedback* aux boucles. c) **B** : le son du haut-parleur revient dans le micro, qui le renvoie au haut-parleur : une boucle, qui s'emballe.
 **À retenir** : passe arrière ≠ rétroaction. La première est un parcours du graphe en sens inverse ; la seconde, une boucle du graphe.
 
 ### 16.Q4 — Pourquoi des graphes sans boucle, et où est l'exception des RNN ?
@@ -25,8 +25,8 @@ a) **Vrai** : deux chemins parallèles ne reviennent pas à leur départ ; ce n'
 **À retenir** : un DAG a toujours une entrée (un nœud sans parent) et au plus $\binom{V}{2}$ arêtes ; un RNN déroulé est un DAG.
 
 ### 16.Q5 — Réseau synchrone ou asynchrone : reconnaître les deux
-a) **SAAS** : la battue du chef et le gong sont des signaux communs ; les e-mails et le tableur réagissent dès qu'une valeur arrive. b) **Faux** : on règle la période sur le nœud le **plus lent**, pour que tous aient fini avant le battement suivant. c) **Vrai** : les mises à jour y tombent toutes ensemble, au battement.
-**À retenir** : synchrone = un signal commun cadence tout ; asynchrone = chacun agit dès qu'il a du nouveau.
+a) **SAAS** : la battue du chef et le gong sont des signaux communs ; les e-mails et le tableur réagissent dès qu'une valeur arrive. b) **Faux** : on règle la période sur le nœud le **plus lent**, pour que tous aient fini avant le battement suivant. c) **Vrai** : les mises à jour y tombent toutes ensemble, au battement. d) **Vrai** : un parent peut recalculer et renvoyer la même valeur, qui est pourtant nouvelle ; seule l'heure du calcul, écrite par l'expéditeur, le dit.
+**À retenir** : synchrone = un signal commun cadence tout ; asynchrone = chacun agit dès qu'il a du nouveau, reconnu à son horodatage.
 
 ### 16.Q6 — Horodatage : quand un nœud doit-il recalculer sa sortie ?
 a) **Vrai** : 12, 15 et 11 sont tous postérieurs à 10. b) **Faux** : l'entrée horodatée 9 a été envoyée avant le dernier calcul. c) **Faux** : l'horodatage est écrit par le nœud qui envoie, au moment où il calcule. d) **Vrai** : la règle compare les horodatages, pas les valeurs.
@@ -37,7 +37,7 @@ a) **B** : l'ordre des instructions. b) **Vrai** : les opérations CUDA sont mis
 **À retenir** : dans un programme, écrire les couches dans l'ordre suffit ; sur GPU, l'exécution est asynchrone, et il faut synchroniser pour chronométrer.
 
 ### 16.Q8 — Un neurone, trois enfants : combien de poids ?
-a) **3** : une arête par enfant, un poids par arête. b) **Faux** : la même valeur est multipliée par trois poids a priori différents (figure 16.4). c) **12** : $4 \times 3$. d) **Vrai**.
+a) **3** : une arête par enfant, un poids par arête. b) **Faux** : la même valeur est multipliée par trois poids a priori différents (fiche §16.4 : un poids par arête). c) **12** : $4 \times 3$. d) **Vrai**.
 **À retenir** : un poids par arête ; entre deux couches denses de $n_{in}$ et $n_{out}$ neurones, $n_{in} n_{out}$ poids.
 
 ### 16.Q9 — Pourquoi pas le même poids partout au départ ?
@@ -100,8 +100,8 @@ a) **(3, 2)**. b) **erreur** : B a 2 colonnes, A a 3 lignes. c) **(3,)** : un ve
 ### Ex 16.5 — Simuler un réseau asynchrone avec horodatage ✏️
 **Réponses** : a) **7** · b) **10** · c) **2** · d) **6** · e) **5**.
 **Démarche** : après $t = 5$, les horodatages valent (2, 3, 5), tous postérieurs à 1 : S calcule $1 + 4 + 2 = 7$ et note 5. Après $t = 6$ et $t = 8$, R est encore horodaté 5 ; à $t = 9$, (6, 8, 9) sont tous postérieurs à 5 : S calcule $7 + 0 + 3 = 10$ et note 9. Le message de $t = 10$ ne renouvelle que P. La règle naïve calcule à chaque **changement** de valeur : $t = 2, 3, 6, 8, 9, 10$ (pas à $t = 5$, où R garde la valeur 2), soit 6 calculs, le dernier donnant $2 + 0 + 3 = 5$.
-**Dans ta copie** : la sortie naïve de $t = 9$ (10) est celle de la règle du livre au même instant : à $t = 9$, les deux règles voient le même jeu complet d'entrées. Celle de e) (5) ne correspond à aucune sortie de la règle du livre, qui attend encore de nouvelles valeurs de Q et de R. La règle naïve mélange des valeurs d'« âges » différents (à $t = 2$, elle additionne le nouveau P et les anciens Q et R) et produit des sorties intermédiaires qui ne correspondent à aucun jeu complet d'entrées. Le message de $t = 5$ ($R = 2$, la même valeur) montre que comparer les valeurs ne suffit pas : R a bien été recalculé, et la règle du livre le compte comme nouveau.
-**Erreurs fréquentes** : compter le message de $t = 5$ comme « rien de nouveau » dans la règle du livre ; recalculer dès qu'une entrée est nouvelle ; utiliser l'heure de réception.
+**Dans ta copie** : la sortie naïve de $t = 9$ (10) est celle de la règle des horodatages au même instant : à $t = 9$, les deux règles voient le même jeu complet d'entrées. Celle de e) (5) ne correspond à aucune sortie de la règle des horodatages, qui attend encore de nouvelles valeurs de Q et de R. La règle naïve mélange des valeurs d'« âges » différents (à $t = 2$, elle additionne le nouveau P et les anciens Q et R) et produit des sorties intermédiaires qui ne correspondent à aucun jeu complet d'entrées. Le message de $t = 5$ ($R = 2$, la même valeur) montre que comparer les valeurs ne suffit pas : R a bien été recalculé, et la règle des horodatages le compte comme nouveau.
+**Erreurs fréquentes** : compter le message de $t = 5$ comme « rien de nouveau » dans la règle des horodatages ; recalculer dès qu'une entrée est nouvelle ; utiliser l'heure de réception.
 **Variante** : un message $Q = 4$ arrive en plus à $t = 11$, puis $R = 1$ à $t = 12$. Que calcule S à $t = 12$ ? (Les horodatages (10, 11, 12) dépassent 9 : **7**, soit $2 + 4 + 1$.)
 
 ### Ex 16.6 — Symétrie : pourquoi une initialisation constante ne se brise jamais ∂
@@ -208,11 +208,11 @@ Vérifications : a) $256 \times \frac{1}{256} \times 1 = 1$. b) $1/16$. c) $4/2 
 **Erreurs fréquentes** : `rng.normal(0, 2 / n_in)` (la variance prise pour un écart-type) ; une borne uniforme égale à l'écart-type (il manque $\sqrt{3}$) ; `np.random.normal` (l'état global, qui ignore `rng`) ; une graine fixée à l'intérieur.
 **Variante** : la borne de `"he_uniform"` pour 600 entrées. (**0,1** : $\sqrt{6/600}$ ; la plus grande valeur tirée au tableau, 0,1000, la touche presque.)
 
-### Ex 16.15 — Reproduire les figures 16.5 et 16.6, puis comparer Glorot et He 🎨
+### Ex 16.15 — Deux densités d'initialisation à leur vraie échelle, puis Glorot contre He 🎨
 **Réponses** : a) **10** · b) **23,9** · c) **1,414** ; la figure montre un plateau de hauteur 10, une cloche de pic 23,9, et deux histogrammes en cloche dont celui de He est $\sqrt{2}$ fois plus large.
 **Démarche** : la densité uniforme vaut $1/(2a)$, pour une aire de 1 ; le pic normal $1/(\sigma\sqrt{2\pi})$ avec $\sigma = 0{,}05/3$ ; pour une couche carrée, Glorot donne $\mathrm{Var}(w) = 1/n$ et He $2/n$. Avec `density=True`, l'histogramme se superpose à la densité.
 **Dans tes notes** : la probabilité de dépasser $|w| > 0{,}05 = 3\sigma$ vaut environ 0,27 % : petite, pas nulle. Le troisième panneau : He est plus large ($\sqrt{2}$ fois l'écart-type) pour compenser la moitié des valeurs que ReLU met à zéro ; c'est He qui convient à une couche ReLU.
-**Erreurs fréquentes** : tracer `np.histogram` sans `density=True` (les comptes, pas une densité) ; prendre $\sigma = 0{,}05$ pour la loi de la figure 16.6 ; lire b) sur l'histogramme au lieu de la formule.
+**Erreurs fréquentes** : tracer `np.histogram` sans `density=True` (les comptes, pas une densité) ; prendre $\sigma = 0{,}05$ pour la loi normale « presque nulle en $\pm 0{,}05$ » ; lire b) sur l'histogramme au lieu de la formule.
 **Variante** : la hauteur de la densité de `"he_uniform"` pour une couche de 600 entrées. (**5** : la borne vaut 0,1, et $1/(2 \times 0{,}1) = 5$.)
 
 ### Ex 16.16 — Ordre topologique d'un graphe : topological_order 🔨

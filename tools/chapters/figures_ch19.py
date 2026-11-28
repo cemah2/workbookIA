@@ -9,6 +9,10 @@ learning-rate schedules, three optimizers on a narrow quadratic valley, the expo
 and its bias at the start, and gradient clipping by the global norm. None of them uses the numbers of an
 exercise: the curves, the schedules and the valley are not those of 19.1 to 19.9, of the quizzes or of
 the notebook (the notebook uses a negative Gaussian valley, a plateau curve and the Rosenbrock function).
+
+V5 (session 80): ``anim_ch19.py`` adds the race of the optimizers (A4-03, code shared with the notebook through
+``race_ch19.py``), what each optimizer sees (A4-04), three schedules (A4-34), the family tree (A4-49) and the images
+of the flashcards. ``vallee_etroite.png`` and ``plannings.png`` are still drawn but no longer shown by the sheet.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -226,6 +231,9 @@ def fig_clipping() -> None:
 
 
 def main() -> int:
+    import anim_ch19                       # V5: the animations, the family tree and the flashcard images
+
+    anim_ch19.main()
     fig_landscapes()
     fig_schedules()
     fig_narrow_valley()
