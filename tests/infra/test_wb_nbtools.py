@@ -625,6 +625,64 @@ def test_run_pytest_group_passes_env_and_args(tmp_path, capsys):
     assert out(capsys).startswith("pytest: 1 passed, 1 deselected")
 
 
+TIER_TESTS = '''
+import pytest
+
+
+@pytest.mark.core
+def test_value_one():
+    assert 1 == 1
+
+
+@pytest.mark.core
+def test_value_two():
+    assert 2 == 2
+
+
+@pytest.mark.robust
+def test_refuses_a_bad_size():
+    assert False, "expected ValueError for size 0"
+
+
+@pytest.mark.robust
+def test_does_not_modify_x():
+    pass
+
+
+def test_unmarked():
+    pass
+'''
+
+
+def _tier_root(tmp_path, text=TIER_TESTS):
+    (tmp_path / "test_tiers.py").write_text(textwrap.dedent(text), encoding="utf-8")
+    (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers =\n    core: heart\n    robust: edge cases\n",
+                                         encoding="utf-8")
+    return tmp_path
+
+
+def test_run_pytest_group_tiers_core_then_robust(tmp_path, capsys):
+    """A5-17: the heart first (it decides), then the optional robustness, one verdict line per tier."""
+    result = run_pytest_group("test_tiers.py", root=_tier_root(tmp_path), tiers=("core", "robust"), ex_id="21.15",
+                              what="ta convolution")
+    lines = out(capsys).splitlines()
+    assert result.ok and result.passed == 2
+    assert result.tiers["robust"].passed == 1 and result.tiers["robust"].failed == 1
+    assert lines[0] == "— cœur (obligatoire) —"
+    assert "— robustesse (facultatif pour continuer) —" in lines
+    assert "❌ test_refuses_a_bad_size" in lines
+    assert lines[-2] == "✅ Ex 21.15 : cœur juste (2/2) : ta convolution calcule ce qu'il faut."
+    assert lines[-1] == "🔸 Ex 21.15🌟 : robustesse 1/2, facultative pour continuer."
+
+
+def test_run_pytest_group_tiers_not_written_and_without_id(tmp_path, capsys):
+    text = TIER_TESTS.replace("assert 1 == 1", "raise NotImplementedError('f')").replace("assert 2 == 2", "assert 2 == 3")
+    run_pytest_group("test_tiers.py", root=_tier_root(tmp_path, text), tiers=("core", "robust"))
+    lines = out(capsys).splitlines()
+    assert lines[-2] == "❌ cœur 0/2 : corrige d'abord ces tests-là."
+    assert lines[-1] == "🔸 robustesse 1/2, facultative pour continuer."
+
+
 @pytest.mark.parametrize("test_file, error", [
     ("tests", ValueError), ("tests/", ValueError), ("tests/conftest.py", ValueError),
     ("tests/test_missing.py", FileNotFoundError),

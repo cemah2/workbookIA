@@ -27,7 +27,7 @@ import os
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -568,6 +568,7 @@ class GroupResult:
     pending: int = 0
     summary: str = ""
     timed_out: bool = False
+    tiers: dict = field(default_factory=dict)     # run_pytest_group(..., tiers=...): each marker's result
 
     @property
     def ok(self) -> bool:
@@ -612,7 +613,8 @@ def _test_path(test_file, root: Path) -> str:
 
 
 def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner", timeout: float = 300,
-                     *, max_shown: int = 8, root=None, env: dict | None = None, args=()) -> GroupResult:
+                     *, max_shown: int = 8, root=None, env: dict | None = None, args=(), tiers=None,
+                     ex_id: str | None = None, what: str = "ta fonction", _log_key: str | None = None) -> GroupResult:
     """Run the tests of ``test_file`` selected by ``keyword`` (``pytest -k``), on the learner's code by default.
 
     Parameters
@@ -635,6 +637,18 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
         Variables added to the environment of pytest (``{"PYTHONPATH": ...}`` for a project's ``src/``).
     args : sequence of str, optional
         More arguments for pytest (``["-c", "pyproject.toml", "--strict-markers"]``).
+    tiers : sequence of str, optional
+        Pytest markers run one after the other (``("core", "robust")``, A5-17): the first tier is the heart of the
+        exercise (the function computes the right thing), the next ones are optional (refusals, copies, edge
+        cases). Each tier prints its failures and its summary under a title, then one line per tier says where
+        the learner stands: ``✅ Ex 21.15 : cœur juste (6/6) : ta fonction calcule ce qu'il faut.`` and
+        ``🔸 Ex 21.15🌟 : robustesse 4/9, facultative pour continuer.`` The returned result is the first tier's,
+        with ``.tiers`` mapping each marker to its result.
+    ex_id : str, optional
+        With ``tiers``: the exercise whose verdict the tier lines give and count in the learner's log (the first
+        tier under ``ex_id``, the others under ``ex_id + "🌟"``, the optional step, as the paliers of chapter 19).
+    what : str
+        With ``tiers``: the words for the learner's code in the tier lines (« ta convolution »).
 
     Each failure is printed on two lines: ``❌ <test name>`` (``⏳`` when the function is not written yet),
     then its reason (the first line of pytest's message, read with ``COLUMNS=1000``). Real failures come
@@ -644,6 +658,9 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
     """
     if impl not in ("learner", "ref", "stubs"):
         raise ValueError(f"impl must be 'learner', 'ref' or 'stubs', got {impl!r}")
+    if tiers:
+        return _run_tiers(test_file, keyword, impl, timeout, tuple(tiers), ex_id=ex_id, what=what,
+                          max_shown=max_shown, root=root, env=env, args=args)
     if root is None:
         from wb.core import repo_root
         root = repo_root()
@@ -702,9 +719,49 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
     group = GroupResult(passed=_count(summary, "passed"), failed=_count(summary, "failed"),
                         errors=_count(summary, "errors?"), pending=sum(f[1] for f in failures), summary=summary)
     if impl == "learner" and progress.is_active():
-        _tests_progress(rel, keyword, group)
+        _tests_progress(rel, keyword if _log_key is None else _log_key, group)
     print("pytest:", summary)
     return group
+
+
+TIER_NAMES = {"core": "cœur", "robust": "robustesse"}     # the markers of tests/test_ch21_conv.py (pyproject.toml)
+
+
+def _run_tiers(test_file, keyword, impl, timeout, tiers, *, ex_id, what, max_shown, root, env, args) -> GroupResult:
+    """``run_pytest_group(..., tiers=...)``: one run per marker, a title before each, then one verdict line per tier."""
+    groups = {}
+    for rank, tier in enumerate(tiers):
+        name = TIER_NAMES.get(tier, tier)
+        print(f"— {name} ({'obligatoire' if rank == 0 else 'facultatif pour continuer'}) —")
+        groups[tier] = run_pytest_group(test_file, keyword, impl, timeout, max_shown=max_shown if rank == 0 else
+                                        min(max_shown, 4), root=root, env=env, args=[*args, "-m", tier],
+                                        _log_key=f"{keyword or ''} [{tier}]")
+    for rank, (tier, group) in enumerate(groups.items()):
+        name = TIER_NAMES.get(tier, tier)
+        total = group.passed + group.failed + group.errors
+        if group.timed_out:
+            status, line = "wrong", f"❌ {name} : les tests n'ont pas fini"
+        elif total == 0:
+            status, line = None, f"ℹ️ {name} : aucun test de ce niveau ({group.summary})"
+        elif group.ok:
+            status = "correct"
+            line = (f"✅ {name} juste ({group.passed}/{total}) : {what} calcule ce qu'il faut" if rank == 0 else
+                    f"✅ {name} {group.passed}/{total} : refus et cas limites compris")
+        elif group.pending == group.failed + group.errors and group.passed == 0:
+            status, line = "pending", f"⏳ {name} : {what} n'est pas encore écrite"
+        else:
+            status = "wrong"
+            line = (f"❌ {name} {group.passed}/{total} : corrige d'abord ces tests-là" if rank == 0 else
+                    f"🔸 {name} {group.passed}/{total}, facultative pour continuer")
+        if ex_id is None or status is None:
+            print(line + ".")
+        else:
+            label = ex_id if rank == 0 else f"{ex_id}🌟"
+            first, _, rest = line.partition(" ")
+            said(label, status, f"{first} Ex {label} : {rest}.")
+    first = groups[tiers[0]]
+    first.tiers = groups
+    return first
 
 
 def _tests_progress(rel: str, keyword: str | None, group: GroupResult) -> None:

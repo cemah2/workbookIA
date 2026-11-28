@@ -17,6 +17,12 @@ Every test name starts with the name of the function it tests, so that each exer
 ``-k "test_conv2d_ and not test_conv2d_backward_"`` (21.15), ``-k "test_max_pool2d_ or test_avg_pool2d_"``
 (21.18), ``-k "test_conv_transpose2d_"`` (21.30), ``-k "test_conv2d_backward_"`` (21.31).
 
+Two tiers (markers registered in pyproject.toml, session 80, A5-17): ``@pytest.mark.core`` marks the heart of an
+exercise (the function computes what PyTorch computes: docstring examples, oracle comparisons, shapes, the sum
+over positions of a shared weight), ``@pytest.mark.robust`` the refusals, the copies, the lists and the edge
+cases. The notebook runs ``-m core`` first (it decides whether the learner goes on), then ``-m robust``, optional
+(``run_pytest_group(..., tiers=("core", "robust"))``): ``pytest tests/test_ch21_conv.py -m core``.
+
 Contract precisions written in the statements of these exercises and checked here: the inputs are never
 modified and may be lists (of ints); every array returned is a new float64 array, never a view of an input
 (even ``pad2d`` with a padding of 0, ``im2col`` with a 1 x 1 kernel or ``max_pool2d`` with a 1 x 1 window);
@@ -314,6 +320,7 @@ def _rand(seed, *shape):
 
 
 # ================================================================== conv_output_size (21.12)
+@pytest.mark.core
 @pytest.mark.parametrize("args, want", [((28, 3), 26), ((28, 3, 1, 1), 28), ((28, 2, 2), 14),
                                         ((300, 3, 3, 2), 101)], ids=["28-k3", "28-k3-p1", "28-k2-s2", "300-k3-s3-p2"])
 def test_conv_output_size_docstring_examples(conv, args, want):
@@ -323,6 +330,7 @@ def test_conv_output_size_docstring_examples(conv, args, want):
         _fail("", f"expected {want} for conv_output_size({', '.join(f'{n}={a}' for n, a in zip(names, args))}), got {got!r}")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("size, k, s, p, d", [
     pytest.param(7, 3, 1, 0, 1, id="k3"),
     pytest.param(7, 3, 2, 0, 1, id="k3-s2"),
@@ -345,6 +353,7 @@ def test_conv_output_size_matches_torch_shapes(conv, size, k, s, p, d):
                   f"got {got!r} (floor((size + 2p - d(k - 1) - 1) / s) + 1)")
 
 
+@pytest.mark.robust
 def test_conv_output_size_returns_a_python_int(conv):
     for args in [(28, 3), (300, 3, 3, 2), (8, 3, 2), (5, 3, 1, 0, 2)]:
         got = call(conv.conv_output_size, *args)
@@ -354,6 +363,7 @@ def test_conv_output_size_returns_a_python_int(conv):
                       "convert with int(...)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("args, why", [
     pytest.param((0, 1, 1, 1, 1), "size = 0 (the input length must be >= 1, even with padding)", id="size-0"),
     pytest.param((5, 0), "kernel_size = 0", id="kernel-0"),
@@ -371,6 +381,7 @@ def test_conv_output_size_refuses_invalid_arguments(conv, args, why):
 
 
 # ================================================================== pad2d (21.12)
+@pytest.mark.core
 def test_pad2d_docstring_examples(conv):
     got = call(conv.pad2d, np.ones((1, 1, 2, 2)), 1)
     assert_close(got, np_pad(np.ones((1, 1, 2, 2)), 1), msg="pad2d(np.ones((1, 1, 2, 2)), 1)")
@@ -378,6 +389,7 @@ def test_pad2d_docstring_examples(conv):
                  msg="pad2d(np.ones((1, 1, 1, 1)), (0, 1)): p_h = 0 rows, p_w = 1 column on each side")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("shape, padding, value", [
     pytest.param((2, 3, 4, 5), 2, 0.0, id="p2"),
     pytest.param((1, 2, 3, 4), (1, 3), 0.0, id="rows-1-cols-3"),
@@ -394,6 +406,7 @@ def test_pad2d_matches_numpy_and_torch(conv, shape, padding, value):
                                 "AND at the bottom, p_w columns on the left AND on the right)")
 
 
+@pytest.mark.robust
 def test_pad2d_zero_padding_returns_a_new_float_array(conv):
     x = _rand(2, 2, 3, 4, 5)
     got = call(conv.pad2d, x, 0)
@@ -405,6 +418,7 @@ def test_pad2d_zero_padding_returns_a_new_float_array(conv):
                  msg="pad2d of an int array with value 0.5 (a float array: the 0.5 is kept)")
 
 
+@pytest.mark.robust
 def test_pad2d_does_not_modify_x_and_accepts_lists(conv):
     x = _rand(3, 1, 2, 3, 3)
     saved = x.copy()
@@ -415,6 +429,7 @@ def test_pad2d_does_not_modify_x_and_accepts_lists(conv):
     assert_close(got, np_pad(np.array([[[[1.0, 2.0], [3.0, 4.0]]]]), 1), msg="pad2d of a list of ints")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("shape, padding, why", [
     pytest.param((3, 4, 4), 1, "a 3-D x (one image without the batch axis)", id="3d"),
     pytest.param((4, 4), 1, "a 2-D x", id="2d"),
@@ -428,6 +443,7 @@ def test_pad2d_refuses_invalid_inputs(conv, shape, padding, why):
 
 
 # ================================================================== im2col (21.14)
+@pytest.mark.core
 def test_im2col_docstring_example(conv):
     x = np.arange(9.0).reshape(1, 1, 3, 3)
     assert_close(call(conv.im2col, x.copy(), 2), [[[0, 1, 3, 4], [1, 2, 4, 5], [3, 4, 6, 7], [4, 5, 7, 8]]],
@@ -446,6 +462,7 @@ IM2COL_CASES = [
 ]
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("shape, k, s, p, d", IM2COL_CASES)
 def test_im2col_matches_unfold(conv, shape, k, s, p, d):
     x = _rand(4, *shape)
@@ -455,6 +472,7 @@ def test_im2col_matches_unfold(conv, shape, k, s, p, d):
                                 "(row (c * k_h + u) * k_w + v, column i * W_out + j)")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("shape, k, s, p, why", [
     pytest.param((2, 3, 4, 5), 1, 1, 0, "a 1 x 1 kernel: one column per pixel, one row per channel", id="k1"),
     pytest.param((1, 2, 4, 5), (4, 5), 1, 0, "a window that fits exactly: a single column", id="fits-exactly"),
@@ -466,6 +484,7 @@ def test_im2col_edge_cases(conv, shape, k, s, p, why):
     assert_close(call(conv.im2col, x.copy(), k, stride=s, padding=p), np_unfold(x, k, s, p), msg=f"im2col, {why}")
 
 
+@pytest.mark.robust
 def test_im2col_returns_a_new_float_array(conv):
     x = _rand(6, 2, 3, 4, 4)
     got = call(conv.im2col, x, 1)
@@ -475,6 +494,7 @@ def test_im2col_returns_a_new_float_array(conv):
     assert_close(got, [[[1, 2], [2, 3], [4, 5], [5, 6]]], msg="im2col of a list of ints")
 
 
+@pytest.mark.robust
 def test_im2col_does_not_modify_x(conv):
     x = _rand(7, 1, 2, 5, 5)
     saved = x.copy()
@@ -482,6 +502,7 @@ def test_im2col_does_not_modify_x(conv):
     assert_unchanged({"x": x}, {"x": saved}, "im2col")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("shape, kwargs, why", [
     pytest.param((2, 4, 4), {"kernel_size": 2}, "a 3-D x", id="3d"),
     pytest.param((1, 1, 3, 3), {"kernel_size": 4}, "a window of 4 in an input of 3", id="window-too-big"),
@@ -507,6 +528,7 @@ def _conv_data(seed, n, c_in, c_out, h, w, k, groups=1, bias=True):
     return x, weight, (rng.normal(size=c_out) if bias else None)
 
 
+@pytest.mark.core
 def test_conv2d_docstring_examples(conv):
     x = np.arange(9.0).reshape(1, 1, 3, 3)
     assert_close(call(conv.conv2d, x.copy(), np.ones((1, 1, 2, 2))), [[[[8.0, 12.0], [20.0, 24.0]]]],
@@ -534,6 +556,7 @@ CONV_CASES = [
 ]
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("spec", CONV_CASES)
 def test_conv2d_matches_torch(conv, spec):
     n, c_in, c_out, h, w, k, s, p, d, groups, bias = spec
@@ -545,6 +568,7 @@ def test_conv2d_matches_torch(conv, spec):
                                 f"stride={s}, padding={p}, dilation={d}, groups={groups})")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("k, d", [
     pytest.param(3, 1, id="k3"),
     pytest.param(4, 1, id="k4-even"),
@@ -563,6 +587,7 @@ def test_conv2d_same_padding_matches_torch(conv, k, d):
                                 "and on the right)")
 
 
+@pytest.mark.robust
 def test_conv2d_same_padding_accepts_an_explicit_stride_of_1(conv):
     x, weight, b = _conv_data(10, 1, 2, 2, 5, 5, 3)
     want = np_conv2d(x, weight, b, 1, "same")
@@ -570,6 +595,7 @@ def test_conv2d_same_padding_accepts_an_explicit_stride_of_1(conv):
                  msg='conv2d(stride=(1, 1), padding="same")')
 
 
+@pytest.mark.robust
 def test_conv2d_valid_padding_is_no_padding(conv):
     x, weight, b = _conv_data(11, 2, 3, 2, 6, 7, (3, 2))
     want = np_conv2d(x, weight, b, (2, 1), "valid")
@@ -577,6 +603,7 @@ def test_conv2d_valid_padding_is_no_padding(conv):
                  msg='conv2d(padding="valid") (no padding)')
 
 
+@pytest.mark.core
 def test_conv2d_is_a_cross_correlation(conv):
     x = np.arange(16.0).reshape(1, 1, 4, 4)
     top_left = np.array([[[[1.0, 0.0], [0.0, 0.0]]]])
@@ -584,12 +611,14 @@ def test_conv2d_is_a_cross_correlation(conv):
                  msg="a kernel with a single 1 at (u, v) = (0, 0) picks x[i, j] (the kernel is NOT flipped)")
 
 
+@pytest.mark.robust
 def test_conv2d_returns_float64_and_accepts_lists(conv):
     got = call(conv.conv2d, [[[[1, 2, 3], [4, 5, 6], [7, 8, 9]]]], [[[[1, 0], [0, -1]]]], [2])
     assert_new_float_array(got, (1, 1, 2, 2), "conv2d of lists of ints")
     assert_close(got, [[[[-2.0, -2.0], [-2.0, -2.0]]]], msg="conv2d of lists of ints (x[i, j] - x[i+1, j+1] + 2)")
 
 
+@pytest.mark.robust
 def test_conv2d_does_not_modify_its_inputs(conv):
     x, weight, b = _conv_data(12, 2, 4, 4, 5, 5, 3, groups=2)
     arrays = {"x": x, "weight": weight, "bias": b}
@@ -599,6 +628,7 @@ def test_conv2d_does_not_modify_its_inputs(conv):
     assert_unchanged(arrays, saved, "conv2d")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("x_shape, w_shape, b_shape, kwargs, why", [
     pytest.param((3, 5, 5), (2, 3, 3, 3), None, {}, "a 3-D x", id="x-3d"),
     pytest.param((1, 3, 5, 5), (3, 3, 3), None, {}, "a 3-D weight", id="weight-3d"),
@@ -652,12 +682,14 @@ POOL_CASES = [
 ]
 
 
+@pytest.mark.core
 def test_max_pool2d_docstring_example(conv):
     x = np.arange(16.0).reshape(1, 1, 4, 4)
     assert_close(call(conv.max_pool2d, x.copy(), 2), [[[[5.0, 7.0], [13.0, 15.0]]]],
                  msg="max_pool2d(arange(16).reshape(1, 1, 4, 4), 2)")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("shape, k, s, p", POOL_CASES)
 def test_max_pool2d_matches_torch(conv, shape, k, s, p):
     x = _rand(13, *shape)
@@ -667,6 +699,7 @@ def test_max_pool2d_matches_torch(conv, shape, k, s, p):
                                 + (" (stride None means stride = kernel_size)" if s is None else ""))
 
 
+@pytest.mark.core
 def test_max_pool2d_padding_acts_as_minus_infinity(conv):
     x = -1.0 - np.arange(18.0).reshape(1, 2, 3, 3)               # all values < 0
     want = np_pool(x, 3, 2, 1, "max")
@@ -675,6 +708,7 @@ def test_max_pool2d_padding_acts_as_minus_infinity(conv):
                                 "pad with -inf, not 0)")
 
 
+@pytest.mark.robust
 def test_max_pool2d_ties_only_values_count(conv):
     x = np.array([[[[1, 1, 0, 0], [1, 1, 0, 0], [2, 2, 2, 2], [2, 2, 2, 2]],
                    [[-3, -3, 5, 5], [-3, -3, 5, 5], [7, 7, -1, -1], [7, 7, -1, -1]]]], dtype=float)
@@ -684,6 +718,7 @@ def test_max_pool2d_ties_only_values_count(conv):
                  msg="max_pool2d with ties, overlapping windows and padding")
 
 
+@pytest.mark.robust
 def test_max_pool2d_returns_a_new_float_array(conv):
     x = _rand(14, 2, 3, 4, 4)
     got = call(conv.max_pool2d, x, 1)
@@ -693,6 +728,7 @@ def test_max_pool2d_returns_a_new_float_array(conv):
     assert_close(got, [[[[4.0]]]], msg="max_pool2d of a list of ints")
 
 
+@pytest.mark.robust
 def test_max_pool2d_does_not_modify_x(conv):
     x = _rand(15, 1, 2, 5, 5)
     saved = x.copy()
@@ -715,17 +751,20 @@ POOL_INVALID = [
 ]
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("shape, kwargs, why", POOL_INVALID)
 def test_max_pool2d_refuses_invalid_inputs(conv, shape, kwargs, why):
     assert_raises(ValueError, conv.max_pool2d, np.ones(shape), why=why, **kwargs)
 
 
+@pytest.mark.core
 def test_avg_pool2d_docstring_example(conv):
     x = np.arange(16.0).reshape(1, 1, 4, 4)
     assert_close(call(conv.avg_pool2d, x.copy(), 2), [[[[2.5, 4.5], [10.5, 12.5]]]],
                  msg="avg_pool2d(arange(16).reshape(1, 1, 4, 4), 2)")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("shape, k, s, p", POOL_CASES)
 def test_avg_pool2d_matches_torch(conv, shape, k, s, p):
     x = _rand(16, *shape)
@@ -735,6 +774,7 @@ def test_avg_pool2d_matches_torch(conv, shape, k, s, p):
                                 + (" (stride None means stride = kernel_size)" if s is None else ""))
 
 
+@pytest.mark.core
 def test_avg_pool2d_counts_the_padding(conv):
     want = np_pool(np.ones((1, 1, 3, 3)), 3, 1, 1, "avg")       # corners 4/9, edges 6/9, centre 1
     got = call(conv.avg_pool2d, np.ones((1, 1, 3, 3)), 3, stride=1, padding=1)
@@ -742,6 +782,7 @@ def test_avg_pool2d_counts_the_padding(conv):
                                 "divided by k_h * k_w, padded zeros included)")
 
 
+@pytest.mark.robust
 def test_avg_pool2d_returns_a_new_float_array(conv):
     x = _rand(17, 2, 3, 4, 4)
     got = call(conv.avg_pool2d, x, 1)
@@ -751,6 +792,7 @@ def test_avg_pool2d_returns_a_new_float_array(conv):
     assert_close(got, [[[[2.5]]]], msg="avg_pool2d of a list of ints")
 
 
+@pytest.mark.robust
 def test_avg_pool2d_does_not_modify_x(conv):
     x = _rand(18, 1, 2, 5, 5)
     saved = x.copy()
@@ -758,12 +800,14 @@ def test_avg_pool2d_does_not_modify_x(conv):
     assert_unchanged({"x": x}, {"x": saved}, "avg_pool2d")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("shape, kwargs, why", POOL_INVALID)
 def test_avg_pool2d_refuses_invalid_inputs(conv, shape, kwargs, why):
     assert_raises(ValueError, conv.avg_pool2d, np.ones(shape), why=why, **kwargs)
 
 
 # ================================================================== conv_transpose2d (21.30)
+@pytest.mark.core
 def test_conv_transpose2d_docstring_examples(conv):
     x = np.array([[[[1.0, 2.0], [3.0, 4.0]]]])
     want = [[[[1, 1, 2, 2], [1, 1, 2, 2], [3, 3, 4, 4], [3, 3, 4, 4]]]]
@@ -786,6 +830,7 @@ TRANSPOSE_CASES = [
 ]
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("spec", TRANSPOSE_CASES)
 def test_conv_transpose2d_matches_torch(conv, spec):
     n, c_in, c_out, h, w, k, s, p, bias = spec
@@ -799,6 +844,7 @@ def test_conv_transpose2d_matches_torch(conv, spec):
                                 f"bias={'yes' if bias else 'None'}, stride={s}, padding={p})")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("h, w, k, s, p", [
     pytest.param(4, 4, 2, 2, 0, id="double"), pytest.param(5, 3, 3, 2, 1, id="k3-s2-p1"),
     pytest.param(3, 6, (4, 3), (3, 1), (1, 2), id="rectangular"), pytest.param(7, 7, 5, 1, 2, id="k5-p2"),
@@ -811,6 +857,7 @@ def test_conv_transpose2d_output_shape(conv, h, w, k, s, p):
                                        "the output, with H_out = (H - 1) * s - 2p + k,")
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("h, w, k, s, p", [
     pytest.param(4, 4, 3, 1, 0, id="s1"), pytest.param(5, 5, 3, 2, 0, id="s2"),
     pytest.param(5, 7, 3, 2, 1, id="s2-p1"), pytest.param(6, 5, (2, 3), (2, 1), (0, 1), id="rectangular"),
@@ -829,12 +876,14 @@ def test_conv_transpose2d_is_the_input_gradient_of_conv2d(conv, h, w, k, s, p):
                               "expected dL/dx of conv2d")
 
 
+@pytest.mark.robust
 def test_conv_transpose2d_returns_float64_and_accepts_lists(conv):
     got = call(conv.conv_transpose2d, [[[[1, 2]]]], [[[[1, -1]]]], [3], stride=2)
     assert_new_float_array(got, (1, 1, 1, 4), "conv_transpose2d of lists of ints")
     assert_close(got, [[[[4.0, 2.0, 5.0, 1.0]]]], msg="conv_transpose2d([[1, 2]], [[1, -1]], bias 3, stride=2)")
 
 
+@pytest.mark.robust
 def test_conv_transpose2d_does_not_modify_its_inputs(conv):
     rng = np.random.default_rng(21)
     arrays = {"x": rng.normal(size=(2, 2, 3, 3)), "weight": rng.normal(size=(2, 3, 3, 3)),
@@ -844,6 +893,7 @@ def test_conv_transpose2d_does_not_modify_its_inputs(conv):
     assert_unchanged(arrays, saved, "conv_transpose2d")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("x_shape, w_shape, b_shape, kwargs, why", [
     pytest.param((2, 3, 3), (2, 1, 2, 2), None, {}, "a 3-D x", id="x-3d"),
     pytest.param((1, 2, 3, 3), (2, 2, 2), None, {}, "a 3-D weight", id="weight-3d"),
@@ -868,6 +918,7 @@ def test_conv_transpose2d_refuses_invalid_inputs(conv, x_shape, w_shape, b_shape
 
 
 # ================================================================== conv2d_backward (21.31)
+@pytest.mark.core
 def test_conv2d_backward_docstring_example(conv):
     x = np.arange(9.0).reshape(1, 1, 3, 3)
     dx, dw, db = triple(call(conv.conv2d_backward, np.ones((1, 1, 2, 2)), x.copy(), np.ones((1, 1, 2, 2))))
@@ -892,6 +943,7 @@ BACKWARD_CASES = [
 ]
 
 
+@pytest.mark.core
 @pytest.mark.parametrize("spec", BACKWARD_CASES)
 def test_conv2d_backward_matches_autograd(conv, spec):
     n, c_in, c_out, h, w, k, s, p = spec
@@ -908,6 +960,7 @@ def test_conv2d_backward_matches_autograd(conv, spec):
                                   "removed)")
 
 
+@pytest.mark.core
 def test_conv2d_backward_shared_weights_sum_over_positions_and_images(conv):
     x = _rand(24, 3, 1, 4, 5)                         # 3 images
     dout = np.ones((3, 1, 3, 4))                      # dL/dout = 1 everywhere: L = sum of the outputs
@@ -919,6 +972,7 @@ def test_conv2d_backward_shared_weights_sum_over_positions_and_images(conv):
     assert_close(db, [36.0], msg="db = sum of dout over the 3 images and the 12 positions")
 
 
+@pytest.mark.core
 def test_conv2d_backward_cells_seen_by_no_window_get_zero(conv):
     x, weight = _rand(25, 1, 1, 5, 5), _rand(26, 1, 1, 2, 2)
     dout = _rand(27, 1, 1, 2, 2)                      # stride 2: row 4 and column 4 are never seen
@@ -928,6 +982,7 @@ def test_conv2d_backward_cells_seen_by_no_window_get_zero(conv):
                                   "seen by no window, get a zero gradient)")
 
 
+@pytest.mark.robust
 def test_conv2d_backward_returns_three_new_float_arrays_and_accepts_lists(conv):
     x, weight = _rand(28, 2, 3, 5, 4), _rand(29, 2, 3, 2, 2)
     dout = _rand(30, 2, 2, 4, 3)
@@ -942,6 +997,7 @@ def test_conv2d_backward_returns_three_new_float_arrays_and_accepts_lists(conv):
     assert_close(db, [2.0], msg="db from lists of ints")
 
 
+@pytest.mark.robust
 def test_conv2d_backward_does_not_modify_its_inputs(conv):
     arrays = {"dout": _rand(31, 2, 2, 3, 3), "x": _rand(32, 2, 3, 5, 5), "weight": _rand(33, 2, 3, 3, 3)}
     saved = {name: a.copy() for name, a in arrays.items()}
@@ -949,6 +1005,7 @@ def test_conv2d_backward_does_not_modify_its_inputs(conv):
     assert_unchanged(arrays, saved, "conv2d_backward")
 
 
+@pytest.mark.robust
 @pytest.mark.parametrize("dout_shape, why", [
     pytest.param((2, 2, 4, 4), "dout for 2 images, x has 3", id="batch"),
     pytest.param((3, 3, 4, 4), "dout with 3 channels, the weight has C_out = 2", id="channels"),

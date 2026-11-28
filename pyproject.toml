@@ -51,6 +51,8 @@ markers = [
     "network: needs internet access",
     "torch: needs PyTorch",
     "mylearn: test of the mylearn library (depends on --impl)",
+    "core: the heart of an exercise: the function computes the right thing (run first by run_pytest_group tiers)",
+    "robust: refusals, copies and edge cases of an exercise (optional to go on; A5-17)",
 ]
 filterwarnings = [
     "ignore::DeprecationWarning:jupyter_client.*",
