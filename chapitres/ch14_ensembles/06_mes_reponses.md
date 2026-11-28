@@ -99,7 +99,7 @@
 
 ## 🔁 Rappels
 
-### 14.R1 — Ch. 13 : l'impureté de Gini d'un nœud
+### 14.R1 — Ch. 13 : de mémoire, le gradient de la log-loss ; un nœud pondéré
 
 - a) :
 - b) :

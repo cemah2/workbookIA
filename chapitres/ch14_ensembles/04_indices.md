@@ -35,12 +35,12 @@ Un bootstrap tire dans les **mêmes** données : que deviennent les proportions 
 </details>
 <details><summary>Indice 2</summary>
 
-Sépare ce qui **diffère** d'un membre à l'autre (ce que le vote peut moyenner) de ce que **tous** partagent (ce que le vote garde). Pour b) et c), relis le §14.2 de la fiche, qui résume les deux exemples du livre.
+Sépare ce qui **diffère** d'un membre à l'autre (ce que le vote peut moyenner) de ce que **tous** partagent (ce que le vote garde). Pour b) et c), relis le §14.2 de la fiche.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Chaque bootstrap reproduit à peu près les proportions des données d'origine : le groupe y reste sous-représenté, dans tous les arbres ; décide si le vote peut le corriger. b) Relis la proposition du livre au §14.2 de la fiche : que diversifie-t-il ? c) Que change-t-on d'un membre à l'autre en prévision d'ensemble ? d) Une erreur que tous font est-elle de la variance ?
+a) Chaque bootstrap reproduit à peu près les proportions des données d'origine : le groupe y reste sous-représenté, dans tous les arbres ; décide si le vote peut le corriger. b) Relis la proposition du §14.2 de la fiche : que diversifie-t-il ? c) Que change-t-on d'un membre à l'autre en prévision d'ensemble ? d) Une erreur que tous font est-elle de la variance ?
 
 </details>
 
@@ -120,7 +120,7 @@ a) $\lfloor\sqrt{16}\rfloor$. b) Dans quelle fonction du pseudo-code le tirage a
 
 <details><summary>Indice 1</summary>
 
-Relis le §14.6 de la fiche : qu'est-ce qui est tiré au hasard, et dans quel intervalle ?
+Relis le §14.5 de la fiche (ExtraTrees) : qu'est-ce qui est tiré au hasard, et dans quel intervalle ?
 
 </details>
 <details><summary>Indice 2</summary>
@@ -130,7 +130,7 @@ Pour c), compare un seuil tiré au hasard et le meilleur seuil d'un même nœud 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un seuil par feature candidate, tiré uniformément entre deux bornes : lesquelles ? b) Relis le défaut `bootstrap` d'ExtraTrees dans scikit-learn. c) Par définition, le meilleur seuil donne le plus grand gain au nœud ; un seuil tiré peut-il faire mieux ? d) Relis la ligne « coût d'un nœud » du tableau du §14.6.
+a) Un seuil par feature candidate, tiré uniformément entre deux bornes : lesquelles ? b) Relis le défaut `bootstrap` d'ExtraTrees dans scikit-learn. c) Par définition, le meilleur seuil donne le plus grand gain au nœud ; un seuil tiré peut-il faire mieux ? d) Relis la ligne « coût d'un nœud » du tableau du §14.5.
 
 </details>
 
@@ -210,21 +210,21 @@ a) Quelle constante minimise la somme des carrés des écarts ? b) Le résidu es
 
 ## 🔁 Rappels
 
-### 14.R1 — Ch. 13 : l'impureté de Gini d'un nœud
+### 14.R1 — Ch. 13 : de mémoire, le gradient de la log-loss ; un nœud pondéré
 
 <details><summary>Indice 1</summary>
 
-$G = 1 - \sum_c p_c^2$, avec les proportions $p_c$ des classes dans le nœud (fiche du ch. 13, §13.5.2).
+La log-loss d'un exemple vaut $\ell = -[y \ln \hat p + (1 - y) \ln(1 - \hat p)]$ avec $\hat p = \sigma(z)$ (fiche du ch. 13, §13.2.1) ; pour d), $G = 1 - \sum_c p_c^2$ (§13.5.2).
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour c), le gain pondère chaque enfant par sa part des exemples. Pour d), avec des poids, $p_c$ est la somme des poids de la classe $c$ divisée par la somme de tous les poids.
+La sigmoïde vérifie $\sigma'(z) = \hat p(1 - \hat p)$ ; la règle de la chaîne simplifie tout. Pour c), le gradient de la moyenne est la moyenne des gradients, et $\partial z / \partial w = x$. Pour d), avec des poids, $p_c$ est la somme des poids de la classe $c$ divisée par la somme de tous les poids.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Proportions 0,6, 0,3 et 0,1 : $G = 1 - (0{,}36 + 0{,}09 + 0{,}01)$. b) L'enfant droit a 3 exemples de la classe 1 et 1 de la classe 2 : applique la même formule. c) L'enfant gauche est pur ; pondère l'enfant droit par 4/10. d) Les poids des classes valent 6, 3 et 4 : calcule les proportions sur 13. e) Les proportions changent-elles si tous les poids doublent ?
+a) $\partial \ell / \partial z = \hat p - y = 0{,}8 - 1$. b) Même formule avec $y = 0$. c) Au départ, $\hat p = \sigma(0)$ pour les trois exemples ; additionne les trois $(\hat p - y)\,x$, puis divise par 3. d) Les poids des classes valent 6, 3 et 4 : calcule les proportions sur 13. e) Les proportions changent-elles si tous les poids doublent ?
 
 </details>
 
@@ -286,7 +286,7 @@ a) Exemple 0 : la classe 1 est prédite par les votants 1 (poids 1) et 2 (poids 
 
 </details>
 
-### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️
+### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️ (facultatif)
 
 <details><summary>Indice 1</summary>
 
@@ -551,6 +551,10 @@ Ordre possible : (1) un petit learning rate et l'early stopping pour le nombre d
 <a id="notebook"></a>
 
 ## Notebook
+
+### Prologue : Ex 13.25 et Ex 13.26 (exercices du ch. 13)
+
+Leurs indices sont dans `chapitres/ch13_classifieurs/04_indices.md`, sections « Ex 13.25 » et « Ex 13.26 ».
 
 ### Ex 14.11 — Trois classifieurs du ch. 13 votent : mieux que le meilleur ? 🔮
 
@@ -890,7 +894,7 @@ def fit(self, X, y):
 
 <details><summary>Indice 1</summary>
 
-Pour l'arbre de régression, reprends ce que tu as fait au 13.25 pour le classifieur : des poids dans la valeur (la moyenne pondérée) et dans l'impureté (la variance pondérée), un générateur créé dans `fit` pour `max_features` et `splitter="random"`, et la somme des baisses d'impureté pondérées pour les importances. Si ton code de construction est partagé entre les deux arbres, il n'y a presque rien à faire. Pour le boosting, le pseudo-code de la fiche (section sur le gradient boosting) est la méthode : un tableau $F$ des prédictions courantes, mis à jour après chaque arbre.
+Pour l'arbre de régression, reprends ce que tu as fait au 13.25 pour le classifieur : des poids dans la valeur (la moyenne pondérée) et dans l'impureté (la variance pondérée), un générateur créé dans `fit` pour `max_features` et `splitter="random"`, et la somme des baisses d'impureté pondérées pour les importances. Si ton code de construction est partagé entre les deux arbres, il n'y a presque rien à faire. Pour le boosting, le pseudo-code de la fiche (§14.8) est la méthode : un tableau $F$ des prédictions courantes, mis à jour après chaque arbre.
 
 </details>
 <details><summary>Indice 2</summary>

@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
 
 CHAPTER = "15"
 FOLDER = "chapitres/ch15_sklearn"
@@ -104,7 +104,27 @@ SMALLEST_D_154 = next(d for d in range(1, 20) if n_poly(10, d) > 1000)
 FITS_155 = 5 ** 5 * 5
 DAYS_155 = FITS_155 * 4 / 60 / 24
 HALVING_155 = sum(n * r for n, r in zip((81, 27, 9, 3, 1), (1 / 81, 3 / 81, 9 / 81, 27 / 81, 1)))
-N_99_155 = math.ceil(math.log(0.01) / math.log(0.95))'''
+N_99_155 = math.ceil(math.log(0.01) / math.log(0.95))
+
+# R2: six examples of one feature (x, class), in the order of the statement; Gini impurity of a split
+POINTS_R2 = [(4, 1), (1, 0), (6, 1), (3, 0), (5, 0), (2, 0)]
+
+
+def gini_r2(labels):
+    labels = list(labels)
+    return 1 - sum((labels.count(c) / len(labels)) ** 2 for c in set(labels)) if labels else 0.0
+
+
+def weighted_gini_r2(threshold):
+    left = [c for x, c in POINTS_R2 if x <= threshold]
+    right = [c for x, c in POINTS_R2 if x > threshold]
+    return (len(left) * gini_r2(left) + len(right) * gini_r2(right)) / len(POINTS_R2)
+
+
+XS_R2 = sorted(x for x, _ in POINTS_R2)
+SPLITS_R2 = [(a + b) / 2 for a, b in zip(XS_R2, XS_R2[1:])]
+GINI_ROOT_R2 = gini_r2(c for _, c in POINTS_R2)
+BEST_SPLIT_R2 = min(SPLITS_R2, key=weighted_gini_r2)'''
 
 TF = "True or False"
 LETTER = 'the letter of your choice, e.g. "E"'
@@ -113,7 +133,7 @@ PAPER = [
     # ---------------------------------------------------------------- quizzes
     Paper("15.Q1", "Coder soi-même ou utiliser une bibliothèque ?", [
         ("a", TF, "False",
-         r'''mistakes={"relis le §15.1 : quel chemin le livre choisit-il pour ce chapitre ?": True}'''),
+         r'''mistakes={"relis le §15.1 : de quel côté ce chapitre te fait-il passer, coder ou utiliser la bibliothèque ?": True}'''),
         ("b", LETTER, '"A"',
          r'''mistakes={"une bibliothèque sait-elle quelles données tu vas lui donner ?": "B",
           "peut-on choisir et régler un modèle sans savoir ce qu'il fait ?": "C",
@@ -237,13 +257,13 @@ PAPER = [
     ]),
     Paper("15.Q8", "Ce que la PCA fait vraiment aux features", [
         ("a", LETTER, '"B"',
-         r'''mistakes={"la PCA garde-t-elle des features d'origine ? Relis l'encadré ⚠️ du §15.7": "A",
+         r'''mistakes={"la PCA garde-t-elle des features d'origine ? Relis le piège sur la PCA du §15.5": "A",
           "la PCA est-elle linéaire ?": "C",
           "diviser une feature par son écart-type, est-ce une PCA ou une standardisation ?": "D"}'''),
         ("b", TF, "False",
-         r'''mistakes={"relis l'encadré ⚠️ du §15.7 : la PCA supprime-t-elle des features d'origine ?": True}'''),
+         r'''mistakes={"relis le piège sur la PCA du §15.5 : la PCA supprime-t-elle des features d'origine ?": True}'''),
         ("c", TF, "True",
-         r'''mistakes={"relis ce que fait whiten=True dans l'encadré ⚠️ du §15.7": False}'''),
+         r'''mistakes={"relis ce que fait whiten=True dans le piège sur la PCA du §15.5": False}'''),
         ("d", TF, "False",
          r'''mistakes={"le blanchiment divise chaque composante par un nombre : change-t-il sa direction ?": True}'''),
         ("e", TF, "False",
@@ -251,19 +271,19 @@ PAPER = [
     ]),
     Paper("15.Q9", "Un ensemble est un estimateur comme les autres", [
         ("a", TF, "True",
-         r'''mistakes={"relis le §15.8 : comment s'utilise un ensemble dans scikit-learn ?": False}'''),
+         r'''mistakes={"relis le §15.5 : comment s'utilise un ensemble dans scikit-learn ?": False}'''),
         ("b", LETTER, '"B"',
-         r'''mistakes={"relis l'encadré 🕰️ du §15.8 : que devient base_estimator en 1.6 ?": "A",
-          "relis l'encadré 🕰️ du §15.8 : le nom de l'argument du modèle de base": "C",
-          "algorithm choisissait la variante de boosting : relis l'encadré 🕰️ du §15.8": "D"}'''),
+         r'''mistakes={"relis le piège sur n_estimators du §15.5 : que devient base_estimator en 1.6 ?": "A",
+          "relis le tableau du §15.5 : le nom de l'argument du modèle de base": "C",
+          "algorithm choisissait la variante de boosting : relis le piège sur n_estimators du §15.5": "D"}'''),
         ("c", LETTER, '"B"',
-         r'''mistakes={"relis le code du §15.8 : quel est le modèle par défaut ?": "A",
+         r'''mistakes={"relis le tableau du §15.5 : quel est le modèle par défaut ?": "A",
           "AdaBoost de scikit-learn part-il d'un modèle linéaire par défaut ?": "C",
-          "le livre passe un RidgeClassifier, mais quel est le défaut ?": "D"}'''),
+          "RidgeClassifier se passe à la main, mais quel est le défaut ? Relis le tableau du §15.5": "D"}'''),
         ("d", TF, "False",
-         r'''mistakes={"relis l'encadré ⚠️ du §15.8 : n_estimators est-il un nombre exact ?": True}'''),
+         r'''mistakes={"relis le piège sur n_estimators du §15.5 : n_estimators est-il un nombre exact ?": True}'''),
         ("e", LETTER, '"B"',
-         r'''mistakes={"relis l'encadré ⚠️ du §15.8 : AdaBoost donne-t-il le même poids à tous ses membres ?": "A",
+         r'''mistakes={"relis le piège sur n_estimators du §15.5 : AdaBoost donne-t-il le même poids à tous ses membres ?": "A",
           "moyenner des probabilités à poids égaux, est-ce le vote d'AdaBoost ? Relis le ch. 14": "C"}'''),
     ]),
     Paper("15.Q10", "Grille ou recherche aléatoire ?", [
@@ -297,7 +317,7 @@ PAPER = [
           "clf est un nom choisi à la main : quel nom make_pipeline choisit-il seul ?": "C",
           "relis le §15.9.5 : d'après quoi make_pipeline nomme-t-il ses étapes ?": "D"}'''),
         ("e", TF, "False",
-         r'''mistakes={"relis le §15.9.5 : quel objet termine le pipeline du livre ?": True}'''),
+         r'''mistakes={"relis le §15.9.5 et la carte du chapitre : quel objet termine le pipeline ?": True}'''),
     ]),
     Paper("15.Q12", "Datasets, train_test_split et documentation", [
         ("a", "a number", "len(TEST_DEFAULT) / 1000",
@@ -335,21 +355,19 @@ PAPER = [
         ("e", TF, "False",
          r'''mistakes={"relis le bilan du ch. 14 : quelle méthode donne un score out-of-bag ?": True}'''),
     ]),
-    Paper("15.R2", "Où ajuster le scaler dans une validation croisée ?", [
-        ("a", TF, "True",
-         r'''mistakes={"relis le §12.10 : les folds de validation ont-ils servi au calcul de la moyenne et de l'écart-type ?": False}'''),
-        ("b", LETTER, '"B"',
-         r'''mistakes={"tout le dataset contient le fold de validation : est-ce permis ?": "A",
-          "apprendre le scaler sur le fold qu'on va noter, est-ce honnête ?": "C",
-          "le test final sert-il pendant la validation croisée ?": "D"}'''),
-        ("c", "a number", "(65 - 50) / 10",
-         r'''decimals=2, mistakes={"un z-score se calcule en retirant la moyenne : as-tu retiré 50 ?": 6.5,
-          "retire la moyenne, puis divise par l'écart-type": 15.0,
-          "divise par l'écart-type, pas par la variance": 0.15}'''),
-        ("d", TF, "True",
-         r'''mistakes={"relis la fin du §15.9.7 : qu'a montré l'expérience du ch. 8 sur du bruit pur ?": False}'''),
-        ("e", LETTER, '"A"',
-         r'''mistakes={"le logarithme d'une valeur dépend-il des autres lignes ?": "B"}'''),
+    Paper("15.R2", "Le meilleur seuil d'un arbre, de mémoire", [
+        ("a", "a number (4 decimals)", "GINI_ROOT_R2",
+         r'''decimals=4, mistakes={"c'est la part de la classe 1 (ou le taux d'erreur de la majorité) : Gini vaut 1 moins la somme des carrés des parts": 2 / 6}'''),
+        ("b", "a whole number", "len(SPLITS_R2)",
+         r'''mistakes={"les seuils tombent ENTRE deux valeurs consécutives : avec six valeurs distinctes, combien d'intervalles ?": 6}'''),
+        ("c", "a number", "BEST_SPLIT_R2",
+         r'''decimals=1, mistakes={"5,5 isole un exemple pur, mais l'autre enfant reste mélangé : compare les impuretés pondérées": 5.5,
+          "as-tu trié les exemples par x avant de chercher le seuil ?": 4.5,
+          "1,5 laisse cinq exemples mélangés à droite : calcule l'impureté pondérée": 1.5}'''),
+        ("d", "a number (4 decimals)", "weighted_gini_r2(BEST_SPLIT_R2)",
+         r'''decimals=4, mistakes={"c'est l'impureté de l'enfant mélangé seul : pondère-la par la part des exemples qu'il reçoit (3 sur 6)": 4 / 9}'''),
+        ("e", "a number (4 decimals)", "GINI_ROOT_R2 - weighted_gini_r2(BEST_SPLIT_R2)",
+         r'''decimals=4, mistakes={"le gain est l'impureté de la racine MOINS l'impureté pondérée des enfants": 4 / 9 + 2 / 9}'''),
     ]),
     Paper("15.R3", "Combien de modèles pour une validation croisée à 5 folds ?", [
         ("a", "a whole number", "5",
@@ -549,7 +567,9 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 15.1 à 15.4 et 🧮 15.5)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               f"**{sum(len(p.subs) for p in PAPER)} réponses courtes à reporter**, au fil de la feuille de route de la fiche "
+               "(cette partie est en fin de notebook pour ne pas retarder le code ; remplis-la quand tu as fait les quiz "
+               "et les exercices papier de l'étape correspondante). Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -595,56 +615,8 @@ from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, PolynomialFeatures, StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
-from wb.errors import MylearnMissingError
-
-
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    try:
-        shown = (np.round(np.asarray(value, dtype=float), 4).tolist() if isinstance(value, (np.ndarray, list, tuple))
-                 else value)
-    except (TypeError, ValueError):     # a list of names
-        shown = list(value)
-    print(f"{ex_id}:", shown)
-
-
-@contextlib.contextmanager
-def checked(ex_id):
-    """Like wb.attempt (⏳ while the code is not written yet), but any other error raised by YOUR code becomes one ❌
-    line instead of stopping the cell."""
-    with wb.attempt(ex_id):
-        try:
-            yield
-        except (NotImplementedError, ImportError, MylearnMissingError):
-            raise
-        except Exception as exc:                              # a bug in the learner's code: report it, go on
-            if isinstance(exc, TypeError) and "NoneType" in str(exc):
-                raise                                         # wb.attempt explains the forgotten return
-            hint = " ; une fonction ou une méthode oublie-t-elle son return ?" if "NoneType" in str(exc) else ""
-            print(f"❌ Ex {ex_id} : ton code lève {type(exc).__name__} : {str(exc)[:300]}{hint}")
+from wb import widgets as wbw
+from wb.nbtools import challenge_report, checked, filled, fr, print_answer, returned, said, verdict
 
 
 def as_float(value):
@@ -695,7 +667,7 @@ half_slope_9 = float(Ridge(alpha=1.0).fit(X_9[left_9], y_9[left_9]).coef_[0])
 '''
 
 CHECK_9 = r'''if filled(X_9) and np.ndim(X_9) != 2:
-    print(f"❌ Ex 15.9a : X_9 doit être à deux dimensions, de forme (100, 1) (une ligne par exemple, une colonne par feature) ; reçu la forme {np.shape(X_9)}.")
+    said("15.9", "wrong", f"❌ Ex 15.9a : X_9 doit être à deux dimensions, de forme (100, 1) (une ligne par exemple, une colonne par feature) ; reçu la forme {np.shape(X_9)}.")
 else:
     wb.check("15.9a", list(np.shape(X_9)) if filled(X_9) else X_9)
 wb.check("15.9b", slope_9)
@@ -712,7 +684,7 @@ with wb.attempt("15.9"):
     if not filled(slope_9, intercept_9):
         raise NotImplementedError("slope_9, intercept_9")
     if as_float(slope_9) is None or as_float(intercept_9) is None:
-        print("❌ Ex 15.9 : slope_9 et intercept_9 doivent être des nombres (coef_ est un tableau : prends son élément).")
+        said("15.9", "wrong", "❌ Ex 15.9 : slope_9 et intercept_9 doivent être des nombres (coef_ est un tableau : prends son élément).")
     else:
         line_x_9 = np.array([0.0, 5.0])
         fig, ax = plt.subplots(figsize=(6, 3.6))
@@ -772,6 +744,9 @@ plt.show()
 wb.check("15.10a", disagree_10)
 wb.check("15.10b", pure_10)
 wb.check("15.10c", nb_bolder_10)'''
+
+MEASURED_10A = 'lambda v: "A" if v == 0 else "B" if v < 0.05 else "C" if v <= 0.20 else "D"'
+MEASURED_10B = 'lambda v: "A" if v < 0.5 else "B" if v <= 0.9 else "D" if v == 1 else "C"'
 
 # ---- 15.11 -----------------------------------------------------------------
 GIVEN_11 = r'''X_circ_11, y_circ_11 = make_circles(n_samples=400, noise=0.05, factor=0.5, shuffle=False, random_state=0)
@@ -913,14 +888,14 @@ with checked("15.12"):
         result_12, crash_12 = None, point_12
         for k in range(1, point_12):
             verdict("15.12", True, f"point {k} : {POINTS_12[k - 1]}.", "")
-        print(f"❌ Ex 15.12 : point {point_12} ({POINTS_12[point_12 - 1]}) : le programme s'arrête sur "
+        said("15.12", "wrong", f"❌ Ex 15.12 : point {point_12} ({POINTS_12[point_12 - 1]}) : le programme s'arrête sur "
               f"{type(exc).__name__} : {' '.join(str(exc).split())[:300]} Lis ce message, puis la documentation de ta version.")
-        print(f"⏳ Ex 15.12 : points {point_12 + 1} à 6, puis a) et b) : corrige d'abord le point {point_12} "
+        said("15.12", "pending", f"⏳ Ex 15.12 : points {point_12 + 1} à 6, puis a) et b) : corrige d'abord le point {point_12} "
               "(le programme doit d'abord aller plus loin).")
     if crash_12 is None and returned("15.12", "study_12", result_12):
         expected_12 = ["y_left", "onehot_columns", "best_alpha", "best_score", "train_scores", "rmse"]
         if not isinstance(result_12, dict) or sorted(result_12) != sorted(expected_12):
-            print(f"❌ Ex 15.12 : study_12 doit rendre le dictionnaire de départ, avec les clés {expected_12}.")
+            said("15.12", "wrong", f"❌ Ex 15.12 : study_12 doit rendre le dictionnaire de départ, avec les clés {expected_12}.")
         else:
             near_12 = lambda key: abs(float(result_12[key]) - REPORT_12[key]) < 6e-5
             try:
@@ -948,13 +923,13 @@ with checked("15.12"):
             failed_12 = None
             for k, (ok, hint) in enumerate(zip(checks_12, hints_12), start=1):
                 if failed_12 is not None:                # a point is only tested once the previous ones pass
-                    print(f"⏳ Ex 15.12 : point {k} ({POINTS_12[k - 1]}) : corrige d'abord le point {failed_12}.")
+                    said("15.12", "pending", f"⏳ Ex 15.12 : point {k} ({POINTS_12[k - 1]}) : corrige d'abord le point {failed_12}.")
                     continue
                 verdict("15.12", ok, f"point {k} : {POINTS_12[k - 1]}.", f"point {k} : {hint}.")
                 if not ok:
                     failed_12 = k
             if failed_12 is not None:
-                print(f"⏳ Ex 15.12a et 15.12b : corrige d'abord le point {failed_12}.")
+                said("15.12", "pending", f"⏳ Ex 15.12a et 15.12b : corrige d'abord le point {failed_12}.")
             else:                                        # a) and b) only once the six points pass
                 wb.check("15.12a", float(result_12["best_score"]), computed=True)
                 wb.check("15.12b", float(result_12["rmse"]), computed=True)'''
@@ -966,7 +941,7 @@ mse_12 = mean_squared_error(y_12, Ridge(alpha=1.0).fit(x_12.reshape(-1, 1), y_12
 wb.record("15.12b", result_12["rmse"], decimals=4, mistakes={"c'est l'erreur quadratique moyenne : la RMSE en est la racine": mse_12})'''
 
 PART_A = Part("A", "Un estimateur et ses sorties",
-              "L'interface d'un estimateur sur l'exemple du livre (15.9), ses trois sorties à prédire (15.10), les "
+              "L'interface d'un estimateur sur un sinus bruité (15.9), ses trois sorties à prédire (15.10), les "
               "datasets et le découpage (15.11), puis le code de 2018 à faire tourner avec la version 1.6 (15.12). La "
               "cellule suivante importe ce dont les parties A à D ont besoin, définit leurs outils et découpe les 333 "
               "manchots complets (233 pour l'entraînement, 100 pour le test), comme aux ch. 13 et 14. Ne recopie jamais "
@@ -975,7 +950,7 @@ PART_A = Part("A", "Un estimateur et ses sorties",
     Ex("15.9", "📦", 1, 15, "Anatomie d'un estimateur : Ridge sur un sinus bruité",
        "créer, entraîner et interroger un estimateur en respectant l'interface de scikit-learn.",
        "ch. 9 (Ridge) · 0A (tableaux NumPy, `reshape`) · fiche §15.4", thread="synthétique", tracks="R, M, C",
-       body=r"""L'exemple du livre (§15.4, figures 15.2 et 15.3) : cent points tirés autour d'une courbe sinus (`x_9`, `y_9`, abscisses dans le désordre), et une droite de `Ridge` ajustée dessus. **Contrat** (ce que vérifie la cellule) :
+       body=r"""Cent points tirés autour d'une courbe sinus (`x_9`, `y_9`, abscisses dans le désordre), et une droite de `Ridge` ajustée dessus. **Contrat** (ce que vérifie la cellule) :
 a) `X_9` : `x_9` sous forme de matrice `X`, de forme `(100, 1)` ;
 `model_9` : un `Ridge(alpha=1.0)` entraîné sur `X_9` et `y_9` ;
 b) `slope_9` et c) `intercept_9` : sa pente et son ordonnée à l'origine, deux nombres (`float`) lus dans ses attributs appris ;
@@ -1011,7 +986,10 @@ pure_10 = ...       # b) "A", "B", "C" or "D"
 nb_bolder_10 = ...  # c) True or False''',
        solution=r'''disagree_10, pure_10, nb_bolder_10 = "B", "D", True   # the answers, for the record''',
        after=[("code", guarded(EXPERIMENT_10, ["disagree_10", "pure_10", "nb_bolder_10"],
-                               "⏳ Ex 15.10 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+                               "⏳ Ex 15.10 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"disagree_10": ("share_10", MEASURED_10A, 'unit="%"'),
+                                         "pure_10": ("float(np.mean(top_tree_10 == 1.0))", MEASURED_10B, 'unit="%"'),
+                                         "nb_bolder_10": "bool(top_nb_10 > top_lr_10)"})),
               ("md", "Dans tes notes : compare avec tes prédictions. D'où viennent les probabilités d'un `SVC`, d'un "
                      "arbre, d'un Naïve Bayes ? Lesquelles prendrais-tu pour décider d'un seuil, et que faudrait-il "
                      "vérifier avant (ch. 3) ?")],
@@ -1031,7 +1009,7 @@ wb.record("15.10c", True, mistakes={"Naïve Bayes multiplie les vraisemblances d
 a) `wine_11` : la liste `[nombre d'exemples, nombre de features, nombre de classes]` de `load_wine` ;
 b) `first_feature_11` : le nom de sa première feature (une chaîne, dans le `Bunch`) ;
 c) `california_11` : la liste `[nombre d'exemples, nombre de features]` de `X`, avec `X, y = wb.datasets.load_california(return_X_y=True)` ;
-d) `no_shuffle_11` : `X_circ_11`, `y_circ_11` sont deux cercles générés **dans l'ordre** (`make_circles(..., shuffle=False)`, comme les points du livre au §15.11) ; la part de la classe 1 dans la partie **test** de `train_test_split(X_circ_11, y_circ_11, test_size=0.25, shuffle=False)` ;
+d) `no_shuffle_11` : `X_circ_11`, `y_circ_11` sont deux cercles générés **dans l'ordre** (`make_circles(..., shuffle=False)`) ; la part de la classe 1 dans la partie **test** de `train_test_split(X_circ_11, y_circ_11, test_size=0.25, shuffle=False)` ;
 e) `shuffled_11` : la même part, avec le mélange par défaut et `random_state=0` ;
 f) `stratified_11` : la même part, avec `random_state=0` et `stratify=y_circ_11` ;
 g) `rare_plain_11` : `X_rare_11`, `y_rare_11` comptent environ 10 % d'exemples de la classe 1 ; le **nombre** d'exemples de la classe 1 dans le test de `train_test_split(X_rare_11, y_rare_11, test_size=0.25, random_state=0)` ;
@@ -1119,7 +1097,7 @@ with wb.attempt("15.13"):
     except (TypeError, ValueError):
         shown_inertias_13 = shown_silhouettes_13 = np.empty(0)
     if shown_inertias_13.shape != (len(KS_13),) or shown_silhouettes_13.shape != (len(KS_13),):
-        print(f"❌ Ex 15.13 : inertias_13 et silhouettes_13 doivent être deux listes de {len(KS_13)} nombres, une valeur par k de KS_13.")
+        said("15.13", "wrong", f"❌ Ex 15.13 : inertias_13 et silhouettes_13 doivent être deux listes de {len(KS_13)} nombres, une valeur par k de KS_13.")
     else:
         fig, axes = plt.subplots(1, 3, figsize=(12, 3.4))
         axes[0].scatter(*X_blobs_13.T, s=4, c=y_blobs_13, cmap="tab10")
@@ -1199,7 +1177,7 @@ with wb.attempt("15.14"):
     except (TypeError, ValueError):
         ends_shown_14 = np.empty(0)
     if ends_shown_14.shape != (2, 2):
-        print(f"❌ Ex 15.14 : ends_14 doit être un tableau de nombres de forme (2, 2), deux points (heure, voitures) ; reçu {type(ends_14).__name__} de forme {ends_shown_14.shape}.")
+        said("15.14", "wrong", f"❌ Ex 15.14 : ends_14 doit être un tableau de nombres de forme (2, 2), deux points (heure, voitures) ; reçu {type(ends_14).__name__} de forme {ends_shown_14.shape}.")
     else:
         fig, ax = plt.subplots(figsize=(6, 3.6))
         ax.scatter(hours_14, cars_14, s=12, label="traffic")
@@ -1262,11 +1240,11 @@ with wb.attempt("15.15"):
     except (TypeError, ValueError):
         white_shown_15 = np.empty(0)
     if plain_shown_15 is None:
-        print(f"❌ Ex 15.15 : pca_15 doit être une PCA entraînée sur BLOB_15 (l'objet, pas sa projection) ; reçu {type(pca_15).__name__}.")
+        said("15.15", "wrong", f"❌ Ex 15.15 : pca_15 doit être une PCA entraînée sur BLOB_15 (l'objet, pas sa projection) ; reçu {type(pca_15).__name__}.")
     elif plain_shown_15.shape != (400, 2):
-        print(f"❌ Ex 15.15 : pca_15 doit garder 2 composantes (PCA(n_components=2)) ; sa projection a la forme {plain_shown_15.shape}.")
+        said("15.15", "wrong", f"❌ Ex 15.15 : pca_15 doit garder 2 composantes (PCA(n_components=2)) ; sa projection a la forme {plain_shown_15.shape}.")
     elif white_shown_15.shape != (400, 2):
-        print(f"❌ Ex 15.15 : white_15 doit être un tableau de nombres de forme (400, 2), reçu la forme {white_shown_15.shape}.")
+        said("15.15", "wrong", f"❌ Ex 15.15 : white_15 doit être un tableau de nombres de forme (400, 2), reçu la forme {white_shown_15.shape}.")
     else:
         fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
         for ax, data, title in zip(axes, (plain_shown_15, white_shown_15), ("PCA(2)", "PCA(2, whiten=True)")):
@@ -1330,7 +1308,7 @@ with wb.attempt("15.16"):
     except (TypeError, ValueError):
         curve_16 = np.empty(0)
     if curve_16.shape != (len(DEPTHS_16), 2):
-        print(f"❌ Ex 15.16 : depth_curve_16 doit être une liste de {len(DEPTHS_16)} paires [accuracy, membres], une par profondeur de DEPTHS_16.")
+        said("15.16", "wrong", f"❌ Ex 15.16 : depth_curve_16 doit être une liste de {len(DEPTHS_16)} paires [accuracy, membres], une par profondeur de DEPTHS_16.")
     else:
         labels_16 = [str(d) for d in DEPTHS_16]
         fig, axes = plt.subplots(1, 2, figsize=(10, 3.4))
@@ -1358,14 +1336,14 @@ wb.record("15.16e", depth_curve_16, decimals=3)
 wb.record("15.16f", forest_16, decimals=3)'''
 
 PART_B = Part("B", "Clustering, transformateurs, PCA et ensembles",
-              "Une visite des grandes familles d'outils, sur les exemples du livre : le clustering (15.13), les "
+              "Une visite des grandes familles d'outils que tu as déjà codées (§15.5 de la fiche ; 15.13, 15.15 et 15.16 sont facultatifs) : le clustering (15.13), les "
               "transformateurs et leur `inverse_transform` (15.14), la PCA et le blanchiment (15.15), AdaBoost sur cinq "
               "spirales (15.16). Les données sont synthétiques et fournies, avec leurs graines.",
               exercises=[
-    Ex("15.13", "📦", 2, 25, "Clustering avec scikit-learn : KMeans (le coude du livre), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens",
+    Ex("15.13", "📦", 2, 25, "Clustering avec scikit-learn : KMeans (le coude), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens",
        "choisir un nombre de clusters avec l'inertie et la silhouette, et voir quand un clustering par densité ou hiérarchique fait mieux que k-means.",
        "ch. 7 (k-means, inertie, silhouette) · Ex 15.9 · fiche §15.5", thread="synthétique", tracks="C",
-       body=r"""Deux jeux : sept nuages gaussiens dont certains se chevauchent (`X_blobs_13`, l'exemple du livre aux figures 15.4 et 15.5), et deux demi-lunes peu bruitées (`X_moons_13`). Pour comparer un clustering aux vrais groupes, on utilise l'**indice de Rand ajusté** (`sklearn.metrics.adjusted_rand_score(vrais, trouvés)`) : il vaut 1 quand les deux partitions sont identiques (quels que soient les numéros des groupes), environ 0 pour un groupement au hasard.
+       body=r"""Deux jeux : sept nuages gaussiens dont certains se chevauchent (`X_blobs_13`), et deux demi-lunes peu bruitées (`X_moons_13`). Pour comparer un clustering aux vrais groupes, on utilise l'**indice de Rand ajusté** (`sklearn.metrics.adjusted_rand_score(vrais, trouvés)`) : il vaut 1 quand les deux partitions sont identiques (quels que soient les numéros des groupes), environ 0 pour un groupement au hasard.
 
 **Contrat** :
 a) `inertias_13` : pour chaque $k$ de `KS_13` (2 à 9), l'inertie d'un `KMeans(n_clusters=k, n_init=10, random_state=0)` entraîné sur les nuages ;
@@ -1387,7 +1365,7 @@ Dans tes notes : où vois-tu un coude ? La silhouette choisit-elle 7, et pourquo
     Ex("15.14", "📦", 2, 20, "Transformateurs : test hors de [0, 1] et inverse_transform",
        "appliquer à des données nouvelles une transformation apprise sur l'entraînement, puis revenir dans les unités d'origine.",
        "✏️ 15.3 · ch. 12 (min-max, règle d'or) · fiche §15.6 et §15.6.1", thread="synthétique", tracks="C",
-       body=r"""Deux situations du livre (§15.6, figures 15.7 à 15.12). D'abord, `TRAIN_14` et `TEST_14` : 80 points d'entraînement et 40 de test, à deux features, le test plus étendu sur la première et plus resserré sur la seconde. Ensuite, l'exemple de la circulation du ch. 12 : l'heure de la journée (`hours_14`) et le nombre de voitures par heure (`cars_14`), réunis dans `POINTS_14`. **Contrat** :
+       body=r"""Deux situations. D'abord, `TRAIN_14` et `TEST_14` : 80 points d'entraînement et 40 de test, à deux features, le test plus étendu sur la première et plus resserré sur la seconde. Ensuite, l'exemple de la circulation du ch. 12 : l'heure de la journée (`hours_14`) et le nombre de voitures par heure (`cars_14`), réunis dans `POINTS_14`. **Contrat** :
 `scaler_14` : un `MinMaxScaler` appris sur `TRAIN_14` seul ; a) `test_min_14` et b) `test_max_14` : pour chaque feature, le minimum et le maximum de `TEST_14` transformé (deux listes de 2 nombres) ;
 c) `outside_14` : la part des points de test (des lignes) qui sortent du carré $[0, 1] \times [0, 1]$ une fois transformés ;
 `points_scaler_14` : un `MinMaxScaler` appris sur `POINTS_14` (les deux colonnes) ; d) `ends_14` : un tableau `(2, 2)`, les deux extrémités de la droite ajustée dans l'espace transformé (une `LinearRegression` des voitures transformées sur les heures transformées, prise aux heures transformées 0 et 1), ramenées dans les unités d'origine par `points_scaler_14.inverse_transform` ;
@@ -1403,8 +1381,8 @@ Dans tes notes : pourquoi le test sort-il de $[0, 1]$, et est-ce un problème ? 
 
     Ex("15.15", "📦", 2, 20, "PCA de 3D vers 2D et blanchiment",
        "réduire un nuage en trois dimensions à deux, mesurer ce que l'on perd, et voir quand le blanchiment aide le modèle suivant.",
-       "ch. 12 (PCA, projection) · ch. 7 (k-means) · Ex 15.13 · fiche §15.7", thread="synthétique", tracks="M, C",
-       body=r"""L'exemple du livre (§15.7, figures 15.13 et 15.14) : un nuage en forme d'ellipsoïde aplati, en trois dimensions (`BLOB_15`, 400 points). On a caché dedans deux groupes (`group_15`), séparés le long de la **deuxième** direction de variance, beaucoup moins étendue que la première. **Contrat** :
+       "ch. 12 (PCA, projection) · ch. 7 (k-means) · Ex 15.13 · fiche §15.5", thread="synthétique", tracks="M, C",
+       body=r"""Un nuage en forme d'ellipsoïde aplati, en trois dimensions (`BLOB_15`, 400 points). On a caché dedans deux groupes (`group_15`), séparés le long de la **deuxième** direction de variance, beaucoup moins étendue que la première. **Contrat** :
 a) `pca_15` : une `PCA(n_components=2)` entraînée sur `BLOB_15` ; `ratio_15` : sa liste `explained_variance_ratio_` ;
 b) `kept_15` : la part de la variance gardée par les deux composantes ;
 c) `recon_15` : l'erreur de reconstruction, la moyenne sur toutes les valeurs de $(\text{inverse\_transform}(\text{transform}(\mathbf{X})) - \mathbf{X})^2$ ;
@@ -1421,8 +1399,8 @@ Dans tes notes : pourquoi l'inverse de c) n'est-il pas exact ? Que fait le blanc
 
     Ex("15.16", "🔬", 2, 30, "Cinq spirales : quel ensemble les démêle ?",
        "comparer des AdaBoost de modèles de base différents, compter leurs membres et trouver la bonne profondeur des arbres.",
-       "ch. 14 (AdaBoost, SAMME, forêts) · Ex 15.9 · fiche §15.8", thread="synthétique", tracks="C",
-       body=r"""L'expérience du livre (§15.8, figures 15.15 à 15.17) : 1 000 points répartis en cinq spirales, une par classe, deux tiers pour l'entraînement et un tiers pour le test (`X_TRAIN_16`, `X_TEST_16`). Tous les AdaBoost ont `n_estimators=50` et `random_state=0`. **Contrat** :
+       "ch. 14 (AdaBoost, SAMME, forêts) · Ex 15.9 · fiche §15.5", thread="synthétique", tracks="C",
+       body=r"""1 000 points répartis en cinq spirales, une par classe, deux tiers pour l'entraînement et un tiers pour le test (`X_TRAIN_16`, `X_TEST_16`). Tous les AdaBoost ont `n_estimators=50` et `random_state=0`. **Contrat** :
 a) `ridge_16` : la liste `[accuracy de test, nombre de membres gardés]` d'un AdaBoost de `RidgeClassifier()` (le nombre de membres : `len(model.estimators_)`) ;
 b) `tree_16` : la même liste pour un AdaBoost de `DecisionTreeClassifier(random_state=0)`, des arbres **sans limite** de profondeur ;
 c) `tree_train_16` : l'accuracy d'**entraînement** de l'AdaBoost de b) ;
@@ -1664,8 +1642,9 @@ def random_best_20(surface, seed):
     points = np.random.default_rng(seed).random((16, 2))
     return float(surface(points[:, 0], points[:, 1]).max())'''
 
-EXPERIMENT_20 = r'''for name, surface in [("a", surface_a_20), ("b", surface_b_20), ("c", surface_c_20)]:
-    wins = np.mean([random_best_20(surface, seed) > grid_best_20(surface) for seed in range(2000)])
+EXPERIMENT_20 = r'''wins_20 = {}
+for name, surface in [("a", surface_a_20), ("b", surface_b_20), ("c", surface_c_20)]:
+    wins = wins_20[name] = float(np.mean([random_best_20(surface, seed) > grid_best_20(surface) for seed in range(2000)]))
     print(f"surface {name}: 16 random trials beat the 4 x 4 grid for {wins:.1%} of 2,000 seeds "
           f"(grid best {grid_best_20(surface):.3f})")
 h1_20, h2_20 = np.meshgrid(np.linspace(0, 1, 201), np.linspace(0, 1, 201))
@@ -1700,6 +1679,32 @@ wb.record("15.20b", "C", mistakes={"la grille n'est pas si près du pic : à que
 wb.record("15.20c", "A", mistakes={"un tirage au hasard peut-il faire MIEUX que le sommet exact de la surface, qu'un point de la grille touche déjà ?": "B",
                                     "le pic est sur un point de la grille : quel score la grille atteint-elle, et un tirage peut-il le dépasser ?": "C",
                                     "le pic est exactement sur un point de la grille : relis surface_c_20": "D"})'''
+
+QUARTERS_20 = 'lambda v: "A" if v < 0.25 else "B" if v < 0.5 else "C" if v < 0.75 else "D"'
+
+WIDGET_20 = r'''SIDES_20W = {4: 2, 9: 3, 16: 4, 25: 5, 36: 6, 49: 7, 64: 8}        # n_iter -> side of the grid
+SURFACES_20W = {"seul h1 compte": surface_a_20, "les deux comptent": surface_b_20,
+                "plateau large": lambda h1, h2: np.exp(-((h1 - 0.5) ** 2 + (h2 - 0.5) ** 2) / (2 * 0.35 ** 2))}
+
+
+def draw_grid_random(ax, n_iter=16, surface="seul h1 compte"):
+    """200 random searches of n_iter trials against the sqrt(n) x sqrt(n) grid, on one made-up surface."""
+    score, side = SURFACES_20W[surface], SIDES_20W[n_iter]
+    values = (2 * np.arange(side) + 1) / (2 * side)
+    grid_best = score(*np.meshgrid(values, values)).max()
+    gains = np.array([score(*np.random.default_rng(seed).random((n_iter, 2)).T).max() - grid_best
+                      for seed in range(200)])
+    ax.hist(np.clip(gains, -0.6, 0.6), bins=np.linspace(-0.6, 0.6, 49), color=wb.plot.CATEGORICAL[0])
+    ax.axvline(0, color="black", lw=1.2)
+    ax.set_xlim(-0.6, 0.6)
+    ax.set_ylim(0, 200)
+    ax.set(xlabel="hasard − grille (meilleur score)", ylabel="recherches (sur 200)",
+           title=f"{surface}, n_iter = {n_iter} : le hasard gagne {100 * np.mean(gains > 0):.0f} %")
+
+
+wbw.explore(draw_grid_random, n_iter=[4, 9, 16, 25, 36, 49, 64], surface=list(SURFACES_20W),
+            vary="n_iter", grid={"n_iter": [4, 16, 64]})
+plt.show()'''
 
 RECORD_20D = r'''wb.record("15.20d", theory_b_20, decimals=3, mistakes={"q est l'aire du disque, π r², pas r²": 1 - (1 - r_20 ** 2) ** 16,
                                                       "q est l'aire du disque, π r², pas π r (la moitié d'un périmètre)": 1 - (1 - np.pi * r_20) ** 16,
@@ -1850,7 +1855,7 @@ CHECK_23 = r'''with wb.attempt("15.23"):
     except (TypeError, ValueError):
         values_23 = None
     if values_23 is None or values_23.shape != (7, 4):
-        print(f"❌ Ex 15.23 : table_23 doit être un tableau de 7 degrés (lignes) × 4 alphas (colonnes) ; "
+        said("15.23", "wrong", f"❌ Ex 15.23 : table_23 doit être un tableau de 7 degrés (lignes) × 4 alphas (colonnes) ; "
               f"reçu {None if values_23 is None else values_23.shape}.")
     else:
         wb.check("15.23a", values_23)
@@ -1947,7 +1952,7 @@ Dans tes notes : que s'est-il passé dans le dernier fold de a) ? Pourquoi b) ne
     Ex("15.18", "📦", 2, 25, "GridSearchCV : best_params_, cv_results_ et score d'entraînement",
        "lancer une recherche en grille et lire tout ce qu'elle rend, égalités comprises.",
        "✏️ 15.1 · Ex 15.17 · fiche §15.9.2 et §15.9.3", thread="synthétique", tracks="R, M, C",
-       body=r"""L'exemple du livre (§15.9.3) : un `RidgeClassifier` sur deux demi-lunes bruitées, réglé sur six valeurs d'`alpha` et trois algorithmes de calcul (`solver`), soit 18 candidats. Les 400 points sont coupés en 300 pour la recherche et 100 pour le test. **Contrat** :
+       body=r"""Un `RidgeClassifier` sur deux demi-lunes bruitées, réglé sur six valeurs d'`alpha` et trois algorithmes de calcul (`solver`), soit 18 candidats. Les 400 points sont coupés en 300 pour la recherche et 100 pour le test. **Contrat** :
 `search_18` : `GridSearchCV(RidgeClassifier(), GRID_18, cv=FOLDS_18, return_train_score=True)`, entraîné sur `X_TRAIN_18`, `Y_TRAIN_18` ; a) `best_alpha_18` et b) `best_solver_18` : le réglage du meilleur candidat ;
 c) `best_score_18` : son score moyen de validation ;
 d) `n_candidates_18` : le nombre de candidats évalués ;
@@ -2000,7 +2005,8 @@ share_b_20 = ...   # surface b: "A", "B", "C" or "D"
 share_c_20 = ...   # surface c: "A", "B", "C" or "D"''',
        solution=r'''share_a_20, share_b_20, share_c_20 = "D", "C", "A"   # the answers, for the record''',
        after=[("code", guarded(EXPERIMENT_20, ["share_a_20", "share_b_20", "share_c_20"],
-                               "⏳ Ex 15.20 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+                               "⏳ Ex 15.20 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={f"share_{k}_20": (f'wins_20["{k}"]', QUARTERS_20, 'unit="%"') for k in "abc"})),
               ("md", "**d)** Pour la surface b, les 16 essais battent la grille quand l'un d'eux tombe **plus près du "
                      "pic** que le meilleur point de la grille. Calcule la probabilité exacte de cet événement (la "
                      "formule $1 - (1 - q)^{n}$ de la fiche, avec $q$ la part du carré concernée ; ce disque est tout "
@@ -2010,21 +2016,29 @@ share_c_20 = ...   # surface c: "A", "B", "C" or "D"''',
                      "plutôt à a), à b) ou à c) ? Que t'apprend le cas c) sur les comparaisons « grille contre "
                      "hasard » ?"),
               ("todo", TODO_20_AFTER), ("check", 'wb.check("15.20d", theory_b_20)'),
-              ("solution", SOLUTION_20_AFTER), ("record", RECORD_20D)],
+              ("solution", SOLUTION_20_AFTER), ("record", RECORD_20D),
+              ("md", "**Manipulation (rien à écrire) : quand le hasard bat-il la grille ?** Pour chaque budget "
+                     "`n_iter` (un carré, pour que la grille soit √n × √n) et chaque surface, la cellule tire 200 fois "
+                     "`n_iter` essais au hasard et trace l'histogramme de « meilleur score du hasard − meilleur score de "
+                     "la grille ». Regarde où tombe la barre noire du zéro : à droite, le hasard gagne. Fais varier la "
+                     "surface : avec un seul hyperparamètre utile, le hasard gagne presque toujours ; sur un plateau "
+                     "large, les deux font jeu égal, à quelques millièmes près."),
+              ("code", guarded(WIDGET_20, ["share_a_20", "share_b_20", "share_c_20"],
+                               "⏳ Manipulation de 15.20 : écris d'abord tes trois prédictions, puis relance cette cellule."))],
        record=RECORD_20,
        note="Surface a : le hasard gagne pour 96,5 % des graines. La grille n'essaie que 4 valeurs de $h_1$, dont la plus proche du pic est à 0,095 ; un essai au hasard tombe plus près avec la probabilité 0,19, et les 16 ratent tous avec la probabilité $0{,}81^{16} \\approx 0{,}034$. Surface b : 61,6 % ; le calcul exact donne $1 - (1 - \\pi \\times 0{,}1344^2)^{16} \\approx 0{,}607$, dans la marge de la simulation. Surface c : 0 % : la grille touche le sommet. Les vraies surfaces ressemblent souvent à a) (Bergstra et Bengio : peu d'hyperparamètres comptent vraiment), et personne ne sait d'avance où est le pic : le cas c) est un coup de chance de la grille, qui rappelle de comparer des méthodes sur plusieurs problèmes, pas sur un seul. Variante : sur la surface b, 36 essais contre une grille de 6 × 6 (les valeurs $(2k + 1)/12$) gagnent 47,6 % du temps (calcul : 47,8 %) : le meilleur point de la grille est plus près du pic (0,075)."),
 
     Ex("15.21", "📦", 2, 20, "Frontières de décision : DecisionBoundaryDisplay et surfaces 3D",
        "tracer la frontière et la surface de score d'un classifieur à deux features, en quelques lignes.",
        "Ex 15.10 · Ex 15.18 · fiche §15.9.6", thread="synthétique", tracks="C",
-       body=r"""`MODEL_21` est déjà entraîné : un pipeline `PolynomialFeatures(degree=3)`, `StandardScaler`, `RidgeClassifier(alpha=1.0)` sur 300 points de deux demi-lunes. Les figures du livre (§15.9.6, figures 15.36 et 15.37) demandaient une grille et une boucle ; `DecisionBoundaryDisplay.from_estimator(modèle, X, response_method=...)` calcule la grille et trace d'un coup, puis garde ses calculs dans ses attributs `xx0`, `xx1` (la grille) et `response` (les valeurs tracées), et ses axes dans `ax_`. **Contrat** :
+       body=r"""`MODEL_21` est déjà entraîné : un pipeline `PolynomialFeatures(degree=3)`, `StandardScaler`, `RidgeClassifier(alpha=1.0)` sur 300 points de deux demi-lunes. Tracer une frontière demandait autrefois une grille et une boucle ; `DecisionBoundaryDisplay.from_estimator(modèle, X, response_method=...)` calcule la grille et trace d'un coup, puis garde ses calculs dans ses attributs `xx0`, `xx1` (la grille) et `response` (les valeurs tracées), et ses axes dans `ax_`. **Contrat** :
 a) `classes_21` : le `DecisionBoundaryDisplay` des classes prédites (`response_method="predict"`), avec les points de `X_21` dessinés par-dessus (`classes_21.ax_.scatter(...)`) ;
 b) `scores_21` : celui du score (`response_method="decision_function"`, une palette divergente comme `"RdBu_r"`), avec la frontière, le niveau 0 du score, tracée par `scores_21.ax_.contour(scores_21.xx0, scores_21.xx1, scores_21.response, levels=[0])` ;
-c) dans une cellule à toi : la surface 3D du score, écrêtée à $[-1, 1]$ comme dans le livre (`np.clip`), avec `ax = plt.figure().add_subplot(projection="3d")` et `ax.plot_surface(...)`.
+c) dans une cellule à toi : la surface 3D du score, écrêtée à $[-1, 1]$ (`np.clip`), avec `ax = plt.figure().add_subplot(projection="3d")` et `ax.plot_surface(...)`.
 
 La vérification contrôle que a) montre des classes et b) le score de `decision_function` ; les figures se corrigent avec `05_solutions.md`.
 
-Dans tes notes : où la frontière de a) se trouve-t-elle sur la carte de b) ? Pourquoi le livre écrête-t-il la surface ? Que montrerait `response_method="predict_proba"` sur ce modèle ?""",
+Dans tes notes : où la frontière de a) se trouve-t-elle sur la carte de b) ? Pourquoi écrêter la surface ? Que montrerait `response_method="predict_proba"` sur ce modèle ?""",
        given=GIVEN_21, todo=TODO_21, check=CHECK_21, solution=SOLUTION_21 + CHECK_21.replace('with checked("15.21"):\n', "if True:\n"),
        note='La frontière de a) est exactement la ligne de niveau 0 de b) : `predict` donne la classe 1 là où le score est positif, sur les 10 000 points de la grille. Le score d\'un `RidgeClassifier` n\'a pas de borne : loin des données, le polynôme de degré 3 grandit vite, et l\'écrêter à $[-1, 1]$ montre la zone où la décision se joue. `response_method="predict_proba"` lève une erreur : un `RidgeClassifier` n\'a pas de `predict_proba` ; pour des probabilités, une régression logistique, ou un `CalibratedClassifierCV` autour du modèle.'),
 
@@ -2032,7 +2046,7 @@ Dans tes notes : où la frontière de a) se trouve-t-elle sur la carte de b) ? P
        "régler ensemble le degré des features polynomiales et la régularisation, dans un pipeline et une recherche en grille.",
        "Ex 15.18 · ✏️ 15.4 · ch. 9 (features polynomiales, régularisation) · fiche §15.9.5", thread="synthétique",
        tracks="R, C",
-       body=r"""L'exemple du livre (§15.9.5) : un `RidgeClassifier` ne trace qu'une droite ; avec des features polynomiales, sa frontière se courbe. 400 points de deux demi-lunes bruitées, 300 pour la recherche et 100 pour le test. **Contrat** :
+       body=r"""Un `RidgeClassifier` ne trace qu'une droite ; avec des features polynomiales, sa frontière se courbe. 400 points de deux demi-lunes bruitées, 300 pour la recherche et 100 pour le test. **Contrat** :
 `pipe_22` : un `Pipeline` de trois étapes nommées `"poly"` (`PolynomialFeatures()`), `"scale"` (`StandardScaler()`) et `"ridge"` (`RidgeClassifier()`) ; `grid_22` : la grille des degrés `DEGREES_22` et des alphas `ALPHAS_22`, avec les noms des étapes ; `search_22` : `GridSearchCV(pipe_22, grid_22, cv=FOLDS_22, return_train_score=True)`, entraîné sur la partie recherche ;
 a) `best_22` : la liste `[meilleur degré, meilleur alpha]`, lue dans `best_params_` ;
 b) `best_score_22` : le score moyen de validation du meilleur candidat ;
@@ -2150,7 +2164,7 @@ with wb.attempt("15.25"):
     if not filled(val_costs_25):
         raise NotImplementedError("val_costs_25")
     if len(val_costs_25) != len(THRESHOLDS_25):
-        print(f"❌ Ex 15.25 : val_costs_25 doit avoir un coût par seuil de THRESHOLDS_25 ({len(THRESHOLDS_25)}).")
+        said("15.25", "wrong", f"❌ Ex 15.25 : val_costs_25 doit avoir un coût par seuil de THRESHOLDS_25 ({len(THRESHOLDS_25)}).")
     else:
         fig, ax = plt.subplots(figsize=(6.5, 3.6))
         ax.plot(THRESHOLDS_25, val_costs_25, label="validation cost")
@@ -2173,6 +2187,15 @@ wb.record("15.25e", theory_threshold_25, decimals=4, mistakes={"les deux coûts 
 wb.record("15.25f", recalls_25, decimals=4)
 wb.record("15.25g", tuned_threshold_25, decimals=3)
 wb.record("15.25h", tuned_cost_25, fractional="un coût est un nombre entier d'unités")'''
+
+WIDGET_25 = r'''if not filled(best_threshold_25):
+    print("⏳ Manipulation de 15.25 : écris d'abord ta réponse c) (best_threshold_25), puis relance cette cellule.")
+else:
+    wbw.threshold_explorer(scores=MODEL_25.predict_proba(X_VAL_25)[:, 1], labels=Y_VAL_25, t=0.5,
+                           prevalence=float(Y_VAL_25.mean()), cost_fp=COST_FP_25, cost_fn=COST_FN_25,
+                           vary="t", grid={"t": [0.09, 0.3, 0.5]},
+                           title="MODEL_25 sur la validation : seuil, matrice, ROC, PR et coût (C_FN = 10, C_FP = 1)")
+    plt.show()'''
 
 # ---- 15.26 -----------------------------------------------------------------
 GIVEN_26 = r'''X_26, Y_26 = make_classification(n_samples=10_000, n_features=10, n_informative=4, n_redundant=2, weights=[0.98],
@@ -2344,7 +2367,7 @@ with wb.attempt("15.28"):
             "names_28 doit venir de get_feature_names_out() du ColumnTransformer entraîné, branches nommées \"num\" et \"cat\".")
 wb.check("15.28b", cv_28)
 if filled(new_28) and (isinstance(new_28, str) or np.ndim(new_28) != 1 or len(new_28) != 2):
-    print("❌ Ex 15.28c : new_28 doit être une liste de deux espèces, une par manchot de NEW_28, dans l'ordre des lignes.")
+    said("15.28", "wrong", "❌ Ex 15.28c : new_28 doit être une liste de deux espèces, une par manchot de NEW_28, dans l'ordre des lignes.")
 else:
     wb.check("15.28c", ", ".join(str(species) for species in new_28) if isinstance(new_28, (list, tuple, np.ndarray, pd.Series)) else new_28)
 wb.check("15.28d", ties_28)
@@ -2434,7 +2457,7 @@ with checked("15.29"):
         point1_29, why1_29 = False, f"{type(exc).__name__} : {str(exc)[:200]}"
     verdict("15.29", point1_29, f"point 1 : {POINTS_29[0]}.", f"point 1 : {why1_29}.")
     if not point1_29:
-        print("⏳ Ex 15.29 : points 2 et 3 : corrige d'abord le point 1 (scikit-learn ne peut même pas copier l'objet).")
+        said("15.29", "pending", "⏳ Ex 15.29 : points 2 et 3 : corrige d'abord le point 1 (scikit-learn ne peut même pas copier l'objet).")
     else:
         mine_29 = cross_val_score(MylearnKNN_29(n_neighbors=5), X_29, Y_29, cv=5)
         classifier_29 = is_classifier(MylearnKNN_29())
@@ -2653,7 +2676,7 @@ with checked("15.31"):
         broken_31 = rules_31(first_31) or ("build_31 rend deux fois le même objet : il doit en construire un neuf à chaque appel"
                                            if first_31 is second_31 else None)
         if broken_31:
-            print(f"❌ Ex 15.31 : {broken_31}.")
+            said("15.31", "wrong", f"❌ Ex 15.31 : {broken_31}.")
         else:
             start_31 = time.perf_counter()
             public_31 = score_31(PUBLIC_31)
@@ -2671,13 +2694,23 @@ with checked("15.31"):
                           f"prédit encore ces sexes mélangés à {fr(fake_31)} et les vrais à {fr(real_31)} (une méthode honnête "
                           "reste vers 0,5 pour les deux) : lit-elle la cible ailleurs que dans le y reçu par fit, par exemple "
                           "dans Y_31, DATA_31 ou RAW_31 ?")
-                else:
-                    verdict("15.31", accuracy_31 >= 0.92 and loss_31 <= 0.21,
+                elif accuracy_31 >= 0.92 and loss_31 <= 0.21:
+                    verdict("15.31", True,
                             f"défi réussi : accuracy {fr(accuracy_31, 4)} et log loss {fr(loss_31, 4)} sur le score caché."
-                            + (" 🌟 Palier atteint : log loss au plus 0,195." if loss_31 <= 0.195 else ""),
-                            f"accuracy {fr(accuracy_31, 4)} (objectif ≥ 0,92) et log loss {fr(loss_31, 4)} (objectif ≤ "
-                            "0,21) sur le score caché ; règle ta méthode sur le score public et ta propre validation "
-                            "croisée, jamais sur le score caché (redémarre le noyau pour une nouvelle tentative).")
+                            + (" 🌟 Palier atteint : log loss au plus 0,195." if loss_31 <= 0.195 else ""), "")
+                else:
+                    hints_31 = [(accuracy_31 < 0.92, "les mesures d'un manchot se lisent dans son espèce : un z-score "
+                                 "calculé dans chaque espèce rend un mâle Adélie comparable à un mâle Gentoo"),
+                                (loss_31 > 0.21, "des probabilités trop sûres d'elles coûtent cher en log loss : note "
+                                 "ta recherche avec scoring=\"neg_log_loss\", ou moyenne deux modèles (vote souple)"),
+                                "règle ta méthode sur le score public et ta propre validation croisée, jamais sur le score "
+                                "caché (redémarre le noyau pour une nouvelle tentative)"]
+                    if accuracy_31 < 0.92:
+                        challenge_report("15.31", "accuracy (score caché)", accuracy_31, 0.92, digits=4, hints=hints_31,
+                                         see="15.10, 15.24, 15.28")
+                    else:
+                        challenge_report("15.31", "log loss (score caché)", loss_31, 0.21, higher_is_better=False,
+                                         digits=4, hints=hints_31, see="15.10, 15.24, 15.28")
             elif globals().get("REVEAL_31") is not True:
                 print("ℹ️ Ex 15.31 : quand ta méthode est prête, écris REVEAL_31 = True dans une cellule, puis relance celle-ci "
                       "pour le score caché (une seule fois par session).")'''
@@ -2690,7 +2723,7 @@ PART_D = Part("D", "Décider, préparer, brancher, sauvegarder",
               given=PART_D_GIVEN, exercises=[
     Ex("15.25", "🔬", 3, 35, "Régler le seuil de décision d'un classifieur",
        "choisir le seuil d'un classifieur d'après le coût de ses erreurs, à la main puis avec `TunedThresholdClassifierCV`.",
-       "Ex 15.10 · ch. 3 (matrice de confusion, recall, seuil) · fiche, section « seuil de décision »", thread="synthétique",
+       "Ex 15.10 · ch. 3 (matrice de confusion, recall, seuil) · fiche §15.14", thread="synthétique",
        tracks="R, C",
        body=r"""Un problème binaire avec environ 15 % de positifs. Manquer un positif (un faux négatif) coûte **10**, une fausse alerte (un faux positif) coûte **1** ; `cost_25(y_true, y_pred)` calcule le coût total. Les 3 000 exemples sont coupés en trois : 1 470 pour entraîner (`X_FIT_25`), 630 pour valider (`X_VAL_25`), 900 pour le test, qui ne sert qu'à mesurer. `MODEL_25` est une régression logistique déjà entraînée sur la première partie. **Contrat** :
 a) `default_cost_25` : le coût de `MODEL_25.predict` sur le test (le seuil 0,5) ;
@@ -2706,11 +2739,18 @@ La vérification contrôle a) à h), puis trace le coût de validation selon le 
 Dans tes notes : pourquoi le meilleur seuil est-il si loin de 0,5 ? Compare c) et e) : qu'est-ce qui les rapproche, et qu'est-ce qui les sépare ? Qu'a fait `TunedThresholdClassifierCV` de plus que toi, et avec quelles données ? Que coûte un meilleur recall ?""",
        given=GIVEN_25, todo=TODO_25, check=CHECK_25, solution=SOLUTION_25 + as_printed(CHECK_25, "15.25"),
        record=RECORD_25,
+       after=[("md", "**Manipulation (rien à écrire) : le seuil fait glisser les erreurs d'une case à l'autre.** Les "
+                     "scores de `MODEL_25` sur la validation, avec les coûts de l'énoncé (un faux négatif à 10, un faux "
+                     "positif à 1). Fais glisser le seuil : regarde la matrice 2 × 2 se remplir, la precision et le "
+                     "recall s'échanger, le point courant parcourir les courbes ROC et precision-recall, et le coût "
+                     "moyen passer par son minimum près de la marque t*, loin de 0,5. Elle s'affiche quand ta réponse "
+                     "c) est écrite."),
+              ("code", WIDGET_25)],
        note="Au seuil 0,5, le coût de test vaut 1 249 : le modèle ne trouve que 12 % des positifs (recall 0,121), et chaque oubli coûte 10. Sur la validation, le coût est le plus bas au seuil 0,11 (347) ; sur le test, ce seuil coûte 736, avec un recall de 0,730 et une precision de 0,224. La théorie, pour des probabilités calibrées : prédire 1 quand $10\\,p > 1 \\times (1 - p)$, soit $p > 1/11 \\approx 0{,}0909$. Le seuil 0,11 en est proche parce qu'une régression logistique est à peu près calibrée, sans lui être égal (630 exemples de validation, et des probabilités pas tout à fait calibrées). `TunedThresholdClassifierCV` a choisi 0,138 par validation croisée sur les 2 100 exemples, en réentraînant le modèle dans chaque fold, puis l'a réentraîné sur tout : coût de test 759, proche de 736 (quelques erreurs d'écart sur 900 exemples). Variante : avec un faux négatif à 5, le seuil théorique passe à 1/6 et celui de la validation à 0,15."),
 
     Ex("15.26", "📦", 3, 35, "Classes déséquilibrées : class_weight, rééchantillonnage et la bonne métrique (recall, PR-AUC)",
        "comparer trois façons de traiter une classe rare, et les juger avec des mesures qui ne se laissent pas tromper.",
-       "Ex 15.25 · ch. 3 (precision, recall, courbe precision-recall) · fiche, section « classes déséquilibrées »",
+       "Ex 15.25 · ch. 3 (precision, recall, courbe precision-recall) · fiche §15.14",
        thread="synthétique", tracks="R, C",
        body=r"""10 000 exemples, dont 2 % de positifs (la classe 1), coupés en 7 000 pour l'entraînement et 3 000 pour le test, en gardant les proportions. `report_26(modèle, X, y)` entraîne le modèle sur `(X, y)`, puis rend cinq mesures sur le test : `[accuracy, recall, precision, balanced accuracy, average precision]` (la dernière, l'aire sous la courbe precision-recall du ch. 3, se calcule sur `predict_proba`). **Contrat** (chaque réponse est la liste rendue par `report_26`) :
 a) `dummy_26` : `DummyClassifier(strategy="most_frequent")`, entraîné sur l'entraînement ;
@@ -2729,7 +2769,7 @@ Dans tes notes : que vaut l'accuracy de a), et que dit-elle ? Qu'ont en commun c
 
     Ex("15.27", "📦", 3, 40, "La même validation croisée pour six familles de modèles scikit-learn : score moyen, écart-type et temps",
        "comparer honnêtement des familles de modèles, sur les mêmes folds, en score, en dispersion et en temps.",
-       "ch. 12 (mise à l'échelle) · ch. 13 (classifieurs) · ch. 14 (ensembles) · Ex 15.9 · fiche §15.1, §15.6 à §15.8",
+       "ch. 12 (mise à l'échelle) · ch. 13 (classifieurs) · ch. 14 (ensembles) · Ex 15.9 · fiche §15.1, §15.5, §15.6",
        thread="Penguins", tracks="C",
        body=r"""Prédire le **sexe** des 333 manchots d'après leurs 4 mesures, sans l'espèce : un problème plus difficile que l'espèce. Six familles de modèles, chacune avec ses réglages par défaut (`FAMILIES_27`), et les mêmes 15 folds pour toutes (`FOLDS_27`, 5 folds répétés 3 fois). **Contrat** :
 `compare_27(models, X, y, cv)` : pour chaque nom et chaque modèle du dictionnaire, `cross_validate(model, X, y, cv=cv)` ; rend un `DataFrame` indexé par les noms, aux colonnes `"mean"` et `"std"` (`ddof=1`) des accuracies de validation et `"fit_ms"` (la durée moyenne de `fit`, en millisecondes), trié par `"mean"` décroissant ; la vérification en tire a) les moyennes et b) les écarts-types, dans l'ordre de `FAMILIES_27` ;
@@ -2746,7 +2786,7 @@ Dans tes notes : les écarts entre les quatre premières familles sont-ils plus 
 
     Ex("15.28", "📦", 3, 45, "ColumnTransformer sur Penguins brut",
        "préparer des données hétérogènes, avec des valeurs manquantes et des catégories, dans un seul pipeline sans fuite.",
-       "Ex 15.22 · ch. 12 (imputation, one-hot, fichier brut des manchots) · fiche, section « données hétérogènes »",
+       "Ex 15.22 · ch. 12 (imputation, one-hot, fichier brut des manchots) · fiche §15.13",
        thread="Penguins", tracks="R, C",
        body=r"""Le fichier brut des manchots du ch. 12 (`penguins_raw`, 344 lignes), sans ses colonnes d'identifiants, de dates et de commentaires, ni ses colonnes constantes : 6 colonnes de nombres (avec des valeurs manquantes) et 3 de texte (`Island`, `Clutch Completion`, `Sex`, avec des valeurs manquantes). La cible : l'espèce. **Contrat** :
 `numeric_28` : un pipeline `SimpleImputer(strategy="median")` puis `StandardScaler()` ; `categorical_28` : un pipeline `SimpleImputer(strategy="most_frequent")` puis `OneHotEncoder(handle_unknown="ignore", sparse_output=False)` ; `prep_28` : un `ColumnTransformer` à deux branches nommées `"num"` et `"cat"`, les colonnes choisies par `make_column_selector` (les nombres pour `"num"`, le texte, `dtype_include=object`, pour `"cat"`) ;
@@ -2764,7 +2804,7 @@ Dans tes notes : d'où vient le nombre de colonnes de a) ? Que se passe-t-il pou
 
     Ex("15.29", "🐛", 3, 35, "Quand scikit-learn refuse un estimateur mylearn",
        "comprendre ce que scikit-learn attend d'un estimateur, et réparer un adaptateur qui ne le respecte pas.",
-       "ch. 13 (ton `KNeighborsClassifier`, 13.14) · Ex 15.17 · 0A (héritage) · fiche, section « brancher ton propre estimateur »",
+       "ch. 13 (ton `KNeighborsClassifier`, 13.14) · Ex 15.17 · 0A (héritage) · fiche §15.16",
        thread="Penguins", tracks="C",
        body=r"""Ta librairie `mylearn` n'hérite de rien de scikit-learn : ses classes suivent les conventions, mais n'ont ni `get_params` ni `set_params`. Les données : les 333 manchots **dans l'ordre du fichier** (triés par espèce), décrits par les deux mesures du bec, en millimètres tous les deux (pas besoin de mise à l'échelle). **Contrat** :
 a) `error_29` : le **nom** de l'exception (une chaîne, comme `"ValueError"`) que lève `cross_val_score(mylearn.neighbors.KNeighborsClassifier(), X_29, Y_29, cv=5)` ; essaie-le dans une cellule à toi, et lis le message ;
@@ -2779,7 +2819,7 @@ Dans tes notes : pour chaque bug, le symptôme, et la règle de la fiche qu'il v
 
     Ex("15.30", "🛠️", 2, 20, "Sauvegarder, recharger et versionner un pipeline",
        "sauvegarder un pipeline entraîné avec ses métadonnées, le recharger, et être prévenu d'un changement de version.",
-       "Ex 15.28 · fiche, section « sauvegarder un modèle et ses versions »", thread="Penguins", tracks="R, C",
+       "Ex 15.28 · fiche §15.15", thread="Penguins", tracks="R, C",
        body=r"""`MODEL_30` est un pipeline entraîné comme celui de 15.28 (le prétraitement et la régression logistique). Écris deux fonctions, dont le contrat est dans leurs docstrings :
 - `save_30(model, folder, cv_score)` écrit dans le dossier `folder` (un `pathlib.Path`) le pipeline **entier** (`model.joblib`, avec `joblib.dump`) et ses métadonnées (`model.json`) : les versions de Python, NumPy, scikit-learn et joblib, le score de validation croisée, la liste des colonnes d'entrée (`model.feature_names_in_`) et la date ;
 - `load_30(folder)` relit les deux fichiers ; si la version de scikit-learn écrite dans `model.json` diffère de celle installée, elle affiche une ligne qui commence par `⚠️` et donne les deux versions ; elle rend le pipeline.
@@ -2821,21 +2861,18 @@ NEXT_SESSION = [
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 15.Q1 à 15.Q12, 15.R1 à 15.R3, 15.1 à 15.5 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 | "
-            "★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | "
-                        f"{ex.minutes} |")
-    if not PARTS:
-        rows += [f"| {key} | {ids} | {title} (*prochaine session de génération*) | | | |"
-                 for key, ids, title in NEXT_SESSION]
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 15.Q1 à 15.Q12, 15.R1 à 15.R3, 15.1 à 15.5 | vérifier tes réponses courtes (en fin de notebook) | "
+                "🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 15 · scikit-learn — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("La mise en bouche montre la destination ; la partie 0, en fin de notebook, vérifie tes réponses courtes "
+               "aux quiz, aux rappels et aux exercices papier. Les cellules **Manipulation** sont fournies : rien à "
+               "écrire, des curseurs à faire glisser (une grille d'images fixes si les curseurs ne s'affichent pas). "
+               "Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`). « Tout exécuter » "
                "(*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « dans "
                "tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes sur le notebook » de ta "
@@ -2850,6 +2887,69 @@ def header_cells(kind: str) -> list:
                "fréquentes, les variantes) sont dans `05_solutions.md`. Les cellules marquées `answer` "
                "enregistrent les réponses vérifiées par `wb.check` (`tools/build_answers.py`).")
     return [md(f"{title}\n\n{badge(rel)}\n\n{how}\n\n" + "\n".join(rows))]
+
+
+TEASER = r'''# Mise en bouche (rien à écrire) : du fichier brut à un modèle sauvegardé puis rechargé
+import tempfile
+from pathlib import Path
+
+import joblib
+from sklearn.compose import ColumnTransformer, make_column_selector
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+raw_0 = wb.datasets.load_penguins_raw()                       # 344 penguins: text, numbers, missing values
+X_0 = raw_0[["Island", "Sex", "Culmen Length (mm)", "Culmen Depth (mm)", "Flipper Length (mm)", "Body Mass (g)"]]
+y_0 = raw_0["Species"].str.split().str[0]
+X_train_0, X_test_0, y_train_0, y_test_0 = train_test_split(X_0, y_0, test_size=0.3, stratify=y_0, random_state=0)
+prep_0 = ColumnTransformer([
+    ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), make_column_selector(dtype_include="number")),
+    ("cat", make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")),
+     make_column_selector(dtype_include=object))])
+model_0 = make_pipeline(prep_0, LogisticRegression(max_iter=1000)).fit(X_train_0, y_train_0)
+path_0 = Path(tempfile.mkdtemp()) / "penguins.joblib"
+joblib.dump(model_0, path_0)                                    # the whole pipeline, preprocessing included
+again_0 = joblib.load(path_0)
+print(f"test accuracy of the reloaded pipeline: {again_0.score(X_test_0, y_test_0):.3f} · "
+      f"same predictions as before saving: {bool((again_0.predict(X_test_0) == model_0.predict(X_test_0)).all())}")
+print(model_0)'''
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12, A3-13): a whole pipeline trained, saved and reloaded."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Le fichier brut des manchots (du texte, des nombres, des valeurs manquantes), un `ColumnTransformer` qui "
+               "prépare chaque type de colonne, une régression logistique au bout, le tout dans **un** pipeline, "
+               "entraîné, sauvegardé dans un fichier puis rechargé : une vingtaine de lignes, une seconde. Exécute, "
+               "puis lis l'affichage du pipeline : c'est la carte du chapitre.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même (15.28, 15.30), tu sauras le régler sans fuite "
+               "par une recherche évaluée en validation croisée imbriquée (15.24), et choisir son seuil d'après le coût "
+               "des erreurs (15.25)."),
+            code(TEASER)]
+
+
+def midway_cells() -> list:
+    """The « bilan intermédiaire » of a chapter of more than 20 hours of work in its first version (A4-47)."""
+    return [md("## ⏸️ Bilan intermédiaire (à mi-chapitre)\n\n"
+               "Tu as fait le tour de l'interface : un estimateur, ses trois sorties, les transformateurs. Avant "
+               "l'évaluation et le réglage :\n"
+               "1. **Commit** : `git add mon_travail && git commit -m \"ch15: estimateurs et transformateurs\"`.\n"
+               "2. **Flashcards** : les cartes du ch. 15 sur l'interface et les sorties (tag `dlwb::ch15`).\n"
+               "3. **Auto-évaluation** (0 à 3) : sais-tu dire la forme de `decision_function` à deux classes, et pourquoi "
+               "`fit` ne se fait jamais sur le test ? passer d'un score à une probabilité de tête ?")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 15.", "**15.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def objectives_cell() -> list:
@@ -2893,9 +2993,12 @@ def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
+        if part.key == "C":
+            cells += midway_cells()
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

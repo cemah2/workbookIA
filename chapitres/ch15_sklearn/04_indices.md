@@ -12,7 +12,7 @@
 
 <details><summary>Indice 1</summary>
 
-Relis le §15.1 de la fiche (le choix du livre) et le §15.2 (ce qu'est scikit-learn, et ce qu'il n'est pas).
+Relis le §15.1 de la fiche (coder ou prendre une bibliothèque) et le §15.2 (ce qu'est scikit-learn, et ce qu'il n'est pas).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -22,7 +22,7 @@ Pour b), sépare ce qu'une bibliothèque **garantit** (la qualité de son code) 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le livre explique pourquoi il prend une bibliothèque plutôt que d'écrire tout lui-même : l'affirmation est donc **fausse**. b) Pour chaque option, demande-toi si du code peut la garantir sans connaître tes données. c) Relis la première phrase du §15.2. d) Quel framework de deep learning le workbook utilise-t-il ?
+a) Dans ce chapitre, tu utilises scikit-learn plutôt que tes propres classes : l'affirmation est donc **fausse**. b) Pour chaque option, demande-toi si du code peut la garantir sans connaître tes données. c) Relis la première phrase du §15.2. d) Quel framework de deep learning le workbook utilise-t-il ?
 
 </details>
 
@@ -138,7 +138,7 @@ a) On n'apprend rien sur le test : on applique ce qui a été appris, avec `tran
 
 <details><summary>Indice 1</summary>
 
-Relis le §15.7 de la fiche et son encadré ⚠️.
+Relis le §15.5 de la fiche : sa ligne PCA du tableau et le piège « la PCA ne choisit pas des features ».
 
 </details>
 <details><summary>Indice 2</summary>
@@ -156,7 +156,7 @@ a) Une composante est une direction dans l'espace des trois features : la valeur
 
 <details><summary>Indice 1</summary>
 
-Relis le §15.8 de la fiche, son code et ses deux encadrés.
+Relis le §15.5 de la fiche : les lignes AdaBoost et forêt du tableau, et le piège « `n_estimators` n'est qu'un maximum ».
 
 </details>
 <details><summary>Indice 2</summary>
@@ -166,7 +166,7 @@ Pour b) et c), relis l'encadré 🕰️ et le commentaire de la dernière ligne 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le §15.8 commence par la réponse : un ensemble se manipule comme un modèle seul, avec `fit` et `predict` ; c'est **vrai**. b) Quel nom remplace `base_estimator` depuis la version 1.2 ? c) Que crée `AdaBoostClassifier()` sans argument ? d) `n_estimators` est-il un nombre exact ou une borne ? Relis l'encadré ⚠️. e) Que fait le poids $\alpha_m$ dans le vote d'AdaBoost (ch. 14) ?
+a) Le §15.5 commence par la réponse : un ensemble se manipule comme un modèle seul, avec `fit` et `predict` ; c'est **vrai**. b) Quel nom remplace `base_estimator` depuis la version 1.2 ? c) Que crée `AdaBoostClassifier()` sans argument ? d) `n_estimators` est-il un nombre exact ou une borne ? Relis l'encadré ⚠️. e) Que fait le poids $\alpha_m$ dans le vote d'AdaBoost (ch. 14) ?
 
 </details>
 
@@ -246,21 +246,21 @@ a) La forêt peut entraîner tous ses arbres en même temps, puisqu'aucun n'a be
 
 </details>
 
-### 15.R2 — Ch. 12 : où ajuster le scaler dans une validation croisée ?
+### 15.R2 — Ch. 13 : le meilleur seuil d'un arbre, de mémoire
 
 <details><summary>Indice 1</summary>
 
-Relis le §12.10 de la fiche du ch. 12 (transformations et validation croisée).
+Range d'abord les six exemples par $x$ croissant et écris leurs classes dans cet ordre ; puis relis le §13.5.2 de la fiche du ch. 13 (impureté de Gini, impureté pondérée des enfants, gain).
 
 </details>
 <details><summary>Indice 2</summary>
 
-Demande-toi quelles lignes ont servi à calculer la transformation, et lesquelles servent ensuite à noter le modèle. Pour c), un `StandardScaler` calcule $z = (x - \mu)/\sigma$ avec la moyenne et l'écart-type de l'entraînement.
+Triés, les classes sont 0, 0, 0, 1, 0, 1. Un seuil candidat tombe entre deux valeurs consécutives : 1,5, 2,5… Pour chacun, calcule le Gini de chaque enfant, puis la moyenne **pondérée** par la part des exemples qu'il reçoit : $\frac{n_G}{n} G + \frac{n_D}{n} D$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Une standardisation de tout le dataset calcule la moyenne avec les lignes des folds de validation : ces lignes ont servi à préparer le modèle qu'on note sur elles, c'est une fuite ; **vrai**. b) Quelles lignes a-t-on le droit d'utiliser pour apprendre, à chaque tour ? c) $(65 - 50)/10$. d) Relis ce qu'a montré l'expérience du ch. 8 (sélection sur du bruit). e) Laquelle des deux étapes a besoin d'une statistique calculée sur les données ?
+a) La racine a 2 exemples de la classe 1 sur 6 : $1 - (1/3)^2 - (2/3)^2 = 4/9$. b) Six valeurs distinctes, donc cinq milieux. Premier candidat, 1,5 : à gauche $\{0\}$, Gini 0 ; à droite $\{0, 0, 1, 0, 1\}$, Gini $1 - 0{,}6^2 - 0{,}4^2 = 0{,}48$ ; pondéré : $\frac{5}{6} \times 0{,}48 = 0{,}4$. Fais de même pour 2,5, 3,5, 4,5 et 5,5, et garde le plus petit.
 
 </details>
 
@@ -478,7 +478,7 @@ Plan : le coût d'une grille (un produit) ; la recherche au hasard comme point d
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : les données hétérogènes ».
+Relis le §15.13 de la fiche (les données hétérogènes) et sa figure.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -496,7 +496,7 @@ Plan : la branche numérique, la branche catégorielle et leurs réglages (`hand
 
 <details><summary>Indice 1</summary>
 
-Relis le §15.4.4 et la section « Au-delà du livre : seuil de décision, calibration et classes déséquilibrées ».
+Relis le §15.4.4 et le §15.14 de la fiche (seuil, calibration, classes déséquilibrées).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -514,7 +514,7 @@ Plan : « pas forcément » ; la courbe de calibration sur un jeu de validation 
 
 <details><summary>Indice 1</summary>
 
-Relis la section « Au-delà du livre : sauvegarder un modèle et ses versions ».
+Relis le §15.15 de la fiche (sauvegarder un modèle et ses versions).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -608,7 +608,7 @@ Le premier point : `line.predict(np.array([[x.min()]]))` (un exemple d'une featu
 
 ### Partie B · Clustering, transformateurs, PCA et ensembles
 
-### Ex 15.13 — Clustering avec scikit-learn : KMeans (le coude du livre), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens 📦
+### Ex 15.13 — Clustering avec scikit-learn : KMeans (le coude), DBSCAN et clustering hiérarchique sur deux lunes et sept nuages gaussiens 📦
 
 <details><summary>Indice 1</summary>
 
@@ -666,7 +666,7 @@ a) `pca_15 = PCA(n_components=2).fit(BLOB_15)` et `ratio_15 = pca_15.explained_v
 
 <details><summary>Indice 1</summary>
 
-Un AdaBoost est un estimateur comme un autre (§15.8) ; après `fit`, `estimators_` contient les membres qu'il a gardés, et `n_estimators` n'est qu'un maximum. Relis la règle d'arrêt de SAMME au ch. 14 : un membre parfait, ou pas meilleur que le hasard.
+Un AdaBoost est un estimateur comme un autre (§15.5) ; après `fit`, `estimators_` contient les membres qu'il a gardés, et `n_estimators` n'est qu'un maximum. Relis la règle d'arrêt de SAMME au ch. 14 : un membre parfait, ou pas meilleur que le hasard.
 
 </details>
 <details><summary>Indice 2</summary>

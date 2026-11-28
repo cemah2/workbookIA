@@ -764,6 +764,8 @@ def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", 
         print(f"✅ Ex {ex_id} : {result.message.rstrip('.')} ({label} : {shown}).")
     else:
         mine = _shown_value(prediction, digits, unit, coarse=True) if not isinstance(prediction, str) else prediction
+        if isinstance(prediction, str) and not prediction.strip():   # « tu as prédit  ; » read as a bug (V4, ch. 13)
+            mine = "« » (aucune lettre)"
         also = f", soit {choice}" if choice is not None else ""
         message = result.message
         if message.startswith(_GENERIC_WRONG):           # no hint recorded: nothing in the statement gives the answer

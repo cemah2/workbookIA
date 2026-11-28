@@ -28154,7 +28154,7 @@
       "kind": "str",
       "mistakes": {
         "4f066f90e4145884c705ae2df0ee14df97f4db122b2ebca3358d1264217468cc": "l'ordre des exemples est-il une source de hasard voulue de la forêt ?",
-        "5a2db5b206967782c052ab99ebfdd80ffe1cb8f36520cf7776313eedbe87ba83": "un seuil tiré au hasard : est-ce la forêt ou ExtraTrees ? Relis le §14.6",
+        "5a2db5b206967782c052ab99ebfdd80ffe1cb8f36520cf7776313eedbe87ba83": "un seuil tiré au hasard : est-ce la forêt ou ExtraTrees ? Relis le §14.5",
         "8223f6f4e5044800323c6e7de8954e1506f6b90c713794fe7f023132bac0d3d5": "relis le pseudo-code du §14.5 : que tire-t-on à chaque nœud ?"
       },
       "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
@@ -28171,7 +28171,7 @@
       "hash": "5565e85df6562d17244754fc72a09c91e4e92c39fbe20d7d50c3d9b73c095bc9",
       "kind": "str",
       "mistakes": {
-        "2ba4b72a3c77a2d9d16641839a8a24c6ff87ade0dc9743db60dd44380907427f": "la médiane dépend-elle du hasard ? Relis ce que tire ExtraTrees (§14.6)",
+        "2ba4b72a3c77a2d9d16641839a8a24c6ff87ade0dc9743db60dd44380907427f": "la médiane dépend-elle du hasard ? Relis ce que tire ExtraTrees (§14.5)",
         "9547a5a517132fb2c1c71210beae48ab60748172ecfa7fd1bb57ca919c042bcb": "tester tous les seuils, c'est ce que fait une forêt aléatoire",
         "cfe0caf0ced013b8121ee8292980742aecac4039636d606a7ab9ed42b8157460": "les arbres d'ExtraTrees dépendent-ils les uns des autres ?"
       },
@@ -28381,39 +28381,40 @@
     },
     "14.R1a": {
       "decimals": 2,
-      "hash": "9031dc17f050a6c9006c91e1b6ced191b975fb8e3a22d6e400b61633d8fa58d1",
-      "hash_coarse": "1626c9f6748af6e1428be79caba298b555c157b5177896b772997082b5c8928f",
+      "hash": "b36fe9b7f3c6672b78fca90d0fc2b22eed916d0b36f46a075990cc84f45255fa",
+      "hash_coarse": "17d5a6396c8be1e58ee854d6043754d78e1afd4b52cfab9a9a9a05d946c5c473",
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "f1d669b7e33887c908e383bb58c711557b322ae4b2bf853c74ce423665d41eef": "c'est la somme des carrés ; Gini, c'est 1 moins cette somme"
+        "67859f8a55a78ac62eecb8c3e86129c79cd3cf4add70386a2ccb91c16c31897f": "le signe : la dérivée vaut p̂ − y, pas y − p̂",
+        "7d9c2a59c4bbd18c35930a264dcbe2cb79c114bcfa83eb12af75fecbfd30aec1": "c'est la loss −ln p̂ elle-même ; on demande sa dérivée par rapport à z"
       },
-      "sign": 1,
+      "sign": -1,
       "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
     },
     "14.R1b": {
-      "decimals": 3,
-      "hash": "e6b977a8d9a2b958fb3e96f4e2ef75d51d0a23633a1e8c3a241920468da34b80",
-      "hash_coarse": "2ad8beb9ffe1daf613e493af0550981b26ba1ea6effaff082a53bd564666c380",
+      "decimals": 2,
+      "hash": "35b2c523a9ddcf071ecdeda5b7e43210e0b3a8748229b5fa3b4cd14835fec5d0",
+      "hash_coarse": "0518a628a33265994e8d9b2fb7848550384558a77f5757510510132a9a99156c",
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "dfe9016b88cc3d0ab039bb0647652d8f85c8772d7551440968cc398c6feb3ef2": "les proportions se calculent sur les 4 exemples de l'enfant, pas sur les 10 du parent",
-        "e2b0f173455fa5bb2bf4f5558242cbccbacf9fa9a263a7675710d62c2faa861a": "c'est la somme des carrés ; Gini, c'est 1 moins cette somme"
+        "2503f3b0c390b3be2eb5d23cab83c991cab42955827b5f65639cfc9e1e54470a": "c'est la loss −ln(1 − p̂) elle-même ; on demande sa dérivée par rapport à z",
+        "d58921287752f252083c1152491cc6b3fde47b1195836bfb90cead241de67cbf": "le signe : la dérivée vaut p̂ − y, pas y − p̂"
       },
       "sign": 1,
       "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
     },
     "14.R1c": {
       "decimals": 3,
-      "hash": "a2e82e44edf1c66e4fc099b589b15bb4b71bb62c71b19a7c6be57f9deaf5149b",
-      "hash_coarse": "7ad481be531ba5df7580ee1e20530d1937d9c5284b7b853f4f9124b767cea158",
+      "hash": "3eb4e3ce75439e9eb72889568399cd4a525b5a4634bec3758149db3e89d0b456",
+      "hash_coarse": "c53c7fb6e0670880d7898fc1adf8809c25bed61a39a5296061ff766359d307c2",
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "a9fd19b748a9f61b9a196d47a51e217131c2abdcb39cab3b138befbb8fe0daa2": "pondère l'impureté de l'enfant droit par sa part des exemples (4 sur 10)",
-        "c360ff082c3b14264ac5c8e09f23f43ccbe3855f76ad348fad66a7e8f4bf23f4": "l'enfant droit contient 4 exemples sur 10, pas 6",
-        "d6f1b41b9c2444e18eca09fe308782a33aa1d0bf67042f92402dc7e4ff217488": "le gain, c'est l'impureté du parent MOINS la moyenne pondérée des enfants"
+        "04773a17f24c81632f2f96b0c91a581ed7d00651d0b30d65fd0dae6d1e247eb9": "as-tu multiplié chaque (p̂ − y) par son x, signe de x compris ?",
+        "7a5f7d71fea4bf178fec04adcfd10ad621c3f2e5f6e386a9f2bd99a9963b9448": "le signe : chaque exemple contribue (p̂ − y) x, pas (y − p̂) x",
+        "a2b29a3475384dd9d96e556b51fafff13fd14642d4564e61bde5a29666f1d888": "c'est la somme ; la log-loss MOYENNE divise par n = 3"
       },
       "sign": 1,
       "source": "chapitres/ch14_ensembles/05_solutions.ipynb"

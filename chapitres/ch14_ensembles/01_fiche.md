@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 14 « Ensembles », p. 539-562 (§14.1 à §14.7) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 17 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 15,7 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
+| **Temps total estimé** | ≈ 18 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 16 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0B (exponentielle, logarithme) · ch. 2 (bootstrap, loi de Bernoulli, variance) · ch. 3 (événements indépendants) · ch. 5 (descente de gradient) · ch. 8 (validation croisée, `clone`) · ch. 9 (biais et variance, MSE, early stopping) · ch. 13 (arbres de décision, régression logistique) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `ensemble.py` : `plurality_vote` et `bootstrap_indices` (14.12), `BaggingClassifier` (14.17), `RandomForestClassifier` et `ExtraTreesClassifier` (14.18), `AdaBoostClassifier` (14.24), `GradientBoostingRegressor` (14.25). Tous les membres sont **tes** arbres du ch. 13 (`tree.py`, finis en prologue du notebook : 13.25 et 13.26), créés par **ton** `clone` du ch. 8 |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir construire, régler et choisir un ensemble d'arbres, et expliquer en une minute la différence entre bagging et boosting. **Temps :** ≈ 17 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 7 h.
+**Objectif en une phrase :** savoir construire, régler et choisir un ensemble d'arbres, et expliquer en une minute la différence entre bagging et boosting. **Temps :** ≈ 18 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 7 h.
 
 1. ☐ **Notebook, prologue** : finis ton arbre du ch. 13 (13.25, 13.26), puis la **mise en bouche**.
 2. ☐ **Lis** §14.1 à §14.3 → quiz Q1 à Q3, rappels R2 et R3 → papier ✏️ 14.1 et 14.5, cas ⚖️ 14.9 → notebook, partie A (14.11 à 14.14).
@@ -209,7 +209,7 @@ Ton arbre du ch. 13 sait déjà le faire (`max_features` et `random_state`, 🔨
 
 ![Frontières de décision sur deux classes bruitées : un arbre seul sans limite, un bagging de 100 arbres, une forêt aléatoire de 100 arbres et des ExtraTrees de 100 arbres ; les ensembles lissent les îlots de l'arbre seul](figures/bagging_frontieres.png)
 
-*À regarder : les îlots de l'arbre seul (à gauche) disparaissent dans les trois ensembles ; la frontière d'ExtraTrees est la plus lisse.*
+*À regarder : les rectangles qui isolent quelques points dans l'arbre seul (à gauche) disparaissent dans les trois ensembles ; avec ses seuils tirés, ExtraTrees n'a plus les longues lignes droites alignées sur les axes.*
 
 > 🕰️ **Mise à jour (2026) — les forêts dans scikit-learn** — **En 2018 :** il fallait choisir soi-même la taille des bootstraps, le nombre d'arbres et la fraction de features, et `n_estimators` valait 10. · **Aujourd'hui :** `RandomForestClassifier` prend `n_estimators=100` (depuis 0.22), `max_features="sqrt"` (depuis 1.1), `bootstrap=True` et `oob_score` en option ; `ExtraTreesClassifier` a les mêmes défauts, sauf `bootstrap=False`. · **Faut-il quand même l'apprendre ?** Oui : une forêt est une baseline solide, presque sans réglage. · *Source :* [`RandomForestClassifier` (scikit-learn 1.3)](https://scikit-learn.org/1.3/modules/generated/sklearn.ensemble.RandomForestClassifier.html).
 
@@ -217,7 +217,7 @@ Ton arbre du ch. 13 sait déjà le faire (`max_features` et `random_state`, 🔨
 
 ![Importances des features d'une forêt sur des données synthétiques où seules les trois premières features comptent ; les deux dernières colonnes, sans lien avec la cible, sont un bruit à 3 valeurs et un identifiant (une valeur par ligne) : importance MDI (à l'entraînement) et importance par permutation (sur un jeu de validation)](figures/importances.png)
 
-*À regarder : l'identifiant, sans aucun lien avec la cible, dépasse x₂ en importance MDI (a) et tombe à zéro par permutation (b).*
+*À regarder : l'identifiant, sans aucun lien avec la cible, pèse quatre fois plus que le bruit à 3 valeurs en importance MDI (a), et presque rien par permutation (b).*
 
 > 🕰️ **Mise à jour (2026) — peut-on se fier à `feature_importances_` ?** — **En 2018 :** l'importance des features d'une forêt passait pour une explication. · **Aujourd'hui :** la documentation de scikit-learn prévient que l'importance par l'impureté trompe pour les features à forte cardinalité et renvoie à `permutation_importance` ; pour expliquer les prédictions une à une, on utilise les valeurs de Shapley (SHAP, bonus B6). · **Faut-il quand même l'apprendre ?** Oui, comme premier coup d'œil, à confirmer par permutation sur des données que le modèle n'a pas vues. · *Source :* [« Permutation Importance vs Random Forest Feature Importance (MDI) » (scikit-learn 1.6)](https://scikit-learn.org/1.6/auto_examples/inspection/plot_permutation_importance.html).
 
@@ -271,7 +271,7 @@ $$\varepsilon_m = \frac{\sum_i w_i\,\mathbb{1}[h_m(\mathbf{x}_i) \ne y_i]}{\sum_
 
 **Plusieurs classes : SAMME.** Le terme $\ln(K - 1)$ vient de **SAMME** (Zhu, Zou, Rosset et Hastie, 2009), la version multi-classe d'AdaBoost. Avec $K$ classes, deviner au hasard se trompe avec la probabilité $1 - 1/K$, et un membre est utile dès que son erreur est plus petite : à cinq classes, un membre qui se trompe dans 65 % des cas reçoit encore $\alpha = \ln(0{,}35/0{,}65) + \ln 4 \approx 0{,}767 > 0$. C'est l'algorithme d'`AdaBoostClassifier` de scikit-learn, et de ta classe (🔨 14.24). Le boosting n'est donc pas réservé à la classification binaire ; le gradient boosting (§14.8) s'applique même à toute loss dérivable.
 
-**Biais, variance et bruit.** Le boosting réduit surtout le **biais** : chaque membre ajoute ce qui manquait aux précédents, et un ensemble de souches trace des frontières très découpées (🎨 14.22). Contrairement à une forêt, il **peut surapprendre** si l'on ajoute trop de membres, surtout avec des labels bruités : AdaBoost donne alors un poids énorme aux exemples dont le label est faux, qu'il ne parvient jamais à classer (sur l'animation, les trois labels inversés restent gros). On règle donc le nombre de membres et le learning rate par validation, et l'on garde des membres faibles.
+**Biais, variance et bruit.** Le boosting réduit surtout le **biais** : chaque membre ajoute ce qui manquait aux précédents, et un ensemble de souches trace des frontières très découpées (🎨 14.22). Contrairement à une forêt, il **peut surapprendre** si l'on ajoute trop de membres, surtout avec des labels bruités : AdaBoost donne alors un poids énorme aux exemples dont le label est faux, qu'il ne parvient jamais à classer (sur l'animation, les points que l'ensemble classe encore mal restent gros). On règle donc le nombre de membres et le learning rate par validation, et l'on garde des membres faibles.
 
 > 🕰️ **Mise à jour (2026) — AdaBoost dans scikit-learn** — **En 2018 :** `AdaBoostClassifier` proposait deux variantes, SAMME et SAMME.R. · **Aujourd'hui :** il implémente SAMME, y compris à plusieurs classes, avec des souches par défaut, `n_estimators=50` et `learning_rate=1.0` ; le paramètre `algorithm` est déprécié depuis la version 1.6. · **Faut-il quand même l'apprendre ?** Oui, pour l'intuition (repondérer les erreurs, peser les membres) ; en pratique, on lui préfère le gradient boosting, plus souple et plus robuste au bruit. · *Source :* [`AdaBoostClassifier` (scikit-learn 1.6)](https://scikit-learn.org/1.6/modules/generated/sklearn.ensemble.AdaBoostClassifier.html).
 

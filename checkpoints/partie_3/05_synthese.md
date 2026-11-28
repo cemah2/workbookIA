@@ -68,6 +68,12 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 
 ## 3. Quel classifieur quand ?
 
+**D'abord l'arbre de choix**, trois questions avant de comparer (repris de la fiche du ch. 15 dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md#supervise)) ; le tableau détaille ensuite chaque modèle.
+
+![Arbre « quel modèle supervisé ? » : tabulaire ou non, explicable ou non, peu d'exemples à frontière courbe ou non](../../chapitres/ch15_sklearn/figures/arbre_modele.png)
+
+*À regarder : tabulaire ? explicable ? peu d'exemples à frontière courbe ? Trois réponses, un premier candidat ; la validation croisée sur les mêmes folds tranche.*
+
 | Modèle | Hypothèse sur les données | Mémoire et vitesse | Mise à l'échelle | Hyperparamètres clés | Quand le choisir |
 |---|---|---|---|---|---|
 | **kNN** | des voisins proches ont la même classe | garde tout l'entraînement ; `fit` instantané, `predict` lent ($n \times p$ par exemple) | **indispensable** | `n_neighbors`, la distance, `weights` | peu de features, une frontière irrégulière, une baseline rapide à écrire |

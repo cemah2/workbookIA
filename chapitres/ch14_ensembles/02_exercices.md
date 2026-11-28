@@ -15,7 +15,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 Sans la fiche, en 3 ou 4 minutes chacun. Réponds vite, vérifie les réponses courtes dans la partie 0 du notebook, puis lis les explications de `05_solutions.md`.
 
 ### 14.Q1 — Pourquoi un groupe peut battre chacun de ses membres 🧠 ⏱️ 3 min
-*Fiche §14.1, §14.2 · livre §14.1, §14.2 · parcours R*
+*Fiche §14.1, §14.2 · parcours R*
 
 a) Vrai ou faux : quinze classifieurs dont les erreurs sont indépendantes, justes chacun dans 70 % des cas, font mieux en vote à la majorité que chacun d'eux.
 b) Pour qu'un vote majoritaire améliore ses membres, il faut avant tout : (A) des membres identiques ; (B) des membres meilleurs que le hasard, dont les erreurs ne coïncident pas ; (C) des membres de plus en plus profonds ; (D) un nombre pair de membres.
@@ -23,15 +23,15 @@ c) Vrai ou faux : dix copies du même arbre, entraînées sur les mêmes donnée
 d) Vrai ou faux : dans un circuit triplé dont les trois copies votent à la majorité, la panne d'une seule copie est masquée.
 
 ### 14.Q2 — Un ensemble corrige-t-il un biais des données ? 🧠 ⏱️ 3 min
-*Fiche §14.2 · livre §14.2 · parcours R*
+*Fiche §14.2 · parcours R*
 
 a) Vrai ou faux : si les données d'entraînement sous-représentent un groupe de personnes, entraîner 50 arbres sur des bootstraps de ces données corrige ce biais.
-b) Pour limiter un biais des données, le livre propose d'entraîner les membres sur : (A) des bootstraps du même jeu ; (B) des jeux venant de sources différentes et représentatives ; (C) le même jeu, plus longtemps ; (D) des features tirées au hasard.
+b) Pour limiter un biais des données, la fiche propose d'entraîner les membres sur : (A) des bootstraps du même jeu ; (B) des jeux venant de sources différentes et représentatives ; (C) le même jeu, plus longtemps ; (D) des features tirées au hasard.
 c) Vrai ou faux : une prévision météo d'ensemble fait tourner le même modèle avec des conditions initiales légèrement différentes.
 d) Vrai ou faux : un ensemble réduit l'erreur due à la variance de ses membres, mais pas une erreur que tous ses membres commettent.
 
 ### 14.Q3 — Pluralité, majorité et vote pondéré 🧠 ⏱️ 3 min
-*Fiche §14.3 · livre §14.3 · parcours R*
+*Fiche §14.3 · parcours R*
 
 Sept votants, numérotés de 0 à 6, prédisent dans l'ordre les classes A, B, C, A, B, A, C.
 
@@ -41,7 +41,7 @@ c) Les votants reçoivent maintenant les poids $(1 ;\ 2 ;\ 1 ;\ 1 ;\ 2 ;\ 1 ;\ -
 d) Avec ces poids, la classe gagnante.
 
 ### 14.Q4 — Tirer avec remise 🧠 ⏱️ 3 min
-*Fiche §14.4 · livre §14.4 · parcours R, M*
+*Fiche §14.4 · parcours R, M*
 
 On tire un bootstrap de 4 exemples parmi les 8 exemples A à H.
 
@@ -52,7 +52,7 @@ d) Vrai ou faux : un bootstrap de $n$ tirages parmi $n$ exemples contient en moy
 e) Vrai ou faux : tirer $n$ exemples **sans** remise parmi $n$ redonne tout le jeu d'entraînement, dans un autre ordre.
 
 ### 14.Q5 — Ce que le bagging réduit 🧠 ⏱️ 3 min
-*Fiche §14.4 · livre §14.4 · parcours R*
+*Fiche §14.4 · parcours R*
 
 a) Le bagging réduit surtout : (A) le biais ; (B) la variance ; (C) le bruit des labels ; (D) le temps de prédiction.
 b) Quel modèle de base profite le plus du bagging ? (A) une régression linéaire ; (B) un arbre profond sans limite ; (C) une souche ; (D) un kNN avec $k = n$.
@@ -60,7 +60,7 @@ c) Vrai ou faux : chaque exemple d'entraînement sert à entraîner tous les arb
 d) Vrai ou faux : le score out-of-bag s'obtient sans mettre de côté un jeu de validation.
 
 ### 14.Q6 — Le hasard d'une forêt aléatoire 🧠 ⏱️ 3 min
-*Fiche §14.5 · livre §14.5 · parcours R*
+*Fiche §14.5 · parcours R*
 
 a) Avec $p = 16$ features et `max_features="sqrt"`, combien de features examine chaque nœud ?
 b) Ce tirage de features a lieu : (A) une fois par forêt ; (B) une fois par arbre ; (C) à chaque nœud qu'on cherche à couper ; (D) une fois par exemple.
@@ -69,7 +69,7 @@ d) Quelles sont les deux sources de hasard d'une forêt aléatoire de scikit-lea
 e) Vrai ou faux : une forêt avec `max_features=None` et `bootstrap=True` est un bagging d'arbres.
 
 ### 14.Q7 — ExtraTrees : encore plus de hasard 🧠 ⏱️ 3 min
-*Fiche §14.6 · livre §14.6 · parcours R*
+*Fiche §14.5 (ExtraTrees) · parcours R*
 
 a) Pour chaque feature candidate d'un nœud, un arbre d'ExtraTrees : (A) teste tous les seuils et garde le meilleur ; (B) tire un seul seuil au hasard entre la plus petite et la plus grande valeur de la feature dans le nœud ; (C) prend la médiane ; (D) prend le seuil de l'arbre précédent.
 b) Vrai ou faux : par défaut, scikit-learn entraîne chaque arbre d'ExtraTrees sur tout le jeu d'entraînement, sans bootstrap.
@@ -77,7 +77,7 @@ c) Vrai ou faux : à profondeur égale, un arbre d'ExtraTrees fait en général 
 d) Pourquoi un nœud d'ExtraTrees coûte-t-il moins cher qu'un nœud de forêt aléatoire ? (A) il examine moins de features ; (B) il ne trie pas les valeurs et ne teste pas tous les seuils ; (C) il n'a pas d'enfants ; (D) il ne calcule aucune impureté.
 
 ### 14.Q8 — Apprenant faible, souche et apprenant fort 🧠 ⏱️ 3 min
-*Fiche §14.7 · livre §14.7 · parcours R*
+*Fiche §14.7 · parcours R*
 
 a) Le nombre de feuilles d'une souche (*decision stump*).
 b) Sa profondeur, comptée en arêtes comme `get_depth()`.
@@ -86,7 +86,7 @@ d) À deux classes équilibrées, un apprenant faible doit avoir une accuracy : 
 e) Vrai ou faux : le boosting n'accepte que des apprenants faibles.
 
 ### 14.Q9 — Ce que repondère AdaBoost 🧠 ⏱️ 3 min
-*Fiche §14.7 · livre §14.7 · parcours R, M*
+*Fiche §14.7 · parcours R, M*
 
 a) Après un tour d'AdaBoost, le poids des exemples mal classés : (A) diminue ; (B) augmente ; (C) ne change pas.
 b) À deux classes, la valeur que donne la formule de $\alpha$ pour une erreur pondérée $\varepsilon = 0{,}5$ (avec `learning_rate=1`).
@@ -95,7 +95,7 @@ d) Vrai ou faux : AdaBoost entraîne ses membres indépendamment les uns des aut
 e) Avec $K = 4$ classes, l'erreur pondérée à partir de laquelle SAMME rejette un membre.
 
 ### 14.Q10 — Bagging ou boosting ? 🧠 ⏱️ 4 min
-*Fiche §14.4, §14.7, bilan · livre §14.4, §14.7 · parcours R*
+*Fiche §14.4, §14.7, bilan · parcours R*
 
 a) Classe chaque phrase : B (bagging et forêts) ou O (boosting). Six lettres, dans l'ordre.
 1. Les membres sont entraînés indépendamment les uns des autres.
@@ -109,7 +109,7 @@ b) Ton modèle de base est une souche, qui underfit nettement. Tu choisis : (A) 
 c) Vrai ou faux : une forêt de 500 arbres surapprend davantage qu'une forêt de 100 arbres aux mêmes réglages.
 
 ### 14.Q11 — Gradient boosting : corriger les résidus 🧠 ⏱️ 4 min
-*Fiche, section sur le gradient boosting · parcours R, M*
+*Fiche §14.8 · parcours R, M*
 
 a) En régression avec la MSE, la prédiction de départ $F_0$ d'un gradient boosting est : (A) 0 ; (B) la moyenne des cibles ; (C) leur médiane ; (D) la cible du premier exemple.
 b) Un exemple de cible $y = 7$ est prédit $F = 5$. Son résidu.
@@ -123,15 +123,15 @@ e) Vrai ou faux : contrairement à une forêt, un gradient boosting finit par su
 
 Des questions sur les chapitres précédents, pour ne pas oublier.
 
-### 14.R1 — Ch. 13 : l'impureté de Gini d'un nœud 🔁 ★ ⏱️ 5 min
-*Ch. 13 (fiche §13.5.2, impuretés et gain) · parcours R, M, C*
+### 14.R1 — Ch. 13 : de mémoire, le gradient de la log-loss ; un nœud pondéré 🔁 ★ ⏱️ 5 min
+*Ch. 13 (fiche §13.2.1, régression logistique ; §13.5.2, impuretés) · parcours R, M, C*
 
-Un nœud contient 10 exemples : 6 de la classe 0, 3 de la classe 1 et 1 de la classe 2.
+Sans rouvrir le ch. 13, écris d'abord **de mémoire** la log-loss d'un exemple de label $y \in \{0, 1\}$ prédit $\hat p = \sigma(z)$, et sa dérivée par rapport au score $z$ (le ∂ 14.4 et le gradient boosting de classification s'en servent).
 
-a) Son impureté de Gini.
-b) Un split envoie les 6 exemples de la classe 0 à gauche et les 4 autres à droite. L'impureté de Gini de l'enfant droit (3 décimales).
-c) Le gain de Gini de ce split.
-d) Le seul exemple de la classe 2 reçoit maintenant un poids 4 (`sample_weight`), les autres gardent un poids 1. L'impureté de Gini pondérée du nœud (3 décimales).
+a) $y = 1$ et $\hat p = 0{,}8$ : que vaut $\partial \ell / \partial z$ ?
+b) $y = 0$ et $\hat p = 0{,}8$ : même question.
+c) Trois exemples d'une seule feature, $x = (1, 2, -1)$, de labels $(1, 0, 1)$ ; le modèle part de $w = 0$ et $b = 0$. Le gradient de la log-loss **moyenne** par rapport à $w$ (3 décimales).
+d) Un nœud d'arbre contient 6 exemples de la classe 0 et 3 de la classe 1, de poids 1, et un exemple de la classe 2 de poids 4 (`sample_weight`, comme dans AdaBoost). Son impureté de Gini pondérée (3 décimales).
 e) Vrai ou faux : donner le poids 2 à **tous** les exemples ne change aucune impureté.
 
 ### 14.R2 — Ch. 11 : induction et généralisation 🔁 ★ ⏱️ 5 min
@@ -184,8 +184,8 @@ h) Vrai ou faux : ajouter 10 à tous les poids ne change aucune classe gagnante.
 
 Dans ta copie : pourquoi g) et h) n'ont-ils pas la même réponse ? Que fait, concrètement, un votant de poids négatif ?
 
-### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️ ★★ ⏱️ 15 min
-**Objectif :** combiner des classifieurs linéaires faibles par un vote pondéré, comme le livre aux figures 14.8 à 14.11, et relier cette convention au vote d'AdaBoost.
+### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️ ★★ ⏱️ 15 min · *facultatif*
+**Objectif :** combiner des classifieurs linéaires faibles par un vote pondéré, et relier cette convention au vote d'AdaBoost.
 **Prérequis :** Ex 14.1 · ch. 10 (frontière d'un classifieur linéaire) · fiche §14.7 · **Fil rouge :** données synthétiques · **Parcours :** M
 
 Trois apprenants faibles, sur le plan $(x_1, x_2)$. Chacun renvoie son poids pour un point de son côté « positif », et 0 sinon :
@@ -219,7 +219,7 @@ On tire $d$ indices uniformément et avec remise parmi $\{0, 1, \dots, n - 1\}$.
 
 Vérifications numériques :
 
-a) $n = 8$ exemples et $d = 4$ tirages (la figure 14.1 du livre) : la probabilité qu'un exemple donné ne soit jamais tiré (3 décimales).
+a) $n = 8$ exemples et $d = 4$ tirages : la probabilité qu'un exemple donné ne soit jamais tiré (3 décimales).
 b) Toujours $n = 8$ et $d = 4$ : le nombre moyen d'exemples distincts (2 décimales).
 c) $d = n = 10$ : la probabilité qu'un exemple donné ne soit jamais tiré (4 décimales).
 d) $d = n = 1\,000$ : la même probabilité (4 décimales).
@@ -230,7 +230,7 @@ h) $M = 10$ arbres, $n$ grand (prends la limite $e^{-1}$) : la probabilité qu'u
 
 ### Ex 14.4 — Ajuster les résidus, c'est descendre le gradient de la MSE ∂ ★★ ⏱️ 20 min
 **Objectif :** démontrer que le gradient boosting de régression fait une descente de gradient sur les prédictions, et voir ce que change une autre loss.
-**Prérequis :** ch. 5 (descente de gradient) · ch. 9 (MSE) · ch. 13 (arbre de régression, ∂ 13.8) · fiche, section sur le gradient boosting · **Parcours :** M
+**Prérequis :** ch. 5 (descente de gradient) · ch. 9 (MSE) · ch. 13 (arbre de régression, ∂ 13.8) · fiche §14.8 · **Parcours :** M
 
 On a $n$ exemples de cibles $y_1, \dots, y_n$ et des prédictions courantes $F_1, \dots, F_n$, vues comme $n$ nombres libres. On pose $L(F_1, \dots, F_n) = \frac12 \sum_i (y_i - F_i)^2$.
 
@@ -301,7 +301,7 @@ Dans ta copie : la réponse à c) n'est pas un hasard. Montre que, avec `learnin
 
 ### Ex 14.7 — Deux itérations de gradient boosting sur cinq points ✏️ ★★★ ⏱️ 35 min
 **Objectif :** dérouler à la main un gradient boosting de régression : prédiction initiale, résidus, souche de régression, learning rate.
-**Prérequis :** Ex 14.4 · ch. 13 (arbre de régression, variance d'un nœud) · fiche, section sur le gradient boosting · **Parcours :** R, M
+**Prérequis :** Ex 14.4 · ch. 13 (arbre de régression, variance d'un nœud) · fiche §14.8 · **Parcours :** R, M
 
 Cinq exemples d'abscisses $x = 1, 2, 3, 4, 5$ et de cibles $y = 1, 2, 6, 7, 9$. Le gradient boosting utilise des **souches de régression** (un seuil au milieu de deux abscisses ; chaque feuille prédit la moyenne des valeurs que la souche apprend, ici les résidus, et le seuil choisi minimise la somme des carrés des écarts dans les deux feuilles) et un learning rate $\eta = 0{,}5$.
 
@@ -343,13 +343,13 @@ Une entreprise trie automatiquement les candidatures à ses offres d'emploi tech
 
 1. Pourquoi cette proposition ne corrige-t-elle pas le biais constaté ? Utilise le vocabulaire de la fiche (variance, biais commun, erreurs corrélées).
 2. Le genre ne fait pas partie des features. Comment le modèle peut-il quand même reproduire le biais ? Donne deux exemples de features qui pourraient servir de **variable de substitution** (*proxy*) au genre.
-3. Le livre propose de diversifier les **sources** des données d'entraînement. Que pourrait-on utiliser ici ? Quelle limite garde cette idée ?
+3. On propose souvent de diversifier les **sources** des données d'entraînement. Que pourrait-on utiliser ici ? Quelle limite garde cette idée ?
 4. Quelles mesures, calculées par groupe sur un jeu de validation, permettraient de vérifier qu'un nouveau modèle fait mieux ? Que faut-il pour les calculer, et quelles précautions de confidentialité prendre ?
 5. Le modèle trie, un humain décide-t-il encore ? Que change l'encadré sur l'explicabilité de la fiche du ch. 13 (RGPD, AI Act) pour ce système de recrutement ?
 
 ### Ex 14.10 — Pourquoi les arbres battent encore le deep learning sur le tabulaire 📄 ★★ ⏱️ 30 min
 **Objectif :** lire un article de recherche récent et en tirer ce qu'il démontre, comment, et ses limites.
-**Prérequis :** Ex 14.7 · fiche, section sur le gradient boosting · **Parcours :** C
+**Prérequis :** Ex 14.7 · fiche §14.8 · **Parcours :** C
 
 Lis l'article de L. Grinsztajn, E. Oyallon et G. Varoquaux, [« Why do tree-based models still outperform deep learning on typical tabular data? »](https://arxiv.org/abs/2207.08815) (NeurIPS 2022, piste *Datasets and Benchmarks* ; la version arXiv s'intitule « … on tabular data? ») : le résumé, l'introduction, la description du benchmark, les figures des résultats et la section sur les biais inductifs. Réponds dans ta copie.
 
@@ -370,34 +370,46 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 « Quelle est la différence entre le bagging et le boosting ? Dans quel cas utilisez-vous l'un ou l'autre ? »
 
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
+
 ### 14.E2 — Ajouter des arbres à une forêt fait-il surapprendre ? 💼 ★★ ⏱️ 10 min
 *Fiche §14.4, §14.5 · parcours R*
 
 « Si j'augmente le nombre d'arbres d'une forêt aléatoire, est-ce que je risque l'overfitting ? Et pour un gradient boosting ? »
 
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
+
 ### 14.E3 — XGBoost ou réseau de neurones sur un tableau de données ? 💼 ★★ ⏱️ 10 min
-*Fiche, section sur le gradient boosting · parcours R*
+*Fiche §14.8 · parcours R*
 
 « On vous donne un tableau de 50 000 lignes et 40 colonnes, numériques et catégorielles, pour prédire un défaut de paiement. Partez-vous sur XGBoost ou sur un réseau de neurones ? Pourquoi ? »
+
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
 
 ### 14.E4 — Peut-on se fier à feature_importances_ ? 💼 ★★ ⏱️ 10 min
 *Fiche §14.5 · parcours R*
 
 « Votre forêt aléatoire classe en tête de ses `feature_importances_` une colonne qui ne devrait rien dire. Comment l'expliquez-vous, et comment mesurez-vous l'importance des features de façon plus fiable ? »
 
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
+
 ### 14.E5 — Comment régler un gradient boosting ? 💼 ★★ ⏱️ 10 min
-*Fiche, section sur le gradient boosting · parcours R*
+*Fiche §14.8 · parcours R*
 
 « Vous avez un gradient boosting à régler. Quels hyperparamètres touchez-vous, dans quel ordre, et comment évitez-vous l'overfitting ? »
+
+> ⏱️ Entraîne-toi : réponds à voix haute en 60 s, chronomètre en main, puis révise la carte Anki `entretien` correspondante (tag `dlwb::entretien`).
 
 <a id="notebook"></a>
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch14_ensembles/03_notebook.ipynb`) ; ceux marqués 🔨 complètent ta librairie (`mylearn/ensemble.py`, construit sur tes `tree.py` et `model_selection.py`). La partie 0 du notebook vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et ∂ ci-dessus.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch14_ensembles/03_notebook.ipynb`) ; ceux marqués 🔨 complètent ta librairie (`mylearn/ensemble.py`, construit sur tes `tree.py` et `model_selection.py`). Le notebook s'ouvre sur deux exercices de ton arbre du ch. 13 (13.25 et 13.26, leurs indices et solutions sont dans les fichiers du ch. 13) ; sa partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices ✏️ et ∂ ci-dessus.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
+| 13.25 | Préparer l'arbre pour les ensembles : poids, features tirées, importances (exercice du ch. 13, en prologue) | 🔨 | ★★★ | 50 |
+| 13.26 | Arbre de régression : même squelette, autre critère (exercice du ch. 13, en prologue) | 🔨 | ★★ | 30 |
 | 14.11 | Trois classifieurs du ch. 13 votent : mieux que le meilleur ? | 🔮 | ★ | 10 |
 | 14.12 | Coder le vote pondéré et le tirage bootstrap | 🔨 | ★★ | 25 |
 | 14.13 | Jury de votants : indépendants puis corrélés | 🔬 | ★★ | 30 |

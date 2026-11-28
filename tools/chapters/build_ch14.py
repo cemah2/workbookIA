@@ -2396,34 +2396,35 @@ SHADES = ["white", "#a9c8f0", "#5e9be3", wb.plot.CATEGORICAL[0]]   # drawn 0, 1,
 
 def draw_bootstrap(ax, i):
     counts = np.bincount(DRAWS_BOOT[i - 1], minlength=N_MARBLES) if i else np.zeros(N_MARBLES, dtype=int)
-    for j in range(N_MARBLES):
-        x, y = j % 10, 1.6 - 0.9 * (j // 10)
-        ax.scatter([x], [y], s=330, color=SHADES[min(counts[j], 3)], edgecolor="black", linewidth=0.6, zorder=3)
-        ax.text(x, y, str(j), ha="center", va="center", fontsize=7, zorder=4)
+    for j in range(N_MARBLES):                             # 4 rows of 5 numbered marbles
+        x, y = j % 5, 3.0 - 0.75 * (j // 5)
+        ax.scatter([x], [y], s=210, color=SHADES[min(counts[j], 3)], edgecolor="black", linewidth=0.6, zorder=3)
+        ax.text(x, y, str(j), ha="center", va="center", fontsize=6.5, zorder=4)
         if counts[j] > 1:
-            ax.text(x, y + 0.38, f"×{counts[j]}", ha="center", fontsize=7)
-    ax.set_xlim(-0.7, 9.7)
-    ax.set_ylim(-2.2, 2.2)
+            ax.text(x + 0.28, y + 0.22, f"×{counts[j]}", fontsize=6.5)
+    ax.set_xlim(-0.6, 5.0)
+    ax.set_ylim(-1.9, 3.5)
     ax.axis("off")
-    curve = ax.inset_axes([0.08, 0.02, 0.88, 0.36])
+    curve = ax.inset_axes([0.12, 0.05, 0.84, 0.32])
     if i:
         shares = [len(np.unique(DRAWS_BOOT[k])) / N_MARBLES for k in range(i)]
         running = np.cumsum(shares) / np.arange(1, i + 1)
-        curve.plot(np.arange(1, i + 1), running, "o-", ms=3, color=wb.plot.CATEGORICAL[1])
-        title = (f"tirage {i} : {int((counts > 0).sum())}/20 distinctes · moyenne sur {i} tirage(s) : "
-                 f"{fr(100 * running[-1], 1)} %")
+        curve.plot(np.arange(1, i + 1), running, "o-", ms=2.5, color=wb.plot.CATEGORICAL[1])
+        title = f"{int((counts > 0).sum())}/20 distinctes · moyenne {fr(100 * running[-1], 1)} %"
     else:
-        title = "clique ▶ pour tirer 20 billes AVEC remise"
-    curve.axhline(EXPECTED_BOOT, color=wb.plot.TEXT_MUTED, ls="--", lw=0.8)
-    curve.axhline(1 - np.exp(-1), color=wb.plot.TEXT_MUTED, ls=":", lw=0.8)
+        title = "clique ▶ : 20 tirages AVEC remise"
+    curve.axhline(EXPECTED_BOOT, color=wb.plot.TEXT_MUTED, ls="--", lw=0.8)    # 64.2 % for 20 marbles
+    curve.axhline(1 - np.exp(-1), color=wb.plot.TEXT_MUTED, ls=":", lw=0.8)    # 63.2 %, the limit
     curve.set_xlim(0.5, 40.5)
-    curve.set_ylim(0.45, 0.85)
-    curve.tick_params(labelsize=7)
-    curve.set_title("part de billes distinctes, moyenne glissante (tirets : 64,2 % ; pointillés : 63,2 %)", fontsize=7)
-    ax.set_title(title, fontsize=9.5)
+    curve.set_ylim(0.5, 0.85)
+    curve.set_xticks([1, 20, 40])
+    curve.tick_params(labelsize=6.5)
+    curve.set_ylabel("moyenne", fontsize=6.5)
+    ax.set_title(title, fontsize=8.5)
 
 
-wbw.stepper(draw_bootstrap, n_steps=40, static_steps=[1, 2, 10, 40], label="tirage")
+wbw.stepper(draw_bootstrap, n_steps=40, static_steps=[1, 10, 40], label="tirage",
+            title="tirets : 64,2 % (20 billes) ; pointillés : 63,2 % (la limite e⁻¹)")
 plt.show()"""
 
 WIDGET_JURY = r"""# Manipulation (provided, not graded): q, rho and M of a jury (three sliders: the two conditions of a vote and the size)
@@ -2445,9 +2446,8 @@ def draw_jury(ax, q=0.6, rho=0.0, M=11):
     ax.set_xscale("log")
     ax.set_ylim(0, 1.02)
     ax.set_xlabel("nombre de votants M")
-    ax.legend(fontsize=7.5, loc="center right")
-    ax.set_title(f"q = {fr(q, 2)}, ρ = {fr(rho, 2)}, M = {M} : P = {fr(right[k])}, variance = {fr(variance[k])}",
-                 fontsize=9)
+    ax.legend(fontsize=6.5, loc="lower left")
+    ax.set_title(f"M = {M} : P = {fr(right[k])} · variance = {fr(variance[k])}", fontsize=8.5)
 
 
 wbw.explore(draw_jury, q=(0.3, 0.9, 0.01), rho=(0.0, 1.0, 0.05), M=(1, 101, 2), vary="rho",
@@ -2491,11 +2491,11 @@ def draw_lr(ax, lr=0.1):
     ax.plot(trees, validation, color=wb.plot.CATEGORICAL[2], lw=1.6, ls="--", label="validation")
     ax.plot([best + 1], [validation[best]], "o", color=wb.plot.CATEGORICAL[1], ms=7, label="minimum de validation")
     ax.set_xscale("log")
-    ax.set_ylim(0.2, 0.95)
+    ax.set_ylim(0.0, 0.95)
     ax.set_xlabel("nombre d'arbres")
     ax.set_ylabel("RMSE")
-    ax.legend(fontsize=7.5, loc="upper right")
-    ax.set_title(f"learning rate {fr(lr, 2)} : m* = {best + 1}, RMSE* = {fr(validation[best])}", fontsize=9.5)
+    ax.legend(fontsize=6.5, loc="lower left")
+    ax.set_title(f"m* = {best + 1} · RMSE* = {fr(validation[best])}", fontsize=8.5)
 
 
 wbw.explore(draw_lr, lr=LRS_21, grid={"lr": [0.02, 0.1, 0.5, 1.0]})
@@ -2506,10 +2506,11 @@ _BY_ID["14.11"].after = [
     ("code", guarded(EXPERIMENT_11, ["vote_11", "shared_11", "pair_11"],
                      "⏳ Ex 14.11 : écris d'abord tes trois prédictions, puis relance cette cellule.",
                      measured={"vote_11": ("float(np.mean(vote_result_11 == Y_11) - max(accuracies_11.values()))",
-                                           'lambda v: "A" if v < -0.01 else "B" if v <= 0.01 else "C" if v <= 0.03 else "D"'),
+                                           'lambda v: "A" if v < -0.01 else "B" if v <= 0.01 else "C" if v <= 0.03 else "D"',
+                                           'unit="%", label="écart du vote au meilleur membre"'),
                                "shared_11": ("float(wrong_11.all(axis=0)[wrong_11[best_11]].mean())",
                                              'lambda v: "A" if v < 0.25 else "B" if v < 0.5 else "C" if v < 0.75 else "D"',
-                                             'unit="%"')})),
+                                             'unit="%", label="part mesurée"')})),
     _BY_ID["14.11"].after[1],
     ("md", "**Manipulation (fournie, non notée)**, avant de coder ton bootstrap : vingt billes numérotées, tirées "
            "vingt fois **avec remise**. Clique « ▶ pas suivant » pour tirer un nouveau bootstrap : les billes tirées "
@@ -2533,9 +2534,11 @@ _BY_ID["14.21"].after = [
     ("code", guarded(EXPERIMENT_21, ["ratio_21", "gain_21", "slow_beats_21"],
                      "⏳ Ex 14.21 : écris d'abord tes trois prédictions, puis relance cette cellule.",
                      measured={"ratio_21": ("(int(np.argmin(curves_21[0.05][1])) + 1) / (int(np.argmin(curves_21[0.5][1])) + 1)",
-                                            'lambda v: "A" if v < 1.7 else "B" if v < 5.5 else "C" if v < 31.6 else "D"'),
+                                            'lambda v: "A" if v < 1.7 else "B" if v < 5.5 else "C" if v < 31.6 else "D"',
+                                            'label="rapport mesuré"'),
                                "gain_21": ("float(curves_21[0.5][1].min() - curves_21[0.05][1].min())",
-                                           'lambda v: "A" if v < 0 else "B" if v < 0.005 else "C" if v <= 0.1 else "D"'),
+                                           'lambda v: "A" if v < 0 else "B" if v < 0.005 else "C" if v <= 0.1 else "D"',
+                                           'label="gain mesuré"'),
                                "slow_beats_21": "bool(curves_21[0.02][1].min() < curves_21[0.1][1].min())"})),
     _BY_ID["14.21"].after[1],
     ("md", "**Manipulation (fournie, non notée)**, sur les courbes que l'expérience vient de calculer (cinq learning "

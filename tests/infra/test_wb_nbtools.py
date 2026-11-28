@@ -694,6 +694,21 @@ def test_predicted_without_hint_does_not_say_read_the_statement_again(capsys, mo
     assert "tu as prédit faux ; mesuré : vrai." in text and "relis l'énoncé" not in text and "📝" in text
 
 
+def test_predicted_names_an_empty_prediction(capsys, monkeypatch):
+    """V4 (ch. 13 → 14): an empty string (« aucune lettre ») was printed « tu as prédit  ; »."""
+    from wb import checker as C
+
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    C.record("99.96", "DE", ordered=False)
+    try:
+        predicted("99.96", "", "DE")
+    finally:
+        C.RECORDED.pop("99.96", None)
+    text = out(capsys)
+    assert "tu as prédit « » (aucune lettre) ; mesuré : DE." in text, text
+    assert "prédit  ;" not in text
+
+
 def test_predicted_counts_one_attempt_per_call(capsys, monkeypatch, tmp_path):
     """A wrong prediction is one ❌ in the learner's log, not two (the hint « Deux ❌ de suite » comes at the second
     call, as with ``wb.check``); session 80, V2 (found by the simulated learner of 0A.29)."""

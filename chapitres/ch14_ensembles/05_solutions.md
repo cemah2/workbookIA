@@ -13,7 +13,7 @@ a) **Vrai** : avec quinze votants indépendants justes à 70 %, la majorité a r
 **À retenir** : un vote aide quand chaque membre bat le hasard **et** que leurs erreurs sont peu corrélées ; sans diversité, pas de gain.
 
 ### 14.Q2 — Un ensemble corrige-t-il un biais des données ?
-a) **Faux** : les bootstraps reproduisent les proportions des données d'origine ; tous les arbres héritent du même biais, qui survit au vote. b) **B** : le livre propose des sources différentes et représentatives (fiche §14.2). c) **Vrai** : c'est la prévision d'ensemble ; elle en tire une probabilité (la part des scénarios qui prévoient de la pluie). d) **Vrai** : moyenner réduit ce qui varie d'un membre à l'autre, pas ce qu'ils partagent.
+a) **Faux** : les bootstraps reproduisent les proportions des données d'origine ; tous les arbres héritent du même biais, qui survit au vote. b) **B** : des sources différentes et représentatives (fiche §14.2). c) **Vrai** : c'est la prévision d'ensemble ; elle en tire une probabilité (la part des scénarios qui prévoient de la pluie). d) **Vrai** : moyenner réduit ce qui varie d'un membre à l'autre, pas ce qu'ils partagent.
 **À retenir** : un ensemble réduit la variance ; il ne corrige ni un biais commun des membres, ni un biais des données. Pour un biais des données, il faut changer les données ou mesurer les erreurs par groupe.
 
 ### 14.Q3 — Pluralité, majorité et vote pondéré
@@ -21,7 +21,7 @@ a) **A** : trois voix (votants 0, 3 et 5), contre deux pour B et deux pour C. b)
 **À retenir** : chaque classe part de 0 et reçoit la somme des poids de ses votants ; un poids négatif fait baisser le score de la classe désignée.
 
 ### 14.Q4 — Tirer avec remise
-a) **Vrai** : avec remise, un exemple peut sortir plusieurs fois (le livre en montre un tiré deux fois). b) **1** : les quatre tirages peuvent donner le même exemple. c) **4** : au mieux, quatre exemples distincts sont tirés, et les quatre autres restent dehors. d) **Vrai** : environ $1 - e^{-1} \approx 63{,}2\,\%$ (fiche §14.4). e) **Vrai** : sans remise, $n$ tirages parmi $n$ donnent chaque exemple une fois : une permutation, sans aucune diversité entre les membres.
+a) **Vrai** : avec remise, un exemple peut sortir plusieurs fois. b) **1** : les quatre tirages peuvent donner le même exemple. c) **4** : au mieux, quatre exemples distincts sont tirés, et les quatre autres restent dehors. d) **Vrai** : environ $1 - e^{-1} \approx 63{,}2\,\%$ (fiche §14.4). e) **Vrai** : sans remise, $n$ tirages parmi $n$ donnent chaque exemple une fois : une permutation, sans aucune diversité entre les membres.
 **À retenir** : un bootstrap tire $n$ fois avec remise ; il laisse dehors environ 36,8 % des exemples, les out-of-bag.
 
 ### 14.Q5 — Ce que le bagging réduit
@@ -56,9 +56,9 @@ a) **B** : la moyenne minimise la somme des carrés des écarts. b) **2** : $7 -
 
 ## 🔁 Rappels
 
-### 14.R1 — Ch. 13 : l'impureté de Gini d'un nœud
-a) **0,54** : $1 - (0{,}6^2 + 0{,}3^2 + 0{,}1^2) = 1 - 0{,}46$. b) **0,375** : à droite, 3 et 1 sur 4, $1 - (0{,}75^2 + 0{,}25^2)$. c) **0,39** : la gauche est pure, $0{,}54 - 0{,}4 \times 0{,}375$. d) **0,639** : les poids des classes valent 6, 3 et 4 sur 13, $1 - (36 + 9 + 16)/169 = 108/169$. e) **Vrai** : les proportions ne changent pas quand tous les poids sont multipliés par le même nombre.
-**À retenir** : avec des poids, on remplace chaque compte par une somme de poids ; seuls les poids **relatifs** comptent. C'est ainsi que les souches d'AdaBoost « voient » les exemples repondérés.
+### 14.R1 — Ch. 13 : de mémoire, le gradient de la log-loss ; un nœud pondéré
+a) **−0,2** : $\partial \ell / \partial z = \hat p - y = 0{,}8 - 1$. b) **0,8** : $0{,}8 - 0$. c) **0,333** : $\hat p = \sigma(0) = 0{,}5$ partout, $\frac13[(0{,}5 - 1) \times 1 + (0{,}5 - 0) \times 2 + (0{,}5 - 1) \times (-1)] = \frac13(-0{,}5 + 1 + 0{,}5) = 1/3$. d) **0,639** : les poids des classes valent 6, 3 et 4 sur 13, $1 - (36 + 9 + 16)/169 = 108/169$. e) **Vrai** : les proportions ne changent pas quand tous les poids sont multipliés par le même nombre.
+**À retenir** : la dérivée de la log-loss par rapport au score est l'erreur $\hat p - y$ ; c'est le pseudo-résidu (changé de signe) du gradient boosting de classification (∂ 14.4). Avec des poids, on remplace chaque compte par une somme de poids ; seuls les poids **relatifs** comptent : c'est ainsi que les souches d'AdaBoost « voient » les exemples repondérés.
 
 ### 14.R2 — Ch. 11 : induction et généralisation
 a) **B** : on tire une règle probable d'observations (ch. 11, fiche §11.5). b) **Faux** : les bootstraps reproduisent le biais de l'échantillon, et le vote le garde. c) **B** : l'échantillon n'est pas représentatif de la population visée (un défaut de collecte, pas de raisonnement). d) **Faux** : un ensemble reste une induction ; il suppose lui aussi que les données de service ressemblent à celles de l'entraînement.
@@ -79,7 +79,7 @@ a) **5** : un classifieur par classe. b) **10** : $\binom{5}{2} = 5 \times 4 / 2
 **Erreurs fréquentes** : c) prendre le poids du votant 3 sans son signe : la classe 1 de l'exemple 1 recevrait 4 au lieu de 2, et l'on répondrait 1 ; c) oublier la règle d'égalité (deux classes à 2) ; f) répondre $-1$, la valeur de l'égalité, qui ne fait pas gagner la classe 1.
 **Variante** : le votant 4 reçoit le poids 3 au lieu de 0,5. Les classes gagnantes ? (Les scores deviennent (1 ; 2,5 ; 3), (4,5 ; 2 ; 0), (4 ; −1 ; 3,5) et (1 ; 3 ; 2,5) : **[2, 0, 0, 1]**. Un seul votant de gros poids renverse les quatre exemples sauf un.)
 
-### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️
+### Ex 14.2 — Additionner les voix de trois droites, région par région ✏️ (facultatif)
 **Réponses** : a) **−3** · b) **1** · c) **0** · d) **4** · e) **[1, 1, 0, 0, 1]** · f) **6** · g) **0,6** · h) **0,5**.
 **Démarche** : les sept régions et leurs scores : ABC $2 + 2 - 3 = 1$, AB $4$, AC $-1$, A $2$, BC $-1$, B $2$, C $-3$. Le point $(1{,}5 ;\ 1{,}2)$ est dans ABC ($1{,}5 \ge 1$, $1{,}2 \ge 1$, $2{,}7 \le 3$), le point $(0{,}5 ;\ 0{,}5)$ dans C : classe 0. Les régions positives sont ABC, AB, A et B : quatre. $P_1$ est dans A (2), $P_2$ dans B ($0{,}5 + 2{,}8 = 3{,}3 > 3$ : 2), $P_3$ dans AC (−1), $P_4$ dans BC (−1), $P_5$ dans AB (4). Avec $w_C = -1$ : ABC 3, AB 4, AC 1, A 2, BC 1, B 2, C −1 : six régions positives. A seul prédit $(1, 0, 1, 0, 1)$ pour $(1, 1, 0, 0, 1)$ : 3 bonnes réponses sur 5, un apprenant faible. h) Pour chaque apprenant, « $w_m$ si positif, 0 sinon » s'écrit $\frac{w_m}{2}(s_m + 1)$ ; la somme vaut $\frac12 \sum_m w_m s_m + \frac12 \sum_m w_m$, d'où $c = \frac12 (2 + 2 - 3) = 0{,}5$.
 **Dans ta copie** : on remplace C par l'apprenant C′ de côté positif $x_1 + x_2 > 3$ (la même droite, flèche retournée), de poids $+3$ : $3\,\mathbb{1}[x_1 + x_2 > 3] = -3\,\mathbb{1}[x_1 + x_2 \le 3] + 3$. Le score de chaque point augmente de 3 ; pour garder les mêmes classes, on compare à 3 au lieu de 0 (ou l'on ajoute une constante −3). AdaBoost procède ainsi : chaque membre vote pour une classe avec un poids positif, et la classe gagnante est celle de plus grand total ; une droite « à poids négatif » y est une droite retournée.
@@ -96,7 +96,7 @@ a) **5** : un classifieur par classe. b) **10** : $\binom{5}{2} = 5 \times 4 / 2
 
 Valeurs : $(7/8)^4 \approx 0{,}586$ ; $8 \times (1 - 0{,}586) \approx 3{,}31$ ; $0{,}9^{10} \approx 0{,}3487$ ; $0{,}999^{1000} \approx 0{,}3677$ ; $e^{-1} \approx 0{,}3679$ ; $100 \ln 0{,}99 \approx -1{,}0050$ ; $1\,000 \times (1 - 0{,}3677) \approx 632{,}3$ ; $1 - (1 - e^{-1})^{10} = 1 - 0{,}632^{10} \approx 0{,}990$.
 **Erreurs fréquentes** : 1) écrire $1 - d/n$ (on additionne des probabilités qui se multiplient) ; 2) croire que $\mathbb{E}[D]$ demande l'indépendance des $I_k$ ; b) confondre le nombre de tirages (4) et le nombre d'exemples distincts ; h) oublier que l'exemple doit manquer à **un** arbre au moins : calculer $(e^{-1})^{10}$, la probabilité d'être out-of-bag pour tous.
-**Variante** : $n = 20$ et $d = 10$ (des bootstraps de moitié). La probabilité qu'un exemple ne soit jamais tiré, et le nombre moyen d'exemples distincts ? ($0{,}95^{10} \approx$ **0,599** et $20 \times 0{,}401 \approx$ **8,03** : un petit bootstrap laisse dehors une majorité des exemples, comme ceux du livre.)
+**Variante** : $n = 20$ et $d = 10$ (des bootstraps de moitié). La probabilité qu'un exemple ne soit jamais tiré, et le nombre moyen d'exemples distincts ? ($0{,}95^{10} \approx$ **0,599** et $20 \times 0{,}401 \approx$ **8,03** : un petit bootstrap laisse dehors une majorité des exemples.)
 
 ### Ex 14.4 — Ajuster les résidus, c'est descendre le gradient de la MSE ∂
 **Démarche** :
@@ -190,6 +190,10 @@ Valeurs : $(7/8)^4 \approx 0{,}586$ ; $8 \times (1 - 0{,}586) \approx 3{,}31$ ; 
 ## Notebook
 
 Les exercices du notebook sont résolus et exécutés dans `05_solutions.ipynb` ; les valeurs ci-dessous viennent de cette exécution (scikit-learn 1.6.1, XGBoost 3.4.1, LightGBM 4.6.0, 2 cœurs).
+
+### Prologue : Ex 13.25 et Ex 13.26 (exercices du ch. 13)
+
+Leurs solutions détaillées sont dans `chapitres/ch13_classifieurs/05_solutions.md`, sections « Ex 13.25 » et « Ex 13.26 » ; leur solution exécutée ouvre `05_solutions.ipynb` de ce chapitre.
 
 ### Ex 14.11 — Trois classifieurs du ch. 13 votent : mieux que le meilleur ? 🔮
 **Réponses** (l'expérience) : a) **"B"** (vote 0,814, meilleur membre 0,817) · b) **"D"** (55 des 61 erreurs du meilleur, 90 %) · c) **"A"** (les 62 erreurs du vote confondent Adélie et Chinstrap).

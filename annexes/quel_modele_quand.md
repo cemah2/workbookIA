@@ -7,6 +7,7 @@
 | Arbre | Né au | Pour choisir |
 |---|---|---|
 | [Quel regroupement ?](#regroupement) | ch. 7 | un algorithme de clustering, ou pas de clustering du tout |
+| [Quel modèle supervisé ?](#supervise) | ch. 15 (partie III) | le premier classifieur à essayer, avant de comparer en validation croisée |
 
 <a id="regroupement"></a>
 
@@ -22,3 +23,19 @@
 4. **Formes quelconques ou bruit : la densité est-elle la même partout ?** Oui : **DBSCAN** (un seul rayon `eps`) ; non : **HDBSCAN**, qui essaie en quelque sorte tous les rayons (7.18). Ni l'un ni l'autre n'a de `predict`.
 
 **Les pièges qui font mentir l'arbre** : des features à des échelles différentes (standardiser avant toute distance) ; un seul départ de k-means (un minimum local) ; choisir $k$ par l'inertie la plus basse (elle baisse toujours) ; croire qu'un clustering existe parce qu'un algorithme en rend un (k-means rend toujours $k$ clusters).
+
+<a id="supervise"></a>
+
+## 2. Quel modèle supervisé ? (partie III, ch. 13 à 15)
+
+![Arbre « quel modèle supervisé ? » : tabulaire ou non, explicable ou non, peu d'exemples à frontière courbe ou non](../chapitres/ch15_sklearn/figures/arbre_modele.png)
+
+*À regarder : la première question écarte ce qui n'est pas tabulaire, la deuxième met l'explicabilité avant le score, la troisième choisit entre les méthodes à distances et les ensembles d'arbres.*
+
+1. **Des données tabulaires ?** Non : **du texte** → Naïve Bayes multinomial ou régression logistique sur TF-IDF (ch. 13), rapides et solides ; **des images, du son, des séquences** → un réseau de neurones (parties IV et V : les ch. 20 et suivants diront quand il en vaut la peine).
+2. **Chaque décision doit-elle être expliquée** à la personne concernée (crédit, santé, recrutement) ? Oui : un **petit arbre** (une règle lisible) ou une **régression logistique** (des coefficients), quitte à perdre un peu d'accuracy ; le bonus B6 traite l'explicabilité et le droit.
+3. **Peu d'exemples (quelques milliers), peu de features, une frontière courbe ?** Oui : **SVM à noyau RBF** ou **kNN**, après standardisation (ch. 13) ; au-delà de quelques dizaines de milliers d'exemples, le SVM à noyau devient trop lent. Non : **gradient boosting** (`HistGradientBoostingClassifier`, qui gère les valeurs manquantes et les catégories) ou **forêt aléatoire** (ch. 14) : l'état de l'art sur le tabulaire.
+
+**Toujours** : une baseline (`DummyClassifier`, régression logistique standardisée) et une validation croisée sur **les mêmes folds** pour tous les candidats (ch. 8, 📦 15.27) ; l'arbre dit quoi essayer en premier, la mesure tranche. Le tableau « Quel classifieur quand ? » de la synthèse du checkpoint III détaille les hypothèses, la mémoire et les hyperparamètres de chaque modèle.
+
+**Les pièges qui font mentir l'arbre** : comparer des modèles sur des folds différents ; régler un modèle et laisser les autres par défaut ; juger un problème déséquilibré à l'accuracy (ch. 15, §15.14) ; oublier la mise à l'échelle avant un kNN ou un SVM (le ch. 15, 📦 15.27, mesure la chute).

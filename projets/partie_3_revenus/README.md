@@ -6,6 +6,7 @@
 |---|---|
 | **Problème** | prédire si le revenu annuel d'une personne dépasse 50 000 dollars, à partir de ses réponses au recensement, et dire pour qui le modèle se trompe |
 | **Données** | *Adult* (*Census Income*), extrait du recensement américain de 1994 : 48 842 personnes, 14 colonnes mixtes (6 numériques, 8 catégorielles), des valeurs manquantes, 24 % de revenus élevés ; licence CC BY 4.0 |
+| **Choisir un modèle** | l'arbre « quel modèle supervisé ? » de [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md#supervise) dit quoi essayer en premier ; la validation croisée sur les mêmes folds tranche |
 | **Méthode imposée** | un unique `Pipeline` scikit-learn par modèle (`ColumnTransformer` pour le prétraitement), les classifieurs des ch. 13 et 14, le gradient boosting, la validation croisée du ch. 15 ; ta librairie `mylearn` pour l'audit et les intervalles |
 | **Prérequis** | chapitres 12 à 15 ; de `mylearn` : `metrics.confusion_matrix`, `metrics.roc_auc` (ch. 3) et `stats.bootstrap_ci` (ch. 2), listées plus bas dans « Ta librairie » |
 | **Évaluation** | sur 20, avec la grille ci-dessous |
@@ -50,6 +51,7 @@ Tout ce qui apprend des données vit dans un `Pipeline` : la validation croisée
 5. `model.joblib` : le pipeline final entraîné, avec son seuil, ses scores et les versions des bibliothèques (`save_model`) ; `results.json` : les choix, les scores par fold, les scores du test et leurs intervalles, l'audit, les graines et les versions.
 6. Cinq figures : `figures/exploration.png`, `figures/comparaison_modeles.png`, `figures/courbes_pr_roc.png`, `figures/audit_sous_groupes.png`, `figures/importance_permutation.png`.
 7. Trois documents, en français ou en anglais : le **README de portfolio** (`README.md` : le problème, les données, la démarche, les résultats, les limites), la **model card** (`MODEL_CARD.md` : l'usage prévu et les usages exclus, les données, les métriques globales et par sous-groupe, les risques et les limites) et la **data card** (`DATA_CARD.md` : la provenance, la licence, la collecte, la composition, les biais), un modèle en avance de celle du ch. 29.
+8. `PITCH.md` : le **pitch de 3 minutes** (💼), un script de 15 lignes au plus (le problème, les données, le protocole, le score avec son intervalle, une limite, ce que tu ferais ensuite), à lire à voix haute chronomètre en main ou à enregistrer : ta réponse à « présentez-moi un projet » en entretien.
 
 ## Les étapes
 
@@ -62,7 +64,7 @@ Tout ce qui apprend des données vit dans un `Pipeline` : la validation croisée
 | MP3.5 | Le gradient boosting : catégories natives ou one-hot, recherche au hasard, choix final par une règle annoncée | `SEARCH_SPACE`, `FINAL`, la figure de comparaison | 60 min |
 | MP3.6 | Les prédictions hors fold, les courbes PR et ROC, le seuil ; l'ouverture unique du coffre, avec des intervalles bootstrap | `f1_threshold`, `THRESHOLD`, les scores du test, la figure des courbes | 40 min |
 | MP3.7 | L'audit par sexe, âge et catégorie raciale ; le retrait de `sex` et de `relationship` (sur les folds) ; l'importance par permutation | `age_groups`, `subgroup_report`, deux figures, `results.json` | 60 min |
-| MP3.8 | Six tests au moins ; le modèle sauvegardé et rechargé ; README, model card, data card ; le notebook relancé de zéro ; commit | `library_versions`, `save_model`, `load_model`, le projet complet | 60 min |
+| MP3.8 | Six tests au moins ; le modèle sauvegardé et rechargé ; README, model card, data card ; le pitch de 3 minutes ; le notebook relancé de zéro ; commit | `library_versions`, `save_model`, `load_model`, `PITCH.md`, le projet complet | 60 min |
 
 Chaque étape du notebook se termine par des **garde-fous** (✅ ou ❌) : des propriétés qu'un travail juste doit vérifier (un test stratifié et reproductible, des médianes apprises sur les seules lignes d'entraînement, un score de fold égal à celui d'un pipeline entraîné à la main, un audit qui redonne les taux de scikit-learn, un modèle rechargé qui prédit la même chose…). Ce ne sont pas des notes : deux projets justes peuvent choisir d'autres modèles et obtenir d'autres chiffres.
 
@@ -76,7 +78,8 @@ Chaque étape du notebook se termine par des **garde-fous** (✅ ou ❌) : des p
 | **Métriques adaptées au déséquilibre** et seuil argumenté | 3 | PR-AUC et ROC-AUC lues et comparées, seuil choisi sur les prédictions hors fold et justifié par l'usage (taux de sélection, precision et recall), scores du test avec leurs intervalles | l'accuracy seule, ou un seuil choisi sur le test |
 | **Audit par sous-groupe** et discussion éthique | 3 | taux par sexe et par âge (TPR, FPR, taux de sélection face à la prévalence), effectifs lus, retrait de `sex` mesuré, importance par permutation interprétée, limites d'*Adult* discutées | des taux sans interprétation, ou un attribut sensible retiré sans mesurer l'effet |
 | **Reproductibilité** : graines, versions, tests | 2 | graines et versions dans `results.json` et `model.joblib`, six tests verts, notebook qui s'exécute de zéro, historique git propre | l'un de ces éléments manque |
-| **README, model card et data card** clairs | 2 | les trois documents complets, chiffrés, avec les figures, les usages exclus et les limites | des documents sans chiffres ou sans limites |
+| **README, model card et data card** clairs | 1 | les trois documents complets, chiffrés, avec les figures, les usages exclus et les limites | des documents sans chiffres ou sans limites |
+| **Pitch de 3 minutes** (💼) | 1 | `PITCH.md` en 15 lignes au plus, chiffré (score et intervalle), avec une limite et une suite, tenu en 3 minutes à voix haute | un script sans chiffres, ou sans limite |
 
 ## Les extensions (pour aller plus loin)
 

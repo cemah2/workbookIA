@@ -6,9 +6,9 @@
 |---|---|
 | **Livre** | vol. 1, ch. 15 « Scikit-learn », p. 563-654 (§15.1 à §15.12) ; annexe repliée en fin de fiche |
 | **Temps total estimé** | ≈ 15,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 13,7 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9 h |
-| **Prérequis** | 0A (classes Python et héritage, `class A(B)`) · ch. 3 (precision, recall, calibration) · ch. 7 (k-means, silhouette) · ch. 8 (validation croisée, stratification, fuite, `clone`) · ch. 9 (Ridge, features polynomiales) · ch. 12 (transformateurs, règle d'or, PCA, `Pipeline`) · ch. 13 (régression logistique, sigmoïde, SVM) · ch. 14 (ensembles, coefficient binomial) |
+| **Prérequis** | 0A (héritage) · ch. 3 (precision, recall, calibration) · ch. 7 · ch. 8 (validation croisée, fuite, `clone`) · ch. 9 (Ridge, features polynomiales) · ch. 12 (transformateurs, `Pipeline`) · ch. 13 · ch. 14 |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
-| **mylearn** | aucun module nouveau : c'est le chapitre de la bibliothèque. Tu y compares ta librairie à scikit-learn, et tu répares dans le notebook (jamais dans `mylearn`, qui reste sans scikit-learn) un adaptateur qui fait accepter un de tes estimateurs par `cross_val_score` (🐛 15.29) |
+| **mylearn** | aucun module nouveau : tu compares ta librairie à scikit-learn, et tu répares dans le notebook un adaptateur qui la branche sur `cross_val_score` (🐛 15.29) |
 
 ## Feuille de route
 
@@ -80,23 +80,23 @@ $\mathbf{X}$ est la matrice des données, de forme $(n, p)$ : $n$ exemples (des 
 9. Un **`Pipeline`** enchaîne des transformateurs et un modèle final (figure ci-dessous) ; dans une validation croisée, il **réapprend chaque transformation dans chaque fold**, ce qui empêche la fuite. Ses hyperparamètres se nomment `étape__paramètre`.
 10. Le seuil de décision est un **choix de coût**, pas un dogme à 0,5 ; un modèle se sauvegarde **entier**, avec les **versions** des bibliothèques qui l'ont produit ; le code ancien se modernise en lisant la documentation **de ta version**.
 
-![Anatomie d'un Pipeline PolynomialFeatures, StandardScaler, RidgeClassifier : la rangée fit appelle fit_transform, fit_transform puis fit ; la rangée predict appelle transform, transform puis predict ; sous chaque étape, son nom et une clé de grille comme poly__degree ou ridge__alpha](figures/pipeline_anatomie.png)
+![Anatomie d'un Pipeline à trois étapes : fit appelle fit_transform, fit_transform, fit ; predict appelle transform, transform, predict](figures/pipeline_anatomie.png)
 
 *À regarder : la carte du chapitre. `fit` n'appelle `fit` qu'une fois par étape, à l'entraînement ; `predict` ne fait que des `transform`, puis la prédiction ; et chaque clé de grille se lit « étape, deux tirets bas, paramètre ».*
 
 ## 15.1 · Pourquoi ce chapitre ?
 
-Faut-il écrire soi-même ses algorithmes ou prendre une bibliothèque ? Coder instruit, mais coûte cher et détourne vers la programmation ; une bibliothèque mûre est relue, testée et rapide. Le workbook a fait les deux, dans cet ordre : tu as écrit dans `mylearn` le k-means, la validation croisée, Ridge, les transformateurs, les arbres et les ensembles ; tu sais donc ce que cache chaque appel de scikit-learn. Ce chapitre te fait passer de l'autre côté : **lire la documentation**, enchaîner les outils sans fuite, et comparer ta librairie à la bibliothèque (🔬 13.35 l'a fait pour les classifieurs ; 📦 15.27 compare six familles de modèles sur les mêmes folds).
+Coder soi-même instruit ; une bibliothèque mûre est relue, testée et rapide. Le workbook a fait les deux, dans cet ordre : tu as écrit dans `mylearn` le k-means, la validation croisée, Ridge, les transformateurs, les arbres et les ensembles ; tu sais donc ce que cache chaque appel de scikit-learn. Ce chapitre te fait passer de l'autre côté : **lire la documentation**, enchaîner les outils sans fuite, et comparer ta librairie à la bibliothèque (🔬 13.35 l'a fait pour les classifieurs ; 📦 15.27 compare six familles de modèles sur les mêmes folds).
 
-Le workbook utilise la version **1.6.1** de scikit-learn, celle de Google Colab (BIBLE §21) ; la dernière publiée est la 1.9.1 (septembre 2026). L'interface `fit`/`predict`/`transform` n'a pas bougé depuis 2017, mais des défauts ont changé (encadré 🕰️ du §15.3), et 🐛 15.12 te fait réparer un programme écrit pour la version 0.19.
+Le workbook utilise scikit-learn **1.6.1**, la version de Colab (la dernière est la 1.9.1). L'interface n'a pas bougé depuis 2017, mais des défauts ont changé (🕰️ du §15.3), et 🐛 15.12 te fait réparer un programme écrit pour la version 0.19.
 
-> 💼 **En entreprise** — Presque tout projet de données tabulaires commence par scikit-learn : nettoyage et encodage dans un pipeline, une baseline (régression linéaire ou logistique), une validation croisée, quelques modèles plus forts (forêt, gradient boosting), une recherche d'hyperparamètres, puis la sauvegarde du meilleur pipeline. Les questions 💼 15.E1 à 15.E5 portent sur ces réflexes.
+> 💼 **En entreprise** — Presque tout projet tabulaire suit ce fil : un pipeline de préparation, une baseline, une validation croisée, des modèles plus forts, une recherche d'hyperparamètres, la sauvegarde du meilleur pipeline (💼 15.E1 à 15.E5).
 
 ## 15.2 · scikit-learn, NumPy et SciPy ⏩
 
-scikit-learn est écrit en Python, et ses calculs s'appuient sur **NumPy** (les tableaux, l'algèbre linéaire) et sur **SciPy** (matrices creuses, optimisation, statistiques), avec des parties critiques compilées (Cython) pour aller vite. Ce qu'elle **est** : une bibliothèque de machine learning classique, sur des données qui tiennent en mémoire, avec une interface unique pour l'apprentissage supervisé, non supervisé, la préparation des données, l'évaluation et le réglage. Ce qu'elle **n'est pas** : un framework de deep learning. Elle a bien un petit réseau (`MLPClassifier`, en boîte noire au ch. 1), sans GPU ni architectures modernes.
+scikit-learn s'appuie sur **NumPy** (tableaux, algèbre linéaire) et **SciPy** (matrices creuses, optimisation, statistiques), avec des parties compilées (Cython). C'est une bibliothèque de machine learning classique, sur des données qui tiennent en mémoire ; ce n'est pas un framework de deep learning (son `MLPClassifier` n'a ni GPU ni architectures modernes).
 
-La bibliothèque a été présentée par Pedregosa et coll. (*JMLR*, 2011), et sa conception par Buitinck et coll. (2013), un article que tu lis en 📄 15.8. Ses principes : une interface **cohérente** pour tous les objets, des objets **inspectables** (hyperparamètres et résultats sont des attributs publics), des données en tableaux NumPy plutôt qu'en classes à elle, des objets qui se **composent** (pipelines, méta-estimateurs) et des **valeurs par défaut raisonnables**.
+Sa conception (Buitinck et coll., 2013, 📄 15.8) tient en cinq principes : une interface **cohérente**, des objets **inspectables** (hyperparamètres et résultats en attributs publics), des données en tableaux NumPy, des objets qui se **composent** (pipelines, méta-estimateurs), des **défauts raisonnables**.
 
 ## 15.3 · Conventions : importer, lire la documentation, suivre les dépréciations ⏩
 
@@ -110,9 +110,9 @@ from sklearn.linear_model import Ridge      # ou la classe seule : Ridge()
 rng = np.random.default_rng(42)             # un générateur, plutôt que np.random.seed(42) (0A)
 ```
 
-**Lire la documentation.** Pour chaque outil, la **référence de l'API** donne sa signature, ses paramètres avec leur valeur par défaut, ses attributs après `fit`, ses méthodes, et des notes de version (« *Added in version* », « *Changed in version* », « *Deprecated since version* »). Le **guide utilisateur** explique les méthodes, et la **galerie d'exemples** montre du code complet. Regarde chaque outil la première fois que tu le croises, puis reviens-y, plutôt que de tout mémoriser ; mais lis la documentation **de ta version** : `scikit-learn.org/stable/` suit la dernière (1.9 en 2026), Colab a la 1.6 (`scikit-learn.org/1.6/`). `sklearn.__version__` donne la version installée, et `sklearn.show_versions()` celles de toutes les dépendances, à coller dans tout rapport de bug.
+**Lire la documentation.** La **référence de l'API** donne pour chaque outil ses paramètres et leurs défauts, ses attributs après `fit`, ses méthodes et ses notes de version (« *Changed in version* », « *Deprecated since version* ») ; le **guide utilisateur** explique, la **galerie** montre du code complet. Lis la documentation **de ta version** : `scikit-learn.org/stable/` suit la dernière (1.9 en 2026), Colab a la 1.6 (`scikit-learn.org/1.6/`). `sklearn.__version__` donne la version installée, et `sklearn.show_versions()` celles de toutes les dépendances, à coller dans tout rapport de bug.
 
-**Suivre les dépréciations.** scikit-learn ne retire pas un paramètre du jour au lendemain. Il le **déprécie** d'abord : pendant deux versions (en général), il marche encore, mais chaque usage affiche un avertissement (`FutureWarning` ou `DeprecationWarning`) qui dit ce qui va disparaître, quand, et souvent par quoi le remplacer ; ensuite seulement, il est retiré, et le vieux code plante (`TypeError: ... got an unexpected keyword argument`, `ImportError`). Un avertissement de dépréciation est donc une **information**, pas un bruit à masquer. Le plus dangereux n'est d'ailleurs pas le code qui plante, mais celui qui tourne et rend un autre résultat parce qu'un **défaut** a changé :
+**Suivre les dépréciations.** Un paramètre est d'abord **déprécié** : pendant deux versions en général, il marche encore, mais chaque usage affiche un `FutureWarning` qui dit ce qui va disparaître, quand, et par quoi le remplacer ; ensuite il est retiré, et le vieux code plante (`TypeError: ... unexpected keyword argument`). Un tel avertissement est une **information**, pas un bruit à masquer. Le plus dangereux n'est d'ailleurs pas le code qui plante, mais celui qui tourne et rend un autre résultat parce qu'un **défaut** a changé :
 
 > 🕰️ **Mise à jour (2026) — les défauts qui changent un résultat** — **En 2018 :** (version 0.19) `GridSearchCV` faisait 3 folds et calculait toujours les scores d'entraînement ; `KMeans` lançait 10 initialisations ; `LogisticRegression` utilisait `liblinear` en un-contre-tous ; `Ridge(normalize=True)` mettait les features à l'échelle. · **Aujourd'hui :** 5 folds (0.22) et `return_train_score=False` (0.21) ; `n_init="auto"`, une seule initialisation k-means++ (1.4) ; `lbfgs` et une vraie softmax à plusieurs classes (0.22) ; `normalize` retiré (1.2) : un scaler dans le pipeline. · **Faut-il quand même l'apprendre ?** Oui : écris les arguments qui comptent (`cv=5`, `n_init=10`) au lieu de compter sur un défaut. · *Sources :* notes de version [0.21](https://scikit-learn.org/1.6/whats_new/v0.21.html), [0.22](https://scikit-learn.org/1.6/whats_new/v0.22.html), [1.2](https://scikit-learn.org/1.6/whats_new/v1.2.html), [1.4](https://scikit-learn.org/1.6/whats_new/v1.4.html).
 
@@ -128,7 +128,7 @@ On crée l'objet en lui donnant ses **hyperparamètres**, et rien d'autre : `mod
 
 `model.fit(X, y)` apprend à partir des exemples. `X` est un tableau à deux dimensions, de forme `(n_samples, n_features)` : une ligne par exemple, une colonne par feature, **même s'il n'y a qu'une feature** : `x.reshape(-1, 1)` (le `-1` laisse NumPy calculer le nombre de lignes) ou, pour une colonne d'un DataFrame, `df[["x"]]` (deux paires de crochets : un DataFrame, pas une Series). `y` est un vecteur de forme `(n_samples,)`.
 
-`fit` range ce qu'il apprend dans des **attributs suffixés par un tiret bas** : `coef_` et `intercept_` pour une droite, `classes_` pour un classifieur, `n_features_in_` et, si `X` était un DataFrame, `feature_names_in_`. Avant `fit`, ces attributs n'existent pas (`AttributeError`), et `predict` lève `NotFittedError`. `fit` **renvoie l'objet lui-même**, ce qui permet d'enchaîner `Ridge().fit(X, y).predict(X_new)`. Un second appel à `fit` **repart de zéro** avec les nouvelles données (sauf pour les rares estimateurs qui ont `warm_start` ou `partial_fit`).
+`fit` range ce qu'il apprend dans des **attributs suffixés par un tiret bas** (`coef_`, `intercept_`, `classes_`, `n_features_in_`) ; avant `fit`, ils n'existent pas, et `predict` lève `NotFittedError`. `fit` **renvoie l'objet lui-même**, ce qui permet d'enchaîner `Ridge().fit(X, y).predict(X_new)`. Un second appel à `fit` **repart de zéro** avec les nouvelles données (sauf pour les rares estimateurs qui ont `warm_start` ou `partial_fit`).
 
 > 🔗 **Lien avec le ch. 8 et ta librairie** — Tes classes de `mylearn` suivent ces conventions depuis le ch. 7 : `__init__` ne fait que ranger, `fit` renvoie `self`, les attributs appris finissent par `_`. Ton `clone` du ch. 8 relisait les hyperparamètres dans `vars()` ; celui de scikit-learn les lit avec `get_params()`.
 
@@ -167,7 +167,7 @@ Avec $n$ exemples et $K$ classes, les trois méthodes renvoient :
 
 À deux classes, `predict` renvoie `classes_[1]` quand le score est **strictement positif**, et `classes_[0]` sinon ; avec plus de classes, la classe du plus grand score. Un code qui lit `decision_function(X)[:, 1]` plante donc sur un problème binaire. Pour une régression logistique, la probabilité de `classes_[1]` est la sigmoïde du score (figure et encadré), qui est un **log-odds** (ch. 13).
 
-![(a) Le score decision_function d'une régression logistique en fonction de la feature x : une droite sans borne, dont le signe donne la classe prédite ; (b) predict_proba, la sigmoïde du même score, avec les exemples d'entraînement des deux classes : le seuil 0,5 tombe au même x que le score nul](figures/sorties_classifieur.png)
+![(a) le score d'une régression logistique, une droite dont le signe donne la classe ; (b) sa sigmoïde, la probabilité, qui vaut 0,5 au même x](figures/sorties_classifieur.png)
 
 *À regarder : la ligne verticale tiretée est au même endroit dans les deux panneaux : score nul à gauche, probabilité 0,5 à droite.*
 
@@ -177,33 +177,31 @@ Avec $n$ exemples et $K$ classes, les trois méthodes renvoient :
 > $$\hat p_k = \frac{e^{s_k}}{\sum_{j=1}^{K} e^{s_j}}.$$
 > Ajouter la même constante à tous les scores ne change aucune probabilité (elle se simplifie dans la fraction). *Mini-exemple :* un score de 1 donne $\sigma(1) \approx 0{,}731$, et un score de 3 environ $0{,}953$ ; une probabilité de 0,75 correspond au score $\ln 3 \approx 1{,}099$. Avec trois classes de scores $(1 ;\ 0 ;\ 0)$, la première a la probabilité $e/(e + 2) \approx 0{,}576$. En SciPy : `scipy.special.expit` et `scipy.special.softmax`.
 
-**Tous les classifieurs n'ont pas ces méthodes.** `RidgeClassifier` a un `decision_function` mais pas de `predict_proba` (son score n'a pas de lecture probabiliste) ; un arbre ou une forêt ont `predict_proba` (des proportions de classes dans les feuilles) mais pas de `decision_function` ; un `SVC` a un `decision_function`, et un `predict_proba` seulement avec `probability=True`, obtenu par une calibration interne coûteuse (une validation croisée de plus), que la documentation prévient pouvoir **contredire** `predict` près de la frontière. Même quand `predict_proba` existe, ses valeurs ne sont pas forcément **calibrées** (ch. 3, §15.14). Et un score n'est jamais une probabilité par lui-même : seul un modèle probabiliste, comme la régression logistique, relie les deux.
+**Tous les classifieurs n'ont pas ces méthodes.** `RidgeClassifier` a un score mais pas de probabilités ; un arbre ou une forêt ont `predict_proba` (des proportions dans les feuilles) mais pas de `decision_function` ; un `SVC` a un `decision_function`, et un `predict_proba` seulement avec `probability=True`, obtenu par une calibration interne coûteuse (une validation croisée de plus), que la documentation prévient pouvoir **contredire** `predict` près de la frontière. Même quand `predict_proba` existe, ses valeurs ne sont pas forcément **calibrées** (ch. 3, §15.14). Et un score n'est jamais une probabilité par lui-même : seul un modèle probabiliste, comme la régression logistique, relie les deux.
 
 ## 15.5 · Clustering, PCA, ensembles : ce que tu as déjà codé
 
-Tu as écrit le k-means au ch. 7, la PCA au ch. 12 et les ensembles au ch. 14. Dans scikit-learn, ce sont des estimateurs comme les autres : tout ce qu'il faut savoir tient dans le tableau, puis trois pièges.
+Tu as écrit le k-means (ch. 7), la PCA (ch. 12) et les ensembles (ch. 14) : dans scikit-learn, ce sont des estimateurs comme les autres. Un tableau, trois pièges.
 
 | ce que tu as codé | l'objet scikit-learn | à la création | les attributs à lire après `fit` |
 |---|---|---|---|
 | k-means (ch. 7) | `sklearn.cluster.KMeans` | `n_clusters` (8 par défaut), `n_init`, `random_state` ; pas le nombre de features, que `fit` lit dans `X` | `cluster_centers_`, `labels_` (le cluster de chaque exemple d'entraînement), `inertia_` ; `predict(X_new)` : le centre le plus proche |
-| silhouette (ch. 7) | `sklearn.metrics.silhouette_score(X, labels)` | | un nombre entre −1 et 1, à comparer d'un $k$ à l'autre |
 | clustering par densité (ch. 7) | `DBSCAN`, `HDBSCAN` (1.3) | `eps`, `min_samples` | `labels_`, avec −1 pour les points isolés ; pas de `predict` |
 | PCA (ch. 12) | `sklearn.decomposition.PCA` | `n_components`, `whiten` | `components_` (une direction par ligne), `explained_variance_ratio_` ; `transform`, `inverse_transform` |
 | forêt aléatoire (ch. 14) | `sklearn.ensemble.RandomForestClassifier` | `n_estimators`, `max_features`, `oob_score` | `estimators_`, `feature_importances_`, `oob_score_` |
 | AdaBoost (ch. 14) | `sklearn.ensemble.AdaBoostClassifier` | `estimator` (une souche par défaut, `DecisionTreeClassifier(max_depth=1)`), `n_estimators` | `estimators_`, `estimator_weights_` |
-| gradient boosting (ch. 14) | `HistGradientBoostingClassifier` | `learning_rate`, `max_iter`, `early_stopping` | `n_iter_` (les arbres gardés) |
 
-> ⚠️ **Piège classique — choisir $k$ par l'inertie** — L'inertie $\sum_i \lVert \mathbf{x}_i - \boldsymbol{\mu}_{c(i)} \rVert^2$ baisse (en général) quand $k$ augmente : la plus petite ne choisit rien. On cherche un coude, ou l'on compare la silhouette moyenne, ou l'on part du besoin métier. Et k-means suppose des groupes ronds : sur des cercles emboîtés, il coupe chaque cercle en deux, là où DBSCAN et le clustering hiérarchique en liaison simple (`AgglomerativeClustering(linkage="single")`) les retrouvent (figure).
+> ⚠️ **Piège classique — choisir $k$ par l'inertie** — L'inertie $\sum_i \lVert \mathbf{x}_i - \boldsymbol{\mu}_{c(i)} \rVert^2$ baisse (en général) quand $k$ augmente : la plus petite ne choisit rien. On cherche un coude, on compare la silhouette moyenne (`silhouette_score`), ou l'on part du besoin métier. Et k-means suppose des groupes ronds : sur des cercles emboîtés, il coupe chaque cercle en deux, là où DBSCAN et le clustering hiérarchique en liaison simple (`AgglomerativeClustering(linkage="single")`) les retrouvent (figure).
 
-![Trois clusterings des mêmes deux cercles emboîtés : KMeans avec deux clusters coupe chaque cercle en deux moitiés ; DBSCAN avec eps = 0,2 et AgglomerativeClustering en liaison simple retrouvent les deux cercles](figures/clustering.png)
+![Deux cercles emboîtés : KMeans les coupe en moitiés, DBSCAN et le clustering hiérarchique en liaison simple les retrouvent](figures/clustering.png)
 
-*À regarder : les croix noires de k-means sont au centre de chaque moitié ; les deux autres méthodes suivent les cercles, parce qu'elles regardent les voisins et non un centre.*
+*À regarder : les croix de k-means sont au centre de chaque moitié ; les deux autres méthodes suivent les cercles.*
 
 > ⚠️ **Piège classique — la PCA ne choisit pas des features** — Elle ne garde **aucune** feature d'origine : elle construit de **nouvelles** features, des combinaisons linéaires de toutes les features centrées (les lignes de `components_`), sans regarder `y`. Retirer des features d'origine, c'est la sélection de features (`SelectKBest`, ch. 12). Le blanchiment (`whiten=True`) ne change ni les directions ni la projection : il **divise** chaque composante par son écart-type, pour une variance de 1 sur l'entraînement ; il aide parfois le modèle suivant (un SVM RBF, un k-means).
 
 > ⚠️ **Piège classique — `n_estimators` n'est qu'un maximum** — AdaBoost s'arrête dès qu'un membre classe parfaitement l'entraînement, ou qu'un membre ne fait pas mieux que le hasard (la règle de SAMME, ch. 14) : compte `len(model.estimators_)` avant de parler d'un ensemble de 50. Et AdaBoost ne fait pas voter ses membres à égalité : il **pondère** chacun par son poids $\alpha_m$. Le modèle de base s'appelle `estimator` (`base_estimator` est retiré depuis la version 1.4 : `TypeError`), et l'argument `algorithm` est déprécié en 1.6.
 
-Les trois exercices du notebook qui refont ces visites (15.13, 15.15, 15.16) sont **facultatifs** : fais-les si tu veux revoir un chapitre par la bibliothèque. 📦 15.27, lui, compare six familles sur les mêmes folds.
+Les exercices qui refont ces visites (15.13, 15.15, 15.16) sont **facultatifs**.
 
 ## 15.6 · Les transformateurs ⏩
 
@@ -223,7 +221,7 @@ Un **transformateur** modifie les données : mise à l'échelle, encodage, imput
 
 Sur l'entraînement, chaque feature arrive exactement dans $[0, 1]$ ; des données de test plus étendues sur une feature et plus resserrées sur l'autre sortent de la boîte d'un côté et n'en occupent qu'une bande de l'autre (figure). Si un modèle ne supporte vraiment pas de valeurs hors de $[0, 1]$, `MinMaxScaler(clip=True)` les ramène aux bords.
 
-![(a) Des points d'entraînement et de test, avec le cadre de l'étendue de l'entraînement ; (b) les mêmes points après un MinMaxScaler appris sur l'entraînement : l'entraînement remplit exactement le carré unité, le test en déborde sur la première feature et n'en occupe qu'une bande sur la seconde](figures/scaler_test.png)
+![Un MinMaxScaler appris sur l'entraînement : l'entraînement remplit le carré unité, le test en déborde](figures/scaler_test.png)
 
 *À regarder : en (b), les ronds bleus remplissent le carré tireté, les triangles orange en sortent à gauche et à droite.*
 
@@ -231,11 +229,11 @@ Sur l'entraînement, chaque feature arrive exactement dans $[0, 1]$ ; des donné
 > $$x' = \frac{x - m}{M - m}, \qquad x = m + (M - m)\, x'.$$
 > Les deux formules sont **affines** (une multiplication et une addition) : elles transforment une droite en une droite, et l'on peut donc ramener une droite dans l'espace d'origine en ramenant **deux** de ses points. *Mini-exemple :* une feature de 2 à 6 à l'entraînement ; une valeur de test de 0 devient $(0 - 2)/4 = -0{,}5$, et la valeur transformée 0,4 redevient $2 + 4 \times 0{,}4 = 3{,}6$.
 
-**Les sorties d'un transformateur.** Par défaut, `transform` renvoie un tableau NumPy, même si l'on a donné un DataFrame : on perd le nom des colonnes. Depuis la version 1.2, `set_output(transform="pandas")` lui fait rendre un DataFrame (et `sklearn.set_config(transform_output="pandas")` le fait pour tous) ; `get_feature_names_out()` donne le nom des colonnes produites. Le modèle qui suivra dit dans sa documentation ce qu'il attend : choisis la transformation d'après lui.
+**Les sorties.** `transform` renvoie un tableau NumPy, même pour un DataFrame : on perd le nom des colonnes. `set_output(transform="pandas")` (1.2) lui fait rendre un DataFrame ; `get_feature_names_out()` donne le nom des colonnes produites.
 
 ### 15.6.1 · Revenir en arrière : inverse_transform
 
-Les prédictions d'un modèle entraîné sur des données transformées sont exprimées dans l'**espace transformé**. Si l'on met à l'échelle les deux coordonnées de points du plan et qu'on ajuste une droite aux points transformés, il faut repasser ses deux extrémités par `inverse_transform` pour la tracer sur les données d'origine : tracée telle quelle, elle tombe complètement à côté. ✏️ 15.3 te fait faire ce calcul à la main, et 📦 15.14 dans le notebook.
+Les prédictions d'un modèle entraîné sur des données transformées sont dans l'**espace transformé** : une droite ajustée sur des points mis à l'échelle se ramène aux données d'origine en repassant ses deux extrémités par `inverse_transform`. ✏️ 15.3 te fait faire ce calcul à la main, et 📦 15.14 dans le notebook.
 
 > ⚠️ **Piège classique — tous les transformateurs n'ont pas d'inverse_transform** — Les mises à l'échelle, les encodeurs et la `PCA` en ont une, mais pas `PolynomialFeatures`, `Normalizer` (qui divise chaque **ligne** par sa norme), `KMeans` ni `SplineTransformer` : environ la moitié des transformateurs de la version 1.6 n'en ont pas. Un inverse n'est pas toujours exact : celui d'une PCA réduite ne rend qu'une **approximation** (ch. 12). Vérifie avec `hasattr(t, "inverse_transform")` ; pour une **cible** transformée (le logarithme d'un prix), `TransformedTargetRegressor` applique l'inverse aux prédictions à ta place.
 
@@ -259,13 +257,13 @@ res["test_accuracy"].mean(), res["train_accuracy"].mean(), res["fit_time"].sum()
 
 Points à connaître :
 - `cv` accepte un entier ou un **objet de découpage** (*CV splitter*). Avec un entier (ou rien : 5 folds par défaut), un classifieur reçoit des folds **stratifiés** (`StratifiedKFold`), un régresseur des folds simples (`KFold`), **sans mélange**. Si les données sont triées (par classe, par date), passe un objet avec `shuffle=True` et un `random_state` : les folds sont alors les mêmes à chaque appel, et deux modèles se comparent sur les **mêmes** folds.
-- `cross_validate` rend plus que les scores : plusieurs mesures (`scoring`), les scores d'entraînement (`return_train_score=True`, pour diagnostiquer l'overfitting), les temps, et les modèles entraînés (`return_estimator=True`).
+- `cross_validate` rend aussi plusieurs mesures (`scoring`), les scores d'entraînement (`return_train_score=True`), les temps et les modèles (`return_estimator=True`).
 - Les noms de `scoring` sont des chaînes (`"accuracy"`, `"f1_macro"`, `"roc_auc"`, `"neg_mean_squared_error"`…) : les erreurs sont comptées **négativement**, pour que « plus grand » veuille toujours dire « meilleur ».
-- Certains estimateurs ont une version suffixée par **`CV`** (`RidgeCV`, `RidgeClassifierCV`, `LassoCV`, `LogisticRegressionCV`) : ils choisissent **leur propre** régularisation par validation croisée **pendant `fit`**, souvent plus vite qu'une recherche générale. `RidgeClassifierCV` essaie par défaut `alphas=(0.1, 1.0, 10.0)` avec un leave-one-out calculé par une formule fermée ; la valeur retenue est dans `alpha_`. Son `score` ne refait **pas** de validation croisée : il rend l'accuracy du modèle déjà entraîné. Pour les scores des folds, c'est `cross_val_score`.
+- Les estimateurs suffixés par **`CV`** (`RidgeClassifierCV`, `LassoCV`, `LogisticRegressionCV`) choisissent **leur propre** régularisation par validation croisée **pendant `fit`** (`RidgeClassifierCV` : `alphas=(0.1, 1.0, 10.0)`, un leave-one-out par formule fermée, le choix dans `alpha_`). Leur `score` ne refait **pas** de validation croisée : pour les scores des folds, `cross_val_score`.
 
 ### 15.9.2 · Chercher des hyperparamètres ⏩
 
-Deux stratégies. La **recherche en grille** essaie toutes les combinaisons des valeurs choisies pour chaque hyperparamètre : deux hyperparamètres à cinq valeurs donnent les 25 points d'une grille. La **recherche au hasard** tire des combinaisons au hasard ; on peut s'en servir pour repérer une zone prometteuse, puis lancer une grille fine autour. Le coût monte vite :
+La **recherche en grille** essaie toutes les combinaisons des valeurs choisies ; la **recherche au hasard** tire des combinaisons (et peut repérer une zone prometteuse avant une grille fine). Le coût monte vite :
 
 > ✋ **Arrête-toi — le prix d'une grille** — Trois hyperparamètres à cinq valeurs chacun, une validation croisée à 5 folds, deux minutes par entraînement : combien d'heures de calcul sur un cœur ?
 > Écris ta réponse avant de lire la suite.
@@ -280,9 +278,9 @@ Deux stratégies. La **recherche en grille** essaie toutes les combinaisons des 
 > $$\Big(\prod_{h} n_h\Big) \times k + 1 \ \text{ entraînements.}$$
 > Une recherche au hasard en fait $n_{\text{iter}} \times k + 1$, quel que soit le nombre d'hyperparamètres. Une grille donnée comme une **liste** de dictionnaires additionne les combinaisons de chaque dictionnaire. *Mini-exemple :* deux valeurs d'un hyperparamètre et trois d'un autre, avec 4 folds : $2 \times 3 = 6$ candidats, $6 \times 4 + 1 = 25$ entraînements.
 
-**Pourquoi le hasard bat souvent la grille.** Bergstra et Bengio (*JMLR*, 2012) ont montré que la recherche au hasard trouve d'aussi bons réglages que la grille, ou de meilleurs, pour une fraction du calcul. L'argument tient en une figure : souvent, **seuls un ou deux hyperparamètres comptent vraiment**, et ce ne sont pas les mêmes d'un problème à l'autre. Une grille de $3 \times 3$ n'essaie que **trois** valeurs de l'hyperparamètre important, chacune répétée pour rien sur l'autre axe ; neuf essais au hasard en essaient **neuf**. Un second argument ne dépend pas de la forme du problème : si l'on appelle « bonne » la meilleure part $q$ de l'espace des réglages, $n_{\text{iter}}$ essais indépendants en atteignent au moins un avec une probabilité que l'on sait calculer, quelle que soit la dimension.
+**Pourquoi le hasard bat souvent la grille.** Bergstra et Bengio (2012) : la recherche au hasard trouve d'aussi bons réglages pour une fraction du calcul. L'argument tient en une figure : souvent, **seuls un ou deux hyperparamètres comptent vraiment**, et ce ne sont pas les mêmes d'un problème à l'autre. Une grille de $3 \times 3$ n'essaie que **trois** valeurs de l'hyperparamètre important, chacune répétée pour rien sur l'autre axe ; neuf essais au hasard en essaient **neuf**. Un second argument ne dépend pas de la forme du problème : si l'on appelle « bonne » la meilleure part $q$ de l'espace des réglages, $n_{\text{iter}}$ essais indépendants en atteignent au moins un avec une probabilité que l'on sait calculer, quelle que soit la dimension.
 
-![(a) Une grille 3 × 3 sur deux hyperparamètres dont seul le premier compte (la bande sombre) : trois valeurs seulement de h₁ sont essayées ; (b) neuf essais au hasard essaient neuf valeurs de h₁ ; (c) probabilité qu'au moins un de n_iter essais au hasard tombe dans le meilleur q de l'espace, pour q = 2 %, 10 % et 20 %](figures/grille_hasard.png)
+![(a) une grille 3 × 3 n'essaie que 3 valeurs de h₁ ; (b) 9 essais au hasard en essaient 9 ; (c) la courbe 1 − (1 − q)ⁿ](figures/grille_hasard.png)
 
 *À regarder : les petits traits orange sous l'axe de h₁ : trois en (a), neuf en (b) ; en (c), la courbe de 10 % passe 0,9 vers 22 essais.*
 
@@ -311,13 +309,11 @@ search.score(X_test, y_test)                 # le test, une seule fois, à la fi
 
 > ⚠️ **Piège classique — « test » dans `cv_results_` veut dire « validation »** — `mean_test_score` est la moyenne des scores sur les folds **mis de côté pendant la validation croisée** : ce sont des scores de **validation** (ch. 8), qui ont servi à choisir le réglage, et sont donc un peu optimistes. Le vrai test est un jeu mis à part **avant** la recherche, utilisé une seule fois, à la fin (`search.score(X_test, y_test)`). Pour estimer honnêtement la performance d'une procédure qui inclut une recherche, on fait une **validation croisée imbriquée** : `cross_val_score(GridSearchCV(...), X, y)`, la recherche se refaisant dans chaque fold extérieur.
 
-**Comment la recherche fabrique ses modèles.** On lui passe un **objet**, et elle en fait des copies neuves avec `clone`, qui relit les hyperparamètres de l'objet (`get_params`) et crée un objet du même type avec les mêmes valeurs, sans rien de ce qu'il aurait appris ; elle change ensuite les hyperparamètres de la copie avec `set_params(**candidat)`. C'est pour cela que tout estimateur doit suivre la convention du §15.4.1 : un constructeur qui range ses arguments sous le même nom, et rien d'autre.
-
-> 🧮 **Rappel outil — get_params, set_params, clone** — `est.get_params()` renvoie `{nom: valeur}` pour chaque argument du constructeur ; pour un méta-estimateur, aussi ceux de ses composants, sous la forme `composant__nom` (§15.9.5). `est.set_params(nom=valeur)` les change et renvoie l'objet. `sklearn.base.clone(est)` fabrique un estimateur neuf aux mêmes hyperparamètres, non entraîné. Ces méthodes ne sont pas magiques : `sklearn.base.BaseEstimator` les écrit pour toi en lisant la **signature** de ton `__init__` (§15.16).
+**Comment la recherche fabrique ses modèles.** Elle copie l'objet qu'on lui passe avec `clone` (un objet neuf du même type, aux mêmes hyperparamètres lus par `get_params`, sans rien d'appris), puis change la copie avec `set_params(**candidat)` : d'où la convention du §15.4.1, un constructeur qui range ses arguments sous le même nom, et rien d'autre.
 
 ### 15.9.4 · La recherche aléatoire
 
-`RandomizedSearchCV` s'emploie comme `GridSearchCV`, avec deux différences : on lui donne `param_distributions` au lieu de `param_grid`, et `n_iter`, le nombre de combinaisons à essayer (10 par défaut). Pour chaque hyperparamètre, on donne soit une **liste** (une valeur tirée uniformément dans la liste), soit une **distribution** de `scipy.stats`, dans laquelle il tire une valeur nouvelle à chaque essai. Quand toutes les entrées sont des listes, les combinaisons sont tirées **sans remise** ; dès qu'une entrée est une distribution, même discrète comme `randint`, les tirages sont indépendants, avec remise : des doublons deviennent possibles. Fixe `random_state` pour que la recherche soit reproductible.
+`RandomizedSearchCV` s'emploie comme `GridSearchCV`, avec deux différences : on lui donne `param_distributions` au lieu de `param_grid`, et `n_iter`, le nombre de combinaisons à essayer (10 par défaut). Pour chaque hyperparamètre, on donne soit une **liste** (une valeur tirée uniformément dans la liste), soit une **distribution** de `scipy.stats`, dans laquelle il tire une valeur nouvelle à chaque essai. Avec des listes seulement, les combinaisons sont tirées **sans remise** ; dès qu'une entrée est une distribution, même discrète (`randint`), **avec remise** : des doublons deviennent possibles. Fixe `random_state`.
 
 ```python
 from scipy.stats import loguniform, randint
@@ -330,15 +326,15 @@ search = RandomizedSearchCV(model, param_distributions={"alpha": loguniform(1e-3
 
 > 🧮 **Rappel outil — les distributions de scipy.stats** — `loguniform(a, b)` tire une valeur dont le **logarithme** est uniforme entre $\ln a$ et $\ln b$ : autant de chances entre 0,01 et 0,1 qu'entre 10 et 100, ce qu'on veut pour une régularisation ou un learning rate. `uniform(loc, scale)` tire uniformément dans $[\text{loc},\ \text{loc} + \text{scale}]$ : **attention**, le second argument est la **largeur**, pas la borne haute (`uniform(0.1, 1)` tire entre 0,1 et 1,1). `randint(low, high)` tire un entier de `low` à `high - 1` (la borne haute est exclue, comme `range`).
 
-**Au-delà de la grille et du hasard.** Le **successive halving** (`HalvingGridSearchCV`, `HalvingRandomSearchCV`, encore expérimentales dans scikit-learn) évalue tous les candidats avec peu de ressources, garde le meilleur tiers et recommence avec trois fois plus ; l'**optimisation bayésienne** (Optuna) choisit chaque essai d'après les précédents. La recherche au hasard reste la baseline à laquelle comparer toute méthode plus fine (annexe repliée en fin de fiche).
+**Au-delà.** Le **successive halving** (`HalvingGridSearchCV`, expérimental) essaie tous les candidats avec peu de ressources et ne garde que le meilleur tiers à chaque tour ; l'**optimisation bayésienne** (Optuna) choisit chaque essai d'après les précédents (annexe repliée).
 
 ### 15.9.5 · Les pipelines ⏩
 
-**Le problème.** Régler à la fois un prétraitement et un modèle (le nombre de composantes d'une PCA et la régularisation d'un classifieur, par exemple) demande de régler deux objets ensemble, et de les réapprendre ensemble dans chaque fold. La solution : n'en faire qu'**un** estimateur, un **pipeline**, qui enchaîne des transformateurs et un estimateur final. Son `fit` fait `fit_transform` sur chaque transformateur, dans l'ordre, puis `fit` sur le dernier ; son `predict` fait `transform` sur chaque transformateur, puis `predict` sur le dernier (la carte du chapitre, en tête de fiche).
+**Le problème.** Régler ensemble un prétraitement et un modèle, et les réapprendre ensemble dans chaque fold. La solution : n'en faire qu'**un** estimateur, un **pipeline**, qui enchaîne des transformateurs et un estimateur final. Son `fit` fait `fit_transform` sur chaque transformateur, dans l'ordre, puis `fit` sur le dernier ; son `predict` fait `transform` sur chaque transformateur, puis `predict` sur le dernier (la carte du chapitre, en tête de fiche).
 
-**Des features polynomiales.** Un `RidgeClassifier` sur les deux coordonnées $x$ et $y$ ne peut tracer qu'une **droite** ; si on lui donne en plus les produits $x^2$, $xy$, $y^2$, $x^3$…, sa frontière, toujours linéaire **dans ces nouvelles features**, devient une courbe dans le plan. C'est le transformateur `PolynomialFeatures(degree=d)`, que tu as écrit au ch. 9 pour une seule variable. Ces features n'apportent aucune information nouvelle, seulement des **combinaisons** que le modèle linéaire ne sait pas fabriquer seul ; plus le degré est élevé, plus la frontière peut se tordre, jusqu'à l'overfitting, que la régularisation `alpha` freine. Degré et régularisation se règlent donc **ensemble**, dans une recherche sur un pipeline (📦 15.22).
+**Des features polynomiales.** Un `RidgeClassifier` sur les deux coordonnées $x$ et $y$ ne peut tracer qu'une **droite** ; si on lui donne en plus les produits $x^2$, $xy$, $y^2$, $x^3$…, sa frontière, toujours linéaire **dans ces nouvelles features**, devient une courbe dans le plan. C'est le transformateur `PolynomialFeatures(degree=d)`, que tu as écrit au ch. 9 pour une seule variable. Plus le degré est élevé, plus la frontière peut se tordre, jusqu'à l'overfitting, que `alpha` freine. Degré et régularisation se règlent donc **ensemble**, dans une recherche sur un pipeline (📦 15.22).
 
-![Les frontières d'un pipeline PolynomialFeatures, StandardScaler et RidgeClassifier, peu régularisé, sur deux cercles emboîtés : avec le degré 1, une droite ; avec le degré 2, une courbe fermée qui sépare bien les deux cercles ; avec le degré 8, une frontière tourmentée avec des îlots loin des données](figures/features_polynomiales.png)
+![Frontières d'un pipeline polynomial sur deux cercles emboîtés : une droite au degré 1, une courbe fermée au degré 2, des îlots au degré 8](figures/features_polynomiales.png)
 
 *À regarder : le degré 2 suffit à fermer la frontière autour du petit cercle ; le degré 8 invente des îlots là où il n'y a aucun point.*
 
@@ -359,7 +355,7 @@ grid = {"poly__degree": [1, 2, 3], "ridge__alpha": [0.1, 1, 10]}      # étape, 
 search = GridSearchCV(pipe, grid, cv=5).fit(X_train, y_train)
 ```
 
-**Nommer les hyperparamètres d'un pipeline.** Deux étapes peuvent avoir un hyperparamètre du même nom ; la grille désigne donc chacun par le **nom de l'étape** (celui qu'on a choisi dans le pipeline, pas le nom de la variable Python), **deux** tirets bas et le nom de l'hyperparamètre : `ridge__alpha`, `poly__degree`. La convention s'emboîte : dans un pipeline dont une étape est elle-même un pipeline ou un `ColumnTransformer`, on écrit `étape__sous_étape__paramètre`. `pipe.get_params().keys()` liste tous les noms possibles (une faute lève `ValueError: Invalid parameter`). Une étape peut même être un hyperparamètre : `{"scale": [StandardScaler(), MinMaxScaler(), "passthrough"]}` essaie trois prétraitements, dont aucun.
+**Nommer les hyperparamètres d'un pipeline.** La grille désigne chaque hyperparamètre par le **nom de l'étape** (pas celui de la variable Python), **deux** tirets bas et son nom : `ridge__alpha`, `poly__degree`. La convention s'emboîte : dans un pipeline dont une étape est elle-même un pipeline ou un `ColumnTransformer`, on écrit `étape__sous_étape__paramètre`. `pipe.get_params().keys()` liste tous les noms possibles (une faute lève `ValueError: Invalid parameter`). Une étape peut même être un hyperparamètre : `{"scale": [StandardScaler(), MinMaxScaler(), "passthrough"]}` essaie trois prétraitements, dont aucun.
 
 > ⚠️ **Piège classique — le degré 0 n'est pas une droite** — Avec `degree=0`, `PolynomialFeatures` ne produit qu'**une seule colonne de 1** : le modèle ne voit plus aucune feature, et prédit la même classe partout. La droite, c'est le degré **1** (la constante, $x$ et $y$). Quand une grille contient des réglages dégénérés comme celui-là, relis ses résultats avant de conclure (📈 15.23).
 
@@ -391,13 +387,13 @@ C'est la raison d'être des pipelines. Dans une validation croisée, la transfor
 >
 > </details>
 
-![Deux validations croisées à 5 folds, tour après tour. À gauche, une boîte μ, σ apprise une fois sur les 5 folds reçoit une flèche rouge marquée fuite depuis le fold orange de validation, et ne change jamais. À droite, la boîte μ, σ du tour est recalculée à chaque tour à partir des 4 folds bleus, puis une flèche tiretée transform va vers le fold orange](figures/anim_pipeline_cv.gif)
+![Une validation croisée tour après tour : à gauche, une boîte μ, σ fixe nourrie par le fold de validation (fuite) ; à droite, une boîte recalculée sur les 4 autres folds à chaque tour](figures/anim_pipeline_cv.gif)
 
 *Regarde la boîte μ, σ : à gauche, ses nombres ne changent jamais et la flèche rouge part toujours du fold noté ; à droite, ils changent à chaque tour et le fold noté ne reçoit qu'un `transform`. — [version fixe](figures/anim_pipeline_cv.png)*
 
-Un prétraitement appris une fois sur toutes les lignes, avant la validation croisée, a vu le fold de validation : c'est la fuite de données du ch. 12, et elle donne un score trop beau. Quand on passe un pipeline à `cross_val_score` ou à `GridSearchCV`, scikit-learn clone le pipeline entier pour chaque tour et chaque candidat, et la règle est respectée **par construction**. On peut enchaîner autant de transformations qu'on veut (features polynomiales, mise à l'échelle, PCA), toutes réapprises dans chaque fold.
+Un prétraitement appris avant la validation croisée a vu le fold de validation : c'est la fuite du ch. 12, et le score est trop beau. Un pipeline passé à `cross_val_score` ou à `GridSearchCV` est cloné entier pour chaque tour et chaque candidat : la règle est respectée **par construction**, pour toutes ses transformations.
 
-![(a) Un scaler appris une fois sur les 5 folds : la flèche qui part du fold de validation (orange) vers la boîte μ, σ est marquée fuite ; (b) cross_val_score sur un pipeline : la boîte μ, σ du tour est apprise sur les 4 folds bleus et n'envoie qu'un transform vers le fold orange](figures/pipeline_cv.png)
+![(a) la flèche du fold de validation vers μ, σ est marquée fuite ; (b) μ, σ appris sur les 4 folds bleus, puis transform vers le fold orange](figures/pipeline_cv.png)
 
 *À regarder : la fuite est une **flèche** : celle qui part du fold de validation vers les paramètres de la transformation. En (b), elle n'existe pas.*
 
@@ -408,9 +404,9 @@ L'effet d'une telle fuite est petit pour une simple mise à l'échelle sur beauc
 ## 15.10 · Les datasets ⏩
 
 scikit-learn range ses datasets en trois familles :
-- des petits datasets **embarqués**, chargés par `load_*` : `load_iris`, `load_digits` (des chiffres de 8 × 8 pixels), `load_wine`, `load_breast_cancer`, `load_diabetes` ;
-- des datasets **téléchargés** à la première demande puis gardés en cache, par `fetch_*` : `fetch_california_housing` (le fil rouge du workbook), `fetch_20newsgroups`, et `fetch_openml`, qui donne accès aux milliers de datasets d'OpenML ;
-- des **générateurs** de données synthétiques, `make_*` : `make_moons` (deux demi-lunes), `make_circles` (deux cercles emboîtés), `make_blobs` (des nuages gaussiens), `make_classification` et `make_regression` (des problèmes réglables : nombre de features utiles, de classes, de bruit) ; leurs arguments (`n_samples`, `noise`, `centers`, `cluster_std`, `random_state`) règlent la taille et la difficulté.
+- **embarqués**, `load_*` : `load_iris`, `load_digits`, `load_wine`, `load_breast_cancer` ;
+- **téléchargés** puis gardés en cache, `fetch_*` : `fetch_california_housing` (le fil rouge), `fetch_openml` (les milliers de datasets d'OpenML) ;
+- **générés**, `make_*` : `make_moons` (deux demi-lunes), `make_circles` (deux cercles emboîtés), `make_blobs`, `make_classification`, `make_regression`, réglés par `n_samples`, `noise`, `random_state`…
 
 Un loader rend un objet `Bunch` (un dictionnaire dont on lit les clés comme des attributs : `data`, `target`, `feature_names`, `DESCR`) ; `return_X_y=True` rend directement `(X, y)`, et `as_frame=True` des objets pandas. 📦 15.11 te fait parcourir les trois familles.
 
@@ -425,11 +421,11 @@ from sklearn.model_selection import train_test_split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=0)
 ```
 
-Il **mélange** les lignes avant de couper (`shuffle=True` par défaut) : sur des points générés dans un ordre (un cercle parcouru dans le sens des aiguilles d'une montre, des classes rangées l'une après l'autre), couper sans mélanger donnerait un test qui ne ressemble pas à l'entraînement. `stratify=y` garde les proportions des classes dans les deux parties (indispensable pour une classe rare), et `random_state` rend le découpage reproductible. Mais un mélange n'est pas toujours souhaitable : pour des données ordonnées dans le temps, on coupe **sans** mélanger (le passé pour apprendre, l'avenir pour tester, `TimeSeriesSplit` en validation croisée), et pour des données groupées (plusieurs mesures d'un même patient), on coupe par groupe (`GroupShuffleSplit`, `GroupKFold`, ch. 8).
+Il **mélange** les lignes avant de couper (`shuffle=True` par défaut) : sur des classes rangées l'une après l'autre, couper sans mélanger donnerait un test qui ne ressemble pas à l'entraînement. `stratify=y` garde les proportions des classes dans les deux parties (indispensable pour une classe rare), et `random_state` rend le découpage reproductible. Mais un mélange n'est pas toujours souhaitable : pour des données ordonnées dans le temps, on coupe **sans** mélanger (le passé pour apprendre, l'avenir pour tester, `TimeSeriesSplit` en validation croisée), et pour des données groupées (plusieurs mesures d'un même patient), on coupe par groupe (`GroupShuffleSplit`, `GroupKFold`, ch. 8).
 
 ## 15.12 · Pour finir ⏩
 
-La documentation de scikit-learn s'est beaucoup étoffée : le **guide utilisateur** explique chaque méthode avec ses maths et ses pièges, la **galerie d'exemples** montre des analyses complètes, et la page « *Common pitfalls and recommended practices* » résume les erreurs les plus fréquentes (prétraitement incohérent entre entraînement et test, fuite de données, hasard mal contrôlé). Prends l'habitude d'y aller **avant** les forums. Les quatre sections suivantes traitent ce que tout professionnel doit savoir en plus.
+Le **guide utilisateur** explique chaque méthode avec ses maths et ses pièges, et la page « *Common pitfalls and recommended practices* » résume les erreurs les plus fréquentes (prétraitement incohérent entre entraînement et test, fuite de données, hasard mal contrôlé). Prends l'habitude d'y aller **avant** les forums. Les quatre sections suivantes traitent ce que tout professionnel doit savoir en plus.
 
 ## 15.13 · Les données hétérogènes : ColumnTransformer
 
@@ -444,7 +440,7 @@ Les données réelles mêlent des nombres et des catégories, avec des valeurs m
 >
 > </details>
 
-![Un ColumnTransformer : un DataFrame de six colonnes, trois numériques (age, revenu, achats), deux catégorielles (ville, abonnement) et un identifiant barré ; la branche num impute la médiane puis standardise, la branche cat impute la valeur la plus fréquente puis encode en one-hot ; la sortie met côte à côte num__age, num__revenu, num__achats, puis cat__ville_Lyon, cat__ville_Nantes, cat__ville_Paris, cat__abonnement_annuel, cat__abonnement_mensuel](figures/column_transformer.png)
+![Un ColumnTransformer : trois colonnes numériques et deux catégorielles rejoignent chacune leur branche, l'identifiant est retiré, la sortie est nommée branche__colonne](figures/column_transformer.png)
 
 *À regarder : chaque colonne d'entrée rejoint une branche selon son type, l'identifiant ne rejoint rien, et chaque colonne de sortie porte le nom de sa branche avant deux tirets bas.*
 
@@ -466,8 +462,7 @@ prep.get_feature_names_out()                 # 'num__age', 'cat__ville_Lyon'…
 ```
 
 Ce qu'il faut savoir :
-- les colonnes se désignent par leur **nom**, leur position, ou un sélecteur par type (`make_column_selector`) ; les colonnes non citées sont **retirées** par défaut (`remainder="drop"`), ou gardées telles quelles avec `remainder="passthrough"` ;
-- les colonnes de sortie suivent l'**ordre** des transformateurs de la liste, et `get_feature_names_out()` les nomme `branche__colonne` ;
+- les colonnes se désignent par **nom**, position ou type (`make_column_selector`) ; les non citées sont **retirées** (`remainder="drop"`) ou gardées (`"passthrough"`) ; la sortie suit l'**ordre** des branches ;
 - `OneHotEncoder(handle_unknown="ignore")` code une catégorie jamais vue à l'entraînement par une ligne de zéros, au lieu de planter en production (ch. 12) ; `min_frequency` regroupe les catégories rares ;
 - avec `set_output(transform="pandas")`, la sortie est un DataFrame aux colonnes nommées ; il faut alors un `OneHotEncoder(sparse_output=False)`, car un DataFrame ne contient pas de matrice creuse ;
 - dans une grille, les hyperparamètres d'une étape enfouie s'écrivent bout à bout : `columntransformer__num__simpleimputer__strategy`.
@@ -489,13 +484,13 @@ Ce qu'il faut savoir :
 
 Le seuil est un **hyperparamètre de décision**, à choisir sur une validation (jamais sur le test) d'après une mesure qui reflète le coût réel. Depuis la version 1.5, `TunedThresholdClassifierCV` le choisit par validation croisée (par défaut pour maximiser la *balanced accuracy*, ou toute autre mesure passée à `scoring`), et `FixedThresholdClassifier` applique un seuil fixé soi-même ; tous deux s'utilisent comme un classifieur. 🔬 15.25 te fait régler un seuil, puis le notebook te laisse le faire glisser sur ses scores.
 
-**La calibration.** Un `predict_proba` est **calibré** si, parmi les exemples auxquels il donne 0,8, environ 80 % sont vraiment positifs (ch. 3). La régression logistique l'est souvent à peu près ; un `SVC`, un Naïve Bayes ou une forêt beaucoup moins. `CalibratedClassifierCV(model, method="sigmoid")` (la méthode de Platt : une régression logistique sur les scores) ou `method="isotonic"` (une fonction croissante par morceaux, pour les grands datasets) recalibre les probabilités par validation croisée ; `CalibrationDisplay` trace la courbe de calibration. Calibrer ne change presque pas le classement des exemples (l'AUC), mais rend les probabilités utilisables pour décider d'un seuil ou calculer un coût moyen.
+**La calibration.** Un `predict_proba` est **calibré** si, parmi les exemples auxquels il donne 0,8, environ 80 % sont vraiment positifs (ch. 3). La régression logistique l'est souvent à peu près ; un `SVC`, un Naïve Bayes ou une forêt beaucoup moins. `CalibratedClassifierCV(model, method="sigmoid")` (Platt : une régression logistique sur les scores) ou `"isotonic"` (grands datasets) les recalibre par validation croisée ; `CalibrationDisplay` trace la courbe. Calibrer ne change presque pas le classement des exemples (l'AUC), mais rend les probabilités utilisables pour décider d'un seuil ou calculer un coût moyen.
 
-**Les classes déséquilibrées.** Avec 1 % de positifs, prédire toujours « négatif » donne 99 % d'accuracy : l'accuracy ne dit plus rien. On mesure plutôt le recall, la precision, la *balanced accuracy* ou l'aire sous la courbe precision-recall (`average_precision_score`, ch. 3). Trois leviers : **repondérer** les erreurs (`class_weight="balanced"`, qui donne à la classe $c$ le poids $n / (K\, n_c)$, avec $n_c$ ses exemples et $K$ le nombre de classes) ; **rééchantillonner** l'entraînement (sous-échantillonner la classe fréquente, ou suréchantillonner la rare : la bibliothèque `imbalanced-learn`, non installée ici, en fait des pipelines) ; **déplacer le seuil**. Dans les trois cas, on garde des folds **stratifiés**, et l'on ne rééchantillonne que l'entraînement de chaque fold, jamais la validation ni le test. 📦 15.26 compare ces leviers.
+**Les classes déséquilibrées.** Avec 1 % de positifs, prédire toujours « négatif » donne 99 % d'accuracy : l'accuracy ne dit plus rien. On mesure plutôt le recall, la precision, la *balanced accuracy* ou l'aire sous la courbe precision-recall (`average_precision_score`, ch. 3). Trois leviers : **repondérer** les erreurs (`class_weight="balanced"`, qui donne à la classe $c$ le poids $n / (K\, n_c)$, avec $n_c$ ses exemples et $K$ le nombre de classes) ; **rééchantillonner** l'entraînement (sous-échantillonner la classe fréquente, ou suréchantillonner la rare) ; **déplacer le seuil**. Dans les trois cas, on garde des folds **stratifiés**, et l'on ne rééchantillonne que l'entraînement de chaque fold, jamais la validation ni le test. 📦 15.26 compare ces leviers.
 
 ## 15.15 · Sauvegarder un modèle et ses versions
 
-Un modèle entraîné dans un notebook disparaît avec lui. Pour le réutiliser (dans une application, un autre notebook, six mois plus tard), on le **sérialise** : on écrit l'objet Python, avec tout ce qu'il a appris, dans un fichier. Le plus simple, pour scikit-learn, est `joblib` :
+Pour réutiliser un modèle hors du notebook, on le **sérialise** : on écrit l'objet, avec tout ce qu'il a appris, dans un fichier. Le plus simple est `joblib` :
 
 ```python
 import json, platform
@@ -518,7 +513,7 @@ Trois règles :
 
 ## 15.16 · Brancher ton propre estimateur
 
-scikit-learn ne vérifie pas qu'un objet hérite de ses classes (on dit du *duck typing*) : il lui suffit d'avoir les bonnes méthodes et de suivre les conventions. Mais plusieurs outils s'appuient sur des méthodes que tu n'as peut-être pas écrites : `clone` et les recherches appellent `get_params` et `set_params` ; `cross_val_score` décide de stratifier les folds si l'objet se déclare **classifieur** ; `score` sert de mesure par défaut. Une classe qui hérite de `sklearn.base.BaseEstimator` reçoit `get_params`, `set_params` et un joli affichage, construits à partir de la signature de son `__init__` ; `ClassifierMixin` (ou `RegressorMixin`) la déclare classifieur (ou régresseur) et lui donne `score`.
+scikit-learn ne vérifie pas qu'un objet hérite de ses classes (on dit du *duck typing*) : il lui suffit d'avoir les bonnes méthodes et de suivre les conventions. Mais plusieurs outils s'appuient sur des méthodes que tu n'as peut-être pas écrites : `clone` et les recherches appellent `get_params` et `set_params` ; `cross_val_score` décide de stratifier les folds si l'objet se déclare **classifieur** ; `score` sert de mesure par défaut. Une classe qui hérite de `sklearn.base.BaseEstimator` reçoit `get_params` et `set_params`, construits à partir de la signature de son `__init__` ; `ClassifierMixin` la déclare classifieur et lui donne `score`.
 
 L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class MonAdaptateur(ClassifierMixin, BaseEstimator)` ; dans l'autre ordre, en 1.6, l'objet n'est plus reconnu comme classifieur, sans aucun message, et `cross_val_score` ne stratifie plus ses folds. Les règles à respecter sont celles que suit `mylearn` depuis le ch. 7 : `__init__` range chaque argument **tel quel** sous **le même nom**, sans calcul ni validation ; `fit` vérifie, apprend, pose les attributs `..._` et renvoie `self`. `sklearn.utils.estimator_checks.check_estimator` lance une batterie de tests de conformité. 🐛 15.29 part d'un classifieur de ta librairie que `cross_val_score` refuse, et te fait réparer l'**adaptateur** qu'un collègue a écrit pour lui.
 
@@ -538,13 +533,16 @@ L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class Mo
 | décider à un autre seuil | `TunedThresholdClassifierCV`, `FixedThresholdClassifier` | comme un classifieur |
 | garder le modèle | `joblib` | `dump`, `load`, avec les versions |
 
-**Quel modèle essayer en premier ?** Les ch. 13 et 14 t'ont donné les familles, ce chapitre l'outil pour les comparer honnêtement. L'arbre ci-dessous (repris dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md), avec celui des regroupements du ch. 7) dit quoi essayer d'abord ; la validation croisée sur les mêmes folds tranche ensuite.
+**Quel modèle essayer en premier ?** L'arbre ci-dessous (repris dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md), avec celui des regroupements du ch. 7) dit quoi essayer d'abord ; la validation croisée sur les mêmes folds tranche ensuite.
 
-![Arbre de décision : des données tabulaires ? non : du texte ? oui, Naïve Bayes ou régression logistique sur TF-IDF ; non, un réseau de neurones. Oui : chaque décision doit-elle être expliquée ? oui, petit arbre ou régression logistique ; non : peu d'exemples, peu de features, frontière courbe ? oui, SVM RBF ou kNN après standardisation ; non, gradient boosting ou forêt](figures/arbre_modele.png)
+![Arbre « quel modèle supervisé ? » : tabulaire ou non, explicable ou non, peu d'exemples à frontière courbe ou non](figures/arbre_modele.png)
 
 *À regarder : la première question écarte ce qui n'est pas tabulaire, la deuxième met l'explicabilité avant le score, la troisième choisit entre les méthodes à distances et les ensembles d'arbres.*
 
 ## Les pièges classiques ⚠️ (récapitulatif)
+
+<details>
+<summary>Quinze pièges, leur symptôme et leur parade (le tableau)</summary>
 
 | Piège | Exemple | Ce qu'il faut faire |
 |---|---|---|
@@ -564,17 +562,14 @@ L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class Mo
 | sauvegarder le modèle sans son prétraitement ni ses versions | `joblib.dump(model[-1], ...)` sans noter les versions | le pipeline entier, et un fichier de versions et de métadonnées |
 | charger un fichier `pickle` inconnu | un modèle téléchargé sur un forum | jamais ; `skops.io` ou ONNX pour partager |
 
+</details>
+
 ## Liens avec les autres chapitres 🔗
 
-- **0A** : les classes Python et l'héritage, pour l'adaptateur de 🐛 15.29.
-- **Ch. 3** : precision, recall, courbes ROC et precision-recall, calibration : les mesures de `scoring`, et le choix du seuil.
-- **Ch. 7, 12, 14** : k-means et DBSCAN, la PCA et la règle d'or, les ensembles, retrouvés au §15.5.
-- **Ch. 8** : découpage, validation croisée, stratification, fuite de données et `clone`, écrits dans `mylearn.model_selection`.
-- **Ch. 9** : Ridge, les features polynomiales et la régularisation, réglées ensemble en §15.9.5.
-- **Ch. 13** : la régression logistique (score et sigmoïde), les SVM et leur `predict_proba`.
-- **CP3** : le checkpoint de la partie III et son mini-projet, construits avec ces outils.
-- **Ch. 20 et suivants** : PyTorch, où l'on retrouve les mêmes idées (séparer modèle et données, valider, régler, sauvegarder) sans l'interface `fit`/`predict`.
-- **Bonus B7** : du notebook à la production (sérialisation, versions, API).
+- **Ch. 3, 8, 12** : les mesures de `scoring` et le seuil ; la validation croisée, la fuite et `clone` de `mylearn.model_selection` ; la règle d'or et le `Pipeline`.
+- **Ch. 7, 9, 13, 14** : les modèles que ce chapitre compose et règle.
+- **CP3 et MP3** : le mini-projet est un pipeline tabulaire complet, construit avec ces outils.
+- **Ch. 20 et suivants, bonus B7** : PyTorch, où reviennent les mêmes idées sans `fit`/`predict` ; la mise en production.
 
 ## Guide de lecture et de travail
 
@@ -584,11 +579,18 @@ L'ordre compte : les mixins **à gauche**, `BaseEstimator` en dernier, `class Mo
 
 ## Pour aller plus loin
 
+Les deux articles de la bibliothèque, Bergstra et Bengio (2012), Domingos (2012), le MOOC de l'Inria et la page « *Common pitfalls* » de la documentation : liens dans le premier encadré replié.
+
+<details>
+<summary>📚 Pour aller plus loin — lectures (≈ 1 min)</summary>
+
 - F. Pedregosa et coll., [« Scikit-learn: Machine Learning in Python »](https://jmlr.csail.mit.edu/papers/v12/pedregosa11a.html), *JMLR* 12, 2011 : l'article qui présente la bibliothèque, à citer quand tu t'en sers ; et L. Buitinck et coll., [« API design for machine learning software: experiences from the scikit-learn project »](https://arxiv.org/abs/1309.0238), 2013 : la conception de l'interface (📄 15.8).
 - J. Bergstra et Y. Bengio, [« Random search for hyper-parameter optimization »](https://www.jmlr.org/papers/v13/bergstra12a.html), *JMLR* 13, 2012 : pourquoi la recherche au hasard bat souvent la grille.
 - P. Domingos, [« A few useful things to know about machine learning »](https://doi.org/10.1145/2347736.2347755), *Communications of the ACM* 55 (10), 2012 : douze leçons de pratique, courtes et toujours justes.
 - Le [MOOC « Machine learning in Python with scikit-learn »](https://www.fun-mooc.fr/fr/cours/machine-learning-python-scikit-learn/) de l'Inria (gratuit, par des mainteneurs de la bibliothèque ; notebooks sur [GitHub](https://github.com/INRIA/scikit-learn-mooc)) : tout ce chapitre, en plus détaillé.
 - scikit-learn, [guide utilisateur](https://scikit-learn.org/1.6/user_guide.html) et page [« Common pitfalls and recommended practices »](https://scikit-learn.org/1.6/common_pitfalls.html) (version 1.6).
+
+</details>
 
 <details>
 <summary>📚 Pour aller plus loin — successive halving et optimisation bayésienne (≈ 2 min)</summary>
