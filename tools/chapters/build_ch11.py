@@ -625,11 +625,11 @@ wb.record("11.13c", last_reward_13, decimals=2, choices=[0.47, 0.56, 0.63, 0.70]
             "0,145, 0,371 et 0,484). La récompense moyenne finale vaut donc "
             "$(0{,}2^2 + 0{,}5^2 + 0{,}7^2)/1{,}4 \\approx 0{,}557$ (on mesure 0,553 ; c : 0,56), loin des 0,7 du meilleur bras. "
             "Le glouton n'apprend pas quel bras est le meilleur : il retient le premier qui l'a récompensé. "
-            "Il faut explorer (ε-greedy, valeurs optimistes, UCB, Thompson : parties D et E)."),
+            "Il faut explorer (ε-greedy, valeurs optimistes, UCB, Thompson : parties B et C)."),
 ])
 
 # ---------------------------------------------------------------------------
-# Part B: reason with code: Holmes, syllogisms by brute force, the figure of the fallacies (11.14 to 11.16)
+# Part E (optional): reason with code: Holmes, syllogisms by brute force, the figure of the fallacies (11.14 to 11.16)
 # ---------------------------------------------------------------------------
 PART_B_GIVEN = r'''# The corpora of ch. 6: the Adventures of Sherlock Holmes (1892) and Verne's Le Tour du monde en quatre-vingts jours
 holmes, verne = wb.datasets.load_holmes(), wb.datasets.load_verne()
@@ -888,8 +888,8 @@ CHECK_16 = r'''with wb.attempt("11.16"):
             f"il faut un point violet (counterexample_16) par diagramme ; reçu {dots_16}.")
     plt.show()'''
 
-PART_B = Part("B", "Raisonner avec du code : Holmes, Venn et les sophismes",
-              "Trois exercices sur la déduction : compter le vocabulaire du raisonnement chez Holmes et chez Verne "
+PART_E = Part("E", "Logique pour curieux (facultatif) : Holmes, Venn et les sophismes",
+              "Trois exercices facultatifs sur la déduction, pour qui a lu l'annexe « Logique pour curieux » de la fiche : compter le vocabulaire du raisonnement chez Holmes et chez Verne "
               "(11.14), vérifier des syllogismes par force brute (11.15), puis dessiner les sophismes (11.16). La "
               "cellule suivante charge les deux corpus du ch. 6 et la fonction `words` de ce chapitre, et découpe les "
               "*Aventures* en douze nouvelles (`STORIES[11]` donne le titre et le texte de la onzième).",
@@ -1014,7 +1014,7 @@ Dans tes notes : pour les deux premiers sophismes, le livre dessine la même fig
 ])
 
 # ---------------------------------------------------------------------------
-# Part C: induction put to the test (11.17 and 11.18)
+# Part D: induction put to the test (11.17 and 11.18)
 # ---------------------------------------------------------------------------
 PART_C_GIVEN = r'''# The 333 complete penguins of ch. 1: the population of 11.17
 penguins = wb.datasets.load_penguins(dropna=True)
@@ -1181,7 +1181,7 @@ CHECK_18 = r'''with wb.attempt("11.18"):
                 "le bon modèle généralise avec un échantillon représentatif, pas avec un échantillon biaisé.",
                 "les erreurs ne ressemblent pas à celles attendues : vérifie ton ajustement sur chaque scénario.")'''
 
-PART_C = Part("C", "Induire : échantillons, biais et sophismes",
+PART_D = Part("D", "Induire : échantillons, biais et sophismes",
               "Deux expériences sur l'induction : un échantillon trop petit ou mal collecté chez les manchots (11.17), "
               "puis la figure 11.10 du livre mise en équations, avec des points sur un cercle (11.18). La cellule "
               "suivante charge les 333 manchots complets du ch. 1, qui jouent ici le rôle de la population. Les "
@@ -1262,7 +1262,7 @@ Dans tes notes : pour chaque scénario, quel sophisme inductif de la fiche le de
 ])
 
 # ---------------------------------------------------------------------------
-# Part D: the bandits of mylearn (11.19 to 11.23)
+# Part B: the bandits of mylearn (11.19 to 11.23)
 # ---------------------------------------------------------------------------
 MYLEARN_HOWTO = ("> **Mode d'emploi mylearn** (comme aux chapitres précédents) : ouvre "
                  "`mon_travail/mylearn/bandit.py` (créé par `python tools/start_chapter.py 11`), lis la docstring de "
@@ -1413,7 +1413,20 @@ EXPERIMENT_22 = r'''with wb.attempt("11.22"):
     for ax_22 in axes_22:
         ax_22.grid(alpha=0.3)
     axes_22[1].legend(fontsize=8)
-    plt.show()'''
+    plt.show()
+    # what was measured, compared with your three predictions
+    curve_opt_22, curve_real_22, curve_avg_22 = curves_22.values()
+    wins_seen_22 = bool(np.mean(curve_opt_22[-100:]) > np.mean(curve_real_22[-100:]))
+    spike_seen_22 = int(np.argmax(curve_opt_22[:30]) + 1)
+    average_seen_22 = float(np.mean(curve_avg_22[-100:]))
+    wb.check("11.22a", optimistic_wins_22)
+    wb.check("11.22b", spike_step_22)
+    wb.check("11.22c", sample_average_22)'''
+
+MEASURED_22 = {"optimistic_wins_22": "wins_seen_22", "spike_step_22": "spike_seen_22",
+               "sample_average_22": ("average_seen_22",
+                                     "lambda v: 'ABCD'[int(np.argmin(np.abs(np.array([0.35, 0.70, 0.86, 0.91]) - v)))]",
+                                     'unit="%"')}
 
 CHECK_23 = r'''with wb.attempt("11.23"):
     print("ucb_action docstring examples:",
@@ -1445,7 +1458,9 @@ DEMO_23 = r'''with wb.attempt("11.23"):
     plt.legend()
     plt.show()'''
 
-PART_D = Part("D", "Les bandits dans mylearn",
+PART_B = Part("B", "Les bandits dans mylearn : programmer ce que tu as fait à la main",
+              "Dans la mise en bouche, tu as joué toi-même : tu tenais à jour une moyenne par bras, tu choisissais "
+              "entre le meilleur bras connu et un autre, et le regret comptait tes pertes. Ici, tu le programmes. "
               "Tu écris `mylearn/bandit.py` : deux bandits (11.19), les briques d'un agent (11.20), la boucle "
               "d'interaction (11.21) et deux stratégies d'exploration (11.23). Entre les deux, une prédiction sur les "
               "valeurs initiales optimistes (11.22). Les tests comparent tes fonctions à NumPy et SciPy (lois des "
@@ -1546,10 +1561,22 @@ Puis exécute l'expérience (300 parties par agent en FAST_MODE).""",
 spike_step_22 = ...        # b) a whole number
 sample_average_22 = ...    # c) "A", "B", "C" or "D"''',
        solution=r'''optimistic_wins_22, spike_step_22, sample_average_22 = True, 11, "B"   # the answers, for the record''',
+       record=r'''wb.record("11.22a", optimistic_wins_22, mistakes={
+    "l'agent réaliste explore au hasard 10 % du temps jusqu'au bout ; l'optimiste a fini d'explorer et exploite": False})
+wb.record("11.22b", spike_step_22, mistakes={
+    "au pas 10, l'agent tire le dernier bras qu'il n'avait jamais essayé : le pic vient au pas suivant, son premier vrai choix": 10,
+    "au premier pas, les dix estimations valent 5 : l'agent tire au sort, une chance sur dix de tomber sur le meilleur": 1,
+    "au pas 12, le bras choisi au pas 11 vient de baisser sous les autres : l'exploration a repris, le pic est passé": 12})
+wb.record("11.22c", sample_average_22, mistakes={
+    "35 % est le plafond du glouton parti de 0 (📈 11.10) ; celui-ci essaie au moins une fois chaque bras": "A",
+    "86 % est l'agent optimiste à pas constant : avec les moyennes exactes, le premier tirage efface la valeur initiale": "C",
+    "après un seul tirage par bras, les estimations sont trop bruitées pour trouver le meilleur bras neuf fois sur dix": "D"})''',
        after=[("check", guarded(RELOAD + EXPERIMENT_22, ["optimistic_wins_22", "spike_step_22", "sample_average_22"],
-                                "⏳ Ex 11.22 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+                                "⏳ Ex 11.22 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                                measured=MEASURED_22)),
               ("solution", guarded(EXPERIMENT_22, ["optimistic_wins_22", "spike_step_22", "sample_average_22"],
-                                   "⏳ Ex 11.22 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+                                   "⏳ Ex 11.22 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                                   measured=MEASURED_22)),
               ("md", "Dans tes notes : compare avec tes prédictions. Pour chaque agent, explique la forme de sa "
                      "courbe à partir de ce que deviennent ses estimations. Dans quel genre de problème "
                      "l'initialisation optimiste serait-elle un mauvais choix ?")],
@@ -1595,7 +1622,7 @@ Dans tes notes : avec `run_bandit` et des moyennes exactes, comment retrouver le
 ])
 
 # ---------------------------------------------------------------------------
-# Part E: debug, log, compare, and the challenge (11.24 to 11.27)
+# Part C: debug, log, compare, and the challenge (11.24 to 11.27)
 # ---------------------------------------------------------------------------
 GIVEN_24 = r'''class BuggyAgent24:
     """A colleague's epsilon-greedy agent for a K-armed bandit: estimates start at 0, sample averages."""
@@ -2022,7 +2049,7 @@ CHECK_27 = r'''with wb.attempt("11.27"):
 with wb.attempt("11.27"):
     grade_27(policy_27, RUN_KWARGS_27, reveal=READY_27)'''
 
-PART_E = Part("E", "Déboguer, journaliser, comparer, et le défi",
+PART_C = Part("C", "Déboguer, journaliser, comparer, et le défi",
               "Quatre exercices de pratique : réparer l'agent d'un collègue (11.24), journaliser une expérience pour "
               "pouvoir la refaire (11.25), organiser un tournoi équitable entre stratégies (11.26), puis battre UCB1 "
               "(11.27). Les deux derniers utilisent des bandits « à bande » (`TapeBandit`, défini en 11.26) : leurs "
@@ -2156,7 +2183,7 @@ Dans tes notes : ta méthode, ses scores sur le banc public, puis sur le banc ca
             "grossier, et le banc caché, comme un jeu de test, ne sert qu'une fois (ch. 8)."),
 ])
 
-PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]
+PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]   # bandits first (A2-34), the optional logic last
 
 
 def header_cells(kind: str) -> list:
