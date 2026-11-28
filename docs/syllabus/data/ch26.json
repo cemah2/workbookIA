@@ -744,7 +744,7 @@
   {
    "id": "26.5",
    "type": "✏️",
-   "title": "Probabilités d'action : ε-greedy (standard et version du livre) et softmax",
+   "title": "Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax",
    "stars": 2,
    "minutes": 20,
    "gpu": false,
@@ -955,7 +955,7 @@
   {
    "id": "26.15",
    "type": "🎨",
-   "title": "Reproduire les courbes d'actualisation (fig. 26.13-26.14)",
+   "title": "Reproduire les courbes d'actualisation",
    "stars": 1,
    "minutes": 15,
    "gpu": false,
@@ -1290,7 +1290,7 @@
   {
    "id": "26.30",
    "type": "🎨",
-   "title": "Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60)",
+   "title": "Reproduire les comparaisons au fil de l'entraînement",
    "stars": 3,
    "minutes": 35,
    "gpu": false,
@@ -1305,7 +1305,9 @@
    "tracks": [
     "code"
    ],
-   "check": "manual"
+   "check": "manual",
+   "optional": true,
+   "optional_why": "trois courbes d'une comparaison sur Flippers, après que 🔬 26.29 a comparé les deux algorithmes sur plusieurs graines"
   },
   {
    "id": "26.31",

@@ -87,13 +87,13 @@ PAPER = [
     Paper("26.Q1", "Apprendre avec des récompenses : ni supervisé, ni non supervisé", [
         ("a", LETTER, '"B"', letters("B", {"A": "le RL utilise souvent des réseaux : relis ce que l'agent reçoit à la place d'un label",
                                            "C": "un agent apprend de ses propres essais : ce sont des données",
-                                           "D": "relis les exemples du livre : ascenseurs, cultures, robot"})),
+                                           "D": "relis les exemples du §26.2 : ascenseurs, cultures, robot"})),
         ("b", LETTERS, '"ACE"', r'''mistakes={"un des problèmes cités se résout avec des labels, un autre sans aucun signal : ni l'un ni l'autre n'est du RL": "ABCE",
           "il manque un problème où l'on agit et où l'on est jugé sur le résultat": "AC",
           "le regroupement sans labels est de l'apprentissage non supervisé": "ACDE"}'''),
         ("c", TF, "False", r'''mistakes={"relis le §26.2 : quand arrive la récompense d'une partie gagnée ?": True}'''),
-        ("d", TF, "False", r'''mistakes={"relis le §26.1 : le livre parle d'une approche générale": True}'''),
-        ("e", LETTER, '"B"', letters("B", {"A": "le livre dit qu'il n'existe souvent pas de réponse objectivement juste",
+        ("d", TF, "False", r'''mistakes={"relis le §26.1 : le RL est un cadre général, pas un algorithme": True}'''),
+        ("e", LETTER, '"B"', letters("B", {"A": "le §26.2 le dit : il n'existe souvent pas de réponse objectivement juste",
                                            "C": "relis le §26.2 : le critère est celui qu'on choisit"})),
     ]),
     Paper("26.Q2", "Les quatre informations données à l'agent du morpion", [
@@ -102,7 +102,7 @@ PAPER = [
         ("b", LETTERS, '"ABDF"', r'''mistakes={"l'agent ne reçoit pas la règle du jeu : il l'apprend": "ABCDF",
           "il manque une des quatre informations": "ABD",
           "on ne lui dit même pas que c'est un jeu": "ABDEF"}'''),
-        ("c", TF, "False", r'''mistakes={"relis ce que le livre dit des informations privées de l'agent": True}'''),
+        ("c", TF, "False", r'''mistakes={"relis ce que le §26.3.1 dit des informations privées de l'agent": True}'''),
         ("d", LETTER, '"B"', letters("B", {"A": "proposer des coups interdits ne fait pas gagner de temps",
                                            "C": "relis le §26.2.1 : à quoi servent les récompenses d'un coup interdit ?"})),
         ("e", WHOLE, "9 - 2", r'''mistakes={"les coups permis sont les cases vides": 2}'''),
@@ -128,7 +128,7 @@ PAPER = [
           "le cuisinier attend qu'on le sollicite": "AA"}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "au backgammon, chacun attend son tour",
                                            "C": "les deux joueurs attendent leur tour"})),
-        ("d", TF, "True", r'''mistakes={"relis le §26.3.4 : lequel des quatre cas le livre dit-il le plus simple ?": False}'''),
+        ("d", TF, "True", r'''mistakes={"relis le §26.3.4 : quel cas est le plus simple à simuler ?": False}'''),
         ("e", LETTER, '"C"', letters("C", {"A": "il manque les indicateurs de fin et le dictionnaire info",
                                            "B": "c'est ce que renvoie reset, pas step",
                                            "D": "c'est l'ancienne API de Gym : Gymnasium sépare deux façons de finir"})),
@@ -150,7 +150,7 @@ PAPER = [
         ("b", DEC2, "discounted([2, 0, 1], 0.5)",
          r'''decimals=2, mistakes={"le poids de la 3e récompense est γ², pas γ": 2.5, "c'est le retour total : actualise": 3}'''),
         ("c", TF, "True", r'''mistakes={"avec γ = 0, que valent les poids γ^k pour k ≥ 1 ?": False}'''),
-        ("d", LETTER, '"B"', letters("B", {"A": "c'est l'interprétation du livre, que la fiche corrige",
+        ("d", LETTER, '"B"', letters("B", {"A": "c'est le piège du §26.3.7 : γ n'est pas une confiance dans l'environnement",
                                            "C": "c'est le rôle du learning rate α"})),
         ("e", WHOLE, "round(1 / (1 - 0.95))", r'''mistakes={"1 / (1 − γ), pas γ / (1 − γ)": 19}'''),
     ]),
@@ -160,7 +160,7 @@ PAPER = [
         ("b", WHOLE, "6", r'''mistakes={"les diagonales ne comptent pas": 8, "les colonnes comptent aussi": 3}'''),
         ("c", LETTER, '"B"', letters("B", {"A": "la moyenne, c'est justement ce qui manque au L-learning",
                                            "C": "relis la règle de mise à jour du §26.5"})),
-        ("d", TF, "True", r'''mistakes={"relis les résultats du livre sans camion, après 6 000 parties": False}'''),
+        ("d", TF, "True", r'''mistakes={"relis le §26.5 : sans hasard, le L-learning semble apprendre": False}'''),
         ("e", LETTER, '"B"', letters("B", {"A": "le jeu reste gagnable, seulement plus long",
                                            "C": "le camion retourne des tuiles, il n'en ajoute pas"})),
     ]),
@@ -174,7 +174,7 @@ PAPER = [
          r'''decimals=2, mistakes={"c'est la cible : mélange-la avec l'ancienne valeur": 0.8}'''),
     ]),
     Paper("26.Q9", "ε-greedy ou softmax : vrai ou faux", [
-        ("a", TF, "True", r'''mistakes={"c'est la version du livre que la fiche corrige": False}'''),
+        ("a", TF, "True", r'''mistakes={"c'est la variante « parmi les autres actions », pas la définition standard (piège du §26.6.2)": False}'''),
         ("b", DEC2, "1 - 0.1 + 0.1 / 5",
          r'''decimals=2, mistakes={"l'exploration peut aussi tirer l'action gloutonne": 0.9}'''),
         ("c", TF, "False", r'''mistakes={"une grande température rend les probabilités presque égales": True}'''),
@@ -201,9 +201,9 @@ PAPER = [
         ("e", TF, "False", r'''mistakes={"relis l'encadré « un défaut du Q-learning ? »": True}'''),
     ]),
     Paper("26.Q12", "Tables géantes, rejeu d'expérience, AlphaGo Zero et lancer de rayons", [
-        ("a", WHOLE, "16", r'''mistakes={"c'est le nombre du livre, pour un plateau de 9 cases": 9}'''),
+        ("a", WHOLE, "16", r'''mistakes={"9 colonnes, c'est le morpion 3 × 3 : un plateau de 16 cases a 16 actions": 9}'''),
         ("b", LETTER, '"B"', letters("B", {"A": "relis le §26.8", "C": "une table plus petite ne tiendrait pas les états"})),
-        ("c", LETTER, '"B"', letters("B", {"A": "c'est plutôt la version du livre, pas celle de DQN",
+        ("c", LETTER, '"B"', letters("B", {"A": "c'est le rejeu de séquences entières, pas la mémoire de DQN",
                                            "C": "DQN garde toutes les transitions récentes"})),
         ("d", TF, "False", r'''mistakes={"relis le §26.10 : « Zero » veut dire zéro donnée humaine": True}'''),
         ("e", LETTER, '"B"', letters("B", {"A": "l'adversaire n'est pas une règle de l'agent", "C": "relis le §26.10"})),
@@ -229,7 +229,7 @@ PAPER = [
     ]),
     Paper("26.1", "Retours total et actualisé d'une partie de six coups", [
         ("a", WHOLE, "sum(REWARDS_26_1)", ""),
-        ("b", WHOLE, "sum(REWARDS_26_1[2:])", r'''mistakes={"le TFR du coup 3 ne compte pas les récompenses d'avant": 7}'''),
+        ("b", WHOLE, "sum(REWARDS_26_1[2:])", r'''mistakes={"le retour total du coup 3 ne compte pas les récompenses d'avant": 7}'''),
         ("c", DEC3, "discounted(REWARDS_26_1, 0.5)",
          r'''decimals=3, mistakes={"la récompense du coup 1 n'est pas actualisée (γ⁰ = 1)": discounted(REWARDS_26_1, 0.5) * 0.5}'''),
         ("d", DEC3, "discounted(REWARDS_26_1, 0.9)",
@@ -246,7 +246,7 @@ PAPER = [
         ("c", WHOLE, "2 ** 16 * 16", r'''mistakes={"multiplie par le nombre d'actions": 2 ** 16, "16 actions, pas 9": 2 ** 16 * 9}'''),
         ("d", WHOLE, "4 + 4", r'''mistakes={"les colonnes comptent aussi": 4, "les diagonales ne comptent pas": 10}'''),
         ("e", WHOLE, "3 ** 9", r'''mistakes={"trois états par case : 3 puissance 9": 2 ** 9, "3 puissance 9, pas 9 puissance 3": 9 ** 3}'''),
-        ("f", WHOLE, "3 ** 16 * 16", r'''mistakes={"c'est le compte du livre, avec 9 colonnes": 3 ** 16 * 9, "multiplie par 16 actions": 3 ** 16}'''),
+        ("f", WHOLE, "3 ** 16 * 16", r'''mistakes={"9 colonnes, c'est le morpion 3 × 3 : il faut une colonne par case": 3 ** 16 * 9, "multiplie par 16 actions": 3 ** 16}'''),
         ("g", WHOLE, "math.floor(361 * math.log10(3)) + 1", r'''mistakes={"le nombre de chiffres est la partie entière du log, plus 1": 172}'''),
     ]),
     Paper("26.3", "Une mise à jour de Q-learning à la main", [
@@ -268,16 +268,16 @@ PAPER = [
         ("d", TF, "True", r'''mistakes={"Q(s', 1) vaut 0,6, le max de la ligne": False}'''),
         ("e", LETTER, '"B"', letters("B", {"A": "le Q-learning apprend la valeur de la politique gloutonne, pas de celle qu'il suit"})),
     ]),
-    Paper("26.5", "Probabilités d'action : ε-greedy (standard et version du livre) et softmax", [
+    Paper("26.5", "Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax", [
         ("a", DEC2, "1 - EPS_26_5 + EPS_26_5 / 4", r'''decimals=2, mistakes={"l'exploration standard peut aussi tirer l'action gloutonne": 1 - EPS_26_5}'''),
         ("b", DEC2, "EPS_26_5 / 4", r'''decimals=2, mistakes={"l'action 0 n'est jouée qu'en exploration : ε divisé par le nombre d'actions": EPS_26_5}'''),
-        ("c", DEC2, "1 - EPS_26_5", r'''decimals=2, mistakes={"dans la version du livre, l'exploration ne tire jamais la gloutonne": 1 - EPS_26_5 + EPS_26_5 / 4}'''),
-        ("d", DEC3, "EPS_26_5 / 3", r'''decimals=3, mistakes={"le livre tire parmi les trois autres actions": EPS_26_5 / 4}'''),
-        ("e", DEC3, "softmax_prob(Q_26_5, 1, 2)", r'''decimals=3, mistakes={"c'est la « softmax » du livre : la vraie passe par l'exponentielle": 4 / 7}'''),
+        ("c", DEC2, "1 - EPS_26_5", r'''decimals=2, mistakes={"dans la variante « parmi les autres », l'exploration ne tire jamais la gloutonne": 1 - EPS_26_5 + EPS_26_5 / 4}'''),
+        ("d", DEC3, "EPS_26_5 / 3", r'''decimals=3, mistakes={"la variante tire parmi les trois autres actions seulement": EPS_26_5 / 4}'''),
+        ("e", DEC3, "softmax_prob(Q_26_5, 1, 2)", r'''decimals=3, mistakes={"c'est la normalisation Q / ΣQ de h) : la vraie softmax passe par l'exponentielle": 4 / 7}'''),
         ("f", DEC3, "softmax_prob(Q_26_5, 2, 2)", r'''decimals=3, mistakes={"divise les valeurs par τ = 2 avant l'exponentielle": softmax_prob(Q_26_5, 1, 2),
           "on divise par τ, on ne multiplie pas": softmax_prob(Q_26_5, 0.5, 2)}'''),
         ("g", TF, "False", r'''mistakes={"e^(Q+10) = e^10 × e^Q : le facteur se simplifie": True}'''),
-        ("h", DEC3, "4 / 7", r'''decimals=3, mistakes={"c'est la vraie softmax : le livre divise les valeurs par leur somme": softmax_prob(Q_26_5, 1, 2)}'''),
+        ("h", DEC3, "4 / 7", r'''decimals=3, mistakes={"c'est la vraie softmax : h) divise les valeurs par leur somme": softmax_prob(Q_26_5, 1, 2)}'''),
     ]),
     Paper("26.6", "Regarder la valeur remonter une chaîne d'états", [
         ("a", WHOLE, "round(chain_26_6(1.0, 1)[2])", ""),
@@ -577,7 +577,7 @@ CHECK_14 = r'''with checked("26.14"):
     same("26.14", "discounted_return([1, 2, 3], gamma=0.5)", R.discounted_return([1.0, 2.0, 3.0], 0.5), 2.75)
     same("26.14", "discounted_return((0, 0, 0, 5), gamma=0.9)", R.discounted_return((0, 0, 0, 5), 0.9), 5 * 0.9**3)
     same("26.14", "returns_to_go([1, 2, 3], gamma=0.5)", R.returns_to_go([1.0, 2.0, 3.0], 0.5), [2.75, 3.5, 3.0])
-    same("26.14", "returns_to_go([2, 0, 1]), gamma = 1 : les TFR", R.returns_to_go([2, 0, 1]), [3.0, 1.0, 1.0])
+    same("26.14", "returns_to_go([2, 0, 1]), gamma = 1 : les retours totaux", R.returns_to_go([2, 0, 1]), [3.0, 1.0, 1.0])
     same("26.14", "un épisode vide", R.returns_to_go([], 0.9), np.zeros(0))
     refuses("26.14", "gamma = 1.5", lambda: R.discounted_return([1.0], 1.5))
     refuses("26.14", "des récompenses en 2-D", lambda: R.returns_to_go([[1.0, 2.0]], 0.9))'''
@@ -807,10 +807,10 @@ EXPERIMENT_18 = r'''with checked("26.18"):
 PART_A = Part("A", "La boucle, les retours, Flippers et le L-learning",
               "Tu prends en main l'API de Gymnasium sur FrozenLake (26.13), tu écris les retours dans ta librairie "
               "(26.14, 26.15), puis tu passes à Flippers : tu prédis ce que le camion fait au L-learning (26.16), tu "
-              "calcules la partie la plus courte de chaque plateau (26.17) et tu écris le L-learning du livre "
+              "calcules la partie la plus courte de chaque plateau (26.17) et tu écris le L-learning de la fiche "
               "(26.18).\n\n"
               "La cellule d'outils sert aux parties A à F. Elle importe Gymnasium et `wb.envs`, qui donne les jeux du "
-              "chapitre : `Flippers` (le plateau de 3 × 3 du livre, avec son camion `truck_prob` ; un état est un "
+              "chapitre : `Flippers` (le plateau de 3 × 3 de la fiche, avec son camion `truck_prob` ; un état est un "
               "entier de 0 à 511 dont le bit $i$ est la tuile $i$, ligne par ligne ; `board(state)` le dessine ; "
               "`evaluate_flippers` connaît la partie la plus courte de chaque plateau, que tu calcules toi-même en "
               "26.17) et `TicTacToe` (le morpion, partie F). Elle donne "
@@ -843,7 +843,7 @@ Dans tes notes : pourquoi faut-il distinguer `terminated` de `truncated` (pense 
 Écris `discounted_return(rewards, gamma)` et `returns_to_go(rewards, gamma=1.0)` dans `rl.py`. **Contrat** propre à ces deux fonctions :
 - `rewards` est une suite 1-D (une liste vide compris : le retour vaut 0,0 et `returns_to_go` rend un tableau de forme `(0,)`) ; un scalaire ou un tableau 2-D lèvent `ValueError` ;
 - `discounted_return` rend un `float` Python ; `returns_to_go` un tableau `float64` de même longueur, dont le premier élément vaut `discounted_return(rewards, gamma)` ;
-- avec $\gamma = 1$, `returns_to_go` donne les TFR du livre.
+- avec $\gamma = 1$, `returns_to_go` donne les récompenses totales à venir de chaque pas.
 
 La première cellule de vérification essaie tes fonctions sur quelques cas ; la seconde lance les tests (`-k "test_discounted_return_ or test_returns_to_go_"`).
 
@@ -851,22 +851,22 @@ Dans tes notes : `returns_to_go` peut se calculer en un passage, de la fin vers 
        todo=TODO_14, check=RELOAD + CHECK_14, solution=TODO_14 + "\n\n" + CHECK_14,
        after=tests_after("26.14", "mylearn.rl.discounted_return([1.0], 0.5)", "test_discounted_return_ or test_returns_to_go_")),
 
-    Ex("26.15", "🎨", 1, 15, "Reproduire les courbes d'actualisation (fig. 26.13-26.14)",
+    Ex("26.15", "🎨", 1, 15, "Reproduire les courbes d'actualisation",
        "tracer l'effet de $\\gamma$ sur les récompenses d'une partie et sur le retour actualisé de son premier coup.",
        "Ex 26.14 · fiche §26.3.7", tracks="C",
-       body=r"""Le livre pèse les récompenses immédiates d'une partie de 10 coups par $\gamma^k$, pour sept valeurs de $\gamma$, puis trace le retour actualisé du premier coup selon $\gamma$ (fig. 26.13 et 26.14). Tu refais les deux figures avec tes propres récompenses, `REWARDS_15`, et ta fonction `discounted_return`.
+       body=r"""Une partie de 10 coups : on pèse ses récompenses immédiates par $\gamma^k$, pour plusieurs valeurs de $\gamma$, puis on trace le retour actualisé du premier coup selon $\gamma$. Tu fais les deux figures avec tes propres récompenses, `REWARDS_15`, et ta fonction `discounted_return`.
 
 **Contrat** : `plot_discounting_15(rewards, gammas)` trace deux panneaux côte à côte : à gauche, pour chaque $\gamma$, les récompenses actualisées $\gamma^k r_k$ des coups $k = 0, 1, \dots$ (une ligne avec des points par $\gamma$, une légende) ; à droite, le retour actualisé du premier coup, `mylearn.rl.discounted_return(rewards, gamma)`, en fonction de $\gamma$. Elle finit par `plt.show()` et rend ces retours, dans l'ordre de `gammas`.
 
 La vérification compare tes retours à un calcul indépendant.
 
-Dans tes notes : avec $\gamma = 0{,}2$ (la valeur du livre pour Flippers), à partir de quel coup les récompenses ne comptent-elles presque plus ? Pourquoi la courbe de droite monte-t-elle de plus en plus vite quand $\gamma$ approche de 1 ?""",
+Dans tes notes : avec $\gamma = 0{,}2$ (la valeur du Q-learning du §26.6.5 sur Flippers), à partir de quel coup les récompenses ne comptent-elles presque plus ? Pourquoi la courbe de droite monte-t-elle de plus en plus vite quand $\gamma$ approche de 1 ?""",
        given=GIVEN_15, todo=TODO_15, check=CHECK_15, solution=SOLUTION_15 + "\n\n\n" + CHECK_15),
 
     Ex("26.16", "🔮", 1, 10, "Prédire l'effet du camion sur la table L",
        "prédire ce que le L-learning apprend sur Flippers, avec et sans le camion, avant de l'écrire.",
        "Ex 26.14 · 26.Q7 · fiche §26.5, §26.5.1", thread="Flippers", tracks="R, C",
-       body=r"""Le L-learning du livre (fiche §26.5) : une table L de 512 × 9 valeurs nulles ; dans chaque partie, l'agent joue l'action de plus grande valeur (ex æquo au hasard) ; à la fin, chaque coup joué reçoit son TFR, qui **remplace** la valeur de sa case. Le livre montre deux plateaux bien joués après 6 000 parties sans camion, et raconte comment un camion fait oublier un bon coup. La cellule suivante charge les résultats d'une expérience que tu refais en 26.18 avec ton propre code : pour cinq graines, une table entraînée 6 000 parties sans camion, une autre 6 000 parties avec un camion de probabilité 0,1 ; chaque agent joue ensuite les 506 plateaux non gagnants, une fois, gloutonnement et **sans** camion.
+       body=r"""Le L-learning (fiche §26.5) : une table L de 512 × 9 valeurs nulles ; dans chaque partie, l'agent joue l'action de plus grande valeur (ex æquo au hasard) ; à la fin, chaque coup joué reçoit la récompense totale qui l'a suivi, qui **remplace** la valeur de sa case. Sans camion, il semble bien jouer ; avec, un coup malchanceux peut lui faire oublier un bon coup (§26.5.1). La cellule suivante charge les résultats d'une expérience que tu refais en 26.18 avec ton propre code : pour cinq graines, une table entraînée 6 000 parties sans camion, une autre 6 000 parties avec un camion de probabilité 0,1 ; chaque agent joue ensuite les 506 plateaux non gagnants, une fois, gloutonnement et **sans** camion.
 
 **Avant d'exécuter**, écris tes trois prédictions dans la cellule suivante :
 a) sans camion, l'agent joue-t-il au moins 90 % des 506 plateaux en leur nombre minimal de coups ? (`True` ou `False`)
@@ -892,19 +892,19 @@ La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont 
 
 La vérification compare ton tableau à une recherche de référence, trace l'histogramme des longueurs, puis vérifie tes trois réponses et dessine le plateau le plus difficile.
 
-Dans tes notes : le livre dit que « la plupart » des plateaux se gagnent en 3 ou 4 coups ; que dit ton histogramme ? Pourquoi le plateau le plus difficile en demande-t-il autant (regarde-le) ? Combien de plateaux une recherche en largeur visite-t-elle, et pourquoi la même méthode serait-elle impossible au go (✏️ 26.2) ?""",
+Dans tes notes : on lit souvent que « la plupart » des plateaux se gagnent en 3 ou 4 coups ; que dit ton histogramme ? Pourquoi le plateau le plus difficile en demande-t-il autant (regarde-le) ? Combien de plateaux une recherche en largeur visite-t-elle, et pourquoi la même méthode serait-elle impossible au go (✏️ 26.2) ?""",
        todo=TODO_17, check=CHECK_17, solution=SOLUTION_17 + "\n\n\n" + CHECK_17, record=RECORD_17),
 
     Ex("26.18", "🔬", 3, 40, "L-learning sur Flippers, sans puis avec camion",
-       "écrire le L-learning du livre et mesurer ce qu'il apprend sur les 506 plateaux, sans puis avec le camion.",
+       "écrire le L-learning et mesurer ce qu'il apprend sur les 506 plateaux, sans puis avec le camion.",
        "Ex 26.14 · Ex 26.17 · fiche §26.5, §26.5.1", thread="Flippers", tracks="C",
-       body=r"""Tu écris le L-learning du livre et tu refais l'expérience de 26.16 (une seule graine ici).
+       body=r"""Tu écris le L-learning et tu refais l'expérience de 26.16 (une seule graine ici).
 
-**Contrat** : `l_learning_18(env, n_games, rng, max_steps=100)` part d'une table `L = np.zeros((n_states, n_actions))`. Pour chaque partie : `env.reset(seed=int(rng.integers(2**31)))`, puis à chaque coup l'action `tie_argmax(L[state], rng)`, jusqu'à `terminated`, `truncated` ou `max_steps` coups. À la fin de la partie, chaque couple (état, action) joué reçoit son TFR, `mylearn.rl.returns_to_go(rewards)` ($\gamma = 1$), qui **remplace** la valeur de sa case, dans l'ordre des coups (un couple joué deux fois garde la valeur de son dernier coup). Elle rend `(L, lengths)` : la table et le nombre de coups de chaque partie.
+**Contrat** : `l_learning_18(env, n_games, rng, max_steps=100)` part d'une table `L = np.zeros((n_states, n_actions))`. Pour chaque partie : `env.reset(seed=int(rng.integers(2**31)))`, puis à chaque coup l'action `tie_argmax(L[state], rng)`, jusqu'à `terminated`, `truncated` ou `max_steps` coups. À la fin de la partie, chaque couple (état, action) joué reçoit son retour total à venir, `mylearn.rl.returns_to_go(rewards)` ($\gamma = 1$), qui **remplace** la valeur de sa case, dans l'ordre des coups (un couple joué deux fois garde la valeur de son dernier coup). Elle rend `(L, lengths)` : la table et le nombre de coups de chaque partie.
 
 La vérification fait jouer ta fonction 60 parties sur un Flippers au camion fréquent, en notant chaque coup (`GameRecorder`), puis refait la table attendue à partir des coups joués : elle vérifie ta règle de mise à jour, quel que soit l'ordre de tes tirages ; puis que les ex æquo d'une table nulle sont bien départagés au hasard. La cellule suivante entraîne quatre tables (3 000 et 6 000 parties, sans et avec camion ; une quinzaine de secondes), les fait jouer sur les 506 plateaux sans camion, trace les histogrammes des longueurs et montre la partie de chaque agent depuis un plateau qui se gagne en deux coups.
 
-Dans tes notes : retrouves-tu l'amélioration que le livre montre entre 3 000 et 6 000 parties (fig. 26.23 à 26.26) ? Pourquoi, sans exploration, une table du L-learning cesse-t-elle presque de changer ? Le camion fait-il seulement du mal (regarde la part de plateaux joués au minimum) ? Qu'est-ce qui, dans le Q-learning, répond à chacun des défauts que tu observes ?""",
+Dans tes notes : la table s'améliore-t-elle entre 3 000 et 6 000 parties ? Pourquoi, sans exploration, une table du L-learning cesse-t-elle presque de changer ? Le camion fait-il seulement du mal (regarde la part de plateaux joués au minimum) ? Qu'est-ce qui, dans le Q-learning, répond à chacun des défauts que tu observes ?""",
        todo=TODO_18, check=CHECK_18, solution=SOLUTION_18 + "\n\n\n" + CHECK_18,
        after=[("code", EXPERIMENT_18)]),
 ])
@@ -1368,7 +1368,7 @@ EXPERIMENT_25 = r'''with checked("26.25"):
     plt.xlabel("valeur Q (cases non nulles)")
     plt.ylabel("cases")
     plt.legend()
-    plt.title("Les valeurs de la table Q (fig. 26.40 et 26.41 du livre)", fontsize=10)
+    plt.title("Les valeurs de la table Q, triées", fontsize=10)
     plt.show()'''
 
 TODO_26 = TODO_RL.format(names="value_iteration")
@@ -1463,7 +1463,7 @@ EXPERIMENT_27 = r'''with checked("26.27"):
 PART_C = Part("C", "Le Q-learning en action",
               "Tu entraînes ta boucle sur FrozenLake, avec et sans glissade (26.22), tu lis des courbes "
               "d'apprentissage (26.23), tu répares une boucle qui n'apprend rien (26.24), tu refais l'expérience "
-              "du livre sur Flippers avec camion (26.25), tu calcules la référence exacte par l'itération sur les "
+              "de la fiche sur Flippers avec camion (26.25), tu calcules la référence exacte par l'itération sur les "
               "valeurs (26.26), puis tu balayes $\\alpha$, $\\gamma$ et le niveau de hasard (26.27).",
               exercises=[
     Ex("26.22", "📦", 2, 25, "Q-learning sur FrozenLake, glissant ou non",
@@ -1508,16 +1508,16 @@ Dans tes notes : lequel des quatre défauts suffit à lui seul à empêcher tout
        given=GIVEN_24, todo=TODO_24, check=CHECK_24, solution=SOLUTION_24 + "\n\n\n" + CHECK_24, record=RECORD_24),
 
     Ex("26.25", "🔬", 3, 40, "Q-learning sur Flippers avec camion : 300, 3 000 puis 6 000 parties",
-       "refaire l'expérience du livre et suivre la longueur des parties et les valeurs de la table au fil de "
+       "refaire l'expérience du §26.6.5 et suivre la longueur des parties et les valeurs de la table au fil de "
        "l'entraînement.",
        "Ex 26.21 · Ex 26.17 · fiche §26.6.5", thread="Flippers", tracks="C",
-       body=r"""Le livre entraîne le Q-learning sur Flippers avec camion ($\alpha = 0{,}95$, $\gamma = 0{,}2$, $\varepsilon = 0{,}1$, une chance sur dix qu'une tuile se retourne), puis fait jouer chacun des plateaux dix fois, après 300, 3 000 et 6 000 parties d'entraînement. Tu refais l'expérience avec la récompense finale $1/\sqrt{k}$ de `Flippers` (celle du L-learning ; le livre ne dit pas laquelle il a prise).
+       body=r"""L'expérience du §26.6.5 : le Q-learning sur Flippers avec camion ($\alpha = 0{,}95$, $\gamma = 0{,}2$, $\varepsilon = 0{,}1$, une chance sur dix qu'une tuile se retourne), puis chacun des plateaux joué dix fois, après 300, 3 000 et 6 000 parties d'entraînement. Tu la fais avec la récompense finale $1/\sqrt{k}$ de `Flippers` (celle du L-learning).
 
 **Contrat** : `train_in_stages_25(stages, seed=0, truck_prob=0.1, **kwargs)` entraîne **un seul** agent sur `Flippers(truck_prob=truck_prob)` avec `mylearn.rl.train_tabular`, en s'arrêtant à chaque nombre de parties de `stages` : le premier appel joue `stages[0]` parties, chaque appel suivant joue la différence et repart de la table précédente (`Q_init`) ; l'appel numéro $k$ (à partir de 0) utilise `rng=np.random.default_rng(seed + k)`, et les autres arguments (`alpha`, `gamma`, `epsilon`…) vont à `train_tabular`, avec `max_steps=100`. Elle rend `{nombre de parties: une copie de Q à ce moment}`.
 
 La vérification compare ta fonction à deux appels faits à la main. La cellule suivante lance l'expérience (quelques secondes), fait jouer les 506 plateaux avec le camion (2 fois chacun en mode rapide, 10 en mode complet), trace les histogrammes des longueurs et des valeurs de la table.
 
-Dans tes notes : comment évoluent la longueur moyenne et la plus longue partie ? Que deviennent les cases non nulles et la forme des valeurs (le livre y voit des « bandes ») ? À combien de coups de l'optimum (26.17) es-tu après 6 000 parties, et qu'est-ce qui empêche d'y arriver avec le camion ?""",
+Dans tes notes : comment évoluent la longueur moyenne et la plus longue partie ? Que deviennent les cases non nulles et la forme des valeurs (vois-tu des « bandes » ?) ? À combien de coups de l'optimum (26.17) es-tu après 6 000 parties, et qu'est-ce qui empêche d'y arriver avec le camion ?""",
        todo=TODO_25, check=CHECK_25, solution=SOLUTION_25 + "\n\n\n" + CHECK_25, after=[("code", EXPERIMENT_25)]),
 
     Ex("26.26", "🔨", 3, 40, "Itération sur les valeurs : la référence quand le modèle est connu",
@@ -1542,13 +1542,13 @@ Dans tes notes : pourquoi la politique optimale va-t-elle parfois « contre le m
        "mesurer, sur plusieurs graines, l'effet de $\\alpha$ et de $\\gamma$ selon le niveau de hasard de "
        "l'environnement.",
        "Ex 26.25 · fiche §26.6.1 (encadré ⚠️ sur α), §26.3.7", thread="Flippers", tracks="C",
-       body=r"""La fiche le dit : un $\alpha$ proche de 1 remplace presque la valeur à chaque mise à jour, comme le L-learning. Mais à partir de quel niveau de hasard cela coûte-t-il ? Tu balayes $\alpha \in \{0{,}95 ; 0{,}3 ; 0{,}1\}$ avec le $\gamma = 0{,}2$ du livre, pour trois camions de plus en plus fréquents (0,1, 0,5 et 1 : à chaque coup qui ne gagne pas), puis $\gamma = 0{,}9$ avec $\alpha = 0{,}3$. Ici, la récompense est `reward="win"` (1 pour toute victoire) : avec $\gamma < 1$, elle préfère déjà les parties courtes, et elle ne dépend que de l'état atteint (la récompense $1/\sqrt{k}$ dépend aussi du nombre de coups déjà joués, que l'état ne contient pas ; 26.32 y revient).
+       body=r"""La fiche le dit : un $\alpha$ proche de 1 remplace presque la valeur à chaque mise à jour, comme le L-learning. Mais à partir de quel niveau de hasard cela coûte-t-il ? Tu balayes $\alpha \in \{0{,}95 ; 0{,}3 ; 0{,}1\}$ avec le $\gamma = 0{,}2$ du §26.6.5, pour trois camions de plus en plus fréquents (0,1, 0,5 et 1 : à chaque coup qui ne gagne pas), puis $\gamma = 0{,}9$ avec $\alpha = 0{,}3$. Ici, la récompense est `reward="win"` (1 pour toute victoire) : avec $\gamma < 1$, elle préfère déjà les parties courtes, et elle ne dépend que de l'état atteint (la récompense $1/\sqrt{k}$ dépend aussi du nombre de coups déjà joués, que l'état ne contient pas ; 26.32 y revient).
 
 **Contrat** : `sweep_27(settings, n_games, seeds, epsilon=0.1)` : pour chaque réglage `(alpha, gamma, truck_prob)` et chaque graine, un Q-learning sur `Flippers(truck_prob=truck_prob, reward="win")` pendant `n_games` parties (`mylearn.rl.train_tabular`, `max_steps=100`, `rng=np.random.default_rng(seed)`), puis une partie sur chacun des 506 plateaux avec `evaluate_flippers(Q, truck_prob=truck_prob, seed=seed)` ; elle rend `{réglage: [longueur moyenne, une par graine]}`.
 
 La vérification compare ta fonction à un entraînement fait à la main. La cellule suivante lance les 24 entraînements du mode rapide (3 000 parties, 2 graines ; environ une demi-minute) et trace une barre par réglage, de l'écart entre les graines.
 
-Dans tes notes : à partir de quel camion $\alpha = 0{,}95$ décroche-t-il ? Avec un camion rare, un grand $\alpha$ coûte-t-il quelque chose ici, et pourquoi le hasard de Flippers est-il moins gênant que celui du lac glissant (26.23) ? Le $\gamma = 0{,}9$ fait-il mieux que le $\gamma = 0{,}2$ du livre, et l'écart entre deux graines suffit-il pour conclure ?""",
+Dans tes notes : à partir de quel camion $\alpha = 0{,}95$ décroche-t-il ? Avec un camion rare, un grand $\alpha$ coûte-t-il quelque chose ici, et pourquoi le hasard de Flippers est-il moins gênant que celui du lac glissant (26.23) ? Le $\gamma = 0{,}9$ fait-il mieux que le $\gamma = 0{,}2$ du §26.6.5, et l'écart entre deux graines suffit-il pour conclure ?""",
        given=GIVEN_27, todo=TODO_27, check=CHECK_27, solution=SOLUTION_27 + "\n\n\n" + CHECK_27,
        after=[("code", EXPERIMENT_27)]),
 ])
@@ -1755,7 +1755,7 @@ EXPERIMENT_30 = r'''with checked("26.30"):
 PART_D = Part("D", "SARSA contre le Q-learning",
               "Tu prédis les chemins que les deux algorithmes apprennent au bord d'une falaise (26.28), tu les "
               "compares sur plusieurs graines, pendant l'entraînement et après (26.29), puis tu refais les courbes "
-              "de comparaison du livre (26.30). CliffWalking (l'exemple 6.6 de Sutton et Barto) est une grille de "
+              "de comparaison au fil de l'entraînement (26.30, facultatif). CliffWalking (l'exemple 6.6 de Sutton et Barto) est une grille de "
               "4 × 12 cases : on part en bas à gauche, l'arrivée est en bas à droite, et les 10 cases entre les deux "
               "sont une falaise. Chaque pas coûte −1 ; une chute coûte −100 et renvoie au départ, sans finir "
               "l'épisode.",
@@ -1783,20 +1783,20 @@ La cellule d'expérience n'entraîne rien tant que tes trois prédictions ne son
     Ex("26.29", "🔬", 3, 45, "Q-learning contre SARSA sur Flippers et CliffWalking",
        "comparer les deux algorithmes sur plusieurs graines, pendant l'entraînement et sans exploration.",
        "Ex 26.28 · Ex 26.25 · fiche §26.7.1, §26.7.2", thread="Flippers", tracks="C",
-       body=r"""Le livre conclut que SARSA est meilleur que le Q-learning sur Flippers. La fiche corrige : ils n'apprennent pas la même chose. Tu mesures les deux, sur plusieurs graines, de deux façons : **pendant** l'entraînement (le retour moyen des 100 derniers épisodes, exploration comprise) et **après** (la politique gloutonne, sans exploration).
+       body=r"""On lit parfois que SARSA est « meilleur » que le Q-learning sur Flippers. La fiche le dit : ils n'apprennent pas la même chose (§26.7, §26.7.2). Tu mesures les deux, sur plusieurs graines, de deux façons : **pendant** l'entraînement (le retour moyen des 100 derniers épisodes, exploration comprise) et **après** (la politique gloutonne, sans exploration).
 
 **Contrat** : `compare_29(make, n_episodes, seeds, score, **train_kwargs)` : pour chaque algorithme (`"q_learning"`, puis `"sarsa"`) et chaque graine, `env = make()`, puis `Q, history = mylearn.rl.train_tabular(env, n_episodes, algorithm=..., rng=np.random.default_rng(seed), **train_kwargs)` ; deux mesures : `"online"`, la moyenne de `history["returns"]` sur les 100 derniers épisodes, et `"greedy"`, `score(env, Q)` (plus grand = mieux). Elle rend `{algorithme: {"online": [une valeur par graine], "greedy": [...]}}`.
 
-La vérification compare ta fonction à un petit essai fait à la main. La cellule suivante compare les deux algorithmes sur CliffWalking (500 épisodes) et sur Flippers avec camion (3 000 parties, les réglages du livre), 3 graines en mode rapide, 5 sinon (une vingtaine de secondes).
+La vérification compare ta fonction à un petit essai fait à la main. La cellule suivante compare les deux algorithmes sur CliffWalking (500 épisodes) et sur Flippers avec camion (3 000 parties, les réglages du §26.6.5), 3 graines en mode rapide, 5 sinon (une vingtaine de secondes).
 
-Dans tes notes : sur CliffWalking, lequel gagne pendant l'entraînement, et lequel après ? Et sur Flippers, où une erreur d'exploration ne coûte qu'un coup de plus ? L'écart entre les algorithmes dépasse-t-il l'écart entre les graines ? Qu'aurait-il fallu au livre pour conclure ?""",
+Dans tes notes : sur CliffWalking, lequel gagne pendant l'entraînement, et lequel après ? Et sur Flippers, où une erreur d'exploration ne coûte qu'un coup de plus ? L'écart entre les algorithmes dépasse-t-il l'écart entre les graines ? Que faut-il pour conclure qu'un algorithme est meilleur ?""",
        todo=TODO_29, check=CHECK_29, solution=SOLUTION_29 + "\n\n\n" + CHECK_29, after=[("code", EXPERIMENT_29)]),
 
-    Ex("26.30", "🎨", 3, 35, "Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60)",
+    Ex("26.30", "🎨", 3, 35, "Reproduire les comparaisons au fil de l'entraînement",
        "tracer, au fil de l'entraînement, la longueur des parties, la valeur moyenne et la part de cases non nulles "
        "des deux algorithmes.",
        "Ex 26.29 · Ex 26.25 · fiche §26.7.2", thread="Flippers", tracks="C",
-       body=r"""Le livre compare les deux algorithmes jusqu'à 100 000 parties sur trois courbes : la longueur moyenne d'une partie, la valeur moyenne de la table et la part de ses cases non nulles (fig. 26.58 à 26.60). Tu les refais, avec `train_in_stages_25` (26.25), qui accepte `algorithm="sarsa"`.
+       body=r"""On compare souvent les deux algorithmes, au fil d'un long entraînement, sur trois courbes : la longueur moyenne d'une partie, la valeur moyenne de la table et la part de ses cases non nulles. Tu les traces, avec `train_in_stages_25` (26.25), qui accepte `algorithm="sarsa"`.
 
 **Contrat**
 - `measure_30(tables, truck_prob=0.1)` : pour un dictionnaire `{nombre de parties: Q}`, dans l'ordre de ses clés, la longueur moyenne de `evaluate_flippers(Q, truck_prob=truck_prob, seed=30)`, la moyenne de **toutes** les cases de `Q` et la part des cases non nulles ; elle rend `{"games": [...], "length": [...], "mean_q": [...], "nonzero": [...]}` ;
@@ -1804,7 +1804,7 @@ Dans tes notes : sur CliffWalking, lequel gagne pendant l'entraînement, et lequ
 
 La vérification essaie `measure_30` sur deux tables connues. La cellule suivante entraîne les deux algorithmes jusqu'à 6 000 parties en mode rapide (100 000 en mode complet : une dizaine de minutes) et trace les trois comparaisons.
 
-Dans tes notes : retrouves-tu les trois écarts du livre (des parties un peu plus courtes, des valeurs plus basses, moins de cases non nulles pour SARSA) ? Pourquoi la valeur moyenne de SARSA est-elle plus basse (pense à sa cible) ? Une seule graine suffit-elle pour l'affirmer (26.29) ?""",
+Dans tes notes : vois-tu trois écarts (des parties un peu plus courtes, des valeurs plus basses, moins de cases non nulles pour SARSA) ? Pourquoi la valeur moyenne de SARSA est-elle plus basse (pense à sa cible) ? Une seule graine suffit-elle pour l'affirmer (26.29) ?""",
        todo=TODO_30, check=CHECK_30, solution=SOLUTION_30 + "\n\n\n" + CHECK_30, after=[("code", EXPERIMENT_30)]),
 ])
 
@@ -2147,8 +2147,8 @@ Dans tes notes : pourquoi tirer **sans remise** dans un mini-batch ? Pourquoi `s
 
     Ex("26.32", "🔬", 2, 30, "Concevoir la récompense : finale, pénalité par coup ou façonnée",
        "comparer plusieurs récompenses pour un même jeu, et voir un agent détourner une récompense mal conçue.",
-       "Ex 26.25 · ⚖️ 26.11 · fiche §26.3.7, §26.5, « Au-delà du livre »", thread="Flippers", tracks="C",
-       body=r"""Une même tâche, gagner Flippers vite, peut se récompenser de plusieurs façons. `Flippers` en propose quatre : la récompense finale du livre, $1/\sqrt{k}$ (`reward="final"`) ; 1 pour toute victoire (`"win"`) ; la même avec un coût de 0,05 par coup (`step_penalty=0.05`) ; une récompense **façonnée** (`"shaped"`) qui ajoute à chaque pas $0{,}1 \times (d(s) - d(s'))$, où $d$ est le nombre minimal de coups de 26.17 : un bonus pour chaque coup qui rapproche de la victoire. Tu en écris une cinquième : 0,2 de plus à chaque coup qui **ajoute** un point, l'idée naïve « il faut des points pour gagner ».
+       "Ex 26.25 · ⚖️ 26.11 · fiche §26.3.7, §26.5, §26.11", thread="Flippers", tracks="C",
+       body=r"""Une même tâche, gagner Flippers vite, peut se récompenser de plusieurs façons. `Flippers` en propose quatre : la récompense finale du L-learning, $1/\sqrt{k}$ (`reward="final"`) ; 1 pour toute victoire (`"win"`) ; la même avec un coût de 0,05 par coup (`step_penalty=0.05`) ; une récompense **façonnée** (`"shaped"`) qui ajoute à chaque pas $0{,}1 \times (d(s) - d(s'))$, où $d$ est le nombre minimal de coups de 26.17 : un bonus pour chaque coup qui rapproche de la victoire. Tu en écris une cinquième : 0,2 de plus à chaque coup qui **ajoute** un point, l'idée naïve « il faut des points pour gagner ».
 
 **Contrat**
 - `DotBonus_32(env, bonus=0.2)`, un `gym.Wrapper` : `reset` mémorise le nombre de points du plateau ; `step` rend la récompense du jeu, plus `bonus` si le plateau compte un point de plus qu'avant le coup (rien quand un point disparaît) ; l'état, `terminated`, `truncated` et `info` sont ceux du jeu ;
@@ -2175,7 +2175,7 @@ Dans tes notes : combien de mises à jour chaque version fait-elle en tout, et l
     Ex("26.34", "🛠️", 2, 25, "Rapporter un résultat RL honnête : plusieurs graines, configuration, intervalle",
        "rapporter un résultat stochastique sur plusieurs graines, avec un intervalle et la configuration enregistrée "
        "en JSON.",
-       "Ex 26.22 · ch. 2 (bootstrap, `mylearn.stats.bootstrap_ci`) · fiche « Au-delà du livre »", thread="FrozenLake",
+       "Ex 26.22 · ch. 2 (bootstrap, `mylearn.stats.bootstrap_ci`) · fiche §26.12", thread="FrozenLake",
        tracks="R, C",
        body=r"""En RL, deux entraînements qui ne diffèrent que par la graine peuvent donner des résultats très différents. Un résultat sérieux se donne sur plusieurs graines, avec un intervalle, et avec **toute** la configuration, pour qu'un autre puisse le refaire. `CONFIG_34` décrit l'expérience de 26.22 sur le lac glissant, avec 1 000 épisodes au lieu de 4 000.
 
@@ -2503,7 +2503,7 @@ PART_F = Part("F", "Le morpion, CartPole, l'auto-apprentissage et le défi",
        "entraîner un agent de morpion avec ta boucle, et comparer un masque d'actions à une pénalité pour les coups "
        "interdits.",
        "Ex 26.21 · 26.Q2 · fiche §26.2.1, §26.3.4, §26.10 (encadré 🧮 minimax)", thread="morpion", tracks="C",
-       body=r"""Le livre propose deux façons de traiter les coups interdits du morpion : ne donner à l'agent que les coups permis, ou lui laisser proposer les neuf cases et punir les coups interdits (fiche §26.2.1). `TicTacToe` fait les deux : `illegal="mask"` met les coups permis dans `info["action_mask"]` (ta `train_tabular` s'en sert), `illegal="penalty"` n'en donne pas, et un coup interdit finit la partie avec −1. L'agent joue les croix (il commence), l'adversaire joue au hasard ; un état est le code en base 3 du plateau (19 683 codes).
+       body=r"""Il y a deux façons de traiter les coups interdits du morpion : ne donner à l'agent que les coups permis, ou lui laisser proposer les neuf cases et punir les coups interdits (fiche §26.2.1). `TicTacToe` fait les deux : `illegal="mask"` met les coups permis dans `info["action_mask"]` (ta `train_tabular` s'en sert), `illegal="penalty"` n'en donne pas, et un coup interdit finit la partie avec −1. L'agent joue les croix (il commence), l'adversaire joue au hasard ; un état est le code en base 3 du plateau (19 683 codes).
 
 **Contrat** : `play_ttt_35(env, Q, n_games, seed=0)` joue `n_games` parties avec la politique gloutonne de `Q` : la meilleure action **permise** quand `info` contient `"action_mask"` (`masked_greedy`), sinon la meilleure action de `Q[state]` ; chaque partie commence par `env.reset(seed=int(rng.integers(2**31)))`, avec `rng = np.random.default_rng(seed)` ; elle rend `{"win": …, "draw": …, "loss": …, "illegal": …}`, le compte de `info["result"]` à la fin des parties, avec les quatre clés.
 

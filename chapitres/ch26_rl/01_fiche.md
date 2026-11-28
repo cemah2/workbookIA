@@ -1,27 +1,33 @@
 # 26 · Apprentissage par renforcement — fiche de cours
 
-> Les chapitres précédents apprenaient à partir d'exemples corrigés : une image et son label, une phrase et sa suite. Ici, personne ne donne la bonne réponse. Un **agent** agit dans un **environnement**, reçoit de temps en temps une **récompense**, et doit découvrir seul quelles actions mènent aux meilleures. Le livre construit l'idée pas à pas sur un petit jeu solitaire, Flippers : un algorithme naïf qui échoue dès qu'un hasard s'en mêle, puis le **Q-learning** et **SARSA**, les deux algorithmes tabulaires de référence. La fiche y ajoute ce que le livre ne dit pas : les équations, l'API Gymnasium avec laquelle tu travailleras, et ce que sont devenus ces algorithmes (DQN, PPO, le RLHF des modèles de langage).
+> **Ce que tu sauras faire.** Écrire un agent qui apprend seul, par essais et récompenses, sans qu'on lui donne jamais la bonne réponse : un petit jeu solitaire, Flippers, puis les environnements de Gymnasium (un lac gelé, une falaise, un bâton en équilibre, le morpion). Tu écris le **Q-learning** et **SARSA**, les deux algorithmes tabulaires de référence, tu sais dire ce que règlent $\alpha$, $\gamma$ et $\varepsilon$, et pourquoi une table ne passe pas à l'échelle : c'est la porte du RL moderne (DQN, PPO, le RLHF des modèles de langage, bonus B8).
 
 | | |
 |---|---|
-| **Livre** | vol. 2, ch. 26 « Reinforcement Learning », p. 1458-1557 (§26.1 à §26.10) |
-| **Temps total estimé** | ≈ 32 h : lecture du livre et de la fiche ≈ 7,9 h, exercices ≈ 23 h, 30 flashcards ≈ 1,0 h |
-| **Prérequis** | 0A (classes, dictionnaires, générateur aléatoire de NumPy) · 0B (sommes, suite géométrique, espérance) · ch. 2 (intervalle de confiance bootstrap) · ch. 11 (bandit à bras multiples, ε-greedy, UCB, conditionnement opérant) · ch. 16 (un réseau comme approximateur de fonction) · ch. 17 (softmax et température) · ch. 19 (moyenne mobile) · ch. 23 (sauvegarder et reprendre un entraînement) |
+| **Livre** | vol. 2, ch. 26 « Reinforcement Learning », p. 1458-1557 (§26.1 à §26.10) ; annexe repliée en fin de fiche |
+| **Temps total estimé** | ≈ 26,5 h : la fiche ≈ 1 h 05 (ses ✋ et ses animations compris), exercices ≈ 24,5 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9 h |
+| **Prérequis** | 0A (classes, dictionnaires, générateur aléatoire de NumPy) · 0B (sommes, suite géométrique, espérance) · ch. 2 (intervalle de confiance bootstrap) · ch. 11 (bandit à bras multiples, ε-greedy, UCB) · ch. 16 (un réseau comme approximateur de fonction) · ch. 17 (softmax et température) · ch. 19 (moyenne mobile) · ch. 23 (sauvegarder et reprendre un entraînement) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `rl.py` : retours, politiques gloutonne et softmax, mises à jour du Q-learning et de SARSA, boucle d'entraînement tabulaire, évaluation d'une politique, itération sur les valeurs, mémoire de rejeu ; il réutilise `bandit.py` (ch. 11) |
 
-## Comment utiliser ce chapitre
+**Dans l'ordre 2026** : ce chapitre vient après B5 (la diffusion) et prépare B8, qui remplace la table par un réseau (DQN), apprend directement la politique (PPO) et l'applique aux modèles de langage (RLHF, DPO).
 
-Le chapitre du livre est long (100 pages) mais sans une équation : tout passe par des schémas et des tableaux de nombres. Lis-le avec la fiche à côté : elle donne pour chaque idée la formule et la notation qu'on trouve partout ailleurs (celles de Sutton et Barto). Le livre prend aussi des libertés avec les définitions standard (ε-greedy, softmax, rôle de γ) : les encadrés ⚠️ les signalent, et les exercices utilisent les définitions standard.
+## Feuille de route
 
-**Ordre conseillé.**
-1. Lis le livre §26.1 à §26.3.4, puis les sections correspondantes de la fiche. Fais les quiz Q1 à Q4 et le rappel R1.
-2. Lis le livre §26.3.5 à §26.3.7, puis la fiche (avec l'encadré 🧮 sur la suite géométrique). Fais les quiz Q5 et Q6, le rappel R2, les exercices ✏️ 26.1 et ∂ 26.7, et l'explication 🗣️ 26.10.
-3. Lis le livre §26.4 à §26.5.1, puis la fiche. Fais le quiz Q7 et l'exercice ✏️ 26.2 (a à d).
-4. Lis le livre §26.6 à §26.6.5, puis la fiche. Fais les quiz Q8 à Q10, le rappel R3, les exercices ✏️ 26.3, 26.5 et 26.6 et la démonstration ∂ 26.8.
-5. Lis le livre §26.7 à §26.7.2, puis la fiche. Fais le quiz Q11 et l'exercice ✏️ 26.4.
-6. Lis le livre §26.8 à §26.10, puis la fin de la fiche (le RL aujourd'hui). Fais le quiz Q12, la fin de l'exercice ✏️ 26.2, l'estimation 🧮 26.9, la réflexion ⚖️ 26.11 et la lecture 📄 26.12.
-7. Fais le notebook dans l'ordre des ID : la boucle et Gymnasium, le L-learning sur Flippers, ta librairie `rl.py`, le Q-learning en action, SARSA, le rejeu et la conception des récompenses, puis le morpion, CartPole et l'auto-apprentissage.
+**Objectif en une phrase :** écrire un agent tabulaire qui apprend par essais et récompenses, et savoir pourquoi il converge, ou pas. **Temps :** ≈ 26,5 h ; parcours rapide ≈ 9 h.
+
+1. ☐ **Notebook d'abord** : la mise en bouche (2 minutes, rien à écrire : un bâton qui tombe, puis qui tient).
+2. ☐ **Lis** §26.1 à §26.3.4 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q4, rappel R1 → **notebook** 26.13 (FrozenLake, en image).
+3. ☐ **Lis** §26.3.5 à §26.5.1 → quiz Q5 à Q7, rappel R2 → ✏️ 26.1, ∂ 26.7, 🗣️ 26.10 → **notebook** fin de la partie A (26.14 à 26.18, puis la manipulation α).
+4. ☐ **Lis** §26.6 (regarde l'animation de la remontée) → quiz Q8 à Q10, rappel R3 → ✏️ 26.3, 26.5, 26.6, ∂ 26.8 → **notebook** parties B et C (la manipulation ε et τ avant 26.19).
+5. ☐ **Lis** §26.7 → quiz Q11 → ✏️ 26.4 → **notebook** partie D : le 🔮 26.28 **avant** d'ouvrir l'animation de la falaise.
+6. ☐ **Lis** §26.8 à §26.12 → quiz Q12 → ✏️ 26.2, 🧮 26.9, ⚖️ 26.11, 📄 26.12 → **notebook** parties E et F, puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
+7. ☐ **Entretien** 26.E1 à 26.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
+
+Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés et les exercices *facultatifs* se sautent sans dommage.
+
+<details>
+<summary>Quel exercice pour quelle section (tableau de correspondance)</summary>
 
 | Section | Quiz 🧠 et rappels 🔁 | Papier ✏️ ∂ 🧮 et réflexion | Notebook | Entretien 💼 |
 |---|---|---|---|---|
@@ -38,7 +44,10 @@ Le chapitre du livre est long (100 pages) mais sans une équation : tout passe p
 | 26.7 à 26.7.2 SARSA, la comparaison | Q11 | 26.4 | 26.28 à 26.30 | E1 |
 | 26.8 La vue d'ensemble, les grandes tables | Q12 | 26.2, 26.9, 26.12 | 26.36, 26.38 | E4 |
 | 26.9 Le rejeu d'expérience | Q12 | 26.12 | 26.31, 26.33 | E4 |
-| 26.10 Deux applications | Q12 | | 26.37 | E5 |
+| 26.10 Deux applications | Q12 | | 26.37 | |
+| 26.11 et 26.12 Le RL et les modèles de langage, rapporter un résultat | | 26.11 | 26.32, 26.34 | E5 |
+
+</details>
 
 ## Objectifs d'apprentissage
 
@@ -52,6 +61,13 @@ Le chapitre du livre est long (100 pages) mais sans une équation : tout passe p
 7. **Mener** une expérience de RL reproductible et **rapporter** un résultat sur plusieurs graines.
 8. **Situer** les méthodes d'aujourd'hui : DQN, PPO, RLHF.
 
+> 🎯 **Où tu vas t'en servir**
+> - **Mini-projet :** le volet facultatif du MP6 : ton agent de morpion entraîné contre lui-même (🔬 26.37), évalué contre minimax ; au projet final, la variante « apprentissage par renforcement » (graines d'évaluation scellées, ta `evaluate_policy`).
+> - **Entretien :** « Q-learning ou SARSA ? » (💼 26.E1), « à quoi sert γ ? » (26.E2), « exploration ou exploitation ? » (26.E3), « pourquoi une mémoire de rejeu et un réseau cible ? » (26.E4), « pourquoi du RL pour les LLM ? » (26.E5).
+> - **Métier :** le RL vit en recommandation, en robotique, en finance et surtout dans l'ajustement des modèles de langage ; la compétence qui sert partout est d'écrire une récompense qu'un agent malin ne peut pas détourner, et de juger un résultat sur plusieurs graines.
+> - **Ce que tu sauras montrer :** une librairie `rl.py` testée, un CartPole tenu 475 pas par une simple table, et un agent de morpion qui ne perd plus contre un joueur parfait.
+> - **Si tu n'as que 20 minutes ce soir :** ✏️ 26.3, 🔮 26.28, les dix premières flashcards.
+
 ## L'essentiel en 10 lignes
 
 1. En **apprentissage par renforcement** (*reinforcement learning*, RL), un agent observe un **état**, choisit une **action**, et l'environnement lui renvoie une **récompense** et un nouvel état ; une partie complète est un **épisode**.
@@ -61,129 +77,151 @@ Le chapitre du livre est long (100 pages) mais sans une équation : tout passe p
 5. Le **Q-learning** corrige $Q(s, a)$ après chaque pas : $Q(s, a) \leftarrow Q(s, a) + \alpha\,[r + \gamma \max_{a'} Q(s', a') - Q(s, a)]$, sans attendre la fin de l'épisode ; un état terminal ne vaut rien au-delà de sa récompense.
 6. **SARSA** fait la même chose avec $Q(s', a')$, la valeur de l'action **réellement** choisie ensuite, au lieu du maximum. Il apprend ainsi la valeur de sa politique exploratoire : il est **on-policy** (*sur politique*), là où le Q-learning, qui apprend celle de la politique optimale, est **off-policy** (*hors politique*).
 7. Il faut **explorer** (essayer des actions mal connues) autant qu'**exploiter** (jouer la meilleure connue) : ε-greedy choisit une action au hasard avec la probabilité $\varepsilon$, softmax tire chaque action selon $e^{Q/\tau}$.
-8. Le learning rate $\alpha$ règle la part du nouveau dans chaque mise à jour : proche de 1, la table oublie tout à chaque surprise (c'est l'échec du L-learning du livre) ; petit ou décroissant, elle fait la moyenne du hasard.
-9. Une table ne passe pas à l'échelle : déjà $3^{16}$ codages de plateau au morpion 4 × 4, et plus de configurations que d'atomes dans l'univers au go ; le **deep RL** remplace la table par un réseau, et stabilise l'apprentissage par une **mémoire de rejeu** (*replay buffer*) et un réseau cible (DQN).
+8. Le learning rate $\alpha$ règle la part du nouveau dans chaque mise à jour : proche de 1, la table oublie tout à chaque surprise ; petit ou décroissant, elle fait la moyenne du hasard.
+9. Une table ne passe pas à l'échelle : déjà $3^{16}$ codages de plateau au morpion 4 × 4 ; le **deep RL** remplace la table par un réseau, et stabilise l'apprentissage par une **mémoire de rejeu** (*replay buffer*) et un réseau cible (DQN).
 10. Aujourd'hui, le RL entraîne des agents de jeux (AlphaZero), des robots et surtout des modèles de langage : le **RLHF** les ajuste sur des préférences humaines, et des méthodes plus récentes, sur des récompenses vérifiables.
 
-> 📐 **Conventions de la fiche** — On note $s$ l'état, $a$ l'action, $r$ la récompense, $s'$ l'état suivant, $t$ le numéro du pas, $\gamma$ le facteur d'actualisation, $\alpha$ le learning rate (le $\eta$ des réseaux de neurones ; $\alpha$ est la lettre du RL, déjà celle du pas du bandit au ch. 11) et $\varepsilon$ le taux d'exploration, comme Sutton et Barto et la bibliothèque Gymnasium. Un écart d'indice, un seul : Sutton et Barto notent $R_{t+1}$ la récompense qui suit l'action $A_t$, et leur $G_t = R_{t+1} + \gamma R_{t+2} + \dots$ est le même retour que notre $G_t = r_t + \gamma r_{t+1} + \dots$ (et que celui de Gymnasium, où `step` rend la récompense de l'action qu'on vient de jouer). Le livre n'écrit aucune formule ; il appelle la récompense reçue après l'action du pas $t$ la récompense « immédiate » de ce coup. $\pi(a \mid s)$ est la probabilité qu'une politique choisisse $a$ dans $s$.
+![La boucle agent-environnement, avec les noms de l'API Gymnasium : l'agent envoie une action par env.step, l'environnement rend l'état suivant, la récompense, terminated, truncated et info](figures/boucle.png)
+
+*À regarder : la carte du chapitre. Tout tient dans cette boucle ; les algorithmes ne diffèrent que par ce que l'agent fait de la flèche du bas (l'état suivant et la récompense).*
+
+> 📐 **Conventions de la fiche** — $s$ l'état, $a$ l'action, $r$ la récompense, $s'$ l'état suivant, $t$ le numéro du pas, $\gamma$ le facteur d'actualisation, $\alpha$ le learning rate (le $\eta$ des réseaux ; la lettre du RL, déjà celle du bandit au ch. 11), $\varepsilon$ le taux d'exploration, $\pi(a \mid s)$ la probabilité qu'une politique choisisse $a$ dans $s$ : les notations de Sutton et Barto et de Gymnasium. Un écart d'indice : leur $R_{t+1}$ est notre $r_t$, la récompense de l'action du pas $t$ (celle que rend `step`) ; les deux $G_t$ sont le même retour.
 
 ---
 
 ## 26.1 · Pourquoi ce chapitre ?
 
-L'apprentissage supervisé a besoin de la bonne réponse pour chaque exemple, l'apprentissage non supervisé n'en a besoin pour aucun. Entre les deux, beaucoup de problèmes n'ont pas de bonne réponse connue, mais on sait dire si un résultat est meilleur ou pire qu'un autre. Le livre prend l'exemple d'un robot humanoïde qui apprend à marcher : on ne sait pas écrire la suite parfaite de commandes de ses moteurs, mais on sait encourager tout ce qui le fait avancer debout et décourager le reste (livre p. 1461).
+L'apprentissage supervisé a besoin de la bonne réponse pour chaque exemple, l'apprentissage non supervisé n'en a besoin pour aucun. Entre les deux, beaucoup de problèmes n'ont pas de bonne réponse connue, mais on sait dire si un résultat est meilleur ou pire qu'un autre. Un robot humanoïde qui apprend à marcher : on ne sait pas écrire la suite parfaite de commandes de ses moteurs, mais on sait encourager tout ce qui le fait avancer debout et décourager le reste.
 
-Le RL n'est pas un algorithme : c'est un cadre, une façon de poser le problème, que des dizaines d'algorithmes savent résoudre. Il apprend par essais et erreurs, comme un animal qu'on dresse par récompenses (le conditionnement opérant du ch. 11).
+Le RL n'est pas un algorithme mais un cadre, que des dizaines d'algorithmes savent résoudre, par essais et erreurs, comme un animal qu'on dresse par récompenses (ch. 11).
 
 ## 26.2 · Les objectifs ⏩
 
-Le RL convient quand on ne connaît pas la meilleure action, mais qu'on sait mesurer le résultat. Les exemples du livre : les ascenseurs d'une tour de bureaux, qui doivent attendre au bon étage selon l'heure (le matin en bas, en fin d'après-midi plus haut), avec pour mesure l'attente des usagers ; ou des cultures, qu'on plante plus ou moins tôt, profond et espacé (p. 1462-1463). Trois traits reviennent :
+Le RL convient quand on ne connaît pas la meilleure action, mais qu'on sait mesurer le résultat : des ascenseurs qui doivent attendre au bon étage selon l'heure, avec pour mesure l'attente des usagers ; des cultures qu'on plante plus ou moins tôt, profond et espacé. Trois traits reviennent :
 - il n'y a souvent pas de réponse objectivement juste, seulement des réponses meilleures que d'autres pour le critère choisi ;
 - la récompense peut n'arriver qu'à la fin, après des dizaines d'actions (une partie gagnée ou perdue) ;
 - l'environnement est incertain : un adversaire qui surprend, une demande qui varie, une pluie qui manque.
 
-> 💼 **En entreprise** — Le critère qu'on récompense **est** le problème qu'on résout. Un système d'ascenseurs récompensé sur l'attente moyenne peut laisser quelques usagers attendre très longtemps ; une recommandation récompensée sur les clics apprend le piège à clics. Avant tout algorithme, on écrit la récompense, on se demande ce qu'un agent malin pourrait faire pour la gonfler sans faire ce qu'on veut, et on surveille plusieurs mesures en plus de celle qu'on récompense (⚖️ 26.11, 🔬 26.32).
+> 💼 **En entreprise** — Le critère qu'on récompense **est** le problème qu'on résout : des ascenseurs récompensés sur l'attente moyenne peuvent laisser quelques usagers attendre très longtemps ; une recommandation récompensée sur les clics apprend le piège à clics. On écrit la récompense avant tout algorithme, on se demande comment un agent malin la gonflerait sans faire ce qu'on veut, et on surveille d'autres mesures (⚖️ 26.11, 🔬 26.32).
 
 ### 26.2.1 · Apprendre un nouveau jeu
 
-Le livre imagine une amie à qui l'on apprend le morpion sans lui dire que c'est un jeu : elle joue les croix, « nous » jouons les ronds et tenons le rôle de l'environnement (p. 1463-1469). À chaque tour, elle reçoit quatre choses : le plateau, la liste des coups permis, un nombre qui récompense son dernier coup (0 pour un coup interdit ou une défaite, 1 pour un coup gagnant, une valeur intermédiaire sinon), et la consigne de chercher les plus grandes récompenses. Elle garde pour elle ses propres notes : ses **informations privées**. Une variante lui laisse proposer les neuf cases, même occupées, pour qu'elle apprenne seule à éviter les coups interdits ; c'est l'une des deux façons de traiter les coups illégaux que le notebook comparera (📦 26.35).
+Imagine qu'on apprenne le morpion à une amie sans lui dire que c'est un jeu : nous tenons le rôle de l'environnement. À chaque tour, elle reçoit le plateau, la liste des coups permis, un nombre qui récompense son dernier coup, et la consigne de chercher les plus grandes récompenses ; elle garde pour elle ses notes, ses **informations privées**. Lui laisser proposer les neuf cases, même occupées, pour qu'elle apprenne seule à éviter les coups interdits, est l'une des deux façons de traiter les coups illégaux (📦 26.35).
 
 ## 26.3 · La structure du RL ⏩
 
-Toute la suite tient dans une boucle en trois temps (fig. 26.4 du livre, p. 1470) :
+Toute la suite tient dans la boucle de la carte du chapitre, en trois temps :
 1. l'agent choisit une action, d'après l'état ;
 2. l'environnement l'exécute, change d'état et renvoie une récompense ;
 3. l'agent se met à jour avec ce qu'il vient d'apprendre.
 
 Le processus part d'un **état initial** ; une partie complète, du premier état au dernier, est un **épisode** ; l'entraînement enchaîne des centaines ou des milliers d'épisodes.
 
-![La boucle agent-environnement, avec les noms de l'API Gymnasium](figures/boucle.png)
-
 ### 26.3.1 · Premier temps : l'agent choisit une action ⏩
 
-L'**état** est l'ensemble des nombres qui décrivent l'environnement (dans un jeu de plateau : la position des pièces, l'argent de chacun, les cartes cachées). Pour choisir, l'agent se sert de sa **politique**, une règle qui associe une action à chaque état, et de ses informations privées, qui lui servent à améliorer cette politique (p. 1471-1473). C'est l'**environnement** qui exécute l'action : le monde peut réagir pendant l'exécution, comme le robot à qui l'on dit d'avancer le pied droit : il baisse la tête pour garder l'équilibre, la relève, aperçoit un obstacle et tend la main.
+L'**état** est l'ensemble des nombres qui décrivent l'environnement (dans un jeu de plateau : la position des pièces). Pour choisir, l'agent se sert de sa **politique**, une règle qui associe une action à chaque état, et de ses informations privées, qui lui servent à l'améliorer. C'est l'**environnement** qui exécute l'action.
 
 ### 26.3.2 · Deuxième temps : l'environnement répond ⏩
 
-L'environnement remplace son état et la liste des actions possibles, et envoie une **récompense** (*reward*) : un nombre, d'autant plus grand que l'action était bonne pour le critère choisi (p. 1473-1475).
+L'environnement remplace son état et la liste des actions possibles, et envoie une **récompense** (*reward*) : un nombre, d'autant plus grand que l'action était bonne pour le critère choisi.
 
 ### 26.3.3 · Troisième temps : l'agent se met à jour ⏩
 
-L'agent révise ses informations privées et sa politique, puis attend le tour suivant ou réfléchit d'avance. La récompense finale termine l'épisode (p. 1475-1476).
+L'agent révise ses informations privées et sa politique, puis attend le tour suivant.
 
-> 🕰️ **Mise à jour (2026) — Gym, puis Gymnasium** — **Le livre :** il décrit la boucle de façon abstraite ; à l'époque, la bibliothèque de référence était Gym d'OpenAI. · **Aujourd'hui :** Gym n'est plus maintenu ; son successeur est **Gymnasium**, de la Farama Foundation. Un environnement s'utilise en deux appels : `state, info = env.reset(seed=…)` démarre un épisode ; `state, reward, terminated, truncated, info = env.step(action)` joue un pas. `terminated` dit que l'épisode s'est **vraiment** fini (but atteint, chute dans un trou) ; `truncated`, qu'on l'a coupé de l'extérieur (une limite de temps). La différence compte pour l'apprentissage (encadré 🧮 du §26.6.1). · **Faut-il quand même l'apprendre ?** Oui : la boucle du livre est exactement celle de Gymnasium, et `env.observation_space.n` et `env.action_space.n` donnent la taille de la table Q. · *Source :* [documentation de Gymnasium, Basic Usage](https://gymnasium.farama.org/v1.4.0/introduction/basic_usage/).
+> 🕰️ **Mise à jour (2026) — Gym, puis Gymnasium** — **En 2018 :** la bibliothèque de référence était Gym d'OpenAI. · **Aujourd'hui :** son successeur maintenu est **Gymnasium** (Farama Foundation). `state, info = env.reset(seed=…)` démarre un épisode ; `state, reward, terminated, truncated, info = env.step(action)` joue un pas. `terminated` : l'épisode s'est **vraiment** fini (but atteint, chute) ; `truncated` : on l'a coupé de l'extérieur (une limite de temps). La différence compte pour la cible (§26.6.1). · **Faut-il quand même l'apprendre ?** Oui : c'est la boucle de la carte, et `env.observation_space.n`, `env.action_space.n` donnent la taille de la table Q. · *Source :* [Gymnasium, Basic Usage](https://gymnasium.farama.org/v1.4.0/introduction/basic_usage/).
 
 ### 26.3.4 · Des variantes de la version simple ⏩
 
-Un agent ou un environnement peut être **libre** (il agit et change sans arrêt, de lui-même) ou **déclenché** (il attend qu'on le sollicite). Le livre range quatre exemples dans un tableau (p. 1476-1478) : des cultures (agent et environnement libres : la plante pousse pendant que le fermier agit), un peintre en bâtiment (l'agent libre, le mur déclenché), un cuisinier et son minuteur (l'agent déclenché par la sonnerie, le minuteur libre), le backgammon (les deux déclenchés, chacun son tour). Le cas « tour à tour » est le plus simple à simuler, et c'est celui de tous les exercices.
+Un agent ou un environnement peut agir sans arrêt, de lui-même (une plante pousse pendant que le fermier agit), ou attendre qu'on le sollicite (le backgammon, chacun son tour). Le cas « tour à tour » est le plus simple à simuler, et c'est celui de tous les exercices.
 
 ### 26.3.5 · La vue d'ensemble ⏩
 
-Les actions font passer l'environnement d'un état à un autre. Des états, des actions, des probabilités de transition $P(s' \mid s, a)$ et des récompenses forment un **processus de décision markovien** (*Markov decision process*, MDP). « Markovien » veut dire que l'état présent suffit pour prédire la suite : connaître le passé n'apprend rien de plus. Cette propriété est ce qui permet au Q-learning de raisonner pas à pas (∂ 26.8).
+Les actions font passer l'environnement d'un état à un autre. Des états, des actions, des probabilités de transition $P(s' \mid s, a)$ et des récompenses forment un **processus de décision markovien** (*Markov decision process*, MDP). « Markovien » veut dire que l'état présent suffit pour prédire la suite : connaître le passé n'apprend rien de plus. C'est le cadre où le Q-learning est garanti de marcher (∂ 26.8). Un environnement est **partiellement observable** quand l'agent ne voit pas tout l'état (des cartes cachées, un capteur bruité).
 
-> ⚠️ **Le livre, corrigé — MDP et observabilité** — Le livre appelle les actions des « transitions » et ajoute qu'on n'aura pas besoin des MDP (p. 1478). Une **transition** est le passage d'un état à un autre, que l'action provoque avec une certaine probabilité ; et le cadre du MDP est justement celui où le Q-learning est garanti de marcher. Le livre motive aussi l'**observabilité partielle** par l'envie de cacher des variables coûteuses à calculer : en RL, un environnement est **partiellement observable** quand l'agent ne peut pas voir tout l'état (des cartes cachées, un capteur bruité), pas quand on choisit de lui cacher des variables.
-
-Deux difficultés traversent tout le chapitre (p. 1479-1480) :
+Deux difficultés traversent tout le chapitre :
 - l'**attribution du crédit** (*credit assignment*) : quand une partie est gagnée au 40ᵉ coup, lesquels des 40 coups ont mérité la victoire ?
-- le **dilemme exploration-exploitation** : jouer le coup qu'on sait bon, ou essayer un coup mal connu qui pourrait être meilleur ? On n'a jamais le temps de tout essayer. C'est le dilemme du bandit à bras multiples du ch. 11, mais avec des états.
+- le **dilemme exploration-exploitation** : jouer le coup qu'on sait bon, ou essayer un coup mal connu qui pourrait être meilleur ? C'est le dilemme du bandit à bras multiples du ch. 11, mais avec des états.
 
 ### 26.3.6 · Garder l'expérience
 
-Le livre propose de garder la trace de chaque coup de chaque partie, avec un **score** par coup qui estime son intérêt dans cette situation, et de marquer les coups jamais essayés (p. 1480-1481). C'est l'idée de la table qui viendra : une case par état et par action.
+L'agent peut garder la trace de chaque coup de chaque partie, avec un **score** par coup qui estime son intérêt dans cette situation, et marquer les coups jamais essayés. C'est l'idée de la table qui viendra : une case par état et par action.
 
 ### 26.3.7 · Les récompenses ⏩
 
-Une récompense **immédiate** suit chaque action ; la récompense à **long terme** est l'objectif (gagner). La **récompense totale** d'un épisode est la somme de toutes ses récompenses. Le livre appelle **TFR** (*total future reward*) d'un coup la somme de sa récompense et de toutes celles qui suivent, et **DFR** (*discounted future reward*) la même somme pondérée par les puissances de $\gamma$ (p. 1481-1489). Dans les notations standard, c'est le **retour** (*return*) :
+Une récompense **immédiate** suit chaque action ; la récompense à **long terme** est l'objectif (gagner). La **récompense totale** d'un épisode est la somme de toutes ses récompenses. Mais une victoire tout de suite vaut-elle autant qu'une victoire dans cent coups ? On pondère souvent la récompense reçue dans $k$ pas par $\gamma^k$, avec $0 \le \gamma \le 1$ le **facteur d'actualisation** (*discount factor*).
 
-$$G_t = r_t + \gamma\, r_{t+1} + \gamma^2\, r_{t+2} + \dots + \gamma^{T-1-t}\, r_{T-1} = \sum_{k=0}^{T-1-t} \gamma^k\, r_{t+k},$$
+> ✋ **Arrête-toi — une victoire dans trois pas** — Un épisode rapporte les récompenses $(0, 0, 1)$ ; avec $\gamma = 0{,}5$, combien vaut-il depuis son premier pas ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> $0 + 0{,}5 \times 0 + 0{,}5^2 \times 1 = 0{,}25$. La victoire arrive deux pas après le premier : elle compte pour $\gamma^2$ fois sa valeur.
+>
+> </details>
 
-pour un épisode de $T$ pas, avec $0 \le \gamma \le 1$ le **facteur d'actualisation** (*discount factor*). Avec $\gamma = 1$, $G_t$ est le TFR ; avec $\gamma = 0$, il ne reste que $r_t$. Le retour se calcule à rebours, en un seul passage : $G_{T-1} = r_{T-1}$, puis
+![Les poids γ^k de quatre facteurs d'actualisation : à γ = 0,4 une récompense lointaine ne compte presque plus après cinq pas, à γ = 1 elle compte entièrement](figures/poids_gamma.png)
+
+*À regarder : la vitesse à laquelle chaque courbe tombe ; à γ = 0,95, une récompense reçue dans vingt pas compte encore pour un tiers.*
+
+Pour un épisode de $T$ pas, le **retour** (*return*) du pas $t$ est
+
+$$G_t = r_t + \gamma\, r_{t+1} + \gamma^2\, r_{t+2} + \dots + \gamma^{T-1-t}\, r_{T-1} = \sum_{k=0}^{T-1-t} \gamma^k\, r_{t+k}.$$
+
+Avec $\gamma = 1$, $G_t$ est la récompense totale qui reste à venir ; avec $\gamma = 0$, il ne reste que $r_t$. Le retour se calcule à rebours, en un seul passage : $G_{T-1} = r_{T-1}$, puis
 
 $$G_t = r_t + \gamma\, G_{t+1}.$$
 
-C'est le principe de toute la suite : la valeur d'un coup, c'est ce qu'il rapporte tout de suite, plus la valeur actualisée de ce qui vient après. Exemple : des récompenses $(0, 0, 1)$ avec $\gamma = 0{,}9$ donnent $G_2 = 1$, $G_1 = 0 + 0{,}9 \times 1 = 0{,}9$, $G_0 = 0{,}81$. Le livre montre une partie de 10 coups dont les récompenses immédiates, toutes entre 0,6 et 0,9, sont pondérées par $\gamma^k$ pour sept valeurs de $\gamma$ : le DFR du premier coup passe d'environ 7,6 avec $\gamma = 1$ à 0,7 avec $\gamma = 0$ (fig. 26.12 à 26.14, p. 1487-1489 ; 🎨 26.15 les reproduit).
-
-![Les poids γ^k de quatre facteurs d'actualisation](figures/poids_gamma.png)
+C'est le principe de toute la suite : la valeur d'un coup, c'est ce qu'il rapporte tout de suite, plus la valeur actualisée de ce qui vient après.
 
 > 🧮 **Rappel maths — la somme d'une suite géométrique** — Pour $0 \le \gamma < 1$, $1 + \gamma + \gamma^2 + \dots + \gamma^{n-1} = \frac{1 - \gamma^n}{1 - \gamma}$, et la somme infinie vaut $\frac{1}{1-\gamma}$ (0B, Ex 0B.13 et 0B.14). Conséquence pratique : avec des récompenses bornées par $r_{\max}$, un retour actualisé reste fini même pour une tâche sans fin, et ne dépasse pas $\frac{r_{\max}}{1-\gamma}$. On appelle **horizon effectif** ce nombre $\frac{1}{1-\gamma}$ : à peu près le nombre de pas que l'agent « regarde » devant lui (∂ 26.7).
 
-> ⚠️ **Le livre, corrigé — ce que mesure γ** — Le livre présente $\gamma$ comme notre confiance dans la régularité de l'environnement : proche de 1 s'il est presque déterministe, proche de 0 s'il est chaotique (p. 1485). Ce n'est pas l'interprétation standard. $\gamma$ fait partie de l'**objectif** : il dit combien on préfère une récompense proche à une récompense lointaine, et rend finie la somme d'une tâche sans fin. Le hasard de l'environnement se traite autrement, par des **moyennes** (le learning rate $\alpha$, les espérances de l'équation de Bellman). Un petit $\gamma$ rend l'agent myope même dans un monde parfaitement prévisible : avec $\gamma = 0{,}2$, la valeur du livre pour Flippers, une victoire reçue trois pas plus tard ne pèse plus que $0{,}2^3 = 0{,}008$ fois sa valeur. Le conseil pratique du livre, commencer vers $\gamma = 0{,}8$ ou $0{,}9$, reste raisonnable ; on prend souvent $0{,}99$.
+> ⚠️ **Piège classique — γ n'est pas une confiance** — On lit parfois que $\gamma$ mesure notre confiance dans la régularité de l'environnement : proche de 1 s'il est presque déterministe, proche de 0 s'il est chaotique. Non : $\gamma$ fait partie de l'**objectif**. Il dit combien on préfère une récompense proche à une récompense lointaine, et rend finie la somme d'une tâche sans fin. Le hasard de l'environnement se traite par des **moyennes** (le learning rate $\alpha$, les espérances de l'équation de Bellman). Un petit $\gamma$ rend l'agent myope même dans un monde parfaitement prévisible : avec $\gamma = 0{,}2$, une victoire reçue trois pas plus tard ne pèse plus que $0{,}2^3 = 0{,}008$ fois sa valeur. On commence vers $0{,}9$ et on prend souvent $0{,}99$.
 
-Le livre distingue aussi une récompense donnée **avant** que l'environnement réagisse (elle ne juge que l'action) d'une récompense donnée **après** (elle juge le résultat) : appuyer cent fois sur la même télécommande mérite la même note, mais la cent-unième pression, quand la pile est morte, n'allume plus rien (p. 1484). En RL, on récompense le résultat. Un environnement **déterministe** répond toujours de la même façon à la même action dans le même état ; un environnement **stochastique** répond avec une part de hasard.
+On récompense le **résultat** de l'action, pas l'action elle-même. Un environnement **déterministe** répond toujours de la même façon à la même action dans le même état ; un environnement **stochastique** répond avec une part de hasard.
 
 ## 26.4 · Flippers ⏩
 
-Pour garder l'attention sur les algorithmes, le livre invente un jeu solitaire minuscule (p. 1490-1491). Neuf tuiles sur une grille 3 × 3 ; chacune est vide d'un côté et marquée d'un point de l'autre. Un coup consiste à **retourner une tuile**. On part d'un plateau tiré au hasard, et on gagne quand le plateau a **exactement trois points** qui forment une ligne ou une colonne complète, toutes les autres tuiles vides : il y a donc six plateaux gagnants (trois lignes, trois colonnes ; les diagonales ne comptent pas). Le but : gagner en retournant le moins de tuiles possible.
+Pour garder l'attention sur les algorithmes, le chapitre s'exerce sur un jeu solitaire minuscule. Neuf tuiles sur une grille 3 × 3 ; chacune est vide d'un côté et marquée d'un point de l'autre. Un coup consiste à **retourner une tuile**. On part d'un plateau tiré au hasard, et on gagne quand le plateau a **exactement trois points** qui forment une ligne ou une colonne complète, toutes les autres tuiles vides : il y a donc six plateaux gagnants (les diagonales ne comptent pas). Le but : gagner en retournant le moins de tuiles possible.
 
-![Flippers : un plateau de départ, un coup, et les six plateaux gagnants](figures/flippers.png)
+![Flippers : un plateau de départ, un coup qui retourne la tuile encadrée, et les six plateaux gagnants (trois lignes, trois colonnes)](figures/flippers.png)
 
-Un plateau est un motif de 9 bits : il y en a $2^9$. Le nombre minimal de coups pour gagner depuis un plateau est sa distance de Hamming au plus proche des six plateaux gagnants (le nombre de tuiles qui diffèrent) : jamais plus de 6, dit le livre (🔬 26.17 calcule toute la répartition).
+*À regarder : le coup du milieu ne fait qu'une chose, retourner une tuile ; le plateau de départ est à deux coups de la ligne du bas.*
+
+Un plateau est un motif de 9 bits : il y en a $2^9 = 512$. Le nombre minimal de coups pour gagner depuis un plateau est sa distance de Hamming au plus proche des six plateaux gagnants (le nombre de tuiles qui diffèrent) : jamais plus de 6 (🔬 26.17 calcule toute la répartition).
 
 ## 26.5 · Le L-learning
 
-Le livre construit d'abord un algorithme volontairement naïf, qu'il appelle **L-learning**, « L » pour *lousy*, médiocre (p. 1492-1505). Il garde une **table L** : une ligne par plateau, une colonne par tuile à retourner, une valeur par case, toutes à 0 au départ. Pendant une partie, l'agent joue dans chaque état l'action de plus grande valeur (au hasard entre les ex æquo) et note chaque pas sous forme d'un quadruplet (état, action, récompense, nouvel état). Toutes les récompenses valent 0, sauf celle du coup gagnant, d'autant plus grande que la partie est courte (1 pour une victoire en un coup ; les valeurs du livre semblent suivre $1/\sqrt{n}$ pour une victoire en $n$ coups, mais il dit lui-même que la formule importe peu, et les valeurs de ses tables d'exemple sont illustratives). À la fin de la partie, chaque coup joué reçoit son TFR, qui **remplace** la valeur de sa case. Comme toutes les récompenses intermédiaires sont nulles, tous les coups d'une partie reçoivent la même valeur.
-
-Sans hasard, le livre montre que ça semble marcher, sur deux plateaux qu'il a choisis : après 3 000 parties, l'agent joue encore en six coups des plateaux qui en demandent deux ; après 6 000, il les joue en deux (fig. 26.23 à 26.26). Deux plateaux ne font pas une preuve : le 🔮 26.16 et le 🔬 26.18 te font vérifier si c'est vrai des 506 plateaux non gagnants.
-
-> ⚠️ **Le livre, corrigé — le L-learning a un nom** — Le L-learning est un cas particulier d'une méthode connue, le contrôle de **Monte-Carlo** : on attend la fin de l'épisode et on donne à chaque coup le retour réellement obtenu. Avec un learning rate $\alpha = 1$ (on remplace au lieu de faire la moyenne), il hérite de tous les défauts du hasard. Le livre dit qu'il n'existe pas dans la littérature : son nom, non ; son principe, si.
+Le premier algorithme du chapitre est volontairement naïf ; on l'appelle **L-learning**, « L » pour *lousy*, médiocre. Il garde une **table L** : une ligne par plateau, une colonne par tuile à retourner, toutes les valeurs à 0. Pendant une partie, l'agent joue dans chaque état l'action de plus grande valeur (au hasard entre les ex æquo). Toutes les récompenses valent 0, sauf celle du coup gagnant, d'autant plus grande que la partie est courte. À la fin de la partie, chaque coup joué reçoit le total des récompenses qui l'ont suivi, qui **remplace** la valeur de sa case. C'est un cas particulier d'une méthode connue, le contrôle de **Monte-Carlo** (attendre la fin de l'épisode et donner à chaque coup le retour réellement obtenu), avec un learning rate $\alpha = 1$ : on remplace au lieu de faire la moyenne. Sans hasard, il semble apprendre ; le 🔮 26.16 et le 🔬 26.18 te font vérifier si c'est vrai des 506 plateaux non gagnants.
 
 ### 26.5.1 · L'imprévu ⏩
 
-Ajoutons du hasard : de temps en temps, un gros camion passe, la table tremble, et une ou plusieurs tuiles se retournent seules (p. 1505-1509). Le L-learning s'effondre. Le livre suit un plateau dont la meilleure case vaut 0,6 : joué au mieux, il est gagné en deux coups, et la case reçoit 0,7. Mais si le camion retourne une tuile juste après, la partie dure cinq coups, et la case reçoit 0,44, qui **efface** la bonne valeur ; deux autres cases du même état valent maintenant plus, et l'agent oublie son meilleur coup jusqu'à ce qu'un autre hasard le répare (fig. 26.27 et 26.28). Une seule malchance suffit à défaire ce que des centaines de parties avaient appris.
+Ajoutons du hasard : de temps en temps, un gros camion passe, la table tremble, et une tuile se retourne seule. Une case qui valait la valeur d'une victoire en deux coups reçoit, après une partie que le camion a rallongée, la valeur d'une victoire en cinq coups, qui **efface** la bonne ; une autre case du même état vaut alors davantage, et l'agent oublie son meilleur coup jusqu'à ce qu'un autre hasard le répare. Une seule malchance suffit à défaire ce que des centaines de parties avaient appris.
 
-Le remède tient en une idée : au lieu de remplacer, faire la **moyenne**. Une case qui a vu cent bonnes parties et une mauvaise doit rester proche de la bonne valeur ; c'est le rôle du learning rate $\alpha$ (§26.6.1).
+Le remède tient en une idée : au lieu de remplacer, faire la **moyenne**. Une case qui a vu cent bonnes parties et une mauvaise doit rester proche de la bonne valeur ; c'est le rôle du learning rate $\alpha$ (§26.6.1), et la manipulation α du notebook te le montre.
 
 ## 26.6 · Le Q-learning
 
-Le **Q-learning** (« Q » pour *quality*, la qualité d'une action dans un état ; C. Watkins, 1989) garde une **table Q** de même forme que la table L, mais change trois choses : la façon de calculer la nouvelle valeur, la façon de la combiner avec l'ancienne, et la politique (p. 1509-1510). Surtout, il met à jour la table **après chaque pas**, sans attendre la fin de l'épisode : il marche donc aussi pour des tâches très longues ou sans fin. Le livre change aussi les récompenses : au lieu de 0 partout sauf à la fin, l'environnement rendrait après chaque action une récompense qui estime sa qualité (p. 1510), sans jamais dire laquelle ses expériences utilisent.
+Le **Q-learning** (« Q » pour *quality*, la qualité d'une action dans un état ; C. Watkins, 1989) garde une **table Q** de même forme que la table L, mais change trois choses : la façon de calculer la nouvelle valeur, la façon de la combiner avec l'ancienne, et la politique. Surtout, il met à jour la table **après chaque pas**, sans attendre la fin de l'épisode : il marche donc aussi pour des tâches très longues ou sans fin.
 
 ### 26.6.1 · Les valeurs Q et leur mise à jour ⏩
 
-$Q(s, a)$ estime le retour qu'on obtiendra en jouant $a$ dans $s$, puis en jouant au mieux ensuite. Pour estimer cette suite sans l'attendre, le Q-learning regarde l'état suivant $s'$ dans sa propre table : la meilleure valeur de cette ligne, $\max_{a'} Q(s', a')$, résume tout ce qui viendra. La **cible** de la mise à jour est donc
+$Q(s, a)$ estime le retour qu'on obtiendra en jouant $a$ dans $s$, puis en jouant au mieux ensuite. Pour estimer cette suite sans l'attendre, le Q-learning regarde l'état suivant $s'$ dans sa propre table.
+
+> ✋ **Arrête-toi — quelle valeur de s′ ?** — L'agent arrive dans $s'$, dont la ligne vaut $(0{,}2 ; 0{,}7 ; 0{,}4)$, et sa politique exploratoire jouera peut-être l'action 0 au pas suivant. Quel nombre de cette ligne résume le mieux « tout ce qui viendra, en jouant au mieux » ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> 0,7, le maximum de la ligne : $Q$ suppose qu'on jouera au mieux ensuite, quelle que soit l'action que l'exploration tirera vraiment.
+>
+> </details>
+
+La meilleure valeur de la ligne de $s'$, $\max_{a'} Q(s', a')$, résume tout ce qui viendra. La **cible** de la mise à jour est donc
 
 $$y = r + \gamma \max_{a'} Q(s', a'),$$
 
-ce qu'on gagne tout de suite plus la valeur actualisée de la suite. Le livre compare cela à un compte en banque (p. 1511) : connaître ce qu'on dépose aujourd'hui et ce qui arrivera d'ici la fin du mois, c'est déjà connaître le solde de fin de mois. On appelle **amorçage** (*bootstrapping*) cette façon d'estimer une valeur à partir d'une autre estimation.
+ce qu'on gagne tout de suite plus la valeur actualisée de la suite : connaître ce qu'on dépose aujourd'hui sur un compte et ce qu'il vaudra d'ici la fin du mois, c'est déjà connaître le solde de fin de mois. On appelle **amorçage** (*bootstrapping*) cette façon d'estimer une valeur à partir d'une autre estimation.
 
 Puis on **mélange** la cible avec l'ancienne valeur, dans la proportion $\alpha$, le **learning rate** (le pas de la mise à jour) :
 
@@ -191,19 +229,39 @@ $$Q(s, a) \leftarrow (1 - \alpha)\, Q(s, a) + \alpha\, y = Q(s, a) + \alpha\, \d
 
 $\delta$ est l'**erreur TD** (erreur de différence temporelle, *temporal-difference error*) : l'écart entre ce que la table prévoyait et ce qu'elle apprend en un pas. C'est exactement la mise à jour incrémentale du bandit (ch. 11), avec la cible $y$ au lieu d'un gain observé : `incremental_update(Q[s, a], y, alpha)`. Avec $\alpha = 0$, rien ne change ; avec $\alpha = 1$, on remplace, comme le L-learning.
 
-Exemple, avec des nombres à nous : $Q(s, a) = 0{,}4$, $r = 0{,}1$, $\gamma = 0{,}8$, et la ligne de $s'$ a pour maximum 0,5. La cible vaut $0{,}1 + 0{,}8 \times 0{,}5 = 0{,}5$, l'erreur $\delta = 0{,}1$ ; avec $\alpha = 0{,}5$, la case devient $0{,}45$.
+Exemple, avec les nombres de la figure : $Q(s, a_1) = 0{,}4$, $r = 0{,}1$, $\gamma = 0{,}8$, et la ligne de $s'$ a pour maximum 0,5, dans la colonne $a_2$. La cible vaut $0{,}1 + 0{,}8 \times 0{,}5 = 0{,}5$, l'erreur $\delta = 0{,}1$ ; avec $\alpha = 0{,}5$, la case devient $0{,}45$.
 
-![Une mise à jour du Q-learning : la ligne de s, la ligne de s', la cible](figures/mise_a_jour_q.png)
+![Une mise à jour du Q-learning : dans la ligne de s, la case de l'action jouée a1 vaut 0,4 ; dans la ligne de s', le maximum 0,5 est en a2 ; la cible vaut 0,1 + 0,8 × 0,5 = 0,5 et la case devient 0,45](figures/mise_a_jour_q.png)
 
-> 🧮 **Rappel maths — état terminal ou épisode coupé** — Si $s'$ est **terminal** (la partie est finie), il n'y a pas de suite : la cible est $y = r$, sans le terme $\gamma \max_{a'} Q(s', a')$, quelle que soit la ligne de $s'$ dans la table. Si l'épisode a seulement été **coupé** (une limite de temps, le `truncated` de Gymnasium), l'état $s'$ avait encore un avenir : on garde l'amorçage. Confondre les deux est une erreur classique (🐛 26.24) : un agent qui traite la limite de temps comme une fin apprend que le dernier état ne vaut rien.
+*À regarder : les deux cases colorées ne sont pas dans la même colonne. Le max de $s'$ n'a rien à voir avec l'action qu'on vient de jouer : seule la case de $(s, a_1)$ change.*
 
-> ⚠️ **Le livre, corrigé — α proche de 1** — Le livre conseille un $\alpha$ « proche de 1 », 0,9 ou même 0,99 (p. 1513), et l'utilise dans toutes ses expériences ($\alpha = 0{,}95$). Avec un tel $\alpha$, chaque mise à jour remplace presque la valeur : on retrouve le défaut du L-learning dès que l'environnement est stochastique. Dans un environnement aléatoire, on prend un $\alpha$ petit (autour de 0,1) ou qui décroît au fil des visites ; les preuves de convergence du Q-learning supposent que $\sum_t \alpha_t$ diverge et que $\sum_t \alpha_t^2$ converge (comme $\alpha = 1/n(s, a)$, où $n(s, a)$ compte les visites de la case). Un $\alpha$ proche de 1 ne convient qu'à un environnement presque déterministe ; 🔬 26.27 mesure à partir de quel niveau de hasard il décroche.
+> ✋ **Arrête-toi — coupé ou fini ?** — Un épisode de CartPole est coupé par la limite de 500 pas alors que le bâton tient encore. Dans la cible du dernier pas, garde-t-on le terme $\gamma \max_{a'} Q(s', a')$ ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Oui : l'épisode est coupé (`truncated`), pas fini ; l'état $s'$ avait encore un avenir. On ne retire ce terme que si $s'$ est terminal (`terminated`).
+>
+> </details>
+
+> 🧮 **Rappel maths — état terminal ou épisode coupé** — Si $s'$ est **terminal** (la partie est finie), il n'y a pas de suite : la cible est $y = r$, sans le terme $\gamma \max_{a'} Q(s', a')$, quelle que soit la ligne de $s'$ dans la table. Si l'épisode a seulement été **coupé** (une limite de temps, le `truncated` de Gymnasium), on garde l'amorçage. Confondre les deux est une erreur classique (🐛 26.24) : un agent qui traite la limite de temps comme une fin apprend que le dernier état ne vaut rien.
+
+> ⚠️ **Piège classique — α proche de 1** — Un $\alpha$ « proche de 1 », 0,9 ou 0,95, remplace presque la valeur à chaque mise à jour : on retrouve le défaut du L-learning dès que l'environnement est stochastique. Dans un environnement aléatoire, on prend un $\alpha$ petit (autour de 0,1) ou qui décroît au fil des visites ; les preuves de convergence du Q-learning supposent que $\sum_t \alpha_t$ diverge et que $\sum_t \alpha_t^2$ converge (comme $\alpha = 1/n(s, a)$, où $n(s, a)$ compte les visites de la case). Un $\alpha$ proche de 1 ne convient qu'à un environnement presque déterministe ; 🔬 26.27 mesure à partir de quel niveau de hasard il décroche.
 
 ### 26.6.2 · La politique du Q-learning ⏩
 
-Une politique purement **gloutonne** (*greedy*), qui joue toujours la meilleure action connue, n'explore jamais : une action sous-estimée au début ne sera plus jamais essayée. Deux politiques standard mêlent exploration et exploitation (p. 1514-1517).
+Une politique purement **gloutonne** (*greedy*), qui joue toujours la meilleure action connue, n'explore jamais : une action sous-estimée au début ne sera plus jamais essayée. Deux politiques standard mêlent exploration et exploitation.
 
-**ε-greedy.** Avec la probabilité $1 - \varepsilon$, on joue l'action de plus grande valeur ; avec la probabilité $\varepsilon$, on joue une action tirée au hasard **parmi toutes** les actions. Avec $|\mathcal{A}|$ actions, l'action gloutonne est donc jouée avec la probabilité $1 - \varepsilon + \frac{\varepsilon}{|\mathcal{A}|}$, et chacune des autres avec $\frac{\varepsilon}{|\mathcal{A}|}$. Ta fonction `epsilon_greedy_action` du ch. 11 fait exactement cela, et départage les ex æquo au hasard. On fait souvent **décroître** $\varepsilon$ : beaucoup d'exploration au début, presque plus à la fin.
+> ✋ **Arrête-toi — la part de l'action gloutonne** — Quatre actions, ε-greedy avec $\varepsilon = 0{,}4$ : avec quelle probabilité l'agent joue-t-il sa meilleure action ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> $0{,}6 + 0{,}4/4 = 0{,}7$ : l'exploration tire parmi **toutes** les actions, la meilleure comprise.
+>
+> </details>
+
+**ε-greedy.** Avec la probabilité $1 - \varepsilon$, on joue l'action de plus grande valeur ; avec la probabilité $\varepsilon$, on joue une action tirée au hasard **parmi toutes** les actions. Avec $|\mathcal{A}|$ actions, l'action gloutonne est donc jouée avec la probabilité $1 - \varepsilon + \frac{\varepsilon}{|\mathcal{A}|}$, et chacune des autres avec $\frac{\varepsilon}{|\mathcal{A}|}$. Ta fonction `epsilon_greedy_action` du ch. 11 fait exactement cela, et départage les ex æquo au hasard. On fait souvent **décroître** $\varepsilon$ : beaucoup d'exploration au début, presque plus à la fin (DQN passe de 1 à 0,1 sur son premier million d'images).
 
 **Softmax** (ou politique de **Boltzmann**). Chaque action est tirée avec une probabilité qui croît avec sa valeur :
 
@@ -211,15 +269,15 @@ $$\pi(a \mid s) = \frac{e^{Q(s, a)/\tau}}{\sum_b e^{Q(s, b)/\tau}},$$
 
 où la **température** $\tau > 0$ règle l'exploration : grande, presque uniforme ; petite, presque gloutonne. C'est la softmax du ch. 17 ; on soustrait le maximum des $Q/\tau$ avant l'exponentielle pour éviter les dépassements. Contrairement à ε-greedy, softmax explore surtout les **bonnes** actions : une action très mauvaise n'est presque jamais tirée.
 
-![ε-greedy et softmax pour une même ligne de la table](figures/politiques.png)
+![ε-greedy et softmax pour une même ligne de cinq actions : ε-greedy donne la même petite probabilité aux quatre actions non gloutonnes, softmax suit les valeurs, et devient presque gloutonne quand τ baisse](figures/politiques.png)
 
-> ⚠️ **Le livre, corrigé — ε-greedy et softmax** — Pour le livre, ε-greedy explore en tirant une action parmi les **autres** actions que la meilleure, avec un $\varepsilon$ « de 0,01 ou moins » (p. 1515) ; la définition standard tire parmi **toutes** les actions (✏️ 26.5 calcule l'écart entre les deux), et $\varepsilon = 0{,}1$ est courant (le livre l'utilise d'ailleurs). Ce qu'il appelle softmax consiste à diviser les valeurs par leur somme, $Q / \sum Q$ (p. 1516) : ce n'est pas une softmax, et cela ne marche ni pour une ligne de zéros (le début de tout apprentissage), ni pour des valeurs négatives. La vraie softmax passe par l'exponentielle et une température. Le livre présente enfin « ε-soft » comme une variante presque identique d'ε-greedy, sans dire en quoi elle diffère : c'est la famille des politiques qui donnent à chaque action au moins la probabilité $\varepsilon / |\mathcal{A}|$, dont ε-greedy fait partie.
+*À regarder : sous ε-greedy, la pire action ($a_2$) est tirée aussi souvent que la deuxième meilleure ; sous softmax, elle ne l'est presque jamais.*
 
-> 🕰️ **Mise à jour (2026) — ε-greedy et softmax standard** — **Le livre :** ε-greedy parmi les autres actions, « softmax » par normalisation. · **Aujourd'hui :** les définitions de Sutton et Barto, données ci-dessus, sont celles de toutes les bibliothèques ; on y ajoute souvent un $\varepsilon$ qui décroît (de 1 à 0,1 sur le premier million d'images dans DQN ; de 1 à 0,05 sur les premiers 10 % de l'entraînement par défaut dans Stable-Baselines3). · **Faut-il quand même l'apprendre ?** Oui, avec les définitions standard ; la version du livre ne se trouve nulle part ailleurs. · *Source :* R. S. Sutton et A. G. Barto, *Reinforcement Learning: An Introduction*, 2ᵉ éd., MIT Press, 2018, §2.2 et §5.4 (ε-greedy, ε-soft), [incompleteideas.net/book/the-book-2nd.html](http://incompleteideas.net/book/the-book-2nd.html) ; la softmax à température $e^{Q/\tau}$ est celle du §2.3 de la 1ʳᵉ édition (1998), la 2ᵉ la donne sur des préférences (§2.8).
+> ⚠️ **Piège classique — ε-greedy et softmax** — Deux variantes circulent et ne sont pas les définitions standard. Une ε-greedy qui explore « parmi les **autres** actions que la meilleure » : la standard tire parmi **toutes** (✏️ 26.5 calcule l'écart), et $\varepsilon = 0{,}1$ est courant, pas « 0,01 ou moins ». Une « softmax » qui divise les valeurs par leur somme, $Q / \sum Q$ : ce n'est pas une softmax, et elle ne marche ni pour une ligne de zéros (le début de tout apprentissage), ni pour des valeurs négatives ; la vraie passe par l'exponentielle et une température. Enfin, « ε-soft » n'est pas une variante d'ε-greedy mais la famille des politiques qui donnent à chaque action au moins $\varepsilon / |\mathcal{A}|$, dont ε-greedy fait partie (Sutton et Barto, §5.4).
 
 ### 26.6.3 · Tout assembler ⏩
 
-Un pas du Q-learning, dans l'ordre (p. 1518-1519) :
+Un pas du Q-learning, dans l'ordre :
 1. dans l'état $s$, choisir une action $a$ avec la politique (ε-greedy ou softmax) ;
 2. la jouer, recevoir $r$ et $s'$ (et savoir si $s'$ est terminal) ;
 3. calculer la cible $y = r + \gamma \max_{a'} Q(s', a')$ (ou $y = r$ si $s'$ est terminal) ;
@@ -230,83 +288,111 @@ $\alpha$, $\gamma$ et $\varepsilon$ se règlent par l'expérience : ils dépende
 
 ### 26.6.4 · L'éléphant dans la pièce ⏩
 
-Tout cela suppose que les valeurs de l'état suivant soient justes. D'où viendraient-elles, puisque la table part de zéros (p. 1519-1521) ? La réponse du livre : on ne s'en préoccupe pas. Au début, l'agent joue presque au hasard ; si les récompenses sont nulles sauf à la victoire, toutes les cibles valent 0. Puis une victoire arrive par chance : la dernière action reçoit une valeur positive. La prochaine fois qu'une action mène à l'état qui précède la victoire, sa cible contient cette valeur, multipliée par $\gamma$ : l'information **remonte** la chaîne des états, un pas par épisode (✏️ 26.6). Grâce à l'exploration, chaque case finit par être visitée assez souvent, et la table **converge** vers les bonnes valeurs.
+Tout cela suppose que les valeurs de l'état suivant soient justes. D'où viendraient-elles, puisque la table part de zéros ? On ne s'en préoccupe pas. Au début, l'agent joue presque au hasard ; si les récompenses sont nulles sauf à la victoire, toutes les cibles valent 0. Puis une victoire arrive : la dernière action reçoit une valeur positive. La prochaine fois qu'une action mène à l'état qui précède la victoire, sa cible contient cette valeur, multipliée par $\gamma$ : l'information **remonte** la chaîne des états.
+
+> ✋ **Arrête-toi — jusqu'où remonte la valeur ?** — Avant de regarder l'animation : avec $\gamma = 0{,}5$, une case située sept pas avant la dernière case avant le but recevra-t-elle plus ou moins de 1 % de la valeur du but ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Moins : $0{,}5^7 \approx 0{,}008$, soit 0,8 %. Avec $\gamma = 0{,}5$, l'horizon effectif est de $1/(1 - 0{,}5) = 2$ pas.
+>
+> </details>
+
+![Un couloir de huit cases et un but à droite ; l'agent va droit au but à chaque épisode et la table, partie de zéros, se remplit d'une case par épisode en partant du but : 1, puis 0,8, 0,64… avec γ = 0,8, jusqu'à 0,21 au départ ; 1, 0,5, 0,25… avec γ = 0,5, et presque rien au départ](figures/anim_remontee_q.gif)
+
+*Suis le cadre orange : à chaque épisode, une seule case de plus reçoit sa valeur, celle qui précède la dernière case connue ; la couleur pâlit d'un facteur γ à chaque pas, bien plus vite en bas (γ = 0,5). — [version fixe](figures/anim_remontee_q.png)*
+
+Dans ce couloir, l'agent va droit au but et chaque pas est mis à jour dans l'ordre : la valeur remonte d'**un pas par épisode** (✏️ 26.6). Un agent qui explore remonte plus vite, s'il repasse dans un état dont le suivant vient de recevoir une valeur. Grâce à l'exploration, chaque case finit par être visitée assez souvent, et la table **converge** vers les bonnes valeurs ; les preuves (C. Watkins et P. Dayan, 1992) demandent que chaque case soit visitée une infinité de fois et un $\alpha$ qui décroît, et la convergence est asymptotique, pas monotone : avec un $\alpha$ constant et du hasard, les valeurs fluctuent autour des bonnes.
 
 > 🧮 **Rappel maths — l'équation de Bellman** — Les « bonnes valeurs » ont un nom : $Q^*(s, a)$, le meilleur retour moyen qu'on puisse espérer en jouant $a$ dans $s$. Elles vérifient l'**équation d'optimalité de Bellman** :
 > $$Q^*(s, a) = \sum_{s'} P(s' \mid s, a)\,\Big[r(s, a, s') + \gamma \max_{a'} Q^*(s', a')\Big],$$
 > où la somme est une **espérance** sur les états suivants possibles (0B, ch. 2), et où le terme $\max$ vaut 0 quand $s'$ est terminal. La cible du Q-learning est un échantillon de cette espérance : au lieu de connaître $P$, on observe une seule transition, et le taux $\alpha$ fait la moyenne de ces échantillons au fil des visites. Quand on **connaît** $P$, on peut résoudre l'équation directement, en répétant la mise à jour de Bellman sur toute la table jusqu'à ce qu'elle ne bouge plus : c'est l'**itération sur les valeurs** (*value iteration*, 🔨 26.26), la référence exacte des exercices. ∂ 26.8 montre que $Q^*$ est le point fixe de cette mise à jour.
 
-> ⚠️ **Le livre, corrigé — la convergence** — Le livre affirme que la table s'améliore « graduellement » à coup sûr (p. 1520). Les preuves (C. Watkins et P. Dayan, 1992) demandent que chaque case soit visitée une infinité de fois, et un $\alpha$ qui décroît ; la convergence est asymptotique, pas monotone. Avec un $\alpha$ constant de 0,95 et un camion qui passe, les valeurs ne se stabilisent jamais tout à fait : elles fluctuent autour des bonnes.
-
 Le Q-learning répond ainsi aux deux difficultés du §26.3.5 : l'attribution du crédit, par la remontée des valeurs, et l'exploration, par sa politique.
 
 ### 26.6.5 · Le Q-learning en action ⏩
 
-Le livre entraîne le Q-learning sur Flippers avec camion : à chaque coup, une chance sur dix qu'une tuile au hasard se retourne ; $\alpha = 0{,}95$, $\gamma = 0{,}2$, ε-greedy avec $\varepsilon = 0{,}1$ ; parties coupées à 100 coups ; chacun des 512 plateaux joué 10 fois pour mesurer (p. 1521-1531). Après 300 parties d'entraînement, les parties durent jusqu'à 36 coups ; après 3 000, jusqu'à 20, la plupart dix ou moins ; après 6 000, jusqu'à 18, et l'agent joue au minimum de coups des plateaux qu'il jouait en huit. Les valeurs de la table se répartissent en bandes, et beaucoup de cases restent à 0.
-
-> ⚠️ **Le livre, corrigé — Flippers en chiffres** — Le livre dit que la plupart des plateaux se gagnent en 3 ou 4 coups (p. 1521). C'est vrai de justesse, et la répartition n'est pas celle qu'on imagine : le 🔬 26.17 te la fait calculer sur les 512 plateaux. Il justifie $\gamma = 0{,}2$ par « 20 % de confiance que l'avenir se répète » ; même dans sa propre logique, une tuile retournée une fois sur dix laisserait 90 % de pas sans surprise. Enfin, ses figures montrent des valeurs Q jusqu'à environ 1,85 : si les récompenses restent d'au plus 1, comme au L-learning, avec $\gamma = 0{,}2$ aucune valeur ne peut dépasser $\frac{1}{1-0{,}2} = 1{,}25$ (🧮 du §26.3.7) ; la récompense réellement utilisée dans ces expériences n'est pas donnée.
+Sur Flippers avec camion (une chance sur dix, à chaque coup, qu'une tuile au hasard se retourne), un Q-learning à $\alpha = 0{,}95$, $\gamma = 0{,}2$ et $\varepsilon = 0{,}1$ raccourcit ses parties au fil de l'entraînement : après quelques milliers de parties, la plupart des plateaux se jouent en une dizaine de coups ou moins, mais pas encore au minimum, et beaucoup de cases restent à 0. Tu refais cette expérience (🔬 26.25), puis tu balaies $\alpha$, $\gamma$ et $\varepsilon$ pour voir lesquels de ces trois réglages étaient mauvais (🔬 26.27).
 
 ## 26.7 · SARSA ⏩
 
-Le Q-learning met à jour $Q(s, a)$ comme si l'action suivante allait être la meilleure de $s'$. Or la politique ε-greedy jouera parfois une autre action. **SARSA** (pour *State, Action, Reward, State, Action* : le quadruplet du L-learning plus l'action suivante ; G. Rummery et M. Niranjan, 1994 ; le nom vient de R. Sutton, 1996) choisit l'action suivante $a'$ **avant** la mise à jour, s'en sert, puis la joue vraiment au pas suivant (p. 1532-1535) :
+Le Q-learning met à jour $Q(s, a)$ comme si l'action suivante allait être la meilleure de $s'$. Or la politique ε-greedy jouera parfois une autre action. **SARSA** (pour *State, Action, Reward, State, Action* ; G. Rummery et M. Niranjan, 1994 ; le nom vient de R. Sutton, 1996) choisit l'action suivante $a'$ **avant** la mise à jour, s'en sert, puis la joue vraiment au pas suivant.
+
+> ✋ **Arrête-toi — la cible de SARSA** — Même transition pour les deux algorithmes, mais l'exploration a tiré dans $s'$ la **pire** action de sa ligne. La cible de SARSA est-elle plus haute, plus basse ou égale à celle du Q-learning ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Plus basse (ou égale si toute la ligne vaut la même chose) : SARSA met $Q(s', a')$ de l'action tirée, le Q-learning le maximum de la ligne.
+>
+> </details>
 
 $$Q(s, a) \leftarrow Q(s, a) + \alpha\,\big[r + \gamma\, Q(s', a') - Q(s, a)\big].$$
 
 La seule différence avec le Q-learning est $Q(s', a')$ au lieu de $\max_{a'} Q(s', a')$. Quand $a'$ est l'action gloutonne, les deux mises à jour sont identiques.
 
-> ⚠️ **Le livre, corrigé — un « défaut » du Q-learning ?** — Le livre présente le max du Q-learning comme un défaut, une « erreur » que SARSA corrigerait, avec un meilleur regard vers l'avant (p. 1532 et 1546). Ce sont deux objectifs différents, et chacun est juste pour le sien. Le Q-learning est **off-policy** : il apprend $Q^*$, la valeur de la politique gloutonne optimale, quelle que soit la politique exploratoire qui produit les données. SARSA est **on-policy** : il apprend la valeur de la politique qu'il suit, exploration comprise. Les deux regardent un seul pas en avant. Quand l'exploration coûte cher, SARSA apprend un chemin plus prudent, qui tient compte de ses propres faux pas ; le Q-learning apprend le chemin optimal, qui n'est le meilleur qu'une fois l'exploration arrêtée (🔮 26.28 et 🔬 26.29, au bord d'une falaise).
+Ce ne sont pas deux versions, dont l'une corrigerait l'autre, mais deux objectifs. Le Q-learning est **off-policy** : il apprend $Q^*$, la valeur de la politique gloutonne optimale, quelle que soit la politique exploratoire qui produit les données. SARSA est **on-policy** : il apprend la valeur de la politique qu'il suit, exploration comprise. Les deux regardent un seul pas en avant. Quand l'exploration coûte cher, SARSA apprend un chemin plus prudent, qui tient compte de ses propres faux pas ; le Q-learning apprend le chemin optimal, qui n'est le meilleur qu'une fois l'exploration arrêtée (🔮 26.28 et 🔬 26.29, au bord d'une falaise).
+
+<details>
+<summary>À ouvrir après le 🔮 26.28 : la falaise en images</summary>
+
+![CliffWalking, une grille de 4 sur 12 dont la rangée du bas est une falaise entre le départ et l'arrivée ; toutes les 50 parties, le chemin glouton de SARSA (bleu, trait plein) et celui du Q-learning (orange, tireté) : le Q-learning longe la falaise dès la partie 100, SARSA monte jusqu'à la rangée du haut ; en 500 parties, le Q-learning tombe 194 fois, SARSA 53](figures/anim_falaise.gif)
+
+*Compare les deux compteurs de chutes : le chemin du Q-learning est le plus court, mais c'est en le suivant avec $\varepsilon = 0{,}1$ qu'il tombe le plus souvent. — [version fixe](figures/anim_falaise.png)*
+
+</details>
 
 ### 26.7.1 · SARSA en action
 
-Avec les mêmes réglages, SARSA joue après 3 000 parties des parties plus courtes que le Q-learning, et après 6 000, des parties de 14 coups au plus, beaucoup en 3 ou 4 (p. 1535-1543).
+Sur Flippers, avec les mêmes réglages, SARSA raccourcit ses parties au moins aussi vite que le Q-learning.
 
 ### 26.7.2 · Comparer Q-learning et SARSA
 
-Le livre entraîne les deux jusqu'à 100 000 parties : la longueur moyenne d'une partie se stabilise vers 3,2 coups pour le Q-learning et 2,8 pour SARSA, dont les valeurs moyennes et la part de cases non nulles restent un peu plus basses (fig. 26.58 à 26.60, p. 1545-1547). Il en conclut que SARSA est meilleur.
-
-> ⚠️ **Le livre, corrigé — les chiffres de la comparaison** — Plusieurs nombres du livre ne s'accordent pas : la plus longue partie de SARSA après 3 000 parties vaut 11 dans le texte et 15 sur la figure, puis 12 ou 11 selon qu'on lit le texte ou la légende de la comparaison. Les courbes de la figure 26.58 se croisent au début (vers 3 000 parties, le Q-learning est devant), et l'écart final est d'environ un tiers de coup, pas « presque un demi ». Surtout, les parties de mesure sont jouées avec le camion (p. 1522), et rien n'indique que l'exploration y était coupée : si elle ne l'était pas, on compare ce que chaque agent obtient **en explorant**, le terrain de SARSA. Une table de SARSA a des valeurs plus basses parce que sa cible utilise l'action tirée au lieu du maximum (le maximum du Q-learning a même tendance à surestimer), pas parce qu'il visiterait moins de cases.
+Après de longs entraînements, les deux finissent proches. Pour conclure qu'un algorithme est meilleur, il faut dire ce qu'on mesure : le retour **pendant** l'entraînement (exploration comprise, le terrain de SARSA) ou celui de la politique **gloutonne**, sans exploration (le terrain du Q-learning) ; et le mesurer sur plusieurs graines (🔬 26.29). Une table de SARSA a des valeurs plus basses parce que sa cible utilise l'action tirée au lieu du maximum (le maximum du Q-learning a même tendance à surestimer) : on compare des politiques sur leurs retours, pas des tables.
 
 ## 26.8 · La vue d'ensemble ⏩
 
-Vu de loin, le RL n'est qu'un échange de nombres : deux listes entrent (l'état, les actions possibles), un nombre sort (l'action), puis reviennent un nombre (la récompense) et deux nouvelles listes. L'agent n'a besoin ni des règles ni même de savoir qu'il joue (p. 1548-1549). Mais la table grandit vite : $2^9 = 512$ lignes et 9 colonnes pour Flippers ; au morpion, chaque case peut être vide, une croix ou un rond, ce qui fait au plus $3^9$ codages de plateau, dont seulement 5 478 réellement atteignables en jouant ; le morpion 4 × 4 compte déjà $3^{16}$ codages, et le go 19 × 19 un nombre de codages astronomique (✏️ 26.2 et 🧮 26.9 les comptent).
+Vu de loin, le RL n'est qu'un échange de nombres : l'agent n'a besoin ni des règles ni même de savoir qu'il joue. Mais la table grandit vite : $2^9 = 512$ lignes et 9 colonnes pour Flippers ; au morpion, chaque case peut être vide, une croix ou un rond, ce qui fait au plus $3^9$ codages de plateau, dont seulement 5 478 réellement atteignables en jouant ; le morpion 4 × 4 compte déjà $3^{16}$ codages, et le go 19 × 19 un nombre de codages astronomique (✏️ 26.2 et 🧮 26.9 les comptent).
 
-> ⚠️ **Le livre, corrigé — des tables mal comptées** — Pour le morpion 4 × 4, le livre compte 43 millions de lignes et 9 colonnes, « un peu moins de 390 millions de cases » (p. 1548) : un plateau de 16 cases a 16 actions, soit 16 colonnes. Il écrit aussi que le morpion 13 × 13 a autant d'états que d'atomes dans « un milliard d'univers » : $3^{169} \approx 4 \times 10^{80}$, soit quelques univers seulement (environ $10^{80}$ atomes chacun). L'ordre de grandeur général reste juste : ces tables sont impossibles à remplir.
-
-La solution : ne plus ranger les valeurs dans une table, mais les **calculer** avec une fonction apprise, un réseau de neurones qui reçoit l'état et rend une valeur par action. C'est le **deep RL**. Le premier succès marquant est le DQN (*Deep Q-Network*) de DeepMind, qui a appris des dizaines de jeux Atari à partir des pixels de l'écran (V. Mnih et coll., 2013 puis 2015 ; 📄 26.12).
-
-> ⚠️ **Le livre, corrigé — ce que rend un DQN, et AlphaGo** — Le livre décrit un réseau qui rendrait « un numéro de coup et sa valeur Q » (p. 1549) : un DQN rend un **vecteur** de valeurs, une par action, et l'agent prend le maximum. Il ajoute qu'AlphaGo utilisait « cette stratégie de base » : AlphaGo n'approchait aucune table Q ; il combinait un réseau de politique, un réseau de valeur et une recherche arborescente de Monte-Carlo (MCTS).
+La solution : ne plus ranger les valeurs dans une table, mais les **calculer** avec une fonction apprise, un réseau de neurones qui reçoit l'état et rend un **vecteur** de valeurs, une par action ; l'agent prend le maximum. C'est le **deep RL**. Le premier succès marquant est le DQN (*Deep Q-Network*) de DeepMind, qui a appris des dizaines de jeux Atari à partir des pixels de l'écran (V. Mnih et coll., 2013 puis 2015 ; 📄 26.12). Un état continu, comme les quatre nombres de CartPole, peut aussi se **découper** en intervalles pour tenir dans une table (📦 26.36) : c'est le défi du chapitre (🏆 26.38).
 
 ## 26.9 · Le rejeu d'expérience ⏩
 
-Un agent peut tourner en rond, ou oublier une bonne stratégie qu'il n'a pas jouée depuis longtemps. Le livre compare le remède à un musicien qui reprend son instrument après des années et refait ses vieux exercices (p. 1550-1551) : le **rejeu d'expérience** (*experience replay*). Dans sa version, on enregistre des suites d'états et d'actions, et quand l'entraînement retombe sur l'état de départ de l'une d'elles, on débranche l'environnement et on fait rejouer la suite enregistrée à l'agent.
+Un agent peut tourner en rond, ou oublier une bonne stratégie qu'il n'a pas jouée depuis longtemps, comme un musicien qui reprend son instrument après des années et refait ses vieux exercices. Le remède est le **rejeu d'expérience** (*experience replay*) : réapprendre sur des transitions déjà vécues.
 
-> 🕰️ **Mise à jour (2026) — la mémoire de rejeu de DQN** — **Le livre :** un mécanisme de séquences rejouées depuis leur état de départ, qui donnerait à chaque action rejouée un petit coup de pouce (p. 1551) ; en fait, une mise à jour rejouée peut aussi bien baisser une valeur. · **Aujourd'hui :** l'idée de rejouer l'expérience vient de L.-J. Lin (1992), qui rejouait des épisodes entiers à rebours, assez proche du livre ; le rejeu standard, celui de DQN (2013-2015), garde dans une **mémoire de rejeu** (*replay buffer*) les dernières transitions $(s, a, r, s', \text{fin})$, jusqu'à une capacité fixe (la plus ancienne est effacée), et apprend sur des mini-batches **tirés au hasard** dans cette mémoire : chaque transition sert plusieurs fois, et des transitions qui se suivent, très corrélées, ne se retrouvent plus côte à côte dans un mini-batch. Des variantes tirent plus souvent les transitions où l'erreur $\delta$ est grande (rejeu prioritaire, T. Schaul et coll., 2016). La version de 2015 de DQN (*Nature*) ajoute un **réseau cible**, une copie figée du réseau qu'on recopie de temps en temps, pour calculer les cibles. · **Faut-il quand même l'apprendre ?** Oui : tu écris une mémoire de rejeu dans `rl.py` (🔨 26.31), et elle resservira au DQN du bonus B8. · *Sources :* V. Mnih et coll., « Human-level control through deep reinforcement learning », *Nature* 518, 2015, [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236) ; T. Schaul et coll., « Prioritized Experience Replay », ICLR 2016, [arXiv:1511.05952](https://arxiv.org/abs/1511.05952).
+> 🕰️ **Mise à jour (2026) — la mémoire de rejeu de DQN** — **En 2018 :** on rejouait des séquences entières depuis leur état de départ. · **Aujourd'hui :** DQN (2013-2015) garde dans une **mémoire de rejeu** les dernières transitions $(s, a, r, s', \text{fin})$, jusqu'à une capacité fixe, et apprend sur des mini-batches **tirés au hasard** : chaque transition sert plusieurs fois, et des transitions qui se suivent ne sont plus côte à côte. Un **réseau cible**, copie figée recopiée de temps en temps, calcule les cibles. · **Faut-il quand même l'apprendre ?** Oui : tu l'écris dans `rl.py` (🔨 26.31), il resservira au DQN de B8. · *Source :* [Mnih et coll., *Nature* 518, 2015](https://doi.org/10.1038/nature14236).
+
+<details>
+<summary>📚 Pour aller plus loin — d'où vient le rejeu, et le rejeu prioritaire (≈ 1 min)</summary>
+
+L'idée de rejouer l'expérience vient de L.-J. Lin (1992), qui rejouait des épisodes entiers à rebours ; une mise à jour rejouée peut aussi bien baisser une valeur que la monter. Des variantes tirent plus souvent les transitions où l'erreur $\delta$ est grande : le rejeu prioritaire (T. Schaul et coll., « Prioritized Experience Replay », ICLR 2016, [arXiv:1511.05952](https://arxiv.org/abs/1511.05952)). Le réseau cible n'apparaît que dans la version de 2015 de DQN (*Nature*) ; celle de 2013 n'avait que la mémoire de rejeu.
+
+</details>
 
 ## 26.10 · Deux applications
 
-**Le go.** Longtemps jugé hors de portée des machines, il a été dominé par AlphaGo (DeepMind, 2016), qui apprenait d'abord sur des parties humaines, puis par **AlphaGo Zero** (2017), qui n'a reçu que les règles et a tout appris en jouant contre lui-même, en près de cinq millions de parties pour la version de trois jours (p. 1551-1552). Pendant l'**auto-apprentissage** (*self-play*), l'adversaire fait partie de l'environnement de chaque joueur, et les deux s'améliorent ensemble (🔬 26.37 le fait au morpion).
+**Le go.** Longtemps jugé hors de portée des machines, il a été dominé par AlphaGo (DeepMind, 2016), qui apprenait d'abord sur des parties humaines et combinait un réseau de politique, un réseau de valeur et une recherche arborescente de Monte-Carlo (MCTS), puis par **AlphaGo Zero** (2017), qui n'a reçu que les règles et a tout appris en jouant contre lui-même, en près de cinq millions de parties pour la version de trois jours. Pendant l'**auto-apprentissage** (*self-play*), l'adversaire fait partie de l'environnement de chaque joueur, et les deux s'améliorent ensemble (🔬 26.37 le fait au morpion).
 
 > 🧮 **Rappel maths — minimax, le joueur parfait** — Dans un jeu à deux joueurs, à tour de rôle et sans hasard, comme le morpion, on peut calculer l'arbre de toutes les parties possibles. **Minimax** le remonte depuis les fins de partie (gagnée, nulle ou perdue) : quand c'est à toi de jouer, une position vaut celle de ton meilleur coup (le max) ; quand c'est à l'adversaire, celle de son meilleur coup pour lui, donc du pire pour toi (le min). Le joueur qui suit ce calcul est **parfait** : il joue toujours le coup qui donne le meilleur résultat dans le pire des cas, et ne peut pas être battu. Au morpion, deux joueurs parfaits font match nul. Le notebook le fournit comme adversaire de référence (📦 26.35, 🔬 26.37) ; au go, l'arbre est bien trop grand pour ce calcul (✏️ 26.2), d'où l'auto-apprentissage. Le ch. 27 revient sur ce principe avec les jeux à somme nulle.
 
-**L'image de synthèse.** Pour calculer une image réaliste, on suit des millions de rayons de lumière d'un point de la scène à un autre (le lancer de rayons). L'équation qui décrit ce transport de la lumière a presque la même structure que l'équation de Bellman ; des chercheurs s'en sont servis pour apprendre où envoyer les rayons utiles, et obtenir de bonnes images plus vite (K. Dahm et A. Keller, 2017 ; p. 1552-1554). L'analogie est plus proche d'une **espérance** (on intègre la lumière sur toutes les directions) que du maximum du Q-learning.
+**L'image de synthèse.** L'équation du transport de la lumière ressemble à celle de Bellman, et a servi à apprendre où lancer les rayons utiles (K. Dahm et A. Keller, 2017).
 
-> 🕰️ **Mise à jour (2026) — le RL après le livre** — **Le livre :** des méthodes tabulaires de valeur, puis DQN et AlphaGo. · **Aujourd'hui :** AlphaGo Zero a été suivi d'AlphaZero (go, échecs et shogi, 2018) puis de MuZero (2020), qui apprend aussi le modèle du jeu. Les méthodes de **gradient de politique**, qui apprennent directement la politique, dominent hors des jeux de plateau : **PPO** (*Proximal Policy Optimization*, 2017) et SAC (2018), disponibles dans des bibliothèques comme Stable-Baselines3 et CleanRL (bonus B8). · **Faut-il quand même l'apprendre ?** Oui : la valeur d'une action, la cible amorcée, l'exploration et la mémoire de rejeu sont au cœur de toutes ces méthodes. · *Sources :* J. Schulman et coll., « Proximal Policy Optimization Algorithms », 2017, [arXiv:1707.06347](https://arxiv.org/abs/1707.06347) ; J. Schrittwieser et coll., « Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model », *Nature* 588, 2020, [arXiv:1911.08265](https://arxiv.org/abs/1911.08265).
+> 🕰️ **Mise à jour (2026) — le RL après 2018** — **En 2018 :** des méthodes tabulaires de valeur, puis DQN et AlphaGo. · **Aujourd'hui :** AlphaZero (2018), puis MuZero (2020), qui apprend aussi le modèle du jeu ; ailleurs, le **gradient de politique** apprend directement la politique : **PPO** (2017) et SAC (2018), dans Stable-Baselines3 et CleanRL (B8). · **Faut-il quand même l'apprendre ?** Oui : valeur d'une action, cible amorcée, exploration et rejeu sont au cœur de toutes ces méthodes. · *Sources :* [Schulman et coll., 2017, arXiv:1707.06347](https://arxiv.org/abs/1707.06347) ; [Schrittwieser et coll., *Nature* 588, 2020, arXiv:1911.08265](https://arxiv.org/abs/1911.08265).
 
-> ⚠️ **Le livre, corrigé — références** — Le livre cite « Sutton et Baro, 2017 » : c'est A. G. **Barto**, et la 2ᵉ édition a paru en **2018**. L'article de K. Dahm et A. Keller sur le transport de la lumière a pour identifiant arXiv 1701.07403 (pas 1712.07403), et celui de A. Levinovitz sur le go dans *Wired* date de 2014, pas de 2017.
+## 26.11 · Le RL et les modèles de langage
 
-## Au-delà du livre : le RL et les modèles de langage
+L'usage le plus visible du RL aujourd'hui est l'ajustement des grands modèles de langage, que B8 (§208.7) traite en entier. L'idée, dans le vocabulaire de ce chapitre : l'**état** est la conversation, l'**action** le token suivant, l'**épisode** une réponse entière, et la récompense n'arrive qu'à la fin.
 
-Le livre s'arrête en 2018, avant l'usage le plus visible du RL aujourd'hui : l'entraînement des grands modèles de langage (bonus B8 ; les modèles de langage eux-mêmes sont au bonus B4).
+![Trois chaînes côte à côte : RLHF (préférences, modèle de récompense, PPO avec une pénalité KL, modèle aligné), DPO (les mêmes paires de préférences, une référence figée, une loss supervisée, sans modèle de récompense ni rollout), GRPO (une question, plusieurs réponses, des récompenses vérifiables, un avantage de groupe, une mise à jour clippée)](../b8_rl_moderne/figures/rlhf_dpo.png)
 
-**Le RLHF** (*reinforcement learning from human feedback*). Un modèle de langage pré-entraîné sait prolonger un texte, pas forcément répondre utilement. On l'ajuste d'abord sur des réponses écrites par des personnes ; on leur demande ensuite de classer plusieurs réponses (4 à 9) à une même question ; on entraîne sur ces classements un **modèle de récompense**, qui note une réponse ; puis on ajuste le modèle de langage par RL (avec PPO) pour maximiser cette note, en le gardant proche du modèle ajusté par une pénalité de divergence KL à chaque token (le terme du VAE au ch. 25). C'est la méthode d'InstructGPT (L. Ouyang et coll., 2022), à l'origine des assistants conversationnels. Dans le vocabulaire de ce chapitre : l'état est la conversation, l'action le token suivant, l'épisode une réponse entière, et la récompense n'arrive qu'à la fin.
+*À regarder : la colonne du milieu. Le RLHF apprend un modèle de récompense puis fait du RL avec PPO ; DPO s'en passe et n'est plus qu'une loss supervisée ; GRPO revient au RL, avec des récompenses qu'on peut vérifier (la réponse est-elle juste ?).*
 
-**Sans RL explicite, puis avec des récompenses vérifiables.** La méthode **DPO** (R. Rafailov et coll., 2023) obtient un effet voisin directement à partir des paires de préférences, sans modèle de récompense ni boucle de RL. Pour les modèles qui raisonnent (mathématiques, code), on revient au RL, avec des récompenses **vérifiables** : la réponse est-elle juste, le programme passe-t-il ses tests ? La méthode GRPO (Z. Shao et coll., 2024, introduite avec un modèle de récompense appris) compare plusieurs réponses à une même question pour estimer leur avantage, sans réseau de valeur ; DeepSeek-R1 (2025) l'a appliquée à des récompenses vérifiables.
+Le **RLHF** (*reinforcement learning from human feedback*, InstructGPT, 2022) entraîne un **modèle de récompense** sur des réponses classées par des personnes, puis ajuste le modèle de langage par PPO pour maximiser cette note, tenu près du modèle de départ par une pénalité de divergence KL (le terme du VAE au ch. 25). Un agent optimise ce qu'on récompense, pas ce qu'on voulait : c'est le **piratage de la récompense** (*reward hacking*), comme ce bateau de course virtuel qui tournait en rond pour ramasser les mêmes bonus sans jamais finir la course (OpenAI, 2016), ou un modèle de langage qui apprend à flatter l'évaluateur ; d'où la pénalité KL, et la surveillance de mesures qu'on ne récompense pas (⚖️ 26.11, 💼 26.E5).
 
-> 🕰️ **Mise à jour (2026) — le RL et les LLM** — **Le livre :** absent (2018). · **Aujourd'hui :** RLHF avec PPO (InstructGPT, 2022), DPO (2023) sans boucle de RL, et RL à récompenses vérifiables pour les modèles de raisonnement (GRPO, 2024 ; DeepSeek-R1, 2025). · **Faut-il quand même l'apprendre ?** Oui : c'est une question d'entretien fréquente (💼 26.E5), et les notions de récompense, de politique et de pénalité KL sont celles de ce chapitre et du précédent. · *Sources :* L. Ouyang et coll., « Training language models to follow instructions with human feedback », NeurIPS 2022, [arXiv:2203.02155](https://arxiv.org/abs/2203.02155) ; R. Rafailov et coll., « Direct Preference Optimization », NeurIPS 2023, [arXiv:2305.18290](https://arxiv.org/abs/2305.18290) ; Z. Shao et coll., « DeepSeekMath », 2024, [arXiv:2402.03300](https://arxiv.org/abs/2402.03300) ; DeepSeek-AI, « DeepSeek-R1 », 2025, [arXiv:2501.12948](https://arxiv.org/abs/2501.12948).
+## 26.12 · Rapporter un résultat de RL
 
-**Le piratage de la récompense** (*reward hacking*). Un agent optimise ce qu'on récompense, pas ce qu'on voulait. Exemple célèbre : un bateau de course virtuel, récompensé pour les bonus ramassés, a appris à tourner en rond dans une lagune en ramassant les mêmes bonus, sans jamais finir la course (OpenAI, 2016). Un modèle de langage ajusté sur un modèle de récompense peut de même apprendre à flatter l'évaluateur plutôt qu'à répondre juste. D'où la pénalité KL, et la surveillance de mesures qu'on ne récompense pas (⚖️ 26.11).
-
-**Rapporter un résultat de RL.** Deux entraînements qui ne diffèrent que par la graine peuvent donner des courbes très différentes. Un résultat sérieux se donne sur **plusieurs graines** (au moins cinq, souvent davantage : deux groupes de cinq graines peuvent déjà donner des courbes significativement différentes), avec une moyenne et un intervalle (le bootstrap du ch. 2), la configuration complète enregistrée, et les mêmes graines d'évaluation pour toutes les méthodes comparées (P. Henderson et coll., 2018 ; 🛠️ 26.34).
+Deux entraînements qui ne diffèrent que par la graine peuvent donner des courbes très différentes. Un résultat sérieux se donne sur **plusieurs graines** (au moins cinq, souvent davantage : deux groupes de cinq graines peuvent déjà donner des courbes significativement différentes), avec une moyenne et un intervalle (le bootstrap du ch. 2), la configuration complète enregistrée, et les mêmes graines d'évaluation pour toutes les méthodes comparées (P. Henderson et coll., 2018 ; 🛠️ 26.34).
 
 ## Les pièges classiques ⚠️ (récapitulatif)
 
@@ -334,11 +420,7 @@ Le livre s'arrête en 2018, avant l'usage le plus visible du RL aujourd'hui : l'
 - **Ch. 23** : sauvegarder et reprendre un entraînement, une configuration en JSON, la reproductibilité.
 - **Ch. 25** : la pénalité KL, qu'on retrouve dans le RLHF.
 - **Ch. 27** : les GAN, un autre jeu à deux joueurs qui apprennent l'un contre l'autre.
-- **B8** : DQN, gradient de politique et PPO, où ta mémoire de rejeu resservira, puis le RLHF des modèles de langage (modèle de récompense, DPO, GRPO) ; **B4** : les modèles de langage en pratique.
-
-## Guide de lecture et de travail
-
-Le chapitre du livre est long et sans formule : lis-le pour les idées et les exemples, et prends les formules dans la fiche. Le **parcours rapide** lit toute la fiche et les sections ⏩ du livre, soit environ 5,9 h : il laisse de côté la motivation (§26.1), le morpion de l'amie (§26.2.1), la mémoire d'expérience (§26.3.6), la construction du L-learning (§26.5) et l'introduction du Q-learning (§26.6), que la fiche résume, ainsi que les expériences détaillées de SARSA (§26.7.1, §26.7.2) et les deux applications (§26.10). Le notebook suit les six phases du livre : la boucle et le L-learning, le cœur de ta librairie `rl.py`, le Q-learning en action, SARSA, le rejeu et les récompenses, puis le morpion, CartPole et l'auto-apprentissage.
+- **B8**, juste après ce chapitre dans l'ordre 2026 : DQN (ta mémoire de rejeu y resservira), gradient de politique et PPO, puis le RLHF des modèles de langage (modèle de récompense, DPO, GRPO) ; **B4** : les modèles de langage en pratique.
 
 ## Pour aller plus loin
 
@@ -347,3 +429,51 @@ Le chapitre du livre est long et sans formule : lis-le pour les idées et les ex
 - La documentation de Gymnasium, [gymnasium.farama.org](https://gymnasium.farama.org/v1.4.0/) (version 1.4.0, celle du workbook), et ses environnements FrozenLake, CliffWalking et CartPole, ceux du notebook.
 - OpenAI, *Spinning Up in Deep RL*, [spinningup.openai.com](https://spinningup.openai.com/) : une introduction claire au deep RL (DQN, gradient de politique, PPO).
 - P. Henderson et coll., « Deep Reinforcement Learning that Matters », AAAI 2018, [arXiv:1709.06560](https://arxiv.org/abs/1709.06560) : pourquoi une seule graine ne prouve rien en RL.
+
+<details>
+<summary>📚 Pour aller plus loin — le RL et les modèles de langage en détail (≈ 2 min)</summary>
+
+**Le RLHF.** Un modèle de langage pré-entraîné sait prolonger un texte, pas forcément répondre utilement. On l'ajuste d'abord sur des réponses écrites par des personnes ; on leur demande ensuite de classer plusieurs réponses (4 à 9) à une même question ; on entraîne sur ces classements un modèle de récompense ; puis on ajuste le modèle de langage par PPO pour maximiser cette note, avec une pénalité KL **à chaque token** (L. Ouyang et coll., « Training language models to follow instructions with human feedback », NeurIPS 2022, [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)).
+
+**DPO, puis des récompenses vérifiables.** DPO (R. Rafailov et coll., NeurIPS 2023, [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)) obtient un effet voisin directement à partir des paires de préférences, sans modèle de récompense ni boucle de RL. Pour les modèles qui raisonnent (mathématiques, code), on revient au RL avec des récompenses **vérifiables** : la réponse est-elle juste, le programme passe-t-il ses tests ? GRPO (Z. Shao et coll., « DeepSeekMath », 2024, [arXiv:2402.03300](https://arxiv.org/abs/2402.03300), introduit avec un modèle de récompense appris) compare plusieurs réponses à une même question pour estimer leur avantage, sans réseau de valeur ; DeepSeek-R1 (2025, [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)) l'a appliqué à des récompenses vérifiables. Tout cela est le sujet de B8, §208.7.
+
+**Gymnasium en détail.** Gym (OpenAI, 2016) n'est plus maintenu depuis 2022 ; Gymnasium a repris son API et l'a corrigée : `reset` rend `(state, info)` et accepte une graine, `step` rend cinq valeurs au lieu de quatre (l'ancien `done` est séparé en `terminated` et `truncated`). Les anciens codes `done = True` à la limite de temps sont la source du piège « traiter une coupure comme une fin ».
+
+</details>
+
+<details>
+<summary>📖 Si tu lis Glassner — chapitre 26 (vol. 2, p. 1458-1557)</summary>
+
+**Correspondance.** Les sections 26.1 à 26.10 de la fiche portent les numéros du livre (100 pages sans une équation : tout passe par des schémas et des tableaux de nombres) ; la fiche donne pour chaque idée la formule et la notation de Sutton et Barto. Les §26.11 et §26.12 n'existent pas dans le livre (2018). Le livre appelle **TFR** (*total future reward*) le retour à $\gamma = 1$ et **DFR** (*discounted future reward*) le retour actualisé, et la récompense reçue après l'action du pas $t$ sa récompense « immédiate ». Ses exemples, que la fiche reprend sans les attribuer : le robot qui marche (p. 1461), les ascenseurs et les cultures (p. 1462-1463), l'amie qui apprend le morpion (p. 1463-1469), la boucle en trois temps (fig. 26.4, p. 1470), le tableau des agents libres et déclenchés (peintre, cuisinier et minuteur, backgammon, p. 1476-1478), la télécommande (p. 1484), la partie de 10 coups pesée par sept valeurs de $\gamma$ (fig. 26.12 à 26.14, p. 1487-1489, que reproduit 🎨 26.15), Flippers (p. 1490-1491), le L-learning avec des récompenses qui semblent suivre $1/\sqrt{n}$ et deux plateaux bien joués après 6 000 parties (fig. 26.23 à 26.26, p. 1492-1505), le camion qui fait passer une case de 0,7 à 0,44 (fig. 26.27 et 26.28, p. 1505-1509), le compte en banque (p. 1511), le Q-learning sur Flippers ($\alpha = 0{,}95$, $\gamma = 0{,}2$, $\varepsilon = 0{,}1$, parties coupées à 100 coups, chacun des 512 plateaux joué 10 fois ; après 300, 3 000 et 6 000 parties, des parties de 36, 20 puis 18 coups au plus, p. 1521-1531), SARSA (après 6 000 parties, 14 coups au plus, p. 1535-1543), la comparaison sur 100 000 parties (3,2 coups pour le Q-learning, 2,8 pour SARSA, fig. 26.58 à 26.60, p. 1545-1547, que reproduit 🎨 26.30), le musicien et le rejeu (p. 1550-1551), le go (p. 1551-1552), le rendu de rayons (p. 1552-1554).
+
+**Le livre, corrigé.** Les encadrés de la fiche d'origine, résumés ; le texte complet est dans `annexes/errata_livre.md#ch26`.
+
+> ⚠️ **Le livre, corrigé — MDP et observabilité** — p. 1478 : les actions ne sont pas des « transitions » (le passage d'un état à un autre, que l'action provoque avec une certaine probabilité), le cadre du MDP est justement celui où le Q-learning est garanti de marcher, et l'observabilité partielle vient de ce que l'agent ne peut pas voir, pas de variables qu'on choisit de cacher (§26.3.5).
+
+> ⚠️ **Le livre, corrigé — ce que mesure γ** — p. 1485 : $\gamma$ n'est pas une confiance dans la régularité de l'environnement, c'est une partie de l'objectif ; avec le $\gamma = 0{,}2$ du livre pour Flippers, une victoire trois pas plus loin ne pèse que 0,008 (piège du §26.3.7).
+
+> ⚠️ **Le livre, corrigé — le L-learning a un nom** — p. 1492-1505 : c'est du contrôle de Monte-Carlo avec $\alpha = 1$ ; son nom n'existe pas dans la littérature, son principe si (§26.5).
+
+> ⚠️ **Le livre, corrigé — α proche de 1** — p. 1513 : le livre conseille 0,9 ou 0,99 et utilise $\alpha = 0{,}95$ partout ; dans un environnement aléatoire, on prend un $\alpha$ petit ou décroissant (piège du §26.6.1).
+
+> ⚠️ **Le livre, corrigé — ε-greedy et softmax** — p. 1515-1516 : ε-greedy tire parmi **toutes** les actions, avec $\varepsilon$ souvent 0,1 ; la « softmax » $Q / \sum Q$ n'en est pas une ; « ε-soft » est une famille, pas une variante (piège du §26.6.2).
+
+> ⚠️ **Le livre, corrigé — la convergence** — p. 1520 : pas « graduellement à coup sûr » ; il faut visiter chaque case une infinité de fois avec un $\alpha$ décroissant, et la convergence est asymptotique (§26.6.4).
+
+> ⚠️ **Le livre, corrigé — Flippers en chiffres** — p. 1521 : « la plupart des plateaux en 3 ou 4 coups » est vrai de justesse (🔬 26.17) ; $\gamma = 0{,}2$ justifié par « 20 % de confiance » ; des valeurs Q jusqu'à 1,85 alors qu'avec des récompenses d'au plus 1 et $\gamma = 0{,}2$ aucune ne peut dépasser 1,25 : la récompense réellement utilisée n'est pas donnée.
+
+> ⚠️ **Le livre, corrigé — un « défaut » du Q-learning ?** — p. 1532 et 1546 : le max n'est pas une erreur que SARSA corrigerait ; off-policy et on-policy sont deux objectifs (§26.7).
+
+> ⚠️ **Le livre, corrigé — les chiffres de la comparaison** — p. 1543-1547 : 11 dans le texte, 15 sur la figure, puis 12 ou 11 ; les courbes de la fig. 26.58 se croisent vers 3 000 parties ; un écart final d'un tiers de coup, pas « presque un demi » ; si l'exploration n'est pas coupée pendant les parties de mesure (p. 1522), on compare chaque agent en explorant, le terrain de SARSA (§26.7.2).
+
+> ⚠️ **Le livre, corrigé — des tables mal comptées** — p. 1548 : le morpion 4 × 4 a 16 colonnes, pas 9 ; $3^{169} \approx 4 \times 10^{80}$, soit quelques univers, pas « un milliard » (§26.8).
+
+> ⚠️ **Le livre, corrigé — ce que rend un DQN, et AlphaGo** — p. 1549 : un DQN rend un vecteur de valeurs, une par action, pas « un numéro de coup et sa valeur » ; AlphaGo n'approchait pas de table Q (réseaux de politique et de valeur, MCTS) (§26.8, §26.10).
+
+> ⚠️ **Le livre, corrigé — références** — « Sutton et Baro, 2017 » : A. G. Barto, 2ᵉ édition de 2018 ; Dahm et Keller : arXiv 1701.07403 (pas 1712.07403) ; Levinovitz dans *Wired* : 2014, pas 2017.
+
+Le livre décrit aussi le rejeu d'expérience comme des séquences rejouées depuis leur état de départ, qui donneraient à chaque action rejouée un petit coup de pouce (p. 1551) ; une mise à jour rejouée peut aussi bien baisser une valeur (🕰️ du §26.9).
+
+**Coquilles et renvois.** Voir `annexes/errata_livre.md#ch26`.
+
+</details>
