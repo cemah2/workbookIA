@@ -210,21 +210,21 @@ TP : malades positifs ; FN : malades négatifs ; FP : personnes saines positives
 
 </details>
 
-### 4.R2 — Ch. 1 : un filtre anti-spam apprend-il avec des labels ?
+### 4.R2 — Ch. 3 : indépendants, ou indépendants sachant la classe ?
 
 <details><summary>Indice 1</summary>
 
-Relis les §1.2 à §1.4 de la fiche du ch. 1 : ce qu'on fournit à l'algorithme avec chaque exemple, la façon de mesurer sa qualité, et les grandes familles d'apprentissage.
+Relis au ch. 3 la règle du produit et la définition de l'indépendance : $A$ et $B$ sont indépendants quand $P(A, B) = P(A)\,P(B)$. Ici, l'énoncé te donne l'indépendance **à l'intérieur** de chaque classe ; la question 3 demande si elle tient aussi **sans** connaître la classe.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Pour les questions 1 et 4, demande-toi si l'algorithme reçoit, avec chaque e-mail, la réponse attendue. Pour la question 3, relis au ch. 1 pourquoi on met des données de côté avant l'entraînement. Pour la question 5, la règle de Bayes a besoin d'un prior et de vraisemblances : qu'est-ce qui joue le rôle de l'hypothèse, et celui de l'observation ?
+Question 1 : sachant la classe, la probabilité des deux mots est le produit des deux probabilités de la classe. Question 2 : multiplie par l'effectif de la classe. Question 3 : compte, sur les 1 000 e-mails, les messages qui contiennent « gratuit » (dans les spams et dans les normaux), puis ceux qui contiennent « urgent », puis ceux qui contiennent les deux (question 2) ; compare $P(\text{gratuit})\,P(\text{urgent})$ à $P(\text{gratuit, urgent})$. Question 5 : parmi les e-mails qui contiennent les deux mots, quelle part sont des spams ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-1 : le filtre reçoit, avec chaque e-mail, la réponse attendue (« spam » ou « normal ») : c'est de l'apprentissage **supervisé**. 2 : c'est l'un des termes que le workbook garde en anglais (ch. 1). 3 : un filtre peut apprendre par cœur ses e-mails d'entraînement : sur quelles données son score dit-il quelque chose de vrai ? 4 : applique le critère de 1 à un algorithme qui ne reçoit aucune marque. 5 : l'hypothèse est « spam » ou « normal », l'observation est la présence d'un mot ; écris le prior et les vraisemblances avec la barre, puis dis comment compter chacun dans des e-mails déjà marqués.
+1 : $P(\text{gratuit, urgent} \mid \text{spam}) = 0{,}5 \times 0{,}4 = 0{,}2$ ; même calcul pour les normaux avec 0,05 et 0,10. 2 : $200 \times 0{,}2$ spams ; pour les normaux, $800 \times$ la réponse de 1. 3 : $P(\text{gratuit}) = \frac{200 \times 0{,}5 + 800 \times 0{,}05}{1\,000}$, de même pour « urgent » ; la jointe est le total de la question 2 divisé par 1 000. Si le produit des deux marginales diffère de la jointe, les mots ne sont pas indépendants. 4 : la classe est une **cause commune** : voir « gratuit » rend le spam plus probable, donc « urgent » aussi (le même mécanisme que les deux faces d'une pièce inconnue, fiche §4.6.1). 5 : effectif des spams à deux mots, divisé par l'effectif total des e-mails à deux mots.
 
 </details>
 
@@ -663,7 +663,7 @@ def update_discrete(prior, likelihoods, observations, return_history=False):
 
 </details>
 
-### Ex 4.17 — Reproduire les trente lancers de la figure 4.24 🎨
+### Ex 4.17 — Reproduire trente lancers en barres empilées 🎨
 
 <details><summary>Indice 1</summary>
 
@@ -793,7 +793,7 @@ Le MAP est décalé vers la bosse d'environ $\frac{0{,}8 - 0{,}3}{0{,}1^2} \time
 
 <details><summary>Indice 1</summary>
 
-Fiche, au-delà du livre (2) : avec un prior uniforme, $h$ faces et $t$ piles donnent une loi Beta dont les deux paramètres dépendent de $h$ et $t$. Ensuite, l'objet `stats.beta(a, b)` a une méthode pour chaque question.
+Fiche, Compléments (2) : avec un prior uniforme, $h$ faces et $t$ piles donnent une loi Beta dont les deux paramètres dépendent de $h$ et $t$. Ensuite, l'objet `stats.beta(a, b)` a une méthode pour chaque question.
 
 </details>
 <details><summary>Indice 2</summary>

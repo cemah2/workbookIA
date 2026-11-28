@@ -400,8 +400,8 @@ p_ba_big = np.sum(in_a_big & in_b) / np.sum(in_a_big)
 print(f"darts in A: {in_a.sum()} · in B: {in_b.sum()} · in A and B: {np.sum(in_a & in_b)}")
 print(f"P(A | B) ≈ {p_a_given_b:.3f}   P(B | A) ≈ {p_b_given_a:.3f}")
 print(f"A enlarged to radius 1: P(A | B) ≈ {p_ab_big:.3f}   P(B | A) ≈ {p_ba_big:.3f}")
-measured_13a = f"P(A|B) ≈ {p_a_given_b:.3f} et P(B|A) ≈ {p_b_given_a:.3f}"
-measured_13b = f"P(A|B) ≈ {p_ab_big:.3f} et P(B|A) ≈ {p_ba_big:.3f}"
+measured_13a = f"P(A|B) ≈ {p_a_given_b:.3f} et P(B|A) ≈ {p_b_given_a:.3f}".replace(".", ",")
+measured_13b = f"P(A|B) ≈ {p_ab_big:.3f} et P(B|A) ≈ {p_ba_big:.3f}".replace(".", ",")
 def which_is_bigger(p_ab, p_ba):
     """1, -1 or 0, as the statement codes them; two estimates within 0.02 count as equal (sampling noise)."""
     return 0 if abs(p_ab - p_ba) <= 0.02 else int(np.sign(p_ab - p_ba))
@@ -920,7 +920,7 @@ prediction_3_18e = ...   # 1 or 2''',
                      "l'expérience et compare.",
                      measured={"prediction_3_18a": ("acc_1", None, "digits=2"), "prediction_3_18b": ("f1_1", None, "digits=3"),
                                "prediction_3_18c": ("acc_2", None, "digits=3"), "prediction_3_18d": ("f1_2", None, "digits=3"),
-                               "prediction_3_18e": ("f'balanced accuracy {bal_1:.4f} contre {bal_2:.4f}'", "best_balanced_18")}),
+                               "prediction_3_18e": ("f'balanced accuracy {bal_1:.4f} contre {bal_2:.4f}'.replace('.', ',')", "best_balanced_18")}),
        solution=r'''prediction_3_18a, prediction_3_18b = 8 / 40, 2 * 8 / (2 * 8 + 32 + 0)        # TP = 8, FP = 32, FN = 0
 prediction_3_18c, prediction_3_18d = 33 / 40, 2 * 1 / (2 * 1 + 0 + 7)       # TP = 1, FP = 0, FN = 7, TN = 32
 prediction_3_18e = 2                                                        # (1/8 + 1) / 2 against (1 + 0) / 2''',

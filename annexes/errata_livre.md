@@ -8,7 +8,7 @@
 
 - [Chapitre 1 — Introduction au machine learning et au deep learning](#ch1) (0)
 - [Chapitre 2 — Hasard et statistiques de base](#ch2) (6)
-- [Chapitre 3 — Probabilités et mesure de la qualité](#ch3) (2)
+- [Chapitre 3 — Probabilités et mesure de la qualité](#ch3) (4)
 - [Chapitre 4 — Règle de Bayes](#ch4) (3)
 - [Chapitre 5 — Courbes et surfaces](#ch5) (4)
 - [Chapitre 6 — Théorie de l'information](#ch6) (6)
@@ -63,6 +63,8 @@ Aucune coquille relevée pour l'instant.
 |---|---|---|---|
 | §3.4 | Le livre évoque l'indépendance en passant, dans une phrase informelle du §3.4. | La définition de 0B est plus précise : $A$ et $B$ sont **indépendants** si $P(A, B) = P(A)\,P(B)$, ce qui revient (quand $P(B) > 0$) à $P(A \mid B) = P(A)$ : savoir que $B$ s'est produit ne change rien à la probabilité de $A$. La soif et le fait de boire de l'eau ne sont pas indépendants, puisqu'on a plus souvent soif quand on boit. Le sexe et l'espèce des manchots le sont presque (§3.6). | ch. 3, « 3.4 · Probabilité conditionnelle » |
 | §3.8 | *deux phrases sur la spécificité (§3.8)* | Au §3.8, le livre commente deux fois la spécificité de son test (son taux de vrais négatifs, 0,98) avec des phrases qui ne la décrivent pas. La première traduit ce 0,98 par « quand le test dit « non malade », il a raison 98 fois sur 100 ». La seconde tire une spécificité « presque égale à 1 » de l'unique malade déclaré négatif. Relis la définition de la spécificité (§3.7.9) : quelles cases de la matrice entrent dans son calcul ? L'exercice 3.7 (k à m) te fait trouver quelle mesure ces phrases décrivent vraiment. | ch. 3, « 3.8 · Appliquer la matrice de confusion : le piège de la prévalence » |
+| fig. 3.23 | La légende parle de « 6 red circles ». | Ce sont les 6 cercles **verts** bien classés. | ch. 3, « 3.7.5 · Accuracy » (annexe 📖) |
+| fig. 3.27 | La légende du recall oublie le mot « correctement ». | Au numérateur du recall, on ne compte que les éléments de la classe A **étiquetés A**, pas tous les éléments étiquetés A. | ch. 3, « 3.7.7 · Recall » (annexe 📖) |
 
 <a id="ch4"></a>
 

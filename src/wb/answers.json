@@ -10738,6 +10738,9 @@
       "source": "chapitres/ch04_bayes/05_solutions.ipynb"
     },
     "4.8b": {
+      "alt_coarse": [
+        "8d8320dab09ab1a5a2091059505797cbce19085cee49b6890cad79946c80af49"
+      ],
       "decimals": 1,
       "hash": "bcf6727441b86841bc4141737e1ba4025cc2e09b344b29d3833179e41a8e2071",
       "hash_coarse": "5089d9d413684f16fcc2ea757797010f2b2c7bbbcb6f3c76169e0fe222b30af9",
@@ -12435,6 +12438,45 @@
         "fd5a84f885f3b4cfb8a749ae106435f4def68aa34fb7756821e8591688925fd7": "c'est la pente : on demande la dérivée seconde, (f(x + h) − 2 f(x) + f(x − h)) / h²"
       },
       "sign": -1,
+      "source": "chapitres/ch05_courbes/05_solutions.ipynb"
+    },
+    "5.12a": {
+      "hash": "3442f0dfc7ff4d4480157e6024aff8171c5a03400533532e0f4f5c2e0883ca29",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "4c05c862f5a4f31f71e99cb49507a18604331552abd7b998c392fa82d0eaa489": "c'est le meilleur pas de la différence AVANT : la centrée, dont la troncature baisse en h², s'arrête plus tôt",
+        "71d29b7bba4d5b4f97cc4f00a20465c267dbc46383b6aacb5c10a219357d869f": "le pas le plus petit n'est pas le meilleur : en dessous d'un certain h, l'erreur d'arrondi ε/h domine et grandit",
+        "f34e7c16227e68b37e7c8da863665a50bbb72b9e2493f633be6d83903e216949": "trop grand : l'erreur de troncature, en h², baisse encore beaucoup entre h = 0,1 et h = 0,001"
+      },
+      "sign": 1,
+      "source": "chapitres/ch05_courbes/05_solutions.ipynb"
+    },
+    "5.12b": {
+      "hash": "1479b077d5341d98ea86746f153882bf9d5fd375e45e48c00773a4fd9d987f0b",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "4addc9345f76d71c5034bd5ca71599e9fe37c24087d93eb3f4f8f6ff209a2e2e": "le pas le plus petit n'est pas le meilleur : en dessous d'un certain h, l'erreur d'arrondi ε/h domine",
+        "afadcc568120d6fedcce1028610255a72c27469c877badd2cb3c956830f40efc": "c'est le meilleur pas de la différence CENTRÉE : la troncature de la différence avant baisse plus lentement (en h), elle reste plus longtemps la plus grande des deux erreurs"
+      },
+      "sign": 1,
+      "source": "chapitres/ch05_courbes/05_solutions.ipynb"
+    },
+    "5.12c": {
+      "hash": "93e0173afbdcd34d22a083dee6f56146cf00d89fdd108af34712f2ea781fe537",
+      "kind": "bool",
+      "mistakes": {
+        "4b53bbc03c6db93985d8a258324dfd57e31f691ca7fbdff5918ca11d82b3be86": "avec h = 1e-15, le numérateur f(x + h) − f(x − h) n'a plus que un ou deux chiffres justes, divisés par 2e-15 : l'erreur dépasse celle du pas 0,1"
+      },
+      "source": "chapitres/ch05_courbes/05_solutions.ipynb"
+    },
+    "5.12d": {
+      "hash": "9d676b5a7793b481f46f09ddcc132a97bf2bee00c6465fbd49a176e26693d2f4",
+      "kind": "bool",
+      "mistakes": {
+        "497ed27510e90ed2ee9b2fa4b764c7168c1a6ac52be013aba1e1391ee40acc72": "à son meilleur pas, la différence centrée garde une erreur de troncature en h² : elle est bien plus précise que la différence avant à son meilleur pas"
+      },
       "source": "chapitres/ch05_courbes/05_solutions.ipynb"
     },
     "5.13a": {

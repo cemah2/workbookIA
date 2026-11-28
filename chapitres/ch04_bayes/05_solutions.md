@@ -49,8 +49,10 @@
 
 **À retenir** : la precision est un posterior ; la règle de Bayes la calcule à partir des taux du test et de la prévalence.
 
-### 4.R2 — Ch. 1 : un filtre anti-spam apprend-il avec des labels ?
-1. De l'apprentissage **supervisé**. 2. Des **labels** (*étiquettes*), le terme retenu dans ce workbook. 3. Sur un **jeu de test** mis de côté, jamais utilisé pour l'entraînement : sur les e-mails d'entraînement, le filtre peut avoir appris par cœur, et son score serait trop beau. 4. De l'apprentissage **non supervisé** (du *clustering*). 5. La part de spams parmi les e-mails, $P(\text{spam})$ (le prior), et, pour chaque mot, sa fréquence dans les spams et dans les e-mails normaux, $P(\text{mot} \mid \text{spam})$ et $P(\text{mot} \mid \text{normal})$ (les vraisemblances).
+### 4.R2 — Ch. 3 : indépendants, ou indépendants sachant la classe ?
+1. $P(\text{gratuit, urgent} \mid \text{spam}) = 0{,}5 \times 0{,}4 = 0{,}2$ ; $P(\text{gratuit, urgent} \mid \text{normal}) = 0{,}05 \times 0{,}10 = 0{,}005$ (indépendance sachant la classe : la règle du produit se simplifie). 2. $200 \times 0{,}2 = 40$ spams et $800 \times 0{,}005 = 4$ e-mails normaux contiennent les deux mots. 3. $P(\text{gratuit}) = \frac{100 + 40}{1\,000} = 0{,}14$, $P(\text{urgent}) = \frac{80 + 80}{1\,000} = 0{,}16$, $P(\text{gratuit, urgent}) = \frac{44}{1\,000} = 0{,}044$, alors que $0{,}14 \times 0{,}16 = 0{,}0224$ : la jointe vaut **le double** du produit, les deux mots ne sont **pas** indépendants. 4. La classe est une cause commune : « gratuit » est surtout présent dans les spams, où « urgent » l'est aussi ; voir l'un rend l'autre plus probable, même si, à classe fixée, ils n'ont rien à voir. C'est le ⚠️ du §4.6.1 : indépendants **sachant** l'hypothèse, pas indépendants tout court. 5. $P(\text{spam} \mid \text{gratuit, urgent}) = \frac{40}{44} \approx 0{,}909$ : la règle de Bayes avec des effectifs, et exactement l'hypothèse (les mots indépendants sachant la classe) que fait Naïve Bayes au ch. 13.
+
+**À retenir** : l'indépendance se vérifie toujours en précisant *sachant quoi* ; une cause commune (la classe, la pièce, l'état de la planète) lie des observations qui sont indépendantes une fois la cause connue.
 
 ### 4.R3 — 0B : trois faces de suite avec une pièce truquée
 1. $0{,}7^3 = $ **0,343**. 2. $1 - 0{,}343 = $ **0,657** (l'événement contraire de « trois faces »). 3. $\ln(0{,}7^3) = \ln 0{,}7 + \ln 0{,}7 + \ln 0{,}7 = 3 \ln 0{,}7 \approx 3 \times (-0{,}3567) \approx $ **−1,070**. 4. $0{,}7 \times 0{,}3 \times 0{,}7 = $ **0,147** ; exactement deux faces : trois ordres possibles (FFP, FPF, PFF), soit $3 \times 0{,}147 = $ **0,441**. 5. $\prod_{i=1}^{3} \theta^{x_i}(1 - \theta)^{1 - x_i} = \theta^{x_1 + x_2 + x_3}(1 - \theta)^{3 - (x_1 + x_2 + x_3)} = 0{,}7^2 \times 0{,}3$ : un facteur $\theta$ par face, un facteur $1 - \theta$ par pile.
@@ -283,7 +285,7 @@ def update_discrete(prior, likelihoods, observations, return_history=False):
 **Erreurs fréquentes** : utiliser les faces comme indices (6 n'existe pas : la face $k$ est l'indice $k - 1$) ; prendre une **ligne** du tableau au lieu d'une colonne ; ajouter à l'historique le même tableau modifié en place (toutes les lignes deviennent identiques) ; laisser passer l'indice −1, que NumPy lit comme la dernière colonne.
 **Variante** : ajoute un quatrième dé, pipé sur le 2, de prior 0,05 (et 0,75 pour l'équilibré) : que devient le posterior après les mêmes lancers ? (Environ [0,429 ; 0,556 ; 0,004 ; 0,011] : le dé pipé sur le 6 reste en tête, et le nouveau dé tombe de 0,05 à 0,011. Un seul 2 ne compense pas les trois 6, qu'il ne donne qu'une fois sur dix.)
 
-### Ex 4.17 — Reproduire les trente lancers de la figure 4.24 🎨
+### Ex 4.17 — Reproduire trente lancers en barres empilées 🎨
 Les historiques sont vérifiés (forme `(31, 2)`, colonne 0 = $P(\text{équilibrée})$) ; la figure se juge à l'œil. Dans la suite à 3 faces, la pièce truquée dépasse 0,9 au **8ᵉ** lancer.
 **Démarche** :
 ```python

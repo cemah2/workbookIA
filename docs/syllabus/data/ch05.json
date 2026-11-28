@@ -414,7 +414,7 @@
   {
    "id": "5.R3",
    "type": "🔁",
-   "title": "Règle de la chaîne : dériver (3x + 1)²",
+   "title": "Pas fixe ou pas de descente sur (3x + 1)²",
    "stars": 1,
    "minutes": 5,
    "gpu": false,

@@ -140,15 +140,15 @@ La densité de la loi normale de moyenne $\mu$ et d'écart-type $\sigma$ est $f(
 4. Que devient la hauteur de ce maximum si l'on double $\sigma$ ?
 5. La courbure de la cloche change de signe en deux points (la dérivée seconde s'y annule). Lesquels ? (Tu peux le vérifier en dérivant $f'$, ou le retrouver sur une figure du ch. 2.)
 
-### 5.R3 — 0B : règle de la chaîne, dériver (3x + 1)² 🔁 ★ ⏱️ 5 min
-*0B (§101.5.3) · parcours R, M*
+### 5.R3 — 0B : pas fixe ou pas de descente sur (3x + 1)² 🔁 ★ ⏱️ 5 min
+*0B (§101.5.3, un pas de descente) · fiche §5.3 (⚠️ pas fixe ou pas proportionnel) · parcours R, M*
 
-Soit $g(x) = (3x + 1)^2$.
-1. Dérive $g$ avec la règle de la chaîne.
-2. Vérifie en développant d'abord $g(x)$.
-3. Que vaut $g'(1)$ ?
-4. Où $g'$ s'annule-t-elle ? Que vaut $g$ en ce point ? Est-ce un minimum ou un maximum ?
-5. Fais un pas de descente de gradient depuis $x = 0$ avec $\eta = 0{,}05$ : où arrives-tu ? La valeur de $g$ a-t-elle baissé ?
+Soit $g(x) = (3x + 1)^2$. Le piège qu'on oublie : « un pas dans le sens de la pente » n'est pas « un pas proportionnel à la pente ».
+1. Dérive $g$ avec la règle de la chaîne, et donne $g'(0)$.
+2. Où $g'$ s'annule-t-elle ? Que vaut $g$ en ce point ? Est-ce un minimum ou un maximum ?
+3. **Pas de descente** : depuis $x = 0$ avec $\eta = 0{,}05$, fais un pas, puis un second. Où arrives-tu ? Par quel facteur la distance au minimum est-elle multipliée à chaque pas ?
+4. **Pas fixe** : depuis $x = 0$, avance de $0{,}5$ dans le sens opposé au **signe** de $g'$ (sans tenir compte de sa taille), trois fois de suite. Par quels points passes-tu ? Cette marche s'arrête-t-elle un jour sur le minimum ?
+5. Pourquoi le pas de descente, lui, rétrécit-il tout seul en approchant du minimum ?
 
 <a id="papier"></a>
 
@@ -339,8 +339,8 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 5.18 | gradient_descent, et sa version qui monte | 🔨 | ★★ | 30 |
 | 5.19 | Learning rate sur un bol : trop petit, juste, trop grand | 🔬 | ★★ | 25 |
 | 5.20 | Démarrer pile sur un point selle | 🔮 | ★★ | 15 |
-| 5.21 | Le même gradient avec torch.autograd | 📦 | ★★ | 20 |
-| 5.22 | L'eau qui descend la surface (figure 5.18) | 🎨 | ★★ | 30 |
+| 5.21 | Le même gradient avec torch.autograd (facultatif) | 📦 | ★★ | 20 |
+| 5.22 | L'eau qui descend la surface | 🎨 | ★★ | 30 |
 | 5.23 | Tests de propriétés paramétrés avec pytest | 🛠️ | ★★ | 20 |
 | 5.24 | Minimum, maximum, selle ou plat : classify_critical_point | 🔨 | ★★★ | 35 |
 | 5.25 | Atteindre le fond de la vallée de Rosenbrock | 🏆 | ★★★ | 60 |

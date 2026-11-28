@@ -232,6 +232,7 @@ PAPER = [
 ]
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ 4.1, 4.2, 4.4, 4.5, 4.6 et 4.8)\n\n"
+               "**35 réponses courtes à reporter.** "
                "Fais d'abord les exercices ✏️ de `02_exercices.md` **sur papier**, dans ta copie de "
                "`06_mes_reponses.md`. Reporte ensuite chaque réponse ici : **la valeur** que tu as trouvée "
                "(par exemple `42`, `0.125`, `[1, 2, 3]` ou `True`), pas l'expression Python, sinon tu ne vérifies "
@@ -252,6 +253,9 @@ from scipy import special, stats
 
 penguins = wb.datasets.load_penguins()           # the 344 penguins (4.15, 4.23)
 SPECIES = ["Adelie", "Chinstrap", "Gentoo"]       # always in this order in the answers
+
+
+from wb.nbtools import challenge_report
 
 
 def verdict(ex_id, ok, success, failure):
@@ -330,14 +334,20 @@ COINS_12 = r'''def flips_to_decide(bias_rigged, true_bias, rng, threshold=0.95, 
     return n, ("rigged" if log_odds > 0 else "fair")'''
 
 EXPERIMENT_12 = r'''rng_12 = np.random.default_rng(412)
+measured_12 = {}
 print(f"{'rigged coin':<13}{'coin flipped':<15}{'median flips':>13}{'wrong announcements':>21}")
 for bias in (0.75, 0.55):
     for truth in ("rigged", "fair"):
         runs = [flips_to_decide(bias, bias if truth == "rigged" else 0.5, rng_12) for _ in range(1000)]
         n_flips = np.array([n for n, _ in runs])
         wrong = sum(announced != truth for _, announced in runs)
+        measured_12[bias, truth] = (int(np.median(n_flips)), wrong)
         print(f"bias {bias:<8}{truth:<15}{np.median(n_flips):>13.0f}{wrong:>15} / 1000")
-print(f"your predictions: a) {prediction_4_12a}   b) {prediction_4_12b}   c) {prediction_4_12c}")'''
+print(f"a) tu as prédit {prediction_4_12a} lancers ; mesuré : {measured_12[0.75, 'rigged'][0]} (médiane, biais 0,75)")
+print(f"b) tu as prédit {prediction_4_12b} lancers ; mesuré : {measured_12[0.55, 'rigged'][0]} (médiane, biais 0,55), "
+      f"soit {measured_12[0.55, 'rigged'][0] / measured_12[0.75, 'rigged'][0]:.0f} fois plus")
+print(f"c) tu as prédit {prediction_4_12c} annonces fausses ; mesuré : {measured_12[0.75, 'rigged'][1]} sur 1 000 "
+      f"(pièce truquée de biais 0,75), {measured_12[0.75, 'fair'][1]} avec la pièce équilibrée")'''
 
 PART_A = Part("A", "Des pièces, des fréquences et une première règle de Bayes",
               "Fiche §4.2 à §4.4.2. Tu prévois combien de lancers il faut pour démasquer une pièce truquée, tu traces "
@@ -347,7 +357,7 @@ PART_A = Part("A", "Des pièces, des fréquences et une première règle de Baye
               given=PART_A_GIVEN, exercises=[
     Ex("4.12", "🔮", 1, 10, "Combien de lancers pour démasquer la pièce truquée ?",
        "prévoir combien de lancers il faut pour distinguer deux pièces, selon l'écart entre leurs biais.",
-       "Ex 4.1 · fiche §4.4.2 (🧮 cotes) · fais ta prédiction avant de lire le §4.6.2, du livre comme de la fiche",
+       "Ex 4.1 · fiche §4.4.2 (🧮 cotes) · fais ta prédiction avant de lire le §4.6.2 de la fiche",
        thread="synthétique",
        tracks="C", hypothesis=True,
        body=r"""Une pièce équilibrée et une pièce truquée, une chance sur deux chacune : tu prends l'une des deux et tu la lances, encore et encore. Après chaque lancer, tu mets à jour $P(\text{truquée})$ (la boucle que tu verras au §4.6 de la fiche) ; tu t'arrêtes dès que l'une des deux hypothèses dépasse 0,95, et tu annonces la plus probable. La fonction `flips_to_decide` ci-dessous fait exactement cela, avec la forme « cotes » de la fiche.
@@ -383,11 +393,11 @@ prediction_4_12c = ...   # an integer''',
 
     Ex("4.13", "🔬", 1, 15, "L'estimation fréquentiste : la moyenne courante des faces",
        "tracer l'estimation fréquentiste du biais après chaque lancer, et mesurer sa précision.",
-       "ch. 2 (loi de Bernoulli, vitesse en $1/\\sqrt{n}$) · fiche §4.3 · livre §4.2.1, §4.3 (figure 4.1)",
+       "ch. 2 (loi de Bernoulli, vitesse en $1/\\sqrt{n}$) · fiche §4.2, §4.3",
        thread="synthétique", tracks="C",
-       body=r"""Le livre ouvre le chapitre avec trois pièces, de biais 0,2, 0,5 et 0,8 (figure 4.1) : après chaque lancer, il estime le biais par la proportion de faces obtenues jusque-là. C'est l'estimation **fréquentiste** du biais. Les 100 lancers de chaque pièce sont dans `flips_13` (1 = face, 0 = pile).
+       body=r"""Trois pièces, de biais 0,2, 0,5 et 0,8 : après chaque lancer, on estime le biais par la proportion de faces obtenues jusque-là. C'est l'estimation **fréquentiste** du biais. Les 100 lancers de chaque pièce sont dans `flips_13` (1 = face, 0 = pile).
 
-Écris `running_estimate(flips)`, qui renvoie le tableau des $n$ estimations : la $k$-ième vaut le nombre de faces parmi les $k$ premiers lancers, divisé par $k$ (pense à `np.cumsum` et `np.arange`). La vérification trace les trois courbes, comme la figure 4.1.
+Écris `running_estimate(flips)`, qui renvoie le tableau des $n$ estimations : la $k$-ième vaut le nombre de faces parmi les $k$ premiers lancers, divisé par $k$ (pense à `np.cumsum` et `np.arange`). La vérification trace les trois courbes, une par pièce.
 
 a) Vérifié avec ta fonction : les trois estimations après 100 lancers, dans l'ordre des biais 0,2, 0,5 et 0,8.
 b) `max_error_13` : pour la pièce de biais 0,8, la plus grande erreur $|\text{estimation} - 0{,}8|$ entre le 50ᵉ et le 100ᵉ lancer compris (3 décimales).
@@ -602,8 +612,8 @@ REPORT_20 = r'''    print(f"probes per planet: mean {planets_20['probes'].mean()
     print(pd.crosstab(planets_20["inhabited"], planets_20["decision"], margins=True))'''
 
 PART_B = Part("B", "La boucle posterior → prior",
-              "Fiche §4.5 à §4.6.2 et « au-delà du livre (1) ». Tu écris la mise à jour séquentielle "
-              "(`update_discrete`), tu refais les barres empilées du livre, tu observes un underflow et tu le "
+              "Fiche §4.5 à §4.6.2 et les Compléments (1). Tu écris la mise à jour séquentielle "
+              "(`update_discrete`), tu refais les barres empilées de la fiche, tu observes un underflow et tu le "
               "corriges, puis tu balaies une grille de pièces et tu envoies des sondes jusqu'à la décision.",
               exercises=[
     Ex("4.16", "🔨", 2, 30, "La boucle posterior-prior : update_discrete",
@@ -658,15 +668,15 @@ wb.record("4.16c", most_likely_16, mistakes={"c'est le dé le plus probable AVAN
             "1 %) : aucun 1 n'est sorti. La même fonction sert à tout problème où l'on peut écrire un tableau "
             "hypothèses × issues : pièces, dés, sondes (4.20), et 501 hypothèses sur un biais (4.21)."),
 
-    Ex("4.17", "🎨", 2, 25, "Reproduire les trente lancers de la figure 4.24",
+    Ex("4.17", "🎨", 2, 25, "Reproduire trente lancers en barres empilées",
        "tracer, lancer après lancer, la probabilité de chacune de deux pièces en barres empilées.",
-       "Ex 4.16 · fiche §4.6.2 · livre §4.6.2 (figures 4.24 à 4.26)", thread="synthétique", tracks="C",
-       body=r"""Le livre suit, lancer après lancer, la probabilité d'avoir la pièce équilibrée plutôt qu'une pièce de biais 0,2 (prior 0,5 chacune), en barres empilées (figures 4.24 à 4.26). Refais ses trois figures avec les trois suites de 30 lancers de `SEQUENCES_17` (des chaînes de caractères : `"F"` pour face, `"P"` pour pile), qui contiennent 6, 3 et 24 faces.
+       "Ex 4.16 · fiche §4.6.2 (`barres_lancers.png`)", thread="synthétique", tracks="C",
+       body=r"""La figure `barres_lancers.png` de la fiche suit, lancer après lancer, la probabilité de chaque pièce en barres empilées. Refais-la pour une pièce équilibrée contre une pièce de biais 0,2 (prior 0,5 chacune), avec les trois suites de 30 lancers de `SEQUENCES_17` (des chaînes de caractères : `"F"` pour face, `"P"` pour pile), qui contiennent 6, 3 et 24 faces.
 
 1. Écris `stacked_history_17(sequence)` : elle convertit la chaîne en tableau d'issues (1 pour `"F"`, 0 pour `"P"`), puis renvoie l'historique de `mylearn.bayes.update_discrete`, un tableau de forme `(31, 2)` dont la colonne 0 est $P(\text{équilibrée})$ et la colonne 1 $P(\text{truquée})$.
 2. Écris `draw_stacked_17(ax, sequence)` : sur l'axe `ax`, des barres de hauteur $P(\text{équilibrée})$, puis, empilées au-dessus (`bottom=`), des barres de hauteur $P(\text{truquée})$ ; en abscisse, « avant » puis la lettre de chaque lancer.
 
-La vérification contrôle ton historique, puis trace les trois panneaux avec ta fonction. Compare avec le livre, puis note dans tes notes après combien de lancers la pièce truquée dépasse 0,9 dans la suite à 3 faces.""",
+La vérification contrôle ton historique, puis trace les trois panneaux avec ta fonction. Note dans tes notes après combien de lancers la pièce truquée dépasse 0,9 dans la suite à 3 faces.""",
        given=r'''SEQUENCES_17 = {"6 heads": "PPPPPFFFPPPPPPPPPPFPPPFFPPPPPP",     # F = face (heads), P = pile (tails)
                 "3 heads": "PPPPFPPPPPPPPPPFPPPPPPPPPFPPPP",
                 "24 heads": "PFFPFFFFFPFFFFFFFFFFPFFFPFFFPF"}
@@ -723,7 +733,7 @@ print("first flip with P(rigged) > 0.9 in the 3-heads run:", int(np.argmax(histo
 
     Ex("4.18", "🐛", 2, 20, "Le posterior qui s'évanouit : underflow",
        "diagnostiquer un posterior qui devient `nan`, et le corriger en passant aux log-probabilités.",
-       "Ex 4.16 · fiche, au-delà du livre (1) (🧮 underflow, log-sum-exp) · 0B (logarithmes)",
+       "Ex 4.16 · fiche, Compléments (1) (🧮 underflow, log-sum-exp) · 0B (logarithmes)",
        thread="synthétique", tracks="R, M, C",
        body=r"""Un collègue estime le biais d'une pièce parmi trois candidats (0,58 ; 0,60 ; 0,62), avec la fonction `posterior_after_flips` ci-dessous : elle multiplie toutes les vraisemblances, puis normalise une seule fois à la fin. Sur 200 lancers, tout va bien ; sur 3 000, elle renvoie `[nan nan nan]`.
 
@@ -795,8 +805,8 @@ wb.record("4.18d", lse_18, decimals=3, mistakes={"tu n'as gardé que le maximum 
 
     Ex("4.19", "🔬", 2, 30, "La grille biais × proportion de faces",
        "mesurer, sur une grille de pièces et de séries de lancers, quand Bayes sait trancher et quand il hésite.",
-       "Ex 4.16 · fiche §4.6.2 · livre §4.6.2 (figures 4.27 et 4.28)", thread="synthétique", tracks="C",
-       body=r"""Le livre balaie une grille (figures 4.27 et 4.28) : en abscisse le biais de la pièce truquée, en ordonnée la proportion de faces d'une série de lancers inventée ; dans chaque case, la probabilité finale que la pièce soit l'équilibrée (prior 0,5 chacune). Refais-la avec les dix proportions `PROPORTIONS_19` et les dix biais `BIASES_19` (0,05 ; 0,15 ; … ; 0,95).
+       "Ex 4.16 · fiche §4.6.2", thread="synthétique", tracks="C",
+       body=r"""Balayons une grille : en abscisse le biais de la pièce truquée, en ordonnée la proportion de faces d'une série de lancers inventée ; dans chaque case, la probabilité finale que la pièce soit l'équilibrée (prior 0,5 chacune). Construis-la avec les dix proportions `PROPORTIONS_19` et les dix biais `BIASES_19` (0,05 ; 0,15 ; … ; 0,95).
 
 Écris `grid_19(n)`, qui renvoie un tableau $10 \times 10$ : la case `[i, j]` vaut $P(\text{équilibrée} \mid \text{lancers})$ pour une série de $n$ lancers contenant `round(PROPORTIONS_19[i] * n)` faces, quand la pièce truquée a le biais `BIASES_19[j]`. Le posterior ne dépend que du nombre de faces (4.16) : prends la série `[1] * h + [0] * (n - h)` et ta fonction `update_discrete`.
 
@@ -942,6 +952,14 @@ wb.record("4.20c", wrongly_protected_20, mistakes={in_advance_20: int(((predrawn
 EXPERIMENT_21 = r'''with wb.attempt("4.21"):
     history_21 = np.asarray(mylearn.bayes.update_discrete(PRIOR_21, TABLE_21, FLIPS_21, return_history=True))
     maps_21 = GRID_21[history_21.argmax(axis=1)]           # the MAP after 0, 1, ..., 3000 flips
+    closer_21 = "plus près de 0,3" if abs(maps_21[100] - 0.3) < abs(maps_21[100] - 0.8) else "plus près de 0,8"
+    far_21 = np.abs(maps_21 - 0.3) >= 0.015                                    # MAP still too far from 0.3
+    order_21 = int(10 ** round(np.log10(np.flatnonzero(far_21).max() + 1)))   # order of magnitude of e)
+    uniform_21 = mylearn.bayes.update_discrete(np.full(501, 1 / 501), TABLE_21, FLIPS_21)
+    gap_21 = float(np.max(np.abs(history_21[-1] - uniform_21)))
+    wb.check("4.21a", prediction_4_21a)
+    wb.check("4.21b", prediction_4_21b)
+    wb.check("4.21c", prediction_4_21c)
     fig, axes = plt.subplots(1, 2, figsize=(13, 4))
     for n in (0, 10, 50, 100, 300, 1000, 3000):
         axes[0].plot(GRID_21, history_21[n], label=f"{n} flips")
@@ -1016,14 +1034,52 @@ else:
             verdict("4.23", result.failed + result.errors > 0, f"{bug.__name__} est attrapé ({result.failed} test(s) en échec).",
                     f"tes tests passent sur {bug.__name__}, qui est faux : ajoute un test qui le fait échouer.")'''
 
+
+WIDGET_POSTERIOR = r'''from wb import widgets as wbw
+
+GRID_W = np.linspace(0, 1, 501)
+FLIPS_W = wb.synth.coin_flips(200, 0.35, seed=46)          # one fixed sequence: the coin has a bias of 0.35
+PRIORS_W = {"uniforme": np.ones(501),
+            "centré 0,8": np.exp(-((GRID_W - 0.8) ** 2) / (2 * 0.1 ** 2)),
+            "en U": 1 / np.sqrt(np.clip(GRID_W * (1 - GRID_W), 0.01, None))}
+PRIORS_W = {name: p / p.sum() for name, p in PRIORS_W.items()}
+
+
+def draw_posterior(ax, n=20, prior="uniforme"):
+    """The posterior over 501 biases after the first n flips of FLIPS_W, with the prior and the 95 % interval."""
+    heads, tails = int(FLIPS_W[:n].sum()), n - int(FLIPS_W[:n].sum())
+    with np.errstate(divide="ignore", invalid="ignore"):             # the same maths as update_discrete, in log
+        log_post = (np.log(PRIORS_W[prior]) + (heads * np.log(GRID_W) if heads else 0)
+                    + (tails * np.log(1 - GRID_W) if tails else 0))         # no 0 × log 0 (fiche, Compléments (1))
+    post = np.exp(log_post - log_post.max())
+    post /= post.sum()
+    cumulated = np.cumsum(post)
+    low, high = GRID_W[np.searchsorted(cumulated, 0.025)], GRID_W[np.searchsorted(cumulated, 0.975)]
+    inside = (GRID_W >= low) & (GRID_W <= high)
+    ax.plot(GRID_W, PRIORS_W[prior], color="0.6", lw=1.2, ls="--", label="prior")
+    ax.fill_between(GRID_W[inside], post[inside], color="C0", alpha=0.25, lw=0,
+                    label=f"95 %: [{low:.2f}, {high:.2f}], width {high - low:.2f}")
+    ax.plot(GRID_W, post, color="C0", lw=2, label=f"posterior, n = {n} ({int(FLIPS_W[:n].sum())} heads)")
+    ax.axvline(0.35, color="C1", lw=1.2, ls=":", label="true bias 0.35")
+    ax.set(xlim=(0, 1), ylim=(0, 0.03), xlabel="bias θ (501 hypotheses)", ylabel="probability")
+    ax.legend(loc="upper right", fontsize=8)
+
+
+wbw.explore(draw_posterior, n=(0, 200), prior=list(PRIORS_W), vary="n", grid={"n": [0, 10, 40, 160]})
+plt.show()'''
+
+WIDGET_PRIOR = r'''wbw.compare(draw_posterior, {"n": 10, "prior": "uniforme"}, {"n": 10, "prior": "centré 0,8"},
+            labels=("prior uniforme", "prior trompeur"), n=(0, 200), prior=list(PRIORS_W))
+plt.show()'''
+
 PART_C = Part("C", "Plusieurs hypothèses, un prior trompeur, la loi Beta",
-              "Fiche §4.7 et « au-delà du livre (2) ». Tu suis 501 hypothèses sur le biais d'une pièce avec un prior "
+              "Fiche §4.7 et les Compléments (2). Tu suis 501 hypothèses sur le biais d'une pièce avec un prior "
               "trompeur, tu retrouves la loi Beta avec `scipy.stats`, puis tu transformes un code copié-collé en une "
               "fonction documentée et testée.",
               exercises=[
     Ex("4.21", "🔮", 2, 20, "Un prior trompeur centré sur 0,8",
        "prévoir à quelle vitesse les données corrigent un prior trompeur, puis le mesurer.",
-       "Ex 4.16 · fiche §4.7 · livre §4.7 (figures 4.33 à 4.35)", thread="synthétique", tracks="M, C",
+       "Ex 4.16 · fiche §4.7", thread="synthétique", tracks="M, C",
        hypothesis=True,
        body=r"""On suit 501 hypothèses sur le biais d'une pièce, $\theta = 0 ;\ 0{,}002 ;\ \ldots ;\ 1$ (`GRID_21`). Le prior `PRIOR_21` est une bosse **trompeuse** : centrée sur 0,8, d'écart-type 0,1, elle ne laisse qu'une probabilité minuscule (mais jamais nulle) aux biais proches de 0,3. Or la pièce lancée a un biais de 0,3 ; ses 3 000 lancers sont dans `FLIPS_21`. **Sans rien exécuter**, prévois :
 a) `prediction_4_21a` : après 100 lancers, le MAP (l'hypothèse de plus grand posterior) sera-t-il plus près de 0,3 que de 0,8 ? (`True` ou `False`) ;
@@ -1039,20 +1095,23 @@ FLIPS_21 = wb.synth.coin_flips(3000, 0.3, seed=21)                  # the coin r
        todo=r'''prediction_4_21a = ...   # True or False
 prediction_4_21b = ...   # 10, 100, 1000 or 10000
 prediction_4_21c = ...   # True or False''',
-       check=r'''wb.check("4.21a", prediction_4_21a)
-wb.check("4.21b", prediction_4_21b)
-wb.check("4.21c", prediction_4_21c)''',
        solution=r'''prediction_4_21a, prediction_4_21b, prediction_4_21c = True, 1000, False''',
        record=r'''wb.record("4.21a", prediction_4_21a, mistakes={"100 lancers, c'est environ 30 faces : compare ce que pèsent ces données et ce prior, et souviens-toi qu'un prior nulle part nul finit par céder": False})
 wb.record("4.21b", prediction_4_21b, mistakes={"trop tôt : après 100 lancers, le posterior est encore large, et la pente du prior tire nettement le MAP vers 0,8": 100,
                                                 "trop tôt : avec 10 lancers, le prior domine encore": 10,
                                                 "trop tard : regarde à quelle vitesse le posterior se resserre (comme 1/√n)": 10000})
 wb.record("4.21c", prediction_4_21c, mistakes={"le prior multiplie le posterior à chaque étape : son influence diminue, mais ne disparaît jamais tout à fait": True})''',
-       after=[("md", "**Expérience** : exécute la cellule (quelques secondes) et compare avec tes prédictions."),
+       after=[("md", "**Expérience et vérification** : exécute la cellule (quelques secondes) ; elle lance ta fonction "
+                     "`update_discrete` sur les 3 000 lancers, puis vérifie tes prédictions en disant ce qu'elle a mesuré."),
               ("code", guarded(EXPERIMENT_21, ["prediction_4_21a", "prediction_4_21b", "prediction_4_21c"],
-                               "⏳ Ex 4.21 : écris d'abord tes trois prédictions, puis relance cette cellule.")),
+                               "⏳ Ex 4.21 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured={"prediction_4_21a": ("closer_21", None, "label='le MAP après 100 lancers est'"),
+                                         "prediction_4_21b": ("order_21", None, "label='ordre de grandeur mesuré'"),
+                                         "prediction_4_21c": ("gap_21 < 1e-9", None,
+                                                              "label=f'identiques (écart maximal mesuré : {gap_21:.0e})'")})),
               ("md", "Avec `history_21` (une ligne par nombre de lancers, de 0 à 3 000) et `maps_21` (le MAP après chaque "
-                     "nombre de lancers), calculés par l'expérience :\n"
+                     "nombre de lancers), calculés par l'expérience (elle n'a affiché que l'ordre de grandeur de e) ; "
+                     "à toi la valeur exacte) :\n"
                      "d) `map_100_21` : le MAP après 100 lancers (3 décimales) ;\n"
                      "e) `stays_21` : le plus petit nombre de lancers $n$ tel que, pour tous les nombres de lancers de "
                      "$n$ à 3 000, le MAP est à moins de 0,015 de 0,3 (`np.abs(maps_21 - 0.3) < 0.015`)."),
@@ -1066,7 +1125,19 @@ wb.record("4.21c", prediction_4_21c, mistakes={"le prior multiplie le posterior 
                                                      "c'est le MAP après 99 lancers : la ligne 0 de maps_21 est le prior, la ligne k suit k lancers": float(maps_21[99]),
                                                      "c'est le MAP après 101 lancers : la ligne k de maps_21 suit exactement k lancers": float(maps_21[101])})
 wb.record("4.21e", stays_21, mistakes={"c'est le DERNIER nombre de lancers où le MAP est encore trop loin : on demande le premier à partir duquel il reste proche": stays_21 - 1,
-                                        "c'est la PREMIÈRE fois que le MAP s'approche à moins de 0,015 : il s'en éloigne encore ensuite": int(np.argmax(np.abs(maps_21 - 0.3) < 0.015))})''')],
+                                        "c'est la PREMIÈRE fois que le MAP s'approche à moins de 0,015 : il s'en éloigne encore ensuite": int(np.argmax(np.abs(maps_21 - 0.3) < 0.015))})'''),
+              ("md", "**Manipule le posterior** (cellule fournie, rien à compléter ni à vérifier). Une autre pièce, de "
+                     "biais 0,35, et 200 lancers fixés ; le curseur `n` choisit combien de lancers le posterior a vus, "
+                     "le menu `prior` la forme du prior (uniforme, une bosse trompeuse centrée sur 0,8, ou en U, qui "
+                     "croit aux pièces très truquées). Regarde la **largeur** de l'intervalle à 95 % dans la légende : "
+                     "passe de 10 à 40 lancers, puis de 40 à 160 : elle est divisée par deux chaque fois que `n` est "
+                     "multiplié par quatre (le $1/\\sqrt{n}$ du ch. 2). Sans `ipywidgets`, la cellule affiche quatre "
+                     "valeurs de `n` côte à côte."),
+              ("code", WIDGET_POSTERIOR),
+              ("md", "Même pièce, même dix premiers lancers, deux priors : à gauche l'uniforme, à droite la bosse "
+                     "trompeuse. Compare les deux posteriors, puis pousse `n` à 200 des deux côtés : le prior compte "
+                     "au début, les données finissent par gagner."),
+              ("code", WIDGET_PRIOR)],
        note="Après 100 lancers (33 faces), le MAP vaut 0,42 : déjà plus près de 0,3 que de 0,8, mais encore nettement "
             "tiré vers la bosse du prior. Il ne reste à moins de 0,015 de 0,3 qu'à partir d'environ 800 lancers : il "
             "faut que les données dominent un prior qui donnait $3 \\times 10^{-8}$ à l'hypothèse 0,3. "
@@ -1076,8 +1147,8 @@ wb.record("4.21e", stays_21, mistakes={"c'est le DERNIER nombre de lancers où l
 
     Ex("4.22", "📦", 2, 20, "Le posterior continu : vérifier avec scipy.stats.beta",
        "reconnaître la loi Beta dans le posterior d'une pièce, et la résumer avec `scipy.stats`.",
-       "Ex 4.21 · fiche, au-delà du livre (2) (🧮 loi Beta) · ch. 2 (densité)", thread="synthétique", tracks="M, C",
-       body=r"""Une pièce ancienne, lancée 20 fois, a donné 13 faces. Avec un prior **uniforme** sur $[0, 1]$, son posterior est une loi Beta (fiche, au-delà du livre (2)). Avec `scipy.stats.beta` :
+       "Ex 4.21 · fiche, Compléments (2) (🧮 loi Beta) · ch. 2 (densité)", thread="synthétique", tracks="M, C",
+       body=r"""Une pièce ancienne, lancée 20 fois, a donné 13 faces. Avec un prior **uniforme** sur $[0, 1]$, son posterior est une loi Beta (fiche, Compléments (2)). Avec `scipy.stats.beta` :
 a) `ab_22` : les deux paramètres $[a, b]$ de ce posterior (une liste de deux entiers) ;
 b) `mean_22` : la moyenne du posterior (3 décimales) ;
 c) `p_above_half_22` : $P(\theta > 0{,}5 \mid \text{données})$ (3 décimales) ;
@@ -1120,8 +1191,8 @@ wb.record("4.22d", interval_22, decimals=3, mistakes={"c'est l'intervalle de Bet
             "le prior uniforme compte comme une face et une pile « fictives » (règle de succession de Laplace). "
             "$P(\\theta > 0{,}5) \\approx 0{,}905$ : on est assez sûr que la pièce favorise face, pas certain. "
             "L'intervalle à 95 % va d'environ 0,43 à 0,82 : 20 lancers laissent beaucoup d'incertitude. La grille et "
-            "la loi continue coïncident aux erreurs d'arrondi près : la loi Beta est la limite continue des figures "
-            "du livre."),
+            "la loi continue coïncident aux erreurs d'arrondi près : la loi Beta est la limite continue de la grille "
+            "d'hypothèses."),
 
     Ex("4.23", "🛠️", 2, 20, "Refactoriser : du copier-coller à une fonction testée",
        "remplacer un code copié-collé par une fonction documentée, et la protéger par des tests qui attrapent les "
@@ -1263,21 +1334,30 @@ GRADE_26 = r'''    bag_26 = CoinBag(434)
     succeeded_26 = int(np.sum((others_26[:, 0] >= 19) & (others_26[:, 1] <= BUDGET_26)))
     print(f"bag 434: {score_26} coins right out of 20, {used_26} flips (budget {BUDGET_26}); "
           f"20 other bags: {succeeded_26} successes, flips used from {others_26[:, 1].min()} to {others_26[:, 1].max()}")
-    verdict("4.26", len(answers_26) == 20 and score_26 >= 19 and used_26 <= BUDGET_26 and succeeded_26 >= 15,
-            f"défi réussi : {score_26} pièces sur 20 sur le sac 434, en {used_26} lancers, et l'objectif tenu sur "
-            f"{succeeded_26} des 20 autres sacs.",
-            f"sac 434 : {score_26} pièces sur 20 en {used_26} lancers ; objectif tenu sur {succeeded_26} des 20 autres "
-            f"sacs. Il faut au moins 19 pièces sur 20 en {BUDGET_26} lancers au plus sur le sac 434, et l'objectif "
-            f"tenu sur au moins 15 des 20 autres sacs.")'''
+    ok_434 = len(answers_26) == 20 and score_26 >= 19 and used_26 <= BUDGET_26
+    challenge_report("4.26", "sacs réussis parmi les 20 autres (0 tant que le sac 434 échoue) :",
+                     succeeded_26 if ok_434 else 0, 15, digits=0,
+                     hints=[f"sac 434 : {score_26} pièces sur 20 en {used_26} lancers (budget {BUDGET_26}) ; il en faut "
+                            "au moins 19 dans le budget",
+                            (used_26 > BUDGET_26, "le budget déborde : les pièces faciles (biais 0,2 ou 0,8) n'ont pas "
+                                                  "besoin d'autant de lancers que les pièces intérieures ; dépense les "
+                                                  "lancers là où le posterior hésite encore"),
+                            (score_26 < 19 and used_26 <= BUDGET_26, "trop d'erreurs : un seuil d'arrêt plus bas économise "
+                                                                     "des lancers mais trompe plus souvent ; regarde quelles "
+                                                                     "pièces sont ratées (voisines à 0,15 près ?)"),
+                            (ok_434 and succeeded_26 < 15, "la stratégie passe le sac 434 mais pas assez d'autres : elle "
+                                                           "dépend de ce sac ; répartis le budget d'après le posterior, "
+                                                           "pas d'après un nombre de lancers fixé d'avance")],
+                     see="4.12, 4.24")'''
 
 PART_D = Part("D", "500 hypothèses en log, intervalles de crédibilité, et un défi",
-              "Fiche, « au-delà du livre » (1) à (3). Tu écris le calcul du posterior d'un biais en "
+              "Fiche, Compléments (1) à (3). Tu écris le calcul du posterior d'un biais en "
               "log-probabilités, puis l'intervalle de crédibilité, que tu compares à l'intervalle bootstrap du "
               "ch. 2 ; enfin, tu identifies vingt pièces avec le moins de lancers possible.",
               exercises=[
     Ex("4.24", "🔨", 3, 35, "coin_bias_posterior : 500 hypothèses en log-probabilités",
        "calculer le posterior du biais d'une pièce sur une grille, en log-probabilités, sans underflow.",
-       "Ex 4.16, Ex 4.18 · fiche, au-delà du livre (1) et (2)", thread="synthétique", tracks="M, C",
+       "Ex 4.16, Ex 4.18 · fiche, Compléments (1) et (2)", thread="synthétique", tracks="M, C",
        mylearn="bayes.py",
        body=MYLEARN_SHORT + r"""
 
@@ -1332,7 +1412,7 @@ wb.record("4.24b", sd_24, decimals=4, mistakes={"c'est la variance : l'écart-ty
     Ex("4.25", "🔨", 3, 35, "Intervalle de crédibilité contre intervalle bootstrap",
        "calculer un intervalle de crédibilité sur une grille et le comparer à l'intervalle bootstrap du ch. 2, "
        "surtout quand les données sont rares.",
-       "Ex 4.24, Ex 2.22 (`bootstrap_ci`) · fiche, au-delà du livre (3)", thread="synthétique", tracks="M, C",
+       "Ex 4.24, Ex 2.22 (`bootstrap_ci`) · fiche, Compléments (3)", thread="synthétique", tracks="M, C",
        mylearn="bayes.py",
        body=MYLEARN_SHORT + r"""
 
@@ -1432,15 +1512,15 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 4.1, 4.2, 4.4, 4.5, 4.6, 4.8 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")          # a "|" in a title must not split the table row
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 4.1, 4.2, 4.4, 4.5, 4.6, 4.8 | vérifier tes exercices papier ✏️ (en fin de notebook) | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 4 · Règle de Bayes — notebook d'exercices"
-        how = ("La partie 0 vérifie tes exercices papier. Chaque exercice de code : un énoncé, une cellule à "
+        how = ("Le notebook s'ouvre sur les exercices de code ; la partie 0, en fin de notebook, vérifie tes exercices "
+               "papier quand tu les as faits. Chaque exercice de code : un énoncé, une cellule à "
                "compléter (les `...` et les `raise NotImplementedError`), puis une cellule de vérification "
                "(`wb.check`, ou les tests de ta librairie `mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien "
                "n'est rempli : ce qui n'est pas fait affiche ⏳. Les questions « pourquoi ? » qui n'ont pas de "
@@ -1487,13 +1567,24 @@ def footer_cells(kind: str) -> list:
                "(régression « à la Bayes ») et au ch. 13 (Naïve Bayes).")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the paper answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith("**Ex 4.") and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

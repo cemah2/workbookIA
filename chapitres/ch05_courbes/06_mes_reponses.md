@@ -110,7 +110,7 @@
 - 4 :
 - 5 :
 
-### 5.R3 — 0B : règle de la chaîne, dériver (3x + 1)²
+### 5.R3 — 0B : pas fixe ou pas de descente sur (3x + 1)²
 
 - 1 :
 - 2 :

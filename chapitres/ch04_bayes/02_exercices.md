@@ -24,19 +24,19 @@ Sans la fiche, en 3 minutes chacun. Réponds vite, puis vérifie dans `05_soluti
 6. Vrai ou faux : le machine learning d'aujourd'hui n'utilise que des méthodes bayésiennes.
 
 ### 4.Q2 — Le fréquentiste et la hauteur de la montagne 🧠 ⏱️ 3 min
-*Fiche §4.2 · livre §4.2.1*
+*Fiche §4.2*
 
-1. Un géomètre mesure dix fois la hauteur d'une montagne et obtient des valeurs un peu différentes. Comment le fréquentiste du livre interprète-t-il ces écarts ?
+1. Un géomètre mesure dix fois la hauteur d'une montagne et obtient des valeurs un peu différentes. Comment le fréquentiste du portrait (fiche §4.2) interprète-t-il ces écarts ?
 2. Qu'espère-t-il obtenir en combinant ses dix mesures ?
-3. D'où vient vraiment le nom « fréquentiste » ? Quelle explication le livre en donne-t-il ?
+3. D'où vient vraiment le nom « fréquentiste » ? Quelle explication fausse en donne-t-on souvent (fiche §4.2, ⚠️) ?
 4. Pour estimer la hauteur à partir de ces dix mesures bruitées, quelle statistique un fréquentiste calcule-t-il le plus souvent ?
 5. Vrai ou faux : pour un fréquentiste strict, « la probabilité que la montagne mesure plus de 4 800 m » n'a pas de sens.
 6. Comment l'erreur typique de cette estimation évolue-t-elle quand on multiplie le nombre de mesures par 100 (ch. 2) ?
 
 ### 4.Q3 — Le bayésien et la longueur du crayon 🧠 ⏱️ 3 min
-*Fiche §4.2 · livre §4.2.2, §4.2.3 · parcours R*
+*Fiche §4.2 · parcours R*
 
-1. Le livre justifie le doute de son bayésien par la pointe émoussée et la gomme usée du crayon. Ce flou empêcherait-il aussi un fréquentiste de mesurer le crayon ? Que dit cela du portrait ?
+1. Le portrait justifie le doute du bayésien par la pointe émoussée du crayon. Ce flou empêcherait-il aussi un fréquentiste de mesurer le crayon ? Que dit cela du portrait ?
 2. Quelle correction la fiche apporte-t-elle à ce portrait ?
 3. Que représente, pour un bayésien, une distribution de probabilité sur la longueur du crayon ?
 4. Avant la première mesure, que doit choisir le bayésien ?
@@ -133,14 +133,15 @@ On teste 1 000 personnes, dont 50 malades. Le test est positif pour 45 malades e
 5. Retrouve la precision avec la règle de Bayes à partir de ces trois nombres (fiche §4.4.1).
 6. Quel terme de la règle de Bayes vaut le total de la colonne « test positif » divisé par 1 000 ?
 
-### 4.R2 — Ch. 1 : un filtre anti-spam apprend-il avec des labels ? 🔁 ★ ⏱️ 5 min
-*Ch. 1 (§1.2 à §1.4) · parcours R*
+### 4.R2 — Ch. 3 : indépendants, ou indépendants sachant la classe ? 🔁 ★ ⏱️ 5 min
+*Ch. 3 (§3.4, §3.5 : conditionnelle, jointe, indépendance) · parcours R*
 
-1. Pour entraîner un filtre anti-spam, on lui fournit des e-mails marqués « spam » ou « normal ». Quel type d'apprentissage est-ce ?
-2. Comment appelle-t-on ces marques ?
-3. Sur quelles données mesure-t-on la qualité du filtre, et pourquoi pas sur celles de l'entraînement ?
-4. Un algorithme qui range des e-mails en groupes d'e-mails semblables, sans aucun label : quel type d'apprentissage ?
-5. Au ch. 13, le classifieur Naïve Bayes applique la règle de ce chapitre à chaque mot. À ton avis, quelles probabilités apprend-il à partir des e-mails étiquetés ?
+Un filtre anti-spam compte les mots de 1 000 e-mails : 200 sont des spams, 800 sont normaux. Dans les spams, le mot « gratuit » apparaît dans 50 % des messages et le mot « urgent » dans 40 % ; dans les e-mails normaux, dans 5 % et 10 %. On admet que les deux mots sont **indépendants sachant la classe** (spam ou normal).
+1. Calcule $P(\text{gratuit, urgent} \mid \text{spam})$ et $P(\text{gratuit, urgent} \mid \text{normal})$.
+2. En effectifs : combien de spams, et combien d'e-mails normaux, contiennent les deux mots ?
+3. Calcule $P(\text{gratuit})$, $P(\text{urgent})$ et $P(\text{gratuit, urgent})$ sur les 1 000 e-mails. Les deux mots sont-ils indépendants ?
+4. Explique en une phrase comment deux mots peuvent être indépendants dans chaque classe et liés dans l'ensemble.
+5. Un e-mail contient les deux mots : $P(\text{spam} \mid \text{gratuit, urgent})$, avec les effectifs de la question 2 (3 décimales). C'est le calcul du classifieur Naïve Bayes du ch. 13.
 
 ### 4.R3 — 0B : trois faces de suite avec une pièce truquée 🔁 ★ ⏱️ 5 min
 *0B (probabilités, $\prod$, logarithmes) · parcours R, M*
@@ -246,7 +247,7 @@ f) Quelles hypothèses sont éliminées pour toujours, et à quel lancer ? Refai
 
 ### Ex 4.7 — Le posterior reste une distribution, un prior nul reste nul ∂ ★★ ⏱️ 20 min
 **Objectif :** démontrer les propriétés qui rendent la boucle posterior → prior correcte et stable.
-**Prérequis :** Ex 4.3 · fiche §4.6.1, §4.7, au-delà du livre (1) · **Parcours :** M
+**Prérequis :** Ex 4.3 · fiche §4.6.1, §4.7, Compléments (1) · **Parcours :** M
 
 1. Les priors sont positifs ou nuls et somment à 1, et $P(O) > 0$ (les vraisemblances $P(O \mid H_i)$ sont fixées par le modèle, même quand $P(H_i) = 0$). Montre que les posteriors sont positifs ou nuls et somment à 1.
 2. Montre qu'une hypothèse de prior nul garde un posterior nul après n'importe quel nombre d'observations. Qu'en déduis-tu pour le choix d'un prior ?
@@ -293,11 +294,11 @@ Relis-toi à voix haute, puis compare avec la réponse modèle de `05_solutions.
 3. L'affaire Sally Clark (Royaume-Uni). En 1999, une mère est condamnée pour le meurtre de ses deux bébés. Un pédiatre avait estimé à 1 sur 8 543 la probabilité d'une mort subite du nourrisson dans une famille comme la sienne, et en avait déduit 1 sur 73 millions pour deux morts, en élevant ce nombre au carré. En 2001, la Royal Statistical Society a dénoncé deux erreurs dans ce raisonnement. Lesquelles, à ton avis ? (Indices : que suppose l'élévation au carré ? À quelle question le nombre de 1 sur 73 millions répond-il ?) La condamnation a été annulée en 2003.
 4. Une banque évalue le risque de défaut de paiement d'un client avec la règle de Bayes, en prenant comme prior le taux de défaut de son quartier. Quels problèmes cela pose-t-il ?
 5. Qui devrait choisir le prior d'un modèle utilisé pour prendre des décisions sur des personnes ? Comment le documenter, et comment vérifier que la décision ne dépend pas trop de ce choix ?
-6. Bayésianisme « subjectif » ou « automatique » (livre §4.4.2) : lequel te semble le plus facile à défendre devant un juge ou un régulateur ? Pourquoi ?
+6. Bayésianisme « subjectif » ou « automatique » (fiche §4.4.2) : lequel te semble le plus facile à défendre devant un juge ou un régulateur ? Pourquoi ?
 
 ### Ex 4.11 — VanderPlas (2014) : fréquentisme et bayésianisme 📄 ★★ ⏱️ 30 min
 **Objectif :** lire un article de synthèse sur les deux écoles et en retenir les différences pratiques.
-**Prérequis :** Ex 4.3 · fiche §4.2, au-delà du livre (3) · **Parcours :** complet seulement (lecture conseillée à tous)
+**Prérequis :** Ex 4.3 · fiche §4.2, Compléments (3) · **Parcours :** complet seulement (lecture conseillée à tous)
 
 L'article : J. VanderPlas, « Frequentism and Bayesianism: A Python-driven Primer », *Proceedings of the 13th Python in Science Conference* (SciPy 2014), p. 85-93, en accès libre : [arXiv:1411.5018](https://arxiv.org/abs/1411.5018). Lis au moins le début, jusqu'à la section sur le billard de Bayes (« Nuisance Parameters: Bayes' Billiards Game ») comprise, et la section « Confidence vs. Credibility », puis parcours la fin.
 
@@ -321,7 +322,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 « Expliquez-moi la règle de Bayes avec l'exemple d'un test médical. »
 
 ### 4.E2 — Fréquentiste ou bayésien : quelle différence en pratique ? 💼 ★★ ⏱️ 10 min
-*Fiche §4.2, au-delà du livre (3) · prérequis Q3 · parcours R*
+*Fiche §4.2, Compléments (3) · prérequis Q3 · parcours R*
 
 « Quelle est la différence entre l'approche fréquentiste et l'approche bayésienne ? Qu'est-ce que ça change dans la façon de lire un intervalle ? »
 
@@ -348,7 +349,7 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 4.14 | evidence et bayes_posterior | 🔨 | ★★ | 20 |
 | 4.15 | Bayes chez les manchots : l'espèce sachant l'île | 📦 | ★★ | 20 |
 | 4.16 | La boucle posterior-prior : update_discrete | 🔨 | ★★ | 30 |
-| 4.17 | Reproduire les trente lancers de la figure 4.24 | 🎨 | ★★ | 25 |
+| 4.17 | Reproduire trente lancers en barres empilées | 🎨 | ★★ | 25 |
 | 4.18 | Le posterior qui s'évanouit : underflow | 🐛 | ★★ | 20 |
 | 4.19 | La grille biais × proportion de faces | 🔬 | ★★ | 30 |
 | 4.20 | Envoyer des sondes jusqu'à la décision | 🔬 | ★★ | 25 |

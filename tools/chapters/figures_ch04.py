@@ -50,47 +50,6 @@ def _bare(ax) -> None:
 
 
 # ---------------------------------------------------------------------------
-def fig_wall() -> None:
-    """The painted wall of the sheet's example: fair coin or coin of bias 0.9, then heads is observed."""
-    p_fair, bias = 0.5, 0.9
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 3.9))
-    titles = ["(a) le choix de la pièce : le prior",
-              "(b) chaque zone découpée en face / pile :\nles vraisemblances",
-              "(c) on a vu face : seules les zones « face »\nrestent possibles"]
-    for k, (ax, title) in enumerate(zip(axes, titles)):
-        zones = [  # (x, y, width, height, colour, label, is_heads)
-            (0, 0, p_fair, 1, FAIR, "équilibrée", None),
-            (p_fair, 0, 1 - p_fair, 1, RIGGED, "truquée (biais 0,9)", None),
-        ] if k == 0 else [
-            (0, 0.5, p_fair, 0.5, FAIR, "équilibrée, face\naire 0,25", True),
-            (0, 0, p_fair, 0.5, FAIR, "équilibrée, pile\naire 0,25", False),
-            (p_fair, 1 - bias, 1 - p_fair, bias, RIGGED, "truquée, face\naire 0,45", True),
-            (p_fair, 0, 1 - p_fair, 1 - bias, RIGGED, "truquée, pile : 0,05", False),
-        ]
-        for x, y, w, h, colour, label, heads in zones:
-            faded = k == 2 and heads is False
-            ax.add_patch(Rectangle((x, y), w, h, facecolor=FADED if faded else colour,
-                                   alpha=1 if faded else (0.30 if heads is not False else 0.16),
-                                   edgecolor="white", lw=3))
-            ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=9.5,
-                    color=wbplot.TEXT_MUTED if faded else wbplot.TEXT)
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 1)
-        ax.set_aspect("equal")
-        _bare(ax)
-        ax.set_title(title, fontsize=10, weight="normal")
-    axes[2].text(0.5, -0.14, "P(équilibrée | face) = 0,25 / (0,25 + 0,45) ≈ 0,357", ha="center", va="top",
-                 fontsize=10, transform=axes[2].transAxes)
-    axes[0].text(0.5, -0.14, "P(équilibrée) = P(truquée) = 0,5", ha="center", va="top", fontsize=10,
-                 transform=axes[0].transAxes)
-    axes[1].text(0.5, -0.14, "P(face | équilibrée) = 0,5 ; P(face | truquée) = 0,9", ha="center", va="top",
-                 fontsize=10, transform=axes[1].transAxes)
-    fig.suptitle("Le mur peint : la probabilité d'une zone est son aire ; observer « face », c'est ne garder "
-                 "que les zones « face » et renormaliser", fontsize=10.5, y=1.02)
-    save(fig, "mur_bayes.png")
-
-
-# ---------------------------------------------------------------------------
 # The animation of the wall (A1-40): exclude the « pile » zones, renormalise, flip again.
 WALL_LIKELIHOODS = (0.5, 0.9)              # P(heads | fair), P(heads | rigged): the sheet's example
 WALL_FLIPS = ("face", "face", "face")      # three heads: the rigged zone takes over the wall
@@ -493,7 +452,6 @@ def fig_beta() -> None:
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
-    fig_wall()
     anim_wall()
     fig_anki_wall()
     fig_loop()

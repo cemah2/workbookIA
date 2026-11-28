@@ -351,7 +351,7 @@ def draw_step_error(ax, log10_h=-5.0):
     """Error of the central difference of sin at x = 1, measured, against the two terms of the model."""
     hs = 10.0 ** np.arange(-14.0, -0.5, 0.25)
     measured = np.abs((np.sin(1 + hs) - np.sin(1 - hs)) / (2 * hs) - np.cos(1))
-    truncation = hs ** 2 * abs(np.cos(1)) / 6                 # |f'''(1)| h² / 6 for a central difference
+    truncation = hs ** 2 * abs(np.cos(1)) / 6                 # |f‴(1)| h² / 6 for a central difference
     rounding = EPS_H * abs(np.sin(1)) / hs                    # ε |f(1)| / h
     h = 10.0 ** log10_h
     error_h = abs((np.sin(1 + h) - np.sin(1 - h)) / (2 * h) - np.cos(1))
@@ -365,7 +365,7 @@ def draw_step_error(ax, log10_h=-5.0):
     ax.set(xlabel="pas h (décroissant vers la droite)", ylabel="erreur (échelle log)")
     ax.set_title(f"h = 1e{log10_h:g} : troncature {h ** 2 * abs(np.cos(1)) / 6:.0e}, "
                  f"arrondi {EPS_H * abs(np.sin(1)) / h:.0e}, mesurée {error_h:.0e}", fontsize=9)
-    ax.legend(fontsize=7.5, loc="upper center")
+    ax.legend(fontsize=7.5, loc="lower right")
 
 
 wbw.explore(draw_step_error, log10_h=(-14.0, -1.0, 0.25), grid={"log10_h": [-2.0, -5.0, -8.0, -12.0]})
@@ -392,14 +392,14 @@ ax.legend(loc="upper left", fontsize=8)
 plt.show()'''
 
 PART_A = Part("A", "Dériver sur ordinateur : le pas h et les cycles solaires",
-              "Fiche §5.2 et §5.3, puis « au-delà du livre » (1) et (2). Tu écris tes premières fonctions de "
+              "Fiche §5.2 et §5.3, puis « Calculer une dérivée sur ordinateur » et « Les arrondis et le choix du pas ». Tu écris tes premières fonctions de "
               "`mylearn.calculus` (les dérivées numériques), tu prévois puis mesures l'effet du pas $h$, et tu repères "
               "les cycles solaires avec les extrema locaux. La cellule ci-dessous charge les outils de tout le "
               "notebook : exécute-la d'abord.",
               given=PART_A_GIVEN, exercises=[
     Ex("5.11", "🔨", 2, 25, "Dérivées numériques : première et seconde",
        "écrire la pente par différences finies (avant, arrière, centrée) et la dérivée seconde, avec leurs contrôles.",
-       "Ex 5.1 · fiche §5.3, au-delà du livre (1)", thread="synthétique", tracks="R, M, C", mylearn="calculus.py",
+       "Ex 5.1 · fiche §5.3, « Calculer une dérivée sur ordinateur »", thread="synthétique", tracks="R, M, C", mylearn="calculus.py",
        body=MYLEARN_HOWTO + r"""
 
 Écris `numerical_derivative(f, x, h=1e-5, method="central")` et `second_derivative(f, x, h=1e-4)` (lis leurs docstrings) :
@@ -460,7 +460,7 @@ wb.record("5.11c", curvature_11, decimals=4, mistakes={"c'est la pente : on dema
 
     Ex("5.12", "🔮", 2, 15, "Quel pas h choisir ? Prédire la courbe d'erreur",
        "prévoir comment l'erreur d'une différence finie varie avec le pas $h$, de $10^{-1}$ à $10^{-15}$.",
-       "Ex 5.11 · fiche, au-delà du livre (1) · fais ta prédiction **avant** de lire « Au-delà du livre (2) », la "
+       "Ex 5.11 · fiche, « Calculer une dérivée sur ordinateur » · fais ta prédiction **avant** de lire « Les arrondis et le choix du pas », la "
        "question 7 de ∂ 5.6 et son corrigé",
        thread="synthétique", tracks="M, C", hypothesis=True,
        body=r"""On estime la pente de $f(x) = x^3 - 2x$ (`f_12`) en $x = 2{,}2$, où elle vaut exactement $f'(2{,}2) = 12{,}52$, avec les pas $h = 10^{-k}$ pour $k = 1, 2, \ldots, 15$, par la différence centrée et par la différence avant. Pour chaque pas, on mesure l'erreur $|\text{estimation} - 12{,}52|$.
@@ -519,7 +519,7 @@ wb.record("5.12d", prediction_5_12d, mistakes={"à son meilleur pas, la différe
     Ex("5.13", "🔬", 2, 25, "Erreur de troncature contre erreur d'arrondi",
        "mesurer les deux erreurs d'une différence finie, et retrouver le meilleur pas en minimisant un modèle de "
        "l'erreur.",
-       "Ex 5.12 · ∂ 5.6 · fiche, au-delà du livre (2)", thread="synthétique", tracks="M, C",
+       "Ex 5.12 · ∂ 5.6 · fiche, « Les arrondis et le choix du pas »", thread="synthétique", tracks="M, C",
        body=r"""Mesure maintenant la courbe de 5.12 avec **ta** fonction `numerical_derivative`. Écris `errors_13(f, df, x, ks, method)`, qui renvoie le tableau des erreurs $|\text{pente estimée} - f'(x)|$ pour les pas $h = 10^{-k}$, $k$ parcourant `ks` (`df` est la dérivée exacte, une fonction ; attention, `10 ** -k` refuse un exposant entier négatif de NumPy : écris `10.0 ** -k`). La cellule de vérification l'appelle sur `f_12` en $x = 2{,}2$, pour $k = 1, \ldots, 15$, et en tire :
 a) le $k$ du meilleur pas, pour la différence centrée ;
 b) le même, pour la différence avant ;
@@ -585,13 +585,13 @@ wb.record("5.13f", log_h_forward_13, decimals=2, mistakes={"c'est log₁₀(√(
     Ex("5.14", "🔨", 2, 30, "Les maxima des cycles solaires",
        "repérer les extrema locaux d'une série échantillonnée, et mesurer l'effet du lissage et de la largeur de la zone "
        "comparée.",
-       "Ex 5.11 · Ex 1.12 (taches solaires) · fiche §5.2, §5.3 · livre §5.3 (figures 5.5 et 5.6)",
+       "Ex 5.11 · Ex 1.12 (taches solaires) · fiche §5.2, §5.3 (extrema et zones d'influence)",
        thread="taches solaires", tracks="C", mylearn="calculus.py",
        body=MYLEARN_SHORT + r"""
 
 Au ch. 1 (1.12), un outil fourni repérait les sommets de la série lissée des taches solaires. Écris le tien, `find_local_extrema(y, order=1)` (lis sa docstring) : l'échantillon $i$ est un minimum local s'il est **strictement** plus petit que chacun de ses voisins, jusqu'à `order` échantillons de chaque côté (un maximum : strictement plus grand). Les voisins qui tomberaient hors du tableau sont ignorés, mais le premier et le dernier échantillon ne sont jamais des extrema. Renvoie deux tableaux d'indices entiers, triés : les minima, puis les maxima. Lève une `ValueError` si `y` n'est pas à une dimension, ou si `order` n'est pas un entier au moins égal à 1.
 
-C'est la définition « par voisinage » de la fiche (§5.3), pour une courbe échantillonnée : `order` règle la largeur du voisinage. Avec `order=1`, on retrouve les points où la série change de sens, ceux où s'arrête la marche du livre (figures 5.5 et 5.6), sauf sur un palier de valeurs égales (question e). Les données : `raw_14`, les nombres mensuels de taches depuis 1749, et `smooth_14`, leur moyenne mobile **centrée** sur 13 mois (le mois, les 6 précédents et les 6 suivants), sans ses valeurs manquantes ; `dates_14` donne `[année, mois]` pour chaque valeur de `smooth_14`, et `years_14` l'année décimale. La cellule de vérification appelle ta fonction :
+C'est la définition « par voisinage » de la fiche (§5.3), pour une courbe échantillonnée : `order` règle la largeur du voisinage. Avec `order=1`, on retrouve les points où la série change de sens, ceux où s'arrête la marche « à gauche, puis à droite » de la fiche, sauf sur un palier de valeurs égales (question e). Les données : `raw_14`, les nombres mensuels de taches depuis 1749, et `smooth_14`, leur moyenne mobile **centrée** sur 13 mois (le mois, les 6 précédents et les 6 suivants), sans ses valeurs manquantes ; `dates_14` donne `[année, mois]` pour chaque valeur de `smooth_14`, et `years_14` l'année décimale. La cellule de vérification appelle ta fonction :
 a) le nombre de maxima locaux de la série **brute**, avec `order=1` ;
 b) le nombre de minima de la série lissée, avec `order=6` ;
 c) avec `order=60` (cinq ans de chaque côté), sur la série lissée : `[année, mois]` du dernier minimum, puis du dernier maximum (un tableau 2 × 2) ;
@@ -1003,7 +1003,7 @@ with wb.attempt("5.21"):
     print(f"largest gap between the two gradients: {np.max(np.abs(numeric_big_21 - auto_big_21)):.1e}")'''
 
 PART_C = Part("C", "Descendre : le learning rate, les points selles, autograd",
-              "Fiche §5.4 et « au-delà du livre » (3). Tu écris la descente de gradient, tu mesures l'effet du learning "
+              "Fiche §5.4 et « La différentiation automatique ». Tu écris la descente de gradient, tu mesures l'effet du learning "
               "rate sur un bol, tu prévois ce que fait une descente partie d'un point selle, puis tu compares ton "
               "gradient numérique au gradient de PyTorch.",
               exercises=[
@@ -1191,9 +1191,9 @@ wb.record("5.20c", prediction_5_20c, mistakes={"trop tôt : près du point selle
     Ex("5.21", "📦", 2, 20, "Le même gradient avec torch.autograd",
        "calculer un gradient par différentiation automatique avec PyTorch, le comparer au gradient numérique, et voir "
        "ce qu'il donne en un coin.",
-       "Ex 5.15 · fiche, au-delà du livre (3) (🧮 PyTorch en cinq lignes) · quiz Q9", thread="Rosenbrock",
+       "Ex 5.15 · fiche, « La différentiation automatique » (🧮 PyTorch en cinq lignes) · quiz Q9", thread="Rosenbrock",
        tracks="R, C",
-       body=r"""La fonction `torch_gradient` ci-dessous calcule un gradient par **différentiation automatique** : PyTorch enregistre les opérations faites avec le tenseur `point`, puis `backward()` applique la règle de la chaîne en remontant ces opérations (fiche, au-delà du livre (3)). Il faut lui donner une fonction écrite avec des opérations que PyTorch sait dériver : `+`, `-`, `*`, `/`, `**`, `torch.exp`… mais pas les fonctions de NumPy.
+       body=r"""La fonction `torch_gradient` ci-dessous calcule un gradient par **différentiation automatique** : PyTorch enregistre les opérations faites avec le tenseur `point`, puis `backward()` applique la règle de la chaîne en remontant ces opérations (fiche, « La différentiation automatique » et son graphe de calcul). Il faut lui donner une fonction écrite avec des opérations que PyTorch sait dériver : `+`, `-`, `*`, `/`, `**`, `torch.exp`… mais pas les fonctions de NumPy.
 
 Écris `rosenbrock_torch(p)` : la fonction de Rosenbrock ($a = 1$, $b = 100$) d'un tenseur `p` de deux composantes, `p[0]` et `p[1]`, avec ces opérations. La cellule de vérification l'appelle :
 a) le gradient par autograd au point $(-0{,}8 ;\ 0{,}9)$ ; elle le compare ensuite à ton `numerical_gradient`.
@@ -1395,16 +1395,16 @@ GRADE_25 = r'''    schedule_value_25 = schedule_25()
                                   "avant elle")], see="5.19, ∂ 5.7")'''
 
 PART_D = Part("D", "Dessiner, tester, classer, et un défi",
-              "Fiche §5.4 et les pièges classiques. Tu dessines la goutte d'eau du livre sur la vallée de Rosenbrock, "
+              "Fiche §5.4 et les pièges classiques. Tu dessines la goutte d'eau sur la vallée de Rosenbrock, "
               "tu protèges un gradient numérique par des tests de propriétés, tu classes des points critiques, puis tu "
               "règles une descente pour atteindre le fond de la vallée.",
               exercises=[
-    Ex("5.22", "🎨", 2, 30, "L'eau qui descend la surface (figure 5.18)",
+    Ex("5.22", "🎨", 2, 30, "L'eau qui descend la surface",
        "dessiner une descente de gradient sur une surface en trois dimensions et sur sa carte, avec les directions de "
        "plus grande descente.",
-       "Ex 5.18 · fiche §5.4 (descendre une surface pas à pas, 🧮 lignes de niveau et flèches) · livre figure 5.18",
+       "Ex 5.18 · fiche §5.4 (descendre une surface pas à pas, 🧮 lignes de niveau et flèches)",
        thread="Rosenbrock", tracks="C",
-       body=r"""Le livre montre la descente comme une goutte d'eau qui suit, pas après pas, la direction de plus grande descente (figures 5.16 et 5.18). Refais cette image sur la vallée de Rosenbrock : 3 000 pas de descente depuis $(-1{,}2 ;\ 1)$, le départ classique, avec `lr=0.001` et le gradient exact `rosenbrock_gradient`.
+       body=r"""L'image classique de la descente : une goutte d'eau qui suit, pas après pas, la direction de plus grande descente sur un relief. Dessine-la sur la vallée de Rosenbrock : 3 000 pas de descente depuis $(-1{,}2 ;\ 1)$, le départ classique, avec `lr=0.001` et le gradient exact `rosenbrock_gradient`.
 
 1. Écris `draw_surface_22(ax, path)` : sur l'axe 3D `ax`, la surface sur $[-2, 2] \times [-1, 3]$ (`np.meshgrid`, puis `ax.plot_surface(X, Y, Z, cmap=..., alpha=0.6)`), et par-dessus le chemin, à la hauteur de la surface (`ax.plot(xs, ys, zs)`), départ et arrivée marqués. En hauteur, prends $\log_{10}(1 + f)$ : les parois montent jusqu'à 2 500 et écraseraient la vallée (le logarithme garde les mêmes directions de descente).
 2. Écris `draw_map_22(ax, path)` : sur un axe ordinaire, la carte de la même surface (`wb.plot.plot_contour(wb.synth.rosenbrock, ..., ax=ax)` trace les lignes de niveau et le chemin), et, tous les 300 pas, une flèche dans la direction de plus grande descente $-\nabla f$ (`ax.quiver` ; divise chaque flèche par sa norme pour qu'elles aient toutes la même longueur).

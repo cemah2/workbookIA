@@ -228,21 +228,21 @@ Ici $u(x) = -\frac{(x - \mu)^2}{2\sigma^2}$, donc $u'(x) = -\frac{x - \mu}{\sigm
 
 </details>
 
-### 5.R3 — 0B : règle de la chaîne, dériver (3x + 1)²
+### 5.R3 — 0B : pas fixe ou pas de descente sur (3x + 1)²
 
 <details><summary>Indice 1</summary>
 
-La dérivée de $u(x)^2$ est $2\,u(x)\,u'(x)$.
+La dérivée de $u(x)^2$ est $2\,u(x)\,u'(x)$. Un pas de descente retranche $\eta\,g'(x)$ ; un pas fixe retranche $0{,}5 \times \mathrm{sign}(g'(x))$, quelle que soit la taille de $g'(x)$.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Avec $u(x) = 3x + 1$, $u'(x) = 3$. Pour vérifier, développe $(3x + 1)^2 = 9x^2 + 6x + 1$ et dérive terme à terme.
+Avec $u(x) = 3x + 1$, $u'(x) = 3$. Pour le facteur de la question 3, écris $x_{t+1} + \frac{1}{3}$ en fonction de $x_t + \frac{1}{3}$ (✏️ 5.3 f fait le même calcul). Pour le pas fixe, regarde le signe de $g'$ à chaque point visité : il change de signe dès qu'on dépasse $-\frac{1}{3}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-1. $g'(x) = 2\,(3x + 1) \times 3 = 6\,(3x + 1)$. Pour les autres : 2. dérive terme à terme le développement de l'indice 2, puis compare ; 3. remplace $x$ par 1 dans $g'$ ; 4. résous $6\,(3x + 1) = 0$, calcule $g$ en ce point, et souviens-toi qu'un carré n'est jamais négatif ; 5. $x_1 = 0 - 0{,}05 \times g'(0)$, puis compare $g(x_1)$ et $g(0)$.
+1. $g'(x) = 2\,(3x + 1) \times 3 = 18x + 6$, donc $g'(0) = 6$. Pour les autres : 2. résous $18x + 6 = 0$, calcule $g$ en ce point, et souviens-toi qu'un carré n'est jamais négatif ; 3. $x_1 = 0 - 0{,}05 \times g'(0)$, puis $x_2 = x_1 - 0{,}05 \times g'(x_1)$ ; le facteur est $1 - 18\eta$ ; 4. de $0$, $g' > 0$ : on va à gauche de $0{,}5$ ; recalcule le signe de $g'$ au nouveau point avant chaque pas, et compare les points visités à $-\frac{1}{3}$ ; 5. écris la longueur d'un pas de descente, $\eta\,|g'(x)|$, et regarde ce qu'elle devient quand $x$ approche du point où $g' = 0$.
 
 </details>
 
@@ -769,7 +769,7 @@ float(torch_gradient(lambda p: torch.relu(p[0]), [0.0])[0])
 
 </details>
 
-### Ex 5.22 — L'eau qui descend la surface (figure 5.18) 🎨
+### Ex 5.22 — L'eau qui descend la surface 🎨
 
 <details><summary>Indice 1</summary>
 
