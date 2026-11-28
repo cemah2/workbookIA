@@ -1363,7 +1363,7 @@ for degree_lc in (1, 9):
 
 def verdict_lc(train, val):
     """More data would still help when the validation error stays well above the training error."""
-    return "yes" if val - train > 0.15 * val else "no"
+    return "yes" if val - train > 0.25 * val else "no"
 
 
 def draw_learning(ax, n=20):

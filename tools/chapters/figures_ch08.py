@@ -23,45 +23,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch  # noqa: E402
-from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from wb import anim  # noqa: E402
+from wb import figures as wbf  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch08_train_test" / "figures"
 C = wbplot.CATEGORICAL
-DPI = 110
 TRAIN, VAL, TEST, UNUSED = C[0], C[1], "#9e9e9e", "#ececec"
 
 
-def french_number(value: float, _pos=None) -> str:
-    """Tick label with a French decimal comma, a thin space for thousands and a true minus sign."""
-    return f"{value:,.10g}".replace(",", " ").replace(".", ",").replace("-", "−")
-
-
-def fr(value: float, decimals: int) -> str:
-    """A number written the French way, for titles and legends."""
-    return f"{value:,.{decimals}f}".replace(",", " ").replace(".", ",").replace("-", "−")
-
-
-def save(fig, name: str) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for ax in fig.axes:  # decimal commas on every numeric linear axis (not on named ticks)
-        for axis in (ax.xaxis, ax.yaxis):
-            if (axis.get_scale() == "linear" and axis.get_visible()
-                    and isinstance(axis.get_major_formatter(), ScalarFormatter)):
-                axis.set_major_formatter(FuncFormatter(french_number))
-    fig.savefig(OUT / name, dpi=DPI, bbox_inches="tight")
-    plt.close(fig)
-    path = OUT / name
-    if path.stat().st_size > 115_000:   # many shades: a 256-colour palette is enough
-        from PIL import Image
-
-        with Image.open(path) as image:
-            image.convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
-    print(f"  {name} ({path.stat().st_size // 1000} ko)")
+fr = wbf.fr
+save = wbf.saver(OUT)
 
 
 # ---------------------------------------------------------------------------- the two flows
@@ -256,6 +232,222 @@ def fig_boxes_88() -> None:
     save(fig, "boites_8_8.png")
 
 
+# ---------------------------------------------------------------------------- the six leaks of a pipeline (A2-16)
+BAD = wbplot.BAD
+MUTED = wbplot.TEXT_MUTED
+
+
+def _leak(ax, start, end, number, text_xy, rad=0.0):
+    """A red dashed arrow (a leak), with its number in a red circle at ``text_xy``."""
+    _arrow(ax, start, end, color=BAD, lw=2.0, ls=(0, (4, 2)), rad=rad)
+    ax.text(*text_xy, str(number), ha="center", va="center", fontsize=10, color="white", fontweight="bold",
+            bbox={"boxstyle": "circle,pad=0.25", "facecolor": BAD, "edgecolor": BAD})
+
+
+def draw_pipeline(ax, leaks=(1, 2, 3, 4, 5, 6), labels=True):
+    """The honest pipeline (grey arrows) and the leaks of ``leaks`` (red dashed arrows, numbered)."""
+    light_train, light_test, light_future = "#dbe9f6", "#eeeeee", "#fdf1d6"
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 7.4)
+    ax.axis("off")
+    _box(ax, (1.5, 3.7), "données\nbrutes", "white", width=2.1, height=1.2)
+    _box(ax, (4.5, 3.7), "découpage", "white", width=2.0, height=1.0)
+    _box(ax, (1.5, 6.6), "ce qu'on ne saura\nqu'après coup", light_future, width=2.6, height=1.0)
+    lanes = [(5.6, light_train, ["entraînement", "prétraitement\n(fit)", "sélection des\nfeatures (fit)",
+                                 "modèle (fit)\net réglages"]),
+             (1.6, light_test, ["test\n(sous clé)", "prétraitement\n(transform)", "mêmes\nfeatures",
+                                "score\n(une fois)"])]
+    xs = [7.2, 9.6, 12.0, 14.4]
+    for y, colour, names in lanes:
+        for x, name in zip(xs, names):
+            _box(ax, (x, y), name, colour, width=2.05, height=1.05)
+        for x0, x1 in zip(xs[:-1], xs[1:]):
+            _arrow(ax, (x0 + 1.05, y), (x1 - 1.05, y))
+    _arrow(ax, (2.55, 3.7), (3.5, 3.7))
+    _arrow(ax, (5.5, 4.0), (6.15, 5.3))
+    _arrow(ax, (5.5, 3.4), (6.15, 1.9))
+    for x in xs[1:]:                      # what fit learnt goes down to the test lane: the honest direction
+        _arrow(ax, (x, 5.05), (x, 2.15), color=MUTED, lw=1.0, ls=(0, (1, 2)))
+    if labels:
+        ax.text(10.8, 3.75, "ce que fit a appris descend vers le test (pointillés gris) : c'est le bon sens",
+                ha="center", va="center", fontsize=8.5, color=MUTED, style="italic")
+    if 1 in leaks:
+        _leak(ax, (7.7, 2.15), (9.2, 5.05), 1, (8.15, 3.0), rad=-0.1)
+    if 2 in leaks:
+        _leak(ax, (8.0, 2.15), (11.6, 5.05), 2, (11.25, 4.45), rad=0.1)
+    if 3 in leaks:
+        _leak(ax, (15.0, 2.15), (15.0, 5.05), 3, (15.45, 3.6), rad=0.25)
+    if 4 in leaks:
+        _leak(ax, (4.0, 3.15), (6.5, 1.15), 4, (4.25, 2.15), rad=0.25)
+    if 5 in leaks:
+        _leak(ax, (5.0, 3.15), (6.6, 1.1), 5, (5.7, 2.6), rad=-0.35)
+    if 6 in leaks:
+        _leak(ax, (1.5, 6.1), (1.5, 4.3), 6, (1.95, 5.2))
+
+
+LEAK_NAMES = ["prétraitement ajusté sur tout (médiane, moyenne, écart-type)", "features choisies en regardant tout",
+              "modèle ou réglage choisi sur le score de test", "doublons des deux côtés du découpage",
+              "un même groupe (patient, client) coupé en deux", "feature connue seulement après coup"]
+
+
+def fig_leaks() -> None:
+    fig, ax = plt.subplots(figsize=(11, 5.6))
+    draw_pipeline(ax)
+    ax.set_title("Radiographie d'un pipeline : chaque flèche rouge remonte du test (ou du futur) vers ce qui "
+                 "construit le modèle", fontsize=10.5)
+    text = "\n".join(f"{k}  {name}" for k, name in enumerate(LEAK_NAMES, start=1))
+    ax.text(0.15, 0.25, text, ha="left", va="bottom", fontsize=8.6, color=BAD, linespacing=1.35,
+            transform=ax.transData)
+    save(fig, "radiographie_fuites.png")
+
+
+def fig_anki_leak() -> None:
+    """Flashcard image: the pipeline with a single leak, no legend (« which leak is it? »)."""
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    draw_pipeline(ax, leaks=(2,), labels=False)
+    save(fig, "anki_fuite.png")
+
+
+def fig_anki_dependent() -> None:
+    """Flashcard image: a shuffled k-fold on chronological samples of four groups, no title (« what is wrong? »)."""
+    from sklearn.model_selection import KFold
+
+    n = 24
+    groups = np.repeat(np.arange(4), 6)
+    fig, ax = plt.subplots(figsize=(8.5, 2.9))
+    _index_rows(ax, list(KFold(4, shuffle=True, random_state=8).split(np.zeros((n, 1)))), n, "", groups)
+    ax.set_xlabel("indice de l'exemple (ordre chronologique) ; dernière ligne : le patient")
+    save(fig, "anki_dependantes.png")
+
+
+# ---------------------------------------------------------------------------- GIF: the rotation of the folds (A2-15)
+N_FOLD_DEMO, K_FOLD_DEMO = 20, 5
+CLASS_DEMO = np.random.default_rng(16).permutation(np.array([0] * 15 + [1] * 5))   # 15 « ● », 5 « ▲ », shuffled
+
+
+def folds_demo():
+    """The validation folds of the two panels: a shuffled k-fold (blocks of the shuffled order) and a stratified
+    k-fold (the members of each class dealt one per fold, as the cards of stratified_kfold_indices)."""
+    order = np.random.default_rng(140).permutation(N_FOLD_DEMO)
+    plain = [np.sort(order[4 * j: 4 * j + 4]) for j in range(K_FOLD_DEMO)]
+    by_class = np.argsort(CLASS_DEMO, kind="stable")
+    stratified = [np.sort(by_class[j::K_FOLD_DEMO]) for j in range(K_FOLD_DEMO)]
+    return plain, stratified
+
+
+def anim_folds() -> anim.GifInfo:
+    plain, stratified = folds_demo()
+    rounds = K_FOLD_DEMO
+
+    def setup(fig):
+        fig.set_layout_engine("none")
+        grid = fig.add_gridspec(1, 2, left=0.075, right=0.985, top=0.78, bottom=0.12, wspace=0.2)
+        return [fig.add_subplot(grid[0]), fig.add_subplot(grid[1])]
+
+    def panel(ax, folds, t, title, summary):
+        ax.set_xlim(-0.8, N_FOLD_DEMO + 3.2)
+        ax.set_ylim(rounds + 0.2, -1.5)
+        ax.axis("off")
+        ax.set_title(title, fontsize=10.5)
+        for i in range(N_FOLD_DEMO):                         # the data, fixed: one square per example
+            marker = "o" if CLASS_DEMO[i] == 0 else "^"
+            ax.scatter(i, -0.75, marker="s", s=110, color="white", edgecolor=MUTED, lw=0.8)
+            ax.scatter(i, -0.75, marker=marker, s=18, color=wbplot.TEXT)
+        ax.text(-0.9, -0.75, "données", ha="right", va="center", fontsize=8, color=MUTED)
+        for j in range(min(t, rounds)):
+            val = set(folds[j].tolist())
+            for i in range(N_FOLD_DEMO):
+                face = VAL if i in val else TRAIN
+                ax.scatter(i, j, marker="s", s=110, color=face, edgecolor="white", lw=0.8)
+                ax.scatter(i, j, marker="o" if CLASS_DEMO[i] == 0 else "^", s=16,
+                           color="white" if i not in val else wbplot.TEXT)
+            share = int(np.sum(CLASS_DEMO[folds[j]] == 1))
+            ax.text(-0.9, j, f"tour {j + 1}", ha="right", va="center", fontsize=8)
+            ax.text(N_FOLD_DEMO + 0.1, j, f"▲×{share}", ha="left", va="center", fontsize=9, family="monospace",
+                    color=VAL if share != 1 else wbplot.TEXT)
+        if t > rounds:
+            ax.text(N_FOLD_DEMO / 2 - 0.5, rounds + 0.05, summary, ha="center", va="top", fontsize=9,
+                    style="italic")
+
+    def draw(axes, t):
+        fig = axes[0].figure
+        for text in list(fig.texts):
+            text.remove()
+        fig.suptitle("Validation croisée à 5 folds : un modèle neuf par tour", fontsize=11)
+        counter = f"tour {min(t, rounds)} / {rounds}" if t else "les 20 exemples (le test est déjà de côté)"
+        fig.text(0.5, 0.875, counter + " · bleu : entraînement (16) · orange : validation (4) · à droite : ▲ validés",
+                 ha="center", fontsize=8.5, color=MUTED)
+        fig.text(0.5, 0.04, "k tours → k scores → leur moyenne et leur écart-type" if t > rounds else
+                 "chaque exemple passe une fois, et une seule, en validation", ha="center", fontsize=9.5)
+        panel(axes[0], plain, t, "k-fold mélangée", "▲ par fold : de 0 à 2 selon le hasard")
+        panel(axes[1], stratified, t, "k-fold stratifiée", "un ▲ par fold : le mélange des données partout")
+
+    frames = [t for t in range(rounds + 1) for _ in range(2)] + [rounds + 1]   # each round held one second
+    return anim.gif(OUT / "anim_folds.gif", draw, frames=frames, fps=2, hold_last=1.5, size=(720, 360),
+                    colors=64, setup=setup)
+
+
+# ---------------------------------------------------------------------------- GIF: the permutation test (A2-29)
+D_PERM = np.array([1] * 15 + [-1] * 5)            # 20 disagreements: B right on 15, A right on 5 -> D = 10
+SHOWN_PERM = [1, 2, 3, 4, 5, 6, 8, 12, 20, 40, 80, 150, 300, 600, 1200, 2500, 5000, 10000]
+
+
+def permutation_draws(n_perm: int = 10_000, seed: int = 829):
+    """The sign flips of the permutation test and the statistic D* of each draw (deterministic)."""
+    flips = np.random.default_rng(seed).random((n_perm, D_PERM.size)) < 0.5
+    return flips, np.where(flips, -D_PERM, D_PERM).sum(axis=1)
+
+
+def anim_permutation() -> anim.GifInfo:
+    flips, stats = permutation_draws()
+    observed = int(D_PERM.sum())
+    edges = np.arange(-21, 22, 2)
+
+    def setup(fig):
+        fig.set_layout_engine("none")
+        grid = fig.add_gridspec(2, 1, height_ratios=[1, 2.6], hspace=0.65, left=0.1, right=0.98, top=0.86,
+                                bottom=0.13)
+        return [fig.add_subplot(grid[0]), fig.add_subplot(grid[1])]
+
+    def draw(axes, t):
+        fig = axes[0].figure
+        for text in list(fig.texts):
+            text.remove()
+        n = SHOWN_PERM[t]
+        top, ax = axes
+        last = flips[n - 1]
+        signs = np.where(last, -D_PERM, D_PERM)
+        top.set_xlim(-0.7, D_PERM.size - 0.3)
+        top.set_ylim(-0.7, 0.7)
+        top.axis("off")
+        for i, sign in enumerate(signs):
+            top.scatter(i, 0, marker="s", s=330, color=VAL if sign > 0 else TRAIN,
+                        edgecolor=wbplot.TEXT if last[i] else "white", lw=1.6 if last[i] else 0.5)
+            top.text(i, 0, "B" if sign > 0 else "A", ha="center", va="center", fontsize=8.5, color="white",
+                     fontweight="bold")
+        top.set_title(f"permutation n° {n} · cadre noir : réponses de A et B échangées · "
+                      f"D* = {int(stats[n - 1]):+d}".replace("-", "−"), fontsize=9.5, family="monospace")
+        counts, _ = np.histogram(stats[:n], bins=edges)
+        centres = (edges[:-1] + edges[1:]) / 2
+        tail = np.abs(centres) >= observed
+        ax.bar(centres[~tail], counts[~tail] / n, width=1.7, color=MUTED, alpha=0.55)
+        ax.bar(centres[tail], counts[tail] / n, width=1.7, color=VAL)
+        for x in (observed, -observed):
+            ax.axvline(x, color=BAD, lw=2, ls="--")
+        ax.text(observed + 0.4, 0.27, f"écart observé\nD = +{observed}", color=BAD, fontsize=9, va="top")
+        ax.set_xlim(-21, 21)
+        ax.set_ylim(0, 0.3)
+        ax.set_xlabel("D* = (désaccords gagnés par B) − (gagnés par A), après les échanges")
+        ax.set_ylabel("part des permutations")
+        p = (1 + int(np.sum(np.abs(stats[:n]) >= observed))) / (n + 1)
+        fig.suptitle("Test par permutation : 20 désaccords, B en gagne 15 et A 5, soit D = +10", fontsize=11)
+        ax.text(-20.5, 0.285, f"p-valeur = (orange + 1) / (n + 1)\n          = {fr(p, 3)}", ha="left", va="top",
+                fontsize=9.5, family="monospace", color=wbplot.TEXT)
+
+    return anim.gif(OUT / "anim_permutation.gif", draw, frames=len(SHOWN_PERM), fps=3, hold_last=2.0,
+                    size=(720, 400), colors=64, setup=setup)
+
+
 def main() -> int:
     print(f"Figures of chapter 8 -> {OUT.relative_to(ROOT)}")
     fig_flows()
@@ -263,6 +455,11 @@ def main() -> int:
     fig_optimism()
     fig_dependent()
     fig_boxes_88()
+    fig_leaks()
+    fig_anki_leak()
+    fig_anki_dependent()
+    anim_folds()
+    anim_permutation()
     return 0
 
 

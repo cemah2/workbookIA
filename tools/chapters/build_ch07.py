@@ -776,7 +776,7 @@ agree_12 = ...   # b) 0.5, 0.75 or 1.0''',
        check=guarded(EXPERIMENT_12, ["shape_12", "agree_12"],
                      "⏳ Ex 7.12 : écris d'abord tes deux prédictions, puis relance cette cellule.",
                      measured={"shape_12": ('"une droite"', '"B"'),
-                               "agree_12": ("agreement_12", "lambda v: min([0.5, 0.75, 1.0], key=lambda c: abs(c - v))")}),
+                               "agree_12": ("agreement_12", "lambda v: str(min([0.5, 0.75, 1.0], key=lambda c: abs(c - v))).replace('.', ',')")}),
        solution=r'''shape_12, agree_12 = "B", 0.75                        # the answers, for the record
 ''' + strip_checks(EXPERIMENT_12),
        record=r'''wb.record("7.12a", shape_12, mistakes={
@@ -975,7 +975,7 @@ recall_16 = ...       # b) 0.9, 0.6 or 0.3''',
        check=RELOAD + guarded(EXPERIMENT_16, ["sacrificed_16", "recall_16"],
                               "⏳ Ex 7.16 : écris d'abord tes deux prédictions, puis relance cette cellule.",
                               measured={"sacrificed_16": ('f"{worst_16} (recall {fr(recall_native_16[worst_16], 2)} → {fr(recall_ovr_16[worst_16], 2)})"', "worst_16"),
-                                        "recall_16": ("recall_ovr_16[worst_16]", "lambda v: min([0.9, 0.6, 0.3], key=lambda c: abs(c - v))")}),
+                                        "recall_16": ("recall_ovr_16[worst_16]", "lambda v: str(min([0.9, 0.6, 0.3], key=lambda c: abs(c - v))).replace('.', ',')")}),
        solution=r'''sacrificed_16, recall_16 = "D", 0.6                    # the answers, for the record
 ''' + strip_checks(EXPERIMENT_16.replace('with wb.attempt("7.16"):\n', "if True:\n")),
        record=r'''wb.record("7.16a", sacrificed_16, mistakes={
@@ -1347,7 +1347,7 @@ ratio_19 = ...        # c) 0.05, 0.3 or 0.8''',
                      "⏳ Ex 7.19 : écris d'abord tes trois prédictions, puis relance cette cellule.",
                      measured={"mean_grows_19": "bool(np.all(np.diff(mean_19) > 0))",
                                "nn_grows_19": "bool(np.all(np.diff(nearest_19) > 0))",
-                               "ratio_19": ("nearest_19[-1] / mean_19[-1]", "lambda v: min([0.05, 0.3, 0.8], key=lambda c: abs(c - v))")}),
+                               "ratio_19": ("nearest_19[-1] / mean_19[-1]", "lambda v: str(min([0.05, 0.3, 0.8], key=lambda c: abs(c - v))).replace('.', ',')")}),
        solution=r'''mean_grows_19, nn_grows_19, ratio_19 = True, True, 0.8     # the answers, for the record
 ''' + strip_checks(EXPERIMENT_19),
        record=r'''wb.record("7.19a", mean_grows_19, mistakes={"chaque coordonnée ajoute un terme positif à la somme des carrés : la distance moyenne grandit": False})

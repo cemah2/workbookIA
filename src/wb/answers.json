@@ -17954,7 +17954,21 @@
       "kind": "int",
       "magnitude": 1,
       "mistakes": {
-        "be3fc4b39a509d0170e6856e34a92795187417920041a2a4e3ec947be21de016": "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui"
+        "092816f183f69dc75a0f692a8e55c0473dc1902add633f01a372a9585bf4fec6": "le fond de la vallée est plus large que tu ne le pensais (0 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "2c1754a41ddb8801d7c670cc7753b318f8a875dda2e69d3a064c576c7c355c52": "le fond de la vallée est plus large que tu ne le pensais (9 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "2c9dc6c5ff56e1a1b40f674ea84b1e741d377a0a401d7f26f7c658a1bdd3f0a1": "le fond de la vallée est plus large que tu ne le pensais (8 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "4cd8699a0c0874bd92ae4853dfce996d6d9397cb4686fd1a95cbd0dd2afd7bc6": "le fond de la vallée est plus large que tu ne le pensais (4 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "53ba970eed7f6ce8451d991cf2d2646dbf23be654b498b120d691f4c8ba4e882": "le fond de la vallée est plus large que tu ne le pensais (3 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "557d8e03086213c314e7d2cb87e23134d2f9dbf4ca5170521788715a9e9e4299": "le fond de la vallée est plus large que tu ne le pensais (7 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "7ad3a043c0ff8de3303e59279af7642135bf1c833d48e0e4054572df5af7fff5": "le fond de la vallée est plus large que tu ne le pensais (5 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "a0a11beca5745e2c59aad392ee8c663e3fdbea45d4f0fbd14f96e4a0b897fd84": "le fond de la vallée est plus large que tu ne le pensais (1 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "a20ab25a276a796fb9ae76dc3eeb4d27d00e09b2a1beac21d7631f2aa6ce1377": "les degrés 12 à 15 suivent les hésitations du premier jour (15 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
+        "a50bfac7235efa59dd141aca9ce2cca6c05b4b5a37fcdc70f506c0423a3cc08d": "les degrés 12 à 15 suivent les hésitations du premier jour (14 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
+        "be3fc4b39a509d0170e6856e34a92795187417920041a2a4e3ec947be21de016": "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui",
+        "c28f89a28f984fe2e71dbd82ccd7c2980c4bec32d6f7ef00363046ca32c38161": "le fond de la vallée est plus large que tu ne le pensais (6 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "d3e01874e13c3c8566d2596d6fdf81f60dbb193c29e57374f2f10a01b740af88": "les degrés 12 à 15 suivent les hésitations du premier jour (13 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
+        "f18fce90c228c0444d18b435bb33759593ad8d41ff5f58d61a2c1eda0d174686": "les degrés 12 à 15 suivent les hésitations du premier jour (12 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
+        "fa0fce1af825056ce3a557e1dc18cc4fdce9d656cde0b8efa75afbb752c6782c": "le fond de la vallée est plus large que tu ne le pensais (2 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1"
       },
       "sign": 1,
       "source": "chapitres/ch09_overfitting/05_solutions.ipynb"
