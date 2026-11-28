@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 (fondations), V2 (parties 0 et I) et V3 (partie II) faites en session 80. **Prochaine étape : vague V4, partie III** (ch. 12 et 13 faits ; 14 et 15 en cours ; CP3, MP3), puis V5 à V8.
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 à V4 (fondations, parties 0 à III) faites en session 80. **Prochaine étape : vague V5, partie IV** (ch. 16, 18, 19 faits ; 17 et 20 en cours ; CP4, MP4), puis V6 à V8.
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,15 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (suite) : vague V4, partie III ✅
+
+**Fait** : ch. 12 à 15, CP3 et MP3 transformés et vérifiés (BIBLE §22, deux lignes). 6 GIF, 13 widgets, 21 ✋, le palier de l'arbre cassé (13.25-13.26 en prologue du ch. 14), `quel_modele_quand.md`, pitch du MP3, partie III de 106 h à 87 h. Décision transversale : le livre ne compte plus dans le temps d'étude d'un chapitre converti (`syllabus.converted`).
+
+**Leçons** :
+- une fonction fournie à compléter se détecte par son empreinte : tant qu'elle n'est pas touchée, la cellule répond ⏳, jamais ❌ ;
+- un défi se mesure un nombre borné de fois par session, et sa règle d'honneur est écrite dans l'énoncé ;
+- le journal des vérifications porte le numéro d'exécution de la cellule : c'est lui qui départage un ❌ d'un ✅ rapprochés.
 
 ## Session 80 (suite) : vague V3, partie II ✅
 

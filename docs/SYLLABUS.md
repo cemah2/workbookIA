@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2030 exercices** · **≈ 861 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2031 exercices** · **≈ 844 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -54,10 +54,10 @@
 | [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 18 h | 2 | `ensemble` |
 | [15](#ch-15) | scikit-learn | V1 ch. 15 | 51 | 15 h | 2 | — |
 | [CP3](#ch-cp3) | Checkpoint III — ML classique | — | 14 | 11 h |  | — |
-| [16](#ch-16) | Réseaux feed-forward | V1 ch. 16 | 41 | 13 h | 1 | `nn/layers` |
-| [17](#ch-17) | Fonctions d'activation | V1 ch. 17 | 43 | 15 h | 1 | `nn/activations` |
-| [18](#ch-18) | Rétropropagation | V1 ch. 18 | 49 | 27 h | 2 | `nn/backward`, `autograd_mini` |
-| [19](#ch-19) | Optimiseurs | V1 ch. 19 | 48 | 21 h | 2 | `optim` |
+| [16](#ch-16) | Réseaux feed-forward | V1 ch. 16 | 41 | 12 h | 1 | `nn/layers` |
+| [17](#ch-17) | Fonctions d'activation | V1 ch. 17 | 43 | 13 h | 1 | `nn/activations` |
+| [18](#ch-18) | Rétropropagation | V1 ch. 18 | 50 | 19 h | 2 | `nn/backward`, `autograd_mini` |
+| [19](#ch-19) | Optimiseurs | V1 ch. 19 | 48 | 16 h | 2 | `optim` |
 | [20](#ch-20) | Deep learning et premiers pas en PyTorch | V2 ch. 20 | 51 | 24 h | 2 | `nn/regularization` |
 | [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 14 | 11 h |  | — |
 | [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 29 h | 2 | `conv` |
@@ -91,21 +91,21 @@
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 93 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
-| IV · Réseaux | 59 | 15 | 30 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **246** | 113 h |
+| IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 9 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **247** | 96 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 4 | **215** | 115 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **251** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2030** | **861 h** |
+| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **117** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **46** | **2031** | **844 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2030 | 654 h | 861 h | 100 % |
-| Rapide | 1312 | 320 h | 516 h | 60 % |
-| Maths | 814 | 308 h | 515 h | 60 % |
-| Code | 892 | 455 h | 681 h | 79 % |
+| Complet | 2031 | 653 h | 844 h | 100 % |
+| Rapide | 1313 | 320 h | 505 h | 60 % |
+| Maths | 815 | 307 h | 499 h | 59 % |
+| Code | 892 | 455 h | 665 h | 79 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -298,34 +298,34 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 18 h |
 | 29–30 | 19 avr. 2027 → 2 mai 2027 | 15 · scikit-learn | 15 h |
 | 30–31 | 26 avr. 2027 → 9 mai 2027 | CP3 · Checkpoint III — ML classique | 11 h |
-| 31–33 | 3 mai 2027 → 23 mai 2027 | 16 · Réseaux feed-forward | 13 h |
-| 33–34 | 17 mai 2027 → 30 mai 2027 | 17 · Fonctions d'activation | 15 h |
-| 34–37 | 24 mai 2027 → 20 juin 2027 | 18 · Rétropropagation | 27 h |
-| 37–39 | 14 juin 2027 → 4 juil. 2027 | 19 · Optimiseurs | 21 h |
-| 39–42 | 28 juin 2027 → 25 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
-| 42–43 | 19 juil. 2027 → 1 août 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
-| 43–46 | 26 juil. 2027 → 22 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
-| 46–48 | 16 août 2027 → 5 sept. 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
-| 48–50 | 30 août 2027 → 19 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
-| 50–53 | 13 sept. 2027 → 10 oct. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 53–54 | 4 oct. 2027 → 17 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 54–57 | 11 oct. 2027 → 7 nov. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 57–60 | 1 nov. 2027 → 28 nov. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 60–62 | 22 nov. 2027 → 12 déc. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 62–64 | 6 déc. 2027 → 26 déc. 2027 | 28 · Applications créatives | 20 h |
-| 64–65 | 20 déc. 2027 → 2 janv. 2028 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 65–67 | 27 déc. 2027 → 16 janv. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 67–69 | 10 janv. 2028 → 30 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 69–70 | 24 janv. 2028 → 6 févr. 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 72–75 | 14 févr. 2028 → 12 mars 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 75–77 | 6 mars 2028 → 26 mars 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 77–79 | 20 mars 2028 → 9 avr. 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 79–80 | 3 avr. 2028 → 16 avr. 2028 | B7 · Du notebook à la production | 18 h |
-| 80–82 | 10 avr. 2028 → 30 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 82–87 | 24 avr. 2028 → 4 juin 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 31–33 | 3 mai 2027 → 23 mai 2027 | 16 · Réseaux feed-forward | 12 h |
+| 33–34 | 17 mai 2027 → 30 mai 2027 | 17 · Fonctions d'activation | 13 h |
+| 34–36 | 24 mai 2027 → 13 juin 2027 | 18 · Rétropropagation | 19 h |
+| 36–37 | 7 juin 2027 → 20 juin 2027 | 19 · Optimiseurs | 16 h |
+| 37–40 | 14 juin 2027 → 11 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 24 h |
+| 40–41 | 5 juil. 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 41–44 | 12 juil. 2027 → 8 août 2027 | 21 · Réseaux convolutifs (CNN) | 29 h |
+| 44–46 | 2 août 2027 → 22 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 23 h |
+| 46–48 | 16 août 2027 → 5 sept. 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 20 h |
+| 48–51 | 30 août 2027 → 26 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
+| 51–53 | 20 sept. 2027 → 10 oct. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 53–55 | 4 oct. 2027 → 24 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 55–59 | 18 oct. 2027 → 21 nov. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 59–61 | 15 nov. 2027 → 5 déc. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 61–63 | 29 nov. 2027 → 19 déc. 2027 | 28 · Applications créatives | 20 h |
+| 63–64 | 13 déc. 2027 → 26 déc. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 64–65 | 20 déc. 2027 → 2 janv. 2028 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 65–67 | 27 déc. 2027 → 16 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 67–69 | 10 janv. 2028 → 30 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 73–75 | 21 févr. 2028 → 12 mars 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 75–77 | 6 mars 2028 → 26 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 77–79 | 20 mars 2028 → 9 avr. 2028 | B7 · Du notebook à la production | 18 h |
+| 79–81 | 3 avr. 2028 → 23 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 81–85 | 17 avr. 2028 → 21 mai 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 87 (4 juin 2028), soit environ 1,7 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 85 (21 mai 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -2784,7 +2784,7 @@ Extensions : CatBoost et ses catégories natives (installation hors environnemen
 | **Livre** | vol. 1, ch. 16 « Feed-Forward Networks », p. 655-671 |
 | **Dossier** | `chapitres/ch16_feedforward/` |
 | **Exercices** | 41 : 🧠 10 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 1 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **13 h** (lecture 2,2 h, exercices 11 h, 18 flashcards 0,6 h) |
+| **Temps d'étude** | **12 h** (lecture 1,0 h, exercices 10 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 15, 13, 0B |
 | **Compétence 🛠️** | Rendre un calcul aléatoire reproductible (générateur injecté, graine) et le tester avec pytest |
@@ -2802,7 +2802,7 @@ Le livre pose le vocabulaire des réseaux feed-forward (graphes orientés sans b
 
 **Sections du livre couvertes** : 6 sections et sous-sections, toutes couvertes (§16.1 à §16.4 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,0 h) : 5 sections sur 6 ; sections laissées de côté : §16.3.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 5 sections sur 6 ; sections laissées de côté : §16.3.
 
 **Notions enseignées** : réseau feed-forward / MLP ; graphe orienté acyclique ; ordre topologique ; flux synchrone et asynchrone ; passe avant matricielle ; convention W (n_in, n_out) ; comptage des paramètres ; initialisation des poids (LeCun, Glorot, He) ; brisure de symétrie ; conservation de la variance ; fan-in / fan-out
 
@@ -2817,7 +2817,7 @@ Le livre pose le vocabulaire des réseaux feed-forward (graphes orientés sans b
 | 16.Q3 | 🧠 | Vrai ou faux : la passe arrière crée une boucle de rétroaction | ★ | 3 | — | 02 | — | R | wb.check |
 | 16.Q4 | 🧠 | Pourquoi des graphes sans boucle, et où est l'exception des RNN ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 16.Q5 | 🧠 | Réseau synchrone ou asynchrone : reconnaître les deux | ★ | 3 | — | 02 | — | – | wb.check |
-| 16.Q6 | 🧠 | Horodatage : quand un nœud doit-il recalculer sa sortie ? | ★ | 3 | — | 02 | — | – | wb.check |
+| 16.Q6 | 🧠 | Horodatage : quand un nœud doit-il recalculer sa sortie ? (facultatif) | ★ | 3 | — | 02 | — | – | wb.check |
 | 16.Q7 | 🧠 | Dans un programme, qui garantit l'ordre d'évaluation ? | ★ | 3 | — | 02 | — | – | wb.check |
 | 16.Q8 | 🧠 | Un neurone, trois enfants : combien de poids ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 16.Q9 | 🧠 | Pourquoi pas le même poids partout au départ ? | ★ | 3 | — | 02 | — | R | wb.check |
@@ -2829,7 +2829,7 @@ Le livre pose le vocabulaire des réseaux feed-forward (graphes orientés sans b
 | 16.2 | ✏️ | Passe avant à la main dans un réseau 2-2-1 | ★ | 15 | — | 02 | 0B, 10 | RM | wb.check |
 | 16.3 | ✏️ | Formes et broadcasting d'un mini-batch à travers les couches | ★★ | 15 | MNIST | 02 | 0A, 0B | RM | wb.check |
 | 16.4 | ✏️ | Ordre d'évaluation d'un graphe et détection de boucle | ★★ | 15 | — | 02 | — | M | wb.check |
-| 16.5 | ✏️ | Simuler un réseau asynchrone avec horodatage | ★★ | 20 | — | 02 | — | M | wb.check |
+| 16.5 | ✏️ | Simuler un réseau asynchrone avec horodatage (facultatif) | ★★ | 20 | — | 02 | — | M | wb.check |
 | 16.6 | ∂ | Symétrie : pourquoi une initialisation constante ne se brise jamais | ★★ | 20 | — | 02 | 0B, 5 | M | manual |
 | 16.7 | ∂ | Conserver la variance : retrouver les règles de LeCun, Glorot et He | ★★★ | 40 | — | 02 | 2, 0B | M | wb.check |
 | 16.8 | 🧮 | Fermi : taille, mémoire et coût d'un MLP pour MNIST | ★★ | 15 | MNIST | 02 | 16.1 | RM | wb.check |
@@ -2839,7 +2839,7 @@ Le livre pose le vocabulaire des réseaux feed-forward (graphes orientés sans b
 | 16.12 | 🔨 | Compter les paramètres par programme : count_parameters | ★ | 10 | synth | 03 | 16.1 | RC | pytest |
 | 16.13 | 🔨 | La couche dense : dense_forward | ★ | 15 | synth | 03 | 0A, 0B | RMC | pytest |
 | 16.14 | 🔨 | Dix façons d'initialiser : init_weights | ★★ | 25 | synth | 03 | 2, 16.13 | RMC | pytest |
-| 16.15 | 🎨 | Reproduire les figures 16.5 et 16.6, puis comparer Glorot et He | ★★ | 20 | synth | 03 | 16.14 | C | wb.check |
+| 16.15 | 🎨 | Deux densités d'initialisation à leur vraie échelle, puis Glorot contre He | ★★ | 20 | synth | 03 | 16.14 | C | wb.check |
 | 16.16 | 🔨 | Ordre topologique d'un graphe : topological_order | ★★ | 25 | — | 03 | 16.4 | C | pytest |
 | 16.17 | 🔨 | Empiler les couches : init_mlp et mlp_forward | ★★ | 30 | MNIST | 03 | 16.13, 16.14 | RMC | pytest |
 | 16.18 | 📦 | Relire un MLPClassifier de scikit-learn avec ton mlp_forward | ★★ | 25 | MNIST | 03 | 16.17, 15 | C | wb.check |
@@ -2893,7 +2893,7 @@ Chapitre court dans le livre (16 p.) : le workbook l'enrichit (passe avant matri
 | **Livre** | vol. 1, ch. 17 « Activation Functions », p. 672-702 |
 | **Dossier** | `chapitres/ch17_activations/` |
 | **Exercices** | 43 : 🧠 12 · 🔁 3 · ✏️ 4 · ∂ 3 · 🔨 5 · 📦 1 · 🔬 1 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **15 h** (lecture 3,3 h, exercices 11 h, 22 flashcards 0,7 h) |
+| **Temps d'étude** | **13 h** (lecture 1,2 h, exercices 11 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 16, 14, 10 |
 | **Compétence 🛠️** | Écrire des tests paramétrés (pytest.mark.parametrize) et des tests de propriétés |
@@ -2911,7 +2911,7 @@ Sans non-linéarité, un réseau profond se réduit à une seule couche affine :
 
 **Sections du livre couvertes** : 11 sections et sous-sections, toutes couvertes (§17.1 à §17.8 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,6 h) : 7 sections sur 11 ; sections laissées de côté : §17.1, §17.2.1, §17.3, §17.3.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 7 sections sur 11 ; sections laissées de côté : §17.1, §17.2.1, §17.3, §17.3.2.
 
 **Notions enseignées** : rôle de la non-linéarité ; activations linéaires par morceaux (ReLU et variantes, maxout) ; activations lisses (softplus, ELU, sigmoïde, tanh, SiLU, GELU) ; dérivées des activations ; saturation et neurones morts ; softmax, log-softmax, température ; Jacobienne de la softmax ; stabilité numérique (log-sum-exp) ; tests paramétrés pytest
 
@@ -2927,10 +2927,10 @@ Sans non-linéarité, un réseau profond se réduit à une seule couche affine :
 | 17.Q4 | 🧠 | Pourquoi une activation doit-elle donner une seule valeur par entrée ? | ★ | 3 | — | 02 | — | – | wb.check |
 | 17.Q5 | 🧠 | Marche unité, Heaviside, signe : les distinguer | ★ | 3 | — | 02 | — | – | wb.check |
 | 17.Q6 | 🧠 | ReLU, leaky, paramétrique, décalée : qui fait quoi ? | ★ | 3 | — | 02 | — | R | wb.check |
-| 17.Q7 | 🧠 | Maxout et ReLU bruitée | ★ | 3 | — | 02 | — | – | wb.check |
+| 17.Q7 | 🧠 | Maxout et ReLU bruitée (facultatif) | ★ | 3 | — | 02 | — | – | wb.check |
 | 17.Q8 | 🧠 | Saturation : quelles fonctions, et de quel côté ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 17.Q9 | 🧠 | Swish, SiLU, GELU : des ReLU lissées | ★ | 3 | — | 02 | — | R | wb.check |
-| 17.Q10 | 🧠 | Reconnaître les courbes de la figure 17.22 | ★ | 3 | — | 02 | — | – | wb.check |
+| 17.Q10 | 🧠 | Reconnaître six courbes de la galerie | ★ | 3 | — | 02 | — | – | wb.check |
 | 17.Q11 | 🧠 | Softmax : somme à 1, ordre conservé, mais pas une activation | ★ | 3 | — | 02 | — | R | wb.check |
 | 17.Q12 | 🧠 | Vrai ou faux : des scores 0,6 / 0,3 / 0,1 se lisent comme des probabilités | ★ | 3 | — | 02 | — | R | wb.check |
 | 17.R1 | 🔁 | Quelle initialisation va avec ReLU, et pourquoi ? | ★ | 5 | — | 02 | 16 | R | wb.check |
@@ -2940,7 +2940,7 @@ Sans non-linéarité, un réseau profond se réduit à une seule couche affine :
 | 17.2 | ✏️ | Tableau de valeurs de neuf activations | ★ | 15 | — | 02 | 0B | RM | wb.check |
 | 17.3 | ∂ | Une composition d'affines reste affine ; une ReLU casse tout | ★★ | 20 | — | 02 | 0B, 17.1 | M | manual |
 | 17.4 | ∂ | Dériver la sigmoïde, tanh et softplus | ★★ | 25 | — | 02 | 0B | M | wb.check |
-| 17.5 | ✏️ | Maxout et ReLU : construire \|x\|, une cuvette et une bosse | ★★ | 20 | — | 02 | — | M | wb.check |
+| 17.5 | ✏️ | Maxout et ReLU : construire \|x\|, une cuvette et une bosse (facultatif) | ★★ | 20 | — | 02 | — | M | wb.check |
 | 17.6 | ✏️ | Softmax à la main : translation, température, rapports | ★★ | 20 | — | 02 | 6 | RM | wb.check |
 | 17.7 | ∂ | La Jacobienne de la softmax | ★★★ | 30 | — | 02 | 17.6, 0B | M | manual |
 | 17.8 | 🧮 | Fermi : une activation coûte-t-elle cher face au produit matriciel ? | ★★ | 15 | — | 02 | 16 | M | wb.check |
@@ -2953,7 +2953,7 @@ Sans non-linéarité, un réseau profond se réduit à une seule couche affine :
 | 17.15 | 🔨 | Softmax et log_softmax stables (astuce log-sum-exp) | ★★ | 25 | synth | 03 | 17.13 | RMC | pytest |
 | 17.16 | 🔨 | La Jacobienne de la softmax en NumPy | ★★★ | 30 | synth | 03 | 17.15 | MC | pytest |
 | 17.17 | 🐛 | Chasse au bug : nan, inf et mauvais axe | ★★ | 25 | — | 03 | 17.13, 17.15 | C | manual |
-| 17.18 | 🎨 | Reproduire la galerie de la figure 17.22, dérivées comprises | ★★ | 25 | — | 03 | 17.14 | C | wb.check |
+| 17.18 | 🎨 | Reproduire la galerie, dérivées comprises | ★★ | 25 | — | 03 | 17.14 | C | wb.check |
 | 17.19 | 🔮 | Softmax et température : prédire la distribution | ★★ | 15 | — | 03 | 17.15, 6 | MC | wb.check |
 | 17.20 | 📦 | Quatre activations de scikit-learn sur les lunes et les spirales | ★★ | 25 | synth | 03 | 17.11, 15 | RC | wb.check |
 | 17.21 | 📈 | Diagnostiquer la saturation sur des histogrammes de pré-activations | ★★ | 20 | synth | 03 | 17.13, 16 | M | wb.check |
@@ -3022,10 +3022,10 @@ Composition standard : 🔨/📦 = 6 (5 🔨 + 1 📦 scikit-learn, PyTorch n'é
 | **Partie** | IV · Réseaux |
 | **Livre** | vol. 1, ch. 18 « Backpropagation », p. 703-804 |
 | **Dossier** | `chapitres/ch18_backprop/` |
-| **Exercices** | 49 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 3 · 🔨 8 · 📦 1 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **27 h** (lecture 8,2 h, exercices 17 h, 28 flashcards 0,9 h) |
+| **Exercices** | 50 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 3 · 🔨 8 · 📦 1 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **19 h** (lecture 1,1 h, exercices 18 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
-| **Rappels 🔁** | ch. 17, 15, 11 |
+| **Rappels 🔁** | ch. 17, 15, 16 |
 | **Compétence 🛠️** | Écrire un test unitaire de gradient (pytest + différences finies) |
 
 La rétropropagation calcule efficacement le gradient de la loss par rapport à tous les poids : c'est le moteur de l'apprentissage profond. Le livre la construit pas à pas avec les « deltas » d'un réseau minuscule, puis discute learning rate, saturation, mini-batches et histoire ; le workbook ajoute la règle de la chaîne en forme matricielle, les losses calculées sur les logits et un micro-autograd. Tu sauras calculer des gradients à la main, implémenter et vérifier la rétropropagation d'un MLP NumPy, et diagnostiquer un entraînement qui diverge ou stagne.
@@ -3042,7 +3042,7 @@ La rétropropagation calcule efficacement le gradient de la loss par rapport à 
 
 **Sections du livre couvertes** : 27 sections et sous-sections, toutes couvertes (§18.1 à §18.12 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 6,0 h) : 18 sections sur 27 ; sections laissées de côté : §18.1, §18.1.1, §18.2, §18.2.2, §18.3, §18.12, §18.12.4, §18.12.6, §18.12.9.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 18 sections sur 27 ; sections laissées de côté : §18.1, §18.1.1, §18.2, §18.2.2, §18.3, §18.12, §18.12.4, §18.12.6, §18.12.9.
 
 **Notions enseignées** : rétropropagation ; delta d'un neurone ; règle de la chaîne multivariée ; forme matricielle des gradients ; losses et leurs gradients (MSE, BCE sur logits, cross-entropy softmax) ; vérification du gradient ; boucle d'entraînement from scratch ; learning rate ; saturation et neurones morts ; mini-batches ; différentiation automatique en mode inverse ; micro-autograd (Value)
 
@@ -3066,7 +3066,7 @@ La rétropropagation calcule efficacement le gradient de la loss par rapport à 
 | 18.Q12 | 🧠 | Aucune garantie, une longue histoire, des équations à apprivoiser | ★ | 3 | — | 02 | — | – | wb.check |
 | 18.R1 | 🔁 | La dérivée de la sigmoïde à partir de sa sortie | ★ | 5 | — | 02 | 17 | RM | wb.check |
 | 18.R2 | 🔁 | Chercher le meilleur learning rate par recherche en grille | ★ | 5 | — | 02 | 15 | R | wb.check |
-| 18.R3 | 🔁 | Représentation, évaluation, optimisation dans un MLP | ★ | 5 | — | 02 | 11 | R | wb.check |
+| 18.R3 | 🔁 | Les formes de la passe avant | ★ | 5 | — | 02 | 16 | R | wb.check |
 | 18.1 | ✏️ | Le delta, amplificateur de changement | ★ | 10 | — | 02 | 5 | RM | wb.check |
 | 18.2 | ✏️ | Deltas de sortie avec l'erreur quadratique : attention au signe | ★★ | 15 | — | 02 | 0B, 18.1 | RM | wb.check |
 | 18.3 | ✏️ | Descente sur une parabole : quel learning rate ? | ★★ | 15 | — | 02 | 5 | RM | wb.check |
@@ -3079,7 +3079,7 @@ La rétropropagation calcule efficacement le gradient de la loss par rapport à 
 | 18.10 | 🗣️ | Expliquer la rétropropagation sans équation | ★ | 10 | — | 02 | — | R | manual |
 | 18.11 | 📄 | Rumelhart, Hinton et Williams (1986) : l'article qui a relancé les réseaux | ★★★ | 45 | — | 02 | 18.6 | M | manual |
 | 18.12 | 🔨 | mse_loss : la loss et son gradient | ★ | 10 | synth | 03 | 9 | RMC | pytest |
-| 18.13 | 🔮 | La méthode très lente : combien d'essais pour progresser ? | ★★ | 20 | synth | 03 | 16 | C | wb.check |
+| 18.13 | 🔮 | La méthode très lente : combien d'essais pour progresser ? | ★★ | 15 | synth | 03 | 16 | C | wb.check |
 | 18.14 | 🔨 | Cross-entropies calculées sur les logits (binaire et softmax) | ★★ | 30 | synth | 03 | 17, 6 | RMC | pytest |
 | 18.15 | 🔨 | dense_backward : les trois gradients d'une couche | ★★ | 25 | synth | 03 | 16, 18.12 | RMC | pytest |
 | 18.16 | 🔨 | gradient_check : vérifier un gradient par différences finies | ★★ | 25 | synth | 03 | 5, 18.15 | RMC | pytest |
@@ -3087,7 +3087,7 @@ La rétropropagation calcule efficacement le gradient de la loss par rapport à 
 | 18.18 | 🔨 | mlp_backward : rétropropager à travers tout le réseau | ★★★ | 45 | synth | 03 | 18.15, 17 | RMC | pytest |
 | 18.19 | 🔨 | Entraîner le réseau 2-4-4-1 à 37 poids sur les lunes | ★★★ | 45 | synth | 03 | 18.18, 18.14 | RC | wb.check |
 | 18.20 | 📦 | La même expérience avec MLPClassifier(solver='sgd') | ★★ | 20 | synth | 03 | 18.19, 15 | C | manual |
-| 18.21 | 🎨 | Reproduire les figures 18.49 à 18.57 (η = 0,5 ; 0,05 ; 0,01) | ★★ | 30 | synth | 03 | 18.19 | C | wb.check |
+| 18.21 | 🎨 | Trois learning rates en images (η = 0,5 ; 0,05 ; 0,01) | ★★ | 30 | synth | 03 | 18.19 | C | wb.check |
 | 18.22 | 📈 | Lire des courbes de loss : divergence, lenteur, plateau, bug | ★★ | 20 | synth | 03 | 18.Q8, 18.3 | RM | wb.check |
 | 18.23 | 🔬 | Balayage du learning rate sur cinq graines | ★★★ | 40 | synth | 03 | 18.19 | C | wb.check |
 | 18.24 | 🔬 | Neurones saturés et ReLU mortes pendant l'entraînement | ★★★ | 45 | MNIST | 03 | 18.19, 17 | C | manual |
@@ -3096,6 +3096,7 @@ La rétropropagation calcule efficacement le gradient de la loss par rapport à 
 | 18.27 | 🔮 | À la main, Value, mlp_backward, différences finies : quatre gradients identiques ? | ★★ | 20 | — | 03 | 18.26, 18.18, 18.4 | MC | wb.check |
 | 18.28 | 🔨 | MiniMLP : entraîner un petit réseau fait de Value | ★★★ | 45 | synth | 03 | 18.26 | C | pytest |
 | 18.29 | 🏆 | Défi MNIST : au moins 97 % avec ton MLP NumPy | ★★★★ | 120 | MNIST | 03 | 18.19 | C | manual |
+| 18.30 | ✏️ | Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite | ★ | 10 | — | 02 | 18.2 | RM | wb.check |
 | 18.E1 | 💼 | Explique la rétropropagation en une minute | ★★ | 10 | — | 02 | 18.10 | R | manual |
 | 18.E2 | 💼 | Pourquoi la rétropropagation bat-elle les différences finies ? | ★★ | 10 | — | 02 | 18.9 | R | manual |
 | 18.E3 | 💼 | Gradient évanescent : causes, symptômes, remèdes | ★★ | 10 | — | 02 | 18.24 | R | manual |
@@ -3172,7 +3173,7 @@ Chapitre dense (≈ 100 p.) : ✏️/∂ = 8 (maximum) et 🔨/📦 = 9 ; deux s
 | **Livre** | vol. 1, ch. 19 « Optimizers », p. 805-871 |
 | **Dossier** | `chapitres/ch19_optimiseurs/` |
 | **Exercices** | 48 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 5 · 📦 1 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 5,8 h, exercices 15 h, 26 flashcards 0,9 h) |
+| **Temps d'étude** | **16 h** (lecture 1,0 h, exercices 14 h, 19 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 18, 16, 12 |
 | **Compétence 🛠️** | Lire la documentation officielle (pseudo-code de torch.optim) et la relier à une implémentation |
@@ -3190,7 +3191,7 @@ Les optimiseurs améliorent la descente de gradient : plannings de learning rate
 
 **Sections du livre couvertes** : 19 sections et sous-sections, toutes couvertes (§19.1 à §19.6 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,1 h) : 12 sections sur 19 ; sections laissées de côté : §19.1, §19.2, §19.2.1, §19.3, §19.4, §19.4.1, §19.4.3.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 12 sections sur 19 ; sections laissées de côté : §19.1, §19.2, §19.2.1, §19.3, §19.4, §19.4.1, §19.4.3.
 
 **Notions enseignées** : géométrie de la surface d'erreur ; learning rate critique ; plannings de learning rate ; batch / stochastique / mini-batch ; momentum ; Nesterov ; Adagrad ; RMSprop ; Adadelta ; Adam ; AdamW (weight decay découplé) ; warmup + cosinus ; gradient clipping ; choix d'un optimiseur
 
@@ -3212,7 +3213,7 @@ Les optimiseurs améliorent la descente de gradient : plannings de learning rate
 | 19.Q10 | 🧠 | Nesterov : regarder là où l'on va | ★ | 3 | — | 02 | — | – | wb.check |
 | 19.Q11 | 🧠 | Adagrad, Adadelta, RMSprop : un learning rate par poids | ★ | 3 | — | 02 | — | R | wb.check |
 | 19.Q12 | 🧠 | Adam, No Free Lunch et choix d'un optimiseur | ★ | 3 | — | 02 | — | R | wb.check |
-| 19.R1 | 🔁 | Du delta au gradient d'un poids | ★ | 5 | — | 02 | 18 | RM | wb.check |
+| 19.R1 | 🔁 | Le signe du delta, puis le gradient d'un poids | ★ | 5 | — | 02 | 18 | RM | wb.check |
 | 19.R2 | 🔁 | Pourquoi l'initialisation He garde la variance stable | ★ | 5 | — | 02 | 16 | R | wb.check |
 | 19.R3 | 🔁 | Standardiser les features, et l'effet sur la descente | ★ | 5 | — | 02 | 12 | R | wb.check |
 | 19.1 | ✏️ | Plannings exponentiel et par paliers à la main | ★ | 10 | — | 02 | 0B | RM | wb.check |
@@ -3227,11 +3228,11 @@ Les optimiseurs améliorent la descente de gradient : plannings de learning rate
 | 19.10 | 🗣️ | Expliquer le momentum avec une bille qui roule | ★ | 10 | — | 02 | — | R | manual |
 | 19.11 | ⚖️ | Le coût énergétique d'une recherche d'hyperparamètres | ★★ | 20 | — | 02 | 15 | R | manual |
 | 19.12 | 📄 | Kingma et Ba (2014) : l'algorithme Adam ligne par ligne | ★★★ | 45 | — | 02 | 19.5 | M | manual |
-| 19.13 | 🛠️ | Lire la doc de torch.optim : correspondance livre ↔ PyTorch | ★★ | 25 | — | 02 | 19.2 | C | manual |
+| 19.13 | 🛠️ | Lire la doc de torch.optim : des formules de la fiche au pseudo-code | ★★ | 25 | — | 02 | 19.2 | C | manual |
 | 19.14 | 🔮 | Pas constant sur une vallée : combien de pas pour le fond ? | ★ | 15 | synth | 03 | 5 | RC | wb.check |
-| 19.15 | 🔨 | Plannings : exponential_decay_lr, step_decay_lr, bold_driver_lr | ★ | 15 | — | 03 | 19.1 | C | pytest |
+| 19.15 | 🔨 | Plannings : exponential_decay_lr et step_decay_lr (bold_driver_lr en palier 🌟) | ★ | 10 | — | 03 | 19.1 | C | pytest |
 | 19.16 | 🔨 | SGD, Momentum et Nesterov à la manière de torch.optim | ★★ | 30 | Rosenbrock | 03 | 18 | RMC | pytest |
-| 19.17 | 🔨 | Adagrad, RMSprop et Adadelta | ★★ | 30 | Rosenbrock | 03 | 19.16 | MC | pytest |
+| 19.17 | 🔨 | Adagrad et RMSprop (Adadelta en palier 🌟) | ★★ | 20 | Rosenbrock | 03 | 19.16 | MC | pytest |
 | 19.18 | 🔨 | Adam et AdamW | ★★ | 30 | Rosenbrock | 03 | 19.16 | RMC | pytest |
 | 19.19 | 🔨 | Warmup + cosinus et gradient clipping | ★★ | 25 | — | 03 | 19.1 | RMC | pytest |
 | 19.20 | 🔮 | Trop de momentum : la bille quitte-t-elle la vallée ? | ★★ | 15 | synth | 03 | 19.16 | C | wb.check |
@@ -6022,7 +6023,7 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 
 | § | Section du livre | Exercices |
 |---|---|---|
-| 18.1 | Why This Chapter Is Here | 18.Q1, 18.R3 |
+| 18.1 | Why This Chapter Is Here | 18.Q1 |
 | 18.1.1 | &nbsp;&nbsp;A Word On Subtlety | 18.Q1 |
 | 18.2 | A Very Slow Way to Learn | 18.Q2, 18.13 |
 | 18.2.1 | &nbsp;&nbsp;A Slow Way to Learn | 18.Q2, 18.9, 18.13, 18.E2 |
@@ -6031,15 +6032,15 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 18.4 | Neuron Outputs and Network Error | 18.Q4, 18.1 |
 | 18.4.1 | &nbsp;&nbsp;Errors Change Proportionally | 18.Q4, 18.1, 18.16 |
 | 18.5 | A Tiny Neural Network | 18.Q5, 18.4 |
-| 18.6 | Step 1: Deltas for the Output Neurons | 18.Q5, 18.2, 18.4, 18.8, 18.12, 18.14, 18.17, 18.E5 |
-| 18.7 | Step 2: Using Deltas to Change Weights | 18.Q6, 18.4, 18.15 |
-| 18.8 | Step 3: Other Neuron Deltas | 18.Q6, 18.4, 18.6, 18.15, 18.18, 18.26 |
+| 18.6 | Step 1: Deltas for the Output Neurons | 18.Q5, 18.2, 18.4, 18.8, 18.12, 18.14, 18.17, 18.30, 18.E5 |
+| 18.7 | Step 2: Using Deltas to Change Weights | 18.Q6, 18.4, 18.15, 18.30 |
+| 18.8 | Step 3: Other Neuron Deltas | 18.Q6, 18.4, 18.6, 18.15, 18.18, 18.26, 18.30 |
 | 18.9 | Backprop in Action | 18.Q7, 18.4, 18.18–19, 18.28 |
 | 18.10 | Using Activation Functions | 18.Q7, 18.R1, 18.5–6, 18.8, 18.14, 18.18, 18.E5 |
 | 18.11 | The Learning Rate | 18.Q8, 18.R2, 18.3, 18.23, 18.29 |
 | 18.11.1 | &nbsp;&nbsp;Exploring the Learning Rate | 18.Q8, 18.19–23 |
 | 18.12 | Discussion | 18.Q9 |
-| 18.12.1 | &nbsp;&nbsp;Backprop In One Place | 18.Q9, 18.10, 18.19, 18.28, 18.E1 |
+| 18.12.1 | &nbsp;&nbsp;Backprop In One Place | 18.Q9, 18.R3, 18.10, 18.19, 18.28, 18.E1 |
 | 18.12.2 | &nbsp;&nbsp;What Backprop Doesn't Do | 18.Q9, 18.10 |
 | 18.12.3 | &nbsp;&nbsp;What Backprop Does Do | 18.Q9, 18.10, 18.26–27 |
 | 18.12.4 | &nbsp;&nbsp;Keeping Neurons Happy | 18.Q10, 18.24, 18.E3 |

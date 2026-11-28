@@ -759,7 +759,8 @@ wb.record("17.11c", "C", mistakes={"une frontière en ligne brisée peut suivre 
             "sur 97,5 % des points de test. Les petits écarts viennent de l'entraînement, pas du modèle : la pénalité "
             "L2 de `MLPClassifier` (`alpha`) porte sur les 10 000 poids et non sur les deux poids effondrés, et "
             "`lbfgs` s'arrête quand la loss ne baisse plus. Avec ReLU, la frontière devient une ligne brisée qui suit "
-            "les lunes : 0,955 d'accuracy. Sur quatre autres tirages des lunes, le MLP sans activation reste à moins "
+            "les lunes : de 0,93 à 0,96 d'accuracy selon la machine (le nombre de threads de calcul change les "
+            "arrondis, et `lbfgs` s'arrête un peu ailleurs). Sur quatre autres tirages des lunes, le MLP sans activation reste à moins "
             "de 1,5 point de la régression logistique, et le MLP ReLU au-dessus de 0,91."),
 
     Ex("17.12", "🔨", 1, 15, "identity, step, relu, leaky_relu et leurs dérivées",
@@ -1882,8 +1883,8 @@ KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
     """Output of a 1-n-1 ReLU network with random weights; each kink is labelled with the neuron that makes it."""
     rng = np.random.default_rng(1714 + seed)
     w = rng.choice([-1.0, 1.0], 8) * rng.uniform(0.5, 1.5, 8)
-    kinks = rng.uniform(-2.6, 2.6, 8)                    # where each pre-activation w x + b changes sign
-    b, v = -w * kinks, rng.normal(0.0, 1.2, 8)
+    kinks = rng.permutation(np.linspace(-2.5, 2.5, 8)) + rng.uniform(-0.2, 0.2, 8)   # where w x + b changes sign
+    b, v = -w * kinks, rng.choice([-1.0, 1.0], 8) * rng.uniform(0.4, 1.2, 8)
     x = np.linspace(-3, 3, 601)
     z = np.outer(x, w[:n_neurons]) + b[:n_neurons]      # (601, n) pre-activations
     a = z if no_activation else np.maximum(z, 0.0)
@@ -1895,10 +1896,9 @@ KINKS_CODE = r'''def draw_kinks(ax, n_neurons=3, seed=0, no_activation=False):
             ax.plot([kinks[k]], [yk], "o", ms=12, mfc="white", mec="#2a78d6", mew=1.5, zorder=4)
             ax.text(kinks[k], yk, str(k + 1), ha="center", va="center", fontsize=8.5, color="#2a78d6", zorder=5)
     ax.set_xlim(-3, 3)
-    ax.set_ylim(-8, 8)
+    ax.set_ylim(-5, 5)
     ax.axhline(0, color="#c9c8c4", lw=0.8)
-    shown = "sans activation : une droite" if no_activation else f"{n_neurons} neurone(s) ReLU"
-    ax.set_title(f"n = {n_neurons} · {shown}", fontsize=10)
+    ax.set_title("sans activation : une droite" if no_activation else f"{n_neurons} neurone(s) ReLU", fontsize=10)
     ax.set_xlabel("x")
 
 
@@ -1950,10 +1950,10 @@ def draw_saturation(ax, spread=1.0, activation="sigmoid", layers=10):
     zz = np.linspace(-20, 20, 801)
     ax.plot(zz, (f(zz) - lo) / (hi - lo), color="#0b0b0b", lw=1.6)
     ax.set_xlim(-20, 20)
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 1.75)
     ax.set_yticks([])
     ax.set_xlabel("pré-activation z")
-    ax.set_title(f"{activation}, écart-type {spread:.2g}".replace(".", ","), fontsize=10)
+    ax.set_title(f"{activation} (courbe noire)", fontsize=10)
     mean = float(slope.mean())
     ax.text(0.02, 0.97, f"pentes < 0,05 : {100 * np.mean(slope < 0.05):.0f} %\npente moyenne : {mean:.3f}\n"
                         f"sur {layers} couches : {mean ** layers:.1e}".replace(".", ","),

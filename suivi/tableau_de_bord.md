@@ -799,7 +799,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP3 -->
 
 <!-- wb:section 16 -->
-## 16 — Réseaux feed-forward ⏱️ 13 h
+## 16 — Réseaux feed-forward ⏱️ 12 h
 
 - [ ] 16.Q1–Q10 🧠 Quiz (10 questions, 30 min)
 - [ ] 16.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -807,7 +807,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 16.2 ✏️ Passe avant à la main dans un réseau 2-2-1 ★ 15 min
 - [ ] 16.3 ✏️ Formes et broadcasting d'un mini-batch à travers les couches ★★ 15 min
 - [ ] 16.4 ✏️ Ordre d'évaluation d'un graphe et détection de boucle ★★ 15 min
-- [ ] 16.5 ✏️ Simuler un réseau asynchrone avec horodatage ★★ 20 min
+- [ ] 16.5 ✏️ Simuler un réseau asynchrone avec horodatage (facultatif) ★★ 20 min
 - [ ] 16.6 ∂ Symétrie : pourquoi une initialisation constante ne se brise jamais ★★ 20 min
 - [ ] 16.7 ∂ Conserver la variance : retrouver les règles de LeCun, Glorot et He ★★★ 40 min
 - [ ] 16.8 🧮 Fermi : taille, mémoire et coût d'un MLP pour MNIST ★★ 15 min
@@ -817,7 +817,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 16.12 🔨 Compter les paramètres par programme : count_parameters ★ 10 min
 - [ ] 16.13 🔨 La couche dense : dense_forward ★ 15 min
 - [ ] 16.14 🔨 Dix façons d'initialiser : init_weights ★★ 25 min
-- [ ] 16.15 🎨 Reproduire les figures 16.5 et 16.6, puis comparer Glorot et He ★★ 20 min
+- [ ] 16.15 🎨 Deux densités d'initialisation à leur vraie échelle, puis Glorot contre He ★★ 20 min
 - [ ] 16.16 🔨 Ordre topologique d'un graphe : topological_order ★★ 25 min
 - [ ] 16.17 🔨 Empiler les couches : init_mlp et mlp_forward ★★ 30 min
 - [ ] 16.18 📦 Relire un MLPClassifier de scikit-learn avec ton mlp_forward ★★ 25 min
@@ -832,7 +832,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 16 -->
 
 <!-- wb:section 17 -->
-## 17 — Fonctions d'activation ⏱️ 15 h
+## 17 — Fonctions d'activation ⏱️ 13 h
 
 - [ ] 17.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 17.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -840,7 +840,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 17.2 ✏️ Tableau de valeurs de neuf activations ★ 15 min
 - [ ] 17.3 ∂ Une composition d'affines reste affine ; une ReLU casse tout ★★ 20 min
 - [ ] 17.4 ∂ Dériver la sigmoïde, tanh et softplus ★★ 25 min
-- [ ] 17.5 ✏️ Maxout et ReLU : construire |x|, une cuvette et une bosse ★★ 20 min
+- [ ] 17.5 ✏️ Maxout et ReLU : construire |x|, une cuvette et une bosse (facultatif) ★★ 20 min
 - [ ] 17.6 ✏️ Softmax à la main : translation, température, rapports ★★ 20 min
 - [ ] 17.7 ∂ La Jacobienne de la softmax ★★★ 30 min
 - [ ] 17.8 🧮 Fermi : une activation coûte-t-elle cher face au produit matriciel ? ★★ 15 min
@@ -853,7 +853,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 17.15 🔨 Softmax et log_softmax stables (astuce log-sum-exp) ★★ 25 min
 - [ ] 17.16 🔨 La Jacobienne de la softmax en NumPy ★★★ 30 min
 - [ ] 17.17 🐛 Chasse au bug : nan, inf et mauvais axe ★★ 25 min
-- [ ] 17.18 🎨 Reproduire la galerie de la figure 17.22, dérivées comprises ★★ 25 min
+- [ ] 17.18 🎨 Reproduire la galerie, dérivées comprises ★★ 25 min
 - [ ] 17.19 🔮 Softmax et température : prédire la distribution ★★ 15 min
 - [ ] 17.20 📦 Quatre activations de scikit-learn sur les lunes et les spirales ★★ 25 min
 - [ ] 17.21 📈 Diagnostiquer la saturation sur des histogrammes de pré-activations ★★ 20 min
@@ -861,11 +861,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 17.23 🔬 Produit des dérivées sur 10 couches : sigmoïde, tanh, ReLU, GELU ★★★ 45 min
 - [ ] 17.24 🏆 Défi spirales : au moins 97 % avec au plus 2 000 paramètres ★★★ 60 min
 - [ ] 17.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (22 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 17 -->
 
 <!-- wb:section 18 -->
-## 18 — Rétropropagation ⏱️ 27 h
+## 18 — Rétropropagation ⏱️ 19 h
 
 - [ ] 18.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 18.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -881,7 +881,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 18.10 🗣️ Expliquer la rétropropagation sans équation ★ 10 min
 - [ ] 18.11 📄 Rumelhart, Hinton et Williams (1986) : l'article qui a relancé les réseaux ★★★ 45 min
 - [ ] 18.12 🔨 mse_loss : la loss et son gradient ★ 10 min
-- [ ] 18.13 🔮 La méthode très lente : combien d'essais pour progresser ? ★★ 20 min
+- [ ] 18.13 🔮 La méthode très lente : combien d'essais pour progresser ? ★★ 15 min
 - [ ] 18.14 🔨 Cross-entropies calculées sur les logits (binaire et softmax) ★★ 30 min
 - [ ] 18.15 🔨 dense_backward : les trois gradients d'une couche ★★ 25 min
 - [ ] 18.16 🔨 gradient_check : vérifier un gradient par différences finies ★★ 25 min
@@ -889,7 +889,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 18.18 🔨 mlp_backward : rétropropager à travers tout le réseau ★★★ 45 min
 - [ ] 18.19 🔨 Entraîner le réseau 2-4-4-1 à 37 poids sur les lunes ★★★ 45 min
 - [ ] 18.20 📦 La même expérience avec MLPClassifier(solver='sgd') ★★ 20 min
-- [ ] 18.21 🎨 Reproduire les figures 18.49 à 18.57 (η = 0,5 ; 0,05 ; 0,01) ★★ 30 min
+- [ ] 18.21 🎨 Trois learning rates en images (η = 0,5 ; 0,05 ; 0,01) ★★ 30 min
 - [ ] 18.22 📈 Lire des courbes de loss : divergence, lenteur, plateau, bug ★★ 20 min
 - [ ] 18.23 🔬 Balayage du learning rate sur cinq graines ★★★ 40 min
 - [ ] 18.24 🔬 Neurones saturés et ReLU mortes pendant l'entraînement ★★★ 45 min
@@ -898,12 +898,13 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 18.27 🔮 À la main, Value, mlp_backward, différences finies : quatre gradients identiques ? ★★ 20 min
 - [ ] 18.28 🔨 MiniMLP : entraîner un petit réseau fait de Value ★★★ 45 min
 - [ ] 18.29 🏆 Défi MNIST : au moins 97 % avec ton MLP NumPy ★★★★ 120 min
+- [ ] 18.30 ✏️ Le réseau minuscule à trous : deltas et gradients, la passe avant déjà faite ★ 10 min
 - [ ] 18.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (28 cartes)
+- [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 18 -->
 
 <!-- wb:section 19 -->
-## 19 — Optimiseurs ⏱️ 21 h
+## 19 — Optimiseurs ⏱️ 16 h
 
 - [ ] 19.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] 19.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -919,11 +920,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 19.10 🗣️ Expliquer le momentum avec une bille qui roule ★ 10 min
 - [ ] 19.11 ⚖️ Le coût énergétique d'une recherche d'hyperparamètres ★★ 20 min
 - [ ] 19.12 📄 Kingma et Ba (2014) : l'algorithme Adam ligne par ligne ★★★ 45 min
-- [ ] 19.13 🛠️ Lire la doc de torch.optim : correspondance livre ↔ PyTorch ★★ 25 min
+- [ ] 19.13 🛠️ Lire la doc de torch.optim : des formules de la fiche au pseudo-code ★★ 25 min
 - [ ] 19.14 🔮 Pas constant sur une vallée : combien de pas pour le fond ? ★ 15 min
-- [ ] 19.15 🔨 Plannings : exponential_decay_lr, step_decay_lr, bold_driver_lr ★ 15 min
+- [ ] 19.15 🔨 Plannings : exponential_decay_lr et step_decay_lr (bold_driver_lr en palier 🌟) ★ 10 min
 - [ ] 19.16 🔨 SGD, Momentum et Nesterov à la manière de torch.optim ★★ 30 min
-- [ ] 19.17 🔨 Adagrad, RMSprop et Adadelta ★★ 30 min
+- [ ] 19.17 🔨 Adagrad et RMSprop (Adadelta en palier 🌟) ★★ 20 min
 - [ ] 19.18 🔨 Adam et AdamW ★★ 30 min
 - [ ] 19.19 🔨 Warmup + cosinus et gradient clipping ★★ 25 min
 - [ ] 19.20 🔮 Trop de momentum : la bille quitte-t-elle la vallée ? ★★ 15 min
@@ -936,7 +937,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 19.27 🔬 Huit optimiseurs sur MNIST, avec warmup, cosinus et clipping ★★★ 60 min
 - [ ] 19.28 🏆 Défi : 98 % sur MNIST en cinq epochs ★★★ 90 min
 - [ ] 19.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (26 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 19 -->
 
 <!-- wb:section 20 -->
