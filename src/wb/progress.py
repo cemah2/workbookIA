@@ -473,12 +473,26 @@ def _last_chapter(rows: list[dict]) -> str | None:
     return None
 
 
+def is_prediction(ex_id: str) -> bool:
+    """True for the answers of a 🔮 exercise: a wrong prediction is the point of the exercise, not a task to redo."""
+    info = exercise_info(base_id(str(ex_id)))
+    return bool(info) and info.get("type") == "🔮"
+
+
 def next_exercise(chapter: str, rows: list[dict] | None = None) -> dict | None:
-    """The first verifiable exercise of the chapter that is not done yet (contract order), or None."""
+    """The first verifiable exercise of the chapter that is not done yet (contract order), or None.
+
+    A 🔮 whose predictions have all been checked (✅ or ❌) is not proposed again: a prediction is made once."""
+    rows = read_log() if rows is None else rows
     done = done_exercises(chapter, rows)
+    status = last_status(rows)
+    answers = verifiable(chapter)
     for base, ok in done.items():
-        if not ok:
-            return exercise_info(base) or {"id": base, "type": "", "stars": 0, "minutes": 0, "title": ""}
+        if ok:
+            continue
+        if is_prediction(base) and all(status.get(aid) in ("correct", "wrong") for aid in answers.get(base, [])):
+            continue
+        return exercise_info(base) or {"id": base, "type": "", "stars": 0, "minutes": 0, "title": ""}
     return None
 
 
@@ -518,7 +532,10 @@ def resume_banner(rows: list[dict] | None = None) -> str | None:
     elif n_total:
         lines.append(f"   Chapitre {chapter} : tout ce qui se vérifie est ✅ : flashcards, journal, puis le suivant.")
     wrong = _last_wrong(chapter, rows)
-    if wrong:
+    if wrong and is_prediction(wrong):
+        lines.append(f"   Dernier 🔮 raté : {wrong} → note dans la cellule 📝 ce que tu retiens "
+                     "(une prédiction ne se refait pas)")
+    elif wrong:
         streak = 0
         for row in reversed([r for r in rows_checks if r["id"] == wrong]):
             if row["status"] != "wrong":
@@ -560,7 +577,7 @@ def progress(chapter: str | None = None, *, out=print) -> dict:
     cc, cw, cp = _count_by_status(chap_rows)
     out(f"📊 Cette séance (depuis {today[0].strftime('%H:%M')}) : {c} ✅ · {w} ❌ · {p} ⏳ "
         f"sur {len({r['id'] for r in session_rows})} vérifications")
-    out(f"   Ch. {chapter} : {sum(done.values())}/{len(done)} exercices ✅ ({cc} ✅, {cw} ❌, {cp} ⏳ par vérification) · "
+    out(f"   Ch. {chapter} : {sum(done.values())}/{len(done)} exercices vérifiables ✅ ({cc} ✅, {cw} ❌, {cp} ⏳ par vérification) · "
         f"temps estimé {fmt_delta(time_spent(chap_rows))}")
     nxt = next_exercise(chapter, rows)
     if nxt:

@@ -722,6 +722,12 @@ def _shown_value(value, digits: int = 3, unit: str = "") -> str:
     return str(value)
 
 
+# The messages of ``wb.check`` when no hint was recorded: « relis l'énoncé » is wrong after a prediction.
+_GENERIC_WRONG = ("Ce n'est pas la bonne réponse : relis l'énoncé", "Ce n'est pas la réponse attendue.")
+_PREDICTION_MISSED = ("Ce n'était pas ça, et c'est fait pour : note dans la cellule 📝 ce qui t'a trompé, "
+                      "puis passe à la suite.")
+
+
 def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", digits: int = 3,
               label: str = "mesuré"):
     """``wb.check`` for a 🔮 prediction, once the experiment has run: the verdict also says **what was measured**.
@@ -753,7 +759,10 @@ def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", 
     else:
         mine = _shown_value(prediction, digits, unit) if not isinstance(prediction, str) else prediction
         also = f", soit {choice}" if choice is not None else ""
-        print(f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {result.message}")
+        message = result.message
+        if message.startswith(_GENERIC_WRONG):           # no hint recorded: nothing in the statement gives the answer
+            message = _PREDICTION_MISSED
+        print(f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {message}")
     for line in result.extra:
         print(line)
     return result

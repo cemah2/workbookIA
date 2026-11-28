@@ -384,7 +384,7 @@ Quatre structures (plus `Counter`) couvrent presque tous les besoins. Le tableau
 
 ### 100.3.1 · Listes : indices, tranches, méthodes, mutabilité
 
-Une **liste** range des valeurs dans l'ordre. Les **indices** commencent à **0** ; un indice négatif compte depuis la fin (`-1` est le dernier élément).
+Une **liste** range des valeurs dans l'ordre. Les **indices** commencent à **0** ; un indice négatif compte depuis la fin (`-1` est le dernier élément). Une **tranche** `liste[début:fin]` prend les éléments de l'indice `début` **inclus** à l'indice `fin` **exclu**.
 
 > ✋ **Arrête-toi — une tranche** — `flippers = [181, 186, 195, 193, 190]`. Combien d'éléments dans `flippers[1:3]`, et lesquels ? Et `flippers[-1]` ?
 > Écris ta réponse, puis tape-la.
@@ -676,6 +676,8 @@ Une boucle **`while`** répète tant qu'une condition est vraie : on l'utilise q
 
 ### 100.4.3 · Compréhensions de listes, de dictionnaires et d'ensembles
 
+Une **compréhension** construit une liste en une ligne à partir d'une autre séquence, avec un filtre facultatif. `[expression for x in séquence if condition]` se lit « la liste des *expression* pour chaque *x* de la séquence qui vérifie *condition* ». Elle équivaut à une boucle avec `append`, en plus court.
+
 > ✋ **Arrête-toi — lire une compréhension** — `[f for f in [181, 186, 195, 217] if f >= 190]` : une liste ou un nombre ? De combien d'éléments ?
 > Écris ta réponse, puis tape-la.
 >
@@ -684,8 +686,6 @@ Une boucle **`while`** répète tant qu'une condition est vraie : on l'utilise q
 > Une liste de deux éléments, `[195, 217]` : « la liste des `f` pour chaque `f` de la séquence qui vérifie `f >= 190` ». Pour un nombre, il faudrait `sum(...)` ou `len(...)` autour.
 >
 > </details>
-
-Une **compréhension** construit une liste en une ligne à partir d'une autre séquence, avec un filtre facultatif. `[expression for x in séquence if condition]` se lit « la liste des *expression* pour chaque *x* de la séquence qui vérifie *condition* ». Elle équivaut à une boucle avec `append`, en plus court.
 
 ```python
 >>> flippers = [181, 186, 195, 193, 190, 217]
@@ -802,7 +802,7 @@ En Python, une fonction est une valeur comme une autre : on peut la ranger dans 
 
 </details>
 
-Pour annoter un paramètre qui attend une fonction, on écrit `Callable` (du module `collections.abc`) : `Callable[[float], float]` se lit « une fonction qui prend un `float` et renvoie un `float` ». Tu le verras dans les signatures de mylearn (la fonction à dériver au ch. 5). Les **fermetures** (une fonction qui en fabrique une autre) sont au 🔭 en fin de fiche : à lire avant 0A.42 ou au ch. 18.
+Pour annoter un paramètre qui attend une fonction, on écrit `Callable` (du module `collections.abc`) : `Callable[[float], float]` se lit « une fonction qui prend un `float` et renvoie un `float` ». Tu le verras dans les signatures de mylearn (la fonction à dériver au ch. 5). Les **fermetures** (une fonction qui en fabrique une autre) sont au 🔭 en fin de fiche (§100.5.4, d'où le saut de numéro) : à lire avant 0A.42 ou au ch. 18.
 
 ### 100.5.5 · Docstrings au format NumPy et annotations de type
 
@@ -1014,7 +1014,7 @@ Un tuple devient une liste en JSON (le format ne connaît pas les tuples). Pour 
 
 </details>
 
-Les expressions régulières (`re`) et `itertools`/`heapq` sont au 🔭 en fin de fiche : à lire avant 0A.45 et 0A.46, ou quand les ch. 6 et 11 te les demandent.
+Les expressions régulières (`re`) et `itertools`/`heapq` sont au 🔭 en fin de fiche (§100.6.5 et §100.6.6) : à lire avant 0A.45 et 0A.46, ou quand les ch. 6 et 11 te les demandent.
 
 ## 100.7 · Classes et objets
 
@@ -1049,7 +1049,7 @@ Une **classe** est un plan de fabrication ; un **objet** (ou *instance*) est un 
 - `self` désigne l'objet lui-même. Il est le premier paramètre de chaque méthode, mais on ne le passe pas à l'appel : `pingu.mass_kg()` devient `Penguin.mass_kg(pingu)`.
 - Une méthode peut modifier l'objet (`eat`) ou calculer à partir de lui (`mass_kg`).
 
-Les méthodes dont le nom est entouré de doubles tirets bas (*dunder methods*) sont appelées par Python lui-même : `__init__` par `Penguin(...)`, `__repr__` par l'affichage dans le notebook, `__len__` par `len(obj)`, `__call__` par `obj(x)` (un objet qui s'appelle comme une fonction : les modèles PyTorch), `__eq__` par `==`. Les opérateurs (`__add__`, `__mul__`, `__getitem__`) sont au 🔭 en fin de fiche, pour 0A.48 et le ch. 18.
+Les méthodes dont le nom est entouré de doubles tirets bas (*dunder methods*) sont appelées par Python lui-même : `__init__` par `Penguin(...)`, `__repr__` par l'affichage dans le notebook, `__len__` par `len(obj)`, `__call__` par `obj(x)` (un objet qui s'appelle comme une fonction : les modèles PyTorch), `__eq__` par `==`. Les opérateurs (`__add__`, `__mul__`, `__getitem__`) sont au 🔭 en fin de fiche (§100.7.2, d'où le saut de numéro), pour 0A.48 et le ch. 18.
 
 Quand une classe sert surtout à **ranger des données**, le décorateur `@dataclass` écrit `__init__` (et un affichage lisible) à ta place à partir des annotations :
 
@@ -1121,7 +1121,7 @@ True
 
 </details>
 
-`Centerer` n'a pas écrit `fit_transform` : il l'**hérite** de `Transformer`. C'est l'organisation de scikit-learn : tous les estimateurs partagent `fit`, `predict` ou `transform`, et `fit` renvoie `self` pour pouvoir enchaîner (`model.fit(X, y).predict(X)`). Par convention, les attributs **appris** pendant `fit` finissent par un tiret bas (`mean_`). Les couches PyTorch héritent de même de `torch.nn.Module` et appellent `super().__init__()`. Les itérables et générateurs (`yield`) sont au 🔭 en fin de fiche, pour 0A.50 et le ch. 20.
+`Centerer` n'a pas écrit `fit_transform` : il l'**hérite** de `Transformer`. C'est l'organisation de scikit-learn : tous les estimateurs partagent `fit`, `predict` ou `transform`, et `fit` renvoie `self` pour pouvoir enchaîner (`model.fit(X, y).predict(X)`). Par convention, les attributs **appris** pendant `fit` finissent par un tiret bas (`mean_`). Les couches PyTorch héritent de même de `torch.nn.Module` et appellent `super().__init__()`. Les itérables et générateurs (`yield`) sont au 🔭 en fin de fiche (§100.7.4), pour 0A.50 et le ch. 20.
 
 ## 100.8 · NumPy
 
@@ -1487,6 +1487,8 @@ max                222.0       5550.0
 </details>
 
 ### 100.9.2 · Sélectionner : colonnes, `loc`, `iloc`, filtres
+
+`df.loc[...]` sélectionne par **label** (les noms de l'index et des colonnes), `df.iloc[...]` par **position** (0, 1, 2…, comme dans une liste).
 
 > ✋ **Arrête-toi — `loc` ou `iloc`** — Avec le DataFrame `df` des six manchots ci-dessus (deux dépassent 5 000 g : les lignes 1 et 4), après `heavy = df[df["body_mass_g"] > 5000]`, `heavy.loc[0]` et `heavy.iloc[0]` donnent-ils la même ligne ?
 > Écris ta réponse avant de regarder la figure.

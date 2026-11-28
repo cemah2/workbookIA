@@ -671,12 +671,27 @@ def test_predicted_tells_what_was_measured(capsys, monkeypatch):
     predicted("19.14b", False, True)                                        # a boolean prediction
     text = out(capsys)
     assert "tu as prédit faux ; mesuré : vrai." in text and "soit" not in text
+    assert "relis l'énoncé" not in text                                     # nothing in a statement gives a prediction
     predicted("19.14a", ..., 309)
     assert out(capsys).startswith("⏳ Ex 19.14a : pas encore fait")
     predicted("19.14a", "B", 0.0003, unit="%")
     assert "mesuré : 0,03 %" in out(capsys)
     predicted("99.99", "B", 1)
     assert out(capsys).startswith("❓ Ex 99.99")
+
+
+def test_predicted_without_hint_does_not_say_read_the_statement_again(capsys, monkeypatch):
+    """V2, apprenant simulé (6.14 b, 6.25 b) : a boolean 🔮 without recorded hint said « relis l'énoncé »."""
+    from wb import checker as C
+
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    C.record("99.97", True)                             # an id absent from answers.json, no mistakes
+    try:
+        predicted("99.97", False, True)
+    finally:
+        C.RECORDED.pop("99.97", None)
+    text = out(capsys)
+    assert "tu as prédit faux ; mesuré : vrai." in text and "relis l'énoncé" not in text and "📝" in text
 
 
 def test_predicted_counts_one_attempt_per_call(capsys, monkeypatch, tmp_path):

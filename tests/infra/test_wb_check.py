@@ -190,6 +190,7 @@ def test_arrays_shape_values_and_diagnostics():
     assert "transposé" in message("r.1", e, value.T + 0) or "élément" in message("r.1", e, value.T)
     assert "reshape" in message("r.1", e, value.ravel())
     assert "3 élément(s) sur 4" in message("r.1", e, [[1.5, 2.25], [3.0, 9.0]])
+    assert "Premier élément faux : ligne 2, colonne 2 (indice [1, 1])." in message("r.1", e, [[1.5, 2.25], [3.0, 9.0]])
     assert "Forme attendue" in message("r.1", e, np.zeros((3, 2)))
 
 
@@ -201,6 +202,7 @@ def test_array_with_every_sign_inverted_is_diagnosed_before_the_element_count():
     e = entry("r.6", [2, 200])
     assert message("r.6", e, [-2, -200]) == "Tous les signes sont inversés."
     assert "1 élément(s) sur 2" in message("r.6", e, [2, -200])           # one sign only: the element count
+    assert "Premier élément faux : le 2ᵉ (indice 1)." in message("r.6", e, [2, -200])
 
 
 def test_transposed_rectangular_array():

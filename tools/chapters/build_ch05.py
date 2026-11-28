@@ -240,9 +240,7 @@ except ImportError:          # PyTorch absent on this computer: 5.21 runs on Col
     torch = None
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
 def filled(*values):
@@ -250,22 +248,9 @@ def filled(*values):
     return all(value is not ... and value is not None for value in values)
 
 
-def run_calculus_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.calculus selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch05_calculus.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch05_calculus.py::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_CALCULUS = "tests/test_ch05_calculus.py"   # run_pytest_group(TEST_CALCULUS, "<-k keyword>") runs the tests of mylearn.calculus
 
 
 def error_name(func, *args, **kwargs):
@@ -430,7 +415,7 @@ X_11 = 0.2''',
     verdict("5.11", error_name(mylearn.calculus.numerical_derivative, f_11, X_11, method="middle") == "ValueError",
             "une méthode inconnue est refusée (ValueError).",
             "numerical_derivative(f_11, 0.2, method=\"middle\") doit lever une ValueError : la méthode est inconnue.")
-    run_calculus_tests("test_numerical_derivative_ or test_second_derivative_")''',
+    run_pytest_group(TEST_CALCULUS, "test_numerical_derivative_ or test_second_derivative_")''',
        solution=r'''slope_11 = mylearn.calculus.numerical_derivative(f_11, X_11, h=0.01)
 forward_11 = mylearn.calculus.numerical_derivative(f_11, X_11, h=0.01, method="forward")
 curvature_11 = mylearn.calculus.second_derivative(f_11, X_11)
@@ -440,7 +425,7 @@ print(f"h = 0.01: central {slope_11:.10f} (error {abs(slope_11 - exact_11):.1e})
 print(f"second derivative {curvature_11:.10f} (error {abs(curvature_11 - exact2_11):.1e})")
 print(error_name(mylearn.calculus.numerical_derivative, f_11, X_11, h=0.0),
       error_name(mylearn.calculus.numerical_derivative, f_11, X_11, method="middle"))
-run_calculus_tests("test_numerical_derivative_ or test_second_derivative_", impl="ref")''',
+run_pytest_group(TEST_CALCULUS, "test_numerical_derivative_ or test_second_derivative_", impl="ref")''',
        record=r'''wb.record("5.11a", slope_11, decimals=4, mistakes={"c'est f(0,2), la hauteur de la courbe : on demande sa pente": float(f_11(X_11)),
                                                     "tu as divisé par h au lieu de 2h : les deux points de la différence centrée sont à 2h l'un de l'autre": 2 * slope_11,
                                                     "c'est la différence AVANT, (f(x + h) − f(x)) / h : la méthode \"central\" utilise f(x + h) et f(x − h)": forward_11,
@@ -618,7 +603,7 @@ print(f"{len(raw_14)} months; {len(smooth_14)} smoothed values, from {dates_14[0
     minima_14, maxima_14 = mylearn.calculus.find_local_extrema(smooth_14, order=60)
     wb.check("5.14c", [dates_14[minima_14[-1]], dates_14[maxima_14[-1]]], computed=True)
     wb.check("5.14d", np.max(np.diff(years_14[minima_14])), computed=True)
-    run_calculus_tests("test_find_local_extrema_")
+    run_pytest_group(TEST_CALCULUS, "test_find_local_extrema_")
 ''' + indent(PLOT_14) + r'''
 wb.check("5.14e", zero_months_14)''',
        solution=r'''raw_minima_14, raw_maxima_14 = mylearn.calculus.find_local_extrema(raw_14)
@@ -631,7 +616,7 @@ zero_months_14 = int(np.sum(smooth_14 == 0))
 print(len(raw_maxima_14), len(minima_6_14), last_14, longest_14, zero_months_14)
 print("the longest gap goes from", years_14[minima_14][np.argmax(gaps_14)], "to", years_14[minima_14][np.argmax(gaps_14) + 1])
 print("months at exactly 0:", dates_14[smooth_14 == 0].tolist())
-run_calculus_tests("test_find_local_extrema_", impl="ref")
+run_pytest_group(TEST_CALCULUS, "test_find_local_extrema_", impl="ref")
 ''' + PLOT_14,
        record=r'''def non_strict_minima_14(y, order):
     """The minima with <= instead of <: a plateau gives several minima (the wrong definition, for the mistakes)."""
@@ -764,14 +749,14 @@ def loss_15(W):
     verdict("5.15", np.array_equal(W_15, saved_15), "W_15 n'a pas changé.",
             "ta fonction a modifié W_15 : travaille sur une copie, np.array(x, dtype=float).")
     W_15[...] = saved_15                                      # put W_15 back, in case it was modified
-    run_calculus_tests("test_numerical_gradient_")''',
+    run_pytest_group(TEST_CALCULUS, "test_numerical_gradient_")''',
        solution=r'''grad_15 = mylearn.calculus.numerical_gradient(rosenbrock, [-0.5, 0.5])
 calls_15 = []
 grad_W_15 = mylearn.calculus.numerical_gradient(lambda W: calls_15.append(1) or loss_15(W), W_15)
 by_hand_15 = 2 * np.outer(W_15 @ V_15 - T_15, V_15)
 print(grad_15, rosenbrock_gradient([-0.5, 0.5]))
 print(grad_W_15.round(6), f"{len(calls_15)} calls of the loss", np.allclose(grad_W_15, by_hand_15), sep="\n")
-run_calculus_tests("test_numerical_gradient_", impl="ref")''',
+run_pytest_group(TEST_CALCULUS, "test_numerical_gradient_", impl="ref")''',
        record=r'''wb.record("5.15a", grad_15, decimals=4, mistakes={"tu as divisé par h au lieu de 2h : les deux points sont à 2h l'un de l'autre": 2 * grad_15,
                                                    "l'ordre est [∂f/∂x, ∂f/∂y]": grad_15[::-1]})
 wb.record("5.15b", grad_W_15, decimals=4, mistakes={"tu as divisé par h au lieu de 2h": 2 * grad_W_15})''',
@@ -1050,7 +1035,7 @@ def grad_m_18(v):
     verdict("5.18", error_name(mylearn.calculus.gradient_descent, grad_q_18, [1.0, 1.0], lr=0.0) == "ValueError",
             "un learning rate nul est refusé (ValueError).",
             "gradient_descent(grad_q_18, [1.0, 1.0], lr=0.0) doit lever une ValueError.")
-    run_calculus_tests("test_gradient_descent_")
+    run_pytest_group(TEST_CALCULUS, "test_gradient_descent_")
 ''' + indent(PLOT_18),
        solution=r'''end_18, path_18 = mylearn.calculus.gradient_descent(grad_q_18, [1.0, 1.0], lr=0.1, n_steps=15)
 _, stopped_18 = mylearn.calculus.gradient_descent(grad_q_18, [1.0, 1.0], lr=0.1, n_steps=1000, tol=1e-3)
@@ -1058,7 +1043,7 @@ n_done_18 = len(stopped_18) - 1
 top_18 = mylearn.calculus.gradient_descent(grad_m_18, [0.0, 0.0], lr=0.2, n_steps=3, maximize=True)[0]
 print(end_18, n_done_18, top_18)
 print("factors per step:", round(1 - 0.1 * 2, 2), "for v0 and", round(1 - 0.1 * 8, 2), "for v1")
-run_calculus_tests("test_gradient_descent_", impl="ref")
+run_pytest_group(TEST_CALCULUS, "test_gradient_descent_", impl="ref")
 ''' + PLOT_18,
        record=r'''wrong_way_18 = mylearn.calculus.gradient_descent(grad_q_18, [1.0, 1.0], lr=0.1, n_steps=15, maximize=True)[0]
 wb.record("5.18a", end_18, decimals=4, mistakes={"tu es monté : pour descendre, on RETIRE lr × gradient": wrong_way_18,
@@ -1552,7 +1537,7 @@ def k_24(v):
     wb.check("5.24b", mylearn.calculus.classify_critical_point(h_24, [1.0, 1.0]), computed=True)
     wb.check("5.24c", mylearn.calculus.classify_critical_point(k_24, [0.0, 0.0]), computed=True)
     wb.check("5.24d", error_name(mylearn.calculus.classify_critical_point, h_24, [1.0, 0.0]), computed=True)
-    run_calculus_tests("test_classify_critical_point_")''',
+    run_pytest_group(TEST_CALCULUS, "test_classify_critical_point_")''',
        solution=r'''kinds_24 = [mylearn.calculus.classify_critical_point(h_24, [0.0, 0.0]),
             mylearn.calculus.classify_critical_point(h_24, [1.0, 1.0]),
             mylearn.calculus.classify_critical_point(k_24, [0.0, 0.0])]
@@ -1560,7 +1545,7 @@ error_24 = error_name(mylearn.calculus.classify_critical_point, h_24, [1.0, 0.0]
 hessian_24 = np.array([[12.0, -4.0], [-4.0, 12.0]])          # the second derivatives of h at (1, 1), by hand
 print(kinds_24, error_24, "eigenvalues of the Hessian of h at (1, 1):", np.linalg.eigvalsh(hessian_24),
       "k(-0.1, 0) =", k_24([-0.1, 0.0]))
-run_calculus_tests("test_classify_critical_point_", impl="ref")''',
+run_pytest_group(TEST_CALCULUS, "test_classify_critical_point_", impl="ref")''',
        record=r'''wb.record("5.24a", kinds_24[0], mistakes={"tu n'as regardé que les axes, où h ne varie qu'en v⁴ : le long des diagonales, h descend dans un sens (v0 = v1) et monte dans l'autre": "minimum",
                                           "le long des axes, h est presque plate ; regarde aussi les diagonales, où elle descend dans un sens et monte dans l'autre": "flat"})
 wb.record("5.24b", kinds_24[1], mistakes={"en (1, 1), h monte dans toutes les directions : vérifie le signe de tes différences secondes": "saddle"})

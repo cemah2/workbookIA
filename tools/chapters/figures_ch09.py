@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "solutions"))
 
 from mylearn_ref import linear  # noqa: E402
+from wb import anim  # noqa: E402
 from wb import plot as wbplot  # noqa: E402
 
 OUT = ROOT / "chapitres" / "ch09_overfitting" / "figures"
@@ -415,6 +416,205 @@ def fig_curves_99() -> None:
     save(fig, "courbes_9_9.png")
 
 
+# ---------------------------------------------------------------------------- session 80 (wave V3): visuals
+def _padlock(ax, x, y, w, h, color):
+    """A small padlock drawn with patches (the emoji is missing from DejaVu Sans): the kept weights."""
+    from matplotlib.patches import Arc, FancyBboxPatch
+
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h * 0.62, boxstyle="square,pad=0",
+                                fc=color, ec=color, zorder=6))
+    ax.add_patch(Arc((x, y - h / 2 + h * 0.62), w * 0.62, h * 0.75, theta1=0, theta2=180, color=color, lw=2.2,
+                     zorder=6))
+
+
+def anim_early_stopping() -> anim.GifInfo:
+    """A2-05: the two curves drawn epoch by epoch, the best validation marked, the patience counter that fills
+    up, the stop 20 epochs after the best, and the kept weights (padlock) of the best epoch. The same run as
+    ``courbes_erreur.png`` (not an exercise: 9.20 trains a polynomial of degree 12, 9.5 has its own losses)."""
+    train, val = logistic_run()
+    patience = 20
+    best_epoch = int(np.argmin(val)) + 1                  # 36
+    stop = best_epoch + patience                          # 56
+    shown = list(range(4, stop, 4)) + [stop, stop, stop]  # the last three frames: stop, then the restore
+    n_epochs = len(train)
+
+    def draw(ax, k):
+        t = shown[k]
+        final = k >= len(shown) - 2
+        e = np.arange(1, t + 1)
+        best_so_far = int(np.argmin(val[:t])) + 1
+        wait = t - best_so_far
+        ax.set_xlim(0, n_epochs)
+        ax.set_ylim(0.0, 0.98)
+        if final:                                           # what would have happened: the run goes on to 150
+            rest = np.arange(t, n_epochs + 1)
+            ax.plot(rest, train[t - 1:], color=TRAIN, lw=1.2, ls="--", alpha=0.45)
+            ax.plot(rest, val[t - 1:], color=VAL, lw=1.2, ls="--", alpha=0.6)
+            ax.text(118, val[-1] + 0.05, "si l'on avait continué", fontsize=9, color=VAL, ha="center")
+        ax.plot(e, train[:t], color=TRAIN, label="entraînement")
+        ax.plot(e, val[:t], color=VAL, label="validation")
+        ax.axvline(t, color=wbplot.TEXT_MUTED, lw=1, ls=":")
+        ax.scatter([best_so_far], [val[best_so_far - 1]], color=VAL, s=70, zorder=5, edgecolor="white")
+        ax.annotate("meilleure validation", (best_so_far, val[best_so_far - 1]),
+                    xytext=(best_so_far + 4, val[best_so_far - 1] + 0.2), ha="center", fontsize=9,
+                    arrowprops={"arrowstyle": "->", "color": "#424242"})
+        # the patience gauge: 20 small boxes that fill up
+        x0, y0, cell = 62, 0.9, 2.6
+        for j in range(patience):
+            ax.add_patch(plt.Rectangle((x0 + j * cell, y0), cell * 0.85, 0.035, ec=wbplot.TEXT_MUTED, lw=0.6,
+                                       fc=VAL if j < wait else "white", zorder=4))
+        ax.text(x0 - 2, y0 + 0.017, f"attente {wait:2d}/{patience}", ha="right", va="center", fontsize=9,
+                family="monospace")
+        ax.text(2, 0.92, f"epoch {t:3d}", fontsize=10, family="monospace", va="center")
+        if t >= stop:
+            ax.text(stop + 2, 0.78, "ARRÊT : 20 epochs sans mieux", fontsize=9, color=wbplot.BAD, va="top")
+        if final:
+            _padlock(ax, best_epoch, val[best_epoch - 1] - 0.11, 3.2, 0.07, TRAIN)
+            ax.text(best_epoch + 3, val[best_epoch - 1] - 0.14, f"poids gardés : ceux de l'epoch {best_epoch}",
+                    fontsize=9.5, color=TRAIN, fontweight="bold")
+        ax.set_xlabel("epoch")
+        ax.set_ylabel("cross-entropy (nats)")
+        ax.legend(loc="lower left", fontsize=8.5)
+        ax.set_title(f"Early stopping (patience {patience}) : arrêt sur la validation, retour au meilleur",
+                     fontsize=10.5)
+
+    return anim.gif(OUT / "anim_early_stopping.gif", draw, frames=len(shown), fps=3, hold_last=2.0,
+                    size=(720, 380), colors=64)
+
+
+def anim_many_datasets() -> anim.GifInfo:
+    """A2-06: two panels (strong / tiny penalty); at each frame a new set of 20 points (grey) and its fitted
+    polynomial of degree 9 join the bundle (orange); at the end the mean model (blue) faces the ideal curve
+    (dashed) and the squared bias and the variance of the bundle are written under each panel."""
+    grid = np.linspace(0, 1, 200)
+    ideal = np.sin(2 * np.pi * grid)
+    alphas = [(1.0, "forte pénalité (alpha = 1)"), (1e-6, "pénalité minuscule (alpha = 10⁻⁶)")]
+    rng = np.random.default_rng(904)                  # the 200 sets of biais_variance.png: the same numbers
+    sets = []
+    for _ in range(200):
+        x = rng.uniform(0, 1, 20)
+        sets.append((x, np.sin(2 * np.pi * x) + rng.normal(0.0, 0.3, 20)))
+    curves = {a: np.array([poly_fit(x, y, 9, alpha=a)(grid) for x, y in sets]) for a, _ in alphas}
+    shown = [1, 2, 3, 4, 6, 8, 11, 14, 18, 24, 24, 24]
+
+    def setup(fig):
+        return fig.subplots(1, 2, sharey=True)
+
+    def draw(axes, k):
+        m = shown[k]
+        final = k >= len(shown) - 2
+        for ax, (a, title) in zip(axes, alphas):
+            ax.set_xlim(0, 1)
+            ax.set_ylim(-2.2, 2.2)
+            ax.plot(grid, ideal, color=TRUTH, lw=1.4, ls="--", zorder=4)
+            for c in curves[a][:m]:
+                ax.plot(grid, c, color=VAL, lw=0.9, alpha=0.5)
+            if not final:
+                x, y = sets[m - 1]
+                ax.scatter(x, y, color=GREY, s=14, zorder=3)
+            if final:
+                ax.plot(grid, curves[a].mean(axis=0), color=TRAIN, lw=2.6, zorder=5)
+                b2, var = linear.bias_variance_decomposition(curves[a], ideal)
+                ax.text(0.5, -2.0, f"biais² {fr(b2, 4 if b2 < 0.01 else 2)} · variance {fr(var, 2)}",
+                        ha="center", fontsize=9.5,
+                        family="monospace", bbox={"fc": "white", "ec": "none", "alpha": 0.9})
+            ax.set_title(f"{title}\n{m} jeu{'x' if m > 1 else ''} de 20 points" if not final
+                         else f"{title}\nmodèle moyen face à la courbe idéale", fontsize=10)
+            ax.set_xticks([])
+        axes[0].set_ylabel("$y$")
+        if final:
+            axes[0].plot([], [], color=TRAIN, lw=2.6, label="modèle moyen (200 jeux)")
+            axes[0].plot([], [], color=TRUTH, lw=1.4, ls="--", label="courbe idéale")
+            axes[0].legend(loc="upper right", fontsize=8)
+
+    return anim.gif(OUT / "anim_beaucoup_datasets.gif", draw, frames=len(shown), fps=3, hold_last=2.5,
+                    size=(720, 340), colors=64, setup=setup)
+
+
+def fig_diagnostic_tree(name: str = "arbre_diagnostic.png", blank: bool = False) -> None:
+    """A2-37: the diagnosis in three questions (data and protocol, the training error against a reference, the
+    gap), with the remedies of each leaf. ``blank=True``: the flashcard version, leaves left empty."""
+    from matplotlib.patches import FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(0, 4.6)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, fc, ec, bold=False, size=9.5):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.06,rounding_size=0.12",
+                                    fc=fc, ec=ec, lw=1.4))
+        ax.text(x, y, text, ha="center", va="center", fontsize=size, fontweight="bold" if bold else "normal",
+                color=wbplot.TEXT, linespacing=1.3)
+
+    def arrow(x1, y1, x2, y2, label=""):
+        ax.annotate("", (x2, y2), (x1, y1), arrowprops={"arrowstyle": "-|>", "color": "#424242", "lw": 1.3})
+        if label:
+            ax.text((x1 + x2) / 2 + 0.08, (y1 + y2) / 2 + 0.1, label, fontsize=9, color="#424242",
+                    fontweight="bold")
+
+    q = "#f3f2ee"
+    box(1.45, 3.9, 2.6, 0.9, "1. Données et protocole\nsains ? (fuite, labels faux,\ntest touché)", q, wbplot.TEXT_MUTED)
+    box(4.75, 3.9, 2.9, 0.9, "2. Erreur d'entraînement\nhaute, face à une référence ?\n(humain, modèle simple, bruit)",
+        q, wbplot.TEXT_MUTED)
+    box(8.2, 3.9, 2.5, 0.9, "3. Écart validation −\nentraînement grand,\nqui se creuse ?", q, wbplot.TEXT_MUTED)
+    arrow(2.75, 3.9, 3.3, 3.9, "oui")
+    arrow(6.2, 3.9, 6.95, 3.9, "non")
+    arrow(1.45, 3.45, 1.45, 2.55, "non")
+    arrow(4.75, 3.45, 4.75, 2.55, "oui")
+    arrow(8.9, 3.45, 8.9, 2.55, "oui")
+    arrow(7.5, 3.45, 7.0, 1.15, "non")
+    leaves = [
+        (1.45, 1.75, 2.6, "Réparer d'abord\nles données ou le découpage :\naucun score n'a de sens avant",
+         "#fdecea", wbplot.BAD),
+        (4.75, 1.75, 2.9, "UNDERFITTING\nplus de capacité, de meilleures\nfeatures, moins de régularisation,\n"
+         "entraîner plus longtemps", "#e8f0fb", TRAIN),
+        (8.95, 1.75, 2.95, "OVERFITTING\nplus de données, plus de\nrégularisation, modèle plus simple,\nearly stopping",
+         "#fdeee6", VAL),
+        (6.4, 0.55, 3.1, "BON COMPROMIS : évaluer une seule\nfois sur le test, puis livrer", "#e7f6ef", C[2]),
+    ]
+    for x, y, w, text, fc, ec in leaves:
+        if blank:
+            text = "?"
+        box(x, y, w, 1.0 if y > 1 else 0.7, text, fc, ec, bold=blank, size=9 if not blank else 16)
+    ax.text(0.05, 0.12, "Plus de données ne soigne pas l'underfitting." if not blank else "", fontsize=9,
+            style="italic", color=wbplot.TEXT_MUTED)
+    save(fig, name)
+
+
+def fig_anki() -> None:
+    """Flashcard images (no number of an exercise): a learning curve that plateaus high (would more data
+    help?) and training / validation losses over the epochs (diagnosis?), plus the blank diagnosis tree."""
+    sizes = np.array([20, 30, 50, 80, 130, 200, 320, 500])
+    train = 0.62 - 0.05 * np.exp(-sizes / 60)
+    val = 0.66 + 0.5 * np.exp(-sizes / 45)
+    fig, ax = plt.subplots(figsize=(5, 2.9))
+    ax.plot(sizes, train, "o-", color=TRAIN, label="entraînement")
+    ax.plot(sizes, val, "s-", color=VAL, label="validation")
+    ax.axhline(0.1, color=GREY, ls="--", lw=1.2, label="erreur d'un expert")
+    ax.set_xscale("log")
+    ax.set_xticks([20, 50, 100, 200, 500])
+    ax.get_xaxis().set_major_formatter(FuncFormatter(french_number))
+    ax.set_ylim(0, 1.3)
+    ax.set_xlabel("nombre d'exemples d'entraînement")
+    ax.set_ylabel("erreur")
+    ax.legend(fontsize=8, loc="upper right")
+    save(fig, "anki_apprentissage.png")
+    e = np.arange(1, 81)
+    rng = np.random.default_rng(907)
+    tr = 0.04 + 0.8 * np.exp(-e / 10) + rng.normal(0, 0.005, e.size)
+    va = 0.30 + 0.5 * np.exp(-e / 7) + 0.00012 * np.maximum(0, e - 18) ** 2 + rng.normal(0, 0.006, e.size)
+    fig, ax = plt.subplots(figsize=(5, 2.9))
+    ax.plot(e, tr, color=TRAIN, label="entraînement")
+    ax.plot(e, va, color=VAL, label="validation")
+    ax.set_ylim(0, 1.0)
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("loss")
+    ax.legend(fontsize=8, loc="upper right")
+    save(fig, "anki_epochs.png")
+    fig_diagnostic_tree("anki_arbre.png", blank=True)
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures of chapter 9 -> {OUT.relative_to(ROOT)}")
@@ -426,6 +626,10 @@ def main() -> int:
     fig_double_descent()
     fig_bayes_line()
     fig_curves_99()
+    fig_diagnostic_tree()
+    fig_anki()
+    anim_early_stopping()
+    anim_many_datasets()
     return 0
 
 

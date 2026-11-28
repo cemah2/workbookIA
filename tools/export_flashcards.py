@@ -92,6 +92,7 @@ def read_cards(path: Path, root: Path = ROOT) -> tuple[list[list[str]], list[str
     text = path.read_text(encoding="utf-8-sig")
     rows = list(csv.reader(io.StringIO(text), delimiter=";"))
     cards, problems = [], []
+
     for number, row in enumerate(rows, start=1):
         if not row or all(not cell.strip() for cell in row):
             continue
@@ -102,6 +103,11 @@ def read_cards(path: Path, root: Path = ROOT) -> tuple[list[list[str]], list[str
         if len(row) != 3:
             problems.append(f"{rel}:{number} : {len(row)} colonne(s) au lieu de 3 (front;back;tags)")
             continue
+        if any(cell != cell.strip() for cell in row[:2]):
+            # « (−800 ;" −803) … " » : a ; meant inside the front became the separator, the quote opened the back;
+            # the card keeps three columns, cut in the wrong place (V2, ch. 4). A field holding a ; is quoted whole.
+            problems.append(f"{rel}:{number} : un recto ou un verso commence ou finit par une espace : un ; prévu "
+                            "dans le texte a-t-il coupé la carte ? Entoure tout le champ de guillemets")
         front, back, tags = (cell.strip() for cell in row)
         if not front or not back:
             problems.append(f"{rel}:{number} : recto ou verso vide")

@@ -34,7 +34,8 @@ def learner_repo(tmp_path_factory):
     text = text.replace("- [ ] Installer Anki (⏱️ 10 min)", "- [x] Installer Anki (⏱️ 10 min)")   # by hand
     (suivi / "tableau_de_bord.md").write_text(text, encoding="utf-8")
     (root / "mon_travail" / "mylearn").mkdir()
-    (root / "mon_travail" / "mylearn" / "stats.py").write_text("def mean(v):\n    return sum(v) / len(v)\n")
+    (root / "mon_travail" / "mylearn" / "stats.py").write_text(   # the stubs' docstring names the word: still written
+        '"""Replace every ``raise NotImplementedError`` with your code."""\n\ndef mean(v):\n    return sum(v) / len(v)\n')
     (root / "mon_travail" / "mylearn" / "nn.py").write_text("def f():\n    raise NotImplementedError\n")
     wb_progress.set_root(root)
     answers = wb_progress.verifiable("7")

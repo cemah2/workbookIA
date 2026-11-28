@@ -240,7 +240,11 @@ def _grid_figure(fn: Callable, settings: Sequence, titles: Sequence[str], *, tit
             _call(fn, ax, params)
         else:
             _call(fn, ax, {}, tuple(params))
-        ax.set_title(label, fontsize=10.5)
+        own = ax.get_title()        # the numbers the drawing put in its own title stay, under the setting
+        if own and own != label:
+            ax.set_title(f"{label}\n{own}", fontsize=9.5)
+        else:
+            ax.set_title(label, fontsize=10.5)
     if title:
         # The title gets its own band above the panels: with a fixed aspect ratio (a drawing of cells, a
         # square map) the constrained layout leaves the panel titles at the top of the box, under the suptitle.
@@ -317,7 +321,10 @@ def compare(fn: Callable, a: dict, b: dict, *, labels: Sequence[str] = ("A", "B"
     Static: the two panels drawn with ``a`` and ``b``. Returns the widget box or the figure.
     """
     def caption(label, params):
-        return f"{label} : " + ", ".join(f"{k} = {_fmt(v)}" for k, v in params.items())
+        # a value the label already says (« prior uniforme » for prior = uniforme) is not repeated
+        shown = [f"{k} = {_fmt(v)}" for k, v in params.items() if f"{k} = {_fmt(v)}" not in label
+                 and not (isinstance(v, str) and v in label)]
+        return f"{label} : " + ", ".join(shown) if shown else label
 
     if static or (static is None and not is_interactive()) or not spec:
         return _grid_figure(fn, [a, b], [caption(labels[0], a), caption(labels[1], b)], title=title,

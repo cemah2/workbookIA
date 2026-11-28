@@ -57,6 +57,17 @@ def test_check_reports_a_missing_or_remote_image(tmp_path):
     assert any("image distante" in line for line in lines), lines
 
 
+def test_check_reports_a_card_cut_by_a_semicolon_meant_inside_the_text(tmp_path):
+    """V2, ch. 4 (apprenant simulé) : « (−800 ;" −803) … " » kept three columns, cut in the wrong place."""
+    folder = _chapter(tmp_path, "ch04_bayes",
+                      'Normaliser (−800 ;" −803) : comment ?;Soustraire le maximum.";dlwb::ch04::logsumexp\n')
+    cards, problems = export_flashcards.read_cards(folder / "flashcards.csv", root=tmp_path)
+    assert len(cards) == 1 and any("un ; prévu dans le texte" in p for p in problems), problems
+    (folder / "flashcards.csv").write_text('front;back;tags\n"Normaliser (−800 ; −803) : comment ?";'
+                                           '"Soustraire le maximum.";dlwb::ch04::logsumexp\n', encoding="utf-8")
+    assert export_flashcards.read_cards(folder / "flashcards.csv", root=tmp_path)[1] == []
+
+
 # ---------------------------------------------------------------------------------------------------- lengths
 def test_long_backs_are_a_warning_and_a_problem_for_a_converted_chapter(tmp_path):
     long_back = "mot " * 80          # 320 characters

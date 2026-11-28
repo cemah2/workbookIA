@@ -361,6 +361,28 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes exercices papier (✏️ de 0B.1 à
                "sinon tu ne vérifies rien. Arrondis comme l'énoncé le demande. Les réponses pas encore "
                "remplies affichent ⏳.")
 
+# The paper checks at the end of the part whose session studies them, as in 0A (V2, apprenant simulé: 174 answers
+# at the very end of the notebook were out of reach of session 1).
+PAPER_AFTER = {"A": ["0B.1", "0B.2", "0B.3", "0B.4", "0B.5", "0B.6", "0B.7", "0B.13", "0B.15", "0B.17"],
+               "B": ["0B.8", "0B.9", "0B.18", "0B.20", "0B.21"],
+               "C": ["0B.10", "0B.22", "0B.23", "0B.25"],
+               "D": ["0B.11", "0B.12", "0B.26", "0B.27"]}
+assert sorted(sum(PAPER_AFTER.values(), [])) == sorted(p.id for p in PAPER), "every paper exercise in one block"
+
+
+def paper_block(kind: str, part_key: str) -> list:
+    """Part 0 (A) … (D): the paper exercises of the sessions that go with this part."""
+    ids = PAPER_AFTER[part_key]
+    papers = [p for p in PAPER if p.id in ids]
+    n_answers = sum(len(p.subs) for p in papers)
+    intro = PAPER_INTRO.replace("## Partie 0 · Vérifier tes exercices papier (✏️ de 0B.1 à 0B.27)",
+                                f"## Partie 0 ({part_key}) · Vérifier tes exercices papier {', '.join(ids)}").replace(
+        "**23 exercices papier, 174 réponses courtes à reporter**, dans l'ordre des séances de la fiche "
+        "(0B.1 à 0B.5 pour la séance 1, 0B.6, 0B.15 et 0B.17 pour la séance 2…). ",
+        f"**{len(papers)} exercices papier, {n_answers} réponses courtes à reporter.** ")
+    return paper_cells(kind, papers, PAPER_CONTEXT, intro)
+
+
 # ---------------------------------------------------------------------------
 # Manipulations (wb.widgets): provided cells, never checked (BIBLE §12, docs/VISUELS.md §5)
 # ---------------------------------------------------------------------------
@@ -462,9 +484,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
 def error_name(func, *args):
@@ -613,8 +633,10 @@ prediction_0B_34d = "grand"
 prediction_0B_34e = "grand"
 prediction_0B_34f = "proche de 1"''',
        record=r'''wb.record("0B.34a", prediction_0B_34a, mistakes={"10 fois −1 % : on ne perd qu'environ 10 %": "petit"})
-wb.record("0B.34b", prediction_0B_34b, mistakes={"100 fois −1 % : on perd bien plus que 1 %, mais on ne tombe pas à 0": "zero"})
-wb.record("0B.34c", prediction_0B_34c, mistakes={"0,99 est proche de 1, mais 1000 multiplications font fondre le résultat (101.1.5)": "proche de 1"})
+wb.record("0B.34b", prediction_0B_34b, mistakes={"100 fois −1 % : on perd bien plus que 1 %, mais on ne tombe pas à 0": "zero",
+    "cent fois « moins 1 % », ce n'est pas « moins 1 % » : 0,99^100 = e^(100 ln 0,99) ≈ e^(−1) ≈ 0,37": "proche de 1"})
+wb.record("0B.34c", prediction_0B_34c, mistakes={"0,99 est proche de 1, mais 1000 multiplications font fondre le résultat (101.1.5)": "proche de 1",
+    "mille fois « moins 1 % » : 0,99^1000 ≈ e^(−10) ≈ 4·10^(−5), bien sous 0,01": "petit"})
 wb.record("0B.34d", prediction_0B_34d, mistakes={"+1 % cent fois de suite : les hausses se cumulent (comme des intérêts composés)": "proche de 1"})
 wb.record("0B.34e", prediction_0B_34e, mistakes={"+1 % mille fois de suite : les hausses se cumulent et explosent": "proche de 1"})
 wb.record("0B.34f", prediction_0B_34f, mistakes={"regroupe les facteurs deux par deux, puis regarde le produit de ces deux nombres": "zero"})''',
@@ -878,22 +900,9 @@ PART_B_GIVEN = r'''# Tools and data for part B
 p1, p2 = [40, 190], [48, 196]      # two penguins: (bill length, flipper length) in mm (0B.8)
 
 
-def run_linalg_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.linalg_basics selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch00b_linalg_basics.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch00b_linalg_basics.py::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_LINALG = "tests/test_ch00b_linalg_basics.py"   # run_pytest_group(TEST_LINALG, "<-k keyword>") runs the tests of mylearn.linalg_basics
 
 
 def error_message(func, *args):
@@ -934,12 +943,12 @@ Vérifications, avec les deux manchots de 0B.8, `p1` et `p2` : a) `vector_add(p1
     wb.check("0B.38c", lb.scalar_multiply(0.5, lb.vector_add(p1, p2)))
     wb.check("0B.38d", lb.hadamard([1, 2, 2], [2, 0, -1]))
     wb.check("0B.38e", error_name(lb.vector_add, [1, 2], [1, 2, 3]))
-    run_linalg_tests("vector_add or vector_subtract or scalar_multiply or hadamard or elementwise")''',
+    run_pytest_group(TEST_LINALG, "vector_add or vector_subtract or scalar_multiply or hadamard or elementwise")''',
        solution=r'''lb = mylearn.linalg_basics
 print(lb.vector_add(p1, p2), lb.vector_subtract(p1, p2), lb.scalar_multiply(0.5, lb.vector_add(p1, p2)),
       lb.hadamard([1, 2, 2], [2, 0, -1]), error_name(lb.vector_add, [1, 2], [1, 2, 3]))
 print("with lists, + concatenates:", p1 + p2)
-run_linalg_tests("vector_add or vector_subtract or scalar_multiply or hadamard or elementwise", impl="ref")''',
+run_pytest_group(TEST_LINALG, "vector_add or vector_subtract or scalar_multiply or hadamard or elementwise", impl="ref")''',
        record=r'''wb.record("0B.38a", lb.vector_add(p1, p2), mistakes={"sur des listes, + les COLLE : additionne composante par composante": p1 + p2})
 wb.record("0B.38b", lb.vector_subtract(p1, p2))
 wb.record("0B.38c", lb.scalar_multiply(0.5, lb.vector_add(p1, p2)), decimals=1)
@@ -973,11 +982,11 @@ Vérifications : a) `dot([1, 2, 2], [2, 0, -1])` · b) la liste des normes L2, L
     wb.check("0B.39c", lb.distance(p1, p2))
     wb.check("0B.39d", lb.cosine_similarity([1, 2, 2], [2, 4, 4]))
     wb.check("0B.39e", lb.cosine_similarity([3, 1], [1, 2]))
-    run_linalg_tests("(dot or norm or distance or cosine) and not hadamard")''',
+    run_pytest_group(TEST_LINALG, "(dot or norm or distance or cosine) and not hadamard")''',
        solution=r'''lb = mylearn.linalg_basics
 print(lb.dot([1, 2, 2], [2, 0, -1]), [lb.norm([3, -4]), lb.norm([3, -4], p=1), lb.norm([3, -4], p=math.inf)],
       lb.distance(p1, p2), lb.cosine_similarity([1, 2, 2], [2, 4, 4]), lb.cosine_similarity([3, 1], [1, 2]))
-run_linalg_tests("(dot or norm or distance or cosine) and not hadamard", impl="ref")''',
+run_pytest_group(TEST_LINALG, "(dot or norm or distance or cosine) and not hadamard", impl="ref")''',
        record=r'''wb.record("0B.39a", int(lb.dot([1, 2, 2], [2, 0, -1])))
 wb.record("0B.39b", [lb.norm([3, -4]), lb.norm([3, -4], p=1), lb.norm([3, -4], p=math.inf)],
           mistakes={"L1 et L∞ utilisent des VALEURS ABSOLUES": [5, -1, 3]})
@@ -1168,13 +1177,13 @@ w9, b9 = [0.5, 2], 1''',
     message = error_message(lb.matvec, A9, [1, 2])
     print("message:", message)
     wb.check("0B.42f", "(2, 3)" in message and "(2,)" in message)
-    run_linalg_tests("shape_matches or shape_rejects or transpose or identity or matvec")''',
+    run_pytest_group(TEST_LINALG, "shape_matches or shape_rejects or transpose or identity or matvec")''',
        solution=r'''lb = mylearn.linalg_basics
 predictions_9 = [y + b9 for y in lb.matvec(X9, w9)]
 message = error_message(lb.matvec, A9, [1, 2])
 print(lb.shape(A9), lb.transpose(A9), lb.matvec(A9, [1, 2, -1]), predictions_9,
       lb.matvec(lb.identity(3), [1.5, -2.0, 3.25]), message)
-run_linalg_tests("shape_matches or shape_rejects or transpose or identity or matvec", impl="ref")''',
+run_pytest_group(TEST_LINALG, "shape_matches or shape_rejects or transpose or identity or matvec", impl="ref")''',
        record=r'''wb.record("0B.42a", lb.shape(A9), mistakes={"(nombre de lignes, nombre de colonnes)": (3, 2)})
 wb.record("0B.42b", lb.transpose(A9))
 wb.record("0B.42c", lb.matvec(A9, [1, 2, -1]))
@@ -1205,11 +1214,11 @@ C20 = [[1, 1], [2, 0]]''',
     wb.check("0B.43b", lb.shape(lb.matmul(A20, B20)))
     wb.check("0B.43c", lb.matmul(A20, C20))
     wb.check("0B.43d", error_name(lb.matmul, C20, A20))
-    run_linalg_tests("matmul")''',
+    run_pytest_group(TEST_LINALG, "matmul")''',
        solution=r'''lb = mylearn.linalg_basics
 print(lb.matmul(B20, A20), lb.shape(lb.matmul(A20, B20)), lb.matmul(A20, C20), error_message(lb.matmul, C20, A20))
 print(np.array_equal(lb.matmul(A20, B20), np.array(A20) @ np.array(B20)))
-run_linalg_tests("matmul", impl="ref")''',
+run_pytest_group(TEST_LINALG, "matmul", impl="ref")''',
        record=r'''wb.record("0B.43a", lb.matmul(B20, A20))
 wb.record("0B.43b", lb.shape(lb.matmul(A20, B20)), mistakes={"(m, n) × (n, p) → (m, p) : on garde les dimensions extérieures": (2, 2)})
 wb.record("0B.43c", lb.matmul(A20, C20))
@@ -1696,6 +1705,10 @@ best_angle_big = best_angle(0.5)
 print(best_angle_small, best_angle_big, np.degrees(np.arctan2(0 - 1, 1 - 3)) % 360)'''),
               ("record", r'''wb.record("0B.50e", best_angle_small, mistakes={"cherche la plus forte BAISSE (argmin), pas la plus forte hausse": 45})
 wb.record("0B.50f", best_angle_big, mistakes={"refais la recherche avec un pas de 0,5 : la meilleure direction n'est plus exactement celle du gradient": 225})'''),
+              ("md", "**Ce qu'il faut retenir** (une fois e et f vérifiés) : $-\\nabla f$ est la meilleure direction "
+                     "pour un pas **assez petit** ; pour un grand pas, la courbure de $f$ compte et la meilleure direction "
+                     "s'en écarte (ni $-\\nabla f$, ni la direction du minimum). Le gradient ne garantit la descente que "
+                     "pour des pas assez petits : c'est le rôle du learning rate."),
               ("md", "🎛️ **Manipulation (fournie, rien à compléter) : le learning rate dans une vallée.** Un pas, c'est bien ; "
                      "l'entraînement en enchaîne des milliers. Dans la vallée $x^2 + 10y^2$ (plus allongée que celle de la "
                      "fiche : pente douce selon $x$, raide selon $y$), règle $\\eta$ puis clique « ▶ un pas » ou « ⏩ tous les "
@@ -2066,13 +2079,15 @@ def header_cells(kind: str) -> list:
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
-    rows.append("| 0 (à la fin) | 0B.1 à 0B.27 | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |")
+        rows.append(f"| 0 ({part.key}) | {', '.join(PAPER_AFTER[part.key])} | vérifier tes exercices papier ✏️ | ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# 0B · Maths du lycée au ML — notebook d'exercices"
         how = ("Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les "
                "`raise NotImplementedError`), puis une cellule de vérification (`wb.check`). Les cellules 🎛️ sont des "
-               "manipulations fournies (curseurs) : rien à compléter, rien de noté. La partie 0, **en fin de notebook**, "
-               "vérifie tes exercices papier : fais-y un tour à la fin de chaque séance. « Tout exécuter » (*Run all*) va "
+               "manipulations fournies (curseurs) : rien à compléter, rien de noté. Les vérifications des exercices "
+               "**papier** (✏️) sont à la **fin de la partie** qui va avec leur séance (A : 0B.1 à 0B.7, 0B.13, 0B.15, "
+               "0B.17 · B : 0B.8, 0B.9, 0B.18, 0B.20, 0B.21 · C : 0B.10, 0B.22, 0B.23, 0B.25 · D : 0B.11, 0B.12, "
+               "0B.26, 0B.27) : fais-y un tour à la fin de chaque séance. « Tout exécuter » (*Run all*) va "
                "jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche ⏳. Bloqué 15 minutes ? "
                "`04_indices.md`.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch00b_maths/03_notebook.ipynb`, créée par "
@@ -2088,7 +2103,7 @@ def header_cells(kind: str) -> list:
 
 def objectives_cell() -> list:
     return [md("## Objectifs et rappel express\n\n"
-               "- Retrouver en code les calculs faits à la main, et vérifier tes réponses papier (partie 0, en fin de notebook).\n"
+               "- Retrouver en code les calculs faits à la main, et vérifier tes réponses papier (partie 0, à la fin de chaque partie).\n"
                "- Écrire l'algèbre linéaire en Python pur (`mylearn.linalg_basics`) et la comparer à NumPy.\n"
                "- Estimer des dérivées et des gradients par des pentes numériques, et lire des lignes de niveau.\n"
                "- Confirmer des probabilités, des espérances et des variances par simulation.\n\n"
@@ -2119,7 +2134,7 @@ def build(kind: str) -> list:
     cells += objectives_cell()
     for part in PARTS:
         cells += part_cells(part, kind)
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)     # after the code parts (BIBLE §12, session 80)
+        cells += paper_block(kind, part.key)       # the paper checks of the part's sessions (BIBLE §12, as in 0A)
     cells += footer_cells(kind)
     return cells
 

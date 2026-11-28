@@ -104,7 +104,7 @@ PAPER = [
         ("a", 'the letter of the expression that is NOT the expert\'s class, e.g. "A"', '"C"',
          r'''mistakes={"le label (étiquette) est la classe fixée par l'expert": "A",
           "la vérité terrain est la classe que l'on tient pour juste, celle de l'expert": "B",
-          "le livre donne la valeur réelle (actual value) comme un autre nom du label": "D"}'''),
+          "la valeur réelle (actual value) est un autre nom du label": "D"}'''),
         ("b", "True or False", "True",
          r'''mistakes={"le mirage est un savoir-faire humain : un mireur ne peut-il jamais se tromper sur un œuf ambigu ?": False}'''),
         ("c", "True or False", "False",
@@ -129,7 +129,7 @@ PAPER = [
     ]),
     Paper("7.Q3", "Régions et frontières de décision", [
         ("a", "True or False", "False",
-         r'''mistakes={"regarde la figure 7.3 du livre, ou le panneau (b) de la figure des trois situations de la fiche": True}'''),
+         r'''mistakes={"regarde le panneau (b) de la figure des trois situations de la fiche": True}'''),
         ("b", "a whole number", "3",
          r'''mistakes={"chaque classe que le classifieur peut prédire occupe au moins un morceau du plan": 2}'''),
         ("c", "True or False", "True",
@@ -222,8 +222,8 @@ PAPER = [
     Paper("7.Q11", "Géométrie déroutante en grande dimension", [
         ("a", "True or False", "1 - 0.97 ** 100 > 0.99",
          r'''mistakes={"calcule 1 − 0,97¹⁰⁰ et compare-le à 0,99": True}'''),
-        ("b", "True or False", "math.sqrt(10) - 1 > 2",
-         r'''mistakes={"relis les valeurs du livre, ou calcule √10 − 1": False}'''),
+        ("b", "True or False", "True",
+         r'''mistakes={"relis la concentration des distances : le plus proche et le plus lointain se rapprochent, en proportion": False}'''),
         ("c", "True or False", "True",
          r'''mistakes={"le coin a toutes ses coordonnées égales à ±1/2 : calcule sa distance au centre en dimension d": False}'''),
         ("d", "a letter", '"B"',
@@ -389,7 +389,7 @@ PAPER = [
          r'''fractional="une dimension est un nombre entier : prends le plus petit entier qui convient",
           mistakes={"en dimension 12, r = √12 − 1 ≈ 2,46 : pas encore 2,5": 12,
           "r = √d − 1 : n'oublie pas de retirer le rayon d'un ballon": 7,
-          "c'est le seuil r > 2 du livre (l'orange sort de la boîte) : ici, on demande r > 2,5": 10}'''),
+          "c'est le seuil r > 2 (l'orange sort de la boîte) : ici, on demande r > 2,5": 10}'''),
         ("f", "r(50), 3 decimals", "math.sqrt(50) - 1",
          r'''decimals=3, mistakes={"le rayon de l'orange est √d − 1 : il faut retirer le rayon d'un ballon": math.sqrt(50),
           "c'est le diamètre de l'orange : on demande son rayon": 2 * (math.sqrt(50) - 1)}'''),
@@ -451,9 +451,11 @@ from sklearn.metrics import silhouette_score as sklearn_silhouette_score
 from sklearn.neighbors import NearestCentroid as SklearnNearestCentroid
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict, returned, fitted   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
+from wb.nbtools import run_pytest_group             # the tests, then the reason of each failure; counted in your log
+
+TEST_CLUSTER = "tests/test_ch07_cluster.py"         # run_pytest_group(TEST_CLUSTER, "<-k keyword>"): mylearn.cluster
+TEST_MULTICLASS = "tests/test_ch07_multiclass.py"   # run_pytest_group(TEST_MULTICLASS, "<-k keyword>"): mylearn.multiclass
 
 
 def filled(*values):
@@ -464,46 +466,6 @@ def filled(*values):
 def fr(x, digits=3):
     """A number written the French way, with a decimal comma (for the messages in French)."""
     return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def fitted(model, X, y=None):
-    """The model after model.fit(X) or model.fit(X, y): no chained call, so that a fit that forgets
-    `return self` (the tests report it) does not stop the check cells."""
-    if y is None:
-        model.fit(X)
-    else:
-        model.fit(X, y)
-    return model
-
-
-def run_mylearn_tests(module, keyword, impl="learner"):
-    """Run the tests of mylearn.<module> ("cluster" or "multiclass") selected by `keyword` (on YOUR code by default)."""
-    test_file = f"tests/test_ch07_{module}.py"
-    command = [sys.executable, "-m", "pytest", test_file, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    failed.sort(key=lambda line: "returns_self" not in line and "copies" not in line)   # the clearest tests first
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une méthode (souvent fit) oublie-t-elle son return (return self) ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {test_file}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
 
 
 def show_clusters(ax, X, labels, title="", centres=None):
@@ -582,7 +544,8 @@ ax.set(title="k-means with k = 2 on the two moons", aspect="equal")
 ax.legend(fontsize=8)
 plt.show()
 print(f"share of the points clustered with their own moon: {agreement_12:.3f}")
-print(f"your predictions: a) {shape_12}   b) {agree_12}")'''
+wb.check("7.12a", shape_12)
+wb.check("7.12b", agree_12)'''
 
 CHECK_13 = r'''with wb.attempt("7.13"):
     A_13 = np.array([[0.0, 0.0], [1.0, 1.0]])
@@ -602,10 +565,10 @@ CHECK_13 = r'''with wb.attempt("7.13"):
                 "tes distances ne sont pas celles de la double boucle (forme (300, 200) attendue) : relis la docstring.")
         print(f"double loop: {loop_time_13 * 1000:.0f} ms · yours: {fast_time_13 * 1000:.2f} ms, "
               f"about {loop_time_13 / max(fast_time_13, 1e-9):.0f} times faster")
-    run_mylearn_tests("cluster", "test_pairwise_sq_distances_")'''
+    run_pytest_group(TEST_CLUSTER, "test_pairwise_sq_distances_")'''
 
 EGGS_14 = r'''def make_egg_classes(n, seed):
-    """n imaginary eggs of the three classes of the book (§7.3): weight (g), length (mm) and class name."""
+    """n imaginary eggs of the three classes of the sheet (§7.3): weight (g), length (mm) and class name."""
     rng = np.random.default_rng(seed)
     names = np.array(["viable", "clair", "mort"])      # fertilised and alive / never fertilised / dead embryo
     means = np.array([[62.0, 56.0], [56.5, 58.5], [60.0, 59.5]])
@@ -644,7 +607,7 @@ CHECK_14 = r'''with wb.attempt("7.14"):
         ax.set(xlabel="weight (g)", ylabel="length (mm)", title="Three classes of eggs: the regions of the nearest centroid")
         ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8)
         plt.show()
-    run_mylearn_tests("cluster", "test_nearest_centroid_")'''
+    run_pytest_group(TEST_CLUSTER, "test_nearest_centroid_")'''
 
 DATA_15 = r'''PRIOR_15 = 0.35                                    # share of fertilised eggs in this farm
 MEAN_1_15, COV_1_15 = np.array([61.0, 56.0]), np.array([[4.0, 1.2], [1.2, 1.5]])     # fertilised eggs
@@ -715,6 +678,9 @@ EXPERIMENT_16 = r'''with wb.attempt("7.16"):
 
     ovr_16 = by_hand_16(X_test_16)
     pred_native_16 = np.asarray(native_16.predict(X_test_16))
+    recall_native_16 = {c: float(np.mean(pred_native_16[y_test_16 == c] == c)) for c in classes_16}
+    recall_ovr_16 = {c: float(np.mean(ovr_16[y_test_16 == c] == c)) for c in classes_16}
+    worst_16 = str(max(classes_16, key=lambda c: recall_native_16[c] - recall_ovr_16[c]))   # the largest drop
     print("recall    " + "  ".join(f"{c:>5}" for c in classes_16))
     print("native NC " + "  ".join(f"{np.mean(pred_native_16[y_test_16 == c] == c):5.3f}" for c in classes_16))
     print("OvR       " + "  ".join(f"{np.mean(ovr_16[y_test_16 == c] == c):5.3f}" for c in classes_16))
@@ -724,7 +690,8 @@ EXPERIMENT_16 = r'''with wb.attempt("7.16"):
     wb.plot.plot_decision_boundary(by_hand_16, X_test_16, y_test_16, ax=axes[1], class_names=list(classes_16))
     axes[1].set_title("one-versus-rest with nearest centroids")
     plt.show()
-    print(f"your predictions: a) {sacrificed_16}   b) {recall_16}")'''
+    wb.check("7.16a", sacrificed_16)
+    wb.check("7.16b", recall_16)'''
 
 PART_A = Part("A", "Frontières, distances, centroïde le plus proche, carte de probabilité, un-contre-tous",
               "Fiche §7.2 à §7.5 (jusqu'à « Combien de clusters ? »). Tu entraînes un premier classifieur sur des œufs "
@@ -740,7 +707,7 @@ PART_A = Part("A", "Frontières, distances, centroïde le plus proche, carte de 
        "généralisation.",
        "fiche §7.2, §7.2.1 et l'encadré 🧮 sur le centroïde le plus proche (§7.5) · ch. 1 (entraînement et test)",
        thread="synthétique (œufs)", tracks="R, C",
-       body=r"""`make_eggs(n, seed)` (fourni) fabrique des œufs imaginaires, décrits par deux features : le poids (en g) et la longueur (en mm). Le label vaut 1 si l'œuf est fécondé, 0 sinon. Les nombres sont inventés : le livre ne donne aucune donnée, c'est son expérience de pensée du §7.2.1, en vrai.
+       body=r"""`make_eggs(n, seed)` (fourni) fabrique des œufs imaginaires, décrits par deux features : le poids (en g) et la longueur (en mm). Le label vaut 1 si l'œuf est fécondé, 0 sinon. Les nombres sont inventés : c'est l'expérience de pensée de la fiche (§7.2.1), en vrai.
 
 a) `n_fertile_11` : combien des 200 œufs d'entraînement (`X_11`, `y_11`) sont fécondés ?
 b) entraîne `model_11 = SklearnNearestCentroid()`, le classifieur du centroïde le plus proche de scikit-learn (`sklearn.neighbors.NearestCentroid`), sur ces œufs (`fit`) ; `train_acc_11` : son accuracy sur ces mêmes œufs (`model_11.score`) ;
@@ -799,9 +766,17 @@ Dans tes notes : compare avec tes prédictions. Avec l'algorithme de Lloyd (fich
        todo=r'''shape_12 = ...   # a) "A" (a curve that follows the moons), "B" (a straight line) or "C" (a circle)
 agree_12 = ...   # b) 0.5, 0.75 or 1.0''',
        check=guarded(EXPERIMENT_12, ["shape_12", "agree_12"],
-                     "⏳ Ex 7.12 : écris d'abord tes deux prédictions, puis relance cette cellule."),
+                     "⏳ Ex 7.12 : écris d'abord tes deux prédictions, puis relance cette cellule.",
+                     measured={"shape_12": ('"une droite"', '"B"'),
+                               "agree_12": ("agreement_12", "lambda v: min([0.5, 0.75, 1.0], key=lambda c: abs(c - v))")}),
        solution=r'''shape_12, agree_12 = "B", 0.75                        # the answers, for the record
-''' + EXPERIMENT_12,
+''' + strip_checks(EXPERIMENT_12),
+       record=r'''wb.record("7.12a", shape_12, mistakes={
+    "k-means ne voit pas les formes : à la fin, chaque point rejoint le centre le plus proche, et la frontière entre deux centres est leur médiatrice": "A",
+    "un cercle demanderait qu'un centre soit entouré par l'autre cluster : avec deux centres, la frontière est la médiatrice de leur segment": "C"})
+wb.record("7.12b", agree_12, mistakes={
+    "une droite coupe chaque lune en deux, mais pas au hasard : la plupart des points restent du côté de leur lune": 0.5,
+    "aucune droite ne sépare deux lunes entrelacées : une partie de chaque lune passe de l'autre côté": 1.0})''',
        note="La frontière est une **droite** (B) et elle coupe chaque lune en deux : seuls 73 % des points sont "
             "rangés avec leur lune (≈ 0,75). À la fin, chaque point rejoint le centre le plus proche : la frontière "
             "entre deux clusters est donc la médiatrice des deux centres, comme pour le centroïde le plus proche (∂ 7.7), "
@@ -828,8 +803,8 @@ La cellule de vérification affiche l'exemple de la docstring, compare ta foncti
 Dans tes notes : pour 10 000 points contre 10 000 points en dimension 784, combien de nombres chaque méthode stocke-t-elle au plus fort du calcul ? Pourquoi l'identité peut-elle donner des valeurs négatives, et pourquoi faut-il s'en soucier avant de prendre une racine carrée ?""",
        check=RELOAD + CHECK_13,
        solution=CHECK_13.replace('with wb.attempt("7.13"):\n', "if True:\n").replace(
-           'run_mylearn_tests("cluster", "test_pairwise_sq_distances_")',
-           'run_mylearn_tests("cluster", "test_pairwise_sq_distances_", impl="ref")'),
+           'run_pytest_group(TEST_CLUSTER, "test_pairwise_sq_distances_")',
+           'run_pytest_group(TEST_CLUSTER, "test_pairwise_sq_distances_", impl="ref")'),
        note="La référence (`solutions/mylearn_ref/cluster.py`, à lire **après** avoir réussi les tests) utilise "
             "l'identité : normes au carré, un produit `A @ B.T`, puis `np.maximum(..., 0.0)`. Pour 10 000 × 10 000 "
             "points en dimension 784, le broadcasting crée un tableau intermédiaire de $10^4 \\times 10^4 \\times 784 "
@@ -850,7 +825,7 @@ Dans tes notes : pour 10 000 points contre 10 000 points en dimension 784, combi
 - `predict(X)` : le label du centroïde le plus proche. En cas d'égalité de distances, **la première classe** de `classes_` gagne : c'est ce que fait `np.argmin`, qui garde le premier minimum ;
 - `score(X, y)` : l'accuracy de `predict(X)`, un `float` Python.
 
-Puis la vérification entraîne ta classe sur les trois classes d'œufs du livre (§7.3 : `"viable"`, `"clair"` pour le *yolker*, `"mort"` pour le *quitter*) et vérifie :
+Puis la vérification entraîne ta classe sur les trois classes d'œufs de la fiche (§7.3 : `"viable"`, `"clair"` pour l'œuf jamais fécondé, `"mort"` pour l'embryon mort) et vérifie :
 a) son accuracy sur 600 œufs nouveaux ;
 b) le centroïde de la classe `"mort"` ;
 enfin, elle compare tes prédictions à celles de scikit-learn, dessine les trois régions et lance les tests.
@@ -872,7 +847,7 @@ ax.scatter(*model_14.centroids_.T, marker="X", s=220, color="black", zorder=5, l
 ax.set(xlabel="weight (g)", ylabel="length (mm)", title="Three classes of eggs: the regions of the nearest centroid")
 ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8)
 plt.show()
-run_mylearn_tests("cluster", "test_nearest_centroid_", impl="ref")''',
+run_pytest_group(TEST_CLUSTER, "test_nearest_centroid_", impl="ref")''',
        record=r'''wb.record("7.14a", model_14.score(X_new_14, y_new_14), decimals=4)
 wb.record("7.14b", model_14.centroids_[list(model_14.classes_).index("mort")], decimals=4,
           mistakes={"c'est le centroïde de la classe « clair » : prends la ligne de classes_ qui vaut « mort »": model_14.centroids_[list(model_14.classes_).index("clair")],
@@ -990,9 +965,18 @@ Dans tes notes : compare avec tes prédictions, et explique ce qui arrive au cla
        todo=r'''sacrificed_16 = ...   # a) "A", "B", "C" or "D"
 recall_16 = ...       # b) 0.9, 0.6 or 0.3''',
        check=RELOAD + guarded(EXPERIMENT_16, ["sacrificed_16", "recall_16"],
-                              "⏳ Ex 7.16 : écris d'abord tes deux prédictions, puis relance cette cellule."),
+                              "⏳ Ex 7.16 : écris d'abord tes deux prédictions, puis relance cette cellule.",
+                              measured={"sacrificed_16": ('f"{worst_16} (recall {fr(recall_native_16[worst_16], 2)} → {fr(recall_ovr_16[worst_16], 2)})"', "worst_16"),
+                                        "recall_16": ("recall_ovr_16[worst_16]", "lambda v: min([0.9, 0.6, 0.3], key=lambda c: abs(c - v))")}),
        solution=r'''sacrificed_16, recall_16 = "D", 0.6                    # the answers, for the record
-''' + EXPERIMENT_16.replace('with wb.attempt("7.16"):\n', "if True:\n"),
+''' + strip_checks(EXPERIMENT_16.replace('with wb.attempt("7.16"):\n', "if True:\n")),
+       record=r'''wb.record("7.16a", sacrificed_16, mistakes={
+    "A est au bord, à gauche : le centroïde de « tout le reste » tombe loin d'elle, son classifieur binaire reste bon ; cherche la classe entourée par les trois autres": "A",
+    "B est au bord, à droite : le centroïde de « tout le reste » tombe loin d'elle, son classifieur binaire reste bon ; cherche la classe entourée par les trois autres": "B",
+    "cette classe est au bord, en haut : son classifieur binaire reste bon ; cherche la classe entourée par les trois autres": "C"})
+wb.record("7.16b", recall_16, mistakes={
+    "le classifieur binaire de la classe sacrifiée compare deux centroïdes presque confondus : il ne reste pas aussi bon qu'avant": 0.9,
+    "la classe sacrifiée garde une petite zone au centre, où les trois autres scores sont négatifs : un peu plus de la moitié de ses points": 0.3})''',
        note="La classe **D**, au milieu des trois autres, est sacrifiée : son recall passe de 0,84 à 0,59 "
             "(≈ 0,6), alors que celui des trois autres monte. Le centroïde de « tout sauf D » est la moyenne des "
             "classes A, B et C, qui entourent D : il tombe presque sur le centroïde de D. Le classifieur « D contre "
@@ -1093,7 +1077,9 @@ axes[0].legend(fontsize=8)
 axes[1].plot(DIMS_19, np.array(nearest_19) / np.array(mean_19), "o-", color="C2")
 axes[1].set(xscale="log", xlabel="dimension d", ylabel="nearest / mean", ylim=(0, 1))
 plt.show()
-print(f"your predictions: a) {mean_grows_19}   b) {nn_grows_19}   c) {ratio_19}")'''
+wb.check("7.19a", mean_grows_19)
+wb.check("7.19b", nn_grows_19)
+wb.check("7.19c", ratio_19)'''
 
 CHECK_20 = r'''with wb.attempt("7.20"):
     U_20 = np.random.default_rng(720).random((1000, 8))       # 1000 points, uniform in [0, 1]^8
@@ -1189,12 +1175,12 @@ EXPERIMENT_21 = r'''with wb.attempt("7.21"):
             axes[0].semilogy(dims_21, q_21, "o-", label="exact: V_d / 2^d")
             axes[0].semilogy(range(1, 11), monte_carlo_21, "x", ms=10, color="C3", label="Monte Carlo (200 000 points)")
             axes[0].set(xlabel="dimension d", ylabel="ball volume / cube volume", xticks=range(0, 21, 2),
-                        title="The ball in the cube (fig. 7.27)")
+                        title="The ball in the cube")
             axes[0].legend(fontsize=8)
             axes[1].plot(dims_21, r_21, "o-", label="radius of the orange: sqrt(d) - 1")
             axes[1].axhline(1, color="C1", ls="--", label="radius of a balloon")
             axes[1].axhline(2, color="C2", ls=":", lw=2, label="half-width of the box")
-            axes[1].set(xlabel="dimension d", ylabel="radius", xticks=range(0, 21, 2), title="The hyper-orange (fig. 7.30)")
+            axes[1].set(xlabel="dimension d", ylabel="radius", xticks=range(0, 21, 2), title="The hyper-orange")
             axes[1].legend(fontsize=8)
             plt.show()
             verdict("7.21", max(abs(m - q) for m, q in zip(monte_carlo_21, q_21[:10])) < 0.01,
@@ -1338,21 +1324,29 @@ hdb_labels_18 = HDBSCAN(min_cluster_size=10).fit_predict(X_18)
        "prévoir comment la distance au plus proche voisin et la distance moyenne évoluent avec la dimension.",
        "fiche §7.6 (pas encore la §7.6.1) · 0B (distance en dimension d) · Ex 2.25",
        thread="synthétique", tracks="M, C", hypothesis=True,
-       body=r"""Fais cet exercice **avant** de lire la §7.6.1 du livre et de la fiche : elle y répond. On tire 500 points uniformément dans le cube $[0, 1]^d$, pour $d$ = 1, 2, 5, 10, 20, 50 et 100, et l'on mesure deux moyennes : la distance entre deux points quelconques, et la distance de chaque point à son plus proche voisin.
+       body=r"""Fais cet exercice **avant** de lire la §7.6.1 de la fiche : elle y répond. On tire 500 points uniformément dans le cube $[0, 1]^d$, pour $d$ = 1, 2, 5, 10, 20, 50 et 100, et l'on mesure deux moyennes : la distance entre deux points quelconques, et la distance de chaque point à son plus proche voisin.
 
 Prédis, **avant** d'exécuter l'expérience :
 a) `mean_grows_19` : la distance moyenne entre deux points grandit-elle avec $d$ ? (`True` ou `False`)
 b) `nn_grows_19` : la distance moyenne au plus proche voisin grandit-elle avec $d$ ? (`True` ou `False`)
 c) `ratio_19` : en dimension 100, le rapport (distance au plus proche voisin) / (distance moyenne) sera proche de `0.05`, `0.3` ou `0.8` ?
 
-Dans tes notes : compare avec tes prédictions. Que dit ce rapport de la notion de « plus proche voisin » ? Lis ensuite la §7.6.1, et l'encadré ⚠️ sur la figure 7.25.""",
+Dans tes notes : compare avec tes prédictions. Que dit ce rapport de la notion de « plus proche voisin » ? Lis ensuite la §7.6.1 de la fiche.""",
        todo=r'''mean_grows_19 = ...   # a) True or False
 nn_grows_19 = ...     # b) True or False
 ratio_19 = ...        # c) 0.05, 0.3 or 0.8''',
        check=guarded(EXPERIMENT_19, ["mean_grows_19", "nn_grows_19", "ratio_19"],
-                     "⏳ Ex 7.19 : écris d'abord tes trois prédictions, puis relance cette cellule."),
+                     "⏳ Ex 7.19 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                     measured={"mean_grows_19": "bool(np.all(np.diff(mean_19) > 0))",
+                               "nn_grows_19": "bool(np.all(np.diff(nearest_19) > 0))",
+                               "ratio_19": ("nearest_19[-1] / mean_19[-1]", "lambda v: min([0.05, 0.3, 0.8], key=lambda c: abs(c - v))")}),
        solution=r'''mean_grows_19, nn_grows_19, ratio_19 = True, True, 0.8     # the answers, for the record
-''' + EXPERIMENT_19,
+''' + strip_checks(EXPERIMENT_19),
+       record=r'''wb.record("7.19a", mean_grows_19, mistakes={"chaque coordonnée ajoute un terme positif à la somme des carrés : la distance moyenne grandit": False})
+wb.record("7.19b", nn_grows_19, mistakes={"avec 500 points seulement, les voisins s'éloignent : la place à remplir grandit bien plus vite que le nombre de points": False})
+wb.record("7.19c", ratio_19, mistakes={
+    "en dimension 100, le plus proche voisin n'est plus « proche » : il est presque aussi loin que la moyenne des autres points": 0.05,
+    "le rapport monte plus haut : en dimension 100, le plus proche voisin est presque aussi loin que la moyenne": 0.3})''',
        note="Les deux distances grandissent (a et b : `True`), mais pas au même rythme. La distance moyenne grandit "
             "à peu près comme $\\sqrt{d/6}$ ; la distance au plus proche voisin, minuscule en dimension 1, la rattrape : "
             "dès la dimension 10, l'écart entre les deux reste d'environ 0,7, alors que la moyenne continue de grandir. "
@@ -1410,16 +1404,16 @@ wb.record("7.20d", contrasts_20, decimals=4, mistakes={"l'ordre est [points unif
             "images vivent près d'une « surface » de faible dimension (fiche, hypothèse de la variété), et leurs "
             "distances gardent un sens. C'est ce qui permet au ch. 13 de classer MNIST par plus proches voisins."),
 
-    Ex("7.21", "🎨", 2, 25, "Reproduire les figures 7.27 et 7.30 (boule/cube, hyper-orange)",
-       "tracer les vraies valeurs de deux figures du livre et les confirmer par une simulation.",
-       "∂ 7.5 · ∂ 7.6 · fiche §7.6.1 (encadrés 🧮 et ⚠️ sur la figure 7.27)",
+    Ex("7.21", "🎨", 2, 25, "Tracer le rapport boule/cube et le rayon de l'hyper-orange",
+       "tracer deux courbes de la géométrie de la grande dimension et confirmer la première par une simulation.",
+       "∂ 7.5 · ∂ 7.6 · fiche §7.6.1 (« Pour aller plus loin — la géométrie de la grande dimension »)",
        thread="synthétique", tracks="M, C",
        body=r"""a) écris `ball_ratio_21(d_max)`, qui renvoie le tableau des rapports $q_d = \frac{V_d}{2^d}$ pour $d = 1, \ldots, d_{\max}$, par la récurrence de ∂ 7.6 ($V_1 = 2$, $V_2 = \pi$, $V_d = \frac{2\pi}{d} V_{d-2}$) ;
 b) écris `orange_radius_21(d)`, le rayon de l'hyper-orange de ∂ 7.5, pour un nombre ou un tableau de dimensions.
 
 La vérification trace les deux figures, et ajoute à la première une estimation de **Monte-Carlo** : la part de 200 000 points tirés uniformément dans le cube $[-1, 1]^d$ qui tombent dans la boule de rayon 1 (méthode de 3.12). Elle vérifie ensuite tes valeurs.
 
-Dans tes notes : compare tes courbes aux figures 7.27 et 7.30 du livre (encadré ⚠️ de la fiche). Combien des 200 000 points tomberaient en moyenne dans la boule en dimension 15, puis 20 ? Que vaudrait alors l'estimation de Monte-Carlo ?""",
+Dans tes notes : à partir de quelle dimension la boule occupe-t-elle moins de 1 % du cube ? Combien des 200 000 points tomberaient en moyenne dans la boule en dimension 15, puis 20 ? Que vaudrait alors l'estimation de Monte-Carlo ?""",
        todo=r'''def ball_ratio_21(d_max):
     """The ratios V_d / 2^d for d = 1, ..., d_max (an array of length d_max)."""
     raise NotImplementedError("ball_ratio_21() is not written yet")
@@ -1443,8 +1437,8 @@ def orange_radius_21(d):
 
 
 ''' + EXPERIMENT_21.replace('with wb.attempt("7.21"):\n', "if True:\n"),
-       note="Les valeurs exactes de $q_d$ (1 ; 0,785 ; 0,524 ; 0,308 ; 0,164…) passent au-dessus des points de la "
-            "figure 7.27 du livre, et la simulation tombe sur la courbe exacte. En dimension 15, $q_{15} \\approx "
+       note="Les valeurs exactes de $q_d$ (1 ; 0,785 ; 0,524 ; 0,308 ; 0,164…) s'effondrent : moins de 1 % dès "
+            "la dimension 9 ($q_8 \\approx 0{,}016$, $q_9 \\approx 0{,}006$), et la simulation tombe sur la courbe exacte. En dimension 15, $q_{15} \\approx "
             "1{,}2 \\times 10^{-5}$ : sur 200 000 points, on en attend 2,3 en moyenne dans la boule, et le compte "
             "varie beaucoup d'un tirage à l'autre (aucun point environ une fois sur dix, 5 ou plus presque aussi "
             "souvent). En dimension 20, $q_{20} \\approx 2{,}5 \\times 10^{-8}$ : on "
@@ -1482,7 +1476,7 @@ CHECK_22 = r'''with wb.attempt("7.22"):
     verdict("7.22", np.array_equal(np.asarray(ovr_22.predict(X_test_16)), by_hand_22),
             "les mêmes prédictions que l'un-contre-tous fait à la main en 7.16.",
             "tes prédictions diffèrent de l'un-contre-tous fait à la main en 7.16 : relis fit et predict.")
-    run_mylearn_tests("multiclass", "test_one_vs_rest_")'''
+    run_pytest_group(TEST_MULTICLASS, "test_one_vs_rest_")'''
 
 CHECK_23 = r'''with wb.attempt("7.23"):
     doc_23 = fitted(mylearn.multiclass.OneVsOneClassifier(mylearn.cluster.NearestCentroid()), X_DOC, Y_DOC)
@@ -1509,7 +1503,7 @@ CHECK_23 = r'''with wb.attempt("7.23"):
             wb.plot.plot_decision_boundary(model, X_test_16, y_test_16, ax=ax, class_names=list(np.unique(y_16)))
             ax.set_title(title)
         plt.show()
-    run_mylearn_tests("multiclass", "test_one_vs_one_")'''
+    run_pytest_group(TEST_MULTICLASS, "test_one_vs_one_")'''
 
 DATA_24 = r'''X_mnist_24, y_mnist_24 = wb.datasets.load_mnist("train", n=10_000, flatten=True, normalize=True, seed=0)
 X_mnist_test_24, y_mnist_test_24 = wb.datasets.load_mnist("test", n=2_000, flatten=True, normalize=True, seed=0)
@@ -1621,7 +1615,7 @@ CHECK_25 = r'''with wb.attempt("7.25"):
         ax.set(xlabel="number of blobs that receive an initial centre", ylabel="draws (out of 300)")
         ax.legend()
         plt.show()
-    run_mylearn_tests("cluster", "test_kmeans_plusplus_")'''
+    run_pytest_group(TEST_CLUSTER, "test_kmeans_plusplus_")'''
 
 CHECK_26 = r'''with wb.attempt("7.26"):
     X_doc_26 = np.array([[0.0, 0.0], [0.0, 1.0], [5.0, 5.0], [5.0, 6.0]])
@@ -1643,7 +1637,7 @@ CHECK_26 = r'''with wb.attempt("7.26"):
     km10_26 = fitted(mylearn.cluster.KMeans(n_clusters=3, random_state=0), Z_peng)   # k-means++ and 10 runs
     print("with k-means++ and 10 runs: inertia", round(float(km10_26.inertia_), 4))
     print(pd.crosstab(np.asarray(km10_26.labels_), species, rownames=["cluster"], colnames=["species"]))
-    run_mylearn_tests("cluster", "test_kmeans_ and not plusplus")'''
+    run_pytest_group(TEST_CLUSTER, "test_kmeans_ and not plusplus")'''
 
 COLLEAGUE_27 = r'''def kmeans_colleague_27(X, init, max_iter=100):
     """Lloyd's algorithm from the given initial centres: (centres, labels, inertia, n_iter)."""
@@ -1733,7 +1727,7 @@ CHECK_28 = r'''with wb.attempt("7.28"):
         ax.legend(fontsize=8)
         plt.show()
     print(pd.crosstab(labels3_28, species, rownames=["cluster (k = 3)"], colnames=["species"]))
-    run_mylearn_tests("cluster", "test_silhouette_")'''
+    run_pytest_group(TEST_CLUSTER, "test_silhouette_")'''
 
 DATA_29 = r'''rng_29 = np.random.default_rng(729)
 BLOBS_29 = [((0.0, 0.0), 1.0), ((8.0, 0.0), 1.0), ((4.0, 7.0), 0.7), ((5.8, 7.8), 0.7)]   # (centre, standard deviation)
@@ -1869,7 +1863,7 @@ Dans tes notes : pourquoi copier l'estimateur ? Que donnerait `self.estimators_.
 print(len(ovr_22.estimators_), "binary models, for the classes", ovr_22.classes_.tolist())
 print("decision_function of the first two test points:\n", ovr_22.decision_function(X_test_16[:2]).round(3))
 print("a) accuracy of the one-versus-rest on the test points:", ovr_22.score(X_test_16, y_test_16))
-run_mylearn_tests("multiclass", "test_one_vs_rest_", impl="ref")''',
+run_pytest_group(TEST_MULTICLASS, "test_one_vs_rest_", impl="ref")''',
        record=r'''wb.record("7.22a", ovr_22.score(X_test_16, y_test_16), decimals=4, mistakes={
     "c'est l'accuracy du centroïde le plus proche multi-classe : on demande celle de l'un-contre-tous": mylearn.cluster.NearestCentroid().fit(X_16, y_16).score(X_test_16, y_test_16)})''',
        note="Accuracy de 0,885 : les prédictions de 7.16, D sacrifiée. Sans copie, la boucle entraînerait **le même** "
@@ -1909,7 +1903,7 @@ for ax, (title, model) in zip(axes, [("one-versus-rest (7.22)", ovr_22), ("one-v
     wb.plot.plot_decision_boundary(model, X_test_16, y_test_16, ax=ax, class_names=list(np.unique(y_16)))
     ax.set_title(title)
 plt.show()
-run_mylearn_tests("multiclass", "test_one_vs_one_", impl="ref")''',
+run_pytest_group(TEST_MULTICLASS, "test_one_vs_one_", impl="ref")''',
        record=r'''wb.record("7.23a", ovo_23.votes(X_test_16[:5]), mistakes={
     "c'est le nombre de duels PERDUS : une voix va au gagnant de chaque duel": 3 - ovo_23.votes(X_test_16[:5])})
 wb.record("7.23b", ovo_23.score(X_test_16, y_test_16), decimals=4, mistakes={
@@ -2005,8 +1999,8 @@ Dans tes notes : pourquoi des lignes tirées au hasard laissent-elles souvent de
        given=DATA_25,
        check=RELOAD + CHECK_25,
        solution=CHECK_25.replace('with wb.attempt("7.25"):\n', "if True:\n").replace(
-           'run_mylearn_tests("cluster", "test_kmeans_plusplus_")',
-           'run_mylearn_tests("cluster", "test_kmeans_plusplus_", impl="ref")'),
+           'run_pytest_group(TEST_CLUSTER, "test_kmeans_plusplus_")',
+           'run_pytest_group(TEST_CLUSTER, "test_kmeans_plusplus_", impl="ref")'),
        note="Avec des lignes tirées au hasard, la moitié des centres tombe dans le gros paquet : seuls 3,3 paquets "
             "reçoivent un centre en moyenne, jamais les six, et Lloyd ne trouve le meilleur découpage qu'une fois "
             "sur sept environ. Avec k-means++, 5,4 paquets en moyenne, les six près d'une fois sur deux, et le "
@@ -2048,7 +2042,7 @@ print("scikit-learn: same labels", np.array_equal(km_26.labels_, sk_26.labels_),
 km10_26 = mylearn.cluster.KMeans(n_clusters=3, random_state=0).fit(Z_peng)   # k-means++ and 10 runs
 print("with k-means++ and 10 runs: inertia", round(km10_26.inertia_, 4))
 print(pd.crosstab(km10_26.labels_, species, rownames=["cluster"], colnames=["species"]))
-run_mylearn_tests("cluster", "test_kmeans_ and not plusplus", impl="ref")''',
+run_pytest_group(TEST_CLUSTER, "test_kmeans_ and not plusplus", impl="ref")''',
        record=r'''wb.record("7.26a", km_26.inertia_, decimals=4, mistakes={
     "c'est la racine de l'inertie : l'inertie est la somme des CARRÉS des distances": float(np.sqrt(km_26.inertia_))})
 wb.record("7.26b", km_26.n_iter_, mistakes={
@@ -2141,7 +2135,7 @@ ax.set(xlabel="silhouette s(i)", ylabel="penguins, sorted inside each cluster", 
 ax.legend(fontsize=8)
 plt.show()
 print(pd.crosstab(labels3_28, species, rownames=["cluster (k = 3)"], colnames=["species"]))
-run_mylearn_tests("cluster", "test_silhouette_", impl="ref")''',
+run_pytest_group(TEST_CLUSTER, "test_silhouette_", impl="ref")''',
        record=r'''def wrong_a_28(X, labels):
     """Silhouette with a(i) divided by the size of the cluster (the point itself counted): a classic slip."""
     labels = np.asarray(labels)

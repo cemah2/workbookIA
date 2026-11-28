@@ -138,6 +138,17 @@ def test_compare_draws_the_two_settings():
     assert fig._suptitle.get_text() == "softmax"
 
 
+def test_static_grids_keep_the_title_the_drawing_writes_and_compare_does_not_repeat_the_label():
+    def titled(ax, h=0.1, kind="exp"):
+        ax.plot([0, 1], [0, h])
+        ax.set_title(f"mesurée {h}")
+
+    fig = wbw.explore(titled, h=[0.1, 1.0], kind=["exp"])
+    assert titles(fig) == ["h = 0.1\nmesurée 0.1", "h = 1\nmesurée 1.0"]
+    fig = wbw.compare(titled, {"h": 0.5, "kind": "exp"}, {"h": 0.5, "kind": "log"}, labels=("exp", "h = 0.5 : log"))
+    assert titles(fig) == ["exp : h = 0.5\nmesurée 0.5", "h = 0.5 : log\nmesurée 0.5"]
+
+
 def test_stepper_strip_shows_the_first_steps_and_the_last():
     assert titles(wbw.stepper(step, 20)) == ["pas 0", "pas 1", "pas 2", "pas 20"]
     assert titles(wbw.stepper(step, 2)) == ["pas 0", "pas 1", "pas 2"]

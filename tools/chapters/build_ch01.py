@@ -133,9 +133,7 @@ import numpy as np
 import pandas as pd
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")'''
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)'''
 
 PART_A = Part("A", "Les quatre fils rouges du workbook",
               "Fiche §1.2.2 et « Les quatre fils rouges ». Tu ouvres les quatre datasets qui reviendront tout au "

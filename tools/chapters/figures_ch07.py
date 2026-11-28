@@ -556,6 +556,222 @@ def fig_density() -> None:
     save(fig, "densite.png")
 
 
+# ---------------------------------------------------------------------------
+# Session 80 (wave V3): Lloyd animated, the clustering decision tree, the shell, two Anki images, the MP2 teaser
+# ---------------------------------------------------------------------------
+def _lloyd_half_steps(X, centres, max_iter=20):
+    """The states of Lloyd's algorithm half-step by half-step: (centres, labels or None, previous centres, J, kind).
+
+    kind is "start", "assign" (the points take the colour of the nearest centre; J with the current centres) or
+    "update" (the centres move to the means; J with the same assignment). Stops when nothing moves."""
+    states = [(centres.copy(), None, None, None, "start")]
+    for _ in range(max_iter):
+        labels = sq_dist(X, centres).argmin(axis=1)
+        j_assign = float(((X - centres[labels]) ** 2).sum())
+        if states[-1][1] is not None and np.array_equal(labels, states[-1][1]):
+            states.append((centres.copy(), labels, None, j_assign, "done"))
+            break
+        states.append((centres.copy(), labels, None, j_assign, "assign"))
+        new = np.array([X[labels == j].mean(axis=0) if (labels == j).any() else centres[j]
+                        for j in range(len(centres))])
+        states.append((new, labels, centres.copy(), float(((X - new[labels]) ** 2).sum()), "update"))
+        centres = new
+    return states
+
+
+def anim_lloyd() -> None:
+    """GIF: Lloyd's algorithm, one half-step per frame (assign: colours change; update: crosses slide), J falling."""
+    from wb import anim
+
+    rng = np.random.default_rng(21)
+    X = np.vstack([rng.normal(m, 0.8, (40, 2)) for m in [(0.0, 0.0), (4.8, 0.8), (1.8, 4.6)]])
+    start = np.array([[-1.2, -0.8], [0.6, 0.9], [0.2, -1.6]])     # three centres crowded into one group
+    states = _lloyd_half_steps(X, start)
+    colours = [C[0], C[1], C[2]]
+    xlim, ylim = (-3.0, 7.6), (-3.2, 7.2)
+    xx, yy, pts = grid(xlim, ylim, 220)
+    js = [s[3] for s in states if s[3] is not None]
+    n_iter = sum(s[4] == "update" for s in states)
+
+    def setup(fig):
+        fig.set_layout_engine("none")              # a fixed layout: the panels do not move between frames
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.1, 1], wspace=0.16, left=0.01, right=0.985, top=0.88,
+                              bottom=0.13)
+        return [fig.add_subplot(gs[0]), fig.add_subplot(gs[1])]
+
+    def draw(axes, t):
+        ax, bx = axes
+        centres, labels, previous, j, kind = states[t]
+        region = sq_dist(pts, centres if kind != "update" else previous).argmin(axis=1).reshape(xx.shape)
+        ax.contour(xx, yy, region, levels=[0.5, 1.5], colors=[wbplot.TEXT_MUTED], linewidths=0.8)
+        if labels is None:
+            ax.scatter(X[:, 0], X[:, 1], s=13, color=wbplot.TEXT_MUTED, edgecolor="none", alpha=0.55)
+        else:
+            for k in range(3):
+                ax.scatter(X[labels == k, 0], X[labels == k, 1], s=13, color=colours[k], edgecolor="none",
+                           alpha=0.85)
+        if kind == "update":
+            ax.scatter(previous[:, 0], previous[:, 1], s=120, marker="X", c=colours, alpha=0.3, edgecolor="none",
+                       zorder=4)
+            for a, b in zip(previous, centres):
+                if np.linalg.norm(b - a) > 0.05:
+                    ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="->", color=wbplot.TEXT, lw=1.4))
+        ax.scatter(centres[:, 0], centres[:, 1], s=170, marker="X", c=colours, edgecolor=wbplot.TEXT, lw=1.2,
+                   zorder=5)
+        iteration = (t + 1) // 2
+        what = {"start": "départ : trois centres (×) serrés dans un même groupe",
+                "assign": f"itération {iteration} · ① affectation : chaque point rejoint le centre le plus proche",
+                "update": f"itération {iteration} · ② mise à jour : chaque centre va à la moyenne de ses points",
+                "done": "l'affectation ne change plus : c'est fini"}[kind]
+        for text in list(ax.figure.texts):
+            text.remove()
+        ax.figure.text(0.015, 0.95, what, fontsize=10.2, ha="left", va="center")
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.grid(False)
+        # right panel: J after each half-step, the current one in orange
+        shown = [s[3] for s in states[1:t + 1] if s[3] is not None]
+        kinds = [s[4] for s in states[1:t + 1] if s[3] is not None]
+        x = np.arange(1, len(js) + 1)
+        bx.plot(x[:len(shown)], shown, color=wbplot.TEXT_MUTED, lw=1.2, zorder=2)
+        for k, (value, kd) in enumerate(zip(shown, kinds), 1):
+            last = k == len(shown)
+            bx.scatter(k, value, s=46 if last else 24, marker="o" if kd != "update" else "s",
+                       color=C[1] if last else C[0], zorder=3)
+        bx.set_xlim(0.3, len(js) + 0.7)
+        bx.set_ylim(0, max(js) * 1.3)
+        bx.set_xticks(x)
+        bx.set_xticklabels([str(k) if k in (1, len(js)) else "" for k in x], fontsize=8)
+        bx.set_xlabel("demi-étape", fontsize=8.5)
+        bx.text(0.97, 0.95, "● après affectation\n■ après mise à jour", transform=bx.transAxes, ha="right",
+                va="top", fontsize=8, color=wbplot.TEXT_MUTED)
+        bx.yaxis.set_major_formatter(FuncFormatter(french_number))
+        bx.tick_params(labelsize=8)
+        label = "—" if j is None else fr(j, 1)
+        bx.text(0.04, 0.95, f"J = {label}", transform=bx.transAxes, ha="left", va="top", fontsize=11,
+                family="monospace", weight="bold")
+
+    frames = len(states)
+    anim.gif(OUT / "anim_lloyd.gif", draw, frames=frames, fps=2.5, hold_last=2.0, size=(720, 360), setup=setup)
+    print(f"    {n_iter} itérations, J : {fr(js[0], 1)} → {fr(js[-1], 1)}")
+
+
+def fig_clustering_tree() -> None:
+    """Decision tree « quel regroupement ? » (also used by annexes/quel_modele_quand.md)."""
+    fig, ax = plt.subplots(figsize=(10.5, 5.6))
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(0, 5.9)
+    ax.axis("off")
+    question = dict(boxstyle="round,pad=0.45", fc="#eef4fc", ec=C[0], lw=1.4)
+    answer = dict(boxstyle="round,pad=0.45", fc="#fdf0e9", ec=C[1], lw=1.4)
+
+    def box(x, y, text, style, size=9.6):
+        ax.text(x, y, text, ha="center", va="center", fontsize=size, bbox=style, zorder=3)
+
+    def arrow(a, b, label, side="left"):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="->", color=wbplot.TEXT_MUTED, lw=1.3),
+                    zorder=2)
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        ax.text(mx + (-0.12 if side == "left" else 0.12), my, label, fontsize=9, style="italic",
+                ha="right" if side == "left" else "left", va="center", color=wbplot.TEXT_MUTED)
+
+    box(2.2, 5.35, "As-tu des labels ?", question)
+    box(0.95, 3.95, "Ce n'est pas du regroupement :\nclassification (centroïde\nle plus proche, kNN, ch. 13)",
+        answer, 8.8)
+    box(4.0, 3.95, "Beaucoup de features\n(plus d'une vingtaine) ?", question)
+    box(2.35, 2.45, "Réduis d'abord la dimension\n(PCA, ch. 12), puis reviens ici", answer, 8.8)
+    box(6.05, 2.45, "Groupes à peu près ronds,\nd'étalements voisins, k connu ?", question)
+    box(3.85, 0.75, "k-means\n(k-means++, plusieurs départs ;\nk : silhouette, besoin métier)", answer, 8.8)
+    box(7.75, 0.95, "Formes quelconques ou bruit :\nla densité est-elle la même partout ?", question)
+    box(6.55, -0.35, "DBSCAN\n(un seul rayon eps)", answer, 8.6)
+    box(9.2, -0.35, "HDBSCAN\n(densités différentes)", answer, 8.6)
+    arrow((1.75, 5.05), (1.1, 4.5), "oui")
+    arrow((2.65, 5.05), (3.6, 4.35), "non", "right")
+    arrow((3.55, 3.6), (2.6, 2.9), "oui")
+    arrow((4.45, 3.6), (5.6, 2.85), "non", "right")
+    arrow((5.6, 2.1), (4.2, 1.3), "oui")
+    arrow((6.5, 2.1), (7.4, 1.35), "non", "right")
+    arrow((7.35, 0.6), (6.85, 0.05), "oui")
+    arrow((8.15, 0.6), (8.9, 0.05), "non", "right")
+    ax.set_ylim(-0.9, 5.8)
+    ax.set_title("Quel regroupement ? Quatre questions avant de lancer un algorithme", fontsize=11.5)
+    save(fig, "arbre_regroupement.png")
+
+
+def fig_shell() -> None:
+    """Share of the volume of a ball in its outer shell, as the dimension grows."""
+    d = np.arange(1, 201)
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    for colour, eps, style in [(C[0], 0.01, "-"), (C[1], 0.05, "--"), (C[2], 0.10, ":")]:
+        ax.plot(d, 1 - (1 - eps) ** d.astype(float), style, color=colour, lw=2,
+                label=f"écorce de {fr(100 * eps, 0)} % du rayon")
+    ax.axhline(0.5, color=wbplot.TEXT_MUTED, lw=0.9, ls="-.")
+    ax.text(60, 0.47, "la moitié du volume", ha="left", va="top", fontsize=8.5, color=wbplot.TEXT_MUTED)
+    ax.set_xlim(1, 200)
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel("dimension d")
+    ax.set_ylabel("part du volume dans l'écorce")
+    ax.legend(fontsize=8.5, loc="lower right")
+    ax.set_title("Tout est dans l'écorce : 1 − (1 − ε)ᵈ tend vers 1", fontsize=10.5, weight="normal")
+    save(fig, "ecorce.png")
+
+
+def anki_images() -> None:
+    """Two front images for the flashcards (no caption, no title: the card asks the question)."""
+    from sklearn.cluster import KMeans
+
+    markers = ["o", "s", "^", "D"]
+
+    def show(ax, X, truth, labels, centres):
+        for j in range(labels.max() + 1):
+            for t in range(truth.max() + 1):
+                sel = (labels == j) & (truth == t)
+                ax.scatter(X[sel, 0], X[sel, 1], s=16, marker=markers[t], color=C[j], edgecolor="none", alpha=0.85)
+        ax.scatter(centres[:, 0], centres[:, 1], s=170, marker="X", c=[C[j] for j in range(len(centres))],
+                   edgecolor=wbplot.TEXT, lw=1.3, zorder=5)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.grid(False)
+        ax.set_aspect("equal", adjustable="datalim")
+
+    rng = np.random.default_rng(4)               # same layout as kmeans_limites.png (b)
+    X = np.vstack([rng.normal((0, 0), 1.9, (240, 2)), rng.normal((4.6, 1.2), 0.35, (40, 2)),
+                   rng.normal((4.4, -1.6), 0.35, (40, 2))])
+    truth = np.r_[np.zeros(240, int), np.ones(40, int), np.full(40, 2)]
+    km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)
+    fig, ax = plt.subplots(figsize=(4.6, 3.6))
+    show(ax, X, truth, km.labels_, km.cluster_centers_)
+    save(fig, "anki_kmeans_etalements.png")
+
+    rng = np.random.default_rng(6)               # same layout as kmeans_limites.png (c)
+    means = np.array([(0, 0), (5, 0), (0, 5), (5, 5)], dtype=float)
+    X = np.vstack([rng.normal(m, 0.6, (60, 2)) for m in means])
+    truth = np.repeat(np.arange(4), 60)
+    init = np.array([[-0.4, -0.3], [0.5, 0.4], [5.2, 0.2], [2.5, 5.1]])
+    bad = KMeans(n_clusters=4, init=init, n_init=1).fit(X)
+    fig, ax = plt.subplots(figsize=(4.6, 3.6))
+    show(ax, X, truth, bad.labels_, bad.cluster_centers_)
+    save(fig, "anki_kmeans_depart.png")
+
+
+def vignette_mp2() -> None:
+    """A blurred thumbnail of the zone map of the MP2 solution: « voilà ce que tu produiras »."""
+    from PIL import Image, ImageFilter
+
+    source = ROOT / "projets" / "partie_2_california_validation" / "solution" / "figures" / "carte_zones_residus.png"
+    with Image.open(source) as image:
+        image = image.convert("RGB")
+        width = 420
+        small = image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS)
+        small = small.filter(ImageFilter.GaussianBlur(radius=1.6))
+        path = OUT / "vignette_mp2.png"
+        small.save(path, optimize=True)
+    print(f"  vignette_mp2.png ({path.stat().st_size // 1000} ko)")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
@@ -567,6 +783,11 @@ def main() -> int:
     fig_kmeans_limits()
     fig_silhouette()
     fig_density()
+    anim_lloyd()
+    fig_clustering_tree()
+    fig_shell()
+    anki_images()
+    vignette_mp2()
     return 0
 
 

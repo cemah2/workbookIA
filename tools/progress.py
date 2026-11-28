@@ -388,6 +388,9 @@ def badges(root: Path, rows: list[dict], done: set[str]) -> list[dict]:
 
     correct = progress.correct_ids(rows)
     first = _first_correct(rows)
+    # a 🔮 counts once it has been checked, right or wrong: the badge rewards making the prediction
+    prediction = next((r for r in progress.checks(rows) if r.get("status") in ("correct", "wrong")
+                       and progress.is_prediction(r["id"])), None)
     tests_ok = [r for r in rows if r.get("event") == "tests" and r.get("total") and r.get("passed") == r.get("total")]
     final = learner_dir(root) / "projet_final"
     pf_proof = next((p for p in (final / "experiments" / "test_access.jsonl", final / "experiments" / "test_results.json")
@@ -395,8 +398,9 @@ def badges(root: Path, rows: list[dict], done: set[str]) -> list[dict]:
     out = [
         {"slug": "premier_succes", "title": "Premier ✅", "proof": f"Ex {first['id']}" if first else "un premier wb.check ✅",
          "earned": first is not None, "date": (first or {}).get("t", "")[:10] or None},
-        {"slug": "premiere_prediction", "title": "Première prédiction", "proof": "Ex 1.16 (la boucle d'entraînement à la main)",
-         "earned": "1.16" in done, "date": _done_date(rows, "1.16")},
+        {"slug": "premiere_prediction", "title": "Première prédiction",
+         "proof": f"Ex {prediction['id']} (🔮, juste ou non)" if prediction else "un premier 🔮 vérifié, juste ou non",
+         "earned": prediction is not None, "date": (prediction or {}).get("t", "")[:10] or None},
         {"slug": "premier_module", "title": "Premier module mylearn testé",
          "proof": f"`{tests_ok[0]['file']}` vert" if tests_ok else "un fichier de tests tout vert (run_pytest_group)",
          "earned": bool(tests_ok) or "0A.26" in done,
@@ -470,12 +474,30 @@ def _replace_block(text: str, name: str, body: str) -> str:
     return head + start + body.rstrip() + "\n" + end + tail
 
 
+def _raises_not_implemented(path: Path) -> bool:
+    """True while the module still holds a ``raise NotImplementedError`` statement (the stubs' TODO); the word in a
+    docstring or a comment does not count (every stub's module docstring names it). A file that does not parse is
+    counted as not written."""
+    import ast
+
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
+    except SyntaxError:
+        return True
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Raise) and node.exc is not None:
+            exc = node.exc.func if isinstance(node.exc, ast.Call) else node.exc
+            if isinstance(exc, ast.Name) and exc.id == "NotImplementedError":
+                return True
+    return False
+
+
 def mylearn_summary(root: Path, rows: list[dict]) -> str:
     folder = learner_dir(root) / "mylearn"
     if not folder.is_dir():
         return "*Pas encore de librairie : `python tools/start_chapter.py --init`.*"
     files = sorted(p for p in folder.rglob("*.py") if p.name != "__init__.py" and "__pycache__" not in p.parts)
-    written = [p for p in files if "NotImplementedError" not in p.read_text(encoding="utf-8", errors="replace")]
+    written = [p for p in files if not _raises_not_implemented(p)]
     green: dict[str, dict] = {}
     for row in rows:
         if row.get("event") == "tests" and row.get("total"):

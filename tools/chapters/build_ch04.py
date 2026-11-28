@@ -258,9 +258,7 @@ SPECIES = ["Adelie", "Chinstrap", "Gentoo"]       # always in this order in the 
 from wb.nbtools import challenge_report
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
 def fr(value, decimals=2):
@@ -273,22 +271,9 @@ def filled(*values):
     return all(value is not ... and value is not None for value in values)
 
 
-def run_bayes_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.bayes selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch04_bayes.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch04_bayes.py::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_BAYES = "tests/test_ch04_bayes.py"   # run_pytest_group(TEST_BAYES, "<-k keyword>") runs the tests of mylearn.bayes
 
 
 def error_name(func, *args, **kwargs):
@@ -485,12 +470,12 @@ lik_tails_14 = 1 - np.array([0.5, 0.3, 0.9])      # P(tails | each coin)''',
     verdict("4.14", error_name(mylearn.bayes.evidence, [0.5, 0.6], [0.5, 0.5]) == "ValueError",
             "un prior qui ne somme pas à 1 est refusé.",
             "evidence([0.5, 0.6], [0.5, 0.5]) doit lever une ValueError : ce prior somme à 1,1.")
-    run_bayes_tests("test_evidence_ or test_bayes_posterior_")''',
+    run_pytest_group(TEST_BAYES, "test_evidence_ or test_bayes_posterior_")''',
        solution=r'''evidence_14 = mylearn.bayes.evidence(prior_14, lik_tails_14)
 posterior_14 = mylearn.bayes.bayes_posterior(prior_14, lik_tails_14)
 print(evidence_14, posterior_14.round(4))
 print(error_name(mylearn.bayes.bayes_posterior, [0.5, 0.5], [0.0, 0.0]), error_name(mylearn.bayes.evidence, [0.5, 0.6], [0.5, 0.5]))
-run_bayes_tests("test_evidence_ or test_bayes_posterior_", impl="ref")''',
+run_pytest_group(TEST_BAYES, "test_evidence_ or test_bayes_posterior_", impl="ref")''',
        record=r'''lik_heads_14 = np.array([0.5, 0.3, 0.9])
 wb.record("4.14a", evidence_14, decimals=4, mistakes={"c'est l'évidence de FACE : on a observé pile": float(np.dot(prior_14, lik_heads_14)),
                                                        "tu as additionné les vraisemblances sans les pondérer par les priors": float(lik_tails_14.sum())})
@@ -651,13 +636,13 @@ rolls_16 = np.array([6, 6, 2, 6, 5])                   # the faces rolled''',
     verdict("4.16", error_name(mylearn.bayes.update_discrete, prior_16, DICE_16, [6]) == "ValueError",
             "l'issue 6 (une septième face) lève bien une ValueError.",
             "update_discrete(prior_16, DICE_16, [6]) doit lever une ValueError : les issues vont de 0 à 5.")
-    run_bayes_tests("test_update_discrete_")
+    run_pytest_group(TEST_BAYES, "test_update_discrete_")
 wb.check("4.16c", most_likely_16)''',
        solution=r'''final_16 = mylearn.bayes.update_discrete(prior_16, DICE_16, rolls_16 - 1)
 history_16 = mylearn.bayes.update_discrete(prior_16, DICE_16, rolls_16 - 1, return_history=True)
 print(history_16.round(4))
 most_likely_16 = int(np.argmax(final_16))
-run_bayes_tests("test_update_discrete_", impl="ref")''',
+run_pytest_group(TEST_BAYES, "test_update_discrete_", impl="ref")''',
        record=r'''wb.record("4.16a", final_16, decimals=4)
 wb.record("4.16b", history_16[2], decimals=4, mistakes={"c'est la ligne 1 : la ligne 0 est le prior, la ligne 2 le posterior après DEUX lancers": history_16[1],
                                                          "c'est la ligne 3 : la ligne 0 est le prior, la ligne 2 le posterior après DEUX lancers": history_16[3]})
@@ -1389,7 +1374,7 @@ print(f"{flips_24.sum()} heads out of {len(flips_24)} flips")''',
         mylearn.bayes.update_discrete(np.full(501, 1 / 501), np.column_stack([1 - GRID_24, GRID_24]), flips_24)
     with wb.timer("coin_bias_posterior, 20 000 flips"):
         mylearn.bayes.coin_bias_posterior(flips_24, GRID_24)
-    run_bayes_tests("test_coin_bias_posterior_")''',
+    run_pytest_group(TEST_BAYES, "test_coin_bias_posterior_")''',
        solution=r'''post_24 = mylearn.bayes.coin_bias_posterior(flips_24, GRID_24)
 map_24 = float(GRID_24[np.argmax(post_24)])
 mean_24 = float(np.sum(GRID_24 * post_24))
@@ -1400,7 +1385,7 @@ with wb.timer("update_discrete, 20 000 flips"):
     mylearn.bayes.update_discrete(np.full(501, 1 / 501), np.column_stack([1 - GRID_24, GRID_24]), flips_24)
 with wb.timer("coin_bias_posterior, 20 000 flips"):
     mylearn.bayes.coin_bias_posterior(flips_24, GRID_24)
-run_bayes_tests("test_coin_bias_posterior_", impl="ref")''',
+run_pytest_group(TEST_BAYES, "test_coin_bias_posterior_", impl="ref")''',
        record=r'''wb.record("4.24a", map_24, decimals=4)
 wb.record("4.24b", sd_24, decimals=4, mistakes={"c'est la variance : l'écart-type est sa racine": sd_24 ** 2})''',
        note="Après 20 000 lancers, le posterior est très étroit : son écart-type (environ 0,0034) est presque exactement "
@@ -1439,7 +1424,7 @@ print(f"{flips_25.sum()} heads out of {len(flips_25)} flips")
     tails_25 = mylearn.bayes.credible_interval(GRID_25, mylearn.bayes.coin_bias_posterior(TEN_TAILS_25, GRID_25))
     wb.check("4.25c", tails_25, computed=True)
     print("bootstrap interval of ten tails:", mylearn.stats.bootstrap_ci(TEN_TAILS_25, rng=np.random.default_rng(25)))
-    run_bayes_tests("test_credible_interval_")
+    run_pytest_group(TEST_BAYES, "test_credible_interval_")
     credible_share_25, bootstrap_share_25, zero_25 = coverage_25()
     print(f"coverage on 200 samples of 10 flips (bias 0.1): credible {credible_share_25:.2f}, "
           f"bootstrap {bootstrap_share_25:.2f} ({zero_25} samples without any heads)")''',
@@ -1448,7 +1433,7 @@ credible_25 = mylearn.bayes.credible_interval(GRID_25, posterior_25)
 bootstrap_25 = mylearn.stats.bootstrap_ci(flips_25, rng=np.random.default_rng(25))
 tails_25 = mylearn.bayes.credible_interval(GRID_25, mylearn.bayes.coin_bias_posterior(TEN_TAILS_25, GRID_25))
 print(credible_25, bootstrap_25, tails_25, mylearn.stats.bootstrap_ci(TEN_TAILS_25, rng=np.random.default_rng(25)))
-run_bayes_tests("test_credible_interval_", impl="ref")
+run_pytest_group(TEST_BAYES, "test_credible_interval_", impl="ref")
 credible_share_25, bootstrap_share_25, zero_25 = coverage_25()
 print(f"coverage on 200 samples of 10 flips (bias 0.1): credible {credible_share_25:.2f}, "
       f"bootstrap {bootstrap_share_25:.2f} ({zero_25} samples without any heads)")''',

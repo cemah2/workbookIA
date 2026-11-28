@@ -160,7 +160,7 @@ La formule $S = \sum_{i=1}^{5} i^2$ se programme de trois façons.
 
 ## ✏️ ∂ Papier-crayon
 
-Fais-les **à la main**, en écrivant chaque étape dans ta copie de `06_mes_reponses.md` (en LaTeX, 0B.32). Pour les ✏️, reporte ensuite **la valeur** trouvée dans la **partie 0 du notebook** (en fin de notebook), qui la vérifie avec `wb.check` (par exemple `answer_0B_1a = 42` si tu as trouvé 42). Les démonstrations ∂ se corrigent avec `05_solutions.md`. L'ordre conseillé est celui des **8 séances** de la fiche (une section par séance) ; les titres « premier / deuxième passage » ci-dessous donnent la difficulté.
+Fais-les **à la main**, en écrivant chaque étape dans ta copie de `06_mes_reponses.md` (en LaTeX, 0B.32). Pour les ✏️, reporte ensuite **la valeur** trouvée dans la **partie 0 du notebook** (un bloc à la fin de chaque partie du notebook, celui de sa séance), qui la vérifie avec `wb.check` (par exemple `answer_0B_1a = 42` si tu as trouvé 42). Les démonstrations ∂ se corrigent avec `05_solutions.md`. L'ordre conseillé est celui des **8 séances** de la fiche (une section par séance) ; les titres « premier / deuxième passage » ci-dessous donnent la difficulté.
 
 Dans le notebook, écris un vecteur comme une liste (`[7, -2]`), une matrice comme une liste de lignes (`[[1, 0], [0, 1]]`), une forme comme un tuple (`(4, 5)`), et « vrai » ou « faux » comme `True` ou `False`. Arrondis comme indiqué ; sinon, donne la valeur exacte.
 
@@ -692,7 +692,7 @@ Réponds **à voix haute**, en une minute, comme face à un recruteur ; puis com
 
 ## Exercices du notebook
 
-Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch00b_maths/03_notebook.ipynb`). La partie 0 du notebook, **en fin de notebook**, vérifie tes réponses aux exercices ✏️ ci-dessus ; les cellules 🎛️ (curseurs) sont fournies et ne se notent pas.
+Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail/ch00b_maths/03_notebook.ipynb`). La partie 0 du notebook, **à la fin de chaque partie** (A à D, selon la séance), vérifie tes réponses aux exercices ✏️ ci-dessus ; les cellules 🎛️ (curseurs) sont fournies et ne se notent pas.
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|

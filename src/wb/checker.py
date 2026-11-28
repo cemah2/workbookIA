@@ -744,8 +744,13 @@ def _array_diagnosis(ex_id: str, entry: dict, arr, computed: bool = False) -> st
                     "qu'à la fin du calcul.")
         if wrong_items:
             first = tuple(int(i) for i in np.unravel_index(wrong_items[0][0], arr.shape))
-            return (f"{arr.size - len(wrong_items)} élément(s) sur {arr.size} sont justes. "
-                    f"Premier élément faux à l'indice {first}.")
+            if len(first) == 1:
+                where = f"le {'1ᵉʳ' if first[0] == 0 else f'{first[0] + 1}ᵉ'} (indice {first[0]})"
+            elif len(first) == 2:
+                where = f"ligne {first[0] + 1}, colonne {first[1] + 1} (indice [{first[0]}, {first[1]}])"
+            else:
+                where = "à l'indice [" + ", ".join(map(str, first)) + "]"
+            return f"{arr.size - len(wrong_items)} élément(s) sur {arr.size} sont justes. Premier élément faux : {where}."
     return "Les valeurs ne sont pas les bonnes."
 
 

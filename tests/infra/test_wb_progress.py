@@ -223,6 +223,20 @@ def test_resume_banner_and_progress(forced_log, capsys):
     assert report["done"] == 1 and "🧠 1/" in out and "Bilan du ch. 18" in out and "Objectif du chapitre" in out
 
 
+def test_resume_banner_does_not_propose_a_missed_prediction_again(forced_log):
+    """A wrong 🔮 is the point of the exercise (V2, apprenant simulé) : not « relis l'énoncé », not « Prochain »."""
+    answers = progress.verifiable("4")
+    before = [base for base in answers if base != "4.21"][: list(answers).index("4.21")]
+    rows = [{"id": a, "status": "correct", "t": "2026-11-26T10:00:00", "chapter": "4", "attempt": 1}
+            for base in before for a in answers[base]]
+    rows += [{"id": a, "status": "wrong" if a == "4.21c" else "correct", "t": "2026-11-26T10:30:00", "chapter": "4",
+              "attempt": 1} for a in answers["4.21"]]
+    _write_log(forced_log, rows)
+    banner = progress.resume_banner()
+    assert "Prochain : 4.21" not in banner and f"Prochain : {list(answers)[len(before) + 1]}" in banner
+    assert "Dernier 🔮 raté : 4.21c → note dans la cellule 📝" in banner and "relis l'énoncé" not in banner
+
+
 def test_banner_is_none_without_log(no_log):
     assert progress.resume_banner() is None and wb.core.resume_banner() is None
 

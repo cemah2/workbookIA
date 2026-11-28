@@ -18,7 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import STARS, Ex, Paper, Part, badge, guarded, md, paper_cells, part_cells, setup_cell, write_notebook  # noqa: E402
+from chapter_kit import (STARS, Ex, Paper, Part, badge, code, guarded, md, paper_cells, part_cells,  # noqa: E402,F401
+                         setup_cell, write_notebook)
 
 CHAPTER = "9"
 FOLDER = "chapitres/ch09_overfitting"
@@ -445,10 +446,14 @@ PAPER = [
     ]),
 ]
 
+N_PAPER = sum(len(paper.subs) for paper in PAPER)
+
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ 9.1, 9.4, 9.5 et 9.7, ∂ 9.2, 9.3 et "
                "9.6, 📈 9.9)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
-               "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
+               f"**{N_PAPER} réponses courtes à reporter**, à la fin du notebook pour ne pas retarder le code. "
+               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, au fil des "
+               "sections de la fiche, dans ta copie de `06_mes_reponses.md`. Les exercices 9.6 et 9.7 et le quiz "
+               "Q11 sont facultatifs. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
                "un vrai ou faux : `True` ou `False` ; un choix : la lettre seule, entre guillemets (`\"E\"`) ; "
@@ -476,41 +481,16 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
-
-
-def filled(*values):
-    """True when none of the values is still `...` (or None): the answer has been written."""
-    return all(value is not ... and value is not None for value in values)
-
-
-def fr(x, digits=3):
-    """A number written the French way, with a decimal comma (for the messages in French)."""
-    return f"{x:.{digits}f}".replace(".", ",")
-
-
-def returned(ex_id, name, value):
-    """False, with a ❌ message, when the function `name` returned None (a forgotten return); True otherwise."""
-    if value is None:
-        print(f"❌ Ex {ex_id} : {name} renvoie None : as-tu oublié le return ?")
-        return False
-    return True
-
-
-def fitted(model, X, y):
-    """The model after model.fit(X, y): no chained call, so that a fit that forgets `return self` (the tests
-    report it) does not stop the check cells."""
-    model.fit(X, y)
-    return model
+from wb.nbtools import (challenge_report, filled, fitted, fr, print_answer, returned,  # noqa: F401
+                        run_pytest_group, said, verdict)   # ✅ / ❌ counted in your log (mon_travail/suivi/checks.jsonl)
 
 
 def has_weights(ex_id, model):
     """False, with a ❌ message, when fit did not create coef_ and intercept_; True otherwise."""
     missing = [name for name in ("coef_", "intercept_") if not hasattr(model, name)]
     if missing:
-        print(f"❌ Ex {ex_id} : après fit, le modèle n'a pas d'attribut {' ni '.join(missing)} : fit doit les créer.")
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : après fit, le modèle n'a pas d'attribut {' ni '.join(missing)} : "
+                             "fit doit les créer.")
     return not missing
 
 
@@ -524,11 +504,6 @@ def as_letters(value):
     return value
 
 
-def print_answer(ex_id, value, **_):
-    """Solutions notebook: show the value that the exercise notebook checks with wb.check."""
-    print(f"{ex_id}:", np.round(value, 4).tolist() if isinstance(value, (np.ndarray, list)) else value)
-
-
 def mse(y_true, y_pred):
     """The mean squared error, with NumPy (for the experiments; yours is mylearn.linear.mean_squared_error).
     Both arguments are flattened: a column of predictions, shape (n, 1), never broadcasts into an (n, n) table."""
@@ -538,30 +513,10 @@ def mse(y_true, y_pred):
     return float(np.mean((y_true - y_pred) ** 2))
 
 
-TEST_FILE = "tests/test_ch09_linear.py"
+TEST_FILE = "tests/test_ch09_linear.py"   # run_pytest_group(TEST_FILE, "<-k keyword>"): the tests of mylearn.linear
 
 
-def run_mylearn_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.linear selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", TEST_FILE, "-k", keyword, "-q", "-p", "no:cacheprovider",
-               "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    if any("'NoneType' object has no attribute" in line for line in failed):
-        print("💡 un attribut est lu sur None : une fonction oublie-t-elle son return ?")
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix(f"FAILED {TEST_FILE}::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
-
-
-# The shop of the book (§9.3): the tempo of the music, set by the owner during the day
+# The shop: the tempo of the music, set by the owner during the day
 def tempo_ideal(hour):
     """The tempo the owner aims at, hour by hour (0 = slow, 1 = lively), without her daily hesitations."""
     u = (np.asarray(hour, dtype=float) - 12.75) / 3.75
@@ -631,7 +586,7 @@ def solved(check: str, ex_id: str) -> str:
     (print_answer), and the tests run on the reference."""
     return (check.replace(f'with wb.attempt("{ex_id}"):\n', "if True:\n")
             .replace("wb.check(", "print_answer(")
-            .replace('run_mylearn_tests("', 'run_mylearn_tests(impl="ref", keyword="'))
+            .replace('run_pytest_group(TEST_FILE, "', 'run_pytest_group(TEST_FILE, impl="ref", keyword="'))
 
 
 MYLEARN_HOWTO = ("> **Mode d'emploi mylearn** (comme aux chapitres précédents) : ouvre "
@@ -743,7 +698,7 @@ CHECK_14 = r'''with wb.attempt("9.14"):
                 f"{name_14} donne les valeurs de scikit-learn sur les trois polynômes.",
                 f"{name_14} diffère de scikit-learn ({np.round(oracle_values_14, 5).tolist()}) : relis sa formule dans "
                 "l'encadré 🧮 de la fiche (§9.2).")
-    run_mylearn_tests(" or ".join(f"test_{name_14}_" for name_14 in written_14))'''
+    run_pytest_group(TEST_FILE, " or ".join(f"test_{name_14}_" for name_14 in written_14))'''
 
 CHECK_15 = r'''wb.check("9.15", n_columns_15)
 with wb.attempt("9.15"):
@@ -763,7 +718,7 @@ with wb.attempt("9.15"):
         P8_15 = lin_15.polynomial_features(X_cal[:5], degree=3)
         if returned("9.15", "polynomial_features", P8_15) and np.ndim(P8_15) == 2:
             print("the 8 features of California at degree 3:", np.shape(P8_15)[1], "columns")
-    run_mylearn_tests("test_polynomial_features_")'''
+    run_pytest_group(TEST_FILE, "test_polynomial_features_")'''
 
 CHECK_16 = r'''with wb.attempt("9.16"):
     doc_16 = fitted(mylearn.linear.LinearRegression(), np.array([[1.0], [2.0], [3.0]]), np.array([3.0, 5.0, 7.0]))
@@ -784,7 +739,7 @@ CHECK_16 = r'''with wb.attempt("9.16"):
     r2_16 = model_16.score(X_cal[TEST_CAL], y_cal[TEST_CAL])
     if returned("9.16", "score", r2_16):
         wb.check("9.16", r2_16, computed=True)
-    run_mylearn_tests("test_linear_regression_")'''
+    run_pytest_group(TEST_FILE, "test_linear_regression_")'''
 
 GIVEN_17 = r'''poly_17 = PolynomialFeatures(15, include_bias=False)
 P_day1_17 = poly_17.fit_transform(x_day1.reshape(-1, 1))
@@ -822,7 +777,7 @@ CHECK_17 = r'''with wb.attempt("9.17"):
     ax.set(xlabel="hour", ylabel="tempo", ylim=(-0.1, 1.1), title="One polynomial of degree 15, three penalties")
     ax.legend(fontsize=8)
     plt.show()
-    run_mylearn_tests("test_ridge_")'''
+    run_pytest_group(TEST_FILE, "test_ridge_")'''
 
 PART_A = Part("A", "Underfitting, overfitting et les premiers modèles linéaires",
               "Deux fils rouges dans cette partie. La **boutique** du livre (§9.3) : `tempo_ideal` est le tempo "
@@ -1390,7 +1345,7 @@ CHECK_23 = r'''with wb.attempt("9.23"):
             "tes poids diffèrent de ceux du Lasso de scikit-learn : relis le pseudo-code de la fiche (§9.5).")
     print("your weights:", np.round(coef_23, 3).tolist(), f"({getattr(model_23, 'n_iter_', '?')} passes)")
     wb.check("9.23", int(np.sum(coef_23 == 0)), computed=True)
-    run_mylearn_tests("test_soft_threshold_ or test_lasso_")'''
+    run_pytest_group(TEST_FILE, "test_soft_threshold_ or test_lasso_")'''
 
 PART_B = Part("B", "Choisir la capacité : validation, early stopping et régularisation",
               "Nouveau fil rouge, le **vent au sommet d'une montagne** (livre §9.6.1) : une mesure par jour "
@@ -1709,7 +1664,7 @@ CHECK_24 = r'''with wb.attempt("9.24"):
         ax.set(yscale="log", xlabel="day", ylabel="variance of the 50 models (log scale)", title="Where does the variance live?")
         ax.legend(fontsize=8)
         plt.show()
-    run_mylearn_tests("test_bias_variance_decomposition_")'''
+    run_pytest_group(TEST_FILE, "test_bias_variance_decomposition_")'''
 
 TODO_25 = r'''def draw_family_25(ax, predictions, f_true, title, ylim=None):
     """Draw on ax every curve of the family (one row of `predictions` per model: thin, transparent lines), the mean
@@ -1822,7 +1777,7 @@ CHECK_26 = r'''with wb.attempt("9.26"):
             ax.grid(False)
             ax.legend(fontsize=8, loc="lower left", frameon=True, framealpha=0.9)
             plt.show()
-    run_mylearn_tests("test_bayes_line_posterior_")'''
+    run_pytest_group(TEST_FILE, "test_bayes_line_posterior_")'''
 
 GIVEN_27 = r'''rng_27 = np.random.default_rng(927)
 X_27 = rng_27.uniform(-1, 1, 3)
@@ -2749,21 +2704,22 @@ PARTS = [PART_A, PART_B, PART_C, PART_D]
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | 9.Q1 à 9.Q10, 9.R2, 9.R3, 9.1 à 9.7, 9.9 | vérifier tes réponses courtes | 🧠 🔁 ✏️ ∂ 📈 | ★ à ★★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
-            title = ex.title.replace("|", "\\|")
-            rows.append(f"| {part.key if i == 0 else ''} | {ex.id} | {title} | {ex.type} | {STARS[ex.stars]} | {ex.minutes} |")
+            rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 | 9.Q1 à 9.Q10, 9.R2, 9.R3, 9.1 à 9.7, 9.9 | vérifier tes réponses courtes (en fin de notebook) "
+                "| 🧠 🔁 ✏️ ∂ 📈 | ★ à ★★★ | |")
     if kind == "exercise":
         title = "# 9 · Overfitting et underfitting — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou les tests de ta librairie "
                "`mylearn`). « Tout exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait "
                "affiche ⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section "
                "« Notes sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? "
-               "`04_indices.md`.\n\n"
+               "`04_indices.md`. La **partie 0**, en fin de notebook, vérifie tes réponses courtes aux quiz, aux "
+               "rappels et aux exercices papier. Les exercices marqués *facultatif* (9.23 n'en est pas : le MP2 "
+               "utilise ton Lasso) se sautent sans rien casser.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/ch09_overfitting/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py 9`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge ouvre cette version du dépôt, "
                "qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique `00_setup/COLAB.md` §2.")
@@ -2795,6 +2751,41 @@ def objectives_cell() -> list:
                "`Lasso`, `sklearn.model_selection.learning_curve`, `validation_curve`.")]
 
 
+TEASER = r'''# Mise en bouche (provided, not graded): 8 measurements, only 2 of them useful, 40 noisy examples
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.linear_model import Lasso, LinearRegression, Ridge
+
+rng_teaser = np.random.default_rng(7)
+X_teaser = rng_teaser.normal(size=(40, 8))
+w_true_teaser = np.array([2.0, 0, 0, -1.5, 0, 0, 0, 0])
+y_teaser = X_teaser @ w_true_teaser + rng_teaser.normal(0, 1.0, 40)
+models_teaser = {"least squares": LinearRegression(), "Ridge (alpha = 10)": Ridge(alpha=10.0),
+                 "Lasso (alpha = 0.3)": Lasso(alpha=0.3)}
+fig, ax = plt.subplots(figsize=(9, 3.4))
+ax.bar(np.arange(8) - 0.3, w_true_teaser, width=0.15, color="black", label="the true weights")
+for k, (name, model) in enumerate(models_teaser.items()):
+    model.fit(X_teaser, y_teaser)
+    ax.bar(np.arange(8) - 0.15 + 0.15 * k, model.coef_, width=0.15, label=name)
+    print(f"{name:>20s}: {np.count_nonzero(np.abs(model.coef_) > 1e-12)} nonzero weights out of 8")
+ax.axhline(0, color="black", lw=0.8)
+ax.set(xticks=range(8), xlabel="feature", ylabel="weight", title="Three linear models on the same 40 examples")
+ax.legend(fontsize=8)
+plt.show()'''
+
+
+def teaser_cells() -> list:
+    """The « mise en bouche » (AMÉLIORATIONS §2.12): where the chapter goes, in 2 minutes, nothing to write."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Huit mesures, dont deux seulement comptent, et 40 exemples bruités. Les moindres carrés donnent un "
+               "petit poids à **chacune** des huit : ils prennent le bruit pour un signal. Ridge rapetisse tous les "
+               "poids ; le Lasso met les inutiles **exactement à zéro**. Exécute, puis compare les barres.\n\n"
+               "> À la fin du chapitre, tu auras écrit ceci toi-même : `LinearRegression` (9.16), `Ridge` (9.17) "
+               "et `Lasso` (9.23), dans `mylearn/linear.py`, vérifiés contre scikit-learn. Et le mini-projet de la "
+               "partie II (MP2) s'en servira pour prédire les prix de California avec un protocole irréprochable."),
+            code(TEASER)]
+
+
 def footer_cells(kind: str) -> list:
     return [md("## ✅ Bilan\n\n"
                "**Auto-évaluation** (note-toi de 0 à 3 dans `mon_travail/suivi/auto_evaluation.md`) :\n"
@@ -2809,13 +2800,25 @@ def footer_cells(kind: str) -> list:
                "un modèle linéaire suivi d'une activation devient un neurone.")]
 
 
+def part0_cells(kind: str) -> list:
+    """Part 0 (the short answers), placed AFTER the code parts, with level-4 titles for Colab's table of contents
+    (BIBLE §12, point 9)."""
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex 9.", "**9.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT, PAPER_INTRO)
+    cells += teaser_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 

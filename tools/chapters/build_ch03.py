@@ -330,9 +330,7 @@ flipper = measured["flipper_length_mm"].to_numpy()        # in mm (whole numbers
 is_gentoo = (species == "Gentoo").astype(int)             # 1 = Gentoo, 0 = another species (3.20, 3.24)
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
 def fr(value, decimals=2):
@@ -340,22 +338,9 @@ def fr(value, decimals=2):
     return f"{value:.{decimals}f}".replace(".", ",")
 
 
-def run_metrics_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.metrics selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch03_metrics.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch03_metrics.py::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_METRICS = "tests/test_ch03_metrics.py"   # run_pytest_group(TEST_METRICS, "<-k keyword>") runs the tests of mylearn.metrics
 
 
 def error_name(func, *args, **kwargs):
@@ -756,7 +741,7 @@ Puis les tests de `confusion_matrix`.""",
             "Chinstrap n'ont ni ligne ni colonne.")
     wb.plot.plot_confusion_matrix(C_15, class_names=["Adelie", "Chinstrap", "Gentoo"], title="Expert rules (1.15), 342 penguins")
     plt.show()
-    run_metrics_tests("test_confusion_matrix_")
+    run_pytest_group(TEST_METRICS, "test_confusion_matrix_")
 wb.check("3.15c", gentoo_as_chinstrap)''',
        solution=r'''C_15 = mylearn.metrics.confusion_matrix(species, expert_pred)
 C_15_ordered = mylearn.metrics.confusion_matrix(species, expert_pred, labels=["Gentoo", "Chinstrap", "Adelie"])
@@ -764,7 +749,7 @@ print(C_15, C_15_ordered, sep="\n\n")
 gentoo_as_chinstrap = int(C_15[2, 1])   # row = truth (Gentoo, 3rd label), column = prediction (Chinstrap, 2nd label)
 wb.plot.plot_confusion_matrix(C_15, class_names=["Adelie", "Chinstrap", "Gentoo"], title="Expert rules (1.15), 342 penguins")
 plt.show()
-run_metrics_tests("test_confusion_matrix_", impl="ref")''',
+run_pytest_group(TEST_METRICS, "test_confusion_matrix_", impl="ref")''',
        record=r'''wb.record("3.15a", C_15)
 wb.record("3.15b", C_15_ordered, mistakes={"ta fonction ignore labels : les lignes et les colonnes doivent suivre l'ordre de labels": C_15})
 wb.record("3.15c", gentoo_as_chinstrap, mistakes={"c'est l'inverse, les Chinstrap pris pour des Gentoo : ligne = vérité (Gentoo), colonne = prédiction (Chinstrap)": int(C_15[1, 2])})''',
@@ -801,7 +786,7 @@ Dans tes notes : le $F_2$ est-il plus proche de la precision ou du recall ? Pour
     verdict("3.16", error_name(mm.precision, spam_true, spam_pred) == "ValueError",
             "sans pos_label, la classe positive 1 n'existe pas : ValueError, comme scikit-learn.",
             "precision(spam_true, spam_pred) doit lever une ValueError : pos_label=1 n'est pas un des labels.")
-    run_metrics_tests("(test_accuracy_ or test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and not multiclass and not curve")''',
+    run_pytest_group(TEST_METRICS, "(test_accuracy_ or test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and not multiclass and not curve")''',
        solution=r'''mm = mylearn.metrics
 values_16 = {"accuracy": mm.accuracy(spam_true, spam_pred),
              "precision": mm.precision(spam_true, spam_pred, pos_label="spam"),
@@ -811,7 +796,7 @@ values_16 = {"accuracy": mm.accuracy(spam_true, spam_pred),
              "f0.5": mm.fbeta(spam_true, spam_pred, beta=0.5, pos_label="spam")}
 print({key: round(value, 3) for key, value in values_16.items()})
 print(error_name(mm.precision, spam_true, spam_pred))
-run_metrics_tests("(test_accuracy_ or test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and not multiclass and not curve", impl="ref")''',
+run_pytest_group(TEST_METRICS, "(test_accuracy_ or test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and not multiclass and not curve", impl="ref")''',
        record=r'''n_spam_tp = int(np.sum((spam_true == "spam") & (spam_pred == "spam")))
 wb.record("3.16a", values_16["accuracy"], decimals=4, mistakes={"l'accuracy compte les DEUX sortes de bonnes réponses, TP et TN, parmi tous les e-mails": n_spam_tp / len(spam_true)})
 wb.record("3.16b", values_16["precision"], decimals=4, mistakes={"c'est le recall : la precision divise TP par le nombre de prédictions positives, TP + FP": values_16["recall"],
@@ -962,14 +947,14 @@ puis l'ordre des clés, et les tests de `classification_rates`.""",
     verdict("3.19", list(rates_19) == ''' + KEYS_19 + r''',
             "les 13 clés sont là, dans l'ordre de la docstring.",
             "les clés doivent être exactement celles de la docstring, dans le même ordre.")
-    run_metrics_tests("test_classification_rates_")
+    run_pytest_group(TEST_METRICS, "test_classification_rates_")
 wb.check("3.19b", swap_19)''',
        solution=r'''rates_19 = mylearn.metrics.classification_rates(spam_true, spam_pred, pos_label="spam")
 print({key: round(value, 3) for key, value in rates_19.items()})
 rates_ham = mylearn.metrics.classification_rates(spam_true, spam_pred, pos_label="ham")
 print("precision with 'ham' as the positive class:", round(rates_ham["precision"], 3))
 swap_19 = "npv"
-run_metrics_tests("test_classification_rates_", impl="ref")''',
+run_pytest_group(TEST_METRICS, "test_classification_rates_", impl="ref")''',
        record=r'''r19 = rates_19
 wb.record("3.19a", [r19["specificity"], r19["npv"], r19["balanced_accuracy"], r19["mcc"]], decimals=4,
           mistakes={"la spécificité et la NPV sont échangées : la spécificité divise TN par les négatifs RÉELS (TN + FP), la NPV par les prédictions négatives (TN + FN)": [r19["npv"], r19["specificity"], r19["balanced_accuracy"], r19["mcc"]],
@@ -1487,7 +1472,7 @@ auc_minus_depth_24 = ...   # c)''',
             "l'AUC de la nageoire devrait valoir la part des paires (Gentoo, autre) bien rangées : vérifie roc_curve "
             "(un point par score distinct) et auc.")
 ''' + ROC_PLOT_24 + r'''
-    run_metrics_tests("test_roc_curve_ or test_auc_ or test_roc_auc_")
+    run_pytest_group(TEST_METRICS, "test_roc_curve_ or test_auc_ or test_roc_auc_")
 wb.check("3.24b", best_measure_24)
 wb.check("3.24c", auc_minus_depth_24)''',
        solution=r'''aucs_24 = [mylearn.metrics.roc_auc(is_gentoo, measured[measure]) for measure in MEASURES]
@@ -1498,7 +1483,7 @@ auc_minus_depth_24 = mylearn.metrics.roc_auc(is_gentoo, -measured["bill_depth_mm
 print(best_measure_24, auc_minus_depth_24, 1 - aucs_24[1])
 with wb.attempt("3.24"):
 ''' + ROC_PLOT_24 + r'''
-run_metrics_tests("test_roc_curve_ or test_auc_ or test_roc_auc_", impl="ref")''',
+run_pytest_group(TEST_METRICS, "test_roc_curve_ or test_auc_ or test_roc_auc_", impl="ref")''',
        record=r'''def untied_auc_24(score):
     """The classic slip: one ROC point per penguin instead of one per distinct score."""
     order = np.argsort(-np.asarray(score, dtype=float), kind="mergesort")
@@ -1556,7 +1541,7 @@ La vérification contrôle aussi que le F1 micro vaut l'accuracy (fiche), puis l
     verdict("3.25", abs(mm.f1(species, expert_pred, average="micro") - np.mean(species == expert_pred)) < 1e-12,
             "le F1 micro vaut l'accuracy : chaque erreur est à la fois un FP (pour la classe prédite) et un FN (pour la vraie).",
             "le F1 micro devrait valoir l'accuracy : additionne les TP, FP et FN de toutes les classes AVANT de calculer.")
-    run_metrics_tests("(test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and multiclass and not curve")
+    run_pytest_group(TEST_METRICS, "(test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and multiclass and not curve")
 wb.check("3.25d", most_sensitive_25)''',
        solution=r'''mm = mylearn.metrics
 f1_two_25 = mm.f1(species, two_species_pred, average=None)
@@ -1567,7 +1552,7 @@ most_sensitive_25 = max(drops_25, key=drops_25.get)
 print("F1 per species (Adelie, Chinstrap, Gentoo):", f1_two_25.round(3))
 print("expert:", np.round(averages_expert_25, 3), "· two species:", np.round(averages_two_25, 3), "· drops:",
       {key: round(value, 3) for key, value in drops_25.items()})
-run_metrics_tests("(test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and multiclass and not curve", impl="ref")''',
+run_pytest_group(TEST_METRICS, "(test_precision_ or test_recall_ or test_fbeta_ or test_f1_) and multiclass and not curve", impl="ref")''',
        record=r'''support_25 = [int(np.sum(species == label)) for label in ("Adelie", "Chinstrap", "Gentoo")]
 predicted_25 = [int(np.sum(expert_pred == label)) for label in ("Adelie", "Chinstrap", "Gentoo")]
 f1_expert_25 = mm.f1(species, expert_pred, average=None)
@@ -1606,7 +1591,7 @@ auc_26 = ...      # e) [A, B]''',
        check=RELOAD + r'''with wb.attempt("3.26"):
     wb.check("3.26a", [mylearn.metrics.average_precision(y_26, score) for score in (score_a, score_b)], computed=True)
 ''' + PR_PLOT_26 + r'''
-    run_metrics_tests("test_precision_recall_curve_ or test_average_precision_")
+    run_pytest_group(TEST_METRICS, "test_precision_recall_curve_ or test_average_precision_")
 wb.check("3.26b", top50_26)
 wb.check("3.26c", top300_26)
 wb.check("3.26d", choice_26)
@@ -1629,7 +1614,7 @@ auc_26 = [mylearn.metrics.roc_auc(y_26, score) for score in (score_a, score_b)]
 print("AP:", np.round(ap_26, 3), "· top 50:", top50_26, "· top 300:", top300_26, "· AUC:", np.round(auc_26, 3))
 with wb.attempt("3.26"):
 ''' + PR_PLOT_26 + r'''
-run_metrics_tests("test_precision_recall_curve_ or test_average_precision_", impl="ref")''',
+run_pytest_group(TEST_METRICS, "test_precision_recall_curve_ or test_average_precision_", impl="ref")''',
        record=r'''trapezoid_26 = []
 for score in (score_a, score_b):
     precision, recall, _ = mylearn.metrics.precision_recall_curve(y_26, score)
@@ -1713,7 +1698,7 @@ auc_28 = ...        # c) [A, B, C]''',
        check=RELOAD + r'''with wb.attempt("3.28"):
     wb.check("3.28a", [mylearn.metrics.brier_score(rain, forecast) for forecast in (forecast_a, forecast_b, forecast_c)], computed=True)
 ''' + CALIBRATION_PLOT_28 + r'''
-    run_metrics_tests("test_calibration_curve_ or test_brier_score_")
+    run_pytest_group(TEST_METRICS, "test_calibration_curve_ or test_brier_score_")
 wb.check("3.28b", shows_70_28)
 wb.check("3.28c", auc_28)''',
        solution=r'''brier_28 = [mylearn.metrics.brier_score(rain, forecast) for forecast in (forecast_a, forecast_b, forecast_c)]
@@ -1725,7 +1710,7 @@ for name, forecast in [("A", forecast_a), ("B", forecast_b)]:
     print(name, "announced:", prob_pred.round(2), "\n  observed:", prob_true.round(2))
 with wb.attempt("3.28"):
 ''' + CALIBRATION_PLOT_28 + r'''
-run_metrics_tests("test_calibration_curve_ or test_brier_score_", impl="ref")''',
+run_pytest_group(TEST_METRICS, "test_calibration_curve_ or test_brier_score_", impl="ref")''',
        record=r'''wb.record("3.28a", brier_28, decimals=4, mistakes={"ce sont les racines des scores de Brier : le score de Brier est la moyenne des CARRÉS des écarts, sans racine": list(np.sqrt(brier_28)),
                                                      "tu as fait la moyenne des écarts sans les élever au carré": [float(np.mean(np.abs(forecast - rain))) for forecast in (forecast_a, forecast_b, forecast_c)]})
 announced_28 = [float(forecast[(forecast >= 0.65) & (forecast < 0.75)].mean()) for forecast in (forecast_a, forecast_b)]

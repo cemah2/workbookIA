@@ -252,7 +252,11 @@ wb.record("0A.13b", prediction_0A_13b, mistakes={"après un redémarrage, la mé
                "de ta prédiction. Enfin, fais *Redémarrer et tout exécuter* et compare la valeur affichée à ta "
                "prédiction b."),
               ("code", "x = 2  # cell (1)"), ("code", "x = x * 3  # cell (2)"), ("code", "x = x + 1  # cell (3)"),
-              ("check", guarded('print("x =", x, "| tes prédictions : a)", prediction_0A_13a, " b)", prediction_0A_13b)',
+              ("check", guarded('print("x =", x, "| tes prédictions : a)", prediction_0A_13a, " b)", prediction_0A_13b)\n'
+                                'same_13 = [k for k, p in (("a", prediction_0A_13a), ("b", prediction_0A_13b)) if p == x]\n'
+                                'print("→ x vaut ta prédiction " + " et ta prédiction ".join(same_13) if same_13 else\n'
+                                '      "→ x ne vaut aucune de tes prédictions : quel ordre d\'exécution vient de s\'appliquer ?")\n'
+                                'print("(à la main ① ② ③ ② ③, x répond à a ; après « Redémarrer et tout exécuter », il répond à b)")',
                                 ["prediction_0A_13a", "prediction_0A_13b"],
                                 "⏳ Écris d'abord tes deux prédictions (cellule au-dessus), puis relance cette cellule.")),
               ("solution", 'print("x =", x)')],
@@ -910,7 +914,9 @@ prediction_0A_29a, prediction_0A_29b, prediction_0A_29c = a[2], a[0], a.sum()
 print(a, a.sum())''',
        record='''wb.record("0A.29a", prediction_0A_29a, mistakes={"une tranche est une VUE : la modifier modifie a": 2})
 wb.record("0A.29b", prediction_0A_29b, mistakes={"une liste d'indices crée une COPIE : a n'est pas modifié": -1})
-wb.record("0A.29c", prediction_0A_29c)''',
+wb.record("0A.29c", prediction_0A_29c, mistakes={
+    "tu as supposé que c = a[[0, 1]] modifie a : une liste d'indices crée une copie, a[0] reste 0": 112,
+    "tu as supposé que b = a[2:5] est une copie : une tranche est une vue, a[2] vaut bien 100": 15})''',
        note="Une tranche partage la mémoire de `a` (`np.shares_memory`), une liste d'indices non : c'est ce que la "
             "cellule de vérification mesure avant de comparer à tes prédictions."),
 
@@ -2496,7 +2502,10 @@ plt.show()''')],
 def mean_per_image_numpy(images):
     """Mean intensity of each image, without any Python loop."""
     raise NotImplementedError("mean_per_image_numpy() is not written yet")''',
-       check='''def measure(func, data, repeat=3):
+       check='''from wb.nbtools import verdict   # ✅ / ❌, also written in your log
+
+
+def measure(func, data, repeat=3):
     """Best time (s) of `repeat` runs of func(data)."""
     best = float("inf")
     for _ in range(repeat):
@@ -2508,8 +2517,8 @@ def mean_per_image_numpy(images):
 
 with wb.attempt("0A.55"):
     same = np.allclose(mean_per_image_loop(images[:50]), mean_per_image_numpy(images[:50]))
-    print("✅ Ex 0A.55 : les deux versions donnent les mêmes moyennes." if same else
-          "❌ Ex 0A.55 : les deux versions ne donnent pas les mêmes moyennes (débordement des uint8 ?).")
+    verdict("0A.55", same, "les deux versions donnent les mêmes moyennes.",
+            "les deux versions ne donnent pas les mêmes moyennes (débordement des uint8 ?).")
     sizes, t_loop, t_numpy = [100, 300, 1000], [], []
     for n in sizes:
         t_loop.append(measure(mean_per_image_loop, images[:n], repeat=1))
@@ -2787,13 +2796,16 @@ fig_hist = ...     # 3. the 1 x 3 figure of histograms per species''',
     return problems
 
 
-for name, fig, n, need in [("fig_digits", fig_digits, 10, True), ("fig_hist", fig_hist, 3, False)]:
-    if fig is ...:
-        print(f"⏳ Ex 0A.59 : {name} pas encore fait.")
-        continue
-    problems = figure_report(fig, n, need)
-    print(f"✅ Ex 0A.59 : {name} a la bonne structure." if not problems else
-          f"❌ Ex 0A.59 : {name} : " + " ; ".join(problems))''',
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log
+
+pending = [name for name, fig in [("fig_digits", fig_digits), ("fig_hist", fig_hist)] if fig is ...]
+if pending:
+    print("⏳ Ex 0A.59 : pas encore fait : " + ", ".join(pending) + ".")
+else:
+    problems = [f"{name} : {p}" for name, fig, n, need in [("fig_digits", fig_digits, 10, True),
+                                                           ("fig_hist", fig_hist, 3, False)]
+                for p in figure_report(fig, n, need)]
+    verdict("0A.59", not problems, "fig_digits et fig_hist ont la bonne structure.", " ; ".join(problems))''',
        solution='''fig_digits, axes = plt.subplots(2, 5, figsize=(9, 4))
 for d, ax in enumerate(axes.ravel()):
     ax.imshow(images[labels == d].mean(axis=0), cmap="gray_r")
@@ -2890,27 +2902,12 @@ species_list = penguins["species"].tolist()
 island_list = penguins["island"].tolist()
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
-def run_utils_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.utils whose name contains `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch00a_utils.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch00a_utils.py::").partition(" - ")
-        print(f"❌ {name}\\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])'''
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_UTILS = "tests/test_ch00a_utils.py"   # run_pytest_group(TEST_UTILS, "<-k keyword>") runs the tests of mylearn.utils'''
 
 MYLEARN_HOWTO = ("> **Mode d'emploi mylearn** (comme en 0A.26) : ouvre `mon_travail/mylearn/utils.py` (créé par "
                  "`python tools/start_chapter.py 0A`), lis la docstring de la fonction, remplace le "
@@ -3110,7 +3107,7 @@ Vérifications : a) `count_values(species_list)["Adelie"]` · b) `count_values(i
     except Exception as error:  # noqa: BLE001 - we want the name of whatever is raised
         raised = type(error).__name__
     wb.check("0A.63d", raised)
-    run_utils_tests("count_values")''',
+    run_pytest_group(TEST_UTILS, "count_values")''',
        solution='''print(mylearn.utils.count_values(species_list))
 print(mylearn.utils.count_values(island_list, normalize=True))
 print(mylearn.utils.count_values("Gentoo"))
@@ -3120,7 +3117,7 @@ try:
 except ValueError as error:
     raised = type(error).__name__
     print("ValueError:", error)
-run_utils_tests("count_values", impl="ref")''',
+run_pytest_group(TEST_UTILS, "count_values", impl="ref")''',
        record='''wb.record("0A.63a", mylearn.utils.count_values(species_list)["Adelie"])
 wb.record("0A.63b", mylearn.utils.count_values(island_list, normalize=True)["Torgersen"], decimals=3)
 wb.record("0A.63c", len(mylearn.utils.count_values("Gentoo")), mistakes={"une clé par lettre DIFFÉRENTE : le o apparaît deux fois": 6})
@@ -3151,10 +3148,10 @@ La cellule compare ton `argmax` à `np.argmax` sur les scores `scores` (cinq man
         mine = mylearn.utils.argmax(scores, axis=axis)
         verdict("0A.64", np.array_equal(mine, np.argmax(scores, axis=axis)),
                 f"axis={axis} : {mine} comme np.argmax.", f"axis={axis} : {mine} au lieu de {np.argmax(scores, axis=axis)}.")
-    run_utils_tests("argmax")''',
+    run_pytest_group(TEST_UTILS, "argmax")''',
        solution='''for axis in [None, 0, 1]:
     print(axis, mylearn.utils.argmax(scores, axis=axis), np.argmax(scores, axis=axis))
-run_utils_tests("argmax", impl="ref")''',
+run_pytest_group(TEST_UTILS, "argmax", impl="ref")''',
        note="Ligne 4 de `scores` : `0.4` apparaît deux fois, et c'est l'indice 0 qui gagne. Cette règle (« le "
             "premier ») est celle de NumPy et de PyTorch : avec `>=` au lieu de `>`, tu obtiendrais le dernier."),
 
@@ -3175,10 +3172,10 @@ print(y_codes[:5], y_codes.shape)''',
     wb.check("0A.65b", Y.sum(axis=0))
     wb.check("0A.65c", np.array_equal(np.argmax(Y, axis=1), y_codes))
     wb.check("0A.65d", mylearn.utils.one_hot([1, 0], n_classes=3, dtype=int).dtype.name)
-    run_utils_tests("one_hot")''',
+    run_pytest_group(TEST_UTILS, "one_hot")''',
        solution='''Y = mylearn.utils.one_hot(y_codes)
 print(Y[:4], Y.shape, Y.sum(axis=0), mylearn.utils.one_hot([1, 0], n_classes=3, dtype=int))
-run_utils_tests("one_hot", impl="ref")''',
+run_pytest_group(TEST_UTILS, "one_hot", impl="ref")''',
        record='''wb.record("0A.65a", Y.shape, mistakes={"une ligne par exemple, une colonne par classe": (3, 333)})
 wb.record("0A.65b", Y.sum(axis=0))
 wb.record("0A.65c", np.array_equal(np.argmax(Y, axis=1), y_codes))
@@ -3206,7 +3203,7 @@ Vérifications, avec `rng = np.random.default_rng(0)` recréé à chaque questio
     epochs = [iterate(333, 64, rng=rng) for epoch in range(3)]
     wb.check("0A.66e", sum(len(batches) for batches in epochs))
     wb.check("0A.66f", not np.array_equal(np.concatenate(epochs[0]), np.concatenate(epochs[1])))
-    run_utils_tests("iterate_minibatches")''',
+    run_pytest_group(TEST_UTILS, "iterate_minibatches")''',
        solution='''iterate = mylearn.utils.iterate_minibatches
 batches_0 = iterate(333, 64, rng=np.random.default_rng(0))
 rng = np.random.default_rng(1)
@@ -3219,7 +3216,7 @@ X_train, y_train = X, y_codes
 for idx in iterate(len(X_train), 64, rng=np.random.default_rng(0))[:2]:
     X_batch, y_batch = X_train[idx], y_train[idx]
     print(X_batch.shape, y_batch[:5])
-run_utils_tests("iterate_minibatches", impl="ref")''',
+run_pytest_group(TEST_UTILS, "iterate_minibatches", impl="ref")''',
        record='''wb.record("0A.66a", len(batches_0), mistakes={"le dernier batch, incomplet, est gardé : 6 batches": 5})
 wb.record("0A.66b", [len(b) for b in batches_0])
 wb.record("0A.66c", batches_0[0][:5], mistakes={"l'ordre doit être rng.permutation(n_samples), puis des tranches consécutives": np.arange(5)})

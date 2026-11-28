@@ -218,9 +218,7 @@ import numpy as np
 import scipy.stats
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import challenge_report, verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
 def filled(*values):
@@ -228,22 +226,9 @@ def filled(*values):
     return all(value is not ... and value is not None for value in values)
 
 
-def run_info_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.info selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch06_info.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch06_info.py::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_INFO = "tests/test_ch06_info.py"   # run_pytest_group(TEST_INFO, "<-k keyword>") runs the tests of mylearn.info
 
 
 LETTERS = "abcdefghijklmnopqrstuvwxyz"            # the 26 letters, without accents
@@ -363,14 +348,14 @@ Dans tes notes : retrouve avec tes fonctions deux réponses de ✏️ 6.1 et deu
             "loi uniforme sur 4 issues : 2 bits ; issue certaine : 0 bit.",
             f"entropy([0.25] * 4) doit valoir 2 (j'obtiens {uniform_12!r}) et entropy([1, 0]) doit valoir 0 "
             f"(j'obtiens {certain_12!r}) : 0 log 0 = 0.")
-    run_info_tests("test_self_information_ or test_entropy_")''',
+    run_pytest_group(TEST_INFO, "test_self_information_ or test_entropy_")''',
        solution=r'''surprise_12 = mylearn.info.self_information([1.0, 0.5, 0.125, 0.01])
 print("surprise of p = 1, 0.5, 0.125, 0.01 (bits):", np.round(surprise_12, 4))
 print("uniform on 4:", mylearn.info.entropy([0.25] * 4), "· certain:", mylearn.info.entropy([1.0, 0.0]),
       "· [0.9, 0.1] in nats:", round(mylearn.info.entropy([0.9, 0.1], base=np.e), 4))
 print("6.1 b) and g):", round(mylearn.info.self_information(1 / 6), 3), round(mylearn.info.self_information(1 / 6, base=np.e), 3),
       "· 6.3 a) and c):", mylearn.info.entropy([1 / 2, 1 / 4, 1 / 8, 1 / 8]), round(mylearn.info.entropy([0.9, 0.1]), 3))
-run_info_tests("test_self_information_ or test_entropy_", impl="ref")''',
+run_pytest_group(TEST_INFO, "test_self_information_ or test_entropy_", impl="ref")''',
        note=r"L'entropie de $[0{,}9 ; 0{,}1]$ vaut 0,469 bit, soit 0,325 nat ($0{,}469 \times \ln 2$). Les deux "
             "fonctions d'aide servent ensuite à `cross_entropy`, `kl_divergence`, `js_divergence`, `huffman_code` et "
             "`log_loss` : une validation écrite une fois, testée une fois. La référence est dans "
@@ -404,7 +389,7 @@ Dans tes notes : en d), pourquoi « the » a-t-il une probabilité non nulle ? P
     wb.check("6.13c", probs_13[list(vocab_13).index("de")], computed=True)
     _, four_13 = mylearn.info.token_distribution(words(verne), vocabulary=["the", "de", "and", "et"], smoothing=1)
     wb.check("6.13d", four_13, computed=True)
-    run_info_tests("test_token_distribution_ or test_char_distribution_")''',
+    run_pytest_group(TEST_INFO, "test_token_distribution_ or test_char_distribution_")''',
        solution=r'''_, vowels_13 = mylearn.info.char_distribution(holmes, alphabet="aeiou")
 vocab_13, probs_13 = mylearn.info.token_distribution(words(verne))
 de_13 = probs_13[vocab_13.index("de")]
@@ -412,7 +397,7 @@ _, four_13 = mylearn.info.token_distribution(words(verne), vocabulary=["the", "d
 counts_13 = collections.Counter(words(verne))
 print(f"a) {vowels_13[1]:.4f}   b) {len(vocab_13)} different words ({len(words(verne))} words)   c) {de_13:.4f}")
 print("d)", np.round(four_13, 4), "· raw counts:", {w: counts_13[w] for w in ["the", "de", "and", "et"]})
-run_info_tests("test_token_distribution_ or test_char_distribution_", impl="ref")''',
+run_pytest_group(TEST_INFO, "test_token_distribution_ or test_char_distribution_", impl="ref")''',
        record=r'''wb.record("6.13a", vowels_13[1], decimals=4, mistakes={"c'est la probabilité de « e » parmi TOUTES les lettres : l'alphabet \"aeiou\" ne garde que les voyelles": collections.Counter(letters_only(holmes))["e"] / len(letters_only(holmes)),
                                                    "tu n'as pas passé le texte en minuscules (les « E » majuscules manquent)": mylearn.info.char_distribution(holmes, alphabet="aeiou", lowercase=False)[1][1]})
 wb.record("6.13b", len(vocab_13), mistakes={"c'est le nombre de mots du texte : on demande le nombre de mots DIFFÉRENTS": len(words(verne))})
@@ -569,13 +554,13 @@ Dans tes notes : pourquoi la divergence de Jensen-Shannon reste-t-elle finie qua
     infinite_16 = mylearn.info.cross_entropy([0.5, 0.5], [1.0, 0.0])
     verdict("6.16", infinite_16 == float("inf"), "une issue jugée impossible par q donne une cross-entropy infinie.",
             f"cross_entropy([0.5, 0.5], [1, 0]) doit renvoyer inf, j'obtiens {infinite_16!r}.")
-    run_info_tests("test_cross_entropy_ or test_kl_divergence_ or test_js_divergence_")''',
+    run_pytest_group(TEST_INFO, "test_cross_entropy_ or test_kl_divergence_ or test_js_divergence_")''',
        solution=r'''p_16, q_16 = [0.8, 0.2], [0.5, 0.5]
 print(f"H(p, q) = {mylearn.info.cross_entropy(p_16, q_16):.4f}   KL(p || q) = {mylearn.info.kl_divergence(p_16, q_16):.4f}   "
       f"KL(q || p) = {mylearn.info.kl_divergence(q_16, p_16):.4f}   JS(p, q) = {mylearn.info.js_divergence(p_16, q_16):.4f}")
 print("with an impossible outcome:", mylearn.info.cross_entropy([0.5, 0.5], [1.0, 0.0]),
       mylearn.info.kl_divergence([0.5, 0.5], [1.0, 0.0]), round(mylearn.info.js_divergence([0.5, 0.5], [1.0, 0.0]), 4))
-run_info_tests("test_cross_entropy_ or test_kl_divergence_ or test_js_divergence_", impl="ref")''',
+run_pytest_group(TEST_INFO, "test_cross_entropy_ or test_kl_divergence_ or test_js_divergence_", impl="ref")''',
        note=r"Le mélange $m = \frac{p + q}{2}$ n'est jamais nul là où $p$ ou $q$ ne l'est pas : les deux KL de la "
             r"divergence de Jensen-Shannon sont donc toujours finies, et elle ne dépasse jamais 1 bit (atteint quand "
             r"$p$ et $q$ n'ont aucune issue en commun). C'est la divergence qu'optimise, en un sens, le GAN d'origine "
@@ -945,14 +930,14 @@ P3_22 = [[0.7, 0.2, 0.1], [0.1, 0.3, 0.6], [0.25, 0.5, 0.25], [0.2, 0.2, 0.6]]  
     wb.check("6.22c", mylearn.info.perplexity(letter_probs_22(pangram_22)), computed=True)
     wb.check("6.22d", mylearn.info.log_loss(y_22, p_22), computed=True)
     wb.check("6.22e", mylearn.info.log_loss(y3_22, P3_22, base=2), computed=True)
-    run_info_tests("test_perplexity_ or test_log_loss_")''',
+    run_pytest_group(TEST_INFO, "test_perplexity_ or test_log_loss_")''',
        solution=r'''ppl_22 = {name: mylearn.info.perplexity(letter_probs_22(sentence))
           for name, sentence in [("english", english_22), ("french", french_22), ("pangram", pangram_22)]}
 loss_22 = mylearn.info.log_loss(y_22, p_22)
 loss3_22 = mylearn.info.log_loss(y3_22, P3_22, base=2)
 print({name: round(value, 4) for name, value in ppl_22.items()})
 print(f"d) {loss_22:.4f} nats   e) {loss3_22:.4f} bits ({mylearn.info.log_loss(y3_22, P3_22):.4f} nats)")
-run_info_tests("test_perplexity_ or test_log_loss_", impl="ref")''',
+run_pytest_group(TEST_INFO, "test_perplexity_ or test_log_loss_", impl="ref")''',
        record=r'''def wrong_bases_22(probs):
     """exp of the mean surprise in BITS: the bases are mixed up."""
     return float(np.exp(-np.mean(np.log2(probs))))
@@ -996,7 +981,7 @@ CHECK_23 = r'''with wb.attempt("6.23"):
             "le décodage ne redonne pas les lettres encodées.")
     by_length_23 = sorted(code_23, key=lambda letter: (len(code_23[letter]), letter))
     print("shortest codewords:", {c: code_23[c] for c in by_length_23[:4]}, "· longest:", {c: code_23[c] for c in by_length_23[-3:]})
-    run_info_tests("test_huffman_")'''
+    run_pytest_group(TEST_INFO, "test_huffman_")'''
 
 MORSE_24 = r'''MORSE = dict(a=".-", b="-...", c="-.-.", d="-..", e=".", f="..-.", g="--.", h="....", i="..", j=".---",
              k="-.-", l=".-..", m="--", n="-.", o="---", p=".--.", q="--.-", r=".-.", s="...", t="-",
@@ -1071,11 +1056,14 @@ def grade_27(split, model, train=TRAIN_27, test=TEST_27):
 CHECK_27 = r'''with wb.attempt("6.27"):
     rate_27, message_27 = grade_27(split_27, model_27)
     if rate_27 is None:
-        print("❌ Ex 6.27 :", message_27)
-    elif rate_27 < 3.80:
-        print(f"✅ Ex 6.27 : défi réussi, {rate_27:.4f} bits par lettre (objectif : moins de 3,80).")
+        verdict("6.27", False, "", message_27)
     else:
-        print(f"❌ Ex 6.27 : {rate_27:.4f} bits par lettre : il faut descendre sous 3,80.")'''
+        challenge_report("6.27", "bits par lettre sur la seconde moitié :", rate_27, 3.80, higher_is_better=False,
+                         digits=4, hints=[(rate_27 >= 3.85, "des blocs plus longs (2, puis 3 lettres) captent plus "
+                                           "de contexte ; garde un lissage pour les blocs jamais vus."),
+                                          (rate_27 >= 3.80, "tout près : le lissage donne trop de place aux blocs "
+                                           "jamais vus, essaie un pseudo-compte plus petit que 1."),
+                                          ])'''
 
 PART_D = Part("D", "Huffman, compression et contexte",
               "Fiche §6.6, §6.7, puis §6.11. Tu écris le code de Huffman, tu compresses Holmes de "
@@ -1097,7 +1085,7 @@ Dans tes notes : quelles lettres ont les mots de code les plus courts, et les pl
        given=HUFFMAN_23,
        check=RELOAD + CHECK_23,
        solution=CHECK_23.replace('with wb.attempt("6.23"):\n', "if True:\n").replace(
-           '    run_info_tests("test_huffman_")', '    run_info_tests("test_huffman_", impl="ref")'),
+           '    run_pytest_group(TEST_INFO, "test_huffman_")', '    run_pytest_group(TEST_INFO, "test_huffman_", impl="ref")'),
        note=r"« e » et « t » reçoivent 3 bits, « a », « o », « i », « h », « n », « s », « r » 4 bits, et les lettres "
             r"rares (j, q, x, z) 9 bits. Le Morse suit la même idée (E et T ont un seul symbole), mais il lui faut des "
             r"silences entre les lettres ; le code de Huffman est **préfixe** : aucun mot n'est le début d'un autre, "

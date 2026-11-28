@@ -236,9 +236,7 @@ P_CARS = np.array([176, 144, 224, 96, 160]) / 800         # the scrapyard of 2.2
 CAR_TYPES = ["berline", "pick-up", "monospace", "SUV", "break"]
 
 
-def verdict(ex_id, ok, success, failure):
-    """Print ✅ with the success message, or ❌ with the failure message."""
-    print(f"✅ Ex {ex_id} : {success}" if ok else f"❌ Ex {ex_id} : {failure}")
+from wb.nbtools import verdict   # ✅ / ❌, also written in your log (mon_travail/suivi/checks.jsonl)
 
 
 def fr(value, decimals=2):
@@ -246,22 +244,9 @@ def fr(value, decimals=2):
     return f"{value:.{decimals}f}".replace(".", ",")
 
 
-def run_stats_tests(keyword, impl="learner"):
-    """Run the tests of mylearn.stats selected by `keyword` (on YOUR code by default)."""
-    command = [sys.executable, "-m", "pytest", "tests/test_ch02_stats.py", "-k", keyword, "-q",
-               "-p", "no:cacheprovider", "--color=no", "-rf", "--tb=no"]
-    if impl != "learner":
-        command.append(f"--impl={impl}")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                            env={**os.environ, "COLUMNS": "1000"})   # long lines: the reason of each failure
-    lines = result.stdout.strip().splitlines()
-    failed = [line for line in lines if line.startswith("FAILED ")]
-    for line in failed[:8]:                                  # the test, then the reason of its failure
-        name, _, reason = line.removeprefix("FAILED tests/test_ch02_stats.py::").partition(" - ")
-        print(f"❌ {name}\n   {reason[:800]}")
-    if len(failed) > 8:
-        print(f"   ... and {len(failed) - 8} other failed test(s)")
-    print("pytest:", lines[-1] if lines else result.stderr.strip()[-300:])
+from wb.nbtools import run_pytest_group   # the tests, then the reason of each failure; counted in your log
+
+TEST_STATS = "tests/test_ch02_stats.py"   # run_pytest_group(TEST_STATS, "<-k keyword>") runs the tests of mylearn.stats
 
 
 def error_name(func, *args, **kwargs):
@@ -409,7 +394,7 @@ Puis les tests de ces trois fonctions.""",
     wb.check("2.13e", st.mode(measured["species"].to_numpy()))
     with_typo = np.append(mass, 57_000)
     wb.check("2.13f", [st.mean(with_typo) - st.mean(mass), st.median(with_typo) - st.median(mass)])
-    run_stats_tests("test_mean_ or test_median_ or test_mode_")''',
+    run_pytest_group(TEST_STATS, "test_mean_ or test_median_ or test_mode_")''',
        solution=r'''st = mylearn.stats
 with_typo = np.append(mass, 57_000)
 print("mean:", st.mean(mass), "· median:", st.median(mass), "· mode:", st.mode(mass))
@@ -418,7 +403,7 @@ print("mean of each measure:", st.mean(X_measures, axis=0).round(1), "· most fr
 print("increase of the mean:", st.mean(with_typo) - st.mean(mass), "· of the median:",
       st.median(with_typo) - st.median(mass))
 print(pd.Series(mass).value_counts().head(4).to_dict())       # the most frequent masses: round numbers
-run_stats_tests("test_mean_ or test_median_ or test_mode_", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_mean_ or test_median_ or test_mode_", impl="ref")''',
        record=r'''wb.record("2.13a", st.mean(mass), decimals=1, mistakes={"c'est la médiane : on demande la moyenne": st.median(mass)})
 wb.record("2.13b", st.median(mass), decimals=1, mistakes={"c'est la moyenne : on demande la médiane": st.mean(mass),
                                                             "trie les masses avant de prendre les deux valeurs du milieu": (mass[170] + mass[171]) / 2})
@@ -540,7 +525,7 @@ Puis les tests. Dans tes notes : pourquoi faut-il `axis=0` en f ? Que ferait `ax
     verdict("2.15", np.allclose(Z_15.mean(axis=0), 0) and np.allclose(Z_15.std(axis=0), 1),
             "chaque colonne standardisée a une moyenne 0 et un écart-type 1.",
             "après zscore(X, axis=0), chaque colonne doit avoir une moyenne 0 et un écart-type 1 (ddof = 0).")
-    run_stats_tests("test_variance_ or test_std_ or test_percentile_ or test_zscore_")''',
+    run_pytest_group(TEST_STATS, "test_variance_ or test_std_ or test_percentile_ or test_zscore_")''',
        solution=r'''st = mylearn.stats
 z_mass = st.zscore(mass)
 Z_15 = st.zscore(X_measures, axis=0)
@@ -550,7 +535,7 @@ print("heaviest penguin:", mass.max(), "g, z =", z_mass[np.argmax(mass)], "· |z
 print("largest |z| of each measure:", np.abs(Z_15).max(axis=0).round(2))
 print("with axis=None (nonsense: grams and millimetres mixed), mean z of each column:",
       st.zscore(X_measures).mean(axis=0).round(2))
-run_stats_tests("test_variance_ or test_std_ or test_percentile_ or test_zscore_", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_variance_ or test_std_ or test_percentile_ or test_zscore_", impl="ref")''',
        record=r'''wb.record("2.15a", st.variance(flipper), decimals=1, mistakes={"ddof = 0 par défaut : divise par n, pas par n − 1": st.variance(flipper, ddof=1),
                                                                  "c'est l'écart-type : on demande la variance": st.std(flipper)})
 wb.record("2.15b", st.std(mass, ddof=1), decimals=1, mistakes={"ddof = 1 : divise par n − 1, pas par n": st.std(mass),
@@ -599,7 +584,7 @@ La vérification compare ton histogramme à `np.histogram` sur les nageoires (20
     ax.stairs(counts_16, edges_16, fill=True, alpha=0.6)
     ax.set(xlabel="flipper_length_mm", ylabel="number of penguins", title="Your histogram of the 342 flippers (20 bins)")
     plt.show()
-    run_stats_tests("test_histogram_")''',
+    run_pytest_group(TEST_STATS, "test_histogram_")''',
        solution=r'''st = mylearn.stats
 counts_16, edges_16 = st.histogram(flipper, bins=20)
 print(counts_16, edges_16.round(1))
@@ -610,7 +595,7 @@ fig, ax = plt.subplots(figsize=(8, 3.5))
 ax.stairs(counts_16, edges_16, fill=True, alpha=0.6)
 ax.set(xlabel="flipper_length_mm", ylabel="number of penguins", title="Histogram of the 342 flippers (20 bins)")
 plt.show()
-run_stats_tests("test_histogram_", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_histogram_", impl="ref")''',
        after=[("md", "**Combien d'intervalles ?** La cellule suivante trace l'histogramme des nageoires avec **ton** "
                      "`histogram`, pour 4, 20 et 100 intervalles."),
               ("code", r'''with wb.attempt("2.16"):
@@ -902,7 +887,7 @@ La vérification tire 10 000 voitures dans la casse de 2.2 (`P_CARS`) avec la gr
     ax.set_xticks(positions_19, CAR_TYPES)
     ax.legend()
     plt.show()
-    run_stats_tests("test_sample_categorical_")''',
+    run_pytest_group(TEST_STATS, "test_sample_categorical_")''',
        solution=r'''st = mylearn.stats
 cars_19 = st.sample_categorical(P_CARS, size=10_000, rng=np.random.default_rng(0))
 freq_19 = np.bincount(cars_19, minlength=len(P_CARS)) / len(cars_19)
@@ -915,7 +900,7 @@ ax.bar(positions_19 + 0.2, freq_19, width=0.4, label="frequency, 10 000 draws")
 ax.set_xticks(positions_19, CAR_TYPES)
 ax.legend()
 plt.show()
-run_stats_tests("test_sample_categorical_", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_sample_categorical_", impl="ref")''',
        note="Sur 10 000 tirages, les fréquences s'écartent des probabilités de quelques dixièmes de point (0,2 "
             "point au plus ici) : l'écart typique vaut $\\sqrt{p(1 - p)/n}$, environ 0,45 point pour $p = 0{,}28$. "
             "`np.searchsorted` trouve le segment de chaque `u` par dichotomie, en $\\log_2 K$ comparaisons pour $K$ "
@@ -1027,7 +1012,7 @@ def mean_share_distinct(n_resamples, n, rng):
     wb.check("2.21b", len(set(drawn_21)))
     wb.check("2.21c", "".join(st.sample(LETTERS, 8, replace=False, rng=np.random.default_rng(1))))
     wb.check("2.21d", error_name(st.sample, LETTERS, 10, replace=False))
-    run_stats_tests("test_sample_ and not categorical")
+    run_pytest_group(TEST_STATS, "test_sample_ and not categorical")
 with wb.attempt("2.21"):
     batches_21 = [np.asarray(batch) for batch in epoch_minibatches(10, 4, np.random.default_rng(0))]
     verdict("2.21", sorted(np.concatenate(batches_21).tolist()) == list(range(10))
@@ -1059,7 +1044,7 @@ print("10 draws without replacement among 8:", error_name(st.sample, LETTERS, 10
 batches_21 = epoch_minibatches(10, 4, np.random.default_rng(0))
 share_21 = mean_share_distinct(200, 1000, np.random.default_rng(0))
 print("mini-batches:", [batch.tolist() for batch in batches_21], "· mean share of distinct elements:", share_21)
-run_stats_tests("test_sample_ and not categorical", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_sample_ and not categorical", impl="ref")''',
        record=r'''wb.record("2.21a", "".join(drawn_21))
 wb.record("2.21b", len(set(drawn_21)), mistakes={"compte les lettres DIFFÉRENTES, pas les tirages": 8})
 wb.record("2.21c", "".join(st.sample(LETTERS, 8, replace=False, rng=np.random.default_rng(1))),
@@ -1151,7 +1136,7 @@ La vérification trace ensuite l'histogramme des 1 000 moyennes, avec la moyenne
     boot_22 = st.bootstrap_distribution(chinstrap_mass, rng=np.random.default_rng(0))
     wb.check("2.22e", st.std(boot_22))
     plot_bootstrap(boot_22, st.mean(chinstrap_mass), ci_22, "1 000 bootstrap means of the Chinstrap mass", "mean mass (g)")
-    run_stats_tests("test_bootstrap_")''',
+    run_pytest_group(TEST_STATS, "test_bootstrap_")''',
        solution=r'''st = mylearn.stats
 ci_22 = st.bootstrap_ci(chinstrap_mass, rng=np.random.default_rng(0))
 boot_22 = st.bootstrap_distribution(chinstrap_mass, rng=np.random.default_rng(0))
@@ -1161,7 +1146,7 @@ print("95 % interval of the median:", st.bootstrap_ci(chinstrap_mass, np.median,
 print("standard error:", st.std(boot_22), "· classical formula s / sqrt(n):",
       st.std(chinstrap_mass, ddof=1) / np.sqrt(len(chinstrap_mass)))
 plot_bootstrap(boot_22, st.mean(chinstrap_mass), ci_22, "1 000 bootstrap means of the Chinstrap mass", "mean mass (g)")
-run_stats_tests("test_bootstrap_", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_bootstrap_", impl="ref")''',
        record=r'''wb.record("2.22a", st.mean(chinstrap_mass), decimals=1)
 wb.record("2.22b", ci_22, decimals=1, mistakes={"c'est l'intervalle à 80 % : confidence vaut 0,95 par défaut": st.bootstrap_ci(chinstrap_mass, confidence=0.8, rng=np.random.default_rng(0)),
                                                 "pour 95 %, coupe 2,5 % de CHAQUE côté : les percentiles 2,5 et 97,5 (pas 5 et 95)": st.bootstrap_ci(chinstrap_mass, confidence=0.9, rng=np.random.default_rng(0))})
@@ -1552,7 +1537,7 @@ La vérification trace les deux nuages de points de b et de d, puis lance les te
     axes[1].scatter(bill_length, bill_depth, s=10)
     axes[1].set(xlabel="bill_length_mm", ylabel="bill_depth_mm", title=f"r = {st.correlation(bill_length, bill_depth):.3f}")
     plt.show()
-    run_stats_tests("(test_covariance_ or test_correlation_) and not matrix")''',
+    run_pytest_group(TEST_STATS, "(test_covariance_ or test_correlation_) and not matrix")''',
        solution=r'''st = mylearn.stats
 print("covariance:", st.covariance(flipper, mass), "mm·g · correlation:", st.correlation(flipper, mass))
 print("in cm and kg: covariance", st.covariance(flipper / 10, mass / 1000), "· correlation",
@@ -1564,7 +1549,7 @@ axes[0].set(xlabel="flipper_length_mm", ylabel="body_mass_g", title=f"r = {st.co
 axes[1].scatter(bill_length, bill_depth, s=10)
 axes[1].set(xlabel="bill_length_mm", ylabel="bill_depth_mm", title=f"r = {st.correlation(bill_length, bill_depth):.3f}")
 plt.show()
-run_stats_tests("(test_covariance_ or test_correlation_) and not matrix", impl="ref")''',
+run_pytest_group(TEST_STATS, "(test_covariance_ or test_correlation_) and not matrix", impl="ref")''',
        record=r'''wb.record("2.26a", st.covariance(flipper, mass), decimals=1, mistakes={"ddof = 0 par défaut : divise par n, pas par n − 1": st.covariance(flipper, mass, ddof=1)})
 wb.record("2.26b", st.correlation(flipper, mass), decimals=3, mistakes={"garde le même ddof pour la covariance et pour les écarts-types": st.covariance(flipper, mass, ddof=1) / (st.std(flipper) * st.std(mass))})
 wb.record("2.26c", st.covariance(flipper / 10, mass / 1000), decimals=3,
@@ -1651,7 +1636,7 @@ Ensuite, une question sur les espèces.""",
     R_28 = st.correlation_matrix(X_measures)
     print(pd.DataFrame(R_28, index=MEASURES, columns=MEASURES).round(2))
     wb.check("2.28a", R_28, computed=True)
-    run_stats_tests("test_covariance_matrix_ or test_correlation_matrix_")
+    run_pytest_group(TEST_STATS, "test_covariance_matrix_ or test_correlation_matrix_")
 wb.check("2.28b", most_negative.replace(" ", "").split(",") if isinstance(most_negative, str) else most_negative)''',
        solution=r'''st = mylearn.stats
 C_28 = st.covariance_matrix(X_measures)
@@ -1661,7 +1646,7 @@ print(pd.DataFrame(R_28, index=MEASURES, columns=MEASURES).round(3))
 j, k = np.unravel_index(np.argmin(R_28), R_28.shape)
 most_negative = [MEASURES[j], MEASURES[k]]
 print("most negative pair:", most_negative)
-run_stats_tests("test_covariance_matrix_ or test_correlation_matrix_", impl="ref")''',
+run_pytest_group(TEST_STATS, "test_covariance_matrix_ or test_correlation_matrix_", impl="ref")''',
        record=r'''wb.record("2.28a", R_28, decimals=5)   # 4 decimals: two coefficients near a rounding limit
 wb.record("2.28b", set(most_negative), mistakes={"c'est la paire la plus liée en valeur absolue ; on demande la plus NÉGATIVE (le coefficient le plus bas)": {"flipper_length_mm", "body_mass_g"}})''',
        after=[("md", "**Et dans chaque espèce ?** En 2.26 d, la corrélation entre la longueur et l'épaisseur du bec est "
