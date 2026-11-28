@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2033 exercices** · **≈ 821 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2033 exercices** · **≈ 812 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -63,7 +63,7 @@
 | [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 20 h | 2 | `conv` |
 | [22](#ch-22) | Réseaux récurrents (RNN, LSTM, GRU) | V2 ch. 22 | 49 | 18 h | 2 | `rnn`, `sequences` |
 | [23](#ch-23) | PyTorch en pratique 1 : du dataset au modèle sauvegardé | V2 ch. 23 | 50 | 16 h | 2 | — |
-| [24](#ch-24) | PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | V2 ch. 24 | 51 | 29 h | 2 | — |
+| [24](#ch-24) | PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | V2 ch. 24 | 51 | 20 h | 2 | — |
 | [CP5](#ch-cp5) | Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | — | 14 | 13 h |  | — |
 | [25](#ch-25) | Autoencodeurs et VAE | V2 ch. 25 | 59 | 29 h | 2 | `vae` |
 | [26](#ch-26) | Apprentissage par renforcement | V2 ch. 26 | 58 | 32 h | 2 | `rl` |
@@ -92,20 +92,20 @@
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
 | IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **248** | 91 h |
-| V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **216** | 97 h |
+| V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **216** | 88 h |
 | VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 125 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2033** | **821 h** |
+| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2033** | **812 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2033 | 651 h | 821 h | 100 % |
-| Rapide | 1314 | 321 h | 490 h | 60 % |
-| Maths | 816 | 306 h | 476 h | 58 % |
-| Code | 894 | 454 h | 643 h | 78 % |
+| Complet | 2033 | 650 h | 812 h | 100 % |
+| Rapide | 1313 | 320 h | 484 h | 60 % |
+| Maths | 816 | 306 h | 469 h | 58 % |
+| Code | 894 | 452 h | 634 h | 78 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -307,25 +307,25 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 41–43 | 12 juil. 2027 → 1 août 2027 | 21 · Réseaux convolutifs (CNN) | 20 h |
 | 43–44 | 26 juil. 2027 → 8 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 18 h |
 | 44–46 | 2 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
-| 46–49 | 16 août 2027 → 12 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 29 h |
-| 49–50 | 6 sept. 2027 → 19 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 50–53 | 13 sept. 2027 → 10 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 53–56 | 4 oct. 2027 → 31 oct. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 56–58 | 25 oct. 2027 → 14 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
+| 46–48 | 16 août 2027 → 5 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 20 h |
+| 48–49 | 30 août 2027 → 12 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 49–52 | 6 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
+| 52–55 | 27 sept. 2027 → 24 oct. 2027 | 26 · Apprentissage par renforcement | 32 h |
+| 55–58 | 18 oct. 2027 → 14 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
 | 58–60 | 8 nov. 2027 → 28 nov. 2027 | 28 · Applications créatives | 20 h |
-| 60–61 | 22 nov. 2027 → 5 déc. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 61–63 | 29 nov. 2027 → 19 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 63–65 | 13 déc. 2027 → 2 janv. 2028 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 65–66 | 27 déc. 2027 → 9 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 66–69 | 3 janv. 2028 → 30 janv. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 73–75 | 21 févr. 2028 → 12 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 75–76 | 6 mars 2028 → 19 mars 2028 | B7 · Du notebook à la production | 18 h |
-| 76–79 | 13 mars 2028 → 9 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 79–83 | 3 avr. 2028 → 7 mai 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 60 | 22 nov. 2027 → 28 nov. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
+| 60–62 | 22 nov. 2027 → 12 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 62–64 | 6 déc. 2027 → 26 déc. 2027 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
+| 64–65 | 20 déc. 2027 → 2 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
+| 65–68 | 27 déc. 2027 → 23 janv. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 68–70 | 17 janv. 2028 → 6 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
+| 72–74 | 14 févr. 2028 → 5 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
+| 74–76 | 28 févr. 2028 → 19 mars 2028 | B7 · Du notebook à la production | 18 h |
+| 76–78 | 13 mars 2028 → 2 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
+| 78–82 | 27 mars 2028 → 30 avr. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 83 (7 mai 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 82 (30 avr. 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -3699,7 +3699,7 @@ Un réseau récurrent lit une séquence pas à pas en gardant un état qui résu
 | 22.16 | 🔨 | lstm_cell_forward et lstm_forward (portes i, f, g, o) | ★★★ | 45 | synth | 03 | 22.15, 22.4 | MC | pytest |
 | 22.17 | 🔨 | gru_cell_forward (portes r, z, n) | ★★ | 25 | synth | 03 | 22.16 | C | pytest |
 | 22.18 | 🛠️ | Benchmark : ta cellule NumPy contre nn.LSTM | ★★ | 20 | synth | 03 | 22.16 | C | manual |
-| 22.19 | 🔬 | Mesurer la disparition du gradient : RNN tanh contre LSTM | ★★ | 30 | synth | 03 | 22.15, 22.6, 20 | MC | manual |
+| 22.19 | 🔬 | Mesurer la disparition du gradient : RNN tanh contre LSTM | ★★ | 30 | synth | 03 | 22.15, 22.6, 20 | MC | wb.check |
 | 22.20 | 🔨 | temperature_softmax et sample_from_logits | ★★ | 25 | Holmes | 03 | 22.5 | RC | pytest |
 | 22.21 | 🐛 | Série temporelle piégée : fuite, mélange et batch_first | ★★ | 25 | taches solaires | 03 | 22.13, 8, 12 | RC | manual |
 | 22.22 | 📦 | RNN profonds et bidirectionnels : formes de output et h_n | ★★ | 25 | synth | 03 | 22.15 | RC | wb.check |
@@ -3883,7 +3883,7 @@ Traduction Keras → PyTorch : chaque section du livre a son équivalent PyTorch
 | **Livre** | vol. 2, ch. 24 « Keras Part 2 », p. 1209-1379 |
 | **Dossier** | `chapitres/ch24_pytorch_2/` |
 | **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 1 · 📦 12 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **29 h** (lecture 8,2 h, exercices 20 h, 25 flashcards 0,8 h) |
+| **Temps d'étude** | **20 h** (lecture 1,2 h, exercices 19 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 23, 21, 17 |
 | **Compétence 🛠️** | Tenir un journal d'expériences reproductible (hyperparamètres, métriques, durée, graine, commit) |
@@ -3903,7 +3903,7 @@ Suite pratique du ch. 23 : améliorer un modèle, chercher ses hyperparamètres,
 
 **Sections du livre couvertes** : 38 sections et sous-sections, toutes couvertes (§24.1 à §24.6 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 6,3 h) : 26 sections sur 38 ; sections laissées de côté : §24.1, §24.4.5, §24.4.7, §24.5, §24.5.1, §24.5.2, §24.5.3, §24.5.4, §24.5.5, §24.5.7, §24.5.9, §24.5.11.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : 26 sections sur 38 ; sections laissées de côté : §24.1, §24.4.5, §24.4.7, §24.5, §24.5.1, §24.5.2, §24.5.3, §24.5.4, §24.5.5, §24.5.7, §24.5.9, §24.5.11.
 
 **Notions enseignées** : démarche expérimentale et journal d'expériences ; dropout et max-norm en PyTorch ; estimateur scikit-learn autour d'un réseau PyTorch ; validation croisée et recherche d'hyperparamètres ; nn.Conv2d, nn.MaxPool2d, nn.BatchNorm2d ; torchvision.transforms.v2 ; Dataset généré à la volée ; LSTM pour séries (fenêtres, scaler, RMSE) ; sorties de nn.LSTM et état porté ; génération de texte par caractère et par mot ; forward() avec branches et bloc résiduel ; précision mixte et torch.compile
 
@@ -3929,21 +3929,21 @@ Suite pratique du ch. 23 : améliorer un modèle, chercher ses hyperparamètres,
 | 24.R2 | 🔁 | Taille de sortie d'une convolution à padding 'same' et stride 2 | ★ | 5 | — | 02 | 21 | RM | wb.check |
 | 24.R3 | 🔁 | Ce que change la division des logits avant le softmax | ★ | 5 | — | 02 | 17 | R | wb.check |
 | 24.1 | ✏️ | Le coût d'une grille (27 hyperparamètres, 54 entraînements) contre une recherche aléatoire : probabilité de tomber dans les 5 % meilleurs réglages en n essais | ★ | 10 | — | 02 | 15 | RM | wb.check |
-| 24.2 | ✏️ | Formes et paramètres du CNN à pooling du livre | ★★ | 20 | MNIST | 02 | 21 | RM | wb.check |
+| 24.2 | ✏️ | Formes et paramètres d'un CNN à pooling | ★★ | 20 | MNIST | 02 | 21 | RM | wb.check |
 | 24.3 | ✏️ | Stride ou pooling : compter les multiplications | ★★ | 20 | MNIST | 02 | 24.2 | M | wb.check |
 | 24.4 | ✏️ | Ce que renvoie nn.LSTM : output, h_n et c_n | ★★ | 15 | — | 02 | 22 | RM | wb.check |
 | 24.5 | ✏️ | Fenêtres, pas d'optimisation et durée : de 200 à 20 000 points | ★ | 10 | synth | 02 | 22 | M | wb.check |
-| 24.6 | ∂ | Dropout inversé et max-norm : espérance et projection | ★★ | 25 | — | 02 | 20 | M | manual |
+| 24.6 | ∂ | Dropout inversé et max-norm : espérance et projection | ★★ | 15 | — | 02 | 20 | M | manual |
 | 24.7 | 🧮 | Fermi : le budget d'une recherche d'hyperparamètres sur CPU, sur GPU et en précision mixte | ★★ | 20 | — | 02 | 24.1 | RM | wb.check |
 | 24.8 | 🗣️ | L'augmentation de données en cinq lignes | ★ | 10 | — | 02 | — | R | manual |
 | 24.9 | ⚖️ | Une seule graine suffit-elle ? Reproductibilité et honnêteté des comparaisons d'hyperparamètres | ★★ | 20 | — | 02 | 24.1 | R | manual |
 | 24.10 | 📄 | Lire He et coll. (2016) : les réseaux résiduels | ★★★ | 45 | CIFAR-10 | 02 | 21 | M | manual |
 | 24.11 | 🔬 | Changer un seul hyperparamètre : la taille de batch | ★★ | 30 | Fashion-MNIST | 03 | 23 | RC | manual |
 | 24.12 | 🔮 | Prédire le classement de quatre MLP (784, 784 + 784, 64, 32 + 32) | ★★ | 25 | Fashion-MNIST | 03 | 24.11 | RC | wb.check |
-| 24.13 | 📦 | Dropout, max-norm et learning rate trop grand | ★★ | 30 | Fashion-MNIST | 03 | 24.12, 24.6 | RC | manual |
-| 24.14 | 📈 | Pourquoi la validation dépasse le train avec dropout | ★ | 10 | Fashion-MNIST | 03 | 24.13 | RC | wb.check |
+| 24.13 | 📦 | Dropout, max-norm et learning rate trop grand (facultatif) | ★★ | 30 | Fashion-MNIST | 03 | 24.12, 24.6 | C | manual |
+| 24.14 | 📈 | Pourquoi la validation dépasse le train avec dropout | ★ | 10 | Fashion-MNIST | 03 | 24.12 | RC | wb.check |
 | 24.15 | 🛠️ | Journal d'expériences : un run, une ligne | ★★ | 20 | Fashion-MNIST | 03 | 24.11 | C | manual |
-| 24.16 | 📦 | Un réseau PyTorch déguisé en estimateur scikit-learn | ★★★ | 50 | Fashion-MNIST | 03 | 15, 24.13 | RC | manual |
+| 24.16 | 📦 | Un réseau PyTorch déguisé en estimateur scikit-learn | ★★★ | 50 | Fashion-MNIST | 03 | 15, 24.12 | RC | manual |
 | 24.17 | 📦 | Validation croisée stratifiée avec normalisation dans un Pipeline | ★★ | 25 | Fashion-MNIST | 03 | 24.16, 8 | RC | manual |
 | 24.18 | 📦 | Grille, hasard, puis zoom : chercher les hyperparamètres 🚀 | ★★★ | 45 | Fashion-MNIST | 03 | 24.17, 24.1 | RC | manual |
 | 24.19 | 🐛 | Un CNN traduit du Keras qui refuse de tourner | ★★ | 25 | CIFAR-10 | 03 | 21, 24.2 | RMC | manual |
@@ -3951,12 +3951,12 @@ Suite pratique du ch. 23 : améliorer un modèle, chercher ses hyperparamètres,
 | 24.21 | 🔬 | Batchnorm, dropout ou les deux : accuracy et écart entre train et validation d'un CNN 🚀 | ★★★ | 40 | CIFAR-10 | 03 | 24.20, 24.3 | C | wb.check |
 | 24.22 | 🔮 | Prédire l'accuracy d'un CNN sur des images retournées, décalées, tournées ou en gris | ★ | 10 | CIFAR-10 | 03 | 24.20 | RMC | wb.check |
 | 24.23 | 📦 | Augmentation de données avec torchvision.transforms.v2 🚀 | ★★★ | 45 | CIFAR-10 | 03 | 24.22 | RMC | wb.check |
-| 24.24 | 📦 | Des images synthétiques générées à la volée | ★★ | 30 | synth | 03 | 24.20 | C | manual |
+| 24.24 | 📦 | Des images synthétiques générées à la volée (facultatif) | ★★ | 30 | synth | 03 | 24.20 | C | manual |
 | 24.25 | 📦 | Sommes de sinus et LSTM minuscule : fenêtres, scaler, RMSE | ★★★ | 45 | synth | 03 | 22, 24.5 | C | manual |
 | 24.26 | 🔬 | Fenêtre, profondeur ou données : qu'est-ce qui aide vraiment ? | ★★★ | 45 | synth | 03 | 24.25 | C | manual |
 | 24.27 | 📦 | Séquences retournées, état porté entre batches, couche par pas de temps | ★★★ | 40 | taches solaires | 03 | 24.25, 24.4 | C | wb.check |
 | 24.28 | 📦 | Au-delà de nn.Sequential : branches, addition, couches partagées, gel | ★★★ | 45 | CIFAR-10 | 03 | 24.20 | RC | wb.check |
-| 24.29 | 📦 | Précision mixte et torch.compile : mesurer avant de croire | ★★ | 25 | CIFAR-10 | 03 | 24.20 | C | manual |
+| 24.29 | 📦 | Précision mixte et torch.compile : mesurer avant de croire (facultatif) | ★★ | 25 | CIFAR-10 | 03 | 24.20 | C | manual |
 | 24.30 | 📦 | Générer du texte : embeddings, séquences décalées, mots contre caractères 🚀 | ★★★★ | 100 | Holmes | 03 | 22, 24.27 | C | wb.check |
 | 24.31 | 🏆 | Défi CIFAR-10 frugal : au moins 80 % de test accuracy avec moins de 100 000 paramètres 🚀 | ★★★★ | 180 | CIFAR-10 | 03 | 24.23, 24.28 | C | manual |
 | 24.E1 | 💼 | Comment organises-tu une recherche d'hyperparamètres avec un budget limité ? | ★★ | 10 | — | 02 | — | R | manual |
