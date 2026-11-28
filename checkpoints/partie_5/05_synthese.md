@@ -64,7 +64,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 18 | Cross-entropy sur les logits | `F.cross_entropy(logits, y)`, `y` des indices de classe (`int64`) | jamais de softmax avant ; `ln K` au départ pour $K$ classes équilibrées | 23 | |
 | 19 | Mises à jour | $\lceil n / B \rceil$ par epoch ; FLOP d'une epoch $\approx 6\,P\,N$ | 2 pour la passe avant, 4 pour la passe arrière, par paramètre et par exemple | 23 | |
 | 20 | Early stopping | arrêter après `patience` epochs sans progrès **strict** de la loss de validation, recharger le meilleur `state_dict` | la loss de validation est une moyenne **par exemple** ; les poids gardés sont ceux de la meilleure epoch, pas de la dernière | 23 | |
-| 21 | Dropout et max-norm | $\mathbb{E}\left[\frac{m\,x}{1 - p}\right] = x$ ; max-norm : $\mathbf{w} \leftarrow \mathbf{w} \min\!\left(1, \frac{c}{\lVert \mathbf{w} \rVert}\right)$ | avec dropout, la loss d'entraînement mesurée pendant l'epoch dépasse souvent celle de validation | 24 | |
+| 21 | Dropout inversé (et bloc résiduel) | $\mathbb{E}\left[\frac{m\,x}{1 - p}\right] = x$ ; $y = F(x) + x$, $\partial y / \partial x = \partial F / \partial x + I$ | avec dropout, la loss d'entraînement mesurée pendant l'epoch dépasse souvent celle de validation ; le raccourci garde le gradient (la max-norm, repliée au ch. 24, ne sert plus qu'à lire les articles de 2014) | 24 | |
 | 22 | Comparer deux réglages | moyenne $\pm$ écart-type sur plusieurs graines, même découpage, test ouvert une fois | un écart plus petit que la variabilité d'une graine à l'autre n'est pas établi | 24 | |
 
 ## 3. Diagnostiquer : formes, courbes et comparaisons

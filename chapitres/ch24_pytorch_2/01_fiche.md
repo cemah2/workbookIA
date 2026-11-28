@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | **Livre** | vol. 2, ch. 24 « Keras Part 2 », p. 1209-1379 (§24.1 à §24.6) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 21 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 19 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 9,4 h |
+| **Temps total estimé** | ≈ 20,5 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 18,5 h, 18 flashcards ≈ 0,6 h ; lecture d'origine facultative (annexe en fin de fiche) ; parcours rapide ≈ 10,8 h |
 | **Prérequis** | ch. 8 et 15 (validation croisée, `Pipeline`, `GridSearchCV`) · ch. 12 (`MinMaxScaler`) · ch. 20 (dropout, batchnorm) · ch. 21 et 22 (convolution, LSTM) · ch. 23 (`fit()`) |
 | **mylearn** | aucun nouveau module : le notebook réutilise `mylearn.sequences` (ch. 22) et `MinMaxScaler` (ch. 12) |
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de « mon réseau tourne » à « je sais l'améliorer, le régler et le construire pour des images ou des séquences ». **Temps :** ≈ 21 h ; parcours rapide ≈ 9,4 h.
+**Objectif en une phrase :** passer de « mon réseau tourne » à « je sais l'améliorer, le régler et le construire pour des images ou des séquences ». **Temps :** ≈ 20,5 h ; parcours rapide ≈ 10,8 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche (2 minutes, rien à écrire).
 2. ☐ **Lis** §24.1 à §24.2.7 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q3, rappel R1 → **notebook** partie A (la manipulation « bruit du gradient » avant 24.11).
@@ -337,7 +337,7 @@ Les opérations utilitaires d'un réseau d'images sont des modules (et des fonct
 
 ### 24.4.2 · Préparer les données pour un CNN ⏩
 
-Un MLP voit chaque image comme une ligne de 784 nombres, et perd la notion de voisinage vertical entre pixels. Un CNN garde l'image en volume. En PyTorch, un mini-batch a la forme $(N, C, H, W)$ : 1 canal pour Fashion-MNIST, 3 pour une image en couleur, une dizaine pour une image satellite. Les 50 000 images de CIFAR-10 forment un tenseur $(50\,000, 3, 32, 32)$. Pour passer d'un tableau NHWC (le format de `wb.datasets.load_cifar10` et des images PIL) à NCHW, c'est `permute(0, 3, 1, 2)`, jamais un `reshape` : revois l'animation `reshape` contre `permute` du ch. 23 (§23.5.1, `chapitres/ch23_pytorch_1/figures/anim_reshape_permute.gif`), c'est le piège du 🐛 24.19.
+Un MLP voit chaque image comme une ligne de 784 nombres, et perd la notion de voisinage vertical entre pixels. Un CNN garde l'image en volume. En PyTorch, un mini-batch a la forme $(N, C, H, W)$ : 1 canal pour Fashion-MNIST, 3 pour une image en couleur, une dizaine pour une image satellite. Les 50 000 images de CIFAR-10 forment un tenseur $(50\,000, 3, 32, 32)$. Pour passer d'un tableau NHWC (le format de `wb.datasets.load_cifar10` et des images PIL) à NCHW, c'est `permute(0, 3, 1, 2)`, jamais un `reshape` : revois l'animation `reshape` contre `permute` du ch. 23 (§23.5.1, [`anim_reshape_permute.gif`](../ch23_pytorch_1/figures/anim_reshape_permute.gif)), c'est le piège du 🐛 24.19.
 
 On **standardise par canal**, avec la moyenne et l'écart-type de chaque canal calculés sur le train (CIFAR-10 : environ 0,49, 0,48 et 0,45 pour R, V et B, après division par 255). Avec `torchvision.transforms.v2`, la préparation d'une image est une suite de transformations, appliquée par le `Dataset` à chaque image :
 
@@ -390,7 +390,7 @@ Trois points demandent de l'attention :
 
 ### 24.4.4 · Des CNN pour classer des images ⏩
 
-Une série classique de CNN sur MNIST (2017, CPU) résume ce qu'on gagne et ce qu'on paie : deux convolutions suivies chacune d'un max pooling montent à 99,4 % ; remplacer chaque pooling par un **stride de 2** donne 99,1 % en **un quart du temps** (36 s par epoch au lieu de 147). Trois leçons : un réseau plus profond, avec du dropout, surapprend moins ; réduire la taille de l'image au fil du réseau (pooling ou stride) aide chaque couche à voir de plus grandes zones ; et le stride fait presque aussi bien que le pooling pour bien moins de calculs, puisque chaque convolution n'est calculée qu'à une position sur quatre (revois la figure `stride_pooling.png` du ch. 21, §21.4.2). Le ✏️ 24.3 compare ce gain de calcul aux durées mesurées, et le ✏️ 24.2 refait le compte des valeurs qui arrivent aux couches denses.
+Une série classique de CNN sur MNIST (2017, CPU) résume ce qu'on gagne et ce qu'on paie : deux convolutions suivies chacune d'un max pooling montent à 99,4 % ; remplacer chaque pooling par un **stride de 2** donne 99,1 % en **un quart du temps** (36 s par epoch au lieu de 147). Trois leçons : un réseau plus profond, avec du dropout, surapprend moins ; réduire la taille de l'image au fil du réseau (pooling ou stride) aide chaque couche à voir de plus grandes zones ; et le stride fait presque aussi bien que le pooling pour bien moins de calculs, puisque chaque convolution n'est calculée qu'à une position sur quatre (revois la figure [`stride_pooling.png`](../ch21_cnn/figures/stride_pooling.png) du ch. 21, §21.4.2). Le ✏️ 24.3 compare ce gain de calcul aux durées mesurées, et le ✏️ 24.2 refait le compte des valeurs qui arrivent aux couches denses.
 
 La batchnorm se place **entre la convolution et l'activation** ; la convolution s'écrit donc sans activation, et sans biais :
 

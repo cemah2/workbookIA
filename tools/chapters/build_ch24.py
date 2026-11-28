@@ -4093,7 +4093,8 @@ _OLD_31 = '''    if count_31 >= MAX_PARAMS_31:
         print(f"❌ Ex 24.31 : {count_31} paramètres : il en faut moins de {MAX_PARAMS_31}.")
     elif val_31 < GOAL_31:
         print(f"❌ Ex 24.31 : sur la validation, il faut au moins {fr(100 * GOAL_31, 0)} % avant de révéler le test.")'''
-_NEW_31 = '''    layers_31 = {name: sum(p.numel() for p in child.parameters()) for name, child in model_31.named_children()}
+_NEW_31 = '''    layers_31 = {f"{name} {type(child).__name__}": sum(p.numel() for p in child.parameters())
+                 for name, child in model_31.named_children()}   # where the parameters are
     if count_31 >= MAX_PARAMS_31:
         challenge_report("24.31", "nombre de paramètres", count_31, MAX_PARAMS_31 - 1, higher_is_better=False,
                          digits=0, params=layers_31,
