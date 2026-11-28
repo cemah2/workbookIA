@@ -8618,7 +8618,7 @@
       "kind": "array",
       "mistakes": {
         "665c7622d8f27f2f4ca8738de7ee7e5fa5c3195aeed586d73a507bee7ab78203": "vérité en LIGNES, prédiction en COLONNES : ta matrice est transposée",
-        "90bedf15336ca1e45547d91559caab5a189db126419177fd8610491185835b07": "c'est la disposition du livre (TP en haut à gauche) ; scikit-learn trie les labels, 0 puis 1, donc la ligne de la vérité 0 vient d'abord"
+        "90bedf15336ca1e45547d91559caab5a189db126419177fd8610491185835b07": "c'est l'autre disposition (TP en haut à gauche) ; scikit-learn trie les labels, 0 puis 1, donc la ligne de la vérité 0 vient d'abord"
       },
       "shape": [
         2,
@@ -9216,7 +9216,7 @@
       "magnitude": -1,
       "mistakes": {
         "3616b16a699deccaec94873261b3f845555258e30f8ec3805a4d11fea76bed3b": "c'est la NPV : la spécificité divise TN par le nombre de personnes SAINES, TN + FP",
-        "753ae20b437f092a8186b1c5642accf1024c33911a28d529a9f71dcfb60ccfd6": "ce test n'est pas celui de la partie 1 : calcule TN / (TN + FP) avec les comptages du livre",
+        "753ae20b437f092a8186b1c5642accf1024c33911a28d529a9f71dcfb60ccfd6": "ce test n'est pas celui de la partie 1 : calcule TN / (TN + FP) avec les comptages de la partie 2",
         "84f0346053479792ca227dbd50472befcb731298588071fb6149bf3c86aaa5da": "tu as divisé TN par toute la ville : la spécificité divise par les personnes SAINES, TN + FP"
       },
       "sign": 1,
