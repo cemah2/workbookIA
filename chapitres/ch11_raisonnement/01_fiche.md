@@ -415,7 +415,7 @@ Cette annexe est facultative ; ses exercices aussi (quiz Q7, Q8, Q11, Q12, ✏�
 
 *À regarder : en (b), la seule région de S qui reste possible est dans P ; en (c), le point violet est un S hors de P que les prémisses n'interdisent pas.*
 
-### 11.4.1 · Les sophismes syllogistiques
+### Logique 1 (§11.4.1) · Les sophismes syllogistiques
 
 Un sophisme **formel** est une forme invalide qui a l'air valide. Voici les principales, sur des exemples simples.
 
@@ -434,7 +434,7 @@ Le **syllogisme disjonctif** part d'un « ou » : « le serveur est en panne ou 
 
 **Hume et le problème de l'induction.** David Hume, empiriste (*Enquête sur l'entendement humain*, 1748), range toute connaissance en deux catégories : les **relations d'idées** (mathématiques, logique), certaines mais muettes sur le monde, et les **faits** (*matters of fact*), connus par l'expérience, qui pourraient être autrement. C'est la « fourche de Hume ». Il montre surtout qu'aucun raisonnement ne justifie l'induction : une déduction ne peut pas établir un fait contingent, et un argument tiré de l'expérience (« l'induction a toujours marché ») tourne en rond. Nous généralisons par **habitude**. C'est le **problème de l'induction**, dont le théorème No Free Lunch (§11.2.3) est un cousin mathématique. Kant (*Critique de la raison pure*, 1781) a répondu en défendant des jugements à la fois **synthétiques** (ils disent quelque chose du monde) et **a priori** (connus sans expérience), une troisième catégorie que la fourche ne prévoit pas.
 
-### 11.6.1 · Sherlock Holmes, « maître de la déduction »
+### Logique 2 (§11.6.1) · Sherlock Holmes, « maître de la déduction »
 
 Certaines maximes de Holmes sont bien déductives : « quand on a éliminé l'impossible, ce qui reste, si improbable soit-il, doit être la vérité » (*Le Signe des quatre*, 1890) décrit la réduction du domaine du discours, sous l'hypothèse que la liste des possibles est complète. Mais ses conclusions les plus spectaculaires viennent d'observations : la montre cabossée et rayée dont il conclut que son propriétaire est négligent, ou le visage de Watson dont il suit les pensées. Ce sont des **abductions** : le philosophe Charles S. Peirce a nommé ainsi l'inférence vers **la meilleure explication** d'une observation (« ces rayures s'expliquent le mieux par des pièces et des clés dans la même poche »). Une abduction est plausible, jamais certaine. Le corpus du workbook contient *Les Aventures de Sherlock Holmes* (1892) : une variante de la maxime de l'impossible (« The Beryl Coronet »), un conseil de méthode, « c'est une erreur capitale de bâtir des théories avant d'avoir des données » (« A Scandal in Bohemia »), et tu compteras en 🔨 11.14 combien de fois Holmes « déduit » ou « observe ».
 

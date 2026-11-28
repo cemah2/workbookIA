@@ -611,7 +611,7 @@ a) Le degré 1 ne voit qu'une tendance. Dès que le polynôme suit la forme de l
 </details>
 <details><summary>Indice 3</summary>
 
-a) Le degré 1 ne suit que la tendance de la journée (9.12). Demande-toi jusqu'à quel degré le polynôme a encore trop peu de coefficients pour suivre chaque hésitation des 16 réglages : tant que c'est le cas, la forme qu'il capte compte plus que le bruit qu'il apprend, et il fait mieux que la droite. Ta réponse est le nombre de degrés de cette vallée, sans compter le degré 1 lui-même. b) Le minimum est là où le polynôme suit la forme de la journée sans ses hésitations : relis les trois courbes de 9.12, et demande-toi à partir de quel degré cette forme est suivie. c) Le degré 15 passe par les 16 réglages ; un degré un peu plus petit a-t-il beaucoup plus de liberté ? Pense aux bords de la journée, où aucun réglage du premier jour ne retient le polynôme, et au réglage de 16 h 15 du lendemain.
+a) Le degré 1 ne suit que la tendance de la journée (9.12). Demande-toi jusqu'à quel degré le polynôme a encore trop peu de coefficients pour suivre chaque hésitation des 16 réglages : tant que c'est le cas, la forme qu'il capte compte plus que le bruit qu'il apprend, et il fait mieux que la droite. Ta réponse est la tranche du nombre de degrés de cette vallée, sans compter le degré 1 lui-même. b) Le minimum est là où le polynôme suit la forme de la journée sans ses hésitations : relis les trois courbes de 9.12, et demande-toi à partir de quel degré cette forme est suivie. c) Le degré 15 passe par les 16 réglages ; un degré un peu plus petit a-t-il beaucoup plus de liberté ? Pense aux bords de la journée, où aucun réglage du premier jour ne retient le polynôme, et au réglage de 16 h 15 du lendemain.
 
 </details>
 

@@ -340,7 +340,7 @@ a) $\frac{-10 - (-18)}{12 - (-18)} = \frac{8}{30}$, à arrondir à 3 décimales.
 
 </details>
 
-### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément ✏️ (facultatif)
+### Ex 12.5 — Trois découpes d'un même tableau : échantillon, feature, élément ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -358,7 +358,7 @@ a) Colonne f1 : de 1 à 5, donc $\frac{3 - 1}{5 - 1} = 0{,}5$ ; f2 : de 4 à 8, 
 
 </details>
 
-### Ex 12.34 — Fabriquer des features : lesquelles demandent un fit ? ✏️ (facultatif)
+### Ex 12.34 — Fabriquer des features : lesquelles demandent un fit ? ✏️
 
 <details><summary>Indice 1</summary>
 

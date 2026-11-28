@@ -658,9 +658,11 @@ for degree_13 in range(16):
 for degree_13 in range(16):
     print(f"degree {degree_13:2d}: MSE day 1 {train_13[degree_13]:.2e} · day 2 {day2_13[degree_13]:.2e}")
 count_13 = int(sum(day2_13[d] < day2_13[1] for d in range(16)))
+slice_count_13 = "ABCD"[(count_13 >= 4) + (count_13 >= 8) + (count_13 >= 12)]
 best_13 = int(np.argmin(day2_13))
 slice_13 = "ABCD"[(best_13 >= 3) + (best_13 >= 7) + (best_13 >= 12)]
 first_13 = next(d for d in range(1, 16) if day2_13[d] > day2_13[0])
+slice_first_13 = "ABCD"[(first_13 >= 8) + (first_13 >= 12) + (first_13 >= 14)]
 print("a) degrees with a smaller MSE on day 2 than degree 1:", [d for d in range(16) if day2_13[d] < day2_13[1]],
       "->", count_13)
 print("b) degree of the smallest MSE on day 2:", best_13)
@@ -677,8 +679,8 @@ ax.set(xlabel="degree", ylabel="MSE (log scale)", title="The 16 polynomials: tra
 ax.legend(fontsize=8)
 plt.show()'''
 
-MEASURED_13 = {"prediction_13a": "count_13", "prediction_13b": ("best_13", "slice_13"),
-               "prediction_13c": "first_13"}
+MEASURED_13 = {"prediction_13a": ("count_13", "slice_count_13"), "prediction_13b": ("best_13", "slice_13"),
+               "prediction_13c": ("first_13", "slice_first_13")}
 
 WIDGET_FIT_MD = ("**🎛️ Manipulation (fournie, rien à écrire) : le widget de la partie.** Deux boutons de la même "
                  "capacité : le **degré** du polynôme (1 à 15) et la **pénalité** `alpha` de Ridge (de $10^{-6}$ à "
@@ -878,29 +880,29 @@ wb.record("9.12b", day2_mse_12, decimals=5, mistakes={
        "Ex 9.12 · fiche §9.2.1 et §9.2.2", thread="synthétique (la boutique)", tracks="C", hypothesis=True,
        body=r"""Sur la boutique de 9.12, on va ajuster les polynômes de tous les degrés de 0 (une constante : la moyenne des 16 réglages) à 15 et mesurer, pour chacun, la MSE sur la première journée et celle du lendemain. 9.12 t'a montré trois de ces seize polynômes. Avant tout calcul, esquisse sur papier les deux courbes en fonction du degré ; la fiche (« L'essentiel », point 8) annonce la forme en U de la seconde. Prédis maintenant trois détails :
 
-a) `prediction_13a` : parmi les degrés 0 à 15, **combien** font strictement mieux que le degré 1 le lendemain (une MSE du lendemain plus petite) ? Un entier de 0 à 15 ;
+a) `prediction_13a` : parmi les degrés 0 à 15, **combien** font strictement mieux que le degré 1 le lendemain (une MSE du lendemain plus petite) ? La tranche de ce nombre : `"A"` de 0 à 3 ; `"B"` de 4 à 7 ; `"C"` de 8 à 11 ; `"D"` de 12 à 15 ;
 b) `prediction_13b` : la tranche où tombe le degré de la plus petite MSE du lendemain : `"A"` de 0 à 2 ; `"B"` de 3 à 6 ; `"C"` de 7 à 11 ; `"D"` de 12 à 15 ;
-c) `prediction_13c` : le plus petit degré dont la MSE du lendemain dépasse celle de la constante (degré 0), un entier de 1 à 15.
+c) `prediction_13c` : la tranche du plus petit degré dont la MSE du lendemain dépasse celle de la constante (degré 0) : `"A"` de 1 à 7 ; `"B"` de 8 à 11 ; `"C"` 12 ou 13 ; `"D"` 14 ou 15.
+
+Des tranches plutôt qu'un nombre exact : c'est la forme de la courbe que tu prédis, pas le hasard des deux journées.
 
 Puis exécute l'expérience ; les questions à noter viennent après elle.""",
-       todo=r"""prediction_13a = ...   # a) how many degrees (0 to 15) have a smaller MSE on day 2 than degree 1? (0 to 15)
+       todo=r"""prediction_13a = ...   # a) "A", "B", "C" or "D": the slice of the number of degrees better than degree 1 on day 2
 prediction_13b = ...   # b) "A", "B", "C" or "D": the slice of the degree with the smallest MSE on day 2
-prediction_13c = ...   # c) the smallest degree whose MSE on day 2 is larger than that of the constant (1 to 15)""",
-       solution=r"""prediction_13a, prediction_13b, prediction_13c = 10, "B", 14   # the answers, for the record""",
-       record=r"""wider_13 = {f"le fond de la vallée est plus large que tu ne le pensais ({v} degré(s)) : compte, dans le tableau, "
-            f"tous les degrés dont la MSE du lendemain est sous celle du degré 1": v for v in range(10)}
-narrower_13 = {f"les degrés 12 à 15 suivent les hésitations du premier jour ({v} degré(s), c'est trop) : relis leur "
-               f"MSE du lendemain dans le tableau": v for v in range(12, 16)}
-wb.record("9.13a", prediction_13a, fractional="un nombre de degrés est entier", mistakes={
-    "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui": 11,
-    **wider_13, **narrower_13})
+prediction_13c = ...   # c) "A", "B", "C" or "D": the slice of the first degree worse than the constant on day 2""",
+       solution=r"""prediction_13a, prediction_13b, prediction_13c = "C", "B", "D"   # the answers, for the record""",
+       record=r"""wb.record("9.13a", prediction_13a, mistakes={
+    "le fond de la vallée est plus large que tu ne le pensais : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1": "A",
+    "le fond de la vallée est encore plus large : dès le degré 2, le polynôme suit la forme de la journée, et il le fait longtemps avant de suivre ses hésitations": "B",
+    "les degrés 12 à 15 suivent les hésitations du premier jour : relis leur MSE du lendemain dans le tableau": "D"})
 wb.record("9.13b", prediction_13b, mistakes={
     "les degrés 2 et 3 font presque aussi bien, mais le minimum est un peu plus loin : relis le tableau de l'expérience": "A",
     "au-delà du degré 6, la MSE du lendemain remonte : relis le tableau de l'expérience": "C",
     "les grands degrés suivent les hésitations du premier jour : leur MSE du lendemain est la plus grande": "D"})
-wb.record("9.13c", prediction_13c, fractional="un degré est un nombre entier", mistakes={
-    "au degré 15, la MSE du lendemain dépasse bien celle de la constante, mais un degré plus petit la dépasse déjà : relis le tableau": 15,
-    "aux degrés 12 et 13, la MSE du lendemain (environ 0,011) reste sous celle de la constante (0,030) : relis le tableau": 12})""",
+wb.record("9.13c", prediction_13c, mistakes={
+    "aux degrés 12 et 13, la MSE du lendemain (environ 0,011) reste sous celle de la constante (0,030) : relis le tableau": "C",
+    "jusqu'au degré 11, le polynôme fait mieux que la constante, et même mieux que la droite : relis le tableau": "B",
+    "un polynôme de petit degré suit la forme de la journée : il fait bien mieux que la constante": "A"})""",
        after=[("md", "**Expérience** : exécute la cellule ; elle vérifie tes prédictions et dit ce qu'elle mesure."),
               ("code", guarded(EXPERIMENT_13, ["prediction_13a", "prediction_13b", "prediction_13c"],
                                "⏳ Ex 9.13 : écris d'abord tes trois prédictions, puis relance cette cellule.",
@@ -912,9 +914,9 @@ wb.record("9.13c", prediction_13c, fractional="un degré est un nombre entier", 
               ("md", WIDGET_FIT_MD),
               ("code", guarded(WIDGET_FIT, ["prediction_13a", "prediction_13b", "prediction_13c"],
                                "⏳ Ex 9.13 : la manipulation s'affiche une fois tes trois prédictions écrites."))],
-       note="a) **10** : les degrés 2 à 11 font tous mieux que le degré 1 (0,0084), avec des MSE du lendemain "
+       note="a) **C** (10 degrés) : les degrés 2 à 11 font tous mieux que le degré 1 (0,0084), avec des MSE du lendemain "
             "entre 0,0025 et 0,0036 : le fond de la vallée est large et plat. b) **B** : le minimum est au degré "
-            "4, mais de peu, et le degré exact qui gagne dépend des hésitations de ces deux journées. c) **14** : "
+            "4, mais de peu, et le degré exact qui gagne dépend des hésitations de ces deux journées. c) **D** (le degré 14) : "
             "les degrés 12 et 13 font encore mieux que la constante (0,011 contre 0,030) ; le degré 14 fait cinq "
             "fois pire (0,15), le degré 15 dix fois pire (0,31). La MSE d'entraînement est nulle à partir du degré "
             "15 : avec 16 abscisses distinctes, il faut 16 coefficients pour passer par les 16 points (le degré 14 "

@@ -333,10 +333,9 @@ def test_neuron_forward_single_sample_gives_a_0d_array(pcp):
     w = np.array([1.0, 1.0])
     got = call(pcp.neuron_forward, np.array([1.0, 2.0]), w, b=-1.0, activation=lambda z: z,
                expected="a 0-d array")
-    if not isinstance(got, np.ndarray) or got.ndim != 0:
-        raise AssertionError(f"expected a 0-d NumPy array for a single sample, as the docstring says, got "
-                             f"{type(got).__name__} of shape {np.shape(got)} (np.asarray(...) turns a NumPy "
-                             "scalar such as np.float64(2.0) into a 0-d array)")
+    if np.ndim(got) != 0 or not isinstance(got, (np.ndarray, np.generic)):   # a NumPy scalar is accepted too (VL V3)
+        raise AssertionError(f"expected a single NumPy number for a single sample (a 0-d array, or a NumPy scalar "
+                             f"such as np.float64(2.0)), got {type(got).__name__} of shape {np.shape(got)}")
     assert_close(got, 2.0, msg="one sample [1, 2], w = [1, 1], b = -1: z = 1 + 2 - 1")
     got = call(pcp.neuron_forward, np.array([1.0, 2.0]), w, b=-1.0)
     if np.shape(got) != ():

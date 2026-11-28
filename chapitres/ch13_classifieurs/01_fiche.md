@@ -80,9 +80,9 @@ Comme au ch. 12, $\mathbf{X}$ est la matrice des données d'entraînement, de fo
 9. **Naïve Bayes** applique la règle de Bayes en supposant les features **indépendantes sachant la classe** (c'est ça, « naïf ») ; il calcule en **log-probabilités**, avec un **lissage** pour les comptes nuls, et marche très bien sur les textes.
 10. Aucun classifieur ne gagne partout : on compare plusieurs candidats en **validation croisée**, en pesant l'accuracy, la vitesse, la mémoire et l'**explicabilité**.
 
-![La carte du chapitre : trois classes qui se chevauchent, puis les frontières de cinq classifieurs entraînés sur ces mêmes points : des droites (régression logistique), une frontière qui ondule (kNN), une courbe lisse (SVM RBF), des marches d'escalier (arbre), des courbes douces (Naïve Bayes gaussien)](figures/carte_classifieurs.png)
+![La carte du chapitre : trois classes d'étalements différents qui se chevauchent, puis les frontières de cinq classifieurs entraînés sur ces mêmes points : des droites (régression logistique), une frontière qui ondule (kNN), une courbe lisse (SVM RBF), des marches d'escalier (arbre), des courbes douces (Naïve Bayes gaussien)](figures/carte_classifieurs.png)
 
-*À regarder : les mêmes points, cinq formes de frontières, et des accuracies d'entraînement presque égales ; la forme dit ce qu'un modèle sait représenter, l'accuracy d'entraînement ne dit pas lequel généralise.*
+*À regarder : les mêmes points, cinq formes de frontières, et des accuracies d'entraînement voisines (0,87 à 0,92, la meilleure pour l'arbre) ; la forme dit ce qu'un modèle sait représenter, l'accuracy d'entraînement ne dit pas lequel généralise.*
 
 ## 13.1 · Pourquoi ce chapitre ? ⏩
 
@@ -315,7 +315,7 @@ build(samples, depth):
 
 Chaque question « $x_j \le s$ ? » coupe une région par un hyperplan **parallèle à un axe** : en dimension 2, une droite verticale ou horizontale. Un arbre découpe donc l'espace en **rectangles**, une feuille par rectangle. Une frontière oblique se paie cher : l'arbre l'approche par un **escalier**, d'autant plus fin qu'il est profond.
 
-![Un arbre pousse sur 240 points de part et d'autre d'une frontière diagonale, avec quelques labels inversés : à la racine, les coupes candidates en gris et la meilleure en tirets avec son gain de Gini ; puis un niveau par image, les rectangles s'affinent ; à droite, l'accuracy d'entraînement monte jusqu'à 1 pendant que celle de validation plafonne puis baisse](figures/anim_arbre_pousse.gif)
+![Un arbre pousse sur 240 points de part et d'autre d'une frontière diagonale, avec quelques labels inversés : à la racine, les coupes candidates en gris et la meilleure en tirets avec son gain de Gini ; puis un niveau par image, des rectangles de plus en plus fins ; à droite, l'accuracy d'entraînement monte jusqu'à 1 pendant que celle de validation plafonne puis baisse](figures/anim_arbre_pousse.gif)
 
 *Regarde les rectangles fins qui apparaissent autour des points bruités dans les derniers niveaux, pendant que la courbe de validation redescend : l'overfitting naît dans les niveaux profonds. — [version fixe](figures/anim_arbre_pousse.png)*
 
@@ -492,7 +492,7 @@ Le tableau compare les cinq classifieurs du chapitre, pour $n$ exemples de $p$ f
 - C. Cortes et V. Vapnik, [« Support-vector networks »](https://doi.org/10.1007/BF00994018), *Machine Learning* 20 (3), 1995 : la marge souple et les noyaux réunis.
 - J. R. Quinlan, [« Induction of decision trees »](https://doi.org/10.1007/BF00116251), 1986 : ID3 et le gain d'information ; L. Breiman et coll., *Classification and Regression Trees* (1984) : CART.
 - P. Domingos et M. Pazzani, [« On the optimality of the simple Bayesian classifier under zero-one loss »](https://doi.org/10.1023/A:1007413511361), *Machine Learning* 29, 1997.
-- scikit-learn, guides utilisateur [« Nearest Neighbors »](https://scikit-learn.org/stable/modules/neighbors.html), [« Support Vector Machines »](https://scikit-learn.org/stable/modules/svm.html), [« Decision Trees »](https://scikit-learn.org/stable/modules/tree.html) et [« Naive Bayes »](https://scikit-learn.org/stable/modules/naive_bayes.html) ; J. VanderPlas, [*Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/), 2016 (en ligne, gratuit).
+- scikit-learn, guides utilisateur [« Nearest Neighbors »](https://scikit-learn.org/stable/modules/neighbors.html), [« Support Vector Machines »](https://scikit-learn.org/stable/modules/svm.html), [« Decision Trees »](https://scikit-learn.org/stable/modules/tree.html) et celui de [Naïve Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html) ; J. VanderPlas, [*Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/), 2016 (en ligne, gratuit).
 
 <details>
 <summary>📖 Si tu lis Glassner — chapitre 13 (vol. 1, p. 488-538)</summary>

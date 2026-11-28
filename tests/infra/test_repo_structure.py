@@ -192,29 +192,35 @@ def _keyword_selects(expression: str, name: str) -> bool:
 
 
 def test_notebook_pytest_groups_cover_every_test_of_their_file():
-    """The -k groups that a notebook runs, taken together, select every test of the file (A10 9, audit P5 V-VI).
+    """The -k groups that the notebooks run, taken together, select every test of the file (A10 9, audit P5 V-VI).
 
+    The groups of one test file are pooled over the notebooks that run it: a file may be shared by two chapters (V4,
+    session 80: 13.25 and 13.26, two groups of tests/test_ch13_tree.py, are done in the prologue of ch. 14).
     A chapter still in generation (its folder holds EN_COURS.md) is skipped: its notebook may be written in two halves,
     and the group of a 🔨 of the second half (B6.23 in session 74) only comes with it."""
     import ast
     import re
 
+    groups: dict[str, list[str]] = {}
+    runners: dict[str, list[str]] = {}
     for path in sorted(ROOT.glob("chapitres/*/03_notebook.ipynb")):
         if (path.parent / "EN_COURS.md").exists():
             continue
         nb = json.loads(path.read_text(encoding="utf-8"))
         source = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
         files = dict(re.findall(r'(TEST_\w*)\s*=\s*"(tests/[^"]+\.py)"', source))
-        groups: dict[str, list[str]] = {}
         for var, keyword in re.findall(r'run_pytest_group\((TEST_\w*),\s*"([^"]+)"', source):
             assert var in files, f"{path.parent.name}: run_pytest_group({var}, …) without {var} = \"tests/…\""
             groups.setdefault(files[var], []).append(keyword)
-        for test_file, keywords in groups.items():
-            tree = ast.parse((ROOT / test_file).read_text(encoding="utf-8"))
-            names = [n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
-            missed = [n for n in names if not any(_keyword_selects(k, n) for k in keywords)]
-            assert not missed, (f"expected the -k groups of {path.parent.name} to select every test of {test_file}, "
-                                f"{len(missed)} left out: {missed[:5]} (name each test after the function it tests)")
+            if path.parent.name not in runners.setdefault(files[var], []):
+                runners[files[var]].append(path.parent.name)
+    for test_file, keywords in groups.items():
+        tree = ast.parse((ROOT / test_file).read_text(encoding="utf-8"))
+        names = [n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
+        missed = [n for n in names if not any(_keyword_selects(k, n) for k in keywords)]
+        assert not missed, (f"expected the -k groups of {', '.join(runners[test_file])} to select every test of "
+                            f"{test_file}, {len(missed)} left out: {missed[:5]} (name each test after the function "
+                            "it tests)")
 
 
 def _markdown_images():

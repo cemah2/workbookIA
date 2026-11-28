@@ -15,9 +15,9 @@
 **Objectif en une phrase :** comprendre qu'un neurone est une somme pondérée suivie d'une décision, donc une frontière droite, et le programmer, avec la règle qui apprend ses poids. **Temps :** ≈ 12,5 h, soit 5 séances de 2 h 30 ; parcours rapide ≈ 7 h.
 
 1. ☐ **Lis** §10.1 à §10.3 → quiz Q1, Q2, Q4 → oral 🗣️ 10.8.
-2. ☐ **Lis** §10.3.1 → quiz Q5, Q6, rappels R2 et R3 → papier ✏️ 10.1, 10.3, ∂ 10.4, ✏️ 10.6 (lis d'abord « À l'entrée : le biais », §10.3.3).
+2. ☐ **Lis** §10.3.1, puis « À l'entrée : le biais » (§10.3.3) → **notebook 10.12** (10 min : ton premier ✅) → quiz Q5, Q6, rappels R2 et R3 → papier ✏️ 10.1, 10.3, ∂ 10.4, ✏️ 10.6.
 3. ☐ **Lis** §10.3.2 et §10.3.3 → quiz Q7 à Q9, rappel R1 → papier ✏️ 10.2, 10.5, 🧮 10.9, ⚖️ 10.10.
-4. ☐ **Notebook**, partie A (10.12 à 10.16 : un neurone, puis un petit réseau, câblés à la main), partie B (10.17 à 10.21 : apprendre, avec scikit-learn puis avec ta classe `Perceptron`), partie C (10.22 à 10.25 : déboguer, mesurer, combiner, et le défi « Mark I »).
+4. ☐ **Notebook**, partie A (10.13 à 10.16 : un neurone, puis un petit réseau, câblés à la main), partie B (10.17 à 10.21 : apprendre, avec scikit-learn puis avec ta classe `Perceptron`), partie C (10.22 à 10.25 : déboguer, mesurer, combiner, et le défi « Mark I »).
 5. ☐ **Partie 0** du notebook (en fin de notebook) : reporte tes réponses courtes, puis compare avec `05_solutions.md`.
 6. ☐ **Entretien** 10.E1 à 10.E4 à voix haute, puis les **flashcards** (10 min par jour jusqu'au ch. 11).
 
@@ -119,7 +119,7 @@ Le mot « neurone » entretient pourtant un malentendu : on passe vite de « ré
 
 **1957 : le perceptron.** F. Rosenblatt propose un modèle de neurone dont les **poids** sont des nombres réels qui s'ajustent à partir d'exemples. Avec $p$ entrées réelles $x_1, \dots, x_p$ et autant de poids $w_1, \dots, w_p$, le perceptron calcule la **somme pondérée** puis la compare à 0 (figure (b) de la carte du chapitre).
 
-> ✋ **Arrête-toi — une sortie de tête** — Trois entrées $\mathbf{x} = (1, 0, 2)$ et des poids $\mathbf{w} = (0{,}5 ;\ -1 ;\ 0{,}25)$ : que vaut la somme pondérée, et que répond le perceptron ? Et pour $\mathbf{x} = (0, 1, 4)$ ?
+> ✋ **Arrête-toi — une sortie de tête** — Trois entrées $\mathbf{x} = (1, 0, 2)$ et des poids $\mathbf{w} = (0{,}5 ;\ -1 ;\ 0{,}25)$ : que vaut la somme pondérée, et que répond le perceptron ? Et pour $\mathbf{x} = (0, 1, 4)$, où la somme tombe pile sur le seuil : que devrait-il répondre, d'après toi ? (la convention vient juste après)
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
@@ -171,7 +171,7 @@ Attention à la convention : une somme **exactement nulle** donne $-1$. Certaine
 
 ![Le perceptron apprend sur douze points, mise à jour par mise à jour : un point mal classé est entouré, son vecteur, multiplié par son label, s'ajoute aux poids (à droite, dans le plan des poids), et la frontière tourne vers lui ; après 13 mises à jour, l'epoch 6 se passe sans erreur](figures/anim_perceptron.gif)
 
-*Regarde la flèche verte à droite : elle s'ajoute au vecteur des poids, et à gauche la frontière pivote du côté du point entouré, jusqu'à ce qu'une epoch entière passe sans erreur. — [version fixe](figures/anim_perceptron.png)*
+*Regarde, sur chaque image d'erreur, la flèche verte à droite (le point raté, multiplié par son label) s'ajouter au vecteur des poids ; sur l'image suivante, la frontière a pivoté du côté du point entouré, jusqu'à ce qu'une epoch entière passe sans erreur. — [version fixe](figures/anim_perceptron.png)*
 
 > 🧮 **Rappel maths — la règle d'apprentissage du perceptron**
 >

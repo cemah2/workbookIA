@@ -21,7 +21,7 @@
 5. ☐ **Partie 0** du notebook (en fin de notebook) : reporte tes réponses courtes, puis compare avec `05_solutions.md`.
 6. ☐ **Entretien** 9.E1 à 9.E5 à voix haute, puis les **flashcards** (10 min par jour jusqu'au ch. 10).
 
-Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la fois. La section 9.7 (une droite par la règle de Bayes) et les encadrés « 📚 Pour aller plus loin » sont facultatifs.
+Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la fois. La section 9.7 (une droite par la règle de Bayes) et les encadrés « 📚 Pour aller plus loin » sont facultatifs, sauf l'annexe des formules (moindres carrés, Ridge, Lasso), que les énoncés de 9.16, 9.17 et 9.23 consultent.
 
 <details>
 <summary>Quel exercice pour quelle section (tableau de correspondance)</summary>
@@ -248,24 +248,24 @@ La **force** $\lambda$ de la régularisation est un **hyperparamètre** : on ne 
 
 ### La pénalité L2 : Ridge
 
-La **régression Ridge** (A. Hoerl et R. Kennard, 1970) ajoute aux moindres carrés la somme des carrés des poids : on minimise $\lVert \mathbf{y} - \mathbf{X}\mathbf{w} - b\,\mathbf{1} \rVert^2 + \alpha \lVert \mathbf{w} \rVert^2$ (convention de scikit-learn et de `mylearn` : une **somme** de carrés, sans division par $n$ ; `alpha` est le $\lambda$). L'ordonnée à l'origine n'est **pas** pénalisée : la pénaliser ferait dépendre le modèle de l'origine choisie pour la cible (décaler tous les prix de 1 000 € ne décalerait plus les prédictions de 1 000 €). En dimension 1, sans ordonnée à l'origine, la solution est $w^* = \frac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$ (∂ 9.3).
+La **régression Ridge** (A. Hoerl et R. Kennard, 1970) ajoute aux moindres carrés la somme des carrés des poids : on minimise $\lVert \mathbf{y} - \mathbf{X}\mathbf{w} - b\,\mathbf{1} \rVert^2 + \alpha \lVert \mathbf{w} \rVert^2$ (convention de scikit-learn et de `mylearn` : une **somme** de carrés, sans division par $n$ ; `alpha` est le $\lambda$). L'ordonnée à l'origine n'est **pas** pénalisée : la pénaliser ferait dépendre le modèle de l'origine choisie pour la cible (décaler tous les prix de 1 000 € ne décalerait plus les prédictions de 1 000 €).
 
-> ✋ **Arrête-toi — un poids qui rétrécit** — Une seule feature, sans ordonnée à l'origine, avec $\sum_i x_i y_i = 6$ et $\sum_i x_i^2 = 4$. Quel poids donnent les moindres carrés ? Et Ridge avec $\lambda = 2$ ? Pour quelle valeur de $\lambda$ le poids serait-il nul ?
+> ✋ **Arrête-toi — un poids qui rétrécit** — Une seule feature, sans ordonnée à l'origine, avec $\sum_i x_i y_i = 6$ et $\sum_i x_i^2 = 4$ : les moindres carrés donnent $6/4 = 1{,}5$. La pénalité de Ridge s'ajoute au dénominateur, à côté de $\sum_i x_i^2$. Que vaut le poids pour $\lambda = 2$ ? Pour quelle valeur de $\lambda$ serait-il nul ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> $6/4 = 1{,}5$, puis $6/(4 + 2) = 1$. Jamais nul : le poids rétrécit quand $\lambda$ grandit, mais ne s'annule pour aucune valeur finie tant que $\sum_i x_i y_i \neq 0$.
+> $6/(4 + 2) = 1$. Jamais nul : le poids rétrécit quand $\lambda$ grandit, mais ne s'annule pour aucune valeur finie tant que $\sum_i x_i y_i \neq 0$.
 >
 > </details>
 
-Avec plusieurs features, on centre les données et l'on résout un système linéaire avec `np.linalg.solve` : c'est ta classe `Ridge` (9.17) ; l'équation est dans l'annexe « 📚 Pour aller plus loin ». Une précaution capitale : la pénalité traite toutes les features de la même façon, donc elles doivent être sur la **même échelle** (standardise-les avec la moyenne et l'écart-type de l'entraînement seul, sinon c'est une fuite, ch. 8).
+En dimension 1, sans ordonnée à l'origine, la solution est donc $w^* = \frac{\sum_i x_i y_i}{\sum_i x_i^2 + \lambda}$ (∂ 9.3). Avec plusieurs features, on centre les données et l'on résout un système linéaire avec `np.linalg.solve` : c'est ta classe `Ridge` (9.17) ; l'équation est dans l'annexe « 📚 Pour aller plus loin ». Une précaution capitale : la pénalité traite toutes les features de la même façon, donc elles doivent être sur la **même échelle** (standardise-les avec la moyenne et l'écart-type de l'entraînement seul, sinon c'est une fuite, ch. 8).
 
 ### La pénalité L1 : Lasso et les zéros exacts
 
 Le **Lasso** (R. Tibshirani, 1996) pénalise la somme des **valeurs absolues** des poids. La différence paraît mince ; elle change tout : beaucoup de poids deviennent **exactement nuls**, et le modèle est **parcimonieux** (*sparse*). Le Lasso fait donc en même temps une régression et une **sélection de features**. scikit-learn et `mylearn` minimisent $\frac{1}{2n}\lVert \mathbf{y} - \mathbf{X}\mathbf{w} - b\,\mathbf{1} \rVert^2 + \alpha\,\lVert \mathbf{w} \rVert_1$ : la somme des carrés est divisée par $2n$, contrairement à Ridge, si bien qu'un même `alpha` n'a pas du tout la même force dans `Ridge` et dans `Lasso`.
 
-En dimension 1, minimiser $\frac{1}{2}(w - z)^2 + \gamma\,|w|$, où $z$ est le poids qu'on aurait sans pénalité, donne le **seuillage doux** (*soft thresholding*) $S(z, \gamma) = \operatorname{signe}(z)\,\max(|z| - \gamma,\ 0)$ : si $|z| \leq \gamma$, le minimum est exactement en 0 ; sinon, $z$ se rapproche de 0 de $\gamma$.
+En dimension 1, minimiser $\frac{1}{2}(w - z)^2 + \gamma\,|w|$, où $z$ est le poids qu'on aurait sans pénalité, donne le **seuillage doux** (*soft thresholding*) $S(z, \gamma) = \operatorname{signe}(z)\,\max(|z| - \gamma,\ 0)$ : si $|z| \leq \gamma$, le minimum est exactement en 0 ; sinon, $z$ se rapproche de 0 de $\gamma$. Avec plusieurs features (colonnes et cible centrées), un `alpha` assez grand annule **tous** les poids : c'est le cas dès que $\alpha \geq \alpha_{\max} = \max_j |\mathbf{x}_{c,j}^\top \mathbf{y}_c| / n$ (9.22).
 
 > ✋ **Arrête-toi — seuiller de tête** — Que valent $S(1{,}8 ;\ 0{,}5)$ et $S(-0{,}3 ;\ 0{,}5)$ ? Lequel des deux poids le Lasso annule-t-il ?
 > Écris ta réponse avant de lire la suite.
@@ -330,7 +330,7 @@ Trois conséquences. (1) Le bruit $\sigma^2$ est un **plancher** : même le mod�
 
 Dans le notebook, le cadre est un an de mesures quotidiennes du vent au sommet d'une montagne : une courbe idéale, cachée sous un bruit dont on connaît la loi mais pas les valeurs. Pour parler de biais et de variance, il faut plusieurs datasets : on en fabrique 50 en tirant chaque fois 30 jours **sans remise** parmi les 365 mesures (9.24). Ce n'est pas un bootstrap (qui tire $n$ points avec remise, ch. 2), et ce n'est pas non plus le cadre idéal de l'encadré, où chaque jeu aurait son propre bruit : les sous-échantillons puisent dans la même série. Avec 30 jours sur 365, deux sous-échantillons ont peu de points communs, et l'approximation suffit.
 
-### 9.6.2 · et 9.6.3 · Familles rigides, familles souples
+### 9.6.2 et 9.6.3 · Familles rigides, familles souples
 
 L'animation fait varier une seule chose, la pénalité, sur le même modèle : la régularisation de la section 9.5 règle donc directement l'équilibre entre biais et variance. La figure ci-dessous reprend ses deux familles, chiffrées sur 200 jeux, et ajoute toute une gamme de pénalités.
 

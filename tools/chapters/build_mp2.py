@@ -226,6 +226,11 @@ def fmt_int(n):
     return f"{n:,}".replace(",", " ")
 
 
+def fr(x, digits=3):
+    """0.6622 -> "0,662" (a decimal comma, for the messages in French)."""
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
 def reload_housing():
     """Import your latest saved housing.py again (after each change of the file)."""
     global housing
@@ -415,8 +420,14 @@ if housing_ok():
             print("⏳ MP2.1 : test_indices.npy n'est pas écrit tant qu'une vérification échoue.")
 if INDICES.exists():
     state, detail = committed(INDICES)
-    print(f"✅ MP2.1 : test_indices.npy est commité ({detail})." if state else
-          f"⏳ MP2.1 : test_indices.npy {detail} : commite-le avant d'aller plus loin (consigne c).")
+    if state:
+        print(f"✅ MP2.1 : test_indices.npy est commité ({detail}).")
+    elif state is None and "dépôt git" in detail:
+        print("⏳ MP2.1 : ce dossier n'est pas dans un dépôt git, le commit est impossible ici. Travaille dans ta copie "
+              "de mon_travail/, dans le dépôt cloné (la cellule précédente y fait le commit) : sans ce commit, le "
+              "coffre de MP2.6 reste fermé.")
+    else:
+        print(f"⏳ MP2.1 : test_indices.npy {detail} : commite-le avant d'aller plus loin (consigne c).")
     vault = data.TestVault(PROJECT, X_all, y_all)
     X_train, y_train = vault.train_part()
     print(f"Le coffre garde {fmt_int(len(vault.test_indices))} districts de test ; "
@@ -481,7 +492,7 @@ MP22_CHECK = r'''if ready("X_train", "y_train", "folds") and housing_ok():
         baseline = np.asarray(mean_baseline(y_train, folds), dtype=float)
         expected = [np.sqrt(np.mean((y_train[val] - y_train[train].mean()) ** 2)) for train, val in folds]
         verdict("MP2.2", baseline.shape == (N_FOLDS,) and np.allclose(baseline, expected),
-                f"la baseline naïve : une RMSE par fold, {baseline.mean():.4f} en moyenne.",
+                f"la baseline naïve : une RMSE par fold, {fr(baseline.mean(), 4)} en moyenne.",
                 "mean_baseline doit rendre une RMSE par fold, en prédisant la moyenne des valeurs d'entraînement du "
                 "fold (pas celle de tout y_train, qui contient les districts de validation).")
         cv_results["baseline : la moyenne"] = as_result([np.std(y_train[train]) for train, _ in folds], baseline)

@@ -2172,7 +2172,7 @@ with checked("13.32"):
     plt.legend()
     plt.show()
 if written(lambda: mylearn.logistic.LogisticRegression().fit(np.array([[0.0], [1.0]]), np.array([0, 1]))):
-    run_pytest_group(TEST_LOGISTIC, "test_logistic_regression_")
+    run_pytest_group(TEST_LOGISTIC, "test_sigmoid_ or test_logistic_regression_")
 else:
     print("⏳ Ex 13.32 : les tests attendent le fit de ta LogisticRegression.")'''
 
@@ -2985,7 +2985,7 @@ TEST_TREE = "tests/test_ch13_tree.py"          # the tests of your tree, written
 
 
 def tree_rules(node, feature_names, class_names=None, indent=""):
-    \"\"\"The rules of a mylearn tree (a Node and its children), one line per test, like export_text.\"\"\"
+    '''The rules of a mylearn tree (a Node and its children), one line per test, like export_text.'''
     if node.left is None:
         value = np.ravel(np.asarray(node.value, dtype=float))
         what = f"class: {class_names[int(np.argmax(value))]}" if class_names is not None else f"value: {value[0]:.3f}"
@@ -2998,7 +2998,7 @@ def tree_rules(node, feature_names, class_names=None, indent=""):
 
 
 def as_float32(X):
-    \"\"\"X rounded to float32, then back to float64: scikit-learn's trees work in float32 (same thresholds).\"\"\"
+    '''X rounded to float32, then back to float64: scikit-learn's trees work in float32 (same thresholds).'''
     return np.asarray(X, dtype=np.float32).astype(np.float64)"""
 
 RELOAD_14 = RELOAD.replace('chapter="13"', 'chapter="14"')

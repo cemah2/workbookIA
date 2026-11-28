@@ -205,8 +205,7 @@ def paper_cells(kind: str, part_key: str) -> list:
                 var = f"answer_{ex_id.replace('.', '_')}{letter}"
                 lines.append(f"{var} = ...  # {letter}) {hint}")
             names = ", ".join(f"answer_{ex_id.replace('.', '_')}{letter}" for letter, *_ in subs)
-            lines += ["", f"for letter, answer in zip(\"{letters}\", [{names}]):",
-                      f"    wb.check(f\"{ex_id}{{letter}}\", answer)"]
+            lines += ["", f"wb.check_paper(\"{ex_id}\", \"{letters}\", [{names}])"]
             cells.append(code("\n".join(lines)))
         else:
             lines = []

@@ -2746,7 +2746,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder as TeaserOneHot, StandardScaler as TeaserScaler
 
 raw_teaser = wb.datasets.load_penguins_raw()
-print(raw_teaser.shape, "· column types:", dict(raw_teaser.dtypes.astype(str).value_counts()),
+print(raw_teaser.shape, "· column types:", {k: int(v) for k, v in raw_teaser.dtypes.astype(str).value_counts().items()},
       "· missing cells:", int(raw_teaser.isna().sum().sum()))
 print(raw_teaser.head(3).T.to_string())                           # the enemy: texts, gaps, useless columns
 measures_teaser = ["Culmen Length (mm)", "Culmen Depth (mm)", "Flipper Length (mm)", "Body Mass (g)"]

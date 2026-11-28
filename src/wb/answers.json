@@ -18074,28 +18074,13 @@
       "source": "chapitres/ch09_overfitting/05_solutions.ipynb"
     },
     "9.13a": {
-      "fractional": "un nombre de degrés est entier",
-      "hash": "5895837bae682f58ecc99f7fd1aede1cb58cdafac860bf2c5a88c4c2f3a04888",
-      "kind": "int",
-      "magnitude": 1,
+      "hash": "49dc513a74147dbb47841dfc051b8484973a1a92f389c3fc1dff20c5e4a115b0",
+      "kind": "str",
       "mistakes": {
-        "092816f183f69dc75a0f692a8e55c0473dc1902add633f01a372a9585bf4fec6": "le fond de la vallée est plus large que tu ne le pensais (0 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "2c1754a41ddb8801d7c670cc7753b318f8a875dda2e69d3a064c576c7c355c52": "le fond de la vallée est plus large que tu ne le pensais (9 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "2c9dc6c5ff56e1a1b40f674ea84b1e741d377a0a401d7f26f7c658a1bdd3f0a1": "le fond de la vallée est plus large que tu ne le pensais (8 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "4cd8699a0c0874bd92ae4853dfce996d6d9397cb4686fd1a95cbd0dd2afd7bc6": "le fond de la vallée est plus large que tu ne le pensais (4 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "53ba970eed7f6ce8451d991cf2d2646dbf23be654b498b120d691f4c8ba4e882": "le fond de la vallée est plus large que tu ne le pensais (3 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "557d8e03086213c314e7d2cb87e23134d2f9dbf4ca5170521788715a9e9e4299": "le fond de la vallée est plus large que tu ne le pensais (7 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "7ad3a043c0ff8de3303e59279af7642135bf1c833d48e0e4054572df5af7fff5": "le fond de la vallée est plus large que tu ne le pensais (5 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "a0a11beca5745e2c59aad392ee8c663e3fdbea45d4f0fbd14f96e4a0b897fd84": "le fond de la vallée est plus large que tu ne le pensais (1 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "a20ab25a276a796fb9ae76dc3eeb4d27d00e09b2a1beac21d7631f2aa6ce1377": "les degrés 12 à 15 suivent les hésitations du premier jour (15 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
-        "a50bfac7235efa59dd141aca9ce2cca6c05b4b5a37fcdc70f506c0423a3cc08d": "les degrés 12 à 15 suivent les hésitations du premier jour (14 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
-        "be3fc4b39a509d0170e6856e34a92795187417920041a2a4e3ec947be21de016": "le degré 1 lui-même ne compte pas : la question demande ceux qui font strictement mieux que lui",
-        "c28f89a28f984fe2e71dbd82ccd7c2980c4bec32d6f7ef00363046ca32c38161": "le fond de la vallée est plus large que tu ne le pensais (6 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
-        "d3e01874e13c3c8566d2596d6fdf81f60dbb193c29e57374f2f10a01b740af88": "les degrés 12 à 15 suivent les hésitations du premier jour (13 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
-        "f18fce90c228c0444d18b435bb33759593ad8d41ff5f58d61a2c1eda0d174686": "les degrés 12 à 15 suivent les hésitations du premier jour (12 degré(s), c'est trop) : relis leur MSE du lendemain dans le tableau",
-        "fa0fce1af825056ce3a557e1dc18cc4fdce9d656cde0b8efa75afbb752c6782c": "le fond de la vallée est plus large que tu ne le pensais (2 degré(s)) : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1"
+        "1e87acbe5ff6f9933c9f874437194cb15eb298435866524da84deb7771808e35": "le fond de la vallée est plus large que tu ne le pensais : compte, dans le tableau, tous les degrés dont la MSE du lendemain est sous celle du degré 1",
+        "75aa8d0a92707e383c722b132f119af70c9fac30d80ca7a24422a8de02fa5bac": "le fond de la vallée est encore plus large : dès le degré 2, le polynôme suit la forme de la journée, et il le fait longtemps avant de suivre ses hésitations",
+        "bb9775ffd0e24eff31a150c90b49c5f2b89f2fede3287a1a28fb1e160ab5d511": "les degrés 12 à 15 suivent les hésitations du premier jour : relis leur MSE du lendemain dans le tableau"
       },
-      "sign": 1,
       "source": "chapitres/ch09_overfitting/05_solutions.ipynb"
     },
     "9.13b": {
@@ -18109,15 +18094,13 @@
       "source": "chapitres/ch09_overfitting/05_solutions.ipynb"
     },
     "9.13c": {
-      "fractional": "un degré est un nombre entier",
-      "hash": "6f88bafc0acfc37a6c5e7e8bcf23ef8847f536132142a6f5fc35255c5f8f8bda",
-      "kind": "int",
-      "magnitude": 1,
+      "hash": "dc48f4eb9ecf7c689508000cdbb5def83f809bb880389bc97ce7e9384f748840",
+      "kind": "str",
       "mistakes": {
-        "ab1046b8ed183e53ccf48815fda3fe6da518fdeef4bfe665fe61815f1c5d0434": "au degré 15, la MSE du lendemain dépasse bien celle de la constante, mais un degré plus petit la dépasse déjà : relis le tableau",
-        "dfe4b14cfd763e1e3dff81674898e31e90b7d971cbafdd406f9f06ab8990d3d2": "aux degrés 12 et 13, la MSE du lendemain (environ 0,011) reste sous celle de la constante (0,030) : relis le tableau"
+        "2ca1618e22b71a2a0a4b79929f62688b9bac96d435d5c1f9286d58cd70024c27": "un polynôme de petit degré suit la forme de la journée : il fait bien mieux que la constante",
+        "45d98f49c13f7adb597d29f967a28e25486563549570f1ad6c4c42f1a9abcbd2": "jusqu'au degré 11, le polynôme fait mieux que la constante, et même mieux que la droite : relis le tableau",
+        "74608f711504c51c0cd7a613b44a284304e3308aeefb6cbff06f6f31879d781b": "aux degrés 12 et 13, la MSE du lendemain (environ 0,011) reste sous celle de la constante (0,030) : relis le tableau"
       },
-      "sign": 1,
       "source": "chapitres/ch09_overfitting/05_solutions.ipynb"
     },
     "9.15": {
@@ -24156,7 +24139,7 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "e7d7ed908c2f8a177c7e170fd723d1006c3c59f28a06a7b24cff907aa73c57ff": "en répondant toujours A, sur quels exemples se trompe-t-on ? (Le livre se trompe ici, p. 527.)"
+        "e7d7ed908c2f8a177c7e170fd723d1006c3c59f28a06a7b24cff907aa73c57ff": "en répondant toujours A, sur quels exemples se trompe-t-on ?"
       },
       "sign": 1,
       "source": "chapitres/ch13_classifieurs/05_solutions.ipynb"
@@ -26066,7 +26049,7 @@
       "kind": "str",
       "mistakes": {
         "ae8818ab204d54e65ebd4717715df4e3493aee92f90d8c5f17b51063fc5528b0": "si la première question change, que devient le reste de l'arbre ?",
-        "c5cc62022e239e1c832ebcd56351dffb19dae1a5fe6ec1e00348e48d9007a5b7": "relis l'expérience du livre sur deux tirages de 70 % de données bruitées (§13.5.1)"
+        "c5cc62022e239e1c832ebcd56351dffb19dae1a5fe6ec1e00348e48d9007a5b7": "relis l'instabilité d'un arbre : deux tirages de 70 % de données bruitées (§13.5.1)"
       },
       "source": "chapitres/ch13_classifieurs/05_solutions.ipynb"
     },
@@ -26172,7 +26155,7 @@
       "mistakes": {
         "0af2ab3849cd4ff3740847181ab185fee9f1d445cad2776426752de1cdba1843": "la forme gaussienne est un choix de modèle, il y a d'autres variantes : quelle hypothèse leur est commune ?",
         "535e5d91e5614eb3e9454d4d8acde8fb13c43f1f9932e20676116ef64f80b18e": "les priors sont les fréquences des classes : quelle hypothèse permet le produit des P(x_j | c) ?",
-        "6c7e1418e2c38f8868e5e186c1fbad1fa1486114b4c3a00ad5e9c5f25d7bcefc": "c'est l'explication du livre ; relis l'encadré ⚠️ sur ce qui est « naïf »"
+        "6c7e1418e2c38f8868e5e186c1fbad1fa1486114b4c3a00ad5e9c5f25d7bcefc": "relis l'encadré ⚠️ sur ce qui est « naïf » (§13.6)"
       },
       "source": "chapitres/ch13_classifieurs/05_solutions.ipynb"
     },

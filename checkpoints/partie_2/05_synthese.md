@@ -80,7 +80,7 @@ Devant un modèle décevant, trois questions, **dans cet ordre**, avant de deman
 2. **Erreur d'entraînement haute face à une référence** (un humain, un modèle simple, le bruit) ? Underfitting : plus de capacité, de meilleures features, moins de régularisation, entraîner plus longtemps. Plus de données n'y change rien.
 3. **Écart validation − entraînement grand, et qui se creuse ?** Overfitting : plus de données, plus de régularisation (Ridge, Lasso), un modèle plus simple, l'early stopping. Sinon : bon compromis, évaluer **une** fois sur le test.
 
-Le même arbre est une carte du paquet de flashcards du ch. 9 (cases vides à remplir) : refais-le de mémoire, puis vérifie sur la figure.
+Cache la figure et récite les trois questions dans l'ordre, puis le remède de chaque feuille : c'est la charpente de la réponse attendue à CP2.12 (« comment savez-vous que votre modèle ne surapprend pas ? »). Le même arbre est une carte du paquet de flashcards du ch. 9, cases vides à remplir.
 
 ## 4. Les pièges de la partie
 

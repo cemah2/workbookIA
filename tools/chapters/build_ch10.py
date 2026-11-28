@@ -371,7 +371,7 @@ def plot_gate_boundaries(panels, title):
         if np.ptp(scores) > 0:
             ax.contour(gx, gy, scores, levels=[0.0], colors="black", linewidths=1.5)
         else:
-            ax.text(0.5, 0.5, "w = 0, b = 0:\nno boundary", transform=ax.transAxes, ha="center", va="center",
+            ax.text(0.5, 0.5, "w = 0, b = 0 :\npas de frontière", transform=ax.transAxes, ha="center", va="center",
                     fontsize=9, color="#52514e")
         positive = y == np.max(y)
         ax.scatter(*X[positive].T, s=90, edgecolor="black", zorder=3)
@@ -379,7 +379,7 @@ def plot_gate_boundaries(panels, title):
         for (x1, x2), ok in zip(X, right):
             ax.text(x1 + 0.08, x2 + 0.1, "✓" if ok else "✗", fontsize=9)
         ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5), xticks=[0, 1], yticks=[0, 1], aspect="equal")
-        ax.set_title(f"{label}\n{int(right.sum())}/{len(y)} well classified", fontsize=9)
+        ax.set_title(f"{label}\n{int(right.sum())}/{len(y)} bien classés", fontsize=9)
     fig.suptitle(title, fontsize=10)
     plt.show()
 
@@ -504,7 +504,7 @@ def draw_gate(ax, gate="AND", w1=1.0, w2=1.0, b=-0.5):
                    edgecolor="black", zorder=3)
         ax.text(x1 + 0.08, x2 + 0.1, "✓" if out == target else "✗", fontsize=9)
     ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5), xticks=[0, 1], yticks=[0, 1], aspect="equal")
-    ax.set_title(f"{gate}: {int(np.sum(outputs == targets))}/4 well classified", fontsize=10)
+    ax.set_title(f"{gate} : {int(np.sum(outputs == targets))}/4 bien classés", fontsize=10)
 
 
 wbw.explore(draw_gate, gate=list(GATE_TARGETS), w1=(-2.0, 2.0, 0.1), w2=(-2.0, 2.0, 0.1), b=(-3.0, 3.0, 0.1),
@@ -523,9 +523,9 @@ CHECK_14 = r'''with wb.attempt("10.14"):
                 "le neurone AND (w = (1, 1), b = −1,5) répond +1 pour (1, 1) seulement.",
                 "attendu [-1, -1, -1, 1] pour le neurone AND : sign_step(X @ w + b), une sortie par ligne de X.")
         one_14 = mylearn.perceptron.neuron_forward(np.array([1.0, 2.0]), w_doc_14, b=-1.0, activation=lambda z: z)
-        verdict("10.14", isinstance(one_14, np.ndarray) and one_14.ndim == 0 and float(one_14) == 2.0,
-                "un seul exemple donne un tableau 0-d : array(2.).",
-                f"un seul exemple doit donner un tableau 0-d, array(2.) ; reçu {one_14!r} (np.asarray(...) en fait un).")
+        verdict("10.14", np.ndim(one_14) == 0 and float(one_14) == 2.0,
+                "un seul exemple donne un seul nombre (0-d) : 2.",
+                f"un seul exemple doit donner un seul nombre (un tableau 0-d ou un scalaire NumPy) valant 2 ; reçu {one_14!r}.")
         if torch is None:
             print("   (PyTorch absent sur cet ordinateur : la comparaison avec torch.nn.functional.linear se fait sur Colab)")
         else:
@@ -690,7 +690,7 @@ def draw_hidden(ax, b_c=-1.5, b_d=1.5, output="AND"):
                    edgecolor="black", zorder=3)
         ax.text(x1 + 0.08, x2 + 0.1, "✓" if out == target else "✗", fontsize=9)
     ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5), xticks=[0, 1], yticks=[0, 1], aspect="equal")
-    ax.set_title(f"XOR: {int(np.sum(outputs == targets))}/4 · C dashed, D dotted", fontsize=10)
+    ax.set_title(f"XOR : {int(np.sum(outputs == targets))}/4 · C en tirets, D en pointillés", fontsize=10)
 
 
 try:

@@ -569,7 +569,7 @@ def draw_epsilon(ax, epsilon=0.1):
     steps = np.arange(1, 501)
     for ref, style in ((0.0, ":"), (0.01, "-."), (0.1, "--")):
         ax.plot(steps, EPS_CURVES[ref], color="#52514e", ls=style, lw=1.3, label=f"ε = {ref:g}")
-    ax.plot(steps, EPS_CURVES[epsilon], color="#eb6834", lw=2.6, label=f"ton réglage : ε = {epsilon:g}")
+    ax.plot(steps, EPS_CURVES[epsilon], color="#eb6834", lw=2.6, label=f"le réglage de ce panneau : ε = {epsilon:g}")
     ax.set(xlim=(0, 500), ylim=(0, 1.05 * max(c[-1] for c in EPS_CURVES.values())), xlabel="pas",
            ylabel="regret cumulé moyen")
     ax.legend(fontsize=8, loc="upper left")
@@ -2265,7 +2265,7 @@ def agent_regret(epsilon, n_steps=100, n_runs=1000, seed=3):
 AGENT_REGRET = agent_regret(0.1)
 
 
-def hand_figure(pulls, reveal=False):
+def hand_figure(pulls, reveal=False, who="toi"):
     # Left: what you know (Q and N of each arm). Right: your cumulative regret, after 30 pulls or once revealed.
     rewards = hand_rewards(pulls)
     n = np.bincount(pulls, minlength=3).astype(int)
@@ -2283,7 +2283,8 @@ def hand_figure(pulls, reveal=False):
         ax.legend(fontsize=8, loc="upper right")
     last = (f"dernier : bras {pulls[-1]} → {'1 ✓' if rewards[-1] else '0 ✗'}" if pulls
             else "clique sur un bras pour commencer")
-    ax.set_title(f"{len(pulls)} tirages · {sum(rewards)} points · {last}", fontsize=10)
+    whose = "" if who == "toi" else f" d'{who}" if who[:1] in "aeiouy" else f" de {who}"
+    ax.set_title(f"{len(pulls)} tirages{whose} · {sum(rewards)} points · {last}", fontsize=10)
     explored, qs, ns = 0, np.zeros(3), np.zeros(3)
     for arm, r in zip(pulls, rewards):       # an exploration: an arm whose estimate was below the best one
         explored += int(ns.sum() > 0 and qs[arm] < qs.max())
@@ -2293,7 +2294,7 @@ def hand_figure(pulls, reveal=False):
         regret = np.cumsum(HAND_MEANS.max() - HAND_MEANS[np.asarray(pulls, dtype=int)])
         horizon = max(len(pulls), 30)
         bx.step(np.arange(1, len(pulls) + 1), regret, where="post", color=COLORS[1], lw=2.4,
-                label=f"toi (tu as exploré {explored} fois)")
+                label=f"toi (tu as exploré {explored} fois)" if who == "toi" else f"{who} ({explored} explorations)")
         bx.plot(np.arange(1, horizon + 1), AGENT_REGRET[:horizon], color="#52514e", ls="--", lw=1.5,
                 label="un agent ε = 0,1 (moyenne de 1 000 parties)")
         bx.set(xlim=(0, horizon + 1), xlabel="tirage", ylabel="regret cumulé (manque à gagner)")
@@ -2311,7 +2312,7 @@ def hand_bandit():
     # Buttons in a live notebook; elsewhere (GitHub, solutions), the game of a fictitious player, then revealed.
     if not wbw.is_interactive():
         played = [0, 1, 2, 0, 1, 2, 0, 0, 1, 1, 0, 1, 1, 1, 2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
-        hand_figure(played, reveal=True)
+        hand_figure(played, reveal=True, who="un joueur fictif")
         plt.show()
         return
     import ipywidgets as W
