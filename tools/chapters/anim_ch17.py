@@ -101,7 +101,7 @@ def _draw_kinks(axes, t: int) -> None:
             yk = _value_at(shown, xk)
             ax.plot([xk], [yk], "o", ms=13, mfc="white", mec=BLUE, mew=1.6, zorder=4)
             ax.text(xk, yk, str(k + 1), ha="center", va="center", fontsize=9, color=BLUE, fontweight="bold", zorder=5)
-        ax.legend(loc="upper left", fontsize=8.5, frameon=False)
+        ax.legend(loc="upper left", fontsize=8.5, frameon=True, facecolor="white", edgecolor="none", framealpha=0.92)
     status = (f"{shown} neurone{'s' if shown > 1 else ''} ReLU → {shown} coude{'s' if shown > 1 else ''}"
               if shown else "aucun neurone caché")
     ax.set_title(f"Un réseau 1-n-1 : {status}", fontsize=11.5, fontweight="bold", loc="left")
@@ -111,8 +111,11 @@ def _draw_kinks(axes, t: int) -> None:
                   lw=2.2 if newest else 1.2, zorder=3 if newest else 2)
         if newest:
             sign = "−" if b < 0 else "+"
-            ax_c.text(-2.92, 3.2, f"neurone {k + 1} : {fr(v, 1)} · ReLU({'−' if w < 0 else ''}x {sign} {fr(abs(b), 1)})",
-                      fontsize=9.5, color=ORANGE, family="monospace", va="center")
+            inner = f"{'−' if w < 0 else ''}x" + (f" {sign} {fr(abs(b), 1)}" if b != 0 else "")
+            # on a white band: the curves of the panel never cross the label
+            ax_c.text(-2.92, 3.2, f"neurone {k + 1} : {fr(v, 1)} · ReLU({inner})", fontsize=9.5, color=ORANGE,
+                      family="monospace", va="center", zorder=6,
+                      bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.92))
             ax_c.axvline(-b / w, color=ORANGE, lw=0.9, ls=":")
     ax_c.set_xlabel("entrée x")
     ax_c.set_ylabel("apport", fontsize=9)

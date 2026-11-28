@@ -8,7 +8,9 @@ copied from the book): three hand-made filters on a synthetic image, the "fly's-
 4 x 4 image, the positions of a 3 x 3 window with or without padding and stride, a multi-channel
 convolution layer, the growth of the receptive field along a stack of layers, and the uneven overlaps of
 a transposed convolution (the cause of checkerboard artifacts). None of them uses the numbers of an
-exercise: the images, filters and sizes differ from those of 02_exercices.md.
+exercise: the images, filters and sizes differ from those of 02_exercices.md. The animations (the kernel that
+slides, the receptive field, the stamps of the transposed convolution, the filters that learn), the schemas
+« du neurone à la couche », FGSM and stride / pooling, and the flashcard images come from anim_ch21.py (V6).
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from wb import plot as wbplot  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 OUT = ROOT / "chapitres" / "ch21_cnn" / "figures"
 C = wbplot.CATEGORICAL
 DPI = 110
@@ -279,6 +282,8 @@ def main() -> int:
     fig_canaux()
     fig_champ_recepteur()
     fig_transposee()
+    import anim_ch21                      # V6 (session 80): the four animations, the new schemas, the flashcard images
+    anim_ch21.main()
     for path in sorted(OUT.glob("*.png")):
         print(f"✅ {path.relative_to(ROOT)} ({path.stat().st_size // 1024} ko)")
     return 0

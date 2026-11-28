@@ -114,7 +114,8 @@ def _draw_passe_avant(ax, t: int) -> None:
                   alpha=0.3 if copied else 1, edge=YELLOW if copied else "#d9d8d4", lw=1.0,
                   color=INK if copied else MUTED)
     if bias_rows:
-        ax.annotate("", xy=(B0 + 1.5 * CW, _y(bias_rows - 1) + CH + 0.03), xytext=(B0 + 1.5 * CW, W_Y0 + 0.5 * CH - 0.03),
+        # along the left edge of the copies, so that the arrow never crosses a number
+        ax.annotate("", xy=(B0 - 0.12, _y(bias_rows - 1) + 0.05), xytext=(B0 - 0.12, W_Y0 + CH),
                     arrowprops=dict(arrowstyle="->", color="#b07800", lw=1.4))
     ax.text(B0 + 1.5 * CW, Y0 - 0.12, "b recopié\nsur chaque ligne", ha="center", va="top", fontsize=9.5,
             color="#8a6000")
@@ -142,9 +143,11 @@ def _draw_passe_avant(ax, t: int) -> None:
                 else "… de chaque ligne : NumPy recopie b (broadcasting)")
     else:
         line = "(4, 2) @ (2, 3) + (3,)  →  (4, 3)"
-    ax.text(0.3, -0.5, line, fontsize=11.5, family="monospace", color=INK, va="center")
+    # out of the constrained layout: a longer line must not shrink the grids (the frame of reference stays fixed)
+    ax.text(0.3, -0.5, line, fontsize=11.5, family="monospace", color=INK, va="center").set_in_layout(False)
     if kind[0] == "final":
-        ax.text(12.3, -0.5, "Z[i, k] = Σⱼ X[i, j]·W[j, k] + b[k]", fontsize=11, color=INK, va="center", ha="right")
+        ax.text(12.3, -0.5, "Z[i, k] = Σⱼ X[i, j]·W[j, k] + b[k]", fontsize=11, color=INK, va="center",
+                ha="right").set_in_layout(False)
 
 
 def anim_passe_avant(out) -> anim.GifInfo:

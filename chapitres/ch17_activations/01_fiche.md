@@ -16,8 +16,8 @@
 
 1. ☐ **Lis** §17.1 à §17.2.1 (réponds à chaque ✋ avant de déplier, regarde l'animation des coudes) → quiz Q1, Q2 → papier ✏️ 17.1, ∂ 17.3, 🗣️ 17.9 → **notebook** : la mise en bouche, 🔮 17.11 et la manipulation des coudes.
 2. ☐ **Lis** §17.3.1 à §17.5 → quiz Q3 à Q6, rappels R1 et R3 → papier ✏️ 17.2 → notebook 17.12. (Q7 et ✏️ 17.5, sur le maxout, sont facultatifs : annexe « Pour aller plus loin ».)
-3. ☐ **Lis** §17.6, §17.7 et §17.9 (l'animation de la saturation **avant** les formules) → quiz Q8 à Q10 → ∂ 17.4, 🧮 17.8, 📄 17.10 → notebook 17.13 et 17.14.
-4. ☐ **Lis** §17.8 et §17.10 → quiz Q11, Q12, rappel R2 → papier ✏️ 17.6, ∂ 17.7 → notebook parties B, C (les manipulations de la température et de la saturation) et D, puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
+3. ☐ **Lis** §17.6, §17.7 et les principes 1 et 2 du §17.9 (l'animation de la saturation **avant** les formules) → quiz Q8 à Q10 → ∂ 17.4, 🧮 17.8, 📄 17.10 → notebook 17.13 et 17.14.
+4. ☐ **Lis** §17.8, la fin du §17.9 (la softmax stable, `log_softmax`) et §17.10 → quiz Q11, Q12, rappel R2 → papier ✏️ 17.6, ∂ 17.7 → notebook parties B, C (les manipulations de la température et de la saturation) et D, puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
 5. ☐ **Entretien** 17.E1 à 17.E4 à voix haute, une minute chacune.
 6. ☐ **Flashcards** : 10 minutes par jour jusqu'au checkpoint.
 
