@@ -670,7 +670,7 @@ def test_run_pytest_group_tiers_core_then_robust(tmp_path, capsys):
     assert result.tiers["robust"].passed == 1 and result.tiers["robust"].failed == 1
     assert lines[0] == "— cœur (obligatoire) —"
     assert "— robustesse (facultatif pour continuer) —" in lines
-    assert "❌ test_refuses_a_bad_size" in lines
+    assert "🔸 test_refuses_a_bad_size" in lines and not any(l.startswith("❌") for l in lines)   # VR V6
     assert lines[-2] == "✅ Ex 21.15 : cœur juste (2/2) pour ta convolution."
     assert lines[-1] == "🔸 Ex 21.15🌟 : robustesse 1/2, facultative pour continuer."
 

@@ -659,7 +659,8 @@ def _test_path(test_file, root: Path) -> str:
 
 def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner", timeout: float = 300,
                      *, max_shown: int = 8, root=None, env: dict | None = None, args=(), tiers=None,
-                     ex_id: str | None = None, what: str = "ta fonction", _log_key: str | None = None) -> GroupResult:
+                     ex_id: str | None = None, what: str = "ta fonction", _log_key: str | None = None,
+                     _fail_mark: str = "❌") -> GroupResult:
     """Run the tests of ``test_file`` selected by ``keyword`` (``pytest -k``), on the learner's code by default.
 
     Parameters
@@ -687,7 +688,8 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
         exercise (the function computes the right thing), the next ones are optional (refusals, copies, edge
         cases). Each tier prints its failures and its summary under a title, then one line per tier says where
         the learner stands: ``✅ Ex 21.15 : cœur juste (6/6) pour ta convolution.`` and
-        ``🔸 Ex 21.15🌟 : robustesse 4/9, facultative pour continuer.`` The returned result is the first tier's,
+        ``🔸 Ex 21.15🌟 : robustesse 4/9, facultative pour continuer.`` (each failure of an optional tier is marked 🔸,
+        never ❌: the heart passed, nothing is wrong yet). The returned result is the first tier's,
         with ``.tiers`` mapping each marker to its result.
     ex_id : str, optional
         With ``tiers``: the exercise whose verdict the tier lines give and count in the learner's log (the first
@@ -749,7 +751,7 @@ def run_pytest_group(test_file, keyword: str | None = None, impl: str = "learner
         print("💡 un attribut est lu sur None : une fonction ou une méthode (fit doit rendre self) "
               "oublie-t-elle son return ?")
     for _, pending, kind, name, reason in failures[:max_shown]:
-        mark = _PENDING_MARK if pending else "❌"
+        mark = _PENDING_MARK if pending else _fail_mark
         reason = reason.removeprefix(_PENDING_MARK).strip()
         where = " (erreur hors du test : import, fixture…)" if kind == "ERROR" else ""
         print(f"{mark} {name}{where}" + (f"\n   {reason[:800]}" if reason else ""))
@@ -785,7 +787,8 @@ def _run_tiers(test_file, keyword, impl, timeout, tiers, *, ex_id, what, max_sho
         print(f"— {name} ({'obligatoire' if rank == 0 else 'facultatif pour continuer'}) —")
         groups[tier] = run_pytest_group(test_file, keyword, impl, timeout, max_shown=max_shown if rank == 0 else
                                         min(max_shown, 4), root=root, env=env, args=[*args, "-m", tier],
-                                        _log_key=f"{keyword or ''} [{tier}]")
+                                        _log_key=f"{keyword or ''} [{tier}]",
+                                        _fail_mark="❌" if rank == 0 else "🔸")   # an optional tier never shows ❌
     for rank, (tier, group) in enumerate(groups.items()):
         name = TIER_NAMES.get(tier, tier)
         total = group.passed + group.failed + group.errors

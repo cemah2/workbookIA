@@ -711,7 +711,7 @@ def test_fold_rules_on_fake_cells():
 # V5 (VL): no workshop jargon in what the learner reads
 # ---------------------------------------------------------------------------
 WORKSHOP_JARGON = re.compile(r"\bA\d-\d\d\b|[Ss]toryboard|VISUELS ?§|règle des deux curseurs|audit (?:A\d|P\d|s80)"
-                             r"|\(V\d, A\d")
+                             r"|\(V\d, A\d|\bsession \d\d\b")       # « la session 80 (V6) » (VR V6)
 
 
 def _learner_files():
@@ -740,7 +740,8 @@ def test_no_workshop_jargon_for_the_learner():
 
 
 def test_workshop_jargon_rule_on_fake_lines():
-    for bad in ("au-delà de la règle des deux curseurs", "le storyboard (audit A4-05)", "(fourni ; V5, A4-45)"):
+    for bad in ("au-delà de la règle des deux curseurs", "le storyboard (audit A4-05)", "(fourni ; V5, A4-45)",
+                "la session 80 (V6) est passée à 7 epochs"):
         assert WORKSHOP_JARGON.search(bad)
-    for ok in ("un audit d'équité", "la ligne A4 du tableau", "le ch. 4-12"):
+    for ok in ("un audit d'équité", "la ligne A4 du tableau", "le ch. 4-12", "une session de 45 minutes"):
         assert not WORKSHOP_JARGON.search(ok)

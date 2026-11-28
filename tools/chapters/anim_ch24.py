@@ -282,6 +282,27 @@ def anki_lstm_outputs() -> None:
     plt.close(fig)
 
 
+def anki_search() -> None:
+    """A 3 x 3 grid (A) and 9 random draws (B) on two hyperparameters, without saying which one matters."""
+    rng = np.random.default_rng(2631)                 # a draw whose nine values of hyperparameter 1 stay apart
+    grid = np.array([(a, b) for a in (0.2, 0.5, 0.8) for b in (0.2, 0.5, 0.8)])
+    draws = rng.uniform(0.05, 0.95, size=(9, 2))
+    fig, axes = plt.subplots(1, 2, figsize=(5.6, 2.8), sharey=True)
+    for ax, points, letter in ((axes[0], grid, "A"), (axes[1], draws, "B")):
+        ax.scatter(points[:, 0], points[:, 1], s=36, color=C[0], zorder=3)
+        for x in points[:, 0]:
+            ax.plot([x, x], [-0.02, 0.04], color=C[1], lw=2)
+        ax.set_title(letter, fontsize=12, color=INK)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(-0.02, 1)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlabel("hyperparamètre 1")
+    axes[0].set_ylabel("hyperparamètre 2")
+    fig.savefig(OUT / "anki_recherche.png", dpi=DPI, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     wbplot.set_style()
     anim_residual()
@@ -291,6 +312,7 @@ def main() -> None:
     anki_augmentation()
     anki_block()
     anki_lstm_outputs()
+    anki_search()
 
 
 if __name__ == "__main__":
