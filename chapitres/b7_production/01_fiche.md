@@ -922,7 +922,7 @@ Sur MNIST et CIFAR-10, la meilleure méthode dans l'ensemble était l'une des pl
 
 </details>
 
-> 🕰️ **Mise à jour (2026) — les outils de surveillance** — **En 2018 :** des tableaux de bord écrits à la main, quand il y en avait. · **Aujourd'hui :** **Evidently** produit des rapports de dérive par colonne avec une vingtaine de méthodes (par défaut, le test KS pour une colonne numérique d'au plus 1 000 valeurs, une distance de Wasserstein normalisée au-delà) ; **NannyML** estime en plus la performance **sans** les labels. Aucun n'est dans le workbook ni sur Colab : le notebook calcule PSI et KS lui-même. · **Faut-il quand même l'apprendre ?** Oui : choisir la référence, les fenêtres et les seuils, puis décider quoi faire d'une alerte, reste ton travail (💼 B7.E4). · *Source :* [Evidently, « Customize data drift »](https://docs.evidentlyai.com/metrics/customize_data_drift).
+> 🕰️ **Mise à jour (2026) — les outils de surveillance** — **En 2018 :** des tableaux de bord écrits à la main, quand il y en avait. · **Aujourd'hui :** **Evidently** produit des rapports de dérive par colonne (par défaut, le test KS jusqu'à 1 000 valeurs, une distance de Wasserstein au-delà) ; **NannyML** estime en plus la performance **sans** les labels. Aucun n'est dans le workbook ni sur Colab : le notebook calcule PSI et KS lui-même. · **Faut-il quand même l'apprendre ?** Oui : choisir la référence, les fenêtres et les seuils, puis décider quoi faire d'une alerte, reste ton travail (💼 B7.E4). · *Source :* [Evidently, « Customize data drift »](https://docs.evidentlyai.com/metrics/customize_data_drift).
 
 <details>
 <summary>Détails et sources : seuils d'Evidently, critiques des seuils du PSI</summary>

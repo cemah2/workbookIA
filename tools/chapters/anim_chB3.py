@@ -506,6 +506,7 @@ def anki_saturation() -> None:
         p /= p.sum()
         ax.bar(range(12), p, color=BLUE)
         ax.set_ylim(0, 1.05)
+        ax.set_yticks([0, 0.5, 1], ["0", "0,5", "1"])
         ax.set_xticks(range(12))
         ax.set_title(f"ligne {label}", fontsize=11, fontweight="bold")
         ax.set_xlabel("clé")

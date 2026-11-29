@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Draw the figures of chapter B3 (used by Claude).
 
-    python tools/chapters/figures_chB3.py        # draw the seven figures (offline, a few seconds)
+    python tools/chapters/figures_chB3.py        # draw the figures and the animations (offline, under a minute)
 
 Writes small PNG files into chapitres/b3_transformers/figures/:
 
@@ -17,6 +17,9 @@ Writes small PNG files into chapitres/b3_transformers/figures/:
 - ``bloc.png``: a post-LN block (2017) next to a pre-LN block (GPT-2);
 - ``cout.png``: theoretical costs, no timing: the memory of the attention weights of one layer against the length,
   and the share of attention in the FLOPs of a causal decoder layer, T / (T + 12 d).
+
+The animations (anim_goulot, anim_attention, anim_rope, anim_kv_cache), params_gpt.png, carte.png and the
+flashcard images anki_*.png are drawn by anim_chB3.py, called at the end of main().
 
 Nothing here is trained or measured: the notebook measures (🔬 B3.27) and draws the learned attention maps
 (📈 B3.24). None of the figures uses the numbers of an exercise of 02_exercices.md.
@@ -39,6 +42,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from wb import plot as wbplot  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 OUT = ROOT / "chapitres" / "b3_transformers" / "figures"
 C = wbplot.CATEGORICAL
@@ -408,6 +413,8 @@ def main() -> int:
     figure_positions()
     figure_blocks()
     figure_costs()
+    import anim_chB3                       # V7: the four animations, the parameter treemap, the map, the cards
+    anim_chB3.main()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 
