@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook ; sections 204.1 à 204.10, 204 = bonus B4) |
-| **Temps total estimé** | ≈ 21 h : la fiche ≈ 1 h 10 (ses ✋ et son animation compris), exercices ≈ 19 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
+| **Temps total estimé** | ≈ 21 h : la fiche ≈ 1 h 10 (ses ✋ et son animation compris), exercices ≈ 19 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 12 h 30 |
 | **Prérequis** | 0A (JSON) · ch. 3, 6, 13, 15, 20, 22, 29 (recall, perplexité, k plus proches voisins, TF-IDF, boucle d'entraînement, température, licences) · B1 (fine-tuning) · B2 (tokenizers, embeddings de phrases) · B3 (décodeur, KV cache) |
 | **Fichiers du chapitre** | `02_exercices.md` à `06_mes_reponses.md`, `flashcards.csv` |
 | **mylearn** | `retrieval.py` : `chunk_text` et `BM25` (B4.17), `cosine_top_k`, `reciprocal_rank_fusion`, `recall_at_k` et `mean_reciprocal_rank` (B4.18). `cosine_top_k` réutilise ta `cosine_similarity_matrix` (B2). Le module resservira dans ton projet final |
@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de « j'ai entendu parler de RAG et de LoRA » à « je sais charger un LLM, le mesurer, lui brancher une recherche que j'ai écrite et l'adapter, chiffres à l'appui ». **Temps :** ≈ 21 h ; parcours rapide ≈ 11 h.
+**Objectif en une phrase :** passer de « j'ai entendu parler de RAG et de LoRA » à « je sais charger un LLM, le mesurer, lui brancher une recherche que j'ai écrite et l'adapter, chiffres à l'appui ». **Temps :** ≈ 21 h ; parcours rapide ≈ 12 h 30.
 
 1. ☐ **Lis** §204.1 et §204.2 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q3, Q7 → ✏️ B4.1 → **notebook** B4.12.
 2. ☐ **Lis** §204.3 à §204.5 (et §204.4 bis, les outils) → quiz Q4 à Q6, Q8, rappel R1 → ✏️ B4.4 → **notebook** B4.13 à B4.16.
@@ -638,7 +638,7 @@ Pour profiter des deux, on combine les deux classements. Additionner les **score
 >
 > <details><summary>Réponse</summary>
 >
-> Le 2 : deuxième et premier, il est bien classé par les deux ; le 7 est premier et troisième. Le calcul qui suit le confirme de justesse.
+> Le 2 : deuxième et premier, il est bien classé par les deux ; le 7 est premier et troisième. La formule ci-dessous le confirme, de justesse (0,0325 contre 0,0323).
 >
 > </details>
 

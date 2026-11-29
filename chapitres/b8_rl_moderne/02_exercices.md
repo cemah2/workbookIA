@@ -138,17 +138,17 @@ e) Vrai ou faux : si les annotateurs préfèrent, une fois sur cinq, une répons
 
 ## 🔁 Rappels
 
-### B8.R1 — Ch. 26 : la mise à jour du Q-learning et le rôle de la mémoire de rejeu 🔁 ★ ⏱️ 5 min
-*Ch. 26 (§26.6.1, §26.9, 🔨 26.31) · fiche §208.2 · parcours R*
+### B8.R1 — Ch. 26 : `terminated` ou `truncated`, la fin d'un épisode dans la cible du Q-learning 🔁 ★ ⏱️ 5 min
+*Ch. 26 (§26.3, encadré 🕰️ « Gym, puis Gymnasium » ; §26.6.1, rappel maths « état terminal ou épisode coupé » ; 🐛 26.24 ; 🔨 26.31) · fiche §208.2 (⚠️ « la limite de temps n'est pas une fin ») · parcours R*
 
 Une case de la table vaut $Q(s, a) = 0{,}5$. On joue $a$, on reçoit $r = 0{,}3$, et la ligne de $s'$ a pour maximum 0,6. $\gamma = 0{,}8$, $\alpha = 0{,}2$.
 
-a) Que vaut la cible $y$, à 2 décimales ?
-b) Que devient $Q(s, a)$ après la mise à jour, à 3 décimales ?
-c) Même transition, mais $s'$ est terminal : que devient $Q(s, a)$, à 2 décimales ?
-d) La classe `ReplayBuffer` de `rl.py` garde : (A) des épisodes entiers, qu'on rejoue depuis leur état de départ pour revoir les mêmes situations ; (B) les dernières transitions $(s, a, r, s', \text{terminated})$, tirées en mini-batches au hasard ; (C) les valeurs Q des états visités, pour ne pas avoir à les recalculer à chaque mise à jour.
-e) Vrai ou faux : une fois pleine, la mémoire remplace la transition la plus ancienne par la nouvelle.
-f) Vrai ou faux : SARSA peut, sans rien changer, apprendre sur des mini-batches tirés d'une mémoire remplie par d'anciennes versions de sa politique.
+a) $s'$ est un état ordinaire (ni `terminated` ni `truncated`) : que vaut la cible $y$, à 2 décimales ?
+b) Ce pas a atteint la limite de temps : `terminated = False`, `truncated = True`. Que devient $Q(s, a)$ après la mise à jour, à 3 décimales ?
+c) Ce pas a fait tomber le mât : `terminated = True`. Que devient $Q(s, a)$, à 2 décimales ?
+d) Un code range `done = terminated or truncated` et coupe l'amorçage quand `done` vaut `True`. Pour la transition de b), que devient $Q(s, a)$ avec ce code, à 2 décimales ?
+e) Vrai ou faux : sur CartPole-v1, un épisode qui atteint 500 pas finit avec `terminated = False` et `truncated = True`.
+f) La classe `ReplayBuffer` de `rl.py` range : (A) `done = terminated or truncated`, pour couper l'amorçage à toute fin d'épisode ; (B) `terminated` seul ; `truncated` ne sert qu'à décider du `reset` ; (C) `truncated` seul, puisque c'est lui qui marque la fin des longs épisodes.
 
 ### B8.R2 — Ch. 19 : l'optimiseur Adam et le gradient clipping 🔁 ★ ⏱️ 5 min
 *Ch. 19 (§19.5.5, « le gradient clipping ») · fiche §208.5 · parcours R*

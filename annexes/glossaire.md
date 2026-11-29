@@ -1060,6 +1060,9 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | QLoRA | quantized LoRA | LoRA sur un modèle de base gelé et quantifié en 4 bits (NF4) (Dettmers et coll., 2023) | B4 |
 | injection de prompt | prompt injection | instructions glissées dans les données d'un LLM ; **indirecte** quand elles viennent d'un document récupéré (page web, e-mail, passage) | B4 |
 | agentivité excessive | excessive agency | un LLM qui a trop d'outils, de droits ou d'autonomie (OWASP LLM03:2026) | B4 |
+| appel d'outils | tool calling, function calling | le modèle écrit une demande d'appel (`<tool_call>{"name": …, "arguments": …}</tool_call>`) que le programme valide, exécute et dont il lui rend le résultat (rôle `tool`) | B4 |
+| agent (LLM) | LLM agent | LLM qui enchaîne plusieurs appels d'outils vers un but, en choisissant lui-même ses outils et ses étapes ; à ne pas confondre avec l'agent de l'apprentissage par renforcement (ch. 26) | B4 |
+| modèle vision-langage (VLM) | vision-language model | LLM qui lit aussi des images, transformées en « tokens visuels » par un encodeur d'images (LLaVA, Qwen2.5-VL) | B4 |
 | modèle d'IA à usage général | general-purpose AI model | catégorie de l'AI Act (art. 53) : obligations du fournisseur, « risque systémique » au-delà de $10^{25}$ FLOPs d'entraînement | B4 |
 | écriture atomique | atomic write | écrire dans un fichier temporaire du même dossier, puis le renommer d'un coup (`os.replace`) : un lecteur voit l'ancien fichier ou le nouveau, jamais un fichier à moitié écrit (🛠️ B4.29) | B4 |
 | délimiteurs (d'un prompt) | delimiters | balises qui encadrent les données dans un prompt (`<passage>…</passage>`), avec une consigne de ne jamais suivre ce qu'elles contiennent ; une parade à l'injection, qui ne suffit pas seule (🔬 B4.24) | B4 |

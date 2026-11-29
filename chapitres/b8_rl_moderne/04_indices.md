@@ -228,21 +228,21 @@ a) Pour (A), atteindre le seuil, c'est faire la tâche voulue : ce n'est pas un 
 
 ## 🔁 Rappels
 
-### B8.R1 — Ch. 26 : la mise à jour du Q-learning et le rôle de la mémoire de rejeu
+### B8.R1 — Ch. 26 : `terminated` ou `truncated`, la fin d'un épisode dans la cible du Q-learning
 
 <details><summary>Indice 1</summary>
 
-Relis §26.6.1 du ch. 26 (la cible, l'erreur TD, le rappel maths « état terminal ou épisode coupé »), §26.9 et la docstring de `ReplayBuffer` (🔨 26.31).
+Relis, au ch. 26, l'encadré 🕰️ « Gym, puis Gymnasium » (§26.3) et le rappel maths « état terminal ou épisode coupé » (§26.6.1) ; ici, le ⚠️ « la limite de temps n'est pas une fin » (§208.2) et la docstring de `ReplayBuffer` (🔨 26.31).
 
 </details>
 <details><summary>Indice 2</summary>
 
-$y = r + \gamma \max_{a'} Q(s', a')$, ou $y = r$ si $s'$ est terminal ; $Q(s, a) \leftarrow Q(s, a) + \alpha\,(y - Q(s, a))$. La mémoire range des transitions, une capacité fixe, la plus ancienne remplacée. SARSA apprend la valeur de la politique qu'il suit.
+$y = r + \gamma \max_{a'} Q(s', a')$ tant que $s'$ a un avenir, $y = r$ seulement si $s'$ est **terminal** ; $Q(s, a) \leftarrow Q(s, a) + \alpha\,(y - Q(s, a))$. Une limite de temps coupe l'épisode, pas sa valeur : le mât tenait encore.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $y = 0{,}3 + 0{,}8 \times 0{,}6 =$ **0,78**. Pour b), calcule $0{,}5 + 0{,}2 \times (y - 0{,}5)$. Pour c), refais b) avec $y = r$. Pour d), que range `push` ? Pour e), que dit la docstring de `push` quand la mémoire est pleine ? Pour f), d'où vient l'action $a'$ de la cible de SARSA, et pour quelle politique cette cible vaut-elle ?
+a) $y = 0{,}3 + 0{,}8 \times 0{,}6 =$ **0,78**. Pour b), la cible de a) reste valable : calcule $0{,}5 + 0{,}2 \times (y - 0{,}5)$. Pour c), refais le calcul avec $y = r$. Pour d), le code fautif voit `done = True` : quelle cible calcule-t-il ? Pour e), quel drapeau dit « le mât est tombé », lequel dit « le temps est écoulé » ? Pour f), relis la docstring de `push`.
 
 </details>
 

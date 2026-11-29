@@ -5,7 +5,7 @@
 
 Writes into chapitres/b8_rl_moderne/figures/:
 
-- ``anim_baseline.gif`` (§208.3): a three-armed bandit (rewards N(9.5, 1), N(10.5, 1), N(10, 1): all positive, like
+- ``anim_baseline.gif`` (§208.3): a three-armed bandit (rewards N(4.5, 1), N(5.5, 1), N(5, 1): all positive, like
   CartPole's), a softmax policy with logits (0, z1, z2); two panels on the plane (z1, z2) with the contours of J. At
   the current policy, 200 single-draw estimates of the gradient are drawn as the points a step of size ETA would
   reach: a wide cloud without baseline, a tight one with the baseline b = J (same centre: the true step, a cross).
@@ -72,8 +72,9 @@ def bare(ax) -> None:
 
 
 # --- anim_baseline.gif ------------------------------------------------------------------------------------------
-MEANS = np.array([9.5, 10.5, 10.0])
-ETA, BATCH, STEPS_PER_FRAME, N_FRAMES, N_CLOUD = 0.04, 4, 12, 16, 200
+MEANS = np.array([4.5, 5.5, 5.0])
+ETA, BATCH, STEPS_PER_FRAME, N_FRAMES, N_CLOUD = 0.1, 8, 12, 16, 200
+XLIM, YLIM = (-2.0, 3.5), (-2.5, 2.5)
 
 
 def softmax3(z1, z2):
@@ -104,14 +105,14 @@ def anim_baseline() -> None:
 
     paths = {}
     for baseline in (False, True):
-        theta = np.array([-0.4, -1.2])
+        theta = np.array([-0.6, -0.4])
         path = [theta.copy()]
         for k in range(n_steps):
             g = estimates(theta, act(theta, draws_u[k]), draws_n[k], baseline).mean(axis=0)
             theta = theta + ETA * g
             path.append(theta.copy())
         paths[baseline] = np.array(path)
-    g1, g2 = np.meshgrid(np.linspace(-1.6, 2.6, 120), np.linspace(-2.2, 2.0, 120))
+    g1, g2 = np.meshgrid(np.linspace(*XLIM, 120), np.linspace(*YLIM, 120))
     J = softmax3(g1, g2) @ MEANS
 
     def setup(fig):
@@ -122,27 +123,27 @@ def anim_baseline() -> None:
         for ax, baseline in zip(axes, (False, True)):
             path = paths[baseline]
             theta = path[k]
-            ax.contour(g1, g2, J, levels=np.arange(9.6, 10.5, 0.1), colors=MUTED, linewidths=0.6, alpha=0.6)
+            ax.contour(g1, g2, J, levels=np.arange(4.6, 5.5, 0.1), colors=MUTED, linewidths=0.6, alpha=0.6)
             cloud = theta + ETA * estimates(theta, act(theta, cloud_u), cloud_n, baseline)
             color = C[1] if not baseline else C[0]
-            ax.scatter(cloud[:, 0], cloud[:, 1], s=6, color=color, alpha=0.45, lw=0)
+            ax.scatter(cloud[:, 0], cloud[:, 1], s=11, color=color, alpha=0.55, lw=0, zorder=3)
             pi = softmax3(np.array(theta[0]), np.array(theta[1]))
             exact = theta + ETA * sum(pi[a] * estimates(theta, np.array([a]), np.zeros(1), baseline)[0]
                                       for a in range(3))      # the true gradient: the mean of the estimates
             ax.plot(path[:k + 1, 0], path[:k + 1, 1], color=INK, lw=1.6)
             ax.plot(*theta, "o", color=INK, ms=6)
-            ax.plot(*exact, "+", color=wbplot.BAD, ms=12, mew=2.2)
+            ax.plot(*exact, "+", color=INK, ms=13, mew=2.4, zorder=4)
             spread = np.sqrt(np.trace(np.cov((cloud - theta).T)))
             ax.set_title(("sans baseline" if not baseline else "avec baseline b = J")
-                         + f"\nétalement du nuage : {fr(spread / ETA, 1)}", fontsize=10)
-            ax.set_xlim(-1.6, 2.6)
-            ax.set_ylim(-2.2, 2.0)
-            ax.set_xlabel("logit $z_1$ (bras à 10,5)")
+                         + f" · étalement : {fr(spread / ETA, 1)}", fontsize=10)
+            ax.set_xlim(*XLIM)
+            ax.set_ylim(*YLIM)
+            ax.set_xlabel("logit $z_1$ (bras à 5,5)")
             ax.set_aspect("equal")
-        axes[0].set_ylabel("logit $z_2$ (bras à 10)")
-        axes[1].text(2.5, -2.1, f"pas {k}", ha="right", va="bottom", fontsize=9, family="monospace", color=MUTED)
+        axes[0].set_ylabel("logit $z_2$ (bras à 5)")
+        axes[1].text(XLIM[1] - 0.1, YLIM[0] + 0.1, f"pas {k}", ha="right", va="bottom", fontsize=9, family="monospace", color=MUTED)
 
-    anim.gif(OUT / "anim_baseline.gif", draw, frames=N_FRAMES, fps=3, hold_last=2.0, size=(720, 380), setup=setup,
+    anim.gif(OUT / "anim_baseline.gif", draw, frames=N_FRAMES, fps=3, hold_last=2.0, size=(720, 390), setup=setup,
              colors=64)
 
 
@@ -225,7 +226,7 @@ def anim_llm() -> None:
                 ax.text(0.5, 0.06, "la descente monte Δ_w et baisse Δ_l : la récompense est cachée dans la politique",
                         ha="center", fontsize=9, color=MUTED)
 
-    anim.gif(OUT / "anim_llm_politique.gif", draw, frames=frames, fps=2.5, hold_last=2.5, size=(720, 340),
+    anim.gif(OUT / "anim_llm_politique.gif", draw, frames=frames, fps=2.5, hold_last=2.0, size=(720, 340),
              colors=48)
 
 
@@ -253,7 +254,7 @@ def cart(ax, x: float, title: str) -> None:
         ax.plot([edge, edge], [-0.12, 0.12], color=wbplot.BAD, lw=2)
     ax.add_patch(Rectangle((x - 0.3, 0.02), 0.6, 0.22, fc=INK, ec="none"))
     ax.plot([x, x + 0.05], [0.24, 1.05], color=C[1], lw=4, solid_capstyle="round")
-    ax.set_title(title, fontsize=9.5)
+    ax.set_title(title, fontsize=8.5)
 
 
 def anim_goodhart() -> None:
@@ -269,8 +270,8 @@ def anim_goodhart() -> None:
         if step < 8:
             return "1 · il apprend à tenir"
         if step < 26:
-            return "2 · il tient, près du centre"
-        return "3 · il tient, mais dérive"
+            return "2 · il tient près du centre"
+        return "3 · il dérive vers les bords"
 
     def draw(axes, t):
         ax, ax_cart = axes
@@ -287,7 +288,7 @@ def anim_goodhart() -> None:
         ax2.grid(False)
         h1, l1 = ax.get_legend_handles_labels()
         h2, l2 = ax2.get_legend_handles_labels()
-        ax.legend(h1 + h2, l1 + l2, fontsize=8, loc="upper right")
+        ax.legend(h1 + h2, l1 + l2, fontsize=8, loc="lower right")
         ax.set_title("PPO optimise un modèle de récompense appris", fontsize=10.5)
         cart(ax_cart, float(d["abs_x"][k]), f"{phase(d['step'][k])}\n|x| moyen : {fr(d['abs_x'][k], 2)} m")
 
@@ -347,8 +348,8 @@ def anim_progress() -> None:
 
 # --- flagornerie.png ----------------------------------------------------------------------------------------------
 def figure_sycophancy() -> None:
-    fig, ax = plt.subplots(figsize=(7.6, 4.2))
-    ax.set_xlim(0, 10)
+    fig, ax = plt.subplots(figsize=(8.2, 4.2))
+    ax.set_xlim(-0.2, 10.2)
     ax.set_ylim(0, 6)
     bare(ax)
     nodes = {"pref": (5.0, 5.0, "préférences humaines", "une réponse qui approuve\nplaît un peu plus", C[2]),
@@ -356,7 +357,7 @@ def figure_sycophancy() -> None:
              "pi": (5.0, 1.0, "politique (PPO)", "maximise la note\ndu modèle", C[0]),
              "ans": (1.6, 3.0, "réponses flatteuses", "« tu as raison… »\nplus souvent", C[1])}
     for x, y, title, sub, col in nodes.values():
-        ax.add_patch(FancyBboxPatch((x - 1.35, y - 0.55), 2.7, 1.1, boxstyle="round,pad=0.05", fc="white", ec=col,
+        ax.add_patch(FancyBboxPatch((x - 1.5, y - 0.55), 3.0, 1.1, boxstyle="round,pad=0.05", fc="white", ec=col,
                                     lw=2))
         ax.text(x, y + 0.2, title, ha="center", va="center", fontsize=10, weight="bold")
         ax.text(x, y - 0.22, sub, ha="center", va="center", fontsize=8.3, color=MUTED)

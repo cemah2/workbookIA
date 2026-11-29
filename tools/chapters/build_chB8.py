@@ -82,11 +82,12 @@ Q10A, Q10B = 300, 40 / math.sqrt(100)
 REWARDS_Q11 = np.array([1.0, 0.0, 0.0, 0.0])
 Q11C = float((REWARDS_Q11[0] - REWARDS_Q11.mean()) / REWARDS_Q11.std())
 Q11C_DDOF1 = float((REWARDS_Q11[0] - REWARDS_Q11.mean()) / REWARDS_Q11.std(ddof=1))
-# recall R1: one Q-learning update
+# recall R1: one Q-learning update, then the end of an episode: terminated, truncated, done = either
 Q_R1, R_R1, GAMMA_R1, MAX_R1, ALPHA_R1 = 0.5, 0.3, 0.8, 0.6, 0.2
 R1A = R_R1 + GAMMA_R1 * MAX_R1
 R1B = Q_R1 + ALPHA_R1 * (R1A - Q_R1)
 R1C = Q_R1 + ALPHA_R1 * (R_R1 - Q_R1)
+R1D = R1C                                   # done = terminated or truncated: the time limit cut like a fall
 # recall R2: the first step of Adam with bias correction ; clipping by the global norm (PyTorch adds 1e-6)
 W_R2, G_R2, LR_R2, B1_R2, B2_R2, EPS_R2 = 1.0, -40.0, 1e-3, 0.9, 0.999, 1e-8
 M_R2, V_R2 = (1 - B1_R2) * G_R2, (1 - B2_R2) * G_R2 ** 2
@@ -555,19 +556,21 @@ PAPER = [
                                            "B": "relis le rôle de la pénalité KL (§208.7) : que se passe-t-il loin des réponses de la référence ?"})),
         ("e", TF, "True", r'''mistakes={"relis le paragraphe sur la flagornerie (§208.7) : d'où viennent les préférences pour une réponse flatteuse ?": False}'''),
     ]),
-    Paper("B8.R1", "La mise à jour du Q-learning et le rôle de la mémoire de rejeu", [
+    Paper("B8.R1", "`terminated` ou `truncated` : la fin d'un épisode dans la cible du Q-learning", [
         ("a", DEC2, "R1A", r'''decimals=2, mistakes={"la cible prend le maximum de la ligne de s', pas la valeur de la case actuelle": R_R1 + GAMMA_R1 * Q_R1,
           "s' n'est pas terminal : la cible amorce sur la ligne de s'": R_R1,
           "γ multiplie la valeur de la suite": R_R1 + MAX_R1}'''),
-        ("b", DEC3, "R1B", r'''decimals=3, mistakes={"α mélange la cible et l'ancienne valeur : relis la mise à jour du ch. 26 (§26.6.1)": R1A,
+        ("b", DEC3, "R1B", r'''decimals=3, mistakes={"une limite de temps n'est pas une fin : la cible garde son amorçage (ch. 26, rappel maths « état terminal ou épisode coupé »)": R1C,
+          "α mélange la cible et l'ancienne valeur : relis la mise à jour du ch. 26 (§26.6.1)": R1A,
           "relis la question : la nouvelle valeur de la case, pas l'erreur TD": R1A - Q_R1,
           "relis la question : la nouvelle valeur de la case, pas seulement sa variation": ALPHA_R1 * (R1A - Q_R1)}'''),
         ("c", DEC2, "R1C", r'''decimals=2, mistakes={"un état terminal n'a pas de suite : relis le rappel maths du ch. 26 (§26.6.1)": R1B,
           "α mélange la cible et l'ancienne valeur": R_R1}'''),
-        ("d", LETTER, '"B"', letters("B", {"A": "c'est le rejeu du livre : relis l'encadré 🕰️ de 26.9 et la docstring de ReplayBuffer",
-                                           "C": "relis la docstring de ReplayBuffer (🔨 26.31) : que range push ?"})),
-        ("e", TF, "True", r'''mistakes={"relis la docstring de ReplayBuffer (🔨 26.31) : que devient la transition la plus ancienne ?": False}'''),
-        ("f", TF, "False", r'''mistakes={"relis le ⚠️ du ch. 26 sur SARSA (§26.7) : de quelle politique SARSA apprend-il la valeur ?": True}'''),
+        ("d", DEC2, "R1D", r'''decimals=2, mistakes={"c'est la bonne mise à jour de b) : le code fautif, lui, voit done = True et coupe l'amorçage": R1B,
+          "α mélange la cible et l'ancienne valeur": R_R1}'''),
+        ("e", TF, "True", r'''mistakes={"relis le ⚠️ « la limite de temps n'est pas une fin » (§208.2) : le mât n'est pas tombé au 500ᵉ pas": False}'''),
+        ("f", LETTER, '"B"', letters("B", {"A": "c'est l'erreur de d) : relis la docstring de ReplayBuffer (🔨 26.31) : que range push ?",
+                                           "C": "relis la docstring de ReplayBuffer (🔨 26.31) : quel drapeau coupe l'amorçage ?"})),
     ]),
     Paper("B8.R2", "L'optimiseur Adam et le gradient clipping", [
         ("a", DEC4, "R2A", r'''decimals=4, mistakes={"c'est le pas de la descente de gradient simple : relis Adam au ch. 19 (§19.5.5)": W_R2 - LR_R2 * G_R2,

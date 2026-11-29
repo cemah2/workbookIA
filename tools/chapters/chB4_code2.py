@@ -1769,8 +1769,12 @@ with checked("B4.31"):
         equal_31("calc_31('(1891 - 1854) * 12')", calc_31("(1891 - 1854) * 12"), "444")
         equal_31("calc_31('7.5 * 60')", calc_31("7.5 * 60"), "450")
         equal_31("calc_31('-1 / 3')", calc_31("-1 / 3"), str(round(-1 / 3, 6)))
-        for bad in ("__import__('os').getcwd()", "2 ** 10", "17.5% * 240", "abs(-3)", "1 + " * 70 + "1"):
-            refuses("B4.31", f"calc_31({bad[:30]!r})", lambda bad=bad: calc_31(bad), ValueError)
+        for bad, why in (("__import__('os').getcwd()", "du code, pas de l'arithmétique : un eval l'exécuterait"),
+                         ("2 ** 10", "une puissance : 10 ** 10 ** 10 bloquerait la machine"),
+                         ("17.5% * 240", "pas une expression : une SyntaxError devient une ValueError"),
+                         ("abs(-3)", "un appel de fonction"),
+                         ("1 + " * 70 + "1", "plus de 200 caractères")):
+            refuses("B4.31", f"calc_31({bad[:24]!r}) ({why})", lambda bad=bad: calc_31(bad), ValueError)
     if written(lambda: parse_call_31("")):
         call = '<tool_call>\n{"name": "calc", "arguments": {"expr": "2 + 2"}}\n</tool_call>'
         cases = [("Holmes lives at 221B Baker Street.", ("none", None)),

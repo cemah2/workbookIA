@@ -504,7 +504,7 @@
   {
    "id": "B8.R1",
    "type": "🔁",
-   "title": "La mise à jour du Q-learning et le rôle de la mémoire de rejeu",
+   "title": "`terminated` ou `truncated` : la fin d'un épisode dans la cible du Q-learning",
    "stars": 1,
    "minutes": 5,
    "gpu": false,

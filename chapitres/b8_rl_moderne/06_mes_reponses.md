@@ -133,7 +133,7 @@
 
 ## 🔁 Rappels
 
-### B8.R1 — Ch. 26 : la mise à jour du Q-learning et le rôle de la mémoire de rejeu
+### B8.R1 — Ch. 26 : `terminated` ou `truncated`, la fin d'un épisode dans la cible du Q-learning
 
 - a) :
 - b) :

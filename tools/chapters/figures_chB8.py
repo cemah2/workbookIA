@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Draw the figures of chapter B8 (used by Claude).
 
-    python tools/chapters/figures_chB8.py        # draw the seven figures (offline, a few seconds)
+    python tools/chapters/figures_chB8.py        # draw the figures, then the animations of anim_chB8.py (offline, ≈ 1 min)
 
 Writes small PNG files into chapitres/b8_rl_moderne/figures/:
 
@@ -12,10 +12,6 @@ Writes small PNG files into chapitres/b8_rl_moderne/figures/:
   200 000 draws per m, seed 0): the max of one set of estimates is biased upwards (the exact expectation of the max
   of m standard normals is drawn too), the double estimator (argmax on one set, value read on an independent set)
   is not. Nothing is trained;
-- ``variance_baseline.png``: single-sample policy-gradient estimates for a two-armed bandit with a uniform softmax
-  policy (logits 0, 0) and Gaussian rewards N(10, 1) and N(11, 1): the gradient with respect to the logit of
-  arm 1, without baseline and with the baseline b = 10.5 (100 000 draws, seed 1). Same mean (0.25), very different
-  spreads. This toy is not CartPole and says nothing about which REINFORCE variant learns faster there;
 - ``gae_lambda.png``: the weight (gamma * lambda)**l of the TD error delta_{t+l} in the GAE advantage, for
   gamma = 0.99 and five values of lambda, over 60 steps;
 - ``clip_ppo.png``: one term of L^CLIP as a function of the ratio rho, for A = +1 and A = -1 (eps = 0.2), with the
@@ -27,7 +23,8 @@ Writes small PNG files into chapitres/b8_rl_moderne/figures/:
   after an episode ends, the next ``step`` only resets (reward 0, action ignored), and that transition must not be
   learned from.
 
-Nothing here is downloaded or trained. None of these figures uses the numbers of the paper exercises (B8.1 to B8.6:
+Then ``anim_chB8.main()`` writes the four animations, ``flagornerie.png`` and the two image cards (see its docstring;
+it reads data/precomputed/chB8/, written by precompute_chB8.py). Nothing here is downloaded or trained. None of these figures uses the numbers of the paper exercises (B8.1 to B8.6:
 targets, Huber, softmax gradient, GAE on four steps, four clip cases, a preference pair) nor the results of the
 notebook experiments (B8.12 to B8.28).
 """
@@ -57,8 +54,6 @@ INK = wbplot.TEXT
 MUTED = wbplot.TEXT_MUTED
 
 # --- data shared with 01_fiche.md --------------------------------------------------------------------------------
-BANDIT_MEANS = (10.0, 11.0)        # two arms, reward N(mean, 1)
-BANDIT_BASELINE = 10.5             # the mean reward under the uniform policy
 GAE_GAMMA = 0.99
 GAE_LAMBDAS = (0.0, 0.5, 0.9, 0.95, 1.0)
 CLIP_EPS = 0.2
@@ -153,30 +148,6 @@ def figure_overestimation() -> dict[int, float]:
 
 
 # --- 208.3 -------------------------------------------------------------------------------------------------------
-def figure_variance_baseline() -> dict[str, float]:
-    rng = np.random.default_rng(1)
-    n = 100_000
-    p1 = 0.5                                        # uniform softmax policy: logits (0, 0)
-    a = (rng.random(n) < p1).astype(int)
-    r = rng.normal(np.take(BANDIT_MEANS, a), 1.0)
-    score = a - p1                                  # d log pi(a) / d z_1 = 1[a = 1] - pi(1)
-    g0, gb = r * score, (r - BANDIT_BASELINE) * score
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.0, 3.4), sharey=True)
-    bins = np.linspace(-7.5, 7.5, 121)
-    for ax, g, title, col in [(a1, g0, "sans baseline (b = 0)", C[1]),
-                              (a2, gb, f"avec baseline b = {french(BANDIT_BASELINE, 1)}", C[0])]:
-        ax.hist(g, bins=bins, color=col, alpha=0.8)
-        ax.axvline(g.mean(), color=INK, lw=1.4, ls="--")
-        ax.set_title(f"{title} : moyenne {french(g.mean(), 2)}, écart-type {french(g.std(), 2)}", fontsize=9.5)
-        ax.set_xlabel("estimation à un tirage de $\\partial J / \\partial z_1$")
-    a1.set_ylabel("nombre de tirages")
-    fig.suptitle("Bandit à deux bras, récompenses N(10, 1) et N(11, 1), politique uniforme : même gradient moyen",
-                 fontsize=10.5)
-    fig.tight_layout()
-    save(fig, "variance_baseline.png")
-    return {"mean0": float(g0.mean()), "std0": float(g0.std()), "meanb": float(gb.mean()), "stdb": float(gb.std())}
-
-
 # --- 208.4 -------------------------------------------------------------------------------------------------------
 def figure_gae_lambda() -> None:
     ls = np.arange(0, 61)
@@ -293,13 +264,14 @@ def figure_autoreset() -> None:
 def main() -> None:
     figure_dqn_loop()
     exact = figure_overestimation()
-    stats_b = figure_variance_baseline()
     figure_gae_lambda()
     figure_clip()
     figure_rlhf_dpo()
     figure_autoreset()
     print("E[max of m N(0,1)]:", {m: round(exact[m], 4) for m in (2, 4, 10, 20)})
-    print("bandit gradient:", {k: round(v, 3) for k, v in stats_b.items()})
+    import anim_chB8                  # the animations, the sycophancy loop and the image cards (V7)
+
+    anim_chB8.main()
     print("figures written to", OUT.relative_to(ROOT))
 
 
