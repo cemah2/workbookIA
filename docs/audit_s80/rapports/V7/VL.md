@@ -173,3 +173,38 @@ Flashcards : actives (19 cartes ; 2 à image : les trajectoires, x_t contre x_0)
 
 **Verdict** : oui, plus fluide qu'un mur de texte : deux animations, des 🧮 repliés qui comblent les trous de maths, un 🔮 très parlant ; à corriger, l'escalade d'indices trop rapide.
 
+---
+
+## 26 · Apprentissage par renforcement (tabulaire)
+
+**Ordre 2026 / 🎯** : clair (« après B5 ; prépare B8, qui remplace la table par un réseau (DQN), apprend la politique (PPO) et l'applique aux modèles de langage »). **Run all** (26.13 en partie, 🔮 26.16 et 26.28) : ≈ 20 s, pic 1,1 Go. Première victoire : 26.13a (≈ 10 min). Fiche : 9 100 mots, cohérente avec son temps. Les 6 ✋ sont justes (0,25 ; 0,7 le max ; `truncated` garde le terme ; 0,7 ; 0,8 % ; SARSA plus bas). Trois animations (falaise, remontée de Q, CartPole) ; celle de la remontée de Q est précédée d'un ✋ « avant de regarder l'animation » : le meilleur enchaînement ✋ → animation de la série.
+
+1. **Point fort — 🔮 26.16 : la surprise est réelle et mesurée sur 5 graines.** Je pensais qu'après 6 000 parties l'agent jouait presque tout au minimum : « joués au minimum, sans camion (moyenne) : 7,7 %, soit faux » ; et 88 % des cases de la table jamais jouées. Le tableau par graine (gagnées, au minimum, longueur moyenne, cases à 0) est la bonne leçon : gagner n'est pas jouer au mieux.
+2. **Détail — 26.13b : la piste ne va pas avec l'erreur.** `n_actions_13 = 5` (faux exprès ; il fallait le lire sur `action_space`) : « Tu es à 1 près : une petite erreur de calcul, ou, si tu comptes des éléments, une erreur de bornes (off-by-one) ». Rien n'est à calculer ici. **Correction** (cellule `answer` de 26.13b) : `mistakes={"Lis-le sur l'environnement : env_13.action_space.n (gauche, bas, droite, haut).": 5}`.
+3. **Détail — 🔮 26.28 bloqué derrière le 🔨 26.21, et la 🎛️ suivante montre la réponse.** « ⏳ tes prédictions se vérifient une fois l'expérience terminée ; elle attend ta train_tabular (26.21) » ; deux cellules plus bas, la manipulation « SARSA's greedy path for several … » dessine le chemin de SARSA, c'est-à-dire la réponse de 26.28a. **Correction** : vérifier 26.28 avec la boucle de référence quand `train_tabular` manque (en le disant), comme 26.16 le fait déjà avec des entraînements précalculés.
+4. **Détail — 🎛️ « une case Q, 200 visites » en repli statique** : quatre α (1 ; 0,5 ; 0,1 ; 0,02) et l'écart-type des 100 dernières (0,275 → 0,023) : très parlant ; mais la ligne pointillée (la vraie valeur, 0,86) et les traits orange en bas (les passages du camion) ne sont pas légendés. **Correction** : `label="valeur attendue de la case"` et `label="le camion est passé"` dans la légende.
+5. **Point fort — 🐛 26.24 au « Run all » vide** : « avec une table nulle et ε = 0, la première action est toujours [0] : les ex æquo vont toujours au même indice » : diagnostic précis du bug classique.
+6. **Remarque de méthode** : en remplissant 26.13 j'ai écrasé par erreur les deux fonctions à écrire de la cellule ; le message « ❌ ton code lève NameError : name 'play_actions_13' is not defined (voir annexes/erreurs_frequentes.md#python-et-numpy) » m'a tout de suite dit quoi faire : bon garde-fou.
+
+Flashcards : actives (2 cartes à image : la falaise, les politiques).
+
+**Verdict** : oui, plus fluide qu'un mur de texte : un chapitre d'expériences courtes, avec la meilleure articulation ✋ → animation de la vague.
+
+---
+
+## B8 · RL moderne (DQN, PPO, RLHF, DPO)
+
+**Ordre 2026 / 🎯** : clair (« juste après le ch. 26, dont il remplace la table par un réseau, et après B4, que son §208.7 aligne ; prépare B6 … »). **Run all** (🔮 B8.16 et B8.23, 🏆 B8.28 « paresseux ») : ≈ 1 min, pic 1,1 Go (tout est précalculé ou rejoué sur quelques pas : bon choix). Première victoire : B8.23b (tardive, parce que j'ai sauté les 📦 ; pour un vrai apprenant, B8.12). Fiche : 16 200 mots (la plus longue de la série). Les 9 ✋ sont justes (8 192 et 2,3·10¹⁸ ; 8,2 contre 1 ; 1,2 contre 0,5 ; le signe du poids ; GAE 0 / 0,2 / 0,5 ; gradient nul si A > 0 ; moyenne 365, médiane 480 ; 40 actions, une récompense à la fin ; même distribution).
+
+1. **Point fort — 🏆 B8.28 a prévu la triche paresseuse.** Ma « méthode » : aucune n'entraînement, une règle écrite à la main (`int(theta + 0.5 * theta_dot > 0)`, qui tient souvent 500 pas). Réponse : « ❌ graine 280 : le run ne compte pas : 0 pas d'environnement joués, moins de 10000 : la politique rendue doit sortir d'un entraînement sur CartPole (une règle écrite à la main n'est pas un agent entraîné) », trois fois, puis le bilan. Les règles tiennent.
+2. **Détail — mais cette règle des 10 000 pas n'est écrite nulle part dans l'énoncé.** Le contrat dit « rendre sa politique : un module torch … ou une fonction **déterministe** `(state, info) -> int` », ce qui invite justement à écrire une règle. **Correction** des « règles » de B8.28 : « **un vrai entraînement** : au moins 10 000 pas d'environnement par run ; une politique écrite à la main, sans apprentissage, est refusée ».
+3. **Détail — le bilan du défi répète le même conseil deux fois.** Après les trois refus : « · piste : un run refusé compte 0 : relis son message ❌ ci-dessus … · piste : sous 200 : vérifie d'abord ton PPO avec les réglages de B8.20 … », puis une ligne de plus « ❌ Ex B8.28 : Erreur classique. Piste : aucun run ne tient 475 : vérifie d'abord ton PPO avec les réglages de B8.20, sur ce budget », puis « 💡 Deux ❌ de suite … ». Quand tous les runs sont refusés, seule la première piste compte. **Correction** : `hints=[(all_refused, "…relis son message ❌…"), (not all_refused and worst_28 < 200, "sous 200 : …"), …]` et ne pas ajouter le `wb.check("B8.28", …)` générique quand `challenge_report` a déjà parlé.
+4. **Point fort — 🔮 B8.16 : trois prédictions ratées, trois leçons.** Je pensais les retours normalisés meilleurs : la baseline moyenne a la plus grande médiane (487,2 contre 390,0), et l'absence de baseline atteint quand même 200 sur 5 graines sur 6. Le message « (tu as prédit « 2 ») » est en double (défaut de `predicted`, constat B4-4).
+5. **Point fort — 🔮 B8.23 : la robustesse a un seuil brutal.** Gravité doublée et mât deux fois plus long : médiane 500 ; mât quatre fois plus long : [19, 18, 18, 262, 18, 18]. **Détail** : la ligne suivante dit « Ton agent de B8.20 (source 'reference') » alors que c'est l'agent de référence (je n'avais pas fait B8.20, la ligne ℹ️ le dit juste au-dessus) ; **correction** : « L'agent évalué (le tien si B8.20 est fait, sinon celui de la référence) ».
+6. **Détail — 🎛️ terme de L^CLIP en repli statique** : trois panneaux ε = 0,1 / 0,2 / 0,4 (fraction clippée 48 / 16 / 0 %) lisibles, mais l'axe vertical affiche littéralement « un terme de L^CLIP ». **Correction** : `ax.set_ylabel(r"un terme de $L^{\mathrm{CLIP}}$")`.
+7. **Point fort — B8.15 et B8.22 rejouent un morceau du précalculé** (« Double DQN, graine 0, rejoué sur 3000 pas : [9.55, 9.5, 239.4], comme dans le fichier : les courbes ci-dessous sont celles de ce code ») : le mode rapide reste honnête sans coûter des heures.
+
+Flashcards : actives (2 cartes à image : le clip, Goodhart).
+
+**Verdict** : oui, plus fluide qu'un mur de texte malgré la fiche la plus longue : quatre animations (dont « le LLM comme politique » et Goodhart), des 🔮 sur données réelles et un défi aux règles solides.
+
