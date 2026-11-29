@@ -20,7 +20,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from wb import text as wbtext
-from wb.nbtools import StopCheck, checked, filled, fr, refuses, returned, run_pytest_group, same, verdict, written
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, refuses, returned, run_pytest_group, same,
+                        untouched, verdict, written)
 
 warnings.filterwarnings("ignore", message=".*IProgress not found.*")    # tqdm without ipywidgets (transformers)
 try:

@@ -495,6 +495,9 @@ else:
           f"« passepartout » : {names_26}.")
     print("Fréquence (rang) des voisins de « passepartout » : "
           + ", ".join(f"{x} {STOI_25[x]}" for x, _ in neighbours_26["passepartout"]))
+    speech_26 = {"dit", "répondit", "demanda", "reprit", "ajouta", "répliqua", "s'écria"}
+    letter_26 = ("B" if top2_26 == {"phileas", "mr"} else "A" if top2_26 <= CHARACTERS_26 - {"phileas"}
+                 else "C" if top2_26 <= speech_26 else "D")
     wb.check("B2.26a", fogg_26)
     wb.check("B2.26b", characters_26)'''
 
@@ -992,9 +995,18 @@ def _make_evaluate_31(validation, train):
                 f"{fr(seconds, 1)} s sur la validation, {fr(c_seconds or 0.0, 1)} s sur le contrôle : le défi en permet "
                 f"{LIMIT_31:.0f} à chacun (entraînement + encodage).")
         ok = len(vocab) <= MAX_TOKENS_31 and lossless and decoded and not unseen and slowest <= LIMIT_31 and honest
-        verdict("B2.31", ok and score >= GOAL_31, f"défi réussi : {fr(score, 3)} octets par token (objectif {fr(GOAL_31, 2)}, "
-                f"référence de B2.20 {fr(BASELINE_31, 3)}).",
-                f"pas encore : {fr(score, 3)} octets par token, il en faut {fr(GOAL_31, 2)} en respectant les quatre règles.")
+        if ok:                                    # the four rules hold: the score against the goal, with leads
+            challenge_report("B2.31", "octets par token sur la validation", score, GOAL_31, digits=3,
+                             see="B2.20 et B2.21, puis l'indice 2", hints=[
+                (score < BASELINE_31 * 1.03, f"tu restes près de la référence de B2.20 ({fr(BASELINE_31, 3)}) : un "
+                 "réglage ne suffira pas ; change ce que voient les fusions (le pré-tokenizer : ses frontières, ses "
+                 "espaces) ou la façon d'encoder (les fusions par rang ne donnent pas le découpage le plus court)"),
+                (score >= BASELINE_31 * 1.03, f"tu gagnes déjà {fr(100 * (score / BASELINE_31 - 1), 1)} % sur la "
+                 "référence : l'autre piste (pré-tokenizer ou encodage) s'ajoute à celle que tu as prise"),
+                (slowest > LIMIT_31 / 2, f"attention au temps : {fr(slowest, 1)} s sur {LIMIT_31:.0f}")])
+        else:
+            verdict("B2.31", False, "", f"pas encore : {fr(score, 3)} octets par token (objectif {fr(GOAL_31, 2)}) ; "
+                    "corrige d'abord la règle marquée ❌ ci-dessus.")
         return {"bytes_per_token": score, "seconds": seconds, "control_seconds": c_seconds, "tokens": len(vocab),
                 "honest": honest and not unseen, "ok": ok and score >= GOAL_31}
 

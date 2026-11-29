@@ -188,7 +188,11 @@ Dans tes notes : au premier pas, `context` est nul : que valent alors tous les s
 L'expérience n'affiche rien tant que tes deux prédictions ne sont pas écrites, et attend ton word2vec de B2.25 ; elle vérifie tes prédictions à la fin.""",
        given=C.GIVEN_26, todo=C.TODO_26, solution=SOLUTION_26, record=RECORD_26,
        after=[("code", guarded(C.EXPERIMENT_26, ["fogg_26", "characters_26"],
-                               "⏳ Ex B2.26 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B2.26 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"fogg_26": ('", ".join(sorted(top2_26))', "letter_26",
+                                                     'label="les deux premiers voisins de « fogg »"'),
+                                         "characters_26": ("names_26", 'lambda v: "vrai" if v >= 5 else "faux"',
+                                                           'label="noms de personnages parmi les 10 voisins"')})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Deux mots sont proches "
                      "quand ils ont des **contextes** semblables (§202.8) : quels contextes « fogg » partage-t-il avec "
                      "ses deux premiers voisins ? Regarde la fréquence (le rang) des voisins de « passepartout » : que "
