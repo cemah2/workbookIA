@@ -20,6 +20,8 @@
 | Suivi | un tableau de bord de 22 000 mots à cocher à la main ; rien ne se calcule alors que `wb.check` sait ce qui est ✅ ; pas de jalon visible entre deux checkpoints (60 à 120 h) | A0 §1.3, §1.7 |
 | Rétention | 967 cartes Anki actives et bonnes, mais verbales (0 carte « calcule », 0 carte image), versos jusqu'à 400 caractères (ch. 13), 25 à 30 cartes par chapitre ; 🔁 qui visent N−1 plutôt que ce qu'on oublie vraiment | A0 §1.6, A3 §1.11, A4 §1.12 |
 
+**Après la passe (session 80, bilan V8)** : 317 500 mots visibles pour 39 fiches, **8 140 en moyenne, 0 au-dessus de 9 000** ; « le livre » 73 fois (en-têtes et annexes repliées), 221 encadrés du livre tous en annexe « Si tu lis Glassner » ou dans `annexes/errata_livre.md` ; **73 GIF** (PNG jumeau), **107 appels de widgets** (repli statique), cartes Mermaid rendues en PNG ; **281 ✋** et un 🎯 par fiche ; parcours complet **777 h**, rapide **463 h**, maths 442 h, code 599 h, Transformers vers la 551ᵉ heure (322ᵉ en rapide) ; paliers découpés en marches vérifiées (13.20-26, 18, 21.15/21.31, 25.38, B3.16, B8.20) ; jour 1 en une page et une démo qui finit sur la première cellule de 0A ; suivi calculé (`checks.jsonl`, bandeau, `progress.py`, badges, bilan des révisions) ; 734 cartes de chapitre + 134 de synthèse, avec « calcule » et « image » ; six révisions cumulatives ; 63 exercices facultatifs.
+
 **Le ressenti d'apprenant, dans les mots des sept rapports** : « tout est là, tout est vrai, tout est vérifié, mais c'est un mur de texte, je ne vois rien bouger, et je dois tout gérer moi-même ». Le risque n'est pas de mal apprendre, c'est de décrocher : avant le ch. 1, au milieu du ch. 9, au ch. 13, au ch. 18, aux ch. 23-24, au ch. 28.
 
 ### 1.2 Les forces à ne pas casser

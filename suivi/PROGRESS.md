@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 à V7 (fondations, parties 0 à VI, bonus) faites en session 80. **Prochaine étape : vague V8** (V8b CP6/PF et V8c révisions faits ; V8a ordre 2026 en cours ; puis vérification, bilan chiffré et clôture).
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V8) **terminée et vérifiée**. **Prochaine étape** : validations sur Colab (voir plus bas), puis les restes de V8 listés au §22 (révision CP1 à 10/10, films et cartes à trous de CP2 à CP4, posters) si l'on veut une passe V9.
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,19 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (fin) : vague V8 et bilan de la passe pédagogique ✅
+
+**Fait** : V8a (ordre 2026 dans `syllabus.py` avec `check`, frises SVG, listes de PARCOURS repliées, ⏩ sans les facultatifs, `test_fiche_conventions.py` sur les 39 fiches), V8b (CP6 réécrit, MP6 entrée DDPM facultative, projet final à deux variantes), V8c (révisions cumulatives CP2-CP6, CP4.15, CP5.15, synthèses, paquets transversaux), vérification par relecteur et apprenant simulé (BIBLE §22, trois lignes).
+
+**Bilan chiffré de la passe** (avant → après) : mots visibles par fiche 10 650 → 8 140 (28 fiches au-dessus de 9 000 → 0) ; GIF 0 → 73 ; widgets 0 → 107 appels ; ✋ 11 → 281 ; 🎯 0 → 39 ; parcours complet 923 → 777 h, rapide 553 → 463 h ; Transformers à la 551ᵉ heure au lieu de la 619ᵉ (ordre 2026) ; cartes 967 → 734 + 134 de synthèse, toutes avec « calcule » et « image » ; 63 exercices facultatifs ; suivi automatique (`checks.jsonl`, bandeau de reprise, `progress.py`, badges, bilan des révisions) ; `annexes/errata_livre.md`, `keras_vers_pytorch.md`, `quel_modele_quand.md` ; nouveaux ID : 8.28, 12.34, 18.30, 20.32, 23.30, B4.31, CP4.15, CP5.15, CP6.14 (MANIFEST inchangé).
+
+**Écarts V8** : 27.R1 reciblé sur le ch. 25 (`recall_from` 26 → 25, réponses acceptées) ; 24.13 retiré de la remédiation CP5.7 ; CP6.5 nouveau contenu (même ID), CP6.14 nouveau ; CP4.15, CP5.15 nouveaux (barèmes CP4.2 2,5 pts, CP5.1 1,5 pt, CP5.2 2 pts) ; `pf.json` + ch. 25, 26, 27, B5 ; `cp6.json` livrable DDPM facultatif ; `ORDER_2026` : 28 avant B6 (partie A seulement) ; les trois ⏩ retirés (§5.1, §11.4, §28.4.2) ; `rapide_sections` ignore les facultatifs ; B4.10 reste en avertissement (hors parcours).
+
+**Leçons** :
+- la révision cumulative d'un checkpoint suit l'ordre de son examen, pas l'ordre historique ;
+- une carte à trous ne laisse aucune réponse lisible ailleurs sur l'image, et la carte pleine est repliée ;
+- les constructeurs reportent les décisions transversales (ordre, outils partagés) au coordinateur au lieu de les trancher chacun de leur côté.
 
 ## Session 80 (suite) : vague V7, partie VI et bonus ✅
 
