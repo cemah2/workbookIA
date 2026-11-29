@@ -847,7 +847,7 @@ Un Dockerfile de service tient en huit instructions : `FROM` (l'image de base, *
 
 Pour un modèle servi sur CPU, l'image installe torch depuis l'**index CPU** (la version CUDA pour Linux et ses bibliothèques NVIDIA pèsent plusieurs gigaoctets). `--host 0.0.0.0` est nécessaire : dans le conteneur, un serveur qui n'écoute que `127.0.0.1` est injoignable. Et pas de root : qui exploite une faille de ton API obtient les droits de l'utilisateur qui la fait tourner. On construit par `docker build -t cifar-api .`, on lance par `docker run -p 8000:8000 cifar-api` ; sans Docker sur Colab, le 📦 B7.24 se fait en lisant et en complétant.
 
-> ✋ **Arrête-toi — un secret effacé** — Un Dockerfile fait `ENV HF_TOKEN=hf_abc123`, puis, trois lignes plus bas, `ENV HF_TOKEN=` pour l'effacer. Quelqu'un qui récupère l'image peut-il lire le jeton ?
+> ✋ **Arrête-toi — un secret effacé** — Un Dockerfile fait `ENV HF_TOKEN=hf_abc123`, puis, trois lignes plus bas, `ENV HF_TOKEN=` pour l'effacer. Quelqu'un qui récupère l'image peut-il lire cette clé ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
