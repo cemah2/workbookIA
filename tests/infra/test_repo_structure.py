@@ -253,7 +253,7 @@ def test_images_referenced_by_the_markdown_exist_and_every_gif_has_its_still_twi
 
     images = _markdown_images()
     assert len(images) > 200, "expected the figures of the sheets to be found"
-    missing, twins, unlinked = [], [], []
+    missing, twins, unlinked, sheets = [], [], [], []
     for md, target in images:
         image = (md.parent / target).resolve()
         rel = f"{md.relative_to(ROOT)} -> {target}"
@@ -266,6 +266,15 @@ def test_images_referenced_by_the_markdown_exist_and_every_gif_has_its_still_twi
                 twins.append(rel)
             elif target[:-4] + ".png" not in md.read_text(encoding="utf-8"):
                 unlinked.append(rel)
+            if not image.with_name(image.stem + "_pas.png").exists():      # V10: the step-by-step contact sheet
+                sheets.append(rel)
+    # every « [pas à pas](…_pas.png) » link of a Markdown file leads to a sheet that exists
+    for md in sorted({md for md, _ in images}):
+        for target in re.findall(r"\]\(([^)\s]+_pas\.png)\)", md.read_text(encoding="utf-8")):
+            if not (md.parent / target).exists():
+                missing.append(f"{md.relative_to(ROOT)} -> {target}")
     assert not missing, f"expected every image shown by a Markdown file to exist, missing: {missing}"
     assert not twins, f"expected a PNG of the last frame next to every GIF, missing: {twins}"
     assert not unlinked, f"expected a link « (version fixe) » to the PNG twin of every GIF, missing: {unlinked}"
+    assert not sheets, (f"expected the step-by-step sheet <gif>_pas.png next to every GIF (wb.anim.contact_sheet, "
+                        f"written by wb.anim.gif), missing: {sheets}")

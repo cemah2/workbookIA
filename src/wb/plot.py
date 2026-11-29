@@ -628,6 +628,8 @@ def episode_gif(env, policy, path, *, seed: int | None = 0, max_steps: int = 500
     the title, and the end of the episode (« gagné », « perdu » or « nul » for ``info["result"]``, « coupé » for
     ``truncated``) in the last one. Images come from :func:`show_env`
     (gymnasium's ``rgb_array`` image when the environment has one). Deterministic for a given seed and policy.
+    A film keeps its ``fps`` (``wb.anim`` rhythm with ``fast=True``); ``wb.anim.player(path)`` replays it frame by
+    frame, and the step-by-step sheet ``<name>_pas.png`` is written next to it.
 
     Returns ``{"path", "steps", "return", "terminated", "truncated", "frames"}``; display the GIF in a notebook
     with ``IPython.display.Image(filename=result["path"])``.
@@ -676,6 +678,6 @@ def episode_gif(env, policy, path, *, seed: int | None = 0, max_steps: int = 500
         env.step(action)
         if k in keep:
             images.append(snap(k, totals[k - 1], end if k == steps else ""))
-    anim.write_gif(path, images, fps=fps, hold_last=hold_last, colors=colors, quiet=True)
+    anim.write_gif(path, images, fps=fps, hold_last=hold_last, colors=colors, quiet=True, fast=True)  # a film
     return {"path": path, "steps": steps, "return": total, "terminated": bool(terminated),
             "truncated": bool(truncated), "frames": len(images)}

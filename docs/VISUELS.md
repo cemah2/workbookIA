@@ -8,7 +8,7 @@ Le workbook a trois sortes de visuels, du plus simple au plus riche :
 | Visuel | Où | Outil | Ce que voit GitHub |
 |---|---|---|---|
 | **Figure fixe** (PNG) | fiche `01_fiche.md`, solutions | `tools/chapters/figures_chXX.py`, style `wb.plot` | l'image |
-| **Animation** (GIF + PNG de la dernière image) | fiche `01_fiche.md` | `wb.anim.gif` dans `figures_chXX.py` | le GIF qui boucle, et le PNG en « version fixe » |
+| **Animation** (GIF + PNG de la dernière image + planche « pas à pas ») | fiche `01_fiche.md` ; lecteur dans les notebooks (cellule 🎞️) | `wb.anim.gif` dans `figures_chXX.py` ; `wb.anim.players` | le GIF qui boucle, le PNG en « version fixe », la planche « pas à pas » |
 | **Manipulation** (curseurs, boutons) | notebooks `03_notebook.ipynb`, `05_solutions.ipynb` | `wb.widgets` (`explore`, `compare`, `stepper`) | la **grille statique** du repli, enregistrée dans le notebook de solutions |
 
 Une animation montre **un mécanisme qui se déroule** (un noyau qui glisse, une descente qui avance) ; une
@@ -73,6 +73,7 @@ chapitres/<dossier>/figures/
     <sujet>.png                ← figure fixe (tools/chapters/figures_chXX.py)
     anim_<sujet>.gif           ← animation (wb.anim.gif, même script)
     anim_<sujet>.png           ← la dernière image du GIF, écrite par wb.anim.gif, jamais à la main
+    anim_<sujet>_pas.png       ← la planche « pas à pas » (8 images clés), écrite par wb.anim.gif, jamais à la main
 docs/visuels_demo/             ← les modèles : anim_descente_lr, anim_convolution, demo_widgets.ipynb
 ```
 
@@ -85,7 +86,8 @@ docs/visuels_demo/             ← les modèles : anim_descente_lr, anim_convolu
 - Les manipulations ne produisent aucun fichier : elles vivent dans les cellules des notebooks ; leurs grilles de
   repli sont enregistrées comme toute sortie du notebook de solutions (`run_all_notebooks.py … --inplace`).
 - Budget d'un GIF : **cible < 400 ko, plafond 1 Mo** (`wb.anim.gif` refuse au-delà), 8 à 24 images, 3 à 8 s,
-  boucle, dernière image tenue 1,5 à 2 s. Un chapitre n'a en général **qu'une ou deux** animations : au-delà,
+  boucle ; le rythme (4 images par seconde au plus, première image tenue 0,8 s de plus, dernière 2 s au moins) est
+  imposé par `wb.anim` (§4 bis). Un chapitre n'a en général **qu'une ou deux** animations : au-delà,
   la fiche pèse et l'attention se disperse.
 
 ## 3. Référencer une animation dans une fiche
@@ -96,7 +98,7 @@ Le GIF, puis une ligne en italique qui dit **quoi regarder** et donne la **versi
 ![Descente de gradient sur L = w² pour trois learning rates : 0,1 descend lentement, 0,4 descend vite, 0,95 oscille](figures/anim_descente_lr.gif)
 
 *Regarde la taille des pas : à lr = 0,95 le point saute d'un côté à l'autre du minimum à chaque pas. —
-[version fixe](figures/anim_descente_lr.png)*
+[version fixe](figures/anim_descente_lr.png) · [pas à pas](figures/anim_descente_lr_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 ```
 
 Tel quel, avec les deux modèles de `docs/visuels_demo/` :
@@ -114,7 +116,9 @@ Tel quel, avec les deux modèles de `docs/visuels_demo/` :
 - Le **texte alternatif** décrit ce que montre l'animation entière (pas « animation de… ») : c'est ce que lit
   un lecteur d'écran et ce qui reste si l'image ne charge pas.
 - La légende tient en **une phrase** qui commence par un verbe d'observation (« Regarde… », « Compare… »,
-  « Suis… ») et nomme ce qui doit sauter aux yeux ; puis le lien `[version fixe](… .png)`.
+  « Suis… ») et nomme ce qui doit sauter aux yeux ; puis le lien `[version fixe](… .png)`, la planche
+  `[pas à pas](…_pas.png)` et « à ton rythme dans le notebook (cellule 🎞️) » (dans une synthèse : « dans le
+  notebook du chapitre »).
 - Le lien vers le PNG est **obligatoire** : `tests/infra/test_repo_structure.py` vérifie que toute image
   référencée existe, que tout GIF a son PNG jumeau et que la fiche le lie.
 - Dans le guide de lecture de la fiche, une animation ne compte pas dans le temps de lecture au-delà de sa durée
@@ -135,9 +139,9 @@ Tel quel, avec les deux modèles de `docs/visuels_demo/` :
 5. **Un début et une fin lisibles.** La première image montre l'état initial (le point de départ, la carte
    vide) ; la dernière, l'état final complet, **tenue plus longtemps** (`hold_last`) ; c'est elle qui sert de
    version fixe, elle doit donc se suffire à elle-même (titre, étiquettes, verdict).
-6. **Lent.** 4 à 6 images par seconde suffisent pour un mécanisme discret (un pas, une position) : l'œil doit
-   pouvoir lire les nombres. Une traînée (les positions passées, en transparence) donne le mouvement sans
-   accélérer.
+6. **Lent.** 4 images par seconde au plus pour un mécanisme discret (un pas, une position) : l'œil doit
+   pouvoir lire les nombres ; `wb.anim` plafonne `fps` à 4 (§4 bis). Une traînée (les positions passées, en
+   transparence) donne le mouvement sans accélérer.
 7. **Rien d'un exercice.** Comme les figures fixes (en-tête de `figures_ch18.py`), une animation n'utilise ni
    les nombres ni les cas d'un exercice du chapitre, et ne révèle pas l'issue d'un 🔮.
 8. **Déterministe et léger** : §2.
@@ -164,6 +168,35 @@ anim.gif(OUT / "anim_sujet.gif", draw, frames=16, fps=4, hold_last=2.0, size=(72
 ⚠️ si l'on sort des bornes du §2. `anim.inspect(path)` relit nombre d'images, taille, durée, poids.
 `anim.gif_from_figures(path, [fig, …])` accepte des figures déjà faites (toutes de la même taille).
 `webp=True` écrit aussi un WebP animé (plus léger, affiché par GitHub) ; le GIF reste la référence.
+
+## 4 bis. Rythme, planche « pas à pas », lecteur
+
+L'apprenant l'a dit : « elles sont un peu rapides parfois, je n'ai pas le temps de bien voir ». Trois réponses,
+toutes dans `wb.anim`, sans rien à faire dans les scripts :
+
+- **Rythme** (`wb.anim.durations`, appliqué par `write_gif`, donc par `gif` et `gif_from_figures`) : `fps`
+  plafonné à **4 images par seconde** (`FPS_CAP`) sauf `fast=True` explicite ; la **première image tenue 0,8 s**
+  de plus (`HOLD_FIRST` : le début se lit) ; la **dernière 2 s au moins** (`HOLD_LAST_MIN`). Seule exception
+  aujourd'hui : la course des optimiseurs du ch. 19 (60 images, 8 i/s, `fast=True`), dont la légende renvoie au
+  lecteur du notebook pour le ralenti ; et les films d'épisode de `wb.plot.episode_gif` (un film, pas un
+  mécanisme). Le poids ne bouge pas (mêmes images, autres durées) ; si un GIF dépassait le plafond, on réduit les
+  couleurs ou la taille, jamais le nombre d'images.
+- **Planche « pas à pas »** (`wb.anim.contact_sheet(gif, out_png=None, n=8)`, appelée par `write_gif`) :
+  `anim_<sujet>_pas.png`, 8 images clés réparties (la première et la dernière incluses), en grille de 2 ou 4
+  colonnes selon la forme des images (la plus proche de 4:3), chacune titrée « image 7 / 24 · t = 1,2 s » (le
+  moment où elle apparaît ; la dernière en orange), 1 100 px de large, déterministe, < 400 ko. La fiche la lie
+  après la version fixe (§3). Une planche s'obtient aussi pour un GIF déjà écrit : `contact_sheet(path)`.
+- **Lecteur** (`wb.anim.player(path, fps=None, title=None)`) : dans Jupyter ou Colab, ▶ / ⏸ (le `Play`
+  d'ipywidgets, avec son bouton de boucle ↻), ⏮ / ⏭ une image, un curseur d'image (« image 7 / 24 · t = 1,2 s »)
+  et la vitesse (×0,25, ×0,5, ×1, ×2). Sans ipywidgets, hors noyau ou dans un notebook enregistré
+  (`wb.widgets.is_interactive()` faux), il affiche la planche (760 px, 128 couleurs, 40 à 100 ko) : c'est elle que
+  montrent GitHub et les notebooks de solutions exécutés. `wb.anim.players("21")` affiche un lecteur par GIF
+  **que la fiche montre** (dans son ordre, avec sa légende « Regarde… » ; un GIF de corrigé, comme
+  `anim_retropropagation_184`, ou propre au notebook, comme `anim_cartpole`, n'y est pas).
+- **La cellule 🎞️** « Les animations de ce chapitre, à ton rythme » (un Markdown de trois lignes et
+  `wb.anim.players("<ID>")`) est ajoutée juste après la cellule de setup par `tools/nbbuild.py`
+  (`write_notebook`), dans les deux notebooks de tout chapitre dont la fiche montre une animation, et dans le
+  notebook de solutions d'un mini-projet dont le README en montre une (MP4) : aucun builder n'a de ligne à ajouter.
 
 ## 5. Ce qui fait une bonne manipulation (widget)
 
@@ -218,6 +251,10 @@ Jupyter (script, pytest, moteur `inprocess`), `WB_STATIC_WIDGETS=1` (posé par `
 (ipympl, FigureWidget de plotly, ipycytoscape…), que le workbook n'utilise pas. La cellule de setup ne change
 donc pas. En local, `requirements.txt` fige `ipywidgets==8.1.9` (même API ; la 7.x de Colab ne cohabite pas avec
 JupyterLab 4.5, BIBLE §21), qui s'active sans étape supplémentaire dans JupyterLab 4 et VS Code.
+Le lecteur d'animation (§4 bis) n'emploie lui aussi que des contrôles de base (`Play`, `IntSlider`, `Button`,
+`ToggleButtons`, `Image`, `HTML`, `jslink`) : rien à activer sur Colab non plus. Seule différence entre les deux
+versions : la boucle du `Play` s'appelle `_repeat` en 7.x et `repeat` en 8.x ; `wb.anim.player` pose celle qui
+existe.
 
 ## 6. Ce qui ne marche pas (et qu'on ne fait pas)
 
@@ -248,6 +285,9 @@ python tools/chapters/figures_chXX.py            # écrit les figures et les GIF
 python tools/run_all_notebooks.py chapitres/chXX_*/05_solutions.ipynb --inplace   # grilles de repli enregistrées
 python -m pytest -q tests/infra/test_wb_anim.py tests/infra/test_wb_widgets.py tests/infra/test_repo_structure.py
 ```
+
+Pour le seul lecteur : `wb.anim.player("chapitres/ch21_cnn/figures/anim_noyau_glisse.gif")` dans un notebook ;
+`static=True` montre la planche.
 
 Les tests vérifient : le déterminisme de `wb.anim` (deux exécutions, mêmes octets) et des deux démonstrations,
 les bornes du §2, le repli statique sans `ipywidgets` et sous `run_all_notebooks.py`, l'absence d'erreur et de

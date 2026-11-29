@@ -313,6 +313,10 @@ def check_visuals(folder: Path, cid: str) -> list[str]:
         elif gif[:-4] + ".png" not in text:
             problems.append(f"{_label(sheet)}: rule visuals: the sheet does not link the PNG twin of {gif} "
                             f"(« [version fixe](…png) »)")
+    for sheet_png in re.findall(r"\[pas à pas\]\(([^)\s]+)\)", text):     # V10: the step-by-step contact sheet
+        if not (folder / sheet_png).exists():
+            problems.append(f"{_label(sheet)}: rule visuals: the step-by-step sheet {sheet_png} does not exist "
+                            f"(written by wb.anim.gif next to the GIF)")
     notebook = folder / "03_notebook.ipynb"
     if cid not in WIDGET_EXEMPT:
         source = ""
@@ -622,6 +626,13 @@ def test_rule_visuals_on_a_fake_chapter(fake):
     _notebook(fake / "03_notebook.ipynb", ["from wb import widgets as wbw\nwbw.explore(draw, T=(0.1, 10))"])
     _notebook(fake / "05_solutions.ipynb", ["print(1)"])
     assert check_visuals(fake, "8") == []
+    sheet.write_text(fake_sheet(extra="![Le flux](figures/anim_flux.gif)\n\n*Regarde le flux. — "             # V10
+                                      "[version fixe](figures/anim_flux.png) · [pas à pas](figures/anim_flux_pas.png)"
+                                      " · à ton rythme dans le notebook (cellule 🎞️)*"), encoding="utf-8")
+    found = check_visuals(fake, "8")
+    assert len(found) == 1 and "anim_flux_pas.png does not exist" in found[0], found
+    (fake / "figures" / "anim_flux_pas.png").write_bytes(b"png")
+    assert check_visuals(fake, "8") == [], "expected the template with « pas à pas » to be accepted"
     png.unlink()
     found = check_visuals(fake, "8")
     assert len(found) == 1 and "no PNG twin" in found[0], found

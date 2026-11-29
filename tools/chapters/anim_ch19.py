@@ -50,11 +50,12 @@ def num(value: float, digits: int = 3) -> str:
     return text.replace(".", ",").replace("-", "−")
 
 
-def gif(path: Path, draw, frames, *, fps: float, hold_last: float, size, setup, colors: int = 63) -> dict:
+def gif(path: Path, draw, frames, *, fps: float, hold_last: float, size, setup, colors: int = 63,
+        fast: bool = False) -> dict:
     """``wb.anim.gif`` with one more saving: from the second frame on, the pixels that did not change are written
     as a transparent index (« do not dispose »), the classic optimisation of an animated GIF (the race weighs about
-    200 ko instead of 850). Same frames, same palette for all, same timing, same PNG twin (the last frame);
-    deterministic. (A candidate for ``wb.anim``: kept here to leave the shared module untouched during the wave.)"""
+    200 ko instead of 850). Same frames, same palette for all, same rhythm rules (``anim.durations``: ``fast=True``
+    keeps more than 4 frames per second), same PNG twin (the last frame) and step-by-step sheet; deterministic. (A candidate for ``wb.anim``: kept here to leave the shared module untouched during the wave.)"""
     from PIL import Image
 
     images = anim.render_frames(draw, frames, size=size, setup=setup)
@@ -70,12 +71,13 @@ def gif(path: Path, draw, frames, *, fps: float, hold_last: float, size, setup, 
         frame = Image.fromarray(diff.astype(np.uint8), "P")
         frame.putpalette(palette)
         out.append(frame)
-    durations = anim._durations(len(out), fps, hold_last)
+    durations = anim.durations(len(out), fps, hold_last, fast=fast)
     out[0].save(path, format="GIF", save_all=True, append_images=out[1:], duration=durations, loop=0,
                 optimize=False, disposal=1, transparency=colors)
     if path.stat().st_size > anim.MAX_BYTES:
         raise ValueError(f"{path.name}: {path.stat().st_size} bytes, over the cap of wb.anim")
     images[-1].save(path.with_suffix(".png"), format="PNG", optimize=True)
+    anim.contact_sheet(path)
     info = anim.inspect(path)
     print(f"  {path.name}: {info['n_frames']} images, {info['size'][0]}×{info['size'][1]} px, "
           f"{info['seconds']:.1f} s, {info['bytes'] // 1000} ko (+ {path.with_suffix('.png').name})")
@@ -97,7 +99,7 @@ def anim_race() -> dict:
         race.draw_race(axes, runs, name, step, settings)
 
     return gif(OUT / "anim_course_optimiseurs.gif", draw, frames=steps, fps=8, hold_last=2.5, size=(720, 400),
-               setup=setup)
+               setup=setup, fast=True)                    # 60 frames: the notebook player gives the slow motion
 
 
 # ============================================================================== 2. what each optimizer sees (A4-04)
