@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook ; sections 208.1 à 208.8, 208 = bonus B8) |
-| **Temps total estimé** | «TEMPS» |
-| **Prérequis** | 0B (espérance, variance, dérivée d'un logarithme) · ch. 2 (bootstrap) · ch. 6 (entropie, divergence KL) · ch. 9 (loss de Huber) · ch. 11 (bandit, ε-greedy) · ch. 17 (softmax) · ch. 18 (autograd) · ch. 19 (Adam, gradient clipping) · ch. 20 (boucle PyTorch) · ch. 26 (Q-learning, amorçage, `terminated` et `truncated`, `rl.py`) · B4 (modèles de langue, fine-tuning) |
+| **Temps total estimé** | ≈ 20 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 18,4 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 6,5 h |
+| **Prérequis** | 0B (espérance, log) · ch. 2 (bootstrap) · ch. 6 (entropie, KL) · ch. 9 (Huber) · ch. 11 (bandit) · ch. 17 (softmax) · ch. 18 (autograd) · ch. 19 (Adam, clipping) · ch. 20 (boucle PyTorch) · ch. 26 (Q-learning, `terminated`/`truncated`, `rl.py`) · B4 (modèles de langue) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `deep_rl.py` (nouveau, NumPy) : `compute_gae` et `explained_variance` (B8.18), `clipped_surrogate` (B8.19), `bradley_terry_loss` et `dpo_loss` (B8.25) ; `rl.py` du ch. 26 sert tel quel (`ReplayBuffer`, `returns_to_go`, `evaluate_policy`). Les agents (DQN, REINFORCE, PPO) s'écrivent en PyTorch dans le notebook |
 
@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de « un agent tabulaire » à « j'écris un DQN et un PPO qui tiennent CartPole, je lis leurs journaux, et je sais expliquer le RLHF, DPO et GRPO ». **Temps :** «TEMPS_COURT».
+**Objectif en une phrase :** écrire un DQN et un PPO qui tiennent CartPole, lire leurs journaux, et savoir expliquer le RLHF, DPO et GRPO. **Temps :** ≈ 20 h ; parcours rapide ≈ 6,5 h.
 
 1. ☐ **Notebook d'abord** : la mise en bouche (2 minutes, rien à écrire : un agent PPO à 0, 20 000 et 100 000 pas).
 2. ☐ **Lis** §208.1 et §208.2 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q4, rappel R1 → ✏️ B8.1, B8.2 → **notebook** partie A (B8.12 à B8.15).
@@ -62,26 +62,26 @@ Les codes de la fiche ont été exécutés le 5 novembre 2026 avec les versions 
 > 🎯 **Où tu vas t'en servir**
 > - **Mini-projet :** pas de mini-projet pour un bonus, mais ton DQN (📦 B8.13) et ton PPO (📦 B8.20) sont la base de la variante « apprentissage par renforcement » du projet final, sur un autre environnement que CartPole.
 > - **Entretien :** « valeur ou gradient de politique ? » (💼 B8.E1), « explique PPO et son clip » (B8.E2), « ton agent n'apprend pas : que fais-tu ? » (B8.E3), « PPO avec un modèle de récompense, ou DPO ? » (B8.E4), « pourquoi plusieurs graines ? » (B8.E5).
-> - **Métier :** relire une implémentation de référence ligne à ligne et documenter chaque écart avec la tienne ; savoir ce que veulent dire `beta`, la KL et la récompense dans un pipeline d'alignement.
-> - **Ce que tu sauras montrer :** un PPO écrit from scratch qui résout CartPole, sa revue de code face à CleanRL (🛠️ B8.27), et un RLHF miniature où l'agent pirate le modèle de récompense qu'on lui donne.
+> - **Métier :** relire une implémentation de référence et documenter chaque écart ; lire `beta`, la KL et la récompense d'un pipeline d'alignement.
+> - **Ce que tu sauras montrer :** un PPO from scratch qui résout CartPole, sa revue face à CleanRL (🛠️ B8.27), un RLHF miniature où l'agent pirate son modèle de récompense.
 > - **Si tu n'as que 20 minutes ce soir :** ✏️ B8.1, 🗣️ B8.9, les dix premières flashcards.
 
 ## L'essentiel en 10 lignes
 
-1. Un état continu (les 4 nombres de CartPole) n'entre dans une table qu'au prix d'un découpage grossier : un **réseau** $Q_\theta(s, \cdot)$ rend une valeur par action et **généralise** d'un état aux états voisins.
-2. Approximation, amorçage et apprentissage off-policy réunis forment la **triade mortelle** : l'apprentissage peut diverger. **DQN** le stabilise par une **mémoire de rejeu** (des transitions décorrélées, réutilisées) et un **réseau cible** figé qui calcule les cibles.
+1. Un état continu n'entre dans une table qu'au prix d'un découpage grossier : un **réseau** $Q_\theta(s, \cdot)$ rend une valeur par action et **généralise** aux états voisins.
+2. Approximation, amorçage et off-policy réunis forment la **triade mortelle** : l'apprentissage peut diverger. **DQN** le stabilise par une **mémoire de rejeu** et un **réseau cible** figé.
 3. Le max d'estimations bruitées **surestime** ; **Double DQN** choisit l'action avec le réseau en ligne et la **note** avec le réseau cible.
-4. Le **gradient de politique** ajuste directement $\pi_\theta(a \mid s)$ : $\nabla J = \mathbb{E}[\sum_t \nabla \log \pi_\theta(a_t \mid s_t)\,(G_t - b(s_t))]$ ; c'est l'**astuce de la log-dérivée**, et REINFORCE en est l'algorithme le plus simple.
-5. Une **baseline** $b(s)$ ne change pas l'espérance du gradient mais peut en réduire beaucoup la **variance**, le vrai problème de ces méthodes.
-6. Un **acteur-critique** apprend aussi $V(s)$ ; l'**avantage** $\hat A_t$ dit si l'action a fait mieux que prévu ; **GAE** le calcule comme une somme d'erreurs TD pondérées par $(\gamma\lambda)^l$ : $\lambda$ règle le compromis biais-variance.
-7. **PPO** réutilise plusieurs fois le même rollout grâce au **ratio** $\rho_t = \pi_\theta / \pi_{\text{old}}$ et à un **objectif clippé** qui cesse de pousser une probabilité déjà assez déplacée ; un bonus d'**entropie** entretient l'exploration.
-8. En pratique : environnements **vectorisés** (attention à l'autoreset et à `terminated` contre `truncated`), plusieurs **graines**, une évaluation à part de la politique **déterministe**, des journaux lus à chaque itération.
-9. Pour un modèle de langue, le **RLHF** apprend un **modèle de récompense** sur des paires de préférences (Bradley-Terry), puis l'optimise par PPO avec une **pénalité KL** ; **DPO** obtient l'effet sans RL ; **GRPO** supprime le critique et sert les récompenses **vérifiables** des modèles qui raisonnent.
-10. Le RL consomme énormément d'interactions, s'adapte mal à un monde qui change et optimise **la lettre** de la récompense : la simulation, la randomisation de domaine et la surveillance de mesures non récompensées sont ses garde-fous.
+4. Le **gradient de politique** ajuste directement $\pi_\theta(a \mid s)$ : $\nabla J = \mathbb{E}[\sum_t \nabla \log \pi_\theta(a_t \mid s_t)\,(G_t - b(s_t))]$ (l'**astuce de la log-dérivée**) ; REINFORCE en est l'algorithme le plus simple.
+5. Une **baseline** $b(s)$ ne change pas l'espérance du gradient mais peut beaucoup en réduire la **variance**.
+6. Un **acteur-critique** apprend aussi $V(s)$ ; l'**avantage** $\hat A_t$ dit si l'action a fait mieux que prévu ; **GAE** le calcule comme une somme d'erreurs TD pondérées par $(\gamma\lambda)^l$.
+7. **PPO** réutilise un rollout grâce au **ratio** $\rho_t = \pi_\theta / \pi_{\text{old}}$ et à un **objectif clippé** qui cesse de pousser une probabilité déjà assez déplacée.
+8. En pratique : environnements **vectorisés** (l'autoreset, `terminated` contre `truncated`), plusieurs **graines**, une évaluation **déterministe** à part, des journaux lus à chaque itération.
+9. Le **RLHF** apprend un **modèle de récompense** sur des préférences (Bradley-Terry) et l'optimise par PPO sous une **pénalité KL** ; **DPO** obtient l'effet sans RL ; **GRPO** supprime le critique pour des récompenses **vérifiables**.
+10. Le RL consomme énormément d'interactions, s'adapte mal à un monde qui change et optimise **la lettre** de la récompense : on surveille ce qu'on ne récompense pas.
 
-![À gauche, CartPole joué par un agent PPO après 0, 20 000 puis 100 000 pas d'entraînement : il tombe au pas 11, tient 372 pas, puis les 500 ; à droite, sa courbe de retour qui avance jusqu'à 500](figures/anim_progres_cartpole.gif)
+![CartPole joué par un agent PPO après 0, 20 000 puis 100 000 pas d'entraînement, à côté de sa courbe de retour](figures/anim_progres_cartpole.gif)
 
-*Regarde la courbe à droite pendant que le chariot joue : à 20 000 pas, l'agent tient déjà des centaines de pas, mais irrégulièrement ; à 100 000, il tient les 500 pas à chaque épisode. C'est ce que fera ton PPO (📦 B8.20). — [version fixe](figures/anim_progres_cartpole.png)*
+*Regarde la courbe pendant que le chariot joue : à 20 000 pas, l'agent tient des centaines de pas, irrégulièrement ; à 100 000, les 500 à chaque épisode. Ton PPO fera de même (📦 B8.20). — [version fixe](figures/anim_progres_cartpole.png)*
 
 > 📐 **Conventions de la fiche** — On garde les notations du ch. 26 ($s$, $a$, $r$, $s'$, $\gamma$, le retour $G_t$). $\theta$ : les poids du réseau entraîné (réseau Q ou politique $\pi_\theta$), $\bar\theta$ ceux du réseau cible ; $d \in \{0, 1\}$ vaut 1 quand $s'$ termine **vraiment** l'épisode. L'angle du mât s'écrit $\vartheta$, pour ne pas le confondre avec $\theta$.
 
@@ -116,10 +116,10 @@ print(obs)                              # [ 0.01823519 -0.0446179  -0.02796401 -
 
 </details>
 
-- **L'état** : position du chariot $x$, sa vitesse $\dot x$, angle du mât $\vartheta$ (en radians), vitesse angulaire $\dot\vartheta$. Au départ, les quatre sont tirés uniformément dans $[-0{,}05 ;\ 0{,}05]$.
+- **L'état** : position du chariot $x$, sa vitesse $\dot x$, angle du mât $\vartheta$ (en radians), vitesse angulaire $\dot\vartheta$. Au départ, les quatre sont proches de 0.
 - **Les actions** : 0 pousse le chariot vers la gauche, 1 vers la droite, avec une force fixe de 10 N ; la physique avance de 0,02 s par pas.
 - **La récompense** : +1 à **chaque** pas, y compris celui où le mât tombe. Le retour d'un épisode est donc sa durée.
-- **La fin** : `terminated` dès que $|x| > 2{,}4$ ou $|\vartheta| > 12°$ ($0{,}2094$ rad) ; `truncated` quand l'épisode atteint 500 pas (l'enveloppe `TimeLimit` que `gym.make` ajoute). Les bornes de l'espace d'observation (4,8 et 0,4189 rad) valent **le double** des seuils de chute, pour que la dernière observation reste dans l'espace.
+- **La fin** : `terminated` dès que $|x| > 2{,}4$ ou $|\vartheta| > 12°$ ($0{,}2094$ rad) ; `truncated` quand l'épisode atteint 500 pas (l'enveloppe `TimeLimit` que `gym.make` ajoute).
 - **Résolu** : un retour moyen d'au moins 475 sur 100 épisodes consécutifs (`env.spec.reward_threshold`).
 
 <details>
@@ -150,9 +150,9 @@ Deux repères chiffrés, mesurés pour cette fiche. Une politique **aléatoire**
 > </details>
 
 Une table a trois défauts, que CartPole rend visibles :
-- **Elle ne généralise pas.** Deux états presque identiques, de part et d'autre d'une limite d'intervalle, ont deux cases indépendantes ; ce qu'apprend l'une ne profite pas à l'autre.
-- **Elle explose avec la dimension.** Dix intervalles par variable font $10^4$ cases pour CartPole, mais $10^{100}$ pour cent variables ; et les pixels d'un écran Atari en ont des dizaines de milliers.
-- **Le découpage est un hyperparamètre de plus**, fin là où il faut agir vite (l'angle), grossier ailleurs, et choisi à la main.
+- **Elle ne généralise pas.** Deux états presque identiques, de part et d'autre d'une limite, ont deux cases indépendantes.
+- **Elle explose avec la dimension** (le ✋ ci-dessus ; un écran Atari a des dizaines de milliers de pixels).
+- **Le découpage est un hyperparamètre de plus**, choisi à la main.
 
 L'**approximation de fonction** (*function approximation*) remplace la table par une fonction paramétrée qu'on ajuste : un réseau $Q_\theta$ qui reçoit l'état (les 4 nombres) et rend **un vecteur de valeurs, une par action** (comme le corrigeait déjà le ch. 26 : le réseau ne rend pas « un coup et sa valeur »). Choisir l'action gloutonne coûte alors une passe avant et un `argmax`. Le réseau généralise : la même règle de calcul sert à tous les états, et deux états voisins reçoivent des valeurs voisines.
 
@@ -171,7 +171,7 @@ Avec une table, le Q-learning converge sous des conditions connues (ch. 26). Ave
 2. l'**amorçage** (*bootstrapping*, ch. 26) : la cible contient une estimation, qui bouge avec les poids ;
 3. l'**apprentissage off-policy** : les transitions viennent d'une autre politique que celle dont on apprend la valeur (ε-greedy, ou d'anciennes politiques gardées en mémoire).
 
-Avec deux ingrédients sur trois, on sait éviter l'instabilité ; avec les trois, elle peut survenir même sur des problèmes minuscules. On ne renonce pas à l'approximation (c'est tout l'intérêt) ; DQN garde les trois, et ajoute des **stabilisateurs**. Deux autres sources d'instabilité s'y ajoutent : des transitions qui se suivent sont très **corrélées** (des mini-batches de pas consécutifs ressemblent à un dataset sans mélange), et la **cible bouge** à chaque mise à jour, comme si l'on poursuivait sa propre ombre.
+Avec deux ingrédients sur trois, on sait éviter l'instabilité ; avec les trois, elle peut survenir même sur des problèmes minuscules. On ne renonce pas à l'approximation (c'est tout l'intérêt) ; DQN garde les trois, et ajoute des **stabilisateurs**. S'y ajoutent des transitions consécutives très **corrélées** et une **cible qui bouge** à chaque mise à jour.
 
 ## 208.2 · DQN : réseau Q, mémoire de rejeu, réseau cible, loss de Huber, Double DQN ⏩
 
@@ -273,7 +273,7 @@ Ces nombres montrent surtout qu'**il n'y a pas de réglage universel** : une mé
 
 ### La surestimation, et Double DQN
 
-Le max d'estimations **bruitées** est biaisé vers le haut : c'est la **surestimation** (*overestimation bias*), même quand chaque estimation est juste en moyenne. Imagine $m$ actions qui valent toutes 0, estimées chacune avec un bruit gaussien d'écart-type 1 : le max des estimations vaut en moyenne 0,56 pour 2 actions, 1,03 pour 4, 1,54 pour 10 (l'espérance du maximum de $m$ gaussiennes). Le Q-learning prend ce max **dans la cible**, et l'amorçage le propage d'état en état : les valeurs gonflent. H. van Hasselt, A. Guez et D. Silver (2016) ont montré que DQN surestime ainsi fortement sur plusieurs jeux Atari, au détriment de la politique.
+Le max d'estimations **bruitées** est biaisé vers le haut : c'est la **surestimation** (*overestimation bias*), même quand chaque estimation est juste en moyenne. Dix actions qui valent toutes 0, estimées avec un bruit d'écart-type 1 : leur max vaut 1,54 en moyenne. Le Q-learning prend ce max **dans la cible**, et l'amorçage le propage d'état en état : les valeurs gonflent. H. van Hasselt, A. Guez et D. Silver (2016) ont montré que DQN surestime ainsi fortement sur plusieurs jeux Atari, au détriment de la politique.
 
 ![Le max d'estimations bruitées surestime ; choisir sur un jeu d'estimations et lire la valeur sur un autre ne surestime pas](figures/surestimation.png)
 
@@ -322,9 +322,9 @@ Les méthodes **par valeur** (Q-learning, DQN) apprennent $Q$ et en déduisent l
 $$\pi_\theta(\cdot \mid s) = \operatorname{softmax}(\mathbf{z}_\theta(s)).$$
 
 On **tire** l'action dans cette loi (`torch.distributions.Categorical(logits=z).sample()`) : l'exploration est intégrée à la politique, sans ε. Trois raisons de préférer cette famille :
-- les **actions continues** : un robot règle un couple moteur, un nombre réel ; un `argmax` sur une infinité d'actions n'a pas de sens, alors qu'une politique peut rendre la moyenne et l'écart-type d'une gaussienne dans laquelle on tire l'action ;
-- les **politiques aléatoires** : au pierre-feuille-ciseaux, la meilleure politique joue au hasard, un tiers chacun ; une politique gloutonne ne peut pas l'exprimer, une politique softmax si ;
-- des **changements progressifs** : un petit pas sur $\theta$ change un peu les probabilités, alors qu'un petit changement d'une valeur Q peut faire basculer l'`argmax` d'une action à l'autre.
+- les **actions continues** (un couple moteur) : un `argmax` sur une infinité d'actions n'a pas de sens, une politique gaussienne si ;
+- les **politiques aléatoires** : au pierre-feuille-ciseaux, la meilleure joue au hasard, ce qu'aucune politique gloutonne n'exprime ;
+- des **changements progressifs** : un petit pas sur $\theta$ change un peu les probabilités, alors qu'un `argmax` bascule.
 
 L'objectif est le retour espéré quand on suit la politique : $J(\theta) = \mathbb{E}_{\pi_\theta}[G_0]$. On le **maximise** par montée de gradient. La difficulté : $\theta$ change la **loi** des épisodes (quelles actions sont tirées, donc quels états visités), et l'on ne sait pas dériver l'environnement.
 
@@ -345,7 +345,7 @@ Appliquée aux épisodes, l'astuce donne le **théorème du gradient de politiqu
 
 $$\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta}\left[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,\big(G_t - b(s_t)\big)\right].$$
 
-Lis-le comme une règle de vote : chaque action jouée pousse sa propre probabilité vers le haut, **proportionnellement** à ce qu'elle a rapporté ensuite ($G_t$, le retour **à partir** du pas $t$ : une action ne peut pas être créditée des récompenses reçues avant elle) moins une référence $b(s_t)$. La probabilité de l'environnement (les transitions) a disparu de la formule : seul $\log \pi_\theta$ se dérive. Avec $\gamma < 1$, le gradient exact de $J$ multiplie en plus le terme du pas $t$ par $\gamma^t$ (Sutton et Barto, §13.3) ; les implémentations omettent ce facteur, une approximation qui marche bien en pratique.
+Lis-le comme une règle de vote : chaque action jouée pousse sa propre probabilité vers le haut, **proportionnellement** à ce qu'elle a rapporté ensuite ($G_t$, le retour **à partir** du pas $t$ : une action ne peut pas être créditée des récompenses reçues avant elle) moins une référence $b(s_t)$. La probabilité de l'environnement (les transitions) a disparu de la formule : seul $\log \pi_\theta$ se dérive.
 
 Pour une politique softmax, la dérivée du log se calcule à la main :
 
@@ -393,8 +393,6 @@ C'est une méthode de **Monte-Carlo** : aucune cible amorcée, des retours réel
 
 Une estimation sans biais n'est pas forcément utile : si elle est très **dispersée**, chaque pas part dans une direction presque aléatoire, et il faut des milliers d'épisodes pour que la moyenne se dégage. C'est le vrai problème des gradients de politique.
 
-La **baseline** $b(s)$ (ici, une valeur de référence soustraite au retour, autre sens que la baseline « à battre » du ch. 13) ne change pas l'espérance du gradient : comme l'espérance de la fonction score est nulle, soustraire une quantité qui ne dépend pas de l'action retire un terme d'espérance nulle (∂ B8.7 le démontre). Mais elle peut en changer beaucoup la **variance**. Sur CartPole, tous les retours sont positifs : sans baseline, **toutes** les actions jouées sont renforcées, les bonnes un peu plus que les mauvaises ; avec une baseline proche du retour moyen, les actions qui ont fait mieux que d'habitude montent, les autres descendent.
-
 > ✋ **Arrête-toi — le signe du poids** — Un bandit donne des récompenses qui valent toutes environ 10. Sans baseline, l'action qu'on vient de jouer voit-elle sa probabilité monter ou baisser ? Et avec la baseline $b = 10$ ?
 > Écris ta réponse avant de lire la suite.
 >
@@ -403,6 +401,8 @@ La **baseline** $b(s)$ (ici, une valeur de référence soustraite au retour, aut
 > Sans baseline, son poids $r \approx 10$ est toujours positif : elle **monte** à chaque fois, bonne ou mauvaise (les bonnes un peu plus). Avec $b = 10$, le poids $r - 10$ a un signe : elle monte si elle a fait mieux que d'habitude, baisse sinon.
 >
 > </details>
+
+La **baseline** $b(s)$ (une valeur de référence soustraite au retour) ne change pas l'espérance du gradient : l'espérance de la fonction score est nulle, et soustraire une quantité qui ne dépend pas de l'action retire un terme d'espérance nulle (∂ B8.7 le démontre). Mais elle peut en changer beaucoup la **variance** : sur CartPole aussi, tous les retours sont positifs.
 
 L'animation ci-dessous le montre sur un bandit : même moyenne, dispersion bien plus faible avec la baseline.
 
@@ -413,9 +413,9 @@ Un jouet le montre. Un bandit à deux bras (ch. 11) donne une récompense gaussi
 
 </details>
 
-![Deux panneaux sur le plan des deux logits d'un bandit à trois bras : à gauche, sans baseline, un grand nuage d'estimations du gradient et une trajectoire qui zigzague ; à droite, avec baseline, un nuage serré au même centre et une trajectoire presque droite](figures/anim_baseline.gif)
+![Estimations du gradient d'un bandit, sans baseline (nuage large, trajectoire qui erre) et avec baseline (nuage serré au même centre, trajectoire droite)](figures/anim_baseline.gif)
 
-*Regarde la croix noire à chaque image : c'est le vrai pas, la moyenne des 200 estimations ; les deux nuages ont le même centre, mais celui de gauche est bien plus étalé (l'étalement est écrit dans chaque titre), et la politique de gauche erre là où celle de droite avance (un autre bandit, à trois bras, aux récompenses toutes positives). — [version fixe](figures/anim_baseline.png)*
+*Regarde la croix noire : le vrai pas, la moyenne des 200 estimations. Même centre des deux côtés, mais le nuage de gauche est bien plus étalé, et sa politique erre là où celle de droite avance (un bandit à trois bras, aux récompenses toutes positives). — [version fixe](figures/anim_baseline.png)*
 
 En pratique, la baseline est soit une **moyenne** des retours récents (le plus simple), soit un **réseau de valeur** $V_w(s)$ appris en même temps (208.4). Une autre astuce répandue **normalise** les retours de chaque épisode ou de chaque batch (moins leur moyenne, divisés par leur écart-type) : elle centre comme une baseline et fixe en plus l'échelle des pas. Laquelle de ces trois variantes apprend le plus vite sur CartPole ? 🔮 B8.16 te le fait prédire, et 📦 B8.17 le mesure, avec la variance du gradient.
 
@@ -448,7 +448,7 @@ L'**erreur TD** du ch. 26, écrite avec le critique,
 
 $$\delta_t = r_t + \gamma\,V(s_{t+1}) - V(s_t),$$
 
-compare ce qui s'est passé en un pas ($r_t$, puis la valeur de l'état atteint) à ce que le critique prévoyait. Si le critique était parfait, son espérance vaudrait exactement l'avantage de $a_t$. C'est une estimation de **faible variance** (un seul pas de hasard) mais **biaisée** dès que le critique se trompe. À l'autre extrême, $G_t - V(s_t)$ ne dépend du critique que par la baseline, qui ne biaise pas ; mais il porte le hasard de tout le reste de l'épisode : **forte variance**. Entre les deux, les estimations sur $k$ pas, $r_t + \gamma r_{t+1} + \dots + \gamma^k V(s_{t+k}) - V(s_t)$.
+compare ce qui s'est passé en un pas à ce que le critique prévoyait. C'est une estimation de **faible variance** (un seul pas de hasard) mais **biaisée** dès que le critique se trompe. À l'autre extrême, $G_t - V(s_t)$ ne dépend du critique que par la baseline, qui ne biaise pas ; mais il porte le hasard de tout le reste de l'épisode : **forte variance**. Entre les deux, les estimations sur $k$ pas, $r_t + \gamma r_{t+1} + \dots + \gamma^k V(s_{t+k}) - V(s_t)$.
 
 ### GAE : une moyenne de toutes les longueurs
 
@@ -460,7 +460,7 @@ $$\hat A_t = \sum_{l \ge 0} (\gamma\lambda)^l\,\delta_{t+l} = \delta_t + \gamma\
 - $\lambda = 1$ : la somme télescopique redonne $G_t - V(s_t)$ (sans biais du critique, forte variance) ;
 - entre les deux, $\lambda = 0{,}95$ est le réglage le plus courant, avec $\gamma = 0{,}99$.
 
-La forme récursive (à droite) se calcule **à rebours**, du dernier pas au premier d'un **rollout** (la suite des $T$ pas que la politique vient de jouer, dans chacun des $N$ environnements, sans mise à jour entre-temps), en une boucle : c'est ainsi que l'écrivent toutes les implémentations, et ta `compute_gae` (🔨 B8.18).
+La forme récursive (à droite) se calcule **à rebours**, du dernier pas au premier d'un **rollout** (les $T$ pas que la politique vient de jouer dans chacun des $N$ environnements) : c'est ainsi que l'écrit ta `compute_gae` (🔨 B8.18).
 
 > ✋ **Arrête-toi — GAE à rebours** — Trois pas sans fin d'épisode, $\gamma\lambda = 0{,}5$, des erreurs TD $\delta = (0{,}4 ;\ 0{,}2 ;\ 0)$. Que vaut $\hat A_2$, puis $\hat A_1$, puis $\hat A_0$ ?
 > Écris ta réponse avant de lire la suite.
@@ -496,7 +496,7 @@ Dans la récursion, deux drapeaux jouent deux rôles **différents**, et c'est l
 - `terminated` (le mât est tombé) : l'état suivant n'a pas d'avenir, on n'amorce **pas** : $\delta_t = r_t - V(s_t)$ ;
 - `truncated` (500 pas atteints) : l'état suivant avait un avenir, on **amorce** sur la valeur de la **vraie dernière observation**, mais la récursion s'arrête quand même, car le pas suivant du rollout appartient à un nouvel épisode.
 
-La docstring de `compute_gae` l'écrit ainsi : $\delta_t = r_t + \gamma\,(1 - \text{terminated}_t)\,V(s_{t+1}) - V(s_t)$ et $\hat A_t = \delta_t + \gamma\lambda\,(1 - \text{done}_t)\,\hat A_{t+1}$, avec $\text{done}_t$ = terminé **ou** tronqué. D'où l'argument `next_values` : la valeur de l'observation qui **suit** chaque pas, que ce pas soit le dernier d'un épisode tronqué ou non. Dans l'exemple, si l'épisode avait été coupé au pas 2 au lieu de se terminer, avec un critique qui estime à 0,7 la dernière observation, $\delta_2$ deviendrait $1 + 0{,}9 \times 0{,}7 - 0{,}8 = 0{,}83$ au lieu de 0,2, et tous les avantages remonteraient.
+La docstring de `compute_gae` l'écrit ainsi : $\delta_t = r_t + \gamma\,(1 - \text{terminated}_t)\,V(s_{t+1}) - V(s_t)$ et $\hat A_t = \delta_t + \gamma\lambda\,(1 - \text{done}_t)\,\hat A_{t+1}$, avec $\text{done}_t$ = terminé **ou** tronqué. D'où l'argument `next_values` : la valeur de l'observation qui **suit** chaque pas, que ce pas soit le dernier d'un épisode tronqué ou non. Dans l'exemple, un épisode coupé au pas 2 (le critique estimant la dernière observation à 0,7) donnerait $\delta_2 = 1 + 0{,}9 \times 0{,}7 - 0{,}8 = 0{,}83$ au lieu de 0,2.
 
 <details>
 <summary>⚠️ Piège classique — la troncature dans les implémentations de référence (CleanRL n'amorce pas aux limites de temps)</summary>
@@ -507,7 +507,7 @@ La docstring de `compute_gae` l'écrit ainsi : $\delta_t = r_t + \gamma\,(1 - \t
 
 ### Le critique et sa variance expliquée
 
-Le critique apprend par régression sur les **retours** $\hat A_t + V(s_t)$ (la colonne de droite du tableau : le retour « TD($\lambda$) », une moyenne des retours sur 1, 2, 3… pas pondérée comme GAE, et la deuxième sortie de `compute_gae`). Comment savoir s'il apprend ? Sa loss baisse et monte avec l'échelle des retours, qui grandit quand l'agent progresse ; on lit plutôt sa **variance expliquée** (*explained variance*) :
+Le critique apprend par régression sur les **retours** $\hat A_t + V(s_t)$ (la colonne de droite du tableau, la deuxième sortie de `compute_gae`). Sa loss suit l'échelle des retours, qui grandit avec l'agent ; pour savoir s'il apprend, on lit plutôt sa **variance expliquée** (*explained variance*) :
 
 $$\mathrm{EV} = 1 - \frac{\operatorname{Var}(G - V)}{\operatorname{Var}(G)},$$
 
@@ -533,7 +533,7 @@ J. Schulman et coll., « [High-Dimensional Continuous Control Using Generalized 
 
 ### Réutiliser un rollout sans tout casser
 
-Un gradient de politique est **on-policy** : les données valent pour la politique qui les a produites. Faire un seul pas puis jeter des milliers de transitions coûte cher ; faire **plusieurs** pas sur les mêmes données est tentant, mais après quelques pas la politique a changé, et l'estimation dérive : les mises à jour deviennent « destructrices ». Deux idées le permettent quand même.
+Un gradient de politique est **on-policy** : les données valent pour la politique qui les a produites. Faire **plusieurs** pas sur les mêmes données est tentant, mais la politique change et l'estimation dérive. Deux idées le permettent quand même.
 
 **Le ratio de probabilités** (*probability ratio*). Les données ont été tirées avec l'ancienne politique $\pi_{\text{old}}$. Pour estimer l'effet d'un changement de politique, on pondère chaque transition par
 
@@ -607,7 +607,12 @@ où $L^{V}$ est l'erreur quadratique du critique sur les retours de GAE (souvent
 
 Les implémentations ajoutent des détails qui comptent : **normaliser les avantages** dans chaque mini-batch (moins la moyenne, divisés par l'écart-type), **rogner la norme globale du gradient** à 0,5 (le gradient clipping du ch. 19), faire **décroître le learning rate** linéairement jusqu'à 0, initialiser les couches de façon **orthogonale**, et souvent clipper aussi la loss du critique (un détail dont l'utilité n'a pas été démontrée).
 
+<details>
+<summary>💼 En entreprise — PPO d'abord, sauf quand chaque interaction coûte cher</summary>
+
 > 💼 **En entreprise** — PPO est l'algorithme qu'on essaie en premier quand on ne sait pas quoi essayer : il marche sur des actions discrètes et continues, avec un seul jeu de réglages raisonnables, et il est dans toutes les bibliothèques. Sa contrepartie est d'être **on-policy** : il consomme beaucoup d'interactions. Quand chaque interaction coûte cher (un robot réel, une simulation lente), on lui préfère une méthode off-policy (DQN, SAC) qui réutilise ses données.
+
+</details>
 
 ### Les journaux de PPO
 
@@ -705,18 +710,23 @@ Ces défauts ne sont pas les plus économes : les réglages publiés par le RL Z
 
 ### Les graines
 
-En RL, le hasard est partout : l'initialisation des réseaux, les états initiaux, les actions tirées, l'ordre des mini-batches, le tirage dans la mémoire de rejeu. Pour qu'un run soit reproductible, on fixe **toutes** les sources :
+En RL, le hasard est partout : l'initialisation des réseaux, les états initiaux, les actions tirées, l'ordre des mini-batches, le tirage dans la mémoire de rejeu. Pour qu'un run soit reproductible, on fixe **toutes** les sources : Python, NumPy, PyTorch, l'environnement (une fois, au premier `reset(seed=...)`) et l'espace d'actions.
+<details>
+<summary>Les trois sources de hasard à fixer, et comment</summary>
+
 - `random`, NumPy et PyTorch (`torch.manual_seed`), comme au ch. 23 ;
 - l'environnement, **une fois**, au premier `reset(seed=...)` : les `reset()` suivants, sans graine, continuent la même suite pseudo-aléatoire. Pour un environnement vectorisé, `envs.reset(seed=42)` donne les graines 42, 43, 44… aux copies ;
 - l'espace d'actions, si tu tires des actions avec `env.action_space.sample()` : il a son propre générateur (`env.action_space.seed(...)`).
 
-Même ainsi, deux graines donnent des courbes d'apprentissage très différentes : un agent peut décoller tôt avec une graine et rester longtemps bloqué avec une autre. P. Henderson et coll. (2018) l'ont montré sur des algorithmes publiés (ch. 26) : une comparaison sur une seule graine ne prouve rien.
+</details>
+
+Même ainsi, deux graines donnent des courbes d'apprentissage très différentes : un agent peut décoller tôt avec une graine et rester longtemps bloqué avec une autre. Une comparaison sur une seule graine ne prouve rien (P. Henderson et coll., 2018, ch. 26).
 
 ### Évaluer un agent
 
-L'entraînement affiche des retours d'épisodes joués **avec exploration** (ε-greedy, ou des actions tirées dans la politique) et par une politique qui change pendant l'épisode. Pour dire ce que vaut l'agent, on l'**évalue à part** :
+L'entraînement affiche des retours joués **avec exploration**, par une politique qui change en route. Pour dire ce que vaut l'agent, on l'**évalue à part** :
 - sur un environnement d'évaluation séparé, avec des graines fixées, les mêmes pour toutes les méthodes comparées ;
-- avec la politique **déterministe** (l'action de plus grande valeur Q, ou de plus grande probabilité), sans mise à jour ; on peut aussi rapporter la politique stochastique, en le disant ;
+- avec la politique **déterministe** (l'action de plus grande valeur Q ou de plus grande probabilité), sans mise à jour ;
 - sur assez d'épisodes : 100 pour le critère de CartPole-v1 ;
 - sans couper les épisodes avant la limite de l'environnement.
 
@@ -784,16 +794,16 @@ Sur CartPole, la physique est donc **le plus petit** des coûts : c'est PyTorch,
 ### Déboguer un agent qui n'apprend pas
 
 Un agent qui n'apprend pas ne lève aucune erreur. Une méthode, de la plus simple à la plus coûteuse :
-1. **tester les calculs isolés** : GAE, l'objectif clippé, les losses ; c'est le rôle de `deep_rl.py` et de ses tests, sans réseau ni environnement ;
-2. **vérifier les formes** à chaque étape (une soustraction `(B,) - (B, 1)` diffuse silencieusement en `(B, B)`) et les frontières d'épisodes (`terminated`, `truncated`, autoreset) ;
-3. **commencer petit** : un environnement où la bonne réponse est connue (un bandit, CartPole), quelques graines, un budget court ;
-4. **lire les journaux** : retour d'entraînement et d'évaluation, loss du critique, variance expliquée, entropie, KL approchée, fraction clippée, norme du gradient ;
+1. **tester les calculs isolés** (GAE, l'objectif clippé, les losses : `deep_rl.py` et ses tests) ;
+2. **vérifier les formes** (`(B,) - (B, 1)` diffuse en `(B, B)` sans erreur) et les frontières d'épisodes ;
+3. **commencer petit** : un environnement où la bonne réponse est connue, un budget court ;
+4. **lire les journaux** (retours, loss du critique, variance expliquée, entropie, KL, fraction clippée) ;
 5. **comparer à une implémentation de référence**, ligne à ligne, sur le même environnement.
 
-> 🕰️ **Mise à jour (2026) — les bibliothèques de référence** — **En 2018 :** OpenAI Baselines, des implémentations difficiles à lire. · **Aujourd'hui :** **Stable-Baselines3** (PyTorch) fournit des implémentations testées ; **CleanRL** écrit chaque algorithme dans un seul fichier lisible (`ppo.py` fait environ 300 lignes), le meilleur support pour une **revue de code** (🛠️ B8.27). Ni l'une ni l'autre n'est installée : on lit CleanRL sur GitHub. · **Faut-il quand même l'apprendre ?** Oui : écrire PPO une fois from scratch, puis le confronter à une référence, est la meilleure façon de comprendre ces bibliothèques ; en production, on part d'une bibliothèque.
-
 <details>
-<summary>Les versions, les algorithmes de référence d'aujourd'hui, et les sources (≈ 2 min)</summary>
+<summary>🕰️ Mise à jour (2026) — les bibliothèques de référence (≈ 1 min)</summary>
+
+> 🕰️ **Mise à jour (2026) — les bibliothèques de référence** — **En 2018 :** OpenAI Baselines, des implémentations difficiles à lire. · **Aujourd'hui :** **Stable-Baselines3** (PyTorch) fournit des implémentations testées ; **CleanRL** écrit chaque algorithme dans un seul fichier lisible (`ppo.py` fait environ 300 lignes), le meilleur support pour une **revue de code** (🛠️ B8.27). Ni l'une ni l'autre n'est installée : on lit CleanRL sur GitHub. · **Faut-il quand même l'apprendre ?** Oui : écrire PPO une fois from scratch, puis le confronter à une référence, est la meilleure façon de comprendre ces bibliothèques ; en production, on part d'une bibliothèque.
 
 > 🕰️ **Mise à jour (2026) — les bibliothèques de référence** — **En 2018 :** absent. · **Aujourd'hui :** **Stable-Baselines3** (PyTorch, version 2.9.2 d'octobre 2026) fournit des implémentations testées et documentées (PPO, DQN, SAC, A2C, TD3…) ; elle demande gymnasium ≥ 0.29.1 et < 2.0 et torch ≥ 2.8, donc compatible avec les versions du workbook, mais elle n'est ni installée ni sur Colab : à ajouter soi-même pour comparer. **CleanRL** écrit chaque algorithme dans un seul fichier lisible (`ppo.py` fait environ 300 lignes), avec des résultats de référence : c'est le meilleur support pour une **revue de code** (🛠️ B8.27). Son paquet fige gymnasium 0.29.1 et Python < 3.11 : on le **lit** sur GitHub (licence MIT) sans l'installer, et on se souvient qu'il suppose l'autoreset same-step de gymnasium 0.29. · **Faut-il quand même l'apprendre ?** Oui : écrire PPO une fois from scratch, puis le confronter à une référence, est la meilleure façon de comprendre ce que font ces bibliothèques ; en production, on part d'une bibliothèque. · *Sources :* [Stable-Baselines3 sur PyPI](https://pypi.org/project/stable-baselines3/) ; [CleanRL, `cleanrl/ppo.py` au commit fe8d8a0](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a7ef5b523e2e354bd01c363e786bb/cleanrl/ppo.py) et son `pyproject.toml` ; S. Huang et coll., « [The 37 Implementation Details of Proximal Policy Optimization](https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/) », ICLR Blog Track, 2022.
 
@@ -816,9 +826,9 @@ Un agent qui n'apprend pas ne lève aucune erreur. Une méthode, de la plus simp
 
 Le ch. 26 a posé le vocabulaire : l'état est le prompt et le début de réponse, l'action est le token suivant, la politique est le modèle de langue $\pi_\theta(y \mid x)$, l'épisode est une réponse entière, et la récompense arrive à la fin. Après le pré-entraînement et le fine-tuning supervisé sur des consignes (SFT, B4), le modèle sait suivre une consigne, mais rien ne lui dit quelle réponse est **préférable** : plus utile, plus honnête, moins dangereuse. Écrire une fonction de récompense pour cela est impossible ; comparer deux réponses est facile. D'où l'idée d'apprendre la récompense à partir de **préférences**.
 
-![En haut, un prompt puis les tokens d'une réponse qui apparaissent un à un, une petite barre orange de pénalité KL sous chacun, et la récompense du modèle qui tombe seulement à la fin ; puis DPO : deux réponses au même prompt côte à côte, leurs écarts à la référence, la marge et la loss](figures/anim_llm_politique.gif)
+![Les tokens d'une réponse apparaissent un à un avec leur pénalité KL, la récompense tombe à la fin ; puis DPO compare deux réponses](figures/anim_llm_politique.gif)
 
-*Regarde où arrive le nombre $r_\phi$ : seulement quand la réponse est finie, alors que les barres de pénalité KL tombent token par token ; puis, sous DPO, il n'y a plus de récompense du tout, seulement deux réponses et l'écart de chacune à la référence. Les valeurs sont inventées pour l'image. — [version fixe](figures/anim_llm_politique.png)*
+*Regarde quand arrive $r_\phi$ : seulement à la fin, alors que la pénalité KL tombe token par token ; sous DPO, plus de récompense du tout, seulement deux réponses et leurs écarts à la référence (valeurs inventées pour l'image). — [version fixe](figures/anim_llm_politique.png)*
 
 ### Le modèle de récompense de Bradley-Terry
 
@@ -854,7 +864,7 @@ Le **RLHF** d'InstructGPT (L. Ouyang et coll., 2022) enchaîne trois étapes : S
 
 $$\max_\pi\ \mathbb{E}_{x,\,y \sim \pi}\big[r_\phi(x, y)\big] - \beta\,\mathrm{KL}\big(\pi \,\|\, \pi_{\text{ref}}\big),$$
 
-où $\pi_{\text{ref}}$ est le modèle SFT figé. La **pénalité KL** (*KL penalty*, ch. 6 et 25) est la laisse : le modèle de récompense n'a vu que des réponses proches de celles du modèle SFT ; loin d'elles, ses notes ne valent plus rien, et la politique trouverait vite des réponses que $r_\phi$ adore à tort. En pratique, InstructGPT retranche à chaque token $\beta \log(\pi(y_t \mid \cdot) / \pi_{\text{ref}}(y_t \mid \cdot))$, avec $\beta = 0{,}02$, et ajoute un terme de pré-entraînement pour ne pas dégrader les performances sur les tâches publiques (la variante « PPO-ptx »).
+où $\pi_{\text{ref}}$ est le modèle SFT figé. La **pénalité KL** (*KL penalty*, ch. 6 et 25) est la laisse : le modèle de récompense n'a vu que des réponses proches de celles du modèle SFT ; loin d'elles, ses notes ne valent plus rien, et la politique trouverait vite des réponses que $r_\phi$ adore à tort. En pratique, InstructGPT retranche à chaque token $\beta \log(\pi(y_t \mid \cdot) / \pi_{\text{ref}}(y_t \mid \cdot))$, avec $\beta = 0{,}02$.
 
 Les auteurs précisent que le modèle est aligné sur les préférences **de leurs annotateurs et de leurs chercheurs** (une quarantaine de prestataires), pas sur une notion plus large de « valeurs humaines » : qui choisit les préférences est une question à part entière (⚖️ B8.10).
 
@@ -903,7 +913,7 @@ print(margin, -F.logsigmoid(margin).mean())               # tensor([0.2000]) ten
 
 ### GRPO et les récompenses vérifiables
 
-Pour les modèles qui **raisonnent** (mathématiques, code), on revient au RL, avec des récompenses qui se **vérifient** : la réponse finale est-elle juste, le programme passe-t-il ses tests ? On parle de RL à récompenses vérifiables (*RL with verifiable rewards*, RLVR). Le critique de PPO, un second modèle de la taille de la politique, coûte alors cher. **GRPO** (*Group Relative Policy Optimization*, Z. Shao et coll., 2024, dans l'article DeepSeekMath) le supprime : pour chaque question, on tire un **groupe** de $G$ réponses, on calcule leurs récompenses $r_1, \dots, r_G$, et l'avantage de chaque réponse (donné à tous ses tokens) est sa récompense **normalisée dans le groupe** :
+Pour les modèles qui **raisonnent** (mathématiques, code), on revient au RL, avec des récompenses qui se **vérifient** : la réponse finale est-elle juste, le programme passe-t-il ses tests ? Le critique de PPO, un second modèle de la taille de la politique, coûte alors cher. **GRPO** (*Group Relative Policy Optimization*, Z. Shao et coll., 2024, dans l'article DeepSeekMath) le supprime : pour chaque question, on tire un **groupe** de $G$ réponses, on calcule leurs récompenses $r_1, \dots, r_G$, et l'avantage de chaque réponse (donné à tous ses tokens) est sa récompense **normalisée dans le groupe** :
 
 $$\hat A_i = \frac{r_i - \text{moyenne}(r_1, \dots, r_G)}{\text{écart-type}(r_1, \dots, r_G)}.$$
 
@@ -927,25 +937,25 @@ La moyenne du groupe joue le rôle de la baseline de 208.3, estimée par Monte-C
 
 ### Le piratage de la récompense
 
-Un agent optimise la récompense qu'on lui donne, pas l'intention derrière : c'est le **piratage de la récompense** (*reward hacking*, ch. 26). Avec un modèle de récompense appris, le phénomène a un nom et une courbe : la **sur-optimisation du modèle de récompense** (*reward model overoptimization*). L. Gao, J. Schulman et J. Hilton (« [Scaling Laws for Reward Model Overoptimization](https://arxiv.org/abs/2210.10760) », 2022) ont entraîné des politiques contre un modèle de récompense « substitut », en mesurant aussi une récompense « vraie » (un modèle bien plus grand, qui jouait le rôle de l'humain) : à mesure que la politique s'éloigne de la référence (sa KL grandit), la récompense substitut monte toujours, mais la vraie récompense monte, plafonne, puis **redescend**. C'est la loi de Goodhart : une mesure qui devient un objectif cesse d'être une bonne mesure.
+Un agent optimise la récompense qu'on lui donne, pas l'intention derrière : c'est le **piratage de la récompense** (*reward hacking*, ch. 26). Avec un modèle de récompense appris, le phénomène a un nom et une courbe : la **sur-optimisation du modèle de récompense** (*reward model overoptimization*). L. Gao et coll. ([2022](https://arxiv.org/abs/2210.10760)) l'ont mesurée avec une récompense « vraie » jouée par un modèle bien plus grand : à mesure que la politique s'éloigne de la référence, la récompense **substitut** monte toujours, la vraie monte, plafonne, puis **redescend**. C'est la loi de Goodhart : une mesure qui devient un objectif cesse d'être une bonne mesure.
 
-![À gauche, pendant l'entraînement de PPO sur un modèle de récompense appris, la note de ce modèle par épisode monte et reste haute, tandis que la vraie récompense monte, plafonne puis retombe ; à droite, le chariot, d'abord au centre, dérive vers le bord](figures/anim_goodhart.gif)
+![PPO sur un modèle de récompense appris : sa note reste haute, la vraie récompense retombe, le chariot dérive vers le bord](figures/anim_goodhart.gif)
 
-*Regarde la courbe tiretée (la vraie récompense : rester près du centre) : elle plafonne vers 20 000 pas puis retombe, alors que la note du modèle appris reste haute ; à droite, le chariot quitte la bande verte. Le RLHF miniature de 📦 B8.26, ici avec un modèle de récompense appris sur des trajectoires courtes près du centre (`precompute_chB8.py`). — [version fixe](figures/anim_goodhart.png)*
+*Regarde la courbe tiretée (la vraie récompense : rester près du centre) : elle plafonne vers 20 000 pas puis retombe, alors que la note du modèle appris reste haute, et le chariot quitte la bande verte. Le RLHF miniature de 📦 B8.26, avec un modèle de récompense appris sur des trajectoires courtes près du centre. — [version fixe](figures/anim_goodhart.png)*
 
-Un cas concret chez les modèles de langue est la **flagornerie** (*sycophancy*) : répondre ce que l'utilisateur semble vouloir entendre plutôt que ce qui est vrai. M. Sharma et coll. (« [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) », 2023) l'ont trouvée chez cinq assistants entraînés avec des retours humains, et ont montré que les préférences humaines elles-mêmes favorisent, une partie du temps, une réponse flatteuse et convaincante à une réponse correcte. Les parades : la pénalité KL, un modèle de récompense réentraîné sur des réponses de la politique actuelle, plusieurs modèles de récompense, et surtout la **surveillance de mesures qu'on ne récompense pas**.
+Un cas concret chez les modèles de langue est la **flagornerie** (*sycophancy*) : répondre ce que l'utilisateur semble vouloir entendre plutôt que ce qui est vrai. M. Sharma et coll. ([2023](https://arxiv.org/abs/2310.13548)) l'ont trouvée chez cinq assistants entraînés avec des retours humains : les préférences humaines elles-mêmes favorisent, une partie du temps, une réponse flatteuse à une réponse correcte. Les parades : la pénalité KL, un modèle de récompense réentraîné sur des réponses de la politique actuelle, plusieurs modèles de récompense, et surtout la **surveillance de mesures qu'on ne récompense pas**.
 
 ![Une boucle de quatre boîtes : préférences humaines, modèle de récompense, politique optimisée par PPO, réponses flatteuses, et retour aux préférences collectées sur ces réponses](figures/flagornerie.png)
 
 *À regarder : aucune boîte n'est fautive à elle seule ; un léger penchant des préférences devient un comportement, puis les nouvelles comparaisons, faites sur ces réponses, le renforcent.*
 
-📦 B8.26 rejoue tout cela en miniature sur CartPole : une « vraie » récompense cachée préfère un chariot qui reste près du centre ; des paires de trajectoires sont étiquetées par cette récompense (des préférences simulées, sans humain) ; un petit modèle de récompense de Bradley-Terry les apprend ; PPO l'optimise ; puis tu compares ce que l'agent gagne selon le modèle appris et selon la vraie récompense.
+📦 B8.26 rejoue tout cela sur CartPole : une « vraie » récompense cachée préfère le centre ; des paires de trajectoires étiquetées par elle (sans humain) entraînent un modèle de Bradley-Terry ; PPO l'optimise ; tu compares ce que l'agent gagne selon les deux récompenses.
 
 ## 208.8 · Limites : efficacité en échantillons, généralisation, sim-to-real, sécurité ⏩
 
 ### L'appétit d'interactions
 
-Le deep RL apprend avec une quantité d'expérience sans commune mesure avec celle d'un humain : le DQN de 2015 jouait 50 millions d'images par jeu Atari, environ 38 jours de jeu à vitesse réelle, là où un testeur humain avait eu deux heures d'entraînement. Ces chiffres ne posent pas de problème dans un simulateur rapide ; ils deviennent rédhibitoires quand chaque interaction coûte du temps réel, de l'argent ou un risque. Les méthodes off-policy (qui réutilisent leurs données), à base de modèle (qui imaginent au lieu de jouer) et le pré-entraînement (pour les modèles de langue, le RL ne fait que l'ajustement final) sont les réponses actuelles.
+Le DQN de 2015 jouait 50 millions d'images par jeu Atari, environ 38 jours de jeu, là où un testeur humain avait eu deux heures. Rien de grave dans un simulateur rapide ; rédhibitoire quand chaque interaction coûte du temps réel, de l'argent ou un risque. Les réponses actuelles : les méthodes off-policy, à base de modèle, et le pré-entraînement (pour les modèles de langue, le RL ne fait que l'ajustement final).
 
 <details>
 <summary>📚 Pour aller plus loin — les chiffres d'AlphaGo Zero</summary>
@@ -965,7 +975,7 @@ Le deep RL apprend avec une quantité d'expérience sans commune mesure avec cel
 >
 > </details>
 
-Un agent est entraîné et évalué, le plus souvent, **dans le même environnement** : c'est comme mesurer l'accuracy d'un classifieur sur son dataset d'entraînement (ch. 8). C. Zhang et coll. ([arXiv:1804.06893](https://arxiv.org/abs/1804.06893), 2018) ont montré que des agents de deep RL peuvent apprendre par cœur des niveaux ; K. Cobbe et coll. ([arXiv:1812.02341](https://arxiv.org/abs/1812.02341), ICML 2019) ont créé CoinRun, un jeu aux niveaux générés par une procédure, avec des niveaux d'entraînement et des niveaux de test distincts : les agents y restaient en overfitting même avec des ensembles d'entraînement étonnamment grands. Évaluer honnêtement un agent, c'est aussi le tester sur des situations qu'il n'a pas vues.
+Un agent est entraîné et évalué, le plus souvent, **dans le même environnement** : c'est comme mesurer l'accuracy d'un classifieur sur son dataset d'entraînement (ch. 8). Sur CoinRun, un jeu aux niveaux générés, avec des niveaux d'entraînement et de test distincts, les agents restaient en overfitting même avec beaucoup de niveaux (K. Cobbe et coll., ICML 2019). Évaluer honnêtement un agent, c'est aussi le tester sur des situations qu'il n'a pas vues.
 
 Sur CartPole, la physique se modifie par les attributs de l'environnement nu (`env.unwrapped`) : `gravity` (9,8 m/s²), `length` (0,5 m : la **moitié** de la longueur du mât, comme le précise le code source), `masspole`, `force_mag`. Attention : `polemass_length` et `total_mass` sont **précalculées** dans `__init__` ; changer `length` sans les recalculer donne une physique incohérente. 🔮 B8.23 te fait prédire, et 🔬 B8.24 mesurer, ce que devient ton agent PPO quand la gravité double ou que le mât s'allonge.
 
@@ -984,10 +994,10 @@ Un agent entraîné en simulation affronte, sur un vrai robot, des frottements, 
 
 Trois risques propres au RL : la récompense **mal spécifiée** (V. Krakovna et coll., DeepMind, 2020, ont recensé des dizaines d'agents qui exploitent une faille de la récompense ou du simulateur, comme le bateau qui tourne en rond du ch. 26) ; l'**exploration dangereuse** (on explore en simulation, sous contraintes, ou à partir de données déjà collectées : le RL **hors ligne**) ; la **dérive des objectifs** des systèmes qui apprennent sur leurs propres interactions (une recommandation qui optimise le temps passé), où l'on surveille, comme au B7, des mesures qu'on n'optimise pas.
 
-> 🕰️ **Mise à jour (2026) — où le RL réussit** — **En 2018 :** des jeux (Atari, Go) et des robots simulés. · **Aujourd'hui :** le RL a réussi là où un **simulateur** rapide et fidèle existe (jeux, robots entraînés en simulation, contrôle du plasma d'un tokamak) et là où la récompense se **vérifie** (raisonnement des modèles de langue) ; ailleurs, l'apprentissage supervisé, le RL hors ligne ou l'optimisation classique restent souvent plus simples et plus sûrs. · **Faut-il quand même l'apprendre ?** Oui, pour reconnaître un problème qui s'y prête : un critère mesurable, des décisions séquentielles, et un moyen sûr de faire beaucoup d'essais.
-
 <details>
-<summary>Sources</summary>
+<summary>🕰️ Mise à jour (2026) — où le RL réussit (≈ 1 min)</summary>
+
+> 🕰️ **Mise à jour (2026) — où le RL réussit** — **En 2018 :** des jeux (Atari, Go) et des robots simulés. · **Aujourd'hui :** le RL a réussi là où un **simulateur** rapide et fidèle existe (jeux, robots entraînés en simulation, contrôle du plasma d'un tokamak) et là où la récompense se **vérifie** (raisonnement des modèles de langue) ; ailleurs, l'apprentissage supervisé, le RL hors ligne ou l'optimisation classique restent souvent plus simples et plus sûrs. · **Faut-il quand même l'apprendre ?** Oui, pour reconnaître un problème qui s'y prête : un critère mesurable, des décisions séquentielles, et un moyen sûr de faire beaucoup d'essais.
 
 *Sources :* J. Degrave et coll., « [Magnetic control of tokamak plasmas through deep reinforcement learning](https://doi.org/10.1038/s41586-021-04301-9) », *Nature* 602, 2022 ; J. Tobin et coll., « [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907) », IROS 2017 ; OpenAI, « [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113) », 2019 ; V. Krakovna et coll., « [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) », DeepMind, 2020.
 

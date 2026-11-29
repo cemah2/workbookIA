@@ -250,7 +250,7 @@ a) $y = 0{,}3 + 0{,}8 \times 0{,}6 =$ **0,78**. Pour b), la cible de a) reste va
 
 <details><summary>Indice 1</summary>
 
-Relis §19.5.5 (Adam) et « Au-delà du livre : le gradient clipping » du ch. 19.
+Relis §19.5.5 (Adam) et §19.9 (« Le gradient clipping ») du ch. 19.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -268,7 +268,7 @@ a) $\hat m_1 = g = -40$, $\hat v_1 = g^2 = 1\,600$, pas $\approx 0{,}001 \times 
 
 <details><summary>Indice 1</summary>
 
-Relis le rappel maths sur les bandits manchots (ch. 11, « Au-delà du livre : le bandit manchot »), puis §26.6.2 du ch. 26 (ε-greedy et softmax).
+Relis le rappel maths sur les bandits manchots (ch. 11, §11.7, « Le bandit manchot »), puis §26.6.2 du ch. 26 (ε-greedy et softmax).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -416,7 +416,7 @@ Relis le rappel maths « l'astuce de la log-dérivée » et « Le théorème du 
 
 <details><summary>Indice 1</summary>
 
-Relis « Ce que coûte un pas sur CPU » et le rappel maths « une estimation de Fermi en RL » (§208.6), puis « L'appétit d'interactions » (§208.8).
+Relis « Ce que coûte un pas sur CPU » et le rappel maths « une estimation de Fermi en RL » (§208.6, dans l'encadré replié « Pour aller plus loin »), puis « L'appétit d'interactions » (§208.8, avec son encadré replié sur AlphaGo Zero).
 
 </details>
 <details><summary>Indice 2</summary>

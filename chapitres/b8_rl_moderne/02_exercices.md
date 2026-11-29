@@ -160,7 +160,7 @@ d) CleanRL règle `eps=1e-5` dans l'Adam de PPO. Cet $\epsilon$ sert à : (A) é
 e) Vrai ou faux : le clipping par la norme globale garde la direction du gradient de l'ensemble des paramètres.
 
 ### B8.R3 — Ch. 11 : exploration, softmax et bandits 🔁 ★ ⏱️ 5 min
-*Ch. 11 (« Au-delà du livre : le bandit manchot ») · ch. 26 (§26.6.2) · fiche §208.3 · parcours R*
+*Ch. 11 (§11.7, « Le bandit manchot ») · ch. 26 (§26.6.2) · fiche §208.3 · parcours R*
 
 a) Une politique ε-greedy avec $\varepsilon = 0{,}2$, sur les deux actions de CartPole (en exploration, elle tire parmi toutes les actions, comme au ch. 26) : avec quelle probabilité joue-t-elle l'action gloutonne, à 2 décimales ?
 b) Une politique softmax de température $\tau = 0{,}5$ sur deux actions de valeurs $Q = (1{,}0 ;\ 1{,}5)$ : probabilité de l'action 1, à 3 décimales ?
