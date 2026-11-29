@@ -35,6 +35,14 @@ ORDER = ["0A", "0B", "1", "2", "3", "4", "5", "6", "CP1", "7", "8", "9", "10", "
          "12", "13", "14", "15", "CP3", "16", "17", "18", "19", "20", "CP4",
          "21", "22", "23", "24", "CP5", "25", "26", "27", "28", "29", "CP6",
          "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "PF"]
+# The recommended study order (AMÉLIORATIONS §2.10): identical to ORDER up to CP5, then data and transfer learning,
+# production while MP5 is fresh, the text track (B2 → B3 → B4), the generative track (25 → 27 → B5), the RL track
+# (26 → B8), ch. 28 (B6 only needs its part A, the hooks) and B6. ORDER stays the key of the ids and of the rule
+# « a prerequisite comes earlier »; ``validate`` checks that every requirement also comes earlier in ORDER_2026.
+ORDER_2026 = ORDER[:ORDER.index("CP5") + 1] + ["29", "B1", "B7", "B2", "B3", "B4", "25", "27", "B5", "26", "B8",
+                                               "28", "B6", "CP6", "PF"]
+ORDER_2026_NOTES = {"28": "B6 n'en demande que la partie A (les hooks, ≈ 2 h) ; l'atelier facultatif (parties B à D) "
+                          "se fait quand tu veux"}
 PARTS = {"0": ["0A", "0B"], "I": ["1", "2", "3", "4", "5", "6", "CP1"],
          "II": ["7", "8", "9", "10", "11", "CP2"], "III": ["12", "13", "14", "15", "CP3"],
          "IV": ["16", "17", "18", "19", "20", "CP4"], "V": ["21", "22", "23", "24", "CP5"],
@@ -448,6 +456,54 @@ def validate_chapter(ch: dict, all_ids: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def rank_2026(cid: str) -> int:
+    return ORDER_2026.index(cid)
+
+
+def order_2026_problems(chapters: dict) -> tuple[list[str], list[str]]:
+    """(errors, warnings) of the study order 2026 (``ORDER_2026``).
+
+    Errors: a notion of a chapter's ``requires`` (``from`` a chapter), a function called by a mini-project
+    (``miniproject.requires``), a code prerequisite (``is_code_prereq``) or a chapter gathered by a checkpoint that
+    does not come earlier in ORDER_2026. Warnings: a knowledge prerequisite of an exercise, or a ``recall_from``,
+    that comes later in ORDER_2026 (the learner who follows it reads that solution or that recall ahead of time).
+    """
+    errors, warnings = [], []
+    if sorted(ORDER_2026) != sorted(ORDER):
+        return [f"ORDER_2026 must hold the chapters of ORDER, once each"], []
+    exercises = {ex["id"]: ex for ch in chapters.values() for ex in ch["exercises"]}
+    owners = mylearn_owners(chapters)
+    for cid, ch in chapters.items():
+        here = rank_2026(cid)
+        for req in ch.get("requires", []):
+            src = str(req.get("from"))
+            if src in ORDER_2026 and rank_2026(src) >= here:
+                errors.append(f"{cid} requires « {req.get('notion', '')} » from {src}, which comes after it "
+                              f"in the order 2026")
+        for src in ch.get("chapters", []):
+            if src in ORDER_2026 and rank_2026(src) >= here:
+                errors.append(f"{cid} gathers chapter {src}, which comes after it in the order 2026")
+        for name in (ch.get("miniproject") or {}).get("requires", []):
+            eid = owners.get(name)
+            if eid and rank_2026(exercise_chapter(eid)) > here:
+                errors.append(f"{cid}: its mini-project calls {name}, written by {eid}, after it in the order 2026")
+        for ex in ch["exercises"]:
+            for p in ex["prereq"]:
+                src = exercise_chapter(p)
+                if src not in ORDER_2026 or rank_2026(src) <= here:
+                    continue
+                dep = exercises.get(p)
+                if dep is not None and is_code_prereq(dep, ex):
+                    errors.append(f"{ex['id']}: its code prerequisite {p} comes after it in the order 2026")
+                else:
+                    warnings.append(f"{ex['id']}: its prerequisite {p} comes after it in the order 2026 "
+                                    f"(knowledge: the learner reads its solution ahead of time)")
+        for src in ch.get("recall_from", []):
+            if src in ORDER_2026 and rank_2026(src) >= here:
+                warnings.append(f"{cid}: recall_from {src} comes after it in the order 2026")
+    return errors, warnings
+
+
 def validate(chapters: dict, check_stubs: bool = True) -> list[str]:
     problems = []
     missing = [c for c in ORDER if c not in chapters]
@@ -499,6 +555,7 @@ def validate(chapters: dict, check_stubs: bool = True) -> list[str]:
                 missing = [t for t in TRACKS if t not in exercises[eid]["tracks"]]
                 if missing:
                     problems.append(f"{label}: written by {eid}, outside the track(s) {', '.join(missing)}")
+    problems += order_2026_problems(chapters)[0]
     if check_stubs:
         planned = set()
         for cid, ch in chapters.items():
@@ -1354,6 +1411,8 @@ def main(argv=None) -> int:
         problems = validate(chapters)
         for p in problems:
             print("❌", p)
+        for w in order_2026_problems(chapters)[1]:
+            print("⚠️", w)
         print(f"{len(chapters)} chapitres, {sum(len(c['exercises']) for c in chapters.values())} exercices : "
               f"{len(problems)} problème(s).")
         return 1 if problems else 0
