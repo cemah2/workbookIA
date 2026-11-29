@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V9) **terminée et vérifiée**. **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V10) **terminée et vérifiée** ; V10 = animations contrôlables (demande de l'apprenant). **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,12 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (V10) : animations à ton rythme ✅
+
+**Demande de l'apprenant** : pouvoir mettre pause, avancer, reculer. **Fait** : `wb.anim.player` / `wb.anim.players` (lecture/pause, ⏮ ⏭, curseur « image k / n · t », vitesse ×0,25 à ×2, boucle ; planche statique sans interface) ; cellule 🎞️ « Les animations de ce chapitre, à ton rythme » ajoutée une fois dans `nbbuild.write_notebook` (38 chapitres + MP4) ; planche « pas à pas » `anim_<sujet>_pas.png` (8 images clés datées) à côté de chaque GIF, lien dans 47 Markdown ; rythme des GIF : ≤ 4 images/s sauf `fast=True`, première image +0,8 s, dernière ≥ 2 s (images identiques pixel par pixel, durées seules changées) ; `fiche_words` ne compte pas la ligne de navigation des visuels ; 1417 tests infra verts, `answers.json` inchangé.
+
+**À confirmer sur Colab** : un clic sur lecture, ⏭ et ×0,25 (ipywidgets 7.7.1 : `_repeat` géré).
 
 ## Session 80 (clôture) : vague V9, les restes ✅
 

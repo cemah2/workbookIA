@@ -87,3 +87,57 @@
   ipywidgets 7.7.1 : la boucle du `Play` y est le trait `_repeat` (8.x : `repeat`), `player` pose celui qui existe ;
   `Play`, `show_repeat`, `interval` et `jslink` existent dans les deux versions. Non testé sur un vrai Colab ici
   (pas de navigateur) : à confirmer d'un clic à la prochaine session Colab (lecture, ⏭, ×0,25).
+
+### 5 bis. La chaîne des notebooks
+- 38 chapitres + MP4 : `build_chXX.py` → `run_all_notebooks.py …05_solutions.ipynb --inplace` → `build_answers.py`
+  (un à la fois, sous verrou et chien de garde), ≈ 1 h 45 en tout (18 s à 6 min par chapitre, pic ≈ 1,8 Go).
+  Tous : build 0, exécution 0 (0 erreur, 0 hors budget), build_answers 0 ; `answers.json` **inchangé** (5 838
+  réponses, `--check` vert : aucune bonne réponse n'a bougé, pas de `--accept`).
+- Contrôle de dérive (sources des cellules comparées à HEAD) : chaque notebook = HEAD + les 2 cellules en
+  position 2-3, rien d'autre (B1 signalé « dérive » à tort : sa version du WIP précédent avait déjà les cellules) ;
+  le notebook de départ de MP4 n'a changé que d'identifiants de cellule.
+- Incident : les builders des chapitres bonus importent `mylearn_ref` et demandent `solutions` dans le
+  `PYTHONPATH` (la consigne V8 le dit) ; premier passage en échec pour B2-B4 (notebooks exécutés sans la cellule,
+  restaurés), relancés avec le bon chemin. ch01-ch02 relancés (ils avaient tourné avec une version de `players`
+  qui renvoyait une liste, affichée en fin de cellule) : désormais `players` ne renvoie rien.
+- Vérifié dans les 39 notebooks de solutions : la cellule 🎞️ a deux sorties par GIF (en-tête Markdown + planche),
+  pas de `execute_result`, pas d'erreur. Poids : les 38 `05_solutions.ipynb` passent de 68 à 73 Mo (planches à
+  128 couleurs) ; les 74 `_pas.png` (70 de chapitres, 2 démos, MP4, MP6) pèsent 17 Mo au total (≈ 240 ko chacune, toutes < 400 ko).
+- « Tout exécuter » à vide d'un 03 sur trois (0A, 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, B3, B6) : 13/13 OK.
+- `docs/visuels_demo/demo_widgets.ipynb` réexécuté (réécrit par `figures_demo_visuels.py`).
+- `syllabus.py check` : 0 problème ; `pytest tests/infra` : 1 417 réussis, 16 sautés ; `syllabus.py build` :
+  aucun fichier généré ne change (0 fiche au-dessus de 9 000 mots, temps de lecture inchangés) ;
+  `export_flashcards.py --check` vert. `tests/infra/test_checkpoint_synthese.py` accepte le gabarit « pas à pas »
+  dans « le film de la partie ».
+
+## Choix
+- Titre d'un lecteur tiré du nom de fichier (consigne) : sans accents (« Predire corriger », « Mur bayes ») ; la
+  légende « Regarde… » de la fiche, juste dessous, porte le sens. Un champ de titre explicite reste possible
+  (`player(..., title=)`).
+- `players` ne montre que les GIF **de la fiche** (pas `anim_retropropagation_184`, corrigé de 18.4 qui aurait
+  été montré en tête du notebook d'exercices ; pas `anim_cartpole`, déjà affiché à sa place dans le notebook du
+  ch. 26).
+- Planche du notebook plus légère que celle du fichier (760 px, 128 couleurs) pour ne pas alourdir les notebooks
+  enregistrés.
+- Cellule ajoutée dans `nbbuild.write_notebook`, pas dans `chapter_kit` : c'est le seul point par lequel passent
+  tous les builders (chapitres et mini-projets).
+
+## Écarts (pour PROGRESS)
+- Aucun exercice, ID, stub ou réponse touché. Deux cellules fournies de plus en tête des notebooks de 38
+  chapitres et de la solution de MP4.
+- `fiche_words` ne compte plus la navigation « pas à pas » (sinon cinq fiches passaient au-dessus de 9 000 mots).
+- MP6 non relancé : `galerie_animee.gif` garde son ancien rythme jusqu'à sa prochaine exécution.
+
+## Reste à faire
+- Confirmer le lecteur sur un vrai Colab (ipywidgets 7.7.1, `_repeat`).
+- MP6 : décider si `interpolation_gif` (7 i/s, mouvement continu) doit passer `fast=True` ; à défaut il sera
+  ralenti à 4 i/s (≈ 6 s) à la prochaine exécution, et son docstring « about 3 s » devra suivre.
+
+## Ligne proposée pour le §22 de la BIBLE
+| 2026-11-29 | **Animations à ton rythme (V10, demande de l'apprenant)** : `wb.anim` impose le rythme (4 i/s au plus sauf `fast=True` explicite, première image + 0,8 s, dernière ≥ 2 s ; course des optimiseurs et films d'épisode en `fast`), écrit la planche `anim_<sujet>_pas.png` (8 images clés numérotées, temps d'apparition) à côté de chaque GIF, et fournit `player` / `players("ID")` (▶ ⏸, ⏮ ⏭, curseur, vitesse ×0,25-×2, boucle ; repli : la planche). Les fiches et synthèses lient « · [pas à pas](…_pas.png) · à ton rythme dans le notebook (cellule 🎞️) », navigation non comptée dans les 9 000 mots ; `nbbuild.write_notebook` ajoute la cellule 🎞️ après le setup des deux notebooks de tout chapitre dont la fiche montre un GIF (et de la solution de MP4), sans toucher aux builders ; `players` ne montre que les GIF de la fiche (jamais celui d'un corrigé). 74 GIF régénérés, images identiques pixel pour pixel. Charte : `docs/VISUELS.md` §4 bis. |
+
+## Entrée PROGRESS proposée
+- **V10 (session 80) : animations contrôlables.** Lecteur `wb.anim.player` / `players` dans une cellule 🎞️ en tête
+  des notebooks des 38 chapitres à GIF et de MP4 ; planche « pas à pas » `_pas.png` pour les 70 GIF de chapitres,
+  les 2 démos, MP4 et MP6 ; rythme plafonné à 4 i/s, première image tenue 0,8 s, dernière ≥ 2 s ; 118 liens
+  « pas à pas » dans 47 Markdown ; 39 notebooks de solutions réexécutés, `answers.json` inchangé ; tests infra verts.
