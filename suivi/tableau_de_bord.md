@@ -1180,7 +1180,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP5 -->
 
 <!-- wb:section 25 -->
-## 25 — Autoencodeurs et VAE ⏱️ 29 h
+## 25 — Autoencodeurs et VAE ⏱️ 23 h
 
 - [ ] 25.Q1–Q12 🧠 Quiz (12 questions, 37 min)
 - [ ] 25.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1228,7 +1228,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end 25 -->
 
 <!-- wb:section 26 -->
-## 26 — Apprentissage par renforcement ⏱️ 32 h
+## 26 — Apprentissage par renforcement ⏱️ 24 h
 
 - [ ] 26.Q1–Q12 🧠 Quiz (12 questions, 37 min)
 - [ ] 26.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1236,7 +1236,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 26.2 ✏️ Taille des tables : de Flippers au Go ★ 10 min
 - [ ] 26.3 ✏️ Une mise à jour de Q-learning à la main ★ 10 min
 - [ ] 26.4 ✏️ La même transition vue par SARSA ★ 10 min
-- [ ] 26.5 ✏️ Probabilités d'action : ε-greedy (standard et version du livre) et softmax ★★ 20 min
+- [ ] 26.5 ✏️ Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax ★★ 20 min
 - [ ] 26.6 ✏️ Regarder la valeur remonter une chaîne d'états ★★ 20 min
 - [ ] 26.7 ∂ Somme géométrique et horizon effectif de γ ★★ 20 min
 - [ ] 26.8 ∂ Équation de Bellman : le point fixe que vise le Q-learning ★★★ 35 min
@@ -1246,7 +1246,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 26.12 📄 Lire Mnih et coll. (2015), « Human-level control through deep reinforcement learning » ★★★ 45 min
 - [ ] 26.13 📦 Prendre en main gymnasium avec FrozenLake ★ 15 min
 - [ ] 26.14 🔨 Retours actualisés et retours à venir ★★ 30 min
-- [ ] 26.15 🎨 Reproduire les courbes d'actualisation (fig. 26.13-26.14) ★ 15 min
+- [ ] 26.15 🎨 Reproduire les courbes d'actualisation ★ 15 min
 - [ ] 26.16 🔮 Prédire l'effet du camion sur la table L ★ 10 min
 - [ ] 26.17 🔬 Flippers : la longueur optimale de chaque partie par recherche exhaustive ★★ 25 min
 - [ ] 26.18 🔬 L-learning sur Flippers, sans puis avec camion ★★★ 40 min
@@ -1261,7 +1261,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 26.27 🔬 α, γ, ε : balayage d'hyperparamètres sur Flippers bruité ★★★ 45 min
 - [ ] 26.28 🔮 Prédire le chemin appris par SARSA et par Q-learning au bord de la falaise ★ 10 min
 - [ ] 26.29 🔬 Q-learning contre SARSA sur Flippers et CliffWalking ★★★ 45 min
-- [ ] 26.30 🎨 Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60) ★★★ 35 min
+- [ ] 26.30 🎨 Reproduire les comparaisons au fil de l'entraînement (facultatif) ★★★ 35 min
 - [ ] 26.31 🔨 Une mémoire de rejeu ★★★ 40 min
 - [ ] 26.32 🔬 Concevoir la récompense : finale, pénalité par coup ou façonnée ★★ 30 min
 - [ ] 26.33 🔬 Rejouer l'expérience pour apprendre avec moins d'épisodes ★★★ 35 min
@@ -1271,11 +1271,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 26.37 🔬 Auto-apprentissage au morpion : l'agent joue les deux camps ★★★★ 90 min
 - [ ] 26.38 🏆 Défi CartPole tabulaire : tenir 475 pas en moyenne sur 500 ★★★★ 120 min
 - [ ] 26.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (30 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end 26 -->
 
 <!-- wb:section 27 -->
-## 27 — Réseaux antagonistes génératifs (GAN) ⏱️ 21 h
+## 27 — Réseaux antagonistes génératifs (GAN) ⏱️ 16 h
 
 - [ ] 27.Q1–Q10 🧠 Quiz (10 questions, 30 min)
 - [ ] 27.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1293,13 +1293,13 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 27.12 📦 Un GAN minuscule pour une gaussienne 1D ★★ 30 min
 - [ ] 27.13 🔮 Prédire la moyenne et l'écart-type générés au fil des epochs ★★ 15 min
 - [ ] 27.14 📈 Lire les courbes d'un GAN : losses, D(x) et D(G(z)) ★★ 15 min
-- [ ] 27.15 🎨 Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21) ★★ 30 min
+- [ ] 27.15 🎨 Reproduire l'apprentissage du nuage centré en (5, 5) ★★ 30 min
 - [ ] 27.16 🐛 Le GAN qui s'entraînait à l'envers ★★ 25 min
 - [ ] 27.17 🔮 Prédire l'effet d'un discriminateur trop fort ★★ 15 min
 - [ ] 27.18 🔬 Loss saturante ou non saturante : la dynamique du début ★★ 30 min
-- [ ] 27.19 🔬 Le round en quatre temps du livre contre la boucle standard ★★★ 40 min
+- [ ] 27.19 🔬 Le round en quatre temps contre la boucle standard (facultatif) ★★★ 40 min
 - [ ] 27.20 📦 Un DCGAN sur MNIST selon les règles de Radford ★★★ 45 min 🚀
-- [ ] 27.21 🔬 Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford ★★★ 45 min 🚀
+- [ ] 27.21 🔬 Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford (facultatif) ★★★ 45 min 🚀
 - [ ] 27.22 🔨 Distance de Fréchet entre deux gaussiennes (la formule du FID) ★★★ 35 min
 - [ ] 27.23 📦 Évaluer un générateur : distance de Fréchet sur les features d'un classifieur ★★★ 40 min
 - [ ] 27.24 🔬 Provoquer puis soigner un effondrement de mode (anneau de 8 gaussiennes) ★★★ 45 min
@@ -1308,11 +1308,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 27.27 🛠️ Checkpoint d'un GAN : deux réseaux, deux optimiseurs, états aléatoires, reprise à l'identique ★★★ 30 min
 - [ ] 27.28 🏆 Défi DCGAN Fashion-MNIST : passer sous un seuil de distance de Fréchet ★★★★ 120 min 🚀
 - [ ] 27.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (22 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 27 -->
 
 <!-- wb:section 28 -->
-## 28 — Applications créatives ⏱️ 20 h
+## 28 — Applications créatives ⏱️ 8,5 h
 
 - [ ] 28.Q1–Q10 🧠 Quiz (10 questions, 30 min)
 - [ ] 28.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1329,28 +1329,28 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 28.11 📦 Un extracteur multi-couches par hooks sur un réseau pré-entraîné gelé ★★ 25 min
 - [ ] 28.12 🔮 Prédire l'image qui excite un filtre précoce, puis un filtre profond ★★ 15 min
 - [ ] 28.13 📦 Visualiser un filtre d'un réseau ImageNet : la montée de gradient du ch. 21 passe à l'échelle ★★ 30 min
-- [ ] 28.14 🎨 Une galerie couche par couche (fig. 28.7) ★★ 25 min
+- [ ] 28.14 🎨 Une galerie couche par couche ★★ 25 min
 - [ ] 28.15 🔬 Régulariser la visualisation : décalages, flou, octaves ★★★ 40 min
-- [ ] 28.16 📦 Deep dream sur une photo libre ★★★ 40 min 🚀
-- [ ] 28.17 🔬 Choisir couches et poids, ne rêver que dans une zone ★★★ 30 min
+- [ ] 28.16 📦 Deep dream sur une photo libre (facultatif) ★★★ 40 min 🚀
+- [ ] 28.17 🔬 Choisir couches et poids, ne rêver que dans une zone (facultatif) ★★★ 30 min
 - [ ] 28.18 📦 La matrice de Gram en PyTorch, vérifiée contre NumPy ★ 15 min
-- [ ] 28.19 🔮 Prédire une reconstruction depuis le bruit : contenu profond seul, style seul ★ 10 min
-- [ ] 28.20 📈 Lire les courbes de losses d'un transfert de style ★★ 15 min
-- [ ] 28.21 🐛 Le transfert de style qui ne produisait que du gris ★★ 25 min
-- [ ] 28.22 🎨 Reconstructions de contenu et de style couche par couche (fig. 28.19, 28.23, 28.24) ★★★ 45 min 🚀
-- [ ] 28.23 📦 Transfert de style complet sous budget CPU ★★★ 45 min 🚀
-- [ ] 28.24 🔬 Poids contenu/style, variation totale et image de départ ★★★ 35 min 🚀
-- [ ] 28.25 🔬 Au-delà de Gram : moyennes et écarts-types des canaux ★★★ 40 min
-- [ ] 28.26 🛠️ Crédits, licences et paramètres : documenter une galerie générée ★★★ 30 min
-- [ ] 28.27 📦 Plus de Verne : réutiliser le code du LSTM mot à mot de 24.30 sur Verne et l'entraîner plus longtemps, du charabia aux phrases ★★★ 45 min 🚀
-- [ ] 28.28 🔬 Glouton, température, top-k ou top-p : répétitions et diversité ★★★ 30 min
-- [ ] 28.29 🏆 Défi : un transfert de style en moins de 2 minutes de CPU, loss de style divisée par 10 et contenu reconnaissable ★★★★ 90 min
+- [ ] 28.19 🔮 Prédire une reconstruction depuis le bruit : contenu profond seul, style seul (facultatif) ★ 10 min
+- [ ] 28.20 📈 Lire les courbes de losses d'un transfert de style (facultatif) ★★ 15 min
+- [ ] 28.21 🐛 Le transfert de style qui ne produisait que du gris (facultatif) ★★ 25 min
+- [ ] 28.22 🎨 Reconstructions de contenu et de style couche par couche (facultatif) ★★★ 45 min 🚀
+- [ ] 28.23 📦 Transfert de style complet sous budget CPU (facultatif) ★★★ 45 min 🚀
+- [ ] 28.24 🔬 Poids contenu/style, variation totale et image de départ (facultatif) ★★★ 35 min 🚀
+- [ ] 28.25 🔬 Au-delà de Gram : moyennes et écarts-types des canaux (facultatif) ★★★ 40 min
+- [ ] 28.26 🛠️ Crédits, licences et paramètres : documenter une galerie générée (facultatif) ★★★ 30 min
+- [ ] 28.27 📦 Plus de Verne : réutiliser le code du LSTM mot à mot de 24.30 sur Verne et l'entraîner plus longtemps, du charabia aux phrases (facultatif) ★★★ 45 min 🚀
+- [ ] 28.28 🔬 Glouton, température, top-k ou top-p : répétitions et diversité (facultatif) ★★★ 30 min
+- [ ] 28.29 🏆 Défi : un transfert de style en moins de 2 minutes de CPU, loss de style divisée par 10 et contenu reconnaissable (facultatif) ★★★★ 90 min
 - [ ] 28.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (20 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 28 -->
 
 <!-- wb:section 29 -->
-## 29 — Datasets et préparation du projet final ⏱️ 9,5 h
+## 29 — Datasets et préparation du projet final ⏱️ 9,2 h
 
 - [ ] 29.Q1–Q8 🧠 Quiz (8 questions, 25 min)
 - [ ] 29.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1360,7 +1360,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 29.4 🗣️ Présenter son projet final en cinq lignes ★ 10 min
 - [ ] 29.5 ⚖️ Retirés, restreints ou biaisés : que vérifier avant d'utiliser un dataset ? ★★ 25 min
 - [ ] 29.6 📄 Lire Gebru et coll., « Datasheets for Datasets » ★★★ 40 min
-- [ ] 29.7 📦 Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier ★ 15 min
+- [ ] 29.7 📦 Les datasets intégrés de scikit-learn, et une affirmation à vérifier ★ 15 min
 - [ ] 29.8 🔮 Prédire : le même modèle sur MNIST puis sur Fashion-MNIST ★ 10 min
 - [ ] 29.9 🔮 Prédire la chute d'accuracy en changeant de source de chiffres ★ 10 min
 - [ ] 29.10 📦 torchvision.datasets et Hugging Face datasets : mêmes données, deux API ★★ 25 min
@@ -1371,7 +1371,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] 29.15 🛠️ Data card et script de téléchargement vérifié pour le projet final ★★★ 60 min
 - [ ] 29.16 🏆 Le dataset piégé : trouver les huit défauts ★★★ 60 min
 - [ ] 29.E1–E4 💼 Entretien (4 questions, 40 min)
-- [ ] Flashcards importées dans Anki (15 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end 29 -->
 
 <!-- wb:section CP6 -->
@@ -1394,7 +1394,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:end CP6 -->
 
 <!-- wb:section B1 -->
-## B1 — Transfer learning et modèles pré-entraînés ⏱️ 19 h
+## B1 — Transfer learning et modèles pré-entraînés ⏱️ 18 h
 
 - [ ] B1.Q1–Q11 🧠 Quiz (11 questions, 33 min)
 - [ ] B1.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1427,11 +1427,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B1.27 🛠️ Publier un modèle fine-tuné : safetensors, configuration et fiche modèle qui cite le modèle de base ★★ 25 min
 - [ ] B1.28 🏆 Défi : au moins 90 % sur le test CIFAR-10 avec 100 images par classe et 10 minutes de CPU ★★★★ 120 min
 - [ ] B1.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (24 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B1 -->
 
 <!-- wb:section B2 -->
-## B2 — Tokenisation et embeddings ⏱️ 18 h
+## B2 — Tokenisation et embeddings ⏱️ 17 h
 
 - [ ] B2.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] B2.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1467,11 +1467,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B2.30 🛠️ Sauvegarder un tokenizer en JSON et écrire son test de non-régression ★★ 20 min
 - [ ] B2.31 🏆 Défi : la meilleure compression sans perte de Verne avec 2 000 tokens, en moins de 2 min de CPU ★★★★ 90 min
 - [ ] B2.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (26 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B2 -->
 
 <!-- wb:section B3 -->
-## B3 — Attention et Transformers : un mini-GPT from scratch ⏱️ 22 h
+## B3 — Attention et Transformers : un mini-GPT from scratch ⏱️ 21 h
 
 - [ ] B3.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] B3.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1506,7 +1506,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B3.29 🛠️ Un test pytest qui prouve la causalité : modifier le futur ne change pas les logits passés ★★ 20 min
 - [ ] B3.30 🏆 Défi : la meilleure perplexité caractère sur Holmes avec au plus 1 M de paramètres et 10 min de CPU ★★★★ 120 min
 - [ ] B3.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (28 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B3 -->
 
 <!-- wb:section B4 -->
@@ -1544,12 +1544,13 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B4.28 📦 Classer des textes : encodeur fine-tuné par LoRA, LLM en zéro-shot, TF-IDF + régression logistique ★★★ 60 min 🚀
 - [ ] B4.29 🛠️ Rendre un pipeline LLM reproductible : révision du modèle figée, prompts versionnés, cache des réponses ★★ 25 min
 - [ ] B4.30 🏆 Défi RAG : au moins 40 % de bonnes réponses citées sur 30 questions Holmes, modèle ≤ 0,6 B sur CPU ★★★★ 120 min
+- [ ] B4.31 📦 Appels d'outils : un petit modèle qui cherche dans Holmes et qui calcule ★★★ 60 min
 - [ ] B4.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (28 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B4 -->
 
 <!-- wb:section B5 -->
-## B5 — Modèles de diffusion : un DDPM minimal ⏱️ 21 h
+## B5 — Modèles de diffusion : un DDPM minimal ⏱️ 20 h
 
 - [ ] B5.Q1–Q11 🧠 Quiz (11 questions, 33 min)
 - [ ] B5.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1585,11 +1586,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B5.30 🛠️ Un échantillonneur autonome : sample.py avec --steps, --seed et --guidance, images et paramètres sauvegardés ★★ 25 min
 - [ ] B5.31 🏆 Défi : la plus petite distance de Fréchet sur Fashion-MNIST en au plus 50 pas d'échantillonnage ★★★★ 120 min 🚀
 - [ ] B5.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (26 cartes)
+- [ ] Flashcards importées dans Anki (19 cartes)
 <!-- wb:end B5 -->
 
 <!-- wb:section B6 -->
-## B6 — Explicabilité, équité et éthique ⏱️ 19 h
+## B6 — Explicabilité, équité et éthique ⏱️ 18 h
 
 - [ ] B6.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] B6.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1623,11 +1624,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B6.28 🛠️ Fiche modèle avec sections explicabilité et équité : indicateurs par groupe, limites, usage prévu ★★ 25 min
 - [ ] B6.29 🏆 Défi : écart d'equalized odds sous 0,07 sur Adult, en perdant moins de 2 points d'accuracy ★★★★ 90 min
 - [ ] B6.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (28 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B6 -->
 
 <!-- wb:section B7 -->
-## B7 — Du notebook à la production ⏱️ 18 h
+## B7 — Du notebook à la production ⏱️ 17 h
 
 - [ ] B7.Q1–Q11 🧠 Quiz (11 questions, 33 min)
 - [ ] B7.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1657,11 +1658,11 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B7.24 📦 Lire et compléter un Dockerfile : image de base, dépendances CPU, utilisateur non root, variables ★★ 20 min
 - [ ] B7.25 🏆 Défi : un dépôt prêt pour la production, de git clone à une prédiction servie en moins de 10 min de CPU ★★★★ 180 min
 - [ ] B7.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (24 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B7 -->
 
 <!-- wb:section B8 -->
-## B8 — RL moderne : DQN, gradient de politique, PPO et RLHF ⏱️ 21 h
+## B8 — RL moderne : DQN, gradient de politique, PPO et RLHF ⏱️ 20 h
 
 - [ ] B8.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] B8.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1694,7 +1695,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] B8.27 🛠️ Revue de code : comparer ton PPO à une implémentation de référence et documenter chaque écart ★★ 30 min
 - [ ] B8.28 🏆 Défi : CartPole-v1 résolu (≥ 475 sur 100 épisodes) en au plus 100 000 pas, trois graines sur trois ★★★★ 120 min
 - [ ] B8.E1–E5 💼 Entretien (5 questions, 50 min)
-- [ ] Flashcards importées dans Anki (26 cartes)
+- [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B8 -->
 
 <!-- wb:section PF -->

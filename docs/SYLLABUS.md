@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2033 exercices** · **≈ 812 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2034 exercices** · **≈ 777 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -65,20 +65,20 @@
 | [23](#ch-23) | PyTorch en pratique 1 : du dataset au modèle sauvegardé | V2 ch. 23 | 50 | 16 h | 2 | — |
 | [24](#ch-24) | PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | V2 ch. 24 | 51 | 20 h | 2 | — |
 | [CP5](#ch-cp5) | Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | — | 14 | 13 h |  | — |
-| [25](#ch-25) | Autoencodeurs et VAE | V2 ch. 25 | 59 | 29 h | 2 | `vae` |
-| [26](#ch-26) | Apprentissage par renforcement | V2 ch. 26 | 58 | 32 h | 2 | `rl` |
-| [27](#ch-27) | Réseaux antagonistes génératifs (GAN) | V2 ch. 27 | 46 | 21 h | 1 | `gen_metrics` |
-| [28](#ch-28) | Applications créatives | V2 ch. 28 | 46 | 20 h | 2 | — |
-| [29](#ch-29) | Datasets et préparation du projet final | V2 ch. 29 | 31 | 9,5 h | 1 | — |
+| [25](#ch-25) | Autoencodeurs et VAE | V2 ch. 25 | 59 | 23 h | 2 | `vae` |
+| [26](#ch-26) | Apprentissage par renforcement | V2 ch. 26 | 58 | 24 h | 2 | `rl` |
+| [27](#ch-27) | Réseaux antagonistes génératifs (GAN) | V2 ch. 27 | 46 | 16 h | 1 | `gen_metrics` |
+| [28](#ch-28) | Applications créatives | V2 ch. 28 | 46 | 8,5 h | 2 | — |
+| [29](#ch-29) | Datasets et préparation du projet final | V2 ch. 29 | 31 | 9,2 h | 1 | — |
 | [CP6](#ch-cp6) | Checkpoint VI — Génératif et apprentissage par renforcement | — | 13 | 13 h |  | — |
-| [B1](#ch-b1) | Transfer learning et modèles pré-entraînés | — | 47 | 19 h | 2 | — |
-| [B2](#ch-b2) | Tokenisation et embeddings | — | 51 | 18 h | 2 | `tokenizer`, `embeddings` |
-| [B3](#ch-b3) | Attention et Transformers : un mini-GPT from scratch | — | 50 | 22 h | 2 | `attention` |
-| [B4](#ch-b4) | LLM en pratique : Hugging Face, prompting, RAG et LoRA | — | 50 | 21 h | 2 | `retrieval` |
-| [B5](#ch-b5) | Modèles de diffusion : un DDPM minimal | — | 50 | 21 h | 2 | `diffusion` |
-| [B6](#ch-b6) | Explicabilité, équité et éthique | — | 49 | 19 h | 2 | `explain` |
-| [B7](#ch-b7) | Du notebook à la production | — | 44 | 18 h | 2 | — |
-| [B8](#ch-b8) | RL moderne : DQN, gradient de politique, PPO et RLHF | — | 48 | 21 h | 2 | `deep_rl` |
+| [B1](#ch-b1) | Transfer learning et modèles pré-entraînés | — | 47 | 18 h | 2 | — |
+| [B2](#ch-b2) | Tokenisation et embeddings | — | 51 | 17 h | 2 | `tokenizer`, `embeddings` |
+| [B3](#ch-b3) | Attention et Transformers : un mini-GPT from scratch | — | 50 | 21 h | 2 | `attention` |
+| [B4](#ch-b4) | LLM en pratique : Hugging Face, prompting, RAG et LoRA | — | 51 | 21 h | 2 | `retrieval` |
+| [B5](#ch-b5) | Modèles de diffusion : un DDPM minimal | — | 50 | 20 h | 2 | `diffusion` |
+| [B6](#ch-b6) | Explicabilité, équité et éthique | — | 49 | 18 h | 2 | `explain` |
+| [B7](#ch-b7) | Du notebook à la production | — | 44 | 17 h | 2 | — |
+| [B8](#ch-b8) | RL moderne : DQN, gradient de politique, PPO et RLHF | — | 48 | 20 h | 2 | `deep_rl` |
 | [PF](#ch-pf) | Projet final : un projet de bout en bout sur ton propre dataset | — | 13 | 41 h |  | — |
 
 <a id="totaux"></a>
@@ -93,19 +93,19 @@
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
 | IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **248** | 91 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **216** | 88 h |
-| VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 124 h |
-| VII · Bonus | 93 | 24 | 40 | 10 | 21 | 50 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **389** | 158 h |
+| VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 94 h |
+| VII · Bonus | 93 | 24 | 40 | 10 | 21 | 51 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **390** | 153 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **252** | **71** | **197** | **191** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2033** | **812 h** |
+| **Total** | **448** | **114** | **252** | **71** | **197** | **192** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2034** | **777 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2033 | 650 h | 812 h | 100 % |
-| Rapide | 1313 | 320 h | 484 h | 60 % |
-| Maths | 816 | 306 h | 469 h | 58 % |
-| Code | 894 | 452 h | 634 h | 78 % |
+| Complet | 2034 | 641 h | 777 h | 100 % |
+| Rapide | 1313 | 319 h | 463 h | 60 % |
+| Maths | 816 | 305 h | 441 h | 57 % |
+| Code | 895 | 443 h | 599 h | 77 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -200,11 +200,13 @@ flowchart TD
   n22 --> n23
   n23 --> n24
   n24 --> n25
+  n24 --> n29
   n24 --> nB7
   n25 --> n26
   n26 --> n27
   n27 --> n28
-  n28 --> n29
+  n27 --> nB5
+  n28 --> nB4
   n29 --> nB1
   nB1 --> nB2
   nB1 --> nB6
@@ -309,23 +311,23 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 44–46 | 2 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
 | 46–48 | 16 août 2027 → 5 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 20 h |
 | 48–49 | 30 août 2027 → 12 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
-| 49–52 | 6 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 29 h |
-| 52–55 | 27 sept. 2027 → 24 oct. 2027 | 26 · Apprentissage par renforcement | 32 h |
-| 55–57 | 18 oct. 2027 → 7 nov. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 21 h |
-| 57–59 | 1 nov. 2027 → 21 nov. 2027 | 28 · Applications créatives | 20 h |
-| 59–60 | 15 nov. 2027 → 28 nov. 2027 | 29 · Datasets et préparation du projet final | 9,5 h |
-| 60–62 | 22 nov. 2027 → 12 déc. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
-| 62–64 | 6 déc. 2027 → 26 déc. 2027 | B1 · Transfer learning et modèles pré-entraînés | 19 h |
-| 64–65 | 20 déc. 2027 → 2 janv. 2028 | B2 · Tokenisation et embeddings | 18 h |
-| 65–68 | 27 déc. 2027 → 23 janv. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
-| 68–70 | 17 janv. 2028 → 6 févr. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
-| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 21 h |
-| 72–74 | 14 févr. 2028 → 5 mars 2028 | B6 · Explicabilité, équité et éthique | 19 h |
-| 74–75 | 28 févr. 2028 → 12 mars 2028 | B7 · Du notebook à la production | 18 h |
-| 75–78 | 6 mars 2028 → 2 avr. 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 21 h |
-| 78–82 | 27 mars 2028 → 30 avr. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 49–52 | 6 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 23 h |
+| 52–54 | 27 sept. 2027 → 17 oct. 2027 | 26 · Apprentissage par renforcement | 24 h |
+| 54–56 | 11 oct. 2027 → 31 oct. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h |
+| 56–57 | 25 oct. 2027 → 7 nov. 2027 | 28 · Applications créatives | 8,5 h |
+| 57 | 1 nov. 2027 → 7 nov. 2027 | 29 · Datasets et préparation du projet final | 9,2 h |
+| 57–59 | 1 nov. 2027 → 21 nov. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 59–61 | 15 nov. 2027 → 5 déc. 2027 | B1 · Transfer learning et modèles pré-entraînés | 18 h |
+| 61–62 | 29 nov. 2027 → 12 déc. 2027 | B2 · Tokenisation et embeddings | 17 h |
+| 62–64 | 6 déc. 2027 → 26 déc. 2027 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h |
+| 64–67 | 20 déc. 2027 → 16 janv. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 67–69 | 10 janv. 2028 → 30 janv. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 20 h |
+| 69–70 | 24 janv. 2028 → 6 févr. 2028 | B6 · Explicabilité, équité et éthique | 18 h |
+| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B7 · Du notebook à la production | 17 h |
+| 72–74 | 14 févr. 2028 → 5 mars 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h |
+| 74–78 | 28 févr. 2028 → 2 avr. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 82 (30 avr. 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 78 (2 avr. 2028), soit environ 1,5 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -4059,7 +4061,7 @@ Extensions : Vision Transformer minuscule entraîné from scratch et comparé au
 | **Livre** | vol. 2, ch. 25 « Autoencoders », p. 1380-1457 |
 | **Dossier** | `chapitres/ch25_autoencodeurs/` |
 | **Exercices** | 59 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 3 · 🔨 4 · 📦 5 · 🔬 8 · 🔮 3 · 🐛 1 · 📈 1 · 🧮 2 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **29 h** (lecture 6,5 h, exercices 22 h, 18 flashcards 0,6 h) |
+| **Temps d'étude** | **23 h** (lecture 1,1 h, exercices 22 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 24, 22, 6 |
 | **Compétence 🛠️** | Exporter un sous-modèle (state_dict du décodeur) en générateur autonome et le couvrir par un test de forme pytest |
@@ -4079,7 +4081,7 @@ Un autoencodeur apprend à comprimer ses entrées dans un petit code, l'espace l
 
 **Sections du livre couvertes** : 21 sections et sous-sections, toutes couvertes (§25.1 à §25.10 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 4,8 h) : 14 sections sur 21 ; sections laissées de côté : §25.2, §25.2.1, §25.2.2, §25.5, §25.5.1, §25.5.2, §25.6.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 14 sections sur 21 ; sections laissées de côté : §25.2, §25.2.1, §25.2.2, §25.5, §25.5.1, §25.5.2, §25.6.
 
 **Notions enseignées** : autoencodeur (encodeur, décodeur, goulot) ; espace latent ; autoencodeur convolutif ; autoencodeur débruiteur ; PSNR ; autoencodeur linéaire et ACP ; VAE ; astuce de reparamétrisation ; divergence KL entre gaussiennes ; ELBO ; β-VAE ; interpolation sphérique (slerp) ; détection d'anomalies par reconstruction
 
@@ -4192,7 +4194,7 @@ COMPOSITION. 59 exercices (39 numérotés) : chapitre dense (78 pages, quatre fa
 | **Livre** | vol. 2, ch. 26 « Reinforcement Learning », p. 1458-1557 |
 | **Dossier** | `chapitres/ch26_rl/` |
 | **Exercices** | 58 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 2 · 🔨 6 · 📦 4 · 🔬 8 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **32 h** (lecture 7,9 h, exercices 23 h, 30 flashcards 1,0 h) |
+| **Temps d'étude** | **24 h** (lecture 1,0 h, exercices 22 h, 19 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 25, 23, 11 |
 | **Compétence 🛠️** | Rapporter un résultat stochastique honnêtement : plusieurs graines, moyenne et intervalle, configuration sauvegardée en JSON |
@@ -4212,7 +4214,7 @@ L'apprentissage par renforcement apprend à agir à partir de récompenses, sans
 
 **Sections du livre couvertes** : 26 sections et sous-sections, toutes couvertes (§26.1 à §26.10 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 5,9 h) : 18 sections sur 26 ; sections laissées de côté : §26.1, §26.2.1, §26.3.6, §26.5, §26.6, §26.7.1, §26.7.2, §26.10.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 18 sections sur 26 ; sections laissées de côté : §26.1, §26.2.1, §26.3.6, §26.5, §26.6, §26.7.1, §26.7.2, §26.10.
 
 **Notions enseignées** : boucle agent-environnement ; API gymnasium (reset, step, terminated, truncated) ; politique ; retour actualisé et facteur γ ; Q-learning tabulaire ; SARSA ; ε-greedy et softmax (Boltzmann) ; équation de Bellman ; itération sur les valeurs ; on-policy / off-policy ; experience replay ; conception de la récompense ; masques d'actions ; discrétisation d'un état continu ; self-play ; reproductibilité en RL (graines multiples)
 
@@ -4241,7 +4243,7 @@ L'apprentissage par renforcement apprend à agir à partir de récompenses, sans
 | 26.2 | ✏️ | Taille des tables : de Flippers au Go | ★ | 10 | Flippers | 02 | 0B | RM | wb.check |
 | 26.3 | ✏️ | Une mise à jour de Q-learning à la main | ★ | 10 | — | 02 | — | RM | wb.check |
 | 26.4 | ✏️ | La même transition vue par SARSA | ★ | 10 | — | 02 | 26.3 | RM | wb.check |
-| 26.5 | ✏️ | Probabilités d'action : ε-greedy (standard et version du livre) et softmax | ★★ | 20 | — | 02 | 11, 17 | M | wb.check |
+| 26.5 | ✏️ | Probabilités d'action : ε-greedy (standard et variante « parmi les autres »), softmax | ★★ | 20 | — | 02 | 11, 17 | M | wb.check |
 | 26.6 | ✏️ | Regarder la valeur remonter une chaîne d'états | ★★ | 20 | — | 02 | 26.3 | M | wb.check |
 | 26.7 | ∂ | Somme géométrique et horizon effectif de γ | ★★ | 20 | — | 02 | 0B | M | manual |
 | 26.8 | ∂ | Équation de Bellman : le point fixe que vise le Q-learning | ★★★ | 35 | — | 02 | 26.6, 26.7 | M | manual |
@@ -4251,7 +4253,7 @@ L'apprentissage par renforcement apprend à agir à partir de récompenses, sans
 | 26.12 | 📄 | Lire Mnih et coll. (2015), « Human-level control through deep reinforcement learning » | ★★★ | 45 | — | 02 | 26.8 | M | manual |
 | 26.13 | 📦 | Prendre en main gymnasium avec FrozenLake | ★ | 15 | FrozenLake | 03 | 0A | RMC | wb.check |
 | 26.14 | 🔨 | Retours actualisés et retours à venir | ★★ | 30 | — | 03 | 26.1 | RMC | pytest |
-| 26.15 | 🎨 | Reproduire les courbes d'actualisation (fig. 26.13-26.14) | ★ | 15 | — | 03 | 26.14 | C | manual |
+| 26.15 | 🎨 | Reproduire les courbes d'actualisation | ★ | 15 | — | 03 | 26.14 | C | manual |
 | 26.16 | 🔮 | Prédire l'effet du camion sur la table L | ★ | 10 | Flippers | 03 | 26.14 | RC | wb.check |
 | 26.17 | 🔬 | Flippers : la longueur optimale de chaque partie par recherche exhaustive | ★★ | 25 | Flippers | 03 | 0A | C | wb.check |
 | 26.18 | 🔬 | L-learning sur Flippers, sans puis avec camion | ★★★ | 40 | Flippers | 03 | 26.14, 26.17 | C | manual |
@@ -4266,7 +4268,7 @@ L'apprentissage par renforcement apprend à agir à partir de récompenses, sans
 | 26.27 | 🔬 | α, γ, ε : balayage d'hyperparamètres sur Flippers bruité | ★★★ | 45 | Flippers | 03 | 26.25 | C | manual |
 | 26.28 | 🔮 | Prédire le chemin appris par SARSA et par Q-learning au bord de la falaise | ★ | 10 | — | 03 | 26.20, 26.21 | RC | wb.check |
 | 26.29 | 🔬 | Q-learning contre SARSA sur Flippers et CliffWalking | ★★★ | 45 | Flippers | 03 | 26.28, 26.25 | C | manual |
-| 26.30 | 🎨 | Reproduire les comparaisons au fil de l'entraînement (fig. 26.58-26.60) | ★★★ | 35 | Flippers | 03 | 26.29 | C | manual |
+| 26.30 | 🎨 | Reproduire les comparaisons au fil de l'entraînement (facultatif) | ★★★ | 35 | Flippers | 03 | 26.29 | C | manual |
 | 26.31 | 🔨 | Une mémoire de rejeu | ★★★ | 40 | — | 03 | 0A | RC | pytest |
 | 26.32 | 🔬 | Concevoir la récompense : finale, pénalité par coup ou façonnée | ★★ | 30 | Flippers | 03 | 26.25 | C | manual |
 | 26.33 | 🔬 | Rejouer l'expérience pour apprendre avec moins d'épisodes | ★★★ | 35 | FrozenLake | 03 | 26.31, 26.22 | C | manual |
@@ -4335,7 +4337,7 @@ COMPOSITION. 58 exercices (38 numérotés) : chapitre le plus long de la partie 
 | **Livre** | vol. 2, ch. 27 « Generative Adversarial Networks », p. 1558-1602 |
 | **Dossier** | `chapitres/ch27_gan/` |
 | **Exercices** | 46 : 🧠 10 · 🔁 3 · ✏️ 4 · ∂ 2 · 🔨 2 · 📦 4 · 🔬 5 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 4,1 h, exercices 16 h, 22 flashcards 0,7 h) |
+| **Temps d'étude** | **16 h** (lecture 1,0 h, exercices 14 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
 | **Rappels 🔁** | ch. 26, 3, 20 |
 | **Compétence 🛠️** | Checkpoint complet (générateur, discriminateur, optimiseurs, epoch, graines) et reprise d'entraînement à l'identique |
@@ -4354,7 +4356,7 @@ Un GAN met face à face deux réseaux : un générateur qui fabrique des échant
 
 **Sections du livre couvertes** : 17 sections et sous-sections, toutes couvertes (§27.1 à §27.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 3,2 h) : 12 sections sur 17 ; sections laissées de côté : §27.2.1, §27.2.2, §27.2.3, §27.7, §27.7.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 12 sections sur 17 ; sections laissées de côté : §27.2.1, §27.2.2, §27.2.3, §27.7, §27.7.2.
 
 **Notions enseignées** : GAN : générateur et discriminateur ; loss minimax et loss non saturante ; discriminateur optimal ; boucle d'entraînement alternée (detach, deux optimiseurs) ; DCGAN ; GAN conditionnel ; effondrement de mode ; distance de Wasserstein 1D ; distance de Fréchet (FID) ; équilibre de Nash (idée)
 
@@ -4367,7 +4369,7 @@ Un GAN met face à face deux réseaux : un générateur qui fabrique des échant
 | 27.Q1 | 🧠 | À quoi bon générer des données ? | ★ | 3 | — | 02 | — | R | wb.check |
 | 27.Q2 | 🧠 | Le faussaire, l'inspectrice et les quatre verdicts | ★ | 3 | — | 02 | — | R | wb.check |
 | 27.Q3 | 🧠 | Pourquoi le générateur ne voit-il jamais de vrais billets ? | ★ | 3 | — | 02 | — | R | wb.check |
-| 27.Q4 | 🧠 | Le round d'apprentissage du livre en quatre temps | ★ | 3 | — | 02 | — | R | wb.check |
+| 27.Q4 | 🧠 | Le round d'apprentissage en quatre temps | ★ | 3 | — | 02 | — | R | wb.check |
 | 27.Q5 | 🧠 | Coopératifs ou antagonistes : somme nulle, minimax et équilibre de Nash | ★ | 3 | — | 02 | — | RM | wb.check |
 | 27.Q6 | 🧠 | Trois modèles, des couches partagées et un discriminateur gelé | ★ | 3 | — | 02 | — | R | wb.check |
 | 27.Q7 | 🧠 | Pourquoi juger des mini-batches plutôt qu'un point isolé | ★ | 3 | synth | 02 | — | R | wb.check |
@@ -4391,13 +4393,13 @@ Un GAN met face à face deux réseaux : un générateur qui fabrique des échant
 | 27.12 | 📦 | Un GAN minuscule pour une gaussienne 1D | ★★ | 30 | synth | 03 | 23, 27.3 | RMC | manual |
 | 27.13 | 🔮 | Prédire la moyenne et l'écart-type générés au fil des epochs | ★★ | 15 | synth | 03 | 27.12 | RC | wb.check |
 | 27.14 | 📈 | Lire les courbes d'un GAN : losses, D(x) et D(G(z)) | ★★ | 15 | synth | 03 | 27.12, 27.4 | RC | wb.check |
-| 27.15 | 🎨 | Reproduire l'apprentissage du nuage centré en (5, 5) (fig. 27.20-27.21) | ★★ | 30 | synth | 03 | 27.12 | C | manual |
+| 27.15 | 🎨 | Reproduire l'apprentissage du nuage centré en (5, 5) | ★★ | 30 | synth | 03 | 27.12 | C | manual |
 | 27.16 | 🐛 | Le GAN qui s'entraînait à l'envers | ★★ | 25 | synth | 03 | 27.12 | C | wb.check |
 | 27.17 | 🔮 | Prédire l'effet d'un discriminateur trop fort | ★★ | 15 | synth | 03 | 27.12 | C | wb.check |
 | 27.18 | 🔬 | Loss saturante ou non saturante : la dynamique du début | ★★ | 30 | synth | 03 | 27.6, 27.12 | MC | manual |
-| 27.19 | 🔬 | Le round en quatre temps du livre contre la boucle standard | ★★★ | 40 | synth | 03 | 27.12 | C | manual |
+| 27.19 | 🔬 | Le round en quatre temps contre la boucle standard (facultatif) | ★★★ | 40 | synth | 03 | 27.12 | C | manual |
 | 27.20 | 📦 | Un DCGAN sur MNIST selon les règles de Radford 🚀 | ★★★ | 45 | MNIST | 03 | 27.1, 21, 27.12 | RMC | manual |
-| 27.21 | 🔬 | Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford 🚀 | ★★★ | 45 | MNIST | 03 | 27.20 | C | manual |
+| 27.21 | 🔬 | Règles empiriques à l'épreuve : une architecture de 2016 contre celle de Radford (facultatif) 🚀 | ★★★ | 45 | MNIST | 03 | 27.20 | C | manual |
 | 27.22 | 🔨 | Distance de Fréchet entre deux gaussiennes (la formule du FID) | ★★★ | 35 | — | 03 | 12, 2 | MC | pytest |
 | 27.23 | 📦 | Évaluer un générateur : distance de Fréchet sur les features d'un classifieur | ★★★ | 40 | MNIST | 03 | 27.22, 27.20, 24 | C | manual |
 | 27.24 | 🔬 | Provoquer puis soigner un effondrement de mode (anneau de 8 gaussiennes) | ★★★ | 45 | synth | 03 | 27.15, 27.11 | C | manual |
@@ -4453,7 +4455,7 @@ COMPOSITION : standard. 46 exercices (28 numérotés). ✏️/∂ = 6, 🔨/📦
 | **Livre** | vol. 2, ch. 28 « Creative Applications », p. 1603-1647 |
 | **Dossier** | `chapitres/ch28_creatif/` |
 | **Exercices** | 46 : 🧠 10 · 🔁 3 · ✏️ 3 · ∂ 2 · 📦 6 · 🔬 5 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 2 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 2 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **20 h** (lecture 4,2 h, exercices 15 h, 20 flashcards 0,7 h) |
+| **Temps d'étude** | **8,5 h** (lecture 0,6 h, exercices 7,3 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 27, 25, 21 |
 | **Compétence 🛠️** | Documenter la provenance, les licences et les paramètres d'un contenu généré (README de galerie reproductible) |
@@ -4472,7 +4474,7 @@ Un réseau convolutif pré-entraîné peut devenir un outil de création : en fa
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§28.1 à §28.5 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 2,9 h) : 8 sections sur 14 ; sections laissées de côté : §28.1, §28.2, §28.2.3, §28.3, §28.4.3, §28.5.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 0,6 h) : 8 sections sur 14 ; sections laissées de côté : §28.1, §28.2, §28.2.3, §28.3, §28.4.3, §28.5.
 
 **Notions enseignées** : hooks PyTorch ; maximisation d'activation ; montée de gradient sur l'entrée ; deep dream ; matrice de Gram ; losses de contenu, de style et de variation totale ; transfert de style neuronal ; génération de texte mot à mot ; stratégies de décodage (glouton, température, top-k, top-p) ; documentation de provenance et de licences
 
@@ -4508,22 +4510,22 @@ Un réseau convolutif pré-entraîné peut devenir un outil de création : en fa
 | 28.11 | 📦 | Un extracteur multi-couches par hooks sur un réseau pré-entraîné gelé | ★★ | 25 | — | 03 | 21, 23 | RMC | wb.check |
 | 28.12 | 🔮 | Prédire l'image qui excite un filtre précoce, puis un filtre profond | ★★ | 15 | — | 03 | 28.11 | RC | wb.check |
 | 28.13 | 📦 | Visualiser un filtre d'un réseau ImageNet : la montée de gradient du ch. 21 passe à l'échelle | ★★ | 30 | — | 03 | 28.11, 21 | RC | manual |
-| 28.14 | 🎨 | Une galerie couche par couche (fig. 28.7) | ★★ | 25 | — | 03 | 28.13 | C | manual |
+| 28.14 | 🎨 | Une galerie couche par couche | ★★ | 25 | — | 03 | 28.13 | C | manual |
 | 28.15 | 🔬 | Régulariser la visualisation : décalages, flou, octaves | ★★★ | 40 | — | 03 | 28.13 | C | manual |
-| 28.16 | 📦 | Deep dream sur une photo libre 🚀 | ★★★ | 40 | — | 03 | 28.13 | C | manual |
-| 28.17 | 🔬 | Choisir couches et poids, ne rêver que dans une zone | ★★★ | 30 | — | 03 | 28.16 | C | manual |
+| 28.16 | 📦 | Deep dream sur une photo libre (facultatif) 🚀 | ★★★ | 40 | — | 03 | 28.13 | C | manual |
+| 28.17 | 🔬 | Choisir couches et poids, ne rêver que dans une zone (facultatif) | ★★★ | 30 | — | 03 | 28.16 | C | manual |
 | 28.18 | 📦 | La matrice de Gram en PyTorch, vérifiée contre NumPy | ★ | 15 | — | 03 | 28.2 | RMC | manual |
-| 28.19 | 🔮 | Prédire une reconstruction depuis le bruit : contenu profond seul, style seul | ★ | 10 | — | 03 | 28.18 | C | wb.check |
-| 28.20 | 📈 | Lire les courbes de losses d'un transfert de style | ★★ | 15 | — | 03 | 28.18 | RC | wb.check |
-| 28.21 | 🐛 | Le transfert de style qui ne produisait que du gris | ★★ | 25 | — | 03 | 28.18, 28.11 | C | wb.check |
-| 28.22 | 🎨 | Reconstructions de contenu et de style couche par couche (fig. 28.19, 28.23, 28.24) 🚀 | ★★★ | 45 | — | 03 | 28.18, 28.11 | C | manual |
-| 28.23 | 📦 | Transfert de style complet sous budget CPU 🚀 | ★★★ | 45 | — | 03 | 28.18, 28.11 | RMC | manual |
-| 28.24 | 🔬 | Poids contenu/style, variation totale et image de départ 🚀 | ★★★ | 35 | — | 03 | 28.23 | C | manual |
-| 28.25 | 🔬 | Au-delà de Gram : moyennes et écarts-types des canaux | ★★★ | 40 | — | 03 | 28.23, 28.3 | MC | manual |
-| 28.26 | 🛠️ | Crédits, licences et paramètres : documenter une galerie générée | ★★★ | 30 | — | 03 | 28.23 | C | manual |
-| 28.27 | 📦 | Plus de Verne : réutiliser le code du LSTM mot à mot de 24.30 sur Verne et l'entraîner plus longtemps, du charabia aux phrases 🚀 | ★★★ | 45 | Verne | 03 | 22, 24.30 | C | wb.check |
-| 28.28 | 🔬 | Glouton, température, top-k ou top-p : répétitions et diversité | ★★★ | 30 | Verne | 03 | 28.27, 22 | C | manual |
-| 28.29 | 🏆 | Défi : un transfert de style en moins de 2 minutes de CPU, loss de style divisée par 10 et contenu reconnaissable | ★★★★ | 90 | — | 03 | 28.23 | C | manual |
+| 28.19 | 🔮 | Prédire une reconstruction depuis le bruit : contenu profond seul, style seul (facultatif) | ★ | 10 | — | 03 | 28.18 | C | wb.check |
+| 28.20 | 📈 | Lire les courbes de losses d'un transfert de style (facultatif) | ★★ | 15 | — | 03 | 28.18 | RC | wb.check |
+| 28.21 | 🐛 | Le transfert de style qui ne produisait que du gris (facultatif) | ★★ | 25 | — | 03 | 28.18, 28.11 | C | wb.check |
+| 28.22 | 🎨 | Reconstructions de contenu et de style couche par couche (facultatif) 🚀 | ★★★ | 45 | — | 03 | 28.18, 28.11 | C | manual |
+| 28.23 | 📦 | Transfert de style complet sous budget CPU (facultatif) 🚀 | ★★★ | 45 | — | 03 | 28.18, 28.11 | RMC | manual |
+| 28.24 | 🔬 | Poids contenu/style, variation totale et image de départ (facultatif) 🚀 | ★★★ | 35 | — | 03 | 28.23 | C | manual |
+| 28.25 | 🔬 | Au-delà de Gram : moyennes et écarts-types des canaux (facultatif) | ★★★ | 40 | — | 03 | 28.23, 28.3 | MC | manual |
+| 28.26 | 🛠️ | Crédits, licences et paramètres : documenter une galerie générée (facultatif) | ★★★ | 30 | — | 03 | 28.23 | C | manual |
+| 28.27 | 📦 | Plus de Verne : réutiliser le code du LSTM mot à mot de 24.30 sur Verne et l'entraîner plus longtemps, du charabia aux phrases (facultatif) 🚀 | ★★★ | 45 | Verne | 03 | 22, 24.30 | C | wb.check |
+| 28.28 | 🔬 | Glouton, température, top-k ou top-p : répétitions et diversité (facultatif) | ★★★ | 30 | Verne | 03 | 28.27, 22 | C | manual |
+| 28.29 | 🏆 | Défi : un transfert de style en moins de 2 minutes de CPU, loss de style divisée par 10 et contenu reconnaissable (facultatif) | ★★★★ | 90 | — | 03 | 28.23 | C | manual |
 | 28.E1 | 💼 | Comment visualiser ce qu'a appris un CNN ? | ★★ | 10 | — | 02 | — | R | manual |
 | 28.E2 | 💼 | Expliquer le transfert de style neuronal et la matrice de Gram | ★★ | 10 | — | 02 | — | R | manual |
 | 28.E3 | 💼 | Quelles stratégies de décodage pour générer du texte ? | ★★ | 10 | — | 02 | — | R | manual |
@@ -4560,9 +4562,9 @@ COMPOSITION : 46 exercices (29 numérotés). 🔨 = 0 : pas de module mylearn (c
 | **Livre** | vol. 2, ch. 29 « Datasets », p. 1648-1657 |
 | **Dossier** | `chapitres/ch29_datasets/` |
 | **Exercices** | 31 : 🧠 8 · 🔁 3 · ✏️ 2 · 📦 3 · 🔬 1 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
-| **Temps d'étude** | **9,5 h** (lecture 1,1 h, exercices 7,9 h, 15 flashcards 0,5 h) |
+| **Temps d'étude** | **9,2 h** (lecture 0,7 h, exercices 7,9 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
-| **Rappels 🔁** | ch. 28, 26, 2 |
+| **Rappels 🔁** | ch. 24, 12, 2 |
 | **Compétence 🛠️** | Rédiger une data card et un script de téléchargement reproductible (révision figée + somme de contrôle SHA-256) |
 
 Le dernier chapitre du livre recense des sources de données : datasets intégrés aux bibliothèques, collections comme UCI ou Kaggle, jeux alors récents. Le workbook en fait la préparation du projet final : trouver un dataset (Hugging Face Hub, Kaggle, OpenML, UCI), vérifier sa licence, son histoire et sa qualité, détecter doublons et fuites, mesurer l'effet d'un décalage de distribution et rédiger une data card. Tu termineras avec le dataset de ton projet final choisi, documenté et téléchargeable de façon reproductible.
@@ -4578,11 +4580,11 @@ Le dernier chapitre du livre recense des sources de données : datasets intégr�
 
 **Sections du livre couvertes** : 7 sections et sous-sections, toutes couvertes (§29.1 à §29.5 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : toutes les sections.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 0,7 h) : toutes les sections.
 
 **Notions enseignées** : sources de datasets (HF Hub, Kaggle, OpenML, UCI) ; API scikit-learn / torchvision / Hugging Face datasets ; licences et retraits de datasets ; audit de qualité ; doublons et fuites entre découpages ; décalage de distribution ; data card / datasheet ; téléchargement reproductible (révision, SHA-256)
 
-**Notions mobilisées** : découpage entraînement/test, stratification (ch. 8) ; préparation des données, fuite de données (ch. 12) ; scikit-learn : estimateurs, fetch_* (ch. 15) ; pandas : read_csv, info, describe, value_counts, isna (ch. 0A) ; classifieur PyTorch sur MNIST, DataLoader (ch. 23) ; licences, droit d'auteur, domaine public (ch. 28) ; API Hugging Face datasets et huggingface_hub (encadré) (introduite ici, encadré 🧮) ; somme de contrôle SHA-256 (hashlib) (introduite ici, encadré 🧮)
+**Notions mobilisées** : découpage entraînement/test, stratification (ch. 8) ; préparation des données, fuite de données (ch. 12) ; scikit-learn : estimateurs, fetch_* (ch. 15) ; pandas : read_csv, info, describe, value_counts, isna (ch. 0A) ; classifieur PyTorch sur MNIST, DataLoader (ch. 23) ; licences, droit d'auteur, domaine public (introduite ici, encadré 🧮) ; API Hugging Face datasets et huggingface_hub (encadré) (introduite ici, encadré 🧮) ; somme de contrôle SHA-256 (hashlib) (introduite ici, encadré 🧮)
 
 **Exercices**
 
@@ -4596,8 +4598,8 @@ Le dernier chapitre du livre recense des sources de données : datasets intégr�
 | 29.Q6 | 🧠 | Des datasets de Keras à torchvision et Hugging Face | ★ | 3 | CIFAR-10 | 02 | — | R | wb.check |
 | 29.Q7 | 🧠 | Collections de datasets : UCI, Kaggle, OpenML, Hugging Face Hub et liens morts | ★ | 3 | — | 02 | — | R | wb.check |
 | 29.Q8 | 🧠 | Les « nouveaux » datasets de 2018 : tâches, tailles et retraits | ★ | 4 | — | 02 | — | R | wb.check |
-| 29.R1 | 🔁 | Qui possède les droits d'une image de style ? | ★ | 5 | — | 02 | 28 | R | wb.check |
-| 29.R2 | 🔁 | En RL, d'où viennent les données ? | ★ | 5 | FrozenLake | 02 | 26 | R | wb.check |
+| 29.R1 | 🔁 | Ce qui apprend sur les données, et ce qui ne s'applique qu'à l'entraînement | ★ | 5 | — | 02 | 24 | R | wb.check |
+| 29.R2 | 🔁 | La fuite par le prétraitement | ★ | 5 | — | 02 | 12 | R | wb.check |
 | 29.R3 | 🔁 | Biais d'échantillonnage : un dataset représente-t-il la population visée ? | ★ | 5 | Penguins | 02 | 2 | R | wb.check |
 | 29.1 | ✏️ | Poids en mémoire de MNIST, Fashion-MNIST et CIFAR-10 | ★ | 10 | MNIST | 02 | 0A | M | wb.check |
 | 29.2 | ✏️ | Découpage stratifié et référence « classe majoritaire » | ★ | 10 | — | 02 | 8 | M | wb.check |
@@ -4605,7 +4607,7 @@ Le dernier chapitre du livre recense des sources de données : datasets intégr�
 | 29.4 | 🗣️ | Présenter son projet final en cinq lignes | ★ | 10 | — | 02 | — | R | manual |
 | 29.5 | ⚖️ | Retirés, restreints ou biaisés : que vérifier avant d'utiliser un dataset ? | ★★ | 25 | — | 02 | — | R | manual |
 | 29.6 | 📄 | Lire Gebru et coll., « Datasheets for Datasets » | ★★★ | 40 | — | 02 | — | M | manual |
-| 29.7 | 📦 | Les datasets intégrés de scikit-learn, et une affirmation du livre à vérifier | ★ | 15 | — | 03 | 15 | RMC | wb.check |
+| 29.7 | 📦 | Les datasets intégrés de scikit-learn, et une affirmation à vérifier | ★ | 15 | — | 03 | 15 | RMC | wb.check |
 | 29.8 | 🔮 | Prédire : le même modèle sur MNIST puis sur Fashion-MNIST | ★ | 10 | MNIST | 03 | 29.7 | RMC | wb.check |
 | 29.9 | 🔮 | Prédire la chute d'accuracy en changeant de source de chiffres | ★ | 10 | MNIST | 03 | 29.8 | RMC | wb.check |
 | 29.10 | 📦 | torchvision.datasets et Hugging Face datasets : mêmes données, deux API | ★★ | 25 | Fashion-MNIST | 03 | 23 | RMC | manual |
@@ -4636,7 +4638,7 @@ Le dernier chapitre du livre recense des sources de données : datasets intégr�
 
 <details><summary>Notes de planification</summary>
 
-CHAPITRE CONCEPTUEL (10 pages, listes de datasets) : composition adaptée et assumée, comme prévu par le brief. ✏️/∂ = 2 (au lieu de 4-8) : il n'y a presque rien à calculer ; les deux calculs retenus (mémoire, découpage stratifié) servent directement le projet final. 🔨/📦 = 3 (au lieu de 6-10) : trois API de chargement (scikit-learn, torchvision/HF datasets, Hub/OpenML) couvrent le sujet ; le reste du notebook est de l'audit (📈, 🐛, 🔬, 🏆) et le livrable 🛠️. 💼 = 4. Parcours rapide (≈ 42 %) : quiz, 💼, ⚖️, chargement scikit-learn, recherche Hub/OpenML et le livrable 29.15. Pas de 🎨 (le chapitre n'a pas de figure). Toutes les sections sont couvertes. RAPPELS : N−1 = 28, N−3 = 26 ; le 3e rappel vise le ch. 12 (préparation, fuites) plutôt que N−7 = 22, bien plus utile pour le projet final. LIEN AVEC LE PROJET FINAL (PF) : 29.15 (data card selon le modèle data/cards du dépôt + script de téléchargement avec révision figée et SHA-256) et 29.4 (présentation du projet) sont les deux premiers livrables du PF ; à reprendre tels quels par la planification du PF. INFRASTRUCTURE : 29.16 nécessite un dataset piégé généré par wb (ex. wb.datasets.make_trap_dataset(seed)) avec 8 défauts connus : doublons exacts, quasi-doublons entre découpages, valeurs manquantes codées −999, colonne constante, identifiant qui fuit la cible, unités incohérentes, labels aberrants, classe très minoritaire ; réponse = liste normalisée vérifiée par wb.check. 29.14 utilise sklearn load_digits (8×8, 1 797 images, aucun téléchargement) redimensionné en 28×28 : pas de dépendance réseau. 29.11 nécessite le réseau (API Hub, OpenML) : cellule « à valider sur Colab » avec repli hors ligne (résultats mis en cache). Kaggle n'est pas utilisé en exercice (token personnel requis) : présenté dans la fiche et le quiz. 29.7 vérifie une affirmation du livre (Digits : 1 797 et non 5 620) par wb.check ; 29.13 : fuite par doublons (images dupliquées et légèrement modifiées réparties dans les deux découpages), détection par hachage. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 29.R3.
+CHAPITRE CONCEPTUEL (10 pages, listes de datasets) : composition adaptée et assumée, comme prévu par le brief. ✏️/∂ = 2 (au lieu de 4-8) : il n'y a presque rien à calculer ; les deux calculs retenus (mémoire, découpage stratifié) servent directement le projet final. 🔨/📦 = 3 (au lieu de 6-10) : trois API de chargement (scikit-learn, torchvision/HF datasets, Hub/OpenML) couvrent le sujet ; le reste du notebook est de l'audit (📈, 🐛, 🔬, 🏆) et le livrable 🛠️. 💼 = 4. Parcours rapide (≈ 42 %) : quiz, 💼, ⚖️, chargement scikit-learn, recherche Hub/OpenML et le livrable 29.15. Pas de 🎨 (le chapitre n'a pas de figure). Toutes les sections sont couvertes. RAPPELS : à l'origine N−1 = 28 et N−3 = 26 ; depuis la passe pédagogique, le ch. 29 vient juste après CP5 dans l'ordre 2026, avant les ch. 26 et 28 : R1 vise le ch. 24 (augmentation, normalisation dans un pipeline), R2 le ch. 12 (fuite par le prétraitement), R3 le ch. 2. LIEN AVEC LE PROJET FINAL (PF) : 29.15 (data card selon le modèle data/cards du dépôt + script de téléchargement avec révision figée et SHA-256) et 29.4 (présentation du projet) sont les deux premiers livrables du PF ; à reprendre tels quels par la planification du PF. INFRASTRUCTURE : 29.16 nécessite un dataset piégé généré par wb (ex. wb.datasets.make_trap_dataset(seed)) avec 8 défauts connus : doublons exacts, quasi-doublons entre découpages, valeurs manquantes codées −999, colonne constante, identifiant qui fuit la cible, unités incohérentes, labels aberrants, classe très minoritaire ; réponse = liste normalisée vérifiée par wb.check. 29.14 utilise sklearn load_digits (8×8, 1 797 images, aucun téléchargement) redimensionné en 28×28 : pas de dépendance réseau. 29.11 nécessite le réseau (API Hub, OpenML) : cellule « à valider sur Colab » avec repli hors ligne (résultats mis en cache). Kaggle n'est pas utilisé en exercice (token personnel requis) : présenté dans la fiche et le quiz. 29.7 vérifie une affirmation du livre (Digits : 1 797 et non 5 620) par wb.check ; 29.13 : fuite par doublons (images dupliquées et légèrement modifiées réparties dans les deux découpages), détection par hachage. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : 29.R3.
 
 </details>
 
@@ -4709,7 +4711,7 @@ Extensions : diffusion latente miniature : un petit modèle de diffusion dans l'
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b1_transfer/` |
 | **Exercices** | 47 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 1 · 📦 6 · 🔬 6 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **19 h** (lecture 1,5 h, exercices 16 h, 24 flashcards 0,8 h) |
+| **Temps d'étude** | **18 h** (lecture 1,5 h, exercices 16 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 29, 23, 21 |
 | **Compétence 🛠️** | Publier un modèle dérivé : poids en safetensors, configuration, fiche modèle qui cite le modèle de base et sa licence |
@@ -4813,7 +4815,7 @@ SECTIONS : chapitre sans équivalent dans le livre ; refs internes 201.x (conven
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b2_tokenisation/` |
 | **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 1 · 🔨 5 · 📦 5 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 2 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **18 h** (lecture 1,7 h, exercices 15 h, 26 flashcards 0,9 h) |
+| **Temps d'étude** | **17 h** (lecture 1,2 h, exercices 15 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. B1, 22, 6 |
 | **Compétence 🛠️** | Sauvegarder un artefact de prétraitement (tokenizer JSON) et le protéger par un test de non-régression |
@@ -4947,7 +4949,7 @@ SECTIONS : refs internes 202.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b3_transformers/` |
 | **Exercices** | 50 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 4 · 📦 5 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 2 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **22 h** (lecture 2,0 h, exercices 19 h, 28 flashcards 0,9 h) |
+| **Temps d'étude** | **21 h** (lecture 1,2 h, exercices 19 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. B2, 22, 20 |
 | **Compétence 🛠️** | Écrire un test de propriété qui garantit un invariant du modèle (causalité) avec pytest |
@@ -4987,7 +4989,7 @@ L'attention permet à chaque position d'une séquence d'aller chercher directeme
 | B3.Q11 | 🧠 | KV cache : ce que l'on garde et pourquoi la génération s'accélère | ★ | 3 | — | 02 | — | R | wb.check |
 | B3.Q12 | 🧠 | Coût quadratique du contexte et ce que change FlashAttention | ★★ | 3 | — | 02 | — | – | wb.check |
 | B3.R1 | 🔁 | De quoi dépend le nombre de tokens d'un texte ? | ★ | 5 | — | 02 | B2 | R | wb.check |
-| B3.R2 | 🔁 | Pourquoi le gradient s'évanouit dans un RNN déroulé | ★ | 5 | — | 02 | 22 | R | wb.check |
+| B3.R2 | 🔁 | Pourquoi le goulot ? Un vecteur de taille fixe et un gradient qui s'évanouit | ★ | 5 | — | 02 | 22 | R | wb.check |
 | B3.R3 | 🔁 | Layer norm et connexion résiduelle, à quoi sert chacune ? | ★ | 5 | — | 02 | 20 | R | wb.check |
 | B3.1 | ✏️ | L'attention à la main : trois tokens, d_k = 2, scores, softmax et sortie | ★★ | 20 | — | 02 | 17, 0B | RM | wb.check |
 | B3.2 | ✏️ | Le même calcul avec un masque causal | ★ | 10 | — | 02 | B3.1 | RM | wb.check |
@@ -5068,8 +5070,8 @@ SECTIONS : refs internes 203.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 | **Partie** | VII · Bonus |
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b4_llm/` |
-| **Exercices** | 50 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 1 · 🔨 2 · 📦 8 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 2 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 2,0 h, exercices 18 h, 28 flashcards 0,9 h) |
+| **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 1 · 🔨 2 · 📦 9 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 2 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **21 h** (lecture 1,2 h, exercices 19 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. B3, B1, 13 |
 | **Compétence 🛠️** | Rendre un pipeline LLM reproductible : révision du modèle figée, paramètres de génération et prompts versionnés, cache des réponses |
@@ -5087,7 +5089,7 @@ Un grand modèle de langue se charge en quelques lignes, mais l'utiliser correct
 
 **Sections du chapitre** : 204.1 Panorama : modèles de base, instruct et chat ; tailles, licences, Hub ; ce que fait vraiment un LLM · 204.2 Charger et exécuter un modèle avec transformers : tokenizer, modèle, pipeline, dtype, mémoire · 204.3 Génération : generate(), décodage, arrêt, streaming ; chat templates et rôles · 204.4 Prompting : zéro-shot, few-shot, instructions, sortie structurée, raisonnement pas à pas · 204.5 Évaluer un LLM : jeux de test, métriques, juge LLM, contamination, variance · 204.6 Recherche d'information : découpage, BM25, recherche dense, hybride, bases vectorielles · 204.7 RAG : récupérer, augmenter le prompt, générer, citer ; évaluer et diagnostiquer · 204.8 Fine-tuning : complet ou PEFT ; LoRA (rang, alpha, modules ciblés), QLoRA · 204.9 Classer des textes : encodeur fine-tuné, LLM en zéro-shot ou baseline classique · 204.10 Usage responsable : hallucinations, injection de prompt, données, licences, coûts, AI Act
 
-**Notions enseignées** : transformers en pratique (5.x) ; chat templates ; prompting et sortie structurée ; évaluation de LLM ; BM25 ; recherche dense et hybride ; RAG avec citations ; recall@k et MRR ; LoRA from scratch ; peft ; classification de textes ; injection de prompt ; reproductibilité d'un pipeline LLM
+**Notions enseignées** : transformers en pratique (5.x) ; chat templates ; prompting et sortie structurée ; évaluation de LLM ; BM25 ; recherche dense et hybride ; RAG avec citations ; recall@k et MRR ; LoRA from scratch ; peft ; classification de textes ; injection de prompt ; reproductibilité d'un pipeline LLM ; appels d'outils et boucle d'un agent
 
 **Notions mobilisées** : Transformer décodeur, masque causal, KV cache, décodage (ch. B3) ; tokenisation, embeddings de phrases, most_similar (ch. B2) ; extraction de features et fine-tuning (ch. B1) ; k plus proches voisins, TF-IDF et Naïve Bayes sur du texte (ch. 13) ; Pipeline et régression logistique scikit-learn (ch. 15) ; perplexité, cross-entropy (ch. 6) ; température et échantillonnage (sequences.py) (ch. 22) ; boucle d'entraînement PyTorch, AdamW (ch. 20) ; licences et documentation des données (ch. 29) ; rang d'une matrice (nombre de directions indépendantes), factorisation W ≈ BA (introduite ici, encadré 🧮) ; JSON et validation de schéma simple (module json, dataclasses) (ch. 0A)
 
@@ -5140,6 +5142,7 @@ Un grand modèle de langue se charge en quelques lignes, mais l'utiliser correct
 | B4.28 | 📦 | Classer des textes : encodeur fine-tuné par LoRA, LLM en zéro-shot, TF-IDF + régression logistique 🚀 | ★★★ | 60 | — | 03 | B4.26, 15 | C | manual |
 | B4.29 | 🛠️ | Rendre un pipeline LLM reproductible : révision du modèle figée, prompts versionnés, cache des réponses | ★★ | 25 | Holmes/Verne | 03 | B4.21 | C | manual |
 | B4.30 | 🏆 | Défi RAG : au moins 40 % de bonnes réponses citées sur 30 questions Holmes, modèle ≤ 0,6 B sur CPU | ★★★★ | 120 | Holmes | 03 | B4.23 | C | manual |
+| B4.31 | 📦 | Appels d'outils : un petit modèle qui cherche dans Holmes et qui calcule | ★★★ | 60 | Holmes | 03 | B4.14, B4.17 | C | manual |
 | B4.E1 | 💼 | Comment réduis-tu les hallucinations d'un assistant fondé sur un LLM ? | ★★ | 10 | — | 02 | — | R | manual |
 | B4.E2 | 💼 | RAG ou fine-tuning : comment choisis-tu ? | ★★ | 10 | — | 02 | — | R | manual |
 | B4.E3 | 💼 | Explique LoRA et pourquoi c'est si économique | ★★ | 10 | — | 02 | — | R | manual |
@@ -5178,7 +5181,7 @@ def mean_reciprocal_rank(retrieved: Sequence[Sequence[int]], relevant: Sequence[
 
 <details><summary>Notes de planification</summary>
 
-SECTIONS : refs internes 204.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 6, 🧮 1, 🔨/📦 10 (2 🔨 retrieval.py + 8 📦), 🔬 3, 🔮 2, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 5, ⚖️ 2 (essentiel en B4 : données personnelles et injection d'un côté, droit d'auteur des données d'entraînement de l'autre). Notebook en quatre phases (usage et prompting → recherche et RAG → fine-tuning → livraison), difficulté croissante dans chaque phase. RAPPELS : B3 (N−1), B1 (N−3), 13 (plus proches voisins, base de la recherche dense). MYLEARN retrieval.py (le brief ne prévoyait pas de module en B4) : retenu parce que la qualité d'un RAG se joue d'abord dans la recherche et son évaluation ; coder BM25, la fusion RRF et recall@k/MRR oblige à comprendre ce que l'on mesure. Petit module NumPy + bibliothèque standard, oracles scikit-learn et calculs à la main ; réutilise embeddings.cosine_similarity_matrix (B2). DONNÉES À CRÉER À LA GÉNÉRATION : data/qa/holmes_qa.json (30 questions factuelles, réponse courte, identifiant du passage source, dont 10 paraphrasées sans mot-clé commun) et 10 questions sur Verne (français), avec data card. Classification (B4.28) : fetch_20newsgroups de scikit-learn (4 catégories, ≈ 14 Mo, en cache) par défaut ; rotten_tomatoes ou ag_news du Hub en option (licences à vérifier). MODÈLES (à revérifier) : génération FAST_MODE HuggingFaceTB/SmolLM2-135M-Instruct, mode complet et français Qwen/Qwen2.5-0.5B-Instruct ou Qwen/Qwen3-0.6B ; LoRA de langage : distilbert/distilgpt2 en FAST_MODE, SmolLM2-135M en mode complet ; embeddings : sentence-transformers/all-MiniLM-L6-v2 (anglais), intfloat/multilingual-e5-small (français, préfixes « query: »/« passage: » : c'est l'un des bugs de B4.22) ; classification : encodeur MiniLM (≈ 22 M paramètres). BUDGET CPU (FAST_MODE) : génération ≈ 20 à 40 tokens/s pour 135 M paramètres ; RAG évalué sur 10 questions ; LoRA 30 pas de 4 séquences de 128 tokens (≈ 2 min) ; classification sur 1 000 textes de 64 tokens, une epoch. Mode complet (> 15 min CPU) → 🚀 pour B4.26, B4.27, B4.28 ; B4.30 fixe lui-même son budget CPU. Réponses générées mises en cache (JSON) pour que le notebook de solutions reste déterministe et rapide. PRÉCISIONS : B4.22 plante un découpage au milieu des phrases sans recouvrement, des requêtes encodées sans le préfixe « query: » d'e5, un contexte tronqué silencieusement par max_length, et des citations non vérifiées contre les passages ; B4.24 mesure le taux de réussite de l'injection avant/après atténuation (délimiteurs, instruction système, filtrage) ; B4.25 vérifie par wb.check l'égalité des sorties avec peft à l'initialisation et après copie des poids A et B. DÉPENDANCES : aucune obligatoire. Optionnelles : sentence-transformers (préinstallé sur Colab en 5.7.0 (vérifié le 2026-09-30 dans googlecolab/backend-info, pip-freeze.txt), à figer à cette version si on l'ajoute) ; trl, faiss-cpu, rank_bm25 (oracle alternatif) et bitsandbytes (GPU) absents de Colab comme de l'environnement figé. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : B4.4 (chat template à la main), B4.13 ; TF-IDF vient de 13.30.
+SECTIONS : refs internes 204.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 6, 🧮 1, 🔨/📦 11 (2 🔨 retrieval.py + 9 📦, dont B4.31, appels d'outils, ajouté en V7), 🔬 3, 🔮 2, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 5, ⚖️ 2 (essentiel en B4 : données personnelles et injection d'un côté, droit d'auteur des données d'entraînement de l'autre). Notebook en cinq phases (usage et prompting → recherche et RAG → fine-tuning → livraison → appels d'outils), difficulté croissante dans chaque phase. RAPPELS : B3 (N−1), B1 (N−3), 13 (plus proches voisins, base de la recherche dense). MYLEARN retrieval.py (le brief ne prévoyait pas de module en B4) : retenu parce que la qualité d'un RAG se joue d'abord dans la recherche et son évaluation ; coder BM25, la fusion RRF et recall@k/MRR oblige à comprendre ce que l'on mesure. Petit module NumPy + bibliothèque standard, oracles scikit-learn et calculs à la main ; réutilise embeddings.cosine_similarity_matrix (B2). DONNÉES À CRÉER À LA GÉNÉRATION : data/qa/holmes_qa.json (30 questions factuelles, réponse courte, identifiant du passage source, dont 10 paraphrasées sans mot-clé commun) et 10 questions sur Verne (français), avec data card. Classification (B4.28) : fetch_20newsgroups de scikit-learn (4 catégories, ≈ 14 Mo, en cache) par défaut ; rotten_tomatoes ou ag_news du Hub en option (licences à vérifier). MODÈLES (à revérifier) : génération FAST_MODE HuggingFaceTB/SmolLM2-135M-Instruct, mode complet et français Qwen/Qwen2.5-0.5B-Instruct ou Qwen/Qwen3-0.6B ; LoRA de langage : distilbert/distilgpt2 en FAST_MODE, SmolLM2-135M en mode complet ; embeddings : sentence-transformers/all-MiniLM-L6-v2 (anglais), intfloat/multilingual-e5-small (français, préfixes « query: »/« passage: » : c'est l'un des bugs de B4.22) ; classification : encodeur MiniLM (≈ 22 M paramètres). BUDGET CPU (FAST_MODE) : génération ≈ 20 à 40 tokens/s pour 135 M paramètres ; RAG évalué sur 10 questions ; LoRA 30 pas de 4 séquences de 128 tokens (≈ 2 min) ; classification sur 1 000 textes de 64 tokens, une epoch. Mode complet (> 15 min CPU) → 🚀 pour B4.26, B4.27, B4.28 ; B4.30 fixe lui-même son budget CPU. Réponses générées mises en cache (JSON) pour que le notebook de solutions reste déterministe et rapide. PRÉCISIONS : B4.22 plante un découpage au milieu des phrases sans recouvrement, des requêtes encodées sans le préfixe « query: » d'e5, un contexte tronqué silencieusement par max_length, et des citations non vérifiées contre les passages ; B4.24 mesure le taux de réussite de l'injection avant/après atténuation (délimiteurs, instruction système, filtrage) ; B4.25 vérifie par wb.check l'égalité des sorties avec peft à l'initialisation et après copie des poids A et B. DÉPENDANCES : aucune obligatoire. Optionnelles : sentence-transformers (préinstallé sur Colab en 5.7.0 (vérifié le 2026-09-30 dans googlecolab/backend-info, pip-freeze.txt), à figer à cette version si on l'ajoute) ; trl, faiss-cpu, rank_bm25 (oracle alternatif) et bitsandbytes (GPU) absents de Colab comme de l'environnement figé. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : B4.4 (chat template à la main), B4.13 ; TF-IDF vient de 13.30.
 
 </details>
 
@@ -5192,7 +5195,7 @@ SECTIONS : refs internes 204.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 6, �
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b5_diffusion/` |
 | **Exercices** | 50 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 4 · 📦 6 · 🔬 4 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 1,8 h, exercices 18 h, 26 flashcards 0,9 h) |
+| **Temps d'étude** | **20 h** (lecture 1,2 h, exercices 18 h, 19 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. B3, 27, 25 |
 | **Compétence 🛠️** | Transformer un notebook en script paramétrable (argparse, graine, sorties et paramètres sauvegardés) |
@@ -5232,7 +5235,7 @@ Un modèle de diffusion apprend à débruiter : on abîme les images en ajoutant
 | B5.Q11 | 🧠 | Diffusion latente, transformers de diffusion, flow matching : ce qui a changé depuis 2020 | ★ | 3 | — | 02 | — | R | wb.check |
 | B5.R1 | 🔁 | L'encodage sinusoïdal des positions | ★ | 5 | — | 02 | B3 | R | wb.check |
 | B5.R2 | 🔁 | Ce que mesure la distance de Fréchet et l'effondrement de mode | ★ | 5 | — | 02 | 27 | R | wb.check |
-| B5.R3 | 🔁 | L'astuce de reparamétrisation et le terme KL du VAE | ★ | 5 | — | 02 | 25 | R | wb.check |
+| B5.R3 | 🔁 | Le débruiteur du ch. 25, ancêtre du réseau de diffusion | ★ | 5 | — | 02 | 25 | R | wb.check |
 | B5.1 | ✏️ | Guidance sans classifieur : combiner les deux prédictions pour w = 0, 1 et 3 | ★ | 10 | — | 02 | 0B | RM | wb.check |
 | B5.2 | ✏️ | Planning linéaire : β_t, α_t et ᾱ_t pour T = 4, puis ᾱ_T pour T = 1 000 | ★★ | 20 | — | 02 | 0B | RM | wb.check |
 | B5.3 | ✏️ | Rapport signal sur bruit : à quel pas un chiffre devient-il illisible, planning linéaire ou cosinus ? | ★★ | 20 | — | 02 | B5.2 | M | wb.check |
@@ -5313,7 +5316,7 @@ SECTIONS : refs internes 205.x. COMPOSITION : 🧠 11, 🔁 3, ✏️/∂ 7, �
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b6_explicabilite/` |
 | **Exercices** | 49 : 🧠 12 · 🔁 3 · ✏️ 4 · ∂ 2 · 🔨 3 · 📦 6 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 2 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **19 h** (lecture 1,8 h, exercices 16 h, 28 flashcards 0,9 h) |
+| **Temps d'étude** | **18 h** (lecture 1,5 h, exercices 16 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 21, 14, 3 |
 | **Compétence 🛠️** | Rédiger une fiche modèle qui documente explicabilité, équité (indicateurs par groupe), limites et usage prévu |
@@ -5430,7 +5433,7 @@ SECTIONS : refs internes 206.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 6, �
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b7_production/` |
 | **Exercices** | 44 : 🧠 11 · 🔁 3 · ✏️ 4 · 📦 9 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **18 h** (lecture 1,5 h, exercices 15 h, 24 flashcards 0,8 h) |
+| **Temps d'étude** | **17 h** (lecture 1,5 h, exercices 15 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 24, 23, 15 |
 | **Compétence 🛠️** | Mettre en place une intégration continue (GitHub Actions) qui installe le projet, lance les tests et un entraînement fumée |
@@ -5531,7 +5534,7 @@ SECTIONS : refs internes 207.x. CHAPITRE DE COMPÉTENCES PRO : 🔨/📦 = 9, to
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b8_rl_moderne/` |
 | **Exercices** | 48 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 1 · 🔨 3 · 📦 5 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 1,8 h, exercices 18 h, 26 flashcards 0,9 h) |
+| **Temps d'étude** | **20 h** (lecture 1,2 h, exercices 18 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 26, 19, 11 |
 | **Compétence 🛠️** | Relire une implémentation de référence (revue de code) et documenter chaque écart avec la sienne |
@@ -5569,7 +5572,7 @@ Le ch. 26 s'arrêtait là où les tables deviennent trop grandes. Ici, un résea
 | B8.Q10 | 🧠 | Évaluer un agent : graines, épisodes, politique déterministe | ★ | 3 | — | 02 | — | R | wb.check |
 | B8.Q11 | 🧠 | RLHF, DPO, GRPO : qui a besoin d'un modèle de récompense ou d'un critique ? | ★ | 3 | — | 02 | — | R | wb.check |
 | B8.Q12 | 🧠 | Piratage de la récompense (reward hacking) : quand l'agent optimise la lettre et pas l'esprit | ★ | 3 | — | 02 | — | R | wb.check |
-| B8.R1 | 🔁 | La mise à jour du Q-learning et le rôle de la mémoire de rejeu | ★ | 5 | — | 02 | 26 | R | wb.check |
+| B8.R1 | 🔁 | `terminated` ou `truncated` : la fin d'un épisode dans la cible du Q-learning | ★ | 5 | — | 02 | 26 | R | wb.check |
 | B8.R2 | 🔁 | L'optimiseur Adam et le gradient clipping | ★ | 5 | — | 02 | 19 | R | wb.check |
 | B8.R3 | 🔁 | Exploration, softmax et bandits | ★ | 5 | — | 02 | 11 | R | wb.check |
 | B8.1 | ✏️ | Cible DQN à la main : état terminal, puis cible Double DQN | ★ | 15 | — | 02 | 26 | RM | wb.check |

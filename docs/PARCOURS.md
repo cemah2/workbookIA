@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2033 | 650 h | 0 (0,0 h) | 71 h | 91 h | **812 h** |
-| [Parcours rapide](#rapide) | 1313 | 320 h | 57 (7,2 h) | 66 h | 91 h | **484 h** |
-| [Parcours orienté maths](#maths) | 816 | 306 h | 9 (0,4 h) | 71 h | 91 h | **469 h** |
-| [Parcours orienté code](#code) | 894 | 452 h | 186 (19 h) | 71 h | 91 h | **634 h** |
+| [Parcours complet](#complet) | 2034 | 641 h | 0 (0,0 h) | 48 h | 88 h | **777 h** |
+| [Parcours rapide](#rapide) | 1313 | 319 h | 57 (7,2 h) | 48 h | 88 h | **463 h** |
+| [Parcours orienté maths](#maths) | 816 | 305 h | 9 (0,4 h) | 48 h | 88 h | **441 h** |
+| [Parcours orienté code](#code) | 895 | 443 h | 186 (19 h) | 48 h | 88 h | **599 h** |
 
-À 10 h par semaine : complet ≈ 81 semaines, rapide ≈ 48 semaines.
+À 10 h par semaine : complet ≈ 78 semaines, rapide ≈ 46 semaines.
 
 <a id="complet"></a>
 
@@ -23,7 +23,7 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
-**2033 exercices, 650 h d'exercices, ≈ 812 h au total.**
+**2034 exercices, 641 h d'exercices, ≈ 777 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -77,9 +77,9 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 ### Partie VI · Génératif et RL
 
 - **25** Autoencodeurs et VAE (59 ex., 22 h) : 25.Q1–Q12, 25.R1–R3, 25.1–39, 25.E1–E5
-- **26** Apprentissage par renforcement (58 ex., 23 h) : 26.Q1–Q12, 26.R1–R3, 26.1–38, 26.E1–E5
-- **27** Réseaux antagonistes génératifs (GAN) (46 ex., 16 h) : 27.Q1–Q10, 27.R1–R3, 27.1–28, 27.E1–E5
-- **28** Applications créatives (46 ex., 15 h) : 28.Q1–Q10, 28.R1–R3, 28.1–29, 28.E1–E4
+- **26** Apprentissage par renforcement (58 ex., 22 h) : 26.Q1–Q12, 26.R1–R3, 26.1–29, 26.31–38, 26.E1–E5 · 26.30 (facultatif)
+- **27** Réseaux antagonistes génératifs (GAN) (46 ex., 14 h) : 27.Q1–Q10, 27.R1–R3, 27.1–18, 27.20, 27.22–28, 27.E1–E5 · 27.19 (facultatif), 27.21 (facultatif)
+- **28** Applications créatives (46 ex., 7,3 h) : 28.Q1–Q10, 28.R1–R3, 28.1–15, 28.18, 28.E1–E4 · 28.16 (facultatif), 28.17 (facultatif), 28.19 (facultatif), 28.20 (facultatif), 28.21 (facultatif), 28.22 (facultatif), 28.23 (facultatif), 28.24 (facultatif), 28.25 (facultatif), 28.26 (facultatif), 28.27 (facultatif), 28.28 (facultatif), 28.29 (facultatif)
 - **29** Datasets et préparation du projet final (31 ex., 7,9 h) : 29.Q1–Q8, 29.R1–R3, 29.1–16, 29.E1–E4
 - **CP6** Checkpoint VI — Génératif et apprentissage par renforcement (13 ex., 1,9 h) : CP6.1–13
 
@@ -88,7 +88,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 - **B1** Transfer learning et modèles pré-entraînés (47 ex., 16 h) : B1.Q1–Q11, B1.R1–R3, B1.1–28, B1.E1–E5
 - **B2** Tokenisation et embeddings (51 ex., 15 h) : B2.Q1–Q12, B2.R1–R3, B2.1–31, B2.E1–E5
 - **B3** Attention et Transformers : un mini-GPT from scratch (50 ex., 19 h) : B3.Q1–Q12, B3.R1–R3, B3.1–30, B3.E1–E5
-- **B4** LLM en pratique : Hugging Face, prompting, RAG et LoRA (50 ex., 18 h) : B4.Q1–Q12, B4.R1–R3, B4.1–30, B4.E1–E5
+- **B4** LLM en pratique : Hugging Face, prompting, RAG et LoRA (51 ex., 19 h) : B4.Q1–Q12, B4.R1–R3, B4.1–31, B4.E1–E5
 - **B5** Modèles de diffusion : un DDPM minimal (50 ex., 18 h) : B5.Q1–Q11, B5.R1–R3, B5.1–31, B5.E1–E5
 - **B6** Explicabilité, équité et éthique (49 ex., 16 h) : B6.Q1–Q12, B6.R1–R3, B6.1–29, B6.E1–E5
 - **B7** Du notebook à la production (44 ex., 15 h) : B7.Q1–Q11, B7.R1–R3, B7.1–25, B7.E1–E5
@@ -104,7 +104,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 L'essentiel pour être employable (data scientist, ML engineer) : concepts centraux, pratique scikit-learn et PyTorch, toutes les questions d'entretien, les implémentations clés. On peut revenir plus tard sur le reste.
 
-**1313 exercices, 320 h d'exercices, ≈ 484 h au total.**
+**1313 exercices, 319 h d'exercices, ≈ 463 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -177,7 +177,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 - **26** Apprentissage par renforcement (39 ex., 10 h) : 26.Q1–Q12, 26.R1–R3, 26.1–4, 26.9–11, 26.13–14, 26.16, 26.19–23, 26.28, 26.31, 26.34, 26.36, 26.E1–E5
   - corrigés à lire : 26.5
 - **27** Réseaux antagonistes génératifs (GAN) (28 ex., 4,8 h) : 27.Q1–Q10, 27.R1–R3, 27.1, 27.3–4, 27.7–9, 27.12–14, 27.20, 27.E1–E5
-- **28** Applications créatives (28 ex., 5,1 h) : 28.Q1–Q10, 28.R1–R3, 28.1–2, 28.6, 28.8–9, 28.11–13, 28.18, 28.20, 28.23, 28.E1–E4
+- **28** Applications créatives (28 ex., 4,1 h) : 28.Q1–Q10, 28.R1–R3, 28.1–2, 28.6, 28.8–9, 28.11–13, 28.18, 28.E1–E4 · 28.20 (facultatif), 28.23 (facultatif)
 - **29** Datasets et préparation du projet final (26 ex., 5,7 h) : 29.Q1–Q8, 29.R1–R3, 29.4–5, 29.7–15, 29.E1–E4
   - corrigés à lire : 29.6
 - **CP6** Checkpoint VI — Génératif et apprentissage par renforcement (13 ex., 1,9 h) : CP6.1–13
@@ -211,7 +211,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 Pour comprendre en profondeur : calculs à la main, démonstrations, estimations de Fermi et implémentations à forte composante mathématique.
 
-**816 exercices, 306 h d'exercices, ≈ 469 h au total.**
+**816 exercices, 305 h d'exercices, ≈ 441 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -272,7 +272,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 - **25** Autoencodeurs et VAE (24 ex., 11 h) : 25.Q9, 25.Q12, 25.R3, 25.1–10, 25.13, 25.15–16, 25.20, 25.23, 25.28–30, 25.34, 25.36, 25.38
 - **26** Apprentissage par renforcement (19 ex., 8,5 h) : 26.Q6, 26.Q8, 26.1–9, 26.12–14, 26.19–22, 26.26
 - **27** Réseaux antagonistes génératifs (GAN) (15 ex., 6,0 h) : 27.Q5, 27.1–7, 27.10–12, 27.18, 27.20, 27.22, 27.27
-- **28** Applications créatives (13 ex., 5,0 h) : 28.Q7, 28.1–7, 28.10–11, 28.18, 28.23, 28.25
+- **28** Applications créatives (13 ex., 3,5 h) : 28.Q7, 28.1–7, 28.10–11, 28.18 · 28.23 (facultatif), 28.25 (facultatif)
 - **29** Datasets et préparation du projet final (13 ex., 5,0 h) : 29.1–3, 29.6–15
   - corrigés à lire : 29.4
 - **CP6** Checkpoint VI — Génératif et apprentissage par renforcement (13 ex., 1,9 h) : CP6.1–13
@@ -298,7 +298,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 Pour devenir solide en implémentation : from scratch, bibliothèques, chasses au bug, défis, expériences et compétences pro.
 
-**894 exercices, 452 h d'exercices, ≈ 634 h au total.**
+**895 exercices, 443 h d'exercices, ≈ 599 h au total.**
 
 ### Partie 0 · Prérequis
 
@@ -379,11 +379,11 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
 
 - **25** Autoencodeurs et VAE (26 ex., 16 h) : 25.14–39
   - corrigés à lire : 25.1, 25.3–8
-- **26** Apprentissage par renforcement (26 ex., 17 h) : 26.13–38
+- **26** Apprentissage par renforcement (26 ex., 17 h) : 26.13–29, 26.31–38 · 26.30 (facultatif)
   - corrigés à lire : 26.1, 26.3–5, 26.8
-- **27** Réseaux antagonistes génératifs (GAN) (18 ex., 11 h) : 27.11–28
+- **27** Réseaux antagonistes génératifs (GAN) (18 ex., 9,4 h) : 27.11–18, 27.20, 27.22–28 · 27.19 (facultatif), 27.21 (facultatif)
   - corrigés à lire : 27.1, 27.3–4, 27.6
-- **28** Applications créatives (19 ex., 10 h) : 28.11–29
+- **28** Applications créatives (19 ex., 2,5 h) : 28.11–15, 28.18 · 28.16 (facultatif), 28.17 (facultatif), 28.19 (facultatif), 28.20 (facultatif), 28.21 (facultatif), 28.22 (facultatif), 28.23 (facultatif), 28.24 (facultatif), 28.25 (facultatif), 28.26 (facultatif), 28.27 (facultatif), 28.28 (facultatif), 28.29 (facultatif)
   - corrigés à lire : 28.2–3
 - **29** Datasets et préparation du projet final (10 ex., 4,8 h) : 29.7–16
   - corrigés à lire : 29.4, 29.6
@@ -397,7 +397,7 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
   - corrigés à lire : B2.2–4, B2.6–7
 - **B3** Attention et Transformers : un mini-GPT from scratch (19 ex., 13 h) : B3.12–30
   - corrigés à lire : B3.2–4, B3.6–7
-- **B4** LLM en pratique : Hugging Face, prompting, RAG et LoRA (20 ex., 13 h) : B4.4, B4.12–30
+- **B4** LLM en pratique : Hugging Face, prompting, RAG et LoRA (21 ex., 14 h) : B4.4, B4.12–31
   - corrigés à lire : B4.2, B4.5–6
 - **B5** Modèles de diffusion : un DDPM minimal (20 ex., 12 h) : B5.12–31
   - corrigés à lire : B5.1–3, B5.5–7
