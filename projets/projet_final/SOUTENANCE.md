@@ -192,6 +192,26 @@ Un recruteur part de ton projet, puis élargit. Deux sortes de questions, à pr�
 - **24.E4** — Comment éviter la fuite de données dans une validation croisée avec prétraitement ? · « Votre validation croisée donne un score bien meilleur que le test final. Votre pipeline normalise les données et choisit des features. Où cherchez-vous une fuite de données, et comment l'évitez-vous ? »
 - **24.E5** — Batchnorm : que fait-elle, et pourquoi se comporte-t-elle différemment en train et en eval ? · « Que fait une couche de batchnorm ? Pourquoi se comporte-t-elle différemment en entraînement et en évaluation, et quels bugs cela peut-il causer ? »
 
+### 25 · Autoencodeurs et VAE
+
+Étapes du projet : — · réponses modèles : [`chapitres/ch25_autoencodeurs/05_solutions.md`](../../chapitres/ch25_autoencodeurs/05_solutions.md)
+
+- **25.E1** — Autoencodeur ou ACP : quand préférer l'un ou l'autre ? · « Pour réduire la dimension de vos données, quand utiliseriez-vous une ACP, et quand un autoencodeur ? »
+- **25.E2** — Pourquoi un VAE sait-il générer et pas un autoencodeur classique ? · « Pourquoi ne peut-on pas générer de nouvelles images en donnant des nombres au hasard au décodeur d'un autoencodeur classique ? Qu'est-ce qui change avec un VAE ? »
+- **25.E3** — Expliquer l'astuce de reparamétrisation · « Qu'est-ce que l'astuce de reparamétrisation, et pourquoi un VAE en a-t-il besoin ? »
+- **25.E4** — Détecter des anomalies avec un autoencodeur : principe et pièges · « On vous demande de détecter des pièces défectueuses sur des photos d'une chaîne de production, avec très peu d'exemples de défauts. Comment utiliseriez-vous un autoencodeur, et quels pièges surveilleriez-vous ? »
+- **25.E5** — Pourquoi Stable Diffusion travaille-t-il dans un espace latent ? · « Les modèles de diffusion latente, comme Stable Diffusion, ne génèrent pas directement des pixels. Pourquoi, et quel rôle y joue un autoencodeur ? »
+
+### 27 · Réseaux antagonistes génératifs (GAN)
+
+Étapes du projet : — · réponses modèles : [`chapitres/ch27_gan/05_solutions.md`](../../chapitres/ch27_gan/05_solutions.md)
+
+- **27.E1** — Expliquer l'entraînement d'un GAN et sa loss · « Comment entraîne-t-on un GAN ? Quelle loss pour chacun des deux réseaux ? »
+- **27.E2** — Qu'est-ce que l'effondrement de mode et comment le combattre ? · « Qu'est-ce que le *mode collapse* ? Comment le détectez-vous, et que faites-vous contre ? »
+- **27.E3** — GAN, VAE ou diffusion : lequel choisir et pourquoi ? · « Pour générer des images, choisiriez-vous un GAN, un VAE ou un modèle de diffusion ? Pourquoi ? »
+- **27.E4** — Comment évaluer un modèle génératif (FID et ses limites) ? · « Comment mesurez-vous la qualité d'un modèle génératif ? Qu'est-ce que le FID, et quelles sont ses limites ? »
+- **27.E5** — Pourquoi l'entraînement des GAN est-il instable ? · « Pourquoi les GAN sont-ils réputés difficiles à entraîner ? Que faites-vous pour les stabiliser ? »
+
 ### 29 · Datasets et préparation du projet final
 
 Étapes du projet : PF.1, PF.2, PF.3, PF.8, PF.12, PF.13 · réponses modèles : [`chapitres/ch29_datasets/05_solutions.md`](../../chapitres/ch29_datasets/05_solutions.md)
@@ -241,6 +261,16 @@ Un recruteur part de ton projet, puis élargit. Deux sortes de questions, à pr�
 - **B4.E4** — Comment évalues-tu un système RAG, de la recherche à la réponse ? · « Vous avez construit un RAG sur notre documentation. Comment mesurez-vous qu'il est bon, et comment trouvez-vous ce qui ne va pas quand il se trompe ? »
 - **B4.E5** — Quels risques de sécurité avec un LLM en production, et quelles parades ? · « Nous allons brancher un LLM sur nos e-mails clients et lui donner accès à notre outil de tickets. Quels risques de sécurité voyez-vous, et que mettez-vous en place ? »
 
+### B5 · Modèles de diffusion : un DDPM minimal
+
+Étapes du projet : — · réponses modèles : [`chapitres/b5_diffusion/05_solutions.md`](../../chapitres/b5_diffusion/05_solutions.md)
+
+- **B5.E1** — Explique le principe d'un modèle de diffusion, de l'entraînement à la génération · « Vous avez mis un modèle de diffusion dans votre portfolio. Expliquez-moi comment il fonctionne, de l'entraînement jusqu'à l'image générée. »
+- **B5.E2** — Pourquoi le réseau prédit-il le bruit plutôt que l'image ? · « Dans un DDPM, le réseau prédit le bruit ajouté, pas l'image propre. Pourquoi ce choix ? Est-ce le seul possible ? »
+- **B5.E3** — Comment accélérer l'échantillonnage d'un modèle de diffusion ? · « Notre générateur d'images met 20 secondes par image sur GPU, et le produit en demande moins de deux. Que pouvez-vous faire, et que risquez-vous ? »
+- **B5.E4** — Qu'est-ce que la guidance sans classifieur et quel compromis règle-t-elle ? · « Expliquez la guidance sans classifieur. À quoi sert le paramètre `guidance_scale`, et comment choisiriez-vous sa valeur ? »
+- **B5.E5** — Diffusion ou flow matching : qu'est-ce qui a changé dans les générateurs récents ? · « Stable Diffusion 3 et FLUX disent utiliser du "rectified flow" plutôt que de la diffusion. Qu'est-ce que ça change, et qu'est-ce qui reste pareil ? »
+
 ### B6 · Explicabilité, équité et éthique
 
 Étapes du projet : PF.8, PF.9, PF.12 · réponses modèles : [`chapitres/b6_explicabilite/05_solutions.md`](../../chapitres/b6_explicabilite/05_solutions.md)
@@ -271,6 +301,6 @@ Un recruteur part de ton projet, puis élargit. Deux sortes de questions, à pr�
 - **B8.E4** — PPO avec un modèle de récompense ou DPO pour aligner un modèle de langue : que choisis-tu ? · « Vous devez aligner un modèle de langue de 7 milliards de paramètres sur les préférences de vos utilisateurs. RLHF avec PPO et un modèle de récompense, ou DPO ? Qu'est-ce qui guide votre choix ? »
 - **B8.E5** — Pourquoi faut-il plusieurs graines pour comparer deux algorithmes de RL ? · « Un collègue annonce que sa variante de PPO bat la version standard : sa courbe est au-dessus. Que lui demandez-vous avant d'y croire, et comment rapporteriez-vous la comparaison ? »
 
-*104 questions, 21 chapitres.*
+*119 questions, 24 chapitres.*
 
 <!-- pf:end bank -->

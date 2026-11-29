@@ -148,6 +148,33 @@ projet train --config configs/fast.yaml          # l'artefact du mode rapide (ar
 | [ ] | la démonstration en direct marche, ou le plan B est déroulé sans perdre le fil | 0,25 | l'enregistrement | |
 | [ ] | des réponses précises aux questions (`SOUTENANCE.md`), qui disent « je ne sais pas » quand c'est le cas et renvoient à une preuve du dépôt | 0,25 | la soutenance simulée | |
 
+## Les variantes LLM / RAG et génératif mesuré
+
+Ces deux variantes du README se notent avec les **mêmes** critères et les mêmes points ; le tableau dit comment lire chaque critère qui change. Un critère qu'il ne cite pas se lit comme pour les autres variantes.
+
+**LLM / RAG** (des documents et des questions ; B4)
+
+| Étape | Ce que le critère demande | Comment le vérifier |
+|---|---|---|
+| PF.3 | l'audit porte sur les documents **et** sur les questions : documents dupliqués ou quasi-dupliqués, questions paraphrasées l'une de l'autre, longueur des documents (le découpage en chunks en dépend) | cellules de `notebooks/01_exploration.ipynb` |
+| PF.4 | le jeu de questions annotées (la question, la réponse attendue, l'identifiant du passage qui la contient) est commité **avant** le tag `protocole` ; le découpage se fait par document ; les deux métriques sont nommées : **recall@k** de la recherche (k fixé) et **exactitude des réponses citées** (juste, et appuyée par un passage cité qui la contient), avec le taux de « je ne sais pas » | `git log protocole -- data/` ; lecture de `docs/protocole.md` |
+| PF.5 | la baseline classique est la recherche **BM25** seule (recall@k), et la réponse d'un petit LLM **sans** récupération (exactitude) | le journal ; `notebooks/02_baselines.ipynb` |
+| PF.6 | le RAG (recherche hybride, prompt qui impose la citation, petit LLM sur CPU en mode rapide) ; le choix du modèle, de la taille des chunks et de k justifié | section « Le modèle » du rapport |
+| PF.8 | recall@k et exactitude citée sur les questions de test, chacun avec son intervalle bootstrap (par question) ; les échecs rangés par étape (recherche ou génération) | `experiments/test_results.json` ; la cellule `worst_errors` |
+| PF.9 | la **contamination** discutée : les questions viennent-elles d'un benchmark public que le LLM a pu voir, ont-elles été écrites en lisant les passages du test ? Un contrôle chiffré (l'exactitude du LLM sans récupération, ou des questions réécrites) | section « Explicabilité et équité » du rapport |
+
+**Génératif mesuré** (des images ; ch. 25, 27, B5, le banc d'essai du MP6)
+
+| Étape | Ce que le critère demande | Comment le vérifier |
+|---|---|---|
+| PF.3 | doublons et quasi-doublons des images comptés (ils fausseraient le contrôle de mémorisation), répartition des classes | cellules de `notebooks/01_exploration.ipynb` |
+| PF.4 | l'instrument (le classifieur des features, entraîné **sans** les images de test), le nombre d'images générées (le même pour chaque modèle), le **plancher** (la distance entre deux échantillons d'images réelles) et la règle de mémorisation (le quantile) sont écrits avant le tag | lecture de `docs/protocole.md` |
+| PF.5 | les repères : le plancher, un VAE (ch. 25) et le « générateur » qui recopie l'entraînement, dont la distance de Fréchet montre ce qu'elle ne voit pas | le journal ; `notebooks/02_baselines.ipynb` |
+| PF.6 | un DCGAN (ch. 27) ou un DDPM (B5), le choix justifié par la qualité, la diversité et le coût de génération (passes du réseau par image) | section « Le modèle » du rapport |
+| PF.7 | trois graines pour le modèle retenu, comme partout ; pour un DDPM trop coûteux, une graine **dite** et l'écart entre graines du VAE à côté (R : une graine pour chacun, dite) | le tableau de synthèse |
+| PF.8 | la distance de Fréchet sur le test (des images que ni le classifieur ni les générateurs n'ont vues) avec son intervalle bootstrap, à côté du plancher ; la répartition des classes générées (effondrement de mode) ; la **mémorisation** : la part de quasi-copies contre le seuil tiré de vraies images | `experiments/test_results.json` ; les figures des plus proches voisins |
+| PF.9 | les risques des images générées (droits des images d'entraînement, personnes reconnaissables, marquage des contenus générés) | la model card |
+
 ## Les pénalités
 
 | Fait | Pénalité | Pts | Comment le vérifier | Preuve |
