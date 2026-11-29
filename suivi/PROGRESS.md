@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V8) **terminée et vérifiée**. **Prochaine étape** : validations sur Colab (voir plus bas), puis les restes de V8 listés au §22 (révision CP1 à 10/10, films et cartes à trous de CP2 à CP4, posters) si l'on veut une passe V9.
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V9) **terminée et vérifiée**. **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,12 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (clôture) : vague V9, les restes ✅
+
+**Fait** (BIBLE §22, une ligne) : révision CP1 à 10/10 ; carte à trous et film de la partie dans les six synthèses ; posters A4 par partie (`annexes/posters/`, `tools/build_posters.py`) ; `anim_goodhart.gif` lisible ; « pas encore vérifiées » au lieu de « 0 sur 0 » ; 0A/0B nommés tels quels ; ancres dans le tableau de l'ordre 2026 ; grilles statiques des ch. 0A-24 ré-exécutées avec des titres humains. 1408 tests infra verts, `check` à 0 problème, `answers.json` à jour.
+
+**Écarts** : CP1.rev2/7/9/10/11 remplacées (même ID) ; sections des six synthèses renumérotées (section 2 « Le film de la partie ») ; CP3.4 b/e : forme de la réponse ; CP5.15 : légende FGSM ; aucune bonne réponse de chapitre changée.
 
 ## Session 80 (fin) : vague V8 et bilan de la passe pédagogique ✅
 
