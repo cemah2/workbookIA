@@ -11,7 +11,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` · `03_notebook.ipynb` · `04_indices.md` · `05_solutions` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `explain.py` : `shapley_values` (B6.14), `integrated_gradients` et `grad_cam` (B6.18), `group_rates`, `demographic_parity_difference` et `equalized_odds_difference` (B6.23), en NumPy ; les hooks restent côté PyTorch |
 
-**Dans l'ordre 2026** : ce chapitre vient après le ch. 28, dont il ne te demande que la partie A (les hooks, 28.11 à 28.13, dont Grad-CAM a besoin, ≈ 2 h ; l'atelier facultatif du ch. 28, parties B à D, se fait quand tu veux) ; il prépare la synthèse CP6 et, dans le projet final, l'explicabilité et l'équité (PF.9) et la fiche modèle (PF.12).
+**Dans l'ordre 2026** : ce chapitre vient après le ch. 28, dont il ne demande que la partie A (les hooks de Grad-CAM, ≈ 2 h ; l'atelier facultatif, quand tu veux) ; il prépare la synthèse CP6 et, dans le projet final, l'explicabilité et l'équité (PF.9) et la fiche modèle (PF.12).
 
 ## Feuille de route
 
