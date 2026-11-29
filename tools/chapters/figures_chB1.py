@@ -265,12 +265,98 @@ def figure_backbones() -> None:
     save(fig, "backbones.png")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# The forgetting, animated (A6-47): numbers precomputed once by precompute_chB1.py (data/precomputed/chB1/oubli.json)
+FR_CLASSES = {"military uniform": "uniforme militaire", "bow tie": "nœud papillon", "accordion": "accordéon",
+              "academic gown": "toge universitaire", "suit": "costume", "book jacket": "jaquette de livre",
+              "stage": "scène", "comic book": "bande dessinée", "cornet": "cornet", "microphone": "micro",
+              "panpipe": "flûte de Pan", "racket": "raquette", "ping-pong ball": "balle de ping-pong",
+              "scoreboard": "tableau d'affichage", "jigsaw puzzle": "puzzle", "Windsor tie": "cravate"}
+
+
+def fr(value: float, digits: int = 2) -> str:
+    return f"{value:.{digits}f}".replace(".", ",")
+
+
+def anim_forgetting() -> None:
+    import json
+
+    import matplotlib.cbook as cbook
+    from PIL import Image
+
+    from wb import anim
+
+    data = json.loads((ROOT / "data" / "precomputed" / "chB1" / "oubli.json").read_text(encoding="utf-8"))
+    rows, names = data["rows"], data["categories"]
+    first = data["initial_top1"][0]                       # « military uniform »: the top-1 of the original network
+    first_name = FR_CLASSES.get(names[str(first)], names[str(first)])
+    photo = Image.open(cbook.get_sample_data("grace_hopper.jpg", asfileobj=False)).convert("RGB")
+    side = min(photo.size)
+    photo = np.asarray(photo.crop(((photo.size[0] - side) // 2, 0, (photo.size[0] + side) // 2, side)).resize((160, 160)))
+    steps = np.array([r["step"] for r in rows])
+    cifar = np.array([r["cifar"] for r in rows])
+    p_first = np.array([r["p_initial"][0] for r in rows])
+    per_epoch = data["steps_per_epoch"]
+
+    def setup(fig):
+        ax_img = fig.add_axes((0.02, 0.30, 0.17, 0.50))
+        ax_bar = fig.add_axes((0.40, 0.17, 0.22, 0.64))
+        ax_curve = fig.add_axes((0.71, 0.17, 0.27, 0.64))
+        fig.text(0.5, 0.965, "Fine-tuner sur CIFAR-10 fait oublier ImageNet", ha="center", va="top",
+                 fontsize=12, fontweight="bold", color=INK)
+        return ax_img, ax_bar, ax_curve
+
+    def draw(axes, t):
+        ax_img, ax_bar, ax_curve = axes
+        r = rows[t]
+        fig = ax_img.figure
+        for txt in list(fig.texts[1:]):
+            txt.remove()
+        ax_img.imshow(photo)
+        ax_img.set_xticks([]), ax_img.set_yticks([])
+        ax_img.set_title("la photo", fontsize=9.5)
+        fig.text(0.105, 0.02, "Grace Hopper\n(domaine public)", ha="center", va="bottom", fontsize=7, color=MUTED)
+        # the 5 most probable ImageNet classes, read by the ORIGINAL head on the fine-tuned backbone
+        labels = [FR_CLASSES.get(names[str(c)], names[str(c)]) for c in r["top5"][0]]
+        colors = [C[1] if c == first else FROZEN for c in r["top5"][0]]
+        ypos = np.arange(5)[::-1]
+        ax_bar.barh(ypos, r["p"][0], color=colors, height=0.7)
+        for y, p in zip(ypos, r["p"][0]):
+            ax_bar.text(p + 0.01, y, fr(p), va="center", fontsize=8.5, family="monospace", color=INK)
+        ax_bar.set_yticks(ypos, labels, fontsize=8.5)
+        ax_bar.set_xlim(0, 0.55)
+        ax_bar.set_ylim(-0.6, 4.6)
+        ax_bar.set_xticks([0, 0.25, 0.5], ["0", "0,25", "0,5"])
+        ax_bar.set_xlabel("probabilité (tête ImageNet)", fontsize=8.5)
+        ax_bar.set_title("top-5 ImageNet de la photo", fontsize=9.5)
+        if first not in r["top5"][0]:            # out of the top 5: its rank, under the photo
+            fig.text(0.105, 0.19, f"{first_name} :\n{r['rank_initial'][0]}ᵉ classe, p = {fr(r['p_initial'][0], 3)}",
+                     ha="center", va="center", fontsize=8, color=C[1], family="monospace")
+        # the two curves: what is learned (CIFAR-10) and what is forgotten (the ImageNet class of the photo)
+        ax_curve.plot(steps, cifar, color=MUTED, lw=0.8, alpha=0.25)
+        ax_curve.plot(steps, p_first, color=MUTED, lw=0.8, alpha=0.25, ls="--")
+        ax_curve.plot(steps[:t + 1], cifar[:t + 1], color=C[0], lw=2, marker="o", ms=3,
+                      label="accuracy CIFAR-10 (test)")
+        ax_curve.plot(steps[:t + 1], p_first[:t + 1], color=C[1], lw=2, ls="--", marker="s", ms=3,
+                      label=f"p({first_name})")
+        ax_curve.set_xlim(0, steps[-1])
+        ax_curve.set_ylim(0, 1)
+        ax_curve.set_yticks([0, 0.25, 0.5, 0.75, 1], ["0", "0,25", "0,5", "0,75", "1"])
+        ax_curve.set_xlabel(f"pas de fine-tuning ({per_epoch} pas = 1 epoch)", fontsize=8.5)
+        ax_curve.legend(fontsize=7.5, loc="upper right", frameon=False)
+        ax_curve.set_title(f"pas {r['step']} sur {steps[-1]}", fontsize=9.5, family="monospace")
+
+    anim.gif(OUT / "anim_oubli.gif", draw, frames=len(rows), fps=4, hold_last=2.5, size=(720, 330), colors=96,
+             setup=setup)
+
+
 def main() -> int:
     figure_strategies()
     figure_decision()
     figure_schedule()
     figure_clip()
     figure_backbones()
+    anim_forgetting()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 

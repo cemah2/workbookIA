@@ -38,6 +38,15 @@ for _row in HISTORY.get("bug18", {}).get("versions", []):      # 🐛 B1.18 repl
     if _row["first_failure"] != _row["expected"]:
         raise ValueError(f"🐛 B1.18: the version with the fixes {_row['fixed']!r} stops at the wrong point: {_row}")
 
+_THIRDS = 'lambda v: "A" if v < 0.30 else ("B" if v <= 0.70 else "C")'
+MEASURED_12 = {"probe32_12": ("acc32_12", _THIRDS, 'label="accuracy du linear probe à 32 pixels"'),
+               "top5_12": ("share32_12", _THIRDS, 'label="part couverte par les 5 classes ImageNet les plus fréquentes"')}
+_GAPS = 'lambda v: "A" if v < 10 else ("B" if v <= 25 else "C")'
+MEASURED_20 = {"gap10_20": ("100 * (probe_now_20 - scratch_now_20)", _GAPS,
+                            'unit="points", digits=1, label="écart à 10 images par classe, tirage du notebook"'),
+               "gap1000_20": ("gap1000_now_20", _GAPS,
+                              'unit="points", digits=1, label="écart moyen à 1 000 images par classe (précalculé)"')}
+
 RECORD_12 = (f'wb.record("B1.12a", "{A["probe32"]}", mistakes={{'
              '"regarde la ligne des 32 pixels : l\'accuracy du linear probe est-elle sous 30 % ?": "A", '
              '"regarde la ligne des 32 pixels : l\'accuracy du linear probe dépasse-t-elle 70 % ?": "C"})\n'
@@ -114,7 +123,8 @@ b) la part des images de test dont la classe ImageNet prédite est l'une des **5
 La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont pas écrites (≈ 30 s la première fois : les embeddings sont calculés puis mis en cache).""",
        todo=C.TODO_12, solution=SOLUTION_12, hypothesis=True, record=RECORD_12,
        after=[("code", guarded(C.EXPERIMENT_12, ["probe32_12", "top5_12"],
-                               "⏳ Ex B1.12 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B1.12 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured=MEASURED_12)),
               ("md", "Dans tes notes : tes prédictions étaient-elles justes ? Compare les deux lignes (32 pixels et "
                      "`SIZE` pixels). Une seule position dans `layer4` : que reste-t-il pour le linear probe ? Les classes "
                      "ImageNet prédites ressemblent-elles aux classes de CIFAR-10 ?")]),
@@ -291,6 +301,13 @@ def answers_cd() -> dict:
     out["curves21"] = {k: _summary_rows(v) for k, v in lc.get("rows", {}).items()} or lc.get("summary", {})
     out["curves22"] = {k: _summary_rows(v["rows"]) if "rows" in v else v["summary"]
                        for k, v in HISTORY.get("fm22", {}).items()}
+    # the manipulation after B1.21: the curves, with the two more draws of the probe and from scratch at 1 000 (p20)
+    rows_w = {k: list(v) for k, v in lc.get("rows", {}).items()}
+    for r in HISTORY.get("p20", {}).get("runs1000", []):
+        for name, key in (("linear probe", "probe"), ("from scratch", "scratch")):
+            if name in rows_w:
+                rows_w[name].append({"size": 1000, "seed": r["seed"], "accuracy": r[key]})
+    out["curves_w"] = {k: _summary_rows(v) for k, v in rows_w.items()}
     out["c28"] = HISTORY.get("c28", {}).get("C", 0.1)
     return out
 
@@ -347,7 +364,8 @@ b) l'écart avec **1 000** images par classe (10 000 images), mêmes catégories
 La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont pas écrites. Elle mesure le tirage du notebook à 10 images par classe (≈ 5 s), puis affiche le même protocole précalculé, à 96 pixels, sur trois tirages à 10 et à 1 000 images par classe ; tes prédictions sont vérifiées sur ce tableau.""",
        todo=C.TODO_20, solution=SOLUTION_20, hypothesis=True, record=RECORD_20,
        after=[("code", guarded(C.EXPERIMENT_20.replace("{RUNS_20}", _packed(B["runs20"])), ["gap10_20", "gap1000_20"],
-                               "⏳ Ex B1.20 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B1.20 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured=MEASURED_20)),
               ("md", "Dans tes notes : tes prédictions étaient-elles justes ? Compare, à 10 et à 1 000 images par classe, "
                      "l'écart en points et le rapport des deux accuracies : que dit chacun ? Que faudrait-il changer au CNN "
                      "from scratch pour qu'il ait sa meilleure chance (He et coll., 2019, fiche §201.6) ?")]),
@@ -371,7 +389,14 @@ La cellule de vérification essaie `learning_curve_21` avec un faux `fit_eval` q
 
 Dans tes notes : où le fine-tuning complet dépasse-t-il le linear probe, et où reste-t-il dessous ? À quelle taille l'écart-type d'un tirage à l'autre est-il le plus grand, et que vaut une conclusion tirée d'un seul tirage à cette taille ? Pourquoi le même test et des sous-ensembles emboîtés ? Que rapporte le passage de 100 à 1 000 images par classe à chaque stratégie ?""",
        todo=C.TODO_21, check=C.CHECK_21, solution=C.SOLUTION_21 + "\n\n\n" + C.CHECK_21,
-       after=[("code", C.EXPERIMENT_21.replace("{CURVES_21}", _packed(B["curves21"])))]),
+       after=[("code", C.EXPERIMENT_21.replace("{CURVES_21}", _packed(B["curves21"]))),
+              ("md", "🎛️ **Manipulation — les trois stratégies, taille par taille.** Les mêmes résultats précalculés "
+                     "(96 pixels), une taille à la fois : choisis le nombre d'images par classe. Regarde la flèche : le "
+                     "gain du pré-entraînement sur le CNN from scratch, et à quelle taille le fine-tuning complet passe "
+                     "devant le linear probe. Les barres d'erreur sont l'écart-type sur les tirages (trois tirages, sauf "
+                     "à 300 images par classe et pour le fine-tuning à 1 000, mesurés une fois : plus d'une heure "
+                     "sur CPU)."),
+              ("code", C.WIDGET_21.replace("{CURVES_W}", _packed(B["curves_w"])))]),
 
     Ex("B1.22", "🔬", 3, 45, "Domaine lointain : transférer vers Fashion-MNIST, comparé au CNN from scratch",
        "mesurer si un backbone ImageNet gelé bat encore un CNN entraîné de zéro sur un domaine lointain, et à partir de "

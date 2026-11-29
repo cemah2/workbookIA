@@ -253,11 +253,106 @@ else:
     print("\nTokens de Verne / tokens de Holmes :", ", ".join(f"{name} {fr(row['Verne'] / row['Holmes'], 2)}"
                                                          for name, row in counts_14.items()))
     print("BERT sur les emoji :", toks_14["bert"].convert_ids_to_tokens(toks_14["bert"](EMOJI_14, add_special_tokens=False)["input_ids"])[:5])
-    for id_14, value_14 in (("B2.14a", costliest_14), ("B2.14b", ratio_14), ("B2.14c", bert_emoji_14)):
-        wb.check(id_14, value_14)'''
+    LETTERS_14 = {"Holmes": "A", "Verne": "B", "nombres": "C", "emoji": "D"}
+    cheapest_14 = per_token_14.loc["gpt2"].idxmin()             # the text with the fewest bytes per token
+    wb.check("B2.14a", costliest_14)
+    wb.check("B2.14b", ratio_14)
+    wb.check("B2.14c", bert_emoji_14)'''
+
+SANDBOX = r'''# 🎛️ Manipulation (nothing to write): three real tokenizers on a few sentences, and on your own sentence
+from matplotlib import font_manager, ft2font
+from matplotlib.patches import FancyBboxPatch
+from wb import widgets as wbw
+
+SANDBOX = json.loads((wb.repo_root() / "data/precomputed/chB2/sandbox.json").read_text(encoding="utf-8"))
+MY_TEXT = "Écris ici ta propre phrase, puis relance la cellule 🙂"     # ← change it, then run the cell again
+_GLYPHS = set(ft2font.FT2Font(font_manager.findfont("DejaVu Sans Mono")).get_charmap())
+_CHIPS = ("#dbe8fa", "#fde3d4")                                      # two light colours, one token out of two
+
+
+def sandbox_tokens(label):
+    """(text, number of words, {tokenizer: tokens}) for a prepared sentence (precomputed, works offline) or for
+    MY_TEXT (« ta phrase »), tokenized now; tokens is None when the tokenizers cannot be loaded (no network)."""
+    if label != "ta phrase":
+        row = SANDBOX["texts"][label]
+        return row["text"], row["words"], row["tokens"]
+    tokens = {}
+    for name in SANDBOX["tokenizers"]:
+        try:
+            tok = wbtext.load_tokenizer(name)
+        except wbtext.TokenizerUnavailable:
+            return MY_TEXT, len(MY_TEXT.split()), None
+        tokens[name] = tok.convert_ids_to_tokens(tok(MY_TEXT, add_special_tokens=False)["input_ids"])
+    return MY_TEXT, len(MY_TEXT.split()), tokens
+
+
+def _shown(piece):
+    """The piece as the font can draw it: « □ » for a character missing from DejaVu (an emoji)."""
+    return "".join(c if ord(c) in _GLYPHS else "□" for c in piece)
+
+
+def draw_sandbox(ax, texte="Holmes", euros_par_million=1.0):
+    """The tokens of the three tokenizers, one token out of two in another colour; per tokenizer: the count, the
+    fertility (tokens per word) and the price of a million such texts at `euros_par_million` per million tokens. Laid out
+    in points from the top left corner of the panel, so that it reads the same in a grid and under a slider."""
+    text, words, tokens = sandbox_tokens(texte)
+    fig = ax.figure
+    wrap = fig.get_figwidth() * 72 / len(fig.axes) * 0.9               # the width of one panel, in points
+    height = fig.get_figheight() * 72 * (0.74 if wrap < 300 else 0.85)
+    fs = 6.2 if wrap < 300 else 9.0
+    char, line = fs * 0.61, fs * 1.95                                 # monospace: one character, one line (points)
+    ax.axis("off")
+    y = 0.0
+
+    def put(x, y, s, **kw):
+        ax.annotate(s, xy=(0, 1), xycoords="axes fraction", xytext=(x, -y), textcoords="offset points",
+                    va="top", ha="left", fontsize=fs, annotation_clip=False, **kw)
+
+    per_line = int(wrap // char)
+    put(0, y, _shown(text if len(text) <= per_line else text[:per_line - 1] + "…"), color="#52514e",
+        family="DejaVu Sans Mono")                                     # the sentence, on one line
+    y += line
+    if tokens is None:
+        put(0, y + line, "Hors ligne : les tokenizers ne se chargent pas ;\nchoisis une phrase préparée.")
+        return
+    y += line * 0.4
+    for name, label in SANDBOX["tokenizers"].items():
+        pieces = tokens[name]
+        n = len(pieces)
+        cost = f"{n * euros_par_million:,.2f}".replace(",", " ").replace(".", ",")
+        fert = f"{n / max(words, 1):.2f}".replace(".", ",")
+        if wrap < 300:                                                # a panel of the static grid: one line
+            put(0, y, f"{label} : {n} tokens · {fert}/mot · {cost} €", weight="bold")
+            y += line * 1.05
+        else:
+            put(0, y, f"{label} : {n} tokens", weight="bold")
+            y += line
+            put(0, y, f"{fert} token par mot · {cost} € le million de textes", color="#52514e")
+            y += line * 1.1
+        x = 0.0
+        for i, piece in enumerate(pieces):
+            shown = _shown(piece)
+            w = len(shown) * char + 4
+            if x + w > wrap:
+                x, y = 0.0, y + line * 1.15
+            if y + line > height:
+                put(x, y, "…")
+                break
+            unknown = piece in ("[UNK]", "<unk>")
+            put(x + 2, y, shown, family="DejaVu Sans Mono",
+                bbox=dict(boxstyle="round,pad=0.18", fc=_CHIPS[i % 2], ec="#c62828" if unknown else "none", lw=1.2))
+            x += w + 2.5
+        y += line * 1.45
+
+
+# The price: a million texts at p euros per million tokens cost (tokens of one text) × p euros.
+wbw.explore(draw_sandbox, texte=["Holmes", "Verne", "nombres", "emoji", "accents", "ta phrase"],
+            euros_par_million=[1.0, 0.1, 10.0], vary="texte", grid={"texte": ["Holmes", "Verne", "nombres", "emoji"]},
+            size=(9.0, 5.2))
+plt.show()'''
 
 # --- Part B -----------------------------------------------------------------------------------------------------------
-CHECK_15 = r'''with checked("B2.15"):
+CHECK_15 =r'''with checked("B2.15"):
     T = mylearn.tokenizer
     corpus_15 = {(1, 2, 3): 2, (1, 2): 1, (4, 4, 4): 3, (5,): 7}
     arg_15 = dict(corpus_15)                                     # your function receives a copy

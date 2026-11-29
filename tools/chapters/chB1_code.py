@@ -12,7 +12,9 @@ import warnings
 
 import matplotlib.pyplot as plt
 import numpy as np
-from wb.nbtools import StopCheck, checked, filled, fr, returned, same, verdict
+from wb import widgets as wbw
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, returned, run_pytest_group, same, untouched,
+                        verdict)
 
 try:
     import torch
@@ -232,6 +234,8 @@ EXPERIMENT_12 = r'''with checked("B1.12"):
         names_12, counts_12 = np.unique(imagenet_12, return_counts=True)
         top_12 = np.argsort(-counts_12, kind="stable")[:5]
         share_12 = counts_12[top_12].sum() / len(imagenet_12)
+        if size_12 == 32:
+            acc32_12, share32_12 = acc_12, share_12          # what the predictions are about
         print(f"{size_12:>3} pixels : linear probe {pct(acc_12)} ; {len(names_12)} classes ImageNet différentes prédites "
               f"pour {len(imagenet_12)} images ; les 5 plus fréquentes ({', '.join(RESNET.categories[names_12[k]] for k in top_12)}) "
               f"couvrent {pct(share_12)} des images.")
@@ -1376,6 +1380,7 @@ EXPERIMENT_20 = r'''with checked("B1.20"), torch.random.fork_rng():
         for r_20 in runs_20[size_20]:
             print(f"  {size_20:>4} images par classe, tirage {r_20['seed']} : linear probe {pct(r_20['probe'])}, from scratch "
                   f"{pct(r_20['scratch'])}, écart {fr(100 * (r_20['probe'] - r_20['scratch']), 1)} points")
+    gap1000_now_20 = float(np.mean([100 * (r["probe"] - r["scratch"]) for r in runs_20["1000"]]))
     wb.check("B1.20a", gap10_20)
     wb.check("B1.20b", gap1000_20)'''
 
@@ -1619,6 +1624,36 @@ with checked("B1.21"):
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.show()'''
+
+WIDGET_21 = r"""# 🎛️ Provided manipulation: the three strategies at one training-set size (precomputed at 96 pixels, B1.21)
+STRATEGIES_W = unpack("{CURVES_W}")    # {strategy: {images per class: [mean, std, draws]}}
+
+
+def draw_strategies(ax, images_par_classe=10):
+    k = str(images_par_classe)
+    names = ["from scratch", "linear probe", "fine-tuning complet"]
+    means = [STRATEGIES_W[n][k][0] for n in names]
+    stds = [STRATEGIES_W[n][k][1] for n in names]
+    draws = [STRATEGIES_W[n][k][2] for n in names]
+    colors = [wb.plot.TEXT_MUTED, wb.plot.CATEGORICAL[0], wb.plot.CATEGORICAL[1]]
+    ax.bar(range(3), means, yerr=stds, capsize=4, color=colors, width=0.62)
+    for i, (m, d) in enumerate(zip(means, draws)):
+        ax.text(i, m + 0.035, f"{fr(100 * m, 1)} %\n({d} tirage{'s' if d > 1 else ''})", ha="center", fontsize=8)
+    best = int(np.argmax(means[1:])) + 1
+    ax.annotate("", xy=(best, means[best]), xytext=(0, means[0]),
+                arrowprops=dict(arrowstyle="->", color=wb.plot.TEXT, lw=1.2))
+    ax.text(0.5 * best, 0.97, f"gain du pré-entraînement : +{fr(100 * (means[best] - means[0]), 1)} points",
+            ha="center", va="top", fontsize=8.5)
+    ax.set_xticks(range(3), ["from\nscratch", "linear\nprobe", "fine-tuning\ncomplet"], fontsize=8.5)
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1], ["0", "0,25", "0,5", "0,75", "1"])
+    ax.set_ylabel("accuracy de test")
+    ax.set_title(f"{images_par_classe} images par classe", fontsize=10)
+
+
+wbw.explore(draw_strategies, images_par_classe=[10, 30, 100, 300, 1000],
+            grid={"images_par_classe": [10, 30, 100, 1000]}, sharey=True)
+plt.show()"""
 
 GIVEN_22 = r'''# Fashion-MNIST, the far domain: the same nested, stratified subsets, a fixed test, cached block embeddings
 FM_SIZE = 64 if FAST_MODE else SIZE          # the side of the enlarged clothes for the frozen ResNet-18
@@ -2585,6 +2620,14 @@ CHECK_28 = r'''with checked("B1.28"):
     if result_28 is not None:
         verdict("B1.28", result_28["seconds"] <= LIMIT_28, f"en {result_28['seconds']:.0f} s, sous les {LIMIT_28 / 60:.0f} minutes.",
                 f"{result_28['seconds']:.0f} s : le défi demande au plus {LIMIT_28 / 60:.0f} minutes (entraînement + prédiction du test).")
-        verdict("B1.28", result_28["test"] >= GOAL_28 and result_28["seconds"] <= LIMIT_28,
-                f"défi réussi : {pct(result_28['test'])} sur le test (objectif {pct(GOAL_28, 0)}).",
-                f"pas encore : {pct(result_28['test'])} sur le test, il faut {pct(GOAL_28, 0)} en moins de {LIMIT_28 / 60:.0f} minutes.")'''
+        if result_28["seconds"] <= LIMIT_28:
+            challenge_report("B1.28", "accuracy de test", result_28["test"], GOAL_28, unit="%", digits=1,
+                             see="B1.14, B1.25, B1.26", hints=[
+                (result_28["val"] < GOAL_28, "la validation est elle aussi sous l'objectif : c'est la représentation "
+                                             "qui manque, pas le réglage ; essaie un autre backbone (B1.25, B1.26)"),
+                (result_28["val"] >= GOAL_28, "la validation atteint l'objectif mais pas le test : sur 500 images, "
+                                              "une accuracy de 90 % a ≈ 1,3 point d'écart-type ; ne règle pas sur le test"),
+                "un modèle de fondation gelé sépare mieux CIFAR-10 qu'un ResNet ImageNet (B1.25) ; la résolution "
+                "d'entrée (B1.14) se paie en secondes, mesure-la à froid",
+                f"temps utilisé : {result_28['seconds']:.0f} s sur {LIMIT_28:.0f} : de la marge pour une résolution plus "
+                "grande ou des versions retournées des images"])'''

@@ -46,6 +46,15 @@ RECORD_14 = (
         "C": "regarde la ligne de BERT, colonne des emoji : combien de tokens, et lesquels (la dernière ligne affichée) ? "
              "Relis aussi ce que fait WordPiece d'un mot qu'il ne sait pas découper (§202.5)"})
     + ")")
+# 🔮 B2.14: a wrong prediction prints what the experiment measured (guarded(..., measured=))
+MEASURED_14 = {
+    "costliest_14": ('f\'{cheapest_14} ({fr(per_token_14.loc["gpt2"].min(), 2)} octet par token)\'',
+                     "LETTERS_14[cheapest_14]", 'label="le moins d\'octets par token avec GPT-2"'),
+    "ratio_14": ('counts_14["camembert"]["Verne"] / counts_14["camembert"]["Holmes"]',
+                 'lambda v: "A" if v < 0.9 else ("B" if v <= 1.1 else "C")', 'digits=2, label="rapport de CamemBERT"'),
+    "bert_emoji_14": ('counts_14["bert"]["emoji"]', 'lambda v: "A" if v <= 10 else ("B" if v <= 2000 else "C")',
+                      'label="tokens de BERT pour EMOJI_14"'),
+}
 SOLUTION_14 = (f'costliest_14, ratio_14, bert_emoji_14 = "{P14["costliest"]}", "{P14["ratio"]}", "{P14["bert_emoji"]}"')
 
 RELOAD = C.RELOAD
@@ -144,11 +153,25 @@ L'expérience compte les tokens des quatre textes, tokens spéciaux exclus, avec
 La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont pas écrites ; elle les vérifie à la fin.""",
        given=C.GIVEN_14, todo=C.TODO_14, solution=SOLUTION_14, record=RECORD_14,
        after=[("code", guarded(C.EXPERIMENT_14, ["costliest_14", "ratio_14", "bert_emoji_14"],
-                               "⏳ Ex B2.14 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex B2.14 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured=MEASURED_14)),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Compare les six "
                      "tokenizers texte par texte : lesquels traitent les chiffres un par un (fiche §202.6), et que "
                      "change ce choix pour les nombres ? Sur quel texte les six tokenizers sont-ils le plus "
-                     "inégaux, et pourquoi ?")]),
+                     "inégaux, et pourquoi ?"),
+              ("md", "#### 🎛️ Manipulation : le bac à sable des tokenizers (rien à écrire)\n\n"
+                     "Tes prédictions sont faites : joue maintenant avec trois tokenizers réels. Choisis une phrase "
+                     "(Holmes, Verne, des nombres, des emoji, des accents) ou écris la tienne dans `MY_TEXT`, puis "
+                     "relance la cellule et choisis « ta phrase ». **Regarde** où chaque tokenizer coupe (un token "
+                     "sur deux change de couleur), le nombre de tokens, la fertilité (tokens par mot) et le prix d'un "
+                     "million de textes semblables. Les marques « Ġ », « ## » et « ▁ » sont celles de la fiche "
+                     "(§202.4, §202.5) ; « □ » remplace un caractère que la police ne sait pas dessiner (un emoji), "
+                     "et un cadre rouge signale un token inconnu. Les phrases préparées marchent hors ligne ; la "
+                     "tienne a besoin des tokenizers de B2.13.\n\n"
+                     "Essaie : un mot très long de ta langue, ton prénom, une ligne de code Python, un nombre à "
+                     "virgule, une phrase dans une autre écriture. Dans tes notes : le texte le plus cher que tu as "
+                     "trouvé, et pourquoi."),
+              ("code", C.SANDBOX)]),
 ])
 
 PART_B = Part("B", "Ton BPE : tokenizer.py, puis un tokenizer à réparer et la comparaison à tokenizers",

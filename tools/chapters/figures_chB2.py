@@ -262,7 +262,7 @@ def anim_bpe() -> None:
         ax_w.set_ylim(-len(ANIM_CORPUS) + 0.4, 0.9)
         ax_w.axis("off")
         ax_w.text(0, 0.55, "mot × fréquence", fontsize=9, color=MUTED, va="center")
-        for x0, fc, ec, lw, label in ((3.1, LIGHT, orange, 2.4, "paire choisie"), (6.3, NEW, INK, 0.7, "token créé")):
+        for x0, fc, ec, lw, label in ((4.0, LIGHT, orange, 2.4, "paire choisie"), (7.2, NEW, INK, 0.7, "token créé")):
             ax_w.add_patch(FancyBboxPatch((x0, 0.42), 0.5, 0.26, boxstyle="round,pad=0.01,rounding_size=0.05",
                                           fc=fc, ec=ec, lw=lw))
             ax_w.text(x0 + 0.65, 0.55, label, fontsize=8.6, color=MUTED, va="center")

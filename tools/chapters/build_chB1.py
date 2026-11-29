@@ -6,7 +6,7 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/b1_transfer/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes Q1 to Q11, of the recalls R1 to R3 and of the ✏️ paper exercises
+Part 0 (at the end of the notebook) checks the short answers of the quizzes Q1 to Q11, of the recalls R1 to R3 and of the ✏️ paper exercises
 B1.1 to B1.5 (02_exercices.md). The derivation ∂ B1.6, the estimate 🧮 B1.7, the reflection (🗣️ B1.8, ⚖️ B1.9,
 📄 B1.10) and the interview are corrected with 05_solutions.md. The answers of the ✏️ are computed by hand formulas
 and checked against PyTorch, torchvision and scikit-learn in the context cell of the solutions notebook (no download:
@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (STARS, Paper, badge, check_unique_keys, code, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B1"
 FOLDER = "chapitres/b1_transfer"
@@ -458,7 +458,7 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B1.1 à B1.5)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "**{N_SUBS} réponses courtes à reporter**, une cellule par question. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -480,16 +480,17 @@ NEXT_SESSION: list = []          # every part of the chapter is written (session
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B1.Q1 à B1.Q11, B1.R1 à B1.R3, B1.1 à B1.5 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B1.Q1 à B1.Q11, B1.R1 à B1.R3, B1.1 à B1.5 | vérifier tes réponses courtes | "
+                "🧠 🔁 ✏️ | ★ à ★★ | |")
     rows += [f"| {key} | {ids} | {title} (*prochaine étape de génération*) | | | |" for key, ids, title in NEXT_SESSION]
     if kind == "exercise":
         title = "# B1 · Transfer learning et modèles pré-entraînés — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("Les parties A à D sont les exercices de code ; la partie 0, en fin de notebook, vérifie tes réponses "
+               "courtes aux quiz, aux rappels et aux exercices papier. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
@@ -544,15 +545,27 @@ def footer_cells(kind: str) -> list:
                "3. Sais-tu calculer les probabilités d'un zéro-shot de CLIP, et dire ce que fait l'échelle $s$ ?\n"
                "4. Sais-tu dire ce qu'un modèle dérivé hérite de son modèle de base (licence, biais, limites) ?\n\n"
                "**Pour aller plus loin** : le tutoriel de PyTorch sur le transfer learning et l'article de "
-               "Yosinski et coll. (2014), cités dans la fiche. La suite : le bonus B2, tokenisation et embeddings."
+               "Yosinski et coll. (2014), cités dans la fiche. La suite, dans l'ordre conseillé : le bonus B7 (mettre un "
+               "modèle en production : ton ResNet fine-tuné y sert de point de départ), puis B2 (tokenisation et "
+               "embeddings)."
                + later)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B1.", "**B1.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
     cells += [md("## Outils du notebook\n\nLa cellule suivante importe PyTorch, charge les sous-ensembles de CIFAR-10 "
                  "(`X_TRAIN`, `X_VAL`, `X_TEST`), le ResNet-18 gelé de référence `RESNET` et définit les petits outils des "
                  "parties A et B : `nested`, `reference_embeddings`, `reference_probe`, `pct`… Lis leurs docstrings au "
@@ -563,13 +576,14 @@ def build(kind: str) -> list:
                  "(torchvision et ImageNet, DINOv2, CLIP) : `data/cards/pretrained.md`."), code(chB1_code.TOOLS)]
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "
