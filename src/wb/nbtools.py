@@ -65,6 +65,7 @@ __all__ = [
     "diagnose_steps",
     "revision_check",
     "revision_self",
+    "properties_summary",
     "numeric_grad",
     "relative_error",
     "tests_if_written",
@@ -1175,6 +1176,19 @@ def _fiche_pointer(fiche: str, section: str) -> str:
         title = re.sub(r"^10[01](?:\.\d+)+\s*(?:·\s*)?", "", section).strip()
         return f"fiche {chapter}, " + (f"« {title} »" if title else f"section {section}") + f" ({fiche})"
     return f"fiche ch. {chapter}, §{section} ({fiche})"
+
+
+def properties_summary(questions: str, checked, pending_note: str = "") -> str:
+    """The line of an exam's summary about the properties of the learner's code (checkpoints, part B):
+    « Propriétés du code (CP2.10, CP2.11) : 3 sur 4. », or « pas encore vérifiées » when no property was checked yet
+    (the code is not written, or its check cell was not run), never « 0 sur 0 ». ``checked`` holds one bool per
+    property; ``pending_note`` (« les parties de CP4.9 encore ⏳ ne sont pas comptées ») is added in parentheses."""
+    checked = [bool(ok) for ok in checked]
+    if not checked:
+        return (f"Propriétés du code ({questions}) : pas encore vérifiées (écris le code, puis exécute sa cellule "
+                "de vérification).")
+    note = f" ({pending_note})" if pending_note else ""
+    return f"Propriétés du code ({questions}) : {sum(checked)} sur {len(checked)}{note}."
 
 
 def revision_check(ex_id: str, value, *, fiche: str, section: str, decimals: int | None = None):

@@ -429,6 +429,8 @@ def build(n: int) -> plt.Figure:
 def render(n: int) -> tuple[bytes, bytes]:
     wbplot.set_style()
     plt.rcParams["svg.hashsalt"] = "workbook-poster"
+    plt.rcParams["savefig.bbox"] = None          # the whole A4 page, margins included (wb.plot crops to « tight »)
+    plt.rcParams["savefig.facecolor"] = "white"
     fig = build(n)
     svg, png = io.BytesIO(), io.BytesIO()
     fig.savefig(svg, format="svg", dpi=SVG_IMAGE_DPI, metadata={"Date": None, "Creator": None})

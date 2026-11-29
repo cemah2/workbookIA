@@ -619,14 +619,14 @@ PAPER = [
     Paper("CP3.4", "kNN avant et après standardisation", [
         ("a", "the 3 nearest neighbours on the raw measures (a list)", "neighbours_4(False)[0]",
          r'''mistakes={"la liste va du plus proche au moins proche": neighbours_4(False)[0][::-1]}'''),
-        ("b", "the species predicted on the raw measures", "neighbours_4(False)[1]",
+        ("b", "the species predicted on the raw measures: a string, 'Adélie' or 'Chinstrap'", "neighbours_4(False)[1]",
          r'''mistakes={"relis le vote : quelle espèce a la majorité parmi les trois voisins de a) ?": "Chinstrap"}'''),
         ("c", "[z_mass, z_bill] of Q, 3 decimals", "((Q_4 - MEAN_4) / STD_4).tolist()",
          r'''decimals=3, mistakes={"un z-score retire la moyenne PUIS divise par l'écart-type : (x − μ)/σ": ((MEAN_4 - Q_4) / STD_4).tolist()}'''),
         ("d", "the 3 nearest neighbours after standardization (a list)", "neighbours_4(True)[0]",
          r'''mistakes={"la liste va du plus proche au moins proche": neighbours_4(True)[0][::-1],
                      "ce sont encore les voisins des mesures brutes : standardise aussi les cinq manchots d'entraînement, avec les mêmes statistiques": neighbours_4(False)[0]}'''),
-        ("e", "the species predicted after standardization", "neighbours_4(True)[1]",
+        ("e", "the species predicted after standardization: a string, 'Adélie' or 'Chinstrap'", "neighbours_4(True)[1]",
          r'''mistakes={"relis le vote : quelle espèce a la majorité parmi les trois voisins de d) ?": "Adélie"}'''),
     ]),
     Paper("CP3.5", "AdaBoost et gradient boosting", [
@@ -746,6 +746,8 @@ def natural(sub_id):
     return int(number), letter
 
 
+from wb.nbtools import properties_summary
+
 if exam_over():
     done = {k: r for k, r in RESULTS.items() if r.status != "pending"}
     right = sorted((k for k, r in done.items() if r), key=natural)
@@ -755,7 +757,7 @@ if exam_over():
     if wrong:
         print("À revoir avec le corrigé :", ", ".join(wrong))
     checked = [ok for props in PROPERTIES.values() for _, ok in props]
-    print(f"Propriétés du code (CP3.6, CP3.7) : {sum(checked)} sur {len(checked)}.")
+    print(properties_summary("CP3.6, CP3.7", checked))
     print("Note ensuite ta copie avec le barème de 03_examen_corrige.md : il donne aussi les points des démarches, "
           "des justifications et des questions rédigées, que cette vérification ne voit pas.")'''
 

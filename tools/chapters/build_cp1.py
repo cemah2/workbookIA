@@ -503,6 +503,8 @@ def natural(sub_id):
     return int(number), letter
 
 
+from wb.nbtools import properties_summary
+
 if exam_over():
     done = {k: r for k, r in RESULTS.items() if r.status != "pending"}
     right = sorted((k for k, r in done.items() if r), key=natural)
@@ -512,7 +514,7 @@ if exam_over():
     if wrong:
         print("À revoir avec le corrigé :", ", ".join(wrong))
     checked = [ok for props in PROPERTIES.values() for _, ok in props]
-    print(f"Propriétés du code (CP1.3, CP1.5) : {sum(checked)} sur {len(checked)}.")
+    print(properties_summary("CP1.3, CP1.5", checked))
     print("Note ensuite ta copie avec le barème de 03_examen_corrige.md : il donne aussi les points des démarches, "
           "des justifications et des questions rédigées, que cette vérification ne voit pas.")'''
 

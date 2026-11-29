@@ -132,10 +132,10 @@ Cinq manchots d'entraînement, décrits par leur masse et la longueur de leur be
 Un manchot nouveau, $Q$ : masse 3 800 g, bec 46 mm. On le classe par un kNN à $k = 3$ voisins, distance euclidienne, vote à la majorité.
 
 a) Sur les mesures brutes, les numéros des trois plus proches voisins de $Q$, du plus proche au moins proche (une liste, par exemple `[5, 4, 3]` pour $P_5$, $P_4$, $P_3$). **[0,3]**
-b) L'espèce prédite sur les mesures brutes. **[0,2]**
+b) L'espèce prédite sur les mesures brutes (dans le notebook, une chaîne : `'Adélie'` ou `'Chinstrap'`). **[0,2]**
 c) On standardise maintenant les deux mesures. Les statistiques d'entraînement sont : masse, moyenne 4 210 g et écart-type 220 g ; bec, moyenne 45 mm et écart-type 4 mm. Les z-scores de $Q$, $[z_{\text{masse}}, z_{\text{bec}}]$ (3 décimales). **[0,3]**
 d) Après standardisation, les numéros des trois plus proches voisins de $Q$, du plus proche au moins proche. **[0,3]**
-e) L'espèce prédite après standardisation. **[0,2]**
+e) L'espèce prédite après standardisation (une chaîne, comme en b). **[0,2]**
 f) Pourquoi la standardisation change-t-elle la réponse ? Avec quelles statistiques standardise-t-on $Q$, et pourquoi pas les siennes ? **[0,2]**
 
 ### CP3.5 — Une itération d'AdaBoost et une de gradient boosting ✏️ ★★ ⏱️ 13 min · 2 points
