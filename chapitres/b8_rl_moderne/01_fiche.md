@@ -10,7 +10,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `deep_rl.py` (nouveau, NumPy) : `compute_gae` et `explained_variance` (B8.18), `clipped_surrogate` (B8.19), `bradley_terry_loss` et `dpo_loss` (B8.25) ; `rl.py` du ch. 26 sert tel quel (`ReplayBuffer`, `returns_to_go`, `evaluate_policy`). Les agents (DQN, REINFORCE, PPO) s'écrivent en PyTorch dans le notebook |
 
-**Dans l'ordre 2026** : ce chapitre vient juste après le ch. 26 (le Q-learning tabulaire, dont il remplace la table par un réseau) et après B4 (les modèles de langue, que son §208.7 aligne) ; il prépare la partie A du ch. 28 (les *hooks*, ≈ 2 h), puis B6 (l'éthique, où reviennent les annotateurs et la flagornerie du RLHF) et la synthèse du checkpoint CP6.
+**Dans l'ordre 2026** : ce chapitre vient juste après le ch. 26 (le Q-learning tabulaire, dont il remplace la table par un réseau) et après B4 (les modèles de langue, que son §208.7 aligne) ; viennent ensuite le ch. 28 (B6 n'en demande que la partie A, les *hooks*, ≈ 2 h), puis B6, qu'il prépare (l'éthique, où reviennent les annotateurs et la flagornerie du RLHF), et la synthèse du checkpoint CP6.
 
 ## Feuille de route
 
