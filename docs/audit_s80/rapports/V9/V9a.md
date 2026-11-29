@@ -23,7 +23,7 @@
 
 ## Vérifications
 
-`build_revision.py N --check` (N = 1..6), `build_answers.py --check`, `mermaid_png.py --check`, `syllabus.py check` et `build`, `pytest tests/infra` (voir la dernière ligne ci-dessous). Notebooks exécutés : `06_revision_solutions` de CP1 et CP2, `03_examen_solutions` de CP1 à CP4 (`--inplace`), puis `build_answers.py` dessus ; « Tout exécuter » à vide de `02_examen_notebook` (CP1-CP4) et `06_revision` (CP1, CP2).
+`build_revision.py N --check` (N = 1..6), `build_answers.py --check`, `mermaid_png.py --check`, `syllabus.py check` et `build`, `build_index.py --check`, `export_flashcards.py --check`, `pytest tests/infra` : **1403 passed, 16 skipped** (un premier passage a trouvé « jeux de données » dans un titre du film de CP2 → « datasets », §5). Notebooks exécutés : `06_revision_solutions` de CP1 et CP2, `03_examen_solutions` de CP1 à CP4 (`--inplace`), puis `build_answers.py` dessus ; « Tout exécuter » à vide de `02_examen_notebook` (CP1-CP4) et `06_revision` (CP1, CP2).
 
 ## Écarts pour PROGRESS
 
