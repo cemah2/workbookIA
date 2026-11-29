@@ -51,7 +51,8 @@
 ## Vérifications
 - `python tools/syllabus.py check` : 0 problème.
 - `pytest` sur les tests infra touchés (terminology, mermaid_png, wb_exams, repo_structure, mistakes_keys, export_flashcards) : 170 tests verts ; la passe complète de `tests/infra` est en fin de rapport.
-- `run_all_notebooks.py` : les solutions CP6 `--inplace` sont OK ; l'examen CP6 passe à vide ; MP6 voir plus bas.
+- `run_all_notebooks.py` : solutions CP6 `--inplace` (5,4 s) ; examen CP6 à vide (3,4 s) ; solution MP6 `--inplace` (211 s, pic ≈ 2,0 Go ; `results_rapide.json` ne change que par les secondes) ; kit MP6 à vide sur une copie (3,7 s, la cellule DDPM affiche ℹ️). Copie de la solution avec `WITH_DDPM = True` (hors dépôt) : 361 s au total, la cellule DDPM 144 s (1 252 pas d'entraînement en 96 s, 48 s pour échantillonner 2 000 images), distance de Fréchet 116,9 (DCGAN 127,0, VAE 220,6), 0 % de quasi-copies, pic ≈ 2,3 Go ; ces chiffres sont repris comme repère dans le cahier des charges.
+- `pytest tests/infra` complet : 1 336 tests verts, 7 en échec, **aucun de mon périmètre** : 6 portent sur les documents générés (SYLLABUS, PARCOURS, tableau de bord, index, tables et figures du README), qu'il faut régénérer par `syllabus.py build` (V8a) ; le 7ᵉ, `test_answers_json_is_valid_and_up_to_date`, vient de `chapitres/b1_transfer/05_solutions.ipynb` cellule 8 (taguée `answer` sans sortie : un autre agent est en train de le travailler). `build_answers.py --check` passait juste avant, CP6 compris.
 
 ## Choix
 - Les ID restent stables : CP6.5 change de contenu, sur le précédent de CP2.9 et CP6.8 ; CP6.14 est ajouté en fin de liste (il vient donc après le rappel CP6.13 dans le sujet).
