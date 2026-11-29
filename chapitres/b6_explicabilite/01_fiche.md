@@ -52,12 +52,12 @@ Tous les parcours lisent la fiche en entier : ses onze sections sont marquées �
 ## Objectifs d'apprentissage
 
 À la fin de ce chapitre, tu sais :
-1. **Choisir** une méthode d'explication selon la question posée : globale ou locale, modèle tabulaire ou réseau, interprétable par construction ou expliqué après coup.
-2. **Calculer** des valeurs de Shapley exactes en énumérant les coalitions, les **relier** à SHAP et **interpréter** les graphiques waterfall, beeswarm et de dépendance.
+1. **Choisir** une méthode d'explication selon la question : globale ou locale, tabulaire ou réseau.
+2. **Calculer** des valeurs de Shapley exactes, les **relier** à SHAP et **lire** waterfall, beeswarm et dépendance.
 3. **Produire** et **critiquer** des cartes d'attribution (gradients intégrés, Grad-CAM) et leur appliquer un **test de santé**.
-4. **Mesurer** l'équité d'un classifieur groupe par groupe, avec des intervalles de confiance, et **expliquer** pourquoi tous les critères ne peuvent pas être satisfaits à la fois.
-5. **Tester** des stratégies d'atténuation des biais et **chiffrer** leur coût.
-6. **Rédiger** une fiche modèle qui documente explicabilité, équité, limites et usage prévu, et **situer** un projet face au RGPD et à l'AI Act.
+4. **Mesurer** l'équité d'un classifieur groupe par groupe, avec des intervalles, et **expliquer** pourquoi tous les critères ne tiennent pas ensemble.
+5. **Tester** des corrections et **chiffrer** leur coût.
+6. **Rédiger** une fiche modèle (explicabilité, équité, limites, usage prévu) et **situer** un projet face au RGPD et à l'AI Act.
 
 > 🎯 **Où tu vas t'en servir**
 > - **Mini-projet :** le projet final demande des attributions adaptées à ton modèle et un audit par sous-groupe (PF.9), puis une fiche modèle (PF.12) : ta fiche de 🛠️ B6.28 en est le modèle, et ta `group_rates` (🔨 B6.23) l'outil de l'audit.
@@ -110,7 +110,7 @@ Un modèle est **interprétable par construction** (*interpretable by design*) q
 
 Une **explication post hoc** (ch. 13) s'applique à un modèle déjà entraîné, souvent une boîte noire (une forêt, un gradient boosting, un réseau) : elle **approche** son comportement sans en être la règle. Elle est **agnostique** (elle n'interroge le modèle que par ses prédictions : permutation, dépendance partielle, KernelSHAP) ou **spécifique** à une famille (TreeSHAP lit les arbres, Grad-CAM les couches d'un CNN).
 
-C. Rudin (2019) défend une position forte : pour une décision à fort enjeu, préférer un modèle interprétable par construction, car l'écart d'accuracy avec une boîte noire est souvent faible sur des données tabulaires, et une explication post hoc peut être infidèle au modèle. Bon réflexe de projet : **essaie d'abord le modèle simple** et mesure ce qu'apporte la boîte noire (💼 E1).
+C. Rudin (2019) défend, pour une décision à fort enjeu, un modèle interprétable par construction : sur des données tabulaires, l'écart d'accuracy avec une boîte noire est souvent faible. Bon réflexe : **essaie d'abord le modèle simple** et mesure ce qu'apporte la boîte noire (💼 E1).
 
 ### Global ou local
 
@@ -133,7 +133,7 @@ Une explication **globale** (*global explanation*) décrit le modèle entier («
 | où le réseau regarde-t-il dans cette image ? | locale | saillance, gradients intégrés (206.5), Grad-CAM (206.6) |
 | le modèle traite-t-il les groupes de la même façon ? | globale, par groupe | indicateurs d'équité (206.9) |
 
-> 🕰️ **Mise à jour (2026) — l'explicabilité post hoc** — **En 2018 :** on opposait une explication *complète* (montrer tous les calculs) à une explication *satisfaisante* (nommer les facteurs décisifs et dire pourquoi ils sont légitimes), sans outil standard. · **Aujourd'hui :** `sklearn.inspection` (permutation, dépendance partielle, ICE), la bibliothèque **shap**, les gradients intégrés et Grad-CAM sont standardisés ; pour les grands modèles de langue, l'**interprétabilité mécaniste** cherche les « features » internes d'un réseau. · **Faut-il quand même l'apprendre ?** Oui : la distinction complète/satisfaisante reste la bonne question, et ces outils sont ceux qu'on attend d'un data scientist. · *Source :* [scikit-learn 1.6, `sklearn.inspection`](https://scikit-learn.org/1.6/inspection.html).
+> 🕰️ **Mise à jour (2026) — l'explicabilité post hoc** — **En 2018 :** on opposait une explication *complète* (tous les calculs) à une explication *satisfaisante* (les facteurs décisifs, et pourquoi ils sont légitimes), sans outil standard. · **Aujourd'hui :** `sklearn.inspection`, shap, gradients intégrés et Grad-CAM sont standardisés ; pour les grands modèles de langue, l'**interprétabilité mécaniste** cherche les « features » internes d'un réseau. · **Faut-il quand même l'apprendre ?** Oui : complète ou satisfaisante reste la bonne question. · *Source :* [scikit-learn 1.6, `sklearn.inspection`](https://scikit-learn.org/1.6/inspection.html).
 
 <details>
 <summary>Détails et sources : l'interprétabilité mécaniste</summary>
@@ -181,7 +181,7 @@ où $\mathbf{x}_{i,\bar{j}}$ désigne les autres features de l'exemple $i$. Pour
 
 La moyenne peut cacher l'essentiel. A. Goldstein et coll. (2015) tracent **une courbe par exemple**, $v \mapsto f(v, \mathbf{x}_{i,\bar{j}})$ : ce sont les courbes **ICE** (*individual conditional expectation*), dont la dépendance partielle est la moyenne. Si elles ont toutes la même forme, la moyenne les résume ; si elles se croisent, la feature **interagit** avec une autre, et la moyenne ment.
 
-Leur exemple, que la figure reprend : $y = 0{,}2\,x_1 - 5\,x_2 + 10\,x_2\,\mathbb{1}[x_3 \ge 0] + \text{bruit}$, avec trois features uniformes sur $[-1, 1]$. Quand $x_3 \ge 0$, la prédiction **monte** avec $x_2$ (pente $+5$) ; sinon elle **descend** (pente $-5$). En moyenne, les deux s'annulent : la dépendance partielle de $x_2$ reste bien plus plate que chacune des courbes ICE, comme si $x_2$ ne servait à rien, alors que c'est l'une des deux features les plus importantes par permutation.
+Leur exemple : $y = 0{,}2\,x_1 - 5\,x_2 + 10\,x_2\,\mathbb{1}[x_3 \ge 0] + \text{bruit}$, trois features uniformes sur $[-1, 1]$. Quand $x_3 \ge 0$, la prédiction **monte** avec $x_2$ (pente $+5$), sinon elle **descend** : en moyenne, les deux s'annulent, et la dépendance partielle de $x_2$ paraît plate, alors que $x_2$ est l'une des deux features les plus importantes par permutation.
 
 ![Courbes ICE de x₂ : les bleues (x₃ ≥ 0) montent, les orange (x₃ < 0) descendent ; la dépendance partielle, en noir, reste presque plate](figures/pdp_ice.png)
 
@@ -225,7 +225,7 @@ Sur California (📦 B6.12), tu compares les coefficients d'une régression, l'i
 
 L. Shapley (1953) : $M$ joueurs coopèrent et produisent un gain ; comment le partager **équitablement** ? Un **jeu coopératif** (*cooperative game*) se donne par une **fonction de valeur** (*value function*) $v$ qui associe à chaque **coalition** $S$ (un sous-ensemble de joueurs) ce qu'elle gagnerait seule ; $v(F)$ est le gain de tous, $F = \{1, \dots, M\}$.
 
-On fait entrer les joueurs **un par un** et l'on crédite chacun de sa **contribution marginale** $v(S \cup \{i\}) - v(S)$, où $S$ est le groupe déjà présent. Elle dépend de l'ordre d'arrivée.
+On fait entrer les joueurs **un par un** et l'on crédite chacun de sa **contribution marginale** $v(S \cup \{i\}) - v(S)$, $S$ le groupe déjà présent ; elle dépend de l'ordre d'arrivée.
 
 > ✋ **Arrête-toi — qui arrive en premier ?** — Trois features expliquent un score d'accord. « revenu » apporte +0,15 quand il arrive le premier, +0,27 quand il arrive le dernier (les deux autres ont déjà bougé le score). Quelle part lui donner, sans favoriser aucun ordre ?
 > Écris ta réponse avant de lire la suite.
@@ -285,7 +285,7 @@ Prends un score $f(\mathbf{x}) = 2x_1 + x_1 x_2$, un exemple $\mathbf{x} = (3, 2
 - $v(\{2\}) = \frac{1}{2}\big[f(1, 2) + f(1, 2)\big] = 4$ ;
 - $v(\{1, 2\}) = f(3, 2) = 12$.
 
-Avec $M = 2$, les deux poids valent $\frac{0!\,1!}{2!} = \frac{1!\,0!}{2!} = \frac{1}{2}$ : chaque feature reçoit la moyenne de son apport quand elle arrive la première et quand elle arrive la seconde.
+Avec $M = 2$, les deux poids valent $\frac{1}{2}$ : chaque feature reçoit la moyenne de son apport quand elle arrive la première et la seconde.
 
 $$\phi_1 = \tfrac{1}{2}\big[(9 - 3) + (12 - 4)\big] = 7, \qquad \phi_2 = \tfrac{1}{2}\big[(4 - 3) + (12 - 9)\big] = 2.$$
 
@@ -314,15 +314,6 @@ print(f(X_S).mean())                                             # 9.0 = v({1})
 </details>
 
 ### Le cas linéaire
-
-> ✋ **Arrête-toi — un modèle linéaire** — $f(\mathbf{x}) = 3x_1 - x_2$, un fond dont la moyenne vaut $(1, 4)$, un exemple $\mathbf{x} = (2, 4)$. Devine $\phi_1$ et $\phi_2$ sans énumérer de coalition.
-> Écris ta réponse avant de lire la suite.
->
-> <details><summary>Réponse</summary>
->
-> $\phi_1 = 3 \times (2 - 1) = 3$ et $\phi_2 = -1 \times (4 - 4) = 0$ : $x_2$ est au niveau moyen du fond. La somme 3 vaut bien $f(\mathbf{x}) - f(\text{moyenne}) = 2 - (-1)$.
->
-> </details>
 
 Pour un modèle linéaire $f(\mathbf{x}) = w_0 + \sum_j w_j x_j$, $v(S)$ se calcule terme par terme, et l'apport de $i$ ne dépend plus de $S$. Résultat (∂ B6.2, à démontrer) :
 
@@ -396,7 +387,16 @@ Les données : $10\sin(\pi x_1 x_2) + 20(x_3 - 0{,}5)^2 + 10 x_4 + 5 x_5$ plus d
 
 ### Les trois graphiques à connaître
 
-- Le **waterfall** (*graphique en cascade*), `shap.plots.waterfall(sv[0])`, explique **une** prédiction : de la valeur de base en bas à $f(\mathbf{x})$ en haut, une barre par feature (rouge si elle fait monter la prédiction, bleue si elle la fait baisser), la plus grande d'abord. C'est l'explication à montrer à un client (🗣️ B6.8).
+> ✋ **Arrête-toi — un point du beeswarm** — Sur la ligne « revenu » d'un beeswarm, un point **rouge** très à **droite**. Que dit-il de cet exemple ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Son revenu est élevé (rouge : grande valeur de la feature) et pousse sa prédiction nettement vers le haut (valeur SHAP positive et grande).
+>
+> </details>
+
+- Le **waterfall** (*cascade*), `shap.plots.waterfall(sv[0])`, explique **une** prédiction : de la valeur de base en bas à $f(\mathbf{x})$ en haut, une barre par feature (rouge si elle fait monter la prédiction, bleue sinon), la plus grande d'abord ; c'est l'explication à montrer à un client (🗣️ B6.8).
 - Le **beeswarm** (*essaim d'abeilles*), `shap.plots.beeswarm(sv)`, résume **beaucoup** de prédictions : une ligne par feature, un point par exemple placé à sa valeur SHAP, coloré selon la valeur de la feature (bleu petite, rouge grande) ; les features sont triées par **moyenne des $\lvert\phi_i\rvert$**, une importance globale tirée des explications locales.
 - Le **graphique de dépendance** (*dependence plot*), `shap.plots.scatter(sv[:, "x4"], color=sv)` : la valeur de la feature en abscisse, sa valeur SHAP en ordonnée, colorée par la feature qui interagit le plus avec elle. Une dispersion verticale à valeur égale révèle une interaction, comme les courbes ICE.
 
@@ -404,7 +404,7 @@ Les données : $10\sin(\pi x_1 x_2) + 20(x_3 - 0{,}5)^2 + 10 x_4 + 5 x_5$ plus d
 
 Le Shapley interventionnel évalue le modèle sur des combinaisons $(\mathbf{x}_S, \mathbf{b}_{\bar S})$ qui peuvent ne jamais exister : avec des features corrélées, le modèle est interrogé hors de ses données, comme avec la permutation. Deux philosophies s'opposent (H. Chen et coll., 2020, « *True to the model or true to the data?* »). L'**interventionnel** est **fidèle au modèle** : si deux features presque identiques entrent dans un modèle linéaire avec les coefficients 3 et 0, la seconde reçoit $\phi = 0$, car le modèle ne la lit pas. L'**observationnel** (ou conditionnel) tire les features absentes sachant celles de $S$ : **fidèle aux données**, il partage l'effet entre les deux copies, au risque de créditer une feature que le modèle ignore.
 
-Conséquence pratique : entre features corrélées, la répartition dépend de **comment le modèle les a départagées** (une graine, l'ordre des colonnes, la régularisation) ; la **somme** de leurs valeurs est stable, leur **partage** non (🧠 Q6). Ce que fait un gradient boosting de California quand on lui ajoute une copie d'une feature, c'est 🔬 B6.16.
+Conséquence pratique : entre features corrélées, la répartition dépend de **comment le modèle les a départagées** (une graine, l'ordre des colonnes) ; la **somme** de leurs valeurs est stable, leur **partage** non (🧠 Q6, 🔬 B6.16).
 
 ### Deux autres explications locales : substitut et contrefactuel
 
@@ -412,7 +412,7 @@ Conséquence pratique : entre features corrélées, la répartition dépend de *
 
 Une **explication contrefactuelle** (ch. 20 ; S. Wachter et coll., 2017) répond à « qu'aurait-il fallu changer pour obtenir une autre décision ? » : le point $\mathbf{x}'$ le plus **proche** de $\mathbf{x}$ dont la prédiction franchit le seuil (« avec 2 300 € de revenu au lieu de 2 000 €, le prêt aurait été accordé »). C'est l'explication la plus utile à une personne (206.11). Limites : il en existe souvent **plusieurs**, la distance doit refléter ce qui est réaliste (on ne rajeunit pas), et le contrefactuel décrit le modèle, pas ce qui ferait vraiment rembourser.
 
-> 🕰️ **Mise à jour (2026) — la bibliothèque shap** — **En 2018 :** shap venait de paraître (2017) et ne comptait que quelques explainers. · **Aujourd'hui :** maintenue par une communauté (licence MIT) ; la **0.54.1** (octobre 2026), celle de Colab et du workbook, a réécrit ses liaisons natives (0.52), n'exige plus numba (0.53) et déplace le GPU dans `shap-cuda`. L'API de ce chapitre (`Explainer`, `TreeExplainer`, `explainers.Exact`, `maskers.Independent`, `shap.plots`) n'a pas changé. · **Faut-il quand même l'apprendre ?** Oui, c'est l'outil standard du tabulaire ; mais après le calcul exact, pour savoir ce qu'il approche. · *Source :* [notes de version de shap](https://shap.readthedocs.io/en/latest/release_notes.html).
+> 🕰️ **Mise à jour (2026) — la bibliothèque shap** — **En 2018 :** shap venait de paraître (2017). · **Aujourd'hui :** maintenue par une communauté (licence MIT), en version 0.54.1 sur Colab et dans le workbook ; l'API de ce chapitre (`Explainer`, `TreeExplainer`, `explainers.Exact`, `maskers.Independent`, `shap.plots`) n'a pas changé. · **Faut-il quand même l'apprendre ?** Oui, c'est l'outil standard du tabulaire ; mais après le calcul exact, pour savoir ce qu'il approche. · *Source :* [notes de version de shap](https://shap.readthedocs.io/en/latest/release_notes.html).
 
 <details>
 <summary>Détails et sources : les versions de shap</summary>
@@ -458,7 +458,7 @@ Les **gradients intégrés** (*integrated gradients*, IG) font de cette aire l'a
 
 $$\operatorname{IG}_i(\mathbf{x}) = (x_i - x'_i)\int_0^1 \frac{\partial f}{\partial x_i}\big(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}')\big)\, d\alpha .$$
 
-Leur propriété clé, la **complétude** (*completeness*), vient du théorème fondamental de l'analyse (l'intégrale de la dérivée d'une fonction entre 0 et 1 est sa variation entre 0 et 1) appliqué au chemin, avec la règle de la chaîne (0B) : la dérivée de $\alpha \mapsto f(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}'))$ est $\sum_i (x_i - x'_i)\,\partial f/\partial x_i$, donc
+Leur propriété clé, la **complétude** (*completeness*), vient du théorème fondamental de l'analyse appliqué au chemin, avec la règle de la chaîne (0B) : la dérivée de $\alpha \mapsto f(\mathbf{x}' + \alpha(\mathbf{x} - \mathbf{x}'))$ est $\sum_i (x_i - x'_i)\,\partial f/\partial x_i$, donc
 
 $$\sum_{i=1}^{M} \operatorname{IG}_i(\mathbf{x}) = f(\mathbf{x}) - f(\mathbf{x}').$$
 
@@ -552,7 +552,9 @@ Plus on avance, plus les canaux portent des notions liées aux classes ; mais ap
 
 Une couche de trois canaux de 2 × 2, ses activations et les gradients du score de la classe :
 
-$$A^1 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix} 0 & 3 \\ 1 & 0 \end{pmatrix},\quad A^3 = \begin{pmatrix} 2 & 2 \\ 0 & 1 \end{pmatrix};\qquad \frac{\partial y^k}{\partial A^1} = \begin{pmatrix} 0{,}5 & 0{,}5 \\ 0{,}5 & 0{,}5 \end{pmatrix},\quad \frac{\partial y^k}{\partial A^2} = \begin{pmatrix} -1 & -1 \\ 0 & -2 \end{pmatrix},\quad \frac{\partial y^k}{\partial A^3} = \begin{pmatrix} 0{,}5 & 0{,}5 \\ 0{,}5 & 0{,}5 \end{pmatrix}.$$
+$$A^1 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix},\quad A^2 = \begin{pmatrix} 0 & 3 \\ 1 & 0 \end{pmatrix},\quad A^3 = \begin{pmatrix} 2 & 2 \\ 0 & 1 \end{pmatrix};\qquad \frac{\partial y^k}{\partial A^2} = \begin{pmatrix} -1 & -1 \\ 0 & -2 \end{pmatrix},$$
+
+et des gradients tous égaux à 0,5 sur $A^1$ et sur $A^3$.
 
 Les poids sont les moyennes des gradients : $\alpha_1 = 0{,}5$, $\alpha_2 = -4/4 = -1$, $\alpha_3 = 0{,}5$. La somme $0{,}5\,A^1 - A^2 + 0{,}5\,A^3$ vaut $\begin{pmatrix} 1{,}5 & -2 \\ 0 & 1 \end{pmatrix}$ ; le ReLU met $-2$ à 0. Ta `grad_cam` (🔨 B6.18) divise ensuite chaque carte par sa plus grande valeur absolue : $\begin{pmatrix} 1 & 0 \\ 0 & 0{,}67 \end{pmatrix}$ ; une carte nulle reste nulle. Le canal 2 « vote contre » la classe : là où il s'active, la carte s'éteint. En NumPy : `cam = np.maximum(np.tensordot(G.mean(axis=(1, 2)), A, axes=1), 0)` pour des tableaux `(C, H, W)`.
 
@@ -594,12 +596,12 @@ Quatre détails. **La classe** : `target` est la classe à expliquer, pas forcé
 
 Ta `grad_cam` ne fait que la combinaison, en NumPy, sur les tableaux `(N, C, H, W)` extraits par les hooks ; avec `normalize=True`, multiplier tous les gradients par un même nombre positif ne la change pas. **Guided Grad-CAM**, du même article, multiplie la carte agrandie par une carte de « guided backpropagation » pour gagner en finesse (206.7).
 
-> 🕰️ **Mise à jour (2026) — les bibliothèques d'attribution et d'équité** — **En 2018 :** chacun recodait ses cartes et ses indicateurs. · **Aujourd'hui :** **captum** (0.9.0) pour les gradients intégrés et des dizaines d'autres méthodes, **pytorch-grad-cam** (1.5.7), **fairlearn** (0.15.0) pour les indicateurs et les corrections ; aucune n'est installée sur Colab ni dans le workbook : tes hooks et ta `explain.py` les remplacent. Deux écarts à connaître : le `riemann_trapezoid` de captum vaut ton trapèze **multiplié par $n/(n+1)$**, et fairlearn rend un nombre là où ta `equalized_odds_difference` refuse un groupe sans positif. · **Faut-il quand même l'apprendre ?** Oui : tu sauras vérifier ce qu'elles rendent. · *Source :* [captum 0.9.0](https://github.com/meta-pytorch/captum/releases/tag/v0.9.0).
+> 🕰️ **Mise à jour (2026) — les bibliothèques d'attribution et d'équité** — **En 2018 :** chacun recodait ses cartes et ses indicateurs. · **Aujourd'hui :** **captum** (gradients intégrés et bien d'autres), **pytorch-grad-cam** et **fairlearn** (indicateurs et corrections) font référence ; aucune n'est installée ici : tes hooks et ta `explain.py` les remplacent. Attention : le `riemann_trapezoid` de captum vaut ton trapèze **multiplié par $n/(n+1)$**. · **Faut-il quand même l'apprendre ?** Oui : tu sauras vérifier ce qu'elles rendent. · *Source :* [captum 0.9.0](https://github.com/meta-pytorch/captum/releases/tag/v0.9.0).
 
 <details>
 <summary>Détails et sources : captum, pytorch-grad-cam, fairlearn, AIF360</summary>
 
-**captum** (organisation `meta-pytorch` ; 0.9.0, avril 2026, qui retire Captum Insights) ; **pytorch-grad-cam** (paquet `grad-cam` 1.5.7, août 2026) ; **fairlearn** (0.15.0, octobre 2026 : `MetricFrame`, `equalized_odds_difference` avec `agg="worst_case"` par défaut, `ThresholdOptimizer`, `ExponentiatedGradient`) ; **AIF360** d'IBM (0.6.1, avril 2024, aucune version depuis). Écarts relevés avec captum 0.9.0 et fairlearn 0.15.0 installés à part : le `n_steps` de captum compte des **points**, et son `riemann_trapezoid` à $n + 1$ points vaut le trapèze de ta docstring multiplié par $n/(n+1)$, parce que ses poids somment à moins de 1 (la note de la docstring, qui les dit égaux, est inexacte) ; fairlearn rend un nombre pour un groupe sans positif ou sans négatif, là où ta `equalized_odds_difference` lève une `ValueError`. *Sources :* [grad-cam sur PyPI](https://pypi.org/project/grad-cam/1.5.7/) ; [fairlearn 0.15, `equalized_odds_difference`](https://fairlearn.org/v0.15/api_reference/generated/fairlearn.metrics.equalized_odds_difference.html) ; [fairlearn 0.15.0 sur PyPI](https://pypi.org/project/fairlearn/0.15.0/) ; [AIF360 sur PyPI](https://pypi.org/project/aif360/0.6.1/) ; [googlecolab/backend-info, `pip-freeze.txt`](https://github.com/googlecolab/backend-info/blob/fecf4f8/pip-freeze.txt) (image du 2 novembre 2026).
+**captum** (organisation `meta-pytorch` ; 0.9.0, avril 2026, qui retire Captum Insights) ; **pytorch-grad-cam** (paquet `grad-cam` 1.5.7, août 2026) ; **fairlearn** (0.15.0, octobre 2026 : `MetricFrame`, `equalized_odds_difference` avec `agg="worst_case"` par défaut, `ThresholdOptimizer`, `ExponentiatedGradient`) ; **AIF360** d'IBM (0.6.1, avril 2024, aucune version depuis). Écarts relevés avec captum 0.9.0 et fairlearn 0.15.0 installés à part : le `n_steps` de captum compte des **points**, et son `riemann_trapezoid` à $n + 1$ points vaut le trapèze de ta docstring multiplié par $n/(n+1)$, parce que ses poids somment à moins de 1 (la note de la docstring, qui les dit égaux, est inexacte) ; fairlearn rend un nombre pour un groupe sans positif ou sans négatif, là où ta `equalized_odds_difference` lève une `ValueError`. Aucune de ces bibliothèques n'est installée sur Colab (image du 2 novembre 2026) ni dans le workbook. *Sources :* [grad-cam sur PyPI](https://pypi.org/project/grad-cam/1.5.7/) ; [fairlearn 0.15, `equalized_odds_difference`](https://fairlearn.org/v0.15/api_reference/generated/fairlearn.metrics.equalized_odds_difference.html) ; [fairlearn 0.15.0 sur PyPI](https://pypi.org/project/fairlearn/0.15.0/) ; [AIF360 sur PyPI](https://pypi.org/project/aif360/0.6.1/) ; [googlecolab/backend-info, `pip-freeze.txt`](https://github.com/googlecolab/backend-info/blob/fecf4f8/pip-freeze.txt) (image du 2 novembre 2026).
 
 </details>
 
@@ -623,7 +625,7 @@ Ce que **prouve** un test de santé réussi est limité (🧠 Q9) : la méthode 
 
 ### L'instabilité et la manipulation
 
-Une explication se manipule : des perturbations invisibles, à la manière de FGSM, gardent la classe mais **déplacent** la carte, et un modèle peut discriminer tout en répondant de façon anodine aux points artificiels de LIME et KernelSHAP. Une explication fournie par celui qui a intérêt à ce qu'elle soit belle ne vaut pas audit.
+Une explication se manipule : des perturbations invisibles **déplacent** une carte sans changer la classe, et un modèle peut discriminer tout en répondant de façon anodine aux points artificiels de KernelSHAP. Une explication fournie par celui qui a intérêt à ce qu'elle soit belle ne vaut pas audit.
 
 <details>
 <summary>📚 Pour aller plus loin — les deux articles</summary>
@@ -644,20 +646,20 @@ Enfin, une explication dépend de choix extérieurs au modèle : le fond, la lig
 
 ### D'où vient un biais
 
-Un modèle apprend ce que contiennent ses données, injustices comprises. « Biais » prend ici un sens de plus qu'aux ch. 0B, 2 et 9 : un **écart systématique de traitement entre des groupes de personnes**, définis par un **attribut sensible** (*sensitive attribute*) : sexe, âge, origine, handicap… Les sources, le long d'un projet :
+« Biais » prend ici un sens de plus qu'aux ch. 2 et 9 : un **écart systématique de traitement entre des groupes de personnes**, définis par un **attribut sensible** (*sensitive attribute*) : sexe, âge, origine, handicap… Les sources, le long d'un projet :
 
-- **biais de données** (historique ou de représentation) : les données reflètent un monde inégal ou représentent mal certains groupes (un dataset de visages à 80 % de peaux claires ; des salaires passés plus bas pour les femmes). C'est le biais d'échantillonnage du ch. 2, avec des personnes ;
-- **biais de labels** : la cible n'est pas ce qu'on croit mesurer ; un label « bon employé » tiré d'évaluations de managers apprend aussi leurs préjugés ;
+- **biais de données** (historique ou de représentation) : un monde inégal, ou des groupes mal représentés (des visages à 80 % de peaux claires ; des salaires passés plus bas pour les femmes) ;
+- **biais de labels** : un label « bon employé » tiré d'évaluations de managers apprend aussi leurs préjugés ;
 - **biais de mesure** : une feature, ou la cible, se mesure moins bien pour un groupe. Cas d'école (Z. Obermeyer et coll., 2019) : un algorithme de santé américain prédisait les **dépenses** de soins comme substitut des **besoins** ; or on dépense moins pour les patients noirs à besoins égaux : à score égal, ils étaient nettement plus malades (17,7 % orientés vers un suivi renforcé au lieu de 46,5 % sans cet écart) ;
 - **variables de substitution** (ch. 13) : un code postal, un prénom, une situation familiale peuvent porter l'attribut sensible à sa place ;
-- **biais de déploiement** : le modèle sert une autre population ou une autre décision que celles pour lesquelles il a été évalué ;
+- **biais de déploiement** : le modèle sert une autre population ou une autre décision que celles de son évaluation ;
 - **boucles de rétroaction** (*feedback loops*) : les décisions fabriquent les futures données. Un outil de police prédictive envoie plus de patrouilles là où il a vu des délits, y fait constater plus de délits et se confirme lui-même (D. Ensign et coll., 2018) ; une banque n'observe que les prêts accordés (le biais de sélection du ch. 20).
 
 Un audit commence donc par des questions : **qui est concerné, qui a produit les labels, quelles colonnes peuvent porter un attribut sensible, qui subira quelle erreur** (💼 E3).
 
 ### L'équité par aveuglement
 
-Un modèle qui ne « voit » pas le sexe ne peut pas discriminer selon le sexe ? Cette idée, l'**équité par aveuglement** (MP3), suppose qu'aucune autre colonne ne porte la même information. Cela se **mesure** : peut-on **prédire** l'attribut sensible à partir des autres features (bien mieux que la baseline) ? Les écarts entre groupes **changent-ils** quand on retire l'attribut et qu'on réentraîne ? Et sans l'attribut, on ne peut plus ni **auditer** ni corriger. Sur *Adult*, tu prédis puis mesures l'effet du retrait de `sex` (🔮 B6.26, 💼 E5).
+Un modèle qui ne « voit » pas le sexe ne peut pas discriminer selon le sexe ? Cette **équité par aveuglement** (MP3) suppose qu'aucune autre colonne ne porte la même information. Cela se **mesure** : peut-on **prédire** l'attribut sensible à partir des autres features ? Les écarts **changent-ils** quand on le retire et qu'on réentraîne ? Et sans l'attribut, on ne peut plus ni **auditer** ni corriger (🔮 B6.26, 💼 E5).
 
 ### Cas célèbres
 
@@ -672,12 +674,12 @@ Gender Shades a testé 1 270 visages de six pays ; sept mois plus tard, les troi
 
 </details>
 
-> 🕰️ **Mise à jour (2026) — le dataset *Adult*** — **En 2018 :** *Adult* (UCI, 1996), tiré du recensement américain de **1994**, était le banc d'essai standard de l'équité. · **Aujourd'hui :** F. Ding, M. Hardt, J. Miller et L. Schmidt (2021) en montrent les limites : son seuil de **50 000 $** correspondait au 76ᵉ centile des revenus individuels, mais au 89ᵉ pour les femmes, et les écarts d'équité changent beaucoup avec ce seuil ; ils proposent des tâches tirées de l'enquête ACS (paquet **folktables**). · **Faut-il quand même l'apprendre ?** Oui, pour apprendre l'audit sur un cas connu ; mais une conclusion tirée d'*Adult* ne vaut ni pour les États-Unis d'aujourd'hui, ni pour la France. · *Source :* [Ding et coll., « Retiring Adult », arXiv:2108.04884](https://arxiv.org/abs/2108.04884v3) (§2.2).
+> 🕰️ **Mise à jour (2026) — le dataset *Adult*** — **En 2018 :** *Adult* (recensement américain de **1994**) était le banc d'essai standard de l'équité. · **Aujourd'hui :** son seuil de **50 000 $** tombait au 76ᵉ centile des revenus, mais au 89ᵉ pour les femmes, et les écarts d'équité changent beaucoup avec ce seuil (F. Ding et coll., 2021, qui proposent le paquet **folktables**). · **Faut-il quand même l'apprendre ?** Oui, pour apprendre l'audit sur un cas connu ; mais ses conclusions ne valent ni pour les États-Unis d'aujourd'hui, ni pour la France. · *Source :* [« Retiring Adult », arXiv:2108.04884](https://arxiv.org/abs/2108.04884v3).
 
 <details>
 <summary>Détails et sources : *Adult* et folktables</summary>
 
-Le seuil de 50 000 $ correspondait au 88ᵉ centile pour la population noire ; l'efficacité des corrections change elle aussi avec ce seuil. folktables couvre le revenu, l'emploi, la santé…, pour plusieurs années et tous les États (non installé ; dernière version 0.0.12, 2023). *Sources :* [folktables](https://github.com/socialfoundations/folktables) ; [folktables sur PyPI](https://pypi.org/project/folktables/0.0.12/).
+*Adult* vient de l'UCI (1996). Ding, Hardt, Miller et Schmidt (2021) : le seuil de 50 000 $ correspondait au 88ᵉ centile pour la population noire ; l'efficacité des corrections change elle aussi avec ce seuil. folktables couvre le revenu, l'emploi, la santé…, pour plusieurs années et tous les États (non installé ; dernière version 0.0.12, 2023). *Sources :* [folktables](https://github.com/socialfoundations/folktables) ; [folktables sur PyPI](https://pypi.org/project/folktables/0.0.12/).
 
 </details>
 
@@ -708,7 +710,7 @@ Elle ignore $y$ : si les taux de base diffèrent, l'imposer oblige à sélection
 - **Equalized odds** (*égalité des taux d'erreur*, même article) : même TPR **et** même FPR. L'écart se mesure par le plus grand des deux écarts, l'agrégation « pire cas » de fairlearn :
 $$\Delta_{\text{EO}} = \max\left(\max_g \operatorname{TPR}_g - \min_g \operatorname{TPR}_g,\ \max_g \operatorname{FPR}_g - \min_g \operatorname{FPR}_g\right).$$
 - **Parité prédictive** (*predictive parity*) : même precision dans tous les groupes.
-- **Calibration par groupe** (ch. 3) : parmi les personnes d'un groupe qui reçoivent le score 0,7, environ 70 % sont positives, dans **chaque** groupe ; on trace une courbe de calibration par groupe. Elle porte sur le score ; la parité prédictive pose une exigence voisine sur la décision, une fois le seuil appliqué.
+- **Calibration par groupe** (ch. 3) : dans **chaque** groupe, parmi ceux qui reçoivent le score 0,7, environ 70 % sont positifs ; elle porte sur le score, la parité prédictive sur la décision.
 
 Le choix du critère est une **décision**, pas un calcul : quelle erreur coûte quoi, et à qui ? Pour un dépistage, rater un malade est grave (égalité des chances) ; pour un signalement à la police, accuser un innocent (égalité des FPR).
 
@@ -774,7 +776,7 @@ Ces critères se contredisent dès que les **taux de base diffèrent**. A. Choul
 
 $$\operatorname{FPR} = \frac{p}{1 - p}\cdot\frac{1 - \operatorname{PPV}}{\operatorname{PPV}}\cdot(1 - \operatorname{FNR}).$$
 
-Si deux groupes ont la **même** PPV (parité prédictive) et le **même** FNR (même TPR), leurs FPR sont dans le rapport de $\frac{p}{1-p}$ : tant que la PPV est inférieure à 1, ils ne peuvent être égaux que si leurs taux de base le sont. Exemple : avec PPV = 0,7 et FNR = 0,25 dans les deux groupes, un groupe de taux de base 0,2 a un FPR de $0{,}25 \times \frac{0{,}3}{0{,}7} \times 0{,}75 = 0{,}080$, un groupe de taux de base 0,4 un FPR de $\frac{0{,}4}{0{,}6} \times \frac{0{,}3}{0{,}7} \times 0{,}75 = 0{,}214$. La démonstration de l'identité, à partir des définitions et de la règle de Bayes, est ∂ B6.6.
+À **même** PPV et **même** FNR, les FPR de deux groupes sont dans le rapport de leurs $\frac{p}{1-p}$ : ils ne sont égaux que si les taux de base le sont (ou si la PPV vaut 1). Exemple : avec PPV = 0,7 et FNR = 0,25 dans les deux groupes, un groupe de taux de base 0,2 a un FPR de $0{,}25 \times \frac{0{,}3}{0{,}7} \times 0{,}75 = 0{,}080$, un groupe de taux de base 0,4 un FPR de $\frac{0{,}4}{0{,}6} \times \frac{0{,}3}{0{,}7} \times 0{,}75 = 0{,}214$. La démonstration de l'identité, à partir des définitions et de la règle de Bayes, est ∂ B6.6.
 
 ![Le FPR imposé croît avec le taux de base p, à PPV = 0,7 et FNR = 0,25 fixés ; le groupe A (p = 0,2) et le groupe B (p = 0,4) sont marqués](figures/impossibilite.png)
 
@@ -850,7 +852,7 @@ Un « humain dans la boucle » qui valide tout ne supervise rien. Le **biais d'a
 
 L'article 22 du RGPD (ch. 29) donne à toute personne « le droit de ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé […] produisant des effets juridiques la concernant ou l'affectant de manière significative ». Sauf contrat, loi ou consentement explicite ; la personne peut alors « obtenir une intervention humaine » et « contester la décision ». Les articles 13 à 15 ajoutent le droit à des « informations utiles concernant la logique sous-jacente ». Deux arrêts de la Cour de justice de l'UE les précisent pour le scoring :
 - **SCHUFA** (C-634/21, 7 décembre 2023) : le calcul automatique, par une agence d'information sur le crédit, d'une **probabilité** de remboursement est **lui-même** une décision automatisée au sens de l'article 22 dès lors que la banque qui la reçoit s'en sert de manière déterminante ;
-- **Dun & Bradstreet Austria** (C-203/22, 27 février 2025) : la personne peut exiger qu'on lui explique, de façon concise et compréhensible, la **procédure et les principes concrètement appliqués** à ses données ; ni une formule mathématique complexe ni le détail de toutes les étapes ne suffisent. Dire **dans quelle mesure une variation des données aurait conduit à un autre résultat** peut suffire : une explication contrefactuelle (206.4).
+- **Dun & Bradstreet Austria** (C-203/22, 27 février 2025) : la personne peut exiger qu'on lui explique, de façon concise et compréhensible, la **procédure et les principes concrètement appliqués** à ses données, pas une formule complexe ; dire **dans quelle mesure une variation des données aurait conduit à un autre résultat** peut suffire : une explication contrefactuelle (206.4).
 
 <details>
 <summary>📚 Pour aller plus loin — le RGPD dans le détail (≈ 1 min)</summary>
@@ -863,13 +865,12 @@ L'intervention humaine, le point de vue et la contestation sont garantis dans le
 
 Le règlement européen sur l'IA (règlement (UE) 2024/1689, ch. 20, B1, B4 et B5) classe les systèmes par **niveaux de risque** :
 - **risque inacceptable** (art. 5) : pratiques interdites, comme la notation sociale ou la manipulation qui exploite des vulnérabilités ;
-- **haut risque** : les domaines de l'**annexe III**, dont l'emploi (point 4 : tri de candidatures) et les services essentiels, où le point 5 b) vise l'évaluation de « la solvabilité des personnes physiques » ou l'établissement de « leur note de crédit », **sauf** la détection de fraude ; et les produits réglementés (annexe I) ;
-- **transparence** (art. 50) : dire qu'on parle à une IA, marquer les contenus générés (B4, B5) ;
-- **risque minimal** : le reste.
+- **haut risque** : l'**annexe III**, dont l'emploi (point 4 : tri de candidatures) et le point 5 b), l'évaluation de « la solvabilité des personnes physiques » ou de « leur note de crédit », **sauf** la détection de fraude ; et les produits réglementés (annexe I) ;
+- **transparence** (art. 50) : dire qu'on parle à une IA, marquer les contenus générés ; **risque minimal** : le reste.
 
 Un **scoring de crédit** des particuliers est donc **à haut risque** (🧠 Q12, ⚖️ B6.9). Son **fournisseur** doit notamment gérer les risques, examiner les biais des données, documenter, journaliser et concevoir le système pour une **supervision humaine** effective (art. 9 à 15). La banque qui l'**utilise** (le « déployeur ») doit le superviser (art. 26), réaliser une **analyse d'impact sur les droits fondamentaux** (art. 27) et donner à la personne visée par une décision défavorable des « explications claires et pertinentes » sur le rôle du système et les principaux éléments de la décision (art. 86).
 
-> 🕰️ **Mise à jour (2026) — la régulation du scoring et des décisions automatisées** — **En 2018 :** aucune réglementation de l'IA ; le RGPD entrait en application. · **Aujourd'hui :** le règlement « omnibus numérique » (UE) **2026/1744** a repoussé les obligations des systèmes à haut risque de l'annexe III (scoring de crédit et recrutement compris) au **2 décembre 2027**, sans changer l'essentiel de leurs exigences, et crée un **article 4 bis** qui autorise à titre exceptionnel le traitement de données sensibles pour **détecter et corriger des biais**. Ce résumé n'est pas un conseil juridique. · **Faut-il quand même l'apprendre ?** Oui : savoir dire qu'un scoring est à haut risque et ce que le RGPD exige déjà, c'est ce qu'on attend d'un profil data en Europe. · *Source :* [règlement (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj).
+> 🕰️ **Mise à jour (2026) — la régulation du scoring et des décisions automatisées** — **En 2018 :** aucune réglementation de l'IA ; le RGPD entrait en application. · **Aujourd'hui :** le règlement (UE) **2026/1744** repousse au **2 décembre 2027** les obligations de l'annexe III (scoring et recrutement compris) et autorise, à titre exceptionnel, des données sensibles pour **détecter et corriger des biais** (art. 4 bis). Ce résumé n'est pas un conseil juridique. · **Faut-il quand même l'apprendre ?** Oui : dire qu'un scoring est à haut risque et ce que le RGPD exige déjà est attendu d'un profil data en Europe. · *Source :* [règlement (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj).
 
 <details>
 <summary>Détails et sources : le règlement 2026/1744 et les lignes directrices</summary>
