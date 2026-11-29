@@ -78,3 +78,12 @@
   notebook de solutions d'un mini-projet dont le README en montre un (MP4 : `players("projets/partie_4_mini_framework/solution")`) ;
   idempotent. **Aucun builder modifié.** B7 (sans GIF), les checkpoints (leurs GIF sont ceux des chapitres),
   MP6 (`galerie_animee` n'est pas un `anim_`, c'est le produit du notebook) n'ont pas la cellule.
+
+### 6. Colab
+- La cellule de setup ne change pas : le lecteur n'emploie que des contrôles de base d'ipywidgets (`Play`,
+  `IntSlider`, `Button`, `ToggleButtons`, `Image`, `HTML`, `jslink`), que Colab affiche sans
+  `output.enable_custom_widget_manager()` (réservé aux widgets tiers ; constat déjà écrit au §5 de
+  `docs/VISUELS.md` en session 80, `00_setup/COLAB.md` n'en parle pas et n'a pas besoin d'en parler). Colab a
+  ipywidgets 7.7.1 : la boucle du `Play` y est le trait `_repeat` (8.x : `repeat`), `player` pose celui qui existe ;
+  `Play`, `show_repeat`, `interval` et `jslink` existent dans les deux versions. Non testé sur un vrai Colab ici
+  (pas de navigateur) : à confirmer d'un clic à la prochaine session Colab (lecture, ⏭, ×0,25).
