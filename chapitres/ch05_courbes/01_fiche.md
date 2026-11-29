@@ -79,7 +79,7 @@ $f(x)$ est une fonction d'une variable ; sa dérivée se note $f'(x)$, sa dériv
 
 *À regarder : le même objet trois fois, la pente ; d'abord un nombre sur une courbe, puis une flèche sur une surface, puis la flèche que l'on suit à l'envers, pas après pas.*
 
-## 5.1 · Pourquoi ce chapitre ? ⏩
+## 5.1 · Pourquoi ce chapitre ?
 
 Entraîner un réseau, c'est chercher les poids qui rendent sa loss la plus petite possible. La loss, vue comme une fonction des poids, est une « surface » dans un espace à des millions de dimensions ; le réseau part d'un point de cette surface et doit **descendre**. Pour savoir dans quel sens aller, il lui faut la pente : c'est le rôle de la dérivée (une variable) et du gradient (plusieurs variables). Sans dérivée ni gradient, impossible de comprendre la **rétropropagation** (*backpropagation*) du ch. 18. Une précision importante : la rétropropagation ne fait que **calculer** le gradient de la loss ; c'est la descente de gradient qui modifie ensuite les poids.
 
@@ -368,7 +368,7 @@ C'est la **différentiation automatique en mode inverse** (*reverse-mode automat
 
 ## Guide de lecture et de travail
 
-**Lecture.** Les sections marquées ⏩ sont celles du **parcours rapide** (§5.1, §5.3 et §5.4) ; les autres parcours lisent toute la fiche. Les trois sections sans numéro (différences finies, arrondis et choix du pas, différentiation automatique) et les encadrés sur la courbure, la pente dans une direction et les points selles sont propres à la fiche. Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
+**Lecture.** Les sections marquées ⏩ sont celles du **parcours rapide** (§5.3 et §5.4) ; les autres parcours lisent toute la fiche. Les trois sections sans numéro (différences finies, arrondis et choix du pas, différentiation automatique) et les encadrés sur la courbure, la pente dans une direction et les points selles sont propres à la fiche. Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
 
 **Parcours rapide.** Les quiz Q1, Q3, Q4, Q5, Q7, Q8 et Q10, les trois rappels, les exercices papier 5.1 à 5.3 et l'oral 5.8, puis, dans le notebook, les dérivées numériques (5.11), le gradient numérique (5.15), la lecture des lignes de niveau (5.17), la descente de gradient (5.18) et, si tu veux, l'aperçu facultatif de `torch.autograd` (5.21), sans oublier les quatre questions d'entretien. **Parcours maths** : les quiz Q3, Q5, Q6, Q7 et Q9, les rappels R2 et R3, tous les exercices papier (5.1 à 5.7), l'estimation 5.9 et, dans le notebook, 5.11 à 5.13, 5.15, 5.17, 5.18 et 5.24. **Parcours code** : tout le notebook (5.11 à 5.25), sauf la lecture 5.17. La liste exacte est dans `docs/PARCOURS.md`.
 

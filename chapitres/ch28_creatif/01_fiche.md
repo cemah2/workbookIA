@@ -10,7 +10,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module : la matrice de Gram et les losses tiennent en une ligne ; tu les écris à la main (✏️ 28.2, 28.4) puis en PyTorch (📦 28.18) |
 
-**Dans l'ordre 2026** : ce chapitre vient après B8 et prépare B6 par sa partie A (les *hooks* et le gradient par rapport à l'image, dont Grad-CAM se sert) ; le reste (deep dream, transfert de style, texte sur Verne) est un atelier facultatif, à faire après B6 et avant le checkpoint CP6.
+**Dans l'ordre 2026** : ce chapitre vient après B8 et avant B6, qui ne te demande que sa partie A (les *hooks* et le gradient par rapport à l'image, dont Grad-CAM se sert, ≈ 2 h) ; le reste du chapitre se fait avant le checkpoint CP6, et l'atelier facultatif (parties B à D : deep dream, transfert de style, texte sur Verne) quand tu veux, avant ou après B6.
 
 ## Feuille de route
 
@@ -169,7 +169,7 @@ Ce que la matrice de Gram **garde** : l'énergie de chaque filtre (la diagonale 
 
 > 🧮 **Rappel maths — matrice de Gram, symétrie et taille** — $(F F^\top)_{ij}$ est le produit scalaire des lignes $i$ et $j$ de $F$ : la matrice est **symétrique**, de diagonale positive ou nulle. Sa taille, $C \times C$, ne dépend que du **nombre de filtres** : on compare une photo et un tableau de tailles différentes. Sans la division par $CHW$, un coefficient croît avec la taille des cartes, et la loss de style change d'échelle d'une couche à l'autre. En PyTorch : `G = F @ F.T / (C * H * W)` avec `F = A.reshape(C, H * W)` (📦 28.18).
 
-### 28.4.2 · Vue d'ensemble ⏩
+### 28.4.2 · Vue d'ensemble
 
 Comme pour la visualisation, on part d'un bruit (ou de la photo) et l'on modifie les pixels de $\mathbf{x}$ par gradient ; mais cette fois on **minimise**. Les cibles se calculent une fois pour toutes, avant la boucle : les activations de $\mathbf{c}$ aux couches de contenu, les matrices de Gram de $\mathbf{s}$ aux couches de style. À chaque pas, une seule image passe dans le réseau, $\mathbf{x}$, et l'on calcule
 $$L(\mathbf{x}) = \alpha\, L_c(\mathbf{x}) + \beta\, L_s(\mathbf{x}) + \lambda\, L_{TV}(\mathbf{x}),$$

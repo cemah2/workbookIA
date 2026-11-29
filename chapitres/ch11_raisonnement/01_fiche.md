@@ -290,7 +290,7 @@ Un modèle conclut ; reste à savoir ce que vaut sa conclusion. Deux façons de 
 
 > ⚠️ **Piège classique — « Déduire, c'est aller du général au particulier »** — C'est un raccourci d'école. « Tout chat est un félin, tout félin est carnivore, donc tout chat est carnivore » est une déduction qui va du général au général ; « les 100 pommes que j'ai goûtées étaient sucrées, donc la prochaine le sera » une induction qui va du particulier au particulier. Ce qui distingue vraiment les deux, c'est la **nécessité** contre la **probabilité**. Quant au cycle « théorie, prédictions, données », c'est la **méthode hypothético-déductive** des sciences, qui mêle les deux : l'hypothèse naît souvent d'une induction, on en **déduit** des prédictions testables, puis on les confronte aux données.
 
-## 11.4 · La déduction ⏩
+## 11.4 · La déduction
 
 La forme la plus dépouillée de la déduction est le **syllogisme** : deux prémisses, puis une conclusion. « Tout félin est carnivore ; tout chat est un félin ; donc tout chat est carnivore. » Un raisonnement est **valide** si la conclusion découle de la forme des prémisses, quoi qu'elles disent : c'est une question de logique, pas de vérité. Il est **solide** (*sound*) s'il est valide **et** que ses prémisses sont vraies ; c'est seulement alors que la conclusion est garantie vraie. *Mini-exemple :* « Tout nombre pair est divisible par 4 ; 6 est pair ; donc 6 est divisible par 4 » est valide (même forme que le syllogisme des chats), mais pas solide : la majeure est fausse, et la conclusion aussi. Un raisonnement non valide, lui, ne garantit rien, même si sa conclusion est vraie.
 
@@ -473,7 +473,7 @@ Certaines maximes de Holmes sont bien déductives : « quand on a éliminé l'im
 
 ## Guide de lecture et de travail
 
-**Lecture.** La fiche se lit dans l'ordre où elle est écrite : §11.1, §11.2, puis §11.7 (apprendre par essais), puis §11.3 à §11.6. Les sections marquées ⏩ sont celles du **parcours rapide** (§11.7, §11.3, §11.4, §11.5, §11.5.1, §11.5.2 et §11.6) ; les autres parcours lisent toute la fiche. Les encadrés repliés (« Pour aller plus loin », « Logique pour curieux », les détails des 🕰️) sont facultatifs. Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
+**Lecture.** La fiche se lit dans l'ordre où elle est écrite : §11.1, §11.2, puis §11.7 (apprendre par essais), puis §11.3 à §11.6. Les sections marquées ⏩ sont celles du **parcours rapide** (§11.7, §11.3, §11.5, §11.5.1, §11.5.2 et §11.6) ; les autres parcours lisent toute la fiche. Les encadrés repliés (« Pour aller plus loin », « Logique pour curieux », les détails des 🕰️) sont facultatifs. Refais chaque mini-exemple sur papier, et réponds à chaque ✋ avant de déplier sa réponse.
 
 **Parcours rapide.** La mise en bouche du notebook, les quiz (sauf Q7, Q8, Q11 et Q12) et les trois rappels, la preuve ∂ 11.2, les exercices 11.7 et 11.8, l'oral 🗣️ 11.9 et la lecture de courbes 📈 11.10, puis, dans le notebook, ta librairie de bandits (11.19 à 11.21) et l'échantillon biaisé chez les manchots (11.17), sans oublier les quatre questions d'entretien. **Parcours maths** et **parcours code** : la liste exacte est dans `docs/PARCOURS.md`.
 

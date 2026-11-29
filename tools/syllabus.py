@@ -194,9 +194,10 @@ def rapide_sections(ch: dict) -> list[str]:
     """Book sections read in the fast track.
 
     Those covered by one of its practice exercises (quizzes, recalls and interview
-    questions do not count: the chapter's summary sheet is enough for them).
+    questions do not count: the chapter's summary sheet is enough for them; nor do
+    optional exercises, which no track has to do).
     """
-    covered = {c for ex in ch["exercises"] if "rapide" in ex["tracks"]
+    covered = {c for ex in ch["exercises"] if "rapide" in ex["tracks"] and not is_optional(ex)
                and ex["type"] not in ("🧠", "🔁", "💼") for c in ex["covers"]}
     return [s["ref"] for s in ch.get("sections", []) if s["ref"] in covered]
 
