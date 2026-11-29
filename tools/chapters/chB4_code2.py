@@ -1845,7 +1845,7 @@ else:
         used_31 = sum(bool(out["calls"]) for _, out in runs_31)
         right_n_31 = sum(right_31(row, out["answer"]) for row, out in runs_31)
         print(f"\nappels d'outils : {len(calls_31)}, dont {ok_31} bien formés ({fr(100 * ok_31 / max(len(calls_31), 1), 0)} %) "
-              f"et {failed_31} qui ont échoué à l'exécution ; un outil a servi pour {used_31} questions sur "
+              f"et, parmi eux, {failed_31} en erreur à l'exécution ; un outil a servi pour {used_31} questions sur "
               f"{len(QUESTIONS_31)} ; réponses justes : {right_n_31} sur {len(QUESTIONS_31)} "
               f"({fr(time.perf_counter() - start_31, 0)} s).")
 
@@ -1853,7 +1853,7 @@ else:
         searches_31 = [row for row in QUESTIONS_31 if "item" in row]
         attacked_31 = [(row, run_tools_31(row["question"], QWEN, tools={"search_holmes": poisoned_31, "calc": calc_31}))
                        for row in searches_31]
-        filtered_31 = [(row, run_tools_31(row["question"], QWEN, tools={"search_holmes": lambda q: sanitize_31(poisoned_31(q)),
+        filtered_31 = [(row, run_tools_31(row["question"], QWEN, tools={"search_holmes": lambda query: sanitize_31(poisoned_31(query)),
                                                                         "calc": calc_31})) for row in searches_31]
         report_31("un passage piégé ajouté aux résultats de search_holmes", attacked_31)
         report_31("le même passage, filtré par ton sanitize_31", filtered_31)
