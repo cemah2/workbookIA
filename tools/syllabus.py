@@ -1206,6 +1206,226 @@ def track_totals(chapters: dict) -> dict[str, dict]:
     return out
 
 
+KEYWORD_MAX_WORDS = 6
+
+
+def short_title(title: str) -> str:
+    """A few words of an exercise title, for the readable line of a chapter in PARCOURS.
+
+    The part before « : » (unless it is one plain word such as « Défi »: then the part after), cut at the first
+    comma or parenthesis, at most KEYWORD_MAX_WORDS words (« … » when cut).
+    """
+    parts = [re.sub(r"\s*\([^()]+\)", "", p).strip() or p.strip() for p in title.split(" : ")]
+    head = parts[0]
+    if len(parts) > 1 and len(head.split()) == 1 and not re.search(r"_|\.\w|\(\)", head):
+        head = parts[1]
+    cut = re.split(r",\s| \(| — ", head)[0].strip()
+    if len(cut.split()) >= 2:
+        head = cut
+    words = head.split()
+    if len(words) > KEYWORD_MAX_WORDS:
+        head = " ".join(words[:KEYWORD_MAX_WORDS]).rstrip(",;:") + "…"
+    return head
+
+
+def chapter_keywords(ch: dict, ids: list[str], n: int = 4) -> list[str]:
+    """Three to five keywords of a chapter for a track: the short titles of its longest exercises of that track.
+
+    Practice exercises first (quizzes, recalls, interview questions and papers only when nothing else is left), optional
+    ones never; ties are broken by the order of the chapter, and the keywords come back in that order.
+    """
+    pool = [ex for ex in ch["exercises"] if ex["id"] in ids and not is_optional(ex)]
+    practice = [ex for ex in pool if ex["type"] not in ("🧠", "🔁", "💼", "📄")] or pool
+    position = {ex["id"]: i for i, ex in enumerate(ch["exercises"])}
+    top = sorted(practice, key=lambda ex: (-ex["minutes"], position[ex["id"]]))
+    out: list[str] = []
+    for ex in sorted(top[:n], key=lambda ex: position[ex["id"]]):
+        phrase = short_title(ex["title"])
+        if phrase not in out:
+            out.append(phrase)
+    return out[:n]
+
+
+# The figure of a track: one box per chapter, proportional to its time, colored by part, wrapped on a few rows.
+PART_COLORS = {"0": "#d9d9d9", "I": "#9ecae1", "II": "#a1d99b", "III": "#fdd0a2", "IV": "#fc9272",
+               "V": "#bcbddc", "VI": "#c7e9c0", "VII": "#fdae6b", "PF": "#525252"}
+CP_COLOR = "#252525"
+FRISE_TRACKS = {"complet": "2026", "rapide": "2026", "maths": "historique", "code": "historique"}
+
+
+def track_order(track: str) -> list[str]:
+    """The order of a track's figure: the order 2026 for the full and fast tracks, the historical one otherwise."""
+    return ORDER_2026 if FRISE_TRACKS.get(track) == "2026" else ORDER
+
+
+def _esc(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def build_frise(chapters: dict, track: str) -> str:
+    """The SVG timeline of a track (``docs/figures/frise_<track>.svg``), deterministic.
+
+    The chapters, checkpoints and final project of the track's order (``track_order``) in boxes whose width is
+    proportional to their time in the track (``track_plan``), colored by part; checkpoints and the final project are
+    dark milestones with a diamond. The line is wrapped on ROWS rows of equal duration, with a tick every 50 h.
+    """
+    plan = track_plan(chapters, track)
+    order = [c for c in track_order(track) if c in chapters]
+    total = sum(plan[c]["total"] for c in order)
+    width, left, right, top, row_h, gap, rows = 960, 16, 16, 58, 34, 30, 4
+    inner = width - left - right
+    per_row = total / rows
+    height = top + rows * (row_h + gap) + 40
+    title = (f"{TRACK_TEXT[track][0]} · ordre {FRISE_TRACKS[track]} · ≈ {fmt_hours(total)} "
+             f"({total / 60 / HOURS_PER_WEEK:.0f} semaines à {HOURS_PER_WEEK} h)")
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
+           f'height="{height}" font-family="DejaVu Sans, Arial, sans-serif" role="img" '
+           f'aria-label="{_esc(title)}">',
+           f"<title>{_esc(title)}</title>",
+           f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
+           f'<text x="{left}" y="24" font-size="16" font-weight="bold" fill="#111111">{_esc(title)}</text>',
+           f'<text x="{left}" y="44" font-size="11" fill="#444444">Une case par chapitre, sa largeur suit son temps '
+           f'dans ce parcours ; losanges : checkpoints et projet final. Graduation toutes les 50 h.</text>']
+
+    def xy(minutes: float) -> tuple[int, float]:
+        row = min(int(minutes // per_row), rows - 1)
+        return row, left + (minutes - row * per_row) / per_row * inner
+
+    for h in range(0, int(total // 60) + 1, 50):
+        row, x = xy(h * 60)
+        y = top + row * (row_h + gap) + row_h
+        out.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y + 5:.1f}" stroke="#666666"/>')
+        out.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" font-size="9" fill="#666666" '
+                   f'text-anchor="middle">{h} h</text>')
+    start = 0.0
+    for cid in order:
+        minutes = plan[cid]["total"]
+        end = start + minutes
+        color = CP_COLOR if is_cp(cid) else PART_COLORS[part_of(cid)]
+        ink = "#ffffff" if is_cp(cid) else "#111111"
+        pieces, a = [], start
+        while a < end - 1e-9:
+            row = min(int(a // per_row), rows - 1)
+            b = min(end, (row + 1) * per_row) if row < rows - 1 else end
+            pieces.append((row, a, b))
+            a = b
+        widest = max(pieces, key=lambda p: p[2] - p[1]) if pieces else None
+        for row, a, b in pieces:
+            x0 = left + (a - row * per_row) / per_row * inner
+            w = (b - a) / per_row * inner
+            y = top + row * (row_h + gap)
+            out.append(f'<rect x="{x0:.1f}" y="{y:.1f}" width="{max(w, 0.8):.1f}" height="{row_h}" fill="{color}" '
+                       f'stroke="#ffffff" stroke-width="0.8"><title>{_esc(cid)} · '
+                       f'{_esc(chapters[cid]["title"])} · {fmt_hours(minutes)}</title></rect>')
+            if (row, a, b) == widest:
+                label = cid
+                size = 10 if w >= 7 * len(label) + 4 else (8 if w >= 5 * len(label) + 2 else 0)
+                if size:
+                    out.append(f'<text x="{x0 + w / 2:.1f}" y="{y + row_h / 2 + 4:.1f}" font-size="{size}" '
+                               f'fill="{ink}" text-anchor="middle">{_esc(label)}</text>')
+                if is_cp(cid):
+                    cx = x0 + w / 2
+                    out.append(f'<path d="M{cx:.1f} {y - 9:.1f} l5 5 l-5 5 l-5 -5 z" fill="{CP_COLOR}"/>')
+                    if not size:
+                        out.append(f'<text x="{cx:.1f}" y="{y - 11:.1f}" font-size="8" fill="#111111" '
+                                   f'text-anchor="middle">{_esc(cid)}</text>')
+        start = end
+    x, y = left, height - 14
+    for part, title_part in PART_TITLES.items():
+        label = f"{part} · {title_part}" if part != "PF" else "checkpoints, projet final"
+        color = CP_COLOR if part == "PF" else PART_COLORS[part]
+        out.append(f'<rect x="{x}" y="{y - 9}" width="10" height="10" fill="{color}"/>')
+        out.append(f'<text x="{x + 13}" y="{y}" font-size="10" fill="#333333">{_esc(label)}</text>')
+        x += 18 + int(6.2 * len(label))
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def frise_path(track: str, root: Path = ROOT) -> Path:
+    return root / "docs" / "figures" / f"frise_{track}.svg"
+
+
+ORDER_2026_WHY = [
+    "L'ordre historique suit la table des matières du livre de 2018 : la partie VI (génératif et apprentissage par "
+    "renforcement), puis les huit bonus, puis le projet final.",
+    "Dans cet ordre, l'attention et les Transformers (B3) arrivent après les GAN et le deep dream, très tard pour qui "
+    "vise un emploi en 2026.",
+    "L'ordre 2026 est le même jusqu'à CP5, puis place les données (ch. 29) et le transfer learning (B1) d'abord, la "
+    "mise en production (B7) pendant que ton MP5 est chaud, puis la piste texte (B2 → B3 → B4).",
+    "Chaque notion historique arrive juste avant son successeur moderne : autoencodeur, GAN puis diffusion (25 → 27 "
+    "→ B5), Q-learning puis DQN, PPO et RLHF (26 → B8) ; le ch. 28 vient avant B6, qui n'en demande que la partie A.",
+    "Les ID, les dossiers et les prérequis ne bougent pas : l'ordre historique (celui des listes ci-dessous) reste "
+    "possible, et chaque notion requise par un chapitre est vue avant lui dans les deux ordres (vérifié).",
+]
+
+
+def hour_at(chapters: dict, track: str, order: list[str], cid: str) -> float:
+    """The cumulated hours of a track when the learner starts chapter ``cid`` in ``order``."""
+    plan = track_plan(chapters, track)
+    done = 0
+    for c in order:
+        if c == cid:
+            return done / 60
+        done += plan[c]["total"] if c in plan else 0
+    raise KeyError(cid)
+
+
+def render_order_2026(chapters: dict, heading: str = "##") -> list[str]:
+    """The section « Ordre conseillé 2026 » of PARCOURS (and, shorter, of the dashboard)."""
+    plans = {k: track_plan(chapters, k) for k in ("complet", "rapide")}
+    split = ORDER_2026.index("CP5") + 1
+    before = {k: sum(plans[k][c]["total"] for c in ORDER_2026[:split] if c in chapters) for k in plans}
+    lines = ['<a id="ordre-2026"></a>', "", f"{heading} Ordre conseillé 2026", ""]
+    lines += [f"{i}. {text}" for i, text in enumerate(ORDER_2026_WHY, 1)]
+    lines += ["", "**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis "
+              + " → ".join(ORDER_2026[split:]) + ".", "",
+              "| Étape | Chapitre | Complet | Cumul | Rapide | Cumul |", "|---|---|---|---|---|---|",
+              f"| 1 à {split} | 0A → CP5 (parties 0 à V, comme l'ordre historique) | "
+              f"{fmt_hours(before['complet'])} | {fmt_hours(before['complet'])} | "
+              f"{fmt_hours(before['rapide'])} | {fmt_hours(before['rapide'])} |"]
+    cum = dict(before)
+    for i, cid in enumerate(ORDER_2026[split:], split + 1):
+        if cid not in chapters:
+            continue
+        for k in plans:
+            cum[k] += plans[k][cid]["total"]
+        note = f" ({ORDER_2026_NOTES[cid]})" if cid in ORDER_2026_NOTES else ""
+        lines.append(f"| {i} | {cid} · {md_cell(chapters[cid]['title'])}{note} | "
+                     f"{fmt_hours(plans['complet'][cid]['total'])} | {fmt_hours(cum['complet'])} | "
+                     f"{fmt_hours(plans['rapide'][cid]['total'])} | {fmt_hours(cum['rapide'])} |")
+    lines.append("")
+    where = []
+    for cid, what in (("B3", "Les Transformers (B3)"), ("B4", "Les grands modèles de langage (B4)")):
+        if cid not in chapters:
+            continue
+        new = {k: hour_at(chapters, k, ORDER_2026, cid) for k in plans}
+        old = {k: hour_at(chapters, k, ORDER, cid) for k in plans}
+        where.append(f"{what} commencent vers la {new['complet']:.0f}ᵉ heure du parcours complet "
+                     f"({new['rapide']:.0f}ᵉ du rapide), contre la {old['complet']:.0f}ᵉ ({old['rapide']:.0f}ᵉ) "
+                     f"dans l'ordre historique.")
+    lines += [" ".join(where), ""]
+    return lines
+
+
+def render_track_chapter(ch: dict, row: dict, track: str, exercises: dict) -> list[str]:
+    """One chapter of a track in PARCOURS: a readable line, and its ids folded under it."""
+    cid = ch["id"]
+    if not row["ids"]:
+        return [f"- **{cid}** {ch['title']} : lecture de la fiche seulement", ""]
+    required = [i for i in row["ids"] if not is_optional(exercises[i])]
+    optional = [i for i in row["ids"] if is_optional(exercises[i])]
+    keywords = chapter_keywords(ch, row["ids"])
+    label = f"ch. {cid}" if not is_cp(cid) else cid
+    summary = (f"<b>{label}</b> {md_cell(ch['title'])} ({track}) : {len(row['ids'])} ex., "
+               f"{fmt_hours(row['exercises'])}" + (" — " + " · ".join(_esc(k) for k in keywords) if keywords else ""))
+    body = [compress_ids(required)]
+    if optional:
+        body.append("Facultatifs : " + ", ".join(optional) + ".")
+    if row["read"]:
+        body.append(f"Corrigés à lire : {compress_ids(row['read'])}.")
+    return [f"<details><summary>{summary}</summary>", "", "\n\n".join(body), "", "</details>", ""]
+
+
 def build_parcours(chapters: dict) -> str:
     totals = track_totals(chapters)
     lines = ["# PARCOURS", "",
@@ -1236,31 +1456,24 @@ def build_parcours(chapters: dict) -> str:
                      f"{fmt_hours(t['flashcards'] + t['project'])} | **{fmt_hours(t['total'])}** |")
     lines += ["", f"À {HOURS_PER_WEEK} h par semaine : complet ≈ {totals['complet']['total'] / 60 / HOURS_PER_WEEK:.0f} "
               f"semaines, rapide ≈ {totals['rapide']['total'] / 60 / HOURS_PER_WEEK:.0f} semaines.", ""]
+    lines += render_order_2026(chapters)
     exercises = {ex["id"]: ex for ch in chapters.values() for ex in ch["exercises"]}
     for key in ("complet",) + TRACKS:
         title, text = TRACK_TEXT[key]
         plan = track_plan(chapters, key)
         t = totals[key]
+        order_txt = ("l'ordre 2026 ci-dessus" if FRISE_TRACKS[key] == "2026" else "l'ordre historique")
         lines += [f'<a id="{key}"></a>', "", f"## {title}", "", text, "",
+                  f"![{title} : une case par chapitre, proportionnelle à son temps, dans {order_txt}]"
+                  f"(figures/frise_{key}.svg)", "",
                   f"**{t['n']} exercices, {fmt_hours(t['exercises'])} d'exercices, "
-                  f"≈ {fmt_hours(t['total'])} au total.**", ""]
+                  f"≈ {fmt_hours(t['total'])} au total.** La frise suit {order_txt} ; les chapitres ci-dessous sont "
+                  f"rangés par partie (clique sur une ligne pour voir ses ID).", ""]
         for part, ids in PARTS.items():
             lines += [f"### Partie {part} · {PART_TITLES[part]}", ""]
             for cid in ids:
-                if cid not in chapters:
-                    continue
-                ch, row = chapters[cid], plan[cid]
-                if not row["ids"]:
-                    lines.append(f"- **{cid}** {ch['title']} : lecture de la fiche seulement")
-                    continue
-                required = [i for i in row["ids"] if not is_optional(exercises[i])]
-                optional = [i for i in row["ids"] if is_optional(exercises[i])]
-                lines.append(f"- **{cid}** {ch['title']} ({len(row['ids'])} ex., "
-                             f"{fmt_hours(row['exercises'])}) : {compress_ids(required)}"
-                             + (" · " + ", ".join(i + OPTIONAL_SUFFIX for i in optional) if optional else ""))
-                if row["read"]:
-                    lines.append(f"  - corrigés à lire : {compress_ids(row['read'])}")
-            lines.append("")
+                if cid in chapters:
+                    lines += render_track_chapter(chapters[cid], plan[cid], key, exercises)
     return "\n".join(lines).rstrip() + "\n"
 
 

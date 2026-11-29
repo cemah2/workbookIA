@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 à V6 (fondations, parties 0 à V) faites en session 80. **Prochaine étape : vague V7, partie VI et bonus** (ch. 25 en cours ; 26-29, B1-B8, MP6 ; briefs dans `docs/audit_s80/briefs/`), puis V8.
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Vagues V1 à V7 (fondations, parties 0 à VI, bonus) faites en session 80. **Prochaine étape : vague V8** (V8b CP6/PF et V8c révisions faits ; V8a ordre 2026 en cours ; puis vérification, bilan chiffré et clôture).
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,21 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (suite) : vague V7, partie VI et bonus ✅
+
+**Fait** : ch. 25 à 29, B1 à B8 et MP6 transformés et vérifiés (BIBLE §22, deux lignes). ≈ 30 GIF, ≈ 20 manipulations précalculées, 126 ✋, ch. 28 en atelier facultatif, section « appels d'outils et agents » + B4.31, galerie animée de MP6, `show_env`/`episode_gif`.
+
+**Écarts** : `optional` : 26.30, 27.19, 27.21, 28.16, 28.17, 28.19-28.29 (28.18 reste : remédiation CP6) ; nouvel ID B4.31 (notebook, sans stub) ; 🔁 reciblés : 29.R1 (ch. 28 → 24), 29.R2 (ch. 26 → 12), B3.R2 (goulot, ch. 22), B5.R3 (débruiteur, ch. 25 ; R3b 0,4431 → 0,5), B8.R1 (`terminated`/`truncated` ; R1d → 0,46, R1f → « B ») ; 27.Q2c « D » → « CD », 27.Q2d 1 → 4 (question reciblée) ; titres sans « du livre » ni numéros de figures : 25.18, 25.33, 26.5, 26.15, 26.30, 27.15, 27.19, 27.Q4, 28.14, 28.22, 29.7 ; `requires` licences du ch. 28 : → local ; sections nouvelles : §26.11-26.12, §28.6, §29.6-29.8, §204.4 bis ; `reading_minutes` des bonus : B2 70, B3 70, B4 70, B5 70, B6 90, B8 70 ; fonctions de notebook nouvelles : `encode_38`, `sample_and_kl_38`, `decode_rec_38` (25.38), `advantages_20` (B8.20), `genbench.evaluate.interpolation_gif` (MP6) ; `data/precomputed/ch25,27,28,B1..B8/` versionnés ; `pygame==2.6.1` dans `requirements.txt` ; supprimées : `quatre_verdicts.png`, `goulot.png`, `decoupage.png`, `ddpm_ddim.png`, `variance_baseline.png`.
+
+**Leçons** :
+- les modèles `transformers` réservent 2 à 3 fois leur mémoire réelle en virtuel : `prlimit --as` tue les noyaux, le chien de garde `docs/audit_s80/briefs/guard.sh` (mémoire disponible) le remplace ;
+- un widget de bonus travaille toujours sur du précalculé versionné (< 2 Mo) ; `wb.widgets.explore` : un tuple de trois nombres est (lo, hi, step), une liste donne des valeurs discrètes ;
+- un chapitre avancé par l'ordre 2026 recible ses 🔁 sur des chapitres déjà lus ;
+- une mesure de temps encadre l'effet physique attendu (B3.27 : la matrice sort des caches à 2 048 tokens) ;
+- un diagnostic de défi ne contient que ce que l'appelant ou la mesure justifie (plus de conseil d'architecture par défaut).
+
+**Reste** (VR V7) : les grilles statiques des chapitres hors V7 gardent leurs anciens titres jusqu'à leur prochaine exécution ; B4 pointe à ≈ 4 Go (float32 gardé) ; un RAG naïf en mode complet de B4.30 n'a pas été vérifié (10 min de Qwen).
 
 ## Session 80 (suite) : vague V6, partie V ✅
 
