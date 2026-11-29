@@ -7,7 +7,7 @@
 | **Livre** | — (chapitre propre au workbook ; sections 204.1 à 204.10, 204 = bonus B4) |
 | **Temps total estimé** | ≈ 21 h : la fiche ≈ 1 h 10 (ses ✋ et son animation compris), exercices ≈ 19 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
 | **Prérequis** | 0A (JSON) · ch. 3, 6, 13, 15, 20, 22, 29 (recall, perplexité, k plus proches voisins, TF-IDF, boucle d'entraînement, température, licences) · B1 (fine-tuning) · B2 (tokenizers, embeddings de phrases) · B3 (décodeur, KV cache) |
-| **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
+| **Fichiers du chapitre** | `02_exercices.md` à `06_mes_reponses.md`, `flashcards.csv` |
 | **mylearn** | `retrieval.py` : `chunk_text` et `BM25` (B4.17), `cosine_top_k`, `reciprocal_rank_fusion`, `recall_at_k` et `mean_reciprocal_rank` (B4.18). `cosine_top_k` réutilise ta `cosine_similarity_matrix` (B2). Le module resservira dans ton projet final |
 
 **Dans l'ordre 2026** : ce chapitre vient après B3 (le Transformer écrit à la main), dont il charge des versions réelles et pré-entraînées, et prépare B8 (RLHF, DPO), qui dit comment un modèle de base devient le modèle instruct que tu utilises ici ; le chapitre suivant est le ch. 25 (autoencodeurs), première étape de la piste générative d'images.
@@ -17,10 +17,10 @@
 **Objectif en une phrase :** passer de « j'ai entendu parler de RAG et de LoRA » à « je sais charger un LLM, le mesurer, lui brancher une recherche que j'ai écrite et l'adapter, chiffres à l'appui ». **Temps :** ≈ 21 h ; parcours rapide ≈ 11 h.
 
 1. ☐ **Lis** §204.1 et §204.2 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q3, Q7 → ✏️ B4.1 → **notebook** B4.12.
-2. ☐ **Lis** §204.3 à §204.5 → quiz Q4 à Q6, Q8, rappel R1 → ✏️ B4.4 → **notebook** B4.13 à B4.16.
+2. ☐ **Lis** §204.3 à §204.5 (et §204.4 bis, les outils) → quiz Q4 à Q6, Q8, rappel R1 → ✏️ B4.4 → **notebook** B4.13 à B4.16.
 3. ☐ **Lis** §204.6 et §204.7 (regarde l'animation du découpage) → quiz Q9, Q10, rappel R3 → ✏️ B4.2, B4.5, 🧮 B4.7, 🗣️ B4.8 → **notebook** B4.17 à B4.24.
 4. ☐ **Lis** §204.8 et §204.9 → quiz Q11, rappel R2 → ✏️ B4.3, ∂ B4.6, 📄 B4.11 → **notebook** B4.25 à B4.28.
-5. ☐ **Lis** §204.10 → quiz Q12 → ⚖️ B4.9, B4.10 → **notebook** B4.29, le défi B4.30, puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
+5. ☐ **Lis** §204.10 → quiz Q12 → ⚖️ B4.9, B4.10 → **notebook** B4.29, le défi B4.30, les outils de B4.31, puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
 6. ☐ **Entretien** B4.E1 à B4.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
 
 Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se sautent sans dommage.
@@ -34,12 +34,13 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 | 204.2 Charger et exécuter | Q3 | B4.1, B4.7 | B4.12, B4.29 | |
 | 204.3 Génération, chat templates | Q4, Q5, R1 | B4.4 | B4.12, B4.13, B4.14 | |
 | 204.4 Prompting | Q6 | | B4.15, B4.16 | E1 |
+| 204.4 bis Appels d'outils | | | B4.31 | E5 |
 | 204.5 Évaluer un LLM | Q8 | B4.2 | B4.15, B4.16, B4.18, B4.23, B4.29 | E4 |
 | 204.6 Recherche d'information | Q9, R3 | B4.5 | B4.17, B4.18, B4.19, B4.20, B4.22 | |
 | 204.7 RAG | Q10 | B4.2, B4.7, B4.8 | B4.21, B4.22, B4.23, B4.30 | E1, E2, E4 |
 | 204.8 Fine-tuning, LoRA | Q10, Q11, R2 | B4.3, B4.6, B4.11 | B4.25, B4.26, B4.27 | E2, E3 |
 | 204.9 Classer des textes | R2 | | B4.28 | |
-| 204.10 Usage responsable | Q7, Q12 | B4.9, B4.10 | B4.24 | E1, E5 |
+| 204.10 Usage responsable | Q7, Q12 | B4.9, B4.10 | B4.24, B4.31 | E1, E5 |
 
 </details>
 
@@ -173,13 +174,13 @@ Fiches modèles de [SmolLM2-135M-Instruct, révision `12fd25f`](https://huggingf
 
 </details>
 
-<!-- VLM -->
+> 🕰️ **Mise à jour (2026) — des modèles qui voient** — **En 2018 :** un réseau par modalité, un CNN pour les images, un LSTM pour le texte. · **Aujourd'hui :** les **modèles vision-langage** (VLM) lisent image et texte dans le même décodeur : un encodeur d'images (un ViT entraîné comme CLIP, B1) fait de l'image des « tokens visuels », placés dans le prompt à côté du texte (LLaVA, 2023 ; Qwen2.5-VL, SmolVLM, Gemma 3), chargés par `AutoModelForImageTextToText`. · **Faut-il quand même l'apprendre ?** Oui : ce chapitre suffit pour s'en servir (même génération, mêmes pièges, une injection cachée dans une image). · *Sources :* [Liu et coll., LLaVA, arXiv:2304.08485](https://arxiv.org/abs/2304.08485) ; [Radford et coll., CLIP, arXiv:2103.00020](https://arxiv.org/abs/2103.00020).
 
 ### Licences : « open weights » n'est pas « open source »
 
 Un modèle téléchargeable n'est pas forcément libre (🧠 Q2). On distingue les **licences permissives** (Apache 2.0, MIT : usage commercial et redistribution permis, avec l'avis de licence), les **licences de poids ouverts** (*open weights*) de l'éditeur, avec leurs obligations et leurs usages interdits, et les **accès contrôlés** (*gated* : un compte, puis `token=` dans `from_pretrained`). Les poids ouverts ne disent rien des **données** ni du **code** d'entraînement : « open source » est souvent un abus de langage.
 
-> 💼 **En entreprise** — Avant la première ligne de code, on note dans la fiche du projet le modèle, sa **révision**, sa licence et ses obligations (mention, nom des dérivés, usages interdits). Un modèle à licence propriétaire dans un produit passe par le service juridique, comme un dataset (ch. 29).
+> 💼 **En entreprise** — Avant la première ligne de code, on note le modèle, sa **révision**, sa licence et ses obligations ; une licence propriétaire passe par le service juridique, comme un dataset (ch. 29).
 
 <details>
 <summary>📚 Pour aller plus loin — Llama, Gemma et la définition de l'OSI (≈ 1 min)</summary>
@@ -194,7 +195,7 @@ La *Llama 3.2 Community License* (25 septembre 2024) exige d'afficher « Built w
 
 ### Trois objets
 
-Le **tokenizer** (`AutoTokenizer`, B2) porte les tokens spéciaux et le **chat template** ; le **modèle** (`AutoModelForCausalLM`) est le Transformer de B3 avec ses poids pré-entraînés et sa tête qui rend les logits ; la **configuration** tient dans `config.json` (architecture) et `generation_config.json` (réglages de génération par défaut, 204.3). `from_pretrained(nom, revision=...)` télécharge ces fichiers une fois dans le cache de Hugging Face, déjà en mode `eval()`. `revision` fige un **commit** du dépôt (B1) : sans elle, une mise à jour silencieuse change tes résultats (🛠️ B4.29).
+Le **tokenizer** (`AutoTokenizer`, B2) porte les tokens spéciaux et le **chat template** ; le **modèle** (`AutoModelForCausalLM`) est le Transformer de B3, pré-entraîné ; la **configuration** tient dans `config.json` et `generation_config.json` (204.3). `from_pretrained(nom, revision=...)` les télécharge une fois ; `revision` fige un **commit** du dépôt (B1) : sans elle, une mise à jour silencieuse change tes résultats (🛠️ B4.29).
 
 Sans argument, transformers 5 charge les poids dans le **dtype** (*type de données*, la façon de stocker chaque nombre) écrit dans `config.json` : bfloat16 pour Qwen2.5-0.5B-Instruct, 988 Mo ; le double en float32 (`dtype=torch.float32`). `model.get_memory_footprint()` le mesure.
 
@@ -241,7 +242,7 @@ Un **float32** code un nombre sur 32 bits : 1 de signe, 8 d'exposant (l'ordre de
 
 ### Vitesse sur CPU
 
-Générer un token demande une passe avant **complète**, qui relit tous les poids : la génération est limitée par la **mémoire** (les gigaoctets lus par seconde) plus que par le calcul (B3, 203.9). Sur la machine du workbook (deux cœurs), Qwen2.5-0.5B-Instruct génère 64 tokens gloutons en **8,4 s en float32, environ 8 tokens par seconde**. Le bfloat16 divise la mémoire par deux, pas forcément le temps : sur ce CPU sans instructions dédiées, il est même plus lent. Un modèle plus petit va plus vite, à peu près en proportion de ses poids ; un GPU de Colab, bien davantage.
+Générer un token demande une passe avant **complète**, qui relit tous les poids : la génération est limitée par la **mémoire** plus que par le calcul (B3). Sur deux cœurs, Qwen2.5-0.5B-Instruct génère 64 tokens en **8,4 s en float32, environ 8 tokens par seconde** ; le bfloat16 n'y va pas plus vite (pas d'instructions dédiées). Un modèle plus petit va plus vite, à peu près en proportion de ses poids.
 
 ### Le pipeline : une ligne pour essayer
 
@@ -307,7 +308,7 @@ En bfloat16 : $2 \times 494\,032\,768$ octets, plus 256 octets de buffers.
 
 ### S'arrêter
 
-La génération s'arrête au premier des événements suivants : le modèle produit un token de **fin** (`eos_token_id`, parfois une liste : `<|im_end|>` et `<|endoftext|>` pour Qwen2.5) ; `max_new_tokens` est atteint ; une **chaîne d'arrêt** apparaît (`stop_strings=["\nQ:"]`, qui demande aussi `tokenizer=tok`, pour que le texte soit reconstitué). Sans chaîne d'arrêt, un prompt few-shot « Q: … A: … » est continué par d'autres questions jusqu'à `max_new_tokens` ; avec elle, le modèle s'arrête, mais la chaîne d'arrêt **reste** dans la sortie : on la retire soi-même.
+La génération s'arrête au premier token de **fin** (`eos_token_id`), à `max_new_tokens`, ou à une **chaîne d'arrêt** (`stop_strings=["\nQ:"]`, avec `tokenizer=tok`) ; celle-ci **reste** dans la sortie : on la retire soi-même.
 
 <details>
 <summary>📚 Pour aller plus loin — une chaîne d'arrêt en code (≈ 1 min)</summary>
@@ -319,13 +320,13 @@ out = model32.generate(**enc, max_new_tokens=20, do_sample=False, stop_strings=[
 print(repr(tok.decode(out[0, enc["input_ids"].shape[1]:])))     # ' Madrid\nQ:'
 ```
 
-Sans `stop_strings`, le modèle écrit « Q: what is the capital of australia? A: Canberra… ». Les identifiants de fin de Qwen2.5 sont `[151645, 151643]`.
+Sans `stop_strings`, le modèle continue le motif (« Q: what is the capital of australia? A: Canberra… ») jusqu'à `max_new_tokens`. Les identifiants de fin de Qwen2.5 sont `[151645, 151643]` (`<|im_end|>` et `<|endoftext|>`) : `eos_token_id` est parfois une liste.
 
 </details>
 
 ### Le streaming
 
-Une réponse de 200 tokens à 8 tokens par seconde prend 25 secondes : le **streaming** l'affiche au fur et à mesure. `TextStreamer`, passé en `streamer=` à `generate()`, imprime dans la console ; `TextIteratorStreamer` rend les morceaux à une boucle `for` pendant que `generate()` tourne dans un autre fil d'exécution, pour une interface web.
+Une réponse de 200 tokens à 8 tokens par seconde prend 25 secondes : le **streaming** l'affiche au fur et à mesure (`streamer=TextStreamer(...)` dans `generate()` ; `TextIteratorStreamer` pour une interface web, `generate()` tournant dans un autre fil d'exécution).
 
 ### Rôles et chat template
 
@@ -434,7 +435,7 @@ L'**auto-cohérence** (*self-consistency*, X. Wang et coll., 2023) tire **plusie
 
 Changer seulement la **forme** d'un prompt few-shot (séparateurs, majuscules, espaces) peut déplacer l'accuracy de 76 points (Sclar et coll., 2024), et l'**ordre** des exemples faire passer un modèle de l'état de l'art au hasard (Lu et coll., 2022). Donc (🔬 B4.16) : on évalue un prompt sur **plusieurs formulations** et **plusieurs graines**, avec la moyenne et l'écart, pas le meilleur essai ; on compare deux modèles avec plusieurs prompts ; on **versionne** ses prompts comme du code (🛠️ B4.29).
 
-> 💼 **En entreprise** — Le prompt fait partie du modèle livré : il passe en revue de code, a ses tests de non-régression (des questions dont on vérifie les réponses à chaque changement), et sa version figure dans les journaux, à côté de la révision du modèle.
+> 💼 **En entreprise** — Le prompt fait partie du modèle livré : revue de code, tests de non-régression, version dans les journaux à côté de la révision du modèle.
 
 <details>
 <summary>📚 Pour aller plus loin — les articles du prompting (≈ 1 min)</summary>
@@ -443,7 +444,42 @@ T. Brown et coll., « Language Models are Few-Shot Learners » (2020). J. Wei et
 
 </details>
 
-<!-- OUTILS -->
+---
+
+## 204.4 bis · Appels d'outils et agents ⏩
+
+Un LLM ne sait ni chercher dans tes documents, ni calculer juste, ni lire l'heure : il écrit du texte. L'**appel d'outils** (*tool calling*, ou *function calling*) lui fait écrire un texte particulier, une **demande d'appel**, que ton programme exécute.
+
+### La boucle
+
+1. Le message système **décrit les outils** : un nom, une description, des arguments en JSON Schema. Pour le modèle, ce n'est que du texte, que le chat template met en forme (Qwen2.5 l'entoure de `<tools> … </tools>`) et qu'il a appris à lire pendant son fine-tuning.
+2. Le modèle répond par du texte, ou par un appel : `<tool_call>{"name": "calc", "arguments": {"expr": "221 * 4"}}</tool_call>`.
+3. Ton programme **valide** l'appel (JSON lisible, outil connu, arguments attendus et de bon type), puis l'**exécute** lui-même.
+4. Le résultat revient au modèle comme un message de rôle `tool`, et l'on relance la génération, avec tout l'historique ; la boucle s'arrête à la première réponse sans appel.
+
+> ✋ **Arrête-toi — qui calcule ?** — Le modèle a écrit `<tool_call>{"name": "calc", "arguments": {"expr": "221 * 4"}}</tool_call>`. Qui calcule 884, le modèle ou ton programme ? Et si ton programme passait `expr` à `eval` ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Ton programme. Avec `eval`, le modèle, ou quiconque contrôle ce qu'il lit, exécuterait du code arbitraire sur ta machine : on n'évalue que de l'arithmétique, par l'arbre syntaxique (📦 B4.31).
+>
+> </details>
+
+![La boucle des appels d'outils : la question et les outils décrits en texte vont au LLM ; sa réponse est du texte (réponse finale) ou un appel, que le programme valide puis exécute ; le résultat revient comme message « tool » et le modèle est relancé avec tout l'historique](figures/boucle_outils.png)
+
+*À regarder : le LLM ne touche jamais l'outil ; les deux cases orange sont ton code, et c'est là que se jouent la sécurité et le coût.*
+
+Un **agent** est un LLM qui enchaîne ainsi plusieurs appels pour atteindre un but, en choisissant lui-même ses outils et l'ordre de ses étapes (chercher, lire, calculer, écrire un fichier) : la même boucle, avec plus d'outils et plus de tours. Le RAG de §204.7 en est le cas le plus simple, où ton programme fait toujours la recherche. Même un modèle de 0,5 milliard de paramètres écrit des appels bien formés ; ses erreurs sont ailleurs : il oublie l'outil et répond de mémoire, choisit un mauvais argument, ou lit mal le résultat.
+
+### Les limites
+
+- **Les boucles** : un modèle peut rappeler sans fin le même outil ; on borne le nombre de tours et de tokens, et l'on journalise chaque appel.
+- **L'injection par le résultat** : le résultat d'un outil (une page, un e-mail, un passage) est un texte que le modèle lit comme le reste ; des instructions cachées dedans le détournent (§204.10), et un agent muni d'outils puissants transforme l'injection en **action** (envoyer, acheter, supprimer). Parades : droits minimaux, confirmation humaine avant toute action irréversible, résultats filtrés et sorties validées.
+- **Le coût** : chaque tour renvoie tout l'historique, résultats compris ; trois appels, c'est quatre générations sur un prompt qui grossit.
+- **La mesure** : sur un jeu de questions, le taux d'appels bien formés, l'outil choisi et la réponse finale (📦 B4.31).
+
+> 🕰️ **Mise à jour (2026) — les agents** — **En 2018 :** aucun modèle de langue ne demandait d'outil ; un « agent » était celui de l'apprentissage par renforcement (ch. 26). · **Aujourd'hui :** les API de chat ont un champ `tools`, les modèles ouverts sont fine-tunés pour écrire des appels, et le protocole MCP (*Model Context Protocol*, Anthropic, 2024) standardise le branchement d'un outil. · **Faut-il quand même l'apprendre ?** Oui : c'est une question d'entretien d'« AI engineer », et la boucle s'écrit en vingt lignes. · *Sources :* [documentation des chat templates de transformers 5.21](https://huggingface.co/docs/transformers/v5.21.0/en/chat_templating) ; [Anthropic, « Introducing the Model Context Protocol »](https://www.anthropic.com/news/model-context-protocol).
 
 ---
 
@@ -474,7 +510,7 @@ Un jeu de test est **petit**, et l'incertitude se chiffre (ch. 2) : sur $n$ ques
 
 ### Le juge LLM
 
-Pour une réponse ouverte, on demande souvent à un **autre** LLM de noter : le **juge LLM** (*LLM-as-a-judge*). Un juge fort est d'accord avec des humains dans plus de 80 % des cas (L. Zheng et coll., 2023), mais il a trois biais : la **position** (préférer la première réponse), la **longueur** et l'**auto-complaisance** (préférer ses propres réponses). Parades : une grille écrite, les deux ordres, un juge d'une autre famille, et son accord vérifié sur des notes humaines. Un petit modèle local fait un mauvais juge.
+Pour une réponse ouverte, un **autre** LLM note : le **juge LLM** (*LLM-as-a-judge*). Un juge fort s'accorde avec des humains dans plus de 80 % des cas (L. Zheng et coll., 2023), avec trois biais : la **position**, la **longueur** et l'**auto-complaisance** (préférer ses propres réponses). Parades : une grille écrite, les deux ordres, un juge d'une autre famille, un accord vérifié sur des notes humaines.
 
 ### La contamination
 
@@ -494,7 +530,7 @@ Le problème : parmi $N$ morceaux de texte, trouver les $k$ qui aident à répon
 
 ### Découper
 
-On ne cherche pas dans des romans entiers : on les **découpe** en **chunks** (*morceaux*), les unités que l'on indexe et que l'on montrera au modèle. Le prompt a une longueur limitée, un modèle d'embedding **tronque** son entrée (256 tokens pour all-MiniLM-L6-v2, B2), et un chunk court est **précis**. Le découpage le plus simple prend des fenêtres de taille fixe, avec un **recouvrement** (*overlap*) : deux chunks consécutifs partagent quelques mots.
+On **découpe** les documents en **chunks** (*morceaux*), les unités que l'on indexe et que l'on montrera au modèle : le prompt a une longueur limitée, un modèle d'embedding **tronque** son entrée (256 tokens pour all-MiniLM-L6-v2), et un chunk court est **précis**. Le plus simple : des fenêtres de taille fixe, avec un **recouvrement** (*overlap*).
 
 ![Une phrase de 13 mots découpée en chunks de 5 mots, sans recouvrement puis avec un recouvrement de 2 : l'extrait « prend son chapeau » est coupé dans le premier cas, entier dans un chunk dans le second](figures/anim_decoupage.gif)
 
@@ -704,7 +740,7 @@ On mesure la recherche, puis la réponse (204.5), la part de citations **vérifi
 
 Pour **ajouter des connaissances**, le RAG est presque toujours le premier choix (🧠 Q10, 💼 E2) : les documents se mettent à jour sans réentraîner, chaque réponse cite sa source, on filtre selon les **droits** de l'utilisateur, et un fine-tuning apprend mal des faits précis. Le fine-tuning (204.8) change plutôt un **comportement** : un format, un style, un vocabulaire métier. Les deux se combinent.
 
-> 💼 **En entreprise** — Un assistant documentaire se juge d'abord sur sa recherche : beaucoup d'« hallucinations » signalées sont des passages manquants. On suit le recall@k sur des questions annotées, à chaque changement de découpage, de modèle d'embedding ou de documents.
+> 💼 **En entreprise** — Beaucoup d'« hallucinations » signalées sont des passages manquants : on suit le recall@k sur des questions annotées à chaque changement de découpage, d'embedding ou de documents.
 
 <details>
 <summary>📚 Pour aller plus loin — le RAG de 2020 en chiffres, et « Lost in the Middle » (≈ 1 min)</summary>
@@ -834,13 +870,13 @@ La fusion est l'un des arguments de l'article face aux adaptateurs séquentiels,
 
 ## 204.9 · Classer des textes : encodeur fine-tuné, LLM en zéro-shot ou baseline classique ⏩
 
-Classer des messages ou des tickets est l'une des tâches les plus fréquentes en entreprise. Trois approches, à comparer sur les **mêmes** données (📦 B4.28) :
+Trois approches, à comparer sur les **mêmes** données (📦 B4.28) :
 
 1. **Une baseline classique** : TF-IDF et régression logistique dans un `Pipeline` (ch. 13 et 15) ; quelques secondes sur CPU, des coefficients lisibles, souvent difficile à battre de beaucoup.
 2. **Un encodeur fine-tuné** : MiniLM (22,7 millions de paramètres) avec une **tête** de classification ajoutée (`AutoModelForSequenceClassification`), entraîné en entier ou par LoRA (`modules_to_save=["classifier"]`) ; il comprend mieux les formulations variées, et reste rapide.
 3. **Un LLM en zéro-shot** : le prompt liste les catégories ; aucun exemple d'entraînement, mais une réponse à **analyser** et une latence de LLM. Plus robuste : comparer la probabilité que le modèle donne à **chaque** nom de catégorie.
 
-Comment choisir (🔁 R2) : sans données annotées, le LLM pour démarrer ; avec quelques centaines d'exemples par classe, la baseline puis l'encodeur ; jamais un LLM pour une tâche qu'un modèle de 22 millions de paramètres fait aussi bien. On compare l'accuracy (ou le F1-score macro), le temps par texte, la mémoire et le coût.
+Comment choisir (🔁 R2) : sans données annotées, le LLM pour démarrer ; avec quelques centaines d'exemples par classe, la baseline puis l'encodeur ; jamais un LLM pour une tâche qu'un modèle de 22 millions de paramètres fait aussi bien, accuracy, temps par texte et coût à l'appui.
 
 > ⚠️ **Piège classique — la fuite des en-têtes de 20 Newsgroups** — Le dataset `fetch_20newsgroups` de scikit-learn (celui de B4.28) contient les en-têtes des messages, leurs signatures et les citations des messages précédents : un classifieur y apprend des noms et des adresses plutôt que le sujet, et son score est trop beau. Charge-le avec `remove=("headers", "footers", "quotes")`.
 
@@ -897,7 +933,7 @@ La directive (UE) 2019/790 autorise la fouille de textes et de données : art. 3
 
 ### L'AI Act
 
-> 🕰️ **Mise à jour (2026) — l'AI Act et les LLM** — **En 2018 :** aucune réglementation de l'IA. · **Aujourd'hui :** le règlement (UE) 2024/1689 s'applique par étapes : obligations des fournisseurs de **modèles à usage général** depuis le 2 août 2025, **transparence** (art. 50 : dire qu'on parle à une IA, marquer les contenus générés) depuis le 2 août 2026, **haut risque** (recrutement, crédit… : annexe III) au 2 décembre 2027. · **Faut-il quand même l'apprendre ?** Oui : un assistant de chat relève au moins de l'article 50, un outil qui trie des candidatures du haut risque, et un employeur européen attend qu'on sache le dire. · *Sources :* [règlement (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) ; [AI Act Explorer, art. 113](https://artificialintelligenceact.eu/article/113/).
+> 🕰️ **Mise à jour (2026) — l'AI Act et les LLM** — **En 2018 :** aucune réglementation de l'IA. · **Aujourd'hui :** le règlement (UE) 2024/1689 s'applique par étapes : obligations des fournisseurs de **modèles à usage général** depuis le 2 août 2025, **transparence** (art. 50 : dire qu'on parle à une IA, marquer les contenus générés) depuis le 2 août 2026, **haut risque** (recrutement, crédit… : annexe III) au 2 décembre 2027. · **Faut-il quand même l'apprendre ?** Oui : un assistant de chat relève au moins de l'article 50, un tri de candidatures du haut risque, et un employeur européen attend qu'on le sache. · *Sources :* [règlement (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) ; [AI Act Explorer, art. 113](https://artificialintelligenceact.eu/article/113/).
 
 <details>
 <summary>📚 Pour aller plus loin — le calendrier de l'AI Act en détail, et ses sources (≈ 2 min)</summary>
@@ -960,7 +996,7 @@ La directive (UE) 2019/790 autorise la fouille de textes et de données : art. 3
 
 ## Guide de lecture et de travail
 
-Ce chapitre est son propre cours : **tous les parcours lisent la fiche**, d'où ses sections marquées ⏩ ; les encadrés repliés sont facultatifs. Écris tes réponses papier dans `mon_travail/b4_llm/06_mes_reponses.md` et reporte les réponses courtes dans la partie 0, en fin de notebook. Le notebook télécharge une fois quelques modèles (SmolLM2-135M-Instruct ≈ 270 Mo, distilgpt2 ≈ 350 Mo, all-MiniLM-L6-v2 ≈ 90 Mo ; Qwen2.5-0.5B-Instruct ≈ 1 Go et e5 ≈ 470 Mo quand le cache des réponses ne suffit pas) ; les modes complets 🚀 (B4.26 à B4.28) tournent mieux sur un GPU de Colab.
+Ce chapitre est son propre cours : **tous les parcours lisent la fiche**, d'où ses sections marquées ⏩ ; les encadrés repliés sont facultatifs. Écris tes réponses papier dans `mon_travail/b4_llm/06_mes_reponses.md` et reporte les réponses courtes dans la partie 0, en fin de notebook. Le notebook télécharge une fois quelques petits modèles (de 90 Mo à 1 Go) ; les modes complets 🚀 (B4.26 à B4.28) tournent mieux sur un GPU de Colab.
 
 **Parcours rapide** : toute la fiche, les douze quiz, les trois rappels, les ✏️ B4.1, B4.3 et B4.4, 🧮 B4.7, 🗣️ B4.8 et ⚖️ B4.9 ; dans le notebook B4.12, B4.14, B4.15, B4.17 à B4.22, B4.25 et B4.26 ; les cinq entretiens (liste exacte : `docs/PARCOURS.md`).
 

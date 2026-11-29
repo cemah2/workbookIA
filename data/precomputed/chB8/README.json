@@ -1,0 +1,21 @@
+{
+ "script": "tools/chapters/precompute_chB8.py",
+ "progress": {
+  "seed": 8100,
+  "episode_seed": 8101,
+  "steps": 100352,
+  "snapshots": [
+   0,
+   20480,
+   100352
+  ]
+ },
+ "goodhart": {
+  "rm_seed": 8200,
+  "ppo_seed": 8201,
+  "eval_seed": 8202,
+  "steps": 150016,
+  "every": 6,
+  "episodes": 6
+ }
+}

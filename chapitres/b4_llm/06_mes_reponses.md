@@ -404,3 +404,4 @@ Les réponses aux questions « dans tes notes » du notebook.
 - **B4.28** :
 - **B4.29** :
 - **B4.30** :
+- **B4.31** :

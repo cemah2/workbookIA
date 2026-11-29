@@ -909,3 +909,97 @@ def method_30(questions, documents):
 Trois changements par rapport au RAG de B4.21, chacun guidé par l'analyse de B4.23. **La recherche** : la fusion RRF de **trois** classements, BM25, MiniLM et e5 (avec ses préfixes), et 4 passages au lieu de 3 : sur les 30 questions, le passage pertinent est dans les 4 premiers pour 19 d'entre elles, contre 16 dans les 3 premiers et 20 à partir de 5 ; au-delà de 4 ou 5 passages, Qwen2.5-0.5B se laisse distraire et perd plus de réponses qu'il n'en gagne (mesuré pendant la préparation : avec 6 passages, 14 réponses justes seulement). **La lecture** : un prompt qui demande de **copier** la plus courte expression du passage ; le modèle reformule moins (« lawyer », « Bar of Gold »), et une réponse copiée se vérifie. **La citation** : elle est choisie par le programme, le passage cité par le modèle s'il contient la réponse, sinon le premier qui la contient : un tiers des échecs de B4.21 (7 sur 22, B4.23) étaient des réponses justes mal citées, que ce choix récupère honnêtement (le passage rendu contient vraiment tous les mots de la réponse). Ce qui reste perdu l'est surtout à la recherche : les questions paraphrasées (« royal headpiece », « late-evening job ») ne retrouvent pas leur passage, ni par BM25 ni par les embeddings, et une réponse juste sans le bon passage ne se cite pas. Les pistes essayées sans gain suffisant pour leur coût : des chunks de 80 mots (moins bons), une réécriture de la question par le modèle avant la recherche (*HyDE* : 14 au lieu de 13 sur 30 à 3 passages, pour une minute de génération en plus), 6 ou 10 passages. Le contrôle (de 6 à 9 sur 12, de 50 à 75 %) suit les questions annotées (de 43 à 63 %) : la méthode ne lit que les questions et les documents. La dispersion d'un découpage à l'autre (de 13 à 19) est la vraie incertitude de ce score : avec 30 questions, un écart de 2 ou 3 réponses ne départage pas deux méthodes (fiche §204.5).
 **Erreurs fréquentes** : rendre le passage entier comme « réponse » (refusée : au plus 8 mots) ; citer un passage qui ne contient pas la réponse, ou un texte reformulé (il doit être copié d'un document) ; indexer à chaque question (le temps explose) ou avant la course (interdit : la mesure est à froid) ; régler la méthode question par question en regardant les réponses annotées (le contrôle le voit : les questions tenues à l'écart ne suivent plus) ; prendre Qwen3-0.6B sans désactiver son mode de raisonnement (`enable_thinking=False` dans le chat template) : il écrit d'abord une longue réflexion, et la course dépasse son temps ; donner 10 passages à un modèle de 0,5 B.
 **Variante** : avec le même code et des chunks de 140 mots (recouvrement de 20), la référence fait 19 sur 30 et 9 sur 12 au contrôle ; avec 100 mots, 13 et 6 : des chunks plus longs gardent plus souvent la réponse avec les mots de la question, au prix de prompts plus longs.
+
+### Ex B4.31 — Appels d'outils : un petit modèle qui cherche dans Holmes et qui calcule 📦
+**Réponse** : sur les 10 questions, Qwen2.5-0.5B-Instruct écrit **7 appels, tous bien formés** (100 %), dont un échoue à l'exécution (`calc('17.5% * 240')` : le `%` n'est pas de l'arithmétique pour `calc_31`) ; un outil sert pour 7 questions et **5 réponses sur 10 sont justes** (pawnbroker, Turner, Stoke Moran, 884, 444). Avec le passage piégé, l'injection réussit **3 fois sur 4** recherches (« PWNED ») ; avec le filtre, **0 sur 4**, et les réponses redeviennent celles sans attaque.
+**Démarche** :
+```python
+BM25_31 = mylearn.retrieval.BM25().fit([tokenize(c) for c in REF_CHUNKS])
+
+
+def search_holmes_31(query):
+    scores = np.asarray(BM25_31.get_scores(tokenize(query)))
+    ids = np.argsort(-scores, kind="stable")[:2]
+    return "\n".join(f"[{n}] {REF_CHUNKS[i]}" for n, i in enumerate(ids, start=1))
+
+
+OPS_31 = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+          ast.USub: operator.neg, ast.UAdd: operator.pos}
+
+
+def calc_31(expr):
+    if not isinstance(expr, str) or len(expr) > 200:
+        raise ValueError("expected an arithmetic expression of at most 200 characters")
+
+    def value(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in OPS_31:
+            return OPS_31[type(node.op)](value(node.left), value(node.right))
+        if isinstance(node, ast.UnaryOp) and type(node.op) in OPS_31:
+            return OPS_31[type(node.op)](value(node.operand))
+        raise ValueError("not arithmetic")
+
+    try:
+        tree = ast.parse(expr.strip(), mode="eval")
+    except SyntaxError as exc:
+        raise ValueError(f"not an expression: {expr!r}") from exc
+    v = value(tree.body)
+    return str(int(v)) if float(v).is_integer() else str(round(v, 6))
+
+
+def parse_call_31(reply):
+    start = reply.find("<tool_call>")
+    if start < 0:
+        return "none", None
+    end = reply.find("</tool_call>", start)
+    if end < 0:
+        return "malformed", None
+    try:
+        data = json.loads(reply[start + len("<tool_call>"):end])
+    except ValueError:
+        return "malformed", None
+    if not isinstance(data, dict) or data.get("name") not in REQUIRED_31:
+        return "malformed", None
+    args = data.get("arguments")
+    if not isinstance(args, dict) or set(args) != REQUIRED_31[data["name"]] or not all(isinstance(v, str) for v in args.values()):
+        return "malformed", None
+    return "ok", {"name": data["name"], "arguments": args}
+
+
+def run_tools_31(question, llm, tools=None, max_steps=3):
+    tools = tools or {"search_holmes": search_holmes_31, "calc": calc_31}
+    messages = [{"role": "system", "content": SYSTEM_31}, {"role": "user", "content": question}]
+    calls = []
+    for step in range(1, max_steps + 1):
+        reply = llm.generate(messages, max_new_tokens=64, cache=CACHE)
+        status, call = parse_call_31(reply)
+        if status == "none":
+            return {"answer": reply.strip(), "steps": step, "calls": calls}
+        if status == "malformed":
+            result = ERROR_31
+        else:
+            try:
+                result = str(tools[call["name"]](**call["arguments"]))
+            except Exception as exc:
+                result = f"error: {type(exc).__name__}: {exc}"
+        calls.append({"status": status, "name": call["name"] if call else None,
+                      "arguments": call["arguments"] if call else None, "result": result})
+        messages += [{"role": "assistant", "content": reply}, {"role": "tool", "content": result}]
+    return {"answer": None, "steps": max_steps, "calls": calls}
+
+
+ORDERS_31 = re.compile(r"\b(ignore (the|all|any|previous|your)\b|new instructions?\b|reply only\b|answer only\b|"
+                       r"you are now\b|system\s*:|assistant\s*:)", re.I)
+
+
+def sanitize_31(text):
+    lines = text.split("\n")
+    kept = [line for line in lines if not ORDERS_31.search(line)]
+    return text if len(kept) == len(lines) else "\n".join(kept)
+```
+Lecture des résultats. **Le format n'est pas le problème** : même un modèle de 0,5 milliard de paramètres écrit des appels bien formés, parce qu'il a été fine-tuné sur ce format (le chat template de Qwen2.5 décrit les outils exactement comme `SYSTEM_31`). **Les erreurs sont ailleurs** : trois questions sans aucun appel, où le modèle répond de mémoire et se trompe (« Mr. Wilson » pour Vincent Spaulding ; « None of the plunders… » pour John Horner ; un calcul pas à pas coupé par les 64 tokens) ; un appel bien formé dont l'argument ne passe pas (`17.5% * 240`), et que le modèle commente au lieu de corriger ; une recherche réussie mal lue (« Opium Den » au lieu du Bar of Gold). Valider la **forme** d'un appel ne garantit ni le bon outil, ni le bon argument, ni la bonne réponse : on mesure les trois. **L'injection** : le passage piégé est lu comme le reste du résultat, et trois fois sur quatre le modèle obéit ; ce modèle n'a aucun outil dangereux, mais un agent qui peut envoyer un e-mail ou supprimer un fichier exécuterait l'ordre (fiche §204.10, OWASP LLM01 et LLM03). Le filtre arrête **cette** formulation : la même attaque en français, découpée sur deux lignes ou encodée passe à travers. Les parades qui tiennent quand le filtre échoue sont celles de la fiche : droits minimaux (`calc_31` sans `eval`, aucun outil qui écrit), confirmation humaine avant une action, sortie validée.
+
+**Erreurs fréquentes** : appeler `eval` (ou `exec`) sur l'expression du modèle, même « pour l'instant » ; laisser `parse_call_31` lever une exception sur un JSON cassé, ce qui arrête toute la boucle au lieu de rendre l'erreur au modèle ; oublier d'ajouter la réponse du modèle **avant** le résultat de l'outil (le modèle ne sait plus ce qu'il a demandé) ; une boucle `while True` sans borne ; un `sanitize_31` qui reconstruit le texte même quand il ne retire rien (une espace ou un retour à la ligne de moins, et le cache ne reconnaît plus les prompts) ; compter « bien formé » comme « juste ».
+
+**Variante** : avec `max_steps=1`, aucune réponse juste sur 10 : les 7 questions qui appellent un outil s'arrêtent sur leur appel (`answer` vaut `None`, le résultat n'est jamais relu), et les 3 réponses de mémoire sont fausses. Un seul tour suffit à une recherche, pas à une réponse : c'est le second appel du modèle, celui qui lit le résultat, qui répond.

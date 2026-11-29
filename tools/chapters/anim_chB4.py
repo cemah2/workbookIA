@@ -7,6 +7,9 @@
   is cut between chunks 0 and 1 and no chunk contains it; with an overlap of 2, chunk 1 (words 3 to 7) does. The
   sentence and the chunking of the second row are those of the fiche and of the check of B4.17 (no exercise uses
   this excerpt);
+- ``boucle_outils.png`` (§204.4 bis): the tool loop, from the question and the tools (text of the system message) to
+  the model, its reply (text or a <tool_call>), the program that validates and runs the tool, the result put back as
+  a « tool » message, until a reply without a call; the three limits written below;
 - ``anki_saturation.png``: the saturation curves of BM25 for three values of k1, labelled A, B, C, without their k1
   nor their ceiling (the card asks which has the largest k1, and towards what each curve tends);
 - ``anki_lora.png``: a LoRA layer with the frozen W, the branch A then B, their shapes, and « B₀ = ? » (the card asks
@@ -195,9 +198,52 @@ def anki_lora() -> None:
     save(fig, "anki_lora.png")
 
 
+def figure_tool_loop() -> None:
+    """The tool loop of §204.4 bis: the model writes, the program validates, runs and puts the result back."""
+    from matplotlib.patches import FancyArrowPatch
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.4))
+
+    def node(x, y, w, h, text, fc, ec=INK, lw=1.0, size=9.4, color=INK):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc=fc, ec=ec, lw=lw))
+        ax.text(x, y, text, ha="center", va="center", fontsize=size, color=color)
+
+    def link(a, b, text="", color=INK, rad=0.0, dx=0.0, dy=0.12, style="-|>"):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle=style, mutation_scale=11, color=color, lw=1.3,
+                                     connectionstyle=f"arc3,rad={rad}", shrinkA=3, shrinkB=3))
+        if text:
+            ax.text((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, text, ha="center", va="bottom", fontsize=8.6,
+                    color=color)
+
+    node(1.2, 3.3, 2.1, 0.95, "question\n+ outils décrits en texte\n(message système)", "#ffffff", size=8.8)
+    node(4.2, 3.3, 1.6, 0.95, "LLM", "#cde2fb", size=12)
+    node(7.5, 3.3, 2.7, 0.95, "réponse du modèle :\ntexte, ou\n<tool_call>{JSON}</tool_call>", "#ffffff", size=8.8)
+    node(7.5, 1.35, 2.7, 1.0, "ton programme\nvalide : JSON, outil connu,\narguments attendus", "#fde0cf", size=8.8)
+    node(4.2, 1.35, 2.4, 1.0, "ton programme\nexécute l'outil\n(BM25, calculatrice…)", "#fde0cf", size=8.8)
+    node(1.2, 1.35, 2.1, 0.95, "résultat → message\nde rôle « tool »", "#ffffff", size=8.8)
+    node(10.0, 3.3, 1.6, 0.8, "réponse\nfinale", "#d5efd2", size=9.4)
+    link((2.25, 3.3), (3.4, 3.3))
+    link((5.0, 3.3), (6.15, 3.3), "génère")
+    link((8.85, 3.3), (9.2, 3.3))
+    ax.text(9.05, 3.85, "pas d'appel", ha="center", fontsize=8.4, color=wbplot.GOOD)
+    link((7.5, 2.82), (7.5, 1.85), "appel", dx=0.32, dy=-0.05)
+    link((6.15, 1.35), (5.4, 1.35), "valide", dy=0.1)
+    link((3.0, 1.35), (2.25, 1.35))
+    link((1.2, 1.83), (3.5, 2.85), "relancé avec tout l'historique", rad=-0.25, dx=-0.6, dy=0.15)
+    ax.text(7.5, 0.55, "invalide : une erreur revient au modèle comme résultat", ha="center", fontsize=8.4, color=MUTED)
+    ax.text(0.15, 0.2, "Limites : borne le nombre de tours (boucles) · le résultat est un texte que le modèle lit "
+            "(injection) · chaque tour relit tout (coût)", ha="left", fontsize=8.8, color=BAD)
+    ax.set_xlim(0, 11.0)
+    ax.set_ylim(0.0, 4.1)
+    ax.axis("off")
+    save(fig, "boucle_outils.png")
+
+
 def main() -> None:
     wbplot.set_style()
     anim_decoupage()
+    figure_tool_loop()
     anki_saturation()
     anki_lora()
 

@@ -586,7 +586,7 @@ Commence par : « Chaque e-mail client est une entrée non fiable : quelqu'un pe
 
 ## Exercices du notebook
 
-Les indices des exercices B4.12 à B4.30, dans l'ordre du notebook.
+Les indices des exercices B4.12 à B4.31, dans l'ordre du notebook.
 
 ### Ex B4.12 — Premier contact : AutoTokenizer, AutoModelForCausalLM, generate() et pipeline sur un petit modèle 📦
 
@@ -1124,6 +1124,46 @@ def method_30(questions, documents):
         passages = [chunks[i] for i in wbrag.rrf(rankings)[:4]]
         ...                                                  # the reply, the answer, the first passage that supports it
     return out
+```
+
+</details>
+
+### Ex B4.31 — Appels d'outils : un petit modèle qui cherche dans Holmes et qui calcule 📦
+
+<details><summary>Indice 1</summary>
+
+Relis la boucle de la fiche (§204.4 bis) : le modèle **écrit**, ton programme **valide** puis **exécute**, et le résultat revient comme un message de rôle `tool`. Chaque fonction est une case du schéma : `parse_call_31` est la validation, `search_holmes_31` et `calc_31` sont les outils, `run_tools_31` est la boucle, `sanitize_31` une parade contre l'injection (§204.10). Pour `calc_31`, pense au module `ast` : `ast.parse(expr, mode="eval")` rend un arbre que tu parcours toi-même, en n'acceptant que les nœuds d'une calculatrice.
+
+</details>
+<details><summary>Indice 2</summary>
+
+- `search_holmes_31` : `np.argsort(-scores, kind="stable")[:2]` donne les deux meilleurs, ex aequo par le plus petit identifiant ; numérote à partir de 1.
+- `calc_31` : une fonction récursive sur les nœuds `ast.Constant` (un `int` ou un `float`, pas un `bool`), `ast.BinOp` (`Add`, `Sub`, `Mult`, `Div`) et `ast.UnaryOp` (`USub`, `UAdd`) ; tout autre nœud lève `ValueError` ; une `SyntaxError` de `ast.parse` devient une `ValueError` ; teste la longueur d'abord.
+- `parse_call_31` : `reply.find("<tool_call>")`, puis `find("</tool_call>", début)` ; `json.loads` dans un `try` ; puis le nom dans `REQUIRED_31`, `set(arguments) == REQUIRED_31[nom]`, des chaînes.
+- `run_tools_31` : une boucle `for` de `max_steps` tours ; `try/except Exception` autour de l'appel de l'outil ; ajoute **deux** messages par appel, la réponse du modèle puis le résultat.
+- `sanitize_31` : une expression régulière insensible à la casse sur les formules qui s'adressent au modèle ; rends le texte d'origine quand aucune ligne n'est retirée (sinon le cache ne retrouve pas les prompts sans attaque).
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+def parse_call_31(reply):
+    start = reply.find("<tool_call>")
+    if start < 0:
+        return "none", None
+    end = reply.find("</tool_call>", start)
+    ...                                                      # malformed without end; json.loads in a try; the checks
+    return "ok", {"name": data["name"], "arguments": args}
+
+
+def run_tools_31(question, llm, tools=None, max_steps=3):
+    tools = tools or {"search_holmes": search_holmes_31, "calc": calc_31}
+    messages = [{"role": "system", "content": SYSTEM_31}, {"role": "user", "content": question}]
+    calls = []
+    for step in range(1, max_steps + 1):
+        reply = llm.generate(messages, max_new_tokens=64, cache=CACHE)
+        ...                                                  # parse; final answer, or run the tool and append 2 messages
+    return {"answer": None, "steps": max_steps, "calls": calls}
 ```
 
 </details>

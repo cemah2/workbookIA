@@ -429,7 +429,7 @@ Réponds à voix haute en une minute, puis compare avec `05_solutions.md` : rép
 
 ## Exercices du notebook
 
-Ces exercices sont dans `03_notebook.ipynb`, en quatre phases : **usage et prompting** (B4.12 à B4.16), **recherche et RAG** (B4.17 à B4.24, avec `chunk_text`, `BM25`, `cosine_top_k`, `reciprocal_rank_fusion`, `recall_at_k` et `mean_reciprocal_rank` de ta librairie), **fine-tuning** (B4.25 à B4.28), **livraison** (B4.29 et le défi B4.30).
+Ces exercices sont dans `03_notebook.ipynb`, en cinq phases : **usage et prompting** (B4.12 à B4.16), **recherche et RAG** (B4.17 à B4.24, avec `chunk_text`, `BM25`, `cosine_top_k`, `reciprocal_rank_fusion`, `recall_at_k` et `mean_reciprocal_rank` de ta librairie), **fine-tuning** (B4.25 à B4.28), **livraison** (B4.29 et le défi B4.30), puis les **appels d'outils** (B4.31).
 
 | ID | Titre | Type | ★ | ⏱️ | 🚀 |
 |---|---|---|---|---|---|
@@ -452,5 +452,6 @@ Ces exercices sont dans `03_notebook.ipynb`, en quatre phases : **usage et promp
 | B4.28 | Classer des textes : encodeur fine-tuné par LoRA, LLM en zéro-shot, TF-IDF + régression logistique | 📦 | ★★★ | 60 | 🚀 |
 | B4.29 | Rendre un pipeline LLM reproductible : révision du modèle figée, prompts versionnés, cache des réponses | 🛠️ | ★★ | 25 | |
 | B4.30 | Défi RAG : au moins 40 % de bonnes réponses citées sur 30 questions Holmes, modèle ≤ 0,6 B sur CPU | 🏆 | ★★★★ | 120 | |
+| B4.31 | Appels d'outils : un petit modèle qui cherche dans Holmes et qui calcule | 📦 | ★★★ | 60 | |
 
 Le notebook télécharge une fois quelques petits modèles, à des révisions figées, et met en cache les réponses générées. Les modes complets marqués 🚀 tournent mieux sur un GPU de Colab ; le défi fixe lui-même son budget de CPU.
