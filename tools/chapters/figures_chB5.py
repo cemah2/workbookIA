@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Draw the figures of chapter B5 (used by Claude).
 
-    python tools/chapters/figures_chB5.py        # draw the five figures (offline, a few seconds)
+    python tools/chapters/figures_chB5.py        # draw the figures and the animations (a few seconds)
 
 Writes small PNG files into chapitres/b5_diffusion/figures/:
 
@@ -11,13 +11,12 @@ Writes small PNG files into chapitres/b5_diffusion/figures/:
   T = 200 with the same betas, to show that it depends on T) and the cosine schedule of Nichol & Dhariwal;
 - ``unet.png``: the small U-Net of section 205.4 (28 -> 14 -> 7 -> 14 -> 28, skip connections by concatenation,
   step embedding added to every residual block); its parameter count was measured with PyTorch 2.11;
-- ``ddpm_ddim.png``: reverse trajectories in 2-D with the *exact* noise predictor of a Gaussian mixture (no
-  network): DDPM with 1000 stochastic steps, twice from the same starting points, against DDIM with 50
-  deterministic steps;
 - ``guidance.png``: the same mixture with class labels; unconditional samples, samples of one class, and samples of
   that class with classifier-free guidance w = 0.5 (exact conditional and unconditional predictors, DDIM 50 steps).
 
-Nothing here is trained, downloaded or timed. The 2-D data are neither the ring of Gaussians of the notebook
+Then ``anim_chB5.py`` draws the two animations (``anim_bruiter_debruiter``, ``anim_trajectoires``, which replaces the
+former ``ddpm_ddim.png``), ``pas_ddpm.png`` and the images of the flashcards; it reads ``data/precomputed/chB5/``
+(``precompute_chB5.py``) and one MNIST digit of the cache. Nothing here is trained or timed. The 2-D data are neither the ring of Gaussians of the notebook
 (B5.18 to B5.20) nor MNIST; the guidance scale (w = 0.5) is none of those of B5.1 and B5.26; no figure shows a
 noisy digit or marks a step number (B5.3, B5.13, B5.15); plannings.png has no grid and no tick at ln SNR = 0
 or alpha_bar = 0.5, so that the crossings asked in B5.3 cannot be read off it to two decimals.
@@ -239,48 +238,13 @@ def figure_unet() -> None:
     save(fig, "unet.png")
 
 
-# --- 4. DDPM against DDIM -----------------------------------------------------------------------------------------
+# --- 4. the mixture behind the trajectories (anim_chB5.py) -----------------------------------------------------------------------------------------
 def _mixture_background(ax) -> None:
     th = np.linspace(0, 2 * np.pi, 100)
     for k, m in enumerate(MIX_MEANS):
         for r in (1, 2):
             ax.plot(m[0] + r * MIX_STD * np.cos(th), m[1] + r * MIX_STD * np.sin(th), color=MUTED, lw=0.6,
                     alpha=0.7)
-
-
-def figure_ddpm_ddim() -> None:
-    betas = cosine_betas(1000)
-    abs_ = alpha_bars(betas)
-    starts = np.array([[-0.3, 0.2], [0.9, -0.4], [-0.9, -1.4]])
-    fig, axes = plt.subplots(1, 2, figsize=(11.6, 5.2))
-    ax = axes[0]
-    _mixture_background(ax)
-    for run, (rng_seed, ls) in enumerate([(1, "-"), (2, "--")]):
-        path = ddpm_path(starts, abs_, betas, np.random.default_rng(rng_seed), mixture_eps)
-        for j in range(len(starts)):
-            ax.plot(path[::5, j, 0], path[::5, j, 1], color=C[j % 8], lw=0.7, ls=ls, alpha=0.8)
-            ax.plot(*path[-1, j], marker="o", ms=8, color=C[j % 8], mec="black", mew=0.9, zorder=5)
-    ax.set_title("DDPM : 1 000 pas, un bruit $\\mathbf{z}$ neuf à chaque pas\n(deux tirages depuis les mêmes "
-                 "départs : trait plein, tirets)", fontsize=10)
-    ax = axes[1]
-    _mixture_background(ax)
-    steps = np.linspace(999, 0, 50).round().astype(int)
-    path = ddim_path(starts, abs_, steps, mixture_eps)
-    for j in range(len(starts)):
-        ax.plot(path[:, j, 0], path[:, j, 1], color=C[j % 8], lw=1.2, marker=".", ms=2.5)
-        ax.plot(*path[-1, j], marker="o", ms=8, color=C[j % 8], mec="black", mew=0.9, zorder=5)
-    ax.set_title("DDIM ($\\eta$ = 0) : 50 pas, aucun tirage\n(même départ → même point d'arrivée)", fontsize=10)
-    for ax in axes:
-        ax.plot(starts[:, 0], starts[:, 1], "kx", ms=6, mew=1.2)
-        ax.set_xlim(-3.2, 3.2)
-        ax.set_ylim(-3.0, 3.0)
-        ax.set_aspect("equal")
-        ax.grid(color=wbplot.GRID, lw=0.5)
-    fig.text(0.5, 0.01, "croix : départs $\\mathbf{x}_T$ ; ronds cerclés de noir : arrivées ; cercles gris : les trois "
-             "gaussiennes des données (1 et 2 écarts-types) ; prédicteur de bruit exact, sans réseau",
-             ha="center", fontsize=9, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    save(fig, "ddpm_ddim.png")
 
 
 # --- 5. classifier-free guidance ------------------------------------------------------------------------------------
@@ -319,8 +283,10 @@ def main() -> None:
     figure_chain()
     figure_schedules()
     figure_unet()
-    figure_ddpm_ddim()
     figure_guidance()
+    import anim_chB5                                  # the animations and the new figures of V7
+
+    anim_chB5.main()
     print("figures written to", OUT.relative_to(ROOT))
 
 
