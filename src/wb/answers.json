@@ -68029,13 +68029,13 @@
       "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
     },
     "CP6.1i": {
-      "hash": "fd08b72c6712b35a4ab0b69990a5c6be81b47526c818edc594bf567f731a6969",
-      "kind": "int",
-      "magnitude": 4,
+      "hash": "e4d21a9d0fb1f9c1375e77107790845623cb951da3b8f48a56efb800b0867780",
+      "kind": "str",
       "mistakes": {
-        "ff489a44ba2f92310a9b000b7284a3a33cfa29b122a2f25316020216fce64631": "ajoute les 10 000 images de test"
+        "4f3ca86fb4a2fd5eed61b76fbf0826888cafa6c4cdd3add3224a8b6e452ab2ad": "un batch de 2 séquences : une matrice de poids 10 × 10 par séquence",
+        "53e8edced0acefcaf03fd341e7284d78c1aa2701c61caead17bac2e0288123da": "les poids d'attention ne dépendent pas de la dimension des vecteurs : une ligne par requête, une colonne par clé",
+        "999b237dc122df4eab3f4fb0676816a2f5a06f6253ad5420f648a89a65626246": "chaque token a un poids pour chacun des 10 tokens : une matrice T × T par séquence"
       },
-      "sign": 1,
       "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
     },
     "CP6.1j": {
@@ -68215,49 +68215,53 @@
       "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
     },
     "CP6.5a": {
-      "decimals": 1,
-      "element_hashes": [
-        "4e283837e1a17b7733552c8678cfc203613429d1b730cf47862c7e5bb3c628f0",
-        "e5d5e662fb29ea5c88ed8b9606459e90dc86033924415ac0f04e9bc8c43b004d",
-        "8caa4b56117e2d9607bb934415d0f5b7a7cfe46f02530753d7b9461001f9751c",
-        "2e9e7915ccafb693deb069a14a294244ca0c78429db5dc9b73e26b50f8551978",
-        "8aedf9f8a768b30f54ea7deac41511b302109e2ad1318142a4fcf00641d12afc",
-        "351c9f55f0895beb736c6a4c8e0df8eb2429052a2fef31878c43b8cca2b0ac48",
-        "671853c82573c90bada3cdf06953ee87e89bc548cd8789994ac362b63656c229",
-        "dca48506fac46c6a42a1b930adf2cd9eb4a1a2e425b1ae9f33c762b977b397f0",
-        "815b3b24d7e4f54eab3169aa6f116036aeba9ea4985ba1bdd2ff23203e7a65ed"
-      ],
-      "hash": "c1adee9fcf9a5fa4f8dd3fcffeb1883691d9264a6098d38d3be4c6865f45e61d",
-      "kind": "array",
+      "decimals": 4,
+      "hash": "6fdb9b034f7b32c519fee655cc3649cea3f67cceac1cbccb3aacfb0dea3dd3a8",
+      "hash_coarse": "00052c89a0a3ac9db0e68bde3e393002d979aac93a38a4c3a0e163a2f6991a1e",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "6977a9e5a9cd5736a5b3f1da66fb251763c5b4c762a9c16e435fd4f9ac920e45": "F F^T : produit des cartes mises à plat ligne par ligne, une ligne et une colonne par canal (C × C)"
+        "0fd5f7fefbd3c88de949ee11cbd81f262405f72a00c192f64a676dcdd0ee2597": "x_t = √ᾱ_t x₀ + √(1 − ᾱ_t) ε : on divise par la RACINE de ᾱ_3 et l'on retire √(1 − ᾱ_3) ε",
+        "704cde08d5704dcdacc4bc875049e0e4f60e0a2399497149975b5d55e3713734": "après avoir retiré le bruit, divise par √ᾱ_3 : la part de l'image dans x_3",
+        "c5fc89315154611a82a3a3796c05a7d8b03b2c796dfff33767dc69ee9572974a": "au pas t = 3, c'est ᾱ_3 qui sert, pas ᾱ_2"
       },
-      "shape": [
-        3,
-        3
-      ],
+      "sign": 1,
       "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
     },
     "CP6.5b": {
       "decimals": 4,
+      "hash": "67efe4b5e010aeaea57139ab4dfcd2dc45af5e3ca170cb2ab5cbf0755d783d90",
+      "hash_coarse": "fe03e1a37795e4f713c05fcdd41654f632ccf9a435c4403bf9b5b21b06d5af74",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "0d224d3121afc84952f309294bd14ab752e74f91162340d2504094152cab1820": "le coefficient du bruit est β_3 / √(1 − ᾱ_3), avec une racine",
+        "64542444112df93888256ee9eeb99ffcf187171513b0d28f50c536113df9f9e9": "n'oublie pas le facteur 1 / √α_3 devant la parenthèse",
+        "7f559aef556ee34614b832ffaaf96ec774d1b9fba50f271e9d13c7f4bb3da1a3": "la moyenne du pas n'est pas x̂₀ : elle n'avance que d'une partie du chemin vers lui"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
+    },
+    "CP6.5c": {
+      "decimals": 4,
       "element_coarse": [
         [
-          "402511b03f2be5b6c3bde9c568d1f1d98fbd52a44ff301e056c238521ee09f08"
+          "a0e3ae9d90db5818d68d904eff61444cb3c97c35b696751fb8fb9a59ff3f44d4"
         ],
         [
-          "5f518b794bdded5bb8be8da2c324809fef9b07b4d00d089c21a1677776cea62c"
+          "5ee1ac6a752efdcc76ba2d92445859a1d2786650d901223b083d49be3cccf393"
         ]
       ],
       "element_hashes": [
-        "589d6b43dabac3b4001bd078ad8d7378b2e69db311a447a9d2f4d51ea0f0541d",
-        "f73630ebb11e8bf5df3f7a522c79cefb562dcc5cabac03873089f014d653b2e8"
+        "50dd5509cb6430807c7591f0b3f562906af99e037e27272260ec89bdada07619",
+        "2494d6b2987c6399b595c2e35a1bd70d3379261e85ef3615a44af100d8b4f1d8"
       ],
-      "hash": "7fca2d3fe279bb69ca9cfcea515be734a3f4ca7ebf00438f49de066e4db79c20",
+      "hash": "14414f0f5c2e8ccbf3c79636ef1412a20a4f0452cebcfa561711a7a5488e9b12",
       "kind": "array",
       "mistakes": {
-        "41107bb747b11de41347a612d4ae38ad0f2815cba7412da7a7222e0c07eccd1b": "la fiche divise par C·H·W = 12, pas par H·W seulement",
-        "73c2106abbff2046e804c03a7a2966c59bbf83e29d6620d46c297b2d7ac6e940": "la matrice de Gram normalisée divise F F^T par C·H·W",
-        "98d3c0a562e22574374fce04bee09bd20adc931fd8e00509b85656002eaf9329": "la fiche divise par C·H·W = 12, pas par C seulement"
+        "22ed3853f1f046a63eb45616c86d80bc7dc6d2f12fcfda45d7378e01f6b72b9c": "β̃_3 = (1 − ᾱ_2) / (1 − ᾱ_3) × β_3 : le pas précédent en haut, le pas courant en bas",
+        "aa2871bce4b45b6d060d967540a60a919c127051fafd5891b2b042e22c116f98": "σ_3 est l'écart-type : x_2 = μ + √β̃_3 z, pas μ + β̃_3 z",
+        "fb49c7f388cd4a942d3d8e84319b602648ed29fbe4c9ae780a3e9dbf107f0260": "l'énoncé demande la variance du posterior β̃_3 = (1 − ᾱ_2) / (1 − ᾱ_3) × β_3, pas β_3"
       },
       "shape": [
         2
@@ -68507,6 +68511,70 @@
         "466ba34d34f62a9310953eaab2decf5ee0fa0f05d47844276b660a985ba7c042": "Adam garde la mémoire de ses moyennes : le 2ᵉ pas n'est pas un nouveau premier pas de taille lr"
       },
       "sign": 1,
+      "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
+    },
+    "CP6.14a": {
+      "decimals": 4,
+      "hash": "f4cc8bf9b771f198f3b5206c4a2ebf7f5f1e0eab54dd4b88674638c0788c91e1",
+      "hash_coarse": "beb0da6487bde7c1d0845aff1e947a361766f5201a9fa1f351150f18cc5cfc0f",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "8814bdf7aeb9761a93ed8a6bb7e81676f3e9a5629614f76da2fc27ab7c2f2e23": "le ratio est un quotient de probabilités : exp(log π_θ − log π_old), pas la différence des logarithmes",
+        "8ea5b048178728999dda14b74dab2b86daffcdd570a07f38cc00ce4706078b09": "ρ = π_θ / π_old : la nouvelle politique en haut",
+        "dfa3b63e6350f9dbfe43df7a9d948b69477c031b110ba77c461107750129d256": "ce sont des LOG-probabilités : le ratio est l'exponentielle de leur différence, pas leur quotient"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
+    },
+    "CP6.14b": {
+      "decimals": 4,
+      "element_coarse": [
+        [
+          "cd8a644a49010ed0c8c259b0249fd823b69c7ec829ffb0d3af609fab3154680d"
+        ],
+        [
+          "468b1ced4fc0b8f047644567109d03401157311d45d13efe83b41e4181acc88b"
+        ]
+      ],
+      "element_hashes": [
+        "50d9694185c75bfddd084e33bffec42bf8856bb2b75de6926133403b9511f095",
+        "b687124911fc981d5c1fc5f5dce3ebeee1e48b7d586e927b3fa3fede35329a4b"
+      ],
+      "hash": "7522462b83c110fa927532fadf173e002242b1b5fe5703712a28b25535486317",
+      "kind": "array",
+      "mistakes": {
+        "1b8b9f480ca91b7f8ca78af7a6afc68a89c21ca5528fe28ab66427f53c8b36a7": "avec un avantage positif et ρ > 1 + ε, le terme clippé (1,2 × 1,5) est le plus petit : le min le garde",
+        "79dcb3d2d7cf8ec5eb063420a4a362f3a8ac324c7a3ede3b2b9c56be5c6ade49": "le terme clippé ne dépend plus de ρ : sa dérivée par rapport à ρ est nulle"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
+    },
+    "CP6.14c": {
+      "decimals": 4,
+      "element_coarse": [
+        [
+          "41a24e67dc7fe41b0b5dc4637b9060f351770ed529cd0921b8b87d9cfc07bb51"
+        ],
+        [
+          "3051440b0bbb7284514218059f0e223a3a69957c1d4ef32860d508cb04e7a0d1"
+        ]
+      ],
+      "element_hashes": [
+        "8ee3227993127d7007e02feeaf2adc89bd6c0e4c39583d0a26fc2c2b40d49a48",
+        "919647780a2f5cc1cdbdcef4b3d4413f90133dbe19ce741567e18e554b6cd3cb"
+      ],
+      "hash": "7789e76c52cc352559ce426c58f77bc9b362bc089a303579c6dd2243c44845a5",
+      "kind": "array",
+      "mistakes": {
+        "3aaa9f72ceac53fcccc0fa8bb4c850c49b90ef3a64e6c51f66591a687df09898": "le terme non clippé ρ Â a pour dérivée Â = −1,5 par rapport à ρ",
+        "90bbf9ebf9b25707c0f7e480f064cfff4ca52172c3b5665a966cf20379e6d8ba": "avec un avantage négatif, ρ Â = −2,02 est plus petit que 1,2 × Â = −1,8 : le min garde le terme NON clippé"
+      },
+      "shape": [
+        2
+      ],
       "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
     },
     "demo.1": {

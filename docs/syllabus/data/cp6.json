@@ -11,12 +11,12 @@
   "29"
  ],
  "objectives": [
-  "Calculer à la main une reparamétrisation, une KL gaussienne, des mises à jour Q-learning/SARSA et une matrice de Gram",
+  "Calculer à la main une reparamétrisation, une KL gaussienne, des mises à jour Q-learning/SARSA, un pas DDPM et un ratio clippé de PPO",
   "Justifier les résultats théoriques clés : discriminateur optimal, losses à l'équilibre, horizon de γ",
-  "Écrire et tester une loss de VAE en PyTorch ; déboguer une boucle de GAN",
+  "Écrire et tester une loss de VAE en PyTorch ; déboguer un pas de GAN",
   "Diagnostiquer des courbes d'entraînement de VAE, de GAN et d'agent RL",
-  "Argumenter un choix de modèle génératif et un choix de dataset (licence, consentement)",
-  "Réactiver les parties IV et V (convolution, Adam)"
+  "Argumenter un choix de modèle génératif (VAE, GAN, diffusion) et un choix de dataset (licence, consentement)",
+  "Réactiver les parties IV et V (convolution, Adam) et les bonus lus en route (attention, matrice de Gram)"
  ],
  "exercises": [
   {
@@ -25,7 +25,7 @@
    "title": "Questions flash : dix réponses courtes sur la partie VI (valeurs, formes, vrai/faux)",
    "stars": 1,
    "minutes": 10,
-   "points": 2.5,
+   "points": 2,
    "thread": "—",
    "file": "02",
    "prereq": [
@@ -40,7 +40,8 @@
     "26",
     "27",
     "28",
-    "29"
+    "29",
+    "B3"
    ],
    "tracks": [
     "rapide",
@@ -77,7 +78,7 @@
    "title": "Deux transitions : mise à jour Q-learning puis SARSA",
    "stars": 1,
    "minutes": 10,
-   "points": 2,
+   "points": 1.5,
    "thread": "Flippers",
    "file": "02",
    "prereq": [
@@ -118,17 +119,17 @@
   {
    "id": "CP6.5",
    "type": "✏️",
-   "title": "Matrice de Gram de trois cartes d'activation",
+   "title": "Diffusion : un pas DDPM à la main sur le planning jouet de la fiche B5",
    "stars": 1,
-   "minutes": 5,
+   "minutes": 7,
    "points": 1,
    "thread": "—",
    "file": "02",
    "prereq": [
-    "28"
+    "25"
    ],
    "covers": [
-    "28"
+    "B5"
    ],
    "tracks": [
     "rapide",
@@ -164,7 +165,7 @@
    "type": "📈",
    "title": "Trois courbes, trois diagnostics : VAE, GAN, apprentissage par renforcement",
    "stars": 1,
-   "minutes": 8,
+   "minutes": 7,
    "points": 1,
    "thread": "—",
    "file": "02",
@@ -280,7 +281,7 @@
    "type": "💼",
    "title": "Comme en entretien : GAN, VAE ou diffusion, la réponse en 60 secondes",
    "stars": 1,
-   "minutes": 6,
+   "minutes": 5,
    "points": 1,
    "thread": "—",
    "file": "02",
@@ -290,7 +291,8 @@
    ],
    "covers": [
     "25",
-    "27"
+    "27",
+    "B5"
    ],
    "tracks": [
     "rapide",
@@ -322,29 +324,54 @@
     "code"
    ],
    "check": "wb.check"
+  },
+  {
+   "id": "CP6.14",
+   "type": "✏️",
+   "title": "RL moderne : le ratio clippé de PPO, valeur et gradient d'un terme",
+   "stars": 1,
+   "minutes": 6,
+   "points": 1,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "26"
+   ],
+   "covers": [
+    "B8"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "wb.check"
   }
  ],
  "synthesis": [
-  "carte mentale (Mermaid) : représenter (AE, VAE) → générer (VAE, GAN, diffusion) → agir (RL) → données (datasets, data cards)",
-  "tableau comparatif AE / VAE / GAN / diffusion : objectif, losses, forces, faiblesses, mesures (reconstruction, KL, FID)",
-  "fiche RL : boucle agent-environnement, retours et γ, Bellman, Q-learning vs SARSA, exploration, replay, passage au deep RL (DQN, PPO, RLHF)",
-  "fiche « gradient par rapport à l'entrée » : visualisation de filtres, deep dream, transfert de style (et lien avec les exemples adverses du ch. 21)",
-  "check-list dataset : licence, provenance, retraits, qualité, doublons, fuites, décalage, data card",
-  "pièges de la partie : amorçage sur état terminal, detach dans les GAN, KL mal pondérée (β), loss « idéale » 0,5, normalisation ImageNet oubliée"
+  "carte mentale (Mermaid, rendue en image) : représenter (AE, VAE) → générer (VAE, GAN, diffusion) → agir (Q-learning, DQN, PPO, RLHF) → données (datasets, data cards), l'attention en rappel",
+  "le film de la partie : les animations des chapitres liés (reparamétrisation, GAN 1D, bruiter puis débruiter, remontée des valeurs Q, CartPole et Goodhart, attention), une légende d'une ligne chacune",
+  "tableau comparatif AE / VAE / GAN / diffusion : objectif, losses, forces, faiblesses, mesures (reconstruction, KL, distance de Fréchet, mémorisation), et la figure « trois façons de générer »",
+  "fiche RL : boucle agent-environnement, retours et γ, Bellman, Q-learning vs SARSA, exploration, puis le passage au deep RL (DQN, gradient de politique, PPO et son clip, RLHF)",
+  "le gradient par rapport à l'entrée, en rappel (FGSM, visualisation de filtres, transfert de style par la matrice de Gram)",
+  "check-list d'un dataset (la figure du ch. 29) : licence, provenance, retraits, qualité, doublons, fuites, décalage, data card",
+  "pièges de la partie : amorçage sur état terminal, detach dans les GAN, KL mal pondérée (β), loss « idéale » 0,5, alpha_bars mal indexé, clip de PPO lu dans un seul sens",
+  "paquet transversal de 24 flashcards (flashcards_synthese.csv, export_flashcards.py --checkpoint 6) : comparaisons entre chapitres et cartes image"
  ],
  "miniproject": {
   "id": "MP6",
   "dir": "projets/partie_6_generatif",
   "title": "Banc d'essai génératif : VAE contre GAN sur Fashion-MNIST",
   "dataset": "Fashion-MNIST (wb.datasets.load_fashion_mnist), data card du workbook",
-  "brief": "Entraîner un VAE convolutif et un DCGAN (conditionnel en option) sur Fashion-MNIST, puis les comparer avec un protocole d'évaluation écrit AVANT les expériences : distance de Fréchet sur les features d'un classifieur de référence, répartition des classes prédites sur les échantillons (effondrement de mode), plus proches voisins dans l'ensemble d'entraînement (mémorisation) et inspection visuelle. Le dépôt livré est prêt pour le portfolio : résultats reproductibles (graines, configuration), galerie d'interpolations, README et fiche modèle qui discutent limites et usages responsables.",
+  "brief": "Entraîner un VAE convolutif et un DCGAN (conditionnel en option) sur Fashion-MNIST, puis les comparer avec un protocole d'évaluation écrit AVANT les expériences : distance de Fréchet sur les features d'un classifieur de référence, répartition des classes prédites sur les échantillons (effondrement de mode), plus proches voisins dans l'ensemble d'entraînement (mémorisation) et inspection visuelle. Une troisième entrée facultative, le DDPM du bonus B5, se mesure avec le même protocole. Le dépôt livré est prêt pour le portfolio : résultats reproductibles (graines, configuration), galerie d'interpolations, README et fiche modèle qui discutent limites et usages responsables.",
   "deliverables": [
    "dossier projets/partie_6_generatif/ dans le dépôt de l'apprenant : notebook propre exécutable de bout en bout (FAST_MODE)",
    "modules réutilisables (models.py, train.py, evaluate.py) avec docstrings et au moins trois tests pytest",
    "config.json + results.json (métriques par modèle et par graine)",
    "figures : courbes d'entraînement, grilles d'échantillons, interpolations slerp, histogramme des classes générées ; galerie animée (GIF de 3 s des interpolations slerp du VAE et du DCGAN, par evaluate.interpolate) en tête du README",
    "README.md (objectif, méthode, résultats chiffrés, limites, reproduction en une commande)",
-   "model_card.md (usage prévu, données, métriques, limites, risques)"
+   "model_card.md (usage prévu, données, métriques, limites, risques)",
+   "facultatif : une troisième entrée, le DDPM du bonus B5 (la recette de B5.23, mesurée comme en B5.29), évaluée avec le même protocole (une graine) et ajoutée à results.json et au README"
   ],
   "steps": [
    {
@@ -392,7 +419,7 @@
    "README et fiche modèle : résultats chiffrés, limites, usages responsables (3 pts)"
   ],
   "extensions": [
-   "diffusion latente miniature : un petit modèle de diffusion dans l'espace latent du VAE (préparation du bonus B5)",
+   "diffusion latente miniature : un petit modèle de diffusion dans l'espace latent du VAE, comparé au DDPM en pixels de la troisième entrée",
    "comparer la distance de Fréchet sur deux extracteurs de features et discuter la dépendance de la mesure",
    "démo interactive (Gradio) publiée sur un Space Hugging Face avec la fiche modèle",
    "volet RL : agent de morpion entraîné par auto-apprentissage (ch. 26), évalué contre minimax, présenté dans le même dépôt"
@@ -402,6 +429,6 @@
    "vae.interpolate_latents"
   ]
  },
- "study_notes": "Examen blanc de 114 minutes (2 h au plus), noté sur 20 : 13 questions de 10 types (🧠, ✏️, ∂, 🔮, 📈, 🔨, 🐛, 🧮, ⚖️, 💼) ; ≈ ch. 25 : 5,4 pts, ch. 26 : 4,8, ch. 27 : 5,2, ch. 28 : 1,6, ch. 29 : 1 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties IV et V (CP6.13 : taille de sortie d'une convolution du ch. 21, un pas d'Adam du ch. 19). Les deux questions de code se font dans la partie A du notebook d'examen, avec PyTorch (🔨 CP6.8 : la loss d'un VAE au contrat écrit, testée sur un batch fourni ; 🐛 CP6.9 : un pas d'entraînement de GAN à trois lignes fautives) ; la partie B vérifie le code (13 propriétés, contre des oracles importés de wb.exams ; le pas de GAN poids par poids) et les réponses chiffrées (39 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; entre 8 et 12/20, la remédiation du corrigé fait refaire 25.30, 26.20, 26.21, 27.16 et 27.12 avant le mini-projet. Synthèse : carte mentale Mermaid et fiche d'une page (18 formules clés). Mini-projet MP6 après l'examen (≈ 10 h, barème sur 20), entraînement complet sur GPU Colab (🚀). Examen, synthèse et mini-projet font partie des quatre parcours.",
- "notes": "Contrat de la session 2 (historique) : CP6.8 en 📦 et CP6.9 « Réparer une boucle d'entraînement de GAN ». Session 61 (génération) : treize questions, 114 min ; durées revues après la résolution à l'aveugle (CP6.1 à 10 min, CP6.5 à 5, CP6.6 à 7, CP6.10 à 6). Audit P5 (R2), écarts à ce contrat, pour suivre la règle du §17 comme CP4.9 et CP5.6 : CP6.8 n'est plus un 📦 (les 📦 sont exclus de l'examen et vont au mini-projet) mais un 🔨 au contrat écrit, la loss d'un VAE (énoncé, réponses et vérifications inchangés) ; étoiles selon le §17 (★★ pour deux notions, une interprétation, une preuve ou un 🐛 à plusieurs erreurs) : CP6.4 (une preuve, puis ses interprétations) et CP6.9 (un 🐛 à trois erreurs) passent en ★★, comme CP6.8 ; CP6.9 prend le titre du sujet, « Réparer un pas d'entraînement de GAN » (la question corrige un seul pas, pas une boucle). Les 🧠, ✏️, ∂, 🔮, 📈, 🐛 et 🧮 ont des réponses vérifiées par wb.check (formes, lettres, valeurs), leurs rédactions restant notées par le barème ; les oracles de la partie B sont dans wb.exams (aucune solution en clair dans le notebook de l'examen). Types pratiqués mais absents : 🗣️ (CP6.12 💼, une réponse d'entretien argumentée à l'oral, en tient lieu) ; 📄 (lire un article demande l'article, pas une épreuve chronométrée) ; 📦, 🔬, 🛠️, 🔁, 🎨 et 🏆 sont exclus par le §17."
+ "study_notes": "Examen blanc de 120 minutes (2 h au plus), noté sur 20 : 14 questions de 10 types (🧠, ✏️, ∂, 🔮, 📈, 🔨, 🐛, 🧮, ⚖️, 💼), écrit pour l'ordre conseillé 2026, où le checkpoint clôt le bloc « génératif + RL moderne » (ch. 25, 27, B5, 26, B8) : ≈ ch. 25 : 5,3 pts, ch. 26 : 4,2, ch. 27 : 5,1, B5 : 1,3 (CP6.5 : un pas DDPM à la main), B8 : 1 (CP6.14 : le ratio clippé de PPO), ch. 29 : 0,7, ch. 28 et B3 : 0,2 chacun (rappels dans CP6.1 : la matrice de Gram, les poids d'attention) (questions partagées réparties à parts égales, CP6.1 item par item), et 2 pts, soit 10 %, sur les parties IV et V (CP6.13 : taille de sortie d'une convolution du ch. 21, un pas d'Adam du ch. 19). Les deux questions de code se font dans la partie A du notebook d'examen, avec PyTorch (🔨 CP6.8 : la loss d'un VAE au contrat écrit, testée sur un batch fourni ; 🐛 CP6.9 : un pas d'entraînement de GAN à trois lignes fautives) ; la partie B vérifie le code (13 propriétés, contre des oracles importés de wb.exams ; le pas de GAN poids par poids) et les réponses chiffrées (43 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; entre 8 et 12/20, la remédiation du corrigé fait refaire 25.30, 26.20, 26.21, 27.16 et 27.12 avant le mini-projet. Synthèse : carte mentale Mermaid, le film de la partie (six animations), fiche d'une page (20 formules clés) et un paquet de 24 flashcards transversales. Mini-projet MP6 après l'examen (≈ 10 h, barème sur 20), entraînement complet sur GPU Colab (🚀), avec une troisième entrée facultative (le DDPM de B5). Examen, synthèse et mini-projet font partie des quatre parcours.",
+ "notes": "Contrat de la session 2 (historique) : CP6.8 en 📦 et CP6.9 « Réparer une boucle d'entraînement de GAN ». Session 61 (génération) : treize questions, 114 min ; durées revues après la résolution à l'aveugle (CP6.1 à 10 min, CP6.5 à 5, CP6.6 à 7, CP6.10 à 6). Audit P5 (R2), écarts à ce contrat, pour suivre la règle du §17 comme CP4.9 et CP5.6 : CP6.8 n'est plus un 📦 (les 📦 sont exclus de l'examen et vont au mini-projet) mais un 🔨 au contrat écrit, la loss d'un VAE (énoncé, réponses et vérifications inchangés) ; étoiles selon le §17 (★★ pour deux notions, une interprétation, une preuve ou un 🐛 à plusieurs erreurs) : CP6.4 (une preuve, puis ses interprétations) et CP6.9 (un 🐛 à trois erreurs) passent en ★★, comme CP6.8 ; CP6.9 prend le titre du sujet, « Réparer un pas d'entraînement de GAN » (la question corrige un seul pas, pas une boucle). Les 🧠, ✏️, ∂, 🔮, 📈, 🐛 et 🧮 ont des réponses vérifiées par wb.check (formes, lettres, valeurs), leurs rédactions restant notées par le barème ; les oracles de la partie B sont dans wb.exams (aucune solution en clair dans le notebook de l'examen). Types pratiqués mais absents : 🗣️ (CP6.12 💼, une réponse d'entretien argumentée à l'oral, en tient lieu) ; 📄 (lire un article demande l'article, pas une épreuve chronométrée) ; 📦, 🔬, 🛠️, 🔁, 🎨 et 🏆 sont exclus par le §17. Réécriture pour l'ordre 2026 (le checkpoint après B8, B6 et l'atelier du ch. 28) : CP6.5 n'est plus la matrice de Gram (ch. 28, devenu un atelier facultatif sauf sa partie A et 28.18 ; la forme de la matrice reste en CP6.1 h) mais un pas DDPM à la main sur le planning jouet de la fiche B5 (même ID, ✏️ ★, 7 min, nombres différents de ceux de B5.4) ; CP6.14 (nouveau, ✏️ ★, 6 min) : le ratio clippé de PPO (B8) ; CP6.1 i passe du nombre d'images de Fashion-MNIST à la forme des poids d'attention (B3) et CP6.1 vaut 2 points (0,2 par item), CP6.3 1,5 point ; CP6.7 et CP6.12 perdent une minute chacune (120 min au total). L'examen n'avait pas de 📈 sur le deep dream : la part du ch. 28 (la matrice de Gram, 1 point) est ce qui sort. Les prérequis de CP6.5 et CP6.14 restent des chapitres antérieurs dans l'ordre historique (25, 26) ; B5 et B8 sont dans « covers ». Types des bonus B5 et B8 absents : 🗣️ et 📄, déjà justifiés ; 🛠️, 🔬, 📦, 🏆 exclus par le §17."
 }

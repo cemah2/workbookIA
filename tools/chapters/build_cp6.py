@@ -522,10 +522,28 @@ P_GREEDY_3 = 1 - EPS_3 + EPS_3 / 3
 D_EQ_4, G_EQ_4 = 2 * math.log(2), math.log(2)
 D_STAR_4 = 0.3 / (0.3 + 0.1)
 
-# CP6.5
-F_5 = np.array([[1, 0, 2, 1], [0, 1, 1, 0], [2, 1, 0, 1]], dtype=float)
-RAW_5 = F_5 @ F_5.T
-G_5 = RAW_5 / F_5.size                                # C * H * W = 3 * 2 * 2
+# CP6.5: the toy schedule of the B5 sheet (T = 5, beta from 0.02 to 0.10), step t = 3
+BETA_5, AB2_5 = 0.06, 0.9408
+ALPHA_5 = 1 - BETA_5
+AB3_5 = AB2_5 * ALPHA_5                               # 0.884352
+X3_5, EPS_5, Z_5 = 0.5, 0.3, -0.5
+X0_5 = (X3_5 - math.sqrt(1 - AB3_5) * EPS_5) / math.sqrt(AB3_5)
+MU_5 = (X3_5 - BETA_5 / math.sqrt(1 - AB3_5) * EPS_5) / math.sqrt(ALPHA_5)
+VAR_5 = (1 - AB2_5) / (1 - AB3_5) * BETA_5            # beta tilde, the variance of the posterior
+X2_5 = MU_5 + math.sqrt(VAR_5) * Z_5
+
+# CP6.14: one term of the clipped objective of PPO, epsilon = 0.2
+
+
+def clip_term_14(ratio, advantage, eps=0.2):
+    """[value of min(ratio A, clip(ratio) A), its derivative with respect to the ratio]."""
+    clipped = min(max(ratio, 1 - eps), 1 + eps)
+    if ratio * advantage <= clipped * advantage:
+        return [ratio * advantage, advantage]
+    return [clipped * advantage, 0.0]
+
+
+RATIO_14 = math.exp(-0.7 - (-1.0))
 
 # CP6.10
 TABLE_10 = 3 ** 9 * 9 * 4
@@ -579,8 +597,10 @@ PAPER = [
         ("h", 'a shape like "(1, 2)"', '"(64, 64)"',
          r'''mistakes={"la matrice de Gram croise les cartes deux à deux : une ligne et une colonne par canal": "(196, 196)",
                      "la matrice de Gram ne garde pas les positions : elle est C × C": "(64, 196)"}'''),
-        ("i", "a whole number", "70000",
-         r'''mistakes={"ajoute les 10 000 images de test": 60000}'''),
+        ("i", 'a shape like "(1, 2, 3)"', '"(2, 10, 10)"',
+         r'''mistakes={"un batch de 2 séquences : une matrice de poids 10 × 10 par séquence": "(10, 10)",
+                     "chaque token a un poids pour chacun des 10 tokens : une matrice T × T par séquence": "(2, 10)",
+                     "les poids d'attention ne dépendent pas de la dimension des vecteurs : une ligne par requête, une colonne par clé": "(2, 10, 64)"}'''),
         ("j", TF, "True",
          r'''mistakes={"CC BY n'interdit pas l'usage commercial : elle demande de citer la source (c'est NC qui l'interdit)": False}'''),
     ]),
@@ -622,13 +642,19 @@ PAPER = [
          r'''decimals=4, mistakes={"D* = p_data / (p_data + p_g), pas p_g / (p_data + p_g)": 0.1 / 0.4,
                      "D* divise par la SOMME des deux densités": 0.3 / 0.1}'''),
     ]),
-    Paper("CP6.5", "Matrice de Gram de trois cartes d'activation", [
-        ("a", "F F^T as a list of rows", "RAW_5.tolist()",
-         r'''decimals=1, mistakes={"F F^T : produit des cartes mises à plat ligne par ligne, une ligne et une colonne par canal (C × C)": (F_5.T @ F_5).tolist()}'''),
-        ("b", "[G00, G02], 4 decimals", "[G_5[0, 0], G_5[0, 2]]",
-         r'''decimals=4, mistakes={"la fiche divise par C·H·W = 12, pas par H·W seulement": [RAW_5[0, 0] / 4, RAW_5[0, 2] / 4],
-                     "la fiche divise par C·H·W = 12, pas par C seulement": [RAW_5[0, 0] / 3, RAW_5[0, 2] / 3],
-                     "la matrice de Gram normalisée divise F F^T par C·H·W": [RAW_5[0, 0], RAW_5[0, 2]]}'''),
+    Paper("CP6.5", "Diffusion : un pas DDPM à la main", [
+        ("a", "x0_hat, 4 decimals", "X0_5",
+         r'''decimals=4, mistakes={"x_t = √ᾱ_t x₀ + √(1 − ᾱ_t) ε : on divise par la RACINE de ᾱ_3 et l'on retire √(1 − ᾱ_3) ε": (X3_5 - (1 - AB3_5) * EPS_5) / AB3_5,
+                     "au pas t = 3, c'est ᾱ_3 qui sert, pas ᾱ_2": (X3_5 - math.sqrt(1 - AB2_5) * EPS_5) / math.sqrt(AB2_5),
+                     "après avoir retiré le bruit, divise par √ᾱ_3 : la part de l'image dans x_3": X3_5 - math.sqrt(1 - AB3_5) * EPS_5}'''),
+        ("b", "mu, 4 decimals", "MU_5",
+         r'''decimals=4, mistakes={"n'oublie pas le facteur 1 / √α_3 devant la parenthèse": X3_5 - BETA_5 / math.sqrt(1 - AB3_5) * EPS_5,
+                     "le coefficient du bruit est β_3 / √(1 − ᾱ_3), avec une racine": (X3_5 - BETA_5 / (1 - AB3_5) * EPS_5) / math.sqrt(ALPHA_5),
+                     "la moyenne du pas n'est pas x̂₀ : elle n'avance que d'une partie du chemin vers lui": X0_5}'''),
+        ("c", "[beta_tilde, x2], 4 decimals", "[VAR_5, X2_5]",
+         r'''decimals=4, mistakes={"σ_3 est l'écart-type : x_2 = μ + √β̃_3 z, pas μ + β̃_3 z": [VAR_5, MU_5 + VAR_5 * Z_5],
+                     "l'énoncé demande la variance du posterior β̃_3 = (1 − ᾱ_2) / (1 − ᾱ_3) × β_3, pas β_3": [BETA_5, MU_5 + math.sqrt(BETA_5) * Z_5],
+                     "β̃_3 = (1 − ᾱ_2) / (1 − ᾱ_3) × β_3 : le pas précédent en haut, le pas courant en bas": [(1 - AB3_5) / (1 - AB2_5) * BETA_5, MU_5 + math.sqrt((1 - AB3_5) / (1 - AB2_5) * BETA_5) * Z_5]}'''),
     ]),
     Paper("CP6.6", "Prédire : γ → 0 puis ε = 0 pour un agent Q-learning sur Flippers", [
         ("a", 'a letter, e.g. "B"', '"C"', _letters_mistakes("C", {
@@ -690,9 +716,22 @@ PAPER = [
          r'''decimals=4, mistakes={"au 2ᵉ pas, la correction du biais divise par 1 − β₁² et 1 − β₂², pas par 1 − β₁ et 1 − β₂": adam_13([0.5]) - 0.01 * (0.035 / 0.1) / (math.sqrt(0.00025975 / 0.001) + 1e-8),
                      "Adam garde la mémoire de ses moyennes : le 2ᵉ pas n'est pas un nouveau premier pas de taille lr": 0.99 + 0.01}'''),
     ]),
+    Paper("CP6.14", "RL moderne : le ratio clippé de PPO", [
+        ("a", "the ratio, 4 decimals", "RATIO_14",
+         r'''decimals=4, mistakes={"le ratio est un quotient de probabilités : exp(log π_θ − log π_old), pas la différence des logarithmes": 0.3,
+                     "ρ = π_θ / π_old : la nouvelle politique en haut": math.exp(-0.3),
+                     "ce sont des LOG-probabilités : le ratio est l'exponentielle de leur différence, pas leur quotient": 0.7}'''),
+        ("b", "[value, derivative], 4 decimals", "clip_term_14(RATIO_14, 1.5)",
+         r'''decimals=4, mistakes={"avec un avantage positif et ρ > 1 + ε, le terme clippé (1,2 × 1,5) est le plus petit : le min le garde": [RATIO_14 * 1.5, 1.5],
+                     "le terme clippé ne dépend plus de ρ : sa dérivée par rapport à ρ est nulle": [1.2 * 1.5, 1.5]}'''),
+        ("c", "[value, derivative], 4 decimals", "clip_term_14(RATIO_14, -1.5)",
+         r'''decimals=4, mistakes={"avec un avantage négatif, ρ Â = −2,02 est plus petit que 1,2 × Â = −1,8 : le min garde le terme NON clippé": [1.2 * -1.5, 0.0],
+                     "le terme non clippé ρ Â a pour dérivée Â = −1,5 par rapport à ρ": [RATIO_14 * -1.5, 0.0]}'''),
+    ]),
 ]
 
-WRAP = {"CP6.1e": "shape_text", "CP6.1h": "shape_text", "CP6.13a": "shape_text", "CP6.13c": "shape_text"}
+WRAP = {"CP6.1e": "shape_text", "CP6.1h": "shape_text", "CP6.1i": "shape_text", "CP6.13a": "shape_text",
+        "CP6.13c": "shape_text"}
 WRAP.update({f"CP6.7{letter}": "letters_text" for letter in "abc"})
 
 SUMMARY = r'''# Summary of the automatic checks
@@ -795,8 +834,8 @@ def build(kind: str) -> list:
         cells.append(md("### Bilan"))
         cells.append(code(SUMMARY))
         cells.append(md("**Ce que cette vérification ne voit pas** : les démarches et les justifications ; les "
-                        "explications (CP6.2 e, CP6.3 e, CP6.4 a, d et e, CP6.5 c, CP6.6 c, CP6.10 e, CP6.11, CP6.12, "
-                        "CP6.13 f) ; et, pour CP6.8, les nombres recopiés sur ta feuille (seule ta fonction est "
+                        "explications (CP6.2 e, CP6.3 e, CP6.4 a, d et e, CP6.5 d, CP6.6 c, CP6.10 e, CP6.11, CP6.12, "
+                        "CP6.13 f, CP6.14 d) ; et, pour CP6.8, les nombres recopiés sur ta feuille (seule ta fonction est "
                         "vérifiée). Tout cela se corrige avec `03_examen_corrige.md`. Ensuite : la remédiation du "
                         "corrigé (relis la synthèse, `05_synthese.md`, pour les notions ratées), puis le mini-projet."))
     else:
