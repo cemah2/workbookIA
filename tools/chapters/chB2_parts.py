@@ -184,7 +184,7 @@ PART_B = Part("B", "Ton BPE : tokenizer.py, puis un tokenizer à réparer et la 
     Ex("B2.15", "🔨", 2, 20, "get_pair_counts et merge_pair",
        "compter les paires de tokens voisins d'un corpus pondéré, puis fusionner une paire dans une suite "
        "d'identifiants.",
-       "✏️ B2.3 · fiche §202.3 (« L'entraînement », « Ta librairie : `tokenizer.py` »)", tracks="R, M, C",
+       "✏️ B2.3 · fiche §202.3 (« L'entraînement », et le contrat de `tokenizer.py` replié en fin de section)", tracks="R, M, C",
        mylearn="tokenizer.py",
        body=mylearn_howto("tokenizer.py") + r"""
 
@@ -209,7 +209,7 @@ Dans tes notes : l'extrait de Verne a 7 948 mots, mais combien de mots distincts
     Ex("B2.16", "🔨", 3, 50, "BPETokenizer.fit : apprendre les fusions, au niveau caractère puis octet",
        "apprendre les fusions d'un BPE au niveau caractère et au niveau octet, avec le départage et les conditions "
        "d'arrêt de `tokenizers`.",
-       "Ex B2.15 · ✏️ B2.3 · fiche §202.3 (encadré 🕰️ sur le départage), §202.4 (tokens spéciaux)", tracks="R, M, C",
+       "Ex B2.15 · ✏️ B2.3 · fiche §202.3 (encadré 📐 sur le départage), §202.4 (tokens spéciaux)", tracks="R, M, C",
        mylearn="tokenizer.py",
        body=mylearn_howto("tokenizer.py") + r"""
 
@@ -285,8 +285,7 @@ Dans tes notes : les trois erreurs, et pour chacune le symptôme qu'elle produit
     Ex("B2.19", "📦", 2, 25, "Ton BPE contre la bibliothèque tokenizers : mêmes fusions, autre vitesse",
        "entraîner un BPE avec la bibliothèque `tokenizers`, lire ses fusions dans sa description JSON, et vérifier "
        "que ton BPE apprend exactement les mêmes.",
-       "Ex B2.17 · fiche §202.3 (encadré 🕰️ sur le départage), §202.5 (« Les tokenizers des modèles, lus dans leur "
-       "`tokenizer.json` », « Entraîner son propre tokenizer avec `tokenizers` »)", tracks="M, C",
+       "Ex B2.17 · fiche §202.3 (encadré 📐 sur le départage), §202.5 (« Les tokenizers des modèles », « Entraîner son propre tokenizer avec `tokenizers` »)", tracks="M, C",
        body=r"""**Contrat**
 - `train_hf_19(text, vocab_size, min_frequency=2)` : un `Tokenizer` de `tokenizers`, de modèle `models.BPE()` et de pré-tokenizer `pre_tokenizers.Whitespace()`, entraîné sur `text` par un `BpeTrainer` de ces `vocab_size` et `min_frequency`, sans token spécial ni barre de progression ;
 - `hf_merges_19(hf_tok)` : ses fusions, en liste de tuples `(id gauche, id droite)` d'`int`, dans l'ordre d'apprentissage. Lis-les dans sa description JSON, `hf_tok.to_str()`, qui est le contenu de son `tokenizer.json`, avec son vocabulaire `hf_tok.get_vocab()`.

@@ -234,7 +234,7 @@ PART_E = Part("E", "Des embeddings de phrases à la livraison, et le défi",
        "calculer des embeddings de phrases par mean pooling avec un modèle pré-entraîné, et chercher des passages par "
        "le sens.",
        "Ex B2.23 · B1 (embeddings figés, révision fixée) · fiche §202.10 (« D'une suite de vecteurs à un vecteur de "
-       "phrase », « Une recherche sémantique en vingt lignes »)", tracks="R, C",
+       "phrase », « Une recherche sémantique en trois gestes » et son code replié)", tracks="R, C",
        body=r"""La cellule suivante charge le modèle et découpe Holmes en 1 055 passages d'au plus 120 mots (`PASSAGES_28`, chacun avec l'indice de son conte dans `STORY_28` et `TITLES_28`), tous sous les 256 tokens que lit MiniLM. Elle calcule une fois l'**index** `INDEX_28` : l'embedding de référence de chaque passage, `(1 055, 384)`, rangé dans le cache `data/downloads/embeddings` (≈ 20 s la première fois, une lecture de fichier ensuite).
 
 **Contrat**
@@ -269,7 +269,7 @@ Dans tes notes : que valent les cosinus statiques, et pourquoi n'est-ce pas une 
     Ex("B2.30", "🛠️", 2, 20, "Sauvegarder un tokenizer en JSON et écrire son test de non-régression",
        "livrer un tokenizer comme un artefact versionné, et le protéger par un test de non-régression qui échoue dès "
        "qu'il change.",
-       "Ex B2.17 · fiche §202.4, §202.5 (« Les tokenizers des modèles, lus dans leur `tokenizer.json` ») · ch. 0A (tests "
+       "Ex B2.17 · fiche §202.4, §202.5 (« Les tokenizers des modèles ») · ch. 0A (tests "
        "pytest)", tracks="R, C",
        body=r"""Un modèle est entraîné avec **un** tokenizer : si ses fusions changent, ses identifiants changent, et le modèle lit n'importe quoi sans le moindre message. En entreprise, le tokenizer est donc livré comme un fichier, à côté des poids, et un **test de non-régression** vérifie qu'il redonne toujours les mêmes identifiants sur un texte de référence figé.
 

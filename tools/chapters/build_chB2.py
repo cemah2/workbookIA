@@ -340,7 +340,7 @@ PAPER = [
           "« n a » est une autre paire : on ne compte que « a » suivi de « n »": 9}'''),
         ("d", LETTER, '"A"', letters("A", {"B": "une fusion crée un seul token nouveau",
                                            "C": "les deux tokens fusionnés restent dans le vocabulaire : d'autres mots s'en servent"})),
-        ("e", TF, "True", r'''mistakes={"relis l'encadré 🕰️ sur le départage des fusions dans tokenizers": False}'''),
+        ("e", TF, "True", r'''mistakes={"relis l'encadré 📐 sur le départage des fusions dans tokenizers (§202.3)": False}'''),
     ]),
     Paper("B2.Q5", "BPE au niveau octet : jamais de token inconnu, vrai ou faux ?", [
         ("a", TF, "True", r'''mistakes={"au niveau octet, quel alphabet couvre tout texte UTF-8 ?": False}'''),
@@ -358,8 +358,8 @@ PAPER = [
         ("c", LETTER, '"C"', letters("C", {"A": "un token spécial n'est jamais découpé",
                                            "B": "le modèle a besoin de ce signal : on ne le supprime pas"})),
         ("d", TF, "True", r'''mistakes={"relis le motif de GPT-2 : chaque caractère du texte appartient-il à un morceau ?": False}'''),
-        ("e", WHOLE, "1", r'''mistakes={"relis la ligne EOS du tableau des tokens spéciaux": 0,
-          "relis le paragraphe sous le tableau des tokens spéciaux": 2},
+        ("e", WHOLE, "1", r'''mistakes={"relis ce que sont BOS et EOS (§202.4, « Les tokens spéciaux »)": 0,
+          "relis le paragraphe sur GPT-2 et <|endoftext|> (§202.4, « Les tokens spéciaux »)": 2},
           fractional="on demande un nombre de tokens"'''),
     ]),
     Paper("B2.Q7", "WordPiece, Unigram, SentencePiece : quel critère pour quelle méthode ?", [

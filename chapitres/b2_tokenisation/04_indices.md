@@ -66,7 +66,7 @@ a) **Faux** : « café » en NFC a 4 points de code, sa forme NFD en a 5 ; `==` 
 
 <details><summary>Indice 1</summary>
 
-Relis « L'entraînement », l'encadré 🕰️ sur le départage et « Encoder un mot nouveau : les fusions par rang » (§202.3).
+Relis « L'entraînement », l'encadré 📐 sur le départage et « Encoder un mot nouveau : les fusions par rang » (§202.3).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -326,7 +326,7 @@ a) $\mathbf{q} = (0{,}6 ;\ 1 ;\ 0{,}9) - (0{,}1 ;\ 1 ;\ 0{,}9) + (0{,}1 ;\ -1 ;\
 
 <details><summary>Indice 1</summary>
 
-Relis le pseudo-code de l'entraînement, l'exemple du corpus « chat » et l'encadré 🕰️ sur le départage (§202.3).
+Relis l'exemple du corpus « chat », l'encadré 📐 sur le départage et le pseudo-code replié en fin de §202.3.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -398,7 +398,7 @@ a) Les couples (le, chat) aux positions 0-1 et 3-4, et (chat, le) aux positions 
 
 <details><summary>Indice 1</summary>
 
-Relis la loss du skip-gram et son exemple chiffré (§202.8), la sigmoïde (ch. 17) et la règle de la chaîne (ch. 18).
+Relis la loss du skip-gram, son ✋ et son exemple chiffré replié (§202.8), la sigmoïde (ch. 17) et la règle de la chaîne (ch. 18).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -586,7 +586,7 @@ Commence par : « Un embedding est un vecteur dense qui représente un objet, ic
 
 <details><summary>Indice 1</summary>
 
-Relis « Deux modèles d'embedding de phrases », « Une recherche sémantique en vingt lignes » et le piège sur la longueur maximale (§202.10).
+Relis « Deux modèles d'embedding de phrases », « Une recherche sémantique en trois gestes » et son code replié et le piège sur la longueur maximale (§202.10).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -692,7 +692,7 @@ def merge_pair(ids, pair, new_id):
 
 <details><summary>Indice 1</summary>
 
-Relis le pseudo-code de « L'entraînement » (§202.3), l'encadré 🕰️ sur le départage, et « Ta librairie : `tokenizer.py` » ; pour les tokens spéciaux, le §202.4. Tes deux fonctions de B2.15 font l'essentiel du travail.
+Relis l'encadré 📐 sur le départage (§202.3), puis le pseudo-code et le contrat de `tokenizer.py`, repliés en fin de §202.3 ; pour les tokens spéciaux, le §202.4. Tes deux fonctions de B2.15 font l'essentiel du travail.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -783,7 +783,7 @@ best = min(zip(ids, ids[1:]), key=lambda p: rank.get(p, math.inf))
 
 <details><summary>Indice 1</summary>
 
-Relis l'exemple de code du §202.3 (le corpus des chats et des rats), « Entraîner son propre tokenizer avec `tokenizers` » (§202.5) et, pour les fusions, « Les tokenizers des modèles, lus dans leur `tokenizer.json` ».
+Relis le code replié en fin de §202.3 (le corpus des chats et des rats), « Entraîner son propre tokenizer avec `tokenizers` » (§202.5) et, pour les fusions, « Les tokenizers des modèles ».
 
 </details>
 <details><summary>Indice 2</summary>
@@ -918,7 +918,7 @@ def most_similar(E, query, k=10, exclude=()):
 
 <details><summary>Indice 1</summary>
 
-Relis « Réduire : la SVD tronquée » (§202.8) : son extrait de code donne la SVD et la pondération $\mathbf{S}^{1/2}$. Ta librairie fait le reste (B2.22, B2.23).
+Relis « Réduire : la SVD tronquée » (§202.8) : son encadré replié donne la SVD et la pondération $\mathbf{S}^{1/2}$. Ta librairie fait le reste (B2.22, B2.23).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1013,7 +1013,7 @@ a) Sur la carte (1), les points jaunes, peu nombreux, se trouvent aussi bien à 
 
 <details><summary>Indice 1</summary>
 
-Relis « D'une suite de vecteurs à un vecteur de phrase » et l'extrait « Une recherche sémantique en vingt lignes » (§202.10), puis le piège classique sur la longueur maximale.
+Relis « D'une suite de vecteurs à un vecteur de phrase » et « Une recherche sémantique en trois gestes » et son code replié (§202.10), puis le piège classique sur la longueur maximale.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -1066,7 +1066,7 @@ def contextual_vector_29(sentence, word, tok, model):
 
 <details><summary>Indice 1</summary>
 
-Relis « Les tokenizers des modèles, lus dans leur `tokenizer.json` » (§202.5) et tes tests pytest du ch. 0A : un test compare ce que rend le code à une valeur attendue, figée d'avance.
+Relis « Les tokenizers des modèles » (§202.5) et tes tests pytest du ch. 0A : un test compare ce que rend le code à une valeur attendue, figée d'avance.
 
 </details>
 <details><summary>Indice 2</summary>

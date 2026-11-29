@@ -635,7 +635,7 @@ Après un fine-tuning, le réseau est bon sur la nouvelle tâche ; mais qu'est d
 >
 > <details><summary>Réponse</summary>
 >
-> Presque plus : après une quarantaine de pas, la classe sort du top-5, remplacée par « jaquette de livre » ou « bande dessinée ». Le backbone a réorganisé ses features pour dix classes : l'ancienne tête ne s'y retrouve plus.
+> Presque plus : sa probabilité tombe de 43 % à 1,5 % en une epoch (31 pas), et la classe quitte le top-5 pour de bon vers le 35ᵉ pas, au profit de « jaquette de livre ». Le backbone a réorganisé ses features pour dix classes.
 >
 > </details>
 

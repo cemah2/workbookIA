@@ -532,6 +532,53 @@ def figure_map() -> None:
     save(fig, "carte_embeddings.png")
 
 
+# --- 6. the images of three flashcards (no answer in the image) -----------------------------------------------------
+def anki_merges() -> None:
+    """The toy corpus of section 202.3 in characters: which pair merges first? (answer: a + t, 16 times)."""
+    fig, ax = plt.subplots(figsize=(5.6, 2.9))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(-len(BPE_CORPUS) + 0.3, 0.9)
+    ax.axis("off")
+    for r, (w, f) in enumerate(BPE_CORPUS.items()):
+        ax.text(0.1, -r, f"{w} × {f}", fontsize=10.5, family="DejaVu Sans Mono", va="center")
+        chips(ax, -r, list(w), [LIGHT], x0=3.0, h=0.62, fontsize=11, char_w=0.3, pad=0.28, gap=0.12)
+    ax.set_title("Quelle paire voisine BPE fusionne-t-elle en premier ?", fontsize=10.5)
+    save(fig, "anki_fusions.png")
+
+
+def anki_fertility() -> None:
+    """Four languages, GPT-2 against XLM-R, relative to English: why do the bars of GPT-2 climb so high?"""
+    codes = ["fra", "rus", "hin", "mya"]
+    eng = np.array(UDHR_TOKENS["eng"], float)
+    fig, ax = plt.subplots(figsize=(5.6, 3.0))
+    y = np.arange(len(codes))
+    for k, (col, name) in enumerate(((0, "GPT-2"), (3, "XLM-R"))):
+        ax.barh(y + (k - 0.5) * 0.36, [UDHR_TOKENS[c][col] / eng[col] for c in codes], height=0.34,
+                color=C[0 if k == 0 else 1], label=name)
+    ax.axvline(1, color=INK, lw=1)
+    ax.set_yticks(y, [LANGS[c] for c in codes])
+    ax.invert_yaxis()
+    ax.set_xlabel("tokens, rapportés au texte anglais")
+    ax.legend(frameon=False, fontsize=9, loc="upper right")
+    ax.set_title("Le même texte dans quatre langues : pourquoi GPT-2 monte-t-il si haut ?", fontsize=10)
+    save(fig, "anki_fertilite.png")
+
+
+def anki_gradient() -> None:
+    """The gradient of a (6, 2) embedding table after a batch: which tokens were read, which one twice?"""
+    grad = np.zeros((6, 2))
+    grad[1] = 1.0
+    grad[4] = 2.0
+    fig, ax = plt.subplots(figsize=(3.6, 3.4))
+    ax.imshow(grad, cmap=wbplot.sequential_cmap(), vmin=0, vmax=2.2, aspect="auto")
+    for (i, j), v in np.ndenumerate(grad):
+        ax.text(j, i, french_number(v), ha="center", va="center", fontsize=10, color="white" if v > 1.5 else INK)
+    ax.set_yticks(range(6), [f"ligne {i}" for i in range(6)])
+    ax.set_xticks([0, 1], ["dim. 0", "dim. 1"])
+    ax.set_title("Gradient d'une table (V = 6, d = 2)\naprès un batch, loss = somme des sorties", fontsize=9.5)
+    save(fig, "anki_gradient.png")
+
+
 # --- measurement (network) ------------------------------------------------------------------------------------------
 def measure() -> int:
     """Re-read the sub-words and the UDHR token counts (needs the Hub and a UDHR clone in data/downloads/udhr)."""
@@ -585,6 +632,9 @@ def main() -> int:
     figure_fertility()
     figure_skipgram()
     figure_map()
+    anki_merges()
+    anki_fertility()
+    anki_gradient()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 

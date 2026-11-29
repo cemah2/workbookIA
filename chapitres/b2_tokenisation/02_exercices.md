@@ -208,7 +208,7 @@ Dans ta copie : pourquoi le mot $c$ de la question (ici, femme) est-il si souven
 
 ### Ex B2.3 — Trois fusions BPE à la main sur un mini-corpus ✏️ ★★ ⏱️ 20 min
 **Objectif :** dérouler trois fusions de l'entraînement BPE au niveau caractère, en numérotant l'alphabet et en départageant les égalités comme `tokenizers`.
-**Prérequis :** Ex B2.1 · fiche §202.3 (pseudo-code, encadré 🕰️ sur le départage) · **Parcours :** R, M
+**Prérequis :** Ex B2.1 · fiche §202.3 (l'exemple du corpus « chat », encadré 📐 sur le départage) · **Parcours :** R, M
 
 Le corpus, déjà pré-tokenisé, contient quatre mots distincts, avec leurs fréquences : « été » × 4, « étés » × 3, « pré » × 2, « prés » × 1. On suit la fiche (et `BpeTrainer`) :
 - l'**alphabet** est l'ensemble des caractères du corpus, **trié par point de code** (comme `sorted` en Python), numéroté à partir de 0 ;
