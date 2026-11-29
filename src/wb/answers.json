@@ -63581,7 +63581,8 @@
       "mistakes": {
         "2abb0b33a3fbeb834da0fe02e7ac65ad9fc445fefaa8ef0a1d893d24dc3a281b": "α mélange la cible et l'ancienne valeur : relis la mise à jour du ch. 26 (§26.6.1)",
         "746256f4669dc454c41d0aca5373f3d25841c6ec224e2f94d6dd58efda6aefc9": "relis la question : la nouvelle valeur de la case, pas seulement sa variation",
-        "f43717490b258bba6476b6ee4b9ad3d8064247e2a0b76eb2b1e4f714dc7c1abc": "relis la question : la nouvelle valeur de la case, pas l'erreur TD"
+        "f43717490b258bba6476b6ee4b9ad3d8064247e2a0b76eb2b1e4f714dc7c1abc": "relis la question : la nouvelle valeur de la case, pas l'erreur TD",
+        "f743348c14bc7fc80dc7872170f39f177704fb8b4bf48f0a3313632b490eb9a6": "une limite de temps n'est pas une fin : la cible garde son amorçage (ch. 26, rappel maths « état terminal ou épisode coupé »)"
       },
       "sign": 1,
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
@@ -63600,27 +63601,32 @@
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
     },
     "B8.R1d": {
-      "hash": "74209f0eb2f1567cf78c184069e2512b4a577bfce07daefed6c413ffcb856217",
-      "kind": "str",
+      "decimals": 2,
+      "hash": "94fc2fa84a06bd8488ff3c2f6c48fc6b870db891be0c371fe3573546891a871f",
+      "hash_coarse": "432c50f5b9b4d7b7a39a1029ec4385078eb81d164e789c035295d316c4715996",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "796fb6e0ac1682649e929b6612f9250e820869ea06654b065b937f7263252b31": "relis la docstring de ReplayBuffer (🔨 26.31) : que range push ?",
-        "a5f53a24398bfa51498eb0d034351e43985d4ccd9814a962f01c2e1205aa16bb": "c'est le rejeu du livre : relis l'encadré 🕰️ de 26.9 et la docstring de ReplayBuffer"
+        "c6612813ebe187ee65c21eaac38a2e53752babb10d0d32393779c700e5a22f38": "α mélange la cible et l'ancienne valeur",
+        "fae142c725c4a5aa235a99ddcc229b9b4600e42d9a454a401ba26cf3c223472a": "c'est la bonne mise à jour de b) : le code fautif, lui, voit done = True et coupe l'amorçage"
       },
+      "sign": 1,
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
     },
     "B8.R1e": {
       "hash": "d6e090c80b583e975fa8d517fcfd6d1074dbeabf7a22595e4105c31ca642cff0",
       "kind": "bool",
       "mistakes": {
-        "d5550d6ccce154caae83503b5cfb71367e8501c46eab315734bbe5f142088329": "relis la docstring de ReplayBuffer (🔨 26.31) : que devient la transition la plus ancienne ?"
+        "d5550d6ccce154caae83503b5cfb71367e8501c46eab315734bbe5f142088329": "relis le ⚠️ « la limite de temps n'est pas une fin » (§208.2) : le mât n'est pas tombé au 500ᵉ pas"
       },
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
     },
     "B8.R1f": {
-      "hash": "e99b1545bf42fe06b0ecf040d5de535db8dd7c516e6fd8f77ac925db57df24f6",
-      "kind": "bool",
+      "hash": "01e5f49cba1cf72d7c655a783555d87fde6bff10648d2317e00ccc1a221a6f32",
+      "kind": "str",
       "mistakes": {
-        "26457f45d41fb90b19938c59b287ca727ee6277570ce83b32e4a72a5527469ce": "relis le ⚠️ du ch. 26 sur SARSA (§26.7) : de quelle politique SARSA apprend-il la valeur ?"
+        "85b9d6f1a10748677ec63929522d7a95a407f61701d5fc661cc4d8ad7febca0d": "relis la docstring de ReplayBuffer (🔨 26.31) : quel drapeau coupe l'amorçage ?",
+        "a6a1c7efd48e6e3391347b3192585ff3d336b7d68de0a127a559dd083c24868d": "c'est l'erreur de d) : relis la docstring de ReplayBuffer (🔨 26.31) : que range push ?"
       },
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
     },
