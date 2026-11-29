@@ -1,6 +1,6 @@
 # V9b — posters A4 par partie (A0-34), dérive du GIF Goodhart, grilles statiques
 
-*Rapport tenu au fur et à mesure (en cours).*
+*Rapport final.*
 
 ## Fait
 
@@ -40,9 +40,20 @@
 - Cité par : `README.md` (tableau des annexes, arborescence, tableau des outils), chaque `05_synthese.md` (un
   paragraphe « **Le poster de la partie** » juste avant « Ensuite : l'examen blanc »), `docs/METHODE.md` §4 (une
   puce « La semaine d'un checkpoint »).
-- Test infra `tests/infra/test_posters.py` (11 tests) : les six posters existent et se régénèrent à l'identique,
+- Test infra `tests/infra/test_posters.py` (11 tests, verts ; `pytest tests/infra` vert) : les six posters existent et se régénèrent à l'identique,
   30 images existantes, PNG de `chapitres/*/figures/`, aucune `anki_*`, 10-15 formules trouvées dans les synthèses,
   liens des synthèses et des README, signature courte, réécriture mathtext (chaque cas est parsé par matplotlib).
+
+### 3. Grilles statiques des chapitres 0A à 24
+- Appels `wbw.explore`/`compare`/`slider_plot` dont un paramètre (varié ou fixe dans le sur-titre) a un souligné :
+  0A, 3, 5, 6, 7, 8, 9, 10, 13, 15, 17, 23, 24 (les autres, 0B, 1, 2, 4, 11, 12, 14, 18, 19, n'ont que des symboles
+  ou un `title=` : titres inchangés, pas relancés).
+- Les 13 `05_solutions.ipynb` relancés un par un sous chien de garde (`run_all_notebooks.py --inplace`, tous OK,
+  0 hors budget, pic 2,6 Go pour ch. 23), puis `build_answers.py <notebook>` sur chacun : aucun refus (aucune bonne
+  réponse changée) ; `build_answers.py --check` vert (5 838 réponses). Environ 25 minutes de machine.
+- Vérification : les 31 grilles extraites des sorties, bandeaux des titres relus (planche) : « part rare »,
+  « shape b : (4, 1) », « p pile : 0,05 », « n test : 25 », « log10 lambda : −1 », « b c : −2,5 »,
+  « sigma 1 : 0,7 », « n neurons : 1 », « min delta : 0,005 », « upside down : oui »… plus aucun nom de variable.
 
 ## Choix
 - Sélection des formules à la main (par nom) plutôt qu'une règle automatique : les plus courtes et les plus
@@ -56,13 +67,17 @@
 - Nouveaux fichiers : `tools/build_posters.py`, `annexes/posters/` (README + 6 SVG + 6 PNG),
   `tests/infra/test_posters.py`.
 
-## Constat hors périmètre
-- `tests/infra/test_terminology.py::…[dataset]` échoue sur `checkpoints/partie_2/05_synthese.md:88`
-  (« **9 · Beaucoup de jeux de données : biais et variance** », film de la partie, travail en cours de V9a) :
-  « dataset » attendu. Non touché.
+## Constats hors périmètre
+- En cours de route, `test_terminology.py::…[dataset]` a échoué sur `checkpoints/partie_2/05_synthese.md:88`
+  (« jeux de données », film de la partie, travail de V9a) ; au dernier passage, `pytest tests/infra` était
+  entièrement vert.
+- ch. 5, grille `log10_h` (`build_ch05.py`, `draw_step_error`) : les titres des panneaux (« h = 1e-2 : troncature
+  …, arrondi …, mesurée … ») sont trop longs et se chevauchent d'un panneau à l'autre ; « log10 h : -2 » avec un
+  tiret, pas un vrai signe moins (valeurs de `grid` en float formatées par la fonction de dessin). À raccourcir.
 
 ## Reste à faire
-(voir la section 3 ci-dessous une fois les grilles relancées)
+- Titres qui se chevauchent dans la grille du ch. 5 (ci-dessus).
+- Les notebooks de l'apprenant (`03_notebook.ipynb`) n'enregistrent pas de sortie : rien à relancer.
 
 ## Ligne proposée pour le §22
 - Posters A4 des parties (A0-34) : `tools/build_posters.py` les génère des synthèses (formules choisies par nom de
