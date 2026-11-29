@@ -767,7 +767,7 @@ print(max(gaps.tpr, gaps.fpr))        # 0.25: the equalized odds difference
 >
 > <details><summary>Réponse</summary>
 >
-> Non (sauf precision de 1) : le groupe où les positifs sont plus fréquents a forcément un FPR plus élevé. La relation qui suit le chiffre.
+> Non (sauf precision de 1) : le groupe où les positifs sont plus fréquents a forcément un FPR plus élevé. La relation qui suit en donne la valeur.
 >
 > </details>
 

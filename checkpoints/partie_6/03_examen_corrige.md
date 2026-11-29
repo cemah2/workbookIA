@@ -126,7 +126,7 @@ a) **[0,6]** **« CGJ »** (0,2 par lettre juste, −0,1 par lettre en trop, san
 b) **[0,9]** Propriétés vérifiées par la partie B : le pas ne lève pas d'erreur et rend deux `float` (0,2) ; après trois pas, les poids de $D$ (0,25) et de $G$ (0,25) sont exactement ceux du pas de référence ; après 1 500 pas, la moyenne générée est proche de 4 (0,2). La solution exécutée obtient une moyenne de 4,05 et un écart-type de 1,26 (données : 4 et 1,25) ; sur les 100 derniers pas, la loss de $D$ vaut 1,386 et celle de $G$ 0,696 : l'équilibre de CP6.4 b).
 
 **Erreurs fréquentes** : désigner I, la ligne où l'erreur apparaît ; corriger C par `retain_graph=True` au lieu de `detach` (les poids obtenus sont les mêmes, car `opt_g.zero_grad()` efface ensuite les gradients que le pas de $D$ a laissés dans $G$ : la partie B l'accepte, mais le pas de $D$ rétropropage inutilement jusqu'au générateur et garde son graphe en mémoire ; la lettre attendue reste C) ; tirer un second `torch.randn` pour le pas de $G$ (une variante correcte, mais elle change la référence ; l'énoncé l'interdisait) ; oublier `opt_g.zero_grad()` en recopiant.
-**Remédiation** : 27.12, 27.16, 27.19, 27.Q4, 27.E1.
+**Remédiation** : 27.12, 27.16, 27.18, 27.Q4, 27.E1.
 
 ## CP6.10 — Table Q ou réseau 🧮 · 1 point
 
@@ -184,7 +184,7 @@ f) **[0,2]** Au premier pas, $\hat m_1 = g_1$ et $\hat v_1 = g_1^2$ : le pas vau
 | CP6.6 | 1 | 26 | 26.7, 26.27, 26.Q6, 26.Q9, 26.Q10, 26.24 |
 | CP6.7 | 1 | 25 à 27 | 25.34, 25.36, 27.14, 27.17, 26.23, 26.32 |
 | CP6.8 | 2 | 25 | 25.30, 25.29, 25.36, 25.34, 25.38 |
-| CP6.9 | 1,5 | 27 | 27.12, 27.16, 27.19, 27.Q4, 27.E1 |
+| CP6.9 | 1,5 | 27 | 27.12, 27.16, 27.18, 27.Q4, 27.E1 |
 | CP6.10 | 1 | 26 | 26.2, 26.9, 26.Q12, 26.E4 |
 | CP6.11 | 1 | 29, 27 | 29.5, 29.Q2, 29.Q8, 29.E4, 27.9 |
 | CP6.12 | 1 | 25, 27, 28 | 27.E3, 25.E5, 28.E4, 25.11, 27.8 |

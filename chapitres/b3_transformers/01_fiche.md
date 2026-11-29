@@ -166,7 +166,7 @@ Un dictionnaire Python rend la valeur d'**une** clé, celle qui égale la requê
 >
 > <details><summary>Réponse</summary>
 >
-> « dort » a besoin de « chat », son sujet, quatre mots plus loin, par-dessus la relative « que Marie a adopté » ; « a » a besoin de « Marie », le sujet de la relative. Un RNN devrait porter « chat » à travers quatre pas ; l'attention va le chercher en un.
+> « dort » a besoin de « chat », son sujet, par-dessus les quatre mots de la relative « que Marie a adopté » ; « a » a besoin de « Marie », le sujet de la relative. Un RNN devrait porter « chat » à travers cinq pas ; l'attention va le chercher en un.
 >
 > </details>
 

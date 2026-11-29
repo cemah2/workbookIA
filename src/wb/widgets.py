@@ -20,6 +20,8 @@ Parameter specifications (keyword arguments of ``explore``, ``slider_plot`` and 
 
 - ``(lo, hi)`` or ``(lo, hi, step)``: a slider (integers when all three are integers; logarithmic when
   ``lo > 0`` and ``hi / lo >= 100``, e.g. a learning rate);
+  a tuple of two or three NUMBERS is always read this way: ``(0.1, 0.5, 0.9)`` is « 0.1 to 0.5 by steps of
+  0.9 », not three values (write the list ``[0.1, 0.5, 0.9]`` for a choice among three values);
 - a list: a choice among its values (numbers or strings);
 - ``bool``: a check box.
 
@@ -286,6 +288,9 @@ def static_grid(fn: Callable, *, vary: str | None = None, grid: dict | None = No
 def explore(fn: Callable, *, vary: str | None = None, grid: dict | None = None, title: str | None = None,
             static: bool | None = None, sharey: bool = False, size=SINGLE, **spec):
     """Draw ``fn`` under sliders (one per parameter); static fallback: a grid where ``vary`` varies.
+
+    Each keyword of ``spec`` follows the module docstring: ``(lo, hi)`` or ``(lo, hi, step)`` is a slider (a tuple
+    of three numbers is ALWAYS (lo, hi, step), never three values), a list is a choice, ``bool`` a check box.
 
     Returns the widget box (interactive) or the matplotlib figure (static).
     """

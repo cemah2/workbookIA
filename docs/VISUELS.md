@@ -179,6 +179,8 @@ API (`from wb import widgets as wbw`, détails dans la docstring de `src/wb/widg
 
 Spécifications : `(lo, hi[, step])` → curseur (entier si les trois sont entiers, **logarithmique** si
 `lo > 0` et `hi / lo ≥ 100`, par exemple un learning rate) ; une liste → un choix ; `bool` → une case.
+Un **tuple de deux ou trois nombres est toujours un curseur** : `(0.1, 0.5, 0.9)` se lit « de 0,1 à 0,5 par pas de
+0,9 », pas « trois valeurs » ; pour trois valeurs à choisir, écris une **liste** `[0.1, 0.5, 0.9]`.
 
 Règles :
 
