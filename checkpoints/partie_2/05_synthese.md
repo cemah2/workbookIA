@@ -1,6 +1,6 @@
 # Checkpoint II · Synthèse de la partie II — Concepts
 
-> Une page à revoir avant l'examen blanc, puis avant la partie III. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, récite les formules en cachant les colonnes de droite, puis relis les pièges et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
+> Une page à revoir avant l'examen blanc, puis avant la partie III. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, regarde le film de la partie, récite les formules en cachant les colonnes de droite, puis relis les pièges et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
 
 **Les cinq chapitres en une phrase chacun**
 
@@ -12,13 +12,13 @@
 
 ## 1. Carte mentale
 
-D'abord la partie en une image : une seule question, généraliser, et ce que chaque chapitre y apporte.
+Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis ouvre la carte complète, repliée en dessous, pour comparer.
 
-![La partie II en une image : « généraliser, bien prédire sur des données jamais vues » au centre, et cinq branches, une par chapitre (classer et regrouper, évaluer honnêtement, régler la capacité, le neurone, raisonner), chacune avec trois notions et la phrase qui la relie au centre](figures/carte_generaliser.png)
+![La carte de la partie II à trous : les huit blocs et leurs flèches, douze blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
 
-*À regarder : les phrases sur les branches ; chacune dit comment son chapitre sert la même question.*
+*À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
 
-Puis la carte détaillée, avec les liens entre les chapitres :
+<details><summary><b>La carte complète</b> : ne l'ouvre qu'une fois les douze blancs remplis</summary>
 
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
@@ -47,9 +47,69 @@ flowchart TD
 
 </details>
 
+</details>
+
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« trop de features pour trop peu d'exemples : 5 000 gènes mesurés pour 300 patients, le phénomène de Hughes »).
 
-## 2. Fiche d'une page : les 22 formules clés
+Enfin, la partie en une image : une seule question, généraliser, et ce que chaque chapitre y apporte.
+
+![La partie II en une image : « généraliser, bien prédire sur des données jamais vues » au centre, et cinq branches, une par chapitre (classer et regrouper, évaluer honnêtement, régler la capacité, le neurone, raisonner), chacune avec trois notions et la phrase qui la relie au centre](figures/carte_generaliser.png)
+
+*À regarder : les phrases sur les branches ; chacune dit comment son chapitre sert la même question.*
+
+## 2. Le film de la partie
+
+Huit animations des chapitres 7 à 11, à regarder dans l'ordre. Avant de lire la légende, dis à voix haute ce que montre chacune : si tu sais la raconter en deux phrases, la notion tient.
+
+**7 · L'algorithme de Lloyd**
+
+![Animation : l'algorithme de Lloyd sur trois groupes, demi-étape par demi-étape : les points changent de couleur à l'affectation, les centres glissent vers la moyenne de leurs points à la mise à jour, et l'inertie J, tracée à droite, descend de 1 333 à 128 sans jamais remonter](../../chapitres/ch07_classification/figures/anim_lloyd.gif)
+
+*Regarde les deux temps de chaque itération : les couleurs changent, puis les centres glissent vers la moyenne de leurs points, et l'inertie J ne remonte jamais. — [version fixe](../../chapitres/ch07_classification/figures/anim_lloyd.png)*
+
+**8 · Une k-fold, mélangée puis stratifiée**
+
+![Animation : deux panneaux, 20 exemples (15 ronds, 5 triangles) et 5 folds : à chaque tour, une ligne s'ajoute où 4 exemples orange valident un modèle neuf entraîné sur les 16 bleus ; à gauche, une k-fold mélangée donne 0 ou 2 triangles selon le fold ; à droite, une k-fold stratifiée met exactement un triangle dans chaque fold](../../chapitres/ch08_train_test/figures/anim_folds.gif)
+
+*Regarde le fold orange glisser d'un tour à l'autre, puis compte les ▲ en bout de ligne : de 0 à 2 dans la k-fold mélangée, un partout dans la stratifiée. — [version fixe](../../chapitres/ch08_train_test/figures/anim_folds.png)*
+
+**8 · Le test par permutation**
+
+![Animation : test par permutation sur 20 désaccords (B en gagne 15, A en gagne 5) : à chaque image, une permutation échange au hasard les réponses de A et de B sur certains désaccords ; l'histogramme des écarts obtenus se construit, les permutations aussi extrêmes que l'écart observé de 10 sont en orange, et la p-valeur se stabilise vers 0,04](../../chapitres/ch08_train_test/figures/anim_permutation.gif)
+
+*Regarde l'histogramme se remplir : les barres orange, au moins aussi extrêmes que l'écart observé, ne pèsent qu'environ 4 % des permutations ; c'est la p-valeur. — [version fixe](../../chapitres/ch08_train_test/figures/anim_permutation.png)*
+
+**9 · L'early stopping**
+
+![Animation : les courbes d'entraînement et de validation se tracent epoch par epoch ; un repère se pose sur la meilleure validation, une jauge de patience de 20 cases se remplit, l'arrêt tombe à l'epoch 56 et les poids de l'epoch 36 sont gardés, marqués d'un cadenas ; en pointillés, ce qui se serait passé jusqu'à l'epoch 150](../../chapitres/ch09_overfitting/figures/anim_early_stopping.gif)
+
+*Regarde la jauge de patience : elle se vide à chaque record de la validation ; pleine, on s'arrête et l'on revient aux poids du record, pas à ceux de l'arrêt. — [version fixe](../../chapitres/ch09_overfitting/figures/anim_early_stopping.png)*
+
+**9 · Beaucoup de jeux de données : biais et variance**
+
+![Animation : deux panneaux, une forte et une minuscule pénalité sur des polynômes de degré 9 : à chaque image un nouveau jeu de 20 points bruités d'un sinus apparaît en gris et sa courbe ajustée rejoint le faisceau orange ; à la fin, le modèle moyen en bleu face à la courbe idéale en pointillés, avec le biais² et la variance sous chaque panneau](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets.gif)
+
+*Regarde les deux faisceaux : à gauche, serré mais loin de la courbe idéale (du biais) ; à droite, large mais centré sur elle (de la variance). — [version fixe](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets.png)*
+
+**10 · Le perceptron apprend**
+
+![Animation : le perceptron apprend sur douze points, mise à jour par mise à jour : un point mal classé est entouré, son vecteur, multiplié par son label, s'ajoute aux poids (à droite, dans le plan des poids), et la frontière tourne vers lui ; après 13 mises à jour, l'epoch 6 se passe sans erreur](../../chapitres/ch10_neurones/figures/anim_perceptron.gif)
+
+*Regarde chaque erreur : le point raté, multiplié par son label, s'ajoute au vecteur des poids, et la frontière pivote vers lui jusqu'à une epoch sans erreur. — [version fixe](../../chapitres/ch10_neurones/figures/anim_perceptron.png)*
+
+**10 · Le perceptron face au XOR**
+
+![Animation : la même règle sur douze points tirés autour des quatre coins d'un XOR : la frontière tourne d'une mise à jour à l'autre, et à droite les erreurs comptées à la fin de chaque epoch ne descendent jamais à zéro](../../chapitres/ch10_neurones/figures/anim_perceptron_xor.gif)
+
+*Regarde les barres de droite : quatre à sept erreurs à la fin de chaque epoch, jamais zéro, pendant que la frontière tourne sans fin ; aucune droite ne sépare ces points. — [version fixe](../../chapitres/ch10_neurones/figures/anim_perceptron_xor.png)*
+
+**11 · L'échantillonnage de Thompson**
+
+![Animation : échantillonnage de Thompson sur trois bras de Bernoulli, pas après pas : les trois lois Beta se redessinent, un tirage par bras apparaît en tirets, le plus grand est joué, la récompense s'affiche, et la loi du bras joué se resserre ; à droite, les tirages de chaque bras ; après 200 pas, le meilleur bras a été joué 185 fois et sa loi est un pic étroit autour de sa vraie valeur](../../chapitres/ch11_raisonnement/figures/anim_thompson.gif)
+
+*Regarde les deux mauvais bras : après quelques échecs, leur loi glisse vers la gauche et leur tirage ne gagne presque plus, pendant que la loi du meilleur bras se resserre en pic. — [version fixe](../../chapitres/ch11_raisonnement/figures/anim_thompson.png)*
+
+## 3. Fiche d'une page : les 22 formules clés
 
 | # | Notion | Formule | Ce qu'il faut savoir dire | Ch. | `mylearn` |
 |---|---|---|---|---|---|
@@ -76,7 +136,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 21 | Moyenne incrémentale | $Q \leftarrow Q + \frac{1}{n}(R - Q)$ ; pas constant $\alpha$ : oubli exponentiel | aucune somme à garder en mémoire | 11 | `bandit.incremental_update` |
 | 22 | Explorer | ε-greedy : le meilleur bras avec $1 - \varepsilon + \frac{\varepsilon}{K}$ ; UCB : $\arg\max_a\, Q(a) + c\sqrt{\frac{\ln t}{N(a)}}$ ; Thompson : $\mathrm{Beta}(1 + s, 1 + f)$ ; regret $\sum_t (q_* - q_*(A_t))$ | ε-greedy a un regret linéaire, UCB1 et Thompson un regret en $\ln T$ | 11 | `bandit.epsilon_greedy_action`, `ucb_action`, `thompson_action`, `run_bandit` |
 
-## 3. L'arbre de diagnostic (ch. 9)
+## 4. L'arbre de diagnostic (ch. 9)
 
 Devant un modèle décevant, trois questions, **dans cet ordre**, avant de demander plus de données ou un modèle plus gros :
 
@@ -90,7 +150,7 @@ Devant un modèle décevant, trois questions, **dans cet ordre**, avant de deman
 
 Cache la figure et récite les trois questions dans l'ordre, puis le remède de chaque feuille : c'est la charpente de la réponse attendue à CP2.12 (« comment savez-vous que votre modèle ne surapprend pas ? »). Le même arbre est une carte du paquet de flashcards du ch. 9, cases vides à remplir.
 
-## 4. Les pièges de la partie
+## 5. Les pièges de la partie
 
 | Piège | Comment il se voit | Le réflexe |
 |---|---|---|
@@ -108,7 +168,7 @@ Cache la figure et récite les trois questions dans l'ordre, puis le remède de 
 | **Les ex aequo d'un bandit** | `np.argmax` joue toujours le premier bras | tirer au hasard parmi les maxima ; l'exploration inclut le meilleur bras |
 | **Juger un raisonnement à sa conclusion** | « la conclusion est vraie, donc l'argument tient » | la validité est une affaire de forme ; une induction n'est jamais certaine |
 
-## 5. Qui sert à quoi plus tard
+## 6. Qui sert à quoi plus tard
 
 | Module (chapitre) | Ce que tu y as écrit | Où il revient |
 |---|---|---|
@@ -119,7 +179,7 @@ Cache la figure et récite les trois questions dans l'ordre, puis le remède de 
 | `perceptron` (ch. 10) | le seuil, l'astuce du biais, un neurone sur tout un batch, la règle du perceptron | le perceptron multicouche (ch. 16), les fonctions d'activation (ch. 17), la rétropropagation (ch. 18) |
 | `bandit` (ch. 11) | estimations incrémentales, ε-greedy, UCB, Thompson, la boucle d'un agent | le Q-learning du ch. 26 réutilise `epsilon_greedy_action` et la mise à jour `incremental_update` vers une cible |
 
-## 6. Vocabulaire à maîtriser à l'oral
+## 7. Vocabulaire à maîtriser à l'oral
 
 Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la réponse.
 
@@ -140,10 +200,11 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine de mémoire la carte image (le centre et ses cinq branches), puis la carte détaillée, et compare avec la section 1.
-2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
-3. **15 min** : redessine l'arbre de diagnostic de la section 3, de mémoire ; puis, pour chaque piège de la section 4, retrouve l'exercice où tu l'as rencontré.
-4. **15 min** : le vocabulaire de la section 6, à voix haute.
-5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 2`, avec les cartes clés des chapitres 7 à 11, dont l'arbre de diagnostic), puis les flashcards en retard.
+1. **15 min** : remplis de mémoire les douze blancs de la carte à trous (section 1), compare avec la carte complète, puis redessine la carte image (le centre et ses cinq branches).
+2. **10 min** : le film de la partie (section 2) ; pour chaque animation, dis à voix haute ce qu'elle montre avant de lire la légende.
+3. **25 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 3 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
+4. **15 min** : redessine l'arbre de diagnostic de la section 4, de mémoire ; puis, pour chaque piège de la section 5, retrouve l'exercice où tu l'as rencontré.
+5. **10 min** : le vocabulaire de la section 7, à voix haute.
+6. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 2`, avec les cartes clés des chapitres 7 à 11, dont l'arbre de diagnostic), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_2_california_validation/`).

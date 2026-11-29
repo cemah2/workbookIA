@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 """Draw the figures of the mock exam of part IV (questions CP4.8 and CP4.15), used by Claude.
 
+carte_a_trous.png (``python tools/chapters/figures_cp4.py trous`` draws only it): the mind map of the synthesis,
+rendered from its own Mermaid source with twelve words replaced by numbered gaps (as in CP1, figures_cp1.gapped_mermaid);
+the answers are the Mermaid source itself, folded under the map with gaps.
+
     python tools/chapters/figures_cp4.py            # all the figures (CP4.8 trains four MLP on MNIST)
     python tools/chapters/figures_cp4.py --only 15  # only the two figures of CP4.15 (a few seconds, no download)
 
@@ -180,9 +184,30 @@ def fig_gradients():
     return [float(np.std(g)) for g in grads]
 
 
+PART = 4
+# the map with gaps of the synthesis (as in CP1): twelve texts of the Mermaid source, in reading order, each replaced by
+# a numbered gap; none of them can be read elsewhere on the map
+GAP = "____"
+TROUS = {"briser la symétrie": "briser la (1) " + GAP, "Glorot, He": "Glorot, (2) " + GAP,   # drawn on top
+         "ordre topologique": "ordre (3) " + GAP, "z = xW + b": "z = (4) " + GAP,
+         "tanh : saturation": "tanh : (5) " + GAP, "log-sum-exp": "(6) " + GAP,
+         "règle de la chaîne": "(7) " + GAP, "XᵀΔ": "(8) " + GAP, "Nesterov": "(9) " + GAP,
+         "warmup + cosinus": "warmup + (10) " + GAP, "<br/>clipping": "<br/>(11) " + GAP,
+         "connexions résiduelles": "connexions (12) " + GAP}
+
+
+def fig_carte_a_trous() -> None:
+    """The mind map of the synthesis with numbered gaps (``--only trous`` draws only it), rendered like CP1's."""
+    from figures_cp1 import gapped_mermaid, render_gapped
+    render_gapped(gapped_mermaid(PART, TROUS), OUT)
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_carte_a_trous()
+    if "trous" in sys.argv:
+        return 0
     fig_allures()
     stds = fig_gradients()
     print("  CP4.15 gradient std per layer:", ", ".join(f"{s:.2e}" for s in stds))

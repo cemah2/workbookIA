@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 """Draw the figure of the mock exam of part III (question CP3.8), used by Claude.
 
+carte_a_trous.png (``python tools/chapters/figures_cp3.py trous`` draws only it): the mind map of the synthesis,
+rendered from its own Mermaid source with twelve words replaced by numbered gaps (as in CP1, figures_cp1.gapped_mermaid);
+the answers are the Mermaid source itself, folded under the map with gaps.
+
     python tools/chapters/figures_cp3.py
 
 Writes checkpoints/partie_3/figures/cp3_8_courbes.png, computed on 6 000 California districts
@@ -114,9 +118,29 @@ def fig_curves() -> tuple:
     return train, valid, boosting
 
 
+PART = 3
+# the map with gaps of the synthesis (as in CP1): twelve texts of the Mermaid source, in reading order, each replaced by
+# a numbered gap; none of them can be read elsewhere on the map
+GAP = "____"
+TROUS = {"points aberrants": "points (1) " + GAP, "moyenne, médiane, mode": "moyenne, (2) " + GAP + ", mode",
+         "one-hot": "(3) " + GAP, "min-max": "(4) " + GAP, "variance expliquée": "(5) " + GAP,
+         "SVM et noyau": "SVM et (6) " + GAP, "Naïve Bayes": "(7) " + GAP, "bagging": "(8) " + GAP,
+         "AdaBoost": "(9) " + GAP, "ColumnTransformer": "(10) " + GAP,
+         "validation croisée imbriquée": "validation croisée (11) " + GAP, "calibration": "(12) " + GAP}
+
+
+def fig_carte_a_trous() -> None:
+    """The mind map of the synthesis with numbered gaps (``--only trous`` draws only it), rendered like CP1's."""
+    from figures_cp1 import gapped_mermaid, render_gapped
+    render_gapped(gapped_mermaid(PART, TROUS), OUT)
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_carte_a_trous()
+    if "trous" in sys.argv:
+        return 0
     train, valid, boosting = fig_curves()
     print("  tree train:", np.round(train, 3).tolist())
     print("  tree valid:", np.round(valid, 3).tolist(), "best depth", int(DEPTHS[np.argmin(valid)]))

@@ -5,7 +5,7 @@ Le checkpoint clôt la partie III. Il vérifie que le machine learning « classi
 | Fichier | Contenu | Quand |
 |---|---|---|
 | [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des rappels 🔁 (la moitié sur les ch. 12 à 15, l'autre sur les parties I et II), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le dernier chapitre (ch. 15), avant la synthèse (40 min) |
-| [`05_synthese.md`](05_synthese.md) | carte mentale, les 22 formules clés et leurs fonctions `mylearn`, « quel classifieur quand ? », les fuites et leurs parades, bagging contre boosting, l'API de scikit-learn, le vocabulaire à dire à l'oral | **avant** l'examen |
+| [`05_synthese.md`](05_synthese.md) | carte mentale à trous puis complète, le film de la partie (six animations), les 22 formules clés et leurs fonctions `mylearn`, « quel classifieur quand ? », les fuites et leurs parades, bagging contre boosting, l'API de scikit-learn, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`flashcards_synthese.csv`](flashcards_synthese.csv) | 22 cartes qui relient les chapitres 12 à 15 (comparaisons, calculs, cartes image, questions d'entretien), à importer dans Anki par `python tools/export_flashcards.py --checkpoint 3` | **avant** l'examen, puis en révision |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 14 questions, 116 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : les deux questions de code (CP3.6, CP3.7) ; partie B : la vérification automatique, après l'examen | pendant, puis après |

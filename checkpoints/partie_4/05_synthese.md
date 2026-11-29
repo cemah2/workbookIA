@@ -1,6 +1,6 @@
 # Checkpoint IV · Synthèse de la partie IV — Réseaux de neurones
 
-> Une page à revoir avant l'examen blanc, puis avant la partie V. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, récite les formules en cachant les colonnes de droite, puis relis les tableaux et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
+> Une page à revoir avant l'examen blanc, puis avant la partie V. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, regarde le film de la partie, récite les formules en cachant les colonnes de droite, puis relis les tableaux et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
 
 **Les cinq chapitres en une phrase chacun**
 
@@ -11,6 +11,14 @@
 20. **Deep learning et PyTorch** : une pile de couches (dense, dropout, normalisation, convolution, pooling, récurrente, utilitaires), entraînée par une boucle PyTorch, régularisée (dropout, weight decay, early stopping) et rendue très profonde par les connexions résiduelles.
 
 ## 1. Carte mentale
+
+Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis ouvre la carte complète, repliée en dessous, pour comparer.
+
+![La carte de la partie IV à trous : les dix blocs et leurs flèches, douze blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
+
+*À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
+
+<details><summary><b>La carte complète</b> : ne l'ouvre qu'une fois les douze blancs remplis</summary>
 
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
@@ -41,9 +49,69 @@ flowchart TD
 
 </details>
 
+</details>
+
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« la rétropropagation devient `loss.backward()` : PyTorch enregistre le graphe pendant la passe avant et le parcourt à l'envers, en **ajoutant** les gradients dans `.grad`, d'où `zero_grad()` à chaque pas, 20.15 »).
 
-## 2. Fiche d'une page : les 24 formules clés
+## 2. Le film de la partie
+
+Neuf animations des chapitres 16 à 20, à regarder dans l'ordre. Avant de lire la légende, dis à voix haute ce que montre chacune : si tu sais la raconter en deux phrases, la notion tient.
+
+**16 · La passe avant d'une couche dense**
+
+![Animation : une couche dense sur un mini-batch de 4 exemples : la ligne 1 de X (bleu) rencontre chaque colonne de W (orange) et remplit une case de X @ W (1×2 + 2×1 = 4, puis 1 et −4), les 12 cases se remplissent, puis le vecteur b = (1, −2, 3), en jaune, est recopié sur chaque ligne et donne Z, de forme (4, 3)](../../chapitres/ch16_feedforward/figures/anim_passe_avant.gif)
+
+*Regarde la case qui s'allume : une ligne de X (un exemple) fois une colonne de W (un neurone) donne une case de Z, puis b descend sur chaque ligne sans changer la forme. — [version fixe](../../chapitres/ch16_feedforward/figures/anim_passe_avant.png)*
+
+**17 · Des coudes ReLU**
+
+![Animation : un réseau 1-n-1 dont les neurones ReLU s'ajoutent un à un, de 1 à 6 : en bas, l'apport de chaque neurone, une demi-droite qui part de son coude ; en haut, la sortie, une ligne brisée dont chaque coude porte le numéro du neurone qui le crée, et en tirets les mêmes poids sans activation, toujours une droite](../../chapitres/ch17_activations/figures/anim_coudes.gif)
+
+*Regarde la sortie se plier : chaque neurone ReLU ajouté crée un coude là où sa pré-activation change de signe, alors que les mêmes poids sans activation (tirets) ne donnent qu'une droite. — [version fixe](../../chapitres/ch17_activations/figures/anim_coudes.png)*
+
+**17 · La saturation de la sigmoïde**
+
+![Animation : les pré-activations d'une couche sigmoïde s'élargissent, d'un écart-type de 0,3 à 7 : à gauche leur histogramme sous la sigmoïde, la zone où la pente est inférieure à 0,05 en rose ; à droite l'histogramme des pentes, qui glisse vers 0, avec la part des pentes sous 0,05, la pente moyenne et son produit sur dix couches](../../chapitres/ch17_activations/figures/anim_saturation.gif)
+
+*Regarde l'histogramme des pentes glisser vers 0 quand les pré-activations s'étalent : leur produit sur dix couches tombe de 8 × 10⁻⁷ à 3 × 10⁻¹³. — [version fixe](../../chapitres/ch17_activations/figures/anim_saturation.png)*
+
+**18 · La rétropropagation sur un petit réseau**
+
+![Animation : le réseau X, Y vers A, B vers C, D : la passe avant allume les neurones en bleu (A = 1,5 ; B = 2 ; C = −0,25 ; D = 0,25), les deltas de sortie apparaissent en orange (−0,25 et −0,75), deux flèches orange remontent de C et D vers A puis vers B où leurs contributions s'additionnent (δA = 0,25 ; δB = −0,25), chaque fil s'épaissit selon son gradient, puis les huit poids bougent et la loss passe de 0,3125 à 0,0351](../../chapitres/ch18_backprop/figures/anim_retropropagation.gif)
+
+*Regarde les flèches orange : chaque delta caché est la somme de ce qui revient par chaque chemin, et chaque fil reçoit (sortie de départ) × (delta d'arrivée). — [version fixe](../../chapitres/ch18_backprop/figures/anim_retropropagation.png)*
+
+**18 · Le graphe de calcul**
+
+![Animation : le graphe de calcul de f = (a × b + c) × a pour a = 3, b = −1, c = 4 : les valeurs se remplissent de gauche à droite (d = −3, e = 1, f = 3), puis f, e et d, dans l'ordre topologique inverse, envoient leur gradient à leurs parents ; a reçoit +1 puis −3, soit −2](../../chapitres/ch18_backprop/figures/anim_graphe_calcul.gif)
+
+*Regarde le nœud `a` : il reçoit deux contributions, l'une de `f`, l'autre de `d`, et son gradient est leur somme, +1 − 3 = −2. — [version fixe](../../chapitres/ch18_backprop/figures/anim_graphe_calcul.png)*
+
+**19 · La course des optimiseurs**
+
+![Animation : quatre billes partent du même point d'une vallée étroite (courbures 0,2 et 20) et font 60 pas : SGD zigzague d'un bord à l'autre et avance à peine le long du fond ; le momentum et Nesterov ondulent puis filent vers le minimum ; Adam part en diagonale, à pas réguliers, et dépasse un peu le fond ; à droite, la loss de chacune et les tampons du momentum et d'Adam](../../chapitres/ch19_optimiseurs/figures/anim_course_optimiseurs.gif)
+
+*Regarde la bille de SGD rebondir d'un bord à l'autre de la vallée, alors que le momentum, dont les gradients d'un bord à l'autre s'annulent, file le long du fond. — [version fixe](../../chapitres/ch19_optimiseurs/figures/anim_course_optimiseurs.png)*
+
+**19 · Trois plannings de learning rate**
+
+![Animation : trois plannings sur 120 pas, constant, par paliers et warmup puis cosinus, avec en dessous un poids qui descend une parabole avec des gradients bruités sous chacun : à pas constant il s'agite jusqu'au bout, par paliers il se calme marche après marche, avec le cosinus il démarre doucement et se pose](../../chapitres/ch19_optimiseurs/figures/anim_plannings.gif)
+
+*Regarde la fin : seul un planning qui finit petit laisse le poids se poser malgré le bruit, et le warmup lui évite le grand saut du premier pas. — [version fixe](../../chapitres/ch19_optimiseurs/figures/anim_plannings.png)*
+
+**20 · Le dropout, passe après passe**
+
+![Animation : trois copies du même réseau 3-6-6-2, une par exemple d'un mini-batch : à chaque passe avant d'entraînement, d'autres neurones cachés sont coupés (en gris), différents pour chaque exemple ; sous chaque copie, les six activations de la première couche cachée, coupées ou doublées, et leur somme, dont la moyenne sur les passes revient vers la somme sans dropout ; à la dernière image, model.eval() : plus rien n'est coupé](../../chapitres/ch20_deep_learning/figures/anim_dropout.gif)
+
+*Regarde les croix grises : elles changent à chaque passe et d'un exemple à l'autre, et à la dernière image, `model.eval()`, plus rien n'est coupé. — [version fixe](../../chapitres/ch20_deep_learning/figures/anim_dropout.png)*
+
+**20 · La voie directe d'un réseau résiduel**
+
+![Animation : deux rangées de 30 blocs ; une barre de hauteur 1, le gradient, part de la sortie à droite et remonte vers l'entrée : sans connexion résiduelle, chaque bloc la multiplie par un facteur entre 0,6 et 0,95 et elle fond jusqu'à 0,0003 ; avec, chaque bloc la multiplie par 1 plus un petit nombre, et elle reste autour de 1 jusqu'au premier bloc](../../chapitres/ch20_deep_learning/figures/anim_voie_directe.gif)
+
+*Regarde la rangée du haut fondre bloc après bloc jusqu'à 0,0003, alors que celle du bas, que la connexion résiduelle recopie à chaque bloc, reste près de 1. — [version fixe](../../chapitres/ch20_deep_learning/figures/anim_voie_directe.png)*
+
+## 3. Fiche d'une page : les 24 formules clés
 
 | # | Notion | Formule | Ce qu'il faut savoir dire | Ch. | `mylearn` |
 |---|---|---|---|---|---|
@@ -80,7 +148,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 
 **Où relire** : les sections propres aux fiches, celles qui ne suivent pas le livre, portent l'essentiel des questions de l'examen : §16.4 (la passe avant en matrices) et §16.5 (diagnostiquer les activations) ; §17.9 (calculer sans débordement) et §17.10 (choisir une activation) ; §18.12.10 (les formes), §18.13 (les losses sur les logits), §18.14 (vérifier un gradient) et §18.15 (le micro-autograd) ; §19.7 (AdamW), §19.8 (warmup et cosinus) et §19.9 (clipping) ; §20.9 (PyTorch en pratique, avec le tableau mylearn ↔ PyTorch), §20.10 (régulariser) et §20.11 (les connexions résiduelles).
 
-## 3. Diagnostiquer un entraînement
+## 4. Diagnostiquer un entraînement
 
 | Ce que tu vois | La cause probable | Ce que tu fais |
 |---|---|---|
@@ -95,7 +163,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | La mémoire grossit au fil de l'epoch | `total += loss` (un tenseur qui garde l'historique de l'autograd ; tout le graphe sans `backward()` ni `no_grad`, en évaluation) | `loss.item()` |
 | La loss de validation devient `nan`, celle d'entraînement reste finie | une valeur manquante ou infinie dans les données de validation ; un `log(0)` dans une loss écrite à la main, sur des probabilités exactement nulles | vérifier les entrées (`np.isfinite`) ; calculer les losses sur les logits |
 
-## 4. La boucle d'entraînement PyTorch, et ses pièges
+## 5. La boucle d'entraînement PyTorch, et ses pièges
 
 ```python
 model = MLP().to(device)
@@ -130,7 +198,7 @@ for epoch in range(n_epochs):
 | La sauvegarde | `torch.save(model)`, un `state_dict` sans copie profonde | `state_dict()`, `copy.deepcopy` pour garder les meilleurs poids, l'optimiseur et les générateurs dans un checkpoint |
 | La reproductibilité | un générateur de `DataLoader` partagé, des graines non fixées | `torch.manual_seed`, un `torch.Generator` par chargeur |
 
-## 5. Choisir
+## 6. Choisir
 
 | Question | Le choix par défaut | Quand faire autrement |
 |---|---|---|
@@ -144,7 +212,7 @@ for epoch in range(n_epochs):
 | Régularisation | weight decay + early stopping ; dropout dans les couches denses | plus de données avant tout |
 | Réseau très profond | connexions résiduelles + normalisation (pre-LN) | |
 
-## 6. Qui sert à quoi plus tard
+## 7. Qui sert à quoi plus tard
 
 | Module (chapitre) | Ce que tu y as écrit | Où il revient |
 |---|---|---|
@@ -154,7 +222,7 @@ for epoch in range(n_epochs):
 | `optim` (ch. 19) | SGD, momentum, Nesterov, Adagrad, RMSprop, Adadelta, Adam, AdamW, plannings, clipping | MP4 (la boucle de `minifw`) ; tout entraînement PyTorch (`torch.optim` suit les mêmes conventions) |
 | `nn.regularization` (ch. 20) | dropout, batchnorm, layer norm, pénalité L2, `EarlyStopping` | MP4 (`Dropout`, `BatchNorm1d`) ; la layer norm des Transformers (B3) |
 
-## 7. Vocabulaire à maîtriser à l'oral
+## 8. Vocabulaire à maîtriser à l'oral
 
 Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la réponse.
 
@@ -179,10 +247,11 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
-2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un petit réseau de ton choix, quelques pas d'un optimiseur).
-3. **15 min** : réécris de mémoire la boucle de la section 4, puis compare ; pour chaque ligne de la section 3, retrouve l'exercice où tu as vu ce symptôme.
-4. **15 min** : le vocabulaire de la section 7, à voix haute.
-5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 4`, avec les cinq cartes clés de chacun des cinq chapitres), puis les flashcards en retard.
+1. **15 min** : remplis de mémoire les douze blancs de la carte à trous (section 1), puis compare avec la carte complète.
+2. **10 min** : le film de la partie (section 2) ; pour chaque animation, dis à voix haute ce qu'elle montre avant de lire la légende.
+3. **25 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 3 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un petit réseau de ton choix, quelques pas d'un optimiseur).
+4. **15 min** : réécris de mémoire la boucle de la section 5, puis compare ; pour chaque ligne de la section 4, retrouve l'exercice où tu as vu ce symptôme.
+5. **10 min** : le vocabulaire de la section 8, à voix haute.
+6. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 4`, avec les cinq cartes clés de chacun des cinq chapitres), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_4_mini_framework/`).

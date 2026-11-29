@@ -28,7 +28,21 @@ def test_real_bank_of_cp1_is_valid():
     kinds = [q["kind"] for q in bank["questions"]]
     assert kinds.count("value") >= 10 and kinds.count("self") >= 4
     chapters = {q["chapter"] for q in bank["questions"]}
-    assert {"1", "2", "3", "4", "5", "6"} <= chapters and {"0A", "0B"} & chapters, "the part and the parts before"
+    assert {"1", "2", "3", "4", "5", "6"} <= chapters and {"0A", "0B"} <= chapters, "the part and the parts before"
+    own = [q for q in bank["questions"] if q["chapter"] in PART_CHAPTERS[1]]
+    assert len(own) == 10, f"CP1: {len(own)} questions on the part, 10 expected (the other 10 revise 0A and 0B)"
+    sections = {q["section"].split(".")[0] + "." + q["section"].split(".")[1] for q in bank["questions"]
+                if q["chapter"] in ("0A", "0B")}
+    # Python, NumPy, pandas, matplotlib (0A) and the probabilities of 0B: what the historical order puts before
+    assert {"100.2", "100.8", "100.9", "100.10", "101.7"} <= sections, sections
+
+
+def test_revision_names_0a_and_0b_without_their_internal_numbering():
+    """VL V8: « ch. 0B, §101.2.4 » sent a beginner looking for a chapter 101; the header and the link say « 0B » and
+    the title of the section."""
+    text = (CP1 / "06_revision.ipynb").read_text(encoding="utf-8")
+    assert "ch. 0A" not in text and "ch. 0B" not in text and "§100." not in text and "§101." not in text
+    assert "0B, « Logarithmes" in text
 
 
 @pytest.mark.parametrize("part", PARTS[1:])
@@ -129,7 +143,9 @@ def test_revision_self_journals_a_verdict_and_refuses_text(capsys, monkeypatch, 
     assert "True" in capsys.readouterr().out
     assert revision_self("CP1.rev20", False, fiche=fiche, section="100.9.4") is False
     out = capsys.readouterr().out
-    assert "📖 Ex CP1.rev20" in out and "fiche ch. 0A, §100.9.4" in out
+    assert "📖 Ex CP1.rev20" in out and "fiche 0A, section 100.9.4" in out and "ch. 0A" not in out
+    from wb.nbtools import _fiche_pointer
+    assert _fiche_pointer(fiche, "100.9.4 · Compter et regrouper").startswith("fiche 0A, « Compter et regrouper »")
     assert revision_self("CP1.rev20", True, fiche=fiche, section="100.9.4") is True
     assert "✅ Ex CP1.rev20" in capsys.readouterr().out
     if log.exists():   # wb.progress.log_event (V1b) writes the events; never a value, never the answer

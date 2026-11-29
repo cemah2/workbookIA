@@ -1,6 +1,6 @@
 # Checkpoint III · Synthèse de la partie III — ML classique
 
-> Une page à revoir avant l'examen blanc, puis avant la partie IV. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, récite les formules en cachant les colonnes de droite, puis relis les tableaux et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
+> Une page à revoir avant l'examen blanc, puis avant la partie IV. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, regarde le film de la partie, récite les formules en cachant les colonnes de droite, puis relis les tableaux et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
 
 **Les quatre chapitres en une phrase chacun**
 
@@ -10,6 +10,14 @@
 15. **scikit-learn** : une interface commune (`fit`, `predict`, `transform`), des pipelines qui enchaînent préparation et modèle sans fuite, et des recherches d'hyperparamètres notées par validation croisée.
 
 ## 1. Carte mentale
+
+Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis ouvre la carte complète, repliée en dessous, pour comparer.
+
+![La carte de la partie III à trous : les huit blocs et leurs flèches, douze blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
+
+*À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
+
+<details><summary><b>La carte complète</b> : ne l'ouvre qu'une fois les douze blancs remplis</summary>
 
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
@@ -37,9 +45,51 @@ flowchart TD
 
 </details>
 
+</details>
+
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« tout ce qui apprend des données va dans le pipeline : un `StandardScaler` appris sur tout le dataset a vu les folds de validation, et un `SelectKBest` appris sur tout le dataset trouve du signal dans du bruit pur, 15.24 »).
 
-## 2. Fiche d'une page : les 22 formules clés
+## 2. Le film de la partie
+
+Six animations des chapitres 12 à 15, à regarder dans l'ordre. Avant de lire la légende, dis à voix haute ce que montre chacune : si tu sais la raconter en deux phrases, la notion tient.
+
+**12 · La droite qui tourne : la PCA**
+
+![Animation : un nuage centré et allongé ; une droite tourne de 0° à 180° autour de son centre, chaque point est relié à sa projection, et la courbe de la variance des projections se trace à droite : maximum vers 32°, la composante 1, minimum 90° plus loin, la composante 2](../../chapitres/ch12_preparation/figures/anim_droite_tourne.gif)
+
+*Regarde la courbe de droite culminer quand la droite suit la longueur du nuage : c'est la composante 1 ; au creux, 90° plus loin, la composante 2. — [version fixe](../../chapitres/ch12_preparation/figures/anim_droite_tourne.png)*
+
+**13 · Relever les points : l'idée du noyau**
+
+![Animation : un disque entouré d'un anneau, vu d'en haut ; les points montent sur la surface z = x1² + x2², un plan horizontal les sépare, puis, vu d'en haut, ce plan coupe la surface selon un cercle](../../chapitres/ch13_classifieurs/figures/anim_relevement.gif)
+
+*Regarde l'anneau monter pendant que le disque reste au fond du bol : en 3D, un plan horizontal suffit, et vu d'en haut il redevient un cercle, une frontière courbe. — [version fixe](../../chapitres/ch13_classifieurs/figures/anim_relevement.png)*
+
+**13 · Un arbre pousse**
+
+![Animation : un arbre pousse sur 240 points de part et d'autre d'une frontière diagonale, avec quelques labels inversés : à la racine, les coupes candidates en gris et la meilleure en tirets avec son gain de Gini ; puis un niveau par image, des rectangles de plus en plus fins ; à droite, l'accuracy d'entraînement monte jusqu'à 1 pendant que celle de validation plafonne puis baisse](../../chapitres/ch13_classifieurs/figures/anim_arbre_pousse.gif)
+
+*Regarde les rectangles fins qui entourent les points bruités dans les derniers niveaux, pendant que la courbe de validation redescend : l'overfitting naît dans les niveaux profonds. — [version fixe](../../chapitres/ch13_classifieurs/figures/anim_arbre_pousse.png)*
+
+**14 · AdaBoost, tour après tour**
+
+![Animation : dix tours d'AdaBoost avec des souches sur 40 points de deux classes en « ou exclusif », dont 3 labels inversés : à gauche, chaque point a une taille proportionnelle à son poids avant la souche du tour, tracée en tirets, avec son erreur pondérée ε et son poids α ; à droite, les régions prédites par l'ensemble des souches déjà entraînées, les points mal classés entourés et l'accuracy d'entraînement, qui passe de 0,65 à 0,875](../../chapitres/ch14_ensembles/figures/anim_adaboost.gif)
+
+*Regarde les points mal classés grossir d'un tour à l'autre, puis la souche suivante se placer pour les attraper, et la frontière de l'ensemble se tordre en conséquence. — [version fixe](../../chapitres/ch14_ensembles/figures/anim_adaboost.png)*
+
+**14 · Le gradient boosting et son learning rate**
+
+![Animation : un gradient boosting de régression sur une sinusoïde bruitée, de 0 à 30 arbres de profondeur 2, avec deux learning rates côte à côte, 0,1 à gauche et 1 à droite : en haut, les données et la prédiction F_m qui se construit ; en bas, les résidus y − F_m, qui s'aplatissent vers 0, et l'arbre suivant, en escalier, qui les ajuste ; avec η = 1, la prédiction colle au bruit dès une dizaine d'arbres](../../chapitres/ch14_ensembles/figures/anim_gradient_boosting.gif)
+
+*Regarde les deux colonnes : avec η = 0,1, la prédiction s'approche sans trembler ; avec η = 1, elle rejoint les données en quelques arbres, puis épouse leur bruit. — [version fixe](../../chapitres/ch14_ensembles/figures/anim_gradient_boosting.png)*
+
+**15 · Une fuite dans la validation croisée**
+
+![Animation : une validation croisée tour après tour : à gauche, une boîte μ, σ fixe nourrie par le fold de validation (fuite) ; à droite, une boîte recalculée sur les 4 autres folds à chaque tour](../../chapitres/ch15_sklearn/figures/anim_pipeline_cv.gif)
+
+*Regarde la boîte μ, σ : à gauche, ses nombres ne changent jamais et viennent aussi du fold noté (une fuite) ; à droite, ils sont recalculés à chaque tour sur les quatre autres folds. — [version fixe](../../chapitres/ch15_sklearn/figures/anim_pipeline_cv.png)*
+
+## 3. Fiche d'une page : les 22 formules clés
 
 | # | Notion | Formule | Ce qu'il faut savoir dire | Ch. | `mylearn` |
 |---|---|---|---|---|---|
@@ -66,7 +116,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 21 | Seuil de coût minimal | décider 1 si $p \ge \frac{C_{FP}}{C_{FP} + C_{FN}}$ | 0,5 seulement si les deux erreurs coûtent autant ; suppose des probabilités calibrées | 15 | |
 | 22 | Poids des classes | `class_weight="balanced"` : $w_c = \frac{n}{K\,n_c}$ | déplace la décision vers la classe rare, comme un seuil plus bas ; juger au recall, à la precision, à l'average precision | 15 | |
 
-## 3. Quel classifieur quand ?
+## 4. Quel classifieur quand ?
 
 **D'abord l'arbre de choix**, trois questions avant de comparer (repris de la fiche du ch. 15 dans [`annexes/quel_modele_quand.md`](../../annexes/quel_modele_quand.md#supervise)) ; le tableau détaille ensuite chaque modèle.
 
@@ -85,7 +135,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | **Forêt aléatoire** | la moyenne d'arbres profonds décorrélés | parallèle (`n_jobs`), assez gourmande en mémoire | inutile | `n_estimators`, `max_features`, `min_samples_leaf` | un bon modèle sans réglage fin ; score out-of-bag gratuit |
 | **Gradient boosting** (HistGradientBoosting, XGBoost, LightGBM) | une somme de petits arbres qui corrigent les erreurs | séquentiel, mais très rapide en version histogramme | inutile | `learning_rate`, nombre d'arbres (early stopping), `max_leaf_nodes` ou `max_depth` | **l'état de l'art sur le tabulaire** ; valeurs manquantes gérées nativement |
 
-## 4. Les fuites de données et leurs parades
+## 5. Les fuites de données et leurs parades
 
 | Source de fuite | À quoi on la reconnaît | La parade |
 |---|---|---|
@@ -98,7 +148,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | **Des données dépendantes coupées au hasard** | les mesures d'un même patient, d'un même jour, d'une même maison des deux côtés du découpage | `GroupKFold`, `TimeSeriesSplit` (ch. 8) |
 | **Le meilleur score de la recherche annoncé comme performance** | `best_score_` publié tel quel | validation croisée imbriquée, ou un test mis de côté avant la recherche |
 
-## 5. Bagging contre boosting
+## 6. Bagging contre boosting
 
 | | Bagging et forêts | Boosting (AdaBoost, gradient boosting) |
 |---|---|---|
@@ -109,7 +159,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | **Réglages** | `n_estimators` (assez), `max_features` (décorréler) | `learning_rate` et nombre d'arbres ensemble, profondeur des arbres |
 | **Bonus** | score out-of-bag sans jeu de validation | état de l'art sur le tabulaire |
 
-## 6. Anatomie de l'API scikit-learn
+## 7. Anatomie de l'API scikit-learn
 
 | Rôle | Méthodes | Exemples | À retenir |
 |---|---|---|---|
@@ -120,7 +170,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | **Sélection de modèle** | `cross_val_score`, `cross_validate`, `GridSearchCV`, `RandomizedSearchCV` | `cv=5` stratifie pour un classifieur, sans mélanger | `best_params_`, `best_score_` (optimiste), `cv_results_` |
 | **Son propre estimateur** | `class M(ClassifierMixin, BaseEstimator)` | l'adaptateur de 15.29 | mixins à gauche ; `__init__` range ses arguments sous leur nom ; le travail dans `fit` |
 
-## 7. Qui sert à quoi plus tard
+## 8. Qui sert à quoi plus tard
 
 | Module (chapitre) | Ce que tu y as écrit | Où il revient |
 |---|---|---|
@@ -131,7 +181,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | `logistic` (ch. 13) | `sigmoid`, la régression logistique par descente de gradient | c'est un neurone : la sortie d'un réseau de classification binaire (ch. 16 à 18) |
 | `ensemble` (ch. 14) | vote, bootstrap, bagging, forêt, ExtraTrees, AdaBoost, gradient boosting | les ensembles de réseaux et le dropout vu comme un ensemble (ch. 20) ; le mini-projet MP3, avec HistGradientBoosting |
 
-## 8. Vocabulaire à maîtriser à l'oral
+## 9. Vocabulaire à maîtriser à l'oral
 
 Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la réponse.
 
@@ -154,10 +204,11 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
-2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
-3. **15 min** : pour chaque ligne des sections 3 à 5, retrouve l'exercice où tu l'as rencontrée.
-4. **15 min** : le vocabulaire de la section 8, à voix haute.
-5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 3`, avec les cinq cartes clés de chacun des quatre chapitres), puis les flashcards en retard.
+1. **15 min** : remplis de mémoire les douze blancs de la carte à trous (section 1), puis compare avec la carte complète.
+2. **10 min** : le film de la partie (section 2) ; pour chaque animation, dis à voix haute ce qu'elle montre avant de lire la légende.
+3. **25 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 3 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
+4. **15 min** : pour chaque ligne des sections 4 à 6, retrouve l'exercice où tu l'as rencontrée.
+5. **10 min** : le vocabulaire de la section 9, à voix haute.
+6. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 3`, avec les cinq cartes clés de chacun des quatre chapitres), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_3_revenus/`).

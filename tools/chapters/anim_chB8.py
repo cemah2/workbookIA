@@ -18,7 +18,8 @@ Writes into chapitres/b8_rl_moderne/figures/:
   and the loss. Numbers chosen for the picture (β = 0.2, Δ_w = 1.5, Δ_l = −0.5), not those of ✏️ B8.6;
 - ``anim_goodhart.gif`` (§208.7): the miniature RLHF of B8.26 on a time axis (data/precomputed/chB8/goodhart.npz):
   the learned reward of an episode and its true reward, smoothed over five points, drawn as training goes on;
-  on the right, the cart at its mean |x| over the visited states, the band where the true reward is above 0.37;
+  on the right, the cart at its mean |x| over the visited states on a zoomed half track, its earlier positions as
+  fading ticks, the band where the true reward is above 0.37;
 - ``anim_progres_cartpole.gif`` (§208.5 and the opening of the notebook): the reference PPO at 0, 20 000 and 100 000
   steps (cartpole_progress.npz), one episode each as gymnasium draws it, next to the return curve that advances;
 - ``flagornerie.png`` (§208.7): the loop of sycophancy (preferences → reward model → policy → flattering answers →
@@ -242,18 +243,26 @@ def goodhart_data() -> dict:
             "abs_x": smooth(d["abs_x"])}
 
 
-def cart(ax, x: float, title: str) -> None:
-    """A cart at position x on the track [-2.4, 2.4], the band where the true reward is above 0.37."""
-    ax.set_xlim(-2.6, 2.6)
-    ax.set_ylim(-0.3, 1.4)
+def cart(ax, x: float, title: str, trail: tuple = ()) -> None:
+    """The cart at its mean |x| on the half track [0, 2.4] (zoomed so that the drift shows), the band where the true
+    reward is above 0.37, the earlier positions as fading ticks (under the track) and an arrow from the centre to the cart."""
+    ax.set_xlim(-0.75, 2.75)
+    ax.set_ylim(-0.8, 1.4)
     bare(ax)
-    ax.axvspan(-0.5, 0.5, color=wbplot.CATEGORICAL[2], alpha=0.18)
+    ax.axvspan(-0.5, 0.5, ymin=0.25, color=wbplot.CATEGORICAL[2], alpha=0.18)
     ax.text(0, 1.3, "vraie récompense > 0,37", ha="center", va="top", fontsize=8, color=MUTED)
-    ax.plot([-2.4, 2.4], [0, 0], color=INK, lw=1.2)
-    for edge in (-2.4, 2.4):
-        ax.plot([edge, edge], [-0.12, 0.12], color=wbplot.BAD, lw=2)
-    ax.add_patch(Rectangle((x - 0.3, 0.02), 0.6, 0.22, fc=INK, ec="none"))
-    ax.plot([x, x + 0.05], [0.24, 1.05], color=C[1], lw=4, solid_capstyle="round")
+    ax.plot([-0.7, 2.4], [0, 0], color=INK, lw=1.2)
+    ax.plot([0, 0], [-0.1, 0.1], color=INK, lw=1.2)
+    ax.text(0, -0.25, "centre", ha="center", va="top", fontsize=7.5, color=MUTED)
+    ax.plot([2.4, 2.4], [-0.12, 0.12], color=wbplot.BAD, lw=2)
+    ax.text(2.4, -0.25, "bord\n2,4 m", ha="center", va="top", fontsize=7.5, color=wbplot.BAD)
+    for j, past in enumerate(trail):
+        alpha = 0.15 + 0.45 * (j + 1) / len(trail)
+        ax.plot([past, past], [-0.03, -0.17], color=C[0], lw=2, alpha=alpha)
+    ax.annotate("", xy=(x, -0.62), xytext=(0, -0.62),
+                arrowprops={"arrowstyle": "->", "color": C[0], "lw": 1.6})
+    ax.add_patch(Rectangle((x - 0.25, 0.02), 0.5, 0.2, fc=INK, ec="none"))
+    ax.plot([x, x + 0.04], [0.22, 1.0], color=C[1], lw=4, solid_capstyle="round")
     ax.set_title(title, fontsize=8.5)
 
 
@@ -290,7 +299,8 @@ def anim_goodhart() -> None:
         h2, l2 = ax2.get_legend_handles_labels()
         ax.legend(h1 + h2, l1 + l2, fontsize=8, loc="lower right")
         ax.set_title("PPO optimise un modèle de récompense appris", fontsize=10.5)
-        cart(ax_cart, float(d["abs_x"][k]), f"{phase(d['step'][k])}\n|x| moyen : {fr(d['abs_x'][k], 2)} m")
+        trail = tuple(float(d["abs_x"][j]) for j in shown[:t])
+        cart(ax_cart, float(d["abs_x"][k]), f"{phase(d['step'][k])}\n|x| moyen : {fr(d['abs_x'][k], 2)} m", trail)
 
     anim.gif(OUT / "anim_goodhart.gif", draw, frames=len(shown), fps=4, hold_last=2.5, size=(720, 320),
              setup=setup, colors=64)

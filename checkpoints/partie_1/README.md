@@ -4,7 +4,7 @@ Le checkpoint clôt la partie I. Il vérifie que les fondations tiennent avant l
 
 | Fichier | Contenu | Quand |
 |---|---|---|
-| [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des quiz (ch. 1 à 6, 0A, 0B), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le ch. 6, avant la synthèse (40 min) |
+| [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des quiz (la moitié sur les ch. 1 à 6, l'autre sur 0A et 0B : Python, NumPy, pandas, matplotlib, probabilités), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le ch. 6, avant la synthèse (40 min) |
 | [`05_synthese.md`](05_synthese.md) | carte mentale (et sa version à trous, à redessiner), les 20 formules clés, les pièges de la partie, ce qui resservira, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`flashcards_synthese.csv`](flashcards_synthese.csv) | 22 cartes qui relient les chapitres 1 à 6 (comparaisons, calculs, cartes image, questions d'entretien), à importer dans Anki par `python tools/export_flashcards.py --checkpoint 1` | **avant** l'examen, puis en révision |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 14 questions, 117 minutes, noté sur 20 | le jour de l'examen |

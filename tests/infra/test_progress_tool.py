@@ -157,5 +157,7 @@ def test_revision_summary_counts_each_checkpoint_review_and_its_sections_to_rere
     assert len(lines) == 1 and lines[0].startswith("Révision CP1 : 3/20 questions faites, 1 sue ; à relire : ")
     for rid in ("CP1.rev2", "CP1.rev4"):
         section = str(by_id[rid]["section"]).partition(">")[0].strip()
-        assert f"§{section} (ch. {by_id[rid]['chapter']})" in lines[0]
+        chapter = by_id[rid]["chapter"]
+        assert f"§{section} ({chapter if chapter.startswith('0') else 'ch. ' + chapter})" in lines[0]
+    assert "(ch. 0" not in lines[0], "0A / 0B are not chapters numbered 0 (VL V8: « ch. 0A, §100.x »)"
     assert tool.revision_summary([], ROOT) == []

@@ -1171,6 +1171,9 @@ def _fiche_pointer(fiche: str, section: str) -> str:
     folder = Path(fiche).parent.name
     m = re.fullmatch(r"ch(\d+)([ab]?)(?:_.*)?", folder)
     chapter = f"{int(m.group(1))}{m.group(2).upper()}" if m else folder.split("_")[0].upper()
+    if chapter.startswith("0"):     # 0A / 0B: not their internal numbering 100.x / 101.x, a beginner looks for a « ch. 101 »
+        title = re.sub(r"^10[01](?:\.\d+)+\s*(?:·\s*)?", "", section).strip()
+        return f"fiche {chapter}, " + (f"« {title} »" if title else f"section {section}") + f" ({fiche})"
     return f"fiche ch. {chapter}, §{section} ({fiche})"
 
 

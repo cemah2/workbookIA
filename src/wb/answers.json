@@ -64390,16 +64390,21 @@
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"
     },
     "CP1.rev2": {
-      "decimals": 2,
-      "hash": "8693f456097b49e4c316f08427d501b68046b9b7168d6243d11e1542849d9792",
-      "hash_coarse": "b755478e40cc7d834697e2948651b5a2f2518acee648fb8fabbceb3c572259ac",
-      "kind": "float",
-      "magnitude": 0,
+      "decimals": 0,
+      "element_hashes": [
+        "c6a91df7f1c4bc0ec5893ef9cc44367e3df0793320b6ce29e1ddd3076746f7fc",
+        "22269972bb3292e878991e37018fffa699a7c6766f1ec2c9f8d9fe7bc17833e2"
+      ],
+      "hash": "ef9804fc28dc94c8f3a006f1dcc032e839284604abe9a6ff04a03373cce580ff",
+      "integer": true,
+      "kind": "array",
       "mistakes": {
-        "e53b46bffa89c68ab7fe48dd4e01a6c75ff431493c9060bbe774e5ec8f67d6de": "tu as donné l'écart-type, la racine carrée de la variance",
-        "fef63cd92fcd3df51399be0c9fac266c43ca4d5655676bab9c115a090cb164cc": "c'est la variance avec ddof = 1 (division par n − 1), celle de pandas ; np.var divise par n"
+        "29ee5a0fd577d9a6350a619ac33808c64e680ea6000f872cba49126958fa5275": "tu as inversé : // donne le quotient entier, % le reste",
+        "b6a2c4d75dbee92a2b13719df94b965dae02fda3f844df87eb77fd9af0dd7b04": "tu as arrondi 23 / 5 = 4,6 au plus proche ; // arrondit toujours vers le bas"
       },
-      "sign": 1,
+      "shape": [
+        2
+      ],
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"
     },
     "CP1.rev3": {
@@ -64458,24 +64463,17 @@
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"
     },
     "CP1.rev7": {
-      "decimals": 2,
-      "element_coarse": [
-        [
-          "acdb46da5c83949258fe5840880abf75e494d46d0fbab985157955a74f17c5e3"
-        ],
-        [
-          "b452f1081fe6bcb6572128bcc844789419fc9daa3747fe3855d29bcf07c2eb29"
-        ]
-      ],
+      "decimals": 0,
       "element_hashes": [
-        "b68bab9069898ecfaed442b24b3ef7a5a95e34eb6c559bde0e5a4dc153dd611a",
-        "0a4b4f2ef488a0200d2ccf169259934b45ead5297405df74d0e624e33858e05c"
+        "e37db495f96b50dd3f19f8ea80e816f4bb16a7eb00d2e02f6812fe7d5a27e301",
+        "609c7606f27d36d229faff2f32168c91cde2bbdf45010ee0d2f9ff553ba5ce88"
       ],
-      "hash": "3b9f613686445467317852f4440217a1dc667dcaf4d33a5f6cbb9c9d857c1316",
+      "hash": "d1b497acd499c54d93d66cd1ba2c41eb9da155674d77c48874c09558c6342572",
+      "integer": true,
       "kind": "array",
       "mistakes": {
-        "459cddc3caf4de6ecd42129236488e63ba4fe803e089039d29b1aa4687ebbf07": "tu as évalué f, pas son gradient : le gradient est un vecteur de dérivées partielles",
-        "f35cadcff60fd096b2b0dd4375e6913f31c615e632b58f563dc5db37f7c6e2eb": "tu as oublié le facteur 3 devant y² (ou le 2 de la dérivée de y²)"
+        "70a0d2e075ec0f58af31bfe54148387bfb20e98f66ff900fb00b157c8d5104ff": "aligne les formes à droite : (3,) devient (1, 3), face à (4, 1) ; les lignes viennent de a",
+        "fe2d823930849911fa4036896dbc4fe1e5a3244065f39619068646a885c9f7b7": "le broadcasting étire aussi l'axe de taille 1 de a : sur chaque axe, le résultat prend la plus grande des deux tailles"
       },
       "shape": [
         2
@@ -64496,37 +64494,46 @@
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"
     },
     "CP1.rev9": {
-      "decimals": 3,
-      "hash": "05ce3b1d7619f8f91256aa1a53dc84d397782f684800d9c169efe9eed520089d",
-      "hash_coarse": "e820be7aef80de077de157cd74196539c814b0e1898234093cfc9b91ed46a5d0",
-      "kind": "float",
-      "magnitude": 0,
+      "decimals": 0,
+      "element_hashes": [
+        "117f6d4885f7490fec7e1ddb880df664bac378c4769e911f8b62af219162f63b",
+        "113e6d5df8b9a70eb07b18c609ece494fa236778af9d0b375865f5da48998344"
+      ],
+      "hash": "e3ae570e7eb8d4df16939f0a93d12e2d3f6ab8e8bbf54329f031dc237ff2c356",
+      "integer": true,
+      "kind": "array",
       "mistakes": {
-        "15812d7f956a06a0d3a50411cb4274153f433220acc3b76a719532279ffb4c55": "tu as compté en nats ; en bits, c'est −log₂ 0,5",
-        "42f57541956cc58d67a5567b52efbbd156909fb00924f97d11c56e787020b581": "tu as donné la probabilité elle-même ; la cross-entropy est −log₂ de cette probabilité"
+        "1681ad532a9d986ef966d19119492a47ff0f1be482b8c54b2d5f280d7a1da838": "dans axes[i, j], i est la ligne et j la colonne, comme dans plt.subplots(lignes, colonnes)",
+        "5d75e8fc3f634cf8500bf8ae3caa0b0007634f46510238d598bd4a6c3ff40c12": "tu as donné les indices Python, qui partent de 0 ; la question compte à partir de 1"
       },
-      "sign": 1,
+      "shape": [
+        2
+      ],
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"
     },
     "CP1.rev10": {
-      "hash": "73cbe99a1025e934a32da52e27a2f97c49f15d3262984bd7f29795fc363f6a58",
-      "kind": "int",
-      "magnitude": 0,
+      "decimals": 3,
+      "hash": "e1b3baee92f1193aef85babdfd62126a0cf25e05c0ec654aff1715bfe80a33a2",
+      "hash_coarse": "736017c54d3dae515eec689fd59e98480966157c14b96e774d6f9456068fcf8d",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "dfcbeda45656ac7d583a37c9b40c1ec3d247c89afd141023c94eee5eaf5d1936": "log₂ 70 ≈ 6,13 n'est pas un nombre entier de chiffres binaires : on arrondit au-dessus"
+        "7647c9538f4e354d6cd24600669bb12834ac8395ad3667c3cbc1e89bc7ff8e25": "c'est la probabilité de trois 6, pas d'au moins un",
+        "cbb3d35860e1acb2ec3261ea7da9ee9a1b2017995819cb9680bc11bd5de37598": "c'est la probabilité de n'avoir aucun 6 ; « au moins un 6 » est son complémentaire",
+        "dfcc172a3934d0a7a462bf755b23416cc1e1a621a1b6d5bc36ce195367b54a44": "tu as additionné 1/6 trois fois ; passe par le complémentaire, « aucun 6 »"
       },
       "sign": 1,
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"
     },
     "CP1.rev11": {
-      "decimals": 3,
-      "hash": "70edd3d60a9cace4f822808282463a05b04d50b98ed555bf48cf7b51e603a402",
-      "hash_coarse": "7fd54d9cd1f4ed5121ef8f3ae6aba9524298483f49117da5840539500f99e430",
+      "decimals": 2,
+      "hash": "8d46ca6d842da2daddd75d1bd229e575fc36b7088915c584f250e92f34e445cd",
+      "hash_coarse": "2de851df236555702ddb4b85c14627c4a8356946c8f575572a613bdf266b0c69",
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "2698c3f5945fecfa0385c86ffb8871f80d9ca0e5128ba9518775d458c470a81d": "tu as additionné les probabilités ; deux tirages de suite se multiplient",
-        "856fcb2289f42f277354a8de3ee4c15942a2f0731ed834c20ce87adb316a6f75": "tu as calculé avec remise (26/52 × 26/52) ; sans remise, il reste 25 rouges sur 51"
+        "07f83e0a1adb6c1c1c6815a16d97bbb4e5125ee1a1f87ba912c8e2b06947a66c": "c'est P(A ∩ B) = P(A) P(B), l'intersection ; la question demande l'union",
+        "f9578955f8a111c0bffd52c0fcb4d73208999e56a2732774b96783e514121a80": "tu as oublié de retirer P(A ∩ B), compté deux fois ; indépendants ne veut pas dire incompatibles"
       },
       "sign": 1,
       "source": "checkpoints/partie_1/06_revision_solutions.ipynb"

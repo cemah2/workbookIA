@@ -5,7 +5,7 @@ Le checkpoint clôt la partie IV. Il vérifie que les réseaux de neurones tienn
 | Fichier | Contenu | Quand |
 |---|---|---|
 | [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des rappels 🔁 (la moitié sur les ch. 16 à 20, l'autre sur les parties I à III), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le dernier chapitre (ch. 20), avant la synthèse (40 min) |
-| [`05_synthese.md`](05_synthese.md) | carte mentale, les 24 formules clés et leurs fonctions `mylearn`, diagnostiquer un entraînement, la boucle PyTorch et ses pièges, les choix par défaut, le vocabulaire à dire à l'oral | **avant** l'examen |
+| [`05_synthese.md`](05_synthese.md) | carte mentale à trous puis complète, le film de la partie (neuf animations), les 24 formules clés et leurs fonctions `mylearn`, diagnostiquer un entraînement, la boucle PyTorch et ses pièges, les choix par défaut, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`flashcards_synthese.csv`](flashcards_synthese.csv) | 22 cartes qui relient les chapitres 16 à 20 (comparaisons, calculs, cartes image, questions d'entretien), à importer dans Anki par `python tools/export_flashcards.py --checkpoint 4` | **avant** l'examen, puis en révision |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 15 questions, 120 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : la question de code (CP4.9) ; partie B : la vérification automatique, après l'examen | pendant, puis après |

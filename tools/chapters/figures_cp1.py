@@ -98,37 +98,49 @@ def fig_roc_pr() -> None:
 GAP = "____"
 # the twelve gaps, in reading order of the Mermaid source of the synthesis: (text of the source, its number); no answer
 # may be read elsewhere on the map (VL V8: « bootstrap », « cross-entropy » and « entraînement » were written elsewhere):
-# (1) blanks « labels », (8) both entropies, (10) the word « incertitude »
+# (1) blanks « labels », (8) both entropies, (10) the word « incertitude »; (4) blanks « recall », not « precision »,
+# which the arrow « precision = Bayes avec la prévalence » shows (V9)
 GAPS = ["features, labels", "corrélation", "conditionnelle", "precision, recall", "calibration",
         "vraisemblance", "point selle", "entropie, cross-entropy", "prévalence", "incertitude d'un score",
         "surprise moyenne",
         "une cross-entropy"]
 FILLED = {"features, labels": "features, (1) " + GAP, "corrélation": "(2) " + GAP,
-          "conditionnelle": "(3) " + GAP, "precision, recall": "(4) " + GAP + ", recall",
+          "conditionnelle": "(3) " + GAP, "precision, recall": "precision, (4) " + GAP,
           "calibration": "(5) " + GAP, "vraisemblance": "(6) " + GAP, "point selle": "(7) " + GAP,
           "entropie, cross-entropy": "(8) " + GAP + ", " + GAP, "prévalence": "(9) " + GAP,
           "incertitude d'un score": "(10) " + GAP + " d'un score", "surprise moyenne": "(11) " + GAP,
           "une cross-entropy": "une (12) " + GAP}
 
 
+def gapped_mermaid(part: int, filled: dict[str, str]) -> str:
+    """The Mermaid source of the mind map of ``checkpoints/partie_<part>/05_synthese.md``, each key of ``filled`` (a
+    text that occurs once in the source) replaced by its numbered gap; shared by the maps with gaps of CP1 to CP4."""
+    text = (ROOT / "checkpoints" / f"partie_{part}" / "05_synthese.md").read_text(encoding="utf-8")
+    source = text.split("```mermaid\n", 1)[1].split("\n```", 1)[0]
+    for key, gapped in filled.items():
+        if source.count(key) != 1:
+            raise ValueError(f"the gap {key!r} must occur once in the Mermaid source of the synthesis of part {part}")
+        source = source.replace(key, gapped)
+    return source
+
+
 def gapped_source() -> str:
     """The Mermaid source of the synthesis' mind map, with the twelve gaps numbered in reading order."""
-    text = (ROOT / "checkpoints" / "partie_1" / "05_synthese.md").read_text(encoding="utf-8")
-    source = text.split("```mermaid\n", 1)[1].split("\n```", 1)[0]
-    for key in GAPS:
-        if source.count(key) != 1:
-            raise ValueError(f"the gap {key!r} must occur once in the Mermaid source of the synthesis")
-        source = source.replace(key, FILLED[key])
-    return source
+    return gapped_mermaid(1, {key: FILLED[key] for key in GAPS})
+
+
+def render_gapped(source: str, out_dir: Path) -> None:
+    """Render a map with gaps as ``carte_a_trous.png`` by mermaid-cli, like the full map (tools/mermaid_png.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import mermaid_png
+    out_dir.mkdir(parents=True, exist_ok=True)
+    engine = mermaid_png.render(source, out_dir / "carte_a_trous.png")
+    print(f"  carte_a_trous.png ({engine})")
 
 
 def fig_carte_a_trous() -> None:
     """The mind map of the synthesis with twelve numbered gaps, rendered by mermaid-cli like the full map."""
-    sys.path.insert(0, str(ROOT / "tools"))
-    import mermaid_png
-    OUT.mkdir(parents=True, exist_ok=True)
-    engine = mermaid_png.render(gapped_source(), OUT / "carte_a_trous.png")
-    print(f"  carte_a_trous.png ({engine})")
+    render_gapped(gapped_source(), OUT)
 
 
 def main() -> int:

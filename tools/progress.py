@@ -560,7 +560,8 @@ def revision_summary(rows: list[dict], root: Path = ROOT) -> list[str]:
         known = sum(answered.values())
         reread = [where[rid] for rid in sorted(answered, key=lambda r: int(REVISION_ID.match(r).group(2)))
                   if not answered[rid] and rid in where]
-        tail = (" ; à relire : " + ", ".join(f"§{sec} (ch. {ch})" for ch, sec in dict.fromkeys(reread))
+        tail = (" ; à relire : " + ", ".join(f"§{sec} ({ch})" if ch.startswith("0") else f"§{sec} (ch. {ch})"
+                                              for ch, sec in dict.fromkeys(reread))
                 if reread else " ; rien à relire")
         lines.append(f"Révision CP{part} : {len(answered)}/{total} questions faites, {known} sue{'s' if known > 1 else ''}"
                      f"{tail}")

@@ -157,6 +157,17 @@ def _section_label(heading: str, section: str = "") -> str:
     return label if not number or label.startswith(number) else f"{number} · {label}"
 
 
+def is_prelude(chapter: str) -> bool:
+    """0A and 0B: their fiches number their sections 100.x and 101.x, a numbering the revision does not show (a
+    beginner would look for a « chapter 101 ») ; they are named « 0A » / « 0B » with the title of the section."""
+    return str(chapter).startswith("0")
+
+
+def _prelude_title(label: str) -> str:
+    """« 101.2.4 · Logarithmes … » -> « Logarithmes … »."""
+    return re.sub(r"^10[01](?:\.\d+)+\s*·\s*", "", label).strip()
+
+
 def revision_cells(bank: dict, root: Path = ROOT) -> tuple[list, list]:
     """(cells of the revision notebook, cells of its solutions notebook)."""
     part = bank["part"]
@@ -195,9 +206,14 @@ répondu. Chaque question renvoie à la section de la fiche et à la carte ou au
         heading = fiche_heading(chapter_dir, q["section"])
         link, anchor = _fiche_link(chapter_dir, heading)
         label = _section_label(heading, q["section"])
-        pointer = f"[fiche ch. {q['chapter']}, §{label}]({link}#{anchor})"
+        if is_prelude(q["chapter"]):
+            label = _prelude_title(label)
+            pointer = f"[fiche {q['chapter']}, « {label} »]({link}#{anchor})"
+            header = f"#### {q['id']} · {q['chapter']}, « {label} »"
+        else:
+            pointer = f"[fiche ch. {q['chapter']}, §{label}]({link}#{anchor})"
+            header = f"#### {q['id']} · ch. {q['chapter']}, §{label if '>' in q['section'] else q['section']}"
         var = f"answer_{number}" if q["kind"] == "value" else f"knew_{number}"
-        header = f"#### {q['id']} · ch. {q['chapter']}, §{label if '>' in q['section'] else q['section']}"
         if q["kind"] == "value":
             decimals = q["decimals"]
             many = str(q["answer"]).lstrip().startswith("[")

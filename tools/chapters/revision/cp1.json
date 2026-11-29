@@ -19,16 +19,22 @@
   },
   {
    "id": "CP1.rev2",
-   "chapter": "2",
-   "section": "2.3 > Mesurer la dispersion",
-   "source": "flashcard:Calcule : variance (ddof = 0) et écart-type",
+   "chapter": "0A",
+   "section": "100.2.1",
+   "source": "flashcard:Que vaut <code>-17 // 5</code>",
    "kind": "value",
-   "decimals": 2,
-   "question": "Quatre mesures : 2 ; 4 ; 6 ; 8. Donne la **variance avec ddof = 0** (celle de `np.var` par défaut).",
-   "answer": "float(np.var([2, 4, 6, 8]))",
+   "decimals": 0,
+   "question": "En Python, que valent `23 // 5` et `23 % 5` ? Réponds `[23 // 5, 23 % 5]`.",
+   "answer": "[23 // 5, 23 % 5]",
    "mistakes": {
-    "c'est la variance avec ddof = 1 (division par n − 1), celle de pandas ; np.var divise par n": "float(np.var([2, 4, 6, 8], ddof=1))",
-    "tu as donné l'écart-type, la racine carrée de la variance": "float(np.std([2, 4, 6, 8]))"
+    "tu as arrondi 23 / 5 = 4,6 au plus proche ; // arrondit toujours vers le bas": [
+     5,
+     3
+    ],
+    "tu as inversé : // donne le quotient entier, % le reste": [
+     3,
+     4
+    ]
    }
   },
   {
@@ -92,21 +98,21 @@
   },
   {
    "id": "CP1.rev7",
-   "chapter": "5",
-   "section": "5.4",
-   "source": "flashcard:Que représentent la direction et la norme du gradient",
+   "chapter": "0A",
+   "section": "100.8.4",
+   "source": "flashcard:<code>a</code> a la forme <code>(5,)</code>, <code>b</code> la forme <code>(5, 1)</code>",
    "kind": "value",
-   "decimals": 2,
-   "question": "f(x, y) = x² + 3y². Donne le **gradient** de f au point (1, 2), sous la forme d'une liste de deux nombres `[∂f/∂x, ∂f/∂y]`.",
-   "answer": "[2 * 1, 6 * 2]",
+   "decimals": 0,
+   "question": "`a` a la forme `(4, 1)`, `b` la forme `(3,)`. Donne la **forme de `a + b`**, sous la forme d'une liste `[lignes, colonnes]`.",
+   "answer": "list(np.broadcast_shapes((4, 1), (3,)))",
    "mistakes": {
-    "tu as oublié le facteur 3 devant y² (ou le 2 de la dérivée de y²)": [
-     2,
-     4
+    "le broadcasting étire aussi l'axe de taille 1 de a : sur chaque axe, le résultat prend la plus grande des deux tailles": [
+     4,
+     1
     ],
-    "tu as évalué f, pas son gradient : le gradient est un vecteur de dérivées partielles": [
-     13,
-     13
+    "aligne les formes à droite : (3,) devient (1, 3), face à (4, 1) ; les lignes viennent de a": [
+     3,
+     4
     ]
    }
   },
@@ -126,43 +132,51 @@
   },
   {
    "id": "CP1.rev9",
-   "chapter": "6",
-   "section": "6.8",
-   "source": "flashcard:Un classifieur donne 0,7 à la bonne classe",
+   "chapter": "0A",
+   "section": "100.10.2",
+   "source": "quiz:0A.Q12",
    "kind": "value",
-   "decimals": 3,
-   "question": "Sur un exemple, un classifieur donne la probabilité 0,5 à la bonne classe. Quelle est sa **cross-entropy en bits** sur cet exemple (3 décimales) ?",
-   "answer": "float(-np.log2(0.5))",
+   "decimals": 0,
+   "question": "`fig, axes = plt.subplots(2, 3)` puis `ax = axes[1, 0]`. Dans quelle ligne et quelle colonne de la grille `ax` dessine-t-il, en les comptant **à partir de 1** comme on lit la figure ? Réponds `[ligne, colonne]`.",
+   "answer": "[2, 1]",
    "mistakes": {
-    "tu as compté en nats ; en bits, c'est −log₂ 0,5": "float(-np.log(0.5))",
-    "tu as donné la probabilité elle-même ; la cross-entropy est −log₂ de cette probabilité": 0.5
+    "tu as donné les indices Python, qui partent de 0 ; la question compte à partir de 1": [
+     1,
+     0
+    ],
+    "dans axes[i, j], i est la ligne et j la colonne, comme dans plt.subplots(lignes, colonnes)": [
+     1,
+     2
+    ]
    }
   },
   {
    "id": "CP1.rev10",
-   "chapter": "6",
-   "section": "6.5",
-   "source": "flashcard:Combien de bits par mot faut-il, avec un code de longueur fixe",
+   "chapter": "0B",
+   "section": "101.7.1",
+   "source": "quiz:0B.Q12",
    "kind": "value",
-   "decimals": 0,
-   "question": "Un code de **longueur fixe** doit distinguer 70 symboles différents. Combien de **bits par symbole** faut-il au minimum ?",
-   "answer": "int(np.ceil(np.log2(70)))",
+   "decimals": 3,
+   "question": "On lance un dé équilibré **trois fois**. Quelle est la probabilité d'obtenir **au moins un 6** (3 décimales) ?",
+   "answer": "1 - (5 / 6) ** 3",
    "mistakes": {
-    "log₂ 70 ≈ 6,13 n'est pas un nombre entier de chiffres binaires : on arrondit au-dessus": 6
+    "tu as additionné 1/6 trois fois ; passe par le complémentaire, « aucun 6 »": 0.5,
+    "c'est la probabilité de n'avoir aucun 6 ; « au moins un 6 » est son complémentaire": "(5 / 6) ** 3",
+    "c'est la probabilité de trois 6, pas d'au moins un": "(1 / 6) ** 3"
    }
   },
   {
    "id": "CP1.rev11",
-   "chapter": "2",
-   "section": "2.5",
-   "source": "rappel:3.R1",
+   "chapter": "0B",
+   "section": "101.7.2",
+   "source": "quiz:0B.Q12",
    "kind": "value",
-   "decimals": 3,
-   "question": "On tire **deux cartes de suite, sans remise**, dans un jeu de 52 cartes (26 rouges). Probabilité que les deux soient rouges (3 décimales) ?",
-   "answer": "26 / 52 * 25 / 51",
+   "decimals": 2,
+   "question": "A et B sont **indépendants**, avec P(A) = 0,3 et P(B) = 0,5. Que vaut **P(A ∪ B)** (2 décimales) ?",
+   "answer": "0.3 + 0.5 - 0.3 * 0.5",
    "mistakes": {
-    "tu as calculé avec remise (26/52 × 26/52) ; sans remise, il reste 25 rouges sur 51": "26 / 52 * 26 / 52",
-    "tu as additionné les probabilités ; deux tirages de suite se multiplient": "26 / 52 + 25 / 51"
+    "tu as oublié de retirer P(A ∩ B), compté deux fois ; indépendants ne veut pas dire incompatibles": 0.8,
+    "c'est P(A ∩ B) = P(A) P(B), l'intersection ; la question demande l'union": 0.15
    }
   },
   {
