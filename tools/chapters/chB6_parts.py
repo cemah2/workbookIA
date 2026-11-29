@@ -23,6 +23,16 @@ P13 = HISTORY.get("p13", {}).get("answers", {"medinc_rise": "C", "lat_trend": "C
 
 TEST = "tests/test_chb6_explain.py"
 
+# 🔮 B6.13: what the experiment measured, and the option of the statement it falls in (guarded(..., measured=))
+MEASURED_13 = {
+    "medinc_rise_13": ('seen_13["MedInc"]["rise"]',
+                       'lambda v: "A" if v < 0.5 else "B" if v < 1.5 else "C" if v < 3 else "D"'),
+    "lat_trend_13": ('seen_13["Latitude"]["rise"]', 'lambda v: "A" if v > 0.3 else "C" if v < -0.3 else "B"'),
+    "lat_up_13": ('seen_13["Latitude"]["up"]',
+                  'lambda v: "A" if v < 0.05 else "B" if v < 0.3 else "C" if v < 0.7 else "D"', 'unit="%"'),
+    "spread_13": 'bool(seen_13["Latitude"]["spread"] > seen_13["MedInc"]["spread"])',
+}
+
 
 def mylearn_howto() -> str:
     return ("> **Mode d'emploi mylearn** : ouvre `mon_travail/mylearn/explain.py` (créé par `python tools/start_chapter.py "
@@ -120,7 +130,8 @@ Dans tes notes, avant d'exécuter : ce que tu sais de la Californie (où sont le
            f'wb.record("B6.13d", {P13["spread"]}, mistakes={{"compare les deux écarts-types de la variation des ICE, '
            f'sous la figure": {not P13["spread"]}}}, prediction=True)']),
        after=[("code", guarded(C.EXPERIMENT_13, ["medinc_rise_13", "lat_trend_13", "lat_up_13", "spread_13"],
-                               "⏳ Ex B6.13 : écris d'abord tes quatre prédictions dans la cellule précédente.")),
+                               "⏳ Ex B6.13 : écris d'abord tes quatre prédictions dans la cellule précédente.",
+                               measured=MEASURED_13)),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Que te disent les courbes "
                      "ICE de la latitude que la dépendance partielle seule ne dit pas, et avec quelle autre feature la "
                      "latitude interagit-elle sans doute ? Imposer une latitude à un district sans toucher à sa "

@@ -26,8 +26,9 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 from wb import explain_data as wbx
-from wb.nbtools import (StopCheck, as_numpy, checked, filled, fr, pair, refuses, returned, run_pytest_group, same,
-                        verdict, written)
+from wb import widgets as wbw
+from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, pair, refuses, returned,
+                        run_pytest_group, same, untouched, verdict, written)
 
 warnings.filterwarnings("ignore", message=".*IProgress not found.*")              # tqdm, imported by shap
 warnings.filterwarnings("ignore", message="X does not have valid feature names")   # a model fitted on a DataFrame,

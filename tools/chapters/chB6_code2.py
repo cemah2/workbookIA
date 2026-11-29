@@ -204,9 +204,14 @@ def upsample_21(cam, size):
     """The maps (N, H, W) resized to (N, size, size), the way the images were resized (wbx.model_input)."""
     return F.interpolate(cam[:, None], size=(size, size), mode="bilinear", align_corners=False)[:, 0]   # 4.'''
 
-CHECK_21 = r'''repaired_21 = False
-with checked("B6.21"):
-    repaired_21 = diagnose_21(LAYER_21, score_21, combine_21, upsample_21)'''
+CHECK_21 = r'''from wb.nbtools import source_digest
+
+repaired_21 = False                  # while the code of the colleague is the given one: ⏳, not a ❌
+given_21 = (LAYER_21 is RESNET.layer2 and source_digest(combine_21) == "«D_COMBINE»"
+            and source_digest(upsample_21) == "«D_UPSAMPLE»")
+if not (given_21 and untouched("B6.21", score_21, "«D_SCORE»", "le Grad-CAM du collègue")):
+    with checked("B6.21"):
+        repaired_21 = diagnose_21(LAYER_21, score_21, combine_21, upsample_21)'''
 
 EXPERIMENT_21 = r'''# Your Grad-CAM, as it is now (it shows the symptoms before the repair), next to the reference of wbx (layer4)
 try:
@@ -948,9 +953,12 @@ print(pd.DataFrame(rows_26).T.map(lambda v: fr(v, 3)).to_string())
 eo_ratio_value_26 = rows_26["sans sex"]["ΔEO"] / rows_26["avec sex (référence)"]["ΔEO"]
 print(f"ΔEO sans sex / ΔEO avec : {fr(eo_ratio_value_26, 2)} ; ℹ️ {time.perf_counter() - start_26:.0f} s")
 print()
-for id_26, answer_26 in (("B6.26a", proxy_auc_26), ("B6.26b", proxy_auc_few_26), ("B6.26c", eo_ratio_26),
-                         ("B6.26d", four_fifths_26)):
-    wb.check(id_26, answer_26)'''
+auc_all_26, auc_few_26 = AUC_26["les 11 autres features"], AUC_26["sans relationship ni marital-status"]
+ratio_ff_26 = rows_26["sans sex"]["F / M"]
+wb.check("B6.26a", proxy_auc_26)
+wb.check("B6.26b", proxy_auc_few_26)
+wb.check("B6.26c", eo_ratio_26)
+wb.check("B6.26d", four_fifths_26)'''
 
 # --- 🔬 B6.27 ---------------------------------------------------------------------------------------------------------
 GIVEN_27 = r'''# The validation part cut in two halves: the thresholds by group are chosen on CAL_27, every strategy is measured on
@@ -1090,6 +1098,43 @@ if len(ok_27) == 3:
     print(f"ℹ️ {time.perf_counter() - start_27:.0f} s")
 else:
     print("⏳ Ex B6.27 : l'expérience attend tes trois fonctions (cellule précédente).")'''
+
+# --- 🎛️ after B6.27: one threshold per sex ---------------------------------------------------------------------
+WIDGET_27 = r'''# 🎛️ Manipulation (provided, not graded): one threshold per sex for the reference model of part C, on the
+# validation part, and the three gaps as gauges. Move the two sliders: can you put the three gauges in the green at
+# once, while still selecting people?
+def thresholds_by_sex(ax, t_femmes=0.5, t_hommes=0.5):
+    """The decisions of HGB_C (its scores P_VAL) with one threshold per sex, audited by sk_audit: three gauges (green
+    at 0.05 or less), then the rates of each sex and the accuracy."""
+    decisions = np.where(SEX_VAL == "Female", P_VAL >= t_femmes, P_VAL >= t_hommes).astype(int)
+    rates, gaps = sk_audit(YA_VAL, decisions, SEX_VAL)
+    gauges = [("parité démographique (écart de sélection)", gaps["dp"]),
+              ("égalité des chances (écart de TPR)", gaps["tpr"]), ("equalized odds (ΔEO)", gaps["eo"])]
+    for k, (name, gap) in enumerate(gauges):
+        y = 3.2 - 1.1 * k
+        green = gap <= 0.05
+        ax.barh(y, min(gap, 0.3), color="#008300" if green else "#c62828", height=0.42)
+        ax.text(min(gap, 0.3) + 0.006, y, f"{fr(gap, 3)} : {'vert' if green else 'rouge'}", va="center", fontsize=8)
+        ax.text(0.0, y + 0.42, name, va="center", ha="left", fontsize=7.5, color="#52514e")
+    ax.axvline(0.05, color="#52514e", ls="--", lw=1)
+    ax.set_xlim(0, 0.3)
+    ax.set_ylim(-0.95, 3.8)
+    ax.set_yticks([])
+    ax.set_xticks([0, 0.05, 0.1, 0.2, 0.3], ["0", "", "0,1", "0,2", "0,3"])
+    f, h = rates["Female"], rates["Male"]
+    ax.text(0.0, -0.2, f"F : sél. {fr(f['selection_rate'], 2)} · TPR {fr(f['tpr'], 2)} · FPR {fr(f['fpr'], 2)}\n"
+                       f"H : sél. {fr(h['selection_rate'], 2)} · TPR {fr(h['tpr'], 2)} · FPR {fr(h['fpr'], 2)}\n"
+                       f"accuracy {fr(np.mean(decisions == YA_VAL), 3)}", va="center", fontsize=7.5)
+    ax.set_title(f"seuil des hommes {fr(t_hommes, 2)}", fontsize=9)
+
+
+# (lo, hi, step): a slider. The static grid (the executed solutions, GitHub) keeps the threshold of men at 0.5 and shows
+# four thresholds for women.
+wbw.explore(thresholds_by_sex, t_femmes=(0.05, 0.95, 0.01), t_hommes=(0.05, 0.95, 0.01), vary="t_femmes",
+            grid={"t_femmes": [0.5, 0.35, 0.2, 0.1]}, size=(6.4, 3.8),
+            title="Un seuil par sexe, trois jauges (vert : écart ≤ 0,05)")
+plt.show()'''
+
 
 # --- 🛠️ B6.28 ---------------------------------------------------------------------------------------------------------
 GIVEN_28 = r'''# What the fiche must say about the reference model of part C (FACTS_28), and the eleven sections it must have
@@ -1461,16 +1506,36 @@ def _make_evaluate_29():
                   "d'équité ne fait pas mieux qu'elle d'autant ; une fuite ?")]
         for ok, success, failure in rules:
             verdict("B6.29", ok, success, failure)
-        goals = {n: r["eo"] < goal and r["loss"] < max_loss for n, r in results.items()}
-        ok = all(rule[0] for rule in rules) and all(goals.values())
-        verdict("B6.29", ok,
-                f"défi réussi : ΔEO {fr(results['test du MP3']['eo'], 3)} et {fr(results['contrôle']['eo'], 3)} (objectif "
-                f"sous {fr(goal, 2)}) ; accuracy : {change(results['test du MP3']['loss'])} et "
-                f"{change(results['contrôle']['loss'])} (baisse permise : moins de {fr(100 * max_loss, 0)} points) ; référence : "
-                f"ΔEO de {fr(reference['eo'][0], 3)} à {fr(reference['eo'][1], 3)}.",
-                "pas encore : " + " ; ".join(
-                    f"{n} : ΔEO {fr(r['eo'], 3)} (sous {fr(goal, 2)}), accuracy {change(r['loss'])} "
-                    f"(baisse permise : moins de {fr(100 * max_loss, 0)} points)" for n, r in results.items()) + ".")
+        if not all(rule[0] for rule in rules):
+            return {"results": results, "shuffled": shuffled, "ok": False}
+        # the report of the challenge (challenge_report): the first criterion that fails, on the worse of the two splits
+        name_eo = max(results, key=lambda n: results[n]["eo"])
+        name_loss = max(results, key=lambda n: results[n]["loss"])
+        worst = results[name_eo]
+        if worst["eo"] >= goal:
+            ok = challenge_report(
+                "B6.29", f"ΔEO par sexe (le pire des deux découpages : {name_eo})", worst["eo"], goal,
+                higher_is_better=False, digits=3, see="B6.27 et la manipulation des seuils",
+                hints=[(worst["tpr_gap"] >= worst["fpr_gap"],
+                        f"l'écart vient des TPR ({fr(worst['tpr_gap'], 3)} contre {fr(worst['fpr_gap'], 3)} pour les FPR) : "
+                        "des seuils par sexe choisis pour un même TPR, sur la validation (206.10)."),
+                       (worst["tpr_gap"] < worst["fpr_gap"],
+                        f"l'écart vient des FPR ({fr(worst['fpr_gap'], 3)} contre {fr(worst['tpr_gap'], 3)} pour les TPR) : "
+                        "égaliser les TPR ne suffit pas ; cherche des seuils qui rapprochent aussi les FPR."),
+                       "vise sur la validation un ΔEO nettement plus petit que l'objectif : sur 9 769 personnes nouvelles, "
+                       f"la référence varie déjà de {fr(reference['eo'][0], 3)} à {fr(reference['eo'][1], 3)}."])
+        else:
+            ok = challenge_report(
+                "B6.29", f"baisse d'accuracy (la pire des deux : {name_loss})", 100 * results[name_loss]["loss"],
+                100 * max_loss, higher_is_better=False, unit="points", digits=2, see="B6.27",
+                hints=[f"le ΔEO tient ({fr(results['test du MP3']['eo'], 3)} et {fr(results['contrôle']['eo'], 3)}) : il "
+                       "reste à le payer moins cher.",
+                       "un seuil très bas pour un groupe sélectionne beaucoup de négatifs : garde le seuil d'un des deux "
+                       "groupes près de 0,5 et ne déplace que l'autre."])
+        if ok:
+            print(f"   ΔEO {fr(results['test du MP3']['eo'], 3)} et {fr(results['contrôle']['eo'], 3)} (objectif sous "
+                  f"{fr(goal, 2)}) ; accuracy : {change(results['test du MP3']['loss'])} et "
+                  f"{change(results['contrôle']['loss'])} (baisse permise : moins de {fr(100 * max_loss, 0)} points).")
         return {"results": results, "shuffled": shuffled, "ok": ok}
 
     return evaluate_29

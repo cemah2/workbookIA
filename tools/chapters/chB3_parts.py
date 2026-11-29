@@ -27,8 +27,23 @@ LSTM_ROWS = HISTORY.get("lstm", {}).get("rows", [])
 GPT_FULL = HISTORY.get("gpt_full", {})
 
 RELOAD = C.RELOAD
+
+
+def _method_digest(cell_source: str, cls: str, name: str) -> str:
+    """The sha256 that wb.nbtools.source_digest gives for the method ``cls.name`` defined by ``cell_source`` (a class
+    defined in a notebook has no readable source, its methods do)."""
+    import ast
+    import hashlib
+    import inspect
+    lines = cell_source.splitlines(keepends=True)
+    node = next(n for n in ast.parse(cell_source).body if isinstance(n, ast.ClassDef) and n.name == cls)
+    method = next(n for n in node.body if isinstance(n, ast.FunctionDef) and n.name == name)
+    text = "".join(inspect.getblock(lines[method.lineno - 1:]))
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
+
+
 CHECK_17 = (C.CHECK_17.replace("«D_MASK»", source_digest_of(C.TODO_17, "causal_mask_17"))
-            .replace("«D_MODEL»", source_digest_of(C.TODO_17, "TinyLM_17"))
+            .replace("«D_MODEL»", _method_digest(C.TODO_17, "TinyLM_17", "forward"))
             .replace("«D_LOSS»", source_digest_of(C.TODO_17, "lm_loss_17")))
 TEST = "tests/test_chb3_attention.py"
 
@@ -128,7 +143,8 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
                f'division, que vaut le poids médian à 100 000 clés ?": {not P13["keeps_half"]}}})'),
        after=[("code", guarded(C.EXPERIMENT_13, ["exponent_13", "keeps_half_13"],
                                "⏳ Ex B3.13 : écris d'abord tes deux prédictions dans la cellule précédente.",
-                               measured={"exponent_13": ("first_13", "k_13", 'label="première taille sous 1/2, en clés"'),
+                               measured={"exponent_13": ("None if first_13 is None else f'{first_13:_}'.replace('_', ' ')", "k_13",
+                                                         'label="première taille sous 1/2, en clés"'),
                                          "keeps_half_13": ("medians_13[False][-1]", "medians_13[False][-1] > 0.5",
                                                            'label="poids médian sans la division à 100 000 clés"')})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Relie la courbe « avec la "

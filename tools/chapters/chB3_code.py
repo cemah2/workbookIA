@@ -638,7 +638,7 @@ def lm_loss_17(logits, targets):
                            ignore_index=PAD_17)                                # 3. the padding is left out of the mean'''
 
 CHECK_17 = r'''model_17 = None
-given_17 = [(causal_mask_17, "«D_MASK»"), (TinyLM_17, "«D_MODEL»"), (lm_loss_17, "«D_LOSS»")]
+given_17 = [(causal_mask_17, "«D_MASK»"), (TinyLM_17.forward, "«D_MODEL»"), (lm_loss_17, "«D_LOSS»")]
 if all(source_digest(fn) == digest for fn, digest in given_17):      # nothing touched yet: ⏳, never ❌
     untouched("B3.17", lm_loss_17, "«D_LOSS»", "le code de la collègue")
     print("ℹ️ Pour commencer, sans rien modifier : x, y = batch_17(LINES_17, torch.Generator().manual_seed(17)), puis "

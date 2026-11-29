@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 
-from chapter_kit import Ex, Part, guarded
+from chapter_kit import Ex, Part, guarded, source_digest_of
 
 import chB6_code as C
 import chB6_code2 as C2
@@ -83,6 +83,18 @@ REF_29 = {"eo": [round(v, 4) for v in C29["eo"]], "loss": [round(v, 4) for v in 
 if C29["rows"] and not (C29["eo"][1] + 0.01 <= GOAL_29 and C29["loss"][1] + 0.005 <= 0.02):
     raise SystemExit(f"B6.29: the reference does not hold the goal with a margin: {C29['eo']}, {C29['loss']}")
 
+# 🐛 B6.21: the given functions, so that the check answers ⏳ while the learner has not touched them (untouched)
+DIGESTS_21 = {"D_SCORE": source_digest_of(C2.TODO_21, "score_21"),
+              "D_COMBINE": source_digest_of(C2.TODO_21, "combine_21"),
+              "D_UPSAMPLE": source_digest_of(C2.TODO_21, "upsample_21")}
+
+# 🔮 B6.26: what the experiment measured, and the option of the statement it falls in (guarded(..., measured=))
+_AUC_LETTER = 'lambda v: "A" if v < 0.6 else "B" if v < 0.75 else "C" if v < 0.9 else "D"'
+MEASURED_26 = {"proxy_auc_26": ("auc_all_26", _AUC_LETTER), "proxy_auc_few_26": ("auc_few_26", _AUC_LETTER),
+               "eo_ratio_26": ("eo_ratio_value_26", 'lambda v: "A" if v < 0.5 else "B" if v <= 1.5 else "C"'),
+               "four_fifths_26": ("ratio_ff_26",
+                                  'lambda v: "A" if v < 0.4 else "B" if v < 0.6 else "C" if v < 0.8 else "D"')}
+
 # ---------------------------------------------------------------------------------------------------------------------
 EX_21 = Ex("B6.21", "🐛", 2, 25, "Grad-CAM à l'envers : mauvaise couche, mauvaise classe, ReLU oubliée, carte mal alignée",
            "trouver dans le code, par des diagnostics enchaînés, les quatre erreurs classiques d'un Grad-CAM.",
@@ -93,7 +105,8 @@ EX_21 = Ex("B6.21", "🐛", 2, 25, "Grad-CAM à l'envers : mauvaise couche, mauv
 La cellule de vérification enchaîne cinq diagnostics, dans l'ordre où un défaut peut en masquer un autre : 1. la résolution des activations de la couche ; 2. la dépendance des gradients à la classe demandée (la vraie classe, puis une autre) ; 3. le signe des cartes avant agrandissement ; 4. l'alignement de la carte agrandie sur l'image, mesuré sur une carte « rampe » dont les cases valent 0, 1, 2 de gauche à droite ; 5. les cartes finales, comparées à la référence `wbx.grad_cam`. Le premier qui échoue arrête la chaîne (⏳ pour les suivants) ; un message dit ce qu'il mesure, pas ce qu'il faut changer. La cellule d'expérience affiche tes cartes à côté de la référence, sur 6 images (3 bonnes prédictions et 3 erreurs de B6.20, la vraie classe) : lance-la une première fois **avant** de réparer, pour voir les symptômes.
 
 Dans tes notes : pour chaque défaut, le symptôme que tu as vu (sur les cartes, puis dans le message) et la ligne fautive. Pourquoi le point 2 compare-t-il les gradients de deux classes plutôt que de regarder une seule carte ? Pourquoi chercher un décalage avec une rampe plutôt qu'avec la carte d'une vraie image ? Lequel de ces défauts une carte « qui a l'air juste » cacherait-elle le mieux ?""",
-           given=C2.GIVEN_21, todo=C2.TODO_21, check=C2.CHECK_21, solution=C2.SOLUTION_21 + "\n\n\n" + C2.CHECK_21,
+           given=C2.GIVEN_21, todo=C2.TODO_21, check=fill(C2.CHECK_21, DIGESTS_21),
+           solution=C2.SOLUTION_21 + "\n\n\n" + fill(C2.CHECK_21, DIGESTS_21),
            after=[("code", C2.EXPERIMENT_21)])
 
 EX_22 = Ex("B6.22", "🔬", 3, 40, "Test de santé d'Adebayo : randomiser les poids couche par couche, la carte change-t-elle ?",
@@ -139,7 +152,7 @@ EX_23 = Ex("B6.23", "🔨", 2, 25, "group_rates, demographic_parity_difference e
 
 **Contrat** de `group_rates(y_true, y_pred, groups)`, qui rend `{groupe: {'n', 'base_rate', 'selection_rate', 'tpr', 'fpr', 'precision', 'accuracy'}}` :
 - les clés sont les valeurs des groupes, dans l'ordre de `np.unique` (`rates[10]` pour le groupe entier 10 ; un scalaire Python ou NumPy convient) ; `'n'` est un entier, les taux des floats, et un taux dont le dénominateur est nul vaut `nan` (un groupe sans positif a un TPR `nan`) ;
-- chaque groupe a sa matrice de confusion 2 × 2, celle de ta `confusion_matrix` du ch. 3 avec `labels=[0, 1]` : sans `labels`, un groupe qui n'a qu'un seul label donne une matrice 1 × 1, que `tn, fp, fn, tp = C.ravel()` ne sait pas défaire ; `C.ravel()` rend `TN, FP, FN, TP` (lignes = vérité, colonnes = prédiction, la disposition de scikit-learn ; le livre met TP en haut à gauche) ;
+- chaque groupe a sa matrice de confusion 2 × 2, celle de ta `confusion_matrix` du ch. 3 avec `labels=[0, 1]` : sans `labels`, un groupe qui n'a qu'un seul label donne une matrice 1 × 1, que `tn, fp, fn, tp = C.ravel()` ne sait pas défaire ; `C.ravel()` rend `TN, FP, FN, TP` (lignes = vérité, colonnes = prédiction, la disposition de scikit-learn ; beaucoup de cours mettent TP en haut à gauche) ;
 - un seul groupe est permis ; `ValueError` si les longueurs diffèrent ou si un label ou une prédiction n'est pas 0 ou 1 (NaN, 0,5, 2 ou −1 sont refusés) ; les entrées ne sont pas modifiées.
 
 **Contrat** de `demographic_parity_difference(y_pred, groups)` et de `equalized_odds_difference(y_true, y_pred, groups)` :
@@ -148,7 +161,7 @@ EX_23 = Ex("B6.23", "🔨", 2, 25, "group_rates, demographic_parity_difference e
 
 La première cellule de vérification essaie tes fonctions sur l'exemple de la docstring, sur trois groupes entiers non triés (contre `sklearn.metrics.confusion_matrix`), sur un groupe sans positif, sur un groupe dont les labels et les prédictions valent tous 0, sur les deux écarts à trois groupes et sur trois refus ; la seconde lance les 42 tests de l'exercice (`-k "test_group_rates_ or test_demographic_parity_difference_ or test_equalized_odds_difference_"`).
 
-Dans tes notes : pourquoi l'ordre `TN, FP, FN, TP` est-il un piège quand on passe d'un livre à scikit-learn ? Pourquoi ton equalized odds refuse-t-il un groupe sans positif, quand fairlearn rend un nombre ? Avec trois groupes, l'écart dit-il entre quels groupes il se trouve ?""",
+Dans tes notes : pourquoi l'ordre `TN, FP, FN, TP` est-il un piège quand on passe d'un cours à scikit-learn ? Pourquoi ton equalized odds refuse-t-il un groupe sans positif, quand fairlearn rend un nombre ? Avec trois groupes, l'écart dit-il entre quels groupes il se trouve ?""",
            check=C.RELOAD + C2.CHECK_23,
            solution=C2.CHECK_23,
            after=tests_after("B6.23", "mylearn.explain.group_rates([0, 1], [0, 1], [0, 0])",
@@ -234,7 +247,8 @@ Dans tes notes, avant d'exécuter : quelles features d'*Adult* portent, selon to
                letters_record("B6.26d", P26["four_fifths"], {k: f"lis la colonne F / M du modèle sans sex"
                                                              for k in "ABCD"}, prediction=True)]),
            after=[("code", guarded(C2.EXPERIMENT_26, ["proxy_auc_26", "proxy_auc_few_26", "eo_ratio_26", "four_fifths_26"],
-                                   "⏳ Ex B6.26 : écris d'abord tes quatre prédictions dans la cellule précédente.")),
+                                   "⏳ Ex B6.26 : écris d'abord tes quatre prédictions dans la cellule précédente.",
+                                   measured=MEASURED_26)),
                   ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Quelles colonnes portent "
                          "l'information du sexe, et que reste-t-il sans elles ? Si le modèle n'utilise pas `sex`, d'où viennent "
                          "les écarts qui restent : des variables de substitution, des taux de base, des labels ? Que "
@@ -253,7 +267,18 @@ La cellule donnée coupe la validation en deux moitiés : `CAL_27`, où se chois
 
 Dans tes notes : quelle stratégie réduit le plus ΔEO par sexe, et à quel coût en accuracy ? Les seuils par sexe visent le même TPR : l'atteignent-ils sur la moitié d'évaluation, et que deviennent les FPR, et donc ΔEO ? La repondération change-t-elle les écarts autant que tu l'attendais ? Une correction par sexe déplace-t-elle les écarts par âge ? Lesquelles de ces stratégies utilisent le sexe dans la **décision**, et qu'en dit 206.10 ? Laquelle recommanderais-tu pour la statistique publique du MP3, et pourquoi ?""",
            given=C2.GIVEN_27, todo=C2.TODO_27, check=C2.CHECK_27, solution=C2.SOLUTION_27 + "\n\n\n" + C2.CHECK_27,
-           after=[("code", C2.EXPERIMENT_27)])
+           after=[("code", C2.EXPERIMENT_27),
+                  ("md", "🎛️ **Manipulation : un seuil par sexe** (cellule fournie, non notée, au parcours). Les seuils "
+                         "par groupe de B6.27 visaient un TPR ; ici, tu choisis toi-même le seuil des femmes et celui des "
+                         "hommes pour le modèle de référence, sur toute la validation, et trois jauges disent où en sont "
+                         "la parité démographique, l'égalité des chances et l'equalized odds (vert : un écart de 0,05 au "
+                         "plus). Dans un notebook vivant, deux curseurs ; sinon, une grille de quatre seuils pour les "
+                         "femmes, celui des hommes restant à 0,5."),
+                  ("code", C2.WIDGET_27),
+                  ("md", "Dans tes notes : peux-tu mettre les trois jauges au vert à la fois ? Si oui, que valent alors "
+                         "les TPR et l'accuracy, et que reste-t-il du modèle ? Quel seuil des femmes met l'égalité des "
+                         "chances au vert, et que devient la parité démographique ? Relie ce que tu vois aux taux de base "
+                         "des deux sexes et à l'impossibilité de 206.9.")])
 
 EX_28 = Ex("B6.28", "🛠️", 2, 25, "Fiche modèle avec sections explicabilité et équité : indicateurs par groupe, limites, usage prévu",
            "documenter un modèle de décision dans une fiche modèle complète, chiffres par groupe et limites compris.",

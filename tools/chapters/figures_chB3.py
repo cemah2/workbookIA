@@ -5,8 +5,6 @@
 
 Writes small PNG files into chapitres/b3_transformers/figures/:
 
-- ``goulot.png``: the recurrent encoder-decoder and its single context vector, next to Bahdanau's attention (the
-  decoder weights every encoder state at each step; the weights drawn are illustrative, not learned);
 - ``qkv.png``: the worked example of section 203.2 (one query, four keys and values): scores, softmax weights, and
   the output as the weighted average of the value vectors, all computed here;
 - ``masques.png``: boolean masks (True = may attend): causal, padding of a batch, both combined, and the causal
@@ -78,52 +76,6 @@ def box(ax, x, y, w, h, text, fc="#ffffff", ec=INK, fontsize=9.5, color=INK, lw=
 def arrow(ax, start, end, color=INK, lw=1.0, rad=0.0, style="-|>", alpha=1.0):
     ax.add_patch(FancyArrowPatch(start, end, arrowstyle=style, mutation_scale=9, color=color, lw=lw, alpha=alpha,
                                  connectionstyle=f"arc3,rad={rad}", shrinkA=2, shrinkB=2))
-
-
-# --- 1. the bottleneck and the attention ------------------------------------------------------------------------
-def figure_bottleneck() -> None:
-    src, tgt = ["the", "black", "cat", "sleeps"], ["le", "chat", "noir", "dort"]
-    fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.4))
-    for k, ax in enumerate(axes):
-        xs = np.arange(4) * 1.25
-        for i, (x, w) in enumerate(zip(xs, src)):
-            box(ax, x, 0.6, 0.9, 0.5, f"$\\mathbf{{h}}_{i + 1}$", fc="#cde2fb")
-            ax.text(x, 0.05, w, ha="center", va="center", fontsize=9.5, color=MUTED)
-            arrow(ax, (x, 0.2), (x, 0.33), color=MUTED, lw=0.8)
-            if i:
-                arrow(ax, (xs[i - 1] + 0.45, 0.6), (x - 0.45, 0.6), lw=0.9)
-        dx = np.arange(4) * 1.25 + 0.6
-        for i, (x, w) in enumerate(zip(dx, tgt)):
-            box(ax, x, 2.6, 0.9, 0.5, f"$\\mathbf{{s}}_{i + 1}$", fc="#fde0cf")
-            ax.text(x, 3.15, w, ha="center", va="center", fontsize=9.5, color=INK)
-            arrow(ax, (x, 2.85), (x, 3.0), color=MUTED, lw=0.8)
-            if i:
-                arrow(ax, (dx[i - 1] + 0.45, 2.6), (x - 0.45, 2.6), lw=0.9)
-        if k == 0:
-            box(ax, 4.65, 1.6, 0.8, 0.55, "$\\mathbf{c}$", fc="#fbe8b5", lw=1.6)
-            arrow(ax, (xs[3] + 0.45, 0.7), (4.3, 1.45), lw=1.2)
-            arrow(ax, (4.3, 1.8), (dx[0] + 0.1, 2.33), lw=1.2, rad=0.25)
-            ax.text(5.15, 1.6, "goulot : un seul\nvecteur pour\ntoute la phrase", ha="left", va="center",
-                    fontsize=8.8, color=MUTED)
-            ax.set_title("Encodeur-décodeur récurrent", fontsize=10.5)
-        else:
-            target, weights = 2, [0.05, 0.78, 0.12, 0.05]          # illustrative weights for « noir »
-            for i, (x, wgt) in enumerate(zip(xs, weights)):
-                ax.add_patch(FancyArrowPatch((x, 0.88), (dx[target] - 0.15 + 0.1 * i, 2.33), arrowstyle="-|>",
-                                             mutation_scale=9, color=C[1], lw=0.6 + 5.0 * wgt, alpha=0.35 + 0.65 * wgt,
-                                             shrinkA=2, shrinkB=2))
-                ax.text(x + 0.12, 1.25 + 0.06 * i, "$\\alpha$ = " + french(wgt), fontsize=8.3, color=C[1],
-                        ha="left")
-            ax.text(5.75, 1.75, "contexte propre au pas :\n$\\mathbf{c}_3 = \\sum_j \\alpha_{3j}\\,\\mathbf{h}_j$",
-                    ha="center", va="center", fontsize=9, color=INK)
-            ax.set_title("Avec attention (Bahdanau et coll.) : le pas « noir »", fontsize=10.5)
-        ax.text(-0.75, 0.6, "encodeur", rotation=90, ha="center", va="center", fontsize=9, color=MUTED)
-        ax.text(-0.75, 2.6, "décodeur", rotation=90, ha="center", va="center", fontsize=9, color=MUTED)
-        ax.set_xlim(-1.0, 6.9)
-        ax.set_ylim(-0.25, 3.45)
-        ax.axis("off")
-    fig.text(0.75, 0.0, "poids illustratifs, non appris", ha="center", fontsize=8.5, color=MUTED)
-    save(fig, "goulot.png")
 
 
 # --- 2. one query against four keys ------------------------------------------------------------------------------
@@ -406,7 +358,6 @@ def figure_costs() -> None:
 
 def main() -> int:
     wbplot.set_style()
-    figure_bottleneck()
     figure_qkv()
     figure_masks()
     figure_heads()
