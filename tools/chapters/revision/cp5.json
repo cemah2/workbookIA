@@ -1,0 +1,273 @@
+{
+ "part": 5,
+ "title": "Révision cumulative de la partie V (chapitres 21 à 24, avec des rappels des parties I à IV)",
+ "minutes": 40,
+ "questions": [
+  {
+   "id": "CP5.rev1",
+   "chapter": "21",
+   "section": "21.3.5",
+   "source": "flashcard:Calcule : une entrée de 64, un noyau de 7, un padding de 3",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Une entrée de **32**, un noyau de **5**, un padding de **2**, un stride de **2**. Taille de sortie ?",
+   "answer": "(32 + 2 * 2 - 5) // 2 + 1",
+   "mistakes": {
+    "tu as oublié le padding (2 de chaque côté)": "(32 - 5) // 2 + 1",
+    "tu as oublié le + 1 de la formule": "(32 + 2 * 2 - 5) // 2"
+   }
+  },
+  {
+   "id": "CP5.rev2",
+   "chapter": "21",
+   "section": "21.7",
+   "source": "flashcard:Calcule : le nombre de paramètres de <code>nn.Conv2d(16, 32, 3)</code>",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Combien de paramètres a `nn.Conv2d(8, 4, 5)` ?",
+   "answer": "4 * (8 * 5 * 5 + 1)",
+   "mistakes": {
+    "tu as oublié les biais (un par filtre)": "4 * 8 * 5 * 5",
+    "tu as oublié les canaux d'entrée : chaque filtre a 8 × 5 × 5 poids": "4 * (5 * 5 + 1)"
+   }
+  },
+  {
+   "id": "CP5.rev3",
+   "chapter": "21",
+   "section": "21.3.3",
+   "source": "flashcard:Calcule : le champ récepteur de deux convolutions 5 × 5",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Trois convolutions **3 × 3**, de stride 1, empilées. Le champ récepteur d'une case de la sortie, en pixels de côté ?",
+   "answer": "3 + 2 * (3 - 1)",
+   "mistakes": {
+    "tu as additionné les tailles des noyaux ; chaque couche n'ajoute que (k − 1)": 9,
+    "tu as multiplié les tailles des noyaux": 27
+   }
+  },
+  {
+   "id": "CP5.rev4",
+   "chapter": "22",
+   "section": "22.7.2",
+   "source": "flashcard:Calcule : un pas de LSTM avec",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un pas de LSTM avec **c_{t−1} = 3**, **f = 0,5**, **i = 0,8**, **g = 0,5**. Que vaut **c_t** (2 décimales) ?",
+   "answer": "0.5 * 3 + 0.8 * 0.5",
+   "mistakes": {
+    "tu as oublié la porte d'oubli : c_{t−1} est multiplié par f": "3 + 0.8 * 0.5",
+    "tu as oublié la porte d'entrée : le candidat g est multiplié par i": "0.5 * 3 + 0.5"
+   }
+  },
+  {
+   "id": "CP5.rev5",
+   "chapter": "22",
+   "section": "22.7",
+   "source": "flashcard:Calcule : le nombre de paramètres de <code>nn.GRU(5, 10)</code>",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Combien de paramètres a `nn.LSTM(4, 8)` (une couche, deux vecteurs de biais comme dans PyTorch) ?",
+   "answer": "4 * (8 * (4 + 8) + 2 * 8)",
+   "mistakes": {
+    "tu n'as compté qu'un vecteur de biais par bloc ; PyTorch en a deux (b_ih et b_hh)": "4 * (8 * (4 + 8) + 8)",
+    "tu as compté trois blocs : c'est un GRU ; le LSTM en a quatre (i, f, g, o)": "3 * (8 * (4 + 8) + 2 * 8)"
+   }
+  },
+  {
+   "id": "CP5.rev6",
+   "chapter": "23",
+   "section": "23.6.3",
+   "source": "flashcard:Calcule : la loss du premier mini-batch d'un classifieur à 4 classes",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un classifieur à **10 classes** équilibrées, qui n'a encore rien appris. Quelle loss `nn.CrossEntropyLoss` attend-on au premier mini-batch (2 décimales) ?",
+   "answer": "float(np.log(10))",
+   "mistakes": {
+    "tu as compté en bits ; PyTorch compte en nats (ln)": "float(np.log2(10))",
+    "tu as donné la probabilité de chaque classe, pas la loss −ln(1/10)": 0.1
+   }
+  },
+  {
+   "id": "CP5.rev7",
+   "chapter": "23",
+   "section": "23.5.1",
+   "source": "flashcard:Calcule : <code>t = torch.arange(12)</code>",
+   "kind": "value",
+   "decimals": 0,
+   "question": "`t = torch.arange(24).reshape(2, 3, 4)`. Que vaut `t[1, 2, 1]` ?",
+   "answer": "1 * 12 + 2 * 4 + 1",
+   "mistakes": {
+    "tu as oublié le premier indice : un pas sur l'axe 0 saute 3 × 4 = 12 valeurs": "2 * 4 + 1",
+    "tu as lu les axes dans l'ordre inverse (ordre Fortran) ; PyTorch range dans l'ordre C": "1 + 2 * 2 + 1 * 6"
+   }
+  },
+  {
+   "id": "CP5.rev8",
+   "chapter": "24",
+   "section": "24.2.2",
+   "source": "flashcard:Calcule : le batch passe de 32 à 512",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Le batch passe de **8 à 200**. Par combien l'écart-type du bruit du gradient est-il divisé ?",
+   "answer": "float(np.sqrt(200 / 8))",
+   "mistakes": {
+    "tu as divisé par le rapport des tailles ; l'écart-type varie en 1/√B": 25
+   }
+  },
+  {
+   "id": "CP5.rev9",
+   "chapter": "21",
+   "section": "21.6",
+   "source": "flashcard:Recruteur : « à quoi sert une convolution 1 × 1 ? »",
+   "kind": "self",
+   "question": "Un recruteur : « à quoi sert une convolution 1 × 1 ? »",
+   "answer": "C'est une couche dense appliquée à chaque pixel : elle mélange les canaux et change leur nombre à faible coût (le goulot de ResNet, Inception), sans toucher au voisinage."
+  },
+  {
+   "id": "CP5.rev10",
+   "chapter": "23",
+   "section": "23.9",
+   "source": "flashcard:Recruteur : « comment sauvegardes-tu un modèle pour le reprendre, ou pour le déployer ? »",
+   "kind": "self",
+   "question": "Un recruteur : « comment sauvegardes-tu un modèle pour le reprendre, ou pour le déployer ? »",
+   "answer": "Pour déployer : le `state_dict`, les arguments qui reconstruisent le modèle, et le prétraitement. Pour reprendre l'entraînement : en plus, l'état de l'optimiseur et du planning, l'epoch et les états aléatoires. On recharge avec `weights_only=True`."
+  },
+  {
+   "id": "CP5.rev11",
+   "chapter": "20",
+   "section": "20.4.3",
+   "source": "rappel:21.R1",
+   "kind": "self",
+   "question": "Que changent `model.train()` et `model.eval()` pour une couche de **dropout** ?",
+   "answer": "En `train()`, le dropout met des valeurs à zéro au hasard (un masque neuf à chaque passe avant) et multiplie les autres par 1/(1 − p). En `eval()`, il devient l'identité : la prédiction est déterministe."
+  },
+  {
+   "id": "CP5.rev12",
+   "chapter": "18",
+   "section": "18.8",
+   "source": "rappel:21.R2",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un poids **partagé** w intervient à deux endroits du réseau ; les gradients calculés sur chaque chemin valent **0,4** et **0,7**. Que vaut ∂L/∂w (2 décimales) ?",
+   "answer": "0.4 + 0.7",
+   "mistakes": {
+    "tu as fait la moyenne ; les contributions des chemins s'additionnent": 0.55,
+    "tu n'as gardé que le dernier chemin ; c'est le piège d'un = à la place d'un +=": 0.7
+   }
+  },
+  {
+   "id": "CP5.rev13",
+   "chapter": "19",
+   "section": "19.9",
+   "source": "rappel:22.R2",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un gradient **(3, 4)**, un gradient clipping par norme globale avec **max_norm = 1**. Le gradient après clipping, sous forme de liste (2 décimales) ?",
+   "answer": "[3 / 5, 4 / 5]",
+   "mistakes": {
+    "tu as écrêté chaque composante à 1 ; le clipping par norme garde la direction": [
+     1,
+     1
+    ],
+    "tu n'as pas clippé : la norme (5) dépasse max_norm": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "CP5.rev14",
+   "chapter": "17",
+   "section": "17.8",
+   "source": "rappel:24.R3",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Deux logits **2 et 0**, une température **T = 2**. Probabilité de la première classe après la softmax (3 décimales) ?",
+   "answer": "float(np.exp(1) / (np.exp(1) + 1))",
+   "mistakes": {
+    "tu n'as pas divisé les logits par T": "float(np.exp(2) / (np.exp(2) + 1))",
+    "tu as multiplié les logits par T au lieu de les diviser": "float(np.exp(4) / (np.exp(4) + 1))"
+   }
+  },
+  {
+   "id": "CP5.rev15",
+   "chapter": "20",
+   "section": "20.4.4",
+   "source": "rappel:27.R3",
+   "kind": "self",
+   "question": "Où place-t-on une **batchnorm** dans un bloc convolutif, et que change `eval()` pour elle ?",
+   "answer": "En général entre la convolution (sans biais) et la ReLU. En `train()`, elle normalise avec les statistiques du mini-batch et met à jour ses moyennes glissantes ; en `eval()`, elle utilise ces moyennes glissantes, sans les modifier."
+  },
+  {
+   "id": "CP5.rev16",
+   "chapter": "11",
+   "section": "11.7",
+   "source": "rappel:26.R3",
+   "kind": "value",
+   "decimals": 2,
+   "question": "UCB avec c = 1 et **ln t = 4**. Bras A : Q = 0,6 après N = 16 tirages ; bras B : Q = 0,5 après N = 4. Donne `[score de A, score de B]` (2 décimales).",
+   "answer": "[0.6 + float(np.sqrt(4 / 16)), 0.5 + float(np.sqrt(4 / 4))]",
+   "mistakes": {
+    "tu as oublié la racine carrée du bonus": [
+     0.85,
+     1.5
+    ],
+    "tu as oublié le bonus d'exploration : ce sont les seules estimations": [
+     0.6,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "CP5.rev17",
+   "chapter": "3",
+   "section": "3.7.6",
+   "source": "rappel:27.R2",
+   "kind": "value",
+   "decimals": 2,
+   "question": "TP = 30, FP = 20, FN = 10. Donne `[precision, recall]` (2 décimales).",
+   "answer": "[30 / 50, 30 / 40]",
+   "mistakes": {
+    "tu as inversé precision et recall": [
+     0.75,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "CP5.rev18",
+   "chapter": "19",
+   "section": "19.5.5",
+   "source": "rappel:B8.R2",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Adam avec **β₁ = 0,9**, moyenne partie de 0. Au premier pas, le gradient vaut **2**. Que vaut la moyenne corrigée **m̂₁** (2 décimales) ?",
+   "answer": "(0.1 * 2) / (1 - 0.9)",
+   "mistakes": {
+    "tu as oublié la correction de biais, la division par 1 − β₁ᵗ": 0.2
+   }
+  },
+  {
+   "id": "CP5.rev19",
+   "chapter": "13",
+   "section": "13.3",
+   "source": "flashcard:Calcule : un 3-NN pondéré par \\(1/d\\)",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Un 3-NN pondéré par **1/d** : voisins à distance 1 (classe A), 2 (classe B) et 4 (classe B). Probabilité de la classe A (3 décimales) ?",
+   "answer": "1 / (1 + 1 / 2 + 1 / 4)",
+   "mistakes": {
+    "tu as fait un vote simple, sans pondérer par 1/d": "1 / 3"
+   }
+  },
+  {
+   "id": "CP5.rev20",
+   "chapter": "14",
+   "section": "14.5",
+   "source": "flashcard:Recruteur : « peut-on se fier à <code>feature_importances_</code> ? »",
+   "kind": "self",
+   "question": "Un recruteur : « peut-on se fier à `feature_importances_` d'une forêt ? »",
+   "answer": "Pas seule : calculée sur l'entraînement, elle favorise les features à forte cardinalité. On la confirme par l'importance par permutation, mesurée sur une validation."
+  }
+ ]
+}

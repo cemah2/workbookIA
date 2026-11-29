@@ -1,0 +1,282 @@
+{
+ "part": 3,
+ "title": "Révision cumulative de la partie III (chapitres 12 à 15, avec des rappels des parties I et II)",
+ "minutes": 40,
+ "questions": [
+  {
+   "id": "CP3.rev1",
+   "chapter": "12",
+   "section": "12.5.1",
+   "source": "flashcard:Calcule : une feature vaut 2, 4 et 9 à l'entraînement",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Une feature vaut **10, 20 et 50** à l'entraînement. Où le min-max appris envoie-t-il une nouvelle valeur **60** (2 décimales) ?",
+   "answer": "(60 - 10) / (50 - 10)",
+   "mistakes": {
+    "tu as recalculé le minimum et le maximum avec la nouvelle valeur : la transformation reste celle de l'entraînement, et sortir de [0, 1] est normal": 1.0
+   }
+  },
+  {
+   "id": "CP3.rev2",
+   "chapter": "12",
+   "section": "12.7.1",
+   "source": "flashcard:Calcule : une PCA trouve les valeurs propres 6, 3 et 1",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Une PCA trouve les valeurs propres **5, 2, 2 et 1**. Quelle part de la variance gardent les **deux premières** composantes (2 décimales) ?",
+   "answer": "(5 + 2) / 10",
+   "mistakes": {
+    "tu n'as gardé que la première composante": 0.5,
+    "tu as divisé par la somme des composantes gardées au lieu de la variance totale": 1.0
+   }
+  },
+  {
+   "id": "CP3.rev3",
+   "chapter": "13",
+   "section": "13.2.1",
+   "source": "flashcard:Calcule : régression logistique, \\(\\mathbf{w} = (1, 2)\\)",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Régression logistique : **w = (2, −1)**, **b = 0,5**, **x = (1, 1)**. Probabilité prédite de la classe 1 (3 décimales) ?",
+   "answer": "float(1 / (1 + np.exp(-(2 - 1 + 0.5))))",
+   "mistakes": {
+    "tu as donné le score z, pas la probabilité σ(z)": 1.5,
+    "tu as oublié le biais b dans le score": "float(1 / (1 + np.exp(-1)))"
+   }
+  },
+  {
+   "id": "CP3.rev4",
+   "chapter": "13",
+   "section": "13.4",
+   "source": "flashcard:Calcule : \\(\\mathbf{w} = (3, 4)\\), \\(b = -5\\)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Frontière **w · x + b = 0** avec **w = (6, 8)** et **b = −10**. Distance du point **(3, 1)** à cette frontière (2 décimales) ?",
+   "answer": "abs(6 * 3 + 8 * 1 - 10) / 10",
+   "mistakes": {
+    "tu as oublié de diviser par la norme de w (ici 10)": 16,
+    "tu as oublié le biais b": "(6 * 3 + 8 * 1) / 10"
+   }
+  },
+  {
+   "id": "CP3.rev5",
+   "chapter": "13",
+   "section": "13.5.2",
+   "source": "flashcard:Calcule : un nœud (6, 2) coupé en (4, 0) et (2, 2)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un nœud contient **(5, 5)** exemples des deux classes ; un split le coupe en **(4, 1)** et **(1, 4)**. Donne le **gain de Gini** (2 décimales).",
+   "answer": "0.5 - (0.5 * (1 - 0.8 ** 2 - 0.2 ** 2) + 0.5 * (1 - 0.2 ** 2 - 0.8 ** 2))",
+   "mistakes": {
+    "tu as donné l'impureté pondérée des enfants, pas la baisse d'impureté": 0.32,
+    "tu as additionné les impuretés des enfants sans les pondérer par leur taille": "0.5 - 2 * 0.32"
+   }
+  },
+  {
+   "id": "CP3.rev6",
+   "chapter": "14",
+   "section": "14.3",
+   "source": "flashcard:Calcule : trois votants indépendants, chacun juste à 90 %",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Trois votants indépendants, chacun juste à **70 %**, votent à la majorité. Probabilité que la majorité ait raison (3 décimales) ?",
+   "answer": "0.7 ** 3 + 3 * 0.7 ** 2 * 0.3",
+   "mistakes": {
+    "tu as oublié les cas où deux votants sur trois ont raison": "0.7 ** 3",
+    "tu n'as compté qu'une façon d'avoir deux bons votants ; il y en a trois": "0.7 ** 3 + 0.7 ** 2 * 0.3"
+   }
+  },
+  {
+   "id": "CP3.rev7",
+   "chapter": "14",
+   "section": "14.4",
+   "source": "flashcard:Calcule : moyenne de 10 modèles de variance 1",
+   "kind": "value",
+   "decimals": 3,
+   "question": "On moyenne **20 modèles** de variance 1, corrélés deux à deux avec **ρ = 0,5**. Variance de la moyenne (3 décimales) ?",
+   "answer": "0.5 + (1 - 0.5) / 20",
+   "mistakes": {
+    "tu as oublié la corrélation : la variance ne descend jamais sous ρ": "1 / 20",
+    "tu n'as gardé que le plancher ρ ; le terme (1 − ρ) / M compte encore": 0.5
+   }
+  },
+  {
+   "id": "CP3.rev8",
+   "chapter": "15",
+   "section": "15.9.3",
+   "source": "flashcard:Calcule : une grille de 4 × 3 valeurs, <code>cv=5</code>",
+   "kind": "value",
+   "decimals": 0,
+   "question": "`GridSearchCV` sur une grille de **5 × 2** valeurs, `cv=3`, `refit=True`. Combien d'entraînements en tout ?",
+   "answer": "5 * 2 * 3 + 1",
+   "mistakes": {
+    "tu as oublié le réentraînement final sur toutes les données (refit=True)": 30,
+    "tu as additionné les tailles de la grille au lieu de les multiplier": "(5 + 2) * 3 + 1"
+   }
+  },
+  {
+   "id": "CP3.rev9",
+   "chapter": "13",
+   "section": "13.6",
+   "source": "flashcard:Recruteur : « l'hypothèse de Naïve Bayes est fausse. Pourquoi marche-t-il ? »",
+   "kind": "self",
+   "question": "Un recruteur : « l'hypothèse de Naïve Bayes est fausse. Pourquoi marche-t-il quand même ? »",
+   "answer": "Il suppose les features **indépendantes sachant la classe**, ce qui est rarement vrai. Mais classer demande seulement que la bonne classe ait le plus grand score : les probabilités sont mal calibrées, l'argmax reste souvent juste."
+  },
+  {
+   "id": "CP3.rev10",
+   "chapter": "12",
+   "section": "12.10",
+   "source": "flashcard:Tu standardises <code>X</code>, puis tu lances",
+   "kind": "self",
+   "question": "Tu standardises tout `X`, puis tu lances `cross_val_score`. Le scaler est-il réajusté dans chaque fold ? Que faut-il faire ?",
+   "answer": "Non : la fonction ne reçoit que des nombres déjà transformés, et chaque fold de validation a servi à calculer moyenne et écart-type (une fuite). Il faut mettre le scaler dans un `Pipeline`, réajusté sur la partie d'entraînement de chaque fold."
+  },
+  {
+   "id": "CP3.rev11",
+   "chapter": "11",
+   "section": "11.7",
+   "source": "rappel:12.R1",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Un bras a l'estimation **Q = 0,5 après 9 tirages** ; le 10ᵉ rapporte **0**. Nouvelle estimation par la moyenne incrémentale (3 décimales) ?",
+   "answer": "0.5 + (0 - 0.5) / 10",
+   "mistakes": {
+    "tu as divisé par 9 ; après le 10ᵉ tirage, n vaut 10": "0.5 + (0 - 0.5) / 9",
+    "tu as fait la moyenne de 0,5 et 0 comme si les deux pesaient autant": 0.25
+   }
+  },
+  {
+   "id": "CP3.rev12",
+   "chapter": "9",
+   "section": "9.5 > La pénalité L2",
+   "source": "rappel:12.R2",
+   "kind": "self",
+   "question": "Pourquoi la pénalité de **Ridge** dépend-elle de l'échelle des features, et que fait-on avant de l'utiliser ?",
+   "answer": "La pénalité λ‖w‖² traite tous les poids pareil : une feature en milliers a un petit poids, peu pénalisé, une feature en millièmes un grand poids, écrasé. On **standardise** d'abord, avec les statistiques de l'entraînement."
+  },
+  {
+   "id": "CP3.rev13",
+   "chapter": "10",
+   "section": "10.3.1",
+   "source": "rappel:13.R2",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Perceptron de poids **w = (2, −1)** et de biais **b = 3**. En quel point sa frontière coupe-t-elle l'axe x₂ (là où x₁ = 0) ? Donne x₂.",
+   "answer": "3.0",
+   "mistakes": {
+    "tu as un signe de travers : 2 × 0 − x₂ + 3 = 0 donne x₂ = 3": -3.0
+   }
+  },
+  {
+   "id": "CP3.rev14",
+   "chapter": "6",
+   "section": "6.7",
+   "source": "rappel:13.R3",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Donne l'**entropie en bits** d'une loi uniforme sur **8 valeurs** (3 décimales).",
+   "answer": "float(np.log2(8))",
+   "mistakes": {
+    "tu as compté en nats (ln 8)": "float(np.log(8))",
+    "tu as donné le nombre de valeurs, pas son logarithme": 8
+   }
+  },
+  {
+   "id": "CP3.rev15",
+   "chapter": "11",
+   "section": "11.5",
+   "source": "rappel:14.R2",
+   "kind": "self",
+   "question": "Pourquoi une généralisation **inductive** n'est-elle jamais certaine, et qu'est-ce qui la rend fiable en ML ?",
+   "answer": "La conclusion dépasse les exemples vus : d'autres cas peuvent la démentir. Elle devient fiable avec un échantillon **représentatif** de la population visée, assez grand, et un test sur des données jamais vues ; l'erreur type ne corrige pas un biais de collecte."
+  },
+  {
+   "id": "CP3.rev16",
+   "chapter": "7",
+   "section": "7.4",
+   "source": "rappel:14.R3",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Pour **6 classes**, combien de modèles binaires entraîne un un-contre-tous, puis un un-contre-un ? Réponds `[un-contre-tous, un-contre-un]`.",
+   "answer": "[6, 6 * 5 // 2]",
+   "mistakes": {
+    "tu as inversé les deux stratégies": [
+     15,
+     6
+    ],
+    "tu as compté chaque duel deux fois dans l'un-contre-un": [
+     6,
+     30
+    ]
+   }
+  },
+  {
+   "id": "CP3.rev17",
+   "chapter": "8",
+   "section": "8.5.1",
+   "source": "rappel:15.R3",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Validation croisée à **5 folds** sur **120 exemples**. Combien de modèles entraîne-t-on, et sur combien d'exemples chacun ? Réponds `[modèles, exemples]`.",
+   "answer": "[5, 96]",
+   "mistakes": {
+    "24 est la taille du fold de validation ; chaque modèle s'entraîne sur les quatre autres": [
+     5,
+     24
+    ],
+    "chaque tour entraîne un modèle neuf : il y en a autant que de folds": [
+     1,
+     96
+    ]
+   }
+  },
+  {
+   "id": "CP3.rev18",
+   "chapter": "9",
+   "section": "9.2",
+   "source": "flashcard:Calcule : cibles 2, 4, 6 ; prédictions 3, 4, 5",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Cibles **1, 3, 5, 7** ; prédictions **2, 3, 4, 7**. Donne le **R²** (3 décimales).",
+   "answer": "1 - 2 / 20",
+   "mistakes": {
+    "c'est la MSE (somme des carrés des résidus divisée par n)": 0.5,
+    "tu as divisé la somme des carrés des résidus par n avant de la comparer à la somme totale": "1 - 0.5 / 20"
+   }
+  },
+  {
+   "id": "CP3.rev19",
+   "chapter": "7",
+   "section": "7.5",
+   "source": "flashcard:Calcule : points 0, 1, 6 et 7 sur une droite",
+   "kind": "value",
+   "decimals": 2,
+   "question": "k-means sur la droite : points **0, 2, 9 et 11**, centres de départ **0 et 2**. Où sont les deux centres après **une** affectation suivie d'une mise à jour ? Réponds `[centre 1, centre 2]` (2 décimales).",
+   "answer": "[0.0, (2 + 9 + 11) / 3]",
+   "mistakes": {
+    "tu n'as pas déplacé les centres : après l'affectation, chacun va à la moyenne de ses points": [
+     0,
+     2
+    ],
+    "tu as fait deux tours : la question n'en demande qu'un": [
+     1.0,
+     10.0
+    ]
+   }
+  },
+  {
+   "id": "CP3.rev20",
+   "chapter": "11",
+   "section": "11.7",
+   "source": "flashcard:Calcule : bras de moyennes 0,3, 0,8 et 0,5",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Trois bras de moyennes **0,2 ; 0,6 ; 0,9**. L'agent joue les bras 1, 0, 2 puis 1 (numérotés depuis 0). Son **regret** total (2 décimales) ?",
+   "answer": "(0.9 - 0.6) + (0.9 - 0.2) + 0 + (0.9 - 0.6)",
+   "mistakes": {
+    "tu as additionné les récompenses moyennes obtenues ; le regret additionne l'écart au meilleur bras": "0.6 + 0.2 + 0.9 + 0.6"
+   }
+  }
+ ]
+}

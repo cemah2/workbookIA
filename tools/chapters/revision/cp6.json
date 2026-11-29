@@ -1,0 +1,259 @@
+{
+ "part": 6,
+ "title": "Révision cumulative de la partie VI (chapitres 25 à 29, avec des rappels des parties I à V)",
+ "minutes": 40,
+ "questions": [
+  {
+   "id": "CP6.rev1",
+   "chapter": "25",
+   "section": "25.9.2",
+   "source": "flashcard:Calcule : \\( \\mu = 0{,}5 \\), \\( \\log\\sigma^2 = 0 \\)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Astuce de reparamétrisation : **μ = 1**, **log σ² = ln 4**, **ε = 0,25**. Que vaut le code z (2 décimales) ?",
+   "answer": "1 + 2 * 0.25",
+   "mistakes": {
+    "tu as utilisé la variance σ² = 4 au lieu de l'écart-type σ = 2": "1 + 4 * 0.25",
+    "tu as multiplié log σ² par ε au lieu de σ = exp(log σ² / 2)": "1 + float(np.log(4)) * 0.25"
+   }
+  },
+  {
+   "id": "CP6.rev2",
+   "chapter": "25",
+   "section": "25.9.2",
+   "source": "flashcard:Calcule : la KL entre \\( \\mathcal{N}(\\mu, \\sigma^2) \\) et \\( \\mathcal{N}(0, 1) \\)",
+   "kind": "value",
+   "decimals": 3,
+   "question": "La KL entre **N(1, 2)** (μ = 1, σ² = 2) et **N(0, 1)**, en nats (3 décimales) ?",
+   "answer": "0.5 * (1 + 2 - 1 - float(np.log(2)))",
+   "mistakes": {
+    "tu as oublié le terme − ln σ²": "0.5 * (1 + 2 - 1)",
+    "tu as oublié le facteur ½": "1 + 2 - 1 - float(np.log(2))"
+   }
+  },
+  {
+   "id": "CP6.rev3",
+   "chapter": "26",
+   "section": "26.3.7",
+   "source": "flashcard:Calcule : récompenses (0, 0, 2), γ = 0,5",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Récompenses **(1, 0, 4)**, γ = 0,5. Le retour du premier pas (2 décimales) ?",
+   "answer": "1 + 0.5 * 0 + 0.5 ** 2 * 4",
+   "mistakes": {
+    "tu as oublié d'actualiser : γ réduit les récompenses lointaines": 5,
+    "tu as actualisé dès le premier pas ; la récompense immédiate compte entière": "0.5 * 1 + 0.25 * 0 + 0.125 * 4"
+   }
+  },
+  {
+   "id": "CP6.rev4",
+   "chapter": "26",
+   "section": "26.6.1",
+   "source": "flashcard:Calcule : Q(s, a) = 0,6, r = 0, γ = 0,9",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Q-learning : **Q(s, a) = 0,5**, **r = 1**, **γ = 0,9**, le max de la ligne de s′ vaut **0,4**, **α = 0,1**. Nouvelle valeur de Q(s, a) (3 décimales) ?",
+   "answer": "0.5 + 0.1 * (1 + 0.9 * 0.4 - 0.5)",
+   "mistakes": {
+    "tu as remplacé la valeur par la cible, comme avec α = 1": "1 + 0.9 * 0.4",
+    "tu as oublié γ devant le max de la ligne de s′": "0.5 + 0.1 * (1 + 0.4 - 0.5)"
+   }
+  },
+  {
+   "id": "CP6.rev5",
+   "chapter": "27",
+   "section": "27.4.4",
+   "source": "flashcard:Calcule : en un point, \\( p_{data} = 0{,}3 \\)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "En un point, **p_data = 0,2** et **p_g = 0,6**. Que vaut le discriminateur optimal D* (2 décimales) ?",
+   "answer": "0.2 / (0.2 + 0.6)",
+   "mistakes": {
+    "tu as mis p_g au numérateur ; D* est la probabilité qu'un point soit vrai": "0.6 / (0.2 + 0.6)",
+    "tu as fait le rapport p_data / p_g sans normaliser": "0.2 / 0.6"
+   }
+  },
+  {
+   "id": "CP6.rev6",
+   "chapter": "27",
+   "section": "27.8",
+   "source": "flashcard:Calcule : la distance de Fréchet",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Distance de Fréchet **d_F²** entre **N((1, 0), diag(9, 1))** et **N((0, 0), diag(1, 1))** ?",
+   "answer": "1 ** 2 + (3 - 1) ** 2 + (1 - 1) ** 2",
+   "mistakes": {
+    "tu as comparé les variances au lieu des écarts-types": "1 + (9 - 1) ** 2",
+    "tu as oublié l'écart des moyennes": 4
+   }
+  },
+  {
+   "id": "CP6.rev7",
+   "chapter": "29",
+   "section": "29.6",
+   "source": "flashcard:Calcule : 3 000 exemples dont 90 % de classe A",
+   "kind": "value",
+   "decimals": 2,
+   "question": "**5 000 exemples, dont 95 % de classe A.** Accuracy du modèle « toujours A », puis recall de la classe B ? Réponds `[accuracy, recall de B]` (2 décimales).",
+   "answer": "[0.95, 0.0]",
+   "mistakes": {
+    "le modèle « toujours A » ne trouve aucun B : son recall de B est nul": [
+     0.95,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "CP6.rev8",
+   "chapter": "29",
+   "section": "29.3",
+   "source": "flashcard:Calcule : 20 000 images en niveaux de gris",
+   "kind": "value",
+   "decimals": 2,
+   "question": "**10 000 images couleur 32 × 32**, 3 canaux, en `uint8`. Combien de Mo (10⁶ octets, 2 décimales) ?",
+   "answer": "10_000 * 32 * 32 * 3 / 1e6",
+   "mistakes": {
+    "tu as oublié les trois canaux": "10_000 * 32 * 32 / 1e6",
+    "tu as compté 4 octets par valeur (float32) ; uint8 en prend un": "10_000 * 32 * 32 * 3 * 4 / 1e6"
+   }
+  },
+  {
+   "id": "CP6.rev9",
+   "chapter": "27",
+   "section": "27.4.3",
+   "source": "flashcard:Pourquoi écrire <code>D(fake.detach())</code>",
+   "kind": "self",
+   "question": "Pourquoi écrit-on `D(fake.detach())` à l'étape du discriminateur ?",
+   "answer": "Pour que la loss de D ne remonte pas dans G : on n'entraîne que D à cette étape. Sans `detach`, le graphe de G est parcouru (et libéré) par le `backward` de D, et l'étape de G plante ou calcule des gradients parasites."
+  },
+  {
+   "id": "CP6.rev10",
+   "chapter": "29",
+   "section": "29.7",
+   "source": "flashcard:Les trois formes du décalage de distribution ?",
+   "kind": "self",
+   "question": "Nomme les **trois formes** du décalage de distribution, avec un exemple pour chacune.",
+   "answer": "Décalage des **entrées** (autre caméra, autres scripteurs), des **classes** (une maladie plus fréquente dans un autre hôpital), de la **relation** entre entrée et label (le même symptôme ne veut plus dire la même chose, une fraude qui change de forme)."
+  },
+  {
+   "id": "CP6.rev11",
+   "chapter": "21",
+   "section": "21.3.3",
+   "source": "rappel:28.R3",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Une convolution 3 × 3 (stride 1), puis un max-pooling 2 × 2 de stride 2, puis une convolution 3 × 3 (stride 1). Champ récepteur d'une case de la sortie, en pixels de côté ?",
+   "answer": "3 + 1 + 2 * 2",
+   "mistakes": {
+    "tu as ignoré le stride du pooling : après lui, chaque pas compte double": "3 + 1 + 2"
+   }
+  },
+  {
+   "id": "CP6.rev12",
+   "chapter": "21",
+   "section": "21.10.1",
+   "source": "rappel:B6.R1",
+   "kind": "value",
+   "decimals": 2,
+   "question": "FGSM : un pixel vaut **0,5**, le gradient de la loss par rapport à ce pixel vaut **−0,3**, **ε = 0,1**. Valeur du pixel attaqué (2 décimales) ?",
+   "answer": "0.5 + 0.1 * float(np.sign(-0.3))",
+   "mistakes": {
+    "tu as descendu le gradient : l'attaque fait monter la loss, x + ε signe(g)": 0.6,
+    "tu as multiplié par le gradient au lieu de son signe": "0.5 + 0.1 * (-0.3)"
+   }
+  },
+  {
+   "id": "CP6.rev13",
+   "chapter": "23",
+   "section": "23.9.4",
+   "source": "rappel:B1.R2",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Un ResNet-18 pré-entraîné, entièrement gelé, dont on remplace la tête par `nn.Linear(512, 10)`. Combien de paramètres entraînables ?",
+   "answer": "512 * 10 + 10",
+   "mistakes": {
+    "tu as oublié les biais de la nouvelle tête": 5120
+   }
+  },
+  {
+   "id": "CP6.rev14",
+   "chapter": "22",
+   "section": "22.2",
+   "source": "flashcard:Calcule : une série de 100 valeurs, des fenêtres de 10",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Une série de **200 valeurs**, des fenêtres de **24**, un horizon de **1**, un pas de 1. Combien d'exemples (fenêtre, cible) ?",
+   "answer": "(200 - 24 - 1) // 1 + 1",
+   "mistakes": {
+    "tu as oublié l'horizon : la dernière fenêtre doit laisser une valeur à prédire": "(200 - 24) + 1",
+    "tu as oublié le + 1 de la formule": "200 - 24 - 1"
+   }
+  },
+  {
+   "id": "CP6.rev15",
+   "chapter": "3",
+   "section": "3.7.9",
+   "source": "rappel:B6.R3",
+   "kind": "value",
+   "decimals": 3,
+   "question": "TP = 45, FN = 5, FP = 10, TN = 40. Donne `[TPR, FPR]` (3 décimales).",
+   "answer": "[45 / 50, 10 / 50]",
+   "mistakes": {
+    "tu as donné la spécificité (TN / (TN + FP)) au lieu du FPR": [
+     0.9,
+     0.8
+    ],
+    "tu as donné la precision au lieu du TPR (le recall)": "[45 / 55, 10 / 50]"
+   }
+  },
+  {
+   "id": "CP6.rev16",
+   "chapter": "19",
+   "section": "19.7",
+   "source": "rappel:20.R1",
+   "kind": "value",
+   "decimals": 4,
+   "question": "AdamW avec **η = 0,1** et **λ = 0,01**. Un poids vaut **2** ; que devient-il par le seul weight decay découplé d'un pas (4 décimales) ?",
+   "answer": "2 * (1 - 0.1 * 0.01)",
+   "mistakes": {
+    "tu as oublié η : AdamW multiplie le poids par (1 − ηλ)": "2 * (1 - 0.01)"
+   }
+  },
+  {
+   "id": "CP6.rev17",
+   "chapter": "22",
+   "section": "22.8.1",
+   "source": "rappel:25.R2",
+   "kind": "self",
+   "question": "Tu veux classer des séquences entières avec un LSTM (`batch_first=True`) : quel tenseur passes-tu à la tête de classification ?",
+   "answer": "L'état final de la dernière couche, `h_n[-1]`, de forme (N, H), ou, ce qui revient au même pour un LSTM à un sens, `output[:, -1]` : un résumé de toute la séquence. Pour un bidirectionnel, on concatène les deux sens."
+  },
+  {
+   "id": "CP6.rev18",
+   "chapter": "20",
+   "section": "20.11",
+   "source": "rappel:B3.R3",
+   "kind": "self",
+   "question": "Dans un bloc de réseau profond, à quoi sert la **layer norm**, et à quoi sert la **connexion résiduelle** ?",
+   "answer": "La layer norm normalise chaque exemple sur ses features (sans dépendre du batch) : des activations à la même échelle, un entraînement stable. La connexion résiduelle ajoute l'entrée à la sortie du bloc : le gradient garde une voie directe."
+  },
+  {
+   "id": "CP6.rev19",
+   "chapter": "15",
+   "section": "15.15",
+   "source": "rappel:B7.R3",
+   "kind": "self",
+   "question": "Comment livres-tu un modèle scikit-learn pour pouvoir le reproduire dans six mois ?",
+   "answer": "`joblib.dump` du **pipeline entier** (prétraitement compris), avec les versions des bibliothèques épinglées, le score, les données et la graine notés ; on recharge dans le même environnement et l'on vérifie le score."
+  },
+  {
+   "id": "CP6.rev20",
+   "chapter": "24",
+   "section": "24.4.6",
+   "source": "rappel:25.R1",
+   "kind": "self",
+   "question": "Quelles augmentations de données gardes-tu pour des **chiffres manuscrits**, et laquelle refuses-tu ?",
+   "answer": "De petites rotations, translations, un léger zoom ou une déformation : des variantes plausibles d'un chiffre. Pas de retournement : un 2 ou un 5 en miroir n'est plus le même chiffre, et un 6 retourné devient un 9."
+  }
+ ]
+}

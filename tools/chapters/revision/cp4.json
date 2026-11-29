@@ -1,0 +1,263 @@
+{
+ "part": 4,
+ "title": "Révision cumulative de la partie IV (chapitres 16 à 20, avec des rappels des parties I à III)",
+ "minutes": 40,
+ "questions": [
+  {
+   "id": "CP4.rev1",
+   "chapter": "16",
+   "section": "16.4",
+   "source": "flashcard:Calcule : un MLP 10-20-5",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Combien de paramètres a un MLP **784-64-10** (couches denses, avec biais) ?",
+   "answer": "(784 * 64 + 64) + (64 * 10 + 10)",
+   "mistakes": {
+    "tu as oublié les biais (un par neurone)": "784 * 64 + 64 * 10"
+   }
+  },
+  {
+   "id": "CP4.rev2",
+   "chapter": "16",
+   "section": "16.4.1",
+   "source": "flashcard:Calcule : He normale, une couche de 50 entrées",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Initialisation **He normale** d'une couche de **200 entrées**. Écart-type des poids (2 décimales) ?",
+   "answer": "float(np.sqrt(2 / 200))",
+   "mistakes": {
+    "c'est la variance 2 / n_in, pas l'écart-type": 0.01,
+    "c'est l'initialisation de LeCun (1 / n_in) ; He double la variance pour ReLU": "float(np.sqrt(1 / 200))"
+   }
+  },
+  {
+   "id": "CP4.rev3",
+   "chapter": "17",
+   "section": "17.8",
+   "source": "flashcard:Calcule : le rapport \\(p_A / p_B\\)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Logits **z_A = 2** et **z_B = −1**. Rapport **p_A / p_B** après la softmax (2 décimales) ?",
+   "answer": "float(np.exp(2 - (-1)))",
+   "mistakes": {
+    "tu as donné l'écart des logits ; le rapport vaut e à cette puissance": 3,
+    "tu as fait le rapport des logits eux-mêmes": -2
+   }
+  },
+  {
+   "id": "CP4.rev4",
+   "chapter": "18",
+   "section": "18.7",
+   "source": "flashcard:Calcule : \\(a_i = 0{,}5\\), \\(\\delta_j = -2\\)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Le neurone i sort **a_i = 0,8**, le neurone j a le delta **δ_j = 0,5**, η = 0,1, le poids **w_ij vaut 1**. Sa valeur après la mise à jour (2 décimales) ?",
+   "answer": "1 - 0.1 * 0.8 * 0.5",
+   "mistakes": {
+    "tu as monté : la mise à jour soustrait η × gradient": "1 + 0.1 * 0.8 * 0.5",
+    "tu as oublié a_i : le gradient du poids est a_i δ_j": "1 - 0.1 * 0.5"
+   }
+  },
+  {
+   "id": "CP4.rev5",
+   "chapter": "18",
+   "section": "18.8",
+   "source": "flashcard:Calcule : un neurone caché, sans activation, relié par les poids 2 et −1",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un neurone caché, sans activation, est relié par les poids **3 et −2** à deux neurones de deltas **0,4 et 0,5**. Son delta (2 décimales) ?",
+   "answer": "3 * 0.4 + (-2) * 0.5",
+   "mistakes": {
+    "tu n'as gardé qu'un chemin ; le delta additionne tous les chemins": 1.2,
+    "tu as additionné les deltas sans les pondérer par les poids": 0.9
+   }
+  },
+  {
+   "id": "CP4.rev6",
+   "chapter": "18",
+   "section": "18.10",
+   "source": "flashcard:Calcule : un neurone sigmoïde de pré-activation \\(z = 0\\)",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Un neurone **sigmoïde** de pré-activation **z = 0** reçoit une somme pondérée de deltas égale à **1,2**. Son delta (2 décimales) ?",
+   "answer": "0.25 * 1.2",
+   "mistakes": {
+    "tu as oublié de multiplier par la dérivée de l'activation, σ′(0) = 1/4": 1.2,
+    "tu as multiplié par σ(0) = 0,5 au lieu de σ′(0) = 0,25": 0.6
+   }
+  },
+  {
+   "id": "CP4.rev7",
+   "chapter": "19",
+   "section": "19.5.1",
+   "source": "flashcard:Calcule : un gradient constant de 2 et un momentum",
+   "kind": "value",
+   "decimals": 1,
+   "question": "Un gradient constant de **3** et un momentum **μ = 0,9** (convention de PyTorch). Vers quoi tend la vitesse b (1 décimale) ?",
+   "answer": "3 / (1 - 0.9)",
+   "mistakes": {
+    "tu as multiplié par μ au lieu de diviser par 1 − μ": 2.7,
+    "tu as divisé par μ au lieu de 1 − μ": "3 / 0.9"
+   }
+  },
+  {
+   "id": "CP4.rev8",
+   "chapter": "20",
+   "section": "20.4.4",
+   "source": "flashcard:Calcule : une feature vaut 2, 2, 6, 6 dans un mini-batch",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Une feature vaut **1, 1, 5, 5** dans un mini-batch. Sorties de sa batchnorm avec **γ = 2** et **β = 0** (ε négligé), sous forme de liste (2 décimales) ?",
+   "answer": "[-2, -2, 2, 2]",
+   "mistakes": {
+    "tu as oublié d'appliquer γ après la normalisation": [
+     -1,
+     -1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "CP4.rev9",
+   "chapter": "19",
+   "section": "19.7",
+   "source": "flashcard:Recruteur : « Adam avec <code>weight_decay</code> ou AdamW ? »",
+   "kind": "self",
+   "question": "Un recruteur : « Adam avec `weight_decay`, ou AdamW ? »",
+   "answer": "AdamW. Adam traite λw comme un morceau du gradient, puis le divise par la racine de v : les poids aux grands gradients sont moins régularisés. AdamW rétrécit les poids à part, w ← w(1 − ηλ), la même régularisation pour tous."
+  },
+  {
+   "id": "CP4.rev10",
+   "chapter": "20",
+   "section": "20.11",
+   "source": "flashcard:Recruteur : « pourquoi les connexions résiduelles ? »",
+   "kind": "self",
+   "question": "Un recruteur : « pourquoi les connexions résiduelles ? »",
+   "answer": "y = F(x) + x, donc ∂y/∂x = I + ∂F/∂x : le gradient garde une voie directe vers les premières couches, même quand F l'atténue. On entraîne ainsi des réseaux de dizaines ou de centaines de couches."
+  },
+  {
+   "id": "CP4.rev11",
+   "chapter": "13",
+   "section": "13.5.1",
+   "source": "rappel:16.R2",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Un arbre de décision binaire de **profondeur 3** (au plus). Combien de régions (de feuilles), au maximum ?",
+   "answer": "2 ** 3",
+   "mistakes": {
+    "tu as multiplié 2 par la profondeur ; chaque niveau double le nombre de feuilles": 6,
+    "tu as élevé la profondeur au carré ; c'est 2 puissance la profondeur": 9
+   }
+  },
+  {
+   "id": "CP4.rev12",
+   "chapter": "14",
+   "section": "14.5",
+   "source": "rappel:17.R2",
+   "kind": "value",
+   "decimals": 2,
+   "question": "Une forêt de 4 arbres. Dans la feuille où tombe un exemple, la part de la classe 1 vaut **1,0 ; 0,6 ; 0,8 ; 0,2** selon l'arbre. Probabilité de la classe 1 rendue par `predict_proba` (2 décimales) ?",
+   "answer": "(1.0 + 0.6 + 0.8 + 0.2) / 4",
+   "mistakes": {
+    "c'est un vote dur (3 arbres sur 4 prédisent 1) ; scikit-learn moyenne les probabilités": 0.75
+   }
+  },
+  {
+   "id": "CP4.rev13",
+   "chapter": "12",
+   "section": "12.5.2",
+   "source": "rappel:19.R3",
+   "kind": "value",
+   "decimals": 2,
+   "question": "À l'entraînement, une feature a une moyenne de **50** et un écart-type de **10**. Une nouvelle valeur vaut **35**. Sa valeur standardisée (2 décimales) ?",
+   "answer": "(35 - 50) / 10",
+   "mistakes": {
+    "tu as divisé par la variance (100) au lieu de l'écart-type": "(35 - 50) / 100",
+    "tu as un signe de travers : 35 est sous la moyenne": 1.5
+   }
+  },
+  {
+   "id": "CP4.rev14",
+   "chapter": "15",
+   "section": "15.9.3",
+   "source": "rappel:18.R2",
+   "kind": "value",
+   "decimals": 0,
+   "question": "Une recherche en grille sur **3 learning rates × 3 tailles de couche**, `cv=4`, `refit=True`. Combien d'entraînements ?",
+   "answer": "3 * 3 * 4 + 1",
+   "mistakes": {
+    "tu as oublié le réentraînement final (refit=True)": 36
+   }
+  },
+  {
+   "id": "CP4.rev15",
+   "chapter": "14",
+   "section": "14.4",
+   "source": "flashcard:Calcule : un bootstrap de 2 tirages avec remise parmi 2 exemples",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Un bootstrap de **3 tirages avec remise** parmi **3 exemples**. Probabilité qu'un exemple donné ne soit **jamais** tiré (3 décimales) ?",
+   "answer": "(2 / 3) ** 3",
+   "mistakes": {
+    "c'est la limite e⁻¹ pour un grand n ; ici n = 3": "float(np.exp(-1))",
+    "c'est la probabilité d'être tiré au moins une fois": "1 - (2 / 3) ** 3"
+   }
+  },
+  {
+   "id": "CP4.rev16",
+   "chapter": "8",
+   "section": "8.6",
+   "source": "flashcard:Erreur type d'une accuracy mesurée sur \\(n\\) exemples ?",
+   "kind": "value",
+   "decimals": 3,
+   "question": "Une accuracy de **0,9** mesurée sur **400 exemples** de test. Son **erreur type** (3 décimales) ?",
+   "answer": "float(np.sqrt(0.9 * 0.1 / 400))",
+   "mistakes": {
+    "tu as oublié la racine carrée : c'est la variance": "0.9 * 0.1 / 400",
+    "tu as oublié de diviser par n : l'incertitude baisse avec le nombre d'exemples": "float(np.sqrt(0.9 * 0.1))"
+   }
+  },
+  {
+   "id": "CP4.rev17",
+   "chapter": "6",
+   "section": "6.9",
+   "source": "rappel:25.R3",
+   "kind": "value",
+   "decimals": 3,
+   "question": "P = (0,5 ; 0,5) et Q = (0,75 ; 0,25). Donne la **divergence KL(P ‖ Q)** en bits (3 décimales).",
+   "answer": "float(0.5 * np.log2(0.5 / 0.75) + 0.5 * np.log2(0.5 / 0.25))",
+   "mistakes": {
+    "tu as calculé KL(Q ‖ P) : la divergence n'est pas symétrique": "float(0.75 * np.log2(0.75 / 0.5) + 0.25 * np.log2(0.25 / 0.5))",
+    "tu as compté en nats ; l'énoncé demande des bits": "float(0.5 * np.log(0.5 / 0.75) + 0.5 * np.log(0.5 / 0.25))"
+   }
+  },
+  {
+   "id": "CP4.rev18",
+   "chapter": "15",
+   "section": "15.4.2",
+   "source": "rappel:16.R1",
+   "kind": "self",
+   "question": "Que contient un estimateur de scikit-learn après `fit()`, et à quoi reconnais-tu ce qu'il a appris ?",
+   "answer": "Ce qu'il a appris des données, rangé dans des attributs qui finissent par un tiret bas (`coef_`, `classes_`, `mean_`) ; ses hyperparamètres, eux, n'ont pas bougé depuis le constructeur. `fit` rend `self`."
+  },
+  {
+   "id": "CP4.rev19",
+   "chapter": "10",
+   "section": "10.3.3",
+   "source": "rappel:17.R3",
+   "kind": "self",
+   "question": "Pourquoi un perceptron **à seuil** ne s'entraîne-t-il pas par descente de gradient ?",
+   "answer": "La marche a une dérivée **nulle partout** (et indéfinie au seuil) : aucun gradient ne dit dans quel sens corriger les poids. D'où les activations dérivables (sigmoïde, ReLU) des neurones modernes."
+  },
+  {
+   "id": "CP4.rev20",
+   "chapter": "13",
+   "section": "13.5.3",
+   "source": "rappel:20.R3",
+   "kind": "self",
+   "question": "Ton arbre fait 100 % en entraînement et 78 % en validation. Deux hyperparamètres pour le freiner, et leur équivalent pour un réseau de neurones ?",
+   "answer": "Overfitting : limiter `max_depth` ou relever `min_samples_leaf` (ou élaguer avec `ccp_alpha`). Pour un réseau : réduire la capacité, ajouter du weight decay, du dropout, de l'augmentation, ou l'early stopping."
+  }
+ ]
+}

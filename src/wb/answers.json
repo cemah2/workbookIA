@@ -65463,6 +65463,241 @@
       "sign": 1,
       "source": "checkpoints/partie_2/03_examen_solutions.ipynb"
     },
+    "CP2.rev1": {
+      "hash": "597384c6127f2e1fe3cf066ffcbece9d3e086611ce57769a560c40824f126f62",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "277d74e96b276935754ee76c0dcfc1b5b7678776599565d807e157038795f535": "c'est le nombre de modèles d'un un-contre-tous, pas d'un un-contre-un",
+        "3f38b9137528241f520b7a42b4221eb8dfbc67c20c0ef0275df74a0ca2fe3b4e": "tu as compté chaque duel deux fois (A contre B, puis B contre A) ; divise par 2"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev2": {
+      "alt_coarse": [
+        "9aceda4859b4c5ddff9f966fe68634c37aa02dbce2a51a5012b69f5bd64f9eeb"
+      ],
+      "decimals": 2,
+      "hash": "fcf62a09b1aed00062641246cebd0b21e3ef39ef94eb270994700d599adb9d4b",
+      "hash_coarse": "fefc623c29245087c22ccbff4b9a3035a48f2028f33d462b2d2e080569b08780",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "49e12acd46384d16c8270c66fb91b00905bb0e05c278924ae2f317c6d9612b0e": "tu as inversé a et b : un point plus proche de son cluster que du voisin a une silhouette positive",
+        "71f850baeb4ab0406e974f739300397318ed11068eaf2131e336aefc7f235e74": "tu as divisé par a ; la silhouette divise par le plus grand des deux, max(a, b)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev3": {
+      "hash": "e396916579e540e4a77bc80cf97124a79372133e8553232fe4022292fe34759b",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "7d606bf97b6b8eee90b68d241fcdb29f3bf1b534c5c01b13a92be5a678daab04": "tu as arrondi vers le bas : le dernier mini-batch, incomplet, donne aussi une mise à jour"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev4": {
+      "decimals": 0,
+      "element_hashes": [
+        "ecd8cfa801891b0680d792f989d52d44dda50188b2831167e56606cc93ceeb2b",
+        "31e6e50ca845f35efcb3c8fb874e47d574819d8c1e21e8c73bc8a652d540f533"
+      ],
+      "hash": "b64fde3c45fbc19fd02689f0d72265abd136118fc126a74dce1eda7774ccb940",
+      "integer": true,
+      "kind": "array",
+      "mistakes": {
+        "94dc1df4a60de378a0e5168ecefd239dc44cedfe787d752cc8c370151efd7c54": "tu gardes les poids de la dernière epoch ; l'early stopping recharge ceux du meilleur score de validation",
+        "bad05ff24d3bec7c97586124db99db59890d64a0f8d2d9f8c6373eff59a90746": "c'est une patience de 1 : avec 2, on tolère deux epochs sans amélioration avant d'arrêter"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev5": {
+      "decimals": 2,
+      "hash": "6ded2d473d695cd7c8e211ae6569a7ae0fa61f63d0b4cc95d1a518dba142e031",
+      "hash_coarse": "c789be40d40f179d183a9d0661d8dced4cd22dabb520a46ceb6942af98db360a",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "5eac52be958bef60c76842554911ca62e5eaf5e5227f4c6844b62fa2115bfb6f": "c'est le poids sans pénalité, Σxy / Σx² ; Ridge ajoute λ au dénominateur",
+        "eef13c34b73bb4d50e4479d6bdbda61cdc7c8a4d105f98cf1b3423ae9f4d67e0": "tu as soustrait λ au lieu de l'ajouter : la pénalité rétrécit le poids"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev6": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "ff18cfae40795f14e0979aab6512256a988065bab1f43dc0213a1e6980df9eef"
+        ],
+        [
+          "1580f9df4ccf7048b9d0cc42d777ceb77751f399f94a86000c6d9c22bc75e685"
+        ]
+      ],
+      "element_hashes": [
+        "b708480091d11164c91c6f07b612507e52c28c26a215e3d43373a8f05a0b2ade",
+        "cf49626c566ac09b5f6dd9c31330f580951e7d78cc20f107206b1e10aa8fa263"
+      ],
+      "hash": "33131e40ae8e1ad59b027113d6f4235629c69715e33a5eddde0cccd677e3088b",
+      "kind": "array",
+      "mistakes": {
+        "b62a946c71598bc90db2c23a4e2e25bc83c6500120064c4338f5c2a4a886f55d": "tu as divisé la variance par n − 1 ; ici on moyenne sur les modèles (division par n)",
+        "bf14abe6e1e5e343e604fb3d306bf216696e1325a6da6cf2ced5edcbe0c3eb8c": "tu as donné le biais, pas son carré"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev7": {
+      "decimals": 0,
+      "element_hashes": [
+        "fc084521c4e54969cc1bb880e590db0888c9c3b6a999f378db6f99fcc54a7662",
+        "dc7001b86049e5c0ba3d9f7645b46ea40ee5bfa1f74b24b3d6fb41181c1e3ea4",
+        "792e40e620f4b4a723c8a17718c65ff399f0fe6a19f5f34d015f871493cccd6a"
+      ],
+      "hash": "28992d3be9cf2aeb40bd6ca5a581c5709f90e6088adc4f9775be013df59b5d6a",
+      "integer": true,
+      "kind": "array",
+      "mistakes": {
+        "d5eb5fa6e235bbf68577d607a757b55f00a9b8d59b2b0faaf96f0178de21d6d7": "tu as oublié le label : la correction ajoute η y x, et y vaut −1",
+        "fa047112706aec970151d1db1502855396b18540bb571c46bafa94486f53fa91": "z = 0 compte comme une erreur (y z ≤ 0) : la règle corrige les poids"
+      },
+      "shape": [
+        3
+      ],
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev8": {
+      "decimals": 2,
+      "hash": "77fc4e90549f04ce8abce6bbcc9d819e4b098240c3adc292bb4ee0815234b4e7",
+      "hash_coarse": "a1f61d81846a53079f6bc2eb021b1b372e51a3ea37963f02a0c2839fd85fdb66",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1c20d339e569cb4abfd5df0b5aa05d7f609d2ddfb3cdb7b499aaa3ee661edd97": "tu as oublié qu'en explorant, l'agent tombe aussi sur le meilleur bras (ε / 5)",
+        "c4b4b4f98e6f3e7236418b700fd4a3927791209723a5aeda1a2fca9f8d383e82": "c'est la probabilité de jouer un bras précis pendant l'exploration seule"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev11": {
+      "decimals": 3,
+      "hash": "0fe3060bd73c2565752a3b9af284f63e8a24784956cde515df0bd9ea314282ec",
+      "hash_coarse": "9f817de6598fdfbd109f701ccbd0373cc8dbc2550c91c2e6143f3156d1fb33ce",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "3d23100749cb2d2c0990a30e60b7f0624b6518de8520771c5c3a94b7375e91c3": "c'est l'entropie d'un cluster moitié-moitié ; ici les proportions sont 3/4 et 1/4",
+        "b249ef226f75ed72c6bcb8872c8b4b7ef4e9c043d6933d4d309bba90c60fb8b2": "tu as compté en nats (logarithme népérien) ; l'énoncé demande des bits"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev12": {
+      "decimals": 3,
+      "hash": "555af16790ccde0cb2c83d12a7879a8234a3ce47ebace4e5958b05a3c13a5851",
+      "hash_coarse": "4bd4fd555faa5c4fccf3a6a81b103d42467ee8ccfa61d37440d7759571bd697a",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "30dd50e651c03f6c57b4b8bb0b10ee038797c2021f35e92c658c08b12b668e89": "tu as oublié de diviser par l'évidence P(observation)",
+        "fe4c14445571b125da1534fa4bbab8061d151c18c3f7e07c07ae6abf9704f733": "tu as donné la vraisemblance P(observation | H), pas le posterior"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev13": {
+      "hash": "2c10538d46a491d3edf30e7fc63b9235279b6e84a0e13d284d6222be1fa34f59",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "b918eee9f39fc87d9c0c0dc95468d1056e057f9860242d1c36c6033dd822b31c": "tu as ajouté 2 a · b au lieu de le soustraire",
+        "ff9f78481f32fdc993cca095ee868e903d46ce8f0eb7c978fe0ebb78cf3825f4": "tu as oublié le facteur 2 devant a · b"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev14": {
+      "decimals": 2,
+      "hash": "ff90871006af9ea7510042eeec94bb27e8b69668fd0218729faeeddebeef907d",
+      "hash_coarse": "9ec07dcdff874b5fc554aa627439898cfa78f525537813cc3083d4d807fd3a0d",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "01f5b4d9fee1c2af4330f737eb22d23254cc0b3807750ca223842d9b2e85ccdf": "tu as monté au lieu de descendre : le pas va contre le gradient",
+        "d09997ebeb7c59c6ea1ee66c534356323a7d1fd8d41000e874e98f2fac8b371f": "tu as oublié le facteur 2 de la dérivée de (x − 1)²"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev15": {
+      "alt_coarse": [
+        "5dfc0427c157f084f3b31125b2c819030f6485f24373e47b28422c28320b86a2"
+      ],
+      "decimals": 2,
+      "hash": "a3fcad50715ce02eae016222da3ac1bfee8c1b822bdb014319f0b1b72d176ca0",
+      "hash_coarse": "82dbf9767657120eaca9bfd65b922c048919fa12a7aaf8ccff5fb66795cefdcc",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1487e963390d0917c81bd07445083e8b5884599c41968e0844de9b3e38ef76ef": "c'est la precision, TP / (TP + FP)",
+        "b96a7937a74e3a3279c8f3ed43b14ec85dbca628dd158eb6b6cc48416d7f57cf": "c'est le recall, TP / (TP + FN)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev16": {
+      "decimals": 3,
+      "hash": "4baedaba63f02baaa1ea475e51cdd65b415d0d0a39381c3948a9a637095ae65f",
+      "hash_coarse": "fb6d4313b36c9dc390b386a0a80a1b9e393d3678fa283fa8e78e346c26ec417d",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "34bd87bb7d8f80911edc498640cf3a38d0c8e4cfd2e29731069b85c0f58769f4": "tu as donné la probabilité ; la cross-entropy est −ln de cette probabilité",
+        "5a5d74ada1a367c149a544545f2979a86ddf749c53ce46acb7dea23fe97fc788": "tu as compté en bits (log₂) ; une loss de PyTorch se compte en nats (ln)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev17": {
+      "decimals": 0,
+      "element_hashes": [
+        "a1e0be1017b274fafc0bf20b3eec8e2c6da18d0fe1bd82eb9cc43eaead0ded7e",
+        "ab0e9c67779bd2a8dc6bceae92f7332b0b3e062068d9281fc728aabbb1c28a9d"
+      ],
+      "hash": "10fc940c6cb8d5f8670e4449ba49a7e840c9f05cb4db59efac7a6b882dba4653",
+      "integer": true,
+      "kind": "array",
+      "mistakes": {
+        "43c68054b7d6ed804f17f06233364208de72ae5cc798c80148e2bcb38aede589": "tu as inversé : les lignes viennent de A, les colonnes de B",
+        "f7eacc93c077783795d960911f42d0c0b9523dfeb1e9a66df747dc7366161825": "les dimensions intérieures (4 et 4) disparaissent dans le produit"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
+    "CP2.rev18": {
+      "decimals": 3,
+      "hash": "dab68357b109fdd9b52a06aaba08c62b129ecd6525bc800551c2abd69a6fcd03",
+      "hash_coarse": "0af46b553612264476b66549898dc7cafeb8a9e596ce451f4405401b50ac9ddb",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "53d6cad22cce03e4ed84a3ff59022b7c2e0a5e222543a417eb12050af8fb4a93": "tu as oublié de normaliser par P(pile)",
+        "b1960199b75261d161547278ee57df78fdaf4d1135f1ecb04be6852c406137a9": "tu as utilisé P(face) = 0,9 alors que le lancer a donné pile (0,1)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_2/06_revision_solutions.ipynb"
+    },
     "CP3.1a": {
       "hash": "b3cafd16dec7e905705ef7bf48034b479efecb7f69e7a67ecb4878b224ed9cc8",
       "kind": "str",
@@ -66427,6 +66662,234 @@
       "sign": 1,
       "source": "checkpoints/partie_3/03_examen_solutions.ipynb"
     },
+    "CP3.rev1": {
+      "alt_coarse": [
+        "f266d4b179026f450adacc9b3861de33642afdb8571a7d57ed26c48f3ff1b52e"
+      ],
+      "decimals": 2,
+      "hash": "13479ce67feffc057eaf0f525c71ea5e49500449fc63e391122a97dcbf4f077e",
+      "hash_coarse": "7da13ea58a59d6493c11f5257947426057ee02507e9a9e737448fc9041bd4589",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "42cb1f879cf287b383230b423242b780dbea69035c8f8b1ec766b41ad23c6ae9": "tu as recalculé le minimum et le maximum avec la nouvelle valeur : la transformation reste celle de l'entraînement, et sortir de [0, 1] est normal"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev2": {
+      "decimals": 2,
+      "hash": "94ca78e168f6728cca5b054285b359b71c872084b76263c69f47c7e8afa25e3c",
+      "hash_coarse": "06e39da808a781d2e9a355b9053ab5331e9a07330fd2be4f84f983726fa21e33",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "ad50f1995c9825e994791a60738db400205b3284760a0dd5ae9729b720b72e6e": "tu n'as gardé que la première composante",
+        "b6fc37377c7dd507779f9ea2062e1a50aefed7f7f988e4d8d670c4f9dd2f1739": "tu as divisé par la somme des composantes gardées au lieu de la variance totale"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev3": {
+      "decimals": 3,
+      "hash": "ec1cbcd35c0590e64d8f0abe91df8ed59dd17f82f6af9fd42cd6ebc1749a8dcf",
+      "hash_coarse": "733038d04ed3546949b73eb1a3106a88b3545b6696a94bfe3263e2a129ae466d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "4c7b2603502254d95ad5153890cbfb5e08bf1abaef7ae455aaa30526ee37a0ab": "tu as oublié le biais b dans le score",
+        "cc421187f315e39adcc0214c6fe28b8d5cc77810f9fe9992bf175dc2574df185": "tu as donné le score z, pas la probabilité σ(z)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev4": {
+      "decimals": 2,
+      "hash": "2a4e00f49342fd99b9aa5a1362f99ee71d8cab703ee1e75b7aec79390697a740",
+      "hash_coarse": "06ffa8722468ebaa3a8adc88fca52c058b6bd3211f6d4da9f49577175835063b",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "6decbe792fb3ff21c830d6b5e4032696d30fa610f3b9b75bd75255efab9672b4": "tu as oublié de diviser par la norme de w (ici 10)",
+        "9577374e017e28d0194764ea284f7a4f812dc7503d6834eb1505af8e27710094": "tu as oublié le biais b"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev5": {
+      "decimals": 2,
+      "hash": "7756e12e4e241282bc0b6f6600c266d2b1e30d6dc13b47c8c41145d2bfe87b47",
+      "hash_coarse": "d2c513925c83629e81a7465d75174aec64bdcef5abebf4eb30c58dac83ba1d18",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "3fb88e5ab9f305414aadb4700d0b651725ec01cbff1b57698cc838d4c62a5b62": "tu as additionné les impuretés des enfants sans les pondérer par leur taille",
+        "d6123baba543b34ae732d98fd28de9830184f7d7bd4b1f548e606dccfb7294e6": "tu as donné l'impureté pondérée des enfants, pas la baisse d'impureté"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev6": {
+      "decimals": 3,
+      "hash": "7d68355b9ea7494df40d6d5b1f6c4347e567736ca80c1eb3d7037359b6590254",
+      "hash_coarse": "8113c97346c31a5ec057c21ac6a6390982daaa6dd648bfbeca462a1610a0b095",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "47dfc4d5df309fe359ecfdc2b9bd80cb7c45fe06acb2a35eed54ae0cda25674c": "tu n'as compté qu'une façon d'avoir deux bons votants ; il y en a trois",
+        "a89ff9ce0ab28b802a21ad24e8794bcd4440a7df767939d9fb4849781832e3b9": "tu as oublié les cas où deux votants sur trois ont raison"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev7": {
+      "decimals": 3,
+      "hash": "a15d668c489caf675afa4c0a9c3ef6ee4ca6273a7666eec2655a016194e84664",
+      "hash_coarse": "198e09f3e5869dcf976e30d73cad79665df757facca834f1a9479d3302beb8dc",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "75400bb82fd504c06db6a4a8ebd31835cc2be1ced7519eb4e4196b35b9d8dcc4": "tu as oublié la corrélation : la variance ne descend jamais sous ρ",
+        "c392eae02bb7e9f50e6e37b613546142b22d3ef08b37a73e15779907c6b1f96d": "tu n'as gardé que le plancher ρ ; le terme (1 − ρ) / M compte encore"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev8": {
+      "hash": "650ff692a4694d595760efebf967247bfd1ac7e21658489da7e9d3e46b7fcc28",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "5c40cd64a44d5ef37b8c472123c31516ffb193766fcb66ac0b9513772361f3be": "tu as additionné les tailles de la grille au lieu de les multiplier",
+        "b178d85479b9e36fa57b19336cd58b3217b96d96dbff6b43017f05598c3b6280": "tu as oublié le réentraînement final sur toutes les données (refit=True)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev11": {
+      "decimals": 3,
+      "hash": "7512d72e8496d9d813ea1e8baa1467f539a31115315e32d47d43247925ce733c",
+      "hash_coarse": "29c8c1baa932a7458d697acbb56e7eb40055c67546beb5ef7e694cc63ca0be38",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "68761b6ff68c239913fe276d037e04db2bb895fd6f3ca48dc8c51b91aa58c038": "tu as fait la moyenne de 0,5 et 0 comme si les deux pesaient autant",
+        "9f3c2ca95b1fdfb6c5ffeff9e6e9e39b8cd562518111785bdee8d46ebe8f4b9b": "tu as divisé par 9 ; après le 10ᵉ tirage, n vaut 10"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev13": {
+      "decimals": 2,
+      "hash": "3eab227d2ba47b3b9b240e4647f7a8163621bec9cc36276d3ffe8eab950983ba",
+      "hash_coarse": "fecb9ea2defde74395587a08638efa756d052cb2dfe8c19e8f915bfa70a2c051",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "9bea58fbd84a11307cf391014082755458dc13f68555e25695d41019a5ad1d29": "tu as un signe de travers : 2 × 0 − x₂ + 3 = 0 donne x₂ = 3"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev14": {
+      "decimals": 3,
+      "hash": "3e3597c1202c9308073a5913cd33c5ee41d94c422187aed5e817669575ac4529",
+      "hash_coarse": "ec75b991b8c717048e9b6606132d6f838653a2711454cb29ab8203e8e5f2702b",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "402501c829a85d8ad5adfa6a53a2a45ed08b58abcfc3eadfbec1d91919192456": "tu as donné le nombre de valeurs, pas son logarithme",
+        "f6d3e3c88c3b190855790eb9c30fcc632623c18bd376f10fc1d0150664614469": "tu as compté en nats (ln 8)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev16": {
+      "decimals": 0,
+      "element_hashes": [
+        "2d653498b80a4de1570263faad31b3f7956b265b33e81c888b2b4dc0dee97748",
+        "7258cbdb2f5654189c033ce19416906fe2727201ba291b871ece56a124aaa639"
+      ],
+      "hash": "c58306347de33e643c2c533539f27784e8edf8181130c84aa30a2a6b63c242ec",
+      "integer": true,
+      "kind": "array",
+      "mistakes": {
+        "038621b2cdff00467d21b7e5cc1581f6c90003c360cb619a46cc2366c25d1c63": "tu as inversé les deux stratégies",
+        "187f0590473924d3987de3f1aea8c63e110a5c55d5df97fa32290941485d2834": "tu as compté chaque duel deux fois dans l'un-contre-un"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev17": {
+      "decimals": 0,
+      "element_hashes": [
+        "b78614c4ac549b55df54b2c1edeb4534d6b9d9a353c72cf5848227fe3d58afb9",
+        "f5cc28a047ef90772d1c360bb7778c1be9c1de900a5c89b665c905addae4de26"
+      ],
+      "hash": "8b99acaf32f7236a96887b70bf6228a9d3fdd75ddd3a7256c1b57a295cc25748",
+      "integer": true,
+      "kind": "array",
+      "mistakes": {
+        "1b5a12642cbf37e227528d93545ce4c87c376ec585a2a64e9f8762b0d9d281df": "chaque tour entraîne un modèle neuf : il y en a autant que de folds",
+        "873f81bac6323bcfb2184ce48ec7d1af2e8d0515c2629ce9e2470e0d920d70eb": "24 est la taille du fold de validation ; chaque modèle s'entraîne sur les quatre autres"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev18": {
+      "decimals": 3,
+      "hash": "cdbcab55ea72e3e4f8fe096d5b59a7a137d2a3da1bade1631d6291e021817b62",
+      "hash_coarse": "0fbb7d15c5c31deedfd7ddbb0e664592db720043764d76435b13115173be5171",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1e7b923e1e35c8e00eba1b5f55ac72f936cfcb7fc05f5e2d039c5c2b6f023dec": "c'est la MSE (somme des carrés des résidus divisée par n)",
+        "373e9c5240048f38a26522103a9e28917d10e9ce80e798c43969bb55c2e79fa4": "tu as divisé la somme des carrés des résidus par n avant de la comparer à la somme totale"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev19": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "55451aa4ccd5031ed665f5eb9d21e1c0957b8097e4774debc0918baa5d3b7bf4"
+        ],
+        [
+          "8b442ae664c374d20a17eb8241ee7ac3aed71ddba32d124e5959401f6caec107"
+        ]
+      ],
+      "element_hashes": [
+        "dd476b2fcae51d118507a1fdc4725622823dedfc6e75fa93afae162b067bf957",
+        "0a4d236e25b2bbd1141e7224b02bbdac1186dd649b60d50d857b0835b24ce35f"
+      ],
+      "hash": "534e886ba63b4321e7acf1520e0d866411233a2eafe3e74f94a6a0d065a1b90c",
+      "kind": "array",
+      "mistakes": {
+        "a0745348e6515c248af3d57233e0902ff8320b9184d941db1d60bc849f6590c9": "tu n'as pas déplacé les centres : après l'affectation, chacun va à la moyenne de ses points",
+        "e31f81544817f81d996f6354f01780ac61f3c918db838ed61ed6eb209d0fd5e9": "tu as fait deux tours : la question n'en demande qu'un"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
+    "CP3.rev20": {
+      "decimals": 2,
+      "hash": "9d72a17831d21e636363f2004cc4ed107e7670adbfba0abe37e804ffcb9a09ff",
+      "hash_coarse": "6173f15977290f476ece40ddca469f659d64864993eee5ed9b6cd29dd01f1877",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "4d933689ea86f53e8dd3e6108aefa158415c7e5d6d2e51ba82362003fdd8c08d": "tu as additionné les récompenses moyennes obtenues ; le regret additionne l'écart au meilleur bras"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_3/06_revision_solutions.ipynb"
+    },
     "CP4.1a": {
       "hash": "6e9d1112fef563cb7d7eb66500640a5b63f30d845e2339b5641ca8341a86c98f",
       "kind": "int",
@@ -67324,6 +67787,214 @@
       },
       "source": "checkpoints/partie_4/03_examen_solutions.ipynb"
     },
+    "CP4.rev1": {
+      "hash": "f42597fa424b8194383da720da728c1af9158d0c71b937fc0a8f48c37de9c6a5",
+      "kind": "int",
+      "magnitude": 4,
+      "mistakes": {
+        "5afcee9e1283f2a26c032145b7c57ec86ead617852bd33baf9bb1452733f7226": "tu as oublié les biais (un par neurone)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev2": {
+      "decimals": 2,
+      "hash": "4d583bf131bb52977cb75583c5031e9bac2dc54990dacaabf2debc3c679d5924",
+      "hash_coarse": "0c2008b0aba607b8f6f425e3c8e96d261b4ffc0f32a09ef3b8f68a965708ee32",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "7fc6c58bc21c5e543721a6298b8bb3dda36450d28c8d098a6265183c1d72e23a": "c'est l'initialisation de LeCun (1 / n_in) ; He double la variance pour ReLU",
+        "8392f50714c302fe38d79a3a418cb15a9d96853f8656dec38f45bf473d03cac8": "c'est la variance 2 / n_in, pas l'écart-type"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev3": {
+      "decimals": 2,
+      "hash": "7159cdb2ef1ad37d7dafd8a399ec7f9667922cb46001031ff7998d933c8c5860",
+      "hash_coarse": "c16df56d60b7f1bc98ce20945dcdc3f16d7157926134aaeeba22a4c068f43a68",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "79ace59e19a90cb0e55b2d96fbd12822ac3c35a00d6bf3e94ba973f7a21fd8ed": "tu as fait le rapport des logits eux-mêmes",
+        "7ceeb728e10ff5659617a7406235b32d3482b0e928953320e054c5058f8a7fbb": "tu as donné l'écart des logits ; le rapport vaut e à cette puissance"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev4": {
+      "decimals": 2,
+      "hash": "40971c0d685dfcb91001fd1eb97ddd8dba47b16116c60086b107f31a130d60f3",
+      "hash_coarse": "fa1d470c6864e16eec6ce0ce487a18f01f33c28d8d87cf0937887a21f696fad1",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1a9dcb1b8f530d5377c41451857a3f1ae986ef7d0c9a2dd69f8be57109a3637a": "tu as monté : la mise à jour soustrait η × gradient",
+        "9cf430284eae1c7d5abb661e9209b4801c2cfb98494e5dfaf643a8e23d13e95a": "tu as oublié a_i : le gradient du poids est a_i δ_j"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev5": {
+      "decimals": 2,
+      "hash": "c5c83613db1af0167f58b4a5261b73d4ef3aa2d49b9f143d90527d0442ebc8e0",
+      "hash_coarse": "95a629063e3ede350750db7e46c4d65ad632b4de4efa05b7a505f68218e7bd18",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "878b404caf821c55e8807f8429ed81ff0e1febc8abd3b81e1073d48d5b2140a4": "tu n'as gardé qu'un chemin ; le delta additionne tous les chemins",
+        "d17c5b30476ae17917b6178861c61a8c206da7ed757d96715f8c6e63eac3f0a8": "tu as additionné les deltas sans les pondérer par les poids"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev6": {
+      "decimals": 2,
+      "hash": "5ea7a26429c5e4956ee0a71a46c6a204003027bf85ee74c0260988bd9060a352",
+      "hash_coarse": "5f9265b01dc5e99ff10375c8da65154a47fa06df56cbddced0f6a8d4b752a43e",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "777afa671a0ee770cdce262e37c842ba9b36e30aa2ff6bce96614c1d1c08dc05": "tu as oublié de multiplier par la dérivée de l'activation, σ′(0) = 1/4",
+        "c9e49c56c98cdab5cd6634c3c211fce3be9712e61760429af696f599fc699d9a": "tu as multiplié par σ(0) = 0,5 au lieu de σ′(0) = 0,25"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev7": {
+      "decimals": 1,
+      "hash": "ba1f7758a6a33138b3ab8862fd5b6111ff0636f5fed36751545353ce3c26ff9d",
+      "hash_coarse": "495ec7ac1ccda79434e2e0667a194e31bb093ca2f6fd1c99b2b16605be5703c9",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "7e7039f1da4714629aaf8fd46edefd58f0097b4651ba651595b83ea8d59c457f": "tu as divisé par μ au lieu de 1 − μ",
+        "f9c6fbff9fd80dc6609353f114d51a8eaaff19895ef4939982fda31f031be5c3": "tu as multiplié par μ au lieu de diviser par 1 − μ"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev8": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "2752aa0750f3b42a27694d60236250f057a399352c57c86f2dedfadcb9acec9a"
+        ],
+        [
+          "a5c83ffd8f39779f4a2e63c08986b3f69b6e93d7f488557f2d6e00bdeca0cd26"
+        ],
+        [
+          "584777be00303f9a52be38d555ec4e642328b67532c67846fb4437fdc5568dcf"
+        ],
+        [
+          "1130e40c61334181ce81deec12e5256d05f9b6a1afb0e4e1a30467e4d2777a39"
+        ]
+      ],
+      "element_hashes": [
+        "b8522a5ee2ccd2d0c7d326cb8002547003d7e0277bf16e959c21c82b6921fc25",
+        "6cdb2869abcbfed4bc317567132bf410280c1065be038e5fff8ce51ea54d6971",
+        "139e74c64f83f8b2d8af5d7ab0091433ae5a13ea137e197b72b998cd52e055b0",
+        "4a6d101634d2befce6e85f51b0079d4e6ed48ed585a8ede297b7263c62e54ef9"
+      ],
+      "hash": "92b32ae09826bb42874a06f650fe58535fb048f0866e08a0f297deac261231d3",
+      "kind": "array",
+      "mistakes": {
+        "d979f73248fa494fef1862fd9c3187e5ab00938bc345c1a07e2dd206ea3fe41c": "tu as oublié d'appliquer γ après la normalisation"
+      },
+      "shape": [
+        4
+      ],
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev11": {
+      "hash": "b64bf245bf68a676273a013701d80ba89801962569b3fa3aff5f738d2d89a9a5",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "0384fbe6c2cf84a17f885b7c776d846c94e1fe1ddb516d978f117da3ea2d8bd4": "tu as élevé la profondeur au carré ; c'est 2 puissance la profondeur",
+        "f20616049e78b3464b6545a3aca0e0c74b27e3f96d44e3f332967f1c3a535678": "tu as multiplié 2 par la profondeur ; chaque niveau double le nombre de feuilles"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev12": {
+      "decimals": 2,
+      "hash": "7c08e6e2a622730fbb66a55b71de27fee235c0e69539b83c0c5bde0094827fdc",
+      "hash_coarse": "86b80e6021cf5b1bcd6ed5b0299c742ec28eab2c0c4d862cf26064f87ff80284",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "e75880b18d2cf6a46c8d16569e3ed1fc30419473bc9f5128a03ad4be5131728d": "c'est un vote dur (3 arbres sur 4 prédisent 1) ; scikit-learn moyenne les probabilités"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev13": {
+      "decimals": 2,
+      "hash": "1b73d002436add2461d693a86a6d4b88ab217815353c650039fd3b2bf48a419d",
+      "hash_coarse": "e33592958eccc73a86937ab18d1f16dfb3ff6ed19cababf2eb91bb0899794f56",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "2fea3fe84faa34fab9a932e9b7280a34f84c1c79fca2289ce63f0596490795c5": "tu as un signe de travers : 35 est sous la moyenne",
+        "797b60b6e4af10a3832c5caa8c1c30cd79281eadbae365212899f4ccb1a74e02": "tu as divisé par la variance (100) au lieu de l'écart-type"
+      },
+      "sign": -1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev14": {
+      "hash": "9b99f2b18e1b33aa153cf6e2a7b0c6383bd310a64b5d8ef5531d3c552ce04e43",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "2337bb811fe26c17d78ea849c07a462f4a41d29a843a50de2dc8d3841d0be954": "tu as oublié le réentraînement final (refit=True)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev15": {
+      "decimals": 3,
+      "hash": "8890a032b4869f321e033f5070a25151a89f5c1033aaf1d23ec1c942beb739cd",
+      "hash_coarse": "166ce4c1033b1ea92c3c9e654713ddd9bd1e1ccc90d4c62a6c750885e2ca321e",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1220cc7feec50dfb5e73f5a56f36b0f323621cc7f3a04e921170b72b1bb53d38": "c'est la probabilité d'être tiré au moins une fois",
+        "7eea9dc5088364c077704723320d8e4512fa6ad5787b330ded325a43c89cfebe": "c'est la limite e⁻¹ pour un grand n ; ici n = 3"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev16": {
+      "decimals": 3,
+      "hash": "d37e626794450a144fbeefadb28fc014c413f37569819c3bbd008d22bce02369",
+      "hash_coarse": "70f538430291755dfd1903be84245f9a9bac5c37b0109aa7d9aa46ef9c4919ae",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "68b51fd61dbb66e7c3d53a764fc3762b2eb825d73ee0f503adf4a677cdda5bef": "tu as oublié la racine carrée : c'est la variance",
+        "8535bdb8d0b4a45fd7f344fdcd4a4a1d43b394f47a78bef5b35e4aad311bfa49": "tu as oublié de diviser par n : l'incertitude baisse avec le nombre d'exemples"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
+    "CP4.rev17": {
+      "alt_hashes": [
+        "cee5e9134acf54950f739348e0558342b5b50d551c276481ad5b71907a8d6988"
+      ],
+      "decimals": 3,
+      "hash": "0adf15168cbc183f7d64f27e4a8bea654e3463a478b5b7eb7199fe4a3fd4ef8d",
+      "hash_coarse": "ef35a7747375fdcd5bf781cfe1ea3e76d5f45eaae80453d4e9bab42084e647c6",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "222dd2efa547f23209074929c252d30197553f6336219e28377171d36d62ec71": "tu as calculé KL(Q ‖ P) : la divergence n'est pas symétrique",
+        "bc86cc1bf1045c5ccecded131deed88ded6e8a82a44f08b26ce5a700487cdedc": "tu as compté en nats ; l'énoncé demande des bits"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_4/06_revision_solutions.ipynb"
+    },
     "CP5.1a": {
       "hash": "1a56bc989a4aaa0bebfcd2d099b790475f57ca5181e82aa9653951d570cb4633",
       "kind": "str",
@@ -67943,6 +68614,222 @@
         4
       ],
       "source": "checkpoints/partie_5/03_examen_solutions.ipynb"
+    },
+    "CP5.rev1": {
+      "hash": "5c47d8d02b20cb086ba4507454e8dee78ade3ea08740f14cfdb5c05ed29033eb",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "36faa0ebd0549dc6781eaf6dd5e1ccb9c472720ddfbf64be75d13c50b6f20ad0": "tu as oublié le + 1 de la formule",
+        "58a6ec3e24ed4d8940268e52250faf574cb8fb94a97363cc8f026284e3baab8b": "tu as oublié le padding (2 de chaque côté)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev2": {
+      "hash": "8275b06689e0a90585db72fa9a88c247dc05259321433af047180680c0c0d624",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "12405a725f7a1026fd0f06b958e7e51b4ff73139cb891e16449c3a46be3bbde4": "tu as oublié les canaux d'entrée : chaque filtre a 8 × 5 × 5 poids",
+        "f4caa2391f1da65f29364728ed54e0b19d89b47e91d3c70ddd6e1151edd0d887": "tu as oublié les biais (un par filtre)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev3": {
+      "hash": "62c6fafe9cfe2f900975e192797ccf63cbbd2c9cecfed91965fab17dbbd3caef",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "2f9e6925dc1d24f020725dee73a5f35c8be47243a81fd53fc75ab20233c33ec6": "tu as additionné les tailles des noyaux ; chaque couche n'ajoute que (k − 1)",
+        "4e0dd33a783d578564d80e35b8b0da1f44668f60e9949d8f99ce2d41e79bba56": "tu as multiplié les tailles des noyaux"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev4": {
+      "decimals": 2,
+      "hash": "4024cfbbca442a34678eb6fe8058747d16cddbdb7cccf06dfd190974b26855e7",
+      "hash_coarse": "37fe6ea2bff6897677e57fa7f440d075deba4ae35815bb432af36ca8df893816",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "be2ec6ccf1764e4f696c5e3ea6b09477ae170ad70bdaf6fbcb259c09a0397775": "tu as oublié la porte d'entrée : le candidat g est multiplié par i",
+        "c3d4e7be6e2a73db086aa072184887a507b1e2352bfd876b7da6f9922e7a1776": "tu as oublié la porte d'oubli : c_{t−1} est multiplié par f"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev5": {
+      "hash": "31c51cfcb820bb79117efc9851f9423332cd69bf8296e87cb0cc9abd365dc04f",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "0cf78294047f1a4ab14e41929a827030d569c4442ec2479fdce8d3d4ae005bb2": "tu n'as compté qu'un vecteur de biais par bloc ; PyTorch en a deux (b_ih et b_hh)",
+        "c7bbbb28207cc69e35e6aa5b609b01bc7b2b26284c09a79fd82dd5dc3953ed7b": "tu as compté trois blocs : c'est un GRU ; le LSTM en a quatre (i, f, g, o)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev6": {
+      "decimals": 2,
+      "hash": "a88c35740c70d1acc771a571a0e097aa724d82e2ca7deecbe713b5a8b1fbb283",
+      "hash_coarse": "a8980d453cc7e0c64af414ec5f99ed77e174cc93ad11eef6d81b976e2bd44f03",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "dcf69f51206cba87973e7826e28c4b16caba0b06fc2c52ee6eb302b41dfce0ce": "tu as donné la probabilité de chaque classe, pas la loss −ln(1/10)",
+        "f94c39e333f31aa9dbac8ae0a2e79e21a94630497927a4311bee85b02eabf06c": "tu as compté en bits ; PyTorch compte en nats (ln)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev7": {
+      "hash": "5c68ba4e3a253045c4b2e1e9f6b53123504267602230d3e9bfab6c455cecef27",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "0c04a84e0772baeb8e80aef8aa78ebc73068c5de0d148edce08d6f500e7bd694": "tu as oublié le premier indice : un pas sur l'axe 0 saute 3 × 4 = 12 valeurs",
+        "a37c8bf072b93b03097cc5b262fa11d21d81d769bd4235b45b7e623ef4236506": "tu as lu les axes dans l'ordre inverse (ordre Fortran) ; PyTorch range dans l'ordre C"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev8": {
+      "decimals": 0,
+      "hash": "165136398092abbb40a93303b16e5dad33e1bc2dc3fee55bf87658cba9636ff6",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "23eb4c613967844948ec15ba4a0577c39c59bfa7ca357727f29808a40fdcda2b": "tu as divisé par le rapport des tailles ; l'écart-type varie en 1/√B"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev12": {
+      "decimals": 2,
+      "hash": "4926d93288509754021ed46cc0508ac6cd71dc2370fa3180f9a4b2fa49271c4e",
+      "hash_coarse": "3cda03ddd5c033597922a942360100203c86264d91c2096f833d53731584ce6a",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "1dea7d37d7b6288389848cf32afe0db24279b07ba2119ebe2dbc820110233234": "tu as fait la moyenne ; les contributions des chemins s'additionnent",
+        "46da25fb363477417774d1b0a7157d07af98f47ceaa9cd80a5b88e9fae7dd322": "tu n'as gardé que le dernier chemin ; c'est le piège d'un = à la place d'un +="
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev13": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "6cd69ee09bffbc2fd1a61d76abf7768c93c97a69739fae828400a8d1a35e9619"
+        ],
+        [
+          "7dc4a5621ec5bfece763845da7eb9b515092c7604b3c5751c24d30eb0ac4ac1d"
+        ]
+      ],
+      "element_hashes": [
+        "38a78aaea22310f58cfeffd38cd1a9eeabb9e54a96ab9a351ae7a7aeb2379494",
+        "bf51758a14f217d4a3dc95669a71a387f2956e7b7cd4c6b79093aca6617d67f6"
+      ],
+      "hash": "76e889e359c619628c0af855939f448059d2c0214e6e5f4bdc6e4ce5c27f6017",
+      "kind": "array",
+      "mistakes": {
+        "737bd68b1a411e3d468a9487dc33443b2b9ebd42f9ba7e706633b6dadbb34f76": "tu n'as pas clippé : la norme (5) dépasse max_norm",
+        "8bd48a18e9f22fdeabb24cdf584ded8ad45c28464cefb395932f568bc82c0c64": "tu as écrêté chaque composante à 1 ; le clipping par norme garde la direction"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev14": {
+      "decimals": 3,
+      "hash": "7082499d0934435c1abc86e6770de15de2b1071af68eb2b73598b43fcb46f9a3",
+      "hash_coarse": "34f519836ccd58c1c97a253ecc0b3a61bf50b2330faed4c4953201db71855c7a",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "41558a28353e19838502e0c438059e0523bc77f5aae64653604ab5abd423a5c6": "tu as multiplié les logits par T au lieu de les diviser",
+        "691d442da76825ccf2fbcd0e3a90554864100d9ab0672539126eedef104ffa7c": "tu n'as pas divisé les logits par T"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev16": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "4e75a799740db08bd0248fde10c63cec3fa82344645aa08d13f7a8a96929c7b5"
+        ],
+        [
+          "2bcc0205fd77e3036814f631447a231ec4c3153bc7c47f3f0f0f56d15ac4df26"
+        ]
+      ],
+      "element_hashes": [
+        "b39c925dba2d16d3c22e1da5bc078888315f2fbcaea33ed58bb1e49bbfb4408a",
+        "6822bc5a6441094e5ea3aa874ed56a8a6c528feadff57a1ae90879e39f3e40f2"
+      ],
+      "hash": "993247b6d70c19458b16ef6754deed7e15acaa99e393b06c80d700ee3a64c9e3",
+      "kind": "array",
+      "mistakes": {
+        "8536c489fddb00059eab9c76fc53d3181d660ac286eba8f1266c5e83597aac25": "tu as oublié la racine carrée du bonus",
+        "a595146d1f939d67a96f7ee109167c1b5dd8683a2524287e544010ce9a1e2ea8": "tu as oublié le bonus d'exploration : ce sont les seules estimations"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev17": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "a15c3aa114a8d21fad19f710ab7baa9c6fb050fe50df14743ded4bfdd7a8f01e"
+        ],
+        [
+          "b69935874e0f53956a3d5da419b072ab0f80337ac89c9a375aa19f0391ae13bb"
+        ]
+      ],
+      "element_hashes": [
+        "7bc76f52d575552b96bdb73f5ed349cbc81a991ee8173ab74733798c9e30cb24",
+        "b00572327ec9228c793fa4b3c512e70d7e05d0eb38e89d905de7958c4b5d9c30"
+      ],
+      "hash": "a7de4880a9b0720df85478bc148a1d5eafa358c750910776467da00f2d27189e",
+      "kind": "array",
+      "mistakes": {
+        "5c53fd0fa97de15db931b635166556dff6b5f81e103d0f1d67d64ca3fdbc34f3": "tu as inversé precision et recall"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev18": {
+      "decimals": 2,
+      "hash": "acfa1584f96393ab2201b465969db1c759fec01665043af51146d4d2fb073d55",
+      "hash_coarse": "55c63135f650522da8a186a1a205043342df96883454119e79b4932fc166e9f3",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "781f03606f3458ba661a86bbd0f0f8e523995c8de07de654940b48434dc6b77e": "tu as oublié la correction de biais, la division par 1 − β₁ᵗ"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
+    },
+    "CP5.rev19": {
+      "decimals": 3,
+      "hash": "6d4652f0c806388a283b911db18c86dda68ebd248ccd5df50336b3cffa21c10f",
+      "hash_coarse": "29866401cdd2607d2232859735253e812ddf03bcc94058c13c202d4257dabf95",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "3ad6a154a9800129b91784f92b3ed56ab36f0ee1aa4b3f0627f69fa7ddfa3c76": "tu as fait un vote simple, sans pondérer par 1/d"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_5/06_revision_solutions.ipynb"
     },
     "CP6.1a": {
       "alt_coarse": [
@@ -68576,6 +69463,204 @@
         2
       ],
       "source": "checkpoints/partie_6/03_examen_solutions.ipynb"
+    },
+    "CP6.rev1": {
+      "decimals": 2,
+      "hash": "fcd50c7757e12d9bd01e10785f24ff0a2bba66020102850ec9f7dd32f30e86c0",
+      "hash_coarse": "d17a67d12f50105e9c81913168885f3e7205074dd4fe57f3260c647d269d3d45",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "98afcb5ce4d68d98af943a78d5ddba10fe0dcf2f4aa2ea74746180901d4ab6e7": "tu as multiplié log σ² par ε au lieu de σ = exp(log σ² / 2)",
+        "fde7cfbbf1005e20424304a7c40eb71a38dc28298e2d2993e79899ee11fffc22": "tu as utilisé la variance σ² = 4 au lieu de l'écart-type σ = 2"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev2": {
+      "decimals": 3,
+      "hash": "9c000676b13e98cabbf73016d177ac5da92b5a67882e063cc21166a8732f80d7",
+      "hash_coarse": "b0fcb0460f3e9b21860a1b1b17024505164a45ec65e71713922c7ad0a767c08a",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "e889be4ba1094f8d77078a9221d27623c7ec4649f562b8d7dc944b95f034db27": "tu as oublié le terme − ln σ²",
+        "f5395844a4d9626b967fe555533efb4d60695833b73b7264636e34cf3a07f80d": "tu as oublié le facteur ½"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev3": {
+      "decimals": 2,
+      "hash": "0f4b74a437a747630da31525585fbf6488e2eae8593a80ef527565a739ab8c87",
+      "hash_coarse": "441ee00266a7f9f7eb1c7d4ea1d9d9fa602c145e319ffa9ce813d111d4ade139",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "64d88564db5803f248239d4deae1d5a06057daec1819f919e54232c827fa54ca": "tu as actualisé dès le premier pas ; la récompense immédiate compte entière",
+        "c18b9be92b5adc4f9033537e22781b9cc0296fa2a10675a13bde90e564500ea5": "tu as oublié d'actualiser : γ réduit les récompenses lointaines"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev4": {
+      "decimals": 3,
+      "hash": "53638dd0f17d09bea75caf0ccc178103dcd197973d3e2c932d08eda2291a3e89",
+      "hash_coarse": "684c9d7d4f449b31b2e52ddb05cbf83319b45b45aac62176a30db06711e034ea",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "315cccdaaab45d2787e96a6a6f2e48528897120e4d716baa03ca5ef0edc02a87": "tu as remplacé la valeur par la cible, comme avec α = 1",
+        "be9a47cf4dbda2de54fafddd9672b7de10e979327c62dbe0c07bfa07178cee02": "tu as oublié γ devant le max de la ligne de s′"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev5": {
+      "alt_coarse": [
+        "a107c399688f13c745345a1a5a88f3777eeafe02ac521496ce19786b332cd14a"
+      ],
+      "decimals": 2,
+      "hash": "9038072ffd07cdd14eb4297e442906b626c3bccb63930eaa7165db4a21d1a99f",
+      "hash_coarse": "1e9b85f9f7aeb4ef93c63a9f36c442c5b4c663a52d3f299a366bddeb29466167",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "08784ab804044f5d0ce1b3a3e35cb5cef6f840d770a55ac5bad32cc95385bad1": "tu as mis p_g au numérateur ; D* est la probabilité qu'un point soit vrai",
+        "6d7120e602a8a7f9bbee8878f64f665e8f45fe8259463bf37809cbd66203ece8": "tu as fait le rapport p_data / p_g sans normaliser"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev6": {
+      "hash": "9da7e6ced433fa491956573cb00d23cad6cb3152c397681def3d4c2ed81b9964",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "ec845bc8699b5f9beb3b6188d44b3a516450cfe71eccb134106c9d5b369292b8": "tu as oublié l'écart des moyennes",
+        "ed619f114b0795a648c55731a8979a032828b83c62c8362daf2da5ef16520fb1": "tu as comparé les variances au lieu des écarts-types"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev7": {
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "5fdc8f2383a6550a9ea3a0584a2959e926d0159f16dcd842de3e78420878ef95",
+          "6ea16e3199fac7db6112cccf46db9d2c23d0524834ab6e0af710bcc67ec5e5b4"
+        ],
+        [
+          "1efff5fffd4c9f01061f80ab95e2cba5f263ad6e91fc903650900514b4f08bb7"
+        ]
+      ],
+      "element_hashes": [
+        "702b49ac480f5d3fb76e5bb122670d846c418289f8e26232c2cb966c368cb9f1",
+        "0fdc96a8b0f4e4f359b4b85959c7cfec110a124d06f55f1e1deaac708d27ca6f"
+      ],
+      "hash": "818716782f79a9289039f0a53527bc21486e666db2a77c6efc01c12a7047dc0c",
+      "kind": "array",
+      "mistakes": {
+        "acd3361d808decaf2f02279a3a5900b3bda0c929e095c73b74c582386bf206f4": "le modèle « toujours A » ne trouve aucun B : son recall de B est nul"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev8": {
+      "decimals": 2,
+      "hash": "fe8582fb38bddeb80dce70d6a8964767f90cc3a753fad7e8c5d08e6a2f31c29e",
+      "hash_coarse": "bca2d4d9ad4e0b1148d70fe30a59de97d11c8310fb230031ef4a54aeb0db3fa0",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "36948e3334c17018ab3104fab565c387aa4a5c208e0fdf0bb7e1e482de26b7c9": "tu as compté 4 octets par valeur (float32) ; uint8 en prend un",
+        "b2e425cb8084698a8034ad3069fb937247663c41e02f0f65ccbfe3f778a211e5": "tu as oublié les trois canaux"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev11": {
+      "hash": "eaa848a9a478795807040841d8592ccf90fa0c2fd092732a3ce6c23b3d40a157",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "43774e6018c0676930d08a57dde7343ab8ff7f86c4cc867158bc0acb9ca2136f": "tu as ignoré le stride du pooling : après lui, chaque pas compte double"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev12": {
+      "decimals": 2,
+      "hash": "7c155f84f0ac15c5d919eaf39650f93b96655e0da27c9608b6e038a010dd0e04",
+      "hash_coarse": "ddcee699b5ec60ebe3dd12e445ca8915ab17d81f82f835aded923ecabe4f1159",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "0b5a568ad4ddf042e192b7a63adaa8d7d2ffdd8d8ead3463557f435d1b69208c": "tu as descendu le gradient : l'attaque fait monter la loss, x + ε signe(g)",
+        "b1c44ac52411d4d413dbe0b6de69b4b6ae2fa35259dc8d25628eb28b035cffbf": "tu as multiplié par le gradient au lieu de son signe"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev13": {
+      "hash": "a6f8f449970071771d34cbe4e97d3e20c7cdaa3201d01f8ff3a902798c2f1ef7",
+      "kind": "int",
+      "magnitude": 3,
+      "mistakes": {
+        "063b0b07d8a525e2c1f2a437a23a088b1c07fd63d435fb23016ceeec7c55eb6e": "tu as oublié les biais de la nouvelle tête"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev14": {
+      "hash": "ed36a0340109a612fb0c557fbf5aeb6666089453b5ad5acc95e9af65b353ee76",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "2848db2c3c9640cbe984a1c3cc49b16a9a8094c3a5870f007422ecaff6b2b562": "tu as oublié l'horizon : la dernière fenêtre doit laisser une valeur à prédire",
+        "8f43d8153148ad3b3b240357855d6e8e4fd3b57175ce758715f6bc703d63f54b": "tu as oublié le + 1 de la formule"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev15": {
+      "decimals": 3,
+      "element_coarse": [
+        [
+          "adb03be11eb7ee453e52b466e95b2ffd82ed87d4043afce8ecbad2103bec226c"
+        ],
+        [
+          "0c2ecff7dafc8bd7a4e8b8f46898e5b0f9626db870d77bd796e73843b51007db"
+        ]
+      ],
+      "element_hashes": [
+        "2728fd88a0a5d687e160715bd4018be10ff219df1b1fc9a1f63586df3a48b775",
+        "20736d8458d52667dcea834c5b6c571d3ca96f3641b57b23d010abecc603557c"
+      ],
+      "hash": "e5f9568fa6897617acd3c6945f0c1c2ec92df5ea884f2d37919603e0d79431c4",
+      "kind": "array",
+      "mistakes": {
+        "41c3fa8f837dd4d770ef35b1f5cca1c9ecb7e465e44c1b53547463c1260f0b9b": "tu as donné la precision au lieu du TPR (le recall)",
+        "ee0a753acfd1afad8f5c9fb3c3153d5da16b6c9eb7e5dda67b89fc8cbf158d81": "tu as donné la spécificité (TN / (TN + FP)) au lieu du FPR"
+      },
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev16": {
+      "decimals": 4,
+      "hash": "8725da64ae99df73fee88d15534209d264e8612d2b019a8cff54fb55734a465b",
+      "hash_coarse": "25128f33d3fe8beede2770e5eac5bcc13756058741c288872c7292256530142e",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "f9e596bc45ff09f78b491ccc2b906e6840e296f0571782a334db1a34335ee90f": "tu as oublié η : AdamW multiplie le poids par (1 − ηλ)"
+      },
+      "sign": 1,
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "demo.1": {
       "hash": "49e24a9d7125d57a1d8bdcf680d37aeb831e37274bb477213eec9e8f88659ca5",
