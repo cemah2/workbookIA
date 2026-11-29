@@ -15,8 +15,8 @@ the chat template of SmolLM2 rendered by transformers' own Jinja renderer): part
 of SmolLM2-135M-Instruct happens to be in the local Hugging Face cache, the token counts of ✏️ B4.4 are also compared
 with it (`local_files_only=True`).
 Parts A and B (B4.12 to B4.21: usage and prompting, retrieval and the RAG) come from chB4_parts.py and chB4_code.py;
-the rest of part B (B4.22 to B4.24), part C (fine-tuning, B4.25 to B4.28) and part D (delivery, B4.29 and B4.30) from
-chB4_parts2.py and chB4_code2.py; the replies and the calibrations are precomputed by history_chB4.py.
+the rest of part B (B4.22 to B4.24), part C (fine-tuning, B4.25 to B4.28), part D (delivery, B4.29 and B4.30) and part
+E (tool calls, B4.31) from chB4_parts2.py and chB4_code2.py; the replies and the calibrations are precomputed by history_chB4.py.
 """
 
 from __future__ import annotations
@@ -604,10 +604,10 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, �
 # ---------------------------------------------------------------------------
 import chB4_code  # noqa: E402,F401  (the cells; history_chB4.py reuses them)
 from chB4_parts import PART_A, PART_B  # noqa: E402
-from chB4_parts2 import PART_B_SECOND, PART_C, PART_D  # noqa: E402
+from chB4_parts2 import PART_B_SECOND, PART_C, PART_D, PART_E  # noqa: E402
 
 PART_B.exercises = PART_B.exercises[:5] + PART_B_SECOND      # B4.17 to B4.21, then B4.22 to B4.24
-PARTS = [PART_A, PART_B, PART_C, PART_D]
+PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]             # E: the tool calls of B4.31 (V7)
 
 
 def part_cells_b4(part, kind: str) -> list:

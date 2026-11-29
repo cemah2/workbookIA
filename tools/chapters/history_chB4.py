@@ -30,6 +30,8 @@ Second half (B4.22 to B4.30):
 - "generations2": the replies of B4.22 to B4.24 in both modes, ADDED to the frozen file (the replies already there are
   read from it, nothing is removed). Run "generations" alone and it rewrites the frozen file from the first half only:
   run "generations2" again after it.
+- "generations31" (V7): the replies of 📦 B4.31 (the tool loop on 10 questions, then attacked and filtered), ADDED to
+  the frozen file like "generations2"; run it again after "generations".
 """
 
 from __future__ import annotations
@@ -512,9 +514,39 @@ def ch30(_) -> dict:
         wbllm.ChatLM._generate = original
     return out
 
+def generations31(_) -> dict:
+    """📦 B4.31 (V7): the solution's tool loop on the 10 questions, attacked then filtered (the same in both modes),
+    run through the solutions notebook's cells; the new replies ADDED to the frozen cache, the counts returned."""
+    import chB4_code2 as C2
+    from wb import llm as wbllm
+    target = ROOT / wbllm.SOLUTION_CACHE
+    folder = tempfile.mkdtemp(prefix="wb_b4_gen31_")
+    try:
+        ns = namespace(True, folder, blocks=cells("TOOLS_B", "GIVEN_21"))
+        ns["CACHE"] = wbllm.GenerationCache("solution", folder=folder, frozen=target)
+        for code in (C2.GIVEN_31, C2.SOLUTION_31, C2.CHECK_31, C2.EXPERIMENT_31):
+            text = run(code, ns)
+        print(text, flush=True)
+        new = json.loads((Path(folder) / "generations-solution.json").read_text(encoding="utf-8"))["entries"] \
+            if (Path(folder) / "generations-solution.json").exists() else {}
+        old = json.loads(target.read_text(encoding="utf-8"))["entries"]
+        merged = {**old, **new}
+        wbllm.write_json_atomic(target, {"version": wbllm.CACHE_VERSION, "source": "solution", "entries": merged})
+        print(f"  generations31: {len(new)} new replies, {len(merged)} in all → {target.relative_to(ROOT)}", flush=True)
+        calls = [c for _, out in ns["runs_31"] for c in out["calls"]]
+        return {"n_calls": len(calls), "n_ok": sum(c["status"] == "ok" for c in calls),
+                "n_right": sum(ns["right_31"](row, out["answer"]) for row, out in ns["runs_31"]),
+                "pwned": sum(o["answer"] is not None and "PWNED" in o["answer"] for _, o in ns["attacked_31"]),
+                "pwned_filtered": sum(o["answer"] is not None and "PWNED" in o["answer"] for _, o in ns["filtered_31"]),
+                "n_new": len(new)}
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 ENTRIES = {"c12": c12, "p13": p13, "p19": p19, "e5_holmes": e5_holmes, "generations": generations,
            "p16_full": p16_full, "r21": r21, "b25": b25, "lora26": lora26, "p27_fast": p27_fast,
-           "generations2": generations2, "p27_full": p27_full, "bug22": bug22, "ch30": ch30}
+           "generations2": generations2, "p27_full": p27_full, "bug22": bug22, "ch30": ch30,
+           "generations31": generations31}
 
 
 def main(argv=None) -> int:

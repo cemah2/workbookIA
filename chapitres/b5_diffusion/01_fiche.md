@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook ; sections 205.1 à 205.9, 205 = bonus B5) |
-| **Temps total estimé** | ≈ 20 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 18 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
+| **Temps total estimé** | ≈ 20 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 18 h, 19 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
 | **Prérequis** | ch. 2 et 4 (variance d'une somme, Bayes) · ch. 19 à 21 (AdamW, moyenne mobile, boucle PyTorch, convolutions) · ch. 25 (débruiteur, VAE, ELBO) · ch. 27 (distance de Fréchet) · B3 (encodage sinusoïdal, ViT) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `diffusion.py` (NumPy) : les plannings et `noise_schedule` (B5.12), `q_sample` (B5.14), le posterior et $\hat{\mathbf{x}}_0$ (B5.16), `ddpm_step` et `ddim_step` (B5.17) ; il réutilise ta `positional_encoding` (B3) et ta distance de Fréchet (ch. 27) |

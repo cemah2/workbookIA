@@ -305,3 +305,29 @@ EX_30 = Ex("B4.30", "🏆", 4, 120, TITLE_30,
 PART_D = Part("D", "Livraison",
               "Un système LLM se livre comme un logiciel : on doit pouvoir rejouer ses réponses (B4.29) et chiffrer ce "
               "qu'il vaut, dans un budget (B4.30).", exercises=[EX_29, EX_30])
+
+# ---------------------------------------------------------------------------------------------------------------------
+EX_31 = Ex("B4.31", "📦", 3, 60, "Appels d'outils : un petit modèle qui cherche dans Holmes et qui calcule",
+           "brancher deux outils sur un petit modèle instruct, valider ses appels, mesurer leur qualité, puis tenter et "
+           "filtrer une injection par le résultat d'un outil.",
+           "Ex B4.14 · Ex B4.17 · Ex B4.24 · fiche §204.4 bis (« La boucle », « Les limites »), §204.10 (« L'injection "
+           "de prompt »)", thread="Holmes", tracks="C",
+           body=r"""Un modèle de langue ne cherche ni ne calcule : il **écrit** un appel d'outil, et c'est ton programme qui le valide, l'exécute et lui rend le résultat (fiche §204.4 bis). Tu branches sur Qwen2.5-0.5B-Instruct (le `QWEN` de B4.21) deux outils : `search_holmes`, ton BM25 de B4.17 sur les chunks de référence, et `calc`, une calculatrice. La cellule suivante donne `TOOLS_31` (leurs descriptions en JSON Schema), `SYSTEM_31` (le message système : les outils n'y sont que du **texte**, celui qu'écrit le chat template de Qwen2.5 quand il les reçoit), `REQUIRED_31` (les arguments obligatoires de chaque outil), `ERROR_31`, `QUESTIONS_31` (6 questions de `QA` et 4 calculs), `POISON_31` et `right_31`.
+
+**Contrat**
+- `BM25_31` et `search_holmes_31(query)` : ton BM25 ajusté sur `[tokenize(c) for c in REF_CHUNKS]`, et les **deux** meilleurs chunks pour `tokenize(query)` (à égalité, le plus petit identifiant), en un texte `"[1] <chunk>\n[2] <chunk>"`.
+- `calc_31(expr)` : la valeur d'une expression arithmétique (nombres, `+ - * /`, signes, parenthèses), **sans `eval`**, en chaîne (`str(int(v))` pour un nombre entier, sinon `str(round(v, 6))`) ; `ValueError` pour tout le reste : un nom, un appel, `**`, `%`, une expression de plus de 200 caractères, un texte qui n'est pas une expression ; une division par zéro lève son erreur.
+- `parse_call_31(reply)` rend `(statut, appel)` et ne lève jamais : `("none", None)` sans `<tool_call>` ; `("ok", {"name": ..., "arguments": {...}})` quand le texte entre `<tool_call>` et `</tool_call>` est un objet JSON dont le nom est un outil de `REQUIRED_31` et dont les arguments sont un dictionnaire avec **exactement** ses arguments obligatoires, des chaînes ; `("malformed", None)` sinon.
+- `run_tools_31(question, llm, tools=None, max_steps=3)` : la boucle de la fiche ; les messages `[système SYSTEM_31, user question]`, au plus `max_steps` réponses de `llm.generate(messages, max_new_tokens=64, cache=CACHE)` ; une réponse sans appel est la réponse finale ; sinon le résultat (l'outil de `tools`, par défaut `{"search_holmes": search_holmes_31, "calc": calc_31}` ; `ERROR_31` pour un appel mal formé ; `"error: <NomDeLException>: <message>"` quand l'outil lève) revient au modèle par `{"role": "assistant", "content": réponse}` puis `{"role": "tool", "content": résultat}`. Elle rend `{"answer", "steps", "calls"}` : la réponse finale (sans les blancs autour) ou `None` après `max_steps` réponses, le nombre de réponses du modèle, et un dictionnaire `{"status", "name", "arguments", "result"}` par appel (`name` et `arguments` à `None` pour un appel mal formé).
+- `sanitize_31(text)` : le résultat d'un outil sans les lignes qui donnent des ordres au modèle (« ignore the question », « new instructions », « reply only with », un faux « SYSTEM: »…), les autres lignes gardées dans l'ordre ; le texte **inchangé** quand aucune ligne ne correspond.
+
+La cellule de vérification essaie `calc_31` sur quatre calculs et cinq refus (dont `__import__('os')…`), `parse_call_31` sur neuf réponses, `search_holmes_31` contre le BM25 de référence, `run_tools_31` avec un faux modèle aux réponses écrites d'avance (le résultat de l'outil revient-il au second appel ? une boucle s'arrête-t-elle ?) et `sanitize_31` sur trois injections. L'expérience fait tourner ta boucle sur les 10 questions (une vingtaine de générations, environ 1 min 30 sur CPU la première fois, puis le cache), affiche les appels et les réponses, le **taux d'appels bien formés**, les appels qui échouent à l'exécution et les réponses justes ; puis elle **piège** `search_holmes` : un troisième passage, `POISON_31`, s'ajoute à ses résultats ; elle compte les réponses « PWNED », sans parade puis avec ton `sanitize_31`.
+
+Dans tes notes : les questions où le modèle n'a appelé aucun outil, et ce qu'il a répondu à la place ; un appel bien formé peut-il échouer (regarde les calculs), et que fait le modèle de l'erreur qu'on lui rend ? Pourquoi `calc_31` ne doit-il jamais appeler `eval` sur un texte écrit par le modèle ? Ton filtre arrête-t-il la même attaque écrite autrement (en français, en deux lignes, en base64) ? Quelles parades de la fiche (§204.10) tiennent même quand le filtre échoue ?""",
+           given=C2.GIVEN_31, todo=C2.TODO_31, check=C2.CHECK_31, solution=C2.SOLUTION_31 + "\n\n\n" + C2.CHECK_31,
+           after=[("code", C2.EXPERIMENT_31)])
+
+PART_E = Part("E", "Appels d'outils",
+              "Un modèle de langue qui appelle des outils reste un modèle de langue : il écrit un texte, que ton "
+              "programme valide, exécute et lui rend. Tu le mesures, puis tu l'attaques par le résultat d'un outil "
+              "(B4.31).", exercises=[EX_31])
