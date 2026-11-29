@@ -5,7 +5,8 @@ Le checkpoint clôt la partie V. Il vérifie que les architectures tiennent avan
 | Fichier | Contenu | Quand |
 |---|---|---|
 | [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des rappels 🔁 (la moitié sur les ch. 21 à 24, l'autre sur les parties I à IV), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le dernier chapitre (ch. 24), avant la synthèse (40 min) |
-| [`05_synthese.md`](05_synthese.md) | carte mentale, les 22 formules clés et leurs fonctions `mylearn`, diagnostiquer formes et courbes, la marche à suivre en PyTorch et ses pièges, les choix par défaut, le vocabulaire à dire à l'oral | **avant** l'examen |
+| [`05_synthese.md`](05_synthese.md) | carte mentale, le film de la partie (huit animations), les 22 formules clés et leurs fonctions `mylearn`, diagnostiquer formes et courbes, la marche à suivre en PyTorch et ses pièges, les choix par défaut, le vocabulaire à dire à l'oral | **avant** l'examen |
+| [`flashcards_synthese.csv`](flashcards_synthese.csv) | 22 cartes qui relient les chapitres 21 à 24 (comparaisons, calculs, cartes image, questions d'entretien), à importer dans Anki par `python tools/export_flashcards.py --checkpoint 5` | **avant** l'examen, puis en révision |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 15 questions, 120 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : les deux questions de code (CP5.5 en NumPy, CP5.6 en PyTorch) ; partie B : la vérification automatique, après l'examen | pendant, puis après |
 | [`04_mes_reponses.md`](04_mes_reponses.md) | ta copie : une section par question, et le tableau de ta note | pendant, puis après |

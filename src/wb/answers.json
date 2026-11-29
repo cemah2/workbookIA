@@ -67789,6 +67789,49 @@
       },
       "source": "checkpoints/partie_4/03_examen_solutions.ipynb"
     },
+    "CP4.15a": {
+      "hash": "9510f8388668a07d6ba68a95d633d8c1898166e949d19087373ce7a52f0b6987",
+      "kind": "str",
+      "mistakes": {
+        "525d2a545c7210bb4a1e6728c71760e0e39583fc6e9224714c98d4fa1d030129": "une baisse régulière n'a pas de marche : où se voit la division par 10 à l'epoch 20 ?",
+        "5d0891327f81179b72e17008d4041e4f61288eefc236fe528948519ce1df2b52": "le palier vient AVANT la chute : la loss a d'abord baissé, puis le pas trop grand l'a bloquée",
+        "a7a3f88586a435e644363780a3866e587ff3c5a03f5f2d6c3986f2acea7a0280": "un learning rate divisé par 10 rend les pas plus prudents, pas explosifs",
+        "df1487d2799e566833505e4908b7b677ca7b52308a07faf87a61f6e697bf9254": "un planning par paliers fait bien baisser la loss : cherche la marche à l'epoch 20"
+      },
+      "source": "checkpoints/partie_4/03_examen_solutions.ipynb"
+    },
+    "CP4.15b": {
+      "hash": "1f8aef3958c8fa3f0ecefa94e553f33e8836d65480cf215a32adcb95a64be37a",
+      "kind": "str",
+      "mistakes": {
+        "1d313035b0c892607e3ebe1de10f2ad110953da24b1f0409067db10dae3ffb65": "avec des poids nuls, aucun gradient n'atteint les poids cachés : la loss ne peut pas baisser",
+        "466c0b911a4ccaa63de2df10b2a80e91f19a38dda7cdaf7758e81b3da08b9133": "avec des poids nuls, la ReLU sort 0 et sa pente en 0 est nulle : aucun gradient n'atteint les poids",
+        "49a3b563ee5144dac510644b8b272816594ccc0b61a658e32bccd84ff752081e": "rien n'explose : avec des poids nuls, aucun gradient n'atteint les poids",
+        "c695c23445930998650b188a98b62d054449dea6e70ba21f751d09aefad0b668": "une initialisation nulle ne se réveille jamais : aucun hasard ne brise la symétrie, la loss reste à ln 10"
+      },
+      "source": "checkpoints/partie_4/03_examen_solutions.ipynb"
+    },
+    "CP4.15c": {
+      "hash": "06acfa5be28db7dd7f21c0e7bb981914edb601ba0b77a472e74209f4558f8ba4",
+      "kind": "str",
+      "mistakes": {
+        "096fc9c32922c545d2e760283b216c1a730e8344b6f901203455c2805328bff2": "un pas trop grand ne donne pas un plateau : chaque pas multiplie l'écart par |1 − ηλ| > 1",
+        "11b9ab2799e33551757c86684f13e932970765e3d7de6f3a583af1bdf06767bf": "au-dessus de 2 / λmax, chaque pas agrandit l'écart au minimum : la loss oscille puis explose",
+        "9f4de46ea7d60bacc41e9ab8ea80076e8bd3c1aeee30c96d2c83c70f6d9f3024": "au-dessus de 2 / λmax, la descente diverge : la loss ne peut pas baisser régulièrement",
+        "f40fa366e5111c6f6d321c57b5e1a8b21644a7dc00100332a675bf8d62a707e8": "un pas trop grand fait bouger les poids, beaucoup trop : la loss ne reste pas plate"
+      },
+      "source": "checkpoints/partie_4/03_examen_solutions.ipynb"
+    },
+    "CP4.15d": {
+      "hash": "b091e80e19836ab65d34ff04180c5098adf43b52511e36a5391d4e2e9fbff66e",
+      "kind": "str",
+      "mistakes": {
+        "5cc48b42e74803061cd5a720f30565853f1a10ff870eea46ddbbd4647de63b54": "la couche 6 est la plus proche de la sortie : ce sont les couches proches de l'entrée qui ont des gradients écrasés",
+        "8a1be45108e5f3f4bc04b0e42726c54be44ad0568142146ae9083f00b056bcff": "le réseau n'a pas de ReLU, ce sont des sigmoïdes, et c'est l'échelle qui change d'une couche à l'autre",
+        "cb05b38ac31d8817d474868463e34921012e5b631ad0aef6373d5f214529289f": "compare la largeur des histogrammes : la couche 1 est des milliers de fois plus étroite que la couche 6"
+      },
+      "source": "checkpoints/partie_4/03_examen_solutions.ipynb"
+    },
     "CP4.rev1": {
       "hash": "f42597fa424b8194383da720da728c1af9158d0c71b937fc0a8f48c37de9c6a5",
       "kind": "int",
@@ -68615,6 +68658,62 @@
       "shape": [
         4
       ],
+      "source": "checkpoints/partie_5/03_examen_solutions.ipynb"
+    },
+    "CP5.15a": {
+      "hash": "baec03b071b3d87550fd788ba1350451d6813cfe5a4049a47c0946221788e895",
+      "kind": "str",
+      "mistakes": {
+        "322f6cc82686fe496d49ba084f3d4d6df4b7e30004c670fd1ceab683219b05c5": "c'est un noyau, pas une image perturbée",
+        "4d92907eabdbd5ace6ddbb794add0efe669e615c825bba1212d75afebdd71f13": "c'est un noyau 3 × 3, pas la sortie d'une convolution transposée",
+        "83e09de42ac5f993cdb4121db8aa6ba43d3a6b56fa4a3a2d471647202550b5a8": "les poids changent de ligne en ligne, pas de colonne en colonne : le noyau compare le haut et le bas",
+        "8816950a131cc7900528eb4f10c0f4d5b92a039c9159f6bf8d36067d356c546b": "les poids sont réguliers et symétriques : ce n'est pas du bruit",
+        "8ab726af7bc7b20a1fc6cee5740f6beabed6ed37644ff855cc2f80a27baa1b9c": "c'est un noyau, pas une carte d'activation",
+        "a6d162c519ec1ac2bfc6b5abe5ae6e46017ddbcc81ed1a850ce8cb6728b7e41c": "un flou a des poids tous positifs ; ceux-ci somment à 0, une zone uniforme donne 0",
+        "be0b803c668629fc9809afaf975e84892e3775ac388150bd0a286e4825dd75ea": "ce sont des poids, pas des pixels"
+      },
+      "source": "checkpoints/partie_5/03_examen_solutions.ipynb"
+    },
+    "CP5.15b": {
+      "hash": "29a627a62408c174144f211c3f6983c1352ba7b5ec763faef8ab63060cec743b",
+      "kind": "str",
+      "mistakes": {
+        "161b5a91c22173c8e6aafb86d2bd5067a1ea75cf4fd1c601c1c352b0e931b9d1": "une carte toute noire ne contient pas de bruit : elle vaut exactement 0",
+        "2442f991f68b6e7b6f4b0e820327c701d4cfede1eee0c7a608857fdf3f016c10": "une ReLU rend des valeurs ≥ 0 : une carte toute noire vaut 0 partout, ce n'est pas un problème d'échelle",
+        "247d6a808c32b8a1046d8158019a6b194e9c3b2772c350e35efd787de2d0f947": "il n'y a pas de motif régulier ici : cinq cartes sont nulles partout",
+        "43631c4b332ee0c3c1a839ab43225081535b4fb051aec24c750d3caba534aa1c": "ce sont des cartes d'activation, pas un noyau à bords verticaux : regarde les cartes toutes noires",
+        "6178c10753b3bb1103a8b27ab68396b5b0e171c30104c02198a16f2aedf5c94c": "ce sont des cartes d'activation, pas un noyau à bords horizontaux : regarde les cartes toutes noires",
+        "b3dab914e10d705a811a33b17ba0bab9aceb138da79a9b26a4f1cbb5960610eb": "ce sont des cartes d'activation : que veut dire une carte nulle partout après une ReLU ?",
+        "f0f39aed75cc1bacbd3e68767e3d33fa68cb18ab576a7fecabc292f962a0319d": "rien n'est perturbé : cinq filtres ne s'allument nulle part"
+      },
+      "source": "checkpoints/partie_5/03_examen_solutions.ipynb"
+    },
+    "CP5.15c": {
+      "hash": "0c03925368d05f8b633b8fdfc88e3ab99fc1953e6f399e8e78ab2ea4df4199d6",
+      "kind": "str",
+      "mistakes": {
+        "79cbeeefc83c6cd12a40803fde43ffe04cbfd3c95c69cb64d6c50128d13987de": "le motif est parfaitement régulier, une case sur deux : ce n'est pas du bruit",
+        "816f8bb31d4bef2c3ecd1af340cf4932f5fafa08b51560530dc290a4170cfdc2": "c'est la sortie d'un générateur, pas un noyau à bords verticaux",
+        "86e86baaa95da898253b2751b6f5ec4a8cda3011fe9c2295ab52abcd7de9a248": "un flou lisserait l'image ; ici une entrée uniforme donne un motif régulier",
+        "b20d955c2e575788e68de81c083c20d2498df47599e4f738c5d478d1f985ba2f": "le motif se répète une case sur deux : il vient de recouvrements inégaux du noyau",
+        "d37a8699c6b28829018bd4c8e61f0adaee42aa98394cf5061235e5034e7b9843": "c'est la sortie d'un générateur, pas un noyau à bords horizontaux",
+        "e753498bce8049d26650027dc74fb47bc840192ef254bc4191c00e2a63790898": "aucune carte n'est éteinte : le motif se répète une case sur deux",
+        "f40cd34a3ba0da76fde9deaa65de43cf0c97aca4148671e9eb1a751dac6d7906": "il n'y a pas de prédiction ni de perturbation ici"
+      },
+      "source": "checkpoints/partie_5/03_examen_solutions.ipynb"
+    },
+    "CP5.15d": {
+      "hash": "32a883328e35934a4a44e6c2e90e4919416308de6e328379684aac11840267b3",
+      "kind": "str",
+      "mistakes": {
+        "06b878db8514b92553b71de8920d5ce4d9a1c174b42790539fe44c0f89968bc4": "la perturbation n'est pas tirée au hasard : elle prend le signe du gradient pour changer la prédiction",
+        "0ce61eaf0fd579fdb787715cc853fe21e4d6c32897eb5b78089de9b171e9cb48": "ce sont des images et une prédiction, pas un noyau à bords horizontaux",
+        "56f10bdc2b6bed6fd2978355ca0290e1c7d35ff7d2509332dbddeb2c05729bd8": "ce sont des images et une prédiction, pas un noyau à bords verticaux",
+        "601a961510c37325895920efdb47f7753efa8c56d7efccbea366ba0c2d7abee2": "il n'y a pas de damier régulier : la perturbation suit le signe d'un gradient",
+        "c41721e56b434f56546daf871a51081f93dfc53240e1598e74e7c19565db541e": "aucune carte n'est éteinte : regarde la prédiction avant et après",
+        "cd6bd7c3856a20906c54bbc93be05141c17a37bf46f014a2a5ce74812aea44ce": "les pixels restent dans [0, 1] : c'est la prédiction qui change",
+        "f93a8fadbabdda18617bb9592d593c05a3a9958ec956a7f8e50e68fb2b317215": "l'image perturbée n'est pas floue, et sa prédiction change"
+      },
       "source": "checkpoints/partie_5/03_examen_solutions.ipynb"
     },
     "CP5.rev1": {
