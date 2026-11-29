@@ -58,49 +58,49 @@ Huit animations des chapitres 21 à 24, à regarder dans l'ordre. Avant de lire 
 
 ![Animation : un noyau 3 × 3 glisse sur une image 7 × 7, ses neuf produits s'écrivent dans la fenêtre et leur somme remplit la carte de sortie](../../chapitres/ch21_cnn/figures/anim_noyau_glisse.gif)
 
-*Regarde la carte de sortie se remplir case par case : les mêmes neuf poids servent partout, c'est le partage de poids, et la case ne vaut 3 que sur le motif cherché. — [version fixe](../../chapitres/ch21_cnn/figures/anim_noyau_glisse.png)*
+*Regarde la carte de sortie se remplir case par case : les mêmes neuf poids servent partout, c'est le partage de poids, et la case ne vaut 3 que sur le motif cherché. — [version fixe](../../chapitres/ch21_cnn/figures/anim_noyau_glisse.png) · [pas à pas](../../chapitres/ch21_cnn/figures/anim_noyau_glisse_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **21 · Des filtres qui apprennent**
 
 ![Animation : douze filtres 7 × 7 pendant l'entraînement sur Fashion-MNIST, du bruit aux bords et aux rayures, à côté de la loss](../../chapitres/ch21_cnn/figures/anim_filtres_apprennent.gif)
 
-*Regarde les douze petits carrés : le bruit du départ devient des bords et des rayures pendant la première centaine de mises à jour, quand la loss chute. — [version fixe](../../chapitres/ch21_cnn/figures/anim_filtres_apprennent.png)*
+*Regarde les douze petits carrés : le bruit du départ devient des bords et des rayures pendant la première centaine de mises à jour, quand la loss chute. — [version fixe](../../chapitres/ch21_cnn/figures/anim_filtres_apprennent.png) · [pas à pas](../../chapitres/ch21_cnn/figures/anim_filtres_apprennent_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **21 · Le damier d'une convolution transposée**
 
 ![Animation : chaque pixel d'entrée pose un tampon dans la sortie (stride 2) et les cases comptent les tampons](../../chapitres/ch21_cnn/figures/anim_tampon.gif)
 
-*Compare les deux sorties : avec un noyau 3, les comptes alternent 1, 2, 4 (un damier) ; avec un noyau 4, multiple du stride, l'intérieur est uniforme. — [version fixe](../../chapitres/ch21_cnn/figures/anim_tampon.png)*
+*Compare les deux sorties : avec un noyau 3, les comptes alternent 1, 2, 4 (un damier) ; avec un noyau 4, multiple du stride, l'intérieur est uniforme. — [version fixe](../../chapitres/ch21_cnn/figures/anim_tampon.png) · [pas à pas](../../chapitres/ch21_cnn/figures/anim_tampon_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **22 · Le gradient remonte le temps**
 
 ![Animation : un RNN déroulé sur 20 pas, le gradient multiplié à chaque pas par 0,7, par 1,2, ou par une porte d'oubli de 0,95](../../chapitres/ch22_rnn/figures/anim_gradient_fond.gif)
 
-*Regarde les trois rangées remonter ensemble : les barres bleues fondent, les orange explosent, celles du LSTM descendent à peine. — [version fixe](../../chapitres/ch22_rnn/figures/anim_gradient_fond.png)*
+*Regarde les trois rangées remonter ensemble : les barres bleues fondent, les orange explosent, celles du LSTM descendent à peine. — [version fixe](../../chapitres/ch22_rnn/figures/anim_gradient_fond.png) · [pas à pas](../../chapitres/ch22_rnn/figures/anim_gradient_fond_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **22 · Les portes du LSTM**
 
 ![Animation : la cellule LSTM, la mémoire en tube dont l'épaisseur est la valeur, les portes f, i et o](../../chapitres/ch22_rnn/figures/anim_lstm_portes.gif)
 
-*Regarde l'épaisseur du tube : la porte f l'amincit, i × g l'épaissit, et sur le tube il n'y a qu'un × et un +, le chemin qui garde le gradient. — [version fixe](../../chapitres/ch22_rnn/figures/anim_lstm_portes.png)*
+*Regarde l'épaisseur du tube : la porte f l'amincit, i × g l'épaissit, et sur le tube il n'y a qu'un × et un +, le chemin qui garde le gradient. — [version fixe](../../chapitres/ch22_rnn/figures/anim_lstm_portes.png) · [pas à pas](../../chapitres/ch22_rnn/figures/anim_lstm_portes_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **23 · reshape contre permute**
 
 ![Animation : les douze valeurs de torch.arange(12) immobiles en mémoire, regroupées par reshape, relues en sautant par permute](../../chapitres/ch23_pytorch_1/figures/anim_reshape_permute.gif)
 
-*Regarde la bande du bas, la mémoire : elle ne bouge jamais ; seul permute rend la bonne image (C, H, W), reshape mélange les pixels. — [version fixe](../../chapitres/ch23_pytorch_1/figures/anim_reshape_permute.png)*
+*Regarde la bande du bas, la mémoire : elle ne bouge jamais ; seul permute rend la bonne image (C, H, W), reshape mélange les pixels. — [version fixe](../../chapitres/ch23_pytorch_1/figures/anim_reshape_permute.png) · [pas à pas](../../chapitres/ch23_pytorch_1/figures/anim_reshape_permute_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **23 · La boucle fit()**
 
 ![Animation : un mini-batch traverse passe avant, loss, passe arrière et mise à jour ; la validation passe sous cadenas à la fin de l'epoch](../../chapitres/ch23_pytorch_1/figures/anim_fit_boucle.gif)
 
-*Suis la pastille orange : les poids ne changent qu'à la mise à jour, et la validation, en fin d'epoch, n'y touche jamais. — [version fixe](../../chapitres/ch23_pytorch_1/figures/anim_fit_boucle.png)*
+*Suis la pastille orange : les poids ne changent qu'à la mise à jour, et la validation, en fin d'epoch, n'y touche jamais. — [version fixe](../../chapitres/ch23_pytorch_1/figures/anim_fit_boucle.png) · [pas à pas](../../chapitres/ch23_pytorch_1/figures/anim_fit_boucle_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **24 · Le bloc résiduel**
 
 ![Animation : deux réseaux de vingt blocs, le gradient qui remonte vers l'entrée, sans puis avec raccourcis](../../chapitres/ch24_pytorch_2/figures/anim_residuel.gif)
 
-*Regarde la barre qui remonte vers l'entrée : sans raccourcis elle fond bloc après bloc, avec raccourcis chaque pont ajoute 1 à la dérivée et elle tient jusqu'au bout. — [version fixe](../../chapitres/ch24_pytorch_2/figures/anim_residuel.png)*
+*Regarde la barre qui remonte vers l'entrée : sans raccourcis elle fond bloc après bloc, avec raccourcis chaque pont ajoute 1 à la dérivée et elle tient jusqu'au bout. — [version fixe](../../chapitres/ch24_pytorch_2/figures/anim_residuel.png) · [pas à pas](../../chapitres/ch24_pytorch_2/figures/anim_residuel_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 ## 3. Fiche d'une page : les 22 formules clés
 

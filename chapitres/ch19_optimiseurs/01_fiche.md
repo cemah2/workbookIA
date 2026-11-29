@@ -176,7 +176,7 @@ Le *bold driver*, plus ancien, ajuste $\eta$ après chaque epoch selon que la lo
 
 ![Trois plannings sur 120 pas, constant, par paliers et warmup puis cosinus, avec en dessous un poids qui descend une parabole avec des gradients bruités sous chacun : à pas constant il s'agite jusqu'au bout, par paliers il se calme marche après marche, avec le cosinus il démarre doucement et se pose](figures/anim_plannings.gif)
 
-*Regarde la fin : seul un planning qui finit petit laisse le poids se poser malgré le bruit, et le warmup lui évite le grand saut du premier pas. — [version fixe](figures/anim_plannings.png)*
+*Regarde la fin : seul un planning qui finit petit laisse le poids se poser malgré le bruit, et le warmup lui évite le grand saut du premier pas. — [version fixe](figures/anim_plannings.png) · [pas à pas](figures/anim_plannings_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 🕰️ **Mise à jour (2026) — les plannings de learning rate** — **En 2018 :** décroissance exponentielle, retardée, par paliers, sur l'erreur, bold driver. · **Aujourd'hui :** un **warmup** linéaire suivi d'une **décroissance en cosinus** (ou linéaire) pour les grands modèles ; aussi le *one-cycle* et le *warmup-stable-decay* (un long palier, puis une décroissance courte), comptés en **pas** plutôt qu'en epochs. · **Faut-il quand même l'apprendre ?** Oui : ce sont les mêmes idées, et le §19.8 te les fait coder. · *Source :* [`torch.optim.lr_scheduler`](https://docs.pytorch.org/docs/2.11/optim.html#how-to-adjust-learning-rate), [plannings de Hugging Face](https://huggingface.co/docs/transformers/main_classes/optimizer_schedules), [Touvron et coll., « LLaMA » (§2.3)](https://arxiv.org/abs/2302.13971)
 
@@ -213,7 +213,7 @@ La descente par mini-batches a trois faiblesses (la synthèse de S. Ruder, 2016,
 
 ![Quatre billes partent du même point d'une vallée étroite (courbures 0,2 et 20) et font 60 pas : SGD zigzague d'un bord à l'autre et avance à peine le long du fond ; le momentum et Nesterov ondulent puis filent vers le minimum ; Adam part en diagonale, à pas réguliers, et dépasse un peu le fond ; à droite, la loss de chacune et les tampons du momentum et d'Adam](figures/anim_course_optimiseurs.gif)
 
-*Regarde la bille bleue : chaque pas la renvoie de l'autre côté de la vallée, alors que la vitesse du momentum, faite de gradients qui s'annulent d'un bord à l'autre, ne garde que la composante le long du fond. — [version fixe](figures/anim_course_optimiseurs.png)*
+*Regarde la bille bleue : chaque pas la renvoie de l'autre côté de la vallée, alors que la vitesse du momentum, faite de gradients qui s'annulent d'un bord à l'autre, ne garde que la composante le long du fond. — [version fixe](figures/anim_course_optimiseurs.png) · [pas à pas](figures/anim_course_optimiseurs_pas.png) · au ralenti dans le lecteur du notebook (cellule 🎞️)*
 
 Chaque bille a son learning rate (écrit dans l'image), parce qu'un même $\eta$ ne veut pas dire la même chose pour SGD, pour le momentum, dont le pas effectif est plus grand, et pour Adam, qui avance d'environ $\eta$ par pas sur chaque axe. Pour chacune, la fiche donne la **formule de PyTorch**, celle que ta librairie `optim.py` doit suivre exactement. À partir d'ici, « SGD » veut dire « par mini-batches ».
 
@@ -304,7 +304,7 @@ Adagrad et RMSprop ne gardent, pour leur échelle, que les carrés des gradients
 
 ![Un poids reçoit un gradient qui alterne de signe pendant 12 pas, puis garde le même signe : les pas de SGD alternent ; la vitesse du momentum reste petite puis se remplit ; pour Adam, m̂ reste près de 0 puis monte vers 1 tandis que √v̂ reste à 1, et le pas d'Adam passe de presque rien à presque η](figures/anim_tampons.gif)
 
-*Suis les jauges de droite : quand les signes alternent, la vitesse et $\hat m$ se vident ; quand ils s'accordent, elles se remplissent, et $\sqrt{\hat v}$, lui, ne voit que la taille. — [version fixe](figures/anim_tampons.png)*
+*Suis les jauges de droite : quand les signes alternent, la vitesse et $\hat m$ se vident ; quand ils s'accordent, elles se remplissent, et $\sqrt{\hat v}$, lui, ne voit que la taille. — [version fixe](figures/anim_tampons.png) · [pas à pas](figures/anim_tampons_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 $$m_t = \beta_1 m_{t-1} + (1 - \beta_1)\,g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2)\,g_t^2,$$
 $$\hat m_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat v_t = \frac{v_t}{1 - \beta_2^t}, \qquad w_{t+1} = w_t - \eta\,\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon}.$$

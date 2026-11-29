@@ -200,7 +200,7 @@ Reprends les courbes de la section 9.3 : jusque vers l'epoch 36, les deux cross-
 
 ![Les courbes d'entraînement et de validation se tracent epoch par epoch ; un repère se pose sur la meilleure validation, une jauge de patience de 20 cases se remplit, l'arrêt tombe à l'epoch 56 et les poids de l'epoch 36 sont gardés, marqués d'un cadenas ; en pointillés, ce qui se serait passé jusqu'à l'epoch 150](figures/anim_early_stopping.gif)
 
-*Regarde la jauge : elle se vide à chaque nouveau record de la validation et se remplit ensuite ; quand elle est pleine, on s'arrête et l'on revient aux poids du record, pas à ceux de l'arrêt. — [version fixe](figures/anim_early_stopping.png)*
+*Regarde la jauge : elle se vide à chaque nouveau record de la validation et se remplit ensuite ; quand elle est pleine, on s'arrête et l'on revient aux poids du record, pas à ceux de l'arrêt. — [version fixe](figures/anim_early_stopping.png) · [pas à pas](figures/anim_early_stopping_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Mesurée sur quelques centaines d'exemples, la loss de validation fluctue d'une epoch à l'autre : une hausse isolée n'est souvent qu'un écart du hasard. La règle usuelle ajoute une **patience** : on s'arrête quand la validation ne s'est pas améliorée depuis `patience` epochs, et l'on **revient aux poids de la dernière amélioration** (ceux de la meilleure epoch quand `min_delta`, la baisse minimale qui compte comme une amélioration, vaut 0, sa valeur par défaut).
 
@@ -304,7 +304,7 @@ Avoir du **biais**, c'est se tromper de la même façon quel que soit l'échanti
 
 ![Deux panneaux, une forte et une minuscule pénalité sur des polynômes de degré 9 : à chaque image un nouveau jeu de 20 points bruités d'un sinus apparaît en gris et sa courbe ajustée rejoint le faisceau orange ; à la fin, le modèle moyen en bleu face à la courbe idéale en pointillés, avec le biais² et la variance sous chaque panneau](figures/anim_beaucoup_datasets.gif)
 
-*Regarde les deux faisceaux : à gauche, serré mais loin de la courbe idéale (du biais) ; à droite, large mais centré sur elle (de la variance). — [version fixe](figures/anim_beaucoup_datasets.png)*
+*Regarde les deux faisceaux : à gauche, serré mais loin de la courbe idéale (du biais) ; à droite, large mais centré sur elle (de la variance). — [version fixe](figures/anim_beaucoup_datasets.png) · [pas à pas](figures/anim_beaucoup_datasets_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 🧮 **Rappel maths — biais, variance et la décomposition de l'erreur**
 >

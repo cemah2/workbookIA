@@ -328,7 +328,7 @@ La **réduction de dimension** (*dimensionality reduction*) fabrique de **nouvel
 
 ![Un nuage centré et allongé ; une droite tourne de 0° à 180° autour de son centre, chaque point est relié à sa projection, et la courbe de la variance des projections se trace à droite : maximum vers 32°, la composante 1, minimum 90° plus loin, la composante 2](figures/anim_droite_tourne.gif)
 
-*Regarde les pieds orange se resserrer quand la droite traverse la largeur du nuage, et la courbe culminer quand elle suit sa longueur. — [version fixe](figures/anim_droite_tourne.png)*
+*Regarde les pieds orange se resserrer quand la droite traverse la largeur du nuage, et la courbe culminer quand elle suit sa longueur. — [version fixe](figures/anim_droite_tourne.png) · [pas à pas](figures/anim_droite_tourne_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 La PCA, c'est l'angle qui maximise cette courbe (🎨 12.22 fige deux positions de la droite). Pour le calculer sans faire tourner de droite, trois outils de maths, nouveaux pour toi.
 

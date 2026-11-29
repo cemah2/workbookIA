@@ -61,43 +61,43 @@ Sept animations des chapitres du bloc, à regarder dans l'ordre. Avant de lire l
 
 ![Animation : les tirages ε restent fixes, le nuage z = μ + σ ε bouge avec μ et σ, le gradient remonte vers μ et σ, jamais vers ε](../../chapitres/ch25_autoencodeurs/figures/anim_reparametrisation.gif)
 
-*Regarde le point orange : il ne bouge pas à gauche, c'est μ et σ qui le déplacent ; le hasard est tiré une fois, tout le reste se dérive. — [version fixe](../../chapitres/ch25_autoencodeurs/figures/anim_reparametrisation.png)*
+*Regarde le point orange : il ne bouge pas à gauche, c'est μ et σ qui le déplacent ; le hasard est tiré une fois, tout le reste se dérive. — [version fixe](../../chapitres/ch25_autoencodeurs/figures/anim_reparametrisation.png) · [pas à pas](../../chapitres/ch25_autoencodeurs/figures/anim_reparametrisation_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **27 · Un GAN apprend une gaussienne**
 
 ![Animation : l'histogramme des faux glisse vers celui des vrais, D(x) s'aplatit vers ½, la loss de D se pose sur 2 ln 2](../../chapitres/ch27_gan/figures/anim_gan_1d.gif)
 
-*Regarde la loss de D : collée à 1,386 dès l'epoch 5, alors que les faux n'ont pas fini de se recaler ; la loss ne dit pas la qualité. — [version fixe](../../chapitres/ch27_gan/figures/anim_gan_1d.png)*
+*Regarde la loss de D : collée à 1,386 dès l'epoch 5, alors que les faux n'ont pas fini de se recaler ; la loss ne dit pas la qualité. — [version fixe](../../chapitres/ch27_gan/figures/anim_gan_1d.png) · [pas à pas](../../chapitres/ch27_gan/figures/anim_gan_1d_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **B5 · Bruiter, puis débruiter**
 
 ![Animation : en haut, un chiffre se noie dans le bruit ; en bas, un U-Net remonte depuis un bruit pur, x_t à gauche, l'estimation x̂₀ à droite](../../chapitres/b5_diffusion/figures/anim_bruiter_debruiter.gif)
 
-*Regarde la rangée du bas : l'estimation x̂₀ devient un chiffre net bien avant x_t ; c'est elle que chaque pas DDPM utilise. — [version fixe](../../chapitres/b5_diffusion/figures/anim_bruiter_debruiter.png)*
+*Regarde la rangée du bas : l'estimation x̂₀ devient un chiffre net bien avant x_t ; c'est elle que chaque pas DDPM utilise. — [version fixe](../../chapitres/b5_diffusion/figures/anim_bruiter_debruiter.png) · [pas à pas](../../chapitres/b5_diffusion/figures/anim_bruiter_debruiter_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **26 · Les valeurs Q remontent depuis le but**
 
 ![Animation : un couloir de huit cases ; la table Q se remplit d'une case par épisode en partant du but, pour γ = 0,8 et γ = 0,5](../../chapitres/ch26_rl/figures/anim_remontee_q.gif)
 
-*Suis le cadre orange : une seule case de plus par épisode reçoit sa valeur, qui pâlit d'un facteur γ à chaque pas, bien plus vite en bas (γ = 0,5). — [version fixe](../../chapitres/ch26_rl/figures/anim_remontee_q.png)*
+*Suis le cadre orange : une seule case de plus par épisode reçoit sa valeur, qui pâlit d'un facteur γ à chaque pas, bien plus vite en bas (γ = 0,5). — [version fixe](../../chapitres/ch26_rl/figures/anim_remontee_q.png) · [pas à pas](../../chapitres/ch26_rl/figures/anim_remontee_q_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **B8 · PPO apprend CartPole**
 
 ![Animation : CartPole joué par un agent PPO après 0, 20 000 et 100 000 pas, à côté de sa courbe de retour](../../chapitres/b8_rl_moderne/figures/anim_progres_cartpole.gif)
 
-*Regarde la courbe pendant que le chariot joue : à 20 000 pas, il tient des centaines de pas, irrégulièrement ; à 100 000, les 500 à chaque épisode. — [version fixe](../../chapitres/b8_rl_moderne/figures/anim_progres_cartpole.png)*
+*Regarde la courbe pendant que le chariot joue : à 20 000 pas, il tient des centaines de pas, irrégulièrement ; à 100 000, les 500 à chaque épisode. — [version fixe](../../chapitres/b8_rl_moderne/figures/anim_progres_cartpole.png) · [pas à pas](../../chapitres/b8_rl_moderne/figures/anim_progres_cartpole_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **B8 · Goodhart : la récompense apprise piratée**
 
 ![Animation : PPO sur un modèle de récompense appris ; la note apprise reste haute, la vraie récompense retombe, le chariot dérive vers le bord](../../chapitres/b8_rl_moderne/figures/anim_goodhart.gif)
 
-*Compare les deux courbes : la vraie récompense (tirets) plafonne puis retombe pendant que la note apprise reste haute ; c'est le piratage de la récompense. — [version fixe](../../chapitres/b8_rl_moderne/figures/anim_goodhart.png)*
+*Compare les deux courbes : la vraie récompense (tirets) plafonne puis retombe pendant que la note apprise reste haute ; c'est le piratage de la récompense. — [version fixe](../../chapitres/b8_rl_moderne/figures/anim_goodhart.png) · [pas à pas](../../chapitres/b8_rl_moderne/figures/anim_goodhart_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **B3 · L'attention, en rappel**
 
 ![Animation : la phrase « le chat que Marie a adopté dort », chaque mot remplit sa ligne de la carte d'attention 7 × 7](../../chapitres/b3_transformers/figures/anim_attention.gif)
 
-*Suis la ligne orange de la carte : chaque mot distribue un poids total de 1, et « dort » en met 0,60 sur « chat ». — [version fixe](../../chapitres/b3_transformers/figures/anim_attention.png)*
+*Suis la ligne orange de la carte : chaque mot distribue un poids total de 1, et « dort » en met 0,60 sur « chat ». — [version fixe](../../chapitres/b3_transformers/figures/anim_attention.png) · [pas à pas](../../chapitres/b3_transformers/figures/anim_attention_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 ## 3. Fiche d'une page : les 20 formules clés
 

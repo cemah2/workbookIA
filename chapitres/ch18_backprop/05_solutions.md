@@ -112,7 +112,7 @@ a) **[784, 128]** : une ligne par entrée, une colonne par neurone, $(n_{in}, n_
 
 ![Ton calcul de 18.4, animé : la passe avant (A = −0,5 ; B = 1,5 ; C = 0,25 ; D = 1,25), les deltas de sortie (−0,75 et 1,25), les deltas cachés (−2 et 0,25), les huit gradients sur les fils, puis le pas η = 0,1 qui fait passer la loss de 1,0625 à 0,0531](figures/anim_retropropagation_184.gif)
 
-*Compare chaque image à ta copie : les nombres sont ceux de 18.4, étape par étape. — [version fixe](figures/anim_retropropagation_184.png)*
+*Compare chaque image à ta copie : les nombres sont ceux de 18.4, étape par étape. — [version fixe](figures/anim_retropropagation_184.png) · [pas à pas](figures/anim_retropropagation_184_pas.png)*
 
 ### Ex 18.5 — Le même réseau avec une sigmoïde cachée : le facteur σ'(z) ✏️
 **Réponses** : a) **0,3775** ; b) **0,8176** ; c) **0,7863** ; d) **−0,2137** ; e) **0,2350** ; f) **−0,0576** ; g) **−0,0136** ; h) **−0,1151**.

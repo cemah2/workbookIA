@@ -104,7 +104,7 @@ Le neurone du ch. 10 calcule une somme pondérée de ses entrées, puis la trans
 
 ![Un réseau 1-n-1 dont les neurones ReLU s'ajoutent un à un, de 1 à 6 : en bas, l'apport de chaque neurone, une demi-droite qui part de son coude ; en haut, la sortie, une ligne brisée dont chaque coude porte le numéro du neurone qui le crée, et en tirets les mêmes poids sans activation, toujours une droite](figures/anim_coudes.gif)
 
-*Suis les numéros : chaque neurone ReLU ajouté plie la sortie à l'endroit où sa pré-activation change de signe, alors que les mêmes poids sans activation (tirets) ne donnent jamais qu'une droite. — [version fixe](figures/anim_coudes.png)*
+*Suis les numéros : chaque neurone ReLU ajouté plie la sortie à l'endroit où sa pré-activation change de signe, alors que les mêmes poids sans activation (tirets) ne donnent jamais qu'une droite. — [version fixe](figures/anim_coudes.png) · [pas à pas](figures/anim_coudes_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **Pourquoi ça s'effondre.** Une couche sans activation est une **application affine**, $\mathbf{x} \mapsto \mathbf{x}\mathbf{W} + \mathbf{b}$, et la composée de deux applications affines est encore affine (encadré ci-dessous). Quels que soient la profondeur et les largeurs, un réseau qui ne fait que multiplier par des poids et additionner calcule donc $\mathbf{x}\mathbf{W}_{\text{eq}} + \mathbf{b}_{\text{eq}}$. Une fonction qui n'est pas de ce type est dite **non linéaire** ; c'est pourquoi on appelle souvent l'activation « la non-linéarité » du neurone. Une non-linéarité après chaque couche cachée suffit à casser l'effondrement. ✏️ 17.1 te fait effondrer un réseau à la main, biais compris, puis voir ce qu'une ReLU y change ; ∂ 17.3 te fait démontrer le cas général.
 
@@ -213,7 +213,7 @@ C'est une sigmoïde étirée en hauteur et resserrée en largeur. Elle est **imp
 
 ![Les pré-activations d'une couche sigmoïde s'élargissent, d'un écart-type de 0,3 à 7 : à gauche leur histogramme sous la sigmoïde, la zone où la pente est inférieure à 0,05 en rose ; à droite l'histogramme des pentes, qui glisse vers 0, avec la part des pentes sous 0,05, la pente moyenne et son produit sur dix couches](figures/anim_saturation.gif)
 
-*Regarde l'histogramme des pentes : plus les pré-activations s'étalent, plus la masse tombe sous 0,05, et le produit sur dix couches tombe de 8 × 10⁻⁷ à 3 × 10⁻¹³. — [version fixe](figures/anim_saturation.png)*
+*Regarde l'histogramme des pentes : plus les pré-activations s'étalent, plus la masse tombe sous 0,05, et le produit sur dix couches tombe de 8 × 10⁻⁷ à 3 × 10⁻¹³. — [version fixe](figures/anim_saturation.png) · [pas à pas](figures/anim_saturation_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Pour $|z|$ grand, $\sigma'(z) \approx e^{-|z|}$ et $\tanh'(z) \approx 4e^{-2|z|}$ : la pente décroît exponentiellement (en $z = 10$, $\sigma'(10) \approx 4{,}5 \times 10^{-5}$). Des neurones saturés font donc **s'évanouir** les gradients, et l'apprentissage ralentit ou s'arrête. Même sans saturer, la sigmoïde apporte au gradient un facteur d'au plus $4^{-L}$ sur $L$ couches, et seuls des poids de plus en plus grands pourraient le compenser, au risque de saturer davantage. Pour ReLU, le côté négatif est pire encore (une pente exactement nulle), mais le côté positif ne s'aplatit jamais : sa pente y vaut 1, aussi grand que soit $z$, et c'est l'une des raisons de son succès dans les réseaux profonds. 📈 17.21 te fait diagnostiquer la saturation sur des histogrammes, et 🔬 17.23 mesurer ce qu'il reste d'un gradient après 10 couches.
 

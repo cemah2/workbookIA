@@ -632,7 +632,7 @@ output, (h_n, c_n) = lstm(x)          # x: (N, T, D)
 
 ![Un LSTM de 2 couches déroulé sur 5 pas : à chaque pas, la sortie de la couche du haut entre dans output ; au dernier pas, h_n et c_n sortent, une ligne par couche ; puis, en bidirectionnel, un second sens lit de droite à gauche, chaque case d'output double de largeur et h_n a quatre lignes](figures/anim_sorties_lstm.gif)
 
-*Suis la bande du haut : `output` se remplit d'une case par pas, toujours depuis la couche du haut ; `h_n` ne reçoit qu'à la fin, une ligne par couche ; en bidirectionnel, tout double. — [version fixe](figures/anim_sorties_lstm.png)*
+*Suis la bande du haut : `output` se remplit d'une case par pas, toujours depuis la couche du haut ; `h_n` ne reçoit qu'à la fin, une ligne par couche ; en bidirectionnel, tout double. — [version fixe](figures/anim_sorties_lstm.png) · [pas à pas](figures/anim_sorties_lstm_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Trois détails à connaître :
 - pour une couche à un seul sens, `output[:, -1]` est égal à `h_n[-1]` : deux façons de lire la sortie du dernier pas de la dernière couche ;
@@ -758,7 +758,7 @@ Dans un réseau de vingt blocs, le gradient qui remonte de la sortie vers l'entr
 
 ![Deux réseaux de vingt blocs ; le gradient remonte de la sortie vers l'entrée, une barre par bloc : sans raccourcis, il est multiplié à chaque bloc par un facteur plus petit que 1 et vaut 1,4 millième à l'entrée ; avec raccourcis, chaque facteur est proche de 1 et il vaut encore 0,76 à l'entrée](figures/anim_residuel.gif)
 
-*Regarde la barre orange qui remonte vers l'entrée : en haut, elle fond bloc après bloc ; en bas, chaque pont ajoute 1 à la dérivée et elle reste visible jusqu'au bout. — [version fixe](figures/anim_residuel.png)*
+*Regarde la barre orange qui remonte vers l'entrée : en haut, elle fond bloc après bloc ; en bas, chaque pont ajoute 1 à la dérivée et elle reste visible jusqu'au bout. — [version fixe](figures/anim_residuel.png) · [pas à pas](figures/anim_residuel_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ```python
 class ResidualBlock(nn.Module):

@@ -336,7 +336,7 @@ Une enquête auprès de 40 salariés d'une ville (un **échantillon**) donne un 
 
 ![Vingt temps de trajet ; à chaque image, un rééchantillon tiré avec remise s'allume (certains points pris deux ou trois fois, d'autres jamais) et sa moyenne tombe dans l'histogramme de droite ; après 200 rééchantillons, l'intervalle qui contient 95 % des moyennes se dessine](figures/anim_bootstrap.gif)
 
-*Regarde les points orange : à chaque rééchantillon, certains des 20 temps sont pris plusieurs fois (le chiffre dans le point), d'autres jamais, et la moyenne change un peu ; l'histogramme de droite est la distribution bootstrap, bien plus étroite que les données. — [version fixe](figures/anim_bootstrap.png)*
+*Regarde les points orange : à chaque rééchantillon, certains des 20 temps sont pris plusieurs fois (le chiffre dans le point), d'autres jamais, et la moyenne change un peu ; l'histogramme de droite est la distribution bootstrap, bien plus étroite que les données. — [version fixe](figures/anim_bootstrap.png) · [pas à pas](figures/anim_bootstrap_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Le **bootstrap** (Efron, 1979) procède ainsi :
 1. tirer **avec remise** $n$ éléments parmi les $n$ de l'échantillon : c'est un **rééchantillon** (*bootstrap sample*), où certains éléments apparaissent plusieurs fois et environ 37 % pas du tout (§2.5.3) ;

@@ -165,7 +165,7 @@ Dans un programme, on n'a presque jamais besoin d'horodatage, parce que l'**ordr
 
 ![Une couche dense sur un mini-batch de 4 exemples : la ligne 1 de X (bleu) rencontre chaque colonne de W (orange) et remplit une case de X @ W (1×2 + 2×1 = 4, puis 1 et −4), les 12 cases se remplissent, puis le vecteur b = (1, −2, 3), en jaune, est recopié sur chaque ligne et donne Z, de forme (4, 3)](figures/anim_passe_avant.gif)
 
-*Suis la case qui s'allume : une ligne de X (un exemple) fois une colonne de W (un neurone) donne une case de Z, puis b descend sur chaque ligne sans changer la forme. — [version fixe](figures/anim_passe_avant.png)*
+*Suis la case qui s'allume : une ligne de X (un exemple) fois une colonne de W (un neurone) donne une case de Z, puis b descend sur chaque ligne sans changer la forme. — [version fixe](figures/anim_passe_avant.png) · [pas à pas](figures/anim_passe_avant_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Une seule ligne de code calcule toutes les sommes pondérées du batch :
 

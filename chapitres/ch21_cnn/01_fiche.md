@@ -123,7 +123,7 @@ Deux listes de même longueur, des entrées et des poids, qu'on multiplie terme 
 
 ![Un noyau 3 × 3 (+1 au milieu, −1 autour) glisse sur une image 7 × 7 en noir et blanc ; ses neuf produits s'écrivent dans la fenêtre et leur somme remplit la carte de sortie 5 × 5](figures/anim_noyau_glisse.gif)
 
-*Regarde les produits dans la fenêtre : un +1 bleu par pixel blanc sous la rangée du milieu, un −1 orange par pixel blanc ailleurs ; la case vaut 3, le maximum, seulement sur un trait horizontal de trois pixels. — [version fixe](figures/anim_noyau_glisse.png)*
+*Regarde les produits dans la fenêtre : un +1 bleu par pixel blanc sous la rangée du milieu, un −1 orange par pixel blanc ailleurs ; la case vaut 3, le maximum, seulement sur un trait horizontal de trois pixels. — [version fixe](figures/anim_noyau_glisse.png) · [pas à pas](figures/anim_noyau_glisse_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **La formule.** Pour une image $x$ d'un canal et un noyau $w$ de $k_h \times k_w$ poids, sans padding, la sortie $y$ en position $(i, j)$ est
 
@@ -147,7 +147,7 @@ Avec des filtres plus grands et des valeurs plus fines que $\pm 1$, on cherche d
 
 ![Douze filtres 7 × 7 d'un petit CNN pendant l'entraînement sur Fashion-MNIST : du bruit aléatoire, puis des bords, des taches et des rayures ; à droite, la loss qui descend](figures/anim_filtres_apprennent.gif)
 
-*Regarde les douze petits carrés : pendant la première centaine de mises à jour, le bruit du départ s'organise en bords et en rayures pendant que la loss chute ; ensuite, jusqu'à la 564ᵉ, plus rien ne bouge beaucoup (chaque filtre est affiché à sa propre échelle). — [version fixe](figures/anim_filtres_apprennent.png)*
+*Regarde les douze petits carrés : pendant la première centaine de mises à jour, le bruit du départ s'organise en bords et en rayures pendant que la loss chute ; ensuite, jusqu'à la 564ᵉ, plus rien ne bouge beaucoup (chaque filtre est affiché à sa propre échelle). — [version fixe](figures/anim_filtres_apprennent.png) · [pas à pas](figures/anim_filtres_apprennent_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ### 21.3.2 · La vue « œil de mouche »
 
@@ -176,7 +176,7 @@ Deux leçons. Les couches hautes cherchent des **motifs de motifs** : une **hié
 
 ![Une pile à une dimension (entrée 16, convolution 5, pooling 2, convolution 3) : une case du haut, puis les cases dont elle dépend, couche après couche : 3, 6, 10 ; puis sa voisine](figures/anim_champ_recepteur.gif)
 
-*Suis le compteur à droite, 1 → 3 → 6 → 10, puis regarde la voisine : ses dix cases sont décalées de 2, le produit des strides des couches du dessous. — [version fixe](figures/anim_champ_recepteur.png)*
+*Suis le compteur à droite, 1 → 3 → 6 → 10, puis regarde la voisine : ses dix cases sont décalées de 2, le produit des strides des couches du dessous. — [version fixe](figures/anim_champ_recepteur.png) · [pas à pas](figures/anim_champ_recepteur_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **Le champ récepteur.** Raisonnons sur une dimension. Une sortie de la couche 1 (noyau $k_1$) dépend de $k_1$ pixels. Une sortie de la couche 2 dépend de $k_2$ sorties consécutives de la couche 1 ; si la couche 1 avait un stride $s_1$, ces sorties sont espacées de $s_1$ pixels, et elles couvrent $k_1 + (k_2 - 1)s_1$ pixels. En général, avec $r_0 = 1$ :
 
@@ -345,7 +345,7 @@ Exemple : une entrée de 4, un noyau de 5, un stride de 2 et un padding de 1 don
 
 ![Chaque pixel d'une entrée 3 × 3 pose un tampon dans la sortie (stride 2) et les cases comptent les tampons : damier de 1, 2, 4 avec un noyau 3, intérieur uniforme avec un noyau 4](figures/anim_tampon.gif)
 
-*Compare les deux sorties à la fin : avec le noyau 3, les comptes alternent 1, 2, 4, un damier ; avec le noyau 4, multiple du stride, l'intérieur est uniforme. — [version fixe](figures/anim_tampon.png)*
+*Compare les deux sorties à la fin : avec le noyau 3, les comptes alternent 1, 2, 4, un damier ; avec le noyau 4, multiple du stride, l'intérieur est uniforme. — [version fixe](figures/anim_tampon.png) · [pas à pas](figures/anim_tampon_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **Les artefacts en damier.** Quand $k$ n'est pas un multiple de $s$, certaines cases de sortie reçoivent plus de tampons que leurs voisines, et des motifs en damier apparaissent dans les images produites (A. Odena, V. Dumoulin et C. Olah, 2016). Le remède le plus courant : agrandir d'abord l'image par interpolation (`nn.Upsample`), puis faire une convolution ordinaire, ou choisir $k$ multiple de $s$.
 

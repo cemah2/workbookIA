@@ -190,7 +190,7 @@ un compromis entre ressembler à la photo par le contenu, au tableau par le styl
 
 ![Un transfert de style parti d'un bruit coloré : en 500 pas, l'image générée fait apparaître le temple de la photo, peint avec les bleus, les beiges et les traits de La Grande Vague d'Hokusai ; à droite, les trois termes de la loss, chacun divisé par sa valeur de départ, descendent : le style chute en une cinquantaine de pas, le lissage plus lentement, le contenu le moins](figures/anim_transfert_style.gif)
 
-*Regarde le temple sortir du bruit vers le pas 100, puis se couvrir des traits de la vague, pendant que la courbe de style a déjà touché le fond. — [version fixe](figures/anim_transfert_style.png)*
+*Regarde le temple sortir du bruit vers le pas 100, puis se couvrir des traits de la vague, pendant que la courbe de style a déjà touché le fond. — [version fixe](figures/anim_transfert_style.png) · [pas à pas](figures/anim_transfert_style_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Le réseau joue le rôle du discriminateur d'un GAN (ch. 27), une fonction dérivable dont le gradient guide ce qu'on optimise ; mais il est **gelé**, et l'on optimise une image, pas un générateur. Une loss calculée sur les activations d'un réseau pré-entraîné s'appelle une **loss perceptuelle**.
 

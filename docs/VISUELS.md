@@ -106,12 +106,12 @@ Tel quel, avec les deux modèles de `docs/visuels_demo/` :
 ![Descente de gradient sur L = w² pour trois learning rates : 0,1 descend lentement, 0,4 descend vite, 0,95 oscille](visuels_demo/anim_descente_lr.gif)
 
 *Regarde la taille des pas : à lr = 0,95 le point saute d'un côté à l'autre du minimum à chaque pas. —
-[version fixe](visuels_demo/anim_descente_lr.png)*
+[version fixe](visuels_demo/anim_descente_lr.png) · [pas à pas](visuels_demo/anim_descente_lr_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ![Un noyau 3×3 glisse sur une image 6×6, position par position, et remplit la carte de sortie 4×4 ; le produit de la position courante est écrit sous les panneaux](visuels_demo/anim_convolution.gif)
 
 *Suis le cadre orange : chaque position du noyau sur l'image donne une case de la carte, la somme des produits
-écrite en bas. — [version fixe](visuels_demo/anim_convolution.png)*
+écrite en bas. — [version fixe](visuels_demo/anim_convolution.png) · [pas à pas](visuels_demo/anim_convolution_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 - Le **texte alternatif** décrit ce que montre l'animation entière (pas « animation de… ») : c'est ce que lit
   un lecteur d'écran et ce qui reste si l'image ne charge pas.

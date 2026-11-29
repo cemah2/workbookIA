@@ -270,7 +270,8 @@ def test_images_referenced_by_the_markdown_exist_and_every_gif_has_its_still_twi
                 sheets.append(rel)
     # every « [pas à pas](…_pas.png) » link of a Markdown file leads to a sheet that exists
     for md in sorted({md for md, _ in images}):
-        for target in re.findall(r"\]\(([^)\s]+_pas\.png)\)", md.read_text(encoding="utf-8")):
+        text = re.sub(r"```.*?```|`[^`\n]*`", "", md.read_text(encoding="utf-8"), flags=re.S)   # not the examples
+        for target in re.findall(r"\]\(([^)\s]+_pas\.png)\)", text):
             if not (md.parent / target).exists():
                 missing.append(f"{md.relative_to(ROOT)} -> {target}")
     assert not missing, f"expected every image shown by a Markdown file to exist, missing: {missing}"

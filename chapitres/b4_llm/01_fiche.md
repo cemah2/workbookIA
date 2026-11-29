@@ -534,7 +534,7 @@ On **découpe** les documents en **chunks** (*morceaux*), les unités que l'on i
 
 ![Une phrase de 13 mots découpée en chunks de 5 mots, sans recouvrement puis avec un recouvrement de 2 : l'extrait « prend son chapeau » est coupé dans le premier cas, entier dans un chunk dans le second](figures/anim_decoupage.gif)
 
-*Suis la fenêtre orange : sans recouvrement (en haut), l'extrait encadré « prend son chapeau » est coupé en deux et aucun chunk ne le contient entier ; avec un recouvrement de 2 (en bas), la fenêtre recule de deux mots à chaque pas et le deuxième chunk le garde entier. — [version fixe](figures/anim_decoupage.png)*
+*Suis la fenêtre orange : sans recouvrement (en haut), l'extrait encadré « prend son chapeau » est coupé en deux et aucun chunk ne le contient entier ; avec un recouvrement de 2 (en bas), la fenêtre recule de deux mots à chaque pas et le deuxième chunk le garde entier. — [version fixe](figures/anim_decoupage.png) · [pas à pas](figures/anim_decoupage_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Avec une taille $c$ et un recouvrement $o < c$, les chunks commencent tous les $c - o$ mots, jusqu'au premier qui atteint la fin du texte, éventuellement plus court : c'est `chunk_text(text, chunk_size, overlap, unit="word")` de ta librairie (🔨 B4.17). Chaque chunk garde des **métadonnées** (identifiant, titre, position) pour pouvoir le citer. Le bon réglage se **mesure** (recall@k, plus bas, et la manipulation qui suit 📦 B4.20) : des chunks trop petits perdent le contexte, trop grands noient l'information, sont tronqués par le modèle d'embedding et remplissent le prompt.
 

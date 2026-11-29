@@ -40,3 +40,41 @@
 - `tests/infra/test_repo_structure.py` : tout GIF montré par un Markdown a son `_pas.png`, et tout lien
   `[pas à pas](…_pas.png)` mène à un fichier qui existe. `tests/infra/test_fiche_conventions.py` (`check_visuals`) :
   le gabarit avec « pas à pas » est accepté, un `_pas.png` lié mais absent est signalé (test sur faux chapitre).
+
+### 3 bis. Régénération des GIF
+- 39 scripts relancés un à un sous chien de garde (`figures_ch00a` … `figures_ch17`, `anim_ch18` … `anim_ch28`,
+  `figures_ch29`, `figures_chB1`, `figures_chB2`, `anim_chB3` … `anim_chB8`, `figures_demo_visuels`) : tous rc = 0,
+  3 à 31 s chacun, pic ≈ 1,3 Go. `git status` : seuls les 74 GIF suivis (durées) et les `_pas.png` ont bougé ;
+  **aucune figure fixe n'a changé**.
+- Vérification image par image (`read_frames`, sha256 des pixels de toutes les images) avant / après :
+  **74 GIF sur 74 ont exactement les mêmes images** ; seules les durées changent. Aucun GIF au-dessus de 1 Mo
+  (poids inchangés à quelques octets près). Durées : + 0,8 s (première image), plus le plafond de 4 i/s pour les
+  GIF qui allaient plus vite (`anim_droite_tourne` ch. 12, `anim_noyau_glisse` ch. 21, `anim_cartpole` ch. 26 à
+  5 i/s) et le minimum de 2 s sur la dernière image (ceux à 1,2-1,9 s). Le plus long : `anim_retropropagation`
+  12,7 s (0,9 i/s voulu). ⚠️ hors bornes douces (> 8 s) déjà signalés avant (rythmes lents voulus).
+- MP4 (`anim_frontiere`) et MP6 (`galerie_animee`) : écrits par l'exécution de leur notebook ; leur planche est
+  faite ici par `contact_sheet` sur le GIF existant (le GIF de MP4 est réécrit au nouveau rythme par l'exécution
+  du notebook de solutions de la chaîne) ; MP6 n'est pas relancé (entraînements), son GIF garde l'ancien rythme
+  jusqu'à la prochaine exécution (il passera à 4 i/s : `interpolation_gif` demande 7 i/s sans `fast=True`).
+  `.gitignore` : `projets/*/solution/figures/*_rapide_pas.png` (planche du GIF du mode rapide, non suivi).
+
+### 4. Fiches
+- Script (remplacement exact, idempotent) : après chaque `[version fixe…](x.png)` d'un GIF,
+  « · [pas à pas](x_pas.png) · à ton rythme dans le notebook (cellule 🎞️) » ; **118 liens dans 47 fichiers**
+  (38 fiches, ch18 `05_solutions.md`, 6 synthèses (« dans le notebook du chapitre »), `docs/VISUELS.md`
+  (démos), README de solution de MP4 et MP6). Variantes : la course des optimiseurs (fiche 19, synthèse CP4)
+  dit « au ralenti dans le lecteur du notebook (cellule 🎞️) » ; MP6 et le corrigé 18.4 n'ont que « pas à pas »
+  (pas de lecteur pour eux) ; B1, dont la légende continue après le lien, reçoit l'ajout en fin de légende.
+  `00_setup/JOUR_1.md` ne montre aucun GIF : rien à changer. Gabarit du §3 de `docs/VISUELS.md` mis à jour.
+- Budget de mots : l'ajout faisait passer cinq fiches au-dessus de 9 000 mots visibles (0B, 15, 21, B6, B8, de
+  3 à 43 mots). `tools/syllabus.py fiche_words` ne compte plus cette navigation (`_ANIM_NAV`) : budget et temps
+  de lecture (125 mots/min) inchangés.
+
+### 5. Notebooks
+- `tools/nbbuild.py` : `write_notebook` insère, juste après la cellule taguée `setup`, les deux cellules fournies
+  (`player_cells`, `with_player_cells`) : un Markdown « ### 🎞️ Les animations de ce chapitre, à ton rythme » de
+  trois lignes (à quoi ça sert ; ▶ ⏸ ⏮ ⏭, curseur, vitesse ; la planche sur GitHub) et
+  `wb.anim.players("<ID>")`. Règle : les deux notebooks d'un chapitre dont la fiche montre un `anim_*.gif`, et le
+  notebook de solutions d'un mini-projet dont le README en montre un (MP4 : `players("projets/partie_4_mini_framework/solution")`) ;
+  idempotent. **Aucun builder modifié.** B7 (sans GIF), les checkpoints (leurs GIF sont ceux des chapitres),
+  MP6 (`galerie_animee` n'est pas un `anim_`, c'est le produit du notebook) n'ont pas la cellule.

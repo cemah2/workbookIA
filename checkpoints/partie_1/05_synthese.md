@@ -61,43 +61,43 @@ Sept animations, une par chapitre de 1 à 6, précédée de celle de 0B qui pré
 
 ![Animation : la sécante de x² entre a = 1 et a + h tourne quand h diminue de 2 à 0,01, sa pente passe de 3 à 2,01, et elle se fige sur la tangente de pente 2](../../chapitres/ch00b_maths/figures/anim_secante_tangente.gif)
 
-*Regarde le compteur de pente : 3, puis 2,5, 2,1, 2,01 ; la sécante tourne de moins en moins et se confond avec la tangente, de pente 2 : c'est la dérivée. — [version fixe](../../chapitres/ch00b_maths/figures/anim_secante_tangente.png)*
+*Regarde le compteur de pente : 3, puis 2,5, 2,1, 2,01 ; la sécante tourne de moins en moins et se confond avec la tangente, de pente 2 : c'est la dérivée. — [version fixe](../../chapitres/ch00b_maths/figures/anim_secante_tangente.png) · [pas à pas](../../chapitres/ch00b_maths/figures/anim_secante_tangente_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **1 · Prédire, mesurer l'erreur, corriger**
 
 ![Animation : une droite part à plat au milieu d'un nuage de points ; échantillon après échantillon, l'erreur verticale se dessine en rouge et la droite pivote un peu vers le point ; après 20 epochs elle traverse le nuage et la loss est tombée de 4,6 à 0,11](../../chapitres/ch01_introduction/figures/anim_predire_corriger.gif)
 
-*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu ; c'est la répétition, epoch après epoch, qui pose la droite sur le nuage. — [version fixe](../../chapitres/ch01_introduction/figures/anim_predire_corriger.png)*
+*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu ; c'est la répétition, epoch après epoch, qui pose la droite sur le nuage. — [version fixe](../../chapitres/ch01_introduction/figures/anim_predire_corriger.png) · [pas à pas](../../chapitres/ch01_introduction/figures/anim_predire_corriger_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **2 · Le bootstrap**
 
 ![Animation : vingt temps de trajet ; à chaque image, un rééchantillon tiré avec remise s'allume (certains points pris deux ou trois fois, d'autres jamais) et sa moyenne tombe dans l'histogramme de droite ; après 200 rééchantillons, l'intervalle qui contient 95 % des moyennes se dessine](../../chapitres/ch02_stats/figures/anim_bootstrap.gif)
 
-*Regarde les points orange : chaque rééchantillon prend certains temps plusieurs fois, d'autres jamais, et sa moyenne tombe dans l'histogramme de droite, bien plus étroit que les données. — [version fixe](../../chapitres/ch02_stats/figures/anim_bootstrap.png)*
+*Regarde les points orange : chaque rééchantillon prend certains temps plusieurs fois, d'autres jamais, et sa moyenne tombe dans l'histogramme de droite, bien plus étroit que les données. — [version fixe](../../chapitres/ch02_stats/figures/anim_bootstrap.png) · [pas à pas](../../chapitres/ch02_stats/figures/anim_bootstrap_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **3 · Le seuil glisse**
 
 ![Animation : le seuil glisse de droite à gauche sur deux densités de scores (négatifs en gris, positifs en bleu) ; les quatre aires TP, FP, FN, TN se recolorent, precision et recall changent, et un point orange parcourt la courbe ROC et la courbe precision-recall](../../chapitres/ch03_probabilites/figures/anim_seuil.gif)
 
-*Regarde le point orange parcourir la courbe ROC et la courbe precision-recall pendant que le seuil glisse : une courbe, c'est l'ensemble des seuils. — [version fixe](../../chapitres/ch03_probabilites/figures/anim_seuil.png)*
+*Regarde le point orange parcourir la courbe ROC et la courbe precision-recall pendant que le seuil glisse : une courbe, c'est l'ensemble des seuils. — [version fixe](../../chapitres/ch03_probabilites/figures/anim_seuil.png) · [pas à pas](../../chapitres/ch03_probabilites/figures/anim_seuil_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **4 · Le mur de Bayes**
 
 ![Animation : le mur peint, animé : le mur est partagé en deux selon le prior, chaque moitié est découpée en face et pile selon le biais de la pièce ; le lancer donne face, les zones pile sont grisées, les zones restantes s'étirent pour remplir le mur ; au deuxième puis au troisième lancer, la zone de la pièce truquée envahit le mur](../../chapitres/ch04_bayes/figures/anim_mur_bayes.gif)
 
-*Regarde les deux gestes qui se répètent à chaque lancer : exclure les zones incompatibles avec l'observation, puis renormaliser ; le mur obtenu est le prior du lancer suivant. — [version fixe](../../chapitres/ch04_bayes/figures/anim_mur_bayes.png)*
+*Regarde les deux gestes qui se répètent à chaque lancer : exclure les zones incompatibles avec l'observation, puis renormaliser ; le mur obtenu est le prior du lancer suivant. — [version fixe](../../chapitres/ch04_bayes/figures/anim_mur_bayes.png) · [pas à pas](../../chapitres/ch04_bayes/figures/anim_mur_bayes_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **5 · Le point selle**
 
 ![Animation : une descente de gradient sur la selle x² − y², lâchée un peu au-dessus de la crête : la coordonnée x est multipliée par 0,8 à chaque pas et s'écrase vers le col, la coordonnée y est multipliée par 1,2 et finit par dévaler ; à droite, les deux coordonnées pas à pas en échelle logarithmique](../../chapitres/ch05_courbes/figures/anim_point_selle.gif)
 
-*Regarde le panneau de droite : pendant que x s'écrase vers le col, y grandit du même facteur à chaque pas, puis la bille dévale ; un gradient presque nul n'est pas un minimum. — [version fixe](../../chapitres/ch05_courbes/figures/anim_point_selle.png)*
+*Regarde le panneau de droite : pendant que x s'écrase vers le col, y grandit du même facteur à chaque pas, puis la bille dévale ; un gradient presque nul n'est pas un minimum. — [version fixe](../../chapitres/ch05_courbes/figures/anim_point_selle.png) · [pas à pas](../../chapitres/ch05_courbes/figures/anim_point_selle_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **6 · Le code de Huffman**
 
 ![Animation : six symboles de probabilités 0,32 à 0,05 dans une file triée ; à chaque étape, les deux groupes les moins probables s'allument, fusionnent en un nœud marqué de leur somme, qui retourne dans la file ; à la fin, les bits 0 et 1 se posent sur les branches et chaque feuille reçoit son mot de code](../../chapitres/ch06_information/figures/anim_huffman.gif)
 
-*Regarde la file du haut : à chaque tour, ses deux cases les moins probables fusionnent en un nœud qui y revient à sa place triée ; les bits ne se posent qu'à la fin. — [version fixe](../../chapitres/ch06_information/figures/anim_huffman.png)*
+*Regarde la file du haut : à chaque tour, ses deux cases les moins probables fusionnent en un nœud qui y revient à sa place triée ; les bits ne se posent qu'à la fin. — [version fixe](../../chapitres/ch06_information/figures/anim_huffman.png) · [pas à pas](../../chapitres/ch06_information/figures/anim_huffman_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 ## 3. Fiche d'une page : les 20 formules clés
 

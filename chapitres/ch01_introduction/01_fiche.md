@@ -142,7 +142,7 @@ Sans son label, chaque ligne est un **vecteur** de features (0B) : le manchot A 
 
 ![Une droite part à plat au milieu d'un nuage de points ; échantillon après échantillon, l'erreur verticale se dessine en rouge et la droite pivote un peu vers le point ; après 20 epochs elle traverse le nuage et la loss est tombée de 4,6 à 0,11](figures/anim_predire_corriger.gif)
 
-*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu dans sa direction ; c'est la répétition, 24 corrections par epoch pendant 20 epochs, qui finit par poser la droite sur le nuage. — [version fixe : la droite après 20 epochs, sans les étapes](figures/anim_predire_corriger.png)*
+*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu dans sa direction ; c'est la répétition, 24 corrections par epoch pendant 20 epochs, qui finit par poser la droite sur le nuage. — [version fixe : la droite après 20 epochs, sans les étapes](figures/anim_predire_corriger.png) · [pas à pas](figures/anim_predire_corriger_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ![Schéma : La version pour ordinateur : échantillons, features, labels (carte Mermaid rendue en image)](figures/mermaid_la_version_pour_ordinateur_echantillons.png)
 

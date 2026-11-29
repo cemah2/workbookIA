@@ -114,7 +114,7 @@ Toute la phrase passe par $\mathbf{c}$, un vecteur de taille fixe, qu'elle compt
 
 ![Une phrase française de 12 mots tassée dans un seul vecteur c de 8 cases, puis chaque mot anglais de la traduction qui tire un arc vers sa source ; les arcs se croisent où l'ordre s'inverse](figures/anim_goulot.gif)
 
-*Regarde la taille de c, qui ne change jamais, puis les arcs qui se croisent sous « European Economic Area » : avec l'attention, chaque mot traduit va chercher sa source, même quand l'ordre s'inverse. — [version fixe](figures/anim_goulot.png)*
+*Regarde la taille de c, qui ne change jamais, puis les arcs qui se croisent sous « European Economic Area » : avec l'attention, chaque mot traduit va chercher sa source, même quand l'ordre s'inverse. — [version fixe](figures/anim_goulot.png) · [pas à pas](figures/anim_goulot_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ### L'idée de Bahdanau : relire la source à chaque pas
 
@@ -172,7 +172,7 @@ Un dictionnaire Python rend la valeur d'**une** clé, celle qui égale la requê
 
 ![La phrase « le chat que Marie a adopté dort » : chaque mot devient la requête, tire des arcs d'épaisseur égale à ses poids, et remplit sa ligne de la carte 7 × 7 ; « dort » regarde surtout « chat »](figures/anim_attention.gif)
 
-*Suis la ligne orange de la carte : chaque mot distribue un poids total de 1 sur les mots qu'il voit, et « dort » en met 0,60 sur « chat ». — [version fixe](figures/anim_attention.png)*
+*Suis la ligne orange de la carte : chaque mot distribue un poids total de 1 sur les mots qu'il voit, et « dort » en met 0,60 sur « chat ». — [version fixe](figures/anim_attention.png) · [pas à pas](figures/anim_attention_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Ces poids-là sont construits à la main ; dans un vrai modèle, ils sont **appris** (tu liras ceux de ton mini-GPT en 📈 B3.24).
 
@@ -525,7 +525,7 @@ J. Su et ses coauteurs (« RoFormer », 2021) **tournent** les requêtes et les 
 
 ![Une requête q et une clé k tournées de m·θ et n·θ ; la paire glisse avec un écart de 3, leur angle et leur produit scalaire restent fixes ; un écart de 5 donne un autre score](figures/anim_rope.gif)
 
-*Regarde le produit q · k pendant que la paire glisse : les deux flèches tournent, le nombre ne bouge pas tant que l'écart vaut 3. — [version fixe](figures/anim_rope.png)*
+*Regarde le produit q · k pendant que la paire glisse : les deux flèches tournent, le nombre ne bouge pas tant que l'écart vaut 3. — [version fixe](figures/anim_rope.png) · [pas à pas](figures/anim_rope_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 On découpe les $d_h$ coordonnées en $d_h / 2$ **paires**, et l'on tourne la paire $i$ d'un angle $p\,\theta_i$, avec $\theta_i = \text{base}^{-2i/d_h}$ (base 10 000, ou 500 000 dans Llama 3). En notant $R_{m\theta}$ la rotation de la position $m$ :
 
@@ -820,7 +820,7 @@ Le **KV cache** (*key-value cache*) garde, pour chaque couche, les clés et les 
 
 ![Six tokens générés un à un : les caches K et V grandissent d'une ligne par pas, seule la dernière ligne du masque est calculée, et un compteur compare n et 1 + … + n](figures/anim_kv_cache.gif)
 
-*Suis le compteur du bas : au sixième token, 6 clés et valeurs calculées avec le cache contre 21 sans ; et dans le masque, seule la dernière ligne s'allume à chaque pas. — [version fixe](figures/anim_kv_cache.png)*
+*Suis le compteur du bas : au sixième token, 6 clés et valeurs calculées avec le cache contre 21 sans ; et dans le masque, seule la dernière ligne s'allume à chaque pas. — [version fixe](figures/anim_kv_cache.png) · [pas à pas](figures/anim_kv_cache_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 À chaque nouveau token :
 1. on ne fait passer **que lui** dans le modèle : une requête, une clé, une valeur par tête et par couche ;

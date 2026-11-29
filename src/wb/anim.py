@@ -502,7 +502,7 @@ def sheet_caption(markdown: str, gif_name: str) -> str | None:
         text = " ".join(paragraph)
         if not text.startswith("*") or text.startswith("**"):
             return None
-        text = re.split(r"\s*[—–-]\s*\[version fixe\]", text.strip("*").strip())[0]
+        text = re.split(r"\s*[—–-]\s*\[version fixe[^\]]*\]", text.strip("*").strip())[0]
         text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text).strip().rstrip("—").strip()
         return text or None
     return None
@@ -543,13 +543,15 @@ def chapter_gifs(chapter: str | Path | None = None) -> list[Path]:
     return [path for at, path in sorted(shown, key=lambda pair: (pair[0], pair[1].name)) if at >= 0]
 
 
-def players(chapter: str | Path | None = None, *, static: bool | None = None) -> list:
+def players(chapter: str | Path | None = None, *, static: bool | None = None) -> None:
     """One :func:`player` per animation that the sheet of a chapter shows (``"21"``, ``"0A"``, ``"B3"`` or a folder of
     the repository, see :func:`chapter_gifs`), titled after its file name, with the caption « Regarde… » of the
-    sheet."""
+    sheet. Returns nothing (the last line of a cell prints no list); :func:`player` returns each widget box."""
     gifs = chapter_gifs(chapter)
     if not gifs:
         print("Pas d'animation dans ce chapitre.")
-        return []
+        return None
     text = _sheet_text(_folder_of(chapter))
-    return [player(path, caption=sheet_caption(text, path.name), static=static) for path in gifs]
+    for path in gifs:
+        player(path, caption=sheet_caption(text, path.name), static=static)
+    return None

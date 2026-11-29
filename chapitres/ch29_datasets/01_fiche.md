@@ -212,7 +212,7 @@ Un audit répond à une question : **ces données peuvent-elles entraîner et é
 
 ![Deux panneaux, la même série de 60 jours de ventes. En haut, les jours sont découpés au hasard : chaque jour de test est prédit à partir de ses voisins immédiats, dont souvent le lendemain, et l'erreur moyenne vaut 0,8. En bas, le découpage suit le temps : entraînement, puis validation, puis test ; le modèle ne s'appuie que sur le passé, et l'erreur moyenne vaut 3,0](figures/anim_fuite_temps.gif)
 
-*Regarde, en haut, chaque croix (une prédiction) collée à ses voisins des deux côtés : la prédiction s'appuie sur le lendemain, et l'erreur de test paraît quatre fois plus petite qu'elle ne le sera. — [version fixe](figures/anim_fuite_temps.png)*
+*Regarde, en haut, chaque croix (une prédiction) collée à ses voisins des deux côtés : la prédiction s'appuie sur le lendemain, et l'erreur de test paraît quatre fois plus petite qu'elle ne le sera. — [version fixe](figures/anim_fuite_temps.png) · [pas à pas](figures/anim_fuite_temps_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 La règle : pour des données datées, l'entraînement, puis la validation, puis le test, dans l'ordre du temps (`TimeSeriesSplit` pour une validation croisée). Le score baisse ; c'est le seul qui dit ce que le modèle fera demain.
 

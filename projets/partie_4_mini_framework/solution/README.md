@@ -81,7 +81,7 @@ Fashion-MNIST : les 50 000 premières images d'entraînement pour apprendre, les
 
 ![La frontière de décision de minifw 2-32-32-2 sur les deux demi-lunes, photographiée de l'epoch 0 à l'epoch 20 : d'abord presque droite, elle se plie autour des deux croissants (validation 98 % à la fin)](figures/anim_frontiere.gif)
 
-*Regarde la frontière se plier, epoch après epoch, jusqu'à suivre les deux croissants. — [version fixe](figures/anim_frontiere.png)*
+*Regarde la frontière se plier, epoch après epoch, jusqu'à suivre les deux croissants. — [version fixe](figures/anim_frontiere.png) · [pas à pas](figures/anim_frontiere_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ![Les deux demi-lunes : à gauche, la frontière de décision de minifw 2-32-32-2 (validation 99,5 %) ; à droite, ses courbes de loss, avec l'epoch dont l'early stopping garde les poids](figures/moons_frontiere.png)
 

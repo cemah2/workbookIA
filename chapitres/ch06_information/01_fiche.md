@@ -212,7 +212,7 @@ Le code de Huffman (1952) est le meilleur code préfixe symbole par symbole, et 
 
 ![Six symboles de probabilités 0,32 à 0,05 dans une file triée ; à chaque étape, les deux groupes les moins probables s'allument, fusionnent en un nœud marqué de leur somme, qui retourne dans la file ; à la fin, les bits 0 et 1 se posent sur les branches et chaque feuille reçoit son mot de code](figures/anim_huffman.gif)
 
-*Regarde la file du haut : à chaque tour, ce sont toujours ses deux premières cases qui disparaissent, et le nœud créé y revient à sa place triée ; les bits n'arrivent qu'à la fin. — [version fixe](figures/anim_huffman.png)*
+*Regarde la file du haut : à chaque tour, ce sont toujours ses deux premières cases qui disparaissent, et le nœud créé y revient à sa place triée ; les bits n'arrivent qu'à la fin. — [version fixe](figures/anim_huffman.png) · [pas à pas](figures/anim_huffman_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 1. Au départ, chaque symbole forme un groupe, avec sa probabilité.
 2. Retire les deux groupes les moins probables ; donne un `0` de plus, au début, aux mots de code des symboles du premier, et un `1` à ceux du second ; remets dans la liste un groupe qui les réunit, de probabilité la somme des deux.

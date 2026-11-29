@@ -1288,7 +1288,7 @@ ValueError: operands could not be broadcast together with shapes (4,2) (4,)
 
 ![Un vecteur a de forme (4,) dessiné en ligne, sa version colonne de forme (4, 1) ; la ligne se recopie vers le bas, la colonne vers la droite, et le résultat (4, 4) de la soustraction se remplit case par case](figures/anim_broadcasting.gif)
 
-*Regarde les copies en pointillé : la ligne descend, la colonne glisse vers la droite, et seize différences apparaissent là où tu attendais quatre zéros. — [version fixe](figures/anim_broadcasting.png)*
+*Regarde les copies en pointillé : la ligne descend, la colonne glisse vers la droite, et seize différences apparaissent là où tu attendais quatre zéros. — [version fixe](figures/anim_broadcasting.png) · [pas à pas](figures/anim_broadcasting_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > ⚠️ **Piège classique — les formes `(n,)` et `(n, 1)`** — Les formes `(n,)` et `(n, 1)` ne sont pas la même chose : `(n,) - (n, 1)` donne un tableau `(n, n)`, sans erreur ! Vérifie toujours la forme d'un résultat avec `.shape`.
 

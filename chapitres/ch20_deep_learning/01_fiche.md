@@ -164,7 +164,7 @@ L'idée : empêcher un neurone de se **spécialiser** sur un détail des donnée
 
 ![Trois copies du même réseau 3-6-6-2, une par exemple d'un mini-batch : à chaque passe avant d'entraînement, d'autres neurones cachés sont coupés (en gris), différents pour chaque exemple ; sous chaque copie, les six activations de la première couche cachée, coupées ou doublées, et leur somme, dont la moyenne sur les passes revient vers la somme sans dropout ; à la dernière image, model.eval() : plus rien n'est coupé](figures/anim_dropout.gif)
 
-*Regarde les croix grises : elles changent à chaque passe et d'un exemple à l'autre, et les barres pleines (0 ou le double du contour) donnent en moyenne la somme sans dropout. — [version fixe](figures/anim_dropout.png)*
+*Regarde les croix grises : elles changent à chaque passe et d'un exemple à l'autre, et les barres pleines (0 ou le double du contour) donnent en moyenne la somme sans dropout. — [version fixe](figures/anim_dropout.png) · [pas à pas](figures/anim_dropout_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **La version qu'utilisent les bibliothèques** est le **dropout inversé** (*inverted dropout*). Pour chaque activation $a_i$, on tire un masque $m_i$ qui vaut 1 avec la probabilité $1 - p$ et 0 avec la probabilité $p$ (une variable de Bernoulli, ch. 2), puis :
 
@@ -405,7 +405,7 @@ La **connexion résiduelle** (*residual connection*, K. He et coll., ResNet, 201
 
 ![Deux rangées de 30 blocs ; une barre de hauteur 1, le gradient, part de la sortie à droite et remonte vers l'entrée : sans connexion résiduelle, chaque bloc la multiplie par un facteur entre 0,6 et 0,95 et elle fond jusqu'à 0,0003 ; avec, chaque bloc la multiplie par 1 plus un petit nombre, et elle reste autour de 1 jusqu'au premier bloc](figures/anim_voie_directe.gif)
 
-*Regarde la rangée du haut fondre bloc après bloc, alors que celle du bas, que la voie directe recopie à chaque bloc, ne s'éloigne jamais beaucoup de 1. — [version fixe](figures/anim_voie_directe.png)*
+*Regarde la rangée du haut fondre bloc après bloc, alors que celle du bas, que la voie directe recopie à chaque bloc, ne s'éloigne jamais beaucoup de 1. — [version fixe](figures/anim_voie_directe.png) · [pas à pas](figures/anim_voie_directe_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > ✋ **Arrête-toi — un bloc qui ne fait rien** — Un bloc résiduel calcule $\mathbf{y} = \mathbf{x} + F(\mathbf{x})$, et sa branche $F$ a été initialisée pour rendre 0 (son dernier poids est nul). Que fait le bloc en passe avant ? Par quoi multiplie-t-il le gradient qui le traverse en remontant ?
 > Écris ta réponse avant de lire la suite.

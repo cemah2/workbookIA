@@ -213,6 +213,8 @@ def test_sheet_caption_reads_the_line_under_the_gif():
             "[version fixe](figures/anim_noyau.png) · [pas à pas](figures/anim_noyau_pas.png)*\n")
     assert anim.sheet_caption(text, "anim_noyau.gif") == "Suis le cadre orange : chaque position donne une case."
     assert anim.sheet_caption(text, "anim_autre.gif") is None
+    variant = text.replace("[version fixe]", "[version fixe : la dernière image]")
+    assert anim.sheet_caption(variant, "anim_noyau.gif") == "Suis le cadre orange : chaque position donne une case."
 
 
 def test_players_on_a_chapter(monkeypatch, shown):
@@ -226,10 +228,10 @@ def test_players_on_a_chapter(monkeypatch, shown):
     assert -1 not in positions and positions == sorted(positions), "expected the GIFs of the sheet, in its order"
     names18 = [g.name for g in anim.chapter_gifs("18")]
     assert names18 and "anim_retropropagation_184.gif" not in names18, "expected the GIF of a solution left out"
-    out = anim.players("21")
-    assert len(out) == len(gifs) and len(shown) == 2 * len(gifs)
+    assert anim.players("21") is None, "expected nothing printed after the players (the last line of a cell)"
+    assert len(shown) == 2 * len(gifs)
     assert any("Regarde" in s.data or "Suis" in s.data for s in shown[::2]), "expected the captions of the sheet"
-    assert anim.players("projets/partie_4_mini_framework/solution") and anim.chapter_gifs("B7") == []
+    assert anim.chapter_gifs("projets/partie_4_mini_framework/solution") and anim.chapter_gifs("B7") == []
     with pytest.raises(ValueError, match="chapter of the syllabus"):
         anim.players("99")
 

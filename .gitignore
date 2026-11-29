@@ -104,3 +104,4 @@ projets/*/depart/test_log.json
 # the fast-mode curves of MP4 (the committed figure is the full-mode one)
 projets/*/solution/figures/*_rapide.png
 projets/*/solution/figures/*_rapide.gif
+projets/*/solution/figures/*_rapide_pas.png

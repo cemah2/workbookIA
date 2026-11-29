@@ -116,6 +116,8 @@ def exercise_chapter(ex_id: str) -> str:
 
 FICHE_VISIBLE_WORDS_MAX = 9000   # budget of a converted sheet (AMÉLIORATIONS §2.5): words outside <details>
 _DETAILS = re.compile(r"<details\b.*?</details>", re.S | re.I)
+# V10: the navigation added after « [version fixe](…) » of an animation is a link, not reading: not counted
+_ANIM_NAV = re.compile(r" · \[pas à pas\]\([^)\s]*\)(?: · (?:à ton rythme|au ralenti)[^·*\n]*?\(cellule 🎞️\))?")
 
 
 def fiche_words(text: str) -> dict[str, int]:
@@ -124,8 +126,10 @@ def fiche_words(text: str) -> dict[str, int]:
     Words are counted as ``wc -w`` does (``str.split``). The folded annexes (« Pour aller plus loin », « Si tu lis
     Glassner ») and the answers of the ✋ boxes are not read by everyone: the reading time and the budget of
     9 000 words (AMÉLIORATIONS §2.5) count the visible words only. ``tests/infra/test_fiche_conventions.py`` uses
-    this same counter.
+    this same counter. The links « · [pas à pas](…) · à ton rythme dans le notebook (cellule 🎞️) » that follow the
+    « version fixe » of an animation (V10) are navigation, not counted.
     """
+    text = _ANIM_NAV.sub("", text)
     total = len(text.split())
     visible = len(_DETAILS.sub(" ", text).split())
     return {"visible": visible, "folded": total - visible, "total": total}

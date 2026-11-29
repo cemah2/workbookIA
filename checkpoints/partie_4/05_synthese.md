@@ -61,55 +61,55 @@ Neuf animations des chapitres 16 à 20, à regarder dans l'ordre. Avant de lire 
 
 ![Animation : une couche dense sur un mini-batch de 4 exemples : la ligne 1 de X (bleu) rencontre chaque colonne de W (orange) et remplit une case de X @ W (1×2 + 2×1 = 4, puis 1 et −4), les 12 cases se remplissent, puis le vecteur b = (1, −2, 3), en jaune, est recopié sur chaque ligne et donne Z, de forme (4, 3)](../../chapitres/ch16_feedforward/figures/anim_passe_avant.gif)
 
-*Regarde la case qui s'allume : une ligne de X (un exemple) fois une colonne de W (un neurone) donne une case de Z, puis b descend sur chaque ligne sans changer la forme. — [version fixe](../../chapitres/ch16_feedforward/figures/anim_passe_avant.png)*
+*Regarde la case qui s'allume : une ligne de X (un exemple) fois une colonne de W (un neurone) donne une case de Z, puis b descend sur chaque ligne sans changer la forme. — [version fixe](../../chapitres/ch16_feedforward/figures/anim_passe_avant.png) · [pas à pas](../../chapitres/ch16_feedforward/figures/anim_passe_avant_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **17 · Des coudes ReLU**
 
 ![Animation : un réseau 1-n-1 dont les neurones ReLU s'ajoutent un à un, de 1 à 6 : en bas, l'apport de chaque neurone, une demi-droite qui part de son coude ; en haut, la sortie, une ligne brisée dont chaque coude porte le numéro du neurone qui le crée, et en tirets les mêmes poids sans activation, toujours une droite](../../chapitres/ch17_activations/figures/anim_coudes.gif)
 
-*Regarde la sortie se plier : chaque neurone ReLU ajouté crée un coude là où sa pré-activation change de signe, alors que les mêmes poids sans activation (tirets) ne donnent qu'une droite. — [version fixe](../../chapitres/ch17_activations/figures/anim_coudes.png)*
+*Regarde la sortie se plier : chaque neurone ReLU ajouté crée un coude là où sa pré-activation change de signe, alors que les mêmes poids sans activation (tirets) ne donnent qu'une droite. — [version fixe](../../chapitres/ch17_activations/figures/anim_coudes.png) · [pas à pas](../../chapitres/ch17_activations/figures/anim_coudes_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **17 · La saturation de la sigmoïde**
 
 ![Animation : les pré-activations d'une couche sigmoïde s'élargissent, d'un écart-type de 0,3 à 7 : à gauche leur histogramme sous la sigmoïde, la zone où la pente est inférieure à 0,05 en rose ; à droite l'histogramme des pentes, qui glisse vers 0, avec la part des pentes sous 0,05, la pente moyenne et son produit sur dix couches](../../chapitres/ch17_activations/figures/anim_saturation.gif)
 
-*Regarde l'histogramme des pentes glisser vers 0 quand les pré-activations s'étalent : leur produit sur dix couches tombe de 8 × 10⁻⁷ à 3 × 10⁻¹³. — [version fixe](../../chapitres/ch17_activations/figures/anim_saturation.png)*
+*Regarde l'histogramme des pentes glisser vers 0 quand les pré-activations s'étalent : leur produit sur dix couches tombe de 8 × 10⁻⁷ à 3 × 10⁻¹³. — [version fixe](../../chapitres/ch17_activations/figures/anim_saturation.png) · [pas à pas](../../chapitres/ch17_activations/figures/anim_saturation_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **18 · La rétropropagation sur un petit réseau**
 
 ![Animation : le réseau X, Y vers A, B vers C, D : la passe avant allume les neurones en bleu (A = 1,5 ; B = 2 ; C = −0,25 ; D = 0,25), les deltas de sortie apparaissent en orange (−0,25 et −0,75), deux flèches orange remontent de C et D vers A puis vers B où leurs contributions s'additionnent (δA = 0,25 ; δB = −0,25), chaque fil s'épaissit selon son gradient, puis les huit poids bougent et la loss passe de 0,3125 à 0,0351](../../chapitres/ch18_backprop/figures/anim_retropropagation.gif)
 
-*Regarde les flèches orange : chaque delta caché est la somme de ce qui revient par chaque chemin, et chaque fil reçoit (sortie de départ) × (delta d'arrivée). — [version fixe](../../chapitres/ch18_backprop/figures/anim_retropropagation.png)*
+*Regarde les flèches orange : chaque delta caché est la somme de ce qui revient par chaque chemin, et chaque fil reçoit (sortie de départ) × (delta d'arrivée). — [version fixe](../../chapitres/ch18_backprop/figures/anim_retropropagation.png) · [pas à pas](../../chapitres/ch18_backprop/figures/anim_retropropagation_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **18 · Le graphe de calcul**
 
 ![Animation : le graphe de calcul de f = (a × b + c) × a pour a = 3, b = −1, c = 4 : les valeurs se remplissent de gauche à droite (d = −3, e = 1, f = 3), puis f, e et d, dans l'ordre topologique inverse, envoient leur gradient à leurs parents ; a reçoit +1 puis −3, soit −2](../../chapitres/ch18_backprop/figures/anim_graphe_calcul.gif)
 
-*Regarde le nœud `a` : il reçoit deux contributions, l'une de `f`, l'autre de `d`, et son gradient est leur somme, +1 − 3 = −2. — [version fixe](../../chapitres/ch18_backprop/figures/anim_graphe_calcul.png)*
+*Regarde le nœud `a` : il reçoit deux contributions, l'une de `f`, l'autre de `d`, et son gradient est leur somme, +1 − 3 = −2. — [version fixe](../../chapitres/ch18_backprop/figures/anim_graphe_calcul.png) · [pas à pas](../../chapitres/ch18_backprop/figures/anim_graphe_calcul_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **19 · La course des optimiseurs**
 
 ![Animation : quatre billes partent du même point d'une vallée étroite (courbures 0,2 et 20) et font 60 pas : SGD zigzague d'un bord à l'autre et avance à peine le long du fond ; le momentum et Nesterov ondulent puis filent vers le minimum ; Adam part en diagonale, à pas réguliers, et dépasse un peu le fond ; à droite, la loss de chacune et les tampons du momentum et d'Adam](../../chapitres/ch19_optimiseurs/figures/anim_course_optimiseurs.gif)
 
-*Regarde la bille de SGD rebondir d'un bord à l'autre de la vallée, alors que le momentum, dont les gradients d'un bord à l'autre s'annulent, file le long du fond. — [version fixe](../../chapitres/ch19_optimiseurs/figures/anim_course_optimiseurs.png)*
+*Regarde la bille de SGD rebondir d'un bord à l'autre de la vallée, alors que le momentum, dont les gradients d'un bord à l'autre s'annulent, file le long du fond. — [version fixe](../../chapitres/ch19_optimiseurs/figures/anim_course_optimiseurs.png) · [pas à pas](../../chapitres/ch19_optimiseurs/figures/anim_course_optimiseurs_pas.png) · au ralenti dans le lecteur du notebook du chapitre (cellule 🎞️)*
 
 **19 · Trois plannings de learning rate**
 
 ![Animation : trois plannings sur 120 pas, constant, par paliers et warmup puis cosinus, avec en dessous un poids qui descend une parabole avec des gradients bruités sous chacun : à pas constant il s'agite jusqu'au bout, par paliers il se calme marche après marche, avec le cosinus il démarre doucement et se pose](../../chapitres/ch19_optimiseurs/figures/anim_plannings.gif)
 
-*Regarde la fin : seul un planning qui finit petit laisse le poids se poser malgré le bruit, et le warmup lui évite le grand saut du premier pas. — [version fixe](../../chapitres/ch19_optimiseurs/figures/anim_plannings.png)*
+*Regarde la fin : seul un planning qui finit petit laisse le poids se poser malgré le bruit, et le warmup lui évite le grand saut du premier pas. — [version fixe](../../chapitres/ch19_optimiseurs/figures/anim_plannings.png) · [pas à pas](../../chapitres/ch19_optimiseurs/figures/anim_plannings_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **20 · Le dropout, passe après passe**
 
 ![Animation : trois copies du même réseau 3-6-6-2, une par exemple d'un mini-batch : à chaque passe avant d'entraînement, d'autres neurones cachés sont coupés (en gris), différents pour chaque exemple ; sous chaque copie, les six activations de la première couche cachée, coupées ou doublées, et leur somme, dont la moyenne sur les passes revient vers la somme sans dropout ; à la dernière image, model.eval() : plus rien n'est coupé](../../chapitres/ch20_deep_learning/figures/anim_dropout.gif)
 
-*Regarde les croix grises : elles changent à chaque passe et d'un exemple à l'autre, et à la dernière image, `model.eval()`, plus rien n'est coupé. — [version fixe](../../chapitres/ch20_deep_learning/figures/anim_dropout.png)*
+*Regarde les croix grises : elles changent à chaque passe et d'un exemple à l'autre, et à la dernière image, `model.eval()`, plus rien n'est coupé. — [version fixe](../../chapitres/ch20_deep_learning/figures/anim_dropout.png) · [pas à pas](../../chapitres/ch20_deep_learning/figures/anim_dropout_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **20 · La voie directe d'un réseau résiduel**
 
 ![Animation : deux rangées de 30 blocs ; une barre de hauteur 1, le gradient, part de la sortie à droite et remonte vers l'entrée : sans connexion résiduelle, chaque bloc la multiplie par un facteur entre 0,6 et 0,95 et elle fond jusqu'à 0,0003 ; avec, chaque bloc la multiplie par 1 plus un petit nombre, et elle reste autour de 1 jusqu'au premier bloc](../../chapitres/ch20_deep_learning/figures/anim_voie_directe.gif)
 
-*Regarde la rangée du haut fondre bloc après bloc jusqu'à 0,0003, alors que celle du bas, que la connexion résiduelle recopie à chaque bloc, reste près de 1. — [version fixe](../../chapitres/ch20_deep_learning/figures/anim_voie_directe.png)*
+*Regarde la rangée du haut fondre bloc après bloc jusqu'à 0,0003, alors que celle du bas, que la connexion résiduelle recopie à chaque bloc, reste près de 1. — [version fixe](../../chapitres/ch20_deep_learning/figures/anim_voie_directe.png) · [pas à pas](../../chapitres/ch20_deep_learning/figures/anim_voie_directe_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 ## 3. Fiche d'une page : les 24 formules clés
 

@@ -291,7 +291,7 @@ Dans la **k-fold** (*k-fold cross-validation*), de loin la variante la plus util
 
 ![Deux panneaux, 20 exemples (15 ronds, 5 triangles) et 5 folds : à chaque tour, une ligne s'ajoute où 4 exemples orange valident un modèle neuf entraîné sur les 16 bleus ; à gauche, une k-fold mélangée donne 0 ou 2 triangles selon le fold ; à droite, une k-fold stratifiée met exactement un triangle dans chaque fold](figures/anim_folds.gif)
 
-*Regarde le fold orange glisser d'un tour à l'autre, puis compare les nombres de ▲ en bout de ligne : de 0 à 2 à gauche, un partout à droite. — [version fixe](figures/anim_folds.png)*
+*Regarde le fold orange glisser d'un tour à l'autre, puis compare les nombres de ▲ en bout de ligne : de 0 à 2 à gauche, un partout à droite. — [version fixe](figures/anim_folds.png) · [pas à pas](figures/anim_folds_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Avec $k$ scores $s_1, \dots, s_k$, on rapporte leur moyenne et leur écart-type :
 
@@ -382,7 +382,7 @@ Les évaluations ont deux usages : **estimer**, avant le déploiement, ce que le
 
 ![Test par permutation sur 20 désaccords (B en gagne 15, A en gagne 5) : à chaque image, une permutation échange au hasard les réponses de A et de B sur certains désaccords ; l'histogramme des écarts obtenus se construit, les permutations aussi extrêmes que l'écart observé de 10 sont en orange, et la p-valeur se stabilise vers 0,04](figures/anim_permutation.gif)
 
-*Regarde l'histogramme se remplir : les barres orange, au-delà des traits rouges de l'écart observé, ne pèsent qu'environ 4 % des permutations ; c'est la p-valeur. — [version fixe](figures/anim_permutation.png)*
+*Regarde l'histogramme se remplir : les barres orange, au-delà des traits rouges de l'écart observé, ne pèsent qu'environ 4 % des permutations ; c'est la p-valeur. — [version fixe](figures/anim_permutation.png) · [pas à pas](figures/anim_permutation_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 🧮 **Rappel maths — test par permutation et p-valeur**
 >

@@ -122,7 +122,7 @@ Une archéologue a trouvé, dans une épave, un jeu fait de deux pièces identiq
 
 ![Le mur peint, animé : le mur est partagé en deux selon le prior, chaque moitié est découpée en face et pile selon le biais de la pièce ; le lancer donne face, les zones pile sont grisées, les zones restantes s'étirent pour remplir le mur ; au deuxième puis au troisième lancer, la zone de la pièce truquée envahit le mur](figures/anim_mur_bayes.gif)
 
-*Regarde les deux gestes qui se répètent : on **exclut** les zones incompatibles avec l'observation, puis on **renormalise** (les zones restantes s'étirent jusqu'à remplir le mur) ; le mur obtenu est le prior du lancer suivant. — [version fixe](figures/anim_mur_bayes.png)*
+*Regarde les deux gestes qui se répètent : on **exclut** les zones incompatibles avec l'observation, puis on **renormalise** (les zones restantes s'étirent jusqu'à remplir le mur) ; le mur obtenu est le prior du lancer suivant. — [version fixe](figures/anim_mur_bayes.png) · [pas à pas](figures/anim_mur_bayes_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 - Avant tout lancer, le mur est coupé en deux zones égales, « équilibrée » et « truquée ».
 - On découpe chaque zone selon ce que la pièce donnerait : la zone équilibrée moitié face, moitié pile ; la zone truquée à 90 % face. L'aire de la zone (équilibrée, face) vaut $0{,}5 \times 0{,}5 = 0{,}25$ ; celle de la zone (truquée, face) $0{,}5 \times 0{,}9 = 0{,}45$.

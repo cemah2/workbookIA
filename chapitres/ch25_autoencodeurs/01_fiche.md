@@ -352,7 +352,7 @@ Le VAE a été proposé au même moment par deux équipes (Kingma et Welling ; R
 
 ![Animation : 200 tirages ε restent fixes à gauche ; au milieu, le nuage z = μ + σ ε se déplace quand μ change et s'étire quand σ change, un point orange suivi d'un panneau à l'autre ; à droite, le gradient remonte de la loss vers z, puis vers μ et σ, jamais vers ε](figures/anim_reparametrisation.gif)
 
-*Regarde le point orange : il ne change jamais de place à gauche, et c'est μ et σ qui le déplacent à droite ; le hasard est tiré une fois, tout le reste se dérive. — [version fixe](figures/anim_reparametrisation.png)*
+*Regarde le point orange : il ne change jamais de place à gauche, et c'est μ et σ qui le déplacent à droite ; le hasard est tiré une fois, tout le reste se dérive. — [version fixe](figures/anim_reparametrisation.png) · [pas à pas](figures/anim_reparametrisation_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 $$\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\varepsilon}, \qquad \boldsymbol{\sigma} = e^{\frac{1}{2}\log \boldsymbol{\sigma}^2}.$$
 

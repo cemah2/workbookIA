@@ -597,7 +597,7 @@ $$(\mathbf{A}\mathbf{v})_i = \sum_{j=1}^{n} A_{ij}\,v_j$$
 
 ![Une ligne de A s'allume en bleu, une colonne de B en orange, leurs trois produits s'écrivent et leur somme tombe dans la case (i, j) de AB ; les quatre cases, puis la formule](figures/anim_produit_matriciel.gif)
 
-*Suis la ligne bleue et la colonne orange : chaque case de AB est leur produit scalaire, et le nombre de colonnes de A doit être celui des lignes de B. — [version fixe](figures/anim_produit_matriciel.png)*
+*Suis la ligne bleue et la colonne orange : chaque case de AB est leur produit scalaire, et le nombre de colonnes de A doit être celui des lignes de B. — [version fixe](figures/anim_produit_matriciel.png) · [pas à pas](figures/anim_produit_matriciel_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Le **produit matriciel** de $\mathbf{A}$, de forme $(m, n)$, par $\mathbf{B}$, de forme $(n, p)$, est la matrice $\mathbf{A}\mathbf{B}$ de forme $(m, p)$ dont l'élément $(i, j)$ est le produit scalaire de la **ligne $i$ de $\mathbf{A}$** et de la **colonne $j$ de $\mathbf{B}$** :
 
@@ -691,7 +691,7 @@ $$\frac{f(a + h) - f(a)}{h}$$
 
 ![La sécante de x² entre a = 1 et a + h tourne quand h diminue de 2 à 0,01, sa pente passe de 3 à 2,01, et elle se fige sur la tangente de pente 2](figures/anim_secante_tangente.gif)
 
-*Regarde le compteur de pente : 3 → 2,5 → 2,1 → 2,01 ; la sécante tourne de moins en moins et se confond avec la tangente. — [version fixe](figures/anim_secante_tangente.png)*
+*Regarde le compteur de pente : 3 → 2,5 → 2,1 → 2,01 ; la sécante tourne de moins en moins et se confond avec la tangente. — [version fixe](figures/anim_secante_tangente.png) · [pas à pas](figures/anim_secante_tangente_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Quand $h$ devient très petit, la sécante se rapproche de la **tangente** au graphe en $a$, et sa pente se rapproche d'un nombre : la **dérivée** de $f$ en $a$,
 
@@ -849,7 +849,7 @@ $$\mathbf{x} \leftarrow \mathbf{x} - \eta\,\nabla f(\mathbf{x})$$
 
 ![Une bille dx part de x, se dédouble, chaque copie est multipliée par la dérivée écrite sur son arête (×2 puis ×4 en haut, ×3 puis ×1 en bas), et les deux arrivent en z où elles s'additionnent : 8 + 3 = 11](figures/anim_somme_chemins.gif)
 
-*Suis les deux billes : chacune est multipliée à chaque flèche qu'elle traverse, et en z leurs valeurs s'additionnent (8 + 3 = 11). — [version fixe](figures/anim_somme_chemins.png)*
+*Suis les deux billes : chacune est multipliée à chaque flèche qu'elle traverse, et en z leurs valeurs s'additionnent (8 + 3 = 11). — [version fixe](figures/anim_somme_chemins.png) · [pas à pas](figures/anim_somme_chemins_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Une petite variation de $x$ se propage par $u$ **et** par $v$ ; les deux effets s'**additionnent** :
 

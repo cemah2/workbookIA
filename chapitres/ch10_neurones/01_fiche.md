@@ -171,7 +171,7 @@ Attention à la convention : une somme **exactement nulle** donne $-1$. Certaine
 
 ![Le perceptron apprend sur douze points, mise à jour par mise à jour : un point mal classé est entouré, son vecteur, multiplié par son label, s'ajoute aux poids (à droite, dans le plan des poids), et la frontière tourne vers lui ; après 13 mises à jour, l'epoch 6 se passe sans erreur](figures/anim_perceptron.gif)
 
-*Regarde, sur chaque image d'erreur, la flèche verte à droite (le point raté, multiplié par son label) s'ajouter au vecteur des poids ; sur l'image suivante, la frontière a pivoté du côté du point entouré, jusqu'à ce qu'une epoch entière passe sans erreur. — [version fixe](figures/anim_perceptron.png)*
+*Regarde, sur chaque image d'erreur, la flèche verte à droite (le point raté, multiplié par son label) s'ajouter au vecteur des poids ; sur l'image suivante, la frontière a pivoté du côté du point entouré, jusqu'à ce qu'une epoch entière passe sans erreur. — [version fixe](figures/anim_perceptron.png) · [pas à pas](figures/anim_perceptron_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 🧮 **Rappel maths — la règle d'apprentissage du perceptron**
 >
@@ -241,7 +241,7 @@ Avec $\eta = 1$ : chaque correction fait croître $\mathbf{u}\cdot\mathbf{w}$ d'
 
 ![La même règle sur douze points tirés autour des quatre coins d'un XOR : la frontière tourne d'une mise à jour à l'autre, et à droite les erreurs comptées à la fin de chaque epoch ne descendent jamais à zéro](figures/anim_perceptron_xor.gif)
 
-*Regarde les barres de droite : quatre à sept erreurs à la fin de chaque epoch, jamais zéro, pendant que la frontière continue de tourner. — [version fixe](figures/anim_perceptron_xor.png)*
+*Regarde les barres de droite : quatre à sept erreurs à la fin de chaque epoch, jamais zéro, pendant que la frontière continue de tourner. — [version fixe](figures/anim_perceptron_xor.png) · [pas à pas](figures/anim_perceptron_xor_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 En pratique, quand les données ne sont pas séparables, ou que la marge est si petite que la convergence se fait attendre, on limite le nombre d'epochs et l'on fait la **moyenne** des poids successifs, ce qui donne un classifieur plus stable (le perceptron moyenné, 🏆 10.25).
 

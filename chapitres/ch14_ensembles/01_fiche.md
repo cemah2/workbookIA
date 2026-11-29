@@ -229,7 +229,7 @@ Ton arbre du ch. 13 sait déjà le faire (`max_features` et `random_state`, 🔨
 
 ![Dix tours d'AdaBoost avec des souches sur 40 points de deux classes en « ou exclusif », dont 3 labels inversés : à gauche, chaque point a une taille proportionnelle à son poids avant la souche du tour, tracée en tirets, avec son erreur pondérée ε et son poids α ; à droite, les régions prédites par l'ensemble des souches déjà entraînées, les points mal classés entourés et l'accuracy d'entraînement, qui passe de 0,65 à 0,875](figures/anim_adaboost.gif)
 
-*Regarde les points mal classés grossir d'un tour à l'autre, puis la souche suivante se placer pour les attraper, et la frontière de droite se tordre en conséquence. — [version fixe](figures/anim_adaboost.png)*
+*Regarde les points mal classés grossir d'un tour à l'autre, puis la souche suivante se placer pour les attraper, et la frontière de droite se tordre en conséquence. — [version fixe](figures/anim_adaboost.png) · [pas à pas](figures/anim_adaboost_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **AdaBoost en six lignes.** L'algorithme **AdaBoost** (*adaptive boosting*, Freund et Schapire, 1997) raconte ceci :
 1. au départ, tous les exemples pèsent pareil ;
@@ -283,7 +283,7 @@ $$\varepsilon_m = \frac{\sum_i w_i\,\mathbb{1}[h_m(\mathbf{x}_i) \ne y_i]}{\sum_
 
 ![Un gradient boosting de régression sur une sinusoïde bruitée, de 0 à 30 arbres de profondeur 2, avec deux learning rates côte à côte, 0,1 à gauche et 1 à droite : en haut, les données et la prédiction F_m qui se construit ; en bas, les résidus y − F_m, qui s'aplatissent vers 0, et l'arbre suivant, en escalier, qui les ajuste ; avec η = 1, la prédiction colle au bruit dès une dizaine d'arbres](figures/anim_gradient_boosting.gif)
 
-*Compare les deux colonnes : avec η = 0,1, la courbe orange s'approche sans trembler ; avec η = 1, elle rejoint les données en quelques arbres, puis épouse leur bruit, et ses résidus tombent presque à zéro. — [version fixe](figures/anim_gradient_boosting.png)*
+*Compare les deux colonnes : avec η = 0,1, la courbe orange s'approche sans trembler ; avec η = 1, elle rejoint les données en quelques arbres, puis épouse leur bruit, et ses résidus tombent presque à zéro. — [version fixe](figures/anim_gradient_boosting.png) · [pas à pas](figures/anim_gradient_boosting_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > ✋ **Arrête-toi — une étape à la main** — Deux exemples, de cibles 3 et 4, sont prédits 2,2 tous les deux, et sont les deux seuls exemples d'une feuille du nouvel arbre (qui prédit la moyenne de leurs résidus). Avec $\eta = 0{,}3$, que deviennent leurs deux prédictions ?
 > Écris ta réponse avant de lire la suite.

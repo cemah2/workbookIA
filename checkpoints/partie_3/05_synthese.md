@@ -57,37 +57,37 @@ Six animations des chapitres 12 à 15, à regarder dans l'ordre. Avant de lire l
 
 ![Animation : un nuage centré et allongé ; une droite tourne de 0° à 180° autour de son centre, chaque point est relié à sa projection, et la courbe de la variance des projections se trace à droite : maximum vers 32°, la composante 1, minimum 90° plus loin, la composante 2](../../chapitres/ch12_preparation/figures/anim_droite_tourne.gif)
 
-*Regarde la courbe de droite culminer quand la droite suit la longueur du nuage : c'est la composante 1 ; au creux, 90° plus loin, la composante 2. — [version fixe](../../chapitres/ch12_preparation/figures/anim_droite_tourne.png)*
+*Regarde la courbe de droite culminer quand la droite suit la longueur du nuage : c'est la composante 1 ; au creux, 90° plus loin, la composante 2. — [version fixe](../../chapitres/ch12_preparation/figures/anim_droite_tourne.png) · [pas à pas](../../chapitres/ch12_preparation/figures/anim_droite_tourne_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **13 · Relever les points : l'idée du noyau**
 
 ![Animation : un disque entouré d'un anneau, vu d'en haut ; les points montent sur la surface z = x1² + x2², un plan horizontal les sépare, puis, vu d'en haut, ce plan coupe la surface selon un cercle](../../chapitres/ch13_classifieurs/figures/anim_relevement.gif)
 
-*Regarde l'anneau monter pendant que le disque reste au fond du bol : en 3D, un plan horizontal suffit, et vu d'en haut il redevient un cercle, une frontière courbe. — [version fixe](../../chapitres/ch13_classifieurs/figures/anim_relevement.png)*
+*Regarde l'anneau monter pendant que le disque reste au fond du bol : en 3D, un plan horizontal suffit, et vu d'en haut il redevient un cercle, une frontière courbe. — [version fixe](../../chapitres/ch13_classifieurs/figures/anim_relevement.png) · [pas à pas](../../chapitres/ch13_classifieurs/figures/anim_relevement_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **13 · Un arbre pousse**
 
 ![Animation : un arbre pousse sur 240 points de part et d'autre d'une frontière diagonale, avec quelques labels inversés : à la racine, les coupes candidates en gris et la meilleure en tirets avec son gain de Gini ; puis un niveau par image, des rectangles de plus en plus fins ; à droite, l'accuracy d'entraînement monte jusqu'à 1 pendant que celle de validation plafonne puis baisse](../../chapitres/ch13_classifieurs/figures/anim_arbre_pousse.gif)
 
-*Regarde les rectangles fins qui entourent les points bruités dans les derniers niveaux, pendant que la courbe de validation redescend : l'overfitting naît dans les niveaux profonds. — [version fixe](../../chapitres/ch13_classifieurs/figures/anim_arbre_pousse.png)*
+*Regarde les rectangles fins qui entourent les points bruités dans les derniers niveaux, pendant que la courbe de validation redescend : l'overfitting naît dans les niveaux profonds. — [version fixe](../../chapitres/ch13_classifieurs/figures/anim_arbre_pousse.png) · [pas à pas](../../chapitres/ch13_classifieurs/figures/anim_arbre_pousse_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **14 · AdaBoost, tour après tour**
 
 ![Animation : dix tours d'AdaBoost avec des souches sur 40 points de deux classes en « ou exclusif », dont 3 labels inversés : à gauche, chaque point a une taille proportionnelle à son poids avant la souche du tour, tracée en tirets, avec son erreur pondérée ε et son poids α ; à droite, les régions prédites par l'ensemble des souches déjà entraînées, les points mal classés entourés et l'accuracy d'entraînement, qui passe de 0,65 à 0,875](../../chapitres/ch14_ensembles/figures/anim_adaboost.gif)
 
-*Regarde les points mal classés grossir d'un tour à l'autre, puis la souche suivante se placer pour les attraper, et la frontière de l'ensemble se tordre en conséquence. — [version fixe](../../chapitres/ch14_ensembles/figures/anim_adaboost.png)*
+*Regarde les points mal classés grossir d'un tour à l'autre, puis la souche suivante se placer pour les attraper, et la frontière de l'ensemble se tordre en conséquence. — [version fixe](../../chapitres/ch14_ensembles/figures/anim_adaboost.png) · [pas à pas](../../chapitres/ch14_ensembles/figures/anim_adaboost_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **14 · Le gradient boosting et son learning rate**
 
 ![Animation : un gradient boosting de régression sur une sinusoïde bruitée, de 0 à 30 arbres de profondeur 2, avec deux learning rates côte à côte, 0,1 à gauche et 1 à droite : en haut, les données et la prédiction F_m qui se construit ; en bas, les résidus y − F_m, qui s'aplatissent vers 0, et l'arbre suivant, en escalier, qui les ajuste ; avec η = 1, la prédiction colle au bruit dès une dizaine d'arbres](../../chapitres/ch14_ensembles/figures/anim_gradient_boosting.gif)
 
-*Regarde les deux colonnes : avec η = 0,1, la prédiction s'approche sans trembler ; avec η = 1, elle rejoint les données en quelques arbres, puis épouse leur bruit. — [version fixe](../../chapitres/ch14_ensembles/figures/anim_gradient_boosting.png)*
+*Regarde les deux colonnes : avec η = 0,1, la prédiction s'approche sans trembler ; avec η = 1, elle rejoint les données en quelques arbres, puis épouse leur bruit. — [version fixe](../../chapitres/ch14_ensembles/figures/anim_gradient_boosting.png) · [pas à pas](../../chapitres/ch14_ensembles/figures/anim_gradient_boosting_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **15 · Une fuite dans la validation croisée**
 
 ![Animation : une validation croisée tour après tour : à gauche, une boîte μ, σ fixe nourrie par le fold de validation (fuite) ; à droite, une boîte recalculée sur les 4 autres folds à chaque tour](../../chapitres/ch15_sklearn/figures/anim_pipeline_cv.gif)
 
-*Regarde la boîte μ, σ : à gauche, ses nombres ne changent jamais et viennent aussi du fold noté (une fuite) ; à droite, ils sont recalculés à chaque tour sur les quatre autres folds. — [version fixe](../../chapitres/ch15_sklearn/figures/anim_pipeline_cv.png)*
+*Regarde la boîte μ, σ : à gauche, ses nombres ne changent jamais et viennent aussi du fold noté (une fuite) ; à droite, ils sont recalculés à chaque tour sur les quatre autres folds. — [version fixe](../../chapitres/ch15_sklearn/figures/anim_pipeline_cv.png) · [pas à pas](../../chapitres/ch15_sklearn/figures/anim_pipeline_cv_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 ## 3. Fiche d'une page : les 22 formules clés
 

@@ -225,7 +225,7 @@ Une troisième idée évite de régler un $\varepsilon$ ou un $c$ : tenir, pour 
 
 ![Échantillonnage de Thompson sur trois bras de Bernoulli, pas après pas : les trois lois Beta se redessinent, un tirage par bras apparaît en tirets, le plus grand est joué, la récompense s'affiche, et la loi du bras joué se resserre ; à droite, les tirages de chaque bras ; après 200 pas, le meilleur bras a été joué 185 fois et sa loi est un pic étroit autour de sa vraie valeur](figures/anim_thompson.gif)
 
-*Regarde les deux mauvais bras : après quelques échecs, leur loi glisse vers la gauche et leur tirage ne gagne presque plus jamais, alors que la loi du bras 2 se resserre en pic. — [version fixe](figures/anim_thompson.png)*
+*Regarde les deux mauvais bras : après quelques échecs, leur loi glisse vers la gauche et leur tirage ne gagne presque plus jamais, alors que la loi du bras 2 se resserre en pic. — [version fixe](figures/anim_thompson.png) · [pas à pas](figures/anim_thompson_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 🧮 **Rappel maths — l'échantillonnage de Thompson**
 >

@@ -391,7 +391,7 @@ C'est la raison d'être des pipelines. Dans une validation croisée, la transfor
 
 ![Une validation croisée tour après tour : à gauche, une boîte μ, σ fixe nourrie par le fold de validation (fuite) ; à droite, une boîte recalculée sur les 4 autres folds à chaque tour](figures/anim_pipeline_cv.gif)
 
-*Regarde la boîte μ, σ : à gauche, ses nombres ne changent jamais et la flèche rouge part toujours du fold noté ; à droite, ils changent à chaque tour et le fold noté ne reçoit qu'un `transform`. — [version fixe](figures/anim_pipeline_cv.png)*
+*Regarde la boîte μ, σ : à gauche, ses nombres ne changent jamais et la flèche rouge part toujours du fold noté ; à droite, ils changent à chaque tour et le fold noté ne reçoit qu'un `transform`. — [version fixe](figures/anim_pipeline_cv.png) · [pas à pas](figures/anim_pipeline_cv_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Un prétraitement appris avant la validation croisée a vu le fold de validation : c'est la fuite du ch. 12, et le score est trop beau. Un pipeline passé à `cross_val_score` ou à `GridSearchCV` est cloné entier pour chaque tour et chaque candidat : la règle est respectée **par construction**, pour toutes ses transformations.
 

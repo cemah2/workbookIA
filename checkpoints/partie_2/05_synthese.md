@@ -65,49 +65,49 @@ Huit animations des chapitres 7 à 11, à regarder dans l'ordre. Avant de lire l
 
 ![Animation : l'algorithme de Lloyd sur trois groupes, demi-étape par demi-étape : les points changent de couleur à l'affectation, les centres glissent vers la moyenne de leurs points à la mise à jour, et l'inertie J, tracée à droite, descend de 1 333 à 128 sans jamais remonter](../../chapitres/ch07_classification/figures/anim_lloyd.gif)
 
-*Regarde les deux temps de chaque itération : les couleurs changent, puis les centres glissent vers la moyenne de leurs points, et l'inertie J ne remonte jamais. — [version fixe](../../chapitres/ch07_classification/figures/anim_lloyd.png)*
+*Regarde les deux temps de chaque itération : les couleurs changent, puis les centres glissent vers la moyenne de leurs points, et l'inertie J ne remonte jamais. — [version fixe](../../chapitres/ch07_classification/figures/anim_lloyd.png) · [pas à pas](../../chapitres/ch07_classification/figures/anim_lloyd_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **8 · Une k-fold, mélangée puis stratifiée**
 
 ![Animation : deux panneaux, 20 exemples (15 ronds, 5 triangles) et 5 folds : à chaque tour, une ligne s'ajoute où 4 exemples orange valident un modèle neuf entraîné sur les 16 bleus ; à gauche, une k-fold mélangée donne 0 ou 2 triangles selon le fold ; à droite, une k-fold stratifiée met exactement un triangle dans chaque fold](../../chapitres/ch08_train_test/figures/anim_folds.gif)
 
-*Regarde le fold orange glisser d'un tour à l'autre, puis compte les ▲ en bout de ligne : de 0 à 2 dans la k-fold mélangée, un partout dans la stratifiée. — [version fixe](../../chapitres/ch08_train_test/figures/anim_folds.png)*
+*Regarde le fold orange glisser d'un tour à l'autre, puis compte les ▲ en bout de ligne : de 0 à 2 dans la k-fold mélangée, un partout dans la stratifiée. — [version fixe](../../chapitres/ch08_train_test/figures/anim_folds.png) · [pas à pas](../../chapitres/ch08_train_test/figures/anim_folds_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **8 · Le test par permutation**
 
 ![Animation : test par permutation sur 20 désaccords (B en gagne 15, A en gagne 5) : à chaque image, une permutation échange au hasard les réponses de A et de B sur certains désaccords ; l'histogramme des écarts obtenus se construit, les permutations aussi extrêmes que l'écart observé de 10 sont en orange, et la p-valeur se stabilise vers 0,04](../../chapitres/ch08_train_test/figures/anim_permutation.gif)
 
-*Regarde l'histogramme se remplir : les barres orange, au moins aussi extrêmes que l'écart observé, ne pèsent qu'environ 4 % des permutations ; c'est la p-valeur. — [version fixe](../../chapitres/ch08_train_test/figures/anim_permutation.png)*
+*Regarde l'histogramme se remplir : les barres orange, au moins aussi extrêmes que l'écart observé, ne pèsent qu'environ 4 % des permutations ; c'est la p-valeur. — [version fixe](../../chapitres/ch08_train_test/figures/anim_permutation.png) · [pas à pas](../../chapitres/ch08_train_test/figures/anim_permutation_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **9 · L'early stopping**
 
 ![Animation : les courbes d'entraînement et de validation se tracent epoch par epoch ; un repère se pose sur la meilleure validation, une jauge de patience de 20 cases se remplit, l'arrêt tombe à l'epoch 56 et les poids de l'epoch 36 sont gardés, marqués d'un cadenas ; en pointillés, ce qui se serait passé jusqu'à l'epoch 150](../../chapitres/ch09_overfitting/figures/anim_early_stopping.gif)
 
-*Regarde la jauge de patience : elle se vide à chaque record de la validation ; pleine, on s'arrête et l'on revient aux poids du record, pas à ceux de l'arrêt. — [version fixe](../../chapitres/ch09_overfitting/figures/anim_early_stopping.png)*
+*Regarde la jauge de patience : elle se vide à chaque record de la validation ; pleine, on s'arrête et l'on revient aux poids du record, pas à ceux de l'arrêt. — [version fixe](../../chapitres/ch09_overfitting/figures/anim_early_stopping.png) · [pas à pas](../../chapitres/ch09_overfitting/figures/anim_early_stopping_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **9 · Beaucoup de datasets : biais et variance**
 
 ![Animation : deux panneaux, une forte et une minuscule pénalité sur des polynômes de degré 9 : à chaque image un nouveau jeu de 20 points bruités d'un sinus apparaît en gris et sa courbe ajustée rejoint le faisceau orange ; à la fin, le modèle moyen en bleu face à la courbe idéale en pointillés, avec le biais² et la variance sous chaque panneau](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets.gif)
 
-*Regarde les deux faisceaux : à gauche, serré mais loin de la courbe idéale (du biais) ; à droite, large mais centré sur elle (de la variance). — [version fixe](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets.png)*
+*Regarde les deux faisceaux : à gauche, serré mais loin de la courbe idéale (du biais) ; à droite, large mais centré sur elle (de la variance). — [version fixe](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets.png) · [pas à pas](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **10 · Le perceptron apprend**
 
 ![Animation : le perceptron apprend sur douze points, mise à jour par mise à jour : un point mal classé est entouré, son vecteur, multiplié par son label, s'ajoute aux poids (à droite, dans le plan des poids), et la frontière tourne vers lui ; après 13 mises à jour, l'epoch 6 se passe sans erreur](../../chapitres/ch10_neurones/figures/anim_perceptron.gif)
 
-*Regarde chaque erreur : le point raté, multiplié par son label, s'ajoute au vecteur des poids, et la frontière pivote vers lui jusqu'à une epoch sans erreur. — [version fixe](../../chapitres/ch10_neurones/figures/anim_perceptron.png)*
+*Regarde chaque erreur : le point raté, multiplié par son label, s'ajoute au vecteur des poids, et la frontière pivote vers lui jusqu'à une epoch sans erreur. — [version fixe](../../chapitres/ch10_neurones/figures/anim_perceptron.png) · [pas à pas](../../chapitres/ch10_neurones/figures/anim_perceptron_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **10 · Le perceptron face au XOR**
 
 ![Animation : la même règle sur douze points tirés autour des quatre coins d'un XOR : la frontière tourne d'une mise à jour à l'autre, et à droite les erreurs comptées à la fin de chaque epoch ne descendent jamais à zéro](../../chapitres/ch10_neurones/figures/anim_perceptron_xor.gif)
 
-*Regarde les barres de droite : quatre à sept erreurs à la fin de chaque epoch, jamais zéro, pendant que la frontière tourne sans fin ; aucune droite ne sépare ces points. — [version fixe](../../chapitres/ch10_neurones/figures/anim_perceptron_xor.png)*
+*Regarde les barres de droite : quatre à sept erreurs à la fin de chaque epoch, jamais zéro, pendant que la frontière tourne sans fin ; aucune droite ne sépare ces points. — [version fixe](../../chapitres/ch10_neurones/figures/anim_perceptron_xor.png) · [pas à pas](../../chapitres/ch10_neurones/figures/anim_perceptron_xor_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 **11 · L'échantillonnage de Thompson**
 
 ![Animation : échantillonnage de Thompson sur trois bras de Bernoulli, pas après pas : les trois lois Beta se redessinent, un tirage par bras apparaît en tirets, le plus grand est joué, la récompense s'affiche, et la loi du bras joué se resserre ; à droite, les tirages de chaque bras ; après 200 pas, le meilleur bras a été joué 185 fois et sa loi est un pic étroit autour de sa vraie valeur](../../chapitres/ch11_raisonnement/figures/anim_thompson.gif)
 
-*Regarde les deux mauvais bras : après quelques échecs, leur loi glisse vers la gauche et leur tirage ne gagne presque plus, pendant que la loi du meilleur bras se resserre en pic. — [version fixe](../../chapitres/ch11_raisonnement/figures/anim_thompson.png)*
+*Regarde les deux mauvais bras : après quelques échecs, leur loi glisse vers la gauche et leur tirage ne gagne presque plus, pendant que la loi du meilleur bras se resserre en pic. — [version fixe](../../chapitres/ch11_raisonnement/figures/anim_thompson.png) · [pas à pas](../../chapitres/ch11_raisonnement/figures/anim_thompson_pas.png) · à ton rythme dans le notebook du chapitre (cellule 🎞️)*
 
 ## 3. Fiche d'une page : les 22 formules clés
 

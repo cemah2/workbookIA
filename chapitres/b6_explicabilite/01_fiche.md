@@ -238,7 +238,7 @@ On fait entrer les joueurs **un par un** et l'on crédite chacun de sa **contrib
 
 ![Les six ordres d'arrivée de revenu, ancienneté et dettes défilent : un escalier de v(∅) = 0,40 à v(F) = 0,62, la marche de revenu en orange ; en bas, ses six apports s'empilent et leur moyenne se pose sur 0,207 ; la fin donne les trois moyennes, de somme 0,22](figures/anim_shapley.gif)
 
-*Regarde la marche orange changer de hauteur d'un ordre à l'autre, puis la barre noire du bas se poser sur la moyenne des six apports. — [version fixe](figures/anim_shapley.png)*
+*Regarde la marche orange changer de hauteur d'un ordre à l'autre, puis la barre noire du bas se poser sur la moyenne des six apports. — [version fixe](figures/anim_shapley.png) · [pas à pas](figures/anim_shapley_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Shapley fait donc la **moyenne sur tous les ordres**. En regroupant les ordres selon le groupe $S$ présent à l'arrivée de $i$ :
 
@@ -544,7 +544,7 @@ $y^k$ est le score de la classe $k$ **avant** la softmax, $H \times W$ la taille
 
 ![Une photo de Grace Hopper et la carte Grad-CAM de « military uniform » d'un ResNet-18, couche après couche : points épars sur les bords pour layer1 et layer2, tache sur l'uniforme pour layer4](figures/anim_gradcam_couches.gif)
 
-*Regarde la carte passer de points épars sur les contours (`layer1`, `layer2`) à une tache grossière sur l'uniforme (`layer4`). — [version fixe](figures/anim_gradcam_couches.png)*
+*Regarde la carte passer de points épars sur les contours (`layer1`, `layer2`) à une tache grossière sur l'uniforme (`layer4`). — [version fixe](figures/anim_gradcam_couches.png) · [pas à pas](figures/anim_gradcam_couches_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Plus on avance, plus les canaux portent des notions liées aux classes ; mais après la dernière couche convolutive, le pooling global (ch. 21) efface la position : c'est le meilleur compromis entre **sens** et **localisation** (🧠 Q8, 🐛 B6.21).
 

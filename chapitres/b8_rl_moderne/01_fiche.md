@@ -81,7 +81,7 @@ Les codes de la fiche ont été exécutés le 5 novembre 2026 avec les versions 
 
 ![CartPole joué par un agent PPO après 0, 20 000 puis 100 000 pas d'entraînement, à côté de sa courbe de retour](figures/anim_progres_cartpole.gif)
 
-*Regarde la courbe pendant que le chariot joue : à 20 000 pas, l'agent tient des centaines de pas, irrégulièrement ; à 100 000, les 500 à chaque épisode. Ton PPO fera de même (📦 B8.20). — [version fixe](figures/anim_progres_cartpole.png)*
+*Regarde la courbe pendant que le chariot joue : à 20 000 pas, l'agent tient des centaines de pas, irrégulièrement ; à 100 000, les 500 à chaque épisode. Ton PPO fera de même (📦 B8.20). — [version fixe](figures/anim_progres_cartpole.png) · [pas à pas](figures/anim_progres_cartpole_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 📐 **Conventions de la fiche** — On garde les notations du ch. 26 ($s$, $a$, $r$, $s'$, $\gamma$, le retour $G_t$). $\theta$ : les poids du réseau entraîné (réseau Q ou politique $\pi_\theta$), $\bar\theta$ ceux du réseau cible ; $d \in \{0, 1\}$ vaut 1 quand $s'$ termine **vraiment** l'épisode. L'angle du mât s'écrit $\vartheta$, pour ne pas le confondre avec $\theta$.
 
@@ -415,7 +415,7 @@ Un jouet le montre. Un bandit à deux bras (ch. 11) donne une récompense gaussi
 
 ![Estimations du gradient d'un bandit, sans baseline (nuage large, trajectoire qui erre) et avec baseline (nuage serré au même centre, trajectoire droite)](figures/anim_baseline.gif)
 
-*Regarde la croix noire : le vrai pas, la moyenne des 200 estimations. Même centre des deux côtés, mais le nuage de gauche est bien plus étalé, et sa politique erre là où celle de droite avance (un bandit à trois bras, aux récompenses toutes positives). — [version fixe](figures/anim_baseline.png)*
+*Regarde la croix noire : le vrai pas, la moyenne des 200 estimations. Même centre des deux côtés, mais le nuage de gauche est bien plus étalé, et sa politique erre là où celle de droite avance (un bandit à trois bras, aux récompenses toutes positives). — [version fixe](figures/anim_baseline.png) · [pas à pas](figures/anim_baseline_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 En pratique, la baseline est soit une **moyenne** des retours récents (le plus simple), soit un **réseau de valeur** $V_w(s)$ appris en même temps (208.4). Une autre astuce répandue **normalise** les retours de chaque épisode ou de chaque batch (moins leur moyenne, divisés par leur écart-type) : elle centre comme une baseline et fixe en plus l'échelle des pas. Laquelle de ces trois variantes apprend le plus vite sur CartPole ? 🔮 B8.16 te le fait prédire, et 📦 B8.17 le mesure, avec la variance du gradient.
 
@@ -828,7 +828,7 @@ Le ch. 26 a posé le vocabulaire : l'état est le prompt et le début de répons
 
 ![Les tokens d'une réponse apparaissent un à un avec leur pénalité KL, la récompense tombe à la fin ; puis DPO compare deux réponses](figures/anim_llm_politique.gif)
 
-*Regarde quand arrive $r_\phi$ : seulement à la fin, alors que la pénalité KL tombe token par token ; sous DPO, plus de récompense du tout, seulement deux réponses et leurs écarts à la référence (valeurs inventées pour l'image). — [version fixe](figures/anim_llm_politique.png)*
+*Regarde quand arrive $r_\phi$ : seulement à la fin, alors que la pénalité KL tombe token par token ; sous DPO, plus de récompense du tout, seulement deux réponses et leurs écarts à la référence (valeurs inventées pour l'image). — [version fixe](figures/anim_llm_politique.png) · [pas à pas](figures/anim_llm_politique_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ### Le modèle de récompense de Bradley-Terry
 
@@ -941,7 +941,7 @@ Un agent optimise la récompense qu'on lui donne, pas l'intention derrière : c'
 
 ![PPO sur un modèle de récompense appris : sa note reste haute, la vraie récompense retombe, le chariot dérive vers le bord](figures/anim_goodhart.gif)
 
-*Regarde la courbe tiretée (la vraie récompense : rester près du centre) : elle plafonne vers 20 000 pas puis retombe, alors que la note du modèle appris reste haute, et le chariot quitte la bande verte. Le RLHF miniature de 📦 B8.26, avec un modèle de récompense appris sur des trajectoires courtes près du centre. — [version fixe](figures/anim_goodhart.png)*
+*Regarde la courbe tiretée (la vraie récompense : rester près du centre) : elle plafonne vers 20 000 pas puis retombe, alors que la note du modèle appris reste haute, et le chariot quitte la bande verte. Le RLHF miniature de 📦 B8.26, avec un modèle de récompense appris sur des trajectoires courtes près du centre. — [version fixe](figures/anim_goodhart.png) · [pas à pas](figures/anim_goodhart_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Un cas concret chez les modèles de langue est la **flagornerie** (*sycophancy*) : répondre ce que l'utilisateur semble vouloir entendre plutôt que ce qui est vrai. M. Sharma et coll. ([2023](https://arxiv.org/abs/2310.13548)) l'ont trouvée chez cinq assistants entraînés avec des retours humains : les préférences humaines elles-mêmes favorisent, une partie du temps, une réponse flatteuse à une réponse correcte. Les parades : la pénalité KL, un modèle de récompense réentraîné sur des réponses de la politique actuelle, plusieurs modèles de récompense, et surtout la **surveillance de mesures qu'on ne récompense pas**.
 

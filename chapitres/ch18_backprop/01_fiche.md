@@ -152,7 +152,7 @@ On part de la fin. Pour comparer les sorties $(P_1, P_2)$ au label, on code celu
 
 ![La cuvette de la loss quadratique pour le label (1 ; 0), vue de dessus : le point des deux sorties part de (−0,3 ; 0,6) et descend à petits pas vers le label ; à droite, la tranche à P2 actuel et sa tangente, redessinées à chaque pas, avec la pente δ₁ et le minimum de la tranche](figures/anim_cuvette.gif)
 
-*Regarde la tranche de droite : à chaque pas elle change, sa pente (le delta) rapetisse, et son minimum n'est pas 0 tant que $P_2$ est faux. D'où les petits pas : chaque mouvement change les deltas. — [version fixe](figures/anim_cuvette.png)*
+*Regarde la tranche de droite : à chaque pas elle change, sa pente (le delta) rapetisse, et son minimum n'est pas 0 tant que $P_2$ est faux. D'où les petits pas : chaque mouvement change les deltas. — [version fixe](figures/anim_cuvette.png) · [pas à pas](figures/anim_cuvette_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > ✋ **Arrête-toi — le delta de sortie** — Une sortie vaut 2 et sa cible 3, avec la loss $\frac12(\hat{y} - y)^2$ et sans activation. Son delta est-il positif ou négatif ? Faut-il augmenter ou baisser la sortie ?
 > Écris ta réponse avant de lire la suite.
@@ -196,7 +196,7 @@ Reste à trouver les deltas des neurones cachés, et c'est là le tour de force.
 
 ![Le réseau X, Y vers A, B vers C, D : la passe avant allume les neurones en bleu (A = 1,5 ; B = 2 ; C = −0,25 ; D = 0,25), les deltas de sortie apparaissent en orange (−0,25 et −0,75), deux flèches orange remontent de C et D vers A puis vers B où leurs contributions s'additionnent (δA = 0,25 ; δB = −0,25), chaque fil s'épaissit selon son gradient, puis les huit poids bougent et la loss passe de 0,3125 à 0,0351](figures/anim_retropropagation.gif)
 
-*Suis les flèches orange : chaque delta caché est la somme de ce qui revient par chaque chemin, et chaque fil reçoit (sortie de départ) × (delta d'arrivée). — [version fixe](figures/anim_retropropagation.png)*
+*Suis les flèches orange : chaque delta caché est la somme de ce qui revient par chaque chemin, et chaque fil reçoit (sortie de départ) × (delta d'arrivée). — [version fixe](figures/anim_retropropagation.png) · [pas à pas](figures/anim_retropropagation_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Si la sortie de $A$ monte de $\Delta a$, la valeur qui arrive dans $C$ monte de $AC\,\Delta a$, et la loss de $AC\,\delta_C\,\Delta a$ par ce chemin. Par le second chemin, elle bouge encore de $AD\,\delta_D\,\Delta a$. D'où
 
@@ -379,7 +379,7 @@ Comment PyTorch obtient-il le gradient de n'importe quel calcul ? En enregistran
 
 ![Le graphe de calcul de f = (a × b + c) × a pour a = 3, b = −1, c = 4 : les valeurs se remplissent de gauche à droite (d = −3, e = 1, f = 3), puis f, e et d, dans l'ordre topologique inverse, envoient leur gradient à leurs parents ; a reçoit +1 puis −3, soit −2](figures/anim_graphe_calcul.gif)
 
-*Suis le nœud `a` : il reçoit deux contributions, l'une de `f`, l'autre de `d`, et son gradient est leur somme. Chaque image a sa ligne de code en bas. — [version fixe](figures/anim_graphe_calcul.png)*
+*Suis le nœud `a` : il reçoit deux contributions, l'une de `f`, l'autre de `d`, et son gradient est leur somme. Chaque image a sa ligne de code en bas. — [version fixe](figures/anim_graphe_calcul.png) · [pas à pas](figures/anim_graphe_calcul_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 - `c = a * b` crée une nouvelle `Value` de parents `a` et `b`, et lui attache une fonction qui fait `a.grad += b.data * c.grad` et `b.grad += a.data * c.grad` : la règle de la chaîne pour un produit.
 - `L.backward()` range le graphe dans un **ordre topologique** (chaque nœud après ceux dont il dépend, comme au ch. 16), met `L.grad` à 1, puis appelle les `_backward` dans l'ordre **inverse**.

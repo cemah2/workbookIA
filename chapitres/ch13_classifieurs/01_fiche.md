@@ -243,7 +243,7 @@ La fonction $\max(0, 1 - y f)$ s'appelle la **hinge loss** (*charnière*). Un **
 
 ![Un disque entouré d'un anneau, vu d'en haut ; les points montent sur la surface z = x1² + x2², un plan horizontal les sépare, puis, vu d'en haut, ce plan coupe la surface selon un cercle](figures/anim_relevement.gif)
 
-*Regarde l'anneau monter pendant que le disque reste au fond du bol : en 3D, un plan horizontal suffit, et vu d'en haut il redevient un cercle, une frontière courbe. — [version fixe](figures/anim_relevement.png)*
+*Regarde l'anneau monter pendant que le disque reste au fond du bol : en 3D, un plan horizontal suffit, et vu d'en haut il redevient un cercle, une frontière courbe. — [version fixe](figures/anim_relevement.png) · [pas à pas](figures/anim_relevement_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 En général, une transformation $\varphi$ envoie les données dans un espace de plus grande dimension, où un hyperplan correspond à une frontière **courbe** dans l'espace de départ (🎨 13.17). Même idée en une dimension, sur la parabole $(x, x^2)$ :
 
@@ -317,7 +317,7 @@ Chaque question « $x_j \le s$ ? » coupe une région par un hyperplan **parall�
 
 ![Un arbre pousse sur 240 points de part et d'autre d'une frontière diagonale, avec quelques labels inversés : à la racine, les coupes candidates en gris et la meilleure en tirets avec son gain de Gini ; puis un niveau par image, des rectangles de plus en plus fins ; à droite, l'accuracy d'entraînement monte jusqu'à 1 pendant que celle de validation plafonne puis baisse](figures/anim_arbre_pousse.gif)
 
-*Regarde les rectangles fins qui apparaissent autour des points bruités dans les derniers niveaux, pendant que la courbe de validation redescend : l'overfitting naît dans les niveaux profonds. — [version fixe](figures/anim_arbre_pousse.png)*
+*Regarde les rectangles fins qui apparaissent autour des points bruités dans les derniers niveaux, pendant que la courbe de validation redescend : l'overfitting naît dans les niveaux profonds. — [version fixe](figures/anim_arbre_pousse.png) · [pas à pas](figures/anim_arbre_pousse_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **Un arbre surapprend.** Sans limite, l'arbre coupe jusqu'à ce que chaque feuille soit **pure** : il classe parfaitement l'entraînement en isolant chaque point bruité dans son propre petit rectangle. De futurs points qui tomberont dans ces rectangles seront mal classés : c'est de l'**overfitting**, au sens du ch. 9, un modèle à faible biais et à forte **variance**.
 

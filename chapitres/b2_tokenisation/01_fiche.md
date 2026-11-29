@@ -225,7 +225,7 @@ On part d'un corpus déjà **pré-tokenisé** : coupé en mots (ou en morceaux, 
 
 ![BPE sur low × 3, lower × 3, lowest × 1, newer × 5, wider × 2 : sept fusions, de e + r à lo + wer, s'ajoutent une à une à la table, et le corpus passe de 65 à 23 tokens](figures/anim_fusions_bpe.gif)
 
-*Suis la paire entourée d'orange : elle devient un token dans tous les mots à la fois, la table des fusions s'allonge à droite et le compteur de tokens baisse ; « lower » finit en lo + wer, pas en low + er. — [version fixe](figures/anim_fusions_bpe.png)*
+*Suis la paire entourée d'orange : elle devient un token dans tous les mots à la fois, la table des fusions s'allonge à droite et le compteur de tokens baisse ; « lower » finit en lo + wer, pas en low + er. — [version fixe](figures/anim_fusions_bpe.png) · [pas à pas](figures/anim_fusions_bpe_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 BPE ne connaît ni les racines ni les suffixes : il compte des paires. « wer » n'est pas un morceau de l'anglais, mais il revient dans « lower » et « newer », alors il devient un token. À chaque étape, le nouveau token reçoit l'identifiant suivant ; on s'arrête quand le vocabulaire atteint la taille voulue, ou quand la meilleure paire apparaît moins de `min_frequency` fois (le pseudo-code est replié en fin de section).
 

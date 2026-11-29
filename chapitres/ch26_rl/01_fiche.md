@@ -301,7 +301,7 @@ Tout cela suppose que les valeurs de l'état suivant soient justes. D'où viendr
 
 ![Un couloir de huit cases et un but à droite ; l'agent va droit au but à chaque épisode et la table, partie de zéros, se remplit d'une case par épisode en partant du but : 1, puis 0,8, 0,64… avec γ = 0,8, jusqu'à 0,21 au départ ; 1, 0,5, 0,25… avec γ = 0,5, et presque rien au départ](figures/anim_remontee_q.gif)
 
-*Suis le cadre orange : à chaque épisode, une seule case de plus reçoit sa valeur, celle qui précède la dernière case connue ; la couleur pâlit d'un facteur γ à chaque pas, bien plus vite en bas (γ = 0,5). — [version fixe](figures/anim_remontee_q.png)*
+*Suis le cadre orange : à chaque épisode, une seule case de plus reçoit sa valeur, celle qui précède la dernière case connue ; la couleur pâlit d'un facteur γ à chaque pas, bien plus vite en bas (γ = 0,5). — [version fixe](figures/anim_remontee_q.png) · [pas à pas](figures/anim_remontee_q_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Dans ce couloir, l'agent va droit au but et chaque pas est mis à jour dans l'ordre : la valeur remonte d'**un pas par épisode** (✏️ 26.6). Un agent qui explore remonte plus vite, s'il repasse dans un état dont le suivant vient de recevoir une valeur. Grâce à l'exploration, chaque case finit par être visitée assez souvent, et la table **converge** vers les bonnes valeurs ; les preuves (C. Watkins et P. Dayan, 1992) demandent que chaque case soit visitée une infinité de fois et un $\alpha$ qui décroît, et la convergence est asymptotique, pas monotone : avec un $\alpha$ constant et du hasard, les valeurs fluctuent autour des bonnes.
 
@@ -339,7 +339,7 @@ Ce ne sont pas deux versions, dont l'une corrigerait l'autre, mais deux objectif
 
 ![CliffWalking, une grille de 4 sur 12 dont la rangée du bas est une falaise entre le départ et l'arrivée ; toutes les 50 parties, le chemin glouton de SARSA (bleu, trait plein) et celui du Q-learning (orange, tireté) : le Q-learning longe la falaise dès la partie 100, SARSA monte jusqu'à la rangée du haut ; en 500 parties, le Q-learning tombe 194 fois, SARSA 53](figures/anim_falaise.gif)
 
-*Compare les deux compteurs de chutes : le chemin du Q-learning est le plus court, mais c'est en le suivant avec $\varepsilon = 0{,}1$ qu'il tombe le plus souvent. — [version fixe](figures/anim_falaise.png)*
+*Compare les deux compteurs de chutes : le chemin du Q-learning est le plus court, mais c'est en le suivant avec $\varepsilon = 0{,}1$ qu'il tombe le plus souvent. — [version fixe](figures/anim_falaise.png) · [pas à pas](figures/anim_falaise_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 </details>
 

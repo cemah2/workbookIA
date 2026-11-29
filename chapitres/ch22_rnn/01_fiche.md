@@ -140,7 +140,7 @@ La cellule travaille en deux temps : l'entrée et l'état courant sont **combin�
 
 ![Une cellule h_t = tanh(0,7 x_t + 0,3 h_t−1) déroulée sur trois pas : les entrées 1, 1, −1 donnent h3 = −0,45 ; les mêmes valeurs dans l'ordre −1, 1, 1 donnent h3 = 0,69](figures/anim_cellule_scalaire.gif)
 
-*Suis l'état vert d'une case à l'autre : chaque pas réutilise le précédent, la formule se remplit de ses nombres ; puis les mêmes trois valeurs dans un autre ordre donnent un autre état final. — [version fixe](figures/anim_cellule_scalaire.png)*
+*Suis l'état vert d'une case à l'autre : chaque pas réutilise le précédent, la formule se remplit de ses nombres ; puis les mêmes trois valeurs dans un autre ordre donnent un autre état final. — [version fixe](figures/anim_cellule_scalaire.png) · [pas à pas](figures/anim_cellule_scalaire_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 $$h_t = \tanh\!\big(x_t W_{ih} + b_{ih} + h_{t-1} W_{hh} + b_{hh}\big), \qquad t = 1, \dots, T,$$
 avec un état de départ $h_0$ (des zéros, le plus souvent) ; vecteurs lignes et formes des matrices : voir l'encadré des conventions au §22.4.1. La sortie de la cellule au pas $t$ est $h_t$ lui-même ; si l'on veut autre chose (une prédiction, des probabilités), on ajoute une couche dense **après** la cellule. La tanh compte : sans elle, la cellule serait un simple filtre linéaire, une somme des entrées passées multipliées par des puissances de $W_{hh}$.
@@ -191,7 +191,7 @@ $$\frac{\partial L}{\partial W_{hh}} = \sum_{t=1}^{T} \frac{\partial L}{\partial
 
 ![Un RNN déroulé sur 20 pas ; le gradient remonte depuis le pas 20, multiplié à chaque pas : par 0,7 il tombe à 10⁻³ au pas 1, par 1,2 il monte à 32, par une porte d'oubli de 0,95 il garde 0,38](figures/anim_gradient_fond.gif)
 
-*Regarde les trois rangées remonter ensemble : les barres bleues fondent, les orange crèvent le plafond, les vertes du LSTM descendent à peine. — [version fixe](figures/anim_gradient_fond.png)*
+*Regarde les trois rangées remonter ensemble : les barres bleues fondent, les orange crèvent le plafond, les vertes du LSTM descendent à peine. — [version fixe](figures/anim_gradient_fond.png) · [pas à pas](figures/anim_gradient_fond_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **Le gradient qui s'évanouit.** Le problème vient de la façon dont le gradient remonte d'un pas à l'autre. Avec $h_k = \tanh(a_k)$ et $a_k = x_k W_{ih} + h_{k-1} W_{hh} + b$, la règle de la chaîne donne, d'un pas au précédent, la jacobienne (ch. 17) $J_k = \frac{\partial h_k}{\partial h_{k-1}} = \operatorname{diag}(1 - h_k^2)\,W_{hh}^\top$ (ses lignes sont les composantes de $h_k$, ses colonnes celles de $h_{k-1}$) ; d'un pas $t$ au pas $T$, on multiplie $T - t$ de ces matrices, dans l'ordre :
 $$\frac{\partial h_T}{\partial h_t} = J_T\,J_{T-1} \cdots J_{t+1}, \qquad J_k = \operatorname{diag}\!\big(1 - h_k^2\big)\, W_{hh}^\top .$$
@@ -239,7 +239,7 @@ La porte d'oubli $f_t$ efface une partie de l'ancienne mémoire ; le **candidat*
 
 ![La cellule LSTM en quatre plans : la mémoire, un tube dont l'épaisseur est la valeur (2,5), passe la porte f = 0,3 (0,75), reçoit le candidat g = 0,8 dosé par la porte i = 0,9 (1,47), puis la porte o = 0,5 laisse sortir h = 0,45](figures/anim_lstm_portes.gif)
 
-*Regarde l'épaisseur du tube vert : la porte f l'amincit, l'apport orange de i × g l'épaissit, et seule la porte o touche à la sortie ; sur le tube, rien d'autre qu'un × et un +. — [version fixe](figures/anim_lstm_portes.png)*
+*Regarde l'épaisseur du tube vert : la porte f l'amincit, l'apport orange de i × g l'épaissit, et seule la porte o touche à la sortie ; sur le tube, rien d'autre qu'un × et un +. — [version fixe](figures/anim_lstm_portes.png) · [pas à pas](figures/anim_lstm_portes_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 **Ce que permettent les portes.** Si $f_t = 1$ et $i_t = 0$, alors $c_t = c_{t-1}$ (le ✋ du §22.7.1) ; si $f_t = 0$, $c_t = i_t \odot g_t$ ne garde rien du passé ; toute valeur intermédiaire dose le mélange. Le LSTM de 1997 n'avait que les portes d'entrée et de sortie ; la porte d'oubli a été ajoutée par F. Gers, J. Schmidhuber et F. Cummins (2000), et c'est cette version, avec quelques retouches, qu'utilisent les bibliothèques.
 

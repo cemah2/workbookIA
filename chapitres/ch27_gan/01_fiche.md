@@ -231,7 +231,7 @@ Le plus petit GAN qui soit : des nombres tirés d'une gaussienne, un générateu
 
 ![Un GAN apprend une gaussienne 1D : l'histogramme orange des faux part de 0, glisse vers celui des vrais centré en −2, le dépasse en s'étalant, puis revient s'y caler ; D(x) en tirets s'aplatit vers ½ ; à droite, la loss de D se pose sur 2 ln 2 ≈ 1,386 et n'en bouge plus](figures/anim_gan_1d.gif)
 
-*Regarde la loss de droite : dès l'epoch 5 elle est collée à 1,386, alors que l'histogramme des faux n'a pas fini de se recaler. — [version fixe](figures/anim_gan_1d.png)*
+*Regarde la loss de droite : dès l'epoch 5 elle est collée à 1,386, alors que l'histogramme des faux n'a pas fini de se recaler. — [version fixe](figures/anim_gan_1d.png) · [pas à pas](figures/anim_gan_1d_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Les faux partent d'une petite tache près de 0, glissent vers les vrais, **dépassent** la cible en s'étalant (au début, le discriminateur n'a vu de faux que d'un côté de la cible : il apprend « de ce côté-là, c'est faux » et pousse tout vers l'autre), puis reviennent se caler. Pendant ce temps, $D(x)$ s'aplatit vers $\frac{1}{2}$ : quand les deux histogrammes se superposent, il ne sait plus trancher. Sur un nuage de points 2D, on voit la même trajectoire : une traînée près de l'origine qui rejoint le centre, le dépasse, s'allonge, puis revient (🎨 27.15).
 
@@ -300,7 +300,7 @@ Un générateur peut trouver **un** échantillon que le discriminateur accepte, 
 
 ![À gauche, un GAN au discriminateur ordinaire : son nuage orange ne couvre qu'un des huit groupes bleus de l'anneau et saute d'un groupe à l'autre tous les quelques centaines de pas ; à droite, le même GAN dont le discriminateur voit aussi l'écart-type du mini-batch finit par couvrir les huit groupes](figures/anim_effondrement.gif)
 
-*Suis le nuage orange de gauche : il ne reste jamais longtemps sur le même groupe, l'entraînement tourne en rond autour de l'anneau. — [version fixe](figures/anim_effondrement.png)*
+*Suis le nuage orange de gauche : il ne reste jamais longtemps sur le même groupe, l'entraînement tourne en rond autour de l'anneau. — [version fixe](figures/anim_effondrement.png) · [pas à pas](figures/anim_effondrement_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ![Un mélange de six gaussiennes, puis deux générateurs effondrés](figures/effondrement.png)
 

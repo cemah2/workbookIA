@@ -224,7 +224,7 @@ La seule règle : le **produit** des tailles ne change pas. Un `-1` laisse PyTor
 
 ![Les douze valeurs de torch.arange(12) restent immobiles en mémoire pendant qu'elles se regroupent en (2, 6) puis en (3, 2, 2) ; la transposée se lit en sautant dans la mémoire (0, 6, 1, 7…) ; une image 2 × 2 rangée (H, W, C) donne une image aux pixels mélangés par reshape(3, 2, 2) et la bonne image par permute(2, 0, 1)](figures/anim_reshape_permute.gif)
 
-*Regarde la bande du bas, la mémoire : elle ne bouge jamais. `reshape` regroupe les cases dans le même ordre ; `.T` et `permute` font sauter le curseur de lecture, et seul `permute` rend la bonne image. — [version fixe](figures/anim_reshape_permute.png)*
+*Regarde la bande du bas, la mémoire : elle ne bouge jamais. `reshape` regroupe les cases dans le même ordre ; `.T` et `permute` font sauter le curseur de lecture, et seul `permute` rend la bonne image. — [version fixe](figures/anim_reshape_permute.png) · [pas à pas](figures/anim_reshape_permute_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Remodeler ne déplace aucune donnée : c'est une **vue** (*view*), un nouveau tenseur qui partage la mémoire de l'ancien avec une autre forme. Mais ce n'est pas toujours possible :
 - `view` rend toujours une vue, et lève une erreur si la forme demandée ne correspond pas au rangement en mémoire ;
@@ -432,7 +432,7 @@ def train_one_epoch(model, loader, loss_fn, optimizer, device="cpu"):
 
 ![Un mini-batch (la pastille orange xb, yb) part du DataLoader, traverse la passe avant, la loss, la passe arrière et la mise à jour, qui change les poids, puis revient ; à la fin de chaque epoch, un mini-batch gris passe par la validation, sous cadenas, sans changer les poids, et un point s'ajoute à chaque courbe de l'historique](figures/anim_fit_boucle.gif)
 
-*Suis la pastille orange : les poids ne changent qu'à la mise à jour ; à la fin de l'epoch, la pastille grise de la validation ne touche pas aux poids, et l'historique gagne un point. — [version fixe](figures/anim_fit_boucle.png)*
+*Suis la pastille orange : les poids ne changent qu'à la mise à jour ; à la fin de l'epoch, la pastille grise de la validation ne touche pas aux poids, et l'historique gagne un point. — [version fixe](figures/anim_fit_boucle.png) · [pas à pas](figures/anim_fit_boucle_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 La validation se calcule à la fin de chaque epoch, en mode évaluation et sans gradient :
 

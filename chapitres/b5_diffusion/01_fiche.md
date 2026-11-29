@@ -96,7 +96,7 @@ Prends une image de MNIST, ramenée dans $[-1, 1]$. Ajoute à chaque pixel un to
 
 ![En haut, un chiffre et une spirale se noient dans le bruit pendant que ᾱ descend de 1 à 0 ; en bas, un U-Net remonte depuis quatre bruits purs, x_t à gauche, son estimation x̂₀ à droite, nette bien avant x_t](figures/anim_bruiter_debruiter.gif)
 
-*Regarde la rangée du bas : l'estimation x̂₀, à droite, devient un chiffre net alors que x_t, à gauche, est encore plein de grain ; c'est cette estimation que chaque pas utilise (§205.5). — [version fixe](figures/anim_bruiter_debruiter.png)*
+*Regarde la rangée du bas : l'estimation x̂₀, à droite, devient un chiffre net alors que x_t, à gauche, est encore plein de grain ; c'est cette estimation que chaque pas utilise (§205.5). — [version fixe](figures/anim_bruiter_debruiter.png) · [pas à pas](figures/anim_bruiter_debruiter_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 ### Reconstruire s'apprend
 
@@ -558,7 +558,7 @@ L'échantillonnage DDPM est **lent** : $T$ passes du réseau, l'une après l'aut
 
 ![Trajectoires en 2D vers trois gaussiennes, pas après pas : DDPM agité, deux essais par départ qui finissent ailleurs ; DDIM lisse et court, un point par départ](figures/anim_trajectoires.gif)
 
-*Compare les deux panneaux à chaque image : à gauche, les points zigzaguent et les deux essais d'un même départ se séparent ; à droite, chaque point glisse en ligne presque droite vers sa gaussienne (§205.6). — [version fixe](figures/anim_trajectoires.png)*
+*Compare les deux panneaux à chaque image : à gauche, les points zigzaguent et les deux essais d'un même départ se séparent ; à droite, chaque point glisse en ligne presque droite vers sa gaussienne (§205.6). — [version fixe](figures/anim_trajectoires.png) · [pas à pas](figures/anim_trajectoires_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 Sur deux cœurs de CPU, une passe du U-Net de 205.4 sur 64 images prend environ 0,13 s (0,2 GFLOP par image) : 1 000 pas font plus de deux minutes pour 64 chiffres.
 

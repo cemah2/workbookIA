@@ -6,7 +6,7 @@ Mini-projet du checkpoint VI du workbook *Deep Learning* (d'après A. Glassner) 
 
 ![La galerie animée : des interpolations sphériques du VAE et du DCGAN, parcourues en boucle](figures/galerie_animee.gif)
 
-*La galerie animée (3 s, en boucle ; [version fixe](figures/galerie_animee.png), le milieu des chemins) : pour le VAE, des interpolations sphériques (slerp) entre les codes de deux vraies images ; pour le DCGAN, le slerp entre deux bruits et la ligne droite entre les mêmes bruits. À regarder : la basket qui monte en bottine par des chaussures plausibles, le pantalon qui devient sac en passant par une forme qui n'est ni l'un ni l'autre, et, en dimension 64, le slerp et la ligne droite du DCGAN presque identiques.*
+*La galerie animée (3 s, en boucle ; [version fixe](figures/galerie_animee.png), le milieu des chemins) : pour le VAE, des interpolations sphériques (slerp) entre les codes de deux vraies images ; pour le DCGAN, le slerp entre deux bruits et la ligne droite entre les mêmes bruits. À regarder : la basket qui monte en bottine par des chaussures plausibles, le pantalon qui devient sac en passant par une forme qui n'est ni l'un ni l'autre, et, en dimension 64, le slerp et la ligne droite du DCGAN presque identiques. · [pas à pas](figures/galerie_animee_pas.png)*
 
 ## L'objectif
 

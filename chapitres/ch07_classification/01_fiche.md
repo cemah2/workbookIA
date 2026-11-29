@@ -259,7 +259,7 @@ Fixer $k$ à l'avance a un prix : k-means rend **toujours** $k$ clusters, qu'ils
 
 ![L'algorithme de Lloyd sur trois groupes, demi-étape par demi-étape : les points changent de couleur à l'affectation, les centres glissent vers la moyenne de leurs points à la mise à jour, et l'inertie J, tracée à droite, descend de 1 333 à 128 sans jamais remonter](figures/anim_lloyd.gif)
 
-*Regarde les deux temps de chaque itération : ① les couleurs changent, les centres restent ; ② les centres glissent, les couleurs restent ; à droite, J ne remonte jamais, mais stagne plusieurs demi-étapes : partis serrés dans un même groupe, deux centres mettent du temps à s'en dégager (un départ médiocre, que k-means++ évite). — [version fixe](figures/anim_lloyd.png)*
+*Regarde les deux temps de chaque itération : ① les couleurs changent, les centres restent ; ② les centres glissent, les couleurs restent ; à droite, J ne remonte jamais, mais stagne plusieurs demi-étapes : partis serrés dans un même groupe, deux centres mettent du temps à s'en dégager (un départ médiocre, que k-means++ évite). — [version fixe](figures/anim_lloyd.png) · [pas à pas](figures/anim_lloyd_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > 🧮 **Rappel outil — l'algorithme de Lloyd (k-means)**
 >
