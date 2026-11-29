@@ -4,7 +4,7 @@ Le checkpoint clôt la partie VI et, dans l'ordre conseillé 2026, le bloc « g�
 
 | Fichier | Contenu | Quand |
 |---|---|---|
-| [`05_synthese.md`](05_synthese.md) | carte mentale, le film de la partie (six animations), les 20 formules clés et leurs fonctions `mylearn`, le tableau AE, VAE, GAN et diffusion, le RL des tables à PPO, le gradient par rapport à l'entrée, la check-list d'un dataset, les pièges, le vocabulaire à dire à l'oral | **avant** l'examen |
+| [`05_synthese.md`](05_synthese.md) | carte mentale, le film de la partie (sept animations), les 20 formules clés et leurs fonctions `mylearn`, le tableau AE, VAE, GAN et diffusion, le RL des tables à PPO, le gradient par rapport à l'entrée, la check-list d'un dataset, les pièges, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`flashcards_synthese.csv`](flashcards_synthese.csv) | 24 cartes qui relient les chapitres (comparaisons, cartes image), à importer dans Anki par `python tools/export_flashcards.py --checkpoint 6` | **avant** l'examen, puis en révision |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 14 questions, 120 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : les deux questions de code (CP6.8, la loss d'un VAE ; CP6.9, un pas de GAN à réparer) ; partie B : la vérification automatique, après l'examen | pendant, puis après |

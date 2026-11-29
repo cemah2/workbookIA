@@ -563,3 +563,15 @@ def test_demo_briques_notebook_stores_static_grids_without_errors():
     source = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     for brick in ("lr_explorer", "decoding_explorer", "threshold_explorer", "fit_explorer", "histogram_by_layer"):
         assert f"wbw.{brick}(" in source, f"the demo must call {brick}"
+
+
+def test_static_grid_titles_never_show_a_python_name():
+    """VL V7: « part_rare = 0,05 », « images_par_classe = 10 » in the static grids of ch. 29 and B1."""
+    def draw(ax, part_rare=0.5, recouvrement=0):
+        ax.plot([0, 1], [part_rare, recouvrement])
+    fig = wbw.explore(draw, part_rare=[0.5, 0.05], recouvrement=[0, 25], static=True)
+    assert titles(fig) == ["part rare : 0,5", "part rare : 0,05"] and fig._suptitle.get_text() == "recouvrement = 0"
+    fig = wbw.explore(draw, part_rare=[0.5], recouvrement=[0, 25], vary="recouvrement", static=True,
+                      labels={"recouvrement": "recouvrement : {} %", "part_rare": "part de la classe rare"})
+    assert titles(fig) == ["recouvrement : 0 %", "recouvrement : 25 %"]
+    assert fig._suptitle.get_text() == "part de la classe rare : 0,5"

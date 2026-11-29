@@ -65,7 +65,8 @@ def draw_latency(ax, batch=32, threads=1):
     ax.legend(fontsize=7, frameon=False, loc="lower right")
 
 
-wbw.explore(draw_latency, batch=BATCHES_W, threads=THREADS_W, vary="threads", sharey=True)
+wbw.explore(draw_latency, batch=BATCHES_W, threads=THREADS_W, vary="threads", sharey=True,
+            labels={"batch": "batch de {} images", "threads": "{} thread(s)"})
 plt.show()"""
 
 

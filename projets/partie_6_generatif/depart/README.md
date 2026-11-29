@@ -26,6 +26,8 @@ TODO : l'accuracy du classifieur et les repères de la distance (plancher, flou,
 |---|---|---|---|
 | TODO | | | |
 
+<!-- Facultatif : si tu as ajouté la troisième entrée (le DDPM du bonus B5, une graine), ajoute sa ligne au tableau en le disant (« DDPM, 1 graine »), montre figures/ddpm.png (ou ddpm_rapide.png) et dis en une phrase ce que coûte sa génération (50 passes du réseau par image) face aux deux autres. -->
+
 ![Huit images de validation par classe](figures/donnees.png)
 
 ![Les courbes de reconstruction et de KL du VAE pour chaque β](figures/vae_beta_courbes.png)

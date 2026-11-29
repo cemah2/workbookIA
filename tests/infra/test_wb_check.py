@@ -74,6 +74,9 @@ def test_float_diagnostics(value, expected_fragment):
 def test_complement_and_coarse_diagnostics():
     e = entry("d.2", 0.25, decimals=2)
     assert "complément" in message("d.2", e, 0.75)
+    e = entry("d.4", 0.373, decimals=3)                # VL V7 (29.7b): the complement with one decimal less
+    assert "complément" in message("d.4", e, 0.63)
+    assert "détail du calcul" not in message("d.4", e, 0.38)
     e = entry("d.3", 0.123, decimals=3)
     assert "presque" in message("d.3", e, 0.12)
 

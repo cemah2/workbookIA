@@ -1131,6 +1131,7 @@ def thresholds_by_sex(ax, t_femmes=0.5, t_hommes=0.5):
 # (lo, hi, step): a slider. The static grid (the executed solutions, GitHub) keeps the threshold of men at 0.5 and shows
 # four thresholds for women.
 wbw.explore(thresholds_by_sex, t_femmes=(0.05, 0.95, 0.01), t_hommes=(0.05, 0.95, 0.01), vary="t_femmes",
+            labels={"t_femmes": "seuil des femmes", "t_hommes": "seuil des hommes"},
             grid={"t_femmes": [0.5, 0.35, 0.2, 0.1]}, size=(6.4, 3.8),
             title="Un seuil par sexe, trois jauges (vert : écart ≤ 0,05)")
 plt.show()'''
@@ -1523,7 +1524,11 @@ def _make_evaluate_29():
                         f"l'écart vient des FPR ({fr(worst['fpr_gap'], 3)} contre {fr(worst['tpr_gap'], 3)} pour les TPR) : "
                         "égaliser les TPR ne suffit pas ; cherche des seuils qui rapprochent aussi les FPR."),
                        "vise sur la validation un ΔEO nettement plus petit que l'objectif : sur 9 769 personnes nouvelles, "
-                       f"la référence varie déjà de {fr(reference['eo'][0], 3)} à {fr(reference['eo'][1], 3)}."])
+                       f"la référence varie déjà de {fr(reference['eo'][0], 3)} à {fr(reference['eo'][1], 3)}.",
+                       (results[name_loss]["loss"] >= max_loss,       # VL V7: the second criterion was not said
+                        f"le second critère est raté aussi : {change(results[name_loss]['loss'])} d'accuracy ({name_loss}), "
+                        f"plus que les {fr(100 * max_loss, 0)} permis ; pars d'un modèle aussi précis que la référence (le "
+                        "gradient boosting du MP3) avant de corriger l'équité.")])
         else:
             ok = challenge_report(
                 "B6.29", f"baisse d'accuracy (la pire des deux : {name_loss})", 100 * results[name_loss]["loss"],

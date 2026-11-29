@@ -41,3 +41,5 @@
 - B1 `anim_oubli` : la légende dit que la version fixe est la dernière image, où la classe est sortie du top-5 (19ᵉ).
 - Ch. 29 `anim_fuite_temps` : « les flèches rouges » n'existent pas dans le PNG fixe → « chaque croix (une prédiction) collée à ses voisins des deux côtés ».
 Non appliqués (demandent une reconstruction de notebook ou une décision ; à reprendre quand le rapport VL sera complet) : 29.7b et B7.22e (messages `mistakes` à écrire), 29.15 (somme factice acceptée), 🎉 gratuit de B7.9, diagnostic de la porte de validation de B1.28, titres de panneaux statiques qui montrent un nom de variable (`part_rare = 0,05`, `images_par_classe = 10`, `batch = 32`), tableau d'en-tête de B7 (partie 0 en tête), flashcard B7 « 0,95⁵ », B1 widget « gain du pré-entraînement » (fine-tuning) contre 🔮 B1.20 (linear probe).
+
+## Deuxième passe : le rapport complet de l'apprenant (VL), sur demande du coordinateur (en cours)

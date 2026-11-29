@@ -268,9 +268,25 @@ def _grid_figure(fn: Callable, settings: Sequence, titles: Sequence[str], *, tit
     return fig
 
 
+def setting_label(name: str, value, labels: dict | None = None) -> str:
+    """How a setting reads in a panel title of a static grid.
+
+    ``labels`` maps a parameter to its label: a format with ``{}`` (« recouvrement : {} % ») or a name
+    (« seuil des femmes »). Without one, a symbol stays as written (« T = 0,1 », « k = 3 ») and a Python name made of
+    words loses its underscores (``part_rare`` → « part rare : 0,05 »): no variable name in a figure (VL V7)."""
+    shown = _fmt(value)
+    label = (labels or {}).get(name)
+    if label:
+        return label.format(shown) if "{}" in label else f"{label} : {shown}"
+    if "_" in name.strip("_"):
+        return f"{name.strip('_').replace('_', ' ')} : {shown}"
+    return f"{name} = {shown}"
+
+
 def static_grid(fn: Callable, *, vary: str | None = None, grid: dict | None = None, title: str | None = None,
-                sharey: bool = False, **spec):
-    """The static fallback of ``explore``: ``GRID_VALUES`` panels where one parameter varies. Returns the figure."""
+                sharey: bool = False, labels: dict | None = None, **spec):
+    """The static fallback of ``explore``: ``GRID_VALUES`` panels where one parameter varies. Returns the figure.
+    ``labels``: how each parameter reads in the titles (:func:`setting_label`)."""
     params = _params(fn, spec)
     vary = vary or next(iter(params))
     if vary not in params:
@@ -278,15 +294,15 @@ def static_grid(fn: Callable, *, vary: str | None = None, grid: dict | None = No
     values = list((grid or {}).get(vary) or params[vary].grid())
     fixed = {name: p.default for name, p in params.items() if name != vary}
     settings = [{**fixed, vary: v} for v in values]
-    titles = [f"{vary} = {_fmt(v)}" for v in values]
+    titles = [setting_label(vary, v, labels) for v in values]
     if fixed and title is None:
-        title = ", ".join(f"{k} = {_fmt(v)}" for k, v in fixed.items())
+        title = ", ".join(setting_label(k, v, labels) for k, v in fixed.items())
     return _grid_figure(fn, settings, titles, title=title, sharey=sharey)
 
 
 # ------------------------------------------------------------------------------------------------ explore
 def explore(fn: Callable, *, vary: str | None = None, grid: dict | None = None, title: str | None = None,
-            static: bool | None = None, sharey: bool = False, size=SINGLE, **spec):
+            static: bool | None = None, sharey: bool = False, size=SINGLE, labels: dict | None = None, **spec):
     """Draw ``fn`` under sliders (one per parameter); static fallback: a grid where ``vary`` varies.
 
     Each keyword of ``spec`` follows the module docstring: ``(lo, hi)`` or ``(lo, hi, step)`` is a slider (a tuple
@@ -295,7 +311,7 @@ def explore(fn: Callable, *, vary: str | None = None, grid: dict | None = None, 
     Returns the widget box (interactive) or the matplotlib figure (static).
     """
     if static or (static is None and not is_interactive()):
-        return static_grid(fn, vary=vary, grid=grid, title=title, sharey=sharey, **spec)
+        return static_grid(fn, vary=vary, grid=grid, title=title, sharey=sharey, labels=labels, **spec)
     W = _ipywidgets()
     plt = _plt()
     params = _params(fn, spec)
@@ -321,13 +337,14 @@ def explore(fn: Callable, *, vary: str | None = None, grid: dict | None = None, 
     return box
 
 
-def slider_plot(fn: Callable, *, title: str | None = None, static: bool | None = None, size=SINGLE, **spec):
+def slider_plot(fn: Callable, *, title: str | None = None, static: bool | None = None, size=SINGLE,
+                labels: dict | None = None, **spec):
     """``explore`` with exactly one parameter; a list of values gives these exact values to the grid."""
     if len(spec) != 1:
         raise ValueError(f"slider_plot takes exactly one parameter, got {list(spec)}")
     (name, values), = spec.items()
     grid = {name: list(values)} if isinstance(values, (list, range)) else None
-    return explore(fn, grid=grid, title=title, static=static, size=size, **spec)
+    return explore(fn, grid=grid, title=title, static=static, size=size, labels=labels, **spec)
 
 
 # ------------------------------------------------------------------------------------------------ compare

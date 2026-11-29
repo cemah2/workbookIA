@@ -604,6 +604,11 @@ def _numeric_diagnosis(ex_id: str, entry: dict, x: float, computed: bool = False
                 "pourcentage, ou une division par 100 en trop ?")
     if 0 <= x <= 1 and matches(1 - x):
         return "Tu as calculé le complément (1 − p) : relis bien ce qui est demandé."
+    if (0 <= x <= 1 and entry["kind"] == "float" and decimals and decimals >= 2 and entry.get("hash_coarse")
+            and hash_answer(ex_id, "float", _fmt_float(1 - x, decimals - 1)) in
+            {entry["hash_coarse"], *entry.get("alt_coarse", ())}):
+        # VL V7 (29.7b): 0.63 for 0.373, the complement given with one decimal less, said « le détail du calcul »
+        return "Tu as calculé le complément (1 − p) : relis bien ce qui est demandé."
     if entry["kind"] == "float" and decimals:
         # given with too few decimals (0.12 for 0.123); never "right at 0 decimals". The hashes of the TRUE value
         # rounded with one decimal less are stored by record(), with both roundings on an exact tie (0.625)
@@ -640,7 +645,8 @@ def _numeric_diagnosis(ex_id: str, entry: dict, x: float, computed: bool = False
     if magnitude is not None:
         x_mag = int(math.floor(math.log10(abs(x))))
         if x_mag == magnitude:
-            return "L'ordre de grandeur est bon : c'est le détail du calcul qui cloche."
+            return ("L'ordre de grandeur est bon, mais pas la valeur : revois le calcul, ou la case du tableau "
+                    "et la quantité que tu as lues.")
         # the orders of magnitude compare absolute values: -1000 is "too large" only in absolute value
         absolute = " en valeur absolue" if sign < 0 else ""
         # one power of ten apart can mean a factor 1.1 (9 vs 11): claim "a factor 10" only from two powers apart

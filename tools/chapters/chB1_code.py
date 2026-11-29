@@ -1652,7 +1652,8 @@ def draw_strategies(ax, images_par_classe=10):
 
 
 wbw.explore(draw_strategies, images_par_classe=[10, 30, 100, 300, 1000],
-            grid={"images_par_classe": [10, 30, 100, 1000]}, sharey=True)
+            grid={"images_par_classe": [10, 30, 100, 1000]}, sharey=True,
+            labels={"images_par_classe": "{} images par classe"})
 plt.show()"""
 
 GIVEN_22 = r'''# Fashion-MNIST, the far domain: the same nested, stratified subsets, a fixed test, cached block embeddings
@@ -2574,8 +2575,16 @@ def evaluate_28(method):
         fit_seconds = time.perf_counter() - start
         val = float(np.mean(np.asarray(predict(X_VAL.copy())) == Y_VAL))
         print(f"validation : {pct(val)} ({len(Y_VAL)} images) ; entraînement en {fit_seconds:.0f} s, à froid")
-        if val < GATE_28:
-            print(f"❌ Ex B1.28 : moins de {pct(GATE_28, 0)} sur la validation : le test n'est pas révélé (améliore d'abord ta méthode).")
+        if val < GATE_28:                                 # VL V7: a bilan, and a ❌ in the log, not a bare print
+            challenge_report("B1.28", "accuracy de validation (la porte du test)", val, GATE_28, unit="%", digits=1,
+                             see="B1.14, B1.25, B1.26", hints=[
+                "c'est la représentation qui manque, pas le réglage : un modèle de fondation gelé (DINOv2, CLIP) "
+                "sépare mieux CIFAR-10 qu'un ResNet ImageNet (B1.25, B1.26)",
+                (fit_seconds < LIMIT_28 / 3, f"entraînement en {fit_seconds:.0f} s sur {LIMIT_28:.0f} permises : une "
+                 "résolution d'entrée plus grande (B1.14) tient dans le budget"),
+                "un linear probe se règle peu : standardise les embeddings et essaie C entre 0,1 et 10 sur une partie "
+                "de l'entraînement, jamais sur la validation"])
+            print("Le test n'est pas révélé tant que la validation reste sous la porte.")
             return None
         revealed = globals().get("REVEALED_28")
         if revealed is None:                              # revealed once per session: the first result is frozen

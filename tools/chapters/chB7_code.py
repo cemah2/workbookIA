@@ -266,8 +266,12 @@ with checked("B7.9"):
           + (f" ; pas encore écrits : {', '.join(missing_9)}" if missing_9 else ""))
     pkg_9 = wbp.import_package(PROJECT)
     ok_9["import"] = getattr(pkg_9, "__version__", None) == "0.1.0"
-    verdict("B7.9", ok_9["import"], "import cifarprod depuis src/ : version 0.1.0.",
-            f"cifarprod.__version__ vaut {getattr(pkg_9, '__version__', None)!r}, attendu '0.1.0'.")
+    if missing_9 and ok_9["import"]:                     # VL V7: __init__.py is given, its ✅ was a free first ✅
+        print("ℹ️ import cifarprod depuis src/ : version 0.1.0 (le fichier __init__.py est donné : le ✅ viendra avec "
+              "tes fichiers).")
+    else:
+        verdict("B7.9", ok_9["import"], "import cifarprod depuis src/ : version 0.1.0.",
+                f"cifarprod.__version__ vaut {getattr(pkg_9, '__version__', None)!r}, attendu '0.1.0'.")
 
 with checked("B7.9"):                                    # data.py
     data_9 = wbp.import_module(PROJECT, "data")

@@ -18,6 +18,7 @@ def _reset():
     progress._streak.clear()
     progress._seeded.clear()
     progress._correct_chapters.clear()
+    progress._run_of.clear()
     progress._log_cache.update(path=None, mtime=None, rows=[])
     progress.set_root(None)
 
@@ -158,6 +159,30 @@ def test_second_and_fourth_wrong_in_a_row_point_to_the_hints(forced_log, answers
     assert "✅" in out and "6ᵉ essai" in out and "journal" in out
 
 
+def test_several_wrong_lines_of_one_cell_run_are_one_attempt(forced_log, answers, capsys, monkeypatch):
+    """VL V7 (B5.12): five ❌ lines of a single execution said « Deux ❌ » then « Quatre ❌ de suite »."""
+    from wb import nbtools
+
+    run = {"n": 7}
+    monkeypatch.setattr(progress, "_cell_run", lambda: run["n"])
+    for _ in range(5):                         # one run of the cell, five failed checks
+        nbtools.verdict("18.99", False, "", "une ligne fausse")
+    nbtools.verdict("18.99", True, "une ligne juste", "")
+    first = capsys.readouterr().out
+    assert first.count("❌") == 5 and "💡" not in first
+    run["n"] = 8                               # the learner runs the cell again: the second attempt
+    with nbtools.checked("18.99"):
+        nbtools.verdict("18.99", False, "", "encore fausse")
+        nbtools.verdict("18.99", False, "", "toujours fausse")
+        print("· fin du bilan")
+    second = capsys.readouterr().out
+    assert second.count("Deux ❌ de suite") == 1 and "Quatre" not in second
+    assert second.index("· fin du bilan") < second.index("💡")       # the hint comes after the whole block
+    _reset()                                   # a new kernel rebuilds the streak from the log: two runs, not four
+    progress._seed("18.99")
+    assert progress._streak["18.99"] == 2
+
+
 def test_streak_survives_a_restart_of_the_kernel(forced_log, answers, capsys):
     wb.check("18.99", 1)
     _reset()                                   # a new kernel reads the log
@@ -268,6 +293,16 @@ def test_two_kernels_with_the_same_run_number_are_two_executions():
                 "session": session}
     assert progress.done_exercises("7", [row("wrong", "00:00", "aaaa1111"), row("correct", "01:33", "bbbb2222")])["7.13"]
     assert not progress.done_exercises("7", [row("wrong", "00:00", "aaaa1111"), row("correct", "00:05", "aaaa1111")])["7.13"]
+
+
+def test_a_run_that_still_says_pending_is_not_done():
+    """VL V7: B7.9 on an empty « Run all » (✅ import, ⏳ for the rest) and B4.30 after a reduced race were ticked."""
+    def row(status, t, run):
+        return {"id": "7.13", "status": status, "t": f"2026-11-28T10:{t}", "chapter": "7", "attempt": 1, "run": run,
+                "session": "aaaa1111"}
+    assert not progress.done_exercises("7", [row("correct", "00:00", 3), row("pending", "00:01", 3)])["7.13"]
+    assert progress.done_exercises("7", [row("correct", "00:00", 3), row("pending", "00:01", 3),
+                                         row("correct", "05:00", 4)])["7.13"]
 
 
 def test_a_logged_verdict_carries_the_session_of_its_kernel(forced_log):

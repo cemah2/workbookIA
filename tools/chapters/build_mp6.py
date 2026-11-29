@@ -1257,6 +1257,84 @@ elif ready("VAE_MODELS", "GAN_MODELS"):
     pending("MP6.5", "il faut les trois graines du VAE et du DCGAN (les deux cellules précédentes).")
 checks_done()'''
 
+MP65_DDPM_MD = r'''### MP6.5 (facultatif) · Une troisième entrée : le DDPM du bonus B5
+
+Si tu as fait le bonus B5, ajoute au banc d'essai le DDPM que tu y as entraîné sur MNIST (B5.23) et mesuré face au VAE et au DCGAN (B5.29), cette fois sur les images d'entraînement de ce projet. La cellule suivante l'entraîne avec la recette de B5.23 (`wb.diffusion` : le U-Net de référence `TinyUNet`, sa moyenne exponentielle des poids, le planning linéaire), le sauvegarde hors du dépôt (relancée, elle le relit), tire `n_eval` images par DDIM en 50 pas, puis applique le **même protocole** que pour les deux autres : distance de Fréchet aux mêmes images de validation, classes prédites, mémorisation contre le même seuil. Elle ajoute la ligne « DDPM » à `results_rapide.json` (ou `results.json`) et écrit `figures/ddpm_rapide.png` (ou `ddpm.png`).
+
+Elle ne tourne que si tu passes `WITH_DDPM` à `True` : environ 3 minutes sur un CPU à deux cœurs en mode rapide (l'entraînement est plafonné à 150 s), une vingtaine de minutes en mode complet sur un GPU de Colab (🚀). Une seule graine (le DDPM coûte plus cher que les deux autres) : dis-le dans ton README, à côté de l'écart entre graines du VAE et du DCGAN. Tu peux remplacer `wbd.TinyUNet` par ton U-Net de B5.21, de même signature.'''
+
+MP65_DDPM = r'''# MP6.5 (optional): a third entry, the DDPM of bonus chapter B5, measured with the same protocol
+WITH_DDPM = False   # True once you have done bonus B5: about 3 min on a 2-core CPU in fast mode, then reloaded
+
+checks_of("MP6.5 DDPM")
+if not WITH_DDPM:
+    print("ℹ️ Troisième entrée facultative (le DDPM du bonus B5) : passe WITH_DDPM à True pour l'ajouter au banc d'essai.")
+elif ready("EVALUATION", "RESULTS", "REAL_FEATS", "MEMORIZATION") and EVALUATION and kit_ok():
+    with attempt("MP6.5"):
+        import hashlib
+
+        from wb import diffusion as wbd
+        settings_d = wbd.unet_settings(FAST_MODE)
+        n_eval, seeds = CONFIG["n_eval"], CONFIG["seeds"]
+        images_d = X_train_t[:CONFIG["gan"]["n_train"]].detach().cpu().float() * 2 - 1   # genbench: [0, 1]; B5: [-1, 1]
+        settings_d["n_train"] = len(images_d)
+        ab_d = wbd.alpha_bars(wbd.schedule_betas("linear", settings_d["T"]))
+        data_d = {"name": "fashion_mp6", "split": "train", "n": len(images_d),
+                  "fingerprint": hashlib.sha256(images_d.numpy().tobytes()).hexdigest()[:16]}
+        net_d = wbd.TinyUNet(settings_d["T"], channels=settings_d["channels"], t_dim=settings_d["t_dim"])
+        key_d = wbd.checkpoint_key(net_d.config, settings_d, fast=FAST_MODE, source="learner", data=data_d)
+        ckpt_d = wbd.load_checkpoint(key_d)
+        if ckpt_d is None:
+            torch.manual_seed(settings_d["seed"])
+            net_d = wbd.TinyUNet(settings_d["T"], channels=settings_d["channels"], t_dim=settings_d["t_dim"])
+            ema_d = copy.deepcopy(net_d)
+            history_d = wbd.train_unet(net_d, ema_d, images_d, settings_d, torch.Generator().manual_seed(settings_d["seed"]),
+                                       ab_d, time_limit=150 if FAST_MODE else None, log_every=250)
+            wbd.save_checkpoint(key_d, net_d, ema=ema_d, history=history_d)
+            print(f"DDPM entraîné : {history_d['steps']} pas en {history_d['seconds']:.0f} s, sauvegardé hors du dépôt.")
+        else:
+            ema_d, history_d = wbd.build_from_checkpoint(wbd.TinyUNet, ckpt_d, which="ema"), ckpt_d["history"]
+            print(f"DDPM relu ({history_d['steps']} pas d'entraînement, {history_d['seconds']:.0f} s).")
+        start_d = time.perf_counter()
+        noise_d = torch.randn((n_eval, 1, 28, 28), generator=torch.Generator().manual_seed(1000 + seeds[0]))
+        samples_d = torch.cat([(wbd.sample_ddim(ema_d, noise_d[i:i + 500], ab_d, 50).clamp(-1, 1) + 1) / 2
+                               for i in range(0, n_eval, 500)]).float()
+        seconds_d = time.perf_counter() - start_d
+        report_d = genbench.class_report(CLF, samples_d.to(DEVICE))
+        fd_d = genbench.frechet_distance(REAL_FEATS, genbench.classifier_features(CLF, samples_d.to(DEVICE)))
+        EVALUATION["DDPM"] = {seeds[0]: {"fd": fd_d, **report_d}}
+        threshold_d = MEMORIZATION["validation"]["threshold"]
+        n_q = MEMORIZATION["validation"]["n"]
+        train_refs = X_train_t[:max(CONFIG["vae"]["n_train"], CONFIG["gan"]["n_train"])]
+        dist_d, _ = genbench.nearest_neighbors(samples_d[:n_q], train_refs)
+        MEMORIZATION["DDPM"] = {"median": float(np.median(dist_d)), "copies": float(np.mean(dist_d < threshold_d)),
+                                "min": float(dist_d.min())}
+        print(f"\nDDPM (graine {seeds[0]}, DDIM 50 pas, {seconds_d:.0f} s pour {thousands(n_eval)} images) : distance de "
+              f"Fréchet {fd_d:.2f}, entropie des classes {report_d['entropy']:.3f}, plus grande part {report_d['max_share']:.3f}")
+        print(f"  mémorisation : médiane {MEMORIZATION['DDPM']['median']:.2f}, copies {MEMORIZATION['DDPM']['copies']:.1%} "
+              f"(seuil {threshold_d:.2f})")
+        for name, per_seed in EVALUATION.items():
+            values = [r["fd"] for r in per_seed.values()]
+            print(f"  {name:6} : distance {np.mean(values):7.2f} ({len(values)} graine{'s' if len(values) > 1 else ''})")
+        fig, ax = plt.subplots(figsize=(7, 3.6))
+        show_grid(ax, samples_d[:32].cpu(), 16, f"DDPM (B5), DDIM 50 pas : 32 échantillons, distance de Fréchet {fr(fd_d, 1)}")
+        fig.tight_layout()
+        save(fig, "ddpm.png")
+        plt.show()
+        RESULTS["models"]["DDPM"] = {"per_seed": {str(seeds[0]): {k: (round(v, 4) if isinstance(v, float) else v)
+                                                                   for k, v in EVALUATION["DDPM"][seeds[0]].items()}},
+                                     "fd_mean": round(fd_d, 3), "fd_std": None}
+        RESULTS["memorization"] = MEMORIZATION
+        RESULTS["ddpm"] = {"recipe": "B5.23 (wb.diffusion.TinyUNet, EMA, linear schedule)", "sampler": "DDIM, 50 steps",
+                           "train_steps": history_d["steps"], "train_seconds": round(history_d["seconds"], 1),
+                           "sample_seconds": round(seconds_d, 1), "settings": settings_d}
+        (PROJECT / RESULTS_FILE).write_text(json.dumps(RESULTS, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        verdict("MP6.5", fd_d > CLF_INFO["references"]["plancher : d'autres images réelles"],
+                f"DDPM ajouté à {RESULTS_FILE} avec le même protocole (même nombre d'images, mêmes images réelles, même seuil de copie).",
+                "la distance du DDPM est sous le plancher des images réelles : cherche une fuite ou un écart de nombre d'images.")
+checks_done()'''
+
+
 # ---------------------------------------------------------------------------
 # MP6.6
 # ---------------------------------------------------------------------------
@@ -1518,7 +1596,7 @@ def build(kind: str) -> list:
               code(MP63_BETA_TODO if exercise else MP63_BETA_SOLUTION), code(MP63_KEEP), notes_cell("MP6.3", exercise)]
     cells += [md(MP64_MD), code(MP64_CHECK), code(MP64_TRAIN), code(MP64_COND), notes_cell("MP6.4", exercise)]
     cells += [md(MP65_MD), code(MP65_CHECK), code(MP65_TRAIN_VAE), code(MP65_TRAIN_GAN), code(MP65_EVAL),
-              notes_cell("MP6.5", exercise)]
+              md(MP65_DDPM_MD), code(MP65_DDPM), notes_cell("MP6.5", exercise)]
     cells += [md(MP66_MD), code(MP66_CHECK), code(MP66_GALLERY), notes_cell("MP6.6", exercise)]
     cells += [md(MP67_MD), code(MP67_CHECK), md(FOOTER)]
     return cells

@@ -348,7 +348,8 @@ def draw_sandbox(ax, texte="Holmes", euros_par_million=1.0):
 
 # The price: a million texts at p euros per million tokens cost (tokens of one text) × p euros.
 wbw.explore(draw_sandbox, texte=["Holmes", "Verne", "nombres", "emoji", "accents", "ta phrase"],
-            euros_par_million=[1.0, 0.1, 10.0], vary="texte", grid={"texte": ["Holmes", "Verne", "nombres", "emoji"]},
+            euros_par_million=[1.0, 0.1, 10.0], vary="texte",
+            labels={"euros_par_million": "prix : {} € le million de tokens"}, grid={"texte": ["Holmes", "Verne", "nombres", "emoji"]},
             size=(9.0, 5.2))
 plt.show()'''
 

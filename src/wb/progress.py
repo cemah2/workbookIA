@@ -43,6 +43,7 @@ _attempts: dict[str, int] = {}
 _streak: dict[str, int] = {}
 _seeded: set[str] = set()
 _correct_chapters: set[str] = set()   # chapters with a ✅ already (first ✅ greeted once)
+_run_of: dict[str, tuple] = {}        # id -> (session, cell run, a ❌ seen in this run): one run is ONE attempt (VL V7)
 _log_cache: dict = {"path": None, "mtime": None, "rows": []}
 
 
@@ -152,9 +153,18 @@ def _seed(ex_id: str) -> None:
     _seeded.add(ex_id)
     rows = [r for r in read_log() if r.get("id") == ex_id]
     _attempts[ex_id] = sum(r.get("status") != "pending" for r in rows)
+    attempts = []                               # one run of a cell is one attempt, whatever its number of ❌ lines
+    for i, row in enumerate(rows):
+        if row.get("status") == "pending":
+            continue
+        key = (row.get("session"), row.get("run")) if row.get("run") is not None else ("row", i)
+        if attempts and attempts[-1][0] == key:
+            attempts[-1][1] = attempts[-1][1] or row.get("status") == "wrong"
+        else:
+            attempts.append([key, row.get("status") == "wrong"])
     streak = 0
-    for row in reversed(rows):
-        if row.get("status") != "wrong":
+    for _key, wrong in reversed(attempts):
+        if not wrong:
             break
         streak += 1
     _streak[ex_id] = streak
@@ -186,9 +196,17 @@ def note(ex_id: str, status: str) -> dict:
     attempt = _attempts.get(ex_id, 0) + (status != "pending")   # a ⏳ is not an attempt
     _attempts[ex_id] = attempt
     before = _streak.get(ex_id, 0)
-    if status == "wrong":
+    run = _cell_run()
+    # Several verdict lines of one execution of a cell are ONE attempt (VL V7, B5.12: five ❌ lines of a single try
+    # said « Quatre ❌ de suite »): the streak grows once per run, and a ✅ line does not clear a run that has a ❌.
+    previous = _run_of.get(ex_id)
+    same_run = run is not None and previous is not None and previous[:2] == (SESSION, run)
+    wrong_in_run = bool(same_run and previous[2])
+    if run is not None:
+        _run_of[ex_id] = (SESSION, run, wrong_in_run or status == "wrong")
+    if status == "wrong" and not wrong_in_run:
         _streak[ex_id] = before + 1
-    elif status == "correct":
+    elif status == "correct" and not wrong_in_run:
         _streak[ex_id] = 0
     chapter = chapter_of(ex_id)
     first = status == "correct" and chapter not in _correct_chapters
@@ -196,12 +214,14 @@ def note(ex_id: str, status: str) -> dict:
         _correct_chapters.add(chapter)
     fields = {"id": ex_id, "status": status, "t": _now(), "chapter": chapter, "attempt": attempt,
               "session": SESSION}
-    run = _cell_run()
     if run is not None:
         fields["run"] = run     # the execution of the cell: two verdicts of one run share it (verdict_done)
     row = _append(fields)
-    return {"attempt": attempt, "streak": _streak.get(ex_id, 0), "first_of_chapter": first,
-            "recovered_after": before if status == "correct" else 0, "logged": row is not None}
+    streak = _streak.get(ex_id, 0)
+    if status == "wrong" and wrong_in_run:
+        streak = 0                      # already counted in this run: no second 💡 line for it
+    return {"attempt": attempt, "streak": streak, "first_of_chapter": first,
+            "recovered_after": before if status == "correct" and not wrong_in_run else 0, "logged": row is not None}
 
 
 def _cell_run() -> int | None:
@@ -439,10 +459,16 @@ def verdict_done(ex_id: str, rows: list[dict]) -> bool:
     last verdict is ✅ and no ❌ of the same id falls within VERDICT_RUN_SECONDS before it (the same run of its
     verification cell, which may print several verdicts and the tests). When both rows carry the ``run`` of their
     cell (the IPython execution count), a different ``run`` is a different execution, whatever the delay (V4: a ❌
-    then a ✅ of 13.36 rerun 116 s apart)."""
-    own = [r for r in checks(rows) if r["id"] == ex_id and r["status"] != "pending"]
+    then a ✅ of 13.36 rerun 116 s apart). A run that also logged a ⏳ for this id is not finished (VL V7)."""
+    every = [r for r in checks(rows) if r["id"] == ex_id]
+    own = [r for r in every if r["status"] != "pending"]
     if not own or own[-1]["status"] != "correct":
         return False
+    final = own[-1]
+    if "run" in final and any(r["status"] == "pending" and r.get("run") == final["run"]
+                              and r.get("session") == final.get("session") for r in every):
+        return False                # VL V7: a run that still says ⏳ (B7.9 on an empty « Run all », the full B4.30
+                                    # after a reduced race) is not finished, whatever its ✅ lines
     last = _parse_time(own[-1].get("t", ""))
     if last is None:
         return True

@@ -292,12 +292,12 @@ $$M_{ij} = \begin{cases} 0 & \text{si } j \le i \\ -\infty & \text{si } j > i \e
 
 En booléen (`True` = autorisé), c'est une matrice **triangulaire inférieure**, `torch.tril(torch.ones(T, T, dtype=torch.bool))` : la ligne $i$ a $i + 1$ cases vraies. Le futur hachuré de l'animation de 203.2, c'est lui.
 
-> ✋ **Arrête-toi — masquer, c'est renormaliser** — Reprends l'exemple chiffré de 203.2 (poids 0,1411 ; 0,1411 ; 0,6323 ; 0,0856) et interdis à la requête de voir le token 3. Les trois autres poids gardent-ils leurs valeurs ?
+> ✋ **Arrête-toi — masquer, c'est renormaliser** — Reprends l'exemple chiffré de 203.2 (poids 0,1411 ; 0,1411 ; 0,6323 ; 0,0856) et interdis à la requête de voir le **dernier** token (poids 0,0856). Les trois autres poids gardent-ils leurs valeurs ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> Non : le $-\infty$ annule l'exponentielle du token 3, et la softmax redivise par une somme plus petite ; les trois poids restants grandissent pour refaire 1.
+> Non : le $-\infty$ annule l'exponentielle du dernier token, et la softmax redivise par une somme plus petite ($1 - 0{,}0856$) : les trois poids restants deviennent 0,1543 ; 0,1543 ; 0,6915, et refont 1.
 >
 > </details>
 

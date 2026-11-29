@@ -565,7 +565,9 @@ CHECK_13 = r'''with checked("26.13"):
         wb.check("26.13d", slip_13, computed=True)'''
 
 RECORD_13 = r'''wb.record("26.13a", n_states_13, mistakes={"c'est le nombre de cases d'une ligne : un état par case du lac": 4})
-wb.record("26.13b", n_actions_13, mistakes={"compte les quatre directions": 2})
+wb.record("26.13b", n_actions_13, mistakes={"compte les quatre directions": 2,
+                                            "lis-le sur l'environnement : env_13.action_space.n (gauche, bas, droite, haut)": 5,
+                                            "lis-le sur l'environnement : env_13.action_space.n, pas le nombre de colonnes moins une": 3})
 wb.record("26.13c", random_success_13(env_13, 1000, np.random.default_rng(13)), decimals=4)
 wb.record("26.13d", np.mean([play_actions_13(slippery_13, [1, 1, 2, 2, 1, 2], seed=i)[0] > 0 for i in range(1000)]),
           decimals=4, mistakes={"sur la glace glissante, la marche ne réussit pas toujours : rejoue-la avec chaque graine": 1.0})'''

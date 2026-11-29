@@ -1,6 +1,6 @@
 # Mini-projet MP6 — Banc d'essai génératif : VAE contre GAN sur Fashion-MNIST
 
-> Le mini-projet du checkpoint VI, à faire après l'examen blanc (environ 10 h). Il réunit les chapitres 25 et 27 (et le 29 pour la data card) dans un vrai banc d'essai (*benchmark*) : un VAE convolutif et un DCGAN entraînés sur les mêmes images, puis jugés par un protocole d'évaluation écrit **avant** les expériences. Un projet de portfolio : des résultats reproductibles (graines, configuration), une galerie, un README et une fiche modèle qui discutent les limites et les usages responsables.
+> Le mini-projet du checkpoint VI, à faire après l'examen blanc (environ 10 h). Il réunit les chapitres 25 et 27 (et le 29 pour la data card) dans un vrai banc d'essai (*benchmark*) : un VAE convolutif et un DCGAN entraînés sur les mêmes images, puis jugés par un protocole d'évaluation écrit **avant** les expériences. Si tu as fait le bonus B5, une troisième entrée facultative, le DDPM, se mesure avec le même protocole : le banc d'essai compare alors les trois familles de générateurs. Un projet de portfolio : des résultats reproductibles (graines, configuration), une galerie, un README et une fiche modèle qui discutent les limites et les usages responsables.
 
 | | |
 |---|---|
@@ -54,6 +54,17 @@ Il s'écrit **avant** les expériences, dans ton README (étape MP6.1), et ne ch
 4. Les figures (`figures/`) : les courbes d'entraînement du VAE et du GAN, les grilles d'échantillons, les interpolations slerp, les classes générées, les plus proches voisins, la distance de Fréchet par graine ; et la **galerie animée** `figures/galerie_animee.gif` : les interpolations slerp du VAE et du DCGAN parcourues en 3 secondes, en boucle, que le notebook écrit avec ta fonction `interpolate` (et `interpolation_gif`, fournie), pour le haut de ton README de portfolio : un dépôt qui bouge se remarque et se partage.
 5. Le **README de portfolio** (`README.md` : objectif, protocole, méthode, résultats chiffrés, galerie légendée, limites, reproduction en une commande) et la **fiche modèle** (`MODEL_CARD.md` : usage prévu, données, métriques, limites, risques et usages responsables) : leurs modèles sont dans le kit.
 
+6. *(facultatif)* **La troisième entrée** : le DDPM du bonus B5, mesuré avec le même protocole (une graine), sa ligne dans `results.json`, sa figure `figures/ddpm.png` et une phrase du README qui le compare aux deux autres (voir la section suivante).
+
+## Une troisième entrée, facultative : le DDPM du bonus B5
+
+Le bonus B5 entraîne un petit DDPM sur MNIST (B5.23) et le situe face à un VAE et à un DCGAN avec le code d'évaluation de ce projet (B5.29). Si tu l'as fait, ton banc d'essai peut accueillir ce troisième générateur, sur Fashion-MNIST cette fois :
+
+- **Comment** : à la fin de l'étape MP6.5, la cellule facultative (`WITH_DDPM = True`) entraîne le DDPM avec la recette de B5.23 (le U-Net de référence de `wb.diffusion`, ou le tien, de même signature ; la moyenne exponentielle des poids ; le planning linéaire) sur les mêmes images d'entraînement que le DCGAN, le sauvegarde hors du dépôt, puis tire `n_eval` images par DDIM en 50 pas.
+- **Le même protocole** : la distance de Fréchet aux mêmes images de validation, avec le même nombre d'images ; la répartition des classes ; la mémorisation contre le même seuil de copie. Une seule graine (le DDPM coûte plus cher que les deux autres) : écris-le à côté de l'écart entre graines du VAE et du DCGAN, et ne conclus pas sur un écart plus petit que celui-ci.
+- **Le coût** : environ 3 minutes sur un CPU à deux cœurs en mode rapide (l'entraînement est plafonné à 150 s : le DDPM y est sous-entraîné, et le README doit le dire), une vingtaine de minutes en mode complet sur un GPU de Colab (🚀). La cellule ne tourne pas tant que `WITH_DDPM` vaut `False` : le notebook garde son budget de mode rapide.
+- **Ce qu'il faut en dire** : à coût d'entraînement voisin, le DDPM paie à la génération (50 passes du réseau par image, contre une pour le VAE et le DCGAN) ; la distance de Fréchet le classe-t-elle comme ton œil ? Ses images sont-elles plus variées (l'entropie des classes) ? Plus proches de l'entraînement (la mémorisation) ?
+
 ## Les étapes
 
 | Étape | Ce que tu fais | Ce que tu produis | ⏱️ |
@@ -62,7 +73,7 @@ Il s'écrit **avant** les expériences, dans ton README (étape MP6.1), et ne ch
 | MP6.2 | Classifieur de référence Fashion-MNIST (features pour la distance de Fréchet, accuracy ≥ 90 %) | `Classifier`, `train_classifier`, `classifier_features`, `predict_proba`, `accuracy`, les repères de la distance | 60 min |
 | MP6.3 | VAE convolutif : entraînement, réglage de β, courbes reconstruction/KL | `ConvVAE`, `vae_loss`, `train_vae`, `sample_images`, `kl_per_latent`, la règle de β, deux figures | 120 min |
 | MP6.4 | DCGAN (option cGAN) : entraînement journalisé, checkpoints, reprise | `generator_body`, `discriminator_body`, `Generator`, `Discriminator`, `gan_step`, `train_gan` et le checkpoint, `log.csv`, deux figures | 150 min |
-| MP6.5 | Évaluation : distance de Fréchet sur 3 graines, classes générées, plus proches voisins | `class_report`, `nearest_neighbors`, `results.json`, trois figures | 90 min |
+| MP6.5 | Évaluation : distance de Fréchet sur 3 graines, classes générées, plus proches voisins | `class_report`, `nearest_neighbors`, `results.json`, trois figures ; *(facultatif)* le DDPM de B5, sa ligne et `figures/ddpm.png` | 90 min (+ 30 min pour la troisième entrée) |
 | MP6.6 | Galerie : grilles, interpolations sphériques, échantillons conditionnels | `interpolate`, deux ou trois figures légendées, la galerie animée | 45 min |
 | MP6.7 | README, fiche modèle, tests pytest et nettoyage du dépôt | `test_genbench.py`, `README.md`, `MODEL_CARD.md` | 75 min (sans compter le temps de machine du mode complet sur Colab, qui tourne sans toi) |
 
@@ -77,9 +88,11 @@ Il s'écrit **avant** les expériences, dans ton README (étape MP6.1), et ne ch
 | **Galerie** | 2 | des grilles pour un bruit fixé, des interpolations slerp (et la ligne droite à côté), la galerie animée dans le README, des échantillons conditionnels si le cGAN est fait, chaque figure légendée | des figures sans légende |
 | **README et fiche modèle** | 3 | résultats chiffrés (moyenne et écart sur trois graines), limites honnêtes (petits modèles, features d'un petit CNN, distance non comparable aux FID publiés), usages responsables et risques des images générées | un README sans chiffres, ou une fiche modèle sans limites ni risques |
 
+**La troisième entrée facultative** (le DDPM de B5) ne rapporte pas de point en plus et n'en fait perdre aucun si elle manque. Si tu la fais, elle compte dans les critères existants : « Évaluation rigoureuse » (le même protocole, la graine unique dite et discutée) et « README et fiche modèle » (ses chiffres à côté des deux autres, son coût de génération, ses limites).
+
 ## Les extensions (pour aller plus loin)
 
-- **Une diffusion latente miniature** : un petit modèle de diffusion dans l'espace latent du VAE, comparé aux deux autres avec le même protocole (préparation du bonus B5).
+- **Une diffusion latente miniature** : un petit modèle de diffusion dans l'espace latent du VAE, comparé au DDPM en pixels de la troisième entrée avec le même protocole.
 - **Deux extracteurs de features** : la distance de Fréchet sur les features de ton classifieur et sur celles d'un autre réseau (un autre CNN, ou un réseau pré-entraîné sur des images agrandies) ; le classement des générateurs change-t-il ? Discute la dépendance de la mesure.
 - **Une démo interactive** (Gradio) publiée sur un Space Hugging Face, avec la fiche modèle.
 - **Un volet apprentissage par renforcement** : un agent de morpion entraîné par auto-apprentissage (ch. 26), évalué contre minimax, présenté dans le même dépôt.

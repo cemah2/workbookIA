@@ -41,7 +41,13 @@ def peft_linear_25(base, r, alpha):
     return wrapped, wrapped.base_model.model.proj'''
 
 # --- 📦 B4.25 ---------------------------------------------------------------------------------------------------------
-GIVEN_25 = r'''class TinyBlock_25(nn.Module):
+GIVEN_25 = r'''# Memory (VL V7: 5.6 GB at « Run all »): Qwen2.5, used by part B, is unloaded here; it reloads by itself at its
+# next use (B4.30, B4.31). On a laptop of 8 GB, this keeps the notebook under ≈ 3 GB.
+for _llm_25 in {id(m): m for m in (globals().get("QWEN"), globals().get("QWEN_22")) if m is not None}.values():
+    _llm_25.unload()
+
+
+class TinyBlock_25(nn.Module):
     """A toy block with the layer names of a decoder: attn.q, attn.k, attn.v, attn.o and mlp.up, mlp.down."""
 
     def __init__(self, d=64, kv=16, hidden=256):
@@ -1310,7 +1316,10 @@ else:
     print("⏳ Ex B4.29 : le pipeline attend tes quatre fonctions.")'''
 
 # --- 🏆 B4.30 ----------------------------------------------------------------------------------------------------------
-GIVEN_30 = r'''# The challenge: good answers WITH a checked citation on the Holmes questions, a generator of at most 0.6 B parameters,
+GIVEN_30 = r'''for name in ("tok_28", "enc_28"):                           # the encoder fine-tuned in B4.28 is freed (VL V7)
+    globals().pop(name, None)
+wbllm.trim_memory()
+# The challenge: good answers WITH a checked citation on the Holmes questions, a generator of at most 0.6 B parameters,
 # on CPU, within a time limit
 import tempfile
 from pathlib import Path
@@ -1503,6 +1512,10 @@ def _make_evaluate_30():
                                     "le groupe de mots copié du passage, pas une phrase."),
                        "le reste se perd à la recherche ou à la lecture : mesure le recall@k de ta recherche sur les "
                        "questions annotées (B4.23) avant de toucher au prompt."])
+            if FAST_MODE and good >= GOAL_30:                # VL V7: a naive RAG passes the reduced race (5/10)
+                said("B4.30", "pending", f"⏳ Ex B4.30 : course réduite réussie ; le défi, lui, se joue en mode complet "
+                     f"(FAST_MODE = False : 30 questions, objectif {«GOAL_FULL_30»} bonnes réponses citées, "
+                     f"{«LIMIT_FULL_30»:.0f} s) : la course réduite ne départage pas un RAG naïf d'un bon.")
         return {"good": good, "control": good_control, "seconds": seconds, "largest": largest, "ok": ok and good >= GOAL_30}
 
     return evaluate_30

@@ -28,7 +28,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStream
 from wb import llm as wbllm
 from wb import rag as wbrag
 from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, pair, refuses, returned, run_pytest_group,
-                        same, source_digest, untouched, verdict, written)
+                        said, same, source_digest, untouched, verdict, written)
 
 SMOL = wbllm.LLMS["smollm2"]                      # repo, revision and licence of SmolLM2-135M-Instruct
 ''' + LEARNER_CACHE + r'''
@@ -1031,6 +1031,7 @@ def draw_chunking(ax, recouvrement=25, taille=100):
 
 
 wbw.explore(draw_chunking, recouvrement=[0, 25, 50], taille=SIZES_C, vary="recouvrement",
+            labels={"recouvrement": "recouvrement : {} %", "taille": "taille des chunks : {} mots"},
             title="Le découpage, un réglage à mesurer : recall@5 selon la taille des chunks (trait gris : 100 mots)")
 plt.show()"""
 

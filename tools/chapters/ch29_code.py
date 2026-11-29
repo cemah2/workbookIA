@@ -205,10 +205,19 @@ def check_card(text):
                 if not re.search(rf"^##\s+{re.escape(s)}\s*$", text, flags=re.M)]
     if "..." in text:
         problems.append("il reste des « ... » à remplacer")
-    if not re.search(r"\b[0-9a-f]{64}\b", text):
+    sums = re.findall(r"\b[0-9a-f]{64}\b", text)
+    if not sums:
         problems.append("aucune somme de contrôle SHA-256 (64 caractères hexadécimaux) dans la carte")
-    if not re.search(r"https?://", text):
+    elif all(len(set(h)) < 10 or any(h == h[:k] * (64 // k) for k in (1, 2, 4, 8, 16, 32)) for h in sums):
+        problems.append("la somme de contrôle ressemble à un motif tapé à la main (0123…, aaaa…) : recopie celle "
+                        "que rend sha256 sur ton fichier")
+    urls = re.findall(r"https?://[^\s)>\]]+", text)
+    if not urls:
         problems.append("aucune adresse (URL) de la source")
+    elif all(re.match(r"https?://(www\.)?example\.(org|com|net)\b|https?://(localhost|127\.0\.0\.1)", u)
+             for u in urls):
+        problems.append("l'adresse de la source est un exemple (example.org) : donne celle d'où vient vraiment le "
+                        "dataset")
     return problems'''
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -582,7 +591,7 @@ def draw_imbalance(ax, part_rare=0.5):
     ax.legend(loc="upper left", fontsize=7.5, frameon=False)
 
 
-wbw.slider_plot(draw_imbalance, part_rare=[0.5, 0.2, 0.05, 0.01])
+wbw.slider_plot(draw_imbalance, part_rare=[0.5, 0.2, 0.05, 0.01], labels={"part_rare": "part de la classe rare"})
 plt.show()'''
 
 GIVEN_12 = r'''ADULT_12 = wb.datasets.load_adult()     # the 1994 US census (48 842 people), data/cards/adult.md

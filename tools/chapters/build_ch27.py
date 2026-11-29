@@ -518,7 +518,10 @@ CHECK_11 = r'''with checked("27.11"):
     same("27.11", "wasserstein_1d([3, 1, 2], [2, 6, 4])", M.wasserstein_1d([3, 1, 2], [2, 6, 4]), 2.0)
     same("27.11", "deux échantillons égaux à l'ordre près", M.wasserstein_1d([5.0, -1.0, 2.5], [2.5, 5.0, -1.0]), 0.0)
     same("27.11", "tous les points décalés de 0,5", M.wasserstein_1d(sample_11, sample_11 + 0.5), 0.5)
-    same("27.11", "tailles différentes : [0, 2] et [1]", M.wasserstein_1d([0, 2], [1]), 1.0)
+    # VL V7: [0, 2] against [1] gave 1.0 to a function that truncates to the shorter sample; these two do not
+    same("27.11", "tailles différentes : [0, 1] et [0, 1, 2] (l'exemple de la docstring)",
+         M.wasserstein_1d([0, 1], [0, 1, 2]), 0.5)
+    same("27.11", "tailles différentes : [0] et [1, 2, 3, 4]", M.wasserstein_1d([0.0], [1.0, 2.0, 3.0, 4.0]), 2.5)
     refuses("27.11", "un échantillon vide", lambda: M.wasserstein_1d([], [1.0]))
     refuses("27.11", "un échantillon 2-D", lambda: M.wasserstein_1d([[1.0, 2.0]], [1.0, 2.0]))'''
 
@@ -2432,7 +2435,7 @@ Dans tes notes : pourquoi `D(fake.detach())` à l'étape de $D$, mais `D(fake)` 
 **Avant d'exécuter**, écris tes trois prédictions dans la cellule suivante :
 a) la moyenne générée après l'epoch 1 : `"A"` sous 3,5 (encore en chemin), `"B"` entre 3,5 et 4,5, `"C"` au-dessus de 4,5 (au-delà de la cible) ;
 b) de l'epoch 2 à l'epoch 10, l'écart-type reste-t-il entre 1,0 et 1,5 à chaque epoch, pour les cinq graines ? (`True` ou `False`) ;
-c) la loss moyenne de $D$ (vrais + faux) à la dernière epoch : `"A"` environ 0,5, `"B"` environ 0,69, `"C"` environ 1,39.
+c) la loss de $D$ à la dernière epoch, **somme** des deux cross-entropies (sur les vrais et sur les faux), moyennée sur les mini-batches : `"A"` environ 0,5, `"B"` environ 0,69, `"C"` environ 1,39.
 
 La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont pas écrites.""",
        given=GIVEN_13.replace("{RUNS13}", _packed(_runs13())), todo=TODO_13, solution=SOLUTION_13, hypothesis=True,

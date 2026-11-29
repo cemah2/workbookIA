@@ -958,8 +958,8 @@ EXPERIMENT_17 = r'''with checked("25.17"):
     out_clothes_17 = reconstruct(AE_DEEP, XF_TEST)
     mse_clothes_17 = mse_per_image(out_clothes_17, XF_TEST)
     mse_black_17 = mse_per_image(np.zeros_like(XF_TEST), XF_TEST)
-    print(f"MSE moyenne · chiffres {mse_digits_17.mean():.4f} · vêtements {mse_clothes_17.mean():.4f} "
-          f"(rapport {mse_clothes_17.mean() / mse_digits_17.mean():.2f}) · image noire sur les vêtements {mse_black_17.mean():.4f}")
+    print(f"MSE moyenne · chiffres {fr(mse_digits_17.mean(), 4)} · vêtements {fr(mse_clothes_17.mean(), 4)} "
+          f"(rapport {fr(mse_clothes_17.mean() / mse_digits_17.mean(), 2)}) · image noire sur les vêtements {fr(mse_black_17.mean(), 4)}")
     order_17 = np.argsort([mse_clothes_17[YF_TEST == c].mean() for c in range(10)])
     for c_17 in order_17:
         print(f"  {FASHION_CLASSES[c_17]:12s} {mse_clothes_17[YF_TEST == c_17].mean():.4f}")
@@ -3262,8 +3262,8 @@ CHECK_39 = r'''with checked("25.39"):
         train_39(model_39.to(DEVICE), X_FASHION)
         seconds_39 = time.perf_counter() - start_39
         val_39 = psnr(VAL_CLEAN_B, reconstruct(model_39, VAL_NOISY_B))
-        print(f"{count_39:,d} paramètres · entraînement {seconds_39:.0f} s · PSNR de validation {val_39:.2f} dB "
-              f"(images bruitées : {psnr(VAL_CLEAN_B, VAL_NOISY_B):.2f} dB)")
+        print(f"{count_39:,d} paramètres · entraînement {seconds_39:.0f} s · ".replace(",", " ")
+              + f"PSNR de validation {fr(val_39, 2)} dB (images bruitées : {fr(psnr(VAL_CLEAN_B, VAL_NOISY_B), 2)} dB)")
         if seconds_39 > MAX_SECONDS_39:
             challenge_report("25.39", "durée d'entraînement", seconds_39, MAX_SECONDS_39, higher_is_better=False,
                              unit="s", digits=0, hints=["moins d'epochs, ou une partie de X_FASHION seulement : mesure "

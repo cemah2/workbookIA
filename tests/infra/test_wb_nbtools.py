@@ -814,7 +814,8 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     lines = text.splitlines()
     assert lines[0] == "❌ Ex 21.32 : accuracy de validation 87,4 %, objectif ≥ 90 % (écart 2,6 points). Bilan :"
     assert "train / validation : 99 % / 87,4 % : le modèle apprend par cœur" in text
-    assert "99 % dans « fc1 » (1 180 160 sur 1 186 394)" in text
+    assert "99 % dans « fc1 » (1 180 160 sur 1 186 394) : la couche qui pèse le plus." in text
+    assert "pooling moyen global si" not in text                 # VL V7: no architecture advice by default
     assert "38,0 s / epoch : tu n'as droit qu'à 4 epoch(s) dans le budget de 3 min" in text
     assert "piste : un pooling moyen global" in text and "une epoch de plus" in text and "jamais imprimé" not in text
     assert "revois Ex 21.23, 21.26" in text
@@ -839,6 +840,10 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     assert "il n'apprend pas assez" in text and "ne réduis aucune couche" in text
     assert "(écart 47,52 points)" in text                                # VR V7: a gap of percentages is in points
     assert "plus étroite" not in text and "pooling moyen global" not in text
+    challenge_report("B3.30", "loss", 2.43, 1.76, higher_is_better=False, params={"table": 7744},
+                     params_hint="une couche dense plus étroite")
+    text = out(capsys)
+    assert "100 % dans « table » (7 744 sur 7 744) : la couche qui pèse le plus ; une couche dense plus étroite." in text
 
 
 def test_untouched_answers_pending_while_the_given_function_is_unchanged(capsys, monkeypatch):

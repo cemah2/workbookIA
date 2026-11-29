@@ -7,7 +7,7 @@
 | **Problème** | le tien : une décision réelle, des utilisateurs, une cible claire (cadré en PF.1, préparé par 🗣️ 29.4) |
 | **Données** | un dataset public choisi par toi, sous une licence compatible avec un dépôt public, documenté par une data card (🛠️ 29.15) |
 | **Méthode imposée** | un protocole figé par un tag git avant les expériences ; une baseline naïve, une baseline classique et un modèle deep learning ; un test scellé ouvert une fois ; un paquet Python testé, avec intégration continue et une démonstration |
-| **Prérequis** | les chapitres 2, 3, 8, 12 à 15, 19 à 24 et 29, les bonus B1 à B4, B6 à B8 (selon tes données : la colonne « Chapitres mobilisés » de chaque étape) |
+| **Prérequis** | les chapitres 2, 3, 8, 12 à 15, 19 à 24 et 29, les bonus B1 à B4, B6 à B8 ; pour la variante générative, les chapitres 25 et 27 et le bonus B5 (selon tes données : la colonne « Chapitres mobilisés » de chaque étape) |
 | **Évaluation** | sur 20, avec la grille [`GRILLE.md`](GRILLE.md) : auto-évaluation, puis correction par Claude (prompt P9) |
 | **Livrables** | ton dépôt `mon_travail/projet_final/`, poussé sur GitHub ; une soutenance de 10 minutes ([`SOUTENANCE.md`](SOUTENANCE.md)) |
 
@@ -53,8 +53,10 @@ Tu l'as préparé au ch. 29 : le pitch de cinq lignes (🗣️ 29.4) et la data 
 | **Séries temporelles** | persistance (et persistance saisonnière), gradient boosting sur des retards | LSTM, GRU ou petit Transformer sur des fenêtres | jamais de découpage aléatoire : le test vient **après** l'entraînement, et les fenêtres ne se chevauchent pas d'un découpage à l'autre | 22, 24 |
 | **Tabulaire** | gradient boosting (HistGradientBoosting, XGBoost, LightGBM) : l'état de l'art du tabulaire | un réseau tabulaire (MLP avec embeddings des variables catégorielles) ; il a le droit de perdre, et tu dis pourquoi | plusieurs lignes d'une même entité ; une colonne qui trahit la cible | 12, 14, 15 |
 | **Apprentissage par renforcement** | la politique aléatoire et une règle écrite à la main | DQN ou PPO (B8) sur un environnement gymnasium **autre que CartPole** | le « test scellé » est un jeu de graines d'évaluation tenu à l'écart, et une physique modifiée pour la robustesse | 26, B8 |
+| **LLM / RAG** (des documents textuels sans labels, et des questions) | la recherche lexicale **BM25** (ton `retrieval.py` de B4.17), et un petit LLM qui répond sans récupération | un RAG : recherche hybride (BM25 et embeddings, fusion RRF), un petit LLM qui répond **en citant** ses passages ; mesuré en deux temps : le **recall@k** de la recherche sur des questions annotées (le passage qui contient la réponse), puis l'**exactitude des réponses citées** (juste, et appuyée par un passage cité qui la contient), avec le taux de « je ne sais pas » | la **contamination** : des questions écrites en lisant les passages du test, un benchmark public que le LLM a vu à l'entraînement, une même question paraphrasée des deux côtés ; le jeu de questions se fige au tag `protocole`, et l'on découpe **par document** | B2, B3, B4 |
+| **Génératif mesuré** (des images, sans autre label que la classe) | deux repères : le **plancher** (la distance entre deux échantillons d'images réelles) et un VAE (ch. 25) ; ajoute le « générateur » qui recopie l'entraînement, pour montrer ce que la distance ne voit pas | un DCGAN (ch. 27) ou un DDPM (B5), mesuré par la **distance de Fréchet** sur les features d'un classifieur entraîné sans le test, la répartition des classes générées et la **mémorisation** (plus proches voisins dans l'entraînement, comparés à de vraies images) | la **mémorisation** : une distance près du plancher obtenue en recopiant l'entraînement ; le classifieur des features entraîné sur les images du test ; un nombre d'images différent d'un modèle à l'autre (la distance en dépend) | 25, 27, B5, MP6 |
 
-Un projet multimodal ou génératif est possible s'il reste mesurable (une métrique, une baseline, un test) ; parles-en dans le cadrage.
+Les deux dernières lignes sont des variantes à part entière : leurs critères propres sont dans la grille ([`GRILLE.md`](GRILLE.md), « Les variantes LLM / RAG et génératif mesuré »). Pour un projet génératif, le banc d'essai du mini-projet MP6 (`projets/partie_6_generatif/`) est le point de départ : le même protocole, sur ton dataset. Un projet multimodal est possible s'il reste mesurable (une métrique, une baseline, un test) ; parles-en dans le cadrage.
 
 <a id="test-scelle"></a>
 
@@ -206,13 +208,17 @@ Chaque étape a son livrable exact (le chemin du fichier dans ton dépôt), ses 
 **Objectif :** trouver les défauts de tes données avant qu'ils ne trouvent ton modèle, et en déduire la règle du découpage.
 **Prérequis :** 📈 29.12 · 🐛 29.13 · PF.2 · **Points :** 1,5
 
-**Chapitres mobilisés** : ch. 2, regarder avant de calculer (📄 2.12, 🎨 2.30) ; ch. 12, le diagnostic d'un fichier brut et les fuites du prétraitement (📦 12.11, 🔬 12.31) ; ch. 29, le profil express (📈 29.12), les doublons entre entraînement et test (🐛 29.13), le décalage de distribution (🔬 29.14), les huit défauts (🏆 29.16) ; ch. 8, les données dépendantes (📦 8.19).
+**Chapitres mobilisés** : ch. 2, regarder avant de calculer (📄 2.12, 🎨 2.30) ; ch. 12, le diagnostic d'un fichier brut et les fuites du prétraitement (📦 12.11, 🔬 12.31) ; ch. 29, le profil express (📈 29.12), les doublons entre entraînement et test (🐛 29.13), le décalage de distribution (🔬 29.14), les huit défauts (🏆 29.16) et la check-list d'un dataset (§29.6) ; ch. 8, les données dépendantes (📦 8.19).
+
+**La check-list du ch. 29** : ton audit répond à ses huit questions, chacune avec la commande qui l'a montré (« Comment le voir ») et ce que tu en as fait.
+
+![Check-list d'un dataset : huit questions avant d'entraîner (licence, source et histoire, taille vraie, manquants déguisés, doublons, fuite, classes rares, décalage), chacune avec sa commande](../../chapitres/ch29_datasets/figures/checklist_dataset.png)
 
 **Livrable** : `notebooks/01_exploration.ipynb` et section « Données » du rapport.
 
 **Critères de réussite**
 - l'audit structurel chiffré : identifiants, doublons exacts **et** quasi-doublons (avec ta règle), valeurs manquantes (y compris codées par un nombre), déséquilibre de la cible, colonnes constantes ou qui trahissent la cible ;
-- chaque défaut trouvé, la commande qui l'a montré et ce que tu en as fait ;
+- chaque défaut trouvé, la commande qui l'a montré et ce que tu en as fait : les huit cases de la check-list du ch. 29 cochées ou déclarées sans objet, avec leur raison ;
 - la règle du découpage (aléatoire stratifié, par groupes, temporel) justifiée par l'audit, et le décalage entre découpages mesuré ;
 - l'exploration statistique (entrées contre cible) faite sur l'entraînement seulement ;
 - le notebook exécuté de bout en bout, des figures légendées dans `figures/`.
