@@ -54089,7 +54089,7 @@
       "hash": "1567a011f43323470b6a39d95bc228bf8223f9dca9851183fb7510def6363be6",
       "kind": "bool",
       "mistakes": {
-        "b496d90148cb91b7fb2976e6a04cd09a62b46fc39f3582fa0ee68da424e7c7d3": "relis l'encadré 🕰️ sur le départage des fusions dans tokenizers"
+        "b496d90148cb91b7fb2976e6a04cd09a62b46fc39f3582fa0ee68da424e7c7d3": "relis l'encadré 📐 sur le départage des fusions dans tokenizers (§202.3)"
       },
       "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
     },
@@ -54177,8 +54177,8 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
-        "1d464690a4cd699c54592f28b55a453ce2d8c1ba3d0739d30a965fa34d7b23c5": "relis le paragraphe sous le tableau des tokens spéciaux",
-        "6bb93783569badc2b0519cc20cc6ea82cba6fafa58f90843919c2cf88d822acc": "relis la ligne EOS du tableau des tokens spéciaux"
+        "1d464690a4cd699c54592f28b55a453ce2d8c1ba3d0739d30a965fa34d7b23c5": "relis le paragraphe sur GPT-2 et <|endoftext|> (§202.4, « Les tokens spéciaux »)",
+        "6bb93783569badc2b0519cc20cc6ea82cba6fafa58f90843919c2cf88d822acc": "relis ce que sont BOS et EOS (§202.4, « Les tokens spéciaux »)"
       },
       "sign": 1,
       "source": "chapitres/b2_tokenisation/05_solutions.ipynb"

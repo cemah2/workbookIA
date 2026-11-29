@@ -1638,17 +1638,17 @@ def draw_strategies(ax, images_par_classe=10):
     colors = [wb.plot.TEXT_MUTED, wb.plot.CATEGORICAL[0], wb.plot.CATEGORICAL[1]]
     ax.bar(range(3), means, yerr=stds, capsize=4, color=colors, width=0.62)
     for i, (m, d) in enumerate(zip(means, draws)):
-        ax.text(i, m + 0.035, f"{fr(100 * m, 1)} %\n({d} tirage{'s' if d > 1 else ''})", ha="center", fontsize=8)
+        ax.text(i, m - 0.03, f"{fr(100 * m, 1)} %\n({d} tirage{'s' if d > 1 else ''})", ha="center", va="top",
+                fontsize=8, color="white")
     best = int(np.argmax(means[1:])) + 1
-    ax.annotate("", xy=(best, means[best]), xytext=(0, means[0]),
+    ax.annotate("", xy=(best, means[best] + 0.04), xytext=(0, means[0] + 0.04),
                 arrowprops=dict(arrowstyle="->", color=wb.plot.TEXT, lw=1.2))
-    ax.text(0.5 * best, 0.97, f"gain du pré-entraînement : +{fr(100 * (means[best] - means[0]), 1)} points",
+    ax.text(1, 1.17, f"gain du pré-entraînement : +{fr(100 * (means[best] - means[0]), 1)} points",
             ha="center", va="top", fontsize=8.5)
     ax.set_xticks(range(3), ["from\nscratch", "linear\nprobe", "fine-tuning\ncomplet"], fontsize=8.5)
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 1.2)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1], ["0", "0,25", "0,5", "0,75", "1"])
     ax.set_ylabel("accuracy de test")
-    ax.set_title(f"{images_par_classe} images par classe", fontsize=10)
 
 
 wbw.explore(draw_strategies, images_par_classe=[10, 30, 100, 300, 1000],
