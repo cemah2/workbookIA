@@ -10,7 +10,7 @@ CP5.15 (« lire une image »), checkpoints/partie_5/figures/cp5_15_images.png, f
   filters have a bias so negative that their map is empty everywhere;
 - image 3: the output of nn.ConvTranspose2d(1, 1, kernel_size=3, stride=2) with all weights 1 on an input of ones:
   the overlaps of the kernel draw a checkerboard;
-- image 4: a real FGSM attack on a softmax regression trained on sklearn digits (pixels in [0, 1], epsilon 0.2):
+- image 4: a real FGSM attack on a softmax regression trained on sklearn digits (pixels in [0, 1], epsilon 0.1):
   the image, the sign of the gradient, the attacked image, with the predicted class and probability.
 
 Writes checkpoints/partie_5/figures/cp5_7_courbes.png: four real trainings, the training loss (measured
@@ -127,7 +127,7 @@ def fig_curves():
     return curves
 
 
-def fgsm_example(eps: float = 0.2):
+def fgsm_example(eps: float = 0.1):
     """(image, sign of the gradient, attacked image, (class, prob) before, (class, prob) after) on sklearn digits."""
     from sklearn.datasets import load_digits
     from sklearn.linear_model import LogisticRegression
@@ -163,7 +163,7 @@ def fig_images():
     for (r, c), v in np.ndenumerate(kernel):
         ax.text(c, r, french_number(v), ha="center", va="center", fontsize=14, color="black")
     ax.set(xticks=[], yticks=[])
-    sub[0].suptitle("Image ① : les poids d'un noyau 3 × 3")
+    sub[0].suptitle("Image ①\nles poids d'un noyau 3 × 3")
     # 2. eight activation maps, five of them empty
     digit = np.kron(load_digits().images[3] / 16.0, np.ones((3, 3)))
     rng = np.random.default_rng(515)
@@ -172,12 +172,11 @@ def fig_images():
         w = rng.normal(0, 1, (3, 3))
         bias = -8.0 if k in (1, 2, 4, 5, 7) else 0.0
         maps.append(np.maximum(correlate2d(digit, w, mode="valid") + bias, 0))
-    top = max(m.max() for m in maps)
     axes = sub[1].subplots(2, 4)
     for k, (ax, m) in enumerate(zip(axes.ravel(), maps), start=1):
-        ax.imshow(m, cmap="magma", vmin=0, vmax=top)
+        ax.imshow(m, cmap="magma", vmin=0, vmax=max(float(m.max()), 1e-9))   # each map on its own scale
         ax.set(xticks=[], yticks=[], title=f"filtre {k}")
-    sub[1].suptitle("Image ② : huit cartes d'activation (après ReLU)")
+    sub[1].suptitle("Image ②\nhuit cartes d'activation, après la ReLU")
     # 3. checkerboard of a transposed convolution
     up = nn.ConvTranspose2d(1, 1, kernel_size=3, stride=2, bias=False)
     with torch.no_grad():
@@ -186,16 +185,18 @@ def fig_images():
     ax = sub[2].subplots()
     ax.imshow(out[1:-1, 1:-1], cmap="gray", vmin=0, vmax=out.max())
     ax.set(xticks=[], yticks=[])
-    sub[2].suptitle("Image ③ : la sortie d'un générateur\nsur une entrée uniforme")
+    sub[2].suptitle("Image ③\nun générateur, sur une entrée uniforme")
     # 4. FGSM
     x, sign, x_adv, before, after = fgsm_example()
     axes = sub[3].subplots(1, 3)
     for ax, img, title, cmap in zip(axes, [x, sign, x_adv],
-                                    [f"« {before[0]} » à {before[1]:.0%}", "perturbation\n(signe, × 0,2)",
-                                     f"« {after[0]} » à {after[1]:.0%}"], ["gray_r", "RdBu_r", "gray_r"]):
+                                    [f"« {before[0]} » à {french_number(round(100 * before[1], 1))} %",
+                                     "perturbation\n(signe, × 0,1)",
+                                     f"« {after[0]} » à {french_number(round(100 * after[1], 1))} %"], ["gray_r", "RdBu_r", "gray_r"]):
         ax.imshow(img.reshape(8, 8), cmap=cmap, vmin=-1 if cmap == "RdBu_r" else 0, vmax=1)
-        ax.set(xticks=[], yticks=[], title=title.replace("%", " %"))
-    sub[3].suptitle("Image ④ : une image, une perturbation, et la prédiction du modèle")
+        ax.set_title(title, fontsize=10)
+        ax.axis("off")
+    sub[3].suptitle("Image ④\nune image, une perturbation, la prédiction")
     fig.suptitle("Question CP5.15 : quatre images à lire", y=1.07, fontweight="bold")
     save(fig, "cp5_15_images.png")
     print(f"  FGSM: {before} -> {after}; checkerboard values {sorted(set(out[1:-1, 1:-1].ravel().tolist()))}")
