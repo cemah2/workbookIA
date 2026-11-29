@@ -120,6 +120,15 @@ Deux fenêtres suffisent ensuite : la fiche sur GitHub, le notebook dans Colab. 
 | Les figures ne s'affichent pas dans la fiche ouverte depuis Drive | l'aperçu Drive ne rend ni les images relatives ni les formules | lis les fiches sur GitHub, pas dans Drive |
 | « Pas de GPU disponible » | inutile aujourd'hui : rien dans 0A, 0B ni la partie I n'en a besoin | les cellules 🚀 qui en profitent arrivent à la partie IV ([`COLAB.md` §3](COLAB.md#3-activer-le-gpu-cellules-)) |
 
+## Ce qui t'attend
+
+![Le parcours rapide en une image : une case par chapitre, proportionnelle à son temps, les checkpoints et le projet final en noir](../docs/figures/frise_rapide.svg)
+
+Le parcours rapide, chapitre par chapitre, dans l'ordre conseillé : chaque case a la largeur de son temps, les
+cases noires sont les checkpoints (un examen blanc et un mini-projet à la fin de chaque partie) et le projet final.
+Les autres parcours ont leur frise dans [`docs/PARCOURS.md`](../docs/PARCOURS.md) ; on choisit le sien en cinq
+questions dans [`docs/METHODE.md` §1](../docs/METHODE.md).
+
 ## Et demain ?
 
 Chaque séance commence par la cellule de setup de ta copie : elle met le dépôt à jour et, dès que ton journal

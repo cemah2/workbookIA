@@ -10,7 +10,8 @@ mylearn signatures are read from the stubs in ``templates/mylearn_stubs/``
     python tools/syllabus.py build     # regenerate the files below
     python tools/syllabus.py stats     # totals per type and per part, length of the 🔨/📦 statements
 
-Generated files: docs/SYLLABUS.md, docs/PARCOURS.md, suivi/tableau_de_bord.md,
+Generated files: docs/SYLLABUS.md, docs/PARCOURS.md and its timelines docs/figures/frise_<track>.svg,
+suivi/tableau_de_bord.md,
 annexes/index_notions.md (tools/build_index.py: the index of the notions, read in the glossary, the contract
 and the sheets), the « plan » and « parcours » blocks of README.md, templates/mylearn_stubs/MANIFEST.json
 (chapter -> stub files; additive only).
@@ -1248,7 +1249,7 @@ def chapter_keywords(ch: dict, ids: list[str], n: int = 4) -> list[str]:
 
 # The figure of a track: one box per chapter, proportional to its time, colored by part, wrapped on a few rows.
 PART_COLORS = {"0": "#d9d9d9", "I": "#9ecae1", "II": "#a1d99b", "III": "#fdd0a2", "IV": "#fc9272",
-               "V": "#bcbddc", "VI": "#c7e9c0", "VII": "#fdae6b", "PF": "#525252"}
+               "V": "#bcbddc", "VI": "#f6e08a", "VII": "#f4a3c4", "PF": "#525252"}
 CP_COLOR = "#252525"
 FRISE_TRACKS = {"complet": "2026", "rapide": "2026", "maths": "historique", "code": "historique"}
 
@@ -1275,7 +1276,15 @@ def build_frise(chapters: dict, track: str) -> str:
     width, left, right, top, row_h, gap, rows = 960, 16, 16, 58, 34, 30, 4
     inner = width - left - right
     per_row = total / rows
-    height = top + rows * (row_h + gap) + 40
+    legend, x, y = [], left, top + rows * (row_h + gap) + 12
+    for part, title_part in PART_TITLES.items():
+        label = f"{part} · {title_part}" if part != "PF" else "checkpoints et projet final"
+        step = 18 + int(6.2 * len(label))
+        if x + step > width - right:
+            x, y = left, y + 18
+        legend.append((x, y, CP_COLOR if part == "PF" else PART_COLORS[part], label))
+        x += step
+    height = y + 14
     title = (f"{TRACK_TEXT[track][0]} · ordre {FRISE_TRACKS[track]} · ≈ {fmt_hours(total)} "
              f"({total / 60 / HOURS_PER_WEEK:.0f} semaines à {HOURS_PER_WEEK} h)")
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
@@ -1330,13 +1339,9 @@ def build_frise(chapters: dict, track: str) -> str:
                         out.append(f'<text x="{cx:.1f}" y="{y - 11:.1f}" font-size="8" fill="#111111" '
                                    f'text-anchor="middle">{_esc(cid)}</text>')
         start = end
-    x, y = left, height - 14
-    for part, title_part in PART_TITLES.items():
-        label = f"{part} · {title_part}" if part != "PF" else "checkpoints, projet final"
-        color = CP_COLOR if part == "PF" else PART_COLORS[part]
+    for x, y, color, label in legend:
         out.append(f'<rect x="{x}" y="{y - 9}" width="10" height="10" fill="{color}"/>')
         out.append(f'<text x="{x + 13}" y="{y}" font-size="10" fill="#333333">{_esc(label)}</text>')
-        x += 18 + int(6.2 * len(label))
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
@@ -1370,13 +1375,18 @@ def hour_at(chapters: dict, track: str, order: list[str], cid: str) -> float:
     raise KeyError(cid)
 
 
-def render_order_2026(chapters: dict, heading: str = "##") -> list[str]:
-    """The section « Ordre conseillé 2026 » of PARCOURS (and, shorter, of the dashboard)."""
+def render_order_2026(chapters: dict, dashboard: bool = False) -> list[str]:
+    """The section « Ordre conseillé 2026 » of PARCOURS, and of the dashboard (without the five reasons)."""
     plans = {k: track_plan(chapters, k) for k in ("complet", "rapide")}
     split = ORDER_2026.index("CP5") + 1
     before = {k: sum(plans[k][c]["total"] for c in ORDER_2026[:split] if c in chapters) for k in plans}
-    lines = ['<a id="ordre-2026"></a>', "", f"{heading} Ordre conseillé 2026", ""]
-    lines += [f"{i}. {text}" for i, text in enumerate(ORDER_2026_WHY, 1)]
+    lines = ['<a id="ordre-2026"></a>', "", "## Ordre conseillé 2026", ""]
+    if dashboard:
+        lines += ["Les sections ci-dessous sont rangées dans l'ordre historique (celui du livre). L'ordre conseillé est "
+                  "le même jusqu'à CP5, puis change pour la partie VI et les bonus : coche dans l'ordre que tu suis. "
+                  "Pourquoi cet ordre : `docs/PARCOURS.md`, section « Ordre conseillé 2026 »."]
+    else:
+        lines += [f"{i}. {text}" for i, text in enumerate(ORDER_2026_WHY, 1)]
     lines += ["", "**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis "
               + " → ".join(ORDER_2026[split:]) + ".", "",
               "| Étape | Chapitre | Complet | Cumul | Rapide | Cumul |", "|---|---|---|---|---|---|",
@@ -1484,6 +1494,9 @@ def published(ch: dict, root: Path = ROOT) -> bool:
     return folder.is_dir() and not (folder / "EN_COURS.md").exists()
 
 
+DASHBOARD_ORDER_START, DASHBOARD_ORDER_END = "<!-- wb:ordre2026 -->", "<!-- wb:end ordre2026 -->"
+
+
 def build_dashboard(chapters: dict) -> str:
     """The model of the learner's dashboard: the setup section, then one section per PUBLISHED chapter.
 
@@ -1492,6 +1505,12 @@ def build_dashboard(chapters: dict) -> str:
     """
     head = (ROOT / "suivi" / "tableau_de_bord.md").read_text(encoding="utf-8")
     head = head.split("<!-- wb:section")[0].rstrip() + "\n\n"
+    block = "\n".join([DASHBOARD_ORDER_START, *render_order_2026(chapters, dashboard=True), DASHBOARD_ORDER_END])
+    if DASHBOARD_ORDER_START in head:
+        head = re.sub(re.escape(DASHBOARD_ORDER_START) + r".*?" + re.escape(DASHBOARD_ORDER_END), lambda _: block,
+                      head, flags=re.S)
+    else:
+        head += block + "\n\n"
     setup = re.search(r"<!-- wb:section setup -->.*?<!-- wb:end setup -->\n",
                       (ROOT / "suivi" / "tableau_de_bord.md").read_text(encoding="utf-8"), re.S)
     parts = [head, setup.group(0) if setup else ""]
@@ -1577,6 +1596,12 @@ def render_readme_parcours(chapters: dict) -> list[str]:
         t = totals[key]
         lines.append(f"| [{TRACK_TEXT[key][0]}](docs/PARCOURS.md#{key}) | {who[key]} | {t['n']} | "
                      f"≈ {fmt_hours(t['total'])} | ≈ {t['total'] / 60 / HOURS_PER_WEEK:.0f} semaines |")
+    split = ORDER_2026.index("CP5") + 1
+    lines += ["", "**Ordre conseillé : l'ordre 2026.** Jusqu'à CP5, celui du plan ci-dessus ; ensuite "
+              + " → ".join(ORDER_2026[split:]) + " : les données et le transfer learning d'abord, puis la piste texte "
+              "(jusqu'aux LLM), la piste générative, l'apprentissage par renforcement et l'éthique "
+              "([pourquoi, et les heures cumulées](docs/PARCOURS.md#ordre-2026)). L'ordre historique, celui du livre, "
+              "reste possible : les ID et les prérequis sont les mêmes."]
     lines += ["", "Les temps comptent la lecture (livre et fiche), les exercices, les corrigés des prérequis hors "
               "parcours, les flashcards, les synthèses, les mini-projets et le projet final, communs aux quatre "
               "parcours (détail : [`docs/PARCOURS.md`](docs/PARCOURS.md), généré par `python tools/syllabus.py "
@@ -1643,6 +1668,9 @@ def main(argv=None) -> int:
         return 1
     (ROOT / "docs" / "SYLLABUS.md").write_text(build_syllabus(chapters), encoding="utf-8")
     (ROOT / "docs" / "PARCOURS.md").write_text(build_parcours(chapters), encoding="utf-8")
+    for track in FRISE_TRACKS:
+        frise_path(track).parent.mkdir(parents=True, exist_ok=True)
+        frise_path(track).write_text(build_frise(chapters, track), encoding="utf-8")
     (ROOT / "suivi" / "tableau_de_bord.md").write_text(build_dashboard(chapters), encoding="utf-8")
     import build_index      # imports this module: imported here, once the module is loaded
 
@@ -1655,7 +1683,7 @@ def main(argv=None) -> int:
     print(f"Fiches : {sum(v for _, v, _ in words)} mots visibles, {sum(f for _, _, f in words)} repliés ; "
           f"{len(over)} fiche(s) au-dessus de {FICHE_VISIBLE_WORDS_MAX} mots visibles"
           + (f" ({', '.join(over)})" if over else "") + " (détail : syllabus.py stats).")
-    print("✅ docs/SYLLABUS.md, docs/PARCOURS.md, suivi/tableau_de_bord.md, annexes/index_notions.md, "
+    print("✅ docs/SYLLABUS.md, docs/PARCOURS.md (et ses frises docs/figures/frise_*.svg), suivi/tableau_de_bord.md, annexes/index_notions.md, "
           "README.md (plan et parcours), MANIFEST.json générés.")
     return 0
 
