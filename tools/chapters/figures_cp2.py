@@ -1,7 +1,11 @@
 #!/usr/bin/env python
-"""Draw the figure of the mock exam of part II (question CP2.7), used by Claude.
+"""Draw the figures of checkpoint II (the mock exam's CP2.7 and the synthesis' picture map), used by Claude.
 
-    python tools/chapters/figures_cp2.py
+    python tools/chapters/figures_cp2.py              # both figures
+    python tools/chapters/figures_cp2.py --only carte # only the picture map of the synthesis
+
+carte_generaliser.png: the picture map of part II, « généraliser » in the centre and five branches, one per
+chapter (7 to 11), each with three things to know and the sentence that ties it to the centre.
 
 Writes checkpoints/partie_2/figures/cp2_7_courbes_apprentissage.png: the learning curves
 (training and validation RMSE against the number of training examples) of three models
@@ -128,9 +132,53 @@ def fig_learning_curves() -> dict:
     return curves
 
 
+BRANCHES = [  # (x, y, title, three lines, the link to the centre)
+    (0.17, 0.80, "Classer et regrouper (ch. 7)",
+     ["des régions et une frontière, un seuil", "un-contre-tous, un-contre-un", "k-means sans labels ; la dimension"],
+     "une frontière doit valoir\npour les points à venir"),
+    (0.83, 0.80, "Évaluer honnêtement (ch. 8)",
+     ["entraînement, validation, test", "validation croisée, stratifier, grouper", "aucune fuite"],
+     "on ne mesure la généralisation\nque sur des données jamais vues"),
+    (0.86, 0.24, "Régler la capacité (ch. 9)",
+     ["underfitting, overfitting", "Ridge, Lasso, early stopping", "biais² + variance + bruit"],
+     "assez souple pour apprendre,\npas au point d'apprendre le bruit"),
+    (0.50, 0.08, "Le neurone (ch. 10)",
+     ["somme pondérée + biais, puis seuil", "la règle du perceptron", "une frontière linéaire : pas XOR"],
+     "des poids appris :\nles mêmes risques"),
+    (0.14, 0.24, "Raisonner, apprendre par essais (ch. 11)",
+     ["représenter, évaluer, optimiser", "l'induction, jamais certaine", "bandits : explorer ou exploiter"],
+     "généraliser est une induction :\nun échantillon représentatif"),
+]
+
+
+def fig_carte_generaliser() -> None:
+    """The picture map of part II: « généraliser » in the centre, one branch per chapter."""
+    fig, ax = plt.subplots(figsize=(13, 8.4))
+    ax.set(xlim=(-0.08, 1.08), ylim=(-0.06, 1.0))
+    ax.axis("off")
+    cx, cy = 0.5, 0.52
+    for k, (x, y, title, lines, link) in enumerate(BRANCHES):
+        color = C[k % 5]
+        ax.plot([cx, x], [cy, y], color=color, lw=4, alpha=0.55, solid_capstyle="round", zorder=1)
+        ax.text((cx + x) / 2, (cy + y) / 2, link, ha="center", va="center", fontsize=9, style="italic", color="0.2",
+                bbox={"boxstyle": "round,pad=0.25", "facecolor": "white", "edgecolor": "none", "alpha": 0.95}, zorder=2)
+        body = f"{title}\n" + "\n".join(f"• {line}" for line in lines)
+        ax.text(x, y, body, ha="center", va="center", fontsize=10.5, linespacing=1.45, zorder=3,
+                bbox={"boxstyle": "round,pad=0.6", "facecolor": "white", "edgecolor": color, "lw": 2.2})
+    ax.text(cx, cy, "Généraliser\nbien prédire sur des données\nque le modèle n'a jamais vues", ha="center",
+            va="center", fontsize=13, fontweight="bold", linespacing=1.4, zorder=4,
+            bbox={"boxstyle": "round,pad=0.8", "facecolor": wbplot.SEQUENTIAL[0], "edgecolor": wbplot.SEQUENTIAL[5],
+                  "lw": 2.5})
+    ax.set_title("La partie II en une image : cinq chapitres autour d'une seule question", fontsize=13)
+    save(fig, "carte_generaliser.png")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_carte_generaliser()
+    if "--only" in sys.argv:
+        return 0
     curves = fig_learning_curves()
     for panel, (train, valid) in curves.items():
         print(f"  panel {panel}: train {np.round(train, 3).tolist()}")

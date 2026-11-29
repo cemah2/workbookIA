@@ -1318,6 +1318,8 @@ else:
 # --- 🏆 B4.30 ----------------------------------------------------------------------------------------------------------
 GIVEN_30 = r'''for name in ("tok_28", "enc_28"):                           # the encoder fine-tuned in B4.28 is freed (VL V7)
     globals().pop(name, None)
+if globals().get("LLM") is not None:                         # SmolLM2 too: the challenge and B4.31 use Qwen2.5
+    LLM.unload()                                             # (it reloads by itself if a later cell needs it)
 wbllm.trim_memory()
 # The challenge: good answers WITH a checked citation on the Holmes questions, a generator of at most 0.6 B parameters,
 # on CPU, within a time limit

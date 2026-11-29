@@ -12,6 +12,12 @@
 
 ## 1. Carte mentale
 
+Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis compare avec la carte complète juste en dessous.
+
+![La carte de la partie I à trous : les huit blocs et leurs flèches, douze mots remplacés par des blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
+
+*À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
+
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
 <details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
@@ -110,10 +116,10 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
+1. **15 min** : redessine la carte à trous de la section 1, de mémoire, en remplissant les douze blancs, puis compare avec la carte complète.
 2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
 3. **15 min** : pour chaque piège de la section 3, retrouve l'exercice où tu l'as rencontré.
 4. **15 min** : le vocabulaire de la section 5, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 1 à 6.
+5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 1`, avec les cartes clés des chapitres 1 à 6), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_1_detecteur_langue/`).

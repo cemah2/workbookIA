@@ -12,6 +12,14 @@
 
 ## 1. Carte mentale
 
+D'abord la partie en une image : une seule question, généraliser, et ce que chaque chapitre y apporte.
+
+![La partie II en une image : « généraliser, bien prédire sur des données jamais vues » au centre, et cinq branches, une par chapitre (classer et regrouper, évaluer honnêtement, régler la capacité, le neurone, raisonner), chacune avec trois notions et la phrase qui la relie au centre](figures/carte_generaliser.png)
+
+*À regarder : les phrases sur les branches ; chacune dit comment son chapitre sert la même question.*
+
+Puis la carte détaillée, avec les liens entre les chapitres :
+
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
 <details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
@@ -132,10 +140,10 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
+1. **15 min** : redessine de mémoire la carte image (le centre et ses cinq branches), puis la carte détaillée, et compare avec la section 1.
 2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
 3. **15 min** : redessine l'arbre de diagnostic de la section 3, de mémoire ; puis, pour chaque piège de la section 4, retrouve l'exercice où tu l'as rencontré.
 4. **15 min** : le vocabulaire de la section 6, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 7 à 11, ou le paquet de synthèse de la partie (`python tools/export_flashcards.py --checkpoint 2` : les cartes clés des cinq chapitres, dont l'arbre de diagnostic).
+5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 2`, avec les cartes clés des chapitres 7 à 11, dont l'arbre de diagnostic), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_2_california_validation/`).

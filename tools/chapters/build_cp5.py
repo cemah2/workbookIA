@@ -824,12 +824,47 @@ PAPER = [
         ("d", "[dL/dx1, ..., dL/dx4]", "DX_12.tolist()",
          r'''mistakes={"x₂ et x₃ servent à deux positions : leurs gradients additionnent deux contributions": [Y_12[0] * W_12[0], Y_12[1] * W_12[0], Y_12[2] * W_12[0], Y_12[2] * W_12[1]]}'''),
     ]),
+    Paper("CP5.15", "Lire quatre images", [
+        ("a", "a letter A to H", '"B"', _letters_mistakes("B", {
+            "A": "les poids changent de ligne en ligne, pas de colonne en colonne : le noyau compare le haut et le bas",
+            "C": "un flou a des poids tous positifs ; ceux-ci somment à 0, une zone uniforme donne 0",
+            "D": "c'est un noyau, pas une carte d'activation",
+            "E": "c'est un noyau 3 × 3, pas la sortie d'une convolution transposée",
+            "F": "c'est un noyau, pas une image perturbée",
+            "G": "ce sont des poids, pas des pixels",
+            "H": "les poids sont réguliers et symétriques : ce n'est pas du bruit"})),
+        ("b", "a letter A to H", '"D"', _letters_mistakes("D", {
+            "A": "ce sont des cartes d'activation, pas un noyau à bords verticaux : regarde les cartes toutes noires",
+            "B": "ce sont des cartes d'activation, pas un noyau à bords horizontaux : regarde les cartes toutes noires",
+            "C": "ce sont des cartes d'activation : que veut dire une carte nulle partout après une ReLU ?",
+            "E": "il n'y a pas de motif régulier ici : cinq cartes sont nulles partout",
+            "F": "rien n'est perturbé : cinq filtres ne s'allument nulle part",
+            "G": "une ReLU rend des valeurs ≥ 0 : une carte toute noire vaut 0 partout, ce n'est pas un problème d'échelle",
+            "H": "une carte toute noire ne contient pas de bruit : elle vaut exactement 0"})),
+        ("c", "a letter A to H", '"E"', _letters_mistakes("E", {
+            "A": "c'est la sortie d'un générateur, pas un noyau à bords verticaux",
+            "B": "c'est la sortie d'un générateur, pas un noyau à bords horizontaux",
+            "C": "un flou lisserait l'image ; ici une entrée uniforme donne un motif régulier",
+            "D": "aucune carte n'est éteinte : le motif se répète une case sur deux",
+            "F": "il n'y a pas de prédiction ni de perturbation ici",
+            "G": "le motif se répète une case sur deux : il vient de recouvrements inégaux du noyau",
+            "H": "le motif est parfaitement régulier, une case sur deux : ce n'est pas du bruit"})),
+        ("d", "a letter A to H", '"F"', _letters_mistakes("F", {
+            "A": "ce sont des images et une prédiction, pas un noyau à bords verticaux",
+            "B": "ce sont des images et une prédiction, pas un noyau à bords horizontaux",
+            "C": "l'image perturbée n'est pas floue, et sa prédiction change",
+            "D": "aucune carte n'est éteinte : regarde la prédiction avant et après",
+            "E": "il n'y a pas de damier régulier : la perturbation suit le signe d'un gradient",
+            "G": "les pixels restent dans [0, 1] : c'est la prédiction qui change",
+            "H": "la perturbation n'est pas tirée au hasard : elle prend le signe du gradient pour changer la prédiction"})),
+    ]),
 ]
 
 WRAP = {f"CP5.1{letter}": "as_outcome" for letter in "abcdef"}
 WRAP.update({f"CP5.2{letter}": "shape_text" for letter in "abc"})
 WRAP["CP5.4a"] = "sorted_letters"
 WRAP.update({f"CP5.7{letter}": "letters_text" for letter in "abcd"})
+WRAP.update({f"CP5.15{letter}": "letters_text" for letter in "abcd"})
 
 SUMMARY = r'''# Summary of the automatic checks
 import re

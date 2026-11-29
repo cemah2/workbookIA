@@ -158,6 +158,6 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
 3. **15 min** : pour chaque ligne des sections 3 à 5, retrouve l'exercice où tu l'as rencontrée.
 4. **15 min** : le vocabulaire de la section 8, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 12 à 15, ou le paquet de synthèse de la partie (`python tools/export_flashcards.py --checkpoint 3` : les cinq cartes clés de chacun des quatre chapitres, dont les cartes image des projections de la PCA et de la fuite).
+5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 3`, avec les cinq cartes clés de chacun des quatre chapitres), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_3_revenus/`).

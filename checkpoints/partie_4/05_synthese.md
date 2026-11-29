@@ -183,6 +183,6 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un petit réseau de ton choix, quelques pas d'un optimiseur).
 3. **15 min** : réécris de mémoire la boucle de la section 4, puis compare ; pour chaque ligne de la section 3, retrouve l'exercice où tu as vu ce symptôme.
 4. **15 min** : le vocabulaire de la section 7, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 16 à 20, ou le paquet de synthèse de la partie (`python tools/export_flashcards.py --checkpoint 4` : les cinq cartes clés de chacun des cinq chapitres).
+5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 4`, avec les cinq cartes clés de chacun des cinq chapitres), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_4_mini_framework/`).

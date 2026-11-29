@@ -225,6 +225,20 @@ d) **[0,2]** Chaque $x_k$ sert aux positions qui le lisent : $\frac{\partial L}{
 
 ---
 
+## CP5.15 — Lire quatre images 📈 · 1 point
+
+0,25 par lettre. Réponses : **a) B · b) D · c) E · d) F**.
+
+a) **B**, un détecteur de bords horizontaux (le noyau de Sobel) : la ligne du haut pèse $+1, +2, +1$, celle du bas $-1, -2, -1$, la ligne du milieu rien. Le noyau compare le haut et le bas de chaque fenêtre : il répond fort sur un passage du clair au sombre de haut en bas, une ligne horizontale. Ses poids somment à 0 : une zone uniforme donne 0. Tourné d'un quart de tour, il détecterait les bords verticaux (A).
+b) **D**, des filtres morts : cinq cartes sur huit (filtres 2, 3, 5, 6 et 8) valent 0 partout. Après une ReLU, une carte nulle partout veut dire que la somme pondérée, biais compris, est négative à **toutes** les positions ; la pente de la ReLU y est nulle, aucun gradient n'atteint ces filtres, ils ne se réveilleront pas (ici, des biais très négatifs ; en entraînement, souvent un learning rate trop grand). Les filtres 1, 4 et 7 s'allument sur le chiffre, chacun sur son échelle.
+c) **E**, le damier d'une convolution transposée : un noyau 3 × 3 posé tous les 2 pixels se recouvre une case sur deux. Sur une entrée uniforme, chaque case de la sortie reçoit 1, 2 ou 4 contributions selon sa ligne et sa colonne (les trois niveaux de gris). Remède : un noyau divisible par le stride (4 et 2), ou un suréchantillonnage suivi d'une convolution ordinaire.
+d) **F**, un exemple adversarial (FGSM) : la perturbation vaut $\pm\varepsilon = \pm 0{,}1$ sur chaque pixel, avec le **signe du gradient** de la loss par rapport à l'image ($\mathbf{x}' = \mathbf{x} + \varepsilon\,\mathrm{signe}(\nabla_{\mathbf{x}} L)$). Le chiffre reste un 1 pour un humain, mais le modèle (une régression softmax sur les chiffres de scikit-learn) passe de « 1 » à 98,8 % à « 9 » à 80,3 %. Sur une photo de 224 × 224, un $\varepsilon$ dix fois plus petit suffit, et la perturbation devient invisible.
+
+C, G et H ne servent pas : aucune image n'est floue, aucun pixel ne sort de [0, 1], et le bruit d'une augmentation serait tiré au hasard, sans changer la classe.
+
+**Erreurs fréquentes** : lire le noyau ① par colonnes (A) ; prendre les cartes noires de ② pour une image sous-exposée (une ReLU ne rend jamais de valeur négative : noir veut dire 0) ; prendre le damier ③ pour du bruit (il est parfaitement régulier) ; prendre ④ pour du bruit d'augmentation (H) alors que la perturbation suit le signe du gradient et vise un changement de prédiction.
+**Remédiation** : 21.19, 21.Q4, 21.27, 17.E2, 21.Q9, 21.6, 21.29, 21.Q11.
+
 ## Barème récapitulatif et remédiation
 
 | Question | Points | Ch. | Relis dans les fiches | Si tu as moins de la moitié des points, refais… |

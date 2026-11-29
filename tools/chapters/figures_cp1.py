@@ -1,7 +1,12 @@
 #!/usr/bin/env python
-"""Draw the figure of the mock exam of part I (question CP1.7), used by Claude.
+"""Draw the figures of checkpoint I (the mock exam's CP1.7 and the synthesis' map with gaps), used by Claude.
 
-    python tools/chapters/figures_cp1.py
+    python tools/chapters/figures_cp1.py              # both figures
+    python tools/chapters/figures_cp1.py --only carte # only the map with gaps of the synthesis
+
+carte_a_trous.png: the mind map of the synthesis, rendered from its own Mermaid source (mermaid-cli, as
+tools/mermaid_png.py does) with twelve words replaced by numbered gaps, for the learner to fill when redrawing it;
+the answers are the Mermaid source itself.
 
 Writes checkpoints/partie_1/figures/cp1_7_roc_pr.png. The curves come from synthetic
 scores (never from the book): the negatives follow N(0, 1) and the positives N(2.5, 1),
@@ -90,9 +95,45 @@ def fig_roc_pr() -> None:
     save(fig, "cp1_7_roc_pr.png")
 
 
+GAP = "____"
+# the twelve gaps, in reading order of the Mermaid source of the synthesis: (text of the source, its number)
+GAPS = ["entraînement et test", "corrélation", "conditionnelle", "precision, recall", "calibration",
+        "vraisemblance", "point selle", "entropie, cross", "prévalence", "score : bootstrap", "surprise moyenne",
+        "une cross-entropy"]
+FILLED = {"entraînement et test": "(1) " + GAP + " et test", "corrélation": "(2) " + GAP,
+          "conditionnelle": "(3) " + GAP, "precision, recall": "(4) " + GAP + ", recall",
+          "calibration": "(5) " + GAP, "vraisemblance": "(6) " + GAP, "point selle": "(7) " + GAP,
+          "entropie, cross": "(8) " + GAP + ", cross", "prévalence": "(9) " + GAP,
+          "score : bootstrap": "score : (10) " + GAP, "surprise moyenne": "(11) " + GAP,
+          "une cross-entropy": "une (12) " + GAP}
+
+
+def gapped_source() -> str:
+    """The Mermaid source of the synthesis' mind map, with the twelve gaps numbered in reading order."""
+    text = (ROOT / "checkpoints" / "partie_1" / "05_synthese.md").read_text(encoding="utf-8")
+    source = text.split("```mermaid\n", 1)[1].split("\n```", 1)[0]
+    for key in GAPS:
+        if source.count(key) != 1:
+            raise ValueError(f"the gap {key!r} must occur once in the Mermaid source of the synthesis")
+        source = source.replace(key, FILLED[key])
+    return source
+
+
+def fig_carte_a_trous() -> None:
+    """The mind map of the synthesis with twelve numbered gaps, rendered by mermaid-cli like the full map."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import mermaid_png
+    OUT.mkdir(parents=True, exist_ok=True)
+    engine = mermaid_png.render(gapped_source(), OUT / "carte_a_trous.png")
+    print(f"  carte_a_trous.png ({engine})")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_carte_a_trous()
+    if "--only" in sys.argv:
+        return 0
     fig_roc_pr()
     return 0
 

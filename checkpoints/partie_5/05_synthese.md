@@ -1,6 +1,6 @@
 # Checkpoint V · Synthèse de la partie V — Architectures : CNN, RNN, PyTorch en pratique
 
-> Une page à revoir avant l'examen blanc, puis avant la partie VI. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, récite les formules en cachant les colonnes de droite, puis relis les tableaux et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
+> Une page à revoir avant l'examen blanc, puis avant la partie VI. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, regarde le film de la partie, récite les formules en cachant les colonnes de droite, puis relis les tableaux et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
 
 **Les quatre chapitres en une phrase chacun**
 
@@ -40,7 +40,59 @@ flowchart TD
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« une convolution 1D sur le temps lit aussi une séquence : un noyau de taille $k$ regarde $k$ pas d'un coup, en parallèle, là où un RNN avance pas à pas, 21.20, 22.R1 »).
 
-## 2. Fiche d'une page : les 22 formules clés
+## 2. Le film de la partie
+
+Huit animations des chapitres 21 à 24, à regarder dans l'ordre. Avant de lire la légende, dis à voix haute ce que montre chacune : si tu sais la raconter en deux phrases, la notion tient.
+
+**21 · Un noyau glisse sur l'image**
+
+![Animation : un noyau 3 × 3 glisse sur une image 7 × 7, ses neuf produits s'écrivent dans la fenêtre et leur somme remplit la carte de sortie](../../chapitres/ch21_cnn/figures/anim_noyau_glisse.gif)
+
+*Regarde la carte de sortie se remplir case par case : les mêmes neuf poids servent partout, c'est le partage de poids, et la case ne vaut 3 que sur le motif cherché. — [version fixe](../../chapitres/ch21_cnn/figures/anim_noyau_glisse.png)*
+
+**21 · Des filtres qui apprennent**
+
+![Animation : douze filtres 7 × 7 pendant l'entraînement sur Fashion-MNIST, du bruit aux bords et aux rayures, à côté de la loss](../../chapitres/ch21_cnn/figures/anim_filtres_apprennent.gif)
+
+*Regarde les douze petits carrés : le bruit du départ devient des bords et des rayures pendant la première centaine de mises à jour, quand la loss chute. — [version fixe](../../chapitres/ch21_cnn/figures/anim_filtres_apprennent.png)*
+
+**21 · Le damier d'une convolution transposée**
+
+![Animation : chaque pixel d'entrée pose un tampon dans la sortie (stride 2) et les cases comptent les tampons](../../chapitres/ch21_cnn/figures/anim_tampon.gif)
+
+*Compare les deux sorties : avec un noyau 3, les comptes alternent 1, 2, 4 (un damier) ; avec un noyau 4, multiple du stride, l'intérieur est uniforme. — [version fixe](../../chapitres/ch21_cnn/figures/anim_tampon.png)*
+
+**22 · Le gradient remonte le temps**
+
+![Animation : un RNN déroulé sur 20 pas, le gradient multiplié à chaque pas par 0,7, par 1,2, ou par une porte d'oubli de 0,95](../../chapitres/ch22_rnn/figures/anim_gradient_fond.gif)
+
+*Regarde les trois rangées remonter ensemble : les barres bleues fondent, les orange explosent, celles du LSTM descendent à peine. — [version fixe](../../chapitres/ch22_rnn/figures/anim_gradient_fond.png)*
+
+**22 · Les portes du LSTM**
+
+![Animation : la cellule LSTM, la mémoire en tube dont l'épaisseur est la valeur, les portes f, i et o](../../chapitres/ch22_rnn/figures/anim_lstm_portes.gif)
+
+*Regarde l'épaisseur du tube : la porte f l'amincit, i × g l'épaissit, et sur le tube il n'y a qu'un × et un +, le chemin qui garde le gradient. — [version fixe](../../chapitres/ch22_rnn/figures/anim_lstm_portes.png)*
+
+**23 · reshape contre permute**
+
+![Animation : les douze valeurs de torch.arange(12) immobiles en mémoire, regroupées par reshape, relues en sautant par permute](../../chapitres/ch23_pytorch_1/figures/anim_reshape_permute.gif)
+
+*Regarde la bande du bas, la mémoire : elle ne bouge jamais ; seul permute rend la bonne image (C, H, W), reshape mélange les pixels. — [version fixe](../../chapitres/ch23_pytorch_1/figures/anim_reshape_permute.png)*
+
+**23 · La boucle fit()**
+
+![Animation : un mini-batch traverse passe avant, loss, passe arrière et mise à jour ; la validation passe sous cadenas à la fin de l'epoch](../../chapitres/ch23_pytorch_1/figures/anim_fit_boucle.gif)
+
+*Suis la pastille orange : les poids ne changent qu'à la mise à jour, et la validation, en fin d'epoch, n'y touche jamais. — [version fixe](../../chapitres/ch23_pytorch_1/figures/anim_fit_boucle.png)*
+
+**24 · Le bloc résiduel**
+
+![Animation : deux réseaux de vingt blocs, le gradient qui remonte vers l'entrée, sans puis avec raccourcis](../../chapitres/ch24_pytorch_2/figures/anim_residuel.gif)
+
+*Regarde la barre qui remonte vers l'entrée : sans raccourcis elle fond bloc après bloc, avec raccourcis chaque pont ajoute 1 à la dérivée et elle tient jusqu'au bout. — [version fixe](../../chapitres/ch24_pytorch_2/figures/anim_residuel.png)*
+
+## 3. Fiche d'une page : les 22 formules clés
 
 | # | Notion | Formule | Ce qu'il faut savoir dire | Ch. | `mylearn` |
 |---|---|---|---|---|---|
@@ -67,7 +119,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 21 | Dropout inversé (et bloc résiduel) | $\mathbb{E}\left[\frac{m\,x}{1 - p}\right] = x$ ; $y = F(x) + x$, $\partial y / \partial x = \partial F / \partial x + I$ | avec dropout, la loss d'entraînement mesurée pendant l'epoch dépasse souvent celle de validation ; le raccourci garde le gradient (la max-norm, repliée au ch. 24, ne sert plus qu'à lire les articles de 2014) | 24 | |
 | 22 | Comparer deux réglages | moyenne $\pm$ écart-type sur plusieurs graines, même découpage, test ouvert une fois | un écart plus petit que la variabilité d'une graine à l'autre n'est pas établi | 24 | |
 
-## 3. Diagnostiquer : formes, courbes et comparaisons
+## 4. Diagnostiquer : formes, courbes et comparaisons
 
 | Ce que tu vois | La cause probable | Ce que tu fais |
 |---|---|---|
@@ -83,7 +135,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | Une série temporelle « trop bien » prédite | fuite : fenêtres mélangées entre train et validation, scaler ajusté sur tout | découpage temporel, scaler sur le passé, comparer à la persistance |
 | Un CNN qui s'effondre sur des images décalées de quelques pixels | pas d'augmentation de translation, pas de pooling global | augmentation (`RandomCrop` avec padding), `AdaptiveAvgPool2d` |
 
-## 4. La marche à suivre en PyTorch, en une page
+## 5. La marche à suivre en PyTorch, en une page
 
 ```python
 # data: a stratified split, the normalization learned on the training images only
@@ -126,7 +178,7 @@ for epoch in range(1, epochs + 1):
 | La sauvegarde | `torch.save(model)` (lié au code), le prétraitement oublié | `state_dict` + statistiques de normalisation + configuration ; `torch.load(..., weights_only=True)` |
 | Les expériences | deux changements à la fois, une seule graine, le test regardé à chaque essai | un hyperparamètre à la fois, plusieurs graines, un journal, le test une fois à la fin |
 
-## 5. Choisir
+## 6. Choisir
 
 | Question | Le choix par défaut | Quand faire autrement |
 |---|---|---|
@@ -140,7 +192,7 @@ for epoch in range(1, epochs + 1):
 | Recherche d'hyperparamètres | learning rate d'abord, sur une échelle log ; hasard plutôt que grille ; un sous-ensemble, puis zoom | Optuna (recherche bayésienne) quand chaque essai coûte cher |
 | Vitesse | `DataLoader` avec `num_workers`, précision mixte et `torch.compile` sur GPU | mesurer avant de croire : sur CPU, le gain est souvent nul |
 
-## 6. Qui sert à quoi plus tard
+## 7. Qui sert à quoi plus tard
 
 | Module ou outil (chapitre) | Ce que tu y as écrit | Où il revient |
 |---|---|---|
@@ -149,7 +201,7 @@ for epoch in range(1, epochs + 1):
 | La boucle `fit()` (ch. 23, 24) | validation, meilleur checkpoint, early stopping, planning, journal d'expériences | MP5 (le paquet `train.py`) ; le passage en production (B7) |
 | `metrics`, `model_selection` (parties II et III) | `confusion_matrix`, `accuracy`, `train_test_split` stratifié | MP5 (le découpage, l'analyse d'erreurs) |
 
-## 7. Vocabulaire à maîtriser à l'oral
+## 8. Vocabulaire à maîtriser à l'oral
 
 Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la réponse.
 
@@ -176,10 +228,11 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
-2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un petit CNN de ton choix, un pas de LSTM, une fenêtre de série).
-3. **15 min** : réécris de mémoire la marche à suivre de la section 4, puis compare ; pour chaque ligne de la section 3, retrouve l'exercice où tu as vu ce symptôme.
-4. **15 min** : le vocabulaire de la section 7, à voix haute.
-5. **15 min** : les flashcards en retard des chapitres 21 à 24.
+1. **10 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
+2. **10 min** : le film de la partie (section 2) ; pour chaque animation, dis à voix haute ce qu'elle montre avant de lire la légende.
+3. **25 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 3 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un petit CNN de ton choix, un pas de LSTM, une fenêtre de série).
+4. **15 min** : réécris de mémoire la marche à suivre de la section 5, puis compare ; pour chaque ligne de la section 4, retrouve l'exercice où tu as vu ce symptôme.
+5. **10 min** : le vocabulaire de la section 8, à voix haute.
+6. **20 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 5`, avec les cartes clés des chapitres 21 à 24), puis les flashcards en retard.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_5_classifieur_cifar10/`).
