@@ -164,11 +164,11 @@ def fig_gradients():
     model = nn.Sequential(*layers, nn.Linear(width, 10))
     nn.CrossEntropyLoss()(model(X), y).backward()
     grads = [m.weight.grad.flatten().numpy() for m in model if isinstance(m, nn.Linear)][:6]
-    lim = float(np.quantile(np.abs(grads[-1]), 0.995))
+    lim = 1.05 * float(np.abs(grads[-1]).max())      # the whole range: no value piled up on the edge (VL V8)
     fig, axes = plt.subplots(1, 6, figsize=(15, 2.9), sharex=True)
     bins = np.linspace(-lim, lim, 41)
     for k, (ax, g) in enumerate(zip(axes, grads), start=1):
-        ax.hist(np.clip(g, -lim, lim), bins=bins, color=C[0], alpha=0.85)
+        ax.hist(g, bins=bins, color=C[0], alpha=0.85)
         ax.set(title=f"couche {k}", yticks=[])
         ax.xaxis.set_major_locator(MaxNLocator(3, symmetric=True))
         ax.grid(True, axis="x", alpha=0.4)

@@ -58,7 +58,7 @@ de texte et de code, et en haut à droite un bouton **Connecter** (ou RAM / Disq
   interactif n'est pas actif : relance la cellule une fois ;
 - `✅ Ex demo.1 : …` : **ta première réponse juste**, vérifiée sans que la réponse soit écrite nulle part ;
 - `❌ Ex demo.2 : …` suivi d'un message qui dit **où** chercher, pas la réponse : c'est comme cela que le workbook
-  t'aidera pendant 900 heures ; puis `✅ Ex demo.2` quand la bonne valeur est proposée ;
+  t'aidera pendant des centaines d'heures ; puis `✅ Ex demo.2` quand la bonne valeur est proposée ;
 - `⏳ Ex demo.3` et `⏳ Ex demo.4` : un exercice pas encore fait n'arrête jamais le notebook ;
 - la dernière cellule, « Commencer », a tourné aussi : on y revient à l'étape 5.
 
@@ -124,7 +124,7 @@ Deux fenêtres suffisent ensuite : la fiche sur GitHub, le notebook dans Colab. 
 
 ![Le parcours rapide en une image : une case par chapitre, proportionnelle à son temps, les checkpoints et le projet final en noir](../docs/figures/frise_rapide.svg)
 
-Le parcours rapide, chapitre par chapitre, dans l'ordre conseillé : chaque case a la largeur de son temps, les
+Le parcours rapide, chapitre par chapitre, dans l'ordre conseillé ([l'ordre 2026](../docs/PARCOURS.md#ordre-2026) : les données, le transfer learning et les Transformers avant les GAN) : chaque case a la largeur de son temps, les
 cases noires sont les checkpoints (un examen blanc et un mini-projet à la fin de chaque partie) et le projet final.
 Les autres parcours ont leur frise dans [`docs/PARCOURS.md`](../docs/PARCOURS.md) ; on choisit le sien en cinq
 questions dans [`docs/METHODE.md` §1](../docs/METHODE.md).

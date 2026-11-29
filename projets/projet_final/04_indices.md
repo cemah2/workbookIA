@@ -348,3 +348,14 @@ Raconte le projet dans l'ordre où un recruteur pose ses questions : le problèm
 Liste de contrôle : la soutenance tient en 10 minutes ± 1 à la répétition · chaque chiffre a son intervalle et sa baseline · le critère de succès est dit atteint ou non · la démonstration a un plan B · tu as une réponse de 60 secondes aux huit questions « Sur ton projet » · tu as répondu à au moins dix questions de la banque et comparé tes réponses aux réponses modèles des `05_solutions.md` · tu sais dire « je ne sais pas, voici comment je le vérifierais ».
 
 </details>
+
+## Les deux variantes : LLM / RAG et génératif mesuré
+
+Le kit est écrit pour une table d'exemples et un classifieur ; voici où brancher les deux variantes du README, étape par étape.
+
+- **PF.3** : pour un RAG, l'audit porte sur les documents (doublons, longueurs, langue) et sur les questions (paraphrases l'une de l'autre) ; pour un projet génératif, sur les images (quasi-doublons par hachage perceptuel ou par features, répartition des classes). La check-list du ch. 29 s'applique telle quelle.
+- **PF.4** : `data.make_splits` découpe par **document** (RAG : un document et toutes ses questions du même côté) ou par image (génératif) ; `docs/protocole.md` nomme l'instrument (k du recall@k ; le classifieur des features, entraîné sans le test, et le nombre d'images générées par modèle), le plancher et la règle de mémorisation.
+- **PF.5** : RAG : BM25 seul, c'est ton `retrieval.py` de B4.17 (copie-le dans `src/projet/`, avec ses tests), et le LLM sans récupération ; génératif : le plancher, le VAE et le « générateur » qui recopie l'entraînement, comme dans `genbench` du MP6 (`projets/partie_6_generatif/`).
+- **PF.6** : RAG : la recherche hybride et la fusion RRF de B4, un prompt qui impose la citation ; génératif : le DCGAN de 📦 27.20 ou le DDPM de B5.23 (la cellule `WITH_DDPM` du MP6 en donne la recette). La grille dit comment se lisent les critères d'entraînement pour un RAG sans fine-tuning.
+- **PF.8** : remplace `compute_metrics` par ce que mesure ta variante : `recall_at_k` et l'exactitude des réponses citées (RAG), `frechet_from_features`, la répartition des classes et les plus proches voisins (génératif : `class_report` et `nearest_neighbors` de `genbench/evaluate.py`) ; `bootstrap_ci` et `paired_bootstrap` servent tels quels, par question ou par image générée.
+- **PF.9** : RAG : la contamination, chiffrée (l'exactitude du LLM sans récupération sur tes questions) ; génératif : la mémorisation et les risques des images générées.

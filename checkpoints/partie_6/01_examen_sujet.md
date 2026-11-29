@@ -189,4 +189,4 @@ PPO fait plusieurs epochs sur un rollout tiré avec l'ancienne politique $\pi_{\
 a) Le ratio $\rho = \pi_\theta(a \mid s) / \pi_{\text{old}}(a \mid s)$ (4 décimales). **[0,2]**
 b) Avec un avantage $\hat A = +1{,}5$ : [la valeur du terme, sa dérivée par rapport à $\rho$] (4 décimales). **[0,25]**
 c) Avec $\hat A = -1{,}5$ et le même ratio : [la valeur du terme, sa dérivée par rapport à $\rho$] (4 décimales). **[0,25]**
-d) Que fait le clip en b), et pourquoi ne retient-il pas la politique en c) ? Pourquoi ce garde-fou permet-il de faire plusieurs epochs sur le même rollout ? Deux ou trois phrases. **[0,3]**
+d) Que fait le clip en b), et pourquoi ne retient-il pas la politique en c) ? Pourquoi ce garde-fou permet-il de faire plusieurs epochs sur le même rollout (appuie-toi sur la dérivée de b)) ? Deux ou trois phrases. **[0,3]**

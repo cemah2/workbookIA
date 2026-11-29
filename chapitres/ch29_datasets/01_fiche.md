@@ -75,6 +75,23 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 
 *À regarder : les huit questions à poser à un dataset avant d'entraîner, chacune avec la commande qui y répond ; c'est le plan du chapitre, et la liste que tu rempliras pour ton projet final.*
 
+<details><summary>La check-list en texte, à copier et à cocher</summary>
+
+Copie ce tableau dans la data card de ton dataset (ou dans la première cellule de ton notebook d'exploration) : une case cochée a sa commande et son constat, une case sans objet dit pourquoi.
+
+| ✓ | Case | La question | Comment le voir | Ce que j'ai trouvé, ce que j'en ai fait |
+|---|---|---|---|---|
+| [ ] | 1. Licence | Usage commercial ? Attribution ? « Recherche seulement » ? | dataset card ; `license:` | |
+| [ ] | 2. Source et histoire | Qui l'a collecté, quand ? Retiré ? Révision figée ? | `revision=` ; SHA-256 | |
+| [ ] | 3. Taille vraie | Combien d'exemples, de classes ? Mesure, ne recopie pas. | `X.shape` ; `value_counts()` | |
+| [ ] | 4. Manquants déguisés | −999, « ? », une date en 1900 jouent les valeurs manquantes. | `describe()` : min, max | |
+| [ ] | 5. Doublons | Exacts ou presque : la même photo recadrée des deux côtés. | `duplicated()` ; hachage ; groupes | |
+| [ ] | 6. Fuite | Une colonne qui recopie la cible ? Une information du futur ? | `crosstab` ; découper par le temps | |
+| [ ] | 7. Classes rares | Une classe à 2 % ? L'accuracy ne la verra pas. | `value_counts(normalize=True)` | |
+| [ ] | 8. Décalage | Le test vient-il d'ailleurs, comme l'usage réel ? | un test d'une autre source | |
+
+</details>
+
 > 📐 **Conventions de la fiche** — Un *dataset* est un ensemble d'exemples ; on le découpe en entraînement, validation et test (ch. 8). $N$ est le nombre d'exemples, $n_c$ celui de la classe $c$. Les tailles en octets suivent le SI : 1 Mo = $10^6$ octets, 1 Go = $10^9$ octets ; un `uint8` occupe 1 octet, un `float32` 4 octets.
 
 ---

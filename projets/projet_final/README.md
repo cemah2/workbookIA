@@ -53,10 +53,14 @@ Tu l'as préparé au ch. 29 : le pitch de cinq lignes (🗣️ 29.4) et la data 
 | **Séries temporelles** | persistance (et persistance saisonnière), gradient boosting sur des retards | LSTM, GRU ou petit Transformer sur des fenêtres | jamais de découpage aléatoire : le test vient **après** l'entraînement, et les fenêtres ne se chevauchent pas d'un découpage à l'autre | 22, 24 |
 | **Tabulaire** | gradient boosting (HistGradientBoosting, XGBoost, LightGBM) : l'état de l'art du tabulaire | un réseau tabulaire (MLP avec embeddings des variables catégorielles) ; il a le droit de perdre, et tu dis pourquoi | plusieurs lignes d'une même entité ; une colonne qui trahit la cible | 12, 14, 15 |
 | **Apprentissage par renforcement** | la politique aléatoire et une règle écrite à la main | DQN ou PPO (B8) sur un environnement gymnasium **autre que CartPole** | le « test scellé » est un jeu de graines d'évaluation tenu à l'écart, et une physique modifiée pour la robustesse | 26, B8 |
-| **LLM / RAG** (des documents textuels sans labels, et des questions) | la recherche lexicale **BM25** (ton `retrieval.py` de B4.17), et un petit LLM qui répond sans récupération | un RAG : recherche hybride (BM25 et embeddings, fusion RRF), un petit LLM qui répond **en citant** ses passages ; mesuré en deux temps : le **recall@k** de la recherche sur des questions annotées (le passage qui contient la réponse), puis l'**exactitude des réponses citées** (juste, et appuyée par un passage cité qui la contient), avec le taux de « je ne sais pas » | la **contamination** : des questions écrites en lisant les passages du test, un benchmark public que le LLM a vu à l'entraînement, une même question paraphrasée des deux côtés ; le jeu de questions se fige au tag `protocole`, et l'on découpe **par document** | B2, B3, B4 |
+| **LLM / RAG** (des documents textuels sans labels, et des questions) | la recherche lexicale **BM25** (ton `retrieval.py` de B4.17), et un petit LLM qui répond sans récupération | un RAG : recherche hybride (BM25 et embeddings, fusion RRF), un petit LLM qui répond **en citant** ses passages ; mesuré en deux temps : le **recall@k** de la recherche sur des questions annotées (le passage qui contient la réponse), puis l'**exactitude des réponses citées** (juste, et appuyée par un passage cité qui la contient), avec le taux de « je ne sais pas » | la **contamination** : une question **réécrite après avoir vu** ce que la recherche trouvait (ou qui reprend mot pour mot les termes de son passage, ce qui favorise BM25), un benchmark public que le LLM a vu à l'entraînement, une même question paraphrasée des deux côtés ; le jeu de questions se fige au tag `protocole`, et l'on découpe **par document** | B2, B3, B4 |
 | **Génératif mesuré** (des images, sans autre label que la classe) | deux repères : le **plancher** (la distance entre deux échantillons d'images réelles) et un VAE (ch. 25) ; ajoute le « générateur » qui recopie l'entraînement, pour montrer ce que la distance ne voit pas | un DCGAN (ch. 27) ou un DDPM (B5), mesuré par la **distance de Fréchet** sur les features d'un classifieur entraîné sans le test, la répartition des classes générées et la **mémorisation** (plus proches voisins dans l'entraînement, comparés à de vraies images) | la **mémorisation** : une distance près du plancher obtenue en recopiant l'entraînement ; le classifieur des features entraîné sur les images du test ; un nombre d'images différent d'un modèle à l'autre (la distance en dépend) | 25, 27, B5, MP6 |
 
-Les deux dernières lignes sont des variantes à part entière : leurs critères propres sont dans la grille ([`GRILLE.md`](GRILLE.md), « Les variantes LLM / RAG et génératif mesuré »). Pour un projet génératif, le banc d'essai du mini-projet MP6 (`projets/partie_6_generatif/`) est le point de départ : le même protocole, sur ton dataset. Un projet multimodal est possible s'il reste mesurable (une métrique, une baseline, un test) ; parles-en dans le cadrage.
+Les deux dernières lignes sont des variantes à part entière : leurs critères propres sont dans la grille ([`GRILLE.md`](GRILLE.md), « Les variantes LLM / RAG et génératif mesuré »).
+
+**Pour la variante LLM / RAG, le jeu de questions** : 150 à 300 questions annotées à la main, dont au moins 100 au test (l'intervalle bootstrap se fait par question ; compte environ une minute par question, 3 à 5 h au total, à prévoir dans le budget de PF.4). Écrire une question **en lisant son passage** est permis, c'est la seule façon simple de l'annoter : reformule-la avec tes mots, sans reprendre ceux du passage, et fige le jeu (tag `protocole`) **avant** de lancer la moindre recherche. Ce qui est interdit, c'est de retoucher une question après avoir vu ce que BM25 ou le RAG en faisait. Mieux encore, si tu peux : fais écrire une partie des questions par quelqu'un d'autre, ou prends les questions réelles d'utilisateurs.
+
+**Les trois modèles de PF.8 dans les deux variantes** : pour un RAG, le naïf est le LLM qui répond sans récupération, le classique la recherche BM25 seule, le retenu ton RAG ; la ligne « différence modèle − classique » du kit se lit « RAG − BM25 » (recall@k) et « RAG − LLM seul » (exactitude citée). Pour un projet génératif, le naïf est le « générateur » qui recopie l'entraînement (avec le plancher à côté, qui n'est pas un modèle), le classique le VAE, le retenu le DCGAN ou le DDPM ; la différence se lit « retenu − VAE » sur la distance de Fréchet. Le kit a deux fonctions pour ces mesures (`recall_at_k` et `frechet_from_features` dans `src/projet/evaluate.py`, avec leurs tests) ; les indices de PF.5, PF.6 et PF.8 disent où brancher le reste. Pour un projet génératif, le banc d'essai du mini-projet MP6 (`projets/partie_6_generatif/`) est le point de départ : le même protocole, sur ton dataset. Un projet multimodal est possible s'il reste mesurable (une métrique, une baseline, un test) ; parles-en dans le cadrage.
 
 <a id="test-scelle"></a>
 
@@ -213,6 +217,23 @@ Chaque étape a son livrable exact (le chemin du fichier dans ton dépôt), ses 
 **La check-list du ch. 29** : ton audit répond à ses huit questions, chacune avec la commande qui l'a montré (« Comment le voir ») et ce que tu en as fait.
 
 ![Check-list d'un dataset : huit questions avant d'entraîner (licence, source et histoire, taille vraie, manquants déguisés, doublons, fuite, classes rares, décalage), chacune avec sa commande](../../chapitres/ch29_datasets/figures/checklist_dataset.png)
+
+<details><summary>La check-list en texte, à copier et à cocher</summary>
+
+Copie ce tableau dans la première cellule Markdown de `notebooks/01_exploration.ipynb` (ou dans `data/card.md`) et remplis la dernière colonne : c'est ce que vérifie le critère « les huit cases » de la grille.
+
+| ✓ | Case | La question | Comment le voir | Ce que j'ai trouvé, ce que j'en ai fait |
+|---|---|---|---|---|
+| [ ] | 1. Licence | Usage commercial ? Attribution ? « Recherche seulement » ? | dataset card ; `license:` | |
+| [ ] | 2. Source et histoire | Qui l'a collecté, quand ? Retiré ? Révision figée ? | `revision=` ; SHA-256 | |
+| [ ] | 3. Taille vraie | Combien d'exemples, de classes ? Mesure, ne recopie pas. | `X.shape` ; `value_counts()` | |
+| [ ] | 4. Manquants déguisés | −999, « ? », une date en 1900 jouent les valeurs manquantes. | `describe()` : min, max | |
+| [ ] | 5. Doublons | Exacts ou presque : la même photo recadrée des deux côtés. | `duplicated()` ; hachage ; groupes | |
+| [ ] | 6. Fuite | Une colonne qui recopie la cible ? Une information du futur ? | `crosstab` ; découper par le temps | |
+| [ ] | 7. Classes rares | Une classe à 2 % ? L'accuracy ne la verra pas. | `value_counts(normalize=True)` | |
+| [ ] | 8. Décalage | Le test vient-il d'ailleurs, comme l'usage réel ? | un test d'une autre source | |
+
+</details>
 
 **Livrable** : `notebooks/01_exploration.ipynb` et section « Données » du rapport.
 

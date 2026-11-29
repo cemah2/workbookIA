@@ -50,3 +50,20 @@ def test_a_model_compared_with_itself_differs_by_zero(predictions):
     result = evaluate.paired_bootstrap(y, p, p, accuracy_score, n_boot=200, seed=0)
     assert result["diff"] == 0 and result["low"] == 0 and result["high"] == 0, \
         f"expected a difference of exactly 0 with itself, got {result}"
+
+
+def test_recall_at_k_counts_the_questions_whose_passage_is_retrieved():
+    """Variant LLM / RAG only (delete it otherwise)."""
+    retrieved = [["p3", "p1", "p9"], ["p2", "p5", "p7"], ["p4", "p8", "p6"]]
+    relevant = ["p1", "p7", "p0"]
+    assert evaluate.recall_at_k(retrieved, relevant, k=1) == 0, "expected 0: no relevant passage ranked first"
+    assert abs(evaluate.recall_at_k(retrieved, relevant, k=3) - 2 / 3) < 1e-12, "expected 2/3 at k = 3"
+
+
+def test_frechet_distance_is_zero_on_the_same_features_and_sees_a_shift():
+    """Variant « génératif mesuré » only (delete it otherwise)."""
+    rng = np.random.default_rng(0)
+    a = rng.normal(size=(500, 4))
+    assert abs(evaluate.frechet_from_features(a, a)) < 1e-4, "expected 0 between a set and itself"
+    shifted = evaluate.frechet_from_features(a, a + 1.0)
+    assert abs(shifted - 4.0) < 1e-4, f"expected ||(1, 1, 1, 1)||² = 4 for a shift of 1, got {shifted}"

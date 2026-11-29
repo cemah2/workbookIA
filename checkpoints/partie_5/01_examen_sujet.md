@@ -201,7 +201,7 @@ La figure (`figures/cp5_15_images.png`) montre quatre images : ① les neuf poid
 ![Quatre images numérotées de ① à ④ : un noyau 3 × 3 et ses poids, huit cartes d'activation dont cinq toutes noires, une image en damier, un chiffre avant et après une perturbation](figures/cp5_15_images.png)
 
 Pour chaque image, donne la lettre de la lecture la plus juste (une lettre par image, 0,25 point chacune ; quatre lectures ne servent pas) :
-(A) un détecteur de bords verticaux · (B) un détecteur de bords horizontaux · (C) un flou, une moyenne locale · (D) des filtres morts : leur somme pondérée reste négative partout, la ReLU éteint toute la carte · (E) l'artefact en damier d'une convolution transposée dont le noyau ne se divise pas par le stride · (F) un exemple adversarial : une petite perturbation, de même amplitude sur chaque pixel, qui change la prédiction · (G) une image mal normalisée, aux pixels hors de [0, 1] · (H) du bruit gaussien ajouté pour l'augmentation de données.
+(A) un détecteur de bords verticaux · (B) un détecteur de bords horizontaux · (C) un flou, une moyenne locale · (D) des filtres morts : leur somme pondérée reste négative partout, la ReLU éteint toute la carte · (E) l'artefact en damier d'une convolution transposée dont la taille du noyau n'est pas un multiple du stride · (F) un exemple adversarial : une petite perturbation, de même amplitude sur chaque pixel, qui change la prédiction · (G) une image mal normalisée, aux pixels hors de [0, 1] · (H) du bruit gaussien ajouté pour l'augmentation de données.
 
 a) L'image ①. b) L'image ②. c) L'image ③. d) L'image ④.
 

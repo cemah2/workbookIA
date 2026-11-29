@@ -97,13 +97,13 @@ def fig_roc_pr() -> None:
 
 GAP = "____"
 # the twelve gaps, in reading order of the Mermaid source of the synthesis: (text of the source, its number); no answer
-# may be read elsewhere on the map (VL V8: « bootstrap » and « cross-entropy » were written in other boxes): (8) blanks
-# both entropies, (10) the word « incertitude »
-GAPS = ["entraînement et test", "corrélation", "conditionnelle", "precision, recall", "calibration",
+# may be read elsewhere on the map (VL V8: « bootstrap », « cross-entropy » and « entraînement » were written elsewhere):
+# (1) blanks « labels », (8) both entropies, (10) the word « incertitude »
+GAPS = ["features, labels", "corrélation", "conditionnelle", "precision, recall", "calibration",
         "vraisemblance", "point selle", "entropie, cross-entropy", "prévalence", "incertitude d'un score",
         "surprise moyenne",
         "une cross-entropy"]
-FILLED = {"entraînement et test": "(1) " + GAP + " et test", "corrélation": "(2) " + GAP,
+FILLED = {"features, labels": "features, (1) " + GAP, "corrélation": "(2) " + GAP,
           "conditionnelle": "(3) " + GAP, "precision, recall": "(4) " + GAP + ", recall",
           "calibration": "(5) " + GAP, "vraisemblance": "(6) " + GAP, "point selle": "(7) " + GAP,
           "entropie, cross-entropy": "(8) " + GAP + ", " + GAP, "prévalence": "(9) " + GAP,

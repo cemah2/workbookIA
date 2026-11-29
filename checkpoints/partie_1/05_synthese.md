@@ -14,7 +14,7 @@
 
 Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis ouvre la carte complète, repliée en dessous, pour comparer.
 
-![La carte de la partie I à trous : les huit blocs et leurs flèches, douze mots remplacés par des blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
+![La carte de la partie I à trous : les huit blocs et leurs flèches, douze blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
 
 *À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
 

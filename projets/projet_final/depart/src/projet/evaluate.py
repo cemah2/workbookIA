@@ -84,6 +84,29 @@ def worst_errors(df: pd.DataFrame, y_true, y_pred, *, y_score=None, k: int = 20)
     raise NotImplementedError("TODO PF.8: worst_errors")
 
 
+# ------------------------------------------------------------------- the two variants: LLM / RAG, generative
+def recall_at_k(retrieved: list[list], relevant: list, k: int) -> float:
+    """Variant LLM / RAG (PF.5, PF.8): the share of questions whose relevant passage is among the first ``k``
+    retrieved. ``retrieved[i]`` is the ranked list of passage ids returned for question ``i``, ``relevant[i]`` the id
+    of the passage that holds its answer (an annotated question). The same function as ``recall_at_k`` of your
+    ``retrieval.py`` (B4.17): copy it, with its test. With ``bootstrap_ci`` over the questions, it gives the interval
+    of the retrieval, for BM25 alone (the classical baseline) and for your RAG. Delete it if your project is not a RAG.
+    """
+    # TODO PF.8: mean over i of (relevant[i] in retrieved[i][:k]); refuse k < 1 and lists of different lengths
+    raise NotImplementedError("TODO PF.8: recall_at_k")
+
+
+def frechet_from_features(features_a, features_b) -> float:
+    """Variant « génératif mesuré » (PF.5, PF.8): the Fréchet distance between two sets of features (n, d), the
+    features of the classifier fixed in the protocol (trained without the test images). Reuse the evaluation of the
+    mini-project MP6: ``frechet_distance`` of ``genbench/evaluate.py`` (your ``gen_metrics`` of ch. 27, tested against
+    SciPy). Its floor (two samples of real images) and the memorization check (``nearest_neighbors``) of the MP6 go
+    with it. Delete it if your project is not generative.
+    """
+    # TODO PF.8: ||mu_a - mu_b||² + Tr(S_a + S_b - 2 (S_a S_b)^(1/2)), scipy.linalg.sqrtm, real part
+    raise NotImplementedError("TODO PF.8: frechet_from_features")
+
+
 # --------------------------------------------------------------------------------------------- the sealed test
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess | None:
     try:

@@ -1,7 +1,7 @@
 # MÉTHODE — Comment étudier avec le workbook
 
 Ce guide est pour toi, l'apprenant : comment choisir ton parcours, organiser tes séances et tes semaines, tenir
-900 heures sans décrocher, et demander de l'aide sans te faire donner la réponse. Le premier jour, clic par clic,
+des centaines d'heures sans décrocher (≈ 780 h pour le parcours complet, ≈ 460 h pour le rapide : [PARCOURS](PARCOURS.md)), et demander de l'aide sans te faire donner la réponse. Le premier jour, clic par clic,
 est dans [`00_setup/JOUR_1.md`](../00_setup/JOUR_1.md). La construction du workbook par Claude (sessions, prompts
 P0 à P11) est décrite à part, dans [`GENERATION.md`](GENERATION.md) : elle ne te concerne pas pour étudier.
 

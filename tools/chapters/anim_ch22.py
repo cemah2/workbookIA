@@ -235,10 +235,13 @@ def _lstm_frame(ax, plane: int, sub: float, title: str, final: bool = False) -> 
 
 def anim_lstm_portes() -> anim.GifInfo:
     script = [(0, 0.0, "La cellule LSTM : une mémoire c et trois vannes (des portes entre 0 et 1)")]
-    for plane, title in ((1, "1) Oublier : la porte f se ferme à 0,3"),
-                         (2, "2) Se souvenir : le candidat g passe la porte i = 0,9 et s'ajoute"),
-                         (3, "3) Sélectionner : la porte o laisse sortir la moitié de tanh(c_t)")):
-        script += [(plane, 0.5, title), (plane, 1.0, title), (plane, 1.0, title)]
+    # the frame half-way through a plane says « … » (VL V8: it showed the final value of the title above f = 0,65)
+    for plane, moving, title in ((1, "1) Oublier : la porte f se ferme…", "1) Oublier : la porte f se ferme à 0,3"),
+                                 (2, "2) Se souvenir : la porte i s'ouvre…",
+                                  "2) Se souvenir : le candidat g passe la porte i = 0,9 et s'ajoute"),
+                                 (3, "3) Sélectionner : la porte o s'ouvre…",
+                                  "3) Sélectionner : la porte o laisse sortir la moitié de tanh(c_t)")):
+        script += [(plane, 0.5, moving), (plane, 1.0, title), (plane, 1.0, title)]
     script += [(4, 1.0, "4) Les quatre réglages, et les deux équations avec leurs nombres")]
 
     def draw(ax, t):

@@ -1468,7 +1468,10 @@ def render_order_2026(chapters: dict, dashboard: bool = False) -> list[str]:
         where.append(f"{what} commencent vers la {new['complet']:.0f}ᵉ heure du parcours complet "
                      f"({new['rapide']:.0f}ᵉ du rapide), contre la {old['complet']:.0f}ᵉ ({old['rapide']:.0f}ᵉ) "
                      f"dans l'ordre historique.")
-    lines += [" ".join(where), ""]
+    lines += [" ".join(where), "",
+              "Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du parcours et les flashcards ; "
+              "pour un checkpoint, la révision, la synthèse, l'examen et le mini-projet) ; les lignes repliées des "
+              "parcours, plus bas, ne comptent que les exercices.", ""]
     return lines
 
 
@@ -1627,8 +1630,11 @@ def render_readme_plan(chapters: dict, root: Path = ROOT) -> list[str]:
         cp_cells = []
         for cp in cps:
             mp = cp.get("miniproject") or {}
+            after = ORDER_2026[ORDER_2026.index(cp["id"]) - 1]
+            note = (f" *(dans l'[ordre 2026](docs/PARCOURS.md#ordre-2026) : après {after})*"
+                    if after != ORDER[ORDER.index(cp["id"]) - 1] else "")
             cp_cells.append(f"{status(cp, root)} [{cp['id']}]({cp['dir']}/README.md) · mini-projet "
-                            f"[{mp.get('id', '')} {md_cell(mp.get('title', ''))}]({mp.get('dir', '')}/)")
+                            f"[{mp.get('id', '')} {md_cell(mp.get('title', ''))}]({mp.get('dir', '')}/){note}")
         lines.append(f"| **{part} · {PART_TITLES[part]}** | " + "<br>".join(cells) + " | "
                      + ("<br>".join(cp_cells) or "—") + " |")
     if "PF" in chapters:
@@ -1636,7 +1642,9 @@ def render_readme_plan(chapters: dict, root: Path = ROOT) -> list[str]:
         lines.append(f"| **Fin** | {status(pf, root)} [{md_cell(pf['title'])}]({pf['dir']}/) | — |")
     lines += ["", "✅ publié · 🛠️ en cours de génération · 📅 planifié. Les liens des chapitres mènent à leur fiche "
               "(`01_fiche.md`) ; le dossier contient aussi les exercices, le notebook, les indices, les solutions, "
-              "ta feuille de réponses et les flashcards."]
+              "ta feuille de réponses et les flashcards. Le tableau suit l'ordre historique (celui du livre) ; l'ordre "
+              "conseillé, le même jusqu'à CP5, entrelace ensuite la partie VI et les bonus : voir « Quatre parcours » "
+              "ci-dessous."]
     return lines
 
 
