@@ -22,7 +22,7 @@ Le package `genbench/` a trois modules ; leurs docstrings sont le contrat (le ki
 |---|---|---|
 | `models.py` | le classifieur de référence (`Classifier`, ses `features`), le VAE convolutif (`ConvVAE` : `encode`, `reparameterize`, `decode`, `forward`), le DCGAN (`generator_body`, `discriminator_body`, `Generator` et `Discriminator`, conditionnels en option, `init_dcgan_weights`) ; fournie : `n_parameters` | |
 | `train.py` | `set_seed`, `save_config`, `train_classifier`, `vae_loss` et `train_vae`, `gan_step` (loss non saturante), `save_checkpoint` et `load_checkpoint`, `train_gan` (journal `log.csv`, checkpoint complet, reprise exacte) ; fournies : `images_to_tensor`, `library_versions` | |
-| `evaluate.py` | `classifier_features`, `predict_proba`, `accuracy`, `decode_codes`, `sample_images`, `kl_per_latent`, `class_report` (effondrement de mode), `nearest_neighbors` (mémorisation), `interpolate` (la galerie) ; fournies : `frechet_distance`, `image_grid` | `vae.interpolate_latents` ; `gen_metrics.frechet_distance_from_features` si tu l'as écrite |
+| `evaluate.py` | `classifier_features`, `predict_proba`, `accuracy`, `decode_codes`, `sample_images`, `kl_per_latent`, `class_report` (effondrement de mode), `nearest_neighbors` (mémorisation), `interpolate` (la galerie) ; fournies : `frechet_distance`, `image_grid`, `interpolation_gif` (la galerie animée) | `vae.interpolate_latents` ; `gen_metrics.frechet_distance_from_features` si tu l'as écrite |
 
 Le fichier `data.py` (fourni) charge Fashion-MNIST et fait le découpage. Les deux fonctions qui se servent de `mylearn` l'importent à l'intérieur de leur corps : le package se recharge sans ta librairie, et `frechet_distance` calcule alors la même formule avec SciPy.
 
@@ -51,7 +51,7 @@ Il s'écrit **avant** les expériences, dans ton README (étape MP6.1), et ne ch
 1. Le notebook `mp6_generatif.ipynb` : propre, « Tout exécuter » sans erreur (moins de 10 minutes en mode rapide sur CPU), avec tes observations ; il se reproduit en une commande, depuis la racine du dépôt : `jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 mon_travail/projets/partie_6_generatif/mp6_generatif.ipynb` (précédée de `WB_FAST_MODE=0` pour le mode complet ; sur Colab, *Exécution → Tout exécuter*).
 2. Le package `genbench/` (`models.py`, `train.py`, `evaluate.py`) et `test_genbench.py`, au moins **trois** tests, qui attrapent au moins deux des cinq mutants de l'étape MP6.7.
 3. `config.json` (écrit avant les expériences) et `results.json` (les métriques par modèle et par graine, le choix de β, la mémorisation, les historiques d'entraînement).
-4. Les figures (`figures/`) : les courbes d'entraînement du VAE et du GAN, les grilles d'échantillons, les interpolations slerp, les classes générées, les plus proches voisins, la distance de Fréchet par graine.
+4. Les figures (`figures/`) : les courbes d'entraînement du VAE et du GAN, les grilles d'échantillons, les interpolations slerp, les classes générées, les plus proches voisins, la distance de Fréchet par graine ; et la **galerie animée** `figures/galerie_animee.gif` : les interpolations slerp du VAE et du DCGAN parcourues en 3 secondes, en boucle, que le notebook écrit avec ta fonction `interpolate` (et `interpolation_gif`, fournie), pour le haut de ton README de portfolio : un dépôt qui bouge se remarque et se partage.
 5. Le **README de portfolio** (`README.md` : objectif, protocole, méthode, résultats chiffrés, galerie légendée, limites, reproduction en une commande) et la **fiche modèle** (`MODEL_CARD.md` : usage prévu, données, métriques, limites, risques et usages responsables) : leurs modèles sont dans le kit.
 
 ## Les étapes
@@ -63,7 +63,7 @@ Il s'écrit **avant** les expériences, dans ton README (étape MP6.1), et ne ch
 | MP6.3 | VAE convolutif : entraînement, réglage de β, courbes reconstruction/KL | `ConvVAE`, `vae_loss`, `train_vae`, `sample_images`, `kl_per_latent`, la règle de β, deux figures | 120 min |
 | MP6.4 | DCGAN (option cGAN) : entraînement journalisé, checkpoints, reprise | `generator_body`, `discriminator_body`, `Generator`, `Discriminator`, `gan_step`, `train_gan` et le checkpoint, `log.csv`, deux figures | 150 min |
 | MP6.5 | Évaluation : distance de Fréchet sur 3 graines, classes générées, plus proches voisins | `class_report`, `nearest_neighbors`, `results.json`, trois figures | 90 min |
-| MP6.6 | Galerie : grilles, interpolations sphériques, échantillons conditionnels | `interpolate`, deux ou trois figures légendées | 45 min |
+| MP6.6 | Galerie : grilles, interpolations sphériques, échantillons conditionnels | `interpolate`, deux ou trois figures légendées, la galerie animée | 45 min |
 | MP6.7 | README, fiche modèle, tests pytest et nettoyage du dépôt | `test_genbench.py`, `README.md`, `MODEL_CARD.md` | 75 min (sans compter le temps de machine du mode complet sur Colab, qui tourne sans toi) |
 
 ## La grille d'évaluation (sur 20)
@@ -74,7 +74,7 @@ Il s'écrit **avant** les expériences, dans ton README (étape MP6.1), et ne ch
 | **VAE correct et analysé** | 4 | une loss à la bonne échelle (reconstruction sommée sur les pixels, comme la KL), courbes de reconstruction et de KL lues, latents actifs comptés, β choisi par une règle écrite avant la comparaison | un VAE qui génère, mais un β choisi sans règle ou des courbes sans commentaire |
 | **GAN stable, journalisé, repris** | 4 | règles de Radford, loss non saturante, faux détachés, `log.csv` et courbes commentées, un entraînement interrompu puis repris depuis `last.pt` (deux réseaux, deux optimiseurs, états aléatoires), la reprise au bit près vérifiée (c'est ce critère qui la note) | un GAN qui génère, mais sans checkpoint complet ou sans journal |
 | **Évaluation rigoureuse** | 4 | protocole fixé à l'avance et suivi, trois graines par générateur avec leur écart, plancher et repères de la distance, effondrement de mode et mémorisation vérifiés et interprétés | une seule graine, ou une distance de Fréchet sans repère ni contrôle de mémorisation |
-| **Galerie** | 2 | des grilles pour un bruit fixé, des interpolations slerp (et la ligne droite à côté), des échantillons conditionnels si le cGAN est fait, chaque figure légendée | des figures sans légende |
+| **Galerie** | 2 | des grilles pour un bruit fixé, des interpolations slerp (et la ligne droite à côté), la galerie animée dans le README, des échantillons conditionnels si le cGAN est fait, chaque figure légendée | des figures sans légende |
 | **README et fiche modèle** | 3 | résultats chiffrés (moyenne et écart sur trois graines), limites honnêtes (petits modèles, features d'un petit CNN, distance non comparable aux FID publiés), usages responsables et risques des images générées | un README sans chiffres, ou une fiche modèle sans limites ni risques |
 
 ## Les extensions (pour aller plus loin)

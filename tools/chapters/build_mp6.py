@@ -1436,7 +1436,7 @@ NOTES = {   # step -> questions for the learner
 - Les classes générées : un effondrement de mode ? Les plus proches voisins : de la mémorisation ?
 - Ce que la distance de Fréchet ne voit pas, et que les autres mesures voient :""",
     "MP6.6": """- Ce que montrent la galerie et les interpolations (où le VAE est flou, où le DCGAN se trompe) :
-- Le slerp contre la ligne droite : une différence visible ?""",
+- Le slerp contre la ligne droite : une différence visible ? Et dans la galerie animée, que le mouvement montre-t-il de plus que les grilles ?""",
 }
 
 OBSERVATIONS: dict[str, str] = {   # the reference solution's answers (fast mode on CPU, and the full mode of results.json)
@@ -1453,7 +1453,8 @@ OBSERVATIONS: dict[str, str] = {   # the reference solution's answers (fast mode
 - **La mémorisation** : aucune quasi-copie (0 % pour les deux, contre 1 % par construction pour des images réelles nouvelles) ; les échantillons sont même plus loin de l'entraînement que les images de validation (médianes 3,8 pour le VAE et 4,8 pour le DCGAN, contre 3,5). Les plus proches sont des images sombres ou des pantalons, des formes simples que la distance entre pixels rapproche facilement.
 - **Ce que la distance ne voit pas** : un générateur qui recopierait l'entraînement aurait une distance proche du plancher ; c'est le contrôle des voisins qui l'écarte. Elle ne dit pas non plus quelles classes manquent : il faut l'histogramme.""",
     "MP6.6": r"""- **La galerie** : les échantillons du VAE sont reconnaissables mais flous, sans texture ni détail (des chemises et des pulls en aplats) ; ceux du DCGAN sont nets, avec des textures et des contrastes, mais certains sont déformés (des sandales en morceaux, des silhouettes aux bords déchirés). Le GAN conditionnel dessine la classe demandée presque à chaque fois ; les sandales, les formes les plus fines, sont ses images les moins réussies.
-- **Les interpolations** : entre deux vraies images, le VAE passe d'un vêtement à l'autre par des formes plausibles mais floues (une basket qui monte en bottine) ; entre un pantalon et un sac, le milieu n'est ni l'un ni l'autre. Pour le DCGAN, en dimension 64, le slerp et la ligne droite donnent presque les mêmes images en mode complet ; en mode rapide, le milieu de la ligne droite est plus terne : la norme d'un point au milieu de deux bruits presque orthogonaux tombe à 1/√2 environ, là où le générateur a rarement vu de bruit pendant l'entraînement.""",
+- **Les interpolations** : entre deux vraies images, le VAE passe d'un vêtement à l'autre par des formes plausibles mais floues (une basket qui monte en bottine) ; entre un pantalon et un sac, le milieu n'est ni l'un ni l'autre. Pour le DCGAN, en dimension 64, le slerp et la ligne droite donnent presque les mêmes images en mode complet ; en mode rapide, le milieu de la ligne droite est plus terne : la norme d'un point au milieu de deux bruits presque orthogonaux tombe à 1/√2 environ, là où le générateur a rarement vu de bruit pendant l'entraînement.
+- **La galerie animée** (`galerie_animee_rapide.gif`, 3,6 s) : le mouvement montre ce que les grilles figent. Les formes du VAE glissent d'un vêtement à l'autre sans saut ; en mode rapide, le panneau « linéaire » du DCGAN pâlit au milieu du chemin, là où celui du slerp garde son contraste ; en mode complet, les deux panneaux du DCGAN bougent presque ensemble (un pull qui devient sac).""",
 }
 
 

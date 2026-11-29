@@ -20,6 +20,7 @@ from scipy import linalg
 
 from genbench import (LOG_COLUMNS, Classifier, ConvVAE, Discriminator, Generator, class_report, classifier_features,
                       discriminator_body, frechet_distance, gan_step, generator_body, init_dcgan_weights, interpolate,
+                      interpolation_gif,
                       kl_per_latent, load_checkpoint, n_parameters, nearest_neighbors, sample_images, save_checkpoint,
                       save_config, set_seed, train_classifier, train_gan, vae_loss)
 
@@ -191,6 +192,24 @@ def test_interpolate_starts_and_ends_on_the_two_codes():
     assert path.shape == (5, 1, 28, 28), f"expected (5, 1, 28, 28), got {tuple(path.shape)}"
     assert torch.allclose(path[0], ends[0], atol=1e-6) and torch.allclose(path[-1], ends[1], atol=1e-6), \
         "expected the first image decoded from z0 and the last one from z1"
+
+
+def test_interpolation_gif_goes_back_and_forth_and_keeps_a_still_twin(tmp_path):
+    from PIL import Image
+    torch.manual_seed(0)
+    vae = ConvVAE(latent_dim=3, width=4).eval()
+    z0, z1 = torch.tensor([1.0, 0.0, 0.0]), torch.tensor([0.0, 2.0, 0.0])
+    paths = [interpolate(vae, z0, z1, 9), interpolate(vae, z0, z1, 9, method="linear")]
+    info = interpolation_gif(tmp_path / "gallery.gif", paths, ["slerp", "linear"])
+    with Image.open(info.path) as gif:
+        n_frames, size = gif.n_frames, gif.size
+    assert n_frames == 16, f"expected 16 frames (there and back along 9 steps), got {n_frames}"
+    with Image.open(info.png) as still:
+        assert still.size == size, f"expected a still PNG of the GIF's size {size} next to it, got {still.size}"
+    assert info.bytes < 1_000_000 and 2 <= info.seconds <= 8, \
+        f"expected a GIF under 1 MB lasting 2 to 8 s, got {info.bytes} bytes and {info.seconds:.1f} s"
+    with pytest.raises(ValueError):
+        interpolation_gif(tmp_path / "bad.gif", paths, ["one title for two paths"])
 
 
 # ---------------------------------------------------------------- the GAN

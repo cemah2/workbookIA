@@ -120,8 +120,10 @@ def interpolation_gif(path: str | Path, paths: list[torch.Tensor], titles: list[
     middle = there_and_back.index(n_steps // 2)
     order = there_and_back[middle + 1:] + there_and_back[:middle + 1]          # ends on the middle (the PNG)
 
-    def setup(fig):
-        grid = fig.add_gridspec(2, len(paths), height_ratios=[6, 1])
+    def setup(fig):                       # fixed margins: the panels must not move from one frame to the next
+        fig.set_layout_engine("none")
+        grid = fig.add_gridspec(2, len(paths), height_ratios=[6, 1], left=0.01, right=0.99, top=0.86, bottom=0.03,
+                                wspace=0.12, hspace=0.25)
         return [fig.add_subplot(grid[0, k]) for k in range(len(paths))], fig.add_subplot(grid[1, :])
 
     def draw(axes, t):
@@ -134,7 +136,7 @@ def interpolation_gif(path: str | Path, paths: list[torch.Tensor], titles: list[
         ax_t.plot([0, 1], [0, 0], color="0.75", lw=3, solid_capstyle="round")
         ax_t.plot([0, u], [0, 0], color="#e8590c", lw=3, solid_capstyle="round")
         ax_t.plot([u], [0], "o", color="#e8590c", ms=8)
-        ax_t.text(u, 0.9, f"t = {u:.2f}", ha="center", va="bottom", fontsize=9)
+        ax_t.text(0.5, 0.9, f"position sur le chemin : t = {u:.2f}", ha="center", va="bottom", fontsize=9)
         ax_t.text(0, -0.9, "départ", ha="left", va="top", fontsize=8, color="0.4")
         ax_t.text(1, -0.9, "arrivée", ha="right", va="top", fontsize=8, color="0.4")
         ax_t.set(xlim=(-0.03, 1.03), ylim=(-2, 2.2))

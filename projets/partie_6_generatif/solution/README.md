@@ -4,6 +4,10 @@
 
 Mini-projet du checkpoint VI du workbook *Deep Learning* (d'après A. Glassner) : un package PyTorch testé (`genbench` : les modèles, l'entraînement, l'évaluation), un protocole d'évaluation écrit avant les expériences, trois graines par générateur, une galerie et une fiche modèle ([`MODEL_CARD.md`](MODEL_CARD.md)).
 
+![La galerie animée : des interpolations sphériques du VAE et du DCGAN, parcourues en boucle](figures/galerie_animee.gif)
+
+*La galerie animée (3 s, en boucle ; [version fixe](figures/galerie_animee.png), le milieu des chemins) : pour le VAE, des interpolations sphériques (slerp) entre les codes de deux vraies images ; pour le DCGAN, le slerp entre deux bruits et la ligne droite entre les mêmes bruits. À regarder : la basket qui monte en bottine par des chaussures plausibles, le pantalon qui devient sac en passant par une forme qui n'est ni l'un ni l'autre, et, en dimension 64, le slerp et la ligne droite du DCGAN presque identiques.*
+
 ## L'objectif
 
 Générer des images de vêtements 28 × 28 en niveaux de gris (Fashion-MNIST) avec deux familles de modèles, un **VAE** convolutif et un **DCGAN**, et dire lequel imite le mieux la distribution des images, sans effondrement de mode ni mémorisation. Le projet ne cherche pas l'état de l'art (les modèles de diffusion font bien mieux) : il cherche une comparaison honnête, reproductible, dont les conclusions ne dépassent pas ce que les mesures permettent.
@@ -26,9 +30,9 @@ Générer des images de vêtements 28 × 28 en niveaux de gris (Fashion-MNIST) a
 |---|---|
 | `genbench/models.py` | le classifieur de référence ; `ConvVAE` (deux convolutions de stride 2, 16 latents, deux convolutions transposées, des logits) ; le DCGAN selon les règles de Radford (convolutions de stride 2 et transposées, batchnorm, ReLU et tanh dans G, Leaky ReLU dans D), conditionnel en option (un embedding du label) |
 | `genbench/train.py` | `vae_loss` (cross-entropy binaire **sommée** sur les pixels, KL sommée sur les latents, les deux divisées par N), `train_vae` ; `gan_step` (loss non saturante, faux détachés), `train_gan` (Adam 2·10⁻⁴, β₁ = 0,5 ; `log.csv` ; un checkpoint complet par epoch et une reprise au bit près) |
-| `genbench/evaluate.py` | les features, la distance de Fréchet (la fonction de ma librairie `mylearn`, sinon SciPy), `class_report`, `nearest_neighbors`, `sample_images`, `interpolate` (le slerp de `mylearn.vae.interpolate_latents`) |
+| `genbench/evaluate.py` | les features, la distance de Fréchet (la fonction de ma librairie `mylearn`, sinon SciPy), `class_report`, `nearest_neighbors`, `sample_images`, `interpolate` (le slerp de `mylearn.vae.interpolate_latents`), `interpolation_gif` (la galerie animée) |
 
-L'entraînement du DCGAN de la graine 0 a été **interrompu** après 8 epochs sur 10, puis repris depuis `runs/gan_seed0/last.pt` avec des réseaux neufs : les deux réseaux, les deux optimiseurs, l'historique et les états aléatoires sont restaurés, et la courbe ne montre aucune marche. **Les tests** (`test_genbench.py`, 19 tests, 2 s sur CPU) vérifient sur de petites images aléatoires la formule de la loss du VAE, un pas de GAN contre un pas écrit à la main, la reprise au bit près, les features en mode évaluation et les distances contre NumPy ; ils attrapent les cinq mutants du notebook.
+L'entraînement du DCGAN de la graine 0 a été **interrompu** après 8 epochs sur 10, puis repris depuis `runs/gan_seed0/last.pt` avec des réseaux neufs : les deux réseaux, les deux optimiseurs, l'historique et les états aléatoires sont restaurés, et la courbe ne montre aucune marche. **Les tests** (`test_genbench.py`, 20 tests, quelques secondes sur CPU) vérifient sur de petites images aléatoires la formule de la loss du VAE, un pas de GAN contre un pas écrit à la main, la reprise au bit près, les features en mode évaluation et les distances contre NumPy ; ils attrapent les cinq mutants du notebook.
 
 ## Les résultats
 
@@ -116,7 +120,7 @@ Depuis la racine du dépôt :
 ```bash
 python tools/run_all_notebooks.py projets/partie_6_generatif/solution/mp6_generatif.ipynb          # mode rapide, ≈ 4 min sur CPU
 python tools/run_all_notebooks.py projets/partie_6_generatif/solution/mp6_generatif.ipynb --full --timeout 3600   # mode complet, ≈ 50 min sur CPU
-python -m pytest projets/partie_6_generatif/solution -q                                                # les tests, ≈ 2 s
+python -m pytest projets/partie_6_generatif/solution -q                                                # les tests, quelques secondes
 ```
 
 La configuration est dans `config.json` (mode complet) et `config_rapide.json`, les mesures par modèle et par graine dans `results.json` et `results_rapide.json`. Les checkpoints du DCGAN (`runs/`) ne sont pas versionnés : ils se régénèrent.

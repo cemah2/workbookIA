@@ -342,7 +342,7 @@
    "dossier projets/partie_6_generatif/ dans le dépôt de l'apprenant : notebook propre exécutable de bout en bout (FAST_MODE)",
    "modules réutilisables (models.py, train.py, evaluate.py) avec docstrings et au moins trois tests pytest",
    "config.json + results.json (métriques par modèle et par graine)",
-   "figures : courbes d'entraînement, grilles d'échantillons, interpolations slerp, histogramme des classes générées",
+   "figures : courbes d'entraînement, grilles d'échantillons, interpolations slerp, histogramme des classes générées ; galerie animée (GIF de 3 s des interpolations slerp du VAE et du DCGAN, par evaluate.interpolate) en tête du README",
    "README.md (objectif, méthode, résultats chiffrés, limites, reproduction en une commande)",
    "model_card.md (usage prévu, données, métriques, limites, risques)"
   ],
