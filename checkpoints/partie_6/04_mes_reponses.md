@@ -34,11 +34,12 @@
 - d) la saturation, et ce que fait la loss non saturante :
 - e) « 0,5, la valeur idéale » :
 
-## CP6.5 — Matrice de Gram de trois cartes d'activation
+## CP6.5 — Diffusion : un pas DDPM à la main
 
-- a) F Fᵀ =
-- b) [G₀₀, G₀₂] =
-- c) après une même permutation des positions :
+- a) x̂₀ =
+- b) β₃ / √(1 − ᾱ₃) = · μ_θ =
+- c) [β̃₃, x₂] =
+- d) le dernier pas, et le nombre de passes du réseau :
 
 ## CP6.6 — Prédire : γ → 0 puis ε = 0 sur Flippers
 
@@ -77,6 +78,13 @@
 - e) m₂, v₂, corrections, w₂ =
 - f) pourquoi le premier pas vaut presque η :
 
+## CP6.14 — RL moderne : le ratio clippé de PPO
+
+- a) ρ =
+- b) Â = +1,5 : [terme, dérivée] =
+- c) Â = −1,5 : [terme, dérivée] =
+- d) ce que fait le clip, dans quel sens, et pourquoi plusieurs epochs :
+
 ---
 
 ## Après l'examen : ma note
@@ -85,9 +93,9 @@ Remplis ce tableau avec le barème de `03_examen_corrige.md` (et la vérificatio
 
 | Question | Points | Mes points | ⏱️ réel | À revoir (remédiation du corrigé) |
 |---|---|---|---|---|
-| CP6.1 | 2,5 | |  | |
+| CP6.1 | 2 | |  | |
 | CP6.2 | 2 | |  | |
-| CP6.3 | 2 | |  | |
+| CP6.3 | 1,5 | |  | |
 | CP6.4 | 2 | |  | |
 | CP6.5 | 1 | |  | |
 | CP6.6 | 1 | |  | |
@@ -98,6 +106,7 @@ Remplis ce tableau avec le barème de `03_examen_corrige.md` (et la vérificatio
 | CP6.11 | 1 | |  | |
 | CP6.12 | 1 | |  | |
 | CP6.13 | 2 | |  | |
+| CP6.14 | 1 | |  | |
 | **Total** | **20** | |  | |
 
 **Ce que je refais dans une semaine** (les questions où j'ai eu moins de la moitié des points) :

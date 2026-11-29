@@ -159,7 +159,7 @@ e) La **généralisation** : des plateaux voisins ont des valeurs voisines, et l
 **Critères** (1 point) : le principe de chacun (0,3) ; une force et une faiblesse de chacun (0,4) ; un choix justifié par un cas concret (0,3).
 **Relances possibles** : « Pourquoi la diffusion a-t-elle supplanté les GAN pour les images ? » (un entraînement stable, une meilleure couverture des modes, le contrôle par le texte, au prix de nombreuses passes à la génération) ; « Et pour générer en temps réel ? » (un GAN, ou un modèle de diffusion distillé, en une ou quelques passes).
 **Erreurs fréquentes** : confondre le VAE et l'autoencodeur simple, qui ne sait pas générer ; dire que la diffusion est rapide à l'échantillonnage ; réciter les trois principes sans jamais choisir pour un cas concret.
-**Remédiation** : 27.E3, 25.E5, 28.E4, 25.11, 27.8.
+**Remédiation** : 27.E3, 25.E5, B5.E1, 25.11, 27.8.
 
 ## CP6.13 — Retour sur les parties IV et V ✏️ · 2 points
 
@@ -200,7 +200,7 @@ d) **[0,3]** En b), l'action a déjà assez gagné en probabilité : au-delà de
 | CP6.9 | 1,5 | 27 | 27.12, 27.16, 27.18, 27.Q4, 27.E1 |
 | CP6.10 | 1 | 26 | 26.2, 26.9, 26.Q12, 26.E4 |
 | CP6.11 | 1 | 29, 27 | 29.5, 29.Q2, 29.Q8, 29.E4, 27.9 |
-| CP6.12 | 1 | 25, 27, B5 | 27.E3, 25.E5, 28.E4, 25.11, 27.8 |
+| CP6.12 | 1 | 25, 27, B5 | 27.E3, 25.E5, B5.E1, 25.11, 27.8 |
 | CP6.13 | 2 | 19, 21 | 21.3, 21.4, 21.6, 25.4, 19.5, 19.8, 19.18 |
 | CP6.14 | 1 | B8 | B8.5, B8.Q8, B8.19, B8.E2, B8.9 |
 | **Total** | **20** | | |

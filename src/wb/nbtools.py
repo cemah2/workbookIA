@@ -104,8 +104,31 @@ def said(ex_id: str, status: str, line: str) -> None:
     """Print a verdict line and count it in the learner's log (``wb.progress``: the hint to read after two ❌ in a
     row, the first ✅ of a chapter); every ✅ / ❌ / ⏳ line of this module goes through it."""
     print(line)
-    for extra in progress.after_check(ex_id, status):
+    extras = progress.after_check(ex_id, status)
+    if _DEFERRED:                       # inside a verification block or a bilan: the 💡 lines come at its end (VL V7)
+        _DEFERRED[-1].extend(e for e in extras if e not in _DEFERRED[-1])
+        return
+    for extra in extras:
         print(extra)
+
+
+_DEFERRED: list[list[str]] = []        # one list of pending 💡 / 🎉 lines per open block (nested blocks merge up)
+
+
+@contextlib.contextmanager
+def deferred_hints():
+    """Hold the lines that ``said`` prints after a verdict (💡 hints, 🎉 first ✅) until the end of the block, so that
+    they never cut a list of verdicts or the bilan of a challenge in two (VL V7, 25.39)."""
+    _DEFERRED.append([])
+    try:
+        yield
+    finally:
+        pending = _DEFERRED.pop()
+        if _DEFERRED:
+            _DEFERRED[-1].extend(e for e in pending if e not in _DEFERRED[-1])
+        else:
+            for extra in pending:
+                print(extra)
 
 
 def filled(*values) -> bool:
@@ -207,7 +230,7 @@ def checked(ex_id: str):
       or about a tensor given to NumPy (PyTorch's "received an invalid combination of arguments"), or about
       ``torch.load`` given a file that is not its pickle (a ``.safetensors`` file).
     """
-    with attempt(ex_id):
+    with deferred_hints(), attempt(ex_id):
         try:
             yield
         except NotImplementedError as exc:
@@ -921,7 +944,8 @@ def _share_scale(*values) -> float:
 def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_better: bool = True,
                      unit: str = "", digits: int = 3, train=None, val=None, params: dict | None = None,
                      seconds_per_epoch=None, budget_seconds=None, hints=(), see: str = "",
-                     advice_overfit: str | None = None, advice_underfit: str | None = None) -> bool:
+                     advice_overfit: str | None = None, advice_underfit: str | None = None,
+                     params_hint: str | None = None) -> bool:
     """The report of a 🏆 challenge: the criterion, what was measured, the gap to the target, and the leads.
 
     One ✅ line when the target is reached. Otherwise a ❌ line with the gap, then one line per diagnosis the
@@ -932,7 +956,9 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
       lacks capacity or epochs. ``advice_overfit`` / ``advice_underfit`` replace the default advice, written for a
       network (a SVM has no epochs: « baisse γ ou C, augmente k » for chapter 13, V4);
     - ``params`` (``{"conv1": 1_234, "fc": 1_180_160}``): the layer that holds more than half of the parameters
-      (never advised to shrink when ``train`` / ``val`` say the model lacks capacity);
+      (never advised to shrink when ``train`` / ``val`` say the model lacks capacity); ``params_hint`` adds the
+      advice of the caller (« une couche dense plus étroite, ou un pooling moyen global avant elle » for a CNN):
+      no architecture advice by default, it would be wrong for a character model or a denoiser (VL V7);
     - ``seconds_per_epoch`` and ``budget_seconds``: how many epochs the budget allows;
     - ``hints``: texts, or ``(condition, text)`` pairs printed when the condition (a bool or a callable) holds;
     - ``see``: the exercises that showed the way out (« 21.23, 21.26 »).
@@ -953,7 +979,16 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
         gap = f"{text} point{'s' if pts >= 2 else ''}"
     else:
         gap = _shown_value(abs(target_f - measured_f), digits, unit)
-    said(ex_id, "wrong", f"❌ Ex {ex_id} : {criterion} {shown}, objectif {sign} {goal} (écart {gap}). Bilan :")
+    with deferred_hints():              # the 💡 of the log come after the whole bilan
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {criterion} {shown}, objectif {sign} {goal} (écart {gap}). Bilan :")
+        _challenge_lines(higher_is_better, unit, digits, train, val, params, seconds_per_epoch, budget_seconds,
+                         hints, see, advice_overfit, advice_underfit, params_hint)
+    return False
+
+
+def _challenge_lines(higher_is_better, unit, digits, train, val, params, seconds_per_epoch, budget_seconds, hints,
+                     see, advice_overfit, advice_underfit, params_hint) -> None:
+    """The bilan of a failed challenge (see :func:`challenge_report`), one « · » line per diagnosis."""
     lines = []
     lacks_capacity = False                       # VR V6: then no layer is « the one to shrink »
     if train is not None and val is not None:
@@ -981,7 +1016,7 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
             if lacks_capacity:
                 where += " : le réseau manque de capacité, ne réduis aucune couche."
             elif share > 0.5:
-                where += " : c'est là qu'il faut regarder (une couche plus étroite, un pooling moyen global si tu n'en as pas)."
+                where += f" : la couche qui pèse le plus{' ; ' + params_hint.rstrip('.') if params_hint else ''}."
             else:
                 where += " : répartis sans couche dominante."
             lines.append(where)
@@ -1003,7 +1038,6 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
         lines.append(f"revois Ex {see} : la parade y est montrée.")
     for line in lines:
         print(f"   · {line}")
-    return False
 
 
 @dataclass
