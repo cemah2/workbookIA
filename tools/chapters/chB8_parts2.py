@@ -177,7 +177,12 @@ Dans tes notes, avant d'exécuter : un mât plus long tombe-t-il plus vite ou pl
        todo=C2.TODO_23, solution=C2.SOLUTION_23, record="«RECORD_23»",
        after=[("code", guarded(C2.EXPERIMENT_23, ["gravity_23", "length_23", "longer_23"],
                                "⏳ Ex B8.23 : écris d'abord tes trois prédictions (gravity_23, length_23, longer_23) "
-                               "dans la cellule précédente.")),
+                               "dans la cellule précédente.",
+                               measured={"gravity_23": ('median_23["gravity_x2"]', "lambda v: 2 if v >= 475 else (1 if v >= 200 else 0)",
+                                                        'digits=1, label="médiane des six agents"'),
+                                         "length_23": ('median_23["length_x2"]', "lambda v: 2 if v >= 475 else (1 if v >= 200 else 0)",
+                                                       'digits=1, label="médiane des six agents"'),
+                                         "longer_23": ("held_x4_23", None, 'label="agents au-dessus de 475"')})),
               ("md", "Dans tes notes, après l'expérience : ton agent se comporte-t-il comme les six agents de référence ? "
                      "L'agent de la graine qui ne résout pas CartPole réagit-il comme les autres, et qu'en conclus-tu sur "
                      "ce qu'il a appris ? Une évaluation sur une seule physique suffit-elle à dire qu'un agent « sait » "

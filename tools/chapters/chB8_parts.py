@@ -15,7 +15,7 @@ import json
 import re
 from pathlib import Path
 
-from chapter_kit import Ex, Part, contract_entry, guarded
+from chapter_kit import Ex, Part, contract_entry, guarded, source_digest_of
 
 import chB8_code as C
 
@@ -109,6 +109,10 @@ def mylearn_howto() -> str:
 
 
 # =====================================================================================================================
+CHECK_14 = (C.CHECK_14.replace("«D_REMEMBER»", source_digest_of(C.TODO_14, "remember"))
+            .replace("«D_EPSILON»", source_digest_of(C.TODO_14, "exploration_rate"))
+            .replace("«D_TARGETS»", source_digest_of(C.TODO_14, "bellman_targets")))     # 🐛: ⏳ while untouched
+
 PART_A = Part("A", "La valeur : un réseau à la place de la table",
               "Au ch. 26, tu as tenu CartPole avec une table de 12 cases (26.38) et écrit `rl.py` : `ReplayBuffer`, "
               "`returns_to_go`, `evaluate_policy`. Ici, un **réseau** remplace la table. Tu prends d'abord CartPole en "
@@ -172,7 +176,7 @@ Dans tes notes : combien d'épisodes ton DQN a-t-il joués, et combien de mises 
 La cellule de vérification enchaîne quatre diagnostics, chacun sur un morceau, sans entraîner : 1. les cibles d'un mini-batch fixé, avec deux réseaux différents ; 2. ce que `remember` range pour une limite de temps, une vraie fin et un pas ordinaire ; 3. ε à quatre moments du planning ; 4. de quand datent les transitions d'un mini-batch, après 2 000 pas rangés. Le premier qui échoue arrête la chaîne (⏳ pour les suivants) ; un message dit ce qu'il mesure, pas ce qu'il faut changer. La cellule d'expérience entraîne le DQN tel qu'il est (`STEPS_14` pas, une quinzaine de secondes) et trace ses retours, son ε et la moyenne de $\max_a Q$ sur 256 états de départ : lance-la une première fois **avant** de réparer, pour voir les symptômes. Une fois les quatre diagnostics passés, elle vérifie que le DQN réparé apprend (politique gloutonne au-dessus de `THRESHOLD_14`).
 
 Dans tes notes : pour chaque erreur, le symptôme que tu as vu (sur les courbes, puis dans le message) et la ligne fautive. Lesquelles se voyaient sur les courbes, et lesquelles seulement dans un diagnostic ? Avant la réparation, la politique gloutonne tient déjà plus de 100 pas alors que les retours d'entraînement restent ceux du hasard : pourquoi (pense à ce que veut dire off-policy) ? Pourquoi un diagnostic par morceau plutôt qu'un entraînement complet après chaque correction ? Laquelle de ces erreurs garderait un DQN qui « apprend un peu » ?""",
-       given=C.GIVEN_14, todo=C.TODO_14, check=C.CHECK_14, solution=C.SOLUTION_14 + "\n\n\n" + C.CHECK_14,
+       given=C.GIVEN_14, todo=C.TODO_14, check=CHECK_14, solution=C.SOLUTION_14 + "\n\n\n" + CHECK_14,
        after=[("code", C.EXPERIMENT_14)]),
 
     ex("B8.15", "mesurer sur trois graines ce que le réseau cible, le rejeu et Double DQN changent à l'apprentissage, et "
@@ -235,7 +239,12 @@ Dans tes notes, avant d'exécuter : sur CartPole, tous les retours $G_t$ sont po
        record=_record_16(),
        after=[("code", guarded(C.EXPERIMENT_16, ["best_16", "first_200_16", "beats_16"],
                                "⏳ Ex B8.16 : écris d'abord tes trois prédictions (best_16, first_200_16, beats_16) "
-                               "dans la cellule précédente.")),
+                               "dans la cellule précédente.",
+                               measured={"best_16": ("max(medians_16)", "best_measured_16",
+                                                     'digits=1, label="plus grande médiane des 50 derniers épisodes"'),
+                                         "first_200_16": ("reached_none_16", None, 'label="graines sans baseline à 200"'),
+                                         "beats_16": ("beats_measured_16", None,
+                                                      'label="au-dessus sur chacune des six graines"')})),
               ("md", "Dans tes notes, après l'expérience : la dispersion d'une graine à l'autre est-elle plus grande "
                      "pour une variante que pour les autres ? Une seule graine aurait-elle suffi à répondre à a) ? "
                      "Qu'est-ce qui, dans la figure, relève de la **variance** du gradient et qu'est-ce qui relève de "
@@ -295,32 +304,46 @@ La première cellule de vérification essaie ta fonction sur l'exemple de 208.5,
 Dans tes notes : dans quelles zones de la figure 1 de l'article le gradient s'annule-t-il ? Pourquoi un ratio monté au-dessus de $1 + \varepsilon$ avec un avantage **négatif** garde-t-il son gradient ? Que devient l'objectif avec $\varepsilon \ge 1$ du côté bas ?""",
        check=C.RELOAD + C.CHECK_19, solution=C.CHECK_19,
        after=tests_after("B8.19", "mylearn.deep_rl.clipped_surrogate([1.0], [1.0])", "test_clipped_surrogate_",
-                         "38 tests", "ta fonction clipped_surrogate")),
+                         "38 tests", "ta fonction clipped_surrogate")
+       + [("md", "🎛️ **Manipulation : ε, le signe de l'avantage, et ce que clippe PPO** (rien à écrire). Déplace ε et A : "
+                 "la zone grise (gradient nul) change de côté avec le signe de A, et s'éloigne de ρ = 1 quand ε grandit. "
+                 "Le titre donne, pour 400 ratios typiques d'une fin d'epochs, la **fraction clippée** que journalise PPO "
+                 "(B8.21) et la part des ratios qui ne poussent **plus** : pourquoi ces deux nombres diffèrent-ils ? "
+                 "Sans curseurs (notebook de solutions, impression), trois valeurs de ε pour A = 1."),
+          ("code", C.WIDGET_19)]),
 
     ex("B8.20", "assembler un PPO complet sur des environnements vectorisés, avec ta GAE et ton objectif clippé, et le "
                 "voir résoudre CartPole.",
        "Ex B8.17, 🔨 B8.18, B8.19 · ✏️ B8.4, B8.5 · fiche §208.4, §208.5 (« La loss complète et la boucle », « Les "
        "environnements vectorisés ») · 🔁 R2",
-       body=r"""**Contrat** des quatre morceaux de la cellule suivante (les réglages sont dans `SETTINGS_20`, ceux du PPO de référence du chapitre, affichés par la cellule donnée) :
-- `ActorCritic20(hidden=64)`, un `nn.Module` : un **acteur** (4 → `hidden` → `hidden` → 2 logits, tanh) et un **critique** (4 → `hidden` → `hidden` → 1, tanh), deux réseaux séparés dans les attributs `actor` et `critic` ; `forward(obs)` rend les logits `(N, 2)`, `value(obs)` rend $V$ de forme `(N,)` ;
-- `rollout_20(agent, envs, obs, just_reset, n_steps, generator)` joue `n_steps` pas dans chacune des $N$ copies de `envs` (un `gym.make_vec` en autoreset next-step) et rend le triplet `(batch, obs, just_reset)` :
+       body=r"""**Quatre marches**, chacune avec sa cellule à compléter et sa cellule de vérification : tu sais **où** tu bloques avant d'assembler la boucle. Les réglages sont dans `SETTINGS_20`, ceux du PPO de référence du chapitre, affichés par la cellule donnée. **Contrat** des cinq morceaux :
+- **marche 1**, `ActorCritic20(hidden=64)`, un `nn.Module` : un **acteur** (4 → `hidden` → `hidden` → 2 logits, tanh) et un **critique** (4 → `hidden` → `hidden` → 1, tanh), deux réseaux séparés dans les attributs `actor` et `critic` ; `forward(obs)` rend les logits `(N, 2)`, `value(obs)` rend $V$ de forme `(N,)` ;
+- **marche 1 aussi**, `rollout_20(agent, envs, obs, just_reset, n_steps, generator)` joue `n_steps` pas dans chacune des $N$ copies de `envs` (un `gym.make_vec` en autoreset next-step) et rend le triplet `(batch, obs, just_reset)` :
   - les actions sont **tirées** dans la politique de l'agent, sans gradient (avec `generator`, un `torch.Generator`) ;
   - `obs` `(N, 4)` est l'observation courante ; `just_reset` `(N,)` vaut `True` pour une copie dont le pas précédent a fini l'épisode : son prochain pas ne fait que le reset ;
   - `batch` est un dictionnaire de tableaux NumPy de forme `(n_steps, N, ...)` : `"obs"` (avant le pas), `"actions"`, `"log_probs"` (de l'action jouée), `"values"` ($V$ de `obs`), `"rewards"`, `"terminated"`, `"truncated"`, `"next_obs"` (ce que rend le pas), `"next_values"` ($V$ de `next_obs` : au pas où un épisode finit, celle de la **vraie dernière observation**) et `"valid"` (`False` au pas qui ne fait que le reset d'une copie : ce n'est pas une transition) ;
   - les `obs` et `just_reset` rendus servent au rollout suivant ;
-- `ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, settings=SETTINGS_20)` rend le couple `(loss, parts)` pour un mini-batch de tenseurs : `loss` $= L^{\pi} + c_1 L^V - c_2 H$ (un tenseur, avec son graphe), $L^{\pi} = -\operatorname{mean}\min(\rho \hat A, \operatorname{clip}(\rho, 1 \pm \varepsilon)\hat A)$, $\rho = \exp(\log\pi(a \mid s) - \text{old\_log\_probs})$, $L^V = \frac12 \operatorname{mean}(V(s) - \text{returns})^2$, $H$ l'entropie moyenne de $\pi(\cdot \mid s)$, $c_1$ = `vf_coef`, $c_2$ = `ent_coef`, $\varepsilon$ = `clip_eps` ; les avantages servent tels quels (on les normalise avant) ; `parts` est un dictionnaire de `float` : `"policy_loss"`, `"value_loss"`, `"entropy"`, `"approx_kl"` (la moyenne de $(\rho - 1) - \ln\rho$), `"clipfrac"` (la part des $|\rho - 1| > \varepsilon$) ;
-- `train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None)` entraîne PPO et rend le couple `(agent, logs)` :
+- **marche 2**, `advantages_20(batch, settings=SETTINGS_20)` rend le triplet `(advantages, returns, explained_variance)` d'un rollout : les deux tableaux `(n_steps, N)` de `mylearn.deep_rl.compute_gae` (ta fonction de B8.18, **appelée par ce nom** : la vérification l'observe), avec `gamma` et `gae_lambda`, sur les tableaux du batch (chaque drapeau à sa place), et la variance expliquée de `batch["values"]` par rapport aux retours, par `mylearn.deep_rl.explained_variance`, sur les pas **valides** seulement ;
+- **marche 3**, `ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, settings=SETTINGS_20)` rend le couple `(loss, parts)` pour un mini-batch de tenseurs : `loss` $= L^{\pi} + c_1 L^V - c_2 H$ (un tenseur, avec son graphe), $L^{\pi} = -\operatorname{mean}\min(\rho \hat A, \operatorname{clip}(\rho, 1 \pm \varepsilon)\hat A)$, $\rho = \exp(\log\pi(a \mid s) - \text{old\_log\_probs})$, $L^V = \frac12 \operatorname{mean}(V(s) - \text{returns})^2$, $H$ l'entropie moyenne de $\pi(\cdot \mid s)$, $c_1$ = `vf_coef`, $c_2$ = `ent_coef`, $\varepsilon$ = `clip_eps` ; les avantages servent tels quels (on les normalise avant) ; `parts` est un dictionnaire de `float` : `"policy_loss"`, `"value_loss"`, `"entropy"`, `"approx_kl"` (la moyenne de $(\rho - 1) - \ln\rho$), `"clipfrac"` (la part des $|\rho - 1| > \varepsilon$) ;
+- **marche 4**, `train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None)` entraîne PPO et rend le couple `(agent, logs)` :
   - **départ** : `torch.manual_seed(seed)`, l'agent, Adam (`lr`, `eps=adam_eps`), un `torch.Generator().manual_seed(seed)` pour les actions et les mélanges, `n_envs` copies de CartPole-v1 (`gym.make_vec(..., vectorization_mode="sync")`, autoreset next-step) remises à zéro une fois avec `seed` ;
-  - **les itérations** : `total_steps // (n_envs × n_steps)` ; à chacune, le learning rate `lr × (1 − it/n_iter)` quand `anneal_lr`, un rollout (`rollout_20`, appelée par ce nom), puis les avantages et les retours par `mylearn.deep_rl.compute_gae` (ta fonction de B8.18, **appelée par ce nom** : la vérification l'observe) avec `gamma` et `gae_lambda`, et la variance expliquée par `mylearn.deep_rl.explained_variance`, sur les transitions valides ;
+  - **les itérations** : `total_steps // (n_envs × n_steps)` ; à chacune, le learning rate `lr × (1 − it/n_iter)` quand `anneal_lr`, un rollout (`rollout_20`, appelée par ce nom), puis les avantages, les retours et la variance expliquée par ton `advantages_20` (marche 2) ;
   - **la mise à jour** : `n_epochs` passages sur les transitions **valides**, mélangées puis coupées en `n_minibatches` mini-batches ; dans chacun, les avantages normalisés sur le mini-batch (`norm_adv`), `ppo_loss_20` (appelée par ce nom), `clip_grad_norm_(..., max_grad_norm)` et un pas d'Adam ; et `mylearn.deep_rl.clipped_surrogate` (B8.19) sur les mêmes ratios (détachés) et les mêmes avantages, dont l'écart à `parts["policy_loss"]` entre dans le journal ;
   - **`reward_fn(obs, actions, next_obs)`**, quand elle est donnée, remplace les récompenses du rollout par les siennes (tableau `(N,)` pour un pas) avant GAE : le RLHF de la partie C s'en servira ; `"mean_return"` reste calculé avec les **vraies** récompenses ;
   - **`logs`** : un dictionnaire de listes, une valeur par itération, aux clés de `wbr.LOG_KEYS` (`"step"`, pas d'environnement joués jusque-là, toutes copies comprises ; `"iteration"` ; `"lr"` ; `"policy_loss"`, `"value_loss"`, `"entropy"`, `"approx_kl"`, `"clipfrac"`, moyennes sur les mini-batches de l'itération ; `"explained_variance"` ; `"episodes"`, le nombre d'épisodes finis pendant le rollout ; `"mean_return"`, leur retour moyen, `nan` s'il n'y en a pas) et `"surrogate_gap"` (le plus grand écart de l'itération entre ta `clipped_surrogate` et la loss torch).
 
-La vérification essaie `ActorCritic20` ; puis `rollout_20` avec un agent fixe de la référence, deux rollouts de 10 pas sur deux copies coupées à 12 pas : elle rejoue l'environnement avec **tes** actions et compare chaque champ du batch ; puis `ppo_loss_20` sur un mini-batch de 16 contre la référence ; enfin une boucle de deux itérations sur des copies coupées à 20 pas (pour qu'il y ait des limites de temps), qui observe tes appels à `rollout_20`, `compute_gae`, `ppo_loss_20` et `clipped_surrogate` : GAE reçoit les tableaux du rollout, la mise à jour ne voit que les transitions valides, et les avantages de chaque mini-batch sont normalisés. La cellule suivante entraîne ton PPO sur `STEPS_20` pas (50 000 en mode rapide, environ 25 s), trace le retour de chaque rollout et évalue la politique **déterministe** (l'action la plus probable) sur 100 épisodes ; elle attend que le retour monte et que l'évaluation dépasse `THRESHOLD_20`, puis enregistre ton agent (`AGENT_KEY_20`, à ton nom) pour la suite du chapitre ; un agent sous le seuil est enregistré quand même (ses journaux servent à B8.21), et la suite le dit.
+Les vérifications : **marche 1**, `ActorCritic20`, puis `rollout_20` avec un agent fixe de la référence, deux rollouts de 10 pas sur deux copies coupées à 12 pas : elle rejoue l'environnement avec **tes** actions et compare chaque champ du batch ; **marche 2**, `advantages_20` sur un rollout de la référence (16 pas, deux copies coupées à 12 pas, donc des limites de temps), contre GAE et la variance expliquée calculées par NumPy ; **marche 3**, `ppo_loss_20` sur un mini-batch de 16 contre la référence ; **marche 4**, une boucle de deux itérations sur des copies coupées à 20 pas, qui observe tes appels à `rollout_20`, `compute_gae`, `ppo_loss_20` et `clipped_surrogate` : GAE reçoit les tableaux du rollout, la mise à jour ne voit que les transitions valides, et les avantages de chaque mini-batch sont normalisés. La cellule suivante entraîne ton PPO sur `STEPS_20` pas (50 000 en mode rapide, environ 25 s), trace le retour de chaque rollout et évalue la politique **déterministe** (l'action la plus probable) sur 100 épisodes ; elle attend que le retour monte et que l'évaluation dépasse `THRESHOLD_20`, puis enregistre ton agent (`AGENT_KEY_20`, à ton nom) pour la suite du chapitre ; un agent sous le seuil est enregistré quand même (ses journaux servent à B8.21), et la suite le dit.
 
 Dans tes notes : combien de pas de reset ton rollout a-t-il écartés sur 50 000 pas, et que se serait-il passé en les gardant (🕰️ Gymnasium 1.x) ? Où ta boucle amorce-t-elle une limite de temps, et que fait `ppo.py` de CleanRL à la place (208.4) ? Pourquoi normaliser les avantages par mini-batch ? Combien de pas d'Adam ton PPO a-t-il faits, et combien de transitions chacun a-t-il servi ?""",
-       given=C.GIVEN_20, todo=C.TODO_20, check=C.CHECK_20, solution=C.SOLUTION_20 + "\n\n\n" + C.CHECK_20,
-       after=[("code", C.EXPERIMENT_20)]),
+       given=C.GIVEN_20, todo=C.TODO_20A, check=C.CHECK_20A, solution=C.SOLUTION_20A + "\n\n\n" + C.CHECK_20A,
+       after=[("md", "**Marche 2 · les avantages d'un rollout**, par ta `compute_gae` (B8.18)."),
+              ("todo", C.TODO_20B), ("check", C.CHECK_20B), ("solution", C.SOLUTION_20B + "\n\n\n" + C.CHECK_20B),
+              ("md", "**Marche 3 · la loss d'un mini-batch** (objectif clippé, critique, entropie, et les journaux)."),
+              ("todo", C.TODO_20C), ("check", C.CHECK_20C), ("solution", C.SOLUTION_20C + "\n\n\n" + C.CHECK_20C),
+              ("md", "**Marche 4 · la boucle** : rollout, avantages, epochs sur des mini-batches, journaux. La "
+                     "vérification l'observe sur deux itérations, puis la cellule d'après entraîne ton PPO."),
+              ("todo", C.TODO_20D), ("check", C.CHECK_20D), ("solution", C.SOLUTION_20D + "\n\n\n" + C.CHECK_20D),
+              ("code", C.EXPERIMENT_20)]),
 ])
 
 PARTS = [PART_A, PART_B]

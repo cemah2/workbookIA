@@ -1264,7 +1264,7 @@ MP66_MD = r'''## MP6.6 · Galerie : grilles, interpolations sphériques, échant
 
 **Objectif :** montrer ce que savent faire les deux générateurs, avec des figures claires et légendées.
 
-Dans `genbench/evaluate.py`, écris `interpolate` : les images décodées le long d'un chemin entre deux codes, calculé par **ta** fonction `interpolate_latents` (ch. 25, 25.20), importée à l'intérieur de la fonction. La cellule suivante trace la galerie : des grilles d'échantillons des deux générateurs (graine 0, même graine de tirage), des interpolations sphériques (*slerp*) entre les codes de deux vraies images pour le VAE et entre deux bruits pour le DCGAN, à côté de l'interpolation linéaire, et, si tu as entraîné le GAN conditionnel, une ligne d'échantillons par classe. Rédige ensuite une légende pour chaque figure dans ton README : ce qu'on y voit, et ce qu'il faut en retenir.'''
+Dans `genbench/evaluate.py`, écris `interpolate` : les images décodées le long d'un chemin entre deux codes, calculé par **ta** fonction `interpolate_latents` (ch. 25, 25.20), importée à l'intérieur de la fonction. La cellule suivante trace la galerie : des grilles d'échantillons des deux générateurs (graine 0, même graine de tirage), des interpolations sphériques (*slerp*) entre les codes de deux vraies images pour le VAE et entre deux bruits pour le DCGAN, à côté de l'interpolation linéaire, et, si tu as entraîné le GAN conditionnel, une ligne d'échantillons par classe. Elle écrit enfin la **galerie animée** `figures/galerie_animee.gif` (`galerie_animee_rapide.gif` en mode rapide) : les mêmes chemins parcourus en 3 secondes par `genbench.interpolation_gif` (fournie), le livrable qui fait bouger ton README de portfolio. Rédige ensuite une légende pour chaque figure dans ton README : ce qu'on y voit, et ce qu'il faut en retenir.'''
 
 MP66_CHECK = r'''checks_of("MP6.6")
 if kit_ok() and ready("X_train_t"):
@@ -1315,6 +1315,18 @@ if ready("VAE_MODELS", "GAN_MODELS") and VAE_MODELS and GAN_MODELS and kit_ok():
         fig.tight_layout()
         save(fig, "interpolations.png")
         plt.show()
+        gif_paths, gif_titles = [], []                  # the animated gallery: the same paths, 11 steps (t = 0, 0.1, ..., 1)
+        with torch.no_grad():
+            for i, j in pairs:
+                mu_ij, _ = vae_0.eval().encode(X_val_t[[i, j]])
+                gif_paths.append(genbench.interpolate(vae_0, mu_ij[0].cpu(), mu_ij[1].cpu(), 11))
+                gif_titles.append(f"VAE, slerp : {data.CLASSES_FR[y_val[i]]} → {data.CLASSES_FR[y_val[j]]}")
+        gif_paths += [genbench.interpolate(gan_0, z_a[0], z_a[1], 11), genbench.interpolate(gan_0, z_a[0], z_a[1], 11, method="linear")]
+        gif_titles += ["DCGAN, slerp entre deux bruits", "DCGAN, ligne droite entre les mêmes bruits"]
+        FIGURES.mkdir(exist_ok=True)
+        gif_info = genbench.interpolation_gif(FIGURES / f"galerie_animee{SUFFIX}.gif", gif_paths, gif_titles)
+        from IPython.display import Image as ShownImage, display
+        display(ShownImage(filename=str(gif_info.path)))
         if CGAN is not None:
             labels_c = torch.arange(10).repeat_interleave(10)
             fig, ax = plt.subplots(figsize=(8, 8.6))
@@ -1384,8 +1396,8 @@ if kit_ok():
     for figure, made_by in (("donnees.png", "MP6.1"), ("vae_beta_courbes.png", "MP6.3"), ("vae_beta_echantillons.png", "MP6.3"),
                             ("gan_courbes.png", "MP6.4"), ("gan_progression.png", "MP6.4"), ("frechet.png", "MP6.5"),
                             ("classes.png", "MP6.5"), ("voisins.png", "MP6.5"), ("galerie.png", "MP6.6"),
-                            ("interpolations.png", "MP6.6")):
-        fast_figure = figure.replace(".png", "_rapide.png")
+                            ("interpolations.png", "MP6.6"), ("galerie_animee.gif", "MP6.6")):
+        fast_figure = f"{Path(figure).stem}_rapide{Path(figure).suffix}"
         if (FIGURES / figure).exists():
             shown = figure
         elif (FIGURES / fast_figure).exists():

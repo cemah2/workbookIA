@@ -421,6 +421,19 @@ for k_28, seed_28 in enumerate(SEEDS_28):
         break
 if len(results_28) == len(SEEDS_28):
     solved_28 = sum(bool(r["solved"]) and r["error"] is None for r in results_28)
+    worst_28 = min(r["mean_return"] if r["error"] is None else 0.0 for r in results_28)   # a refused run counts 0
+    slow_28 = max(r["seconds"] for r in results_28)
+    challenge_report("B8.28", "le plus faible des trois runs (retour moyen sur 100 épisodes) :", worst_28, wbr.SOLVED,
+                     digits=1, see="B8.20, B8.21, B8.22", hints=[
+                         (any(r["error"] for r in results_28), "un run refusé compte 0 : relis son message ❌ ci-dessus "
+                          "(budget, entraîneur de la référence, agent recopié)"),
+                         (worst_28 < 200, "sous 200 : vérifie d'abord ton PPO avec les réglages de B8.20 sur ce budget, "
+                          "puis lis ses journaux (KL, entropie, variance expliquée : B8.21)"),
+                         (200 <= worst_28 < wbr.SOLVED, "entre 200 et 475 : le réglage tient sur une graine, pas sur "
+                          "toutes ; reprends celui qui gagne le plus sûrement en B8.22 (la dispersion, pas la meilleure "
+                          "graine), ou un learning rate qui décroît plus tôt"),
+                         (slow_28 > 120, f"le run le plus lent a pris {slow_28:.0f} s : moins d'epochs par itération "
+                          "accélère sans coûter de pas d'environnement")])
     wb.check("B8.28", solved_28, computed=True)'''
 
 RECORD_28 = r'''wb.record("B8.28", 3, choices=[0, 1, 2, 3], mistakes={
@@ -455,6 +468,8 @@ print(f"\nTon agent de B8.20 (source {source_23!r}), sur les mêmes 100 épisode
 for name_23, change_23 in PHYSICS_23.items():
     ev_23 = wbr.evaluate(agent_23, 100, seeds_eval_23[0], **change_23)
     print(f"  {NAMES_23[name_23]:26s} {fr(ev_23['mean_return'], 1)} (le plus court : {min(ev_23['returns']):.0f} pas)")
+median_23 = {n: float(np.median([row[f"{n}/{seeds_eval_23[0]}"]["mean"] for row in C23["rows"]])) for n in PHYSICS_23}
+held_x4_23 = sum(row[f"length_x4/{seeds_eval_23[0]}"]["mean"] >= wbr.SOLVED for row in C23["rows"])
 wb.check("B8.23a", gravity_23)
 wb.check("B8.23b", length_23)
 wb.check("B8.23c", longer_23)'''

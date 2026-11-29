@@ -28,8 +28,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from wb import deep_rl_env as wbr
-from wb.nbtools import (StopCheck, as_numpy, checked, filled, fr, own_code, pair, refuses, returned, run_pytest_group,
-                        same, verdict, written)
+from wb.nbtools import (StopCheck, as_numpy, challenge_report, checked, filled, fr, own_code, pair, refuses, returned,
+                        run_pytest_group, same, source_digest, untouched, verdict, written)
 
 torch.set_num_threads(1)           # tiny networks: one thread is faster, and a seed gives the same numbers every time
 SOURCE = "«KIND»"                  # who trained the agents this notebook saves ("solution" in the solutions notebook)
@@ -675,8 +675,13 @@ def repaired_14(fixed=FIX_ORDER_14) -> str:
 SOLUTION_14 = repaired_14()
 
 CHECK_14 = r'''repaired_14_ok = False
-with checked("B8.14"):
-    repaired_14_ok = diagnose_14()'''
+given_14 = [(remember, "«D_REMEMBER»"), (exploration_rate, "«D_EPSILON»"), (bellman_targets, "«D_TARGETS»")]
+if MEMORY_SLOTS == 100 and all(source_digest(fn) == digest for fn, digest in given_14):   # nothing touched: ⏳, never ❌
+    untouched("B8.14", bellman_targets, "«D_TARGETS»",
+              "le DQN du collègue (remember, exploration_rate, bellman_targets, MEMORY_SLOTS)")
+else:
+    with checked("B8.14"):
+        repaired_14_ok = diagnose_14()'''
 
 EXPERIMENT_14 = r'''# The colleague's DQN as it is now (before the repair: its symptoms; after: the repaired agent), STEPS_14 steps
 with checked("B8.14"):
@@ -861,6 +866,11 @@ for baseline_16, name_16 in names_16.items():
     print(f"{name_16:20s} moyenne des 50 derniers épisodes, par graine : {[round(v) for v in last50_16[baseline_16]]} · "
           f"médiane {fr(float(np.median(last50_16[baseline_16])), 1)} · moyenne glissante ≥ 200 atteinte sur "
           f"{reached_16} graines sur {len(seeds_16)}")
+medians_16 = [float(np.median(last50_16[b])) for b in names_16]           # what the three predictions measure
+best_measured_16 = int(np.argmax(medians_16))
+reached_none_16 = sum(bool((wbr.moving_average(P16["runs"][f"none/{s}"]["episode_returns"], 20) >= 200).any())
+                      for s in seeds_16)
+beats_measured_16 = all(m > n for m, n in zip(last50_16["mean"], last50_16["none"]))
 wb.check("B8.16a", best_16)
 wb.check("B8.16b", first_200_16)
 wb.check("B8.16c", beats_16)'''
@@ -1114,6 +1124,33 @@ CHECK_19 = r'''with checked("B8.19"):
         same("B8.19", f"9 ratios, ε = {fr(eps_19, 1)} : le gradient contre l'autograd", grad_19, r_t.grad.numpy(),
              rtol=1e-9, atol=1e-12)'''
 
+# --- 🎛️ after B8.19: the clipped objective under two sliders (provided, nothing to write) ------------------------------
+WIDGET_19 = r"""# 🎛️ Manipulation (provided, nothing to write): one term of L^CLIP under the sliders ε (the width of the clip) and A (the
+# advantage). The shaded zone is where the gradient is zero; the ticks at the bottom are 400 ratios after a few epochs
+# (made up: exp(N(0, 0.15²))), which give the clip fraction and the share of ratios that no longer push.
+import wb.widgets as wbw
+
+RATIOS_W = np.exp(np.random.default_rng(1919).normal(0.0, 0.15, 400))
+
+
+def draw_clip(ax, ε=0.2, A=1.0):
+    rho = np.linspace(0.0, 2.0, 401)
+    ax.plot(rho, rho * A, color="0.55", lw=1.0, ls=":", label="ρA (sans clip)")
+    ax.plot(rho, np.minimum(rho * A, np.clip(rho, 1 - ε, 1 + ε) * A), lw=2.4, label="min(ρA, clip(ρ, 1 ± ε)A)")
+    lo, hi = (1 + ε, 2.0) if A > 0 else (0.0, 1 - ε)
+    ax.axvspan(lo, hi, color="0.88", label="gradient nul")
+    ax.plot(RATIOS_W, np.full(len(RATIOS_W), -4.1), "|", color="0.25", ms=8, alpha=0.35)
+    clipped = float(np.mean(np.abs(RATIOS_W - 1) > ε))
+    still = float(np.mean(RATIOS_W > 1 + ε)) if A > 0 else float(np.mean(RATIOS_W < 1 - ε))
+    ax.set(xlim=(0, 2), ylim=(-4.5, 4.5), xlabel="ratio ρ", ylabel="un terme de L^CLIP")
+    ax.set_title(f"fraction clippée {100 * clipped:.0f} % · gradient nul {100 * still:.0f} %", fontsize=9)
+    ax.legend(fontsize=7, loc="upper left")
+
+
+wbw.explore(draw_clip, vary="ε", grid={"ε": [0.1, 0.2, 0.4]}, ε=[0.05, 0.1, 0.2, 0.3, 0.4, 0.5],
+            A=[-2.0, -1.0, -0.5, 0.5, 1.0, 2.0])
+plt.show()"""
+
 # --- 📦 B8.20 ---------------------------------------------------------------------------------------------------------
 GIVEN_20 = r'''SETTINGS_20 = dict(wbr.PPO_SETTINGS)      # the settings of the reference PPO (printed below)
 STEPS_20 = wbr.ppo_steps(FAST_MODE)         # 50 000 environment steps (all copies) in fast mode, 100 000 in full mode
@@ -1152,7 +1189,7 @@ def load_agent_20(verbose=True):
 
 print(SETTINGS_20)'''
 
-TODO_20 = r'''class ActorCritic20(nn.Module):
+TODO_20A = r'''class ActorCritic20(nn.Module):
     """The agent: an actor (4 -> hidden -> hidden -> 2 logits, tanh) and a critic (4 -> hidden -> hidden -> 1, tanh),
     two separate networks in the attributes `actor` and `critic`. forward(obs) returns the logits (N, 2);
     value(obs) returns V(obs), of shape (N,)."""
@@ -1172,21 +1209,27 @@ def rollout_20(agent, envs, obs, just_reset, n_steps, generator):
     """One rollout of n_steps steps in each copy of envs (the contract of the statement). Returns (batch, obs,
     just_reset): batch a dict of NumPy arrays of shape (n_steps, N, ...) "obs", "actions", "log_probs", "values",
     "rewards", "terminated", "truncated", "next_obs", "next_values", "valid"; obs and just_reset for the next rollout."""
-    raise NotImplementedError("rollout_20")
+    raise NotImplementedError("rollout_20")'''
 
+TODO_20B = r'''def advantages_20(batch, settings=SETTINGS_20):
+    """Step 2: the advantages of a rollout (the contract of the statement). Returns (advantages, returns,
+    explained_variance): two arrays (n_steps, N) by mylearn.deep_rl.compute_gae (gamma, gae_lambda of settings) on the
+    arrays of batch, and the explained variance of batch["values"] against the returns, on the valid steps only."""
+    raise NotImplementedError("advantages_20")'''
 
-def ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, settings=SETTINGS_20):
+TODO_20C = r'''def ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, settings=SETTINGS_20):
     """The PPO loss of a mini-batch of tensors (the contract of the statement): (loss, parts), loss a tensor with its
     graph, parts a dict of floats "policy_loss", "value_loss", "entropy", "approx_kl", "clipfrac"."""
-    raise NotImplementedError("ppo_loss_20")
+    raise NotImplementedError("ppo_loss_20")'''
 
-
-def train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None):
+TODO_20D = r'''def train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None):
     """PPO on settings["n_envs"] copies of CartPole-v1 (the contract of the statement). Returns (agent, logs), logs a
     dict of lists (one value per iteration) with the keys of wbr.LOG_KEYS and "surrogate_gap"."""
     raise NotImplementedError("train_ppo_20")'''
 
-SOLUTION_20 = r'''def _layer_20(n_in, n_out, gain):
+TODO_20 = TODO_20A + "\n\n\n" + TODO_20B + "\n\n\n" + TODO_20C + "\n\n\n" + TODO_20D
+
+SOLUTION_20A = r'''def _layer_20(n_in, n_out, gain):
     layer = nn.Linear(n_in, n_out)
     nn.init.orthogonal_(layer.weight, gain)       # the orthogonal initialisation of CleanRL (208.5, "37 détails")
     nn.init.zeros_(layer.bias)
@@ -1236,10 +1279,19 @@ def rollout_20(agent, envs, obs, just_reset, n_steps, generator):
     with torch.no_grad():                         # V of the observation that FOLLOWS each step: at a time limit, the
         flat = torch.as_tensor(batch["next_obs"].reshape(-1, 4), dtype=torch.float32)   # real last observation
         batch["next_values"] = agent.value(flat).numpy().reshape(n_steps, -1)
-    return batch, obs, just_reset
+    return batch, obs, just_reset'''
 
+SOLUTION_20B = r'''def advantages_20(batch, settings=SETTINGS_20):
+    """Step 2: the advantages of a rollout (the contract of the statement). Returns (advantages, returns,
+    explained_variance): two arrays (n_steps, N) by mylearn.deep_rl.compute_gae (gamma, gae_lambda of settings) on the
+    arrays of batch, and the explained variance of batch["values"] against the returns, on the valid steps only."""
+    adv, ret = mylearn.deep_rl.compute_gae(batch["rewards"], batch["values"], batch["next_values"],
+                                           batch["terminated"], batch["truncated"], settings["gamma"],
+                                           settings["gae_lambda"])    # terminated cuts the bootstrap, truncated does not
+    valid = batch["valid"]                        # the steps that only reset a copy are not transitions
+    return adv, ret, mylearn.deep_rl.explained_variance(batch["values"][valid], ret[valid])'''
 
-def ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, settings=SETTINGS_20):
+SOLUTION_20C = r'''def ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, settings=SETTINGS_20):
     """The PPO loss of a mini-batch of tensors (the contract of the statement): (loss, parts), loss a tensor with its
     graph, parts a dict of floats "policy_loss", "value_loss", "entropy", "approx_kl", "clipfrac"."""
     eps = settings["clip_eps"]
@@ -1254,10 +1306,9 @@ def ppo_loss_20(agent, obs, actions, old_log_probs, advantages, returns, setting
         parts = {"policy_loss": float(policy_loss), "value_loss": float(value_loss), "entropy": float(entropy),
                  "approx_kl": float(((ratio - 1) - log_ratio).mean()),
                  "clipfrac": float(((ratio - 1).abs() > eps).float().mean())}
-    return loss, parts
+    return loss, parts'''
 
-
-def train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None):
+SOLUTION_20D = r'''def train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None):
     """PPO on settings["n_envs"] copies of CartPole-v1 (the contract of the statement). Returns (agent, logs), logs a
     dict of lists (one value per iteration) with the keys of wbr.LOG_KEYS and "surrogate_gap"."""
     s = settings
@@ -1287,9 +1338,7 @@ def train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None):
         if reward_fn is not None:                        # RLHF: the agent learns from another reward
             batch["rewards"] = np.stack([reward_fn(batch["obs"][t], batch["actions"][t], batch["next_obs"][t])
                                          for t in range(s["n_steps"])]).astype(float)
-        adv, ret = mylearn.deep_rl.compute_gae(batch["rewards"], batch["values"], batch["next_values"],
-                                               batch["terminated"], batch["truncated"], s["gamma"], s["gae_lambda"])
-        ev = mylearn.deep_rl.explained_variance(batch["values"][valid], ret[valid])
+        adv, ret, ev = advantages_20(batch, s)           # step 2: your compute_gae and explained_variance
         flat = {k: torch.as_tensor(batch[k][valid]) for k in ("obs", "actions", "log_probs")}
         adv_all = torch.as_tensor(adv[valid], dtype=torch.float32)
         ret_all = torch.as_tensor(ret[valid], dtype=torch.float32)
@@ -1324,8 +1373,10 @@ def train_ppo_20(seed, total_steps, settings=SETTINGS_20, reward_fn=None):
     envs.close()
     return agent, logs'''
 
-CHECK_20 = r'''ok_20 = False
-with checked("B8.20"):
+SOLUTION_20 = SOLUTION_20A + "\n\n\n" + SOLUTION_20B + "\n\n\n" + SOLUTION_20C + "\n\n\n" + SOLUTION_20D
+
+CHECK_20A = r'''ok_20 = False
+with checked("B8.20"):                      # step 1 of 4: the agent, then the rollout
     torch.manual_seed(0)
     agent_20 = ActorCritic20()
     obs_20 = torch.as_tensor(np.random.default_rng(20).normal(0, 0.1, (5, 4)), dtype=torch.float32)
@@ -1411,10 +1462,51 @@ with checked("B8.20"):
                       "PPO ne décrivent pas ce qui a été joué.")
                 continue
             print(f"❌ Ex B8.20 : rollout_20, « {k_20} » ne correspond pas à l'environnement rejoué avec tes actions"
-                  + (f" : {hints_20[k_20]}." if k_20 in hints_20 else "."))
+                  + (f" : {hints_20[k_20]}." if k_20 in hints_20 else "."))'''
 
-loss_ok_20 = False
-with checked("B8.20"):
+CHECK_20B = r'''adv_ok_20 = False
+with checked("B8.20"):                      # step 2 of 4: the advantages of a rollout, by your compute_gae
+    if not written(lambda: mylearn.deep_rl.compute_gae([1.0], [0.0], [0.0], [True], [False])):
+        print("⏳ Ex B8.20 : advantages_20 se sert de compute_gae de ta librairie (B8.18), pas encore écrite.")
+        raise StopCheck
+    with torch.random.fork_rng():           # a fixed agent and a rollout of the reference: only advantages_20 is tested
+        torch.manual_seed(20)
+        agent_b_20 = wbr.ActorCritic(64)
+    envs_b_20 = wbr.make_vec(2, seed=6, max_episode_steps=12)
+    batch_b_20, _, _ = wbr.collect_rollout(agent_b_20, envs_b_20, envs_b_20.first_obs.copy(), np.zeros(2, bool), 16,
+                                           torch.Generator().manual_seed(21), np.zeros(2), [])
+    cut_b_20 = int(np.sum(batch_b_20["truncated"] & ~batch_b_20["terminated"]))
+    with own_code("B8.20", "advantages_20", REFERENCE_CODE):
+        out_b_20 = advantages_20({k: v.copy() for k, v in batch_b_20.items()}, SETTINGS_20)
+    adv_b_20, ret_b_20, ev_b_20 = pair("B8.20", "advantages_20", out_b_20,
+                                       names=("advantages", "returns", "explained_variance"))
+    flags_b_20 = (batch_b_20["rewards"], batch_b_20["values"], batch_b_20["next_values"])
+    want_adv_b_20, want_ret_b_20 = wbr.gae_numpy(*flags_b_20, batch_b_20["terminated"], batch_b_20["truncated"],
+                                                 SETTINGS_20["gamma"], SETTINGS_20["gae_lambda"])
+    done_adv_b_20, _ = wbr.gae_numpy(*flags_b_20, batch_b_20["terminated"] | batch_b_20["truncated"],
+                                     batch_b_20["truncated"], SETTINGS_20["gamma"], SETTINGS_20["gae_lambda"])
+    valid_b_20 = batch_b_20["valid"]
+    want_ev_b_20 = wbr.explained_variance_numpy(batch_b_20["values"][valid_b_20], want_ret_b_20[valid_b_20])
+    good_b_20 = [same("B8.20", f"advantages_20 : les avantages d'un rollout de 16 pas sur 2 copies coupées à 12 pas "
+                      f"({cut_b_20} limites de temps)", adv_b_20, want_adv_b_20, rtol=1e-6, atol=1e-6)]
+    if not good_b_20[0] and np.shape(adv_b_20) == np.shape(done_adv_b_20) and np.allclose(adv_b_20, done_adv_b_20,
+                                                                                         atol=1e-6):
+        print("   ↳ ce sont les avantages d'un code qui traite les limites de temps comme des fins : compute_gae reçoit "
+              "terminated et truncated chacun à sa place (208.4, « Fin d'épisode ou limite de temps »).")
+    good_b_20.append(same("B8.20", "advantages_20 : les retours (avantages + valeurs)", ret_b_20, want_ret_b_20,
+                          rtol=1e-6, atol=1e-6))
+    good_b_20.append(np.ndim(ev_b_20) == 0 and abs(float(ev_b_20) - want_ev_b_20) <= 1e-6)
+    verdict("B8.20", good_b_20[-1], f"advantages_20 : la variance expliquée, sur les {int(valid_b_20.sum())} pas valides "
+            f"({fr(want_ev_b_20, 3)}).",
+            f"advantages_20 : variance expliquée attendue {want_ev_b_20:.6g} (sur les pas valides, explained_variance(values, "
+            f"returns) : la prédiction d'abord), reçu {ev_b_20!r}.")
+    adv_ok_20 = all(good_b_20)'''
+
+CHECK_20C = r'''loss_ok_20 = False
+with checked("B8.20"):                      # step 3 of 4: the loss of a mini-batch, against the reference
+    with torch.random.fork_rng():           # the fixed agent of step 1 (the same seed, the same weights)
+        torch.manual_seed(20)
+        ref_agent_20 = wbr.ActorCritic(64)
     rng_20 = np.random.default_rng(200)
     mb_20 = {"obs": torch.as_tensor(rng_20.normal(0, 0.5, (16, 4)), dtype=torch.float32),
              "actions": torch.as_tensor(rng_20.integers(0, 2, 16)),
@@ -1462,11 +1554,13 @@ with checked("B8.20"):
     verdict("B8.20", good_20[-1], "le gradient de la loss atteint l'acteur et le critique.",
             f"le gradient de la loss n'atteint pas {', '.join(n for n, ok in reached_20.items() if not ok)} : un .detach() "
             "ou un .item() de trop ?")
-    loss_ok_20 = all(good_20)
+    loss_ok_20 = all(good_20)'''
 
-with checked("B8.20"):
-    if not (rollout_ok_20 and loss_ok_20):
-        print("⏳ Ex B8.20 : la boucle se vérifie une fois rollout_20 et ppo_loss_20 justes.")
+CHECK_20D = r'''ok_20 = False
+with checked("B8.20"):                      # step 4 of 4: the loop, observed
+    if not all(globals().get(flag_20) for flag_20 in ("rollout_ok_20", "adv_ok_20", "loss_ok_20")):
+        print("⏳ Ex B8.20 : la boucle se vérifie une fois les marches 1 à 3 justes (rollout_20, advantages_20, "
+              "ppo_loss_20).")
     elif not (written(lambda: mylearn.deep_rl.compute_gae([1.0], [0.0], [0.0], [True], [False]))
               and written(lambda: mylearn.deep_rl.clipped_surrogate([1.0], [1.0]))):
         print("⏳ Ex B8.20 : ta boucle se sert de compute_gae et de clipped_surrogate de ta librairie (B8.18, B8.19), pas "
@@ -1580,6 +1674,8 @@ with checked("B8.20"):
                     f"ta clipped_surrogate et la loss torch du même mini-batch diffèrent de {gap_20:.2g} : leur passes-tu "
                     "les mêmes ratios et les mêmes avantages (normalisés) ?")
         ok_20 = all(good_20)'''
+
+CHECK_20 = CHECK_20A + "\n\n" + CHECK_20B + "\n\n" + CHECK_20C + "\n\n" + CHECK_20D
 
 EXPERIMENT_20 = r'''# Training: your PPO, STEPS_20 steps on 4 copies, then the deterministic policy on 100 episodes; the agent is saved
 if not ok_20:

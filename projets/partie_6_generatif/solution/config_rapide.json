@@ -38,7 +38,7 @@
  },
  "fast_mode": true,
  "split_seed": 2026,
- "date": "2026-10-31",
+ "date": "2026-11-29",
  "versions": {
   "python": "3.13.18",
   "numpy": "2.1.3",

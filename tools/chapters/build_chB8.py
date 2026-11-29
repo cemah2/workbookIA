@@ -28,8 +28,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+from chapter_kit import (Paper, badge, check_unique_keys, code, md, paper_cells, part_cells,  # noqa: E402
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B8"
 FOLDER = "chapitres/b8_rl_moderne"
@@ -749,6 +749,8 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B8.1 à B8.6)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -783,15 +785,18 @@ def kind_part(part, kind: str):
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B8.Q1 à B8.Q12, B8.R1 à B8.R3, B8.1 à B8.6 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B8.Q1 à B8.Q12, B8.R1 à B8.R3, B8.1 à B8.6 | vérifier tes réponses courtes "
+                "| 🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# B8 · RL moderne : DQN, gradient de politique, PPO et RLHF — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("La mise en bouche montre où tu vas ; la partie 0, en fin de notebook, vérifie tes réponses courtes aux "
+               "quiz, aux rappels et aux exercices papier ; la manipulation 🎛️ (après B8.19) se regarde sans rien "
+               "écrire ; ton PPO (B8.20) se construit en quatre marches vérifiées ; un bilan intermédiaire t'attend "
+               "avant la partie C. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
@@ -841,23 +846,62 @@ def footer_cells(kind: str) -> list:
                "dire où un agent qui l'optimise peut le pirater ?\n\n"
                "**Pour aller plus loin** : l'article de Schulman et coll. (📄 B8.11) et les « 37 détails » de "
                "Huang et coll., cités dans la fiche ; ta revue de B8.27 (`revue_ppo_cleanrl.md`) pour ton portfolio. "
-               "B8 est le dernier chapitre bonus.")]
+               "**La suite, dans l'ordre conseillé** : B6 (l'éthique, où reviennent les annotateurs et la flagornerie "
+               "du RLHF), puis le checkpoint CP6.")]
+
+
+WARMUP = r'''# Warm-up (provided, nothing to write): the reference PPO of the chapter at 0, 20 000 and 100 000 training steps
+# (data/precomputed/chB8/, written by tools/chapters/precompute_chB8.py: nothing is trained in this cell)
+from IPython.display import Image, display
+
+display(Image(filename=str(wb.repo_root() / "chapitres" / "b8_rl_moderne" / "figures" / "anim_progres_cartpole.gif")))'''
+
+
+def warmup_cells() -> list:
+    """The warm-up (AMÉLIORATIONS §2.12): a provided, ungraded cell that shows where the chapter goes."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un agent PPO joue CartPole après 0, 20 000 puis 100 000 pas d'entraînement, à côté de sa courbe de retour : "
+               "il tombe tout de suite, puis tient des centaines de pas, puis les 500 à chaque épisode. **À la fin du "
+               "chapitre, tu auras écrit ceci toi-même** : l'agent, son rollout, ses avantages, sa loss et sa boucle "
+               "(B8.20), puis tu le régleras pour résoudre CartPole en 100 000 pas (le défi B8.28)."),
+            code(WARMUP)]
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Ton DQN et ton PPO tiennent CartPole, et tu sais lire leurs journaux ; reste le RL des préférences. Avant "
+               "la partie C : 1) un commit de `mon_travail/` (« B8 : DQN et PPO ») ; 2) les flashcards du jour ; 3) note-toi "
+               "de 0 à 3 sur les trois premières questions de l'auto-évaluation, en fin de notebook.")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B8.", "**B8.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
+    cells += warmup_cells()
     for part in PARTS:
         cells += part_cells(kind_part(part, kind), kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "
