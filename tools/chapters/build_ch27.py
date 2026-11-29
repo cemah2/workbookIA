@@ -202,15 +202,15 @@ PAPER = [
           "il manque la discrimination par mini-batch": "AD"}'''),
     ]),
     # ---------------------------------------------------------------- recalls
-    Paper("27.R1", "Deux agents qui jouent l'un contre l'autre (auto-apprentissage)", [
-        ("a", LETTER, '"A"', letters("A", {"B": "relis le ch. 26 : en auto-apprentissage, pas besoin d'humain",
-                                           "C": "un adversaire aléatoire, c'est l'entraînement ordinaire du ch. 26"})),
-        ("b", TF, "False", r'''mistakes={"un GAN a deux réseaux aux rôles différents : partagent-ils leurs poids ?": True}'''),
-        ("c", LETTER, '"B"', letters("B", {"A": "deux joueurs parfaits : les croix peuvent-elles forcer la victoire ?",
-                                           "C": "deux joueurs parfaits : les ronds peuvent-ils forcer la victoire ?"})),
-        ("d", TF, "True", r'''mistakes={"l'adversaire reste-t-il le même pendant l'entraînement ?": False}'''),
-        ("e", LETTER, '"A"', letters("A", {"B": "un agent de RL reçoit déjà une récompense",
-                                           "C": "relis le §27.4.3 : par où passe le signal qui corrige G ?"})),
+    Paper("27.R1", "L'espace latent du VAE, sa KL, et le bruit d'un GAN", [
+        ("a", DEC2, "0.5 * 0.6 ** 2", r'''decimals=2, mistakes={"n'oublie pas le facteur ½ devant la parenthèse": 0.36,
+          "c'est μ² qui entre dans la KL, pas μ": 0.3}'''),
+        ("b", TF, "False", r'''mistakes={"la KL du VAE se calcule dans l'espace latent, image par image, contre le prior N(0, I) : compare-t-elle des images ?": True}'''),
+        ("c", LETTER, '"A"', letters("A", {"B": "sans KL, qu'est-ce qui empêche les codes de s'éparpiller en laissant des vides ?",
+                                           "C": "c'est l'autoencodeur LINÉAIRE qui retrouve l'ACP, et le VAE ajoute une contrainte"})),
+        ("d", TF, "False", r'''mistakes={"relis le §27.4.2 : quel réseau d'un GAN reçoit une image réelle, et que rend-il ?": True}'''),
+        ("e", LETTER, '"A"', letters("A", {"B": "la loss d'un GAN contient-elle un terme sur z ?",
+                                           "C": "le discriminateur ne voit que des images, jamais z"})),
     ]),
     Paper("27.R2", "Precision et recall pour juger un générateur (fidélité contre diversité)", [
         ("a", DEC3, "80 / (80 + 30)", r'''decimals=3, mistakes={"precision = TP / (TP + FP), pas TP / (TP + FN)": 0.8,

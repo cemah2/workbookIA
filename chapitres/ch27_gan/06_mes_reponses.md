@@ -97,7 +97,7 @@
 
 ## 🔁 Rappels
 
-### 27.R1 — Ch. 26 : deux agents qui jouent l'un contre l'autre (auto-apprentissage)
+### 27.R1 — Ch. 25 : l'espace latent du VAE, sa KL, et le bruit d'un GAN
 
 - a) :
 - b) :

@@ -192,21 +192,21 @@ a) Le mode est un pic de la distribution des données (B), pas une manière de t
 
 ## 🔁 Rappels
 
-### 27.R1 — Ch. 26 : deux agents qui jouent l'un contre l'autre (auto-apprentissage)
+### 27.R1 — Ch. 25 : l'espace latent du VAE, sa KL, et le bruit d'un GAN
 
 <details><summary>Indice 1</summary>
 
-Relis l'exercice d'auto-apprentissage du ch. 26 (26.37) et le §27.3 de la fiche.
+Relis, dans la fiche du ch. 25, le §25.9.1 (ce qu'on demande aux variables latentes) et la formule de la KL entre deux gaussiennes du §25.9.2 ; puis le §27.4.2 de cette fiche.
 
 </details>
 <details><summary>Indice 2</summary>
 
-En auto-apprentissage, un seul agent joue les deux camps. Dans un GAN, deux réseaux différents ont des rôles opposés. Dans les deux cas, l'adversaire apprend aussi.
+La KL d'un VAE se calcule **dans l'espace latent**, exemple par exemple : elle compare la gaussienne que l'encodeur rend pour une image au prior $\mathcal{N}(0, 1)$. Sans elle, rien n'oblige les codes à remplir une région connue. Un GAN, lui, n'a pas d'encodeur : il ne voit jamais le code d'une vraie image.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) L'agent joue contre une copie de lui-même (A). Pour b), un GAN a-t-il un seul jeu de poids pour deux rôles ? Pour c), rappelle-toi le résultat de minimax au morpion (ch. 26) ; pour d), l'adversaire reste-t-il le même ? Pour e), compare ce que reçoit un agent de RL (une récompense, un nombre) et ce qui revient au générateur à travers $D$.
+a) Par latent, $\mathrm{KL} = \frac{1}{2}(\mu^2 + \sigma^2 - 1 - \ln\sigma^2)$ ; avec $\log\sigma^2 = 0$, $\sigma^2 = 1$ et il ne reste que $\frac{1}{2}\mu^2$. Pour b), sur quoi porte chacun des deux termes de la loss du VAE ? Pour c), que devient un code tiré au hasard quand aucune contrainte ne range les codes ? Pour d) et e), relis la dernière phrase du §27.4.2.
 
 </details>
 
@@ -367,7 +367,7 @@ Relis le §27.7.1 de la fiche.
 </details>
 <details><summary>Indice 2</summary>
 
-Les côtés sont $4 \times 2^k$ pour $k = 0, \dots, 8$ ; les nombres de pixels $16 \times 4^k$ forment une suite géométrique de raison 4 (encadré 🧮 du ch. 26). Le coût d'une étape est proportionnel à $N \times$ ses pixels.
+Les côtés sont $4 \times 2^k$ pour $k = 0, \dots, 8$ ; les nombres de pixels $16 \times 4^k$ forment une suite géométrique de raison 4 (§101.1.5 de la fiche du ch. 0B). Le coût d'une étape est proportionnel à $N \times$ ses pixels.
 
 </details>
 <details><summary>Indice 3</summary>

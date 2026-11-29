@@ -112,14 +112,14 @@ e) Parmi ces moyens, lesquels combattent l'effondrement de mode ? (A) une couche
 
 ## 🔁 Rappels
 
-### 27.R1 — Ch. 26 : deux agents qui jouent l'un contre l'autre (auto-apprentissage) 🔁 ★ ⏱️ 5 min
-*Ch. 26 · fiche §27.3 · parcours R*
+### 27.R1 — Ch. 25 : l'espace latent du VAE, sa KL, et le bruit d'un GAN 🔁 ★ ⏱️ 5 min
+*Ch. 25 · fiche §27.4.2 · parcours R*
 
-a) En auto-apprentissage (*self-play*, ch. 26), l'agent joue contre : (A) une copie de lui-même ; (B) un humain ; (C) un adversaire qui joue au hasard.
-b) Vrai ou faux : dans un GAN, comme au morpion en auto-apprentissage, les deux joueurs partagent les mêmes poids.
-c) Au morpion, deux joueurs parfaits aboutissent à : (A) une victoire des croix ; (B) un match nul ; (C) une victoire des ronds.
-d) Vrai ou faux : en auto-apprentissage comme dans un GAN, la cible bouge, car l'adversaire change à mesure que l'on apprend.
-e) Ce que le générateur reçoit de plus qu'un agent de RL : (A) un gradient, qui dit dans quelle direction changer sa sortie ; (B) une récompense ; (C) rien de plus.
+a) L'encodeur d'un VAE rend, pour un latent, $\mu = 0{,}6$ et $\log\sigma^2 = 0$. La KL de ce latent vers le prior $\mathcal{N}(0, 1)$, en nats, à 2 décimales.
+b) Vrai ou faux : la KL de la loss d'un VAE mesure l'écart entre la distribution des images générées et celle des vraies images.
+c) Comparé à celui d'un VAE, l'espace latent d'un autoencodeur ordinaire : (A) a des trous, des régions dont le décodage ne ressemble à aucune donnée ; (B) est plus régulier, puisqu'aucune KL ne le déforme ; (C) est le même, à une rotation près.
+d) Vrai ou faux : comme le VAE, un GAN a un encodeur qui donne le code d'une image réelle.
+e) Le générateur d'un GAN tire lui aussi $\mathbf{z}$ dans $\mathcal{N}(\mathbf{0}, \mathbf{I})$. Ce qui fait que les codes suivent cette loi : (A) dans le VAE, le terme KL ; dans le GAN, rien à apprendre, $\mathbf{z}$ est tiré dans cette loi par construction et $G$ apprend à s'en servir ; (B) dans les deux, un terme KL ajouté à la loss ; (C) dans le GAN, le discriminateur, qui juge les codes.
 
 ### 27.R2 — Ch. 3 : precision et recall pour juger un générateur (fidélité contre diversité) 🔁 ★ ⏱️ 5 min
 *Ch. 3 · fiche §27.8 · parcours R*

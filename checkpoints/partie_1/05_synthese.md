@@ -12,11 +12,13 @@
 
 ## 1. Carte mentale
 
-Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis compare avec la carte complète juste en dessous.
+Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis ouvre la carte complète, repliée en dessous, pour comparer.
 
 ![La carte de la partie I à trous : les huit blocs et leurs flèches, douze mots remplacés par des blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
 
 *À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
+
+<details><summary><b>La carte complète</b> : ne l'ouvre qu'une fois les douze blancs remplis</summary>
 
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
@@ -44,6 +46,8 @@ flowchart TD
   Q -->|"juger le modèle entraîné"| L
   D -->|"le modèle apprend sur l'entraînement"| L
 ```
+
+</details>
 
 </details>
 

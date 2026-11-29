@@ -145,7 +145,7 @@ d) **E**, un learning rate beaucoup trop petit : les deux losses partent de $\ln
 (D) et (F) ne servent pas : avec des labels au hasard, la loss d'entraînement baisserait lentement (le réseau mémorise) pendant que la validation resterait vers 2,3 ou remonterait ; `model.eval()` oublié laisserait le dropout ou la batchnorm en mode entraînement pendant la validation, ce qui la rapprocherait de l'entraînement, sans ces formes-là.
 
 **Erreurs fréquentes** : prendre ① pour une fuite ou pour `eval()` oublié (mais `eval()` oublié **remonterait** la validation au niveau de l'entraînement) ; prendre ② pour des labels au hasard (lire la première epoch : 11, ce n'est pas un réseau qui mémorise) ; prendre ③ pour `eval()` oublié à cause des dents de scie (c'est l'écart qui se creuse qui compte) ; prendre ④ pour un entraînement sain qui débute (lire l'échelle : 2,3, c'est le hasard sur dix classes).
-**Remédiation** : 24.14, 24.13 (facultatif), 23.19, 21.23, 24.21.
+**Remédiation** : 24.14, 23.19, 21.23, 24.21.
 
 ## CP5.8 — Fermi : un générateur de texte LSTM 🧮 · 1 point
 
@@ -249,7 +249,7 @@ C, G et H ne servent pas : aucune image n'est floue, aucun pixel ne sort de [0, 
 | CP5.4 | 2 | 21 à 24 | §21.4, §22.5, §23.3.4, §24.5.8 | 21.24, 22.21, 22.22, 24.4, 24.19, 23.Q6 |
 | CP5.5 | 1,5 | 22 | §22.4, §22.4.1 | 22.2, 22.15, 22.16, 23.R1 |
 | CP5.6 | 2 | 23, 24 | §23.7, §23.9.2, §23.10.1, §23.10.3 | 23.6, 23.18, 23.25, 23.27, 23.23 |
-| CP5.7 | 1 | 21, 23, 24 | §23.8.3, §24.2.3 à 24.2.6 | 24.14, 24.13 (facultatif), 23.19, 21.23, 24.21 |
+| CP5.7 | 1 | 21, 23, 24 | §23.8.3, §24.2.3 à 24.2.6 | 24.14, 23.19, 21.23, 24.21 |
 | CP5.8 | 1 | 21 à 23 | §22.7.2, §24.5.11 | 22.3, 22.8, 23.8, 21.8 |
 | CP5.9 | 1 | 21 à 24 | §21.9.1, §22.10, §22.11, §23.9.4 | 21.E5, 22.E1, 22.E4, 23.24, 24.E2 |
 | CP5.10 | 2 | 15, 18 | §15.9.1, §15.9.3, §15.9.5, §18.12.10 | 15.17, 15.18, 15.1, 24.17, 18.7, 18.15 |

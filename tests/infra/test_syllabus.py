@@ -532,9 +532,10 @@ def test_check_refuses_a_requirement_that_comes_later_in_the_order_2026(chapters
 
 def test_order_2026_warnings_are_the_known_ones(chapters):
     """Knowledge prerequisites and recalls placed later in the order 2026 are warnings, listed here so that a new
-    one is a decision (27.R1 recalls the self-play of ch. 26; B4.10 discusses the Verne texts of ch. 28)."""
+    one is a decision (B4.10, a ⚖️ outside every track, discusses the Verne texts of ch. 28; 27.R1, which recalled the
+    self-play of ch. 26, now recalls ch. 25, read before ch. 27 in both orders)."""
     _, warnings = syllabus.order_2026_problems(chapters)
-    assert sorted(w.split(":")[0] for w in warnings) == ["27", "27.R1", "B4.10"], warnings
+    assert sorted(w.split(":")[0] for w in warnings) == ["B4.10"], warnings
 
 
 ORDER_LINE = re.compile(r"^\*\*Dans l'ordre 2026\*\* : (.+)$", re.M)

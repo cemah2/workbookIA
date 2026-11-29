@@ -52,9 +52,10 @@ a) **B** : un pic de la distribution. b) **B** : partiel, il reste quelques 7. c
 
 ## 🔁 Rappels
 
-### 27.R1 — Ch. 26 : deux agents qui jouent l'un contre l'autre (auto-apprentissage)
-a) **A**. b) **Faux** : deux réseaux différents, aux rôles opposés ; en auto-apprentissage, une seule table joue les deux camps. c) **B** : le morpion parfait est nul. d) **Vrai** : dans les deux cas, l'adversaire évolue, la cible n'est pas fixe. e) **A** : un gradient, qui dit dans quelle direction modifier chaque sortie ; un agent de RL ne reçoit qu'un nombre.
-**À retenir** : GAN et auto-apprentissage sont deux jeux à cible mouvante ; le GAN a l'avantage d'un signal dérivable.
+### 27.R1 — Ch. 25 : l'espace latent du VAE, sa KL, et le bruit d'un GAN
+a) **0,18** : $\frac{1}{2}(0{,}36 + 1 - 1 - 0) = 0{,}18$ nat. b) **Faux** : la KL compare, pour chaque image, la gaussienne de l'encodeur $q(\mathbf{z} \mid \mathbf{x})$ au prior $\mathcal{N}(\mathbf{0}, \mathbf{I})$, dans l'espace latent ; l'écart entre images générées et vraies images, c'est ce que mesure la JS du §27.4.4, ou la distance de Fréchet. c) **A** : rien ne range les codes, et un code tiré au hasard tombe souvent entre eux. d) **Faux** : aucun encodeur ne relie une vraie image à son code (§27.4.2). e) **A**.
+**Erreurs fréquentes** : oublier le $\frac{1}{2}$ (0,36) ; croire que la KL du VAE compare des images ; prêter au GAN un encodeur.
+**À retenir** : la KL du VAE range les codes près de $\mathcal{N}(\mathbf{0}, \mathbf{I})$, image par image ; le GAN n'a pas besoin de la ranger, puisqu'il ne part jamais d'une vraie image.
 
 ### 27.R2 — Ch. 3 : precision et recall pour juger un générateur (fidélité contre diversité)
 a) **0,727** : $\frac{80}{80 + 30}$. b) **0,80** : $\frac{80}{80 + 20}$. c) **A**. d) **A** : chaque échantillon est fidèle, mais le générateur ne couvre presque rien. e) **Vrai** : un manque de diversité change la covariance et fait monter le FID, comme un manque de fidélité.
