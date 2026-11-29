@@ -1070,3 +1070,42 @@ with torch.no_grad():
 SECONDS_21 = min(times_21)
 print(f"{'ton' if UNET_OK_21 else 'le'} U-Net : une passe sur un batch de 64 images en {fr(SECONDS_21, 3)} s (le "
       f"meilleur de trois) ; {T_STEPS} pas de DDPM pour 64 images coûteraient ≈ {T_STEPS * SECONDS_21:.0f} s.")'''
+
+# --- 🎛️ after 📈 B5.15: a noisy digit, step by step, for the two schedules (V7) ----------------------------------------
+WIDGET_T_MD = ("#### 🎛️ Manipulation : le pas et le planning (rien à écrire)\n\n"
+               "Un chiffre de test et un bruit fixés, bruités par la forme fermée au pas $t$ du planning linéaire ou "
+               "cosinus de $T = 1\\,000$ ; la courbe donne $\\bar\\alpha_t$ des deux plannings, le point marque le pas "
+               "choisi, et le titre le rapport signal sur bruit en décibels ($10 \\log_{10} \\operatorname{SNR}$). "
+               "*Choisis un pas, puis change de planning : au même pas, le cosinus garde le chiffre lisible bien plus "
+               "longtemps, et le linéaire passe sa seconde moitié dans le bruit.*")
+
+WIDGET_T = r'''# 🎛️ A noisy digit at the step t of each schedule (T = 1 000), by the closed form (without your code)
+from wb import plot as wbp
+from wb import widgets as wbw
+
+AB_W = {"linéaire": wbd.alpha_bars(wbd.schedule_betas("linear", 1000)),
+        "cosinus": wbd.alpha_bars(wbd.schedule_betas("cosine", 1000))}
+X0_W = DIGITS.images[7, 0].double().numpy()                       # one test digit, in [-1, 1]
+EPS_W = np.random.default_rng(1515).standard_normal(X0_W.shape)   # one fixed noise
+T_W = list(range(30, 1000, 60))                                   # the steps of the paper: 30, 90, ..., 990
+
+
+def draw_noisy(ax, t=270, planning="linéaire"):
+    frac = np.arange(1, 1001) / 1000
+    for name, color in (("linéaire", wbp.ROLE["data"]), ("cosinus", wbp.ROLE["model"])):
+        ax.plot(frac, AB_W[name], color=color, lw=2.2 if name == planning else 1.0,
+                alpha=1.0 if name == planning else 0.4, label=name)
+    a = float(AB_W[planning][t - 1])
+    ax.plot(t / 1000, a, "o", color="black", ms=7, zorder=5)
+    ins = ax.inset_axes([0.56, 0.42, 0.42, 0.55])
+    ins.imshow(np.clip((math.sqrt(a) * X0_W + math.sqrt(1 - a) * EPS_W + 1) / 2, 0, 1), cmap="gray", vmin=0, vmax=1)
+    ins.set_xticks([]); ins.set_yticks([])
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.03)
+    ax.set_xlabel("t / T"); ax.set_ylabel("ᾱ_t")
+    ax.legend(loc="lower left", fontsize=8, frameon=False)
+    ax.set_title(f"{planning}, pas {t} : ᾱ = {fr(a, 2)}, SNR {10 * math.log10(a / (1 - a)):+.0f} dB".replace("-", "−"),
+                 fontsize=9.5)
+
+
+wbw.explore(draw_noisy, vary="t", grid={"t": [90, 330, 570, 810]}, t=T_W, planning=["linéaire", "cosinus"])
+plt.show()'''

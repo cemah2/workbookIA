@@ -173,7 +173,8 @@ Dans tes notes : avec L, à partir de quelle colonne de la grille ne distingues-
                '"lis la fin des courbes du graphique de droite : la courbe S finit-elle le plus haut ?": "S"})\n'
                f'wb.record("B5.15c", "{P15["cos_above"]}", mistakes={{'
                '"suis les courbes C et L du graphique de droite : où se croisent-elles ?": "A", '
-               '"suis les courbes C et L du graphique de droite jusqu\'au dernier indice : où se croisent-elles ?": "B"})')),
+               '"suis les courbes C et L du graphique de droite jusqu\'au dernier indice : où se croisent-elles ?": "B"})'),
+       after=[("md", C.WIDGET_T_MD), ("code", C.WIDGET_T)]),
 
     Ex("B5.16", "🔨", 2, 30, "q_posterior_mean_variance et predict_x0_from_eps",
        "écrire la moyenne et la variance du posterior d'un pas, et l'estimation de $\\mathbf{x}_0$ à partir d'un bruit.",
