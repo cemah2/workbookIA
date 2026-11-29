@@ -1,0 +1,521 @@
+{
+"prompt": "Sherlock Holmes looked at me and th",
+"vocab": [
+"␣",
+"e",
+"t",
+"a",
+"o",
+"n",
+"h",
+"s",
+"i",
+"r",
+"d",
+"l",
+"u",
+"↵",
+"m",
+"w",
+"c",
+"y",
+"f",
+"g",
+",",
+"p",
+".",
+"b",
+"v",
+"I",
+"k",
+"“",
+"”",
+"H",
+"T",
+"’",
+"S",
+"W",
+"A",
+"-",
+"?",
+"M",
+"x",
+"B",
+"Y",
+"‘",
+"q",
+"!",
+"j",
+"C",
+"O",
+"N",
+"L",
+"E",
+"D",
+";",
+"R",
+"P",
+"—",
+"F",
+"G",
+"z",
+"_",
+"J",
+"0",
+"V",
+"K",
+"1",
+":",
+"U",
+"8",
+"£",
+"2",
+"4",
+"Q",
+"7",
+"5",
+"3",
+"6",
+"9",
+"é",
+"X",
+"&",
+"æ",
+"(",
+")",
+"Z",
+"œ",
+"½",
+"à",
+"â",
+"è"
+],
+"logits": [
+0.3332,
+9.2458,
+0.8057,
+7.9004,
+4.6565,
+1.0217,
+0.0509,
+0.5703,
+6.5078,
+5.9172,
+-1.9259,
+2.8545,
+2.4706,
+-1.4488,
+-0.0031,
+-1.2083,
+-0.6802,
+1.9106,
+-2.9546,
+-1.3038,
+-0.6547,
+-1.465,
+-0.4533,
+-0.5315,
+-1.2566,
+-2.4726,
+-1.0401,
+-4.4389,
+-2.6006,
+-4.5818,
+-5.6759,
+-1.1232,
+-6.1748,
+-4.3165,
+-1.3938,
+-1.2087,
+-2.3568,
+-3.1576,
+-2.6521,
+-5.9537,
+-4.8498,
+-6.4499,
+-2.4091,
+-3.3762,
+-2.9403,
+-4.8079,
+-3.9423,
+-6.0846,
+-4.4277,
+-1.2026,
+-6.032,
+-3.1033,
+-4.7184,
+-4.9876,
+-4.4216,
+-5.6895,
+-6.0066,
+-0.9067,
+-1.3464,
+-5.1818,
+-2.9762,
+-5.8242,
+-5.3552,
+-5.1975,
+-2.6193,
+-3.0647,
+-3.948,
+-4.597,
+-4.1592,
+-3.8291,
+-5.6554,
+-3.8277,
+-3.6118,
+-2.7629,
+-4.4092,
+-2.5815,
+-1.9975,
+-5.1133,
+-4.6241,
+-1.6143,
+-4.556,
+-4.8392,
+-5.7047,
+-5.4368,
+-4.4339,
+-4.7929,
+-4.1318,
+-5.1153
+],
+"samples": {
+"[0.2, 1, 0.5]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[0.2, 1, 0.9]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[0.2, 1, 1.0]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[0.2, 5, 0.5]": [
+"…the street of the street of the could seen the ",
+"…the could be the state of the street of the str",
+"…the street of the street of the street of the s",
+"…the could be the state of the conside of the co",
+"…the street of the street of the could seen the "
+],
+"[0.2, 5, 0.9]": [
+"…the street of the was a for the was a little th",
+"…the come the seen the conside to the had been o",
+"…the street of the sold she street of the proble",
+"…the conside and and the station.  “I have some ",
+"…the street of the should be and the some which "
+],
+"[0.2, 5, 1.0]": [
+"…the street of the was a for the was a lone and ",
+"…the come the stone the case of the consided to ",
+"…the street of the said the street of the proble",
+"…the conside and and the station.  “There the co",
+"…the street of the should be and the some were t"
+],
+"[0.2, 20, 0.5]": [
+"…the street of the street of the could seen the ",
+"…the could be the state of the street of the str",
+"…the street of the street of the street of the s",
+"…the could be the state of the conside of the co",
+"…the street of the street of the could seen the "
+],
+"[0.2, 20, 0.9]": [
+"…the street of the was a for the case of the str",
+"…the come the seen the conside to the had been o",
+"…the street of the sold she street of the proble",
+"…the conside and and the station.  “I have some ",
+"…the street of the should be and the some which "
+],
+"[0.2, 20, 1.0]": [
+"…the said the street of the the start of the str",
+"…the come the stone the was and the consider to ",
+"…the street of the solute of the strange of the ",
+"…the for the latent of the street, and the convi",
+"…the street of the should be and the some were t"
+],
+"[0.2, null, 0.5]": [
+"…the street of the street of the could seen the ",
+"…the could be the state of the street of the str",
+"…the street of the street of the street of the s",
+"…the could be the state of the conside of the co",
+"…the street of the street of the could seen the "
+],
+"[0.2, null, 0.9]": [
+"…the street of the was a for the case of the str",
+"…the come the seen the conside to the had been o",
+"…the street of the sold she street of the proble",
+"…the conside and and the station.  “I have some ",
+"…the street of the should be and the some which "
+],
+"[0.2, null, 1.0]": [
+"…the said the street of the the start of the str",
+"…the come the stone the was and the consider to ",
+"…the street of the solute of the strange of the ",
+"…the for the latent of the street, and the convi",
+"…the street of the should be and the some were t"
+],
+"[0.7, 1, 0.5]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[0.7, 1, 0.9]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[0.7, 1, 1.0]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[0.7, 5, 0.5]": [
+"…the had been the stand the had son the singular",
+"…the carriend the was the should be so the case ",
+"…the street of the matter and he seen the consid",
+"…the conside and such was the should not he made",
+"…the street of the should be from the matter the"
+],
+"[0.7, 5, 0.9]": [
+"…the had been the solute in the shall shaps. I w",
+"…the call the man of the taken the come and to b",
+"…the same in and the trather and to me which his",
+"…the consing of the were of the prosserved in hi",
+"…that the was to side would by a bright that the"
+],
+"[0.7, 5, 1.0]": [
+"…the had been the solute in the shall shap in th",
+"…the call the man of the taken the choom three w",
+"…the same in and the trather and to me which hus",
+"…the consing of the were out have streetiver tha",
+"…that the was to sidence of of a bright that the"
+],
+"[0.7, 20, 0.5]": [
+"…the had been the stand the had son the singular",
+"…the carriend the was the should be so the fathe",
+"…the street of the matter and he seen the consid",
+"…the conside and such was the should not he made",
+"…the street of the should be from the matter the"
+],
+"[0.7, 20, 0.9]": [
+"…the had been the shown the to streething the ho",
+"…the paper and to his his hands a succentily to ",
+"…the recentil a fellow.  “‘I am the be bong, you",
+"…the brown the that setter and from a could ways",
+"…that a searite proffice in in had breaused at a"
+],
+"[0.7, 20, 1.0]": [
+"…the not dess and and drecton the houses befor f",
+"…the paper and to his his harm to the tappe. I c",
+"…the recentil a fellow.  “‘I have thought I am n",
+"…the brown the time it.”  “That you waite?”  “No",
+"…that aganto the from your rown the face ame as "
+],
+"[0.7, null, 0.5]": [
+"…the had been the stand the had son the singular",
+"…the carriend the was the should be so the fathe",
+"…the street of the matter and he seen the consid",
+"…the conside and such was the should not he made",
+"…the street of the should be from the matter the"
+],
+"[0.7, null, 0.9]": [
+"…the had been the shown the to streething the ho",
+"…the paper and to his his hands a succentily to ",
+"…the recentil a fellow.  “‘I am the be bong, you",
+"…the brown the that setter and from a could ways",
+"…that a searite proffice in in had breaused at a"
+],
+"[0.7, null, 1.0]": [
+"…the not dess and and drecton the houses befor p",
+"…the paper and to his his harm to the tappe. I c",
+"…the recentil one had be distand a minished, aft",
+"…the brown the time it.”  “That you waite?”  “Ex",
+"…that aganto the from for of which from the stra"
+],
+"[1.0, 1, 0.5]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[1.0, 1, 0.9]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[1.0, 1, 1.0]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[1.0, 5, 0.5]": [
+"…the had been the solute in the mone of the was ",
+"…the call the matter to seement and when the had",
+"…the street of the mone that the seen the consid",
+"…the conside and such with the could the could b",
+"…the street in the should she could be a little "
+],
+"[1.0, 5, 0.9]": [
+"…the had been the solutt me to happer son’t satu",
+"…the paper and to his him than the crunting-seep",
+"…the same into the monge of the to alon. Ind all",
+"…the cross a mothing that then such heads. There",
+"…that his while bring.”  “And I have the sitter "
+],
+"[1.0, 5, 1.0]": [
+"…the had been the solutt me to happer son’t satu",
+"…the paper and to his hurt is a little at oven i",
+"…the same into the monge of the to alon. If thre",
+"…the cross a mothing that there.  “It was. And I",
+"…that his white bring.”  “And I haval an the sha"
+],
+"[1.0, 20, 0.5]": [
+"…the had been the solute in the shee with the ha",
+"…the fact the was a looken and the could now tha",
+"…the door head the mone that the seen the consid",
+"…the for of the waition. “I have man the bout in",
+"…the door of the conver and in her with the said"
+],
+"[1.0, 20, 0.9]": [
+"…the of an in the shown exceet in the converse p",
+"…the paper of a dessent. I would be gland speet,",
+"…the rainels, a felling the had to his broking. ",
+"…the brady one than left he such chair love, ask",
+"…that his while promble his gurle, but he painly"
+],
+"[1.0, 20, 1.0]": [
+"…the of as ratterenge, we reen saw which I conni",
+"…the papes of a reman againly. I gecip and be tr",
+"…the rade waite meash I am to wond his bid-behbo",
+"…the braugh the might cleaten, but the woptind.”",
+"…that his white pring.”  “Your comffled to the d"
+],
+"[1.0, null, 0.5]": [
+"…the had been the solute in the shee with the ha",
+"…the fact the was a looken and the could now tha",
+"…the door head the mone that the seen the consid",
+"…the for of the waition. “I have man the bout in",
+"…the door of the conver and in her with the said"
+],
+"[1.0, null, 0.9]": [
+"…the of an in the shown exceet in the converse p",
+"…the paper of a dessent. I would be gland speet,",
+"…the rainels, a felling the had to his broking. ",
+"…the brady one than left he such chair love, ask",
+"…that his while promble his gurle, but he painly"
+],
+"[1.0, null, 1.0]": [
+"…the of as lotterenge, we datter laughing-evant.",
+"…the back and stand a ruse upon the pleases; too",
+"…the douptressaties cabiture of the I have bet-r",
+"…the quest one this caminue of pucted in Prome.”",
+"…that his white bring.”  “Your you,” he never la"
+],
+"[2.0, 1, 0.5]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[2.0, 1, 0.9]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[2.0, 1, 1.0]": [
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s",
+"…the street of the street of the street of the s"
+],
+"[2.0, 5, 0.5]": [
+"…the had been the solunce. I and he more ways th",
+"…the papen and to his him than to-nigh at oven w",
+"…that she callong of the with is a minished. Hol",
+"…the clead a mattered in one which the would now",
+"…than alse of the camplence, by all-berieng at a"
+],
+"[2.0, 5, 0.9]": [
+"…the home, when or some tran a counnalyin, but I",
+"…the papeontenenessent whead.”  “Yes?’ said! I w",
+"…that sheek inted of two muntall a must.” Tis co",
+"…the cross a moth had by a largly.  “It,”’s, alw",
+"…this sure, we a cles.’  “‘Almilic,’ that I have"
+],
+"[2.0, 5, 1.0]": [
+"…the home, when or some tran a counnalyin, but I",
+"…the papeontenenessent whead.”  “Yes?’ said! I w",
+"…that sheek inted of two muntall a must.” Tis co",
+"…the cross a moth had by a largly.  “It,”’s, alw",
+"…this sure, we a cles.’  “‘Almilic,’ that I have"
+],
+"[2.0, 20, 0.5]": [
+"…the had fartesting, but I had it, for me. You f",
+"…the papenerence as a life incoat. By the little",
+"…that sincle matters. Oh my had to sure, how is ",
+"…the brough that I shalf it harm.”  “It would by",
+"…than his while brink.  “‘Mr.”  “Ou,” said to ma"
+],
+"[2.0, 20, 0.9]": [
+"…that musiely orrodfh; peche strace, myse. Dran’",
+"…the bagreenaisentureen?” sigunea. My’t sam? I p",
+"…thonoughilt uutm loce?” Titeryd hen!  Oun’y mEr",
+"…the blamp ondred?”   Apal have”.”  Stulk— Mlabb",
+"…thrist? I liet plle’vylaywifggun.””, rool. “Wha"
+],
+"[2.0, 20, 1.0]": [
+"…that musiely orrnowivou pos newarty, che-evose!",
+"…the bagreenaisentureen?” sigunea. My’t sam? I p",
+"…thonoughilt uutm loce?” Titeryd hen!  Oun’y m_c",
+"…the blamp ondred?”   Apal have”.”  Stulk— Mlabb",
+"…thrist? I liet pluaqk-royrib.”  Of.” Hathueht, "
+],
+"[2.0, null, 0.5]": [
+"…the had fartesting, but I had it, for me. You f",
+"…the papenerence as a life incoat. By the little",
+"…that sincle matters. Oh my had to sure, how is ",
+"…the brough that I shalf it harm.”  “It would by",
+"…than his while brink.  “‘Mr.”  “Ou,” said to ma"
+],
+"[2.0, null, 0.9]": [
+"…that crow wheardsounk,  “ma rewaragiryle! Fratp",
+"…the Baken your hall nexceougde apew,, so wyeeav",
+"…thonoughilt wn cerrutpied. Have sesxes?” Futs: ",
+"…the Rcal to cheiging puon or-lup., Takel! RooBb",
+"…thrist? thaat him. UIPraprovy’’lkify udai, in r"
+],
+"[2.0, null, 1.0]": [
+"…that frow yonesds gh.”” Joh demalagirple3 Pdan_",
+"…them! Franuson ham hasJuttwy?” ry Cyjerstràatty",
+"…thing vergegliec whit_. Ogenscien u; sHid&3s.àk",
+"…the KOing itwh cpuil W?s and?”R74—swerhhXL2Fr93",
+"…thummo;  blietaY“Ga52æ..’,””—__M4198y StiA macs"
+]
+}
+}

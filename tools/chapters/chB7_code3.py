@@ -336,14 +336,25 @@ else:
         equivalent_25 = total_25 * «CALIB_SPEED» / speed_25
         for name_25, (good_25, seconds_25, what_25) in steps_25.items():
             print(f"{'✅' if good_25 else '❌'} {name_25:8s} {seconds_25:6.1f} s  ({what_25})")
-        verdict("B7.25", equivalent_25 + «DOWNLOAD_S» <= «LIMIT_S» and all(g for g, _, _ in steps_25.values()),
-                f"de la copie à la prédiction servie : {fr(total_25, 0)} s ici, soit {fr(equivalent_25, 0)} s sur la "
-                f"machine de référence du chapitre (cette machine va {fr(«CALIB_SPEED» / speed_25, 2)} fois sa vitesse) ; "
-                f"avec ≈ {«DOWNLOAD_S» // 60} min pour télécharger PyTorch CPU sur une machine neuve, moins de "
-                f"{«LIMIT_S» // 60} min.",
-                f"de la copie à la prédiction servie : {fr(total_25, 0)} s ici ({fr(equivalent_25, 0)} s sur la machine de "
-                f"référence) ; attendu chaque étape réussie, en moins de {«LIMIT_S» // 60} min avec ≈ {«DOWNLOAD_S» // 60} "
-                "min de téléchargement de PyTorch CPU.")
+        print(f"De la copie à la prédiction servie : {fr(total_25, 0)} s ici, soit {fr(equivalent_25, 0)} s sur la machine "
+              f"de référence du chapitre (cette machine va {fr(«CALIB_SPEED» / speed_25, 2)} fois sa vitesse), plus "
+              f"≈ {«DOWNLOAD_S» // 60} min pour télécharger PyTorch CPU sur une machine neuve.")
+        failed_25 = [name_25 for name_25, (good_25, _, _) in steps_25.items() if not good_25]
+        if failed_25:
+            verdict("B7.25", False, "", f"étape(s) en échec : {', '.join(failed_25)} ; le chronomètre ne compte qu'une "
+                    "chaîne qui va au bout (les messages ci-dessous disent où elle casse).")
+        else:
+            slowest_25 = max(steps_25, key=lambda k: steps_25[k][1])
+            challenge_report(
+                "B7.25", "durée de git clone à la prédiction servie (machine de référence, téléchargement compris)",
+                float(equivalent_25 + «DOWNLOAD_S»), float(«LIMIT_S»), higher_is_better=False, unit="s", digits=0,
+                hints=[(slowest_25 == "tests", "tes tests prennent le plus de temps : marque les plus lents "
+                        "@pytest.mark.slow et garde l'overfitting d'un mini-batch petit (16 images, 100 pas)"),
+                       (slowest_25 == "demo", "ta démo prend le plus de temps : raccourcis l'entraînement fumée "
+                        "(configs/smoke.yaml : n_train, epochs) et mesure la latence sur moins de requêtes"),
+                       (slowest_25 == "install", "l'installation prend le plus de temps : des dépendances en trop dans "
+                        "pyproject.toml, ou torch réinstallé au lieu de l'index CPU ?")],
+                see="B7.11 (configs/smoke.yaml), B7.15 (tests rapides), B7.20 (ce que coûte chaque levier)")
         for what_25, done_25 in (("la démo", demo_25), ("les tests", tests_25)):
             if done_25 is not None and done_25.leftover:
                 print(f"❌ Ex B7.25 : {what_25} laisse un processus en vie après sa fin (un serveur jamais arrêté ?), "

@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
+from chapter_kit import (Paper, badge, check_unique_keys, fold_checks, md, paper_cells, part_cells,  # noqa: E402
                          setup_cell, write_notebook)
 
 CHAPTER = "B7"
@@ -647,7 +647,7 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B7.1 à B7.4)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "**{N_SUBS} réponses courtes à reporter**, une cellule par question. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -687,7 +687,7 @@ def header_cells(kind: str) -> list:
             rows.append(ex.table_row(part.key if i == 0 else ""))
     if kind == "exercise":
         title = "# B7 · Du notebook à la production — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
@@ -735,18 +735,30 @@ def footer_cells(kind: str) -> list:
                "4. Sais-tu calculer un PSI et lire un test KS, dire ce qu'une alerte mérite, et écrire le workflow "
                "et le Dockerfile qui rendent ton dépôt reproductible par n'importe qui ?\n\n"
                "**Pour aller plus loin** : l'article de Sculley et coll. (📄 B7.8) et le ML Test Score de Breck et "
-               "coll., cités dans la fiche. La suite : le bonus B8, l'apprentissage par renforcement moderne.")]
+               "coll., cités dans la fiche. La suite, dans l'ordre conseillé : le bonus B2 (tokenisation et embeddings), "
+               "qui ouvre la piste texte.")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B7.", "**B7.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(kind_part(part, kind), kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
-    return cells
+    return fold_checks(cells) if kind == "exercise" else cells
 
 
 def main() -> int:

@@ -53,7 +53,7 @@ import numpy as np
 import torch
 import yaml
 from wb import prod as wbp
-from wb.nbtools import StopCheck, checked, fr, refuses, run_pytest_group, same, verdict, written
+from wb.nbtools import StopCheck, challenge_report, checked, fr, refuses, run_pytest_group, same, untouched, verdict, written
 
 PROJECT = wbp.project_dir("«KIND»")             # the folder of your project
 DATA_FILE = wbp.write_subset(PROJECT / "data")  # the 2 000 + 500 images of the chapter (.npz, 7.7 MB, not for git)

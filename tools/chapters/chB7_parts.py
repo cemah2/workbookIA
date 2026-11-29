@@ -125,7 +125,10 @@ La cellule d'expérience n'affiche rien tant que tes quatre prédictions ne sont
            prediction_record("B7.12c", P12["c"], "relis le tableau : num_workers 0 contre 4, avec l'augmentation"),
            prediction_record("B7.12d", P12["d"], "relis le tableau : num_workers 0 contre 4, sans l'augmentation")]),
        after=[("code", guarded(C.EXPERIMENT_12, ["replay0_12", "replay4_12", "zero_four_12", "plain_12"],
-                               "⏳ Ex B7.12 : écris d'abord tes quatre prédictions dans la cellule précédente.")),
+                               "⏳ Ex B7.12 : écris d'abord tes quatre prédictions dans la cellule précédente.",
+                               measured={name: f"wbp.same_weights(*(RUNS_12[k_12] for k_12 in PAIRS_12[{letter!r}]))"
+                                         for name, letter in (("replay0_12", "a"), ("replay4_12", "b"),
+                                                              ("zero_four_12", "c"), ("plain_12", "d"))})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? D'où chaque worker tient-il "
                      "son générateur, et pourquoi la graine du `DataLoader` suffit-elle à le rejouer ? Que faudrait-il "
                      "pour qu'un run à 0 worker et un run à 4 workers tirent les mêmes retournements ? Que ferait "

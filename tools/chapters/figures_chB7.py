@@ -33,6 +33,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
@@ -226,10 +227,10 @@ def anki_latency() -> None:
     n = 3000
     t = np.exp(rng.normal(np.log(20.0), 0.12, n))
     slow = rng.random(n) < 0.06
-    t[slow] *= 4.0
+    t[slow] *= 3.5
     mean, p50, p95 = t.mean(), np.percentile(t, 50), np.percentile(t, 95)
     fig, ax = plt.subplots(figsize=(7.6, 3.1))
-    ax.hist(t, bins=np.arange(10, 110, 1.0), color=C[0], alpha=0.75)
+    ax.hist(t, bins=np.arange(10, 100, 2.0), color=C[0], alpha=0.75)
     top = 1.25 * ax.get_ylim()[1]
     ax.set_ylim(0, top)
     for v, lab in [(p50, "A"), (p95, "B"), (mean, "C")]:
@@ -250,12 +251,13 @@ def anki_drift() -> None:
     ax.plot(weeks, psi, "o-", color=C[0], lw=2)
     for y, lab in [(0.1, "0,1"), (0.25, "0,25")]:
         ax.axhline(y, color=MUTED, ls=":", lw=1.4)
-        ax.text(8.35, y, lab, va="center", fontsize=9, color=MUTED)
+        ax.text(8.65, y + 0.008, lab, ha="right", va="bottom", fontsize=9, color=MUTED)
     ax.set_xticks(weeks)
     ax.set_xlim(0.6, 8.7)
     ax.set_ylim(0, 0.4)
     ax.set_xlabel("semaine de production")
     ax.set_ylabel("PSI de la luminosité")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: french(v, 2)))
     ax.spines[["top", "right"]].set_visible(False)
     save(fig, "anki_derive.png")
 

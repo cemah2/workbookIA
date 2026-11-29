@@ -250,7 +250,7 @@ a) Le `state_dict` du modèle (A) en fait partie ; pour B, C et D, demande-toi s
 
 <details><summary>Indice 1</summary>
 
-Relis, au ch. 15, « Au-delà du livre : sauvegarder un modèle et ses versions » et ses trois règles.
+Relis, au ch. 15, la section « 15.15 · Sauvegarder un modèle et ses versions » et ses trois règles.
 
 </details>
 <details><summary>Indice 2</summary>

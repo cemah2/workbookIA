@@ -8,7 +8,9 @@ of 📈 B7.22 and the speed constant of 🏆 B7.25 come from tools/chapters/hist
 
 from __future__ import annotations
 
+import json
 from itertools import combinations
+from pathlib import Path
 
 from chapter_kit import Ex, Part, guarded
 
@@ -24,6 +26,68 @@ def fill(text: str, values: dict) -> str:
     if "«" in text:
         raise ValueError(f"unfilled placeholder in {text[text.index('«'):text.index('«') + 30]!r}")
     return text
+
+
+_GRID_FILE = Path(__file__).resolve().parents[2] / "data" / "precomputed" / "chB7" / "latence_grille.json"
+
+WIDGET_20 = r"""# 🎛️ Provided manipulation: batch size and threads for the VGG of the MP5, called directly (no HTTP). Precomputed
+# once on the machine that generated the chapter («CORES» cores, «CALLS» timed calls per setting, after «WARMUP» calls
+# at blank: data/precomputed/chB7/latence_grille.json); nothing is measured here
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
+
+import wb.widgets as wbw
+
+GRID_W = «GRID»
+BATCHES_W, THREADS_W = «BATCHES», «THREADS»          # lists: a tuple of 3 numbers would be read as a range
+
+
+def draw_latency(ax, batch=32, threads=1):
+    color = {1: wb.plot.CATEGORICAL[0], 2: wb.plot.CATEGORICAL[1], 4: wb.plot.CATEGORICAL[3]}[threads]
+    for t_w in THREADS_W:
+        if t_w != threads:
+            ax.plot(BATCHES_W, [GRID_W[f"{b_w},{t_w}"]["p95_ms"] for b_w in BATCHES_W], "-", color=wb.plot.TEXT_MUTED,
+                    lw=1, alpha=0.45, label=f"p95, {t_w} thread{'s' if t_w > 1 else ''}")
+    ax.plot(BATCHES_W, [GRID_W[f"{b_w},{threads}"]["p95_ms"] for b_w in BATCHES_W], "-", color=color, lw=2.2,
+            label=f"p95, {threads} thread{'s' if threads > 1 else ''}")
+    ax.plot(BATCHES_W, [GRID_W[f"{b_w},{threads}"]["p50_ms"] for b_w in BATCHES_W], ":", color=color, lw=1.6,
+            label="p50, même réglage")
+    cell_w = GRID_W[f"{batch},{threads}"]
+    ax.plot([batch], [cell_w["p95_ms"]], "o", color=color, ms=8)
+    ax.set_xscale("log", base=2)
+    ax.set_yscale("log")
+    ax.set_xticks(BATCHES_W, [str(b_w) for b_w in BATCHES_W])
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: fr(v, 1 if v < 10 else 0)))
+    ax.yaxis.set_minor_formatter(mticker.NullFormatter())
+    ax.set_xlabel("taille du batch")
+    ax.set_ylabel("latence d'un appel (ms)")
+    ax.set_title(f"batch {batch} : p95 {fr(cell_w['p95_ms'], 2)} ms, {fr(cell_w['images_per_s'], 0)} images/s", fontsize=9)
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
+
+
+wbw.explore(draw_latency, batch=BATCHES_W, threads=THREADS_W, vary="threads", sharey=True)
+plt.show()"""
+
+
+def latency_widget_cells() -> list:
+    """The manipulation « taille de batch et threads » after the experiment of B7.20 (precomputed grid)."""
+    if not _GRID_FILE.exists():
+        raise FileNotFoundError(f"{_GRID_FILE}: run python tools/chapters/precompute_chB7.py first")
+    record = json.loads(_GRID_FILE.read_text(encoding="utf-8"))
+    grid = "{\n" + "".join(f"    {k!r}: {v!r},\n" for k, v in record["grid"].items()) + "}"
+    code = fill(WIDGET_20, {"CORES": record["cores"], "CALLS": record["calls"], "WARMUP": record["warmup"],
+                            "GRID": grid, "BATCHES": list(record["batches"]), "THREADS": list(record["threads"])})
+    return [("md", "#### 🎛️ Manipulation · taille de batch et threads, sur la machine de génération du chapitre\n\n"
+                   "Ton expérience a mesuré quelques réglages sur **ta** machine ; la manipulation suivante en montre "
+                   "vingt et un, mesurés une fois sur la machine qui a généré le chapitre (deux cœurs), avec le VGG du "
+                   "MP5 appelé directement. Fais glisser `batch` et `threads` : la courbe en couleur est le p95 du réglage "
+                   "choisi, le point le batch choisi, le titre son débit. Sans curseurs, la grille montre les trois "
+                   "nombres de threads au batch 32."),
+            ("code", code),
+            ("md", "Dans tes notes : pour un service qui reçoit une image à la fois, avec l'objectif « 95 % des requêtes "
+                   "en moins de 1 ms », quel réglage choisis-tu, et pour un traitement de nuit de 100 000 images ? Que "
+                   "deviennent p95 et débit à 4 threads sur une machine de 2 cœurs, et pourquoi ? Pourquoi le débit "
+                   "monte-t-il avec le batch alors que chaque appel est plus long ?")]
 
 
 def fr_num(x: float, digits: int) -> str:
@@ -129,7 +193,11 @@ Ce sont des **rapports** de durées mesurées sur la même machine : ils dépend
                           prediction=True)]),
        after=[("code", guarded(fill(C2.EXPERIMENT_19, {"DIRECT_P50": fr_num(L19["direct_p50_default"], 2)}),
                                ["http_19", "batch_19"],
-                               "⏳ Ex B7.19 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B7.19 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"http_19": ("float(ratio_a_19)", "lambda v: category_19('a', v)",
+                                                     "label=\"rapport mesuré ici\", digits=1"),
+                                         "batch_19": ("float(ratio_b_19)", "lambda v: category_19('b', v)",
+                                                      "label=\"rapport mesuré ici\", digits=1")})),
               ("code", guarded(C2.EXPERIMENT_19_OWN, ["http_19", "batch_19"],
                                "⏳ Ex B7.19 : la mesure de ton API vient après tes prédictions.")),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Où passe le temps d'une "
@@ -153,7 +221,7 @@ La cellule de vérification essaie chaque fonction sur un petit cas (une fonctio
 
 Dans tes notes : quels leviers accélèrent vraiment ici, lesquels ne changent rien, lesquels **ralentissent**, et pourquoi (pense au processeur, à ce qu'il sait calculer en 16 bits, et à la part des paramètres que la quantification dynamique touche, ✏️ B7.1 j) ? Les décisions changent-elles, et sur combien d'images sur 1 000 ? Lequel de ces leviers mettrais-tu en production pour un service qui reçoit une image à la fois, et lequel pour une prédiction par batches de nuit ? Que retiens-tu de l'écart entre deux exécutions de la même ligne ?""",
        todo=C2.TODO_20, check=C2.CHECK_20, solution=C2.SOLUTION_20 + "\n\n\n" + C2.CHECK_20,
-       after=[("code", C2.EXPERIMENT_20)]),
+       after=[("code", C2.EXPERIMENT_20)] + latency_widget_cells()),
 
     Ex("B7.21", "📦", 2, 25, "Exporter avec torch.export et vérifier l'équivalence numérique (ONNX en option)",
        "exporter le modèle servi en un graphe qui se recharge sans ton code, et vérifier qu'il calcule la même chose.",
