@@ -935,7 +935,8 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
     - ``hints``: texts, or ``(condition, text)`` pairs printed when the condition (a bool or a callable) holds;
     - ``see``: the exercises that showed the way out (« 21.23, 21.26 »).
 
-    Returns True when the target is reached. Percentages: give shares in 0 … 1 with ``unit="%"``.
+    Returns True when the target is reached. Percentages: give shares in 0 … 1 with ``unit="%"`` (the gap is then
+    written in points: « écart 2,6 points »).
     """
     measured_f, target_f = float(measured), float(target)
     ok = measured_f >= target_f if higher_is_better else measured_f <= target_f
@@ -944,7 +945,12 @@ def challenge_report(ex_id: str, criterion: str, measured, target, *, higher_is_
     if ok:
         said(ex_id, "correct", f"✅ Ex {ex_id} : {criterion} {shown} {sign} {goal} : objectif atteint.")
         return True
-    gap = _shown_value(abs(target_f - measured_f), digits, unit)
+    if unit == "%":                              # VR V7: a gap between two percentages is in points, not in %
+        pts = 100 * abs(target_f - measured_f)
+        text = (f"{pts:.2f}".rstrip("0").rstrip(".") or "0").replace(".", ",")
+        gap = f"{text} point{'s' if pts >= 2 else ''}"
+    else:
+        gap = _shown_value(abs(target_f - measured_f), digits, unit)
     said(ex_id, "wrong", f"❌ Ex {ex_id} : {criterion} {shown}, objectif {sign} {goal} (écart {gap}). Bilan :")
     lines = []
     lacks_capacity = False                       # VR V6: then no layer is « the one to shrink »

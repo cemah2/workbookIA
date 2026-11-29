@@ -812,7 +812,7 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
     text = out(capsys)
     assert ok is False
     lines = text.splitlines()
-    assert lines[0] == "❌ Ex 21.32 : accuracy de validation 87,4 %, objectif ≥ 90 % (écart 2,6 %). Bilan :"
+    assert lines[0] == "❌ Ex 21.32 : accuracy de validation 87,4 %, objectif ≥ 90 % (écart 2,6 points). Bilan :"
     assert "train / validation : 99 % / 87,4 % : le modèle apprend par cœur" in text
     assert "99 % dans « fc1 » (1 180 160 sur 1 186 394)" in text
     assert "38,0 s / epoch : tu n'as droit qu'à 4 epoch(s) dans le budget de 3 min" in text
@@ -837,6 +837,7 @@ def test_challenge_report_diagnoses_a_failed_challenge(capsys, monkeypatch):
                      params={"3 Conv2d": 4_640, "7 Linear": 778})
     text = out(capsys)
     assert "il n'apprend pas assez" in text and "ne réduis aucune couche" in text
+    assert "(écart 47,52 points)" in text                                # VR V7: a gap of percentages is in points
     assert "plus étroite" not in text and "pooling moyen global" not in text
 
 

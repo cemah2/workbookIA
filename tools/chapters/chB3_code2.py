@@ -978,10 +978,12 @@ else:
                   f"{fr(bytes_27['MATH'][i] / 2**20, 2) + ' Mio':>13} {fr(bytes_27['FLASH'][i] / 2**20, 2) + ' Mio':>14}")
         slopes_27 = {name: np.polyfit(np.log(LENGTHS_27[3:]), np.log(t[3:]), 1)[0] for name, t in times_27.items()}
         print("\npente du temps en log-log, de 512 à 2 048 tokens :", {n: fr(s, 2) for n, s in slopes_27.items()})
-        verdict("B3.27", 1.5 <= slopes_27["MATH"] <= 2.5,
-                f"noyau MATH : le temps croît comme T^{fr(slopes_27['MATH'], 1)} au-delà de 512 tokens (quadratique).",
-                f"noyau MATH : pente {fr(slopes_27['MATH'], 2)} au-delà de 512 tokens, loin de 2 : la machine est-elle "
-                "chargée ? Relance la cellule.")
+        # 1.5 to 3: at 2,048 tokens the 64 MiB matrix leaves the CPU caches and MATH often gets steeper than 2
+        verdict("B3.27", 1.5 <= slopes_27["MATH"] <= 3.0,
+                f"noyau MATH : le temps croît comme T^{fr(slopes_27['MATH'], 1)} au-delà de 512 tokens (au moins "
+                "quadratique : au-dessus de 2, la matrice ne tient plus dans les caches du processeur).",
+                f"noyau MATH : pente {fr(slopes_27['MATH'], 2)} au-delà de 512 tokens, hors de la fourchette 1,5 à 3 : "
+                "la machine est-elle chargée ? Relance la cellule.")
         verdict("B3.27", abs(bytes_27["MATH"][-1] / weights_bytes_27(LENGTHS_27[-1]) - 1) < 0.1
                 and bytes_27["FLASH"][-1] < 0.1 * weights_bytes_27(LENGTHS_27[-1]),
                 "mémoire à 2 048 tokens : le noyau MATH alloue la matrice des poids (ta formule), le noyau FLASH beaucoup "
