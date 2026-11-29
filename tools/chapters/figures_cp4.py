@@ -1,7 +1,16 @@
 #!/usr/bin/env python
-"""Draw the figure of the mock exam of part IV (question CP4.8), used by Claude.
+"""Draw the figures of the mock exam of part IV (questions CP4.8 and CP4.15), used by Claude.
 
-    python tools/chapters/figures_cp4.py
+    python tools/chapters/figures_cp4.py            # all the figures (CP4.8 trains four MLP on MNIST)
+    python tools/chapters/figures_cp4.py --only 15  # only the two figures of CP4.15 (a few seconds, no download)
+
+CP4.15 (« dessine la courbe de loss », then a histogram of gradients by layer):
+- cp4_15_allures.png: five schematic training-loss curves P to T, drawn from formulas (a step decay of the learning
+  rate at epoch 20, a network that never leaves ln 10, a learning rate above the stability limit that diverges, a long
+  plateau then a fall, a healthy decrease); the question matches three scenarios to three of them;
+- cp4_15_gradients.png: the weight gradients of each layer of a real MLP 64-(6 x 64 sigmoid)-10 (PyTorch's default
+  initialization, torch.manual_seed(415)), one histogram per layer on the same axis, for one mini-batch of 256
+  sklearn digits: the gradient vanishes towards the input.
 
 Writes checkpoints/partie_4/figures/cp4_8_courbes.png: four real trainings of a MLP 784-256-10
 (ReLU, PyTorch, CPU, torch.manual_seed(48)) on MNIST, 30 epochs, mini-batches of 64, training loss
@@ -24,7 +33,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
+from matplotlib.ticker import FuncFormatter, MaxNLocator, ScalarFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -112,9 +121,73 @@ def fig_curves():
     return curves
 
 
+def fig_allures():
+    """CP4.15 a-c: five schematic training-loss curves, P to T."""
+    rng = np.random.default_rng(415)
+    t = np.arange(0, 41)
+    noise = lambda s: rng.normal(0, s, t.size)  # noqa: E731
+    p = np.where(t < 20, 0.62 + 1.68 * np.exp(-t / 3.5), 0.18 + 0.44 * np.exp(-(t - 20) / 1.2)) + noise(0.025)
+    q = np.full(t.size, np.log(10)) + noise(0.006)
+    r = 2.0 + 0.25 * np.exp(t / 3.0) * np.sin(2.6 * t) ** 2 + 0.02 * t ** 2
+    r[t > 14] = np.nan
+    s = 2.30 - 2.0 / (1 + np.exp(-(t - 19) / 1.6)) + noise(0.015)
+    u = 0.25 + 2.05 * np.exp(-t / 7.0) + noise(0.02)
+    curves = {"P": p, "Q": q, "R": r, "S": s, "T": u}
+    fig, axes = plt.subplots(1, 5, figsize=(15, 3.3), sharey=True)
+    for ax, (name, y) in zip(axes, curves.items()):
+        ax.plot(t, np.clip(y, 0, 3.4), color=C[1], lw=2)
+        if name == "R":
+            ax.annotate("nan", xy=(14, 3.35), xytext=(19, 3.0), color=C[3], arrowprops={"arrowstyle": "->", "color": C[3]})
+        ax.set(title=f"Allure {name}", xlabel="epoch", xlim=(0, 40), ylim=(0, 3.5))
+        ax.axhline(np.log(10), color="0.6", lw=0.8, ls=":")
+        ax.grid(True, alpha=0.45)
+    axes[0].set_ylabel("loss d'entraînement")
+    axes[0].text(1, np.log(10) + 0.08, "ln 10", color="0.45", fontsize=9)
+    fig.suptitle("Question CP4.15 : cinq allures de la loss d'entraînement (10 classes équilibrées)", y=1.03)
+    fig.tight_layout()
+    save(fig, "cp4_15_allures.png")
+
+
+def fig_gradients():
+    """CP4.15 d-e: histograms of the weight gradients of each layer of a deep sigmoid MLP, at initialization."""
+    import torch
+    import torch.nn as nn
+    from sklearn.datasets import load_digits
+    torch.set_num_threads(2)
+    digits = load_digits()
+    X = torch.tensor(digits.data[:256] / 16.0, dtype=torch.float32)
+    y = torch.tensor(digits.target[:256])
+    torch.manual_seed(415)
+    layers, width = [], 64
+    for k in range(6):
+        layers += [nn.Linear(64 if k == 0 else width, width), nn.Sigmoid()]
+    model = nn.Sequential(*layers, nn.Linear(width, 10))
+    nn.CrossEntropyLoss()(model(X), y).backward()
+    grads = [m.weight.grad.flatten().numpy() for m in model if isinstance(m, nn.Linear)][:6]
+    lim = float(np.quantile(np.abs(grads[-1]), 0.995))
+    fig, axes = plt.subplots(1, 6, figsize=(15, 2.9), sharex=True)
+    bins = np.linspace(-lim, lim, 41)
+    for k, (ax, g) in enumerate(zip(axes, grads), start=1):
+        ax.hist(np.clip(g, -lim, lim), bins=bins, color=C[0], alpha=0.85)
+        ax.set(title=f"couche {k}", yticks=[])
+        ax.xaxis.set_major_locator(MaxNLocator(3, symmetric=True))
+        ax.grid(True, axis="x", alpha=0.4)
+    axes[0].set_xlabel("gradient d'un poids")
+    fig.suptitle("Question CP4.15 : les gradients des poids des six couches cachées, au premier mini-batch "
+                 "(couche 1 = la plus proche de l'entrée)", y=1.04)
+    fig.tight_layout()
+    save(fig, "cp4_15_gradients.png")
+    return [float(np.std(g)) for g in grads]
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_allures()
+    stds = fig_gradients()
+    print("  CP4.15 gradient std per layer:", ", ".join(f"{s:.2e}" for s in stds))
+    if "--only" in sys.argv:
+        return 0
     for k, (tr, va) in enumerate(fig_curves(), start=1):
         print(f"  panel {k}: train {np.round(tr[[0, 4, 9, 19, 29]], 3).tolist()} · val {np.round(va[[0, 4, 9, 19, 29]], 3).tolist()}"
               f" · best val epoch {int(np.argmin(va)) + 1} ({va.min():.3f})")

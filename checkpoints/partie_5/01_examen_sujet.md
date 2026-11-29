@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durée** | 119 minutes (2 h au plus), d'une traite |
+| **Durée** | 120 minutes (2 h au plus), d'une traite |
 | **Note** | sur 20 points ; 2 points (10 %) portent sur les parties III et IV (CP5.10) |
 | **Chapitres** | 21 à 24 (réseaux convolutifs, réseaux récurrents, PyTorch en pratique 1 et 2), plus les chapitres 15 et 18 |
 | **Ta copie** | `04_mes_reponses.md` (ou une feuille de papier) ; les deux questions de code se font dans `02_examen_notebook.ipynb`, partie A |
@@ -19,9 +19,9 @@
 
 | Question | Type | Sujet | Points | ⏱️ |
 |---|---|---|---|---|
-| CP5.1 | 🔮 | Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter | 2 | 10 min |
-| CP5.2 | ✏️ | Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 | 2,5 | 15 min |
-| CP5.3 | ✏️ | Un pas de LSTM à la main | 2 | 10 min |
+| CP5.1 | 🔮 | Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter | 1,5 | 8 min |
+| CP5.2 | ✏️ | Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 | 2 | 15 min |
+| CP5.3 | ✏️ | Un pas de LSTM à la main | 2 | 9 min |
 | CP5.4 | 🐛 | Formes et `batch_first` : quatre bugs de CNN et de RNN (sur papier) | 2 | 10 min |
 | CP5.5 | 🔨 | Écrire `rnn_forward` à partir d'une cellule fournie (notebook, NumPy) | 1,5 | 10 min |
 | CP5.6 | 🔨 | Entraîner avec early stopping et garder le meilleur modèle (notebook, PyTorch) | 2 | 20 min |
@@ -33,13 +33,14 @@
 | CP5.12 | ∂ | Rétropropager dans une convolution 1D | 1 | 7 min |
 | CP5.13 | 💼 | `model.eval()` et `torch.inference_mode()` : à quoi servent-ils ? | 0,5 | 4 min |
 | CP5.14 | ⚖️ | « Le modèle B gagne 0,8 point » sur une seule graine : que peut-on écrire au client ? | 0,5 | 4 min |
-| | | **Total** | **20** | **119 min** |
+| CP5.15 | 📈 | Lire quatre images : un noyau, des cartes d'activation, une sortie de générateur, une attaque | 1 | 4 min |
+| | | **Total** | **20** | **120 min** |
 
 ---
 
-### CP5.1 — Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter 🔮 ★ ⏱️ 10 min · 2 points
+### CP5.1 — Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter 🔮 ★ ⏱️ 8 min · 1,5 point
 
-**Sans rien exécuter**, donne pour chaque extrait la forme du tenseur obtenu, ou « erreur » si l'extrait lève une erreur (0,25 point chacun ; les imports `torch` et `torch.nn as nn` sont omis).
+**Sans rien exécuter**, donne pour chaque extrait la forme du tenseur obtenu, ou « erreur » si l'extrait lève une erreur (0,2 point chacun ; les imports `torch` et `torch.nn as nn` sont omis).
 
 a) `nn.Conv2d(3, 16, kernel_size=5)(torch.zeros(8, 3, 32, 32)).shape`
 b) `nn.Conv2d(3, 16, kernel_size=3, padding=1)(torch.zeros(8, 32, 32, 3)).shape`
@@ -47,9 +48,9 @@ c) `nn.MaxPool2d(2)(torch.zeros(1, 4, 7, 7)).shape`
 d) `nn.LSTM(10, 20, num_layers=2)(torch.zeros(4, 7, 10))[1][0].shape`
 e) `nn.GRU(10, 20, batch_first=True, bidirectional=True)(torch.zeros(4, 7, 10))[0].shape`
 f) `nn.Linear(16, 5)(torch.zeros(2, 3, 16)).shape`
-g) Pour chaque extrait qui lève une erreur : pourquoi, et la correction en une ligne (avec la forme qu'on obtient alors). Pour d) : que représentent les trois nombres de la forme ? **[0,5]**
+g) Pour chaque extrait qui lève une erreur : pourquoi, et la correction en une ligne (avec la forme qu'on obtient alors). Pour d) : que représentent les trois nombres de la forme ? **[0,3]**
 
-### CP5.2 — Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 ✏️ ★★ ⏱️ 15 min · 2,5 points
+### CP5.2 — Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 ✏️ ★★ ⏱️ 15 min · 2 points
 
 Un CNN reçoit **une** image CIFAR-10, un tenseur `(1, 3, 32, 32)` :
 
@@ -64,12 +65,12 @@ model = nn.Sequential(
 a) La forme de la sortie du bloc A. **[0,2]**
 b) La forme de la sortie du bloc B. **[0,2]**
 c) La forme de la sortie de la convolution C (après sa ReLU). **[0,2]**
-d) Le nombre de paramètres des quatre couches qui en ont, dans l'ordre, puis le total (une liste de cinq nombres). **[0,6]**
-e) Le nombre de multiplications-additions (MAC) de la convolution C pour cette image, sans compter les biais. **[0,4]**
-f) Le champ récepteur, en pixels de l'image, d'une valeur de la sortie de la convolution C (le côté du carré d'entrée dont elle dépend ; ignore les bords). **[0,6]**
-g) Pourquoi `AdaptiveAvgPool2d(1)` plutôt que `Flatten()` directement après la convolution C ? Donne le nombre de paramètres de la couche dense dans ce second cas, et une autre conséquence. **[0,3]**
+d) Le nombre de paramètres des quatre couches qui en ont, dans l'ordre, puis le total (une liste de cinq nombres). **[0,4]**
+e) Le nombre de multiplications-additions (MAC) de la convolution C pour cette image, sans compter les biais. **[0,3]**
+f) Le champ récepteur, en pixels de l'image, d'une valeur de la sortie de la convolution C (le côté du carré d'entrée dont elle dépend ; ignore les bords). **[0,5]**
+g) Pourquoi `AdaptiveAvgPool2d(1)` plutôt que `Flatten()` directement après la convolution C ? Donne le nombre de paramètres de la couche dense dans ce second cas, et une autre conséquence. **[0,2]**
 
-### CP5.3 — Un pas de LSTM à la main ✏️ ★ ⏱️ 10 min · 2 points
+### CP5.3 — Un pas de LSTM à la main ✏️ ★ ⏱️ 9 min · 2 points
 
 Un LSTM à une entrée et un seul neurone (`hidden_size = 1`), dans l'ordre des portes de PyTorch : entrée $i$, oubli $f$, proposition $g$, sortie $o$. Ses poids d'entrée valent $(0{,}5 ;\ 1 ;\ 0{,}25 ;\ -0{,}5)$ et ses biais (déjà additionnés) $(-1 ;\ 0 ;\ 0 ;\ 1)$, dans cet ordre ; l'état de départ est $h_0 = 0$ (ses poids récurrents ne servent donc pas ici) et la cellule de départ $c_0 = 0{,}5$. Il reçoit $x_1 = 2$.
 
@@ -192,3 +193,15 @@ Le recruteur : « Dans votre code d'évaluation, vous écrivez `model.eval()` pu
 ### CP5.14 — « Le modèle B gagne 0,8 point » sur une seule graine : que peut-on écrire au client ? ⚖️ ★★ ⏱️ 4 min · 0,5 point
 
 Ton équipe livre à un hôpital un classifieur de radiographies. Un collègue a entraîné une fois l'architecture A et une fois l'architecture B, et veut écrire dans le rapport : « B est meilleur que A : 91,3 % d'accuracy de test contre 90,5 % ». En trois ou quatre phrases : pourquoi cette phrase n'est pas encore justifiée, ce qu'il faudrait faire (ou écrire) à la place, et pourquoi c'est une question d'honnêteté envers le client, pas seulement de méthode. **[0,5]**
+
+### CP5.15 — Lire quatre images : un noyau, des cartes d'activation, une sortie de générateur, une attaque 📈 ★ ⏱️ 4 min · 1 point
+
+La figure (`figures/cp5_15_images.png`) montre quatre images : ① les neuf poids d'un noyau 3 × 3 (rouge positif, bleu négatif) ; ② les huit cartes d'activation, après la ReLU, d'une couche de convolution qui reçoit un chiffre manuscrit ; ③ la sortie d'un générateur à convolutions transposées quand on lui donne une entrée uniforme ; ④ un chiffre, une perturbation, et le même chiffre perturbé, avec la classe que prédit le modèle et sa probabilité.
+
+![Quatre images numérotées de ① à ④ : un noyau 3 × 3 et ses poids, huit cartes d'activation dont cinq toutes noires, une image en damier, un chiffre avant et après une perturbation](figures/cp5_15_images.png)
+
+Pour chaque image, donne la lettre de la lecture la plus juste (une lettre par image, 0,25 point chacune ; quatre lectures ne servent pas) :
+(A) un détecteur de bords verticaux · (B) un détecteur de bords horizontaux · (C) un flou, une moyenne locale · (D) des filtres morts : leur somme pondérée reste négative partout, la ReLU éteint toute la carte · (E) l'artefact en damier d'une convolution transposée dont le noyau ne se divise pas par le stride · (F) un exemple adversarial : une perturbation de la taille du signe du gradient, presque invisible, qui change la prédiction · (G) une image mal normalisée, aux pixels hors de [0, 1] · (H) du bruit gaussien ajouté pour l'augmentation de données.
+
+a) L'image ①. b) L'image ②. c) L'image ③. d) L'image ④.
+

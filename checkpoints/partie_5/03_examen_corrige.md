@@ -13,9 +13,9 @@
 
 ---
 
-## CP5.1 — Forme de sortie ou erreur ? 🔮 · 2 points
+## CP5.1 — Forme de sortie ou erreur ? 🔮 · 1,5 point
 
-a) à f) : 0,25 point chacune.
+a) à f) : 0,2 point chacune.
 
 a) **(8, 16, 28, 28)** : sans padding, un noyau 5 × 5 tient dans $32 - 5 + 1 = 28$ positions par dimension ; 16 filtres, 16 canaux de sortie ; le batch de 8 ne bouge pas.
 b) **Erreur** (`RuntimeError` : « expected input[8, 32, 32, 3] to have 3 channels, but got 32 channels instead ») : PyTorch lit l'axe 1 comme celui des canaux, et l'image est rangée « canaux en dernier » (NHWC).
@@ -23,20 +23,20 @@ c) **(1, 4, 3, 3)** : `MaxPool2d(2)` a un stride de 2 et arrondit vers le bas, $
 d) **(2, 7, 20)** : sans `batch_first`, l'entrée `(4, 7, 10)` se lit (temps = 4, batch = 7, features = 10). `[1]` est le couple `(h_n, c_n)`, et `h_n` a la forme `(num_layers, batch, hidden)`.
 e) **(4, 7, 40)** : avec `batch_first=True`, la sortie est `(batch, temps, 2 × hidden)` : chaque pas concatène l'état du sens direct et celui du sens inverse.
 f) **(2, 3, 5)** : `nn.Linear` agit sur le dernier axe et garde tous les autres.
-g) **[0,5]** Seul b) lève une erreur (0,1) : l'image est en `(N, H, W, C)` et la couche attend `(N, C, H, W)` (0,15) ; la correction : `x.permute(0, 3, 1, 2)` (ou `torch.zeros(8, 3, 32, 32)`), qui donne **(8, 16, 32, 32)**, car `padding=1` garde la taille avec un noyau 3 × 3 (0,1). En d) : 2 couches empilées, 7 séquences dans le batch, 20 neurones d'état (0,15).
+g) **[0,3]** Seul b) lève une erreur (0,05) : l'image est en `(N, H, W, C)` et la couche attend `(N, C, H, W)` (0,1) ; la correction : `x.permute(0, 3, 1, 2)` (ou `torch.zeros(8, 3, 32, 32)`), qui donne **(8, 16, 32, 32)**, car `padding=1` garde la taille avec un noyau 3 × 3 (0,05). En d) : 2 couches empilées, 7 séquences dans le batch, 20 neurones d'état (0,1).
 
 **Erreurs fréquentes** : n − k au lieu de n − k + 1 (27 en a) ; croire que b) passe, en lisant la forme comme une image NHWC à la manière de Keras ; arrondir 3,5 vers le haut en c) ; prendre l'axe 0 pour le batch en d) sans `batch_first`, ou confondre `out` et `h_n` ; oublier le facteur 2 du bidirectionnel en e) ; croire que `nn.Linear` exige une entrée à deux axes en f).
 **Remédiation** : 21.3, 21.20, 21.24, 22.22, 24.4, 23.Q6.
 
-## CP5.2 — Formes, paramètres et champ récepteur d'un petit CNN ✏️ · 2,5 points
+## CP5.2 — Formes, paramètres et champ récepteur d'un petit CNN ✏️ · 2 points
 
 a) **[0,2]** `padding=1` avec un noyau 3 × 3 garde 32 × 32, puis le pooling divise par 2 : **(1, 16, 16, 16)**.
 b) **[0,2]** De même : **(1, 32, 8, 8)**.
 c) **[0,2]** $\lfloor (8 + 2 \times 1 - 3) / 2 \rfloor + 1 = 4$ : **(1, 64, 4, 4)**.
-d) **[0,6]** Une convolution a $C_{\text{out}} \times C_{\text{in}} \times k \times k$ poids et $C_{\text{out}}$ biais : $16 \times 3 \times 9 + 16 = 448$ ; $32 \times 16 \times 9 + 32 = 4\,640$ ; $64 \times 32 \times 9 + 64 = 18\,496$ ; la couche dense, $64 \times 10 + 10 = 650$ : **[448 ; 4 640 ; 18 496 ; 650 ; 24 234]** (0,15 par couche ; le total compris dans la dernière).
-e) **[0,4]** Une MAC par poids et par position de sortie : $64 \times (4 \times 4) \times (32 \times 3 \times 3) = 1\,024 \times 288 =$ **294 912**. Sans le stride de 2, la carte ferait 8 × 8 et coûterait 4 fois plus.
-f) **[0,6]** Chaque couche ajoute $(k - 1) \times j$ pixels, où $j$, l'écart entre deux positions voisines mesuré en pixels de l'image, est le produit des strides **précédents** : conv A, $+2 \times 1$ (3) ; pool A, $+1 \times 1$ (4) ; conv B, $+2 \times 2$ (8) ; pool B, $+1 \times 2$ (10) ; conv C, $+2 \times 4$ : **18 pixels** (0,3 pour la règle, 0,3 pour la valeur). Le stride de la convolution C n'agrandit pas son propre champ, seulement celui des couches suivantes.
-g) **[0,3]** Après `Flatten()`, la couche dense recevrait $64 \times 4 \times 4 = 1\,024$ valeurs : $1\,024 \times 10 + 10 = 10\,250$ paramètres au lieu de 650 (0,15). Autre conséquence, au choix (0,15) : le réseau n'accepterait plus que des images 32 × 32 (la moyenne globale accepte n'importe quelle taille) ; la tête saurait **où** est chaque motif, alors qu'une classe d'objet n'en dépend presque pas (la moyenne donne une invariance à la position) ; plus de paramètres, plus de risque d'overfitting.
+d) **[0,4]** Une convolution a $C_{\text{out}} \times C_{\text{in}} \times k \times k$ poids et $C_{\text{out}}$ biais : $16 \times 3 \times 9 + 16 = 448$ ; $32 \times 16 \times 9 + 32 = 4\,640$ ; $64 \times 32 \times 9 + 64 = 18\,496$ ; la couche dense, $64 \times 10 + 10 = 650$ : **[448 ; 4 640 ; 18 496 ; 650 ; 24 234]** (0,1 par couche ; le total compris dans la dernière).
+e) **[0,3]** Une MAC par poids et par position de sortie : $64 \times (4 \times 4) \times (32 \times 3 \times 3) = 1\,024 \times 288 =$ **294 912**. Sans le stride de 2, la carte ferait 8 × 8 et coûterait 4 fois plus.
+f) **[0,5]** Chaque couche ajoute $(k - 1) \times j$ pixels, où $j$, l'écart entre deux positions voisines mesuré en pixels de l'image, est le produit des strides **précédents** : conv A, $+2 \times 1$ (3) ; pool A, $+1 \times 1$ (4) ; conv B, $+2 \times 2$ (8) ; pool B, $+1 \times 2$ (10) ; conv C, $+2 \times 4$ : **18 pixels** (0,25 pour la règle, 0,25 pour la valeur). Le stride de la convolution C n'agrandit pas son propre champ, seulement celui des couches suivantes.
+g) **[0,2]** Après `Flatten()`, la couche dense recevrait $64 \times 4 \times 4 = 1\,024$ valeurs : $1\,024 \times 10 + 10 = 10\,250$ paramètres au lieu de 650 (0,1). Autre conséquence, au choix (0,1) : le réseau n'accepterait plus que des images 32 × 32 (la moyenne globale accepte n'importe quelle taille) ; la tête saurait **où** est chaque motif, alors qu'une classe d'objet n'en dépend presque pas (la moyenne donne une invariance à la position) ; plus de paramètres, plus de risque d'overfitting.
 
 **Erreurs fréquentes** : oublier un pooling ; ignorer le stride de la convolution C (8 au lieu de 4), ou oublier le padding (3 au lieu de 4) ; oublier $C_{\text{in}}$ dans les poids d'un filtre ; oublier les biais (24 112) ; compter les MAC sur une carte 8 × 8 ; additionner les noyaux sans tenir compte des strides (7, ou 9) ; oublier l'apport des poolings (15) ; compter le stride de la convolution C dans son propre champ (26), ou multiplier l'écart avant d'ajouter l'apport de chaque couche (29).
 **Remédiation** : 21.3, 21.4, 21.5, 21.8, 24.2, 24.3.
@@ -229,8 +229,8 @@ d) **[0,2]** Chaque $x_k$ sert aux positions qui le lisent : $\frac{\partial L}{
 
 | Question | Points | Ch. | Relis dans les fiches | Si tu as moins de la moitié des points, refais… |
 |---|---|---|---|---|
-| CP5.1 | 2 | 21 à 24 | §21.3.4, §21.3.5, §21.4.1, §22.5, §24.5.8 | 21.3, 21.20, 21.24, 22.22, 24.4, 23.Q6 |
-| CP5.2 | 2,5 | 21, 24 | §21.3.3, §21.3.5, §21.4.1, §21.4.2 | 21.3, 21.4, 21.5, 21.8, 24.2, 24.3 |
+| CP5.1 | 1,5 | 21 à 24 | §21.3.4, §21.3.5, §21.4.1, §22.5, §24.5.8 | 21.3, 21.20, 21.24, 22.22, 24.4, 23.Q6 |
+| CP5.2 | 2 | 21, 24 | §21.3.3, §21.3.5, §21.4.1, §21.4.2 | 21.3, 21.4, 21.5, 21.8, 24.2, 24.3 |
 | CP5.3 | 2 | 22 | §22.7.1, §22.7.2 | 22.4, 22.3, 22.7, 22.16, 22.Q8 |
 | CP5.4 | 2 | 21 à 24 | §21.4, §22.5, §23.3.4, §24.5.8 | 21.24, 22.21, 22.22, 24.4, 24.19, 23.Q6 |
 | CP5.5 | 1,5 | 22 | §22.4, §22.4.1 | 22.2, 22.15, 22.16, 23.R1 |
@@ -243,6 +243,7 @@ d) **[0,2]** Chaque $x_k$ sert aux positions qui le lisent : $\frac{\partial L}{
 | CP5.12 | 1 | 21 | §21.7.2, §18.7 | 21.7, 21.R2, 21.31, 18.6, 18.7 |
 | CP5.13 | 0,5 | 23, 24 | §23.7, §23.8.2 | 23.E2, 23.17, 23.22, 24.E5 |
 | CP5.14 | 0,5 | 24 | §23.11, §24.2.2 | 24.9, 24.11, 24.15, 23.29 |
+| CP5.15 | 1 | 21 | §21.3.1, §21.9.3, §21.8, §21.10.1 | 21.19, 21.Q4, 21.27, 17.E2, 21.Q9, 21.6, 21.29, 21.Q11 |
 | **Total** | **20** | | | |
 
 **Lire ta note**

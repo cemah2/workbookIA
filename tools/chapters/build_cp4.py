@@ -799,11 +799,33 @@ CODE_PAPER = [
             "B": "CrossEntropyLoss rend −ln de la probabilité de la bonne classe, en moyenne : pas la probabilité elle-même",
             "C": "CrossEntropyLoss attend des logits : des zéros sont des logits parfaitement valables"})),
     ]),
+    Paper("CP4.15", "Allures de loss et gradients par couche", [
+        ("a", "a letter P to T", '"P"', _letters_mistakes("P", {
+            "Q": "un planning par paliers fait bien baisser la loss : cherche la marche à l'epoch 20",
+            "R": "un learning rate divisé par 10 rend les pas plus prudents, pas explosifs",
+            "S": "le palier vient AVANT la chute : la loss a d'abord baissé, puis le pas trop grand l'a bloquée",
+            "T": "une baisse régulière n'a pas de marche : où se voit la division par 10 à l'epoch 20 ?"})),
+        ("b", "a letter P to T", '"Q"', _letters_mistakes("Q", {
+            "P": "avec des poids nuls, la ReLU sort 0 et sa pente en 0 est nulle : aucun gradient n'atteint les poids",
+            "R": "rien n'explose : avec des poids nuls, aucun gradient n'atteint les poids",
+            "S": "une initialisation nulle ne se réveille jamais : aucun hasard ne brise la symétrie, la loss reste à ln 10",
+            "T": "avec des poids nuls, aucun gradient n'atteint les poids cachés : la loss ne peut pas baisser"})),
+        ("c", "a letter P to T", '"R"', _letters_mistakes("R", {
+            "P": "au-dessus de 2 / λmax, chaque pas agrandit l'écart au minimum : la loss oscille puis explose",
+            "Q": "un pas trop grand fait bouger les poids, beaucoup trop : la loss ne reste pas plate",
+            "S": "un pas trop grand ne donne pas un plateau : chaque pas multiplie l'écart par |1 − ηλ| > 1",
+            "T": "au-dessus de 2 / λmax, la descente diverge : la loss ne peut pas baisser régulièrement"})),
+        ("d", "a letter V to Y", '"V"', _letters_mistakes("V", {
+            "W": "la couche 6 est la plus proche de la sortie : ce sont les couches proches de l'entrée qui ont des gradients écrasés",
+            "X": "le réseau n'a pas de ReLU, ce sont des sigmoïdes, et c'est l'échelle qui change d'une couche à l'autre",
+            "Y": "compare la largeur des histogrammes : la couche 1 est des milliers de fois plus étroite que la couche 6"})),
+    ]),
 ]
 
 WRAP = {"CP4.1b": "as_shape", "CP4.7a": "as_sorted_letters"}
 WRAP.update({f"CP4.8{letter}": "as_letters" for letter in "abcd"})
 WRAP.update({f"CP4.13{letter}": "as_letters" for letter in "abcde"})
+WRAP.update({f"CP4.15{letter}": "as_letters" for letter in "abcd"})
 
 SUMMARY = r'''# Summary of the automatic checks
 import re
@@ -901,7 +923,7 @@ def build(kind: str) -> list:
         cells.append(code(SUMMARY))
         cells.append(md("**Ce que cette vérification ne voit pas** : les démarches et les justifications ; les "
                         "explications et les démonstrations (CP4.2 i, CP4.3 h, CP4.4 c (le pourquoi) et h, CP4.5 a, b "
-                        "et d, CP4.7 b, CP4.10, CP4.11, CP4.12 f, CP4.14) ; et, pour CP4.9, les nombres recopiés sur "
+                        "et d, CP4.7 b, CP4.10, CP4.11, CP4.12 f, CP4.14, CP4.15 e) ; et, pour CP4.9, les nombres recopiés sur "
                         "ta feuille (seules tes fonctions sont vérifiées). Tout cela se corrige avec "
                         "`03_examen_corrige.md`. Ensuite : la remédiation du corrigé (relis la synthèse, "
                         "`05_synthese.md`, pour les notions ratées), puis le mini-projet."))

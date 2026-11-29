@@ -80,6 +80,11 @@
 
 ## CP4.14 — Pourquoi pas des poids à zéro (5 lignes)
 
+## CP4.15 — Allures de loss et gradients par couche
+
+- a) · b) · c) · d)
+- e) un remède, et pourquoi il marche :
+
 ---
 
 ## Après l'examen : ma note
@@ -89,7 +94,7 @@ Remplis ce tableau avec le barème de `03_examen_corrige.md` (et la vérificatio
 | Question | Points | Mes points | ⏱️ réel | À revoir (remédiation du corrigé) |
 |---|---|---|---|---|
 | CP4.1 | 1,5 | |  | |
-| CP4.2 | 3 | |  | |
+| CP4.2 | 2,5 | |  | |
 | CP4.3 | 2 | |  | |
 | CP4.4 | 1,5 | |  | |
 | CP4.5 | 1 | |  | |
@@ -102,6 +107,7 @@ Remplis ce tableau avec le barème de `03_examen_corrige.md` (et la vérificatio
 | CP4.12 | 2 | |  | |
 | CP4.13 | 1 | |  | |
 | CP4.14 | 0,5 | |  | |
+| CP4.15 | 0,5 | |  | |
 | **Total** | **20** | |  | |
 
 **Ce que je refais dans une semaine** (les questions où j'ai eu moins de la moitié des points) :

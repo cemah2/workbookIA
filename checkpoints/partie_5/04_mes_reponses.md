@@ -78,6 +78,10 @@
 
 ## CP5.14 — Une seule graine pour 0,8 point
 
+## CP5.15 — Quatre images à lire
+
+- a) ① · b) ② · c) ③ · d) ④
+
 ---
 
 ## Après l'examen : ma note
@@ -86,8 +90,8 @@ Remplis ce tableau avec le barème de `03_examen_corrige.md` (et la vérificatio
 
 | Question | Points | Mes points | ⏱️ réel | À revoir (remédiation du corrigé) |
 |---|---|---|---|---|
-| CP5.1 | 2 | |  | |
-| CP5.2 | 2,5 | |  | |
+| CP5.1 | 1,5 | |  | |
+| CP5.2 | 2 | |  | |
 | CP5.3 | 2 | |  | |
 | CP5.4 | 2 | |  | |
 | CP5.5 | 1,5 | |  | |
@@ -100,6 +104,7 @@ Remplis ce tableau avec le barème de `03_examen_corrige.md` (et la vérificatio
 | CP5.12 | 1 | |  | |
 | CP5.13 | 0,5 | |  | |
 | CP5.14 | 0,5 | |  | |
+| CP5.15 | 1 | |  | |
 | **Total** | **20** | |  | |
 
 **Ce que je refais dans une semaine** (les questions où j'ai eu moins de la moitié des points) :

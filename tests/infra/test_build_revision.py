@@ -16,6 +16,10 @@ import start_chapter  # noqa: E402
 from wb.nbtools import revision_check, revision_self  # noqa: E402
 
 CP1 = ROOT / "checkpoints" / "partie_1"
+PARTS = [1, 2, 3, 4, 5, 6]
+# the chapters of each part (the first half of a bank); the other half revises the parts before it
+PART_CHAPTERS = {1: {"1", "2", "3", "4", "5", "6"}, 2: {"7", "8", "9", "10", "11"}, 3: {"12", "13", "14", "15"},
+                 4: {"16", "17", "18", "19", "20"}, 5: {"21", "22", "23", "24"}, 6: {"25", "26", "27", "28", "29"}}
 
 
 def test_real_bank_of_cp1_is_valid():
@@ -25,6 +29,20 @@ def test_real_bank_of_cp1_is_valid():
     assert kinds.count("value") >= 10 and kinds.count("self") >= 4
     chapters = {q["chapter"] for q in bank["questions"]}
     assert {"1", "2", "3", "4", "5", "6"} <= chapters and {"0A", "0B"} & chapters, "the part and the parts before"
+
+
+@pytest.mark.parametrize("part", PARTS[1:])
+def test_real_banks_of_cp2_to_cp6_are_valid_and_cumulative(part):
+    """Half the part, half the parts before it (AMELIORATIONS §2.9), mostly checked values, some written answers,
+    and a bias towards the 🔁 of the later chapters (sources ``rappel:``)."""
+    bank = build_revision.load_bank(part)
+    assert bank["part"] == part and build_revision.validate(bank) == []
+    kinds = [q["kind"] for q in bank["questions"]]
+    assert kinds.count("value") >= 12 and kinds.count("self") >= 3
+    own = [q for q in bank["questions"] if q["chapter"] in PART_CHAPTERS[part]]
+    assert len(own) == 10, f"CP{part}: {len(own)} questions on the part, 10 expected (the other 10 revise before)"
+    assert set(PART_CHAPTERS[part]) - {q["chapter"] for q in own} <= {"28"}, "every chapter of the part is revised"
+    assert sum(q["source"].startswith("rappel:") for q in bank["questions"]) >= 6, "a bias towards the 🔁"
 
 
 def test_validation_names_each_problem(tmp_path):
@@ -43,10 +61,12 @@ def test_validation_names_each_problem(tmp_path):
     assert "kind vaut value ou self" in text and "id en double" in text and "chapitre inconnu" in text
 
 
-def test_generated_notebooks_match_the_bank_and_hold_no_answer():
-    bank = build_revision.load_bank(1)
-    revision = json.loads((CP1 / "06_revision.ipynb").read_text(encoding="utf-8"))
-    solutions = json.loads((CP1 / "06_revision_solutions.ipynb").read_text(encoding="utf-8"))
+@pytest.mark.parametrize("part", PARTS)
+def test_generated_notebooks_match_the_bank_and_hold_no_answer(part):
+    bank = build_revision.load_bank(part)
+    folder = ROOT / "checkpoints" / f"partie_{part}"
+    revision = json.loads((folder / "06_revision.ipynb").read_text(encoding="utf-8"))
+    solutions = json.loads((folder / "06_revision_solutions.ipynb").read_text(encoding="utf-8"))
     rev_text = "\n".join("".join(c["source"]) for c in revision["cells"])
     rev_code = "\n".join("".join(c["source"]) for c in revision["cells"] if c["cell_type"] == "code")
     answers = [c for c in solutions["cells"] if "answer" in c.get("metadata", {}).get("tags", [])]
@@ -66,14 +86,23 @@ def test_generated_notebooks_match_the_bank_and_hold_no_answer():
     # the solutions notebook was executed: every answer cell printed its WB_ANSWER line
     for cell in answers:
         printed = "".join("".join(o.get("text", "")) for o in cell.get("outputs", []))
-        assert "WB_ANSWER" in printed, "run tools/run_all_notebooks.py checkpoints/partie_1/06_revision_solutions.ipynb --inplace"
+        assert "WB_ANSWER" in printed, \
+            f"run tools/run_all_notebooks.py checkpoints/partie_{part}/06_revision_solutions.ipynb --inplace"
 
 
-def test_answers_json_holds_the_revision_values():
+@pytest.mark.parametrize("part", PARTS)
+def test_answers_json_holds_the_revision_values(part):
     answers = json.loads((ROOT / "src" / "wb" / "answers.json").read_text(encoding="utf-8"))["answers"]
-    bank = build_revision.load_bank(1)
+    bank = build_revision.load_bank(part)
     missing = [q["id"] for q in bank["questions"] if q["kind"] == "value" and q["id"] not in answers]
-    assert not missing, f"run tools/build_answers.py checkpoints/partie_1/06_revision_solutions.ipynb: {missing}"
+    assert not missing, f"run tools/build_answers.py checkpoints/partie_{part}/06_revision_solutions.ipynb: {missing}"
+
+
+@pytest.mark.parametrize("part", PARTS)
+def test_checkpoint_readme_announces_the_revision(part):
+    readme = (ROOT / "checkpoints" / f"partie_{part}" / "README.md").read_text(encoding="utf-8")
+    assert "06_revision.ipynb" in readme and "06_revision_solutions.ipynb" in readme
+    assert "une semaine après" in readme.lower() and "avant la synthèse" in readme
 
 
 def test_revision_check_points_to_the_fiche_on_a_wrong_answer(capsys, monkeypatch):

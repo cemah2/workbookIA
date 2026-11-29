@@ -1,9 +1,10 @@
 # Checkpoint II — Concepts (chapitres 7 à 11)
 
-Le checkpoint clôt la partie II. Il vérifie que les concepts tiennent avant la partie III, où l'on prépare les données et où l'on entraîne les grands classifieurs classiques : classer et regrouper, évaluer sans fuite, diagnostiquer l'overfitting et le régler, comprendre le neurone et ses limites, raisonner sur ce qu'un modèle apprend. Compte environ **13 h 30** : la synthèse (1 h 30), l'examen blanc (2 h), le mini-projet (10 h), sans compter la correction et la remédiation.
+Le checkpoint clôt la partie II. Il vérifie que les concepts tiennent avant la partie III, où l'on prépare les données et où l'on entraîne les grands classifieurs classiques : classer et regrouper, évaluer sans fuite, diagnostiquer l'overfitting et le régler, comprendre le neurone et ses limites, raisonner sur ce qu'un modèle apprend. Compte environ **14 h 10** : la révision cumulative (40 min), la synthèse (1 h 30), l'examen blanc (2 h), le mini-projet (10 h), sans compter la correction et la remédiation.
 
 | Fichier | Contenu | Quand |
 |---|---|---|
+| [`06_revision.ipynb`](06_revision.ipynb) | la révision cumulative : 20 questions courtes tirées des flashcards et des rappels 🔁 (la moitié sur les ch. 7 à 11, l'autre sur les partie I, 0A et 0B), vérifiées par `wb.check` ou auto-évaluées, chaque ❌ renvoyant à la section de la fiche à relire ; corrigé : [`06_revision_solutions.ipynb`](06_revision_solutions.ipynb) | **une semaine après** le dernier chapitre (ch. 11), avant la synthèse (40 min) |
 | [`05_synthese.md`](05_synthese.md) | carte mentale, les 22 formules clés et leurs fonctions `mylearn`, l'arbre de diagnostic du ch. 9, les pièges de la partie, ce qui resservira, le vocabulaire à dire à l'oral | **avant** l'examen |
 | [`01_examen_sujet.md`](01_examen_sujet.md) | le sujet de l'examen blanc : 13 questions, 117 minutes, noté sur 20 | le jour de l'examen |
 | [`02_examen_notebook.ipynb`](02_examen_notebook.ipynb) | partie A : les deux questions de code (CP2.10, CP2.11) ; partie B : la vérification automatique, après l'examen | pendant, puis après |
@@ -14,8 +15,8 @@ Le checkpoint clôt la partie II. Il vérifie que les concepts tiennent avant la
 
 ## Déroulé conseillé
 
-1. **Prépare** : `python tools/start_chapter.py CP2` copie dans `mon_travail/` le notebook de l'examen, ta copie (`04_mes_reponses.md`) et le kit de départ du mini-projet. Ce sont ces copies que tu remplis : les fichiers de ce dossier sont mis à jour par Claude.
-2. **Révise** avec la synthèse (environ 90 minutes), un autre jour que l'examen si possible.
+1. **Prépare** : `python tools/start_chapter.py CP2` copie dans `mon_travail/` la révision cumulative, le notebook de l'examen, ta copie (`04_mes_reponses.md`) et le kit de départ du mini-projet. Ce sont ces copies que tu remplis : les fichiers de ce dossier sont mis à jour par Claude.
+2. **Révise** : d'abord la révision cumulative (ta copie `mon_travail/checkpoints/partie_2/06_revision.ipynb`, fiches fermées, 40 minutes ; relis les sections qu'elle te signale), puis la synthèse (environ 90 minutes), un autre jour que l'examen si possible.
 3. **Passe l'examen en conditions réelles** : 117 minutes d'une traite, livre, fiches et corrigés fermés, sans assistant IA (les règles sont en tête du sujet). Les deux questions de code se font dans la partie A de ta copie du notebook ; le reste, dans `04_mes_reponses.md` ou sur papier.
 4. **Vérifie** : passe `EXAM_OVER` à `True` dans la partie B du notebook. Elle vérifie ton code et les réponses chiffrées de ta copie (✅ ou ❌ avec une piste).
 5. **Note ta copie** avec le barème du corrigé : il donne aussi les points des démarches, des justifications et des questions rédigées. Remplis le tableau en fin de copie, avec le temps réellement passé sur chaque question : ces temps aideront à calibrer les examens suivants.

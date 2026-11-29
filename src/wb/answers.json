@@ -48191,6 +48191,8 @@
       "kind": "int",
       "magnitude": 0,
       "mistakes": {
+        "0720844f37e450076d629a388396b85a1d76adc877ce10e98567d86ab3571835": "lis-le sur l'environnement : env_13.action_space.n (gauche, bas, droite, haut)",
+        "8bf65926cfb6abc925c8de94d397ee889a893283daf59231f1baacab6a66682b": "lis-le sur l'environnement : env_13.action_space.n, pas le nombre de colonnes moins une",
         "c4d58598e0d6cfa80c8f2577c9af2f4ee3b25a98f671679fae6c3099e4631934": "compte les quatre directions"
       },
       "sign": 1,

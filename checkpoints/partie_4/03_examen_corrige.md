@@ -8,7 +8,7 @@
 - **Méthode juste, erreur de calcul** : la moitié des points de la sous-question. **Erreur reportée** : si une réponse fausse est réutilisée correctement plus loin (en CP4.2 et CP4.3 surtout), la suite n'est pas pénalisée une seconde fois.
 - **Arrondis** : une décimale de trop ou de moins coûte au plus 0,05 point par question ; un arrondi fait trop tôt, qui change la dernière décimale demandée, aussi.
 - **Estimations** (CP4.6) : toute valeur qui s'arrondit à la réponse attendue rapporte tous les points ; un ordre de grandeur juste mais une valeur fausse, la moitié.
-- **Questions rédigées** (CP4.2 i, CP4.3 h, CP4.4 c (le pourquoi) et h, CP4.5 a, b et d, CP4.7 b, CP4.10, CP4.11, CP4.12 f, CP4.14) : les critères sont listés ; une idée juste formulée autrement compte autant.
+- **Questions rédigées** (CP4.2 i, CP4.3 h, CP4.4 c (le pourquoi) et h, CP4.5 a, b et d, CP4.7 b, CP4.10, CP4.11, CP4.12 f, CP4.14, CP4.15 e) : les critères sont listés ; une idée juste formulée autrement compte autant.
 
 ---
 
@@ -26,14 +26,14 @@ f) **224** : 8 filtres de $3 \times 3 \times 3$ poids (le filtre couvre les 3 ca
 **Erreurs fréquentes** : oublier les biais (3 424 en a), 216 en f) ; inverser la forme en b) ; $\tanh'(0) = 0$ ; compter les statistiques glissantes comme des paramètres (256).
 **Remédiation** : 16.1, 16.3, 16.12, 17.2, 17.6, 20.1, 20.Q6, 20.20.
 
-## CP4.2 — Passe avant, rétropropagation et un pas de SGD ✏️ · 3 points
+## CP4.2 — Passe avant, rétropropagation et un pas de SGD ✏️ · 2,5 points
 
 a) **[0,3]** $z_1 = 2 \times 1 + (-1) \times 0{,}5 - 0{,}5 = 1$ et $z_2 = 2 \times (-0{,}5) + (-1) \times 1 + 0 = -2$ : **[1 ; −2]**. La colonne $k$ de $\mathbf{W}^{(1)}$ porte les poids du neurone $k$.
-b) **[0,4]** ReLU : $\mathbf{h} = (1 ;\ 0)$. $\hat y = 1 \times 0{,}75 + 0 \times (-1) + 0{,}5 = 1{,}25$ ; $L = \frac12 (1{,}25 - 2)^2 = 0{,}28125$ : **[1,25 ; 0,28125]**.
-c) **[0,3]** $\delta = \hat y - y =$ **−0,75** (la sortie est trop basse : le gradient est négatif, et la descente fera monter $\hat y$).
-d) **[0,4]** $\partial L / \partial W^{(2)}_k = \delta \times h_k$ et $\partial L / \partial b^{(2)} = \delta$ : **[−0,75 ; 0 ; −0,75]**. Le neurone 2 sort 0 : son poids de sortie ne reçoit aucun gradient.
-e) **[0,4]** $\partial L / \partial \mathbf{h} = \delta\,\mathbf{W}^{(2)} = (-0{,}5625 ;\ 0{,}75)$, puis le facteur ReLU$'(z)$ : 1 pour $z_1 = 1 > 0$, 0 pour $z_2 = -2$ : **[−0,5625 ; 0]**.
-f) **[0,4]** $\partial L / \partial \mathbf{W}^{(1)} = \mathbf{x}^\top \boldsymbol{\delta}^{(1)}$ (un produit extérieur, rangé comme $\mathbf{W}^{(1)}$) : **[[−1,125 ; 0] ; [0,5625 ; 0]]**.
+b) **[0,3]** ReLU : $\mathbf{h} = (1 ;\ 0)$. $\hat y = 1 \times 0{,}75 + 0 \times (-1) + 0{,}5 = 1{,}25$ ; $L = \frac12 (1{,}25 - 2)^2 = 0{,}28125$ : **[1,25 ; 0,28125]**.
+c) **[0,2]** $\delta = \hat y - y =$ **−0,75** (la sortie est trop basse : le gradient est négatif, et la descente fera monter $\hat y$).
+d) **[0,3]** $\partial L / \partial W^{(2)}_k = \delta \times h_k$ et $\partial L / \partial b^{(2)} = \delta$ : **[−0,75 ; 0 ; −0,75]**. Le neurone 2 sort 0 : son poids de sortie ne reçoit aucun gradient.
+e) **[0,3]** $\partial L / \partial \mathbf{h} = \delta\,\mathbf{W}^{(2)} = (-0{,}5625 ;\ 0{,}75)$, puis le facteur ReLU$'(z)$ : 1 pour $z_1 = 1 > 0$, 0 pour $z_2 = -2$ : **[−0,5625 ; 0]**.
+f) **[0,3]** $\partial L / \partial \mathbf{W}^{(1)} = \mathbf{x}^\top \boldsymbol{\delta}^{(1)}$ (un produit extérieur, rangé comme $\mathbf{W}^{(1)}$) : **[[−1,125 ; 0] ; [0,5625 ; 0]]**.
 g) **[0,3]** $\mathbf{W}^{(1)} - 0{,}1 \times \partial L/\partial \mathbf{W}^{(1)}$ : **[[1,1125 ; −0,5] ; [0,44375 ; 1]]**.
 h) **[0,3]** Les autres paramètres font aussi leur pas : $b^{(1)}_1 = -0{,}44375$, $W^{(2)}_1 = 0{,}825$, $b^{(2)} = 0{,}575$ (les autres ne bougent pas). Alors $z_1 = 2 \times 1{,}1125 - 0{,}44375 - 0{,}44375 = 1{,}3375$, $\hat y = 1{,}3375 \times 0{,}825 + 0{,}575 \approx 1{,}6784$ et $L = \frac12 (1{,}6784 - 2)^2 \approx$ **0,05170** : la loss a été divisée par plus de 5.
 i) **[0,2]** Le neurone 2 a une somme négative pour cet exemple : ReLU$'(z_2) = 0$, son delta est nul, et **tous** les gradients qui le traversent aussi : ses poids d'entrée, son biais et son poids de sortie (0,1). Si c'était le cas pour tous les exemples du dataset, le neurone ne recevrait plus jamais de gradient : un **neurone mort**, qui ne reviendra pas à la vie, d'où les leaky ReLU, une bonne initialisation et un learning rate raisonnable (0,1).
@@ -220,12 +220,27 @@ e) **(D) $\ln 4 \approx 1{,}3863$** : des logits nuls donnent une softmax unifor
 
 ---
 
+## CP4.15 — Dessiner la courbe de loss, lire un histogramme de gradients 📈 · 0,5 point
+
+0,1 par lettre (a à d), 0,1 pour le remède (e).
+
+a) **P** : la loss baisse puis se pose sur un palier (le pas est trop grand pour descendre plus bas), et retombe d'un coup à l'epoch 20, quand le learning rate est divisé par 10, vers un palier plus bas. C'est la marche d'escalier des entraînements de ResNet.
+b) **Q** : tout part de zéro, donc les sorties cachées valent ReLU(0) = 0 et la ReLU a une pente nulle en 0 : aucun gradient n'atteint les poids. Seul le biais de sortie apprend les fréquences des classes, déjà uniformes : la loss reste plate à $\ln 10 \approx 2{,}30$, pour toujours (et même avec une autre activation, les neurones resteraient jumeaux, CP4.14).
+c) **R** : au-dessus de $2 / \lambda_{\max}$, chaque pas multiplie l'écart au minimum dans la direction raide par $|1 - \eta\lambda_{\max}| > 1$ : la loss oscille de plus en plus fort, puis explose jusqu'à `nan`.
+d) **V** : la couche 6 a des gradients de l'ordre de $10^{-3}$, la couche 1 cent mille fois moins (écarts-types mesurés : $6{,}7 \times 10^{-4}$ contre $7{,}6 \times 10^{-8}$), soit un facteur proche de 7 par couche. Chaque sigmoïde multiplie le gradient par sa pente, au plus $\frac14$ (CP4.5) : le gradient s'évanouit en remontant, et les premières couches n'apprennent presque pas.
+e) Au choix, avec la raison : des **ReLU** avec l'initialisation de **He** (pente 1 pour z > 0, variance conservée d'une couche à l'autre) ; des **connexions résiduelles** (le gradient passe par la voie directe, $\partial y / \partial x = I + \partial F / \partial x$) ; une **batchnorm** ou une layer norm (les pré-activations restent près de 0, là où la pente de la sigmoïde est la plus grande). « Un learning rate plus grand » ne vaut pas le point : il ferait diverger la couche 6 avant de réveiller la couche 1.
+
+S et T ne servent pas : S, un long plateau puis une chute, est l'allure d'un point selle (ch. 18 et 19) ; T, une baisse régulière, celle d'un entraînement sans histoire.
+
+**Erreurs fréquentes** : prendre S pour b) (une initialisation nulle ne se « réveille » jamais : il n'y a pas de hasard pour briser la symétrie) ; prendre T pour a) (sans la marche à l'epoch 20) ; lire d) comme une explosion parce que la couche 6 est « large » (c'est la référence : ce sont les autres qui sont écrasées).
+**Remédiation** : 18.22, 19.Q7, 19.1, 16.E1, 17.21, 20.32, 18.E3.
+
 ## Barème récapitulatif et remédiation
 
 | Question | Points | Ch. | Relis dans les fiches | Si tu as moins de la moitié des points, refais… |
 |---|---|---|---|---|
 | CP4.1 | 1,5 | 16, 17, 20 | §16.4, §17.5 à 17.8, §20.4.4, §20.4.5 à 20.4.7 | 16.1, 16.3, 16.12, 17.2, 17.6, 20.1, 20.Q6, 20.20 |
-| CP4.2 | 3 | 16 à 18 | §16.4, §18.6 à 18.10, §18.12.10 | 16.2, 18.30, 18.4, 18.5, 18.7, 18.15, 18.18, 18.Q10 |
+| CP4.2 | 2,5 | 16 à 18 | §16.4, §18.6 à 18.10, §18.12.10 | 16.2, 18.30, 18.4, 18.5, 18.7, 18.15, 18.18, 18.Q10 |
 | CP4.3 | 2 | 19 | §19.5.1, §19.5.5, §19.7 | 19.2, 19.5, 19.6, 19.16, 19.18, 19.E2 |
 | CP4.4 | 1,5 | 20 | §20.4.3, §20.4.4 | 20.3, 20.4, 20.16, 20.22, 20.E1, 20.Q5 |
 | CP4.5 | 1 | 17, 18, 20 | §17.6, §18.12.4, §20.11 | 17.4, 17.23, 18.E3, 20.30, 20.32, 20.E5 |
@@ -238,6 +253,7 @@ e) **(D) $\ln 4 \approx 1{,}3863$** : des logits nuls donnent une softmax unifor
 | CP4.12 | 2 | 6, 9, 12 | les fiches des ch. 6, 9 et 12 | 6.5, 6.16, 6.E1, 9.3, 9.17, 12.6, 12.16, 12.31 |
 | CP4.13 | 1 | 18, 20 | §20.4.3, §20.4.4, §20.9, §18.13 | 20.13, 20.15, 20.14, 20.22, 20.Q5, 18.14 |
 | CP4.14 | 0,5 | 16, 17 | §16.4.1, §16.5 | 16.6, 16.7, 16.19, 16.E1, 16.23 |
+| CP4.15 | 0,5 | 16 à 19 | §18.11, §19.3.3, §16.4.1, §17.6, §18.12.4 | 18.22, 19.Q7, 19.1, 16.E1, 17.21, 20.32, 18.E3 |
 | **Total** | **20** | | | |
 
 **Lire ta note**

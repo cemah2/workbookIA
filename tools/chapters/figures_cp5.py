@@ -1,7 +1,17 @@
 #!/usr/bin/env python
-"""Draw the figure of the mock exam of part V (question CP5.7), used by Claude.
+"""Draw the figures of the mock exam of part V (questions CP5.7 and CP5.15), used by Claude.
 
-    python tools/chapters/figures_cp5.py
+    python tools/chapters/figures_cp5.py            # all the figures (CP5.7 trains two MLP on Fashion-MNIST)
+    python tools/chapters/figures_cp5.py --only 15  # only the figure of CP5.15 (a few seconds, no download)
+
+CP5.15 (« lire une image »), checkpoints/partie_5/figures/cp5_15_images.png, four images computed here:
+- image 1: the nine weights of a 3 x 3 kernel, a horizontal-edge detector (Sobel), drawn with their values;
+- image 2: the eight activation maps (after ReLU) of a real convolution layer on an sklearn digit, five of whose
+  filters have a bias so negative that their map is empty everywhere;
+- image 3: the output of nn.ConvTranspose2d(1, 1, kernel_size=3, stride=2) with all weights 1 on an input of ones:
+  the overlaps of the kernel draw a checkerboard;
+- image 4: a real FGSM attack on a softmax regression trained on sklearn digits (pixels in [0, 1], epsilon 0.2):
+  the image, the sign of the gradient, the attacked image, with the predicted class and probability.
 
 Writes checkpoints/partie_5/figures/cp5_7_courbes.png: four real trainings, the training loss (measured
 during the epoch, as Keras and the workbook's train_classifier print it) and the validation loss (measured
@@ -117,9 +127,86 @@ def fig_curves():
     return curves
 
 
+def fgsm_example(eps: float = 0.2):
+    """(image, sign of the gradient, attacked image, (class, prob) before, (class, prob) after) on sklearn digits."""
+    from sklearn.datasets import load_digits
+    from sklearn.linear_model import LogisticRegression
+    digits = load_digits()
+    X, y = digits.data / 16.0, digits.target
+    model = LogisticRegression(max_iter=2000, C=10.0).fit(X[:1500], y[:1500])
+    W, b = model.coef_, model.intercept_
+    for i in range(1500, len(X)):
+        x, label = X[i], y[i]
+        p = model.predict_proba(x[None])[0]
+        if p.argmax() != label or p.max() < 0.9:
+            continue
+        grad = W.T @ (p - np.eye(10)[label])            # d(cross-entropy)/dx for a softmax regression
+        x_adv = np.clip(x + eps * np.sign(grad), 0, 1)
+        q = model.predict_proba(x_adv[None])[0]
+        if q.argmax() != label and q.max() > 0.6:
+            return x, np.sign(grad), x_adv, (int(label), float(p.max())), (int(q.argmax()), float(q.max()))
+    raise RuntimeError("no FGSM example found")
+
+
+def fig_images():
+    """CP5.15: four images to read (a kernel, empty activation maps, a checkerboard, an FGSM attack)."""
+    import torch
+    import torch.nn as nn
+    from scipy.signal import correlate2d
+    from sklearn.datasets import load_digits
+    fig = plt.figure(figsize=(16, 4.4))
+    sub = fig.subfigures(1, 4, width_ratios=[1, 1.5, 1, 1.6], wspace=0.04)
+    # 1. a horizontal-edge kernel
+    kernel = np.array([[1, 2, 1], [0, 0, 0], [-1, -2, -1]], dtype=float)
+    ax = sub[0].subplots()
+    ax.imshow(kernel, cmap="RdBu_r", vmin=-2, vmax=2)
+    for (r, c), v in np.ndenumerate(kernel):
+        ax.text(c, r, french_number(v), ha="center", va="center", fontsize=14, color="black")
+    ax.set(xticks=[], yticks=[])
+    sub[0].suptitle("Image ① : les poids d'un noyau 3 × 3")
+    # 2. eight activation maps, five of them empty
+    digit = np.kron(load_digits().images[3] / 16.0, np.ones((3, 3)))
+    rng = np.random.default_rng(515)
+    maps = []
+    for k in range(8):
+        w = rng.normal(0, 1, (3, 3))
+        bias = -8.0 if k in (1, 2, 4, 5, 7) else 0.0
+        maps.append(np.maximum(correlate2d(digit, w, mode="valid") + bias, 0))
+    top = max(m.max() for m in maps)
+    axes = sub[1].subplots(2, 4)
+    for k, (ax, m) in enumerate(zip(axes.ravel(), maps), start=1):
+        ax.imshow(m, cmap="magma", vmin=0, vmax=top)
+        ax.set(xticks=[], yticks=[], title=f"filtre {k}")
+    sub[1].suptitle("Image ② : huit cartes d'activation (après ReLU)")
+    # 3. checkerboard of a transposed convolution
+    up = nn.ConvTranspose2d(1, 1, kernel_size=3, stride=2, bias=False)
+    with torch.no_grad():
+        up.weight.fill_(1.0)
+        out = up(torch.ones(1, 1, 8, 8))[0, 0].numpy()
+    ax = sub[2].subplots()
+    ax.imshow(out[1:-1, 1:-1], cmap="gray", vmin=0, vmax=out.max())
+    ax.set(xticks=[], yticks=[])
+    sub[2].suptitle("Image ③ : la sortie d'un générateur\nsur une entrée uniforme")
+    # 4. FGSM
+    x, sign, x_adv, before, after = fgsm_example()
+    axes = sub[3].subplots(1, 3)
+    for ax, img, title, cmap in zip(axes, [x, sign, x_adv],
+                                    [f"« {before[0]} » à {before[1]:.0%}", "perturbation\n(signe, × 0,2)",
+                                     f"« {after[0]} » à {after[1]:.0%}"], ["gray_r", "RdBu_r", "gray_r"]):
+        ax.imshow(img.reshape(8, 8), cmap=cmap, vmin=-1 if cmap == "RdBu_r" else 0, vmax=1)
+        ax.set(xticks=[], yticks=[], title=title.replace("%", " %"))
+    sub[3].suptitle("Image ④ : une image, une perturbation, et la prédiction du modèle")
+    fig.suptitle("Question CP5.15 : quatre images à lire", y=1.07, fontweight="bold")
+    save(fig, "cp5_15_images.png")
+    print(f"  FGSM: {before} -> {after}; checkerboard values {sorted(set(out[1:-1, 1:-1].ravel().tolist()))}")
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_images()
+    if "--only" in sys.argv:
+        return 0
     for k, (tr, va) in enumerate(fig_curves(), start=1):
         pick = [0, 4, 9, len(tr) - 1]
         print(f"  panel {k}: train {np.round(tr[pick], 3).tolist()} · val {np.round(va[pick], 3).tolist()}"

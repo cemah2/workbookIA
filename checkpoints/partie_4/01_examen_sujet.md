@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durée** | 114 minutes (2 h au plus), d'une traite |
+| **Durée** | 119 minutes (2 h au plus), d'une traite |
 | **Note** | sur 20 points ; 2 points (10 %) portent sur les parties I à III (CP4.12) |
 | **Chapitres** | 16 à 20 (réseaux feed-forward, fonctions d'activation, rétropropagation, optimiseurs, deep learning et premiers pas en PyTorch), plus les chapitres 6, 9 et 12 |
 | **Ta copie** | `04_mes_reponses.md` (ou une feuille de papier) ; la question de code se fait dans `02_examen_notebook.ipynb`, partie A |
@@ -20,7 +20,7 @@
 | Question | Type | Sujet | Points | ⏱️ |
 |---|---|---|---|---|
 | CP4.1 | 🧠 | Questions flash : formes, nombres de paramètres, valeurs d'activations | 1,5 | 7 min |
-| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | 3 | 16 min |
+| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | 2,5 | 16 min |
 | CP4.3 | ✏️ | Deux pas de momentum, deux pas d'Adam, et le weight decay d'AdamW | 2 | 10 min |
 | CP4.4 | ✏️ | Dropout et batchnorm : mode entraînement contre mode évaluation | 1,5 | 8 min |
 | CP4.5 | ∂ | Pourquoi le gradient s'évanouit à travers des sigmoïdes empilées | 1 | 7 min |
@@ -33,7 +33,8 @@
 | CP4.12 | ✏️ | Retour sur les parties I à III : cross-entropy, régularisation L2, standardisation sans fuite | 2 | 10 min |
 | CP4.13 | 🔮 | Prédire ce que font cinq extraits PyTorch | 1 | 6 min |
 | CP4.14 | 🗣️ | Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro | 0,5 | 4 min |
-| | | **Total** | **20** | **114 min** |
+| CP4.15 | 📈 | Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche | 0,5 | 5 min |
+| | | **Total** | **20** | **119 min** |
 
 ---
 
@@ -48,7 +49,7 @@ d) La première probabilité de la softmax des logits $(2, 0, 0)$ (3 décimales)
 e) Le nombre de paramètres **appris** de `nn.BatchNorm1d(64)`.
 f) Le nombre de paramètres de `nn.Conv2d(3, 8, kernel_size=3)`.
 
-### CP4.2 — Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU ✏️ ★★ ⏱️ 16 min · 3 points
+### CP4.2 — Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU ✏️ ★★ ⏱️ 16 min · 2,5 points
 
 Un réseau 2-2-1 : deux entrées, deux neurones cachés à ReLU, une sortie sans activation, avec
 
@@ -57,11 +58,11 @@ $$\mathbf{W}^{(1)} = \begin{pmatrix} 1 & -0{,}5 \\ 0{,}5 & 1 \end{pmatrix}, \qua
 dans la convention $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$ ($W^{(1)}_{jk}$ va de l'entrée $x_j$ au neurone caché $k$). Un seul exemple, $\mathbf{x} = (2 ;\ -1)$, de cible $y = 2$ ; la loss est $L = \frac{1}{2}(\hat y - y)^2$. On prend ReLU$'(0) = 0$.
 
 a) Les sommes pondérées de la couche cachée, $(z_1, z_2)$ (une liste). **[0,3]**
-b) La sortie et la loss, $[\hat y, L]$ (5 décimales). **[0,4]**
-c) Le delta de sortie $\delta = \partial L / \partial \hat y$. **[0,3]**
-d) Le gradient $\partial L / \partial \mathbf{W}^{(2)}$ (une liste de deux nombres) et $\partial L / \partial b^{(2)}$ : $[\partial L/\partial W^{(2)}_1,\ \partial L/\partial W^{(2)}_2,\ \partial L/\partial b^{(2)}]$ (4 décimales). **[0,4]**
-e) Les deltas cachés $(\partial L / \partial z_1, \partial L / \partial z_2)$ (une liste, 4 décimales). **[0,4]**
-f) Le gradient $\partial L / \partial \mathbf{W}^{(1)}$, rangé comme $\mathbf{W}^{(1)}$ (une liste de deux lignes, 4 décimales). **[0,4]**
+b) La sortie et la loss, $[\hat y, L]$ (5 décimales). **[0,3]**
+c) Le delta de sortie $\delta = \partial L / \partial \hat y$. **[0,2]**
+d) Le gradient $\partial L / \partial \mathbf{W}^{(2)}$ (une liste de deux nombres) et $\partial L / \partial b^{(2)}$ : $[\partial L/\partial W^{(2)}_1,\ \partial L/\partial W^{(2)}_2,\ \partial L/\partial b^{(2)}]$ (4 décimales). **[0,3]**
+e) Les deltas cachés $(\partial L / \partial z_1, \partial L / \partial z_2)$ (une liste, 4 décimales). **[0,3]**
+f) Le gradient $\partial L / \partial \mathbf{W}^{(1)}$, rangé comme $\mathbf{W}^{(1)}$ (une liste de deux lignes, 4 décimales). **[0,3]**
 g) Après un pas de SGD de learning rate $\eta = 0{,}1$ sur **tous** les paramètres, la nouvelle matrice $\mathbf{W}^{(1)}$ (une liste de deux lignes, 5 décimales). **[0,3]**
 h) La loss du même exemple après ce pas (5 décimales). **[0,3]**
 i) Pourquoi les poids qui arrivent au neurone caché 2 n'ont-ils pas bougé ? Que se passerait-il si c'était le cas pour **tous** les exemples du dataset ? **[0,2]**
@@ -222,3 +223,23 @@ e) `nn.CrossEntropyLoss()(torch.zeros(2, 4), torch.tensor([1, 3]))` **[0,2]**
 ### CP4.14 — Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro 🗣️ ★ ⏱️ 4 min · 0,5 point
 
 Un ami qui débute te demande pourquoi on initialise les poids d'un réseau au hasard plutôt qu'à zéro, et pourquoi « au hasard » ne suffit pas (il faut la bonne **échelle**). Explique-le en cinq lignes au plus, sans formule, avec une image ou un exemple. **[0,5]**
+
+### CP4.15 — Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche 📈 ★ ⏱️ 5 min · 0,5 point
+
+La première figure (`figures/cp4_15_allures.png`) dessine cinq allures de la loss d'entraînement d'un classifieur à 10 classes équilibrées, de P à T.
+
+![Cinq allures de la loss d'entraînement sur 40 epochs, de P à T, avec la ligne ln 10 en pointillé](figures/cp4_15_allures.png)
+
+Pour chaque scénario, donne la lettre de l'allure que tu dessinerais (une lettre par scénario, 0,1 point chacune ; deux allures ne servent pas).
+
+a) Un MLP entraîné par SGD avec un planning **par paliers** : le learning rate est divisé par 10 à l'epoch 20.
+b) Un MLP à ReLU dont **tous** les poids et tous les biais sont initialisés à zéro.
+c) SGD avec un learning rate trois fois plus grand que la limite de stabilité $2 / \lambda_{\max}$.
+
+La seconde figure (`figures/cp4_15_gradients.png`) montre, au premier mini-batch, les gradients des poids des six couches cachées d'un MLP à sigmoïdes, un histogramme par couche, sur le même axe (la couche 1 est la plus proche de l'entrée).
+
+![Six histogrammes des gradients des poids, de la couche 1 à la couche 6 : très étroits pour les premières couches, larges pour la sixième](figures/cp4_15_gradients.png)
+
+d) Une lettre **[0,1]** : (V) le gradient s'évanouit en remontant vers l'entrée, et les premières couches n'apprennent presque pas · (W) le gradient explose en remontant vers l'entrée · (X) des ReLU mortes dans la dernière couche · (Y) des gradients sains, de la même échelle dans toutes les couches.
+e) Un remède, en une phrase, avec la raison pour laquelle il marche. **[0,1]**
+

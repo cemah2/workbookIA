@@ -15,7 +15,7 @@ Le checkpoint clôt la partie I. Il vérifie que les fondations tiennent avant l
 
 ## Déroulé conseillé
 
-1. **Prépare** : `python tools/start_chapter.py CP1` copie dans `mon_travail/` le notebook de l'examen, ta copie (`04_mes_reponses.md`) et le kit de départ du mini-projet. Ce sont ces copies que tu remplis : les fichiers de ce dossier sont mis à jour par Claude.
+1. **Prépare** : `python tools/start_chapter.py CP1` copie dans `mon_travail/` la révision cumulative, le notebook de l'examen, ta copie (`04_mes_reponses.md`) et le kit de départ du mini-projet. Ce sont ces copies que tu remplis : les fichiers de ce dossier sont mis à jour par Claude.
 2. **Révise** : d'abord la révision cumulative (ta copie `mon_travail/checkpoints/partie_1/06_revision.ipynb`, fiches fermées, 40 minutes ; relis les sections qu'elle te signale), puis la synthèse (environ 90 minutes), un autre jour que l'examen si possible.
 3. **Passe l'examen en conditions réelles** : 117 minutes d'une traite, livre, fiches et corrigés fermés, sans assistant IA (les règles sont en tête du sujet). Les deux questions de code se font dans la partie A de ta copie du notebook ; le reste, dans `04_mes_reponses.md` ou sur papier.
 4. **Vérifie** : passe `EXAM_OVER` à `True` dans la partie B du notebook. Elle vérifie ton code et les réponses chiffrées de ta copie (✅ ou ❌ avec une piste).
