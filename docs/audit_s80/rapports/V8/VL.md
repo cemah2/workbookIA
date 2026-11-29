@@ -92,3 +92,57 @@ Fait : révision 20/20, deux fausses exprès (rev2 = 800, biais oubliés ; rev5 
 
 **Verdict CP5** : le meilleur checkpoint des cinq ; le film fonctionne, CP5.15 est une bonne question ; une animation LSTM à nettoyer.
 
+## CP6 — Génératif et apprentissage par renforcement (réécrit, ordre 2026)
+
+Fait : révision 20/20, deux fausses exprès (rev3 = 5, sans actualisation ; rev14 = 177, horizon oublié) ; synthèse (carte Mermaid, film de 7 GIF, deux figures citées) ; examen chronométré sur CP6.2, CP6.3 et les nouvelles **CP6.5** (pas DDPM) et **CP6.14** (ratio clippé de PPO), 14/14 en partie B, puis trois erreurs exprès sur CP6.5 c et CP6.14 b-c ; export `--checkpoint 6` (48 cartes, 3 images).
+
+1. **Gênant — la révision cumulative de CP6 ignore B5, B8 (et le ch. 28)**, alors que l'examen, la synthèse et le README présentent CP6 comme la clôture du bloc « 25, 27, B5, 26, B8 » de l'ordre 2026 et interrogent DDPM (CP6.5) et PPO (CP6.14). Les 20 questions viennent des ch. 3, 15, 19-27 et 29 ; aucune sur le pas DDPM, ᾱ_t, DQN, le clip de PPO, la KL du RLHF. Correction : remplacer 3 ou 4 rappels des parties IV-V (rev11, rev13, rev16, rev18) par B5 (forme fermée x_t, nombre de passes), B8 (ratio ρ = e^Δlog π, cible DQN) ; mettre à jour la phrase d'en-tête (« chapitres 25 à 29 » → « le bloc 25, 27, B5, 26, B8 »).
+2. **Gênant — `checkpoints/partie_6/README.md` : « une semaine après le dernier chapitre (ch. 29) »** contredit l'ordre 2026 qu'il cite deux lignes plus haut : le ch. 29 y est l'étape 32, le premier chapitre après CP5, à ≈ 240 h de CP6. Correction : « une semaine après le dernier chapitre du bloc (B6 dans l'ordre 2026, ch. 29 dans l'ordre historique) ». Le titre « (chapitres 25 à 29) » gagnerait aussi « + B5, B8 ».
+3. **Bon — CP6.5 (nouvelle) : un pas DDPM faisable à la main en 7 min** : ᾱ₂ et ᾱ₃ sont donnés, la formule de μ_θ est écrite, ᾱ₃ = 0,9404² rend la racine exacte ; le d) (pas de bruit au dernier pas, 1 000 passes contre une) relie à l'oral. Le message sur l'erreur la plus probable (« la variance du posterior β̃₃, pas β₃ ») est exact.
+4. **Bon — CP6.14 (nouvelle) : le ratio clippé de PPO en 6 min** : log-probabilités données (ρ = e^0,3), les deux signes de l'avantage montrent l'asymétrie du clip ; les messages de `wb.check` sur les deux pièges (garder le terme non clippé en b, le terme clippé en c) disent précisément quel terme le min garde. Barème (1 pt) et temps crédibles.
+5. **Détail — CP6.14 d) demande « pourquoi ce garde-fou permet plusieurs epochs sur le même rollout »** : la réponse attendue (le gradient s'annule dès que ρ sort de [0,8 ; 1,2] dans le sens favorable) n'est déductible que si l'on a fait b) ; ajouter « (appuie-toi sur la dérivée de b) » guiderait sans donner.
+6. **Bon — le film de CP6** : les sept GIF résolvent ; la légende de `anim_gan_1d` (« la loss de D collée à 1,386 dès l'epoch 5 : la loss ne dit pas la qualité ») et `anim_goodhart` sont exactement les idées à retenir ; `anim_remontee_q` vérifié image par image (0,8³ = 0,51, 0,5⁷ ≈ 0,008) : juste.
+7. **Détail — `anim_goodhart.gif` : le panneau CartPole ne montre presque pas la dérive** (le chariot reste à la même place à l'œil d'une image à l'autre, seul le titre « |x| moyen : 1,03 m » change) ; la légende promet « le chariot dérive vers le bord ». Correction : placer le chariot à |x| moyen sur chaque image.
+8. **Détail — flashcard image `goodhart_generatif` renvoie au « banc d'essai génératif »** (le MP6), que l'apprenant fait **après** l'examen selon le déroulé ; à la date de la synthèse, il ne le connaît pas. Correction : « dans un projet génératif » ou « le contrôle de mémorisation (MP6) ».
+9. **Détail — en-tête de la révision : « chapitres 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 3 »** : liste non triée (le 3 à la fin) ; trier, ou dire « ch. 25 à 29 et des rappels des ch. 3 à 24 ».
+10. **Bon — la synthèse assume l'ordre 2026** (« ce checkpoint clôt le bloc… avec B6 et l'atelier du ch. 28 en route ») et les figures `trois_facons_de_generer.png` (annexes) et `checklist_dataset.png` (ch. 29) sont citées et résolvent.
+
+**Verdict CP6** : examen réussi, les deux nouvelles questions sont justes et bien guidées ; la révision et le README n'ont pas suivi la réécriture « ordre 2026 ».
+
+
+## Projet final (README, GRILLE, PF.3 et la check-list du ch. 29)
+
+Verdict : la grille est la meilleure pièce du workbook (chaque critère a sa commande de vérification, les pénalités sont détectables dans git) ; les deux nouvelles variantes sont bien pensées sur le papier mais ni le kit, ni les indices, ni la grille de PF.6 ne les outillent. **Mon choix d'apprenant : génératif mesuré**, parce que le banc d'essai du MP6 donne le protocole tout fait et que tout tient sur CPU ; le LLM/RAG me tente davantage pour un emploi en 2026, mais je ne saurais pas combien de questions annoter ni comment les écrire sans « contaminer ».
+
+1. **Gênant — LLM/RAG : la consigne d'annotation se contredit.** Le README range « des questions écrites en lisant les passages du test » parmi les pièges de contamination, alors que la GRILLE (PF.4) demande pour chaque question « l'identifiant du passage qui la contient » : la seule façon simple de produire cette annotation est d'écrire la question en lisant le passage. Correction : dire ce qui est permis (écrire à partir du passage, mais reformuler sans reprendre ses mots, ou faire écrire les questions par quelqu'un d'autre, ou les écrire avant d'avoir vu les résultats de la recherche) et ce qui est interdit (réécrire une question après avoir vu ce que BM25 trouvait).
+2. **Gênant — LLM/RAG : aucun ordre de grandeur pour le jeu de questions.** La règle « au moins quelques milliers d'exemples » vise les documents ; pour un intervalle bootstrap « par question » qui dise quelque chose, il faut ≈ 100 questions de test, soit 200-300 annotées à la main. Correction : une ligne « 150 à 300 questions annotées, dont au moins 100 au test ; compte ≈ 1 min par question » dans le tableau des variantes, et le budget correspondant dans « Le budget ».
+3. **Gênant — PF.6 pour un RAG sans entraînement** : trois critères de la grille (meilleur checkpoint et early stopping, 0,5 ; test d'apprentissage par cœur d'un mini-batch, 0,5 ; reproduction du run de `projet train`, 0,5) n'ont pas de sens si le RAG n'entraîne rien (pas de LoRA), et le tableau des variantes ne dit pas comment les lire. Correction : une ligne PF.6 de plus (« sans fine-tuning : le choix des chunks et de k sur la validation tient lieu de checkpoint ; le test d'apprentissage par cœur devient un test de recherche sur une question dont le passage est connu »), ou rendre LoRA obligatoire dans cette variante.
+4. **Gênant — le kit `depart/` ne porte aucune des deux variantes** : `configs/fast.yaml` attend une métrique `sklearn.metrics.get_scorer` (`f1_macro`…), `evaluate.py` ne connaît ni recall@k ni distance de Fréchet, et `04_indices.md` n'a aucun indice LLM/RAG ou génératif. L'apprenant de ces variantes réécrit l'évaluation seul, alors que la pénalité de −3 et les critères PF.8 supposent les fichiers du kit (`test_results.json`, « différence model − classical »). Correction minimale : un paragraphe « Variantes » dans `04_indices.md` (quoi remplacer dans `evaluate.py`, où brancher `retrieval.py` de B4.17 ou la distance de Fréchet du MP6), et dire que la ligne « model − classical » se lit « retenu − BM25 » / « retenu − VAE ».
+5. **Détail — « les trois modèles (naïf, classique, retenu) » de PF.8** : le naïf n'est défini ni pour le RAG ni pour le génératif (le plancher n'est pas un modèle naïf). Une ligne dans le tableau des variantes : « naïf = le LLM sans récupération » / « naïf = le générateur qui recopie l'entraînement ».
+6. **Bon — PF.3 et la check-list du ch. 29 sont utilisables** : la figure `checklist_dataset.png` (huit cases, « Comment le voir » avec la commande, les exercices pour s'entraîner) se lit d'un coup d'œil et le critère « les huit cases cochées ou déclarées sans objet » est vérifiable.
+7. **Détail — mais on ne peut pas cocher une image** : ni `notebooks/01_exploration.ipynb` ni `data/card.md` du kit n'ont les huit lignes de la check-list en texte (grep « check » vide). Correction : un tableau Markdown à huit lignes (question, commande, constat, décision) dans la première cellule du notebook 01, que le critère de la grille cite.
+8. **Bon — critères mesurables** : 52 critères, chacun avec « Comment le vérifier » ; les seuils (14/20 portfolio) et la version (R) du parcours rapide sont clairs ; les vérifications communes en tête évitent de répéter les commandes.
+
+## Suivi (`python tools/progress.py` après les six révisions et examens partiels)
+
+1. **Gênant — la révision cumulative n'apparaît nulle part dans le suivi**, alors que chaque `06_revision.ipynb` promet : « `python tools/progress.py` la compte dans le bilan de la partie I ». `tools/progress.py` ne contient pas le mot « rev » ; ni le tableau de bord, ni `suivi/tdb/partie_*.md`, ni `mon_travail/README.md` n'ont de bilan de révision (sections à relire, nombre de ❌). Correction : soit une ligne par checkpoint dans le tableau de bord (« Révision : 18/20, à relire : §3.8, 0B §101.7.4 ») générée depuis `checks.jsonl` (les ID `CPN.revK` et les `fiche`/`section` sont déjà journalisés), soit retirer la phrase des six notebooks.
+2. **Détail — trois compteurs pour la même chose** : la console dit « 455 vérifications lues · 101 exercices ✅ », le README « 206 vérifications ✅ ». Une phrase d'explication (« lues = tous les essais ; ✅ = essais justes ; exercices = cases cochées, toutes les sous-réponses justes ») dans le README ou un seul chiffre.
+3. **Détail — `progression.svg` : la légende dit « ◆ checkpoint réussi » (losange plein) mais les six losanges dessinés sont creux et orange**, sans légende ; on croit d'abord avoir réussi les six checkpoints, alors que les badges disent « à venir ». Correction : légender aussi le losange creux (« checkpoint commencé »).
+4. **Détail — « 1 modules copiés »** dans le bloc `mylearn` du README : accorder (« 1 module copié »).
+5. **Bon — le tableau de bord coche les questions d'examen au bon grain** (CP1.6 reste vide tant que CP1.6 f est ❌) ; les badges verrouillés sont gris avec leur condition écrite ; le premier ✅ est bien attribué (« Ex CP1.rev1 »).
+
+## Synthèse
+
+| | Bloquant | Gênant | Détail |
+|---|---|---|---|
+| Navigation | 0 | 2 | 5 |
+| CP1 | 0 | 2 | 7 |
+| CP2 | 0 | 1 | 4 |
+| CP3 | 0 | 2 | 3 |
+| CP4 | 0 | 1 | 5 |
+| CP5 | 0 | 0 | 6 |
+| CP6 | 0 | 2 | 4 |
+| Projet final | 0 | 4 | 2 |
+| Suivi | 0 | 1 | 3 |
+
+Aucun bloquant : toutes les révisions et tous les examens se font de bout en bout, chaque bonne réponse de ma main est acceptée (≈ 145 sous-réponses d'examen en partie B et 90 réponses chiffrées de révision, souvent par d'autres chemins que le corrigé ; mes deux erreurs involontaires, CP1.6 f et CP4.4 g, sont des arrondis), et les 12 erreurs volontaires de la révision reçoivent un message qui nomme l'erreur et la bonne section (11 sur 12 ; CP4.rev7 n'a qu'un message générique). Les quatre nouvelles questions (CP4.15, CP5.15, CP6.5, CP6.14) sont compréhensibles sans corrigé, crédibles en temps et en barème. Les priorités : (1) CP6, révision et README à aligner sur l'ordre 2026 ; (2) CP1.6 f, corrigé et vérificateur ; (3) le suivi des révisions promis mais absent ; (4) les variantes LLM/RAG et génératif du projet final à outiller (questions, PF.6, kit).

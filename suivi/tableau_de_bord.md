@@ -43,7 +43,7 @@ Les sections ci-dessous sont rangées dans l'ordre historique (celui du livre). 
 | 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 373 h |
 | 41 | 26 · Apprentissage par renforcement | 24 h | 676 h | 12 h | 385 h |
 | 42 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 696 h | 6,5 h | 392 h |
-| 43 | 28 · Applications créatives (B6 n'en demande que la partie A (les hooks, ≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux) | 8,5 h | 704 h | 5,3 h | 397 h |
+| 43 | 28 · Applications créatives — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
 | 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 408 h |
 | 45 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 736 h | 14 h | 422 h |
 | 46 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 777 h | 41 h | 463 h |

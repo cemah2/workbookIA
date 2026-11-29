@@ -202,6 +202,16 @@ Un recruteur part de ton projet, puis élargit. Deux sortes de questions, à pr�
 - **25.E4** — Détecter des anomalies avec un autoencodeur : principe et pièges · « On vous demande de détecter des pièces défectueuses sur des photos d'une chaîne de production, avec très peu d'exemples de défauts. Comment utiliseriez-vous un autoencodeur, et quels pièges surveilleriez-vous ? »
 - **25.E5** — Pourquoi Stable Diffusion travaille-t-il dans un espace latent ? · « Les modèles de diffusion latente, comme Stable Diffusion, ne génèrent pas directement des pixels. Pourquoi, et quel rôle y joue un autoencodeur ? »
 
+### 26 · Apprentissage par renforcement
+
+Étapes du projet : — · réponses modèles : [`chapitres/ch26_rl/05_solutions.md`](../../chapitres/ch26_rl/05_solutions.md)
+
+- **26.E1** — Q-learning ou SARSA : on-policy, off-policy, lequel choisir ? · « Quelle est la différence entre le Q-learning et SARSA ? Dans quel cas prendriez-vous l'un plutôt que l'autre ? »
+- **26.E2** — À quoi sert le facteur d'actualisation γ ? · « À quoi sert le facteur d'actualisation, et comment le choisissez-vous ? »
+- **26.E3** — Comment gérer le compromis exploration/exploitation ? · « Comment un agent de RL gère-t-il le compromis entre exploration et exploitation ? Citez plusieurs méthodes. »
+- **26.E4** — Pourquoi DQN utilise-t-il une mémoire de rejeu et un réseau cible ? · « Pourquoi le DQN a-t-il besoin d'une mémoire de rejeu et d'un réseau cible ? »
+- **26.E5** — Qu'est-ce que le RLHF et pourquoi utilise-t-on le RL avec les LLM ? · « Qu'est-ce que le RLHF, et pourquoi utilise-t-on l'apprentissage par renforcement pour entraîner les modèles de langage ? »
+
 ### 27 · Réseaux antagonistes génératifs (GAN)
 
 Étapes du projet : — · réponses modèles : [`chapitres/ch27_gan/05_solutions.md`](../../chapitres/ch27_gan/05_solutions.md)
@@ -301,6 +311,6 @@ Un recruteur part de ton projet, puis élargit. Deux sortes de questions, à pr�
 - **B8.E4** — PPO avec un modèle de récompense ou DPO pour aligner un modèle de langue : que choisis-tu ? · « Vous devez aligner un modèle de langue de 7 milliards de paramètres sur les préférences de vos utilisateurs. RLHF avec PPO et un modèle de récompense, ou DPO ? Qu'est-ce qui guide votre choix ? »
 - **B8.E5** — Pourquoi faut-il plusieurs graines pour comparer deux algorithmes de RL ? · « Un collègue annonce que sa variante de PPO bat la version standard : sa courbe est au-dessus. Que lui demandez-vous avant d'y croire, et comment rapporteriez-vous la comparaison ? »
 
-*119 questions, 24 chapitres.*
+*124 questions, 25 chapitres.*
 
 <!-- pf:end bank -->

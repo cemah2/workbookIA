@@ -203,7 +203,8 @@ flowchart TD
   n24 --> n29
   n24 --> nB7
   n25 --> n26
-  n26 --> n27
+  n25 --> n27
+  n26 --> nB8
   n27 --> n28
   n27 --> nB5
   n28 --> nB4
@@ -4341,7 +4342,7 @@ COMPOSITION. 58 exercices (38 numérotés) : chapitre le plus long de la partie 
 | **Exercices** | 46 : 🧠 10 · 🔁 3 · ✏️ 4 · ∂ 2 · 🔨 2 · 📦 4 · 🔬 5 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
 | **Temps d'étude** | **16 h** (lecture 1,0 h, exercices 14 h, 18 flashcards 0,6 h) |
 | **Génération** | 1 session(s) |
-| **Rappels 🔁** | ch. 26, 3, 20 |
+| **Rappels 🔁** | ch. 25, 3, 20 |
 | **Compétence 🛠️** | Checkpoint complet (générateur, discriminateur, optimiseurs, epoch, graines) et reprise d'entraînement à l'identique |
 
 Un GAN met face à face deux réseaux : un générateur qui fabrique des échantillons à partir de bruit et un discriminateur qui apprend à séparer le vrai du faux ; leur compétition pousse le générateur à imiter la distribution des données. Tu entraîneras en PyTorch un GAN sur une gaussienne 1D puis 2D, un DCGAN et un GAN conditionnel sur MNIST et Fashion-MNIST, tu diagnostiqueras l'instabilité et l'effondrement de mode, et tu mesureras la qualité avec des distances (Wasserstein 1D, Fréchet) codées en NumPy. Tu verras aussi pourquoi la diffusion a supplanté les GAN pour la plupart des usages.
@@ -4378,7 +4379,7 @@ Un GAN met face à face deux réseaux : un générateur qui fabrique des échant
 | 27.Q8 | 🧠 | Les règles de Radford : vrai ou faux | ★ | 3 | MNIST | 02 | — | R | wb.check |
 | 27.Q9 | 🧠 | Grandes images et croissance progressive | ★ | 3 | — | 02 | — | R | wb.check |
 | 27.Q10 | 🧠 | Effondrement de mode total ou partiel | ★ | 3 | MNIST | 02 | — | R | wb.check |
-| 27.R1 | 🔁 | Deux agents qui jouent l'un contre l'autre (auto-apprentissage) | ★ | 5 | morpion | 02 | 26 | R | wb.check |
+| 27.R1 | 🔁 | L'espace latent du VAE, sa KL, et le bruit d'un GAN | ★ | 5 | — | 02 | 25 | R | wb.check |
 | 27.R2 | 🔁 | Precision et recall pour juger un générateur (fidélité contre diversité) | ★ | 5 | — | 02 | 3 | R | wb.check |
 | 27.R3 | 🔁 | Batchnorm, où la placer, train() ou eval() | ★ | 5 | — | 02 | 20 | R | wb.check |
 | 27.1 | ✏️ | Dimensions d'un DCGAN pour MNIST : 6 272 neurones, tailles 7 → 14 → 28 et retour | ★ | 15 | MNIST | 02 | 16, 21, 25 | RM | wb.check |
@@ -5648,7 +5649,7 @@ SECTIONS : refs internes 208.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 
 ### PF — Projet final : un projet de bout en bout sur ton propre dataset
 
-**Dossier** : `projets/projet_final/` · chapitres mobilisés : 2, 3, 8, 12, 13, 14, 15, 19, 20, 21, 22, 23, 24, 25, 27, 29, B1, B2, B3, B4, B5, B6, B7, B8 · temps total 41 h
+**Dossier** : `projets/projet_final/` · chapitres mobilisés : 2, 3, 8, 12, 13, 14, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, B1, B2, B3, B4, B5, B6, B7, B8 · temps total 41 h
 
 **Objectifs**
 
@@ -6342,9 +6343,9 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 27.3 | Why Antagonistic? | 27.Q5, 27.5, 27.8, 27.10 |
 | 27.4 | Implementing GANs | 27.Q6, 27.12 |
 | 27.4.1 | &nbsp;&nbsp;The Discriminator | 27.Q6, 27.12 |
-| 27.4.2 | &nbsp;&nbsp;The Generator | 27.Q6, 27.12, 27.25–26 |
+| 27.4.2 | &nbsp;&nbsp;The Generator | 27.Q6, 27.R1, 27.12, 27.25–26 |
 | 27.4.3 | &nbsp;&nbsp;Training the GAN | 27.Q6, 27.3, 27.6, 27.12, 27.16, 27.18–19, 27.27, 27.E1 |
-| 27.4.4 | &nbsp;&nbsp;Playing the Game | 27.Q5, 27.R1, 27.2, 27.4–5, 27.10, 27.E5 |
+| 27.4.4 | &nbsp;&nbsp;Playing the Game | 27.Q5, 27.2, 27.4–5, 27.10, 27.E5 |
 | 27.5 | GANs in Action | 27.Q7, 27.4, 27.11, 27.13–15 |
 | 27.6 | DCGANs | 27.Q8, 27.R3, 27.1, 27.20–21, 27.25 |
 | 27.6.1 | &nbsp;&nbsp;Rules of Thumb | 27.Q8, 27.1, 27.20–21, 27.28 |

@@ -192,12 +192,12 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **AUC** (*area under the curve, ROC*) — enseignée : [ch. 3, 3.9 · La courbe ROC et l'AUC][s212] · exercices : 3.11, 3.24, 3.26, 3.28, 3.E3, 8.9, 12.31, 13.11, B6.9, B6.26 (+ 1) · réutilisée : ch. B6
 - **audit de qualité** — enseignée : [ch. 29, 29.6 · Auditer un dataset][s505] ; [projet final, PF.3 — Exploration et audit de qualité : doublons, fuites,…][s779] · exercices : PF.3
 - **augmentation de données** (*data augmentation*) — enseignée : [ch. 9, 9.2.2 · L'underfitting][s34] ; [ch. 24, 24.4.6 · L'augmentation de données][s292] · exercices : 9.9, 9.Q8, 24.8, 24.23, 24.E2, 24.Q8, CP5.15, 25.R1, 29.R1 · réutilisée : ch. 25, B1
-- **auto-apprentissage** (*self-play*) — enseignée : [ch. 26, 26.10 · Deux applications][s480] · exercices : 26.37, 26.Q12, 27.R1
+- **auto-apprentissage** (*self-play*) — enseignée : [ch. 26, 26.10 · Deux applications][s480] · exercices : 26.37, 26.Q12
 - **auto-attention** (*self-attention*) — enseignée : [ch. B3, Auto-attention et attention croisée][s562] · exercices : CP6.1, B3.1, B3.11, B3.14, B3.16, B3.E2, B3.Q2, B3.Q5, B3.Q7, B3.R2
 - **auto-cohérence** (*self-consistency*) — enseignée : [ch. B4, Voter : l'auto-cohérence][s589] · exercices : B4.15
 - *autodiff* → voir [différentiation automatique](#d)
 - *autoencoder* → voir [autoencodeur](#a)
-- **autoencodeur** (*autoencoder*) — enseignée : [ch. 25, 25.3 · Le plus simple des autoencodeurs][s153] · exercices : 25.1, 25.3, 25.8, 25.12, 25.14–15, 25.Q2, 25.Q7, 25.Q9–Q10 (+ 54)
+- **autoencodeur** (*autoencoder*) — enseignée : [ch. 25, 25.3 · Le plus simple des autoencodeurs][s153] · exercices : 25.1, 25.3, 25.8, 25.12, 25.14–15, 25.Q2, 25.Q7, 25.Q9–Q10 (+ 55)
 - **autoencodeur convolutif** — enseignée : [ch. 25, 25.7 · Autoencodeurs convolutifs][s385] · exercices : 25.3, 25.24
 - **autoencodeur débruiteur** (*denoising autoencoder*) — enseignée : [ch. 25, 25.3 · Le plus simple des autoencodeurs][s153] · exercices : 25.26, 25.Q10, B5.R3
 - **autoencodeur linéaire et ACP** — enseignée : [ch. 25, 25.6 · Discussion : l'autoencodeur et l'ACP][s773] · exercices : 25.Q9
@@ -822,7 +822,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **discrétisation d'un état continu** — enseignée : [ch. 26][s63]
 - **discrétiser** (*discretize*) — enseignée : [ch. 26][s63] · exercices : 26.36
 - *discretize* → voir [discrétiser](#d)
-- **discriminateur** (*discriminator*) — enseignée : [ch. 27, 27.4.1 · Le discriminateur][s485] · exercices : 27.1, 27.3–6, 27.12, 27.17, 27.Q6, 28.R1, CP6.4 (+ 24)
+- **discriminateur** (*discriminator*) — enseignée : [ch. 27, 27.4.1 · Le discriminateur][s485] · exercices : 27.1, 27.3–6, 27.12, 27.17, 27.Q6, 28.R1, CP6.4 (+ 25)
 - **discriminateur optimal** (*optimal discriminator*) — enseignée : [ch. 27, 27.4.4 · Le jeu][s245] · exercices : 27.5, 27.13, CP6.4
 - **discrimination par mini-batch** (*minibatch discrimination*) — enseignée : [ch. 27, 27.7.2 · L'effondrement de mode][s356] · exercices : 27.Q7, 27.Q10
 - *discriminative fine-tuning* → voir [learning rates discriminatifs](#l)
@@ -958,7 +958,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **encodages de position (sinusoïdal, RoPE)** — enseignée : [ch. B3, Les positions apprises][s570] · exercices : B3.E5
 - *encoder* → voir [encodeur, décodeur](#e)
 - *encoder-decoder* → voir [encodeur-décodeur](#e)
-- **encodeur, décodeur** (*encoder, decoder*) — enseignée : [ch. 25, 25.2 · Introduction : comprimer][s458] · exercices : 25.1, 25.3, 25.5, 25.8, 25.11–13, 25.15, B3.E3, B4.28 (+ 31)
+- **encodeur, décodeur** (*encoder, decoder*) — enseignée : [ch. 25, 25.2 · Introduction : comprimer][s458] · exercices : 25.1, 25.3, 25.5, 25.8, 25.11–13, 25.15, B3.E3, B4.28 (+ 32)
 - **encodeur-décodeur** (*encoder-decoder, seq2seq*) — enseignée : [ch. B3, L'encodeur-décodeur : T5 et l'attention croisée][s556] · exercices : B3.E3, B3.Q1, B3.Q9, B3.R2
 - *endpoint* → voir [API HTTP, route](#a)
 - enfant → voir [parent, enfant ; ancêtre, descendant](#p)
@@ -1016,7 +1016,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *error rate* → voir [taux d'erreur](#t)
 - *error term* → voir [delta (d'un neurone)](#d)
 - **espace de recherche** (*search space*) — enseignée : [ch. 24, 24.3.4 · La recherche d'hyperparamètres][s339]
-- **espace latent** (*latent space*) — enseignée : [ch. 25, 25.11 · Le compromis β, les anomalies, et les autoencodeurs…][s460] ; [ch. B5, La diffusion latente][s461] · exercices : 25.10, 25.18, 25.20–21, 25.31, 25.33, 25.E5, 25.Q7, 27.26, B5.8 (+ 2) · réutilisée : ch. B5
+- **espace latent** (*latent space*) — enseignée : [ch. 25, 25.11 · Le compromis β, les anomalies, et les autoencodeurs…][s460] ; [ch. B5, La diffusion latente][s461] · exercices : 25.10, 25.18, 25.20–21, 25.31, 25.E5, 25.Q7, 27.26, 27.R1, B5.8 (+ 3) · réutilisée : ch. B5
 - **espérance** (*expected value, expectation*) — enseignée : [ch. 2, 2.3.5 · L'espérance][s135] ; [ch. 0B, 101.7.3 · Variable aléatoire discrète et espérance][s134] · exercices : 0B.27–28, 0B.53, 0B.E5, 0B.Q12, 2.5, 2.Q7, 2.R3, 20.5, 24.6 (+ 19) · réutilisée : ch. 4, 6, 11, 20, 25, 26, B8
 - *essaim d'abeilles* → voir [beeswarm](#b)
 - **estimateur (scikit-learn)** (*estimator*) — enseignée : [ch. 15, 15.4 · Les estimateurs][s256] · exercices : 8.16, 9.R3, 15.8–9, 15.17, 15.29, 15.Q3, 15.Q9, 16.R1, 24.16 (+ 8) · approfondie : ch. 24 · réutilisée : ch. 9, 14, 29
@@ -1275,8 +1275,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *generalization gap* → voir [écart de généralisation](#e)
 - *generalized advantage estimation* → voir [GAE](#g)
 - *generated image* → voir [image de contenu, référence de style, image générée](#i)
-- **générateur** (*generator*) — enseignée : [ch. 27, 27.4.2 · Le générateur][s87] ; [ch. 0A, 100.7.4 · Itérables et générateurs (`yield`)][s88] · exercices : 0A.50, 0A.Q9, 27.3, 27.12, 27.23, 27.25–26, 27.Q3, 27.Q6, 27.R2 (+ 28)
-- **générateur (modèle génératif)** (*generator, generative model*) — enseignée : [ch. 1, 1.5 · Générateurs][s152] ; [ch. 27, 27.4.2 · Le générateur][s87] · exercices : 1.24, 1.Q9, 27.3, 27.12, 27.23, 27.25–26, 27.Q3, 27.Q6, 27.R2 (+ 25)
+- **générateur** (*generator*) — enseignée : [ch. 27, 27.4.2 · Le générateur][s87] ; [ch. 0A, 100.7.4 · Itérables et générateurs (`yield`)][s88] · exercices : 0A.50, 27.3, 27.12, 27.23, 27.25–26, 27.Q3, 27.Q6, 27.R1–R2 (+ 28)
+- **générateur (modèle génératif)** (*generator, generative model*) — enseignée : [ch. 1, 1.5 · Générateurs][s152] ; [ch. 27, 27.4.2 · Le générateur][s87] · exercices : 1.24, 1.Q9, 27.3, 27.12, 27.23, 27.26, 27.Q3, 27.Q6, 27.R1–R2 (+ 25)
 - génération → voir [génération contrainte](#g), [génération de texte avec température](#g), [génération de texte mot à mot](#g), [génération de texte par caractère et par mot](#g)
 - *génération augmentée par recherche* → voir [RAG](#r)
 - **génération contrainte** (*constrained decoding*) — enseignée : [ch. B4, La sortie structurée][s587]
@@ -1971,7 +1971,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **Naïve Bayes (gaussien, multinomial)** (*naive Bayes, bayésien naïf, Gaussian, multinomial naive Bayes*) — enseignée : [ch. 13, 13.6 · Naïve Bayes][s141] ; [ch. 4, Bayes dans le ML d'aujourd'hui][s330] · évoquée : [mini-projet 1][s331] · exercices : 4.R2, 13.6–7, 13.27–30, 13.35, 13.E4, 13.Q11 (+ 6) · réutilisée : ch. B4
 - *naive forecast* → voir [persistance (en prévision)](#p)
 - *Nash equilibrium* → voir [équilibre de Nash](#e)
-- **nat** — enseignée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s111] · exercices : 0B.15–16, 6.1, 6.3, 6.11–12, 6.20, 6.22, 6.Q12, 9.R2 (+ 22) · approfondie : ch. 0B · réutilisée : ch. 18
+- **nat** — enseignée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s111] · exercices : 0B.15–16, 6.1, 6.3, 6.11–12, 6.20, 6.22, 6.Q12, 9.R2 (+ 23) · approfondie : ch. 0B · réutilisée : ch. 18
 - *natural frequencies* → voir [fréquences naturelles, arbre des fréquences naturelles](#f)
 - *natural frequency tree* → voir [fréquences naturelles, arbre des fréquences naturelles](#f)
 - *natural logarithm* → voir [logarithme népérien](#l)
@@ -2342,7 +2342,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **prévision de série temporelle avec baseline** — enseignée : [ch. 22, 22.10 · Prévoir une série temporelle][s346]
 - *principal component* → voir [composante principale](#c)
 - *principal component analysis* → voir [PCA](#p)
-- **prior** (*a priori, loi a priori*) — enseignée : [ch. 4, 4.6.1 · La boucle posterior → prior][s44] · exercices : 4.5, 4.7, 4.10, 4.16, 4.21, 4.E3, 4.Q6, 4.Q9, 5.R1, 9.27 (+ 36) · réutilisée : ch. 6, 13
+- **prior** (*a priori, loi a priori*) — enseignée : [ch. 4, 4.6.1 · La boucle posterior → prior][s44] · exercices : 4.5, 4.7, 4.10, 4.16, 4.21, 4.E3, 4.Q6, 4.Q9, 5.R1, 9.27 (+ 37) · réutilisée : ch. 6, 13
 - **prior conjugué** (*conjugate prior*) — enseignée : [ch. 4, Compléments (2) : la limite continue, la loi Beta][s222]
 - **prior de Laplace** (*Laplace prior*) — enseignée : [ch. 9][s283]
 - *PRNG* → voir [pseudo-aléatoire, générateur](#p)
@@ -2567,7 +2567,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **reproductibilité en RL (graines multiples)** — enseignée : [ch. 26, 26.11 · Le RL et les modèles de langage][s481]
 - **requête, clé, valeur** (*query, key, value*) — enseignée : [ch. B3, 203.2 · Attention par produit scalaire : requêtes, clés, valeurs,…][s560] · exercices : B3.1, B3.6, B3.13, B3.E1, B3.Q2–Q3, B4.2, B4.5, B7.5, B7.19 (+ 38)
 - réseau → voir [réseau antagoniste génératif (GAN)](#r), [réseau cible](#r), [réseau de neurones](#r), [réseau feed-forward, MLP](#r), [réseau impulsionnel](#r), [réseau récurrent (RNN)](#r)
-- **réseau antagoniste génératif (GAN)** (*generative adversarial network*) — enseignée : [ch. 27, 27.4 · Implémenter un GAN][s484] · exercices : 27.8, 27.12, 27.14, 27.16, 27.25, 27.27, 27.E1, 27.E3, 27.E5, CP6.7 (+ 48)
+- **réseau antagoniste génératif (GAN)** (*generative adversarial network*) — enseignée : [ch. 27, 27.4 · Implémenter un GAN][s484] · exercices : 27.8, 27.12, 27.14, 27.16, 27.25, 27.27, 27.E1, 27.E3, 27.E5, 27.R1 (+ 48)
 - **réseau cible** (*target network*) — enseignée : [ch. B8, 208.2 · DQN : réseau Q, mémoire de rejeu, réseau cible, loss de…][s285] ; [ch. 26, 26.9 · Le rejeu d'expérience][s479] · exercices : 26.12, 26.E4, B8.1, B8.13, B8.15, B8.Q2–Q4, B8.Q9
 - **réseau de neurones** (*neural network*) — enseignée : [ch. 1, 1.2.4 · Modèle, paramètres, capacité, hyperparamètres][s48] · exercices : 0B.E1, 1.1, 1.23, 1.Q5, 1.Q10, 5.Q1, 6.R1, 10.E4, 10.Q1, 14.E3 (+ 11) · réutilisée : ch. 26
 - **réseau feed-forward, MLP** (*feed-forward network, multilayer perceptron*) — enseignée : [ch. 16, 16.1 · Pourquoi ce chapitre ?][s348] · exercices : 16.1, 16.8–9, 16.E3, 17.11, 18.29, 19.9, 20.31, CP4.6, 21.E1 (+ 102) · réutilisée : ch. 23
@@ -2695,7 +2695,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *self-attention* → voir [auto-attention](#a)
 - *self-consistency* → voir [auto-cohérence](#a)
 - *self-information* → voir [information (de Shannon), surprise](#i)
-- **self-play** — enseignée : [ch. 26, 26.10 · Deux applications][s480] · exercices : 26.Q12, 27.R1
+- **self-play** — enseignée : [ch. 26, 26.10 · Deux applications][s480] · exercices : 26.Q12
 - *self-supervised learning* → voir [apprentissage auto-supervisé](#a)
 - *semantic search* → voir [recherche sémantique](#r)
 - **semi-gradient** — enseignée : [ch. B8, Apprendre une valeur par régression][s684]
@@ -3130,7 +3130,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *v-prediction* → voir [v-prédiction](#v)
 - **v-prédiction** (*v-prediction*) — enseignée : [ch. B5][s166]
 - **β-VAE** — enseignée : [ch. 25, 25.11 · Le compromis β, les anomalies, et les autoencodeurs…][s460] · exercices : 25.34, 25.36
-- **VAE (autoencodeur variationnel)** (*variational autoencoder*) — enseignée : [ch. 25, 25.9.2 · La structure d'un VAE][s466] · exercices : 25.11, 25.30–33, 25.38, 25.E2, 25.Q12, 25.R3, 26.R1 (+ 22) · réutilisée : ch. 27, B5
+- **VAE (autoencodeur variationnel)** (*variational autoencoder*) — enseignée : [ch. 25, 25.9.2 · La structure d'un VAE][s466] · exercices : 25.11, 25.30–33, 25.38, 25.E2, 25.Q12, 25.R3, 26.R1 (+ 23) · réutilisée : ch. 27, B5
 - valeur → voir [requête, clé, valeur](#r), [valeur absolue](#v), [valeur de base](#v), [valeur de Shapley](#v), [valeur manquante](#v), [valeur prédictive négative (VPN)](#v), [valeur prédite](#v), [valeur sentinelle](#v), [valeurs aberrantes](#v), [valeurs de Shapley exactes](#v), [valeurs SHAP](#v)
 - **valeur absolue** (*absolute value*) — enseignée : [ch. 0B, 101.1.2 · Valeur absolue, inégalités, partie entière, fonction signe][s106] · exercices : 0B.2, 0B.39, 0B.50, 0B.Q4, 2.31, 5.1, 5.Q5, 8.25–26, 9.6 (+ 17) · réutilisée : ch. 9
 - **valeur de base** (*base value*) — enseignée : [ch. B6, Les features comme joueurs][s636] · exercices : B6.1–2, B6.8, B6.11, B6.14–16, B6.Q4–Q5

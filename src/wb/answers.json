@@ -49902,36 +49902,40 @@
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
     "27.R1a": {
-      "hash": "8c2499e433d5b25bbc9345f8cc0a0e71ee740d64bc027e69fae8473f950dca0e",
-      "kind": "str",
+      "decimals": 2,
+      "hash": "577fb4438a5714449e98e43b6031acffc647aa9fa74b330edb6df96d85b2746e",
+      "hash_coarse": "b09fb4e6f9af53a50ac89bd0c0938f0b323c98ce49004cd37957dbbd5669a9e0",
+      "kind": "float",
+      "magnitude": -1,
       "mistakes": {
-        "019e5f99ffdde68c7b249a941349eed598f3289af6a81d8d597c21ae419545b4": "un adversaire aléatoire, c'est l'entraînement ordinaire du ch. 26",
-        "c1a324193764f9bf02f48e256dbf52bb31bf8d01ed8ed5f47139166c62218205": "relis le ch. 26 : en auto-apprentissage, pas besoin d'humain"
+        "796d9a569adcde7ee521590f14d56bf8a31ae727da6c18ed44cc203729f6dc30": "n'oublie pas le facteur ½ devant la parenthèse",
+        "853f38482e80222bb8d30888c94453336345d63a365c5d56594b098749ec1f01": "c'est μ² qui entre dans la KL, pas μ"
       },
+      "sign": 1,
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
     "27.R1b": {
       "hash": "7ee7928d807350921092d81142a128884aed49b7d48706a15fdf70e9b3b0a6b0",
       "kind": "bool",
       "mistakes": {
-        "9f4af126bc027848b2852a990fe40d7d9c63f1337c668f2f795eb3c1917d2d6c": "un GAN a deux réseaux aux rôles différents : partagent-ils leurs poids ?"
+        "9f4af126bc027848b2852a990fe40d7d9c63f1337c668f2f795eb3c1917d2d6c": "la KL du VAE se calcule dans l'espace latent, image par image, contre le prior N(0, I) : compare-t-elle des images ?"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
     "27.R1c": {
-      "hash": "192559966438a96130e01dbaf6fc07b21f09cc717ef1592cf3fac5cfce1e0ef8",
+      "hash": "54cc64730218e655d1cd2216aa469ac7a1ffe155cb19a93e7f791bb7dd06d87b",
       "kind": "str",
       "mistakes": {
-        "54cc64730218e655d1cd2216aa469ac7a1ffe155cb19a93e7f791bb7dd06d87b": "deux joueurs parfaits : les croix peuvent-elles forcer la victoire ?",
-        "8d7ec1c095b60509c1e85ec601500426f665c18ac8766813b7039afce51de29f": "deux joueurs parfaits : les ronds peuvent-ils forcer la victoire ?"
+        "192559966438a96130e01dbaf6fc07b21f09cc717ef1592cf3fac5cfce1e0ef8": "sans KL, qu'est-ce qui empêche les codes de s'éparpiller en laissant des vides ?",
+        "8d7ec1c095b60509c1e85ec601500426f665c18ac8766813b7039afce51de29f": "c'est l'autoencodeur LINÉAIRE qui retrouve l'ACP, et le VAE ajoute une contrainte"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
     "27.R1d": {
-      "hash": "f8105d1b96f97a66d129a65bb93e56131784c1e91b4f5ebb53c97576815da393",
+      "hash": "cfc0aad045921d3a42e6e0d082ad4c79a166a084eae6fb0d159b2f1409cb5426",
       "kind": "bool",
       "mistakes": {
-        "cfc0aad045921d3a42e6e0d082ad4c79a166a084eae6fb0d159b2f1409cb5426": "l'adversaire reste-t-il le même pendant l'entraînement ?"
+        "f8105d1b96f97a66d129a65bb93e56131784c1e91b4f5ebb53c97576815da393": "relis le §27.4.2 : quel réseau d'un GAN reçoit une image réelle, et que rend-il ?"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },
@@ -49939,8 +49943,8 @@
       "hash": "f2bafdad2e215ec8f09f5c2935aea2f4a04fb8e6ad2600a3985a42e731f74534",
       "kind": "str",
       "mistakes": {
-        "094c0f90e8affd088012f760144ef9a78d0dda011b73fd57361fa6a8bf6b79e4": "un agent de RL reçoit déjà une récompense",
-        "b47acf699338d4ce64513ea1b134b9c8292490019cf840bcc0552994f1814cde": "relis le §27.4.3 : par où passe le signal qui corrige G ?"
+        "094c0f90e8affd088012f760144ef9a78d0dda011b73fd57361fa6a8bf6b79e4": "la loss d'un GAN contient-elle un terme sur z ?",
+        "b47acf699338d4ce64513ea1b134b9c8292490019cf840bcc0552994f1814cde": "le discriminateur ne voit que des images, jamais z"
       },
       "source": "chapitres/ch27_gan/05_solutions.ipynb"
     },

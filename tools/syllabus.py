@@ -42,7 +42,7 @@ ORDER = ["0A", "0B", "1", "2", "3", "4", "5", "6", "CP1", "7", "8", "9", "10", "
 # « a prerequisite comes earlier »; ``validate`` checks that every requirement also comes earlier in ORDER_2026.
 ORDER_2026 = ORDER[:ORDER.index("CP5") + 1] + ["29", "B1", "B7", "B2", "B3", "B4", "25", "27", "B5", "26", "B8",
                                                "28", "B6", "CP6", "PF"]
-ORDER_2026_NOTES = {"28": "B6 n'en demande que la partie A (les hooks, ≈ 2 h) ; l'atelier facultatif (parties B à D) "
+ORDER_2026_NOTES = {"28": "B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) "
                           "se fait quand tu veux"}
 PARTS = {"0": ["0A", "0B"], "I": ["1", "2", "3", "4", "5", "6", "CP1"],
          "II": ["7", "8", "9", "10", "11", "CP2"], "III": ["12", "13", "14", "15", "CP3"],
@@ -1229,12 +1229,67 @@ def short_title(title: str) -> str:
     return head
 
 
+# The readable line of a chapter in PARCOURS: three to five notions, written by hand (the short titles of the longest
+# exercises, cut at six words, read badly: « Le test « fiable à 99… »). A chapter missing here falls back on them.
+CHAPTER_KEYWORDS = {
+    "0A": ["Python et NumPy", "classes", "pytest", "git", "pandas"],
+    "0B": ["dérivées et règle de la chaîne", "vecteurs et matrices", "lignes de niveau", "probabilités"],
+    "1": ["vocabulaire du ML", "boucle d'entraînement", "généralisation", "panorama 2026"],
+    "2": ["statistiques descriptives", "bootstrap", "intervalle de confiance", "corrélation"],
+    "3": ["probabilité conditionnelle", "matrice de confusion", "precision et recall", "ROC et AUC", "calibration"],
+    "4": ["prior et posterior", "mise à jour séquentielle", "log-probabilités", "MAP"],
+    "5": ["dérivée numérique", "gradient", "descente de gradient", "point selle"],
+    "6": ["entropie", "cross-entropy", "divergence KL", "Huffman", "perplexité"],
+    "CP1": ["examen blanc", "révision cumulative", "mini-projet : détecteur de langue"],
+    "7": ["frontière de décision", "k-means et k-means++", "silhouette", "malédiction de la dimension"],
+    "8": ["validation et test", "validation croisée", "fuite de données", "test par permutation"],
+    "9": ["overfitting", "Ridge et Lasso", "courbes de validation", "biais et variance"],
+    "10": ["perceptron", "séparabilité linéaire", "XOR"],
+    "11": ["induction et biais d'échantillonnage", "bandit manchot", "ε-greedy, UCB, Thompson", "regret"],
+    "CP2": ["examen blanc", "révision cumulative", "mini-projet : évaluation honnête"],
+    "12": ["pandas", "standardiser et encoder", "imputation", "PCA", "fuite par le prétraitement"],
+    "13": ["kNN", "SVM et noyau", "arbre de décision", "Naïve Bayes", "régression logistique"],
+    "14": ["bagging et forêt aléatoire", "AdaBoost", "gradient boosting", "stacking"],
+    "15": ["Pipeline", "ColumnTransformer", "GridSearchCV", "seuil de décision", "classes déséquilibrées"],
+    "CP3": ["examen blanc", "révision cumulative", "mini-projet : pipeline tabulaire et équité"],
+    "16": ["passe avant", "formes d'un mini-batch", "initialisation", "comptage des paramètres"],
+    "17": ["ReLU, GELU, sigmoïde", "softmax stable", "saturation", "neurones morts"],
+    "18": ["rétropropagation", "deltas", "losses sur les logits", "vérification du gradient"],
+    "19": ["momentum", "Adam et AdamW", "plannings de learning rate", "gradient clipping"],
+    "20": ["tenseurs et autograd", "boucle PyTorch", "dropout et batchnorm", "connexions résiduelles"],
+    "CP4": ["examen blanc", "révision cumulative", "mini-projet : mini-framework NumPy"],
+    "21": ["convolution", "padding et stride", "champ récepteur", "CNN en PyTorch", "FGSM"],
+    "22": ["cellule RNN", "LSTM et GRU", "gradient évanescent", "séries temporelles", "génération de texte"],
+    "23": ["Dataset et DataLoader", "fonction fit()", "checkpoints", "callbacks"],
+    "24": ["journal d'expériences", "recherche d'hyperparamètres", "CNN profonds", "augmentation de données"],
+    "CP5": ["examen blanc", "révision cumulative", "mini-projet : classifieur CIFAR-10"],
+    "25": ["autoencodeur", "débruitage", "VAE", "reparamétrisation", "détection d'anomalies"],
+    "26": ["Q-learning et SARSA", "exploration", "mémoire de rejeu", "gymnasium"],
+    "27": ["générateur et discriminateur", "DCGAN", "effondrement de mode", "distance de Fréchet"],
+    "28": ["hooks PyTorch", "visualiser un filtre", "matrice de Gram", "transfert de style", "décodage de texte"],
+    "29": ["sources et licences", "audit de qualité", "décalage de distribution", "data card"],
+    "CP6": ["examen blanc", "révision cumulative", "mini-projet : VAE contre GAN"],
+    "B1": ["extraction de features", "fine-tuning", "CLIP zéro-shot", "oubli catastrophique"],
+    "B2": ["Unicode", "BPE from scratch", "embeddings", "recherche sémantique"],
+    "B3": ["attention multi-têtes", "masque causal", "mini-GPT", "KV cache"],
+    "B4": ["prompting", "BM25 et RAG", "LoRA", "évaluation de LLM"],
+    "B5": ["processus direct", "pas DDPM et DDIM", "U-Net", "guidance", "mémorisation"],
+    "B6": ["Shapley et SHAP", "Grad-CAM", "audit d'équité", "RGPD et AI Act"],
+    "B7": ["paquet Python", "tests et intégration continue", "API FastAPI", "Docker", "dérive"],
+    "B8": ["DQN", "gradient de politique", "PPO", "RLHF et DPO", "piratage de la récompense"],
+    "PF": ["ton dataset", "baselines", "test scellé", "ablations", "soutenance"],
+}
+
+
 def chapter_keywords(ch: dict, ids: list[str], n: int = 4) -> list[str]:
-    """Three to five keywords of a chapter for a track: the short titles of its longest exercises of that track.
+    """Three to five keywords of a chapter: ``CHAPTER_KEYWORDS``, else the short titles of its longest exercises of the
+    track.
 
     Practice exercises first (quizzes, recalls, interview questions and papers only when nothing else is left), optional
     ones never; ties are broken by the order of the chapter, and the keywords come back in that order.
     """
+    if ch.get("id") in CHAPTER_KEYWORDS:
+        return CHAPTER_KEYWORDS[ch["id"]][:5]
     pool = [ex for ex in ch["exercises"] if ex["id"] in ids and not is_optional(ex)]
     practice = [ex for ex in pool if ex["type"] not in ("🧠", "🔁", "💼", "📄")] or pool
     position = {ex["id"]: i for i, ex in enumerate(ch["exercises"])}
@@ -1326,12 +1381,12 @@ def build_frise(chapters: dict, track: str) -> str:
             out.append(f'<rect x="{x0:.1f}" y="{y:.1f}" width="{max(w, 0.8):.1f}" height="{row_h}" fill="{color}" '
                        f'stroke="#ffffff" stroke-width="0.8"><title>{_esc(cid)} · '
                        f'{_esc(chapters[cid]["title"])} · {fmt_hours(minutes)}</title></rect>')
+            label = cid                      # every piece wide enough is labeled: a box cut by the wrap stays named
+            size = 10 if w >= 7 * len(label) + 4 else (8 if w >= 5 * len(label) + 2 else 0)
+            if size:
+                out.append(f'<text x="{x0 + w / 2:.1f}" y="{y + row_h / 2 + 4:.1f}" font-size="{size}" '
+                           f'fill="{ink}" text-anchor="middle">{_esc(label)}</text>')
             if (row, a, b) == widest:
-                label = cid
-                size = 10 if w >= 7 * len(label) + 4 else (8 if w >= 5 * len(label) + 2 else 0)
-                if size:
-                    out.append(f'<text x="{x0 + w / 2:.1f}" y="{y + row_h / 2 + 4:.1f}" font-size="{size}" '
-                               f'fill="{ink}" text-anchor="middle">{_esc(label)}</text>')
                 if is_cp(cid):
                     cx = x0 + w / 2
                     out.append(f'<path d="M{cx:.1f} {y - 9:.1f} l5 5 l-5 5 l-5 -5 z" fill="{CP_COLOR}"/>')
@@ -1399,7 +1454,7 @@ def render_order_2026(chapters: dict, dashboard: bool = False) -> list[str]:
             continue
         for k in plans:
             cum[k] += plans[k][cid]["total"]
-        note = f" ({ORDER_2026_NOTES[cid]})" if cid in ORDER_2026_NOTES else ""
+        note = f" — {ORDER_2026_NOTES[cid]}" if cid in ORDER_2026_NOTES else ""
         lines.append(f"| {i} | {cid} · {md_cell(chapters[cid]['title'])}{note} | "
                      f"{fmt_hours(plans['complet'][cid]['total'])} | {fmt_hours(cum['complet'])} | "
                      f"{fmt_hours(plans['rapide'][cid]['total'])} | {fmt_hours(cum['rapide'])} |")
