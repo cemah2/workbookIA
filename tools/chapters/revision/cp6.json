@@ -1,6 +1,6 @@
 {
  "part": 6,
- "title": "Révision cumulative de la partie VI (chapitres 25 à 29, avec des rappels des parties I à V)",
+ "title": "Révision cumulative de la partie VI (le bloc 25, 27, B5, 26, B8 et les ch. 28 et 29, avec des rappels des parties I à V)",
  "minutes": 40,
  "questions": [
   {
@@ -105,16 +105,24 @@
   },
   {
    "id": "CP6.rev8",
-   "chapter": "29",
-   "section": "29.3",
-   "source": "flashcard:Calcule : 20 000 images en niveaux de gris",
+   "chapter": "28",
+   "section": "28.4.1",
+   "source": "flashcard:Calcule : F = ((2, 0), (1, 1))",
    "kind": "value",
    "decimals": 2,
-   "question": "**10 000 images couleur 32 × 32**, 3 canaux, en `uint8`. Combien de Mo (10⁶ octets, 2 décimales) ?",
-   "answer": "10_000 * 32 * 32 * 3 / 1e6",
+   "question": "Deux filtres sur deux positions : **F = ((1, 3), (2, 0))** (une ligne par filtre, C = 2, H × W = 2). Matrice de Gram normalisée G = F Fᵀ / (CHW) : donne `[G₁₁, G₁₂, G₂₂]` (2 décimales).",
+   "answer": "[10 / 4, 2 / 4, 4 / 4]",
    "mistakes": {
-    "tu as oublié les trois canaux": "10_000 * 32 * 32 / 1e6",
-    "tu as compté 4 octets par valeur (float32) ; uint8 en prend un": "10_000 * 32 * 32 * 3 * 4 / 1e6"
+    "tu as oublié de diviser par C × H × W = 4": [
+     10,
+     2,
+     4
+    ],
+    "tu as calculé Fᵀ F : la matrice de Gram croise les filtres (les lignes de F), pas les positions": [
+     1.25,
+     0.75,
+     2.25
+    ]
    }
   },
   {
@@ -164,29 +172,32 @@
   },
   {
    "id": "CP6.rev13",
-   "chapter": "23",
-   "section": "23.9.4",
-   "source": "rappel:B1.R2",
+   "chapter": "B5",
+   "section": "205.2",
+   "source": "flashcard:Calcule : \\( \\bar\\alpha_t = 0{,}81 \\)",
    "kind": "value",
-   "decimals": 0,
-   "question": "Un ResNet-18 pré-entraîné, entièrement gelé, dont on remplace la tête par `nn.Linear(512, 10)`. Combien de paramètres entraînables ?",
-   "answer": "512 * 10 + 10",
+   "decimals": 2,
+   "question": "Forme fermée de la diffusion : **ᾱ_t = 0,64**, un pixel propre **x₀ = 1** et un bruit **ε = 0,5**. Que vaut x_t (2 décimales) ?",
+   "answer": "0.8 * 1 + 0.6 * 0.5",
    "mistakes": {
-    "tu as oublié les biais de la nouvelle tête": 5120
+    "tu as pris ᾱ_t et 1 − ᾱ_t sans racine : ce sont des variances, les coefficients sont leurs racines": "0.64 * 1 + 0.36 * 0.5",
+    "l'image est multipliée par √ᾱ_t et le bruit par √(1 − ᾱ_t), pas l'inverse": "0.6 * 1 + 0.8 * 0.5"
    }
   },
   {
    "id": "CP6.rev14",
-   "chapter": "22",
-   "section": "22.2",
-   "source": "flashcard:Calcule : une série de 100 valeurs, des fenêtres de 10",
+   "chapter": "B5",
+   "section": "205.7",
+   "source": "flashcard:Recruteur : « qu'est-ce que la guidance sans classifieur ? »",
    "kind": "value",
    "decimals": 0,
-   "question": "Une série de **200 valeurs**, des fenêtres de **24**, un horizon de **1**, un pas de 1. Combien d'exemples (fenêtre, cible) ?",
-   "answer": "(200 - 24 - 1) // 1 + 1",
+   "question": "Combien de passes du réseau pour générer une image : par un échantillonneur **DDIM en 50 pas avec guidance sans classifieur**, puis par un **DDPM à T = 1 000 pas** sans guidance ? Réponds `[DDIM guidé, DDPM]`.",
+   "answer": "[2 * 50, 1000]",
    "mistakes": {
-    "tu as oublié l'horizon : la dernière fenêtre doit laisser une valeur à prédire": "(200 - 24) + 1",
-    "tu as oublié le + 1 de la formule": "200 - 24 - 1"
+    "la guidance sans classifieur prédit le bruit deux fois par pas, avec et sans la classe": [
+     50,
+     1000
+    ]
    }
   },
   {
@@ -208,15 +219,22 @@
   },
   {
    "id": "CP6.rev16",
-   "chapter": "19",
-   "section": "19.7",
-   "source": "rappel:20.R1",
+   "chapter": "B8",
+   "section": "208.5",
+   "source": "flashcard:Calcule : un ratio \\( \\rho = 1{,}3 \\)",
    "kind": "value",
-   "decimals": 4,
-   "question": "AdamW avec **η = 0,1** et **λ = 0,01**. Un poids vaut **2** ; que devient-il par le seul weight decay découplé d'un pas (4 décimales) ?",
-   "answer": "2 * (1 - 0.1 * 0.01)",
+   "decimals": 2,
+   "question": "PPO : **log π_old(a | s) = −1,1** et **log π_θ(a | s) = −0,9**, **ε = 0,2**. Donne `[ρ, clip(ρ, 1 − ε, 1 + ε)]` (2 décimales).",
+   "answer": "[float(np.exp(0.2)), 1.2]",
    "mistakes": {
-    "tu as oublié η : AdamW multiplie le poids par (1 − ηλ)": "2 * (1 - 0.01)"
+    "le ratio est l'exponentielle de la différence des log-probabilités, pas la différence elle-même": [
+     0.2,
+     0.8
+    ],
+    "ρ = π_θ / π_old : la nouvelle politique au numérateur": [
+     0.82,
+     0.82
+    ]
    }
   },
   {
@@ -230,12 +248,23 @@
   },
   {
    "id": "CP6.rev18",
-   "chapter": "20",
-   "section": "20.11",
-   "source": "rappel:B3.R3",
-   "kind": "self",
-   "question": "Dans un bloc de réseau profond, à quoi sert la **layer norm**, et à quoi sert la **connexion résiduelle** ?",
-   "answer": "La layer norm normalise chaque exemple sur ses features (sans dépendre du batch) : des activations à la même échelle, un entraînement stable. La connexion résiduelle ajoute l'entrée à la sortie du bloc : le gradient garde une voie directe."
+   "chapter": "B8",
+   "section": "208.2",
+   "source": "flashcard:Calcule : dernière transition d'un épisode coupé",
+   "kind": "value",
+   "decimals": 1,
+   "question": "DQN : **r = 1**, **γ = 0,9**, et le réseau cible donne **max_a′ Q(s′, a′) = 5**. Donne `[la cible si l'épisode continue, la cible si s′ est terminal (terminated)]` (1 décimale).",
+   "answer": "[1 + 0.9 * 5, 1.0]",
+   "mistakes": {
+    "un état terminal n'a pas de futur : sa cible est la récompense seule": [
+     5.5,
+     5.5
+    ],
+    "tu as oublié γ devant le max du réseau cible": [
+     6.0,
+     1.0
+    ]
+   }
   },
   {
    "id": "CP6.rev19",

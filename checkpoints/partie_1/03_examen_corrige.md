@@ -113,7 +113,7 @@ d) **[0,1]** accuracy $= \frac{900 + 22\,080}{25\,000} = \frac{22\,980}{25\,000}
 e) **[0,3]** $P(+) = P(+ \mid M)\,P(M) + P(+ \mid S)\,P(S) = 0{,}90 \times 0{,}04 + 0{,}08 \times 0{,}96 = 0{,}036 + 0{,}0768 = 0{,}1128$ (0,15). $P(M \mid +) = \frac{0{,}036}{0{,}1128} \approx 0{,}319$ : on retrouve la precision (0,15). La règle de Bayes et la matrice de confusion font le même calcul, l'une avec des probabilités, l'autre avec des effectifs.
 
 f) **[0,4]** Le posterior après le premier test devient le prior du second (0,2) :
-$P(M \mid ++) = \frac{0{,}90 \times 0{,}319}{0{,}90 \times 0{,}319 + 0{,}08 \times 0{,}681} \approx$ **0,841** (0,2).
+$P(M \mid ++) = \frac{0{,}90 \times 0{,}3191}{0{,}90 \times 0{,}3191 + 0{,}08 \times 0{,}6809} = \frac{0{,}2872}{0{,}3417} \approx 0{,}8406$, soit **0,841** (0,2). Garde la precision avec toutes ses décimales ($\frac{900}{2\,820} = 0{,}31915\ldots$) : avec 0,319 arrondi, on trouve 0,84051, à la limite de l'arrondi, et une division faite avec moins de chiffres donne vite 0,840.
 Avec les cotes, plus rapide : cote de départ $\frac{0{,}04}{0{,}96} = \frac{1}{24}$ ; rapport de vraisemblance d'un positif $\frac{0{,}90}{0{,}08} = 11{,}25$ ; après deux positifs, $\frac{11{,}25^2}{24} \approx 5{,}27$, soit une probabilité $\frac{5{,}27}{6{,}27} \approx 0{,}841$.
 
 g) **[0,2]** La maladie est rare : il y a 24 fois plus de sains que de malades, si bien que 8 % de faux positifs chez les sains (1 920 personnes) dépassent de loin les 900 vrais positifs. La precision dépend de la prévalence (0,1). Sans changer le test (0,1) : le réserver à une population plus à risque (plus forte prévalence : symptômes, antécédents), ou confirmer chaque positif par un second test indépendant, comme en f). « Relever le seuil de décision » ne compte pas : c'est changer le test, puisque sa sensibilité et sa spécificité changent.
@@ -204,7 +204,7 @@ f) **[0,3]** $\mathrm{KL}(p \,\|\, q) = H(p, q) - H(p) = 2 - 1{,}846 \approx$ **
 
 g) **[0,3]** $\mathrm{KL}(q \,\|\, p) = H(q, p) - H(q)$, avec $H(q, p) = 0{,}25 \times (1{,}3219 + 1{,}7370 + 2{,}3219 + 3{,}3219) = 0{,}25 \times 8{,}7027 \approx 2{,}176$ et $H(q) = 2$ : $\mathrm{KL}(q \,\|\, p) \approx$ **0,176** bit (ou directement $\sum_i 0{,}25 \log_2 \frac{0{,}25}{p_i} = 0{,}25 \times (-0{,}678 - 0{,}263 + 0{,}322 + 1{,}322)$) (0,2). Les deux KL sont positives mais **différentes** : la KL n'est pas symétrique, ce n'est pas une distance (0,1).
 
-h) **[0,2]** $H(p, q') = +\infty$ : les consonnes rares arrivent (probabilité 0,1) et coûteraient $-\log_2 0 = +\infty$ bits (0,1). On l'évite en **lissant** $q'$ (lissage de Laplace : un pseudo-compte pour chaque groupe), pour qu'aucune issue possible n'ait une probabilité nulle (0,1).
+h) **[0,2]** **Faux**, elle n'est pas finie : $H(p, q') = +\infty$ : les consonnes rares arrivent (probabilité 0,1) et coûteraient $-\log_2 0 = +\infty$ bits (0,1). On l'évite en **lissant** $q'$ (lissage de Laplace : un pseudo-compte pour chaque groupe), pour qu'aucune issue possible n'ait une probabilité nulle (0,1).
 
 **Erreurs fréquentes** : calculer en nats (1,280 en a) ; prendre la moyenne simple des longueurs (2,25) ; calculer $H(q, p)$ (2,176) au lieu de $H(p, q)$ en e) ; inverser les deux sens de la KL.
 **Remédiation** : 6.3, 6.5, 6.6, 6.17, 6.Q10, 6.Q11.

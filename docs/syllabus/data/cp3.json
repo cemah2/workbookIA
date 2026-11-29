@@ -95,7 +95,7 @@
    "type": "✏️",
    "title": "kNN à la main avant et après standardisation",
    "stars": 2,
-   "minutes": 7,
+   "minutes": 9,
    "points": 1.5,
    "thread": "Penguins",
    "file": "02",
@@ -119,7 +119,7 @@
    "type": "✏️",
    "title": "Une itération d'AdaBoost et une de gradient boosting",
    "stars": 2,
-   "minutes": 10,
+   "minutes": 13,
    "points": 2,
    "thread": "—",
    "file": "02",
@@ -436,6 +436,6 @@
    "metrics.roc_auc"
   ]
  },
- "study_notes": "Examen blanc de 111 minutes (2 h au plus), noté sur 20 : 14 questions de 10 types (🧠, ✏️, ∂, 🔮, 🔨, 🐛, 📈, 🧮, 🗣️, 💼) ; ≈ ch. 12 : 3,9 pts, ch. 13 : 4,4, ch. 14 : 4,6, ch. 15 : 5,1 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I et II (CP3.11 : precision, recall et F1, ch. 3 ; validation croisée stratifiée, ch. 8). Les deux questions de code (🐛 CP3.6, 🔨 CP3.7) se font dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen, et le barème du corrigé fait la note. Mini-projet MP3 après l'examen. Examen, synthèse et mini-projet font partie des quatre parcours.",
+ "study_notes": "Examen blanc de 116 minutes (2 h au plus), noté sur 20 : 14 questions de 10 types (🧠, ✏️, ∂, 🔮, 🔨, 🐛, 📈, 🧮, 🗣️, 💼) ; ≈ ch. 12 : 3,9 pts, ch. 13 : 4,4, ch. 14 : 4,6, ch. 15 : 5,1 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I et II (CP3.11 : precision, recall et F1, ch. 3 ; validation croisée stratifiée, ch. 8). Les deux questions de code (🐛 CP3.6, 🔨 CP3.7) se font dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen, et le barème du corrigé fait la note. Mini-projet MP3 après l'examen. Examen, synthèse et mini-projet font partie des quatre parcours.",
  "notes": "Contrat de la session 2 (historique) : onze questions CP3.1 à CP3.11 en 95 min, sans 🧠 ni 💼, la question d'entretien en 🗣️ et plusieurs types (🔨, 🧮, ⚖️, 📄…) laissés aux chapitres et au MP3. Session 33 (génération), écarts à ce contrat, pour suivre la règle du §17 (audit P5, Q8) : quatorze questions CP3.1 à CP3.14, 111 min, la question d'entretien CP3.10 en 💼 ; CP3.7 n'est plus un 📦 (les 📦 vont au mini-projet, qui construit le pipeline complet) mais un 🔨 sans bibliothèque, le seuil de décision de coût minimal (ch. 15) ; trois questions ajoutées pour couvrir les types pratiqués par la partie : CP3.12 🧠 (vrai ou faux justifiés), CP3.13 ∂ (variance d'une moyenne de modèles corrélés, ch. 14) et CP3.14 🧮 (coût d'une recherche en grille) ; étoiles selon le §17 (★★ pour deux notions, une preuve ou un 🐛 à plusieurs erreurs : CP3.4, CP3.5, CP3.6, CP3.7, CP3.13) ; points et durées revus (111 min). Types pratiqués mais absents : 📄 (lire un article demande l'article, pas une épreuve chronométrée) et ⚖️ (au cœur du mini-projet MP3, étape d'audit d'équité) ; 📦, 🔬, 🛠️, 🔁, 🎨 et 🏆 sont exclus par le §17. Les questions prévues manual sont vérifiées par wb.check sauf CP3.9 et CP3.10, rédigées. Mini-projet MP3 (session 33) : il appelle trois fonctions de mylearn écrites par les quatre parcours (stats.bootstrap_ci pour les intervalles du test, metrics.confusion_matrix et metrics.roc_auc pour l'audit), les modèles venant de scikit-learn comme le veut la partie III ; les données passent par wb.datasets.load_adult (OpenML 1590, copie versionnée data/adult.csv.gz de 0,6 Mo), si bien que le repli sur California Housing prévu au contrat n'a plus lieu d'être ; titres des étapes précisés, durées inchangées (430 min), livrables détaillés (model.joblib, results.json, test_indices.npy, vault.json, trois documents)."
 }

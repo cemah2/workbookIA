@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -327,7 +328,8 @@ def draw_progression(stats: list[dict], track: str, path: Path) -> None:
         ax.set_xlim(0, max_h * 1.22)
         ax.set_xlabel("heures d'étude")
         total, done = sum(s["hours"] for s in stats), sum(s["done_hours"] for s in stats)
-        ax.set_title(f"{done:.0f} h / {total:.0f} h · parcours {track} · ◆ checkpoint réussi", loc="left",
+        ax.set_title(f"{done:.0f} h / {total:.0f} h · parcours {track} · ◆ checkpoint réussi · ◇ pas encore",
+                     loc="left",
                      fontsize=11, color=DARK)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
@@ -505,7 +507,8 @@ def mylearn_summary(root: Path, rows: list[dict]) -> str:
         if row.get("event") == "tests" and row.get("total"):
             green[row["file"]] = row
     passing = sorted(f for f, r in green.items() if r.get("passed") == r.get("total"))
-    lines = [f"- **{len(files)} modules** copiés, dont **{len(written)}** sans `NotImplementedError` : "
+    lines = [f"- **{len(files)} module{'s' if len(files) > 1 else ''}** copié{'s' if len(files) > 1 else ''}, "
+             f"dont **{len(written)}** sans `NotImplementedError` : "
              + (", ".join(f"`{p.relative_to(folder).as_posix()}`" for p in written[:12])
                 + (" …" if len(written) > 12 else "") if written else "aucun pour l'instant")]
     lines.append(f"- **{len(passing)} fichiers de tests tout verts** (dernière exécution depuis un notebook) : "
@@ -528,6 +531,42 @@ def projects_summary(root: Path) -> str:
     return "\n".join(items) if items else "*Aucun mini-projet commencé : le premier arrive avec `start_chapter.py CP1`.*"
 
 
+REVISION_ID = re.compile(r"^CP(\d)\.rev(\d+)$")
+
+
+def revision_summary(rows: list[dict], root: Path = ROOT) -> list[str]:
+    """One line per checkpoint whose cumulative review (``06_revision.ipynb``) was started: questions answered out of
+    the bank, questions known (last verdict ✅, or « je savais »), and the sections to reread (the last verdict ❌ or
+    « je ne savais pas »), read from the bank ``tools/chapters/revision/cpN.json``."""
+    last: dict[str, bool] = {}
+    for row in rows:
+        rid = str(row.get("id", ""))
+        if not REVISION_ID.match(rid):
+            continue
+        if row.get("event") == "revision" and row.get("knew") in (True, False):
+            last[rid] = bool(row["knew"])
+        elif row.get("status") in ("correct", "wrong"):
+            last[rid] = row["status"] == "correct"
+    lines = []
+    for part in range(1, 7):
+        answered = {rid: ok for rid, ok in last.items() if rid.startswith(f"CP{part}.rev")}
+        if not answered:
+            continue
+        bank_path = root / "tools" / "chapters" / "revision" / f"cp{part}.json"
+        bank = json.loads(bank_path.read_text(encoding="utf-8")) if bank_path.exists() else {"questions": []}
+        where = {q["id"]: (str(q["chapter"]), str(q["section"]).partition(">")[0].strip())
+                 for q in bank.get("questions", [])}
+        total = len(where) or 20
+        known = sum(answered.values())
+        reread = [where[rid] for rid in sorted(answered, key=lambda r: int(REVISION_ID.match(r).group(2)))
+                  if not answered[rid] and rid in where]
+        tail = (" ; à relire : " + ", ".join(f"§{sec} (ch. {ch})" for ch, sec in dict.fromkeys(reread))
+                if reread else " ; rien à relire")
+        lines.append(f"Révision CP{part} : {len(answered)}/{total} questions faites, {known} sue{'s' if known > 1 else ''}"
+                     f"{tail}")
+    return lines
+
+
 def progression_block(stats: list[dict], track: str, rows: list[dict]) -> str:
     from wb import progress
 
@@ -540,6 +579,9 @@ def progression_block(stats: list[dict], track: str, rows: list[dict]) -> str:
              f"**{done:.0f} h / {total:.0f} h** du parcours {track} (estimation : heures des chapitres × part des cases "
              f"cochées) · **{n_ok} vérifications ✅** · dernière séance : {last} · "
              f"{n_sessions} séance{'s' if n_sessions > 1 else ''} enregistrée{'s' if n_sessions > 1 else ''}."]
+    revisions = revision_summary(rows)
+    if revisions:
+        lines += [""] + [f"- {line}" for line in revisions]
     return "\n".join(lines)
 
 
@@ -608,6 +650,8 @@ def run(root: Path = ROOT, track: str = "complet", dry_run: bool = False, out=pr
     out(f"   📈 {svg.relative_to(root).as_posix()} : {done_h:.0f} h / {total:.0f} h · parcours {track}")
     earned = [b["title"] for b in items if b["earned"]]
     out(f"   🏅 {len(earned)}/{len(items)} badges" + (f" : {', '.join(earned)}" if earned else ""))
+    for line in revision_summary(rows, root):
+        out(f"   🔁 {line}")
     out(f"   📄 {readme.relative_to(root).as_posix()} mis à jour")
     return 0
 

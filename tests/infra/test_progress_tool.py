@@ -140,3 +140,22 @@ def test_badge_svg_is_plain_and_escaped():
     assert svg.startswith("<svg") and "&lt;b&gt;" in svg and "à venir" in svg
     svg = tool.badge_svg({"slug": "x", "title": "Premier ✅", "proof": "p", "earned": True, "date": "2026-11-28"})
     assert "2026-11-28" in svg and tool.BLUE in svg
+
+
+def test_revision_summary_counts_each_checkpoint_review_and_its_sections_to_reread():
+    """The cumulative reviews (ids CPN.revK) get one line per checkpoint started: done / 20, known, and the sections
+    of the last ❌ or « je ne savais pas » (VL V8: the notebooks promised it, progress.py ignored the ids)."""
+    bank = json.loads((ROOT / "tools" / "chapters" / "revision" / "cp1.json").read_text(encoding="utf-8"))
+    by_id = {q["id"]: q for q in bank["questions"]}
+    rows = [{"id": "CP1.rev1", "status": "wrong", "t": "2026-11-29T10:00:00"},
+            {"id": "CP1.rev1", "status": "correct", "t": "2026-11-29T10:01:00"},     # corrected: known
+            {"id": "CP1.rev4", "status": "wrong", "t": "2026-11-29T10:02:00"},
+            {"event": "revision", "id": "CP1.rev2", "knew": False, "t": "2026-11-29T10:03:00"},
+            {"event": "revision", "id": "CP1.rev3", "knew": None, "t": "2026-11-29T10:04:00"},   # not done
+            {"id": "7.Q1", "status": "correct", "t": "2026-11-29T10:05:00"}]
+    lines = tool.revision_summary(rows, ROOT)
+    assert len(lines) == 1 and lines[0].startswith("Révision CP1 : 3/20 questions faites, 1 sue ; à relire : ")
+    for rid in ("CP1.rev2", "CP1.rev4"):
+        section = str(by_id[rid]["section"]).partition(">")[0].strip()
+        assert f"§{section} (ch. {by_id[rid]['chapter']})" in lines[0]
+    assert tool.revision_summary([], ROOT) == []

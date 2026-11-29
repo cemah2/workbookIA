@@ -38,7 +38,7 @@
    "source": "flashcard:Calcule : 1 000 exemples, des mini-batches de 300",
    "kind": "value",
    "decimals": 0,
-   "question": "Un jeu d'entraînement de **500 exemples**, des mini-batches de **64**. Combien de mises à jour des poids par epoch ?",
+   "question": "Un jeu d'entraînement de **500 exemples**, des mini-batches de **64** ; le dernier mini-batch, incomplet, est gardé (`drop_last=False`). Combien de mises à jour des poids par epoch ?",
    "answer": "int(np.ceil(500 / 64))",
    "mistakes": {
     "tu as arrondi vers le bas : le dernier mini-batch, incomplet, donne aussi une mise à jour": 7

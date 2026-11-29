@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durée** | 117 minutes (2 h au plus), d'une traite |
+| **Durée** | 120 minutes (2 h au plus), d'une traite |
 | **Note** | sur 20 points ; 2 points (10 %) portent sur la partie I (CP2.13) |
 | **Chapitres** | 7 à 11 (classification, entraînement et test, overfitting et underfitting, neurones, apprentissage et raisonnement), plus les chapitres 3, 4 et 6 |
 | **Ta copie** | `04_mes_reponses.md` (ou une feuille de papier) ; les deux questions de code se font dans `02_examen_notebook.ipynb`, partie A |
@@ -20,18 +20,18 @@
 |---|---|---|---|---|
 | CP2.1 | 🧠 | Vrai ou faux justifiés : huit affirmations sur la partie II | 2,5 | 10 min |
 | CP2.2 | ✏️ | Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote | 1 | 5 min |
-| CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | 2 | 15 min |
+| CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | 2 | 16 min |
 | CP2.4 | ✏️ | Densité d'échantillons et écorce en dimension $d$ | 1 | 6 min |
 | CP2.5 | ✏️ | Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites | 1,5 | 8 min |
-| CP2.6 | ∂ | Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ | 2 | 15 min |
+| CP2.6 | ∂ | Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ | 2 | 18 min |
 | CP2.7 | 📈 | Diagnostiquer trois paires de courbes d'apprentissage | 1,5 | 6 min |
-| CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | 2 | 15 min |
+| CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | 2 | 14 min |
 | CP2.9 | ✏️ | Bandits et induction : regret, exploration, échantillon biaisé | 1 | 5 min |
 | CP2.10 | 🐛 | La fuite cachée d'une validation croisée (notebook) | 1,5 | 9 min |
 | CP2.11 | 🔨 | Coder `epsilon_greedy_action` et une moyenne incrémentale (notebook) | 1 | 9 min |
 | CP2.12 | 💼 | Entretien : « comment savez-vous que votre modèle ne surapprend pas ? » | 1 | 5 min |
 | CP2.13 | ✏️ | Parties antérieures : matrice de confusion, Bayes et entropie | 2 | 9 min |
-| | | **Total** | **20** | **117 min** |
+| | | **Total** | **20** | **120 min** |
 
 ---
 
@@ -72,7 +72,7 @@ e) Les voix $[A, B, C, D, E]$. **[0,15]**
 f) La classe prédite (sa lettre) avec la règle de `mylearn` : en cas d'égalité, la classe de plus petit indice. **[0,15]**
 g) La classe prédite (sa lettre) si l'on départage plutôt deux classes à égalité par le duel qui les a opposées. **[0,15]**
 
-### CP2.3 — Une itération de k-means et l'inertie obtenue ✏️ ★★ ⏱️ 15 min · 2 points
+### CP2.3 — Une itération de k-means et l'inertie obtenue ✏️ ★★ ⏱️ 16 min · 2 points
 
 Six points du plan : $P_1\,(2 ; 6)$, $P_2\,(3 ; 6)$, $P_3\,(4 ; 6)$, $P_4\,(6 ; 4)$, $P_5\,(9 ; 5)$, $P_6\,(9 ; 6)$. On cherche $k = 2$ clusters avec l'algorithme de Lloyd, à partir des centres $c_1 = P_2$ et $c_2 = P_3$. L'inertie est la somme des carrés des distances de chaque point à son centre. Compare des distances **au carré** : pas besoin de racines.
 
@@ -117,7 +117,7 @@ f) Parmi ces cinq façons de faire, lesquelles contiennent une fuite de données
 4. Choisir le réglage par validation croisée, le réentraîner sur tous les manchots hors test, puis l'évaluer une seule fois sur le test.
 5. Le score de test déçoit : changer de degré, réévaluer sur le test, et recommencer jusqu'à dépasser 0,95.
 
-### CP2.6 — Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ ∂ ★★ ⏱️ 15 min · 2 points
+### CP2.6 — Ridge en dimension 1 : dériver $w^*$ et interpréter $\lambda$ ∂ ★★ ⏱️ 18 min · 2 points
 
 Un modèle avec ordonnée à l'origine, $\hat{y} = w\,x + b$, est ajusté par Ridge : on minimise
 $$L(w, b) = \sum_{i=1}^{n} (y_i - w\,x_i - b)^2 + \lambda\,w^2, \qquad \lambda \ge 0,$$
@@ -148,7 +148,7 @@ d) Pour le modèle du panneau 2, quelle action a le plus de chances de faire bai
 e) Vrai ou faux : dans le panneau 2, les deux courbes sont proches l'une de l'autre, donc le modèle est bon. **[0,2]**
 f) Pour chaque panneau, ton diagnostic et ce que tu ferais ensuite. **[0,45]**
 
-### CP2.8 — Perceptron : une epoch sur NAND, puis pourquoi pas XOR ✏️ ★★ ⏱️ 15 min · 2 points
+### CP2.8 — Perceptron : une epoch sur NAND, puis pourquoi pas XOR ✏️ ★★ ⏱️ 14 min · 2 points
 
 Un perceptron avec biais apprend la porte **NAND** (sa sortie vaut 0 seulement pour l'entrée $(1, 1)$), avec la règle de la fiche du ch. 10 : la sortie 1 est codée $y = +1$ et la sortie 0, $y = -1$ ; on part de $\mathbf{w} = (0, 0)$ et $b = 0$, avec $\eta = 1$ ; un exemple est mal classé quand $y\,(\mathbf{w}\cdot\mathbf{x} + b) \le 0$, et il déclenche alors $\mathbf{w} \leftarrow \mathbf{w} + \eta\, y\, \mathbf{x}$ et $b \leftarrow b + \eta\, y$. Les exemples sont présentés dans l'ordre $(0, 0)$, $(0, 1)$, $(1, 0)$, $(1, 1)$. Tiens un tableau : exemple, $z = \mathbf{w}\cdot\mathbf{x} + b$ calculé avant la mise à jour, erreur ou non, $\mathbf{w}$ et $b$ après l'exemple.
 

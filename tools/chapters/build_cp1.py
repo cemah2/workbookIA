@@ -426,7 +426,8 @@ PAPER = [
         ("f", "P(sick | two positive tests), 3 decimals",
          "SENSITIVITY_6 * (TP_6 / (TP_6 + FP_6)) / (SENSITIVITY_6 * (TP_6 / (TP_6 + FP_6)) + (1 - SPECIFICITY_6) * (FP_6 / (TP_6 + FP_6)))",
          r'''decimals=3, mistakes={"un second résultat positif doit faire monter la probabilité : applique la règle de Bayes une seconde fois": TP_6 / (TP_6 + FP_6),
-                     "c'est P(deux positifs | malade) : on demande P(malade | deux positifs)": SENSITIVITY_6 ** 2}'''),
+                     "c'est P(deux positifs | malade) : on demande P(malade | deux positifs)": SENSITIVITY_6 ** 2,
+                     "tu as réutilisé la precision arrondie de b) : garde toutes ses décimales (900 / 2 820) jusqu'à la fin": 0.840}'''),
     ]),
     Paper("CP1.7", "Lire une courbe ROC et une courbe PR (seule la ligne de base se vérifie ici : les lectures se notent avec le corrigé)", [
         ("e", "height of the random 'curve' with 1 % of frauds, 2 decimals", "0.01",

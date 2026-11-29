@@ -41,6 +41,14 @@ from nbbuild import badge, code, md, setup_cell, write_notebook  # noqa: E402
 from start_chapter import find_chapter_dir  # noqa: E402
 
 BANKS = Path(__file__).resolve().parent / "revision"
+
+
+def chapter_rank(cid: str) -> tuple:
+    """0A, 0B, then the chapters by number, then the bonus chapters (the list of the notebook's header)."""
+    cid = str(cid)
+    if cid.isdigit():
+        return (1, int(cid), "")
+    return (0, 0, cid) if cid.startswith("0") else (2, 0, cid)
 N_QUESTIONS = 20
 PART_ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI"}
 
@@ -156,7 +164,7 @@ def revision_cells(bank: dict, root: Path = ROOT) -> tuple[list, list]:
     folder = f"checkpoints/partie_{part}"
     values = [q for q in bank["questions"] if q["kind"] == "value"]
     selfs = [q for q in bank["questions"] if q["kind"] == "self"]
-    chapters = sorted({q["chapter"] for q in bank["questions"]}, key=lambda c: (c[0].isdigit(), c))
+    chapters = sorted({q["chapter"] for q in bank["questions"]}, key=chapter_rank)
     intro = md(f"# {bank['title']}\n\n" + badge(f"{folder}/06_revision.ipynb") + f"""
 
 **Quand** : une semaine après le dernier chapitre de la partie, **avant** la synthèse et l'examen blanc. **Durée** :
@@ -192,7 +200,10 @@ répondu. Chaque question renvoie à la section de la fiche et à la carte ou au
         header = f"#### {q['id']} · ch. {q['chapter']}, §{label if '>' in q['section'] else q['section']}"
         if q["kind"] == "value":
             decimals = q["decimals"]
-            rounding = f" ({decimals} décimale{'s' if decimals > 1 else ''})" if decimals else " (nombre entier)"
+            many = str(q["answer"]).lstrip().startswith("[")
+            unit = ("liste de nombres entiers" if many else "nombre entier") if not decimals else ""
+            rounding = (f" ({'une liste, ' if many else ''}{decimals} décimale{'s' if decimals > 1 else ''})"
+                        if decimals else f" ({unit})")
             cells.append(md(f"{header}\n\n{q['question']}\n\n*Réponse chiffrée{rounding}. Si c'est faux : {pointer}.*"))
             cells.append(code(f"{var} = ...  # TODO : ta réponse (un nombre, ou une liste de nombres)"))
             cells.append(code(f'revision_check("{q["id"]}", {var}, fiche="{_fiche_rel(chapter_dir)}", '
@@ -209,7 +220,7 @@ répondu. Chaque question renvoie à la section de la fiche et à la carte ou au
                             f"puis note `True` ou `False`. Si tu ne savais pas : {pointer}.*"))
             cells.append(code(f"{var} = ...  # TODO : True (je savais) ou False (je ne savais pas), après le corrigé"))
             cells.append(code(f'revision_self("{q["id"]}", {var}, fiche="{_fiche_rel(chapter_dir)}", '
-                              f'section="{label}")'))
+                              f'section="{label}");'))
             solutions.append(md(f"{header} — {q['question']}\n\n**Réponse.** {q['answer']}\n\n"
                                 f"*Source : {q['source'].replace(':', ' : ', 1)} · {pointer}*"))
     cells.append(md(f"""## Bilan
@@ -218,8 +229,9 @@ Compte tes ❌ et tes `False`, et relis les sections qu'ils désignent **avant**
 fois mérite aussi de refaire un exercice ★ du chapitre. Puis : `05_synthese.md`, l'examen blanc
 (`01_examen_sujet.md`) un autre jour, en conditions réelles.
 
-Ton journal (`mon_travail/suivi/checks.jsonl`) garde la trace de cette révision : `python tools/progress.py` la compte
-dans le bilan de la partie {roman}."""))
+Ton journal (`mon_travail/suivi/checks.jsonl`) garde la trace de cette révision : `python tools/progress.py` en fait
+le bilan, une ligne « Révision CP{part} » (questions faites, questions sues, sections à relire), dans la console et
+dans `mon_travail/README.md`."""))
     return cells, solutions
 
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durée** | 119 minutes (2 h au plus), d'une traite |
+| **Durée** | 120 minutes (2 h au plus), d'une traite |
 | **Note** | sur 20 points ; 2 points (10 %) portent sur les parties I à III (CP4.12) |
 | **Chapitres** | 16 à 20 (réseaux feed-forward, fonctions d'activation, rétropropagation, optimiseurs, deep learning et premiers pas en PyTorch), plus les chapitres 6, 9 et 12 |
 | **Ta copie** | `04_mes_reponses.md` (ou une feuille de papier) ; la question de code se fait dans `02_examen_notebook.ipynb`, partie A |
@@ -20,7 +20,7 @@
 | Question | Type | Sujet | Points | ⏱️ |
 |---|---|---|---|---|
 | CP4.1 | 🧠 | Questions flash : formes, nombres de paramètres, valeurs d'activations | 1,5 | 7 min |
-| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | 2,5 | 16 min |
+| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | 2,5 | 19 min |
 | CP4.3 | ✏️ | Deux pas de momentum, deux pas d'Adam, et le weight decay d'AdamW | 2 | 10 min |
 | CP4.4 | ✏️ | Dropout et batchnorm : mode entraînement contre mode évaluation | 1,5 | 8 min |
 | CP4.5 | ∂ | Pourquoi le gradient s'évanouit à travers des sigmoïdes empilées | 1 | 7 min |
@@ -32,9 +32,9 @@
 | CP4.11 | ⚖️ | Refus de crédit par un réseau : quelle explication fournir ? | 0,5 | 4 min |
 | CP4.12 | ✏️ | Retour sur les parties I à III : cross-entropy, régularisation L2, standardisation sans fuite | 2 | 10 min |
 | CP4.13 | 🔮 | Prédire ce que font cinq extraits PyTorch | 1 | 6 min |
-| CP4.14 | 🗣️ | Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro | 0,5 | 4 min |
-| CP4.15 | 📈 | Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche | 0,5 | 5 min |
-| | | **Total** | **20** | **119 min** |
+| CP4.14 | 🗣️ | Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro | 0,5 | 3 min |
+| CP4.15 | 📈 | Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche | 0,5 | 4 min |
+| | | **Total** | **20** | **120 min** |
 
 ---
 
@@ -49,7 +49,7 @@ d) La première probabilité de la softmax des logits $(2, 0, 0)$ (3 décimales)
 e) Le nombre de paramètres **appris** de `nn.BatchNorm1d(64)`.
 f) Le nombre de paramètres de `nn.Conv2d(3, 8, kernel_size=3)`.
 
-### CP4.2 — Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU ✏️ ★★ ⏱️ 16 min · 2,5 points
+### CP4.2 — Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU ✏️ ★★ ⏱️ 19 min · 2,5 points
 
 Un réseau 2-2-1 : deux entrées, deux neurones cachés à ReLU, une sortie sans activation, avec
 
@@ -220,11 +220,11 @@ d) `nn.Linear(5, 3).weight.shape` **[0,2]**
 e) `nn.CrossEntropyLoss()(torch.zeros(2, 4), torch.tensor([1, 3]))` **[0,2]**
 (A) `tensor(0.)` · (B) `tensor(0.2500)` · (C) une erreur, car des logits nuls ne sont pas des probabilités · (D) `tensor(1.3863)`, c'est-à-dire $\ln 4$
 
-### CP4.14 — Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro 🗣️ ★ ⏱️ 4 min · 0,5 point
+### CP4.14 — Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro 🗣️ ★ ⏱️ 3 min · 0,5 point
 
 Un ami qui débute te demande pourquoi on initialise les poids d'un réseau au hasard plutôt qu'à zéro, et pourquoi « au hasard » ne suffit pas (il faut la bonne **échelle**). Explique-le en cinq lignes au plus, sans formule, avec une image ou un exemple. **[0,5]**
 
-### CP4.15 — Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche 📈 ★ ⏱️ 5 min · 0,5 point
+### CP4.15 — Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche 📈 ★ ⏱️ 4 min · 0,5 point
 
 La première figure (`figures/cp4_15_allures.png`) dessine cinq allures de la loss d'entraînement d'un classifieur à 10 classes équilibrées, de P à T.
 

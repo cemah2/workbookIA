@@ -94,7 +94,7 @@ b) La precision du test, $P(\text{malade} \mid \text{positif})$ (3 décimales). 
 c) La NPV, $P(\text{sain} \mid \text{négatif})$ (4 décimales). **[0,2]**
 d) L'accuracy (3 décimales). **[0,1]**
 e) Retrouve b) avec la règle de Bayes, sans la matrice de confusion : écris $P(\text{positif})$ comme une somme de deux termes, puis le posterior. **[0,3]**
-f) Une personne positive refait le même test, et il est encore positif. On suppose les deux résultats indépendants quand on connaît l'état de la personne. Quelle est maintenant la probabilité qu'elle soit malade (3 décimales) ? **[0,4]**
+f) Une personne positive refait le même test, et il est encore positif. On suppose les deux résultats indépendants quand on connaît l'état de la personne. Quelle est maintenant la probabilité qu'elle soit malade (3 décimales, sans arrondir b)) ? **[0,4]**
 g) Pourquoi la precision de b) est-elle si basse, alors que le test se trompe rarement ? Donne deux façons de l'augmenter **sans changer le test**. **[0,2]**
 
 ### CP1.7 — Lire une courbe ROC et une courbe PR déséquilibrées 📈 ★★ ⏱️ 8 min · 1,5 point
@@ -151,7 +151,7 @@ d) Compare c) à $H(p)$ et à un code de longueur fixe. Pourquoi le code de Huff
 e) Un code a été construit pour une source uniforme, $q = [0{,}25 ;\ 0{,}25 ;\ 0{,}25 ;\ 0{,}25]$. Que vaut $H(p, q)$ ? **[0,2]**
 f) $\mathrm{KL}(p \,\|\, q)$ (3 décimales). **[0,3]**
 g) $\mathrm{KL}(q \,\|\, p)$ (3 décimales). Que montrent f) et g) ? **[0,3]**
-h) Un modèle $q'$ donne la probabilité 0 aux consonnes rares. Que vaut $H(p, q')$ ? Comment éviter cela ? **[0,2]**
+h) Un modèle $q'$ donne la probabilité 0 aux consonnes rares. $H(p, q')$ est-elle finie (vrai ou faux), et pourquoi ? Comment éviter cela ? **[0,2]**
 
 ### CP1.12 — Un LLM expliqué en cinq lignes : données, loss, perplexité 🗣️ ★ ⏱️ 5 min · 1 point
 

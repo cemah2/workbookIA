@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Durée** | 111 minutes (2 h au plus), d'une traite |
+| **Durée** | 116 minutes (2 h au plus), d'une traite |
 | **Note** | sur 20 points ; 2 points (10 %) portent sur les parties I et II (CP3.11) |
 | **Chapitres** | 12 à 15 (préparation des données, classifieurs, ensembles, scikit-learn), plus les chapitres 3 et 8 |
 | **Ta copie** | `04_mes_reponses.md` (ou une feuille de papier) ; les deux questions de code se font dans `02_examen_notebook.ipynb`, partie A |
@@ -21,8 +21,8 @@
 | CP3.1 | 🔮 | Prédire la sortie de six extraits scikit-learn (formes, scores, avertissements) | 1 | 7 min |
 | CP3.2 | ✏️ | Standardiser et encoder un mini-tableau, puis transformer une ligne de test | 1,5 | 7 min |
 | CP3.3 | ✏️ | Gini et meilleur seuil sur six points | 1,5 | 7 min |
-| CP3.4 | ✏️ | kNN à la main avant et après standardisation | 1,5 | 7 min |
-| CP3.5 | ✏️ | Une itération d'AdaBoost et une de gradient boosting | 2 | 10 min |
+| CP3.4 | ✏️ | kNN à la main avant et après standardisation | 1,5 | 9 min |
+| CP3.5 | ✏️ | Une itération d'AdaBoost et une de gradient boosting | 2 | 13 min |
 | CP3.6 | 🐛 | Trouver trois fuites dans un script d'entraînement (notebook) | 2 | 12 min |
 | CP3.7 | 🔨 | Coder le seuil de décision de coût minimal et le comparer au seuil théorique (notebook) | 2 | 14 min |
 | CP3.8 | 📈 | Lire une courbe de validation (`max_depth`) et une courbe de boosting | 1 | 6 min |
@@ -32,7 +32,7 @@
 | CP3.12 | 🧠 | Vrai ou faux justifiés : six affirmations sur la partie III | 1,5 | 10 min |
 | CP3.13 | ∂ | Variance d'une moyenne de modèles corrélés : la démontrer, puis la chiffrer | 1,5 | 10 min |
 | CP3.14 | 🧮 | Combien d'entraînements et de minutes pour une recherche en grille ? | 0,5 | 4 min |
-| | | **Total** | **20** | **111 min** |
+| | | **Total** | **20** | **116 min** |
 
 ---
 
@@ -117,7 +117,7 @@ d) Le meilleur seuil (celui de plus petit Gini pondéré). **[0,3]**
 e) Son Gini pondéré et le gain d'impureté par rapport à la racine, $[\text{Gini pondéré}, \text{gain}]$ (3 décimales). **[0,3]**
 f) L'entropie, en bits, de l'enfant droit ($x > s$) de ce meilleur seuil (3 décimales). **[0,3]**
 
-### CP3.4 — kNN à la main avant et après standardisation ✏️ ★★ ⏱️ 7 min · 1,5 point
+### CP3.4 — kNN à la main avant et après standardisation ✏️ ★★ ⏱️ 9 min · 1,5 point
 
 Cinq manchots d'entraînement, décrits par leur masse et la longueur de leur bec :
 
@@ -138,7 +138,7 @@ d) Après standardisation, les numéros des trois plus proches voisins de $Q$, d
 e) L'espèce prédite après standardisation. **[0,2]**
 f) Pourquoi la standardisation change-t-elle la réponse ? Avec quelles statistiques standardise-t-on $Q$, et pourquoi pas les siennes ? **[0,2]**
 
-### CP3.5 — Une itération d'AdaBoost et une de gradient boosting ✏️ ★★ ⏱️ 10 min · 2 points
+### CP3.5 — Une itération d'AdaBoost et une de gradient boosting ✏️ ★★ ⏱️ 13 min · 2 points
 
 **AdaBoost**, avec les règles de la fiche du ch. 14 : erreur pondérée $\varepsilon = \frac{\sum_i w_i\,\mathbb{1}[\text{mal classé}]}{\sum_i w_i}$, poids du membre $\alpha = \eta\left(\ln\frac{1 - \varepsilon}{\varepsilon} + \ln(K - 1)\right)$, mise à jour $w_i \leftarrow w_i\,e^{\alpha\,\mathbb{1}[\text{mal classé}]}$, puis normalisation des poids. Dix exemples de poids $0{,}1$, deux classes, `learning_rate` $\eta = 1$ ; la première souche classe mal trois exemples.
 

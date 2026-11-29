@@ -64061,6 +64061,7 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
+        "13b98c530f9f8b22e750a5c41ce236eeca4cf2691cbaae31808eb421c8392679": "tu as réutilisé la precision arrondie de b) : garde toutes ses décimales (900 / 2 820) jusqu'à la fin",
         "3a82e988b40afab0dd3a0744cd0b74836d5798329a74ace3079863f3ee079227": "un second résultat positif doit faire monter la probabilité : applique la règle de Bayes une seconde fois",
         "a9b144d4253710238f82961fb72ddf5a6865cba503e0677e73baa4d06aa8c91b": "c'est P(deux positifs | malade) : on demande P(malade | deux positifs)"
       },
@@ -67918,6 +67919,7 @@
       "kind": "float",
       "magnitude": 1,
       "mistakes": {
+        "49127cd273feddc1597e9787ac2b5cefc934990465cc5ac651e19cb8304d0ffc": "tu as donné le gradient d'un pas : la vitesse accumule les gradients, b tend vers g / (1 − μ)",
         "7e7039f1da4714629aaf8fd46edefd58f0097b4651ba651595b83ea8d59c457f": "tu as divisé par μ au lieu de 1 − μ",
         "f9c6fbff9fd80dc6609353f114d51a8eaaff19895ef4939982fda31f031be5c3": "tu as multiplié par μ au lieu de diviser par 1 − μ"
       },
@@ -69675,15 +69677,31 @@
     },
     "CP6.rev8": {
       "decimals": 2,
-      "hash": "fe8582fb38bddeb80dce70d6a8964767f90cc3a753fad7e8c5d08e6a2f31c29e",
-      "hash_coarse": "bca2d4d9ad4e0b1148d70fe30a59de97d11c8310fb230031ef4a54aeb0db3fa0",
-      "kind": "float",
-      "magnitude": 1,
+      "element_coarse": [
+        [
+          "1eea5d93681ebff61b902728c0e309d57db3206c2aa4625398d0c8cfd6379556"
+        ],
+        [
+          "c3d53440150a28bf2eea7fdd76a3be3ed2fdc20df3dab4c9092f789632edca40"
+        ],
+        [
+          "8495367a674895fe244ade58e480ef7c9312808947aeba961813811a9fede8fe"
+        ]
+      ],
+      "element_hashes": [
+        "d75b96350c1a9d547c4ac647e1b9cc126e6e953bbf489be320a9e3c6917effa9",
+        "efc06b3b48edf8b92907bd850674a1d8a67a2c44b025e43589535846f606b78d",
+        "36b94c75117a31c6a8b84caae1e73732b478055f3ab824bc79c5e10b1c51b70e"
+      ],
+      "hash": "f4004f1c93e9c9b609bc645f604085e5865c0d1c2e36702ea22d98c802839e6f",
+      "kind": "array",
       "mistakes": {
-        "36948e3334c17018ab3104fab565c387aa4a5c208e0fdf0bb7e1e482de26b7c9": "tu as compté 4 octets par valeur (float32) ; uint8 en prend un",
-        "b2e425cb8084698a8034ad3069fb937247663c41e02f0f65ccbfe3f778a211e5": "tu as oublié les trois canaux"
+        "397fc6fc6b5790513b3439c3f4966f0c6e935192e6eca2aa6c21cc5486370fe0": "tu as oublié de diviser par C × H × W = 4",
+        "b91bbe0059e73a725687de3ca2d3b848e06bc1bd8c1094d0e628c10dd94d8d6a": "tu as calculé Fᵀ F : la matrice de Gram croise les filtres (les lignes de F), pas les positions"
       },
-      "sign": 1,
+      "shape": [
+        3
+      ],
       "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "CP6.rev11": {
@@ -69710,24 +69728,33 @@
       "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "CP6.rev13": {
-      "hash": "a6f8f449970071771d34cbe4e97d3e20c7cdaa3201d01f8ff3a902798c2f1ef7",
-      "kind": "int",
-      "magnitude": 3,
+      "decimals": 2,
+      "hash": "0edcc3357759fd812b51cc799298268a510ce93606182b2196fa529d08938ac6",
+      "hash_coarse": "dc06608f384750adf98dab39a015b06ebd13301d9585220ba233cdaf05601afe",
+      "kind": "float",
+      "magnitude": 0,
       "mistakes": {
-        "063b0b07d8a525e2c1f2a437a23a088b1c07fd63d435fb23016ceeec7c55eb6e": "tu as oublié les biais de la nouvelle tête"
+        "0d50ae36f8fbfc253842bd3b7bf094ebb3538383a4322dd5e8a94edf84a254ca": "l'image est multipliée par √ᾱ_t et le bruit par √(1 − ᾱ_t), pas l'inverse",
+        "bdb584acc27bb82e5571efd508703f3785c55a8383d684854e1bcfd15a14bb8c": "tu as pris ᾱ_t et 1 − ᾱ_t sans racine : ce sont des variances, les coefficients sont leurs racines"
       },
       "sign": 1,
       "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "CP6.rev14": {
-      "hash": "ed36a0340109a612fb0c557fbf5aeb6666089453b5ad5acc95e9af65b353ee76",
-      "kind": "int",
-      "magnitude": 2,
+      "decimals": 0,
+      "element_hashes": [
+        "14bed816d90834d38b195020a2549402863effd1336dfb1c0434c68ba8cc9a8f",
+        "dbbe6e9f9583ecfdde77b72a20c31b2ca9293f13d1352a2d12ee0ff3d4fab5bf"
+      ],
+      "hash": "82ffdea76be9496376a6f1535cf592915f7d11e7dc1545332cf4899a8b8292b8",
+      "integer": true,
+      "kind": "array",
       "mistakes": {
-        "2848db2c3c9640cbe984a1c3cc49b16a9a8094c3a5870f007422ecaff6b2b562": "tu as oublié l'horizon : la dernière fenêtre doit laisser une valeur à prédire",
-        "8f43d8153148ad3b3b240357855d6e8e4fd3b57175ce758715f6bc703d63f54b": "tu as oublié le + 1 de la formule"
+        "fcdcbcaa9dcb727ff20474aa42fcdec8293ecb26717f6fddd499925dba0ac948": "la guidance sans classifieur prédit le bruit deux fois par pas, avec et sans la classe"
       },
-      "sign": 1,
+      "shape": [
+        2
+      ],
       "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "CP6.rev15": {
@@ -69756,15 +69783,45 @@
       "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "CP6.rev16": {
-      "decimals": 4,
-      "hash": "8725da64ae99df73fee88d15534209d264e8612d2b019a8cff54fb55734a465b",
-      "hash_coarse": "25128f33d3fe8beede2770e5eac5bcc13756058741c288872c7292256530142e",
-      "kind": "float",
-      "magnitude": 0,
+      "decimals": 2,
+      "element_coarse": [
+        [
+          "b458b982966b706a098e4919a66f34480d73a9e9894118ce25f1f064efb90b03"
+        ],
+        [
+          "74366f5a9187c3b367a759b4a00282c9c019e8d699e943761c478230f0840d08"
+        ]
+      ],
+      "element_hashes": [
+        "0890fca8b7476e623e2ee1e35e310eee518784ac01caebb2012be1f861dcc98a",
+        "5843e7b41a1ac78c9c8751d3d0cd0a807f6e2ed8f37ce5f729b7b120eb92ecce"
+      ],
+      "hash": "b7ef364ceebe0e269cf9841d0f00d85d464f1ed71fbec18d352241241aac6f58",
+      "kind": "array",
       "mistakes": {
-        "f9e596bc45ff09f78b491ccc2b906e6840e296f0571782a334db1a34335ee90f": "tu as oublié η : AdamW multiplie le poids par (1 − ηλ)"
+        "e533d856e52a6d88618e2958e6ac1a1cef0dafc67ce3ddcf236d679f56b42b7c": "le ratio est l'exponentielle de la différence des log-probabilités, pas la différence elle-même",
+        "efc64cb1e1ef607c6a40fc37c0ea485edc6cd7b01cc1d4fb2fc96ee8cd399673": "ρ = π_θ / π_old : la nouvelle politique au numérateur"
       },
-      "sign": 1,
+      "shape": [
+        2
+      ],
+      "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
+    },
+    "CP6.rev18": {
+      "decimals": 1,
+      "element_hashes": [
+        "ec97853a6b7b1ef570f2b9396b8e6322c509626c308a23c416115093e123686e",
+        "5d9b5073510a342faf03bf5e5f6dbd79e2ef50e7b6e4f79f879ebc68b46f8027"
+      ],
+      "hash": "6b06a72a27ac8bc5c5dbc3b0cabff992b3826c6f1afb0f9dfd96dd40e0d40a65",
+      "kind": "array",
+      "mistakes": {
+        "65805b72fef53ad74a7e0b367e27d7b372605a46bbb651fbc4fd53970f9b6d75": "tu as oublié γ devant le max du réseau cible",
+        "7d4308a0eee280952cd759a94ca92517997a8ddd69271e6b8799321221fdbbde": "un état terminal n'a pas de futur : sa cible est la récompense seule"
+      },
+      "shape": [
+        2
+      ],
       "source": "checkpoints/partie_6/06_revision_solutions.ipynb"
     },
     "demo.1": {

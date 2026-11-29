@@ -97,7 +97,8 @@
    "answer": "3 / (1 - 0.9)",
    "mistakes": {
     "tu as multiplié par μ au lieu de diviser par 1 − μ": 2.7,
-    "tu as divisé par μ au lieu de 1 − μ": "3 / 0.9"
+    "tu as divisé par μ au lieu de 1 − μ": "3 / 0.9",
+    "tu as donné le gradient d'un pas : la vitesse accumule les gradients, b tend vers g / (1 − μ)": 3
    }
   },
   {
