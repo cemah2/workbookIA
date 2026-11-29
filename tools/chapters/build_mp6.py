@@ -1320,9 +1320,9 @@ if ready("VAE_MODELS", "GAN_MODELS") and VAE_MODELS and GAN_MODELS and kit_ok():
             for i, j in pairs:
                 mu_ij, _ = vae_0.eval().encode(X_val_t[[i, j]])
                 gif_paths.append(genbench.interpolate(vae_0, mu_ij[0].cpu(), mu_ij[1].cpu(), 11))
-                gif_titles.append(f"VAE, slerp : {data.CLASSES_FR[y_val[i]]} → {data.CLASSES_FR[y_val[j]]}")
+                gif_titles.append(f"VAE, slerp\n{data.CLASSES_FR[y_val[i]]} → {data.CLASSES_FR[y_val[j]]}")
         gif_paths += [genbench.interpolate(gan_0, z_a[0], z_a[1], 11), genbench.interpolate(gan_0, z_a[0], z_a[1], 11, method="linear")]
-        gif_titles += ["DCGAN, slerp entre deux bruits", "DCGAN, ligne droite entre les mêmes bruits"]
+        gif_titles += ["DCGAN, slerp\nbruit A → bruit B", "DCGAN, linéaire\nbruit A → bruit B"]
         FIGURES.mkdir(exist_ok=True)
         gif_info = genbench.interpolation_gif(FIGURES / f"galerie_animee{SUFFIX}.gif", gif_paths, gif_titles)
         from IPython.display import Image as ShownImage, display

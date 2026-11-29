@@ -102,42 +102,45 @@ def interpolate(model: nn.Module, z0: torch.Tensor, z1: torch.Tensor, n_steps: i
 
 def interpolation_gif(path: str | Path, paths: list[torch.Tensor], titles: list[str], fps: float = 7.0):
     """Provided: the animated gallery. Writes a looping GIF at path (a name ending in .gif) and, next to it, the PNG of
-    its last frame (same name, .png) for a reader whose viewer does not play GIFs. paths: a list of image paths
+    its last frame (same name, .png) for a reader whose viewer does not play GIFs. paths: 2 to 6 image paths
     (n_steps, 1, 28, 28) in [0, 1], the outputs of interpolate, all with the same n_steps (8 to 16; an odd number puts
-    the middle at t = 0.5); titles: one per path. One row per path: on the left the current image, large; on the right the whole path, the current step
-    framed. The animation goes back and forth along the paths (about 3 s) and stops on their middle, which the PNG
-    shows. Uses wb.anim (the GIFs of the workbook: one palette, deterministic, < 1 MB); returns its GifInfo (path,
-    png, n_frames, size, seconds, bytes)."""
-    import matplotlib.patches as patches
-
+    the middle at t = 0.5); titles: one per path (a "\\n" splits a title in two lines). One panel per path, side by
+    side, and under them the position t on the path. The animation goes back and forth along the paths (about 3 s)
+    and stops on their middle, which the PNG shows. Uses wb.anim (the GIFs of the workbook: one palette,
+    deterministic, < 1 MB); returns its GifInfo (path, png, n_frames, size, seconds, bytes)."""
     from wb import anim
 
     n_steps = len(paths[0])
-    if len(paths) != len(titles) or any(len(p) != n_steps for p in paths) or not 8 <= n_steps <= 16:
-        raise ValueError(f"expected as many titles as paths ({len(paths)}), all of 8 to 16 images, got "
-                         f"{len(titles)} titles and paths of {[len(p) for p in paths]} images")
-    strips = [image_grid(p, n_steps) for p in paths]
+    if (len(paths) != len(titles) or not 2 <= len(paths) <= 6 or any(len(p) != n_steps for p in paths)
+            or not 8 <= n_steps <= 16):
+        raise ValueError(f"expected 2 to 6 paths of 8 to 16 images and one title each, got {len(titles)} titles and "
+                         f"paths of {[len(p) for p in paths]} images")
     pictures = [p.detach().cpu().numpy()[:, 0] for p in paths]
     there_and_back = list(range(n_steps)) + list(range(n_steps - 2, 0, -1))
     middle = there_and_back.index(n_steps // 2)
     order = there_and_back[middle + 1:] + there_and_back[:middle + 1]          # ends on the middle (the PNG)
 
     def setup(fig):
-        grid = fig.add_gridspec(len(paths), 2, width_ratios=[1, 7.5])
-        return [(fig.add_subplot(grid[r, 0]), fig.add_subplot(grid[r, 1])) for r in range(len(paths))]
+        grid = fig.add_gridspec(2, len(paths), height_ratios=[6, 1])
+        return [fig.add_subplot(grid[0, k]) for k in range(len(paths))], fig.add_subplot(grid[1, :])
 
-    def draw(rows, t):
-        for (ax_big, ax_strip), picture, strip, title in zip(rows, pictures, strips, titles):
-            ax_big.imshow(picture[t], cmap="gray", vmin=0, vmax=1)
-            ax_big.set_axis_off()
-            ax_strip.imshow(strip, cmap="gray", vmin=0, vmax=1)
-            ax_strip.add_patch(patches.Rectangle((1 + 30 * t, 1), 29, 29, fill=False, edgecolor="#e8590c", lw=2))
-            ax_strip.set_title(title, fontsize=9, loc="left")
-            ax_strip.set_axis_off()
-        rows[0][0].set_title(f"t = {t / (n_steps - 1):.2f}", fontsize=9)
+    def draw(axes, t):
+        panels, ax_t = axes
+        for ax, picture, title in zip(panels, pictures, titles):
+            ax.imshow(picture[t], cmap="gray", vmin=0, vmax=1, interpolation="nearest")
+            ax.set_title(title, fontsize=8.5)
+            ax.set_axis_off()
+        u = t / (n_steps - 1)
+        ax_t.plot([0, 1], [0, 0], color="0.75", lw=3, solid_capstyle="round")
+        ax_t.plot([0, u], [0, 0], color="#e8590c", lw=3, solid_capstyle="round")
+        ax_t.plot([u], [0], "o", color="#e8590c", ms=8)
+        ax_t.text(u, 0.9, f"t = {u:.2f}", ha="center", va="bottom", fontsize=9)
+        ax_t.text(0, -0.9, "départ", ha="left", va="top", fontsize=8, color="0.4")
+        ax_t.text(1, -0.9, "arrivée", ha="right", va="top", fontsize=8, color="0.4")
+        ax_t.set(xlim=(-0.03, 1.03), ylim=(-2, 2.2))
+        ax_t.set_axis_off()
 
-    return anim.gif(Path(path), draw, order, fps=fps, hold_last=0.8, size=(720, 92 * len(paths) + 30),
-                    colors=64, setup=setup)
+    return anim.gif(Path(path), draw, order, fps=fps, hold_last=0.8, size=(720, 250), colors=64, setup=setup)
 
 
 # ---------------------------------------------------------------------------------------------- the protocol

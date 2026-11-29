@@ -678,7 +678,7 @@ CHECK_14 = r'''repaired_14_ok = False
 given_14 = [(remember, "«D_REMEMBER»"), (exploration_rate, "«D_EPSILON»"), (bellman_targets, "«D_TARGETS»")]
 if MEMORY_SLOTS == 100 and all(source_digest(fn) == digest for fn, digest in given_14):   # nothing touched: ⏳, never ❌
     untouched("B8.14", bellman_targets, "«D_TARGETS»",
-              "le DQN du collègue (remember, exploration_rate, bellman_targets, MEMORY_SLOTS)")
+              "la cellule du collègue (remember, exploration_rate, bellman_targets, MEMORY_SLOTS)")
 else:
     with checked("B8.14"):
         repaired_14_ok = diagnose_14()'''

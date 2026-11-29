@@ -533,7 +533,7 @@ J. Schulman et coll., « [High-Dimensional Continuous Control Using Generalized 
 
 ### Réutiliser un rollout sans tout casser
 
-Un gradient de politique est **on-policy** : les données valent pour la politique qui les a produites. Faire **plusieurs** pas sur les mêmes données est tentant, mais la politique change et l'estimation dérive. Deux idées le permettent quand même.
+Un gradient de politique est **on-policy** : les données valent pour la politique qui les a produites. Faire **plusieurs** pas sur les mêmes données est tentant, mais la politique change et l'estimation dérive. Un ratio le permet, avec un garde-fou.
 
 **Le ratio de probabilités** (*probability ratio*). Les données ont été tirées avec l'ancienne politique $\pi_{\text{old}}$. Pour estimer l'effet d'un changement de politique, on pondère chaque transition par
 

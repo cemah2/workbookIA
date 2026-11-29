@@ -822,15 +822,16 @@ def clipped_surrogate(ratio, advantages, clip_eps=0.2):
 
 <details><summary>Indice 1</summary>
 
-Relis « La loss complète et la boucle » (208.5) : quatre étapes, collecter, calculer GAE, mettre à jour pendant plusieurs epochs, recommencer. Puis le rappel outil de l'API vectorisée et son bloc de code : le drapeau `just_reset` se met à jour **après** chaque pas (`terminated | truncated`), et le pas suivant de cette copie n'est pas une transition. Écris et vérifie les morceaux dans l'ordre : le réseau, le rollout, la loss, la boucle.
+Relis « La loss complète et la boucle » (208.5) : quatre étapes, collecter, calculer GAE, mettre à jour pendant plusieurs epochs, recommencer. Puis le rappel outil de l'API vectorisée et son bloc de code : le drapeau `just_reset` se met à jour **après** chaque pas (`terminated | truncated`), et le pas suivant de cette copie n'est pas une transition. Le notebook découpe l'exercice en quatre marches, chacune vérifiée avant la suivante : 1) le réseau et le rollout ; 2) les avantages d'un rollout (`advantages_20`, ta `compute_gae`) ; 3) la loss d'un mini-batch ; 4) la boucle. Un ❌ te dit à quelle marche tu bloques.
 
 </details>
 <details><summary>Indice 2</summary>
 
 - `ActorCritic20` : deux `nn.Sequential` (`self.actor`, `self.critic`) ; `value` rend `self.critic(obs).squeeze(-1)`. L'initialisation orthogonale de CleanRL (`nn.init.orthogonal_`, gain $\sqrt 2$, 0,01 pour la couche des logits, 1 pour celle de la valeur) aide, sans être exigée.
 - `rollout_20` : à chaque pas, sous `torch.no_grad()`, les log-probabilités (`torch.log_softmax`), une action par copie (`torch.multinomial(probs, 1, generator=generator)` ou `Categorical`), $V$ ; `envs.step(actions.numpy())` ; une ligne par champ (copies avec `np.array(..., copy=True)`), `valid = ~just_reset` ; puis `just_reset = terminated | truncated`. À la fin, `np.stack` et `next_values` en une passe du critique sur `next_obs`.
+- `advantages_20` (marche 2) : un appel de `mylearn.deep_rl.compute_gae` sur les tableaux `(T, N)` du batch, tels quels (`terminated` et `truncated` chacun à sa place), puis `explained_variance(values[valid], returns[valid])`, la prédiction d'abord.
 - `ppo_loss_20` : `log_ratio = log π(a|s) − old_log_probs`, `ratio = log_ratio.exp()`, puis la formule ; les `parts` se calculent sous `torch.no_grad()`, en `float`.
-- `train_ppo_20` : `rollout_20`, `compute_gae` et `ppo_loss_20` appelées par leur nom (la vérification les observe) ; après chaque rollout, `compute_gae` sur les tableaux `(T, N)` entiers, tels que le rollout les rend (les pas de reset ont des drapeaux à `False` et les pas qui les précèdent arrêtent la récursion) ; puis on ne garde que `batch[k][valid]` pour la mise à jour ; `torch.randperm(n, generator=generator)` pour mélanger ; dans chaque mini-batch, `a = (a - a.mean()) / (a.std() + 1e-8)` ; le retour des épisodes finis se suit par copie, en ajoutant les récompenses des pas valides.
+- `train_ppo_20` : `rollout_20`, `compute_gae` (par ton `advantages_20`) et `ppo_loss_20` appelées par leur nom (la vérification les observe) ; après chaque rollout, `compute_gae` sur les tableaux `(T, N)` entiers, tels que le rollout les rend (les pas de reset ont des drapeaux à `False` et les pas qui les précèdent arrêtent la récursion) ; puis on ne garde que `batch[k][valid]` pour la mise à jour ; `torch.randperm(n, generator=generator)` pour mélanger ; dans chaque mini-batch, `a = (a - a.mean()) / (a.std() + 1e-8)` ; le retour des épisodes finis se suit par copie, en ajoutant les récompenses des pas valides.
 
 </details>
 <details><summary>Indice 3</summary>
