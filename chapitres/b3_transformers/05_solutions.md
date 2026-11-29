@@ -64,9 +64,9 @@ a) **64** $= 8^2$ : la matrice a $T^2$ cases par tête. b) **Faux** : FlashAtten
 a) **Faux** : chaque tokenizer découpe à sa façon ; B2 l'a mesuré sur Holmes et Verne avec plusieurs tokenizers. b) **1 250** $= 4\,000 / 3{,}2$. c) **C** : chaque fusion remplace des paires de tokens par un seul, donc les textes raccourcissent. d) **Vrai** : environ 2 fois plus de tokens en français qu'en anglais avec GPT-2 (B2, §202.6). e) **B** : un token BPE couvre en moyenne plusieurs caractères (de 3 à 5 environ pour un texte anglais, selon le tokenizer et la taille de son vocabulaire, d'après les mesures de B2) : 128 tokens couvrent bien plus de texte que 128 caractères, d'où le 🔬 B3.26.
 **À retenir** : le nombre de tokens dépend du tokenizer, de sa taille de vocabulaire et de la langue ; la longueur du contexte se compte en tokens, pas en caractères.
 
-### B3.R2 — Ch. 22 : pourquoi le gradient s'évanouit dans un RNN déroulé
-a) **0,0052** $\approx 0{,}9^{50}$ : un produit de 50 facteurs plus petits que 1 décroît exponentiellement. b) **Faux** : le LSTM atténue le problème grâce à sa cellule et à ses portes, sans le supprimer pour des dépendances très longues. c) **B** : une couche d'attention relie directement deux positions, quelle que soit leur distance : un chemin de longueur $O(1)$. d) **A** : le gradient clipping. e) **Faux** : l'état $t$ attend l'état $t - 1$ ; c'est la raison de la parallélisation du Transformer (§203.1).
-**À retenir** : un RNN multiplie les jacobiennes de tous les pas, ce qui éteint le gradient sur les longues distances ; l'attention relie deux tokens en un pas, et toutes les positions se calculent en parallèle.
+### B3.R2 — Ch. 22 : pourquoi le goulot ? Un vecteur de taille fixe et un gradient qui s'évanouit
+a) **0,0052** $\approx 0{,}9^{50}$ : un produit de 50 facteurs plus petits que 1 décroît exponentiellement : c'est le **chemin** du goulot. b) **Faux** : l'encodeur transmet toujours ses 512 nombres, quelle que soit la phrase : c'est la **capacité** du goulot. c) **B** : une couche d'attention relie directement deux positions, quelle que soit leur distance : un chemin de longueur $O(1)$. d) **A** : à l'envers, le premier mot source est le dernier lu, juste avant le début de la traduction ; son gradient traverse peu de pas (les derniers mots, eux, s'éloignent). e) **Faux** : l'état $t$ attend l'état $t - 1$ ; c'est la raison de la parallélisation du Transformer (§203.1).
+**À retenir** : le goulot a deux causes, un vecteur de taille fixe et un chemin de gradient aussi long que la phrase ; l'attention de Bahdanau supprime la première, le Transformer les deux, et calcule toutes les positions en parallèle.
 
 ### B3.R3 — Ch. 20 : layer norm et connexion résiduelle, à quoi sert chacune ?
 a) **−1,069** : moyenne 3, variance biaisée $(4 + 1 + 0 + 9)/4 = 3{,}5$, $(1 - 3)/\sqrt{3{,}5}$. b) **Faux** : la layer norm calcule ses statistiques sur les features de chaque exemple (ici chaque token), la batchnorm sur le batch. c) **B** : la dérivée de $\mathbf{x}$ est l'identité, celle de $F(\mathbf{x})$ s'y ajoute : même si $\partial F/\partial \mathbf{x}$ est petit, le gradient passe par $\mathbf{I}$. d) **Vrai** : elle ne lit que les $d$ features du token. e) **3 200** $= 2 \times 1\,600$ ($\gamma$ et $\beta$).
@@ -338,8 +338,21 @@ Les deux fonctions partent de la même matrice d'angles $p\,\omega_i$. L'encodag
 **Variante** : $\mathbf{q} = (1, 0, 0, 0)$ à la position 1, avec $d = 4$ : la paire $(q_0, q_2) = (1, 0)$ tourne de 1 radian, la paire $(q_1, q_3) = (0, 0)$ de 0,01 radian ; RoPE rend $(\cos 1, 0, \sin 1, 0) \approx (0{,}5403 ;\ 0 ;\ 0{,}8415 ;\ 0)$.
 
 ### Ex B3.16 — transformer_block en NumPy, validé contre nn.TransformerEncoderLayer 🔨
-**Réponse** : les 25 tests de l'exercice passent ; ton bloc rend la sortie de `nn.TransformerEncoderLayer(norm_first=True)` aux mêmes poids, avec et sans masque causal, et avec `eps = 0.1`, à $10^{-6}$ près (l'écart mesuré est de $4 \times 10^{-16}$ en float64).
-**Démarche** :
+**Réponse** : les deux marches du notebook passent, puis les 25 tests de l'exercice ; ton bloc rend la sortie de `nn.TransformerEncoderLayer(norm_first=True)` aux mêmes poids, avec et sans masque causal, et avec `eps = 0.1`, à $10^{-6}$ près (l'écart mesuré est de $4 \times 10^{-16}$ en float64).
+**Démarche** : les marches 1 et 2 écrivent chaque sous-couche à part, comparée à son morceau du bloc de PyTorch (`norm1` puis `self_attn` ; `norm2`, `linear1`, la GELU, `linear2`) :
+```python
+def attention_sublayer_16(x, params, n_heads, mask=None, eps=1e-5):
+    z = mylearn.nn.regularization.layer_norm(x, params["ln1_gamma"], params["ln1_beta"], eps=eps)
+    attended, _ = mylearn.attention.multi_head_attention(z, z, z, params, n_heads, mask=mask)
+    return x + attended                                   # the residual connection: the branch is ADDED to x
+
+
+def mlp_sublayer_16(h, params, eps=1e-5):
+    z = mylearn.nn.regularization.layer_norm(h, params["ln2_gamma"], params["ln2_beta"], eps=eps)
+    hidden = mylearn.nn.activations.gelu(z @ params["W_1"] + params["b_1"])    # (N, T, F)
+    return h + hidden @ params["W_2"] + params["b_2"]
+```
+La marche 3 les enchaîne dans ta librairie, avec les contrôles du contrat :
 ```python
 BLOCK_KEYS = ("ln1_gamma", "ln1_beta", "ln2_gamma", "ln2_beta", "W_1", "b_1", "W_2", "b_2")
 

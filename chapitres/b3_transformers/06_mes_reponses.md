@@ -124,7 +124,7 @@
 - e) :
 
 
-### B3.R2 — Ch. 22 : pourquoi le gradient s'évanouit dans un RNN déroulé
+### B3.R2 — Ch. 22 : pourquoi le goulot ? Un vecteur de taille fixe et un gradient qui s'évanouit
 
 - a) :
 - b) :

@@ -136,13 +136,15 @@ c) Pour un même texte, augmenter la taille du vocabulaire d'un BPE (plus de fus
 d) Vrai ou faux : avec le tokenizer de GPT-2, un texte français donne en général plus de tokens que sa traduction anglaise.
 e) Un mini-GPT a un contexte de 128 positions. Quelle version couvre le plus de texte, en moyenne ? (A) 128 caractères ; (B) 128 tokens BPE ; (C) les deux couvrent autant.
 
-### B3.R2 — Ch. 22 : pourquoi le gradient s'évanouit dans un RNN déroulé 🔁 ★ ⏱️ 5 min
-*Ch. 22 (rétropropagation dans le temps, gradient évanescent, LSTM) · fiche §203.1 · parcours R*
+### B3.R2 — Ch. 22 : pourquoi le goulot ? Un vecteur de taille fixe et un gradient qui s'évanouit 🔁 ★ ⏱️ 5 min
+*Ch. 22 (encodeur-décodeur, rétropropagation dans le temps, gradient évanescent) · fiche §203.1 · parcours R*
 
-a) Si chaque jacobienne d'un pas a une norme d'environ 0,9, par combien environ le gradient qui remonte 50 pas d'un RNN est-il multiplié, à 4 décimales ?
-b) Vrai ou faux : le LSTM supprime complètement le gradient évanescent.
+Au ch. 22, ton générateur LSTM résumait tout le passé dans son état ; un traducteur récurrent de 2014 résume toute la phrase source dans le dernier état de son encodeur, le vecteur $\mathbf{c}$. Pourquoi est-ce un goulot ?
+
+a) Le premier mot source doit remonter 50 pas jusqu'au décodeur. Si chaque jacobienne d'un pas a une norme d'environ 0,9, par combien environ le gradient qui remonte ces 50 pas est-il multiplié, à 4 décimales ?
+b) Vrai ou faux : sans attention, un encodeur LSTM d'état 512 transmet au décodeur plus de nombres pour une phrase de 50 mots que pour une phrase de 5 mots.
 c) Dans une couche d'auto-attention, deux tokens éloignés de 50 positions sont reliés en : (A) 50 pas ; (B) 1 pas ; (C) environ $\log_2 50$ pas.
-d) Contre l'explosion du gradient d'un RNN, le ch. 22 utilise : (A) le gradient clipping ; (B) le dropout ; (C) la température.
+d) Sutskever et ses coauteurs donnaient la phrase source **à l'envers** à l'encodeur. Pourquoi cela aidait-il ? (A) les premiers mots source se retrouvent tout près des premiers mots traduits, et leur gradient traverse moins de pas ; (B) le vecteur $\mathbf{c}$ devient plus grand ; (C) on peut se passer du décodeur.
 e) Vrai ou faux : à l'entraînement, un RNN calcule les états de toutes les positions d'une séquence en parallèle, comme un Transformer.
 
 ### B3.R3 — Ch. 20 : layer norm et connexion résiduelle, à quoi sert chacune ? 🔁 ★ ⏱️ 5 min

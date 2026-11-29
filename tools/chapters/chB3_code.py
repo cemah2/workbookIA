@@ -234,7 +234,8 @@ def draw_scale_13(ax, d_k=64, scaled=True):
     """Left: the scores of 2 000 pairs; middle: one row of attention over 16 keys; right: the gradient of the
     softmax (median norm of its Jacobian over 200 rows) against d_k, with and without the division."""
     ax.axis("off")
-    a1, a2, a3 = (ax.inset_axes(r) for r in ([0.0, 0.2, 0.29, 0.68], [0.37, 0.2, 0.26, 0.68], [0.73, 0.2, 0.27, 0.68]))
+    a1, a2, a3 = (ax.inset_axes(r) for r in ([0.0, 0.08, 0.29, 0.66], [0.37, 0.08, 0.26, 0.66], [0.73, 0.08, 0.27, 0.66]))
+    frac = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
     div = math.sqrt(d_k) if scaled else 1.0
     scores = SCORES_W13[d_k] / div
     a1.hist(scores, bins=61, range=(-61, 61), color="#2a78d6")
@@ -244,24 +245,26 @@ def draw_scale_13(ax, d_k=64, scaled=True):
     p = _softmax_w13(ROWS_W13[d_k][0, :, 0] / div)
     a2.bar(range(16), p, color="#eb6834")
     a2.set_ylim(0, 1.02)
+    a2.set_yticks(frac, [fr(v, 1) for v in frac])
     a2.set_xticks([])
     a2.set_title(f"une ligne de poids : max {fr(p.max(), 2)}", fontsize=9)
     for scaled_, style, label in ((True, "o-", "avec √d_k"), (False, "s--", "sans")):
         a3.semilogx(GRID_13, GRAD_W13[scaled_], style, color="#2a78d6" if scaled_ else "#52514e", label=label, ms=4)
     a3.plot([d_k], [GRAD_W13[scaled][GRID_13.index(d_k)]], "o", ms=11, mfc="none", mec="#eb6834", mew=2)
     a3.set_ylim(0, 0.9)
+    a3.set_yticks(frac[:5], [fr(v, 1) for v in frac[:5]])
     a3.set_xticks(GRID_13, [str(d) for d in GRID_13], fontsize=7)
     a3.minorticks_off()
     a3.set_title("gradient de la softmax", fontsize=9)
     a3.legend(fontsize=7, loc="upper right")
-    ax.text(0.5, 0.02, f"d_k = {d_k}, " + ("scores divisés par √d_k" if scaled else "sans la division"),
-            transform=ax.transAxes, ha="center", fontsize=9.5, fontweight="bold")
+    ax.text(0.5, 0.97, f"d_k = {d_k}, " + ("scores divisés par √d_k" if scaled else "sans la division"),
+            transform=ax.transAxes, ha="center", va="top", fontsize=10, fontweight="bold", color="#eb6834")
 
 
 if wbw.is_interactive():
     wbw.explore(draw_scale_13, d_k=GRID_13, scaled=True, size=(11, 3.2))
 else:
-    fig, axes_w13 = plt.subplots(3, 1, figsize=(11, 8.4), layout="constrained")
+    fig, axes_w13 = plt.subplots(3, 1, figsize=(11, 9.0), layout="constrained")
     for ax_w13, (d_w13, scaled_w13) in zip(axes_w13, [(1024, True), (16, False), (1024, False)]):
         draw_scale_13(ax_w13, d_w13, scaled_w13)
     fig.suptitle("La division par √d_k : les scores, une ligne d'attention, le gradient de la softmax", fontweight="bold")

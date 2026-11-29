@@ -56006,7 +56006,7 @@
       "kind": "float",
       "magnitude": -3,
       "mistakes": {
-        "e7a94e481af42ab178e3c13b45fccb8195d595cd0a19983eadda254f803297e5": "relis le ch. 22 : le gradient traverse 50 jacobiennes l'une après l'autre",
+        "e7a94e481af42ab178e3c13b45fccb8195d595cd0a19983eadda254f803297e5": "relis le ch. 22 : le gradient traverse 50 jacobiennes l'une après l'autre, il se multiplie",
         "f414f86325b8d045c67c71470c690711e3ecec4d239b7f4e8224322ecf4ea3c1": "relis la question : 50 pas"
       },
       "sign": 1,
@@ -56016,7 +56016,7 @@
       "hash": "194c9dba34f462f742a0cadad827631dc71695904690d6dfe3977c40ad39ba4a",
       "kind": "bool",
       "mistakes": {
-        "f6823f60b937f887e0749095bc8f7a4f9fb6238a024a88e97ed33ddcc48b11f2": "relis le ch. 22 : le LSTM atténue-t-il ou supprime-t-il le problème ?"
+        "f6823f60b937f887e0749095bc8f7a4f9fb6238a024a88e97ed33ddcc48b11f2": "relis « Le goulot » (§203.1) : la taille du vecteur c dépend-elle de la longueur de la phrase ?"
       },
       "source": "chapitres/b3_transformers/05_solutions.ipynb"
     },
@@ -56024,8 +56024,8 @@
       "hash": "f0bc7706b2de96ff72b659d0a809f5ade5ae0c52f09c403ad128cd1893f090e7",
       "kind": "str",
       "mistakes": {
-        "2c9495e0c9bf9b89e36e3139a63597b2652c2d5ee310a53df658570e4c96936b": "c'est le chemin dans un RNN : relis le tableau de §203.1",
-        "f001d78a381a4cf40b6712090743027f9eff6d59da01bb1b826644a0f797f9a5": "relis le tableau de §203.1 : chemin entre deux tokens éloignés"
+        "2c9495e0c9bf9b89e36e3139a63597b2652c2d5ee310a53df658570e4c96936b": "c'est le chemin dans un RNN : relis « Et si l'on supprimait les RNN ? » (§203.1)",
+        "f001d78a381a4cf40b6712090743027f9eff6d59da01bb1b826644a0f797f9a5": "relis « Et si l'on supprimait les RNN ? » (§203.1) : chaque position regarde toutes les autres"
       },
       "source": "chapitres/b3_transformers/05_solutions.ipynb"
     },
@@ -56033,8 +56033,8 @@
       "hash": "461c4d878334b2672f880cd861c576eb11b85e1c33e9b19733a20494ae3d9673",
       "kind": "str",
       "mistakes": {
-        "211f29a4a0774ce8e403f7ffc69352489a4838ddfa3ea8c979d1ce8d10e34231": "le dropout régularise : relis ce que le ch. 22 fait contre l'explosion",
-        "3f2979a33351c935b81262a95f1cb16deeda1455c1b8de4ec985a7ce31e0e523": "la température sert à la génération"
+        "211f29a4a0774ce8e403f7ffc69352489a4838ddfa3ea8c979d1ce8d10e34231": "retourner la phrase ne change pas la taille de c : relis « Le goulot » (§203.1)",
+        "3f2979a33351c935b81262a95f1cb16deeda1455c1b8de4ec985a7ce31e0e523": "le décodeur reste nécessaire : relis « Traduire avec deux RNN » (§203.1)"
       },
       "source": "chapitres/b3_transformers/05_solutions.ipynb"
     },

@@ -210,7 +210,7 @@ a) **B** : les clés et les valeurs, qui resservent à chaque nouveau token ; le
 
 <details><summary>Indice 1</summary>
 
-Relis « Le calcul d'une couche », « La mémoire : la matrice $T \times T$ » et « FlashAttention : le même résultat, sans la matrice » (§203.10).
+Relis « Le calcul d'une couche », « La mémoire : la matrice $T \times T$ » et l'encadré 🕰️ sur FlashAttention (§203.10).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -246,21 +246,21 @@ a) **Faux** : chaque tokenizer découpe à sa façon (B2 l'a mesuré sur Holmes 
 
 </details>
 
-### B3.R2 — Ch. 22 : pourquoi le gradient s'évanouit dans un RNN déroulé
+### B3.R2 — Ch. 22 : pourquoi le goulot ? Un vecteur de taille fixe et un gradient qui s'évanouit
 
 <details><summary>Indice 1</summary>
 
-Relis la fiche du ch. 22 (rétropropagation dans le temps, gradient évanescent, LSTM, clipping) et le tableau de §203.1.
+Relis « Le goulot » et « Et si l'on supprimait les RNN ? » (§203.1), et ce que le ch. 22 dit du gradient qui remonte le temps.
 
 </details>
 <details><summary>Indice 2</summary>
 
-Le gradient qui remonte $k$ pas traverse $k$ jacobiennes : il est multiplié par un produit de $k$ facteurs. Le LSTM ouvre une voie plus directe pour le gradient, sans supprimer tout le problème. Un RNN calcule $\mathbf{h}_t$ à partir de $\mathbf{h}_{t-1}$.
+Deux raisons au goulot : la **capacité** (la taille de $\mathbf{c}$ ne dépend pas de la phrase) et le **chemin** (le gradient qui remonte $k$ pas traverse $k$ jacobiennes : il est multiplié par un produit de $k$ facteurs). Un RNN calcule $\mathbf{h}_t$ à partir de $\mathbf{h}_{t-1}$.
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) Un produit de 50 facteurs de norme 0,9 : $0{,}9^{50} \approx$ **0,0052**. Pour b), relis ce que le ch. 22 dit des dépendances très longues avec un LSTM. Pour c), relis la ligne « Chemin entre deux tokens éloignés » du tableau de §203.1. Pour d), relis le remède du ch. 22 contre l'explosion. Pour e), l'état $t$ peut-il se calculer avant l'état $t - 1$ ?
+a) Un produit de 50 facteurs de norme 0,9 : $0{,}9^{50} \approx$ **0,0052**. Pour b), la taille de l'état d'un LSTM change-t-elle avec la longueur de la phrase ? Pour c), combien de pas sépare deux positions quand chacune regarde directement toutes les autres ? Pour d), à l'envers, à quelle distance du début de la traduction le premier mot source se trouve-t-il ? Pour e), l'état $t$ peut-il se calculer avant l'état $t - 1$ ?
 
 </details>
 
@@ -416,7 +416,7 @@ Pour 1 : $\langle R_{m\theta} \mathbf{q}, R_{n\theta} \mathbf{k} \rangle = (R_{m
 
 <details><summary>Indice 1</summary>
 
-Relis « Le calcul d'une couche » et « Les lois d'échelle » (§203.10), puis « Ce que coûte le cache » (§203.9).
+Relis « Le calcul d'une couche » et « Le calcul d'un entraînement, et la suite » (§203.10 ; Chinchilla dans son encadré replié), puis « Ce que coûte le cache » (§203.9).
 
 </details>
 <details><summary>Indice 2</summary>
@@ -514,7 +514,7 @@ Commence par : « Chaque token produit trois vecteurs par des projections appris
 
 <details><summary>Indice 1</summary>
 
-Relis §203.10 en entier, et « Allonger le contexte » (§203.5).
+Relis §203.10 en entier (et son encadré replié sur FlashAttention), et le paragraphe « Allonger le contexte » replié en §203.5.
 
 </details>
 <details><summary>Indice 2</summary>
@@ -694,22 +694,27 @@ def apply_rope(x, positions=None, base=10000.0):
 
 <details><summary>Indice 1</summary>
 
-Relis « Pré-LN ou post-LN » et « Le bloc en équations, et sa vérification » (§203.6) : deux sous-couches, chacune précédée de **sa** layer norm et ajoutée au chemin résiduel. Tu as déjà presque tout : ta `multi_head_attention` (B3.14), ta `layer_norm` (20.17) et ta `gelu` (17.14).
+Relis « Deux sous-couches » et « Pré-LN ou post-LN » (§203.6) : deux sous-couches, chacune précédée de **sa** layer norm et ajoutée au chemin résiduel. Les trois marches suivent ce découpage : la sous-couche d'attention (marche 1), la sous-couche MLP (marche 2), puis les deux à la suite dans `transformer_block` (marche 3). Tu as déjà presque tout : ta `multi_head_attention` (B3.14), ta `layer_norm` (20.17) et ta `gelu` (17.14).
 
 </details>
 <details><summary>Indice 2</summary>
 
-Vérifie d'abord les seize paramètres (une `ValueError` pour un manquant) et lis $F$ dans `W_1.shape[1]`. Puis deux sous-couches, dans l'ordre : la layer norm de chaque sous-couche s'applique à **son entrée** (`x` pour l'attention, le résultat `h` de la première pour le MLP), et sa sortie s'**ajoute** à cette entrée ; `eps` va aux deux layer norms, et `mask` à l'attention. Si tu recodes la layer norm : sur le dernier axe, variance biaisée (`np.var`, comme `nn.LayerNorm`), `eps` sous la racine ; la GELU exacte : $\tfrac{z}{2}\big(1 + \operatorname{erf}(z / \sqrt{2})\big)$, par exemple avec `np.vectorize(math.erf)`.
+Marche 1 : normalise **l'entrée** `x` (avec `ln1_gamma`, `ln1_beta`, `eps`), passe le résultat trois fois à `multi_head_attention` (auto-attention, avec `mask`), garde la sortie (le premier élément du couple) et **ajoute**-la à `x`. Marche 2 : normalise `h` (avec `ln2_…`), applique la première couche dense, la GELU **exacte**, la seconde couche dense, et ajoute le tout à `h`. Marche 3 : vérifie d'abord les seize paramètres (une `ValueError` pour un manquant), lis $F$ dans `W_1.shape[1]`, puis enchaîne les deux marches ; `eps` va aux deux layer norms. Si tu recodes la layer norm : sur le dernier axe, variance biaisée (`np.var`, comme `nn.LayerNorm`), `eps` sous la racine ; la GELU exacte : $\tfrac{z}{2}\big(1 + \operatorname{erf}(z / \sqrt{2})\big)$, par exemple avec `np.vectorize(math.erf)`.
 
 </details>
 <details><summary>Indice 3</summary>
 
 ```python
-def transformer_block(x, params, n_heads, mask=None, eps=1e-5):
+def attention_sublayer_16(x, params, n_heads, mask=None, eps=1e-5):
+    a = mylearn.nn.regularization.layer_norm(x, params["ln1_gamma"], params["ln1_beta"], eps=eps)
+    return x + mylearn.attention.multi_head_attention(a, a, a, params, n_heads, mask=mask)[0]
+
+def mlp_sublayer_16(h, params, eps=1e-5):
+    ...                                                   # LN2 of h, W_1 + b_1, exact gelu, W_2 + b_2, added to h
+
+def transformer_block(x, params, n_heads, mask=None, eps=1e-5):   # in attention.py
     ...                                                   # the 16 parameters, x 3-D, the shapes
-    a = layer_norm(x, params["ln1_gamma"], params["ln1_beta"], eps=eps)
-    h = x + multi_head_attention(a, a, a, params, n_heads, mask=mask)[0]
-    ...                                                   # LN2 of h, then the MLP, added to h
+    ...                                                   # step 1, then step 2
 ```
 
 </details>
@@ -990,7 +995,7 @@ with sdpa_kernel(backend):
 
 <details><summary>Indice 1</summary>
 
-Relis « Le Vision Transformer » (§203.10) et son extrait : la convolution de noyau et de stride $P$ découpe et projette les patchs d'un coup. Le bloc est celui de B3.19, l'encodeur de §203.7 : la seule différence est le masque.
+Relis « Le Vision Transformer en bref » dans l'énoncé (et le paragraphe replié de §203.10) : la convolution de noyau et de stride $P$ découpe et projette les patchs d'un coup. Le bloc est celui de B3.19, l'encodeur de §203.7 : la seule différence est le masque.
 
 </details>
 <details><summary>Indice 2</summary>
