@@ -208,3 +208,21 @@ Flashcards : actives (2 cartes à image : le clip, Goodhart).
 
 **Verdict** : oui, plus fluide qu'un mur de texte malgré la fiche la plus longue : quatre animations (dont « le LLM comme politique » et Goodhart), des 🔮 sur données réelles et un défi aux règles solides.
 
+---
+
+## B6 · Explicabilité, équité et éthique
+
+**Ordre 2026 / 🎯** : la ligne dit « vient après B8 **et la partie A du ch. 28** (les hooks, 28.11 à 28.13, dont Grad-CAM a besoin) » — voir le constat 1. **Run all** (🔮 B6.13 et B6.26, 🏆 B6.29 naïf) : ≈ 1 min, pic 1,5 Go (CNN et ResNet de référence relus du cache). Première victoire : B6.13a (≈ 10 min). Fiche : 13 000 mots. Les 10 ✋ sont justes sur le fond (refaits : locale / globale ; permutation faible pour deux copies ; 3! = 6 ordres ; point rouge à droite ; 0,5 contre 0,0005 ; `layer1` / `layer4` ; trois accuracies ne suffisent pas ; FPR forcément différents ; poids 2 ; biais d'automatisation).
+
+1. **Gênant — l'ordre de B6 et du ch. 28 se contredit d'un document à l'autre.** Mon brief (et `docs/AMELIORATIONS.md` §2.10, `ORDER_2026`) donne « … B8 → B6 → 28 (atelier facultatif) → CP6 » ; la fiche de B6 dit « après B8 et la partie A du ch. 28 (les hooks …, dont Grad-CAM a besoin) », et celle du ch. 28 « vient après B8 et prépare B6 par sa partie A ». Un débutant qui suit la liste fait B6.20 (Grad-CAM par hooks) sans avoir vu les hooks. **Correction** (pour V8) : `ORDER_2026 = … B8 → 28 (partie A : 28.11 à 28.13) → B6 → 28 (atelier, le reste) → CP6 → PF`, et le même découpage dans PARCOURS et le tableau de bord.
+2. **Gênant — 🏆 B6.29 : le bilan oublie le second critère raté.** Méthode naïve (régression logistique, aucune correction) : « test du MP3 : accuracy 0,8490 (…, **2,17 points de moins**) … contrôle : … **2,30 points de moins** » — au-delà des 2 points permis — mais le bilan ne parle que du ΔEO (« ❌ ΔEO par sexe (le pire des deux découpages : contrôle) 0,169, objectif ≤ 0,070 … »). Le débutant corrige l'équité et retombe sur l'accuracy au prochain essai. **Correction** dans la cellule de B6.29 : un second `challenge_report` (ou une piste) quand `loss > MAX_LOSS_29` : « tu perds 2,30 points d'accuracy, plus que les 2 permis : pars du gradient boosting du MP3, plus précis qu'une régression logistique, avant de corriger ». Les deux pistes données (seuils par sexe pour un même TPR ; viser plus bas sur la validation) sont, elles, excellentes.
+3. **Détail — ✋ « tout avoir ? » : une phrase cassée.** Réponse : « Non (sauf precision de 1) : le groupe où les positifs sont plus fréquents a forcément un FPR plus élevé. **La relation qui suit le chiffre.** » **Correction** : « … un FPR plus élevé ; l'identité de Chouldechova, juste en dessous, le chiffre. »
+4. **Point fort — 🔮 B6.26 démonte « il suffit de retirer le sexe ».** J'ai raté trois prédictions sur quatre : les 11 autres features prédisent le sexe avec une ROC-AUC de 0,933 (0,815 sans relationship ni marital-status), et le modèle sans `sex` a un ΔEO 1,15 fois plus grand. C'est la leçon du chapitre, chiffrée.
+5. **Point fort — 🔮 B6.13** : variation de la dépendance partielle (MedInc + 1,94, Latitude − 1,82) et part des ICE qui montent (100 % / 0 %) imprimées sous la figure ; la piste de ma mauvaise réponse renvoie à la bonne ligne.
+6. **Détail — la cellule des outils de la partie C** : « Adult : 29304 personnes d'entraînement, 9769 de validation (le test du MP3, 9769 personnes, reste à part jusqu'au défi) » se lit comme si la validation **était** le test du MP3. **Correction** : « … 9 769 de validation ; le test du MP3 (9 769 autres personnes) reste à part jusqu'au défi ». Même cellule et FACTS_28 : « accuracy 0.8722 » au point décimal (format français ailleurs).
+7. **Point fort — 🎛️ un seuil par sexe, en repli statique** : quatre seuils des femmes (0,5 → 0,1), trois jauges vert/rouge avec la valeur et le mot « vert »/« rouge » écrits (lisible sans les couleurs) : on voit qu'aucun seuil ne met les trois jauges au vert. **Détail** : titres « t_femmes = 0,35 » (nom de variable).
+
+Flashcards : actives (2 cartes à image : ICE, waterfall).
+
+**Verdict** : oui, plus fluide qu'un mur de texte : les deux 🔮 sur l'équité et la manipulation des seuils font comprendre l'impossibilité mieux que la démonstration ; l'ordre avec le ch. 28 est à régler.
+
