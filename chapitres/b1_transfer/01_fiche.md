@@ -423,7 +423,7 @@ scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, warmup_cosine)
 
 ### Le dégel progressif
 
-ULMFiT proposait aussi le **dégel progressif** (*gradual unfreezing*) : d'abord la tête seule, puis un groupe de plus par epoch, en descendant (figure ci-dessus, à droite). On crée l'optimiseur avec **tous** les groupes dès le départ, puis on bascule `requires_grad` au bon moment : `step()` ignore un paramètre sans gradient. Même prudence que LP-FT : les couches générales ne bougent qu'une fois la tête raisonnable.
+ULMFiT proposait aussi le **dégel progressif** (*gradual unfreezing*) : d'abord la tête seule, puis un groupe de plus à intervalles réguliers, en descendant (une epoch dans ULMFiT, deux dans la figure ci-dessus, à droite). On crée l'optimiseur avec **tous** les groupes dès le départ, puis on bascule `requires_grad` au bon moment : `step()` ignore un paramètre sans gradient. Même prudence que LP-FT : les couches générales ne bougent qu'une fois la tête raisonnable.
 
 ### La batchnorm pendant le fine-tuning
 
@@ -641,7 +641,7 @@ Après un fine-tuning, le réseau est bon sur la nouvelle tâche ; mais qu'est d
 
 ![Fine-tuning d'un ResNet-18 ImageNet sur CIFAR-10, pas après pas : pour le portrait de Grace Hopper, la classe ImageNet « uniforme militaire » (43 %) glisse hors du top-5 lu par la tête d'origine, pendant que l'accuracy sur CIFAR-10 monte de 11 % à 64 %](figures/anim_oubli.gif)
 
-*Regarde la barre orange quitter le top-5 pendant que la courbe bleue monte : le réseau apprend CIFAR-10 en oubliant ce qu'il savait d'ImageNet (fine-tuning complet, un seul learning rate de $2 \times 10^{-5}$, 1 000 images). — [version fixe](figures/anim_oubli.png)*
+*Regarde la barre orange quitter le top-5 pendant que la courbe bleue monte : le réseau apprend CIFAR-10 en oubliant ce qu'il savait d'ImageNet (fine-tuning complet, un seul learning rate de $2 \times 10^{-5}$, 1 000 images). — [version fixe](figures/anim_oubli.png) : la dernière image, où « uniforme militaire » est sorti du top-5 (19ᵉ)*
 
 Pour le **mesurer**, on remet l'ancienne tête sur le backbone fine-tuné et l'on compare ses prédictions à celles du modèle d'origine, sur les mêmes images : la part d'images où elles coïncident (l'accord top-1) dit ce qui reste (🔬 B1.23). Pour le **limiter** : un petit learning rate et peu d'epochs ; des learning rates discriminatifs et le gel des premiers blocs ; la pénalité L2-SP, ou sa cousine **EWC** (J. Kirkpatrick et coll., 2017), qui pondère le rappel par l'importance de chaque poids ; LP-FT ; ou **deux modèles**, ou un backbone gelé partagé et une tête par tâche.
 

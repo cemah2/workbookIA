@@ -905,6 +905,8 @@ def predicted(ex_id: str, prediction, measured, choice=None, *, unit: str = "", 
             message = _PREDICTION_MISSED
         elif message.startswith("Erreur classique."):    # a missed prediction is not a mistake of calculation
             message = "Prédiction ratée." + message[len("Erreur classique."):]
+        elif message.startswith("Prédiction ratée (tu as prédit"):  # VR V7 (B8): the line already says what
+            message = re.sub(r"^Prédiction ratée \(tu as prédit « .*? »\)\.", "Prédiction ratée.", message, count=1)
         print(f"❌ Ex {ex_id} : tu as prédit {mine} ; {label} : {shown}{also}. {message}")
     for line in result.extra:
         print(line)

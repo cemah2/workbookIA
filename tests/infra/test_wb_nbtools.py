@@ -920,6 +920,21 @@ def test_predicted_rounds_a_share_and_says_prediction_missed(capsys, monkeypatch
         C.RECORDED.pop("99.96", None)
 
 
+def test_predicted_does_not_repeat_the_prediction(capsys, monkeypatch):
+    """VR V7 (B8): « tu as prédit 0 ; … Prédiction ratée (tu as prédit « 0 »). » said the prediction twice."""
+    from wb import checker as C
+
+    monkeypatch.setenv("WB_CHECKS_LOG", "0")
+    C.record("99.95", 2, prediction=True, mistakes={"le clip coupe le gradient d'un seul côté": 0})
+    try:
+        predicted("99.95", 0, 2)
+    finally:
+        C.RECORDED.pop("99.95", None)
+    text = out(capsys)
+    assert "tu as prédit 0 ; mesuré : 2. Prédiction ratée. Piste : le clip coupe" in text, text
+    assert text.count("prédit") == 1
+
+
 # ---------------------------------------------------------------------------
 # V5 (A4-46): the helpers that fold the verification cells of ch. 16 to 20
 # ---------------------------------------------------------------------------
