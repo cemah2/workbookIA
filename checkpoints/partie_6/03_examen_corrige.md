@@ -5,17 +5,17 @@
 ## Règles de notation
 
 - **Barème par sous-question**, indiqué entre crochets. Une réponse juste sans démarche, quand la question en demande une, rapporte la moitié des points.
-- **Méthode juste, erreur de calcul** : la moitié des points de la sous-question. **Erreur reportée** : si une réponse fausse est réutilisée correctement plus loin (en CP6.2, CP6.3 et CP6.13 surtout), la suite n'est pas pénalisée une seconde fois.
+- **Méthode juste, erreur de calcul** : la moitié des points de la sous-question. **Erreur reportée** : si une réponse fausse est réutilisée correctement plus loin (en CP6.2, CP6.3, CP6.5, CP6.13 et CP6.14 surtout), la suite n'est pas pénalisée une seconde fois.
 - **Arrondis** : une décimale de trop ou de moins coûte au plus 0,05 point par question ; un arrondi fait trop tôt, qui change la dernière décimale demandée, aussi.
 - **Estimations** (CP6.10) : toute valeur qui s'arrondit à la réponse attendue rapporte tous les points ; un ordre de grandeur juste mais une valeur fausse, la moitié.
 - **Code** (CP6.8, CP6.9) : les points vont aux propriétés du contrat (listées ci-dessous), que la partie B vérifie une à une ; un code qui lève une erreur garde les points des parties justes que tu peux montrer en le relisant.
-- **Questions rédigées** (CP6.2 e, CP6.3 e, CP6.4 a, d et e, CP6.5 c, CP6.6 c, CP6.10 e, CP6.11, CP6.12, CP6.13 f) : les critères sont listés ; une idée juste formulée autrement compte autant.
+- **Questions rédigées** (CP6.2 e, CP6.3 e, CP6.4 a, d et e, CP6.5 d, CP6.6 c, CP6.10 e, CP6.11, CP6.12, CP6.13 f, CP6.14 d) : les critères sont listés ; une idée juste formulée autrement compte autant.
 
 ---
 
-## CP6.1 — Questions flash 🧠 · 2,5 points
+## CP6.1 — Questions flash 🧠 · 2 points
 
-0,25 point par item.
+0,2 point par item.
 
 a) **24,5** : $784 / 32$.
 b) **Faux** : un autoencodeur ordinaire n'oblige pas ses codes à remplir $\mathcal{N}(\mathbf{0}, \mathbf{I})$ ; un code tiré au hasard tombe souvent loin des codes des vraies images, et le décodeur rend une tache.
@@ -25,11 +25,11 @@ e) **(16, 4)** : une ligne par case (état), une colonne par direction (action).
 f) **0,5** : quand $p_g = p_{\text{data}}$, $D^* = \frac{p_{\text{data}}}{p_{\text{data}} + p_g} = \frac{1}{2}$ partout.
 g) **Vrai**.
 h) **(64, 64)** : une ligne et une colonne par canal ; les $14 \times 14 = 196$ positions sont sommées.
-i) **70 000** (60 000 + 10 000).
+i) **(2, 10, 10)** : pour chaque séquence, une ligne par requête et une colonne par clé, $T \times T$ ; chaque ligne somme à 1 après le softmax (bonus B3).
 j) **Vrai** : CC BY demande de citer la source et la licence (et d'indiquer les modifications) ; c'est NC qui interdit l'usage commercial (ce qui ne dispense pas de vérifier les droits des personnes photographiées, CP6.11).
 
-**Erreurs fréquentes** : diviser dans l'autre sens en a) ; confondre prior et posterior en c) ; oublier le facteur $\gamma^2$ en d) ; écrire (4, 16) en e) ; répondre 1,386 en f) (c'est la loss de $D$, pas sa sortie) ; (196, 196) en h) ; 60 000 en i).
-**Remédiation** : 25.1, 25.Q7, 25.Q12, 25.31, 26.1, 26.13, 27.4, 27.Q10, 28.1, 29.Q4, 29.Q2.
+**Erreurs fréquentes** : diviser dans l'autre sens en a) ; confondre prior et posterior en c) ; oublier le facteur $\gamma^2$ en d) ; écrire (4, 16) en e) ; répondre 1,386 en f) (c'est la loss de $D$, pas sa sortie) ; (196, 196) en h) ; (10, 10) en i), le batch oublié.
+**Remédiation** : 25.1, 25.Q7, 25.Q12, 25.31, 26.1, 26.13, 27.4, 27.Q10, 28.1, B3.3, 29.Q2.
 
 ## CP6.2 — VAE : un tirage reparamétrisé et sa divergence KL ✏️ · 2 points
 
@@ -44,15 +44,15 @@ e) **[0,3]** Un tirage $\mathbf{z} \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbo
 **Erreurs fréquentes** : prendre $\log\sigma^2$ pour $\sigma$ ($z_2 = -0{,}4455$) ou multiplier $\varepsilon$ par la variance ($z_2 = -1{,}1$) ; oublier le facteur $\frac{1}{2}$ ou le $-1$ de la KL ; oublier le $\frac{1}{2}$ de la dérivée en c).
 **Remédiation** : 25.5, 25.7, 25.28, 25.29, 25.R3, 25.E3.
 
-## CP6.3 — Deux transitions : Q-learning puis SARSA ✏️ · 2 points
+## CP6.3 — Deux transitions : Q-learning puis SARSA ✏️ · 1,5 point
 
 Règle commune : $Q \leftarrow Q + \alpha\,(y - Q)$.
 
-a) **[0,4]** Cible du Q-learning : $y = 0 + 0{,}9 \times \max(0{,}5 ;\ 0{,}3 ;\ 0{,}8) = 0{,}72$ ; $Q(A, 1) = 0{,}4 + 0{,}5 \times (0{,}72 - 0{,}4) =$ **0,5600**.
-b) **[0,4]** C est terminal : pas d'amorçage, $y = r = 1$ ; $Q(B, 2) = 0{,}8 + 0{,}5 \times 0{,}2 =$ **0,9000**. Amorcer sur la ligne de C (valeur 0,6) donnerait 1,17 : la table « croirait » qu'il reste quelque chose à gagner après la fin de la partie.
-c) **[0,4]** Cible de SARSA : $y = 0 + 0{,}9 \times Q(B, 0) = 0{,}45$ ; $Q(A, 1) = 0{,}4 + 0{,}5 \times 0{,}05 =$ **0,4250**.
-d) **[0,4]** Gloutonne avec probabilité $0{,}8$, plus le tirage au hasard qui tombe sur elle : $0{,}8 + 0{,}2 / 3 =$ **0,8667**.
-e) **[0,4]** SARSA amorce sur l'action **réellement** choisie par sa politique ε-greedy : il apprend la valeur de cette politique, exploration comprise (*on-policy*). Le Q-learning amorce sur le maximum : il apprend la valeur de la politique gloutonne, quelle que soit celle qui génère les données (*off-policy*) (0,2). Conséquence, au choix (0,2) : au bord d'une falaise, SARSA apprend un chemin plus sûr, qui tient compte des pas d'exploration ; le Q-learning peut apprendre à partir de données d'une autre politique (rejeu d'expérience, démonstrations).
+a) **[0,3]** Cible du Q-learning : $y = 0 + 0{,}9 \times \max(0{,}5 ;\ 0{,}3 ;\ 0{,}8) = 0{,}72$ ; $Q(A, 1) = 0{,}4 + 0{,}5 \times (0{,}72 - 0{,}4) =$ **0,5600**.
+b) **[0,3]** C est terminal : pas d'amorçage, $y = r = 1$ ; $Q(B, 2) = 0{,}8 + 0{,}5 \times 0{,}2 =$ **0,9000**. Amorcer sur la ligne de C (valeur 0,6) donnerait 1,17 : la table « croirait » qu'il reste quelque chose à gagner après la fin de la partie.
+c) **[0,3]** Cible de SARSA : $y = 0 + 0{,}9 \times Q(B, 0) = 0{,}45$ ; $Q(A, 1) = 0{,}4 + 0{,}5 \times 0{,}05 =$ **0,4250**.
+d) **[0,3]** Gloutonne avec probabilité $0{,}8$, plus le tirage au hasard qui tombe sur elle : $0{,}8 + 0{,}2 / 3 =$ **0,8667**.
+e) **[0,3]** SARSA amorce sur l'action **réellement** choisie par sa politique ε-greedy : il apprend la valeur de cette politique, exploration comprise (*on-policy*). Le Q-learning amorce sur le maximum : il apprend la valeur de la politique gloutonne, quelle que soit celle qui génère les données (*off-policy*) (0,15). Conséquence, au choix (0,15) : au bord d'une falaise, SARSA apprend un chemin plus sûr, qui tient compte des pas d'exploration ; le Q-learning peut apprendre à partir de données d'une autre politique (rejeu d'expérience, démonstrations).
 
 **Erreurs fréquentes** : le max à la place de l'action jouée (ou l'inverse) ; oublier $\gamma$ ; remplacer au lieu de mélanger (0,72) ; amorcer sur un état terminal ; oublier que l'exploration peut tirer l'action gloutonne (0,8 en d).
 **Remédiation** : 26.3, 26.4, 26.5, 26.20, 26.Q8, 26.Q11, 26.E1.
@@ -68,14 +68,17 @@ e) **[0,3]** La loss de $D$ (somme des deux BCE) vaut $2 \ln 2 \approx 1{,}39$ �
 **Erreurs fréquentes** : dériver $V$ par rapport à $\mathbf{x}$ au lieu de $D(\mathbf{x})$ ; oublier de vérifier le maximum ; prendre la moyenne des deux BCE pour la loss de $D$ (0,693) ; écrire $D^* = p_g / (p_{\text{data}} + p_g)$ (0,25).
 **Remédiation** : 27.3, 27.4, 27.5, 27.6, 27.14, 27.18, 27.E1.
 
-## CP6.5 — Matrice de Gram de trois cartes d'activation ✏️ · 1 point
+## CP6.5 — Diffusion : un pas DDPM à la main ✏️ · 1 point
 
-a) **[0,4]** Produits scalaires des lignes : **[[6, 2, 3], [2, 2, 1], [3, 1, 6]]**.
-b) **[0,3]** $CHW = 3 \times 2 \times 2 = 12$ : $G_{00} = 6/12 =$ **0,5000** et $G_{02} = 3/12 =$ **0,2500**.
-c) **[0,3]** Rien ne change : chaque coefficient est une somme sur les positions, et une même permutation des positions dans toutes les cartes ne change aucune somme (0,15). La matrice de Gram retient quels filtres s'activent **ensemble** et avec quelle énergie, pas **où** : c'est une statistique de texture, indépendante de la composition de la scène, d'où son usage comme description du style (0,15).
+Les nombres utiles, à cinq décimales (fiche B5 : « garde cinq décimales dans les calculs intermédiaires ») : $\alpha_3 = 0{,}94$, $\sqrt{\alpha_3} = 0{,}96954$, $\sqrt{\bar\alpha_3} = 0{,}94040$, $\sqrt{1 - \bar\alpha_3} = \sqrt{0{,}115648} = 0{,}34007$.
 
-**Erreurs fréquentes** : calculer $F^\top F$ (4 × 4, les positions au lieu des canaux) ; diviser par $HW$ ou par $C$ seulement ; croire qu'une permutation des positions change $G$.
-**Remédiation** : 28.2, 28.3, 28.18, 28.Q7, 28.8.
+a) **[0,25]** $\hat{x}_0 = \dfrac{x_3 - \sqrt{1 - \bar\alpha_3}\,\varepsilon_\theta}{\sqrt{\bar\alpha_3}} = \dfrac{0{,}5 - 0{,}34007 \times 0{,}3}{0{,}94040} = \dfrac{0{,}39798}{0{,}94040} =$ **0,4232**.
+b) **[0,3]** $\dfrac{\beta_3}{\sqrt{1 - \bar\alpha_3}} = \dfrac{0{,}06}{0{,}34007} = 0{,}17643$ ; $\mu_\theta = \dfrac{0{,}5 - 0{,}17643 \times 0{,}3}{0{,}96954} = \dfrac{0{,}44707}{0{,}96954} =$ **0,4611**. Par le détour de $\hat{x}_0$ et des coefficients du posterior (0,50322 devant $\hat{x}_0$, 0,49630 devant $x_3$), $0{,}50322 \times 0{,}42320 + 0{,}49630 \times 0{,}5 = 0{,}4611$ aussi : le pas fait la moitié du chemin de $x_3$ vers $\hat{x}_0$.
+c) **[0,25]** $\tilde\beta_3 = \dfrac{0{,}0592}{0{,}115648} \times 0{,}06 = 0{,}030714$, donc $\sigma_3 = 0{,}17525$ ; $x_2 = 0{,}46112 + 0{,}17525 \times (-0{,}5) =$ **[0,0307 ; 0,3735]** (0,1 pour $\tilde\beta_3$, 0,15 pour $x_2$).
+d) **[0,2]** Au dernier pas, on rend l'image : un bruit ajouté là ne serait plus retiré par aucun pas, il dégraderait le résultat ($z = 0$) (0,1). Avec $T = 1\,000$, il faut 1 000 passes du réseau, **l'une après l'autre** (chaque pas a besoin du précédent), contre **une** pour un GAN (ou le décodeur d'un VAE) : d'où DDIM, la distillation et les modèles en peu de pas (0,1).
+
+**Erreurs fréquentes** : oublier les racines de $\bar\alpha_3$ ou de $1 - \bar\alpha_3$ (0,5262 en a) ; prendre $\bar\alpha_2$ au lieu de $\bar\alpha_3$ (0,4402) ; oublier le facteur $1/\sqrt{\alpha_3}$ (0,4471 en b) ; confondre la moyenne du pas avec $\hat{x}_0$ (0,4232 en b) ; multiplier $z$ par la variance au lieu de l'écart-type (0,4458 en c) ; prendre $\sigma_3^2 = \beta_3$ quand l'énoncé demande $\tilde\beta_3$ (0,3386, une variante correcte de DDPM, mais pas celle demandée) ; croire que la diffusion génère en une passe.
+**Remédiation** : B5.4, B5.2, B5.Q3, B5.Q7, B5.16, B5.17.
 
 ## CP6.6 — Prédire : γ → 0 puis ε = 0 sur Flippers 🔮 · 1 point
 
@@ -170,29 +173,40 @@ f) **[0,2]** Au premier pas, $\hat m_1 = g_1$ et $\hat v_1 = g_1^2$ : le pas vau
 **Erreurs fréquentes** : oublier le padding des deux côtés (30) ou le stride (64) en a) ; oublier les canaux d'entrée en b) ; appliquer la formule de la convolution ordinaire en c) (16) ; oublier la correction du biais (0,9684) ou faire un pas de SGD (0,995) en d) ; corriger le 2ᵉ pas avec $1 - \beta$ au lieu de $1 - \beta^2$ (0,9831) en e).
 **Remédiation** : 21.3, 21.4, 21.6, 25.4, 19.5, 19.8, 19.18.
 
+## CP6.14 — RL moderne : le ratio clippé de PPO ✏️ · 1 point
+
+a) **[0,2]** $\rho = \exp(\log\pi_\theta - \log\pi_{\text{old}}) = e^{-0{,}7 + 1{,}0} = e^{0{,}3} =$ **1,3499** : l'action est devenue 35 % plus probable.
+b) **[0,25]** $\rho\hat A = 1{,}3499 \times 1{,}5 = 2{,}0248$ ; $\operatorname{clip}(\rho) = 1{,}2$, donc $1{,}2 \times 1{,}5 = 1{,}8$. Le min garde le terme clippé, qui ne dépend plus de $\rho$ : **[1,8000 ; 0,0000]**.
+c) **[0,25]** $\rho\hat A = -2{,}0248$ et $1{,}2 \times (-1{,}5) = -1{,}8$ : le min garde le terme **non clippé**, de dérivée $\hat A$ : **[−2,0248 ; −1,5000]**.
+d) **[0,3]** En b), l'action a déjà assez gagné en probabilité : au-delà de $1 + \varepsilon$, le terme est plat, plus aucun gradient ne la pousse plus haut (0,1). En c), c'est la probabilité d'une **mauvaise** action qui est montée : le min garde le terme pessimiste, et le gradient la fait redescendre ; le clip ne retient la politique que dans la direction qui améliorerait l'objectif (0,1). Comme aucune probabilité ne peut s'éloigner beaucoup de celle de $\pi_{\text{old}}$ en gardant un gradient, les données tirées par $\pi_{\text{old}}$ restent utilisables : on fait plusieurs epochs sur le même rollout, là où un gradient de politique simple, on-policy, n'en fait qu'une (0,1).
+
+**Erreurs fréquentes** : prendre la différence des log-probabilités (0,3) ou leur quotient (0,7) pour le ratio, ou l'inverser (0,7408) ; garder $\rho\hat A$ en b) en oubliant le min ; donner une dérivée $\hat A$ au terme clippé ; clipper dans les deux sens en c) (−1,8 et une dérivée nulle), alors que le min garde le terme le plus petit.
+**Remédiation** : B8.5, B8.Q8, B8.19, B8.E2, B8.9.
+
 ---
 
 ## Barème récapitulatif et remédiation
 
 | Question | Points | Ch. | Si tu as moins de la moitié des points, refais… |
 |---|---|---|---|
-| CP6.1 | 2,5 | 25 à 29 | 25.1, 25.Q7, 25.Q12, 25.31, 26.1, 26.13, 27.4, 27.Q10, 28.1, 29.Q4, 29.Q2 |
+| CP6.1 | 2 | 25 à 29, B3 | 25.1, 25.Q7, 25.Q12, 25.31, 26.1, 26.13, 27.4, 27.Q10, 28.1, B3.3, 29.Q2 |
 | CP6.2 | 2 | 25 | 25.5, 25.7, 25.28, 25.29, 25.R3, 25.E3 |
-| CP6.3 | 2 | 26 | 26.3, 26.4, 26.5, 26.20, 26.Q8, 26.Q11, 26.E1 |
+| CP6.3 | 1,5 | 26 | 26.3, 26.4, 26.5, 26.20, 26.Q8, 26.Q11, 26.E1 |
 | CP6.4 | 2 | 27 | 27.3, 27.4, 27.5, 27.6, 27.14, 27.18, 27.E1 |
-| CP6.5 | 1 | 28 | 28.2, 28.3, 28.18, 28.Q7, 28.8 |
+| CP6.5 | 1 | B5 | B5.4, B5.2, B5.Q3, B5.Q7, B5.16, B5.17 |
 | CP6.6 | 1 | 26 | 26.7, 26.27, 26.Q6, 26.Q9, 26.Q10, 26.24 |
 | CP6.7 | 1 | 25 à 27 | 25.34, 25.36, 27.14, 27.17, 26.23, 26.32 |
 | CP6.8 | 2 | 25 | 25.30, 25.29, 25.36, 25.34, 25.38 |
 | CP6.9 | 1,5 | 27 | 27.12, 27.16, 27.18, 27.Q4, 27.E1 |
 | CP6.10 | 1 | 26 | 26.2, 26.9, 26.Q12, 26.E4 |
 | CP6.11 | 1 | 29, 27 | 29.5, 29.Q2, 29.Q8, 29.E4, 27.9 |
-| CP6.12 | 1 | 25, 27, 28 | 27.E3, 25.E5, 28.E4, 25.11, 27.8 |
+| CP6.12 | 1 | 25, 27, B5 | 27.E3, 25.E5, 28.E4, 25.11, 27.8 |
 | CP6.13 | 2 | 19, 21 | 21.3, 21.4, 21.6, 25.4, 19.5, 19.8, 19.18 |
+| CP6.14 | 1 | B8 | B8.5, B8.Q8, B8.19, B8.E2, B8.9 |
 | **Total** | **20** | | |
 
 **Lire ta note**
-- **16 à 20** : la partie VI est solide. Passe au mini-projet MP6 ; garde les flashcards des chapitres 25 à 29 dans tes révisions.
+- **16 à 20** : la partie VI est solide. Passe au mini-projet MP6 ; garde les flashcards des chapitres 25 à 29, de B5 et de B8 dans tes révisions, avec le paquet de synthèse (`export_flashcards.py --checkpoint 6`).
 - **12 à moins de 16** : c'est bien. Fais la remédiation des questions où tu as eu moins de la moitié des points, puis le mini-projet.
 - **8 à moins de 12** : avant le mini-projet, refais (ou fais, s'il n'est pas dans ton parcours) le 📦 25.30 (un VAE en PyTorch), les 🔨 26.20 et 26.21 (Q-learning, SARSA et la boucle tabulaire), le 🐛 27.16 et le 📦 27.12 (un GAN et ses pièges) ; relis la synthèse (`05_synthese.md`), puis repasse les questions ratées sans le corrigé.
 - **Moins de 8** : fais tout ce qui précède, reprends en plus les exercices ★★ des chapitres où tu as perdu le plus de points, puis refais l'examen avant le mini-projet.
