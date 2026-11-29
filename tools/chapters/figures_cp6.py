@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 """Draw the figure of the mock exam of part VI (question CP6.7), used by Claude.
 
+carte_a_trous.png (``python tools/chapters/figures_cp6.py trous`` draws only it): the mind map of the synthesis,
+rendered from its own Mermaid source with twelve words replaced by numbered gaps (as in CP1, figures_cp1.gapped_mermaid);
+the answers are the Mermaid source itself, folded under the map with gaps.
+
     python tools/chapters/figures_cp6.py
 
 Writes checkpoints/partie_6/figures/cp6_7_courbes.png and tools/chapters/history_cp6.json: three real trainings,
@@ -204,10 +208,30 @@ def fig_curves(h: dict) -> None:
     save(fig, "cp6_7_courbes.png")
 
 
+PART = 6
+# the map with gaps of the synthesis (as in CP1): twelve texts of the Mermaid source, in reading order, each replaced by
+# a numbered gap; none of them can be read elsewhere on the map (not « KL », which the arrow from B8 shows)
+GAP = "____"
+TROUS = {"licence": "(1) " + GAP, "SARSA": "(2) " + GAP, "goulot": "(3) " + GAP,      # numbered as drawn, top down
+         "PPO et son clip": "PPO et son (4) " + GAP, "RLHF": "(5) " + GAP, "reparamétrisation": "(6) " + GAP,
+         "reconstruction + β · KL": "(7) " + GAP + " + β · KL", "BCE": "(8) " + GAP,
+         "prédire le bruit": "prédire le (9) " + GAP, "guidance": "(10) " + GAP,
+         "distance de Fréchet": "distance de (11) " + GAP, "mémorisation": "(12) " + GAP}
+
+
+def fig_carte_a_trous() -> None:
+    """The mind map of the synthesis with numbered gaps (``trous`` draws only it), rendered like CP1's."""
+    from figures_cp1 import gapped_mermaid, render_gapped
+    render_gapped(gapped_mermaid(PART, TROUS), OUT)
+
+
 def main() -> int:
     warnings.filterwarnings("ignore")
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_carte_a_trous()
+    if "trous" in sys.argv:
+        return 0
     history = {"vae": run_vae(), "gan": run_gan(), "rl": run_rl(), "flippers": run_flippers()}
     HISTORY_FILE.write_text(json.dumps(history, indent=1), encoding="utf-8")
     fig_curves(history)

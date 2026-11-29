@@ -1,6 +1,6 @@
 # Checkpoint I · Synthèse de la partie I — Fondations
 
-> Une page à revoir avant l'examen blanc, puis avant la partie II. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, récite les formules colonne cachée, puis relis les pièges et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
+> Une page à revoir avant l'examen blanc, puis avant la partie II. Compte environ 90 minutes : redessine d'abord la carte mentale, de mémoire, regarde le film de la partie, récite les formules colonne cachée, puis relis les pièges et dis le vocabulaire à voix haute (mode d'emploi en fin de page).
 
 **Les six chapitres en une phrase chacun**
 1. **Introduction** : un modèle apprend des règles à partir d'exemples (échantillons, features, labels), et on le juge sur des données qu'il n'a jamais vues.
@@ -53,7 +53,53 @@ flowchart TD
 
 Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifier par un exemple (« la precision, c'est la règle de Bayes avec la prévalence comme prior »).
 
-## 2. Fiche d'une page : les 20 formules clés
+## 2. Le film de la partie
+
+Sept animations, une par chapitre de 1 à 6, précédée de celle de 0B qui prépare le ch. 5, à regarder dans l'ordre. Avant de lire la légende, dis à voix haute ce que montre chacune : si tu sais la raconter en deux phrases, la notion tient.
+
+**0B · De la sécante à la tangente**
+
+![Animation : la sécante de x² entre a = 1 et a + h tourne quand h diminue de 2 à 0,01, sa pente passe de 3 à 2,01, et elle se fige sur la tangente de pente 2](../../chapitres/ch00b_maths/figures/anim_secante_tangente.gif)
+
+*Regarde le compteur de pente : 3, puis 2,5, 2,1, 2,01 ; la sécante tourne de moins en moins et se confond avec la tangente, de pente 2 : c'est la dérivée. — [version fixe](../../chapitres/ch00b_maths/figures/anim_secante_tangente.png)*
+
+**1 · Prédire, mesurer l'erreur, corriger**
+
+![Animation : une droite part à plat au milieu d'un nuage de points ; échantillon après échantillon, l'erreur verticale se dessine en rouge et la droite pivote un peu vers le point ; après 20 epochs elle traverse le nuage et la loss est tombée de 4,6 à 0,11](../../chapitres/ch01_introduction/figures/anim_predire_corriger.gif)
+
+*Regarde le trait rouge : c'est l'erreur sur un seul échantillon, et chaque correction ne fait pivoter la droite que d'un peu ; c'est la répétition, epoch après epoch, qui pose la droite sur le nuage. — [version fixe](../../chapitres/ch01_introduction/figures/anim_predire_corriger.png)*
+
+**2 · Le bootstrap**
+
+![Animation : vingt temps de trajet ; à chaque image, un rééchantillon tiré avec remise s'allume (certains points pris deux ou trois fois, d'autres jamais) et sa moyenne tombe dans l'histogramme de droite ; après 200 rééchantillons, l'intervalle qui contient 95 % des moyennes se dessine](../../chapitres/ch02_stats/figures/anim_bootstrap.gif)
+
+*Regarde les points orange : chaque rééchantillon prend certains temps plusieurs fois, d'autres jamais, et sa moyenne tombe dans l'histogramme de droite, bien plus étroit que les données. — [version fixe](../../chapitres/ch02_stats/figures/anim_bootstrap.png)*
+
+**3 · Le seuil glisse**
+
+![Animation : le seuil glisse de droite à gauche sur deux densités de scores (négatifs en gris, positifs en bleu) ; les quatre aires TP, FP, FN, TN se recolorent, precision et recall changent, et un point orange parcourt la courbe ROC et la courbe precision-recall](../../chapitres/ch03_probabilites/figures/anim_seuil.gif)
+
+*Regarde le point orange parcourir la courbe ROC et la courbe precision-recall pendant que le seuil glisse : une courbe, c'est l'ensemble des seuils. — [version fixe](../../chapitres/ch03_probabilites/figures/anim_seuil.png)*
+
+**4 · Le mur de Bayes**
+
+![Animation : le mur peint, animé : le mur est partagé en deux selon le prior, chaque moitié est découpée en face et pile selon le biais de la pièce ; le lancer donne face, les zones pile sont grisées, les zones restantes s'étirent pour remplir le mur ; au deuxième puis au troisième lancer, la zone de la pièce truquée envahit le mur](../../chapitres/ch04_bayes/figures/anim_mur_bayes.gif)
+
+*Regarde les deux gestes qui se répètent à chaque lancer : exclure les zones incompatibles avec l'observation, puis renormaliser ; le mur obtenu est le prior du lancer suivant. — [version fixe](../../chapitres/ch04_bayes/figures/anim_mur_bayes.png)*
+
+**5 · Le point selle**
+
+![Animation : une descente de gradient sur la selle x² − y², lâchée un peu au-dessus de la crête : la coordonnée x est multipliée par 0,8 à chaque pas et s'écrase vers le col, la coordonnée y est multipliée par 1,2 et finit par dévaler ; à droite, les deux coordonnées pas à pas en échelle logarithmique](../../chapitres/ch05_courbes/figures/anim_point_selle.gif)
+
+*Regarde le panneau de droite : pendant que x s'écrase vers le col, y grandit du même facteur à chaque pas, puis la bille dévale ; un gradient presque nul n'est pas un minimum. — [version fixe](../../chapitres/ch05_courbes/figures/anim_point_selle.png)*
+
+**6 · Le code de Huffman**
+
+![Animation : six symboles de probabilités 0,32 à 0,05 dans une file triée ; à chaque étape, les deux groupes les moins probables s'allument, fusionnent en un nœud marqué de leur somme, qui retourne dans la file ; à la fin, les bits 0 et 1 se posent sur les branches et chaque feuille reçoit son mot de code](../../chapitres/ch06_information/figures/anim_huffman.gif)
+
+*Regarde la file du haut : à chaque tour, ses deux cases les moins probables fusionnent en un nœud qui y revient à sa place triée ; les bits ne se posent qu'à la fin. — [version fixe](../../chapitres/ch06_information/figures/anim_huffman.png)*
+
+## 3. Fiche d'une page : les 20 formules clés
 
 | # | Notion | Formule | Ce qu'il faut savoir dire | Ch. | `mylearn` |
 |---|---|---|---|---|---|
@@ -78,7 +124,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | 19 | Log loss | $-\frac{1}{n} \sum_i \ln \hat{p}_{i, y_i}$ (binaire : $-\frac{1}{n} \sum_i [y_i \ln \hat{p}_i + (1 - y_i) \ln (1 - \hat{p}_i)]$) | la cross-entropy d'un classifieur, en nats ; punit les erreurs sûres d'elles | 6 | `info.log_loss` |
 | 20 | Score de Brier | $\frac{1}{n} \sum_i (\hat{p}_i - y_i)^2$ | erreur quadratique des probabilités ; avec le diagramme de fiabilité, juge la calibration | 3 | `metrics.brier_score` |
 
-## 3. Les pièges de la partie
+## 4. Les pièges de la partie
 
 | Piège | Comment il se voit | Le réflexe |
 |---|---|---|
@@ -92,7 +138,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | **Gradient nul ≠ minimum** | une descente partie exactement sur le bon axe d'un point selle s'y arrête | regarder la courbure dans plusieurs directions (5.5, 5.20) |
 | **Sens de la KL** | $\mathrm{KL}(p \,\|\, q) \ne \mathrm{KL}(q \,\|\, p)$ | dire quelle distribution pondère : celle de gauche |
 
-## 4. Qui sert à quoi plus tard
+## 5. Qui sert à quoi plus tard
 
 | Module (chapitre) | Ce que tu y as écrit | Où il revient |
 |---|---|---|
@@ -102,7 +148,7 @@ Redessine-la de mémoire, puis compare : chaque flèche doit pouvoir se justifie
 | `calculus` (ch. 5) | dérivée et gradient numériques, descente de gradient | l'entraînement de tous les modèles à paramètres (ch. 8, 9, 12 à 14) ; vérifier la rétropropagation (ch. 16, 18) ; optimiseurs (ch. 19) |
 | `info` (ch. 6) | entropie, cross-entropy, KL, Huffman, perplexité, log loss | l'entropie des arbres de décision (ch. 13) ; la cross-entropy, loss des classifieurs et des réseaux (ch. 9, 17, 18, 22, 23) ; la KL du VAE (ch. 25) ; la perplexité des modèles de langage (ch. 22, 28, B2 à B4) ; la KL du RLHF (B8) |
 
-## 5. Vocabulaire à maîtriser à l'oral
+## 6. Vocabulaire à maîtriser à l'oral
 
 Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la réponse.
 
@@ -121,10 +167,11 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 ## Mode d'emploi (≈ 90 minutes)
 
 1. **15 min** : redessine la carte à trous de la section 1, de mémoire, en remplissant les douze blancs, puis compare avec la carte complète.
-2. **30 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 2 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
-3. **15 min** : pour chaque piège de la section 3, retrouve l'exercice où tu l'as rencontré.
-4. **15 min** : le vocabulaire de la section 5, à voix haute.
-5. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 1`, avec les cartes clés des chapitres 1 à 6), puis les flashcards en retard.
+2. **10 min** : le film de la partie (section 2) ; pour chaque animation, dis à voix haute ce qu'elle montre avant de lire la légende.
+3. **25 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 3 ; pour chaque notion, réécris la formule et invente un exemple chiffré.
+4. **15 min** : pour chaque piège de la section 4, retrouve l'exercice où tu l'as rencontré.
+5. **10 min** : le vocabulaire de la section 6, à voix haute.
+6. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 1`, avec les cartes clés des chapitres 1 à 6), puis les flashcards en retard.
 
 **Le poster de la partie** : une fois cette révision faite, imprime [le poster de la partie](../../annexes/posters/partie_1.svg) (une page A4 : les formules, cinq schémas clés et tes fonctions `mylearn`, [mode d'emploi](../../annexes/posters/README.md)) et garde-le sous les yeux jusqu'à l'examen blanc.
 

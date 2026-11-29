@@ -13,6 +13,14 @@
 
 ## 1. Carte mentale
 
+Commence par la carte à trous : redessine-la sur papier, de mémoire, en remplissant les douze blancs, puis ouvre la carte complète, repliée en dessous, pour comparer.
+
+![La carte de la partie VI à trous : les huit blocs et leurs flèches, douze blancs numérotés de (1) à (12)](figures/carte_a_trous.png)
+
+*À regarder : les flèches sans blanc ; chacune se justifie par un exemple, et c'est cet exemple qu'il faut savoir dire.*
+
+<details><summary><b>La carte complète</b> : ne l'ouvre qu'une fois les douze blancs remplis</summary>
+
 ![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)
 
 <details><summary>Source Mermaid du schéma (GitHub la dessine aussi)</summary>
@@ -38,6 +46,8 @@ flowchart TD
   DATA --> GAN
   DATA --> RL
 ```
+
+</details>
 
 </details>
 
@@ -206,7 +216,7 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 
 ## Mode d'emploi (≈ 90 minutes)
 
-1. **15 min** : redessine la carte mentale, de mémoire, puis compare avec la section 1.
+1. **15 min** : remplis de mémoire les douze blancs de la carte à trous (section 1), puis compare avec la carte complète.
 2. **10 min** : le film de la partie (section 2) ; pour chaque animation, dis à voix haute ce qu'elle montre avant de lire la légende.
 3. **25 min** : cache les colonnes « Formule » et « Ce qu'il faut savoir dire » de la section 3 ; pour chaque notion, réécris la formule et invente un exemple chiffré (un tirage reparamétrisé, une mise à jour de Q-learning, un pas DDPM sur le planning jouet de B5, un ratio clippé).
 4. **15 min** : recopie le tableau de la section 4 de mémoire ; pour chaque ligne de la section 8, retrouve l'exercice où tu as vu ce piège.

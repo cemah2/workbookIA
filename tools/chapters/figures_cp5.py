@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 """Draw the figures of the mock exam of part V (questions CP5.7 and CP5.15), used by Claude.
 
+carte_a_trous.png (``python tools/chapters/figures_cp5.py trous`` draws only it): the mind map of the synthesis,
+rendered from its own Mermaid source with twelve words replaced by numbered gaps (as in CP1, figures_cp1.gapped_mermaid);
+the answers are the Mermaid source itself, folded under the map with gaps.
+
     python tools/chapters/figures_cp5.py            # all the figures (CP5.7 trains two MLP on Fashion-MNIST)
     python tools/chapters/figures_cp5.py --only 15  # only the figure of CP5.15 (a few seconds, no download)
 
@@ -202,9 +206,30 @@ def fig_images():
     print(f"  FGSM: {before} -> {after}; checkerboard values {sorted(set(out[1:-1, 1:-1].ravel().tolist()))}")
 
 
+PART = 5
+# the map with gaps of the synthesis (as in CP1): twelve texts of the Mermaid source, in reading order, each replaced by
+# a numbered gap; none of them can be read elsewhere on the map
+GAP = "____"
+TROUS = {"noyau partagé": "(1) " + GAP + " partagé", "dilatation": "(2) " + GAP,
+         "champ récepteur": "(3) " + GAP, "blocs résiduels": "blocs (4) " + GAP, "ViT": "(5) " + GAP,
+         "BPTT": "(6) " + GAP, "chemin additif": "chemin (7) " + GAP,
+         "fenêtres sans fuite": "fenêtres sans (8) " + GAP, "température": "(9) " + GAP,
+         "loss sur logits": "loss sur (10) " + GAP, "un hyperparamètre à la fois": "(11) " + GAP + " à la fois",
+         "augmentation": "(12) " + GAP}
+
+
+def fig_carte_a_trous() -> None:
+    """The mind map of the synthesis with numbered gaps (``trous`` draws only it), rendered like CP1's."""
+    from figures_cp1 import gapped_mermaid, render_gapped
+    render_gapped(gapped_mermaid(PART, TROUS), OUT)
+
+
 def main() -> int:
     wbplot.set_style()
     print(f"Figures -> {OUT.relative_to(ROOT)}")
+    fig_carte_a_trous()
+    if "trous" in sys.argv:
+        return 0
     fig_images()
     if "--only" in sys.argv:
         return 0

@@ -21,20 +21,24 @@
    - Légende FGSM de CP5.15 (sujet) : « un chiffre manuscrit de 8 × 8 pixels … (un modèle linéaire, une régression softmax) », et une ligne sous la figure : l'écart de 0,1 se voit sur 64 pixels, dix fois moins suffit sur une photo de 224 × 224. La figure elle-même n'a pas changé.
    - Ancres de PARCOURS : chaque ligne du tableau « Ordre conseillé 2026 » renvoie à la ligne du chapitre dans le parcours complet (`#complet-29`, `#complet-b1`… ; `syllabus.track_anchor`, une ancre `<a id>` avant chaque ligne du parcours complet), la première ligne à `#complet` ; le tableau de bord garde des noms simples. Test dans `test_syllabus.py`. `syllabus.py check` (0 problème, ⚠️ B4.10 seul) puis `build` lancés.
 
+## Complément (demande du coordinateur)
+
+4. **Cartes à trous de CP5 et CP6** : table `TROUS` dans `figures_cp5.py` et `figures_cp6.py` (option `trous`), douze blancs chacune, carte complète repliée dessous, mode d'emploi (étape 1) et README mis à jour. CP5 : noyau, dilatation, champ récepteur, résiduels, ViT, BPTT, additif, fuite, température, logits, un hyperparamètre, augmentation. CP6 (numérotée dans l'ordre du dessin, du haut vers le bas) : licence, SARSA, goulot, clip, RLHF, reparamétrisation, reconstruction, BCE, bruit, guidance, Fréchet, mémorisation ; « KL » n'est pas un blanc parce que la flèche venue de B8 l'affiche. Images relues.
+5. **Film de CP1** : nouvelle section 2 (les sections suivantes sont renumérotées, mode d'emploi et index des notions suivent), sept GIF : `anim_secante_tangente` de 0B (elle prépare le ch. 5), puis une animation par chapitre de 1 à 6 (`anim_predire_corriger`, `anim_bootstrap`, `anim_seuil`, `anim_mur_bayes`, `anim_point_selle`, `anim_huffman`), chacune avec une légende « Regarde… » et son lien « version fixe ». `anim_produit_matriciel` et `anim_somme_chemins` de 0B ont été laissées de côté (elles préparent les parties IV et suivantes). README de CP1 mis à jour.
+6. `test_checkpoint_synthese.py` couvre maintenant les six parties : carte à trous, blancs illisibles ailleurs, film (avec chaque chapitre 1 à 6 présent pour CP1). `syllabus.py check` donne 0 problème ; `build` relancé (ancres de l'index pour la synthèse de CP1) ; `build_index --check` et `mermaid_png --check` sont verts.
+
 ## Vérifications
 
 `build_revision.py N --check` (N = 1..6), `build_answers.py --check`, `mermaid_png.py --check`, `syllabus.py check` et `build`, `build_index.py --check`, `export_flashcards.py --check`, `pytest tests/infra` : **1403 passed, 16 skipped** (un premier passage a trouvé « jeux de données » dans un titre du film de CP2 → « datasets », §5). Notebooks exécutés : `06_revision_solutions` de CP1 et CP2, `03_examen_solutions` de CP1 à CP4 (`--inplace`), puis `build_answers.py` dessus ; « Tout exécuter » à vide de `02_examen_notebook` (CP1-CP4) et `06_revision` (CP1, CP2).
 
 ## Écarts pour PROGRESS
 
-Révision CP1 : rev2, rev7, rev9, rev10, rev11 remplacées (0A/0B), réponses acceptées ; synthèses CP2-CP4 : sections renumérotées (film en section 2) ; blanc (4) de la carte à trous de CP1 : « recall » au lieu de « precision ».
+Synthèse CP1 : sections renumérotées (film en section 2) ; cartes à trous de CP5 et CP6. Révision CP1 : rev2, rev7, rev9, rev10, rev11 remplacées (0A/0B), réponses acceptées ; synthèses CP2-CP4 : sections renumérotées (film en section 2) ; blanc (4) de la carte à trous de CP1 : « recall » au lieu de « precision ».
 
 ## Reste à faire
 
-- CP5 et CP6 n'ont toujours pas de carte à trous (hors périmètre ; le mécanisme `gapped_mermaid` est prêt : une table `TROUS` par fichier).
-- CP1 n'a pas de film (non demandé ; ch. 1 à 6 ont des GIF).
 - La dérive du chariot de `anim_goodhart.gif` (liste VR) n'était pas dans cette part.
 
 ## Ligne proposée pour le §22
 
-| 2026-11-29 | **V9a, checkpoints 1 à 4 et détails de révision** : révision de CP1 à 10 questions sur la partie I et 10 sur 0A/0B (Python, NumPy, pandas, matplotlib, probabilités ; cinq questions remplacées, mêmes ID, réponses acceptées) ; cartes à trous (douze blancs, carte complète repliée) et « film de la partie » (8, 6 et 9 GIF des chapitres, légende « Regarde… ») pour CP2, CP3, CP4 ; `gapped_mermaid` partagé ; `properties_summary` (« pas encore vérifiées » au lieu de « 0 sur 0 ») ; 0A/0B nommés par le titre de la section dans les révisions, plus « §101.x » ; ancres par étape dans le tableau de l'ordre 2026. **Règle** : le mot d'un blanc ne figure nulle part ailleurs sur la carte à trous, flèches comprises (testé : la flèche « precision = Bayes avec la prévalence » révélait le blanc (4) de CP1). | rapport `docs/audit_s80/rapports/V9/V9a.md` |
+| 2026-11-29 | **V9a, checkpoints 1 à 4 et détails de révision** : révision de CP1 à 10 questions sur la partie I et 10 sur 0A/0B (Python, NumPy, pandas, matplotlib, probabilités ; cinq questions remplacées, mêmes ID, réponses acceptées) ; cartes à trous (douze blancs, carte complète repliée) pour les six checkpoints et « film de la partie » (7, 8, 6 et 9 GIF des chapitres, légende « Regarde… ») pour CP1 à CP4, ce qui complète les films de CP5 et CP6 ; `gapped_mermaid` partagé ; `properties_summary` (« pas encore vérifiées » au lieu de « 0 sur 0 ») ; 0A/0B nommés par le titre de la section dans les révisions, plus « §101.x » ; ancres par étape dans le tableau de l'ordre 2026. **Règle** : le mot d'un blanc ne figure nulle part ailleurs sur la carte à trous, flèches comprises (testé : la flèche « precision = Bayes avec la prévalence » révélait le blanc (4) de CP1). | rapport `docs/audit_s80/rapports/V9/V9a.md` |

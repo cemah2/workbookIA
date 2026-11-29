@@ -1,6 +1,6 @@
-"""The syntheses of the checkpoints (``checkpoints/partie_N/05_synthese.md``): the map with gaps of CP1 to CP4 (twelve
+"""The syntheses of the checkpoints (``checkpoints/partie_N/05_synthese.md``): the map with gaps of CP1 to CP6 (twelve
 blanks at most, the full map folded under it, no answer readable elsewhere on the image) and « le film de la partie »
-of CP2 to CP6 (the GIFs of the chapters of the part, each with its one-line caption and its fixed version)."""
+of CP1 to CP6 (the GIFs of the chapters of the part, each with its one-line caption and its fixed version)."""
 
 import importlib
 import re
@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "chapters"))
 
 FULL_MAP = "![Schéma : Carte mentale (carte Mermaid rendue en image)](figures/mermaid_carte_mentale.png)"
-PART_CHAPTERS = {2: ["7", "8", "9", "10", "11"], 3: ["12", "13", "14", "15"], 4: ["16", "17", "18", "19", "20"],
+PART_CHAPTERS = {1: ["1", "2", "3", "4", "5", "6"], 2: ["7", "8", "9", "10", "11"], 3: ["12", "13", "14", "15"], 4: ["16", "17", "18", "19", "20"],
                  5: ["21", "22", "23", "24"]}
 
 
@@ -30,7 +30,7 @@ def gaps_of(part: int) -> dict[str, str]:
     return module.TROUS
 
 
-@pytest.mark.parametrize("part", [1, 2, 3, 4])
+@pytest.mark.parametrize("part", [1, 2, 3, 4, 5, 6])
 def test_the_map_with_gaps_comes_first_and_folds_the_full_map(part):
     text = synthese(part)
     assert (ROOT / "checkpoints" / f"partie_{part}" / "figures" / "carte_a_trous.png").exists()
@@ -39,7 +39,7 @@ def test_the_map_with_gaps_comes_first_and_folds_the_full_map(part):
     assert gapped < folded < text.index(FULL_MAP), "the full map is folded under the map with gaps (VL V8)"
 
 
-@pytest.mark.parametrize("part", [1, 2, 3, 4])
+@pytest.mark.parametrize("part", [1, 2, 3, 4, 5, 6])
 def test_the_gaps_are_numbered_and_no_answer_is_readable_elsewhere(part):
     """10 to 12 blanks, numbered 1..n in the order of the source; the word of a blank appears nowhere else on the map
     (VR V8: « bootstrap » and « cross-entropy » could be read in another box of CP1)."""
@@ -59,7 +59,7 @@ def test_the_gaps_are_numbered_and_no_answer_is_readable_elsewhere(part):
                 f"CP{part}: « {word} », the answer of a blank, can be read elsewhere on the map with gaps"
 
 
-@pytest.mark.parametrize("part", [2, 3, 4, 5, 6])
+@pytest.mark.parametrize("part", [1, 2, 3, 4, 5, 6])
 def test_the_film_of_the_part_shows_existing_gifs_with_a_caption(part):
     text = synthese(part)
     assert "## 2. Le film de la partie" in text and "le film de la partie" in text.split("\n## 1.")[0]
