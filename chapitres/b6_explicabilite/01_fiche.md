@@ -781,7 +781,7 @@ $$\operatorname{FPR} = \frac{p}{1 - p}\cdot\frac{1 - \operatorname{PPV}}{\operat
 
 *À regarder : à PPV et TPR égaux, le FPR monte avec le taux de base ; deux groupes différents ne peuvent pas être sur le même point.*
 
-J. Kleinberg et coll. (2017) montrent la même chose pour les **scores** (calibration par groupe contre égalité des erreurs, sauf score **parfait** ou taux de base **égaux**) : c'est le **théorème d'impossibilité**, et COMPAS ne pouvait être à la fois calibré et à taux d'erreur égaux (🧠 Q11). **Il faut choisir** le critère qui compte pour cette décision, le justifier par écrit, et mesurer ce qu'on sacrifie. Après 🔬 B6.27, une manipulation du notebook te donne un seuil par sexe sur *Adult* et trois jauges : essaie de les mettre toutes au vert.
+J. Kleinberg et coll. (2017) montrent la même chose pour les **scores** (calibration par groupe contre égalité des erreurs, sauf score **parfait** ou taux de base **égaux**) : c'est le **théorème d'impossibilité**, et COMPAS ne pouvait être à la fois calibré et à taux d'erreur égaux (🧠 Q11). **Il faut choisir** le critère qui compte pour cette décision, le justifier par écrit, et mesurer ce qu'on sacrifie. Après 🔬 B6.27, une manipulation du notebook te donne un seuil par sexe sur *Adult* et trois jauges : essaie de les mettre toutes au vert, en sélectionnant encore.
 
 ---
 

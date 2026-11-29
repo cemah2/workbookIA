@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B6"
 FOLDER = "chapitres/b6_explicabilite"
@@ -344,7 +344,7 @@ PAPER = [
         ("c", DEC2, "Q3C", r'''decimals=2, mistakes={"tu as mis la moyenne de x₂ au carré : la dépendance partielle fait la moyenne des prédictions": 6 + 1.0,
           "relis la question : on impose v = 2 à x₁ ; n'oublie pas le terme x₂²": 6.0,
           "fais la moyenne de x₂² sur les trois valeurs, pas leur somme": 6 + 5.0}'''),
-        ("d", TF, "True", r'''mistakes={"relis le paragraphe qui suit le code de 206.2 : que fait centered=True à chaque courbe ?": False}'''),
+        ("d", TF, "True", r'''mistakes={"relis le paragraphe sous la figure des courbes ICE (§206.2) : que fait centered=True à chaque courbe ?": False}'''),
         ("e", LETTER, '"A"', letters("A", {"B": "relis la formule de PD_j(v) : sur quels exemples fait-on la moyenne ?",
                                            "C": "relis le piège classique « une dépendance partielle hors des données » (§206.2)"})),
     ]),
@@ -370,7 +370,7 @@ PAPER = [
         ("d", WHOLE, "Q5D", r'''mistakes={"vérifie le sens (x₁ moins la moyenne du fond) et le fond utilisé : le fond B": -Q5D,
           "n'oublie pas le coefficient w₁ = 2": -1}'''),
         ("e", TF, "False", r'''mistakes={"relis les deux modes de TreeExplainer (§206.4) : répondent-ils à la même question ?": True}'''),
-        ("f", WHOLE, "100", r'''mistakes={"relis le paragraphe qui suit le code de shap (§206.3) : que fait max_samples par défaut ?": 300}'''),
+        ("f", WHOLE, "100", r'''mistakes={"relis la fin de « Un exemple à deux features » (§206.3) : que fait max_samples par défaut ?": 300}'''),
     ]),
     Paper("B6.Q6", "Features corrélées : ce que SHAP répartit et ce qu'il ne dit pas", [
         ("a", WHOLE, "round(Q6A)", r'''mistakes={"relis le cas linéaire : φ₁ = w₁ (x₁ − moyenne), avec w₁ = 2": 4,
@@ -612,7 +612,7 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B6.1, B6.3, B6.4 et B6.5)\n\n"
-               "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
+               "**{N_SUBS} réponses courtes à reporter**, une cellule par question. Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
                "le séparateur décimal est un **point** ; `0,3` sans guillemets serait un couple de deux nombres) ; "
@@ -637,15 +637,16 @@ for _part in PARTS:
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B6.Q1 à B6.Q12, B6.R1 à B6.R3, B6.1, B6.3 à B6.5 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B6.Q1 à B6.Q12, B6.R1 à B6.R3, B6.1, B6.3 à B6.5 | vérifier tes réponses courtes "
+                "| 🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# B6 · Explicabilité, équité et éthique — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("Les parties A à C sont les exercices de code ; la partie 0, en fin de notebook, vérifie tes réponses "
+               "courtes aux quiz, aux rappels et aux exercices papier. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
@@ -692,24 +693,37 @@ def footer_cells(kind: str) -> list:
                "3. Sais-tu auditer un classifieur par groupe (taux de sélection, TPR, FPR, precision, écarts) et "
                "expliquer pourquoi tous les critères ne peuvent pas tenir ensemble ?\n"
                "4. Sais-tu dire ce qu'un scoring de crédit implique au regard du RGPD et de l'AI Act ?\n\n"
-               "**Pour aller plus loin** : l'article de Lundberg et Lee et le livre en ligne de C. Molnar, cités dans "
-               "la fiche. La suite : le bonus B7, le MLOps.")]
+               "**Pour aller plus loin** : l'article de Lundberg et Lee et l'ouvrage en ligne de C. Molnar, cités dans "
+               "la fiche. La suite, dans l'ordre conseillé : le reste de l'atelier du ch. 28 (facultatif), puis la "
+               "synthèse et l'examen du checkpoint 6, et le projet final, dont l'explicabilité et l'équité (PF.9) "
+               "reprennent ce chapitre.")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B6.", "**B6.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

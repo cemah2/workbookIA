@@ -784,7 +784,7 @@ def integrated_gradients(grad_fn, x, baseline=None, n_steps=50, method="trapezoi
 
 <details><summary>Indice 1</summary>
 
-Relis « Le gradient comme explication » (§206.5) et l'extrait de code de « En pratique » : la `grad_fn` de la sigmoïde est le modèle de ta `class_gradient_19`. Le gradient se prend par rapport à l'**entrée** (un tenseur qui demande son gradient), pas aux poids, qui sont gelés.
+Relis « Le gradient comme explication » (§206.5) et l'extrait de code replié sous « En pratique » : la `grad_fn` de la sigmoïde est le modèle de ta `class_gradient_19`. Le gradient se prend par rapport à l'**entrée** (un tenseur qui demande son gradient), pas aux poids, qui sont gelés.
 
 </details>
 <details><summary>Indice 2</summary>

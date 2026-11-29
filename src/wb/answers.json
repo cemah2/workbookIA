@@ -59865,7 +59865,7 @@
       "hash": "8294982bc1904bad2a8c2e9b8170155116b14103c008ef12b5f29965cb296ab0",
       "kind": "bool",
       "mistakes": {
-        "fc58467e4daa681efad6b9c8d2f301608ddb95a5d2fca28eeaca77e4d0537d0c": "relis le paragraphe qui suit le code de 206.2 : que fait centered=True à chaque courbe ?"
+        "fc58467e4daa681efad6b9c8d2f301608ddb95a5d2fca28eeaca77e4d0537d0c": "relis le paragraphe sous la figure des courbes ICE (§206.2) : que fait centered=True à chaque courbe ?"
       },
       "source": "chapitres/b6_explicabilite/05_solutions.ipynb"
     },
@@ -59986,7 +59986,7 @@
       "kind": "int",
       "magnitude": 2,
       "mistakes": {
-        "b72d1f73d083b794ce6f8cce504b397a04ec5bdb7e95891fd993b9003e6b9848": "relis le paragraphe qui suit le code de shap (§206.3) : que fait max_samples par défaut ?"
+        "b72d1f73d083b794ce6f8cce504b397a04ec5bdb7e95891fd993b9003e6b9848": "relis la fin de « Un exemple à deux features » (§206.3) : que fait max_samples par défaut ?"
       },
       "sign": 1,
       "source": "chapitres/b6_explicabilite/05_solutions.ipynb"
