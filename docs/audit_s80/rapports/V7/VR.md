@@ -14,3 +14,4 @@
 - **« le livre » hors annexe** dans les 02/04/05 des treize chapitres : deux restes dans `b6_explicabilite/05_solutions.md` (B6.23 et B6.24 : « le livre et beaucoup de cours », « un exemple du livre au ch. 2 »), retirés.
 - **B3 §203.2, ✋ « que regarde dort ? »** : « chat » est à cinq pas de « dort » (quatre mots entre eux) ; la réponse disait « quatre pas » pour le RNN : corrigé.
 - **✋ re-résolus** (126 encadrés des treize fiches, calculs refaits) : tous justes ; deux retouches : B3 (ci-dessus) et B6 §206.9 « La relation qui suit le chiffre » → « La relation qui suit en donne la valeur ». Remarque : ch. 29 §29.8 et B7 ont le même ✋ SHA-256 (« ≈ 60 chiffres changent ») ; laissé (rappel à trois chapitres d'écart dans l'ordre 2026).
+- **Chaîne B3** : `build_chB3.py` (PYTHONPATH avec `solutions`), 05 `--inplace` : ✅ 370 s (cellule la plus lente 151 s, pic mémoire 2,6 Go), B3.27 ✅ avec une pente MATH de 2,35 ; `build_answers.py` : aucune réponse changée.
