@@ -246,21 +246,21 @@ a) $(0 - 1)^2 + (1 - 2)^2 =$ **2**. Pour b), que deviennent la moyenne et la cov
 
 </details>
 
-### B5.R3 — Ch. 25 : l'astuce de reparamétrisation et le terme KL du VAE
+### B5.R3 — Ch. 25 : le débruiteur, ancêtre du réseau de diffusion
 
 <details><summary>Indice 1</summary>
 
-Relis la reparamétrisation et le terme KL au ch. 25, l'encadré 🔗 « Lien avec la reparamétrisation » et « Le lien avec l'ELBO » (§205.3).
+Relis §25.8 « Débruiter » au ch. 25, l'encadré 🔗 « Lien avec les ch. 25 et 27 » et le ✋ « débruiter en un seul coup » (§205.1).
 
 </details>
 <details><summary>Indice 2</summary>
 
-$z = \mu + \sigma\,\varepsilon$ avec $\sigma = \exp(0{,}5 \ln \sigma^2)$. $\mathrm{KL}\big(\mathcal{N}(\mu, \sigma^2) \,\|\, \mathcal{N}(0, 1)\big) = \frac{1}{2}\big(\mu^2 + \sigma^2 - 1 - \ln \sigma^2\big)$. Dans un DDPM, le processus direct est fixé.
+a) Le bruit s'ajoute : $x = x_0 + \sigma\,\varepsilon$. b) Divise les deux termes par $\sqrt{\bar\alpha_t}$ : le coefficient du bruit devient $\sqrt{(1 - \bar\alpha_t)/\bar\alpha_t}$. c) Que reçoit le réseau de diffusion en plus de l'image ? e) Dans ta librairie, qu'est-ce qui est écrêté : $\mathbf{x}_t$ ou $\hat{\mathbf{x}}_0$ ?
 
 </details>
 <details><summary>Indice 3</summary>
 
-a) $\sigma = 0{,}5$, donc $z = 0{,}5 + 0{,}5 \times (-2) =$ **−0,50**. Pour b), calcule $\frac{1}{2}(0{,}25 + 0{,}25 - 1 - \ln 0{,}25)$. Pour c), qu'est-ce que l'astuce permet de faire avec le gradient ? Pour d), relis l'encadré 🔗 de 205.3. Pour e), ce terme dépend-il d'un paramètre appris ?
+a) $0{,}5 + 0{,}5 \times (-2) =$ **−0,50**. Pour b), calcule $\sqrt{0{,}2 / 0{,}8}$. Pour c), compare le débruiteur du ch. 25, entraîné à un seul niveau de bruit, à la ligne 2 de la vignette du §205.1. Pour d), relis l'encadré 🧮 « la MSE apprend une moyenne ». Pour e), relis « Un pas à la main » (§205.5) : que fait `clip_x0` ?
 
 </details>
 

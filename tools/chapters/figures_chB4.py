@@ -1,13 +1,12 @@
 #!/usr/bin/env python
 """Draw the figures of chapter B4 (used by Claude).
 
-    python tools/chapters/figures_chB4.py        # draw the six figures (offline, a few seconds)
+    python tools/chapters/figures_chB4.py        # draw the five figures, the animation and the card images
 
 Writes small PNG files into chapitres/b4_llm/figures/:
 
 - ``pipeline_rag.png``: the two phases of a RAG system, indexing once (chunks, BM25 index, embeddings) and
   answering each question (retrieve, fuse, build the prompt with numbered passages, generate, check citations);
-- ``decoupage.png``: chunk_text on the 13-word sentence of section 204.6, chunk_size = 5, overlap = 2;
 - ``bm25.png``: the BM25 contribution of one term against its frequency in the document (saturation, several k1,
   next to a raw count), and against the document length (several b);
 - ``rrf.png``: the reciprocal rank fusion example of section 204.6 (two rankings, k = 60), fused scores computed here;
@@ -15,7 +14,8 @@ Writes small PNG files into chapitres/b4_llm/figures/:
 - ``memoire.png``: memory of the weights by dtype (4, 2, 1 and about 0.5 byte per parameter) for four models whose
   parameter counts were read from their config.json (meta device, transformers 5.21), against 8 and 16 GB.
 
-Nothing here is trained, downloaded or timed. None of the figures uses the numbers of an exercise of
+The chunking of section 204.6 is the animation ``anim_decoupage.gif`` of anim_chB4.py (called at the end of
+main(), with the images of the « image » flashcards). Nothing here is trained, downloaded or timed. None of the figures uses the numbers of an exercise of
 02_exercices.md (SmolLM2-135M and the 896 x 896 layer are left to B4.1 and B4.3).
 """
 
@@ -44,8 +44,6 @@ MUTED = wbplot.TEXT_MUTED
 BLUE, ORANGE, GREEN = "#cde2fb", "#fde0cf", "#d5efd2"
 
 # --- data shared with 01_fiche.md --------------------------------------------------------------------------------
-SENTENCE = "Le docteur Watson prend son chapeau et suit Holmes dans la rue sombre".split()
-CHUNK, OVERLAP = 5, 2
 BM25_RANKING, DENSE_RANKING = [7, 2, 9, 4], [2, 5, 7, 1]
 # parameters read with AutoModelForCausalLM.from_config on the meta device (transformers 5.21, 2 Nov 2026)
 MODELS = [("Qwen3-0.6B", 596_049_920), ("SmolLM2-1.7B", 1_711_376_384), ("Llama 3.1 8B", 8_030_261_248),
@@ -108,40 +106,6 @@ def figure_pipeline() -> None:
     ax.set_ylim(0.0, 4.15)
     ax.axis("off")
     save(fig, "pipeline_rag.png")
-
-
-# --- 2. chunking with overlap ------------------------------------------------------------------------------------
-def figure_chunks() -> None:
-    n, step = len(SENTENCE), CHUNK - OVERLAP
-    starts = []
-    for s in range(0, n, step):
-        starts.append(s)
-        if s + CHUNK >= n:
-            break
-    fig, ax = plt.subplots(figsize=(12.5, 3.3))
-    w = 0.92
-    for i, word in enumerate(SENTENCE):
-        ax.add_patch(Rectangle((i, 0), w, 0.6, fc="#ffffff", ec=MUTED, lw=0.7))
-        ax.text(i + w / 2, 0.3, word, ha="center", va="center", fontsize=8.6)
-        ax.text(i + w / 2, -0.25, str(i), ha="center", va="center", fontsize=7.5, color=MUTED)
-    for c, s in enumerate(starts):
-        e = min(s + CHUNK, n)
-        y = 0.95 + 0.5 * c
-        ax.add_patch(FancyBboxPatch((s + 0.02, y), e - s - 0.12, 0.36, boxstyle="round,pad=0.01,rounding_size=0.08",
-                                    fc=C[c % len(C)], ec="none", alpha=0.85))
-        ax.text(s + 0.1, y + 0.18, f"chunk {c} : mots {s} à {e - 1}", ha="left", va="center", fontsize=8.6,
-                color="white")
-        if c:
-            ov = (s, min(s + OVERLAP, n))
-            ax.add_patch(Rectangle((ov[0], 0.62), ov[1] - ov[0] - 0.08, 0.1, fc=C[(c - 1) % len(C)], ec="none"))
-    ax.text(n + 0.2, 0.3, f"{n} mots", fontsize=8.6, color=MUTED, va="center")
-    ax.text(n + 0.2, 0.68, "barres : mots partagés", fontsize=8.6, color=MUTED, va="center")
-    ax.text(n + 0.2, 1.4, f"taille {CHUNK}, recouvrement {OVERLAP},\npas = {CHUNK} − {OVERLAP} = {step}",
-            fontsize=8.8, color=INK, va="center")
-    ax.set_xlim(-0.2, n + 3.6)
-    ax.set_ylim(-0.45, 0.95 + 0.5 * len(starts))
-    ax.axis("off")
-    save(fig, "decoupage.png")
 
 
 # --- 3. BM25: saturation and length normalisation ----------------------------------------------------------------
@@ -266,11 +230,12 @@ def figure_memory() -> None:
 
 def main() -> None:
     figure_pipeline()
-    figure_chunks()
     figure_bm25()
     figure_rrf()
     figure_lora()
     figure_memory()
+    import anim_chB4                       # V7: the chunking animation and the flashcard images
+    anim_chB4.main()
     print("figures written to", OUT.relative_to(ROOT))
 
 

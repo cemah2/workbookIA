@@ -124,7 +124,7 @@
 - e) :
 
 
-### B5.R3 — Ch. 25 : l'astuce de reparamétrisation et le terme KL du VAE
+### B5.R3 — Ch. 25 : le débruiteur, ancêtre du réseau de diffusion
 
 - a) :
 - b) :

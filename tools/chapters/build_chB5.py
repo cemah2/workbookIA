@@ -26,8 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+from chapter_kit import (Paper, badge, check_unique_keys, code, md, paper_cells, part_cells,  # noqa: E402
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B5"
 FOLDER = "chapitres/b5_diffusion"
@@ -175,8 +175,8 @@ Q11A = (256 // 4) ** 2 * 3
 R1B = 2 * math.pi
 R2A = (0 - 1) ** 2 + (1 + 4 - 2 * math.sqrt(1 * 4))
 R2E = 0 ** 2 + (1 + 0 - 2 * math.sqrt(1 * 0))
-R3A = 0.5 + math.exp(0.5 * math.log(0.25)) * (-2)
-R3B = 0.5 * (0.5 ** 2 + 0.25 - 1 - math.log(0.25))
+R3A = 0.5 + 0.5 * (-2)                                   # the denoiser of ch. 25, without the clipping
+R3B = math.sqrt((1 - 0.8) / 0.8)                          # x_t / sqrt(ab) = x0 + sigma eps: sigma = 1 / sqrt(SNR)
 '''
 
 LIBRARY_CHECKS = r'''
@@ -228,17 +228,16 @@ assert math.isclose(float(D.ddim_step(D.ddim_step(x4, 3, 1, e4, AB_B52), 1, 0, e
 assert math.isclose(float(D.ddim_step(x4, 3, -1, e4, AB_B52)[0, 0]), X0HAT_B55)
 assert math.isclose(SIGMA2_43_B55, toy["posterior_variance"][3])
 
-# recalls: positional_encoding (B3), frechet_distance (ch. 27), reparameterize and gaussian_kl (ch. 25)
+# recalls: positional_encoding (B3), frechet_distance (ch. 27), the denoiser of ch. 25 seen through q_sample
 pe = mylearn.attention.positional_encoding(1000, 128)
 assert pe[0, 1] == 1.0 and pe.shape[1] // 2 == Q5C
 assert np.allclose(pe[:, 0], np.sin(np.arange(1000)))                 # column 0: sin(p), period 2 pi
 assert 2 * math.pi * 10000 ** (126 / 128) > 1000                      # the slowest pair: less than one turn
 fd = mylearn.gen_metrics.frechet_distance
 assert math.isclose(fd([0.0], [[1.0]], [1.0], [[4.0]]), R2A) and math.isclose(fd([0.0], [[1.0]], [0.0], [[0.0]]), R2E)
-z, _ = mylearn.vae.reparameterize([[0.5]], [[math.log(0.25)]], rng=0)
-assert z.shape == (1, 1)
-assert math.isclose(float(mylearn.vae.gaussian_kl([[0.5]], [[math.log(0.25)]])[0]), R3B)
-print("✅ the paper answers agree with mylearn (reference): diffusion, attention, gen_metrics, vae")
+xt_r3, _ = D.q_sample(np.array([[0.5]]), [0], [0.8], noise=np.array([[-2.0]]))
+assert math.isclose(float(xt_r3[0, 0]) / math.sqrt(0.8), 0.5 + R3B * (-2.0))         # x_t / sqrt(ab) = x0 + sigma eps
+print("✅ the paper answers agree with mylearn (reference): diffusion, attention, gen_metrics")
 
 # Optional: diffusers' schedulers on the toy schedule (float64 tensors, noise set to zero)
 import warnings
@@ -289,7 +288,7 @@ else:
 '''
 
 mylearn = importlib.import_module("mylearn_ref")   # the builder computes the mistakes with the same helpers
-for _module in ("diffusion", "attention", "gen_metrics", "vae"):
+for _module in ("diffusion", "attention", "gen_metrics"):
     importlib.import_module(f"mylearn_ref.{_module}")
 exec(PAPER_CONTEXT)
 
@@ -444,17 +443,17 @@ PAPER = [
         ("e", WHOLE, "round(R2E)", r'''mistakes={"un générateur qui rend toujours la même feature a-t-il la covariance des vraies images ?": 0},
           fractional="relis le calcul : avec ces nombres, le résultat est entier"'''),
     ]),
-    Paper("B5.R3", "L'astuce de reparamétrisation et le terme KL du VAE", [
-        ("a", DEC2, "R3A", r'''decimals=2, mistakes={"ln σ² = ln 0,25 : σ est la racine de 0,25, pas 0,25": 0.5 + 0.25 * (-2),
-          "z = μ + σ ε, avec σ = exp(0,5 ln σ²), pas ln σ²": 0.5 + math.log(0.25) * (-2),
-          "vérifie le signe : ε = −2": 0.5 + 0.5 * 2}'''),
-        ("b", DEC4, "R3B", r'''decimals=4, mistakes={"n'oublie pas le facteur 1/2 de la formule": 2 * R3B,
-          "il manque le terme − ln σ²": 0.5 * (0.25 + 0.25 - 1),
-          "σ² = 0,25 : relis le terme de variance de la formule": 0.5 * (0.25 + 0.5 - 1 - math.log(0.25))}'''),
-        ("c", LETTER, '"A"', letters("A", {"B": "la reparamétrisation change-t-elle la taille du latent ? Relis le ch. 25",
-                                           "C": "z reste-t-il aléatoire avec la reparamétrisation ? Relis le ch. 25"})),
-        ("d", TF, "True", r'''mistakes={"relis l'encadré 🔗 « Lien avec la reparamétrisation (ch. 25) » (§205.3)": False}'''),
-        ("e", TF, "False", r'''mistakes={"relis « Le lien avec l'ELBO » (§205.3) : ce terme dépend-il des paramètres du réseau ?": True}'''),
+    Paper("B5.R3", "Le débruiteur du ch. 25, ancêtre du réseau de diffusion", [
+        ("a", DEC2, "R3A", r'''decimals=2, mistakes={"tu as écrêté dans [0, 1] : l'énoncé demande la valeur sans écrêtage": 0.0,
+          "vérifie le signe : ε = −2": 0.5 + 0.5 * 2,
+          "σ multiplie ε : on ajoute 0,5 × (−2), pas −2": 0.5 - 2}'''),
+        ("b", DEC4, "R3B", r'''decimals=4, mistakes={"tu as gardé la racine de 1 − ᾱ_t : divise aussi par la racine de ᾱ_t": math.sqrt(0.2),
+          "c'est σ², la variance : prends la racine": 0.25,
+          "divise la racine de 1 − ᾱ_t par la racine de ᾱ_t, pas par ᾱ_t": math.sqrt(0.2) / 0.8}'''),
+        ("c", LETTER, '"A"', letters("A", {"B": "relis « Le U-Net et ses connexions de saut » (§205.4) : le réseau de diffusion en a-t-il ?",
+                                           "C": "relis « La loss simplifiée » (§205.3) : quelle loss entraîne le réseau de diffusion ?"})),
+        ("d", TF, "True", r'''mistakes={"relis le ✋ « débruiter en un seul coup » et l'encadré 🧮 « la MSE apprend une moyenne » (§205.1)": False}'''),
+        ("e", TF, "False", r'''mistakes={"relis « Un pas à la main » (§205.5) : qu'est-ce que ta librairie écrête, x_t ou x̂₀ ?": True}'''),
     ]),
     Paper("B5.1", "Guidance sans classifieur : combiner les deux prédictions pour w = 0, 1 et 3", [
         ("a", VEC2, "W0_B51", r'''decimals=2, mistakes={"avec w = 0, quelle prédiction garde-t-on ? Relis la formule": [0.5, 0.1]}'''),
@@ -578,6 +577,8 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B5.1 à B5.5)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -632,19 +633,23 @@ for _part in PARTS:
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B5.Q1 à B5.Q11, B5.R1 à B5.R3, B5.1 à B5.5 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B5.Q1 à B5.Q11, B5.R1 à B5.R3, B5.1 à B5.5 | vérifier tes réponses courtes "
+                "| 🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# B5 · Modèles de diffusion : un DDPM minimal — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
-               "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
+        how = ("La mise en bouche montre où tu vas ; la partie 0, en fin de notebook, vérifie tes réponses courtes aux "
+               "quiz, aux rappels et aux exercices papier ; les manipulations 🎛️ (après B5.15, B5.25 et B5.27) se "
+               "regardent sans rien écrire. Chaque exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
-               "sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`.\n\n"
+               "sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`. Tout tourne "
+               "sur CPU en mode rapide : la partie C entraîne deux petits U-Net (environ 2 min et 1 min), puis les "
+               "sauvegarde hors du dépôt pour la suite ; un bilan intermédiaire t'attend avant la partie C.\n\n"
                "> Travaille dans **ta copie** (`mon_travail/b5_diffusion/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py B5`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
                "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
@@ -691,23 +696,90 @@ def footer_cells(kind: str) -> list:
                "4. Sais-tu estimer le coût d'un échantillonnage, et ce que gagnent DDIM, la distillation et l'espace "
                "latent ?\n\n"
                "**Pour aller plus loin** : l'article de Ho, Jain et Abbeel et le billet de L. Weng, cités dans la "
-               "fiche. La suite : le bonus B6, l'explicabilité et l'équité.")]
+               "fiche. La suite, dans l'ordre conseillé : le ch. 26 (l'apprentissage par renforcement), puis B8, avant la "
+               "synthèse du checkpoint CP6, qui compare le VAE, le GAN et la diffusion.")]
+
+
+WARMUP = r'''# Warm-up (provided, nothing to write): a small U-Net trained for two minutes on MNIST generates digits from pure noise
+# (data/precomputed/chB5/reverse.npz, written by tools/chapters/precompute_chB5.py: never trained in this cell)
+import matplotlib.pyplot as plt
+import numpy as np
+
+_rev = np.load(wb.repo_root() / "data" / "precomputed" / "chB5" / "reverse.npz")
+_cols = [0, 3, 5, 6, 7, 8, 9, 12]                     # 8 of the 13 recorded steps, from pure noise to the end
+fig, axes = plt.subplots(8, len(_cols), figsize=(7.6, 8.2))
+for i, k in enumerate([2, 1, 5, 0]):                  # four of the sixteen chains
+    for j, c in enumerate(_cols):
+        for r, key in enumerate(("xt", "x0hat")):
+            ax = axes[2 * i + r, j]
+            ax.imshow(_rev[key][k, c], cmap="gray", vmin=0, vmax=255, interpolation="nearest")
+            ax.set_xticks([]); ax.set_yticks([])
+            if j == 0:
+                ax.set_ylabel("x_t" if key == "xt" else "x̂₀", rotation=0, labelpad=14, fontsize=9)
+            if i == 0 and r == 0:
+                ax.set_title(f"ᾱ = {_rev['alpha_bars'][c]:.2f}".replace(".", ","), fontsize=8)
+fig.suptitle("quatre chaînes, du bruit pur (à gauche) au chiffre généré (à droite)", fontsize=10)
+plt.tight_layout()
+plt.show()
+
+fig, axes = plt.subplots(2, 8, figsize=(7.6, 2.2))
+for ax, img in zip(axes.ravel(), _rev["final"]):
+    ax.imshow(img, cmap="gray", vmin=0, vmax=255)
+    ax.axis("off")
+fig.suptitle("les seize chiffres générés (deux minutes d'entraînement sur CPU : des traits, quelques chiffres lisibles)",
+             fontsize=9)
+plt.tight_layout()
+plt.show()'''
+
+
+def midway_cells() -> list:
+    return [md("## ⏸️ Bilan intermédiaire (5 minutes)\n\n"
+               "Ta librairie `diffusion.py` passe ses tests, et tes jouets 2D génèrent ; reste le vrai réseau. Avant la "
+               "partie C : 1) un commit de `mon_travail/` (« B5 : librairie de diffusion et jouets 2D ») ; 2) les "
+               "flashcards du jour ; 3) note-toi de 0 à 3 sur les deux premières questions de l'auto-évaluation, en fin "
+               "de notebook.")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B5.", "**B5.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
+
+
+def warmup_cells() -> list:
+    """The warm-up (AMÉLIORATIONS §2.12): a provided, ungraded cell that shows where the chapter goes, from data
+    precomputed by tools/chapters/precompute_chB5.py (no training here)."""
+    return [md("## Mise en bouche (2 minutes, rien à écrire)\n\n"
+               "Un petit U-Net entraîné deux minutes sur MNIST part de seize bruits purs et remonte la chaîne : la "
+               "cellule montre quatre de ces chaînes, $\\mathbf{x}_t$ puis l'estimation $\\hat{\\mathbf{x}}_0$ à chaque "
+               "étape, et les seize chiffres générés. Regarde l'estimation : elle devient un chiffre bien avant que "
+               "$\\mathbf{x}_t$ soit net. **À la fin du chapitre, tu auras écrit ceci toi-même** : les pas (partie A), le "
+               "réseau, son entraînement et son échantillonneur (partie C)."),
+            code(WARMUP)]
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
+    cells += warmup_cells()
     for part in PARTS:
         cells += part_cells(part, kind)
+        if part.key == "B":
+            cells += midway_cells()
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

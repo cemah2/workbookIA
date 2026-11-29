@@ -142,16 +142,16 @@ c) Vrai ou faux : $d_F^2 = 0$ si et seulement si les deux gaussiennes ajustées 
 d) Vrai ou faux : le FID compare les images générées et les vraies images pixel par pixel.
 e) Features réelles $\mathcal{N}(0, 1^2)$ ; un générateur rend toujours la même image, dont la feature vaut exactement 0. Que vaut $d_F^2$ ?
 
-### B5.R3 — Ch. 25 : l'astuce de reparamétrisation et le terme KL du VAE 🔁 ★ ⏱️ 5 min
-*Ch. 25 (VAE, `reparameterize`, `gaussian_kl`, ELBO) · fiche §205.2, §205.3 · parcours R*
+### B5.R3 — Ch. 25 : le débruiteur, ancêtre du réseau de diffusion 🔁 ★ ⏱️ 5 min
+*Ch. 25 (§25.8 « Débruiter » : l'autoencodeur débruiteur) · fiche §205.1 (encadré 🔗 « Lien avec les ch. 25 et 27 »), §205.2 · parcours R*
 
-Un encodeur de VAE rend, pour une image, $\mu = 0{,}5$ et $\ln \sigma^2 = \ln 0{,}25$ (un latent de dimension 1).
+Au ch. 25, un autoencodeur débruiteur recevait une image bruitée par `clean + sigma * torch.randn_like(clean)`, écrêtée dans $[0, 1]$, et apprenait à rendre l'image propre (une MSE contre l'image propre).
 
-a) Avec $\varepsilon = -2$, que vaut le code $z$ tiré par la reparamétrisation, à 2 décimales ?
-b) Que vaut le terme $\mathrm{KL}\big(\mathcal{N}(\mu, \sigma^2) \,\|\, \mathcal{N}(0, 1)\big)$, en nats, à 4 décimales ?
-c) La reparamétrisation sert à : (A) laisser passer le gradient jusqu'à $\mu$ et $\sigma$ ; (B) diviser par deux la mémoire du latent, en ne gardant qu'un tirage par image ; (C) rendre $z$ déterministe pendant l'entraînement, pour que la loss ne varie plus d'un batch à l'autre.
-d) Vrai ou faux : dans un modèle de diffusion, le bruit $\boldsymbol{\varepsilon}$ de l'écriture « moyenne + écart-type × bruit » devient la cible du réseau.
-e) Vrai ou faux : le premier terme de l'ELBO d'un DDPM, $\mathrm{KL}\big(q(\mathbf{x}_T \mid \mathbf{x}_0) \,\|\, \mathcal{N}(\mathbf{0}, \mathbf{I})\big)$, diminue pendant l'entraînement, comme le terme KL du VAE.
+a) Un pixel propre vaut 0,5 ; on lui ajoute $\sigma\,\varepsilon$ avec $\sigma = 0{,}5$ et $\varepsilon = -2$, **sans écrêter**. Que vaut le pixel bruité, à 2 décimales ?
+b) Un pas de diffusion où $\bar\alpha_t = 0{,}8$ s'écrit $\mathbf{x}_t = \sqrt{0{,}8}\,\mathbf{x}_0 + \sqrt{0{,}2}\,\boldsymbol{\varepsilon}$. Divisé par $\sqrt{\bar\alpha_t}$, il devient $\mathbf{x}_0 + \sigma\,\boldsymbol{\varepsilon}$ : l'entrée d'un débruiteur du ch. 25. Que vaut $\sigma$, à 4 décimales ?
+c) Ce qui distingue le réseau d'un modèle de diffusion du débruiteur du ch. 25 : (A) il reçoit aussi le pas $t$, et un seul réseau apprend tous les niveaux de bruit ; (B) il n'a plus de connexions de saut ; (C) il ne s'entraîne plus par une MSE.
+d) Vrai ou faux : entraîné par MSE sur un bruit très fort, le débruiteur du ch. 25 rend une image floue, parce qu'il prédit la moyenne des images compatibles avec ce qu'il voit.
+e) Vrai ou faux : comme au ch. 25, un modèle de diffusion écrête son entrée bruitée $\mathbf{x}_t$ dans l'intervalle des pixels, à chaque pas.
 
 <a id="papier"></a>
 
