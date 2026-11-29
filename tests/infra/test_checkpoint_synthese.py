@@ -70,7 +70,7 @@ def test_the_film_of_the_part_shows_existing_gifs_with_a_caption(part):
         gif = ROOT / "chapitres" / folder / "figures" / f"{name}.gif"
         assert gif.exists() and gif.with_suffix(".png").exists(), gif
         caption = re.search(rf"{name}\.gif\)\n\n\*(.+?) — \[version fixe\]\(\.\./\.\./chapitres/{folder}/figures/"
-                            rf"{name}\.png\)\*", film)
+                            rf"{name}\.png\)(?: · \[pas à pas\]\([^)]+_pas\.png\) · [^*\n]+)?\*", film)   # V10: « pas à pas »
         assert caption, f"CP{part}: {name} has no one-line caption ending with its fixed version"
         assert caption.group(1).split()[0] in ("Regarde", "Suis", "Compare"), caption.group(1)
     if part in PART_CHAPTERS:
