@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B2"
 FOLDER = "chapitres/b2_tokenisation"
@@ -587,6 +587,8 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B2.1 à B2.6, 🧮 B2.9)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -610,16 +612,17 @@ NEXT_SESSION: list = []      # every part is written (session 66)
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B2.Q1 à B2.Q12, B2.R1 à B2.R3, B2.1 à B2.6, B2.9 | vérifier tes réponses courtes | 🧠 🔁 ✏️ 🧮 "
-            "| ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B2.Q1 à B2.Q12, B2.R1 à B2.R3, B2.1 à B2.6, B2.9 | vérifier tes réponses "
+                "courtes | 🧠 🔁 ✏️ 🧮 | ★ à ★★ | |")
     rows += [f"| {key} | {ids} | {title} (*prochaine étape de génération*) | | | |" for key, ids, title in NEXT_SESSION]
     if kind == "exercise":
         title = "# B2 · Tokenisation et embeddings — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "
+               "papier ; la manipulation 🎛️ qui suit le 🔮 B2.14 se regarde sans rien écrire. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
@@ -674,24 +677,36 @@ def footer_cells(kind: str) -> list:
                "PPMI ?\n"
                "4. Sais-tu chiffrer ce que coûtent une table d'embedding et un texte selon sa langue ?\n\n"
                "**Pour aller plus loin** : le chapitre 6 du cours LLM de Hugging Face et `minbpe` d'A. Karpathy, "
-               "cités dans la fiche. La suite : le bonus B3, attention et Transformers."
+               "cités dans la fiche. La suite, dans l'ordre conseillé : le bonus B3 (attention et Transformers), "
+               "dont le mini-GPT lit les tokens de ton `BPETokenizer`, puis B4 (les grands modèles de langage)."
                + later)]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B2.", "**B2.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

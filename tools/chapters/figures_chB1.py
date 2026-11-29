@@ -330,7 +330,7 @@ def anim_forgetting() -> None:
         ax_bar.set_xlabel("probabilité (tête ImageNet)", fontsize=8.5)
         ax_bar.set_title("top-5 ImageNet de la photo", fontsize=9.5)
         if first not in r["top5"][0]:            # out of the top 5: its rank, under the photo
-            fig.text(0.105, 0.19, f"{first_name} :\n{r['rank_initial'][0]}ᵉ classe, p = {fr(r['p_initial'][0], 3)}",
+            fig.text(0.105, 0.19, f"hors du top-5 :\n{first_name}\n{r['rank_initial'][0]}ᵉ, p = {fr(r['p_initial'][0], 3)}",
                      ha="center", va="center", fontsize=8, color=C[1], family="monospace")
         # the two curves: what is learned (CIFAR-10) and what is forgotten (the ImageNet class of the photo)
         ax_curve.plot(steps, cifar, color=MUTED, lw=0.8, alpha=0.25)
@@ -350,6 +350,38 @@ def anim_forgetting() -> None:
              setup=setup)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# The two pictures of the « image » flashcards (no answer in the picture)
+def anki_matrix() -> None:
+    fig, ax = plt.subplots(figsize=(5.2, 4.0))
+    ax.set_xlim(0, 10), ax.set_ylim(0, 8.4)
+    ax.axis("off")
+    for (x, y) in [(1.2, 4.2), (5.6, 4.2), (1.2, 0.4), (5.6, 0.4)]:
+        box(ax, (x, y), 4.0, 3.4, "?", "#f1f0ec", fontsize=26)
+    ax.text(3.2, 7.95, "peu d'images", ha="center", fontsize=10, color=INK)
+    ax.text(7.6, 7.95, "beaucoup d'images", ha="center", fontsize=10, color=INK)
+    ax.text(0.75, 5.9, "domaine proche", rotation=90, ha="center", va="center", fontsize=10, color=INK)
+    ax.text(0.75, 2.1, "domaine lointain", rotation=90, ha="center", va="center", fontsize=10, color=INK)
+    save(fig, "anki_matrice.png")
+
+
+def anki_curves() -> None:
+    n = np.array([10, 30, 100, 300, 1000])
+    x = np.log10(n)
+    curves = {"A": 0.25 + 0.13 * (x - 1), "B": 0.62 + 0.065 * (x - 1), "C": 0.55 + 0.135 * (x - 1)}  # schematic only
+    fig, ax = plt.subplots(figsize=(5.2, 3.6))
+    for (name, y), marker, color in zip(curves.items(), "osD", (C[0], C[1], C[2])):
+        ax.plot(n, y, marker=marker, color=color, lw=2)
+        ax.text(n[-1] * 1.25, y[-1], name, va="center", fontsize=12, fontweight="bold", color=color)
+    ax.set_xscale("log")
+    ax.set_xticks(n, [str(v) for v in n])
+    ax.set_xlim(7, 1800), ax.set_ylim(0, 1)
+    ax.set_xlabel("images d'entraînement par classe (échelle log)")
+    ax.set_ylabel("accuracy de test")
+    ax.set_title("Trois stratégies, trois courbes (schéma)", fontsize=10)
+    save(fig, "anki_courbes.png")
+
+
 def main() -> int:
     figure_strategies()
     figure_decision()
@@ -357,6 +389,8 @@ def main() -> int:
     figure_clip()
     figure_backbones()
     anim_forgetting()
+    anki_matrix()
+    anki_curves()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 

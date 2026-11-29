@@ -109,6 +109,59 @@ def chips(ax, y, pieces, colors, x0=0.0, h=0.62, fontsize=10, char_w=0.105, pad=
     return x
 
 
+# --- 0. the map of the chapter: text -> tokens -> ids -> rows of the table -> vectors -------------------------------
+CARTE_TOKENS = ["Le", "Ġchat", "Ġd", "ort", "."]          # GPT-2 on « Le chat dort. » (transformers 5.21, 2026-11-01)
+CARTE_IDS = [3123, 8537, 288, 419, 13]
+
+
+def figure_carte() -> None:
+    """The map of the chapter, under « L'essentiel en 10 lignes »: the five steps from a text to its vectors."""
+    fig, ax = plt.subplots(figsize=(10.6, 3.5))
+    ax.set_xlim(0, 10.6)
+    ax.set_ylim(-0.9, 3.0)
+    ax.axis("off")
+    light = ["#cde2fb", "#fde0cf"]
+    tops = 2.55
+    heads = [(0.75, "texte"), (2.75, "tokens"), (4.75, "identifiants"), (6.85, "table d'embedding E"),
+             (9.2, "vecteurs")]
+    for x, h in heads:
+        ax.text(x, tops, h, ha="center", fontsize=10, weight="bold")
+    ax.text(0.75, 1.25, "« Le chat\ndort. »", ha="center", va="center", fontsize=11)
+    ax.text(0.75, 0.35, "13 octets UTF-8", ha="center", fontsize=8.5, color=MUTED)
+    ys = [2.0, 1.55, 1.1, 0.65, 0.2]
+    for k, (tok, i, y) in enumerate(zip(CARTE_TOKENS, CARTE_IDS, ys)):
+        ax.add_patch(FancyBboxPatch((2.25, y - 0.17), 1.0, 0.34, boxstyle="round,pad=0.01,rounding_size=0.05",
+                                    fc=light[k % 2], ec=INK, lw=0.7))
+        ax.text(2.75, y, tok, ha="center", va="center", fontsize=10, family="DejaVu Sans Mono")
+        ax.text(4.75, y, str(i), ha="center", va="center", fontsize=10,
+                family="DejaVu Sans Mono")
+        arrow(ax, (3.3, y), (4.3, y), color=MUTED, lw=0.8)
+    # the table: a tall grey block, five rows lit (the rows read), arrows from the ids
+    ax.add_patch(plt.Rectangle((6.2, -0.05), 1.3, 2.3, fc="#f0efec", ec=INK, lw=0.8))
+    ax.text(6.85, -0.25, "V = 50 257 lignes, d colonnes", ha="center", fontsize=8.3, color=MUTED, va="top")
+    rows = {13: 2.1, 288: 1.75, 419: 1.45, 3123: 0.9, 8537: 0.4}      # the rows in the order of the ids
+    rng = np.random.default_rng(2)
+    for k, (y, i) in enumerate(zip(ys, CARTE_IDS)):
+        r = rows[i]
+        ax.add_patch(plt.Rectangle((6.2, r - 0.07), 1.3, 0.14, fc=C[1], ec="none", alpha=0.85))
+        arrow(ax, (5.2, y), (6.15, r), color=MUTED, lw=0.7)
+        ax.text(8.4, y, f"E[{i}]", ha="right", va="center", fontsize=8.3, family="DejaVu Sans Mono", color=MUTED)
+        for j, v in enumerate(rng.normal(size=6)):
+            ax.add_patch(plt.Rectangle((8.5 + j * 0.24, y - 0.15), 0.22, 0.3,
+                                       fc=plt.get_cmap("RdBu_r")(0.5 + 0.18 * v), ec="white", lw=0.5))
+    ax.text(6.85, 2.32, "chaque id lit sa ligne", ha="center", fontsize=8.3, color=MUTED)
+    ax.text(9.2, -0.25, "5 vecteurs de d nombres", ha="center", fontsize=8.3, color=MUTED, va="top")
+    # the two halves of the chapter
+    for x0, x1, label in ((0.1, 5.4, "tokenisation : découper et numéroter (§202.1 à §202.6)"),
+                          (5.6, 10.5, "embeddings : un vecteur par token (§202.7 à §202.10)")):
+        ax.annotate("", xy=(x0, -0.62), xytext=(x1, -0.62),
+                    arrowprops=dict(arrowstyle="-", color=INK, lw=1.0))
+        ax.text((x0 + x1) / 2, -0.82, label, ha="center", fontsize=9.3, color=INK)
+    ax.set_title("La carte du chapitre : du texte aux vecteurs que lit un modèle de langue (tokenizer de GPT-2)",
+                 fontsize=10.5)
+    save(fig, "carte.png")
+
+
 # --- 1. three levels ----------------------------------------------------------------------------------------------
 def figure_levels() -> None:
     chars = list(SENTENCE)
@@ -525,6 +578,7 @@ def measure() -> int:
 def main() -> int:
     if "--measure" in sys.argv:
         return measure()
+    figure_carte()
     figure_levels()
     figure_merges()
     anim_bpe()
