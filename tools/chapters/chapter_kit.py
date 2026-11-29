@@ -218,7 +218,7 @@ def source_digest_of(cell_source: str, name: str) -> str:
     import inspect
 
     lines = cell_source.splitlines(keepends=True)
-    node = next(n for n in ast.parse(cell_source).body if isinstance(n, ast.FunctionDef) and n.name == name)
+    node = next(n for n in ast.parse(cell_source).body if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name == name)
     start = node.decorator_list[0].lineno if node.decorator_list else node.lineno
     text = "".join(inspect.getblock(lines[start - 1:]))
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()

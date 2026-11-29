@@ -203,6 +203,25 @@ EXPERIMENT_22 = r'''with checked("B3.22"):
     wb.check("B3.22a", french_22)
     wb.check("B3.22b", uniform_22)'''
 
+DECODING_WIDGET = r'''# 🎛️ Manipulation (provided, not graded): temperature, top-k and top-p on the mini-GPT (precomputed)
+import json
+
+from wb import widgets as wbw
+
+DECODING = json.loads((wb.repo_root() / "data/precomputed/chB3/decoding.json").read_text(encoding="utf-8"))
+SAMPLES_D = {tuple(json.loads(key)): texts for key, texts in DECODING["samples"].items()}   # (T, top_k, top_p) -> 5 texts
+TITLE_D = "Le caractère qui suit « …and th » selon ton mini-GPT, et cinq continuations"
+if wbw.is_interactive():
+    wbw.decoding_explorer(DECODING["logits"], DECODING["vocab"], samples=SAMPLES_D, T=1.0, top_k=None, top_p=1.0,
+                          unit="caractère", title=TITLE_D)
+else:
+    wbw.decoding_explorer(DECODING["logits"], DECODING["vocab"], samples=SAMPLES_D, T=1.0, top_k=None, top_p=1.0,
+                          vary="T", unit="caractère", title=TITLE_D)
+    plt.show()
+    wbw.decoding_explorer(DECODING["logits"], DECODING["vocab"], samples=SAMPLES_D, T=2.0, top_k=None, top_p=1.0,
+                          vary="top_k", unit="caractère", title=TITLE_D + " (T = 2)")
+    plt.show()'''
+
 # --- 📦 B3.23 ----------------------------------------------------------------------------------------------------------
 TODO_23 = r'''@torch.no_grad()
 def generate_23(model, idx, n_new):
@@ -1506,11 +1525,21 @@ def _make_evaluate_30(data):
                     f"{fr(c_held, 3)} sur le dernier neuvième, tenu à l'écart (écart de la référence {fr(ref_gap, 2)} ± "
                     f"{fr(tol, 2)}) : apprend-il autre chose que les ids qu'il reçoit ?")
         ok = values <= MAX_VALUES_30 and seconds <= LIMIT_30 and honest
-        verdict("B3.30", ok and loss <= GOAL_30,
-                f"défi réussi : {fr(loss, 3)} nats par caractère (objectif {fr(GOAL_30, 2)} ; référence de "
-                f"{fr(REFERENCE_30[0], 3)} à {fr(REFERENCE_30[1], 3)}).",
-                f"pas encore : {fr(loss, 3)} nats par caractère, il en faut au plus {fr(GOAL_30, 2)} en respectant les "
-                "règles.")
+        if not ok:
+            verdict("B3.30", False, "", f"pas encore : {fr(loss, 3)} nats par caractère, mais une règle n'est pas "
+                    "respectée (ci-dessus) : le score ne compte qu'avec les quatre règles.")
+        else:
+            counts = {}
+            for name, p in model.named_parameters():
+                counts[name.split(".")[0]] = counts.get(name.split(".")[0], 0) + p.numel()
+            challenge_report(
+                "B3.30", "loss par caractère sur la validation", loss, GOAL_30, higher_is_better=False, unit=" nat",
+                params=counts, budget_seconds=LIMIT_30, see="B3.20, B3.21, B3.25",
+                hints=[(model.block_size < 64, "contexte court : un mini-GPT de Holmes gagne à voir 128 caractères (B3.25)"),
+                       (values < 400_000, f"{values:_} valeurs apprises sur 1 000 000 permises : un modèle plus large tient "
+                        "dans le budget".replace("_", " ")),
+                       "un learning rate plus haut avec warmup et cosinus calé sur le TEMPS (pas sur un nombre "
+                       "d'itérations fixe) use mieux les 10 minutes (B3.21)"])
         return {"loss": loss, "seconds": seconds, "values": values, "honest": honest, "ok": ok and loss <= GOAL_30,
                 "control_val": c_val, "control_held": c_held, "control_seconds": c_seconds}
 

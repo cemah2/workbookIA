@@ -1,0 +1,19 @@
+{
+ "photo": "grace_hopper",
+ "class": "military uniform",
+ "class_index": 652,
+ "probability": 0.4328,
+ "layers": [
+  "layer1",
+  "layer2",
+  "layer3",
+  "layer4"
+ ],
+ "map_sizes": [
+  56,
+  28,
+  14,
+  7
+ ],
+ "input": 224
+}

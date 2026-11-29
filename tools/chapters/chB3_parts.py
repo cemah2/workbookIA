@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from chapter_kit import Ex, Part, guarded
+from chapter_kit import Ex, Part, guarded, source_digest_of
 
 import chB3_code as C
 
@@ -27,6 +27,9 @@ LSTM_ROWS = HISTORY.get("lstm", {}).get("rows", [])
 GPT_FULL = HISTORY.get("gpt_full", {})
 
 RELOAD = C.RELOAD
+CHECK_17 = (C.CHECK_17.replace("«D_MASK»", source_digest_of(C.TODO_17, "causal_mask_17"))
+            .replace("«D_MODEL»", source_digest_of(C.TODO_17, "TinyLM_17"))
+            .replace("«D_LOSS»", source_digest_of(C.TODO_17, "lm_loss_17")))
 TEST = "tests/test_chb3_attention.py"
 
 
@@ -124,12 +127,21 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
                f'wb.record("B3.13b", {P13["keeps_half"]}, mistakes={{"relis le tableau sous la courbe : sans la '
                f'division, que vaut le poids médian à 100 000 clés ?": {not P13["keeps_half"]}}})'),
        after=[("code", guarded(C.EXPERIMENT_13, ["exponent_13", "keeps_half_13"],
-                               "⏳ Ex B3.13 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B3.13 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"exponent_13": ("first_13", "k_13", 'label="première taille sous 1/2, en clés"'),
+                                         "keeps_half_13": ("medians_13[False][-1]", "medians_13[False][-1] > 0.5",
+                                                           'label="poids médian sans la division à 100 000 clés"')})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Relie la courbe « avec la "
                      "division » à ∂ B3.6 : quel est le score typique de la clé copiée, celui des autres clés, et que "
                      "compare la softmax ? Refais la courbe avec `d_k = 16`, puis `d_k = 256` "
                      "(`copied_weight_13(n, True, d_k=…)`) : où se place la bascule, et que corrige exactement la "
-                     "division par $\\sqrt{d_k}$ ?")]),
+                     "division par $\\sqrt{d_k}$ ?"),
+              ("md", "🎛️ **Manipulation** (fournie, non notée) : la division par $\\sqrt{d_k}$ pour toute dimension. Choisis "
+                     "$d_k$ et coche ou décoche la division : à gauche l'histogramme de 2 000 scores $\\mathbf{q} \\cdot "
+                     "\\mathbf{k}$, au milieu une ligne d'attention sur 16 clés, à droite la norme du gradient de la softmax "
+                     "selon $d_k$. Regarde le poids maximal de la ligne quand tu retires la division à $d_k = 1\\,024$, puis "
+                     "où tombe le gradient (∂ B3.6)."),
+              ("code", C.SCALE_WIDGET_13)]),
 
     Ex("B3.14", "🔨", 3, 45, "split_heads, merge_heads et multi_head_attention",
        "découper en têtes, recoller, puis assembler une attention multi-têtes complète, validée contre "
@@ -175,9 +187,10 @@ Dans tes notes : pourquoi RoPE tourne-t-il les requêtes et les clés, mais pas 
                          "test_positional_encoding_ or test_apply_rope_", 40)),
 
     Ex("B3.16", "🔨", 4, 100, "transformer_block en NumPy, validé contre nn.TransformerEncoderLayer",
-       "assembler un bloc Transformer pré-LN complet en NumPy, et le valider au millionième contre PyTorch.",
-       "Ex B3.14 · ch. 20 (layer norm, 20.17) · ch. 17 (GELU, 17.14) · fiche §203.6 (« Pré-LN ou post-LN », « Le bloc "
-       "en équations, et sa vérification »)", tracks="C", mylearn="attention.py",
+       "assembler un bloc Transformer pré-LN complet en NumPy, en trois marches vérifiées, et le valider au millionième "
+       "contre PyTorch.",
+       "Ex B3.14 · ch. 20 (layer norm, 20.17) · ch. 17 (GELU, 17.14) · fiche §203.6 (« Deux sous-couches », « Pré-LN ou "
+       "post-LN »)", tracks="C", mylearn="attention.py",
        body=mylearn_howto() + r"""
 
 **Contrat** de `transformer_block(x, params, n_heads, mask=None, eps=1e-5)`, le bloc pré-LN de GPT-2, sans dropout :
@@ -186,14 +199,23 @@ Dans tes notes : pourquoi RoPE tourne-t-il les requêtes et les clés, mais pas 
 - `params` : les clés de `multi_head_attention`, plus `ln1_gamma`, `ln1_beta`, `ln2_gamma`, `ln2_beta` de forme `(D,)`, `W_1` `(D, F)`, `b_1` `(F,)`, `W_2` `(F, D)` et `b_2` `(D,)` ; la largeur $F$ du MLP se lit dans `W_1` ; un paramètre manquant lève `ValueError` ;
 - rend `(N, T, D)` ; `x` et `params` ne sont pas modifiés.
 
-**Tes fonctions des ch. 17 et 20.** Le stub importe ta `gelu` (`nn/activations.py`, Ex 17.14) et ta `layer_norm` (`nn/regularization.py`, Ex 20.17) : réutilise-les. Si l'un de ces fichiers manque dans ta librairie, la référence le remplace (une ligne ℹ️ le dit). S'il existe mais que la fonction n'est pas encore écrite, la première cellule de vérification te le signale : écris-la (son exercice), ou recode la layer norm et la GELU dans `attention.py`, ce que les tests acceptent aussi. Les tests passent par tes fonctions si tu les réutilises : si l'un d'eux échoue, lance d'abord les tests de 17.14 et de 20.17 (le message de l'échec le dit).
+**Trois marches**, chacune vérifiée avant la suivante, contre les morceaux d'un même bloc de PyTorch (`LAYER_16`, `nn.TransformerEncoderLayer(16, 4, 64, dropout=0.0, activation="gelu", batch_first=True, norm_first=True)` en float64, dont `PARAMS_16` donne les poids dans ta convention, `W = weight.T`) :
+1. dans le notebook, `attention_sublayer_16` : la première sous-couche et sa connexion résiduelle, comparée à `norm1` puis `self_attn` du bloc de PyTorch (qui attend le masque inversé, `~mask`) ;
+2. dans le notebook, `mlp_sublayer_16` : la seconde sous-couche et sa connexion résiduelle, comparée à `norm2`, `linear1`, la GELU et `linear2` ;
+3. dans `attention.py`, `transformer_block` : les deux marches l'une après l'autre (recopie-les, ou appelle les mêmes calculs), puis le bloc complet contre `LAYER_16` avec le masque causal, sans masque, puis avec `eps = 0.1`, et un paramètre manquant. Une dernière cellule lance les 25 tests de l'exercice (`-k "test_transformer_block_"`).
 
-La première cellule de vérification construit le même bloc en PyTorch, `nn.TransformerEncoderLayer(16, 4, 64, dropout=0.0, activation="gelu", batch_first=True, norm_first=True)` en float64, recopie ses poids dans ta convention (`block_params_from_torch` dans la cellule des outils : `W = weight.T` pour chaque couche dense), et compare ta sortie à la sienne avec le masque causal (passé à PyTorch en `~mask`), sans masque, puis avec `eps = 0.1` ; elle essaie enfin un paramètre manquant. La seconde lance les 25 tests de l'exercice (`-k "test_transformer_block_"`).
+**Tes fonctions des ch. 17 et 20.** Le stub importe ta `gelu` (`nn/activations.py`, Ex 17.14) et ta `layer_norm` (`nn/regularization.py`, Ex 20.17) : réutilise-les. Si l'un de ces fichiers manque dans ta librairie, la référence le remplace (une ligne ℹ️ le dit). S'il existe mais que la fonction n'est pas encore écrite, la cellule de la marche 3 te le signale : écris-la (son exercice), ou recode la layer norm et la GELU dans `attention.py`, ce que les tests acceptent aussi. Si un test échoue, lance d'abord ceux de 17.14 et de 20.17 (le message de l'échec le dit).
 
 Dans tes notes : avec tous les poids à zéro (l'exemple de la docstring), que rend ton bloc, et que dit ce résultat des connexions résiduelles ? En quoi ton bloc changerait-il pour un post-LN (§203.6) ? Remplace ta GELU par l'approximation tanh : de combien ta sortie s'écarte-t-elle de celle de PyTorch, et le test l'aurait-il vu ?""",
-       check=RELOAD + C.CHECK_16, solution=C.CHECK_16,
-       after=tests_after("B3.16", "mylearn.attention.transformer_block(np.zeros((1, 1, 2)), {}, 1)",
-                         "test_transformer_block_", 25, "ta fonction transformer_block")),
+       given=C.LAYER_16, todo=C.TODO_16A, check=RELOAD + C.CHECK_16A, solution=C.SOLUTION_16A + "\n\n\n" + C.CHECK_16A,
+       after=[("md", "**Marche 2 · la sous-couche MLP.**"),
+              ("todo", C.TODO_16B), ("check", C.CHECK_16B), ("solution", C.SOLUTION_16B + "\n\n\n" + C.CHECK_16B),
+              ("md", "**Marche 3 · le bloc complet dans `attention.py`.** Écris `transformer_block` dans ta librairie, "
+                     "enregistre, puis lance la cellule suivante : elle recharge ta librairie et compare ton bloc à "
+                     "`LAYER_16` tout entier."),
+              ("check", RELOAD + C.CHECK_16), ("solution", C.CHECK_16)]
+       + tests_after("B3.16", "mylearn.attention.transformer_block(np.zeros((1, 1, 2)), {}, 1)",
+                     "test_transformer_block_", 25, "ta fonction transformer_block")),
 
     Ex("B3.17", "🐛", 2, 25, "Trois masques qui mentent : convention inversée, masque transposé, padding compté dans la loss",
        "trouver et corriger les trois erreurs de masque d'un petit modèle de langue, guidé par des diagnostics enchaînés.",
@@ -212,10 +234,10 @@ La cellule donnée prépare les données : `LINES_17` (des lignes de l'entraîne
 - la loss d'un batch dépend-elle de son padding ?
 - `causal_mask_17` suit-il sa docstring ?
 
-Elle tourne dès le premier « Tout exécuter » : ses messages sont ton point de départ. Une fois les quatre points passés, la cellule suivante trace les poids d'attention de ta version réparée sur une ligne de Holmes.
+Tant que tu n'as rien modifié, elle affiche ⏳ et te propose un premier calcul ; dès ta première correction, ses messages te disent où chercher. Une fois les quatre points passés, la cellule suivante trace les poids d'attention de ta version réparée sur une ligne de Holmes.
 
 Dans tes notes : les trois erreurs, et pour chacune le symptôme qu'elle produirait seule. Pourquoi les `nan` n'apparaissent-ils qu'à une seule position, et laquelle, selon que l'autre erreur de masque est encore là ou non ? Laquelle des trois erreurs fait baisser la loss d'entraînement sans que le modèle prédise mieux le texte ?""",
-       given=C.GIVEN_17, todo=C.TODO_17, check=C.CHECK_17, solution=C.SOLUTION_17 + "\n\n\n" + C.CHECK_17,
+       given=C.GIVEN_17, todo=C.TODO_17, check=CHECK_17, solution=C.SOLUTION_17 + "\n\n\n" + CHECK_17,
        after=[("code", C.EXPERIMENT_17)]),
 ])
 

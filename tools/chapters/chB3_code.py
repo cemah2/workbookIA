@@ -18,7 +18,8 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 from wb import gpt as wbgpt
-from wb.nbtools import StopCheck, checked, filled, fr, pair, refuses, returned, run_pytest_group, same, verdict, written
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, pair, refuses, returned, run_pytest_group, same,
+                        source_digest, untouched, verdict, written)
 
 warnings.filterwarnings("ignore", message=".*IProgress not found.*")    # tqdm without ipywidgets (transformers, B3.15)
 TEST_ATT = "tests/test_chb3_attention.py"      # the tests of your library attention.py
@@ -197,8 +198,74 @@ ax.legend()
 plt.show()
 for n_13, with_13, without_13 in zip(KEYS_13, medians_13[True], medians_13[False]):
     print(f"{n_13:>7_} clés : {fr(with_13, 3)} avec la division, {fr(without_13, 6)} sans".replace("_", " "))
+first_13 = next((n for n, m in zip(KEYS_13, medians_13[True]) if m < 0.5), None)      # first size under 1/2
+before_13 = None if first_13 in (None, KEYS_13[0]) else KEYS_13[KEYS_13.index(first_13) - 1]
+k_13 = 5 if first_13 is None else (0 if before_13 is None else int(math.log10(before_13) + 1e-9))
 wb.check("B3.13a", exponent_13)
 wb.check("B3.13b", keeps_half_13)'''
+
+SCALE_WIDGET_13 = r'''# 🎛️ Manipulation (provided, not graded): the division by sqrt(d_k), for any d_k
+from wb import widgets as wbw
+
+GRID_13 = [4, 16, 64, 256, 1024]
+_rng_w13 = np.random.default_rng(1313)                       # fixed draws: every redraw shows the same scores
+SCORES_W13, ROWS_W13 = {}, {}
+for d_w13 in GRID_13:
+    q_w13, k_w13 = _rng_w13.normal(size=(2000, d_w13)), _rng_w13.normal(size=(2000, d_w13))
+    SCORES_W13[d_w13] = (q_w13 * k_w13).sum(axis=1)             # 2 000 dot products q . k
+    ROWS_W13[d_w13] = _rng_w13.normal(size=(200, 16, d_w13)) @ _rng_w13.normal(size=(200, d_w13, 1))   # 200 rows of 16
+
+
+def _softmax_w13(s):
+    e = np.exp(s - s.max(axis=-1, keepdims=True))
+    return e / e.sum(axis=-1, keepdims=True)
+
+
+def _jacobian_norm_w13(p):
+    """The Frobenius norm of the Jacobian of the softmax, diag(p) - p p^T, for each row p."""
+    return np.sqrt(((p[..., :, None] * (np.eye(p.shape[-1]) - p[..., None, :])) ** 2).sum(axis=(-2, -1)))
+
+
+GRAD_W13 = {scaled: [float(np.median(_jacobian_norm_w13(_softmax_w13(ROWS_W13[d][..., 0] / (math.sqrt(d) if scaled else 1)))))
+                     for d in GRID_13] for scaled in (True, False)}
+
+
+def draw_scale_13(ax, d_k=64, scaled=True):
+    """Left: the scores of 2 000 pairs; middle: one row of attention over 16 keys; right: the gradient of the
+    softmax (median norm of its Jacobian over 200 rows) against d_k, with and without the division."""
+    ax.axis("off")
+    a1, a2, a3 = (ax.inset_axes(r) for r in ([0.0, 0.2, 0.29, 0.68], [0.37, 0.2, 0.26, 0.68], [0.73, 0.2, 0.27, 0.68]))
+    div = math.sqrt(d_k) if scaled else 1.0
+    scores = SCORES_W13[d_k] / div
+    a1.hist(scores, bins=61, range=(-61, 61), color="#2a78d6")
+    a1.set_xlim(-61, 61)
+    a1.set_yticks([])
+    a1.set_title(f"scores q·k : écart-type {fr(scores.std(), 1)}", fontsize=9)
+    p = _softmax_w13(ROWS_W13[d_k][0, :, 0] / div)
+    a2.bar(range(16), p, color="#eb6834")
+    a2.set_ylim(0, 1.02)
+    a2.set_xticks([])
+    a2.set_title(f"une ligne de poids : max {fr(p.max(), 2)}", fontsize=9)
+    for scaled_, style, label in ((True, "o-", "avec √d_k"), (False, "s--", "sans")):
+        a3.semilogx(GRID_13, GRAD_W13[scaled_], style, color="#2a78d6" if scaled_ else "#52514e", label=label, ms=4)
+    a3.plot([d_k], [GRAD_W13[scaled][GRID_13.index(d_k)]], "o", ms=11, mfc="none", mec="#eb6834", mew=2)
+    a3.set_ylim(0, 0.9)
+    a3.set_xticks(GRID_13, [str(d) for d in GRID_13], fontsize=7)
+    a3.minorticks_off()
+    a3.set_title("gradient de la softmax", fontsize=9)
+    a3.legend(fontsize=7, loc="upper right")
+    ax.text(0.5, 0.02, f"d_k = {d_k}, " + ("scores divisés par √d_k" if scaled else "sans la division"),
+            transform=ax.transAxes, ha="center", fontsize=9.5, fontweight="bold")
+
+
+if wbw.is_interactive():
+    wbw.explore(draw_scale_13, d_k=GRID_13, scaled=True, size=(11, 3.2))
+else:
+    fig, axes_w13 = plt.subplots(3, 1, figsize=(11, 8.4), layout="constrained")
+    for ax_w13, (d_w13, scaled_w13) in zip(axes_w13, [(1024, True), (16, False), (1024, False)]):
+        draw_scale_13(ax_w13, d_w13, scaled_w13)
+    fig.suptitle("La division par √d_k : les scores, une ligne d'attention, le gradient de la softmax", fontweight="bold")
+    plt.show()'''
 
 # --- 🔨 B3.14 -----------------------------------------------------------------------------------------------------------
 CHECK_14 = r'''with checked("B3.14"):
@@ -335,6 +402,70 @@ CHECK_16 = r'''with checked("B3.16"):
             "x et les paramètres reçus n'ont pas changé.", "transformer_block a modifié x ou les paramètres reçus.")
     no_w1_16 = {name: p for name, p in params_16.items() if name != "W_1"}
     refuses("B3.16", "transformer_block sans W_1 (ValueError, pas KeyError)", lambda: A.transformer_block(x_16, no_w1_16, H_16))'''
+
+# --- 🔨 B3.16 in three steps (A6-20): the attention sub-layer, the MLP sub-layer, then the block of attention.py ------
+LAYER_16 = r'''# The block of PyTorch that the three steps compare to: nn.TransformerEncoderLayer, pre-LN, exact GELU, no dropout
+with torch.random.fork_rng():
+    torch.manual_seed(16)
+    LAYER_16 = nn.TransformerEncoderLayer(16, 4, 64, dropout=0.0, activation="gelu", batch_first=True,
+                                          norm_first=True).double().eval()
+PARAMS_16 = block_params_from_torch(LAYER_16)           # its weights in your convention (W = weight.T)
+X_16 = np.random.default_rng(16).normal(size=(2, 7, 16))
+print("LAYER_16 : un bloc pré-LN de PyTorch (d = 16, 4 têtes, F = 64) ; PARAMS_16 : ses poids dans ta convention ;",
+      "X_16 : 2 séquences de 7 tokens.")'''
+
+TODO_16A = r'''def attention_sublayer_16(x, params, n_heads, mask=None, eps=1e-5):
+    """Step 1 of the pre-LN block: h = x + MHA(LN1(x)), a self-attention. LN1 is your layer_norm (ch. 20) with
+    params["ln1_gamma"], params["ln1_beta"] and eps; MHA is your multi_head_attention (B3.14) with params and mask.
+    x (N, T, D) -> h (N, T, D)."""
+    raise NotImplementedError("attention_sublayer_16")'''
+
+SOLUTION_16A = r'''def attention_sublayer_16(x, params, n_heads, mask=None, eps=1e-5):
+    """Step 1 of the pre-LN block: h = x + MHA(LN1(x)), a self-attention. LN1 is your layer_norm (ch. 20) with
+    params["ln1_gamma"], params["ln1_beta"] and eps; MHA is your multi_head_attention (B3.14) with params and mask.
+    x (N, T, D) -> h (N, T, D)."""
+    z = mylearn.nn.regularization.layer_norm(x, params["ln1_gamma"], params["ln1_beta"], eps=eps)
+    attended, _ = mylearn.attention.multi_head_attention(z, z, z, params, n_heads, mask=mask)
+    return x + attended                                   # the residual connection: the branch is ADDED to x'''
+
+CHECK_16A = r'''with checked("B3.16"):                     # step 1 of 3: the attention sub-layer and its residual connection
+    h_16a = attention_sublayer_16(X_16, PARAMS_16, 4, mask=causal_np(7))
+    if returned("B3.16", "attention_sublayer_16", h_16a):
+        xt_16a = torch.from_numpy(X_16)
+        with torch.no_grad():
+            z_16a = LAYER_16.norm1(xt_16a)
+            want_16a = xt_16a + LAYER_16.self_attn(z_16a, z_16a, z_16a, attn_mask=torch.from_numpy(~causal_np(7)),
+                                                   need_weights=False)[0]
+        same("B3.16", "marche 1 : x + MHA(LN1(x)) avec le masque causal, contre norm1 et self_attn du bloc de PyTorch",
+             h_16a, want_16a.numpy(), rtol=1e-6, atol=1e-6)
+        h_n16a = attention_sublayer_16(X_16, PARAMS_16, 4)
+        with torch.no_grad():
+            want_n16a = xt_16a + LAYER_16.self_attn(z_16a, z_16a, z_16a, need_weights=False)[0]
+        same("B3.16", "marche 1 : la même sous-couche sans masque", h_n16a, want_n16a.numpy(), rtol=1e-6, atol=1e-6)'''
+
+TODO_16B = r'''def mlp_sublayer_16(h, params, eps=1e-5):
+    """Step 2 of the pre-LN block: out = h + gelu(LN2(h) @ W_1 + b_1) @ W_2 + b_2, with your layer_norm (ch. 20,
+    params["ln2_gamma"], params["ln2_beta"], eps) and your EXACT gelu (ch. 17). h (N, T, D) -> out (N, T, D)."""
+    raise NotImplementedError("mlp_sublayer_16")'''
+
+SOLUTION_16B = r'''def mlp_sublayer_16(h, params, eps=1e-5):
+    """Step 2 of the pre-LN block: out = h + gelu(LN2(h) @ W_1 + b_1) @ W_2 + b_2, with your layer_norm (ch. 20,
+    params["ln2_gamma"], params["ln2_beta"], eps) and your EXACT gelu (ch. 17). h (N, T, D) -> out (N, T, D)."""
+    z = mylearn.nn.regularization.layer_norm(h, params["ln2_gamma"], params["ln2_beta"], eps=eps)
+    hidden = mylearn.nn.activations.gelu(z @ params["W_1"] + params["b_1"])    # (N, T, F), F = 4 D here
+    return h + hidden @ params["W_2"] + params["b_2"]'''
+
+CHECK_16B = r'''with checked("B3.16"):                     # step 2 of 3: the MLP sub-layer and its residual connection
+    h_16b = np.random.default_rng(161).normal(size=(2, 7, 16))
+    out_16b = mlp_sublayer_16(h_16b, PARAMS_16)
+    if returned("B3.16", "mlp_sublayer_16", out_16b):
+        ht_16b = torch.from_numpy(h_16b)
+        with torch.no_grad():
+            want_16b = ht_16b + LAYER_16.linear2(F.gelu(LAYER_16.linear1(LAYER_16.norm2(ht_16b))))
+            tanh_16b = ht_16b + LAYER_16.linear2(F.gelu(LAYER_16.linear1(LAYER_16.norm2(ht_16b)), approximate="tanh"))
+        if not same("B3.16", "marche 2 : h + MLP(LN2(h)), GELU exacte, contre norm2, linear1, linear2 du bloc de PyTorch",
+                    out_16b, want_16b.numpy(), rtol=1e-6, atol=1e-6) and np.allclose(out_16b, tanh_16b.numpy(), atol=1e-6):
+            print("   ↳ ta sortie correspond à la GELU approchée par tanh : la marche demande la GELU exacte (§203.6, piège de GPT-2).")'''
 
 # --- 🐛 B3.17 ----------------------------------------------------------------------------------------------------------
 GIVEN_17 = r'''PAD_17 = len(DATA.itos)                    # one more id for the padding: 89 ids in all
@@ -503,8 +634,15 @@ def lm_loss_17(logits, targets):
     return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets.reshape(-1),
                            ignore_index=PAD_17)                                # 3. the padding is left out of the mean'''
 
-CHECK_17 = r'''with checked("B3.17"):
-    model_17 = diagnose_17(TinyLM_17, lm_loss_17, causal_mask_17)'''
+CHECK_17 = r'''model_17 = None
+given_17 = [(causal_mask_17, "«D_MASK»"), (TinyLM_17, "«D_MODEL»"), (lm_loss_17, "«D_LOSS»")]
+if all(source_digest(fn) == digest for fn, digest in given_17):      # nothing touched yet: ⏳, never ❌
+    untouched("B3.17", lm_loss_17, "«D_LOSS»", "le code de la collègue")
+    print("ℹ️ Pour commencer, sans rien modifier : x, y = batch_17(LINES_17, torch.Generator().manual_seed(17)), puis "
+          "lm_loss_17(TinyLM_17(VOCAB_17)(x), y). Que vaut cette loss, et à quelle position les logits posent-ils problème ?")
+else:
+    with checked("B3.17"):
+        model_17 = diagnose_17(TinyLM_17, lm_loss_17, causal_mask_17)'''
 
 EXPERIMENT_17 = r'''if globals().get("model_17") is None:
     print("⏳ Ex B3.17 : la carte attend que les quatre points de la cellule précédente passent.")

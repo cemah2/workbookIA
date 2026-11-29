@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Draw the figures of chapter B6 (used by Claude).
 
-    python tools/chapters/figures_chB6.py        # draw the six figures (offline, a few seconds)
+    python tools/chapters/figures_chB6.py        # draw the figures (offline, a few seconds)
 
 Writes small PNG files into chapitres/b6_explicabilite/figures/:
 
@@ -19,6 +19,10 @@ Writes small PNG files into chapitres/b6_explicabilite/figures/:
   selection rate, TPR and FPR of each group with 95 % percentile bootstrap intervals (2 000 stratified draws);
 - ``impossibilite.png``: Chouldechova's relation FPR = p / (1 - p) * (1 - PPV) / PPV * (1 - FNR) against the base
   rate p, for PPV = 0.7 and FNR = 0.25, with the two groups of the example (p = 0.2 and 0.4).
+
+Then anim_chB6.py (same folder) draws the two GIFs (``anim_shapley``, ``anim_gradcam_couches``, the latter from the
+maps precomputed by precompute_chB6.py in data/precomputed/chB6/), the map of the chapter ``carte.png`` and the
+images of the flashcards ``anki_*.png``.
 
 Nothing here is downloaded. None of these figures uses California, Penguins, CIFAR-10 or Adult, nor the numbers of
 the paper exercises (B6.1: three features; B6.3: x1^2 + 3 x2; B6.4: two 3 x 3 maps; B6.5: two groups); no curve shows
@@ -38,6 +42,7 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wb import plot as wbplot  # noqa: E402
 
@@ -297,6 +302,9 @@ def main() -> None:
     figure_gradcam()
     figure_audit()
     figure_impossibility()
+    import anim_chB6                                  # the GIFs, the map of the chapter, the flashcard images (V7)
+
+    anim_chB6.main()
     print("figures written to", OUT.relative_to(ROOT))
 
 

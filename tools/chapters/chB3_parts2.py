@@ -280,12 +280,23 @@ L'expérience tire 10 continuations de 120 caractères après le prompt françai
 La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont pas écrites ; elle les vérifie à la fin.""",
        given=C.GIVEN_22, todo=C.TODO_22, solution=SOLUTION_22, record=RECORD_22,
        after=[("code", guarded(C.EXPERIMENT_22, ["french_22", "uniform_22"],
-                               "⏳ Ex B3.22 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B3.22 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"french_22": ('rows_22["amorce française"]', 'rows_22["amorce française"] > 5',
+                                                       'label="continuations plus françaises qu\'anglaises, sur 10"'),
+                                         "uniform_22": ("fr_loss_22", "fr_loss_22 < math.log(len(DATA.itos))",
+                                                        'label="loss sur Verne, en nats par caractère"')})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Compare les "
                      "continuations des deux prompts : en quoi diffèrent-elles, et à partir de combien de caractères ? "
                      "Qu'est-ce qu'un modèle de Holmes peut savoir qui vaille aussi pour un texte français ? Compare, dans "
                      "le tableau des positions, la loss du début et de la fin d'une fenêtre sur Holmes, puis sur Verne : "
-                     "que te dit cet écart sur ce que le modèle fait de son contexte ?")]),
+                     "que te dit cet écart sur ce que le modèle fait de son contexte ?"),
+              ("md", "🎛️ **Manipulation** (fournie, non notée) : température, top-k et top-p sur le mini-GPT de B3.20 "
+                     "(celui de référence de `wb.gpt`, entraîné avec la même recette ; distributions et continuations "
+                     "précalculées, rien ne s'entraîne ici). À gauche, la distribution du caractère qui suit « Sherlock "
+                     "Holmes looked at me and th » (␣ pour un espace) ; à droite, cinq continuations tirées avec ces "
+                     "réglages. Regarde ce qui se passe à température 2, puis ce que top-k = 5 ou top-p = 0,9 en "
+                     "gardent : le texte redevient de l'anglais."),
+              ("code", C.DECODING_WIDGET)]),
 
     Ex("B3.23", "📦", 3, 45, "Générer vite : le KV cache, et le gain de vitesse mesuré selon la longueur",
        "écrire la génération gloutonne du mini-GPT sans cache puis avec un KV cache, vérifier qu'elles donnent les mêmes "
@@ -402,14 +413,16 @@ PART_E = Part("E", "Un ViT, un test de causalité et le défi",
               exercises=[
     Ex("B3.28", "📦", 3, 45, "Un Vision Transformer minuscule : Fashion-MNIST découpé en patchs",
        "écrire un Vision Transformer minuscule, des patchs de $7 \\times 7$ à la classe, et l'entraîner sur Fashion-MNIST.",
-       "Ex B3.19 · ch. 21 (convolutions, Fashion-MNIST) · fiche §203.10 (« Le Vision Transformer »), §203.7 (l'encodeur)",
+       "Ex B3.19 · ch. 21 (convolutions, Fashion-MNIST) · fiche §203.7 (l'encodeur), §203.10 (le paragraphe du ViT)",
        thread="Fashion-MNIST", tracks="C",
-       body=r"""Une image de Fashion-MNIST ($28 \times 28$, un canal) se découpe en $4 \times 4 = 16$ patchs de $7 \times 7$ pixels : 16 tokens, plus un token `[CLS]` dont la sortie classe l'image (fiche §203.10). L'exemple de la fiche prend CIFAR-10 et des patchs de 4 pixels ; ici, des vêtements, et un **encodeur** : chaque token voit tous les autres.
+       body=r"""**Le Vision Transformer en bref.** A. Dosovitskiy et ses coauteurs (« An Image is Worth 16x16 Words », ICLR 2021) appliquent un **encodeur** de Transformer (fiche §203.7) à des images, presque sans changement : l'image est découpée en **patchs** carrés de $P \times P$ pixels, chacun aplati puis projeté en un token de dimension $d$ par une couche dense ; on ajoute en tête un token appris `[CLS]` (comme BERT), dont la sortie sert à classer, et des positions apprises. La projection des patchs est une **convolution** de noyau $P$ et de stride $P$ (ch. 21) : chaque position du filtre voit un patch, sans recouvrement. Le ViT a **moins de biais inductifs** qu'un CNN (rien ne lui dit que des pixels voisins vont ensemble) : il lui faut beaucoup de données, ou un pré-entraînement, pour battre un ResNet ; ses successeurs (DINOv2 en B1, l'encodeur d'images de CLIP) en ont fait un backbone standard.
+
+Ici, une image de Fashion-MNIST ($28 \times 28$, un canal) se découpe en $4 \times 4 = 16$ patchs de $7 \times 7$ pixels : 16 tokens, plus le `[CLS]`. Chaque token voit tous les autres : pas de masque causal.
 
 **Contrat**
 - `EncoderBlock_28(d_model, n_head, dropout=0.0)` : ton bloc pré-LN de B3.19, **sans masque causal** : $\mathbf{h} = \mathbf{x} + \operatorname{attn}(\operatorname{LN}_1(\mathbf{x}))$, puis $\mathbf{h} + \operatorname{mlp}(\operatorname{LN}_2(\mathbf{h}))$, l'attention multi-têtes par `F.scaled_dot_product_attention` (avec ses projections `qkv` et `proj`, comme `CausalSelfAttention_18`, et un dropout des poids en mode train seulement), le MLP GELU de largeur $4d$ ; `x` (N, T, d) → (N, T, d).
 - `ViT_28(image_size=28, patch_size=7, n_classes=10, d_model=64, n_layer=4, n_head=4, dropout=0.0)` :
-  - `patch_embed = nn.Conv2d(1, d_model, kernel_size=patch_size, stride=patch_size)` : une couche dense par patch, écrite comme une convolution (fiche §203.10) ; ses 16 sorties, dans l'ordre de lecture (ligne par ligne, ce que donne `flatten(2)`), sont les tokens des patchs ;
+  - `patch_embed = nn.Conv2d(1, d_model, kernel_size=patch_size, stride=patch_size)` : une couche dense par patch, écrite comme une convolution ; ses 16 sorties, dans l'ordre de lecture (ligne par ligne, ce que donne `flatten(2)`), sont les tokens des patchs ;
   - `cls_token`, un `nn.Parameter` de forme `(1, 1, d_model)`, placé **en tête** de la séquence ; `pos_emb`, des positions apprises, un `nn.Parameter` de forme `(1, 1 + 16, d_model)` (initialisées petites, $\mathcal{N}(0;\ 0{,}02^2)$ par exemple), ajoutées aux 17 tokens ;
   - `blocks`, un `nn.ModuleList` de `n_layer` `EncoderBlock_28`, puis `ln_f` (`nn.LayerNorm`) et `head = nn.Linear(d_model, n_classes)` appliquée à la sortie du `[CLS]` ;
   - `forward(x)` : des images `(N, 1, 28, 28)` → des logits `(N, n_classes)` ; `ValueError` si `patch_size` ne divise pas `image_size` ;
@@ -417,7 +430,7 @@ PART_E = Part("E", "Un ViT, un test de causalité et le défi",
 
 La cellule suivante charge Fashion-MNIST (normalisé comme aux ch. 20 et 21), et donne `train_vit_28` (AdamW, warmup puis cosinus, clipping) et `accuracy_28`. La cellule de vérification contrôle les formes des paramètres, celle des logits, que la sortie dépende du premier **et** du dernier patch (le `[CLS]` voit toute l'image), que les positions servent (échanger deux patchs change la sortie), l'entrée du premier bloc (lue par un *hook* : le `[CLS]` en tête, puis les patchs dans l'ordre de lecture) et un refus. La suivante entraîne ton ViT : 12 000 images et 3 epochs en mode rapide (moins d'une minute) ; 🚀 60 000 images et 12 epochs en mode complet (environ 6 min sur CPU) ; puis elle mesure l'accuracy sur les 10 000 images de test, comparée au seuil `TARGET_28`.
 
-Dans tes notes : ton nombre de paramètres et ton accuracy, face au CNN du ch. 21 (le défi y demandait 92 % avec moins de 100 000 paramètres). Pourquoi un ViT manque-t-il de biais inductifs (§203.10), et qu'est-ce que cela change sur 12 000 images ? Que donnerait ton ViT si le masque causal restait dans les blocs ? Le `[CLS]` est-il indispensable, ou la moyenne des 16 tokens ferait-elle l'affaire ?""",
+Dans tes notes : ton nombre de paramètres et ton accuracy, face au CNN du ch. 21 (le défi y demandait 92 % avec moins de 100 000 paramètres). Pourquoi un ViT manque-t-il de biais inductifs, et qu'est-ce que cela change sur 12 000 images ? Que donnerait ton ViT si le masque causal restait dans les blocs ? Le `[CLS]` est-il indispensable, ou la moyenne des 16 tokens ferait-elle l'affaire ?""",
        given=GIVEN_28, todo=C.TODO_28, check=C.CHECK_28, solution=C.SOLUTION_28 + "\n\n\n" + C.CHECK_28,
        after=[("code", C.EXPERIMENT_28)]),
 

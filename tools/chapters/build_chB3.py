@@ -6,7 +6,7 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/b3_transformers/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3 and of the ✏️ paper exercises
+Part 0 (at the end of the notebook, level-4 titles) checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3 and of the ✏️ paper exercises
 B3.1 to B3.5 (02_exercices.md). The derivations ∂ B3.6 and B3.7, the estimate 🧮 B3.8, the reflection (🗣️ B3.9,
 ⚖️ B3.10, 📄 B3.11) and the interview are corrected with 05_solutions.md. The answers are computed by hand formulas in
 the context cell of the solutions notebook, then checked against the reference library (mylearn.attention,
@@ -30,7 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B3"
 FOLDER = "chapitres/b3_transformers"
@@ -394,14 +394,14 @@ PAPER = [
         ("e", LETTER, '"B"', letters("B", {"A": "relis la compression de B2 : combien de caractères par token BPE ?",
                                            "C": "compare la longueur moyenne d'un token BPE à celle d'un caractère"})),
     ]),
-    Paper("B3.R2", "Pourquoi le gradient s'évanouit dans un RNN déroulé", [
-        ("a", DEC4, "0.9 ** 50", r'''decimals=4, mistakes={"relis le ch. 22 : le gradient traverse 50 jacobiennes l'une après l'autre": 0.9 * 50,
+    Paper("B3.R2", "Pourquoi le goulot ? Un vecteur de taille fixe et un gradient qui s'évanouit", [
+        ("a", DEC4, "0.9 ** 50", r'''decimals=4, mistakes={"relis le ch. 22 : le gradient traverse 50 jacobiennes l'une après l'autre, il se multiplie": 0.9 * 50,
           "relis la question : 50 pas": 0.9}'''),
-        ("b", TF, "False", r'''mistakes={"relis le ch. 22 : le LSTM atténue-t-il ou supprime-t-il le problème ?": True}'''),
-        ("c", LETTER, '"B"', letters("B", {"A": "c'est le chemin dans un RNN : relis le tableau de §203.1",
-                                           "C": "relis le tableau de §203.1 : chemin entre deux tokens éloignés"})),
-        ("d", LETTER, '"A"', letters("A", {"B": "le dropout régularise : relis ce que le ch. 22 fait contre l'explosion",
-                                           "C": "la température sert à la génération"})),
+        ("b", TF, "False", r'''mistakes={"relis « Le goulot » (§203.1) : la taille du vecteur c dépend-elle de la longueur de la phrase ?": True}'''),
+        ("c", LETTER, '"B"', letters("B", {"A": "c'est le chemin dans un RNN : relis « Et si l'on supprimait les RNN ? » (§203.1)",
+                                           "C": "relis « Et si l'on supprimait les RNN ? » (§203.1) : chaque position regarde toutes les autres"})),
+        ("d", LETTER, '"A"', letters("A", {"B": "retourner la phrase ne change pas la taille de c : relis « Le goulot » (§203.1)",
+                                           "C": "le décodeur reste nécessaire : relis « Traduire avec deux RNN » (§203.1)"})),
         ("e", TF, "False", r'''mistakes={"relis « Et si l'on supprimait les RNN ? » (§203.1)": True}'''),
     ]),
     Paper("B3.R3", "Layer norm et connexion résiduelle, à quoi sert chacune ?", [
@@ -548,6 +548,8 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B3.1 à B3.5)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -571,14 +573,16 @@ PARTS = _PARTS_AB + PARTS2
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B3.Q1 à B3.Q12, B3.R1 à B3.R3, B3.1 à B3.5 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B3.Q1 à B3.Q12, B3.R1 à B3.R3, B3.1 à B3.5 | vérifier tes réponses courtes "
+                "| 🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# B3 · Attention et Transformers : un mini-GPT from scratch — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "
+               "papier ; les manipulations 🎛️ (après B3.13 et après B3.22) se regardent sans rien écrire. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
@@ -631,24 +635,36 @@ def footer_cells(kind: str) -> list:
                "4. Sais-tu mener une ablation avec sa dispersion, et comparer deux tokenizers en nats par caractère ?\n"
                "5. Sais-tu chiffrer le calcul d'un entraînement et le coût quadratique d'un long contexte ?\n\n"
                "**Pour aller plus loin** : la vidéo « Let's build GPT » d'A. Karpathy et *The Annotated "
-               "Transformer*, cités dans la fiche ; nanochat, du même auteur, jusqu'au modèle de chat. La suite : le "
-               "bonus B4, les LLM en pratique.")]
+               "Transformer*, cités dans la fiche ; nanochat, du même auteur, jusqu'au modèle de chat. La suite, dans "
+               "l'ordre conseillé : le bonus B4 (les grands modèles de langage), qui charge des modèles réels faits de "
+               "ton bloc.")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B3.", "**B3.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "
