@@ -20,6 +20,38 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 | VI · Génératif et RL | 25 à 29 | | |
 | VII · Bonus | B1 à B8 | | |
 
+<!-- wb:ordre2026 -->
+<a id="ordre-2026"></a>
+
+## Ordre conseillé 2026
+
+Les sections ci-dessous sont rangées dans l'ordre historique (celui du livre). L'ordre conseillé est le même jusqu'à CP5, puis change pour la partie VI et les bonus : coche dans l'ordre que tu suis. Pourquoi cet ordre : `docs/PARCOURS.md`, section « Ordre conseillé 2026 ».
+
+**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis 29 → B1 → B7 → B2 → B3 → B4 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF.
+
+| Étape | Chapitre | Complet | Cumul | Rapide | Cumul |
+|---|---|---|---|---|---|
+| 1 à 31 | 0A → CP5 (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
+| 32 | 29 · Datasets et préparation du projet final | 9,2 h | 498 h | 7,2 h | 293 h |
+| 33 | B1 · Transfer learning et modèles pré-entraînés | 18 h | 516 h | 10 h | 303 h |
+| 34 | B7 · Du notebook à la production | 17 h | 533 h | 9,5 h | 313 h |
+| 35 | B2 · Tokenisation et embeddings | 17 h | 551 h | 9,0 h | 322 h |
+| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 332 h |
+| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 592 h | 13 h | 345 h |
+| 38 | 25 · Autoencodeurs et VAE | 23 h | 616 h | 11 h | 356 h |
+| 39 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h | 632 h | 6,4 h | 363 h |
+| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 373 h |
+| 41 | 26 · Apprentissage par renforcement | 24 h | 676 h | 12 h | 385 h |
+| 42 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 696 h | 6,5 h | 392 h |
+| 43 | 28 · Applications créatives (B6 n'en demande que la partie A (les hooks, ≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux) | 8,5 h | 704 h | 5,3 h | 397 h |
+| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 408 h |
+| 45 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 736 h | 14 h | 422 h |
+| 46 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 777 h | 41 h | 463 h |
+
+Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (360ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (332ᵉ du rapide), contre la 639ᵉ (371ᵉ) dans l'ordre historique.
+
+<!-- wb:end ordre2026 -->
+
 <!-- wb:section setup -->
 ## Mise en place ⏱️ 1 h 30 environ
 
@@ -998,6 +1030,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] CP4.12 ✏️ Retour sur les parties I à III : cross-entropy, régularisation L2, standardisation sans fuite ★ 10 min
 - [ ] CP4.13 🔮 Prédire ce que font cinq extraits PyTorch ★ 6 min
 - [ ] CP4.14 🗣️ Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro ★ 4 min
+- [ ] CP4.15 📈 Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche ★ 5 min
 - [ ] Mini-projet MP4 — Un mini-framework de deep learning en NumPy, validé contre PyTorch (≈ 8 h)
 <!-- wb:end CP4 -->
 
@@ -1162,9 +1195,9 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 <!-- wb:section CP5 -->
 ## CP5 — Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) ⏱️ 13 h 30
 
-- [ ] CP5.1 🔮 Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter ★ 10 min
+- [ ] CP5.1 🔮 Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter ★ 8 min
 - [ ] CP5.2 ✏️ Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 ★★ 15 min
-- [ ] CP5.3 ✏️ Un pas de LSTM à la main ★ 10 min
+- [ ] CP5.3 ✏️ Un pas de LSTM à la main ★ 9 min
 - [ ] CP5.4 🐛 Formes et batch_first : quatre bugs de CNN et de RNN (sur papier) ★★ 10 min
 - [ ] CP5.5 🔨 Écrire rnn_forward à partir d'une cellule fournie (notebook, NumPy) ★ 10 min
 - [ ] CP5.6 🔨 Entraîner avec early stopping et garder le meilleur modèle (notebook, PyTorch) ★★ 20 min
@@ -1176,6 +1209,7 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] CP5.12 ∂ Rétropropager dans une convolution 1D ★★ 7 min
 - [ ] CP5.13 💼 model.eval() et torch.inference_mode() : à quoi servent-ils ? ★ 4 min
 - [ ] CP5.14 ⚖️ « Le modèle B gagne 0,8 point » sur une seule graine : que peut-on écrire au client ? ★★ 4 min
+- [ ] CP5.15 📈 Lire quatre images : un noyau, des cartes d'activation, une sortie de générateur, une attaque ★ 4 min
 - [ ] Mini-projet MP5 — Classifieur d'images CIFAR-10 de bout en bout (≈ 10 h)
 <!-- wb:end CP5 -->
 
@@ -1381,15 +1415,16 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 - [ ] CP6.2 ✏️ VAE : un tirage reparamétrisé et sa divergence KL ★ 10 min
 - [ ] CP6.3 ✏️ Deux transitions : mise à jour Q-learning puis SARSA ★ 10 min
 - [ ] CP6.4 ∂ Discriminateur optimal et losses à l'équilibre ★★ 12 min
-- [ ] CP6.5 ✏️ Matrice de Gram de trois cartes d'activation ★ 5 min
+- [ ] CP6.5 ✏️ Diffusion : un pas DDPM à la main sur le planning jouet de la fiche B5 ★ 7 min
 - [ ] CP6.6 🔮 Prédire : γ → 0 puis ε = 0 pour un agent Q-learning sur Flippers ★ 7 min
-- [ ] CP6.7 📈 Trois courbes, trois diagnostics : VAE, GAN, apprentissage par renforcement ★ 8 min
+- [ ] CP6.7 📈 Trois courbes, trois diagnostics : VAE, GAN, apprentissage par renforcement ★ 7 min
 - [ ] CP6.8 🔨 Écrire la loss d'un VAE en PyTorch et la tester sur un batch fourni ★★ 15 min
 - [ ] CP6.9 🐛 Réparer un pas d'entraînement de GAN ★★ 10 min
 - [ ] CP6.10 🧮 Table Q ou réseau : estimer la mémoire nécessaire ★ 6 min
 - [ ] CP6.11 ⚖️ Un dataset de visages pour un produit commercial ★ 5 min
-- [ ] CP6.12 💼 Comme en entretien : GAN, VAE ou diffusion, la réponse en 60 secondes ★ 6 min
+- [ ] CP6.12 💼 Comme en entretien : GAN, VAE ou diffusion, la réponse en 60 secondes ★ 5 min
 - [ ] CP6.13 ✏️ Retour sur les parties IV et V : taille de sortie d'une convolution et un pas d'Adam ★ 10 min
+- [ ] CP6.14 ✏️ RL moderne : le ratio clippé de PPO, valeur et gradient d'un terme ★ 6 min
 - [ ] Mini-projet MP6 — Banc d'essai génératif : VAE contre GAN sur Fashion-MNIST (≈ 10 h)
 <!-- wb:end CP6 -->
 

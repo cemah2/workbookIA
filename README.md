@@ -47,10 +47,12 @@ Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes
 <!-- wb:readme parcours -->
 | Parcours | Pour qui | Exercices | Temps total | À 10 h par semaine |
 |---|---|---|---|---|
-| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2034 | ≈ 777 h | ≈ 78 semaines |
-| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1313 | ≈ 463 h | ≈ 46 semaines |
-| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 816 | ≈ 441 h | ≈ 44 semaines |
-| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 895 | ≈ 599 h | ≈ 60 semaines |
+| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2037 | ≈ 777 h | ≈ 78 semaines |
+| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1316 | ≈ 463 h | ≈ 46 semaines |
+| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 819 | ≈ 442 h | ≈ 44 semaines |
+| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 898 | ≈ 599 h | ≈ 60 semaines |
+
+**Ordre conseillé : l'ordre 2026.** Jusqu'à CP5, celui du plan ci-dessus ; ensuite 29 → B1 → B7 → B2 → B3 → B4 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF : les données et le transfer learning d'abord, puis la piste texte (jusqu'aux LLM), la piste générative, l'apprentissage par renforcement et l'éthique ([pourquoi, et les heures cumulées](docs/PARCOURS.md#ordre-2026)). L'ordre historique, celui du livre, reste possible : les ID et les prérequis sont les mêmes.
 
 Les temps comptent la lecture (livre et fiche), les exercices, les corrigés des prérequis hors parcours, les flashcards, les synthèses, les mini-projets et le projet final, communs aux quatre parcours (détail : [`docs/PARCOURS.md`](docs/PARCOURS.md), généré par `python tools/syllabus.py build`).
 <!-- wb:end parcours -->

@@ -1430,7 +1430,7 @@ def render_track_chapter(ch: dict, row: dict, track: str, exercises: dict) -> li
                f"{fmt_hours(row['exercises'])}" + (" — " + " · ".join(_esc(k) for k in keywords) if keywords else ""))
     body = [compress_ids(required)]
     if optional:
-        body.append("Facultatifs : " + ", ".join(optional) + ".")
+        body.append(", ".join(i + OPTIONAL_SUFFIX for i in optional))
     if row["read"]:
         body.append(f"Corrigés à lire : {compress_ids(row['read'])}.")
     return [f"<details><summary>{summary}</summary>", "", "\n\n".join(body), "", "</details>", ""]

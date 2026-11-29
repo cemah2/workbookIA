@@ -1,9 +1,10 @@
 """The conventions of a converted chapter sheet (BIBLE §12 and §14, AMÉLIORATIONS §2.3 to §2.8, session 80).
 
-``CONVERTED`` lists the chapters whose sheet follows the conventions of the pedagogical pass; it is the source of
-truth of the progress of the pass (AMÉLIORATIONS §6) and grows with each wave. Every rule is a function
-``check_<rule>(...) -> list[str]`` whose messages name the rule and the sheet; each rule is tested on the converted
-sheets and on a fake sheet (``tmp_path``), so that a rule is known to catch what it must before a sheet is converted.
+Every chapter sheet follows the conventions of the pedagogical pass (``SHEETS``: all the chapters of the syllabus but
+the checkpoints and the final project); the sheet of a book chapter is recognised as converted by its annexe « Si
+tu lis Glassner » (``syllabus.converted``). Every rule is a function ``check_<rule>(...) -> list[str]`` whose messages name the rule
+and the sheet; each rule is tested on every sheet and on a fake sheet (``tmp_path``), so that a rule is known to
+catch what it must.
 
 Rules (one test each):
 - ✋ at least ``MIN_STOPS`` boxes « ✋ **Arrête-toi — … », each followed by a ``<details>`` within ``STOP_DETAILS_LINES``
@@ -26,7 +27,7 @@ Rules (one test each):
   (unless the chapter is in ``ANIM_EXEMPT``), at least one ``wb.widgets`` / ``wbw.`` call in the exercise notebook
   (unless in ``WIDGET_EXEMPT``), and no ``application/vnd.jupyter.widget-view+json`` output in the solutions
   notebook (§2.7).
-For every published chapter, converted or not: an optional exercise of the contract is listed « (facultatif) » in
+For every published chapter: an optional exercise of the contract is listed « (facultatif) » in
 the table of its exercise notebook (§2.2).
 """
 
@@ -46,8 +47,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import syllabus  # noqa: E402
 
-# --- the list that grows with each wave (chapter ids of the contract: "0A", "8", "B3") -------------------------------
-CONVERTED: list[str] = ["1", "2", "0B", "0A", "3", "5", "4", "6", "9", "7", "8", "10", "11", "13", "12", "14", "15", "18", "16", "19", "17", "20", "21", "23", "22", "24", "25", "26", "27", "29", "28", "B1", "B2", "B7", "B3", "B6", "B5", "B4", "B8"]
+# --- every sheet: the chapters of the contract, checkpoints and final project aside ("0A", "8", "B3") -------------------
+SHEETS: list[str] = [cid for cid in syllabus.ORDER if not syllabus.is_cp(cid)]
 
 ANIM_EXEMPT = {"1", "11", "29", "B7"}      # no animation required (AMÉLIORATIONS §2.7, rule 1)
 WIDGET_EXEMPT = {"B7"}                     # no widget required
@@ -357,35 +358,39 @@ def exercises(chapters):
     return {e["id"]: e for ch in chapters.values() for e in ch["exercises"]}
 
 
-def test_converted_chapters_exist_and_are_published(chapters):
-    for cid in CONVERTED:
-        assert cid in chapters, f"CONVERTED names {cid}, which is not a chapter of the syllabus"
-        assert syllabus.published(chapters[cid]), f"CONVERTED names {cid}, which is not published"
-    assert len(CONVERTED) == len(set(CONVERTED)), "CONVERTED repeats a chapter"
+def test_every_sheet_is_published_and_converted(chapters):
+    """All 39 sheets are converted and published; those of a book chapter (1 to 29) end with their annexe « Si tu lis
+    Glassner », the marker of ``syllabus.converted`` (0A, 0B and the bonus chapters have no book chapter)."""
+    assert len(SHEETS) == 39, SHEETS
+    for cid in SHEETS:
+        assert syllabus.published(chapters[cid]), f"expected chapter {cid} to be published"
+        has_book = bool((chapters[cid].get("book") or {}).get("chapter"))
+        assert syllabus.converted(chapters[cid]) == has_book, (
+            f"expected the sheet of {cid} to {'carry' if has_book else 'not carry'} « {syllabus.CONVERTED_MARK} »")
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_sheet_has_its_stop_boxes(chapters, cid):
     path = sheet_path(chapters[cid])
     problems = check_stops(path.read_text(encoding="utf-8"), path)
     assert not problems, "\n".join(problems)
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_sheet_says_where_it_serves(chapters, exercises, cid):
     path = sheet_path(chapters[cid])
     problems = check_target(path.read_text(encoding="utf-8"), path, exercises, cid)
     assert not problems, "\n".join(problems)
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_sheet_keeps_its_budget(chapters, cid):
     path = sheet_path(chapters[cid])
     problems = check_budget(path.read_text(encoding="utf-8"), path)
     assert not problems, "\n".join(problems)
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_sheet_keeps_the_book_in_its_annexe(chapters, cid):
     path = sheet_path(chapters[cid])
     text = path.read_text(encoding="utf-8")
@@ -394,14 +399,14 @@ def test_converted_sheet_keeps_the_book_in_its_annexe(chapters, cid):
     assert not problems, "\n".join(problems)
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_sheet_shows_an_image_before_its_first_formula(chapters, cid):
     path = sheet_path(chapters[cid])
     problems = check_image_before_formula(path.read_text(encoding="utf-8"), path)
     assert not problems, "\n".join(problems)
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_sheet_gives_one_duration(chapters, cid):
     """The « Feuille de route » repeats the « Temps total estimé » of the header (VL V4: 18 h in the header, 22 h
     three lines below, after the book reading left the time)."""
@@ -416,13 +421,13 @@ def test_converted_sheet_gives_one_duration(chapters, cid):
             f"{path.relative_to(ROOT)}: expected the « Feuille de route » to say ≈ {header.group(1)} h, as the header "
             f"(« Temps total estimé »), got ≈ {road.group(1)} h")
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_chapter_has_its_flashcards(chapters, cid):
     problems = check_flashcards(ROOT / "chapitres" / chapters[cid]["dir"] / "flashcards.csv", cid)
     assert not problems, "\n".join(problems)
 
 
-@pytest.mark.parametrize("cid", CONVERTED)
+@pytest.mark.parametrize("cid", SHEETS)
 def test_converted_chapter_has_its_visuals(chapters, cid):
     problems = check_visuals(ROOT / "chapitres" / chapters[cid]["dir"], cid)
     assert not problems, "\n".join(problems)
@@ -715,10 +720,10 @@ WORKSHOP_JARGON = re.compile(r"\bA\d-\d\d\b|[Ss]toryboard|VISUELS ?§|règle des
 
 
 def _learner_files():
-    """The files a learner reads: the chapters already converted, every checkpoint and every project."""
+    """The files a learner reads: every chapter, every checkpoint and every project."""
     files = []
     data = syllabus.load()
-    for cid in CONVERTED:
+    for cid in SHEETS:
         folder = ROOT / "chapitres" / data[cid]["dir"]
         files += [p for p in folder.iterdir() if p.suffix in (".md", ".ipynb", ".csv")]
     for top in ("checkpoints", "projets"):

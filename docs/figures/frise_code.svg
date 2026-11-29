@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 358" width="960" height="358" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Parcours orienté code · ordre historique · ≈ 599 h (60 semaines à 10 h)">
+<title>Parcours orienté code · ordre historique · ≈ 599 h (60 semaines à 10 h)</title>
+<rect x="0" y="0" width="960" height="358" fill="#ffffff"/>
+<text x="16" y="24" font-size="16" font-weight="bold" fill="#111111">Parcours orienté code · ordre historique · ≈ 599 h (60 semaines à 10 h)</text>
+<text x="16" y="44" font-size="11" fill="#444444">Une case par chapitre, sa largeur suit son temps dans ce parcours ; losanges : checkpoints et projet final. Graduation toutes les 50 h.</text>
+<line x1="16.0" y1="92.0" x2="16.0" y2="97.0" stroke="#666666"/>
+<text x="16.0" y="108.0" font-size="9" fill="#666666" text-anchor="middle">0 h</text>
+<line x1="325.9" y1="92.0" x2="325.9" y2="97.0" stroke="#666666"/>
+<text x="325.9" y="108.0" font-size="9" fill="#666666" text-anchor="middle">50 h</text>
+<line x1="635.9" y1="92.0" x2="635.9" y2="97.0" stroke="#666666"/>
+<text x="635.9" y="108.0" font-size="9" fill="#666666" text-anchor="middle">100 h</text>
+<line x1="17.8" y1="156.0" x2="17.8" y2="161.0" stroke="#666666"/>
+<text x="17.8" y="172.0" font-size="9" fill="#666666" text-anchor="middle">150 h</text>
+<line x1="327.7" y1="156.0" x2="327.7" y2="161.0" stroke="#666666"/>
+<text x="327.7" y="172.0" font-size="9" fill="#666666" text-anchor="middle">200 h</text>
+<line x1="637.7" y1="156.0" x2="637.7" y2="161.0" stroke="#666666"/>
+<text x="637.7" y="172.0" font-size="9" fill="#666666" text-anchor="middle">250 h</text>
+<line x1="19.6" y1="220.0" x2="19.6" y2="225.0" stroke="#666666"/>
+<text x="19.6" y="236.0" font-size="9" fill="#666666" text-anchor="middle">300 h</text>
+<line x1="329.6" y1="220.0" x2="329.6" y2="225.0" stroke="#666666"/>
+<text x="329.6" y="236.0" font-size="9" fill="#666666" text-anchor="middle">350 h</text>
+<line x1="639.5" y1="220.0" x2="639.5" y2="225.0" stroke="#666666"/>
+<text x="639.5" y="236.0" font-size="9" fill="#666666" text-anchor="middle">400 h</text>
+<line x1="21.4" y1="284.0" x2="21.4" y2="289.0" stroke="#666666"/>
+<text x="21.4" y="300.0" font-size="9" fill="#666666" text-anchor="middle">450 h</text>
+<line x1="331.4" y1="284.0" x2="331.4" y2="289.0" stroke="#666666"/>
+<text x="331.4" y="300.0" font-size="9" fill="#666666" text-anchor="middle">500 h</text>
+<line x1="641.3" y1="284.0" x2="641.3" y2="289.0" stroke="#666666"/>
+<text x="641.3" y="300.0" font-size="9" fill="#666666" text-anchor="middle">550 h</text>
+<rect x="16.0" y="58.0" width="151.0" height="34" fill="#d9d9d9" stroke="#ffffff" stroke-width="0.8"><title>0A · Python, notebooks et outils · 24 h</title></rect>
+<text x="91.5" y="79.0" font-size="10" fill="#111111" text-anchor="middle">0A</text>
+<rect x="167.0" y="58.0" width="76.5" height="34" fill="#d9d9d9" stroke="#ffffff" stroke-width="0.8"><title>0B · Maths du lycée au ML · 12 h</title></rect>
+<text x="205.3" y="79.0" font-size="10" fill="#111111" text-anchor="middle">0B</text>
+<rect x="243.5" y="58.0" width="47.8" height="34" fill="#9ecae1" stroke="#ffffff" stroke-width="0.8"><title>1 · Introduction au machine learning et au deep learning · 7,7 h</title></rect>
+<text x="267.4" y="79.0" font-size="10" fill="#111111" text-anchor="middle">1</text>
+<rect x="291.3" y="58.0" width="63.1" height="34" fill="#9ecae1" stroke="#ffffff" stroke-width="0.8"><title>2 · Hasard et statistiques de base · 10 h</title></rect>
+<text x="322.9" y="79.0" font-size="10" fill="#111111" text-anchor="middle">2</text>
+<rect x="354.5" y="58.0" width="64.1" height="34" fill="#9ecae1" stroke="#ffffff" stroke-width="0.8"><title>3 · Probabilités et mesure de la qualité · 10 h</title></rect>
+<text x="386.5" y="79.0" font-size="10" fill="#111111" text-anchor="middle">3</text>
+<rect x="418.5" y="58.0" width="50.7" height="34" fill="#9ecae1" stroke="#ffffff" stroke-width="0.8"><title>4 · Règle de Bayes · 8,2 h</title></rect>
+<text x="443.9" y="79.0" font-size="10" fill="#111111" text-anchor="middle">4</text>
+<rect x="469.2" y="58.0" width="49.1" height="34" fill="#9ecae1" stroke="#ffffff" stroke-width="0.8"><title>5 · Courbes et surfaces · 7,9 h</title></rect>
+<text x="493.8" y="79.0" font-size="10" fill="#111111" text-anchor="middle">5</text>
+<rect x="518.3" y="58.0" width="59.9" height="34" fill="#9ecae1" stroke="#ffffff" stroke-width="0.8"><title>6 · Théorie de l'information · 9,7 h</title></rect>
+<text x="548.3" y="79.0" font-size="10" fill="#111111" text-anchor="middle">6</text>
+<rect x="578.2" y="58.0" width="71.0" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP1 · Checkpoint I — Fondations · 11 h</title></rect>
+<text x="613.7" y="79.0" font-size="10" fill="#ffffff" text-anchor="middle">CP1</text>
+<path d="M613.7 49.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="649.2" y="58.0" width="87.4" height="34" fill="#a1d99b" stroke="#ffffff" stroke-width="0.8"><title>7 · Classification · 14 h</title></rect>
+<text x="692.9" y="79.0" font-size="10" fill="#111111" text-anchor="middle">7</text>
+<rect x="736.6" y="58.0" width="63.5" height="34" fill="#a1d99b" stroke="#ffffff" stroke-width="0.8"><title>8 · Entraînement et test · 10 h</title></rect>
+<text x="768.4" y="79.0" font-size="10" fill="#111111" text-anchor="middle">8</text>
+<rect x="800.1" y="58.0" width="69.2" height="34" fill="#a1d99b" stroke="#ffffff" stroke-width="0.8"><title>9 · Overfitting et underfitting · 11 h</title></rect>
+<text x="834.7" y="79.0" font-size="10" fill="#111111" text-anchor="middle">9</text>
+<rect x="869.4" y="58.0" width="48.9" height="34" fill="#a1d99b" stroke="#ffffff" stroke-width="0.8"><title>10 · Neurones · 7,9 h</title></rect>
+<text x="893.8" y="79.0" font-size="10" fill="#111111" text-anchor="middle">10</text>
+<rect x="918.2" y="58.0" width="25.8" height="34" fill="#a1d99b" stroke="#ffffff" stroke-width="0.8"><title>11 · Apprentissage et raisonnement · 8,5 h</title></rect>
+<rect x="16.0" y="122.0" width="27.0" height="34" fill="#a1d99b" stroke="#ffffff" stroke-width="0.8"><title>11 · Apprentissage et raisonnement · 8,5 h</title></rect>
+<text x="29.5" y="143.0" font-size="10" fill="#111111" text-anchor="middle">11</text>
+<rect x="43.0" y="122.0" width="83.4" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP2 · Checkpoint II — Concepts · 13 h</title></rect>
+<text x="84.7" y="143.0" font-size="10" fill="#ffffff" text-anchor="middle">CP2</text>
+<path d="M84.7 113.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="126.4" y="122.0" width="90.2" height="34" fill="#fdd0a2" stroke="#ffffff" stroke-width="0.8"><title>12 · Préparation des données · 15 h</title></rect>
+<text x="171.5" y="143.0" font-size="10" fill="#111111" text-anchor="middle">12</text>
+<rect x="216.6" y="122.0" width="120.6" height="34" fill="#fdd0a2" stroke="#ffffff" stroke-width="0.8"><title>13 · Classifieurs · 19 h</title></rect>
+<text x="276.9" y="143.0" font-size="10" fill="#111111" text-anchor="middle">13</text>
+<rect x="337.1" y="122.0" width="87.3" height="34" fill="#fdd0a2" stroke="#ffffff" stroke-width="0.8"><title>14 · Ensembles · 14 h</title></rect>
+<text x="380.8" y="143.0" font-size="10" fill="#111111" text-anchor="middle">14</text>
+<rect x="424.4" y="122.0" width="80.6" height="34" fill="#fdd0a2" stroke="#ffffff" stroke-width="0.8"><title>15 · scikit-learn · 13 h</title></rect>
+<text x="464.7" y="143.0" font-size="10" fill="#111111" text-anchor="middle">15</text>
+<rect x="505.0" y="122.0" width="70.4" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP3 · Checkpoint III — ML classique · 11 h</title></rect>
+<text x="540.2" y="143.0" font-size="10" fill="#ffffff" text-anchor="middle">CP3</text>
+<path d="M540.2 113.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="575.4" y="122.0" width="45.6" height="34" fill="#fc9272" stroke="#ffffff" stroke-width="0.8"><title>16 · Réseaux feed-forward · 7,3 h</title></rect>
+<text x="598.2" y="143.0" font-size="10" fill="#111111" text-anchor="middle">16</text>
+<rect x="620.9" y="122.0" width="48.7" height="34" fill="#fc9272" stroke="#ffffff" stroke-width="0.8"><title>17 · Fonctions d'activation · 7,8 h</title></rect>
+<text x="645.3" y="143.0" font-size="10" fill="#111111" text-anchor="middle">17</text>
+<rect x="669.6" y="122.0" width="79.6" height="34" fill="#fc9272" stroke="#ffffff" stroke-width="0.8"><title>18 · Rétropropagation · 13 h</title></rect>
+<text x="709.4" y="143.0" font-size="10" fill="#111111" text-anchor="middle">18</text>
+<rect x="749.2" y="122.0" width="61.6" height="34" fill="#fc9272" stroke="#ffffff" stroke-width="0.8"><title>19 · Optimiseurs · 9,9 h</title></rect>
+<text x="779.9" y="143.0" font-size="10" fill="#111111" text-anchor="middle">19</text>
+<rect x="810.7" y="122.0" width="83.3" height="34" fill="#fc9272" stroke="#ffffff" stroke-width="0.8"><title>20 · Deep learning et premiers pas en PyTorch · 13 h</title></rect>
+<text x="852.4" y="143.0" font-size="10" fill="#111111" text-anchor="middle">20</text>
+<rect x="894.0" y="122.0" width="50.0" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP4 · Checkpoint IV — Réseaux de neurones · 11 h</title></rect>
+<text x="919.0" y="143.0" font-size="10" fill="#ffffff" text-anchor="middle">CP4</text>
+<path d="M919.0 113.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="16.0" y="186.0" width="21.2" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP4 · Checkpoint IV — Réseaux de neurones · 11 h</title></rect>
+<rect x="37.2" y="186.0" width="95.7" height="34" fill="#bcbddc" stroke="#ffffff" stroke-width="0.8"><title>21 · Réseaux convolutifs (CNN) · 15 h</title></rect>
+<text x="85.0" y="207.0" font-size="10" fill="#111111" text-anchor="middle">21</text>
+<rect x="132.8" y="186.0" width="80.9" height="34" fill="#bcbddc" stroke="#ffffff" stroke-width="0.8"><title>22 · Réseaux récurrents (RNN, LSTM, GRU) · 13 h</title></rect>
+<text x="173.3" y="207.0" font-size="10" fill="#111111" text-anchor="middle">22</text>
+<rect x="213.7" y="186.0" width="69.0" height="34" fill="#bcbddc" stroke="#ffffff" stroke-width="0.8"><title>23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé · 11 h</title></rect>
+<text x="248.2" y="207.0" font-size="10" fill="#111111" text-anchor="middle">23</text>
+<rect x="282.8" y="186.0" width="99.3" height="34" fill="#bcbddc" stroke="#ffffff" stroke-width="0.8"><title>24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN · 16 h</title></rect>
+<text x="332.4" y="207.0" font-size="10" fill="#111111" text-anchor="middle">24</text>
+<rect x="382.0" y="186.0" width="83.7" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) · 14 h</title></rect>
+<text x="423.9" y="207.0" font-size="10" fill="#ffffff" text-anchor="middle">CP5</text>
+<path d="M423.9 177.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="465.7" y="186.0" width="112.0" height="34" fill="#f6e08a" stroke="#ffffff" stroke-width="0.8"><title>25 · Autoencodeurs et VAE · 18 h</title></rect>
+<text x="521.7" y="207.0" font-size="10" fill="#111111" text-anchor="middle">25</text>
+<rect x="577.7" y="186.0" width="117.4" height="34" fill="#f6e08a" stroke="#ffffff" stroke-width="0.8"><title>26 · Apprentissage par renforcement · 19 h</title></rect>
+<text x="636.4" y="207.0" font-size="10" fill="#111111" text-anchor="middle">26</text>
+<rect x="695.1" y="186.0" width="70.9" height="34" fill="#f6e08a" stroke="#ffffff" stroke-width="0.8"><title>27 · Réseaux antagonistes génératifs (GAN) · 11 h</title></rect>
+<text x="730.5" y="207.0" font-size="10" fill="#111111" text-anchor="middle">27</text>
+<rect x="765.9" y="186.0" width="24.1" height="34" fill="#f6e08a" stroke="#ffffff" stroke-width="0.8"><title>28 · Applications créatives · 3,9 h</title></rect>
+<text x="778.0" y="207.0" font-size="10" fill="#111111" text-anchor="middle">28</text>
+<rect x="790.0" y="186.0" width="39.1" height="34" fill="#f6e08a" stroke="#ffffff" stroke-width="0.8"><title>29 · Datasets et préparation du projet final · 6,3 h</title></rect>
+<text x="809.5" y="207.0" font-size="10" fill="#111111" text-anchor="middle">29</text>
+<rect x="829.1" y="186.0" width="83.7" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>CP6 · Checkpoint VI — Génératif et apprentissage par renforcement · 14 h</title></rect>
+<text x="870.9" y="207.0" font-size="10" fill="#ffffff" text-anchor="middle">CP6</text>
+<path d="M870.9 177.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="912.7" y="186.0" width="31.3" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B1 · Transfer learning et modèles pré-entraînés · 14 h</title></rect>
+<rect x="16.0" y="250.0" width="53.8" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B1 · Transfer learning et modèles pré-entraînés · 14 h</title></rect>
+<text x="42.9" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B1</text>
+<rect x="69.8" y="250.0" width="75.3" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B2 · Tokenisation et embeddings · 12 h</title></rect>
+<text x="107.4" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B2</text>
+<rect x="145.1" y="250.0" width="96.7" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B3 · Attention et Transformers : un mini-GPT from scratch · 16 h</title></rect>
+<text x="193.4" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B3</text>
+<rect x="241.8" y="250.0" width="99.8" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA · 16 h</title></rect>
+<text x="291.7" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B4</text>
+<rect x="341.6" y="250.0" width="91.0" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B5 · Modèles de diffusion : un DDPM minimal · 15 h</title></rect>
+<text x="387.1" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B5</text>
+<rect x="432.6" y="250.0" width="79.4" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B6 · Explicabilité, équité et éthique · 13 h</title></rect>
+<text x="472.3" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B6</text>
+<rect x="512.1" y="250.0" width="83.0" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B7 · Du notebook à la production · 13 h</title></rect>
+<text x="553.5" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B7</text>
+<rect x="595.0" y="250.0" width="94.8" height="34" fill="#f4a3c4" stroke="#ffffff" stroke-width="0.8"><title>B8 · RL moderne : DQN, gradient de politique, PPO et RLHF · 15 h</title></rect>
+<text x="642.4" y="271.0" font-size="10" fill="#111111" text-anchor="middle">B8</text>
+<rect x="689.9" y="250.0" width="254.1" height="34" fill="#252525" stroke="#ffffff" stroke-width="0.8"><title>PF · Projet final : un projet de bout en bout sur ton propre dataset · 41 h</title></rect>
+<text x="816.9" y="271.0" font-size="10" fill="#ffffff" text-anchor="middle">PF</text>
+<path d="M816.9 241.0 l5 5 l-5 5 l-5 -5 z" fill="#252525"/>
+<rect x="16" y="317" width="10" height="10" fill="#d9d9d9"/>
+<text x="29" y="326" font-size="10" fill="#333333">0 · Prérequis</text>
+<rect x="114" y="317" width="10" height="10" fill="#9ecae1"/>
+<text x="127" y="326" font-size="10" fill="#333333">I · Fondations</text>
+<rect x="218" y="317" width="10" height="10" fill="#a1d99b"/>
+<text x="231" y="326" font-size="10" fill="#333333">II · Concepts</text>
+<rect x="316" y="317" width="10" height="10" fill="#fdd0a2"/>
+<text x="329" y="326" font-size="10" fill="#333333">III · ML classique</text>
+<rect x="445" y="317" width="10" height="10" fill="#fc9272"/>
+<text x="458" y="326" font-size="10" fill="#333333">IV · Réseaux</text>
+<rect x="537" y="317" width="10" height="10" fill="#bcbddc"/>
+<text x="550" y="326" font-size="10" fill="#333333">V · Architectures</text>
+<rect x="660" y="317" width="10" height="10" fill="#f6e08a"/>
+<text x="673" y="326" font-size="10" fill="#333333">VI · Génératif et RL</text>
+<rect x="802" y="317" width="10" height="10" fill="#f4a3c4"/>
+<text x="815" y="326" font-size="10" fill="#333333">VII · Bonus</text>
+<rect x="16" y="335" width="10" height="10" fill="#252525"/>
+<text x="29" y="344" font-size="10" fill="#333333">checkpoints et projet final</text>
+</svg>

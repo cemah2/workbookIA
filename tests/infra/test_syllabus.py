@@ -506,3 +506,106 @@ def test_build_index_has_a_command_line_that_writes_only_when_asked(tmp_path, mo
     assert build_index.main(["--check"]) == 1 and not out.exists()
     assert build_index.main([]) == 0 and out.read_text(encoding="utf-8") == "# Index des notions\n"
     assert build_index.main(["--check"]) == 0
+
+
+# ---------------------------------------------------------------------------
+# Order 2026 (AMÉLIORATIONS §2.10), timelines and readable lists of PARCOURS
+# ---------------------------------------------------------------------------
+def test_order_2026_is_the_historical_order_up_to_cp5():
+    split = syllabus.ORDER.index("CP5") + 1
+    assert syllabus.ORDER_2026[:split] == syllabus.ORDER[:split]
+    assert sorted(syllabus.ORDER_2026) == sorted(syllabus.ORDER) and len(set(syllabus.ORDER_2026)) == len(syllabus.ORDER)
+    after = syllabus.ORDER_2026[split:]
+    assert after[:3] == ["29", "B1", "B7"] and after[-2:] == ["CP6", "PF"]
+    assert after.index("28") < after.index("B6"), "B6 requires the hooks of ch. 28 (part A)"
+
+
+def test_check_refuses_a_requirement_that_comes_later_in_the_order_2026(chapters, monkeypatch):
+    """B6 requires the hooks of ch. 28: placing B6 before 28 in the order 2026 is an error of check."""
+    order = [c for c in syllabus.ORDER_2026 if c != "28"]
+    order.insert(order.index("B6") + 1, "28")
+    monkeypatch.setattr(syllabus, "ORDER_2026", order)
+    errors, _ = syllabus.order_2026_problems(chapters)
+    assert any(e.startswith("B6 requires") and "hooks" in e and "from 28" in e for e in errors), errors
+    assert any(e in syllabus.validate(chapters, check_stubs=False) for e in errors)
+
+
+def test_order_2026_warnings_are_the_known_ones(chapters):
+    """Knowledge prerequisites and recalls placed later in the order 2026 are warnings, listed here so that a new
+    one is a decision (27.R1 recalls the self-play of ch. 26; B4.10 discusses the Verne texts of ch. 28)."""
+    _, warnings = syllabus.order_2026_problems(chapters)
+    assert sorted(w.split(":")[0] for w in warnings) == ["27", "27.R1", "B4.10"], warnings
+
+
+ORDER_LINE = re.compile(r"^\*\*Dans l'ordre 2026\*\* : (.+)$", re.M)
+CHAPTER_REF = re.compile(r"\bch\. ?(\d+)\b|\b(B\d|CP\d|PF)\b")
+
+
+def test_order_2026_lines_of_the_fiches_agree_with_the_order(chapters):
+    """Each sheet of the part VI and of the bonus chapters has one line « Dans l'ordre 2026 » : the chapters it
+    names before « prépare / avant / ensuite » come earlier in ORDER_2026 (the first one just before it), those
+    named after come later."""
+    split = syllabus.ORDER_2026.index("CP5") + 1
+    wrong = []
+    for cid in syllabus.ORDER_2026[split:]:
+        if syllabus.is_cp(cid):
+            continue
+        text = (ROOT / "chapitres" / chapters[cid]["dir"] / "01_fiche.md").read_text(encoding="utf-8")
+        lines = ORDER_LINE.findall(text)
+        if len(lines) != 1:
+            wrong.append(f"{cid}: expected one line « Dans l'ordre 2026 », found {len(lines)}")
+            continue
+        line = lines[0]
+        m = re.search(r"\b(prépare|avant|ensuite)\b", line)
+        before, after = (line[:m.start()], line[m.start():]) if m else (line, "")
+        refs = lambda s: [a or b for a, b in CHAPTER_REF.findall(s) if (a or b) != cid]
+        here = syllabus.rank_2026(cid)
+        earlier, later = refs(before), refs(after)
+        if not earlier or earlier[0] != syllabus.ORDER_2026[here - 1]:
+            wrong.append(f"{cid}: expected the line to start with « vient après {syllabus.ORDER_2026[here - 1]} », "
+                         f"names {earlier}")
+        wrong += [f"{cid}: names {r} as coming before it" for r in earlier if syllabus.rank_2026(r) > here]
+        wrong += [f"{cid}: names {r} as coming after it" for r in later if syllabus.rank_2026(r) < here]
+    assert not wrong, wrong
+
+
+@pytest.mark.parametrize("track", list(syllabus.FRISE_TRACKS))
+def test_timelines_are_up_to_date_and_deterministic(chapters, track):
+    svg = syllabus.build_frise(chapters, track)
+    assert svg == syllabus.build_frise(chapters, track), "the same contract gives the same SVG"
+    on_disk = syllabus.frise_path(track).read_text(encoding="utf-8")
+    assert svg == on_disk, f"docs/figures/frise_{track}.svg is outdated: run python tools/syllabus.py build"
+    order = [c for c in syllabus.track_order(track) if c in chapters]
+    titles = re.findall(r"<rect [^>]*><title>([^ ]+) · ", svg)
+    seen = list(dict.fromkeys(titles))
+    assert seen == order, "one box (or two, across a row) per chapter, in the order of the track"
+    assert svg.count("<path ") == sum(1 for c in order if syllabus.is_cp(c)), "a diamond per checkpoint and the PF"
+    assert f"frise_{track}.svg" in (ROOT / "docs" / "PARCOURS.md").read_text(encoding="utf-8")
+
+
+def test_first_day_shows_the_fast_track_timeline():
+    text = (ROOT / "00_setup" / "JOUR_1.md").read_text(encoding="utf-8")
+    assert "## Ce qui t'attend" in text and "../docs/figures/frise_rapide.svg" in text
+
+
+def test_parcours_folds_the_ids_under_a_readable_line(chapters):
+    text = syllabus.build_parcours(chapters)
+    assert "## Ordre conseillé 2026" in text and "Les Transformers (B3) commencent vers la" in text
+    m = re.search(r"<details><summary><b>ch\. 18</b> [^<]* \(rapide\) : (\d+) ex\., [\d,]+ h — ([^<]+)</summary>",
+                  text)
+    assert m, "expected a readable line for ch. 18 in the fast track"
+    assert 3 <= len(m.group(2).split(" · ")) <= 5
+    assert syllabus.short_title("Défi : un transfert de style en moins de 2 minutes") == "un transfert de style en moins…"
+    assert syllabus.short_title("mlp_backward : rétropropager à travers tout le réseau") == "mlp_backward"
+
+
+def test_fast_track_sections_ignore_optional_exercises(chapters):
+    """An optional exercise of the fast track does not put its book section in the fast reading (⏩)."""
+    import copy
+
+    ch = copy.deepcopy(chapters["28"])
+    fast = set(syllabus.rapide_sections(ch))
+    for ex in ch["exercises"]:
+        if ex.get("optional") and "rapide" in ex["tracks"]:
+            ex["optional"] = False
+    assert fast < set(syllabus.rapide_sections(ch)), "28.4.2 is covered in the fast track only by optional 28.23"

@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2034 exercices** · **≈ 777 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2037 exercices** · **≈ 777 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -59,18 +59,18 @@
 | [18](#ch-18) | Rétropropagation | V1 ch. 18 | 50 | 19 h | 2 | `nn/backward`, `autograd_mini` |
 | [19](#ch-19) | Optimiseurs | V1 ch. 19 | 48 | 16 h | 2 | `optim` |
 | [20](#ch-20) | Deep learning et premiers pas en PyTorch | V2 ch. 20 | 52 | 20 h | 2 | `nn/regularization` |
-| [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 14 | 11 h |  | — |
+| [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 15 | 11 h |  | — |
 | [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 20 h | 2 | `conv` |
 | [22](#ch-22) | Réseaux récurrents (RNN, LSTM, GRU) | V2 ch. 22 | 49 | 18 h | 2 | `rnn`, `sequences` |
 | [23](#ch-23) | PyTorch en pratique 1 : du dataset au modèle sauvegardé | V2 ch. 23 | 50 | 16 h | 2 | — |
 | [24](#ch-24) | PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | V2 ch. 24 | 51 | 20 h | 2 | — |
-| [CP5](#ch-cp5) | Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | — | 14 | 13 h |  | — |
+| [CP5](#ch-cp5) | Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | — | 15 | 14 h |  | — |
 | [25](#ch-25) | Autoencodeurs et VAE | V2 ch. 25 | 59 | 23 h | 2 | `vae` |
 | [26](#ch-26) | Apprentissage par renforcement | V2 ch. 26 | 58 | 24 h | 2 | `rl` |
 | [27](#ch-27) | Réseaux antagonistes génératifs (GAN) | V2 ch. 27 | 46 | 16 h | 1 | `gen_metrics` |
 | [28](#ch-28) | Applications créatives | V2 ch. 28 | 46 | 8,5 h | 2 | — |
 | [29](#ch-29) | Datasets et préparation du projet final | V2 ch. 29 | 31 | 9,2 h | 1 | — |
-| [CP6](#ch-cp6) | Checkpoint VI — Génératif et apprentissage par renforcement | — | 13 | 13 h |  | — |
+| [CP6](#ch-cp6) | Checkpoint VI — Génératif et apprentissage par renforcement | — | 14 | 14 h |  | — |
 | [B1](#ch-b1) | Transfer learning et modèles pré-entraînés | — | 47 | 18 h | 2 | — |
 | [B2](#ch-b2) | Tokenisation et embeddings | — | 51 | 17 h | 2 | `tokenizer`, `embeddings` |
 | [B3](#ch-b3) | Attention et Transformers : un mini-GPT from scratch | — | 50 | 21 h | 2 | `attention` |
@@ -91,21 +91,21 @@
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 93 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
 | III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
-| IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 6 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **248** | 91 h |
-| V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 5 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **216** | 88 h |
-| VI · Génératif et RL | 53 | 15 | 24 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **253** | 94 h |
+| IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 7 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **249** | 91 h |
+| V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 6 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **217** | 88 h |
+| VI · Génératif et RL | 53 | 15 | 25 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **254** | 95 h |
 | VII · Bonus | 93 | 24 | 40 | 10 | 21 | 51 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **390** | 153 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **252** | **71** | **197** | **192** | **118** | **87** | **50** | **47** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2034** | **777 h** |
+| **Total** | **448** | **114** | **253** | **71** | **197** | **192** | **118** | **87** | **50** | **49** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2037** | **777 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2034 | 641 h | 777 h | 100 % |
-| Rapide | 1313 | 319 h | 463 h | 60 % |
-| Maths | 816 | 305 h | 441 h | 57 % |
-| Code | 895 | 443 h | 599 h | 77 % |
+| Complet | 2037 | 641 h | 777 h | 100 % |
+| Rapide | 1316 | 319 h | 463 h | 60 % |
+| Maths | 819 | 305 h | 442 h | 57 % |
+| Code | 898 | 444 h | 599 h | 77 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -310,13 +310,13 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 43–44 | 26 juil. 2027 → 8 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 18 h |
 | 44–46 | 2 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
 | 46–48 | 16 août 2027 → 5 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 20 h |
-| 48–49 | 30 août 2027 → 12 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 13 h |
+| 48–49 | 30 août 2027 → 12 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 14 h |
 | 49–52 | 6 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 23 h |
 | 52–54 | 27 sept. 2027 → 17 oct. 2027 | 26 · Apprentissage par renforcement | 24 h |
 | 54–56 | 11 oct. 2027 → 31 oct. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h |
 | 56–57 | 25 oct. 2027 → 7 nov. 2027 | 28 · Applications créatives | 8,5 h |
 | 57 | 1 nov. 2027 → 7 nov. 2027 | 29 · Datasets et préparation du projet final | 9,2 h |
-| 57–59 | 1 nov. 2027 → 21 nov. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 13 h |
+| 57–59 | 1 nov. 2027 → 21 nov. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h |
 | 59–61 | 15 nov. 2027 → 5 déc. 2027 | B1 · Transfer learning et modèles pré-entraînés | 18 h |
 | 61–62 | 29 nov. 2027 → 12 déc. 2027 | B2 · Tokenisation et embeddings | 17 h |
 | 62–64 | 6 déc. 2027 → 26 déc. 2027 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h |
@@ -1146,7 +1146,7 @@ Les outils de géométrie qui font apprendre les réseaux : courbes régulières
 
 **Sections du livre couvertes** : 4 sections et sous-sections, toutes couvertes (§5.1 à §5.4 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 3 sections sur 4 ; sections laissées de côté : §5.2.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : 2 sections sur 4 ; sections laissées de côté : §5.1, §5.2.
 
 **Notions enseignées** : dérivée numérique ; différence centrée ; choix du pas h ; dérivée seconde ; extrema locaux et globaux ; gradient numérique ; descente de gradient ; montée de gradient ; learning rate ; points critiques ; point selle ; lignes de niveau ; autograd (aperçu)
 
@@ -1951,7 +1951,7 @@ Un chapitre de culture scientifique : apprendre se décompose en représentation
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§11.1 à §11.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 7 sections sur 14 ; sections laissées de côté : §11.1, §11.2, §11.2.1, §11.2.2, §11.2.3, §11.4.1, §11.6.1.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,1 h) : 6 sections sur 14 ; sections laissées de côté : §11.1, §11.2, §11.2.1, §11.2.2, §11.2.3, §11.4, §11.4.1, §11.6.1.
 
 **Notions enseignées** : représentation, évaluation, optimisation ; No Free Lunch ; déduction ; induction ; syllogismes ; validité et solidité ; sophismes syllogistiques ; sophismes inductifs ; biais d'échantillonnage ; conditionnement opérant ; bandit manchot ; ε-greedy ; UCB ; échantillonnage de Thompson ; regret ; moyenne incrémentale
 
@@ -3444,7 +3444,7 @@ Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyT
 
 ### CP4 — Checkpoint IV — Réseaux de neurones
 
-**Dossier** : `checkpoints/partie_4/` · chapitres : 16, 17, 18, 19, 20 · examen blanc 114 min sur 20 points · temps total 11 h 30
+**Dossier** : `checkpoints/partie_4/` · chapitres : 16, 17, 18, 19, 20 · examen blanc 119 min sur 20 points · temps total 11 h 30
 
 **Objectifs**
 
@@ -3461,7 +3461,7 @@ Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyT
 | ID | Type | Titre | ★ | ⏱️ | Points | Couvre | Parcours |
 |---|---|---|---|---|---|---|---|
 | CP4.1 | 🧠 | Questions flash : formes, nombres de paramètres, valeurs d'activations | ★ | 7 | 1,5 | 16, 17, 20 | RMC |
-| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | ★★ | 16 | 3 | 16, 17, 18 | RMC |
+| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | ★★ | 16 | 2,5 | 16, 17, 18 | RMC |
 | CP4.3 | ✏️ | Deux pas de momentum, deux pas d'Adam, et le weight decay d'AdamW | ★★ | 10 | 2 | 19 | RMC |
 | CP4.4 | ✏️ | Dropout et batchnorm : mode entraînement contre mode évaluation | ★ | 8 | 1,5 | 20 | RMC |
 | CP4.5 | ∂ | Pourquoi le gradient s'évanouit à travers des sigmoïdes empilées | ★★ | 7 | 1 | 17, 18, 20 | RMC |
@@ -3474,6 +3474,7 @@ Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyT
 | CP4.12 | ✏️ | Retour sur les parties I à III : cross-entropy, régularisation L2, standardisation sans fuite | ★ | 10 | 2 | 6, 9, 12 | RMC |
 | CP4.13 | 🔮 | Prédire ce que font cinq extraits PyTorch | ★ | 6 | 1 | 18, 20 | RMC |
 | CP4.14 | 🗣️ | Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro | ★ | 4 | 0,5 | 16, 17 | RMC |
+| CP4.15 | 📈 | Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche | ★ | 5 | 0,5 | 16, 17, 18, 19 | RMC |
 
 **Synthèse** (carte mentale et fiche d'une page) : Du graphe au calcul : DAG, ordre topologique, passe avant matricielle (z = xW + b), comptage des paramètres · Initialisation : symétrie, conservation de la variance, LeCun / Glorot / He · Activations : effondrement linéaire, ReLU et variantes, sigmoïde/tanh et saturation, GELU/SiLU, softmax et logits · Rétropropagation : delta, règle de la chaîne, forme matricielle, losses sur logits, vérification du gradient, autograd · Learning rate : trop grand, trop petit, plateaux, neurones morts · Optimiseurs : batch/SGD/mini-batch, momentum, Nesterov, Adagrad, RMSprop, Adadelta, Adam, AdamW · Plannings et stabilité : décroissance, warmup + cosinus, gradient clipping · Régularisation et normalisation : dropout, batchnorm, layer norm, weight decay, early stopping, résiduel · PyTorch : tenseurs, autograd, nn.Module, Dataset/DataLoader, boucle train/eval, device, state_dict · Survey des couches (conv, pooling, RNN, utilitaires) et explicabilité
 
@@ -3497,7 +3498,7 @@ Grille : Justesse du code : tests d'équivalence avec PyTorch verts pour toutes 
 
 Extensions : Couche Conv2d par im2col (aperçu du ch. 21) et comparaison avec nn.Conv2d · Autograd vectoriel : généraliser la classe Value du ch. 18 à des tableaux NumPy · Connexions résiduelles et layer norm dans minifw, entraînement d'un MLP de 20 couches · Sauvegarde/chargement au format .npz et reprise d'entraînement · Profilage (cProfile) et accélération des passes avant/arrière
 
-*Examen blanc de 114 minutes (2 h au plus), noté sur 20 : 14 questions de 11 types (🧠, ✏️, ∂, 🧮, 🐛, 📈, 🔨, 💼, ⚖️, 🔮, 🗣️) ; ≈ ch. 16 : 2,3 pts, ch. 17 : 2,1, ch. 18 : 4,2, ch. 19 : 3,8, ch. 20 : 5,7 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I à III (CP4.12 : cross-entropy du ch. 6, régularisation L2 du ch. 9, standardisation sans fuite du ch. 12, sur Penguins). La question de code (🔨 CP4.9 : une epoch d'AdamW avec clipping en NumPy, sur Fashion-MNIST) se fait dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen (49 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; sous 12/20, la remédiation du corrigé fait refaire les 🔨 des ch. 18 et 19 et le 📦 20.23 avant le mini-projet. Mini-projet MP4 après l'examen (≈ 8 h). Examen, synthèse et mini-projet font partie des quatre parcours.*
+*Examen blanc de 119 minutes (2 h au plus), noté sur 20 : 15 questions de 11 types (🧠, ✏️, ∂, 🧮, 🐛, 📈, 🔨, 💼, ⚖️, 🔮, 🗣️) ; ≈ ch. 16 : 2,3 pts, ch. 17 : 2,1, ch. 18 : 4,2, ch. 19 : 3,8, ch. 20 : 5,7 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I à III (CP4.12 : cross-entropy du ch. 6, régularisation L2 du ch. 9, standardisation sans fuite du ch. 12, sur Penguins). La question de code (🔨 CP4.9 : une epoch d'AdamW avec clipping en NumPy, sur Fashion-MNIST) se fait dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen (53 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; sous 12/20, la remédiation du corrigé fait refaire les 🔨 des ch. 18 et 19 et le 📦 20.23 avant le mini-projet. Mini-projet MP4 après l'examen (≈ 8 h). Examen, synthèse et mini-projet font partie des quatre parcours.*
 
 ## Partie V · Architectures
 
@@ -3994,7 +3995,7 @@ Traduction Keras → PyTorch : chaque section a son équivalent (KerasClassifier
 
 ### CP5 — Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique)
 
-**Dossier** : `checkpoints/partie_5/` · chapitres : 21, 22, 23, 24 · examen blanc 119 min sur 20 points · temps total 13 h 30
+**Dossier** : `checkpoints/partie_5/` · chapitres : 21, 22, 23, 24 · examen blanc 120 min sur 20 points · temps total 13 h 30
 
 **Objectifs**
 
@@ -4009,9 +4010,9 @@ Traduction Keras → PyTorch : chaque section a son équivalent (KerasClassifier
 
 | ID | Type | Titre | ★ | ⏱️ | Points | Couvre | Parcours |
 |---|---|---|---|---|---|---|---|
-| CP5.1 | 🔮 | Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter | ★ | 10 | 2 | 21, 22, 23, 24 | RMC |
-| CP5.2 | ✏️ | Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 | ★★ | 15 | 2,5 | 21, 24 | RMC |
-| CP5.3 | ✏️ | Un pas de LSTM à la main | ★ | 10 | 2 | 22 | RMC |
+| CP5.1 | 🔮 | Forme de sortie ou erreur ? Six extraits PyTorch à prédire sans les exécuter | ★ | 8 | 1,5 | 21, 22, 23, 24 | RMC |
+| CP5.2 | ✏️ | Formes, paramètres et champ récepteur d'un petit CNN pour CIFAR-10 | ★★ | 15 | 2 | 21, 24 | RMC |
+| CP5.3 | ✏️ | Un pas de LSTM à la main | ★ | 9 | 2 | 22 | RMC |
 | CP5.4 | 🐛 | Formes et batch_first : quatre bugs de CNN et de RNN (sur papier) | ★★ | 10 | 2 | 21, 22, 23, 24 | RMC |
 | CP5.5 | 🔨 | Écrire rnn_forward à partir d'une cellule fournie (notebook, NumPy) | ★ | 10 | 1,5 | 22 | RMC |
 | CP5.6 | 🔨 | Entraîner avec early stopping et garder le meilleur modèle (notebook, PyTorch) | ★★ | 20 | 2 | 23, 24 | RMC |
@@ -4023,6 +4024,7 @@ Traduction Keras → PyTorch : chaque section a son équivalent (KerasClassifier
 | CP5.12 | ∂ | Rétropropager dans une convolution 1D | ★★ | 7 | 1 | 21 | RMC |
 | CP5.13 | 💼 | model.eval() et torch.inference_mode() : à quoi servent-ils ? | ★ | 4 | 0,5 | 23, 24 | RMC |
 | CP5.14 | ⚖️ | « Le modèle B gagne 0,8 point » sur une seule graine : que peut-on écrire au client ? | ★★ | 4 | 0,5 | 24 | RMC |
+| CP5.15 | 📈 | Lire quatre images : un noyau, des cartes d'activation, une sortie de générateur, une attaque | ★ | 4 | 1 | 21 | RMC |
 
 **Synthèse** (carte mentale et fiche d'une page) : Convolution : noyau, partage de poids, padding, stride, dilatation, canaux, formule des tailles de sortie · Pooling, stride et champ récepteur ; convolutions 1D et 1×1 ; convolution transposée · Architectures d'images : convnet MNIST, LeNet-5, VGG16, blocs résiduels, Vision Transformers (🕰️) · Ce que voit un CNN : filtres, cartes d'activation, maximisation d'activation ; exemples adversariaux (FGSM) · Récurrence : état, déroulement, BPTT, gradients évanescents et explosifs, gradient clipping · LSTM et GRU : portes, cellule mémoire et chemin additif, ordre des portes PyTorch, comptage des paramètres · Structures récurrentes : many-to-one, many-to-many, profondes, bidirectionnelles, CNN-LSTM · Séquences en pratique : fenêtres sans fuite, scaler ajusté sur le passé, baseline de persistance, sorties de nn.LSTM, état porté entre batches · Génération de texte : vocabulaire, embeddings, température, perplexité, caractères contre mots · Marche à suivre en PyTorch : données → modèle → loss sur logits → optimiseur → fit() → évaluation → sauvegarde → callbacks · Améliorer un modèle : un hyperparamètre à la fois, journal d'expériences, dropout et batchnorm, augmentation, validation croisée, recherche d'hyperparamètres · Modernisation : Keras 3 multi-backend, Transformers et SSM, précision mixte, torch.compile
 
@@ -4047,7 +4049,7 @@ Grille : Pipeline de données sans fuite, prétraitement sauvegardé avec le mod
 
 Extensions : Vision Transformer minuscule entraîné from scratch et comparé au CNN (lien avec B3) · Grad-CAM sur les erreurs du modèle (lien avec B6) · Précision mixte et torch.compile : mesurer le gain réel sur GPU · Export avec torch.export ou ONNX et démo Gradio (lien avec B7) · Test de généralisation sur CIFAR-10.1 ou sur tes propres photos réduites en 32×32 · Variante séquences : même démarche pour prévoir les taches solaires à six mois avec un LSTM
 
-*Examen blanc de 119 minutes (2 h au plus), noté sur 20 : 14 questions de 11 types (🔮, ✏️, 🐛, 🔨, 📈, 🧮, 🗣️, 🧠, ∂, 💼, ⚖️) ; ≈ ch. 21 : 4,2 pts, ch. 22 : 5,6, ch. 23 : 3,3, ch. 24 : 4,9 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties III et IV (CP5.10 : Pipeline sans fuite du ch. 15, gradient d'une couche dense du ch. 18). Les deux questions de code se font dans la partie A du notebook d'examen (🔨 CP5.5 : rnn_forward en NumPy, vérifiée contre nn.RNN ; 🔨 CP5.6 : une boucle PyTorch avec early stopping et meilleur checkpoint, sur Fashion-MNIST en float64) ; la partie B vérifie le code (14 propriétés) et les réponses chiffrées (40 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; sous 12/20, la remédiation du corrigé fait refaire 22.15, 23.18, 23.25 et 21.3 à 21.5 avant le mini-projet. Synthèse : carte mentale Mermaid et fiche d'une page. Mini-projet MP5 après l'examen (≈ 10 h), entraînement complet sur GPU Colab (🚀) ; il sert de base au chapitre bonus B7 (du notebook à la production). Examen, synthèse et mini-projet font partie des quatre parcours.*
+*Examen blanc de 120 minutes (2 h au plus), noté sur 20 : 15 questions de 11 types (🔮, ✏️, 🐛, 🔨, 📈, 🧮, 🗣️, 🧠, ∂, 💼, ⚖️) ; ≈ ch. 21 : 4,2 pts, ch. 22 : 5,6, ch. 23 : 3,3, ch. 24 : 4,9 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties III et IV (CP5.10 : Pipeline sans fuite du ch. 15, gradient d'une couche dense du ch. 18). Les deux questions de code se font dans la partie A du notebook d'examen (🔨 CP5.5 : rnn_forward en NumPy, vérifiée contre nn.RNN ; 🔨 CP5.6 : une boucle PyTorch avec early stopping et meilleur checkpoint, sur Fashion-MNIST en float64) ; la partie B vérifie le code (14 propriétés) et les réponses chiffrées (44 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; sous 12/20, la remédiation du corrigé fait refaire 22.15, 23.18, 23.25 et 21.3 à 21.5 avant le mini-projet. Synthèse : carte mentale Mermaid et fiche d'une page. Mini-projet MP5 après l'examen (≈ 10 h), entraînement complet sur GPU Colab (🚀) ; il sert de base au chapitre bonus B7 (du notebook à la production). Examen, synthèse et mini-projet font partie des quatre parcours.*
 
 ## Partie VI · Génératif et RL
 
@@ -4474,7 +4476,7 @@ Un réseau convolutif pré-entraîné peut devenir un outil de création : en fa
 
 **Sections du livre couvertes** : 14 sections et sous-sections, toutes couvertes (§28.1 à §28.5 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 0,6 h) : 8 sections sur 14 ; sections laissées de côté : §28.1, §28.2, §28.2.3, §28.3, §28.4.3, §28.5.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 0,6 h) : 7 sections sur 14 ; sections laissées de côté : §28.1, §28.2, §28.2.3, §28.3, §28.4.2, §28.4.3, §28.5.
 
 **Notions enseignées** : hooks PyTorch ; maximisation d'activation ; montée de gradient sur l'entrée ; deep dream ; matrice de Gram ; losses de contenu, de style et de variation totale ; transfert de style neuronal ; génération de texte mot à mot ; stratégies de décodage (glouton, température, top-k, top-p) ; documentation de provenance et de licences
 
@@ -4646,40 +4648,41 @@ CHAPITRE CONCEPTUEL (10 pages, listes de datasets) : composition adaptée et ass
 
 ### CP6 — Checkpoint VI — Génératif et apprentissage par renforcement
 
-**Dossier** : `checkpoints/partie_6/` · chapitres : 25, 26, 27, 28, 29 · examen blanc 114 min sur 20 points · temps total 13 h 30
+**Dossier** : `checkpoints/partie_6/` · chapitres : 25, 26, 27, 28, 29 · examen blanc 120 min sur 20 points · temps total 13 h 30
 
 **Objectifs**
 
-- Calculer à la main une reparamétrisation, une KL gaussienne, des mises à jour Q-learning/SARSA et une matrice de Gram
+- Calculer à la main une reparamétrisation, une KL gaussienne, des mises à jour Q-learning/SARSA, un pas DDPM et un ratio clippé de PPO
 - Justifier les résultats théoriques clés : discriminateur optimal, losses à l'équilibre, horizon de γ
-- Écrire et tester une loss de VAE en PyTorch ; déboguer une boucle de GAN
+- Écrire et tester une loss de VAE en PyTorch ; déboguer un pas de GAN
 - Diagnostiquer des courbes d'entraînement de VAE, de GAN et d'agent RL
-- Argumenter un choix de modèle génératif et un choix de dataset (licence, consentement)
-- Réactiver les parties IV et V (convolution, Adam)
+- Argumenter un choix de modèle génératif (VAE, GAN, diffusion) et un choix de dataset (licence, consentement)
+- Réactiver les parties IV et V (convolution, Adam) et les bonus lus en route (attention, matrice de Gram)
 
 **Examen blanc**
 
 | ID | Type | Titre | ★ | ⏱️ | Points | Couvre | Parcours |
 |---|---|---|---|---|---|---|---|
-| CP6.1 | 🧠 | Questions flash : dix réponses courtes sur la partie VI (valeurs, formes, vrai/faux) | ★ | 10 | 2,5 | 25, 26, 27, 28, 29 | RMC |
+| CP6.1 | 🧠 | Questions flash : dix réponses courtes sur la partie VI (valeurs, formes, vrai/faux) | ★ | 10 | 2 | 25, 26, 27, 28, 29, B3 | RMC |
 | CP6.2 | ✏️ | VAE : un tirage reparamétrisé et sa divergence KL | ★ | 10 | 2 | 25 | RMC |
-| CP6.3 | ✏️ | Deux transitions : mise à jour Q-learning puis SARSA | ★ | 10 | 2 | 26 | RMC |
+| CP6.3 | ✏️ | Deux transitions : mise à jour Q-learning puis SARSA | ★ | 10 | 1,5 | 26 | RMC |
 | CP6.4 | ∂ | Discriminateur optimal et losses à l'équilibre | ★★ | 12 | 2 | 27 | RMC |
-| CP6.5 | ✏️ | Matrice de Gram de trois cartes d'activation | ★ | 5 | 1 | 28 | RMC |
+| CP6.5 | ✏️ | Diffusion : un pas DDPM à la main sur le planning jouet de la fiche B5 | ★ | 7 | 1 | B5 | RMC |
 | CP6.6 | 🔮 | Prédire : γ → 0 puis ε = 0 pour un agent Q-learning sur Flippers | ★ | 7 | 1 | 26 | RMC |
-| CP6.7 | 📈 | Trois courbes, trois diagnostics : VAE, GAN, apprentissage par renforcement | ★ | 8 | 1 | 25, 26, 27 | RMC |
+| CP6.7 | 📈 | Trois courbes, trois diagnostics : VAE, GAN, apprentissage par renforcement | ★ | 7 | 1 | 25, 26, 27 | RMC |
 | CP6.8 | 🔨 | Écrire la loss d'un VAE en PyTorch et la tester sur un batch fourni | ★★ | 15 | 2 | 25 | RMC |
 | CP6.9 | 🐛 | Réparer un pas d'entraînement de GAN | ★★ | 10 | 1,5 | 27 | RMC |
 | CP6.10 | 🧮 | Table Q ou réseau : estimer la mémoire nécessaire | ★ | 6 | 1 | 26 | RMC |
 | CP6.11 | ⚖️ | Un dataset de visages pour un produit commercial | ★ | 5 | 1 | 29, 27 | RMC |
-| CP6.12 | 💼 | Comme en entretien : GAN, VAE ou diffusion, la réponse en 60 secondes | ★ | 6 | 1 | 25, 27 | RMC |
+| CP6.12 | 💼 | Comme en entretien : GAN, VAE ou diffusion, la réponse en 60 secondes | ★ | 5 | 1 | 25, 27, B5 | RMC |
 | CP6.13 | ✏️ | Retour sur les parties IV et V : taille de sortie d'une convolution et un pas d'Adam | ★ | 10 | 2 | 21, 19 | RMC |
+| CP6.14 | ✏️ | RL moderne : le ratio clippé de PPO, valeur et gradient d'un terme | ★ | 6 | 1 | B8 | RMC |
 
-**Synthèse** (carte mentale et fiche d'une page) : carte mentale (Mermaid) : représenter (AE, VAE) → générer (VAE, GAN, diffusion) → agir (RL) → données (datasets, data cards) · tableau comparatif AE / VAE / GAN / diffusion : objectif, losses, forces, faiblesses, mesures (reconstruction, KL, FID) · fiche RL : boucle agent-environnement, retours et γ, Bellman, Q-learning vs SARSA, exploration, replay, passage au deep RL (DQN, PPO, RLHF) · fiche « gradient par rapport à l'entrée » : visualisation de filtres, deep dream, transfert de style (et lien avec les exemples adverses du ch. 21) · check-list dataset : licence, provenance, retraits, qualité, doublons, fuites, décalage, data card · pièges de la partie : amorçage sur état terminal, detach dans les GAN, KL mal pondérée (β), loss « idéale » 0,5, normalisation ImageNet oubliée
+**Synthèse** (carte mentale et fiche d'une page) : carte mentale (Mermaid, rendue en image) : représenter (AE, VAE) → générer (VAE, GAN, diffusion) → agir (Q-learning, DQN, PPO, RLHF) → données (datasets, data cards), l'attention en rappel · le film de la partie : les animations des chapitres liés (reparamétrisation, GAN 1D, bruiter puis débruiter, remontée des valeurs Q, CartPole et Goodhart, attention), une légende d'une ligne chacune · tableau comparatif AE / VAE / GAN / diffusion : objectif, losses, forces, faiblesses, mesures (reconstruction, KL, distance de Fréchet, mémorisation), et la figure « trois façons de générer » · fiche RL : boucle agent-environnement, retours et γ, Bellman, Q-learning vs SARSA, exploration, puis le passage au deep RL (DQN, gradient de politique, PPO et son clip, RLHF) · le gradient par rapport à l'entrée, en rappel (FGSM, visualisation de filtres, transfert de style par la matrice de Gram) · check-list d'un dataset (la figure du ch. 29) : licence, provenance, retraits, qualité, doublons, fuites, décalage, data card · pièges de la partie : amorçage sur état terminal, detach dans les GAN, KL mal pondérée (β), loss « idéale » 0,5, alpha_bars mal indexé, clip de PPO lu dans un seul sens · paquet transversal de 24 flashcards (flashcards_synthese.csv, export_flashcards.py --checkpoint 6) : comparaisons entre chapitres et cartes image
 
 **Mini-projet MP6 — Banc d'essai génératif : VAE contre GAN sur Fashion-MNIST** (`projets/partie_6_generatif/`, ≈ 10 h, données : Fashion-MNIST (wb.datasets.load_fashion_mnist), data card du workbook)
 
-Entraîner un VAE convolutif et un DCGAN (conditionnel en option) sur Fashion-MNIST, puis les comparer avec un protocole d'évaluation écrit AVANT les expériences : distance de Fréchet sur les features d'un classifieur de référence, répartition des classes prédites sur les échantillons (effondrement de mode), plus proches voisins dans l'ensemble d'entraînement (mémorisation) et inspection visuelle. Le dépôt livré est prêt pour le portfolio : résultats reproductibles (graines, configuration), galerie d'interpolations, README et fiche modèle qui discutent limites et usages responsables.
+Entraîner un VAE convolutif et un DCGAN (conditionnel en option) sur Fashion-MNIST, puis les comparer avec un protocole d'évaluation écrit AVANT les expériences : distance de Fréchet sur les features d'un classifieur de référence, répartition des classes prédites sur les échantillons (effondrement de mode), plus proches voisins dans l'ensemble d'entraînement (mémorisation) et inspection visuelle. Une troisième entrée facultative, le DDPM du bonus B5, se mesure avec le même protocole. Le dépôt livré est prêt pour le portfolio : résultats reproductibles (graines, configuration), galerie d'interpolations, README et fiche modèle qui discutent limites et usages responsables.
 
 | Étape | Titre | ⏱️ |
 |---|---|---|
@@ -4695,9 +4698,9 @@ Fonctions `mylearn` appelées (écrites dans les quatre parcours) : `vae.interpo
 
 Grille : Reproductibilité : graines, configuration, notebook exécutable de bout en bout (3 pts) · VAE correct et analysé : courbes, choix de β justifié (4 pts) · GAN entraîné de façon stable, journalisé et repris depuis un checkpoint (4 pts) · Évaluation rigoureuse : protocole fixé à l'avance, plusieurs graines, effondrement de mode et mémorisation vérifiés (4 pts) · Galerie claire et légendée (2 pts) · README et fiche modèle : résultats chiffrés, limites, usages responsables (3 pts)
 
-Extensions : diffusion latente miniature : un petit modèle de diffusion dans l'espace latent du VAE (préparation du bonus B5) · comparer la distance de Fréchet sur deux extracteurs de features et discuter la dépendance de la mesure · démo interactive (Gradio) publiée sur un Space Hugging Face avec la fiche modèle · volet RL : agent de morpion entraîné par auto-apprentissage (ch. 26), évalué contre minimax, présenté dans le même dépôt
+Extensions : diffusion latente miniature : un petit modèle de diffusion dans l'espace latent du VAE, comparé au DDPM en pixels de la troisième entrée · comparer la distance de Fréchet sur deux extracteurs de features et discuter la dépendance de la mesure · démo interactive (Gradio) publiée sur un Space Hugging Face avec la fiche modèle · volet RL : agent de morpion entraîné par auto-apprentissage (ch. 26), évalué contre minimax, présenté dans le même dépôt
 
-*Examen blanc de 114 minutes (2 h au plus), noté sur 20 : 13 questions de 10 types (🧠, ✏️, ∂, 🔮, 📈, 🔨, 🐛, 🧮, ⚖️, 💼) ; ≈ ch. 25 : 5,4 pts, ch. 26 : 4,8, ch. 27 : 5,2, ch. 28 : 1,6, ch. 29 : 1 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties IV et V (CP6.13 : taille de sortie d'une convolution du ch. 21, un pas d'Adam du ch. 19). Les deux questions de code se font dans la partie A du notebook d'examen, avec PyTorch (🔨 CP6.8 : la loss d'un VAE au contrat écrit, testée sur un batch fourni ; 🐛 CP6.9 : un pas d'entraînement de GAN à trois lignes fautives) ; la partie B vérifie le code (13 propriétés, contre des oracles importés de wb.exams ; le pas de GAN poids par poids) et les réponses chiffrées (39 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; entre 8 et 12/20, la remédiation du corrigé fait refaire 25.30, 26.20, 26.21, 27.16 et 27.12 avant le mini-projet. Synthèse : carte mentale Mermaid et fiche d'une page (18 formules clés). Mini-projet MP6 après l'examen (≈ 10 h, barème sur 20), entraînement complet sur GPU Colab (🚀). Examen, synthèse et mini-projet font partie des quatre parcours.*
+*Examen blanc de 120 minutes (2 h au plus), noté sur 20 : 14 questions de 10 types (🧠, ✏️, ∂, 🔮, 📈, 🔨, 🐛, 🧮, ⚖️, 💼), écrit pour l'ordre conseillé 2026, où le checkpoint clôt le bloc « génératif + RL moderne » (ch. 25, 27, B5, 26, B8) : ≈ ch. 25 : 5,3 pts, ch. 26 : 4,2, ch. 27 : 5,1, B5 : 1,3 (CP6.5 : un pas DDPM à la main), B8 : 1 (CP6.14 : le ratio clippé de PPO), ch. 29 : 0,7, ch. 28 et B3 : 0,2 chacun (rappels dans CP6.1 : la matrice de Gram, les poids d'attention) (questions partagées réparties à parts égales, CP6.1 item par item), et 2 pts, soit 10 %, sur les parties IV et V (CP6.13 : taille de sortie d'une convolution du ch. 21, un pas d'Adam du ch. 19). Les deux questions de code se font dans la partie A du notebook d'examen, avec PyTorch (🔨 CP6.8 : la loss d'un VAE au contrat écrit, testée sur un batch fourni ; 🐛 CP6.9 : un pas d'entraînement de GAN à trois lignes fautives) ; la partie B vérifie le code (13 propriétés, contre des oracles importés de wb.exams ; le pas de GAN poids par poids) et les réponses chiffrées (43 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; entre 8 et 12/20, la remédiation du corrigé fait refaire 25.30, 26.20, 26.21, 27.16 et 27.12 avant le mini-projet. Synthèse : carte mentale Mermaid, le film de la partie (sept animations), fiche d'une page (20 formules clés) et un paquet de 24 flashcards transversales. Mini-projet MP6 après l'examen (≈ 10 h, barème sur 20), entraînement complet sur GPU Colab (🚀), avec une troisième entrée facultative (le DDPM de B5). Examen, synthèse et mini-projet font partie des quatre parcours.*
 
 ## Partie VII · Bonus
 
@@ -5645,7 +5648,7 @@ SECTIONS : refs internes 208.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 
 ### PF — Projet final : un projet de bout en bout sur ton propre dataset
 
-**Dossier** : `projets/projet_final/` · chapitres mobilisés : 2, 3, 8, 12, 13, 14, 15, 19, 20, 21, 22, 23, 24, 29, B1, B2, B3, B4, B6, B7, B8 · temps total 41 h
+**Dossier** : `projets/projet_final/` · chapitres mobilisés : 2, 3, 8, 12, 13, 14, 15, 19, 20, 21, 22, 23, 24, 25, 27, 29, B1, B2, B3, B4, B5, B6, B7, B8 · temps total 41 h
 
 **Objectifs**
 
@@ -5674,7 +5677,7 @@ SECTIONS : refs internes 208.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 | PF.12 | 🛠️ | Rapport et portfolio : README, model card, data card, figures, dépôt GitHub propre et reproductible | ★★★★ | 180 | 1,5 | 23, 29, B6, B7 | RMC |
 | PF.13 | 🗣️ | Soutenance : dix minutes de présentation, cinq minutes de questions façon entretien, démonstration en direct | ★★★★ | 120 | 1 | 29, B7 | RMC |
 
-*DURÉE : ≈ 41 h (fourchette 35 à 60 h selon le dataset et l'accès à un GPU Colab), à étaler sur 4 à 6 semaines ; jalons conseillés : semaine 1 = PF.1 à PF.4 (cadrage, données, exploration, protocole tagué), semaines 2-3 = PF.5 à PF.7, semaine 4 = PF.8 et PF.9, semaines 5-6 = PF.10 à PF.13. CHOIX DU DATASET (préparé au ch. 29, Ex 29.4 et 29.15) : licence compatible avec un dépôt public, au moins quelques milliers d'exemples, une cible claire, entraînement FAST_MODE possible sur CPU en moins de 10 min ; variantes acceptées : images (transfer learning, B1), texte (encodeur ou LLM + LoRA, B3-B4), séries temporelles (ch. 22), tabulaire (gradient boosting contre réseau), apprentissage par renforcement (environnement gymnasium, B8) ; interdits : données personnelles non anonymisées, datasets retirés ou à licence incompatible. GRILLE SUR 20 (points des étapes) : cadrage 1 · données et data card 1 · exploration et audit 1,5 · protocole figé avant les expériences 1,5 · baselines 1 · modèle deep learning adapté et justifié 3 · expériences (journal, ablations, 3 graines) 1,5 · évaluation honnête sur test scellé 2,5 · explicabilité et équité 1,5 · industrialisation (paquet, tests, CI) 2 · démonstration ou API 1 · rapport, README, model card 1,5 · soutenance 1. PÉNALITÉS : test consulté avant l'évaluation finale ou protocole modifié après coup sans le signaler (−3), notebook qui ne s'exécute pas de bout en bout (−2), résultat sans intervalle ni baseline (−1). SEUILS : ≥ 14/20 = projet présentable en portfolio ; < 10/20 = reprendre les étapes signalées dans la correction. PARCOURS RAPIDE : PF.1 à PF.6, PF.8, PF.10, PF.12 et PF.13 (≈ 30 h) ; PF.7, PF.9 et PF.11 allégés (une ablation, une explication, predict.py seul). CORRECTION : auto-évaluation avec la grille, puis correction par Claude (prompt P9) à partir du dépôt de l'apprenant dans mon_travail/ ; soutenance simulée avec les questions 💼 des chapitres mobilisés. GPU : PF.6 et PF.7 dépassent en général 15 min de CPU en mode complet (🚀 GPU Colab conseillé) ; tout doit rester exécutable en FAST_MODE sur CPU. Format checkpoint sans examen : pas de synthèse ni de mini-projet ; IDs PF.1 à PF.13 ; champs supplémentaires « points » et « deliverable » par étape.*
+*DURÉE : ≈ 41 h (fourchette 35 à 60 h selon le dataset et l'accès à un GPU Colab), à étaler sur 4 à 6 semaines ; jalons conseillés : semaine 1 = PF.1 à PF.4 (cadrage, données, exploration, protocole tagué), semaines 2-3 = PF.5 à PF.7, semaine 4 = PF.8 et PF.9, semaines 5-6 = PF.10 à PF.13. CHOIX DU DATASET (préparé au ch. 29, Ex 29.4 et 29.15) : licence compatible avec un dépôt public, au moins quelques milliers d'exemples, une cible claire, entraînement FAST_MODE possible sur CPU en moins de 10 min ; variantes acceptées : images (transfer learning, B1), texte (encodeur ou LLM + LoRA, B3-B4), séries temporelles (ch. 22), tabulaire (gradient boosting contre réseau), apprentissage par renforcement (environnement gymnasium, B8), LLM / RAG (baseline BM25, recall@k de la recherche, exactitude des réponses citées, contamination des questions ; B4), génératif mesuré (distance de Fréchet contre un plancher, mémorisation ; ch. 25, 27, B5 et le MP6) ; interdits : données personnelles non anonymisées, datasets retirés ou à licence incompatible. GRILLE SUR 20 (points des étapes) : cadrage 1 · données et data card 1 · exploration et audit 1,5 · protocole figé avant les expériences 1,5 · baselines 1 · modèle deep learning adapté et justifié 3 · expériences (journal, ablations, 3 graines) 1,5 · évaluation honnête sur test scellé 2,5 · explicabilité et équité 1,5 · industrialisation (paquet, tests, CI) 2 · démonstration ou API 1 · rapport, README, model card 1,5 · soutenance 1. PÉNALITÉS : test consulté avant l'évaluation finale ou protocole modifié après coup sans le signaler (−3), notebook qui ne s'exécute pas de bout en bout (−2), résultat sans intervalle ni baseline (−1). SEUILS : ≥ 14/20 = projet présentable en portfolio ; < 10/20 = reprendre les étapes signalées dans la correction. PARCOURS RAPIDE : PF.1 à PF.6, PF.8, PF.10, PF.12 et PF.13 (≈ 30 h) ; PF.7, PF.9 et PF.11 allégés (une ablation, une explication, predict.py seul). CORRECTION : auto-évaluation avec la grille, puis correction par Claude (prompt P9) à partir du dépôt de l'apprenant dans mon_travail/ ; soutenance simulée avec les questions 💼 des chapitres mobilisés. GPU : PF.6 et PF.7 dépassent en général 15 min de CPU en mode complet (🚀 GPU Colab conseillé) ; tout doit rester exécutable en FAST_MODE sur CPU. Format checkpoint sans examen : pas de synthèse ni de mini-projet ; IDs PF.1 à PF.13 ; champs supplémentaires « points » et « deliverable » par étape.*
 
 <a id="matrice-de-couverture"></a>
 
