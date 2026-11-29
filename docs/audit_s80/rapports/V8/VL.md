@@ -61,3 +61,34 @@ Fait : révision 20/20, deux fausses exprès (rev7 = 0,05, corrélation oubliée
 
 **Verdict CP3** : examen juste et bien vérifié ; une carte image inutilisable et deux questions trop serrées.
 
+## CP4 — Réseaux de neurones
+
+Fait : révision 20/20, deux fausses exprès (rev2 = 0,07, l'écart-type de LeCun/Glorot ; rev7 = 3,0, le gradient au lieu de la vitesse limite) ; synthèse ; examen chronométré sur CP4.2, CP4.3, CP4.4 et la nouvelle **CP4.15** (25/26 en partie B, l'erreur est la mienne : 0,9412 au lieu de 0,9411 en CP4.4 g, et le message « une seule unité d'écart… arrondi trop tôt » l'explique bien) ; export `--checkpoint 4` (47 cartes, 2 images).
+
+1. **Bon — CP4.15 (nouvelle) se comprend sans corrigé et teste vraiment le diagnostic** : les cinq allures sont nettes (palier puis marche à l'epoch 20 pour P, plat sur ln 10 pour Q, envol vers `nan` pour R), deux leurres crédibles (S, le plateau de point selle, piège exactement l'erreur « l'initialisation nulle finit par se réveiller ») ; l'histogramme par couche se lit d'un coup d'œil. 3 min pour moi, 5 min annoncées, 0,5 point : barème et temps crédibles. Le corrigé explique pourquoi S et T ne servent pas : très bien.
+2. **Détail — CP4.15, figure des gradients : l'histogramme de la couche 6 est coupé à droite** (la dernière barre, haute, touche le bord vers 0,0018) : on se demande si l'axe tronque des valeurs. Correction : élargir l'axe commun à ±0,002 ou dire « axe tronqué ».
+3. **Détail — CP4.15 a) : rien dans l'énoncé ne dit que le palier avant l'epoch 20 est attendu** ; un apprenant qui imagine une baisse continue puis une marche hésite entre P et T. Le corrigé est clair, l'énoncé pourrait dire « dessine d'abord la courbe, puis choisis » (c'est le titre) ; acceptable.
+4. **Détail — rev7 : la réponse 3 (le gradient lui-même) n'a qu'un message générique** (« ta valeur est trop petite : un terme oublié… »). C'est l'erreur la plus probable : ajouter à `mistakes` « tu as donné le gradient d'un pas : la vitesse accumule, b → g / (1 − μ) ». rev2 en revanche nomme LeCun : parfait.
+5. **Gênant — CP4.2 : neuf items (passe avant, rétropropagation complète, un pas de SGD sur tous les paramètres, nouvelle loss) pour 16 min** ; il m'en a fallu ≈ 20, et h) demande de recalculer toute la passe avant avec les sept paramètres mis à jour. Correction : 20 min, ou h) en bonus, ou ne mettre à jour que W⁽¹⁾ et W⁽²⁾.
+6. **Bon — CP4.3 et CP4.4** (≈ 10 et 8 min) : les conventions (PyTorch pour le momentum, `nn.BatchNorm1d`, variance non biaisée pour la moyenne glissante) sont toutes écrites dans l'énoncé ; aucune ambiguïté.
+7. **Détail — synthèse CP4 sans film ni carte à trous**, alors que les ch. 18 et 19 ont 4 et 3 GIF (rétropropagation, optimiseurs) : ce sont les animations les plus utiles à revoir avant un examen sur la rétropropagation.
+8. **Détail — flashcards : seulement 2 cartes image** (contre 3 ou 4 ailleurs) ; elles sont bonnes (`anki_courbe_divergence`, `anki_voie_directe`).
+
+**Verdict CP4** : la nouvelle CP4.15 est réussie ; CP4.2 trop long pour son temps.
+
+## CP5 — Architectures (CNN, RNN, PyTorch en pratique)
+
+Fait : révision 20/20, deux fausses exprès (rev2 = 800, biais oubliés ; rev5 = 416, un seul vecteur de biais par bloc) ; synthèse avec « le film de la partie » (8 GIF, images extraites et regardées image par image) ; examen chronométré sur CP5.2, CP5.3, CP5.12 et la nouvelle **CP5.15** (17/17 en partie B) ; export `--checkpoint 5` (40 cartes, 3 images).
+
+1. **Bon — messages de la révision** : rev2 → « tu as oublié les biais (un par filtre) » + §21.7 ; rev5 → « tu n'as compté qu'un vecteur de biais par bloc ; PyTorch en a deux (b_ih et b_hh) » + §22.7. Exactement l'erreur d'un lecteur de vieux code Keras.
+2. **Bon — le film de la partie rappelle vraiment les chapitres** : les huit GIF existent, les liens relatifs et les « version fixe » PNG résolvent tous ; la consigne « dis à voix haute ce que montre chacune avant de lire la légende » transforme le film en rappel actif. Le résiduel (barre qui fond sans raccourcis, 2,8 × 10⁻³ contre 0,74 après 18 blocs) et reshape/permute sont les plus parlants.
+3. **Détail — `anim_lstm_portes.gif` : les images de transition affichent le titre final avec des valeurs intermédiaires** : « 1) Oublier : la porte f se ferme à 0,3 » au-dessus de « f = 0,65 » et « c × f = 2,5 × 0,65 = 1,62 » (0,5 s) ; idem « i = 0,45 » sous le titre « i = 0,9 », et « o = 0,25 » sous « la moitié de tanh(c_t) ». L'apprenant qui met en pause (ou lit l'image fixe d'un aperçu GitHub, qui montre parfois la 2ᵉ image) lit une formule contraire au titre. Correction : sur les images de transition, masquer la ligne de calcul ou titrer « f se ferme… » ; ou supprimer ces images (8 images seulement, la transition n'apporte pas de fluidité).
+4. **Bon — CP5.15 (nouvelle) se comprend seule et ses leurres sont bien choisis** : le noyau de Sobel ① oblige à trancher « bords horizontaux » contre « verticaux » (l'erreur fréquente « lire par colonnes » est dans le corrigé), les cartes noires ② après ReLU = filtres morts, le damier ③ régulier, l'exemple FGSM ④. 3 min pour 4 annoncées ; 1 point pour quatre lettres est généreux mais cohérent avec CP4.15 (0,1 par lettre là-bas, 0,25 ici : **détail**, harmoniser).
+5. **Détail — CP5.15, libellé (E) : « une convolution transposée dont le noyau ne se divise pas par le stride »** : c'est la taille du noyau qui n'est pas un multiple du stride ; écrire « dont la taille de noyau n'est pas un multiple du stride ».
+6. **Détail — CP5.15 ④ : l'image est un chiffre 8 × 8 de scikit-learn et le modèle une régression softmax**, ce que seul le corrigé dit ; à ε = 0,1 sur 64 pixels la perturbation se voit nettement (fond gris), ce qui contredit un peu « petite perturbation » de (F). Correction : dire dans la légende « chiffre 8 × 8, modèle linéaire » et la phrase du corrigé sur les photos 224 × 224 en une ligne sous la figure.
+7. **Détail — CP5.2 : sept items dont un champ récepteur à travers deux poolings et une convolution de stride 2 (f, 0,5 pt) pour 15 min** : ≈ 16 min pour moi, avec le risque classique d'oublier le saut (*jump*) après chaque pooling. Temps juste mais crédible ; le corrigé montre bien la récurrence « chaque couche ajoute (k − 1) × j » et liste les fausses valeurs typiques (7, 9, 15, 26, 29) : exemplaire. Gravité ramenée à **détail** (10 min de marge sur l'ensemble).
+8. **Bon — CP5.3 et CP5.12** (≈ 8 et 6 min) : l'ordre des portes de PyTorch est rappelé, la somme sur t de la convolution 1D est demandée explicitement ; justes pour leur temps.
+9. **Détail — la synthèse CP5 a le film mais toujours pas de carte à trous** ; comme le film, une version à trous de la carte Mermaid coûterait peu.
+
+**Verdict CP5** : le meilleur checkpoint des cinq ; le film fonctionne, CP5.15 est une bonne question ; une animation LSTM à nettoyer.
+
