@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Draw the figures of chapter B7 (used by Claude).
 
-    python tools/chapters/figures_chB7.py        # draw the five figures (offline, a few seconds)
+    python tools/chapters/figures_chB7.py        # draw the seven figures (offline, a few seconds)
 
 Writes small PNG files into chapitres/b7_production/figures/:
 
@@ -16,7 +16,9 @@ Writes small PNG files into chapitres/b7_production/figures/:
 - ``psi.png``: the PSI example of section 207.10 (five bins, reference shares 0.2 each, production shares 0.10,
   0.15, 0.20, 0.25, 0.30): the two histograms side by side, then the contribution of each bin to the PSI;
 - ``ks.png``: the Kolmogorov-Smirnov example of section 207.10 (two samples of five brightness values): the two
-  empirical cumulative distribution functions and the largest vertical gap D = 0.4.
+  empirical cumulative distribution functions and the largest vertical gap D = 0.4;
+- ``anki_latences.png`` and ``anki_derive.png``: the images of two flashcards (another synthetic latency histogram
+  with three unlabelled lines; a weekly PSI against the thresholds 0.1 and 0.25), without their answers.
 
 Nothing here is downloaded or trained. None of these figures uses CIFAR-10, the MP5 model or the numbers of the
 paper exercises (B7.1: sizes; B7.2: five seeds; B7.3: twenty latencies; B7.4: a PSI on four bins).
@@ -216,7 +218,51 @@ def figure_ks() -> None:
     return float(np.abs(fr - fp)[i])
 
 
+# --- flashcards (images without their answer) ------------------------------------------------------------------
+def anki_latency() -> None:
+    """Another synthetic latency histogram (seed 11, body around 20 ms, 6 % of slow requests four times longer), with
+    the mean, the median and p95 marked A, B, C in a shuffled order: the card asks which is which."""
+    rng = np.random.default_rng(11)
+    n = 3000
+    t = np.exp(rng.normal(np.log(20.0), 0.12, n))
+    slow = rng.random(n) < 0.06
+    t[slow] *= 4.0
+    mean, p50, p95 = t.mean(), np.percentile(t, 50), np.percentile(t, 95)
+    fig, ax = plt.subplots(figsize=(7.6, 3.1))
+    ax.hist(t, bins=np.arange(10, 110, 1.0), color=C[0], alpha=0.75)
+    top = 1.25 * ax.get_ylim()[1]
+    ax.set_ylim(0, top)
+    for v, lab in [(p50, "A"), (p95, "B"), (mean, "C")]:
+        ax.axvline(v, color=INK, ls="--", lw=1.4)
+        ax.text(v + 0.8, top * 0.9, lab, fontsize=12, weight="bold", color=INK)
+    ax.set_xlabel("latence d'une requête (ms) — données synthétiques")
+    ax.set_ylabel("nombre de requêtes")
+    ax.spines[["top", "right"]].set_visible(False)
+    save(fig, "anki_latences.png")
+    assert p50 < mean < p95, (p50, mean, p95)
+
+
+def anki_drift() -> None:
+    """A weekly PSI of one input against the reference, with the two usual thresholds 0.1 and 0.25 (no answer)."""
+    weeks = np.arange(1, 9)
+    psi = np.array([0.03, 0.04, 0.03, 0.06, 0.12, 0.17, 0.29, 0.34])
+    fig, ax = plt.subplots(figsize=(7.2, 3.0))
+    ax.plot(weeks, psi, "o-", color=C[0], lw=2)
+    for y, lab in [(0.1, "0,1"), (0.25, "0,25")]:
+        ax.axhline(y, color=MUTED, ls=":", lw=1.4)
+        ax.text(8.35, y, lab, va="center", fontsize=9, color=MUTED)
+    ax.set_xticks(weeks)
+    ax.set_xlim(0.6, 8.7)
+    ax.set_ylim(0, 0.4)
+    ax.set_xlabel("semaine de production")
+    ax.set_ylabel("PSI de la luminosité")
+    ax.spines[["top", "right"]].set_visible(False)
+    save(fig, "anki_derive.png")
+
+
 def main() -> None:
+    anki_latency()
+    anki_drift()
     figure_lifecycle()
     figure_ci()
     stats = figure_latency()
