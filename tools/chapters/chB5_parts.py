@@ -127,7 +127,11 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
                f'wb.record("B5.13b", {P13["cos600"]}, mistakes={{"relis le tableau : au pas 600 du cosinus, '
                f'l\'accuracy dépasse-t-elle 50 % ?": {not P13["cos600"]}}}, prediction=True)'),
        after=[("code", guarded(C.EXPERIMENT_13, ["strong_13", "cos600_13"],
-                               "⏳ Ex B5.13 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B5.13 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"strong_13": ("sum(v >= 0.7 for v in acc_13.values())", None,
+                                                       'label="cas à 70 % ou plus"'),
+                                         "cos600_13": ('acc_13["cosinus", 600]', 'acc_13["cosinus", 600] > 0.5',
+                                                       'unit="%", digits=1, label="accuracy au pas 600 du cosinus"')})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? À partir de quel SNR, à "
                      "peu près, le classifieur décroche-t-il, et ton œil, sur les images ? Quelle classe le classifieur "
                      "prédit-il quand il ne sait plus, et pourquoi un réseau entraîné sur des images propres se trompe-t-il "

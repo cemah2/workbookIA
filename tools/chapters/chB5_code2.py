@@ -159,8 +159,12 @@ def sample_22(eps_fn, x, alpha_bars, generator):
     return x'''
 
 CHECK_22 = r'''repaired_22 = False
-with checked("B5.22"):
-    repaired_22 = diagnose_22(prepare_22, noisy_22, sample_22)'''
+given_22 = [(prepare_22, "«D_PREP»"), (noisy_22, "«D_NOISY»"), (sample_22, "«D_SAMPLE»")]
+if all(source_digest(fn) == digest for fn, digest in given_22):      # nothing touched yet: ⏳, never ❌
+    untouched("B5.22", sample_22, "«D_SAMPLE»", "le pipeline du collègue")
+else:
+    with checked("B5.22"):
+        repaired_22 = diagnose_22(prepare_22, noisy_22, sample_22)'''
 
 EXPERIMENT_22 = r'''# Your pipeline, as it is now, with a perfect denoiser for the 500 digits (it shows the symptom before the repair)
 samples_22 = show_pipeline_22(prepare_22, noisy_22, sample_22,
@@ -1547,10 +1551,21 @@ def _make_evaluate_31():
         for ok, success, failure in rules:
             verdict("B5.31", ok, success, failure)
         ok = all(rule[0] for rule in rules)
-        verdict("B5.31", ok and fd <= GOAL_31,
-                f"défi réussi : distance {fr(fd, 2)} (objectif {fr(GOAL_31, 1)} ; référence de {fr(REFERENCE_31[0], 1)} à "
-                f"{fr(REFERENCE_31[1], 1)}).",
-                f"pas encore : distance {fr(fd, 2)}, il en faut au plus {fr(GOAL_31, 1)} en respectant les règles.")
+        if not ok:
+            verdict("B5.31", False, "", f"pas encore : distance {fr(fd, 2)}, mais une règle n'est pas respectée (ci-dessus).")
+        else:
+            challenge_report(
+                "B5.31", "distance de Fréchet", fd, GOAL_31, higher_is_better=False, digits=1,
+                hints=[(passes < 0.75 * MAX_PASSES_31, f"tu n'utilises que {fr(passes, 1)} passes sur {MAX_PASSES_31} : "
+                                                       "plus de pas DDIM, ou la guidance (25 pas guidés = 50 passes)."),
+                       (seconds < 0.8 * limit, f"ton entraînement s'arrête à {fr(seconds, 1)} s sur {fr(limit, 1)} : "
+                                               "le temps restant, ce sont des pas d'optimisation de plus."),
+                       "le ρ de l'EMA se règle sur le nombre de pas de la course (B5.23) : trop grand, la copie garde "
+                       "les poids du départ.",
+                       "à 50 passes, compare 50 pas sans guidance et 25 pas guidés : les deux manipulations 🎛️ après "
+                       "B5.25 et B5.27 montrent ce que rapporte chaque pas et chaque w."],
+                see="B5.23, B5.25, B5.27")
+            print(f"référence : de {fr(REFERENCE_31[0], 1)} à {fr(REFERENCE_31[1], 1)} selon la graine.")
         return {"fd": fd, "seconds": seconds, "limit": limit, "passes": passes, "copies": copies,
                 "ok": ok and fd <= GOAL_31}
 
@@ -1615,3 +1630,75 @@ with checked("B5.31"):
     if globals().get("method_31") is None:
         raise StopCheck
     result_31 = evaluate_31(method_31)'''
+
+# --- 🎛️ after 🔬 B5.25: the number of DDIM steps and eta, on precomputed grids (V7) ------------------------------------
+WIDGET_DDIM_MD = ("#### 🎛️ Manipulation : le nombre de pas et η (rien à écrire)\n\n"
+                  "Le U-Net de référence de `wb.diffusion` (la recette de B5.23 en mode rapide), échantillonné **à "
+                  "l'avance** depuis les mêmes 64 bruits de départ : DDIM de 5 à 100 pas, avec $\\eta = 0$ "
+                  "(déterministe) ou $\\eta = 1$ (un tirage à chaque pas), et DDPM avec tous les pas de la chaîne "
+                  "(400, où $\\eta$ n'a pas de sens). Le titre donne la distance de Fréchet de 256 échantillons (les "
+                  "features de `CLF`) et le temps mesuré pour 64 images sur deux cœurs de CPU "
+                  "(`tools/chapters/precompute_chB5.py`). *Fais glisser le nombre de pas : la qualité s'effondre sous "
+                  "une dizaine de pas, puis plafonne bien avant 400, alors que le temps, lui, suit le nombre de "
+                  "passes ; compare ensuite η = 0 et η = 1 à 5 et à 50 pas.*")
+
+WIDGET_DDIM = r'''# 🎛️ DDIM steps and eta, on grids precomputed by tools/chapters/precompute_chB5.py (nothing is sampled here)
+from wb import widgets as wbw
+
+GRID_W = np.load(wb.repo_root() / "data" / "precomputed" / "chB5" / "ddim_grid.npz")
+NAMES_W = [str(n) for n in GRID_W["names"]]
+T_GRID_W = int(GRID_W["T"])
+
+
+def tile(images, ncol):
+    """A grid of uint8 28 x 28 images, white borders, as one array in [0, 1]."""
+    rows = [np.concatenate([np.pad(img / 255, 1, constant_values=1) for img in images[r:r + ncol]], axis=1)
+            for r in range(0, len(images), ncol)]
+    return np.concatenate(rows, axis=0)
+
+
+def draw_ddim(ax, pas=50, η=0):
+    name = f"DDPM {T_GRID_W}" if pas == T_GRID_W else f"DDIM {pas} eta {η}"
+    k = NAMES_W.index(name)
+    ax.imshow(tile(GRID_W["images"][k], 8), cmap="gray", vmin=0, vmax=1)
+    ax.set_xticks([]); ax.set_yticks([])
+    what = "DDPM, tous les pas (η sans objet)" if pas == T_GRID_W else f"DDIM, η = {η}"
+    ax.set_title(f"{what}\ndistance {fr(float(GRID_W['fd'][k]), 0)} (plancher {fr(float(GRID_W['floor']), 0)}) · "
+                 f"{fr(float(GRID_W['seconds'][k]), 1)} s", fontsize=9)
+
+
+wbw.explore(draw_ddim, vary="pas", grid={"pas": [5, 20, 100, T_GRID_W]}, pas=[5, 10, 20, 50, 100, T_GRID_W], η=[0, 1])
+plt.show()'''
+
+# --- 🎛️ after 📦 B5.27 (behind the predictions of 🔮 B5.26): the guidance scale w and the class (V7) -------------------
+WIDGET_GUIDANCE_MD = ("#### 🎛️ Manipulation : l'échelle de guidance w (rien à écrire)\n\n"
+                      "Un U-Net conditionné entraîné **à l'avance** avec la recette de B5.27 (mode rapide, une autre "
+                      "graine que la tienne), DDIM 20 pas : pour chaque classe, les **mêmes** 16 bruits de départ à "
+                      "$w = 0, 1, 3$ et 7. Le titre donne, sur les 160 images de chaque $w$, la part reconnue comme la "
+                      "classe demandée et la diversité des features (celle des vraies images en repère), et la formule "
+                      "avec ton $w$. La cellule attend tes prédictions de 🔮 B5.26. *Fais monter $w$ sur une classe : "
+                      "les vêtements deviennent plus nets et plus typiques, puis se ressemblent tous ; c'est le prix "
+                      "de la guidance.*")
+
+WIDGET_GUIDANCE = r'''# 🎛️ The guidance scale w, class by class, on images precomputed by tools/chapters/precompute_chB5.py
+from wb import widgets as wbw
+
+GUIDE_W = np.load(wb.repo_root() / "data" / "precomputed" / "chB5" / "guidance.npz")
+CLASSES_W = ["T-shirt", "pantalon", "pull", "robe", "manteau", "sandale", "chemise", "basket", "sac", "bottine"]
+W_VALUES = [int(w) for w in GUIDE_W["w"]]
+
+
+def draw_guidance(ax, w=0, classe="basket"):
+    k, c = W_VALUES.index(w), CLASSES_W.index(classe)
+    imgs = GUIDE_W["images"][k, c]
+    rows = [np.concatenate([np.pad(img / 255, 1, constant_values=1) for img in imgs[r:r + 4]], axis=1)
+            for r in (0, 4, 8, 12)]
+    ax.imshow(np.concatenate(rows, axis=0), cmap="gray", vmin=0, vmax=1)
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title(f"10 classes : reconnue {fr(100 * float(GUIDE_W['acc'][k]), 0)} %, diversité {fr(float(GUIDE_W['div'][k]), 2)}\n"
+                 f"(vraies images, même effectif : {fr(float(GUIDE_W['real_div']), 2)})", fontsize=8.5)
+    ax.set_xlabel(f"ε̃ = {1 + w} ε(x, c) − {w} ε(x, ∅)", fontsize=9)
+
+
+wbw.explore(draw_guidance, vary="w", w=W_VALUES, classe=CLASSES_W)
+plt.show()'''

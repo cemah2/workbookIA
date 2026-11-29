@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from chapter_kit import Ex, guarded
+from chapter_kit import Ex, guarded, source_digest_of
 
 import chB5_code2 as C
 
@@ -30,6 +30,10 @@ def fill(text: str, values: dict) -> str:
     return text
 
 
+CHECK_22 = (C.CHECK_22.replace("«D_PREP»", source_digest_of(C.TODO_22, "prepare_22"))
+            .replace("«D_NOISY»", source_digest_of(C.TODO_22, "noisy_22"))
+            .replace("«D_SAMPLE»", source_digest_of(C.TODO_22, "sample_22")))
+
 EX_22 = Ex("B5.22", "🐛", 2, 25, "Le DDPM qui ne produit que du gris : quatre bugs d'indices, de racines et d'échelle",
            "trouver par des diagnostics enchaînés les quatre bugs d'un pipeline DDPM qui ne plante jamais.",
            "Ex B5.18, B5.21 · fiche §205.2 (« La forme fermée »), §205.5 (« L'algorithme », piège « l'échelle et le "
@@ -45,7 +49,7 @@ Pour voir l'effet du pipeline sans entraîner de réseau, la cellule de l'expér
 4. **aller-retour** : partie de `noisy_22` au dernier indice, la chaîne de `sample_22` à qui l'on donne à chaque pas le **vrai** bruit du $\mathbf{x}$ courant retrouve-t-elle les images (🔬 B5.18) ?
 
 Dans tes notes : pour chaque bug, la ligne fautive et ce que tu as changé. Après la seule réparation du point 1, les échantillons du débruiteur parfait ont-ils l'air justes ? Pourquoi un débruiteur parfait cache-t-il les points 2 et 3, et pourquoi un réseau entraîné avec ce pipeline ne les cacherait-il pas aussi bien ? Les 8 images réparées, les reconnais-tu (compare-les au dataset) : qu'est-ce que cela annonce pour 🔬 B5.28 ?""",
-           given=C.GIVEN_22, todo=C.TODO_22, check=C.CHECK_22, solution=C.SOLUTION_22 + "\n\n\n" + C.CHECK_22,
+           given=C.GIVEN_22, todo=C.TODO_22, check=CHECK_22, solution=C.SOLUTION_22 + "\n\n\n" + CHECK_22,
            after=[("code", C.EXPERIMENT_22)])
 
 
@@ -159,7 +163,7 @@ Dans tes notes : à partir de combien de pas la courbe de ton modèle se met-ell
                    + f'}}, fractional="on demande un nombre de pas de STEPS_25", choices={list(STEPS_25)})\n'
                    f'wb.record("B5.25b", "{A25["better5"]}", mistakes={{"relis la colonne des 5 pas du protocole complet, '
                    f'graine par graine": "{"L" if A25["better5"] == "C" else "C"}"}})'),
-           after=[("code", C.EXPERIMENT_25)])
+           after=[("code", C.EXPERIMENT_25), ("md", C.WIDGET_DDIM_MD), ("code", C.WIDGET_DDIM)])
 
 # ---------------------------------------------------------------------------------------------------------------------
 G26 = HISTORY.get("guidance26", {})
@@ -213,7 +217,19 @@ La cellule d'expérience n'affiche le tableau du protocole qu'une fois tes trois
                    f'wb.record("B5.26c", {A26["div0"]}, mistakes={{"compare la ligne w = 0 de la colonne de la diversité à '
                    f'celle des vraies images, sous le tableau": {not A26["div0"]}}}, prediction=True)'),
            after=[("code", guarded(C.EXPERIMENT_26, ["fd7_26", "acc0_26", "div0_26"],
-                                   "⏳ Ex B5.26 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                                   "⏳ Ex B5.26 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                                   measured={
+                                       "fd7_26": ('fr(float(np.median(TABLE_26["by_w"]["7"]["fd"])), 1) + " à w = 7 contre " + '
+                                                  'fr(float(np.median(TABLE_26["by_w"]["0"]["fd"])), 1) + " à w = 0 (médianes)"',
+                                                  'all(a < b for a, b in zip(TABLE_26["by_w"]["7"]["fd"], TABLE_26["by_w"]["0"]["fd"]))',
+                                                  'label="distance de Fréchet"'),
+                                       "acc0_26": ('float(np.median(TABLE_26["by_w"]["0"]["acc"]))',
+                                                   'all(a > 0.7 for a in TABLE_26["by_w"]["0"]["acc"])',
+                                                   'unit="%", digits=0, label="classe reconnue à w = 0 (médiane des graines)"'),
+                                       "div0_26": ('fr(float(np.median(TABLE_26["by_w"]["0"]["div"])), 3) + " à w = 0 contre " + '
+                                                   'fr(TABLE_26["real"]["div"], 3) + " pour les vraies images"',
+                                                   'all(d > TABLE_26["real"]["div"] for d in TABLE_26["by_w"]["0"]["div"])',
+                                                   'label="diversité"')})),
                   ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Quel $w$ donne la plus "
                          "petite distance, et pourquoi celui-là ? Que deviennent la classe reconnue et "
                          "la diversité quand $w$ augmente ? La part de pixels saturés des vraies images est affichée sous le "
@@ -235,7 +251,9 @@ La cellule de vérification compare tes fonctions au contrat sur un petit U-Net 
 
 Dans tes notes : les images à $w = 0$ ressemblent-elles à leur classe ? Et à $w = 7$ ? Quel $w$ choisirais-tu pour un catalogue de vêtements, et pour un dataset d'entraînement ? Combien de passes du réseau coûte une image à 20 pas avec guidance ? Que se passerait-il avec `p_uncond = 0` (le réseau n'aurait jamais vu $\varnothing$) ? Avec `guidance_scale = 4` dans diffusers, quel $w$ utiliserais-tu (fiche, piège des deux conventions) ?""",
            given=C.GIVEN_27, todo=C.TODO_27, check=C.CHECK_27, solution=C.SOLUTION_27 + "\n\n\n" + C.CHECK_27,
-           after=[("code", C.EXPERIMENT_27), ("code", C.EXPERIMENT_27B)])
+           after=[("code", C.EXPERIMENT_27), ("code", C.EXPERIMENT_27B), ("md", C.WIDGET_GUIDANCE_MD),
+                  ("code", guarded(C.WIDGET_GUIDANCE, ["fd7_26", "acc0_26", "div0_26"],
+                                   "⏳ La manipulation attend tes trois prédictions de 🔮 B5.26 (elle en montre l'issue)."))])
 
 # ---------------------------------------------------------------------------------------------------------------------
 M28 = HISTORY.get("mem28", {})

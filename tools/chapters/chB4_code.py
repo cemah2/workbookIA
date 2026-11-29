@@ -27,7 +27,8 @@ from torch import nn
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer, TextStreamer, pipeline
 from wb import llm as wbllm
 from wb import rag as wbrag
-from wb.nbtools import StopCheck, checked, filled, fr, pair, refuses, returned, run_pytest_group, same, verdict, written
+from wb.nbtools import (StopCheck, challenge_report, checked, filled, fr, pair, refuses, returned, run_pytest_group,
+                        same, source_digest, untouched, verdict, written)
 
 SMOL = wbllm.LLMS["smollm2"]                      # repo, revision and licence of SmolLM2-135M-Instruct
 ''' + LEARNER_CACHE + r'''
@@ -225,6 +226,23 @@ else:
             print(f"  {seed} : {r!r}")
     wb.check("B4.13a", identical_13)
     wb.check("B4.13b", watson_13)'''
+
+DECODING_WIDGET = r"""from wb import widgets as wbw
+
+DECODING = json.loads((wb.repo_root() / "data/precomputed/chB4/decoding.json").read_text(encoding="utf-8"))
+SAMPLES_D = {tuple(json.loads(key)): [s if len(s) <= 52 else s[:51] + "…" for s in texts]   # (T, top_k, top_p)
+             for key, texts in DECODING["samples"].items()}                                  # -> 5 texts, cut to fit
+TITLE_D = "Le token qui suit « …picked up his violin and » selon SmolLM2, et cinq continuations"
+if wbw.is_interactive():
+    wbw.decoding_explorer(DECODING["logits"], DECODING["vocab"], samples=SAMPLES_D, T=1.0, top_k=None, top_p=1.0,
+                          unit="token", title=TITLE_D)
+else:
+    wbw.decoding_explorer(DECODING["logits"], DECODING["vocab"], samples=SAMPLES_D, T=1.0, top_k=None, top_p=1.0,
+                          vary="T", unit="token", title=TITLE_D)
+    plt.show()
+    wbw.decoding_explorer(DECODING["logits"], DECODING["vocab"], samples=SAMPLES_D, T=1.5, top_k=None, top_p=1.0,
+                          vary="top_p", unit="token", title=TITLE_D + " (T = 1,5)")
+    plt.show()"""
 
 # --- 📦 B4.14 ---------------------------------------------------------------------------------------------------------
 GIVEN_14 = r'''ONE_14 = [{"role": "user", "content": "Who is Sherlock Holmes?"}]
@@ -978,6 +996,43 @@ if INDEX_20 is not None and written(lambda: evaluate_20(INDEX_20, QA[:1], "bm25"
         plt.show()
 else:
     print("⏳ Ex B4.20 : le tableau attend tes trois fonctions (et ta librairie de B4.17 et B4.18).")'''
+
+CHUNKING_WIDGET = r"""from wb import widgets as wbw
+
+CHUNKING = json.loads((wb.repo_root() / "data/precomputed/chB4/chunking.json").read_text(encoding="utf-8"))
+ROWS_C = {(r["size"], r["overlap_pct"]): r for r in CHUNKING["rows"]}
+SIZES_C = CHUNKING["sizes"]
+METHODS_C = [("bm25", "BM25", "o", "-"), ("dense", "dense (MiniLM)", "s", "--"), ("hybrid", "hybride (RRF)", "^", ":")]
+
+
+def draw_chunking(ax, recouvrement=25, taille=100):
+    '''recall@5 of the three methods against the chunk size (one overlap), the chosen size marked with its costs.'''
+    for c, (key, label, marker, style) in enumerate(METHODS_C):
+        ax.plot(SIZES_C, [ROWS_C[(s, recouvrement)][key]["recall@5"] for s in SIZES_C], marker=marker, ls=style,
+                color=wb.plot.CATEGORICAL[c], label=label)
+    row = ROWS_C[(taille, recouvrement)]
+    ax.axvline(taille, color=wb.plot.TEXT_MUTED, lw=0.9)
+    ax.set_xscale("log")
+    ax.set_xticks(SIZES_C, [str(s) for s in SIZES_C])
+    ax.minorticks_off()
+    ax.set_xlim(40, 1000)
+    ax.set_ylim(0, 1)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0], ["0", "0,2", "0,4", "0,6", "0,8", "1"])
+    ax.set_xlabel("taille des chunks (mots)")
+    ax.set_ylabel("recall@5 sur 30 questions")
+    mrr = " · ".join(fr(row[key]["mrr"], 2) for key, *_ in METHODS_C)
+    ax.text(0.0, -0.33, f"à {taille} mots (trait gris) : {row['n_chunks']} chunks,\n"
+                        f"{row['lost']} question(s) sans extrait entier,\n"
+                        f"{fr(100 * row['truncated'], 0)} % de chunks tronqués par MiniLM,\n"
+                        f"{5 * taille} mots montrés au modèle (5 passages) ;\n"
+                        f"MRR (BM25 · dense · hybride) : {mrr}",
+            transform=ax.transAxes, fontsize=7.8, va="top", ha="left")
+    ax.legend(fontsize=7.4, loc="upper left", frameon=False)
+
+
+wbw.explore(draw_chunking, recouvrement=[0, 25, 50], taille=SIZES_C, vary="recouvrement",
+            title="Le découpage, un réglage à mesurer : recall@5 selon la taille des chunks (trait gris : 100 mots)")
+plt.show()"""
 
 # --- 📦 B4.21 ---------------------------------------------------------------------------------------------------------
 GIVEN_21 = r'''QWEN = wbllm.try_llm("qwen2.5", "B4.21")      # Qwen2.5-0.5B-Instruct (494 M parameters), weights loaded at first use

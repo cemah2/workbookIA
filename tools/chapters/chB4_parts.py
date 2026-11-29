@@ -71,6 +71,24 @@ RECORD_19 = (
     f'wb.record("B4.19c", {P19["hybrid_best"]}, mistakes={{"compare, sur la dernière ligne, le compte de l’hybride à '
     f'celui de la meilleure des deux autres": {not P19["hybrid_best"]}}}, prediction=True)')
 
+DECODING_MD = ("🎛️ **Manipulation (aucun code à écrire) : température, top-k et top-p sur SmolLM2.** La cellule "
+               "suivante montre la distribution du token qui suit « After dinner, Sherlock Holmes picked up his violin "
+               "and » selon SmolLM2-135M-Instruct (les 12 000 tokens les plus probables, à gauche les plus probables en "
+               "barres, les exclus en gris), et cinq continuations de 10 tokens tirées avec chaque réglage, sur tout le "
+               "vocabulaire. Tout est précalculé (`data/precomputed/chB4/decoding.json`, par "
+               "`tools/chapters/precompute_chB4.py`) : la cellule ne génère rien. Regarde quand les continuations "
+               "deviennent incohérentes, et ce que top-k ou top-p coupent à une température élevée : ce sont les trois "
+               "réglages de toutes les API.")
+
+CHUNKING_MD = ("🎛️ **Manipulation (aucun code à écrire) : la taille des chunks et le recouvrement.** Le découpage est "
+               "un réglage qui compte autant que le modèle (fiche §204.6). La cellule suivante lit des index "
+               "précalculés (`data/precomputed/chB4/chunking.json`, par `tools/chapters/precompute_chB4.py`, avec la "
+               "recherche de référence de `wb.rag` et MiniLM) : pour des chunks de 50 à 800 mots et un recouvrement de "
+               "0, 25 ou 50 %, le recall@5 des trois méthodes sur les 30 questions de Holmes, et à côté ce que coûte le "
+               "réglage : le nombre de chunks, les questions dont aucun chunk ne garde l'extrait entier, la part de "
+               "chunks que MiniLM tronque à 256 tokens, et les mots montrés au modèle avec 5 passages. Regarde où le "
+               "recall@5 monte, et ce qu'il en coûte : sur 30 questions, une question vaut 0,033.")
+
 # ---------------------------------------------------------------------------------------------------------------------
 PART_A = Part("A", "Usage et prompting",
               "Tu fais tourner un vrai petit LLM sur ton CPU : SmolLM2-135M-Instruct (135 millions de paramètres, Apache "
@@ -126,7 +144,14 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
        given=C.GIVEN_13, todo=C.TODO_13,
        solution=f'identical_13, watson_13 = {P13["identical"]}, {P13["watson"]}', record=RECORD_13,
        after=[("code", guarded(C.EXPERIMENT_13, ["identical_13", "watson_13"],
-                               "⏳ Ex B4.13 : écris d'abord tes deux prédictions dans la cellule précédente.")),
+                               "⏳ Ex B4.13 : écris d'abord tes deux prédictions dans la cellule précédente.",
+                               measured={"identical_13": ("sum(r == greedy_13 for r in replies_13[0.7])",
+                                                          "'vrai' if sum(r == greedy_13 for r in replies_13[0.7]) >= 3 else 'faux'",
+                                                          'label="réponses identiques à la gloutonne à T = 0,7, sur 10"'),
+                                         "watson_13": ("sum('watson' in r.lower() for r in replies_13[0.7])",
+                                                       "'vrai' if sum('watson' in r.lower() for r in replies_13[0.7]) >= 7 else 'faux'",
+                                                       'label="réponses qui nomment Watson à T = 0,7, sur 10"')})),
+              ("md", DECODING_MD), ("code", C.DECODING_WIDGET),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? À quelle température "
                      "écrirais-tu un résumé, une extraction de date, un slogan ? Le modèle « sait »-il que le médecin "
                      "s'appelle Watson ? Compare ce que disent la réponse gloutonne et les tirages à 0,7, et dis ce que "
@@ -277,7 +302,14 @@ La cellule d'expérience n'affiche rien tant que tes prédictions ne sont pas é
                  f'{P19["hybrid_best"]}'),
        record=RECORD_19,
        after=[("code", guarded(C.EXPERIMENT_19, ["bm25_half_19", "dense_half_19", "hybrid_best_19"],
-                               "⏳ Ex B4.19 : écris d'abord tes trois prédictions dans la cellule précédente.")),
+                               "⏳ Ex B4.19 : écris d'abord tes trois prédictions dans la cellule précédente.",
+                               measured={"bm25_half_19": ('found_19["BM25"]', '"vrai" if found_19["BM25"] >= 5 else "faux"',
+                                                          'label="questions retrouvées par BM25 dans ses 5 premiers, sur 10"'),
+                                         "dense_half_19": ('found_19["dense (MiniLM)"]', '"vrai" if found_19["dense (MiniLM)"] >= 5 else "faux"',
+                                                           'label="questions retrouvées par la recherche dense, sur 10"'),
+                                         "hybrid_best_19": ('found_19["hybride (RRF)"]',
+                                                            '"vrai" if found_19["hybride (RRF)"] >= max(found_19["BM25"], found_19["dense (MiniLM)"]) else "faux"',
+                                                            'label="questions retrouvées par l\'hybride, sur 10"')})),
               ("md", "Dans tes notes : pour chaque prédiction ratée, qu'est-ce qui t'a trompé ? Regarde une question que "
                      "la recherche dense rate : à quel rang est son chunk, et que contient le premier chunk trouvé à sa "
                      "place ? Pourquoi un modèle d'embedding entraîné sur des phrases modernes peut-il ne pas "
@@ -301,7 +333,7 @@ La cellule de vérification construit ton index des chunks de référence avec M
 
 Dans tes notes : sur Holmes, quelle méthode préfères-tu, et sur quel groupe de questions la différence se joue-t-elle ? Le recall@1 et le recall@5 classent-ils les méthodes dans le même ordre ? Sur Verne, que gagne un modèle multilingue, et pourquoi MiniLM, entraîné sur de l'anglais, s'en sort-il si mal ? Avec 10 ou 30 questions, quel écart de recall@5 jugerais-tu significatif (fiche §204.5) ?""",
        given=C.GIVEN_20, todo=C.TODO_20, check=C.CHECK_20, solution=C.SOLUTION_20 + "\n\n\n" + C.CHECK_20,
-       after=[("code", C.EXPERIMENT_20)]),
+       after=[("code", C.EXPERIMENT_20), ("md", CHUNKING_MD), ("code", C.CHUNKING_WIDGET)]),
 
     Ex("B4.21", "📦", 3, 60, "Un RAG complet sur Holmes : récupération hybride, prompt avec citations, réponse d'un petit "
                             "modèle",

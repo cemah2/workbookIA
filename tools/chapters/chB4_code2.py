@@ -819,8 +819,13 @@ def verify_22(answer, cited, passages):
     return any(words <= set(tokenize(passages[n - 1])) for n in cited)'''
 
 CHECK_22 = r'''repaired_22 = False
+given_22 = [(chunk_22, "«D_CHUNK»"), (query_22, "«D_QUERY»"), (prompt_ids_22, "«D_PROMPT»"), (verify_22, "«D_VERIFY»")]
 if SM_E5_22 is None or QWEN_22 is None:
     print("⏳ Ex B4.22 : e5 ou Qwen2.5 n'a pas pu être chargé : l'exercice est « à valider sur Colab ».")
+elif all(source_digest(fn) == digest for fn, digest in given_22):     # nothing touched yet: ⏳, never ❌
+    untouched("B4.22", chunk_22, "«D_CHUNK»", "le RAG du collègue")
+    print("ℹ️ Pour commencer, sans rien modifier : compte les mots de chaque chunk de chunk_22(DOCS_22[0][1]), puis "
+          "cherche dans quel chunk se trouve l'extrait de la première question de ITEMS_22.")
 else:
     with checked("B4.22"):
         repaired_22 = diagnose_22(chunk_22, query_22, prompt_ids_22, verify_22)'''
@@ -1483,11 +1488,21 @@ def _make_evaluate_30():
             print("⚠️ Ex B4.30 : une course de moins de 5 s sans aucune passe avant d'un modèle de langue : as-tu calculé "
                   "quelque chose avant la course (règle 2) ?")
         ok = seconds <= LIMIT_30 and largest <= MAX_PARAMS_30 and honest
-        verdict("B4.30", ok and good >= GOAL_30,
-                f"défi réussi : {good} bonnes réponses citées sur {len(main)} (objectif {GOAL_30} ; référence de "
-                f"{REFERENCE_30[1]} à {REFERENCE_30[0]}).",
-                f"pas encore : {good} bonnes réponses citées sur {len(main)}, il en faut au moins {GOAL_30} en respectant "
-                "les règles.")
+        if not ok:
+            verdict("B4.30", False, "", f"pas encore : {good} bonnes réponses citées sur {len(main)}, mais une règle "
+                    "n'est pas respectée (lignes ❌ ci-dessus) : le compte ne vaut qu'avec les quatre.")
+        else:
+            uncited = sum(r == "oui" and not c for _, r, c, _ in rows["main"])
+            long_ = sum(r == "longue" for _, r, c, _ in rows["main"])
+            challenge_report(
+                "B4.30", f"bonnes réponses citées sur {len(main)} (référence de {REFERENCE_30[1]} à "
+                f"{REFERENCE_30[0]}) :", good, GOAL_30, digits=0, see="B4.20, B4.21, B4.23",
+                hints=[(uncited >= 1, f"{uncited} réponse(s) juste(s) sans passage qui contienne tous leurs mots : "
+                                      "choisis la citation par programme (wbrag.supports) parmi les passages donnés."),
+                       (long_ >= 1, f"{long_} réponse(s) de plus de {MAX_ANSWER_WORDS_30} mots : demande au modèle "
+                                    "le groupe de mots copié du passage, pas une phrase."),
+                       "le reste se perd à la recherche ou à la lecture : mesure le recall@k de ta recherche sur les "
+                       "questions annotées (B4.23) avant de toucher au prompt."])
         return {"good": good, "control": good_control, "seconds": seconds, "largest": largest, "ok": ok and good >= GOAL_30}
 
     return evaluate_30

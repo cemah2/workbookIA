@@ -6,7 +6,7 @@
     python tools/build_answers.py
     python tools/run_all_notebooks.py chapitres/b4_llm/03_notebook.ipynb
 
-Part 0 checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3 and of the ✏️ paper exercises
+Part 0 (at the end of the notebook, level-4 titles) checks the short answers of the quizzes Q1 to Q12, of the recalls R1 to R3 and of the ✏️ paper exercises
 B4.1 to B4.5 (02_exercices.md). The derivation ∂ B4.6, the estimate 🧮 B4.7, the reflection (🗣️ B4.8, ⚖️ B4.9 and
 B4.10, 📄 B4.11) and the interview are corrected with 05_solutions.md. The answers are computed by hand formulas in
 the context cell of the solutions notebook, then checked against the reference library (mylearn.retrieval,
@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from chapter_kit import (Paper, badge, check_unique_keys, md, paper_cells, part_cells,  # noqa: E402
-                         setup_cell, write_notebook)
+                         setup_cell, v5_cells, write_notebook)
 
 CHAPTER = "B4"
 FOLDER = "chapitres/b4_llm"
@@ -587,6 +587,8 @@ for _p in PAPER:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
 PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B4.1 à B4.5)\n\n"
+               "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
+               "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
                "copie de `06_mes_reponses.md`. Reporte ensuite chaque réponse courte ici : **la valeur** que tu as "
                "trouvée, pas l'expression Python, sinon tu ne vérifies rien. Un nombre : `42` ou `0.3` (en Python, "
@@ -618,14 +620,16 @@ def part_cells_b4(part, kind: str) -> list:
 
 def header_cells(kind: str) -> list:
     rel = f"{FOLDER}/{'03_notebook' if kind == 'exercise' else '05_solutions'}.ipynb"
-    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|",
-            "| 0 | B4.Q1 à B4.Q12, B4.R1 à B4.R3, B4.1 à B4.5 | vérifier tes réponses courtes | 🧠 🔁 ✏️ | ★ à ★★ | |"]
+    rows = ["| Partie | ID | Titre | Type | ★ | ⏱️ |", "|---|---|---|---|---|---|"]
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
+    rows.append("| 0 (en fin de notebook) | B4.Q1 à B4.Q12, B4.R1 à B4.R3, B4.1 à B4.5 | vérifier tes réponses courtes "
+                "| 🧠 🔁 ✏️ | ★ à ★★ | |")
     if kind == "exercise":
         title = "# B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA — notebook d'exercices"
-        how = ("La partie 0 vérifie tes réponses courtes aux quiz, aux rappels et aux exercices papier. Chaque "
+        how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "
+               "papier ; les manipulations 🎛️ (après B4.13 et après B4.20) se regardent sans rien écrire. Chaque "
                "exercice de code : un énoncé, une cellule à compléter (les `...` et les `raise "
                "NotImplementedError`), puis une cellule de vérification (`wb.check`, ou des tests). « Tout "
                "exécuter » (*Run all*) va jusqu'au bout même si rien n'est rempli : ce qui n'est pas fait affiche "
@@ -673,23 +677,35 @@ def footer_cells(kind: str) -> list:
                "4. Sais-tu compter les paramètres de LoRA et dériver les gradients de $\\mathbf{A}$ et $\\mathbf{B}$ ?\n\n"
                "**Pour aller plus loin** : le cours LLM de Hugging Face (chat templates, fine-tuning supervisé, "
                "LoRA, évaluation), l'article de LoRA et celui du RAG, l'OWASP Top 10 des applications LLM, tous "
-               "cités dans la fiche. La suite : le bonus B5, les modèles génératifs d'images.")]
+               "cités dans la fiche. La suite, dans l'ordre conseillé : le ch. 25 (autoencodeurs), première étape de la piste "
+               "générative d'images ; B8 reprendra les modèles instruct de ce chapitre pour l'alignement (RLHF, DPO).")]
+
+
+def part0_cells(kind: str) -> list:
+    """Part 0, at the end of the notebook: the short answers, with level-4 titles (the table of contents of Colab)."""
+    intro = PAPER_INTRO.replace("{N_SUBS}", str(sum(len(p.subs) for p in PAPER)))
+    cells = paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, intro)
+    for cell in cells:
+        source = "".join(cell["source"])
+        if cell["cell_type"] == "markdown" and source.startswith(("**Ex B4.", "**B4.")) and source.endswith("**"):
+            cell["source"] = "#### " + source[2:-2]
+    return cells
 
 
 def build(kind: str) -> list:
     cells = header_cells(kind)
     cells.append(setup_cell(kind, chapter=CHAPTER) if kind == "exercise" else setup_cell(kind))
     cells += objectives_cell()
-    cells += paper_cells(kind, PAPER, PAPER_CONTEXT + LIBRARY_CHECKS, PAPER_INTRO)
     for part in PARTS:
         cells += part_cells_b4(part, kind)
+    cells += part0_cells(kind)
     cells += footer_cells(kind)
     return cells
 
 
 def main() -> int:
-    write_notebook(f"{FOLDER}/03_notebook.ipynb", build("exercise"))
-    write_notebook(f"{FOLDER}/05_solutions.ipynb", build("solution"))
+    write_notebook(f"{FOLDER}/03_notebook.ipynb", v5_cells(build("exercise"), "exercise"))   # long checks folded
+    write_notebook(f"{FOLDER}/05_solutions.ipynb", v5_cells(build("solution"), "solution"))
     n_checks = sum(len(p.subs) for p in PAPER)
     n_ex = sum(len(part.exercises) for part in PARTS)
     print(f"✅ {FOLDER}/03_notebook.ipynb and 05_solutions.ipynb written ({len(PAPER)} paper exercises, "

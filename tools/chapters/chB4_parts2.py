@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from chapter_kit import Ex, Part
+from chapter_kit import Ex, Part, source_digest_of
 
 import chB4_code2 as C2
 
@@ -104,6 +104,12 @@ RECORD_25 = (
     f'wb.record("B4.25a", {B25["trainable"]}, mistakes={_mistakes({"les couches qui ne sont pas adaptées comptent : as-tu gelé tout le modèle avant de poser les branches ?": B25["all"], "seule A compte ici : B est aussi un paramètre entraînable": B25["a_only"], "seule B compte ici : A est aussi un paramètre entraînable": B25["b_only"], "les couches adaptées elles-mêmes comptent : dans LoRALinear, le poids et le biais de la couche de base doivent rester gelés": B25.get("base_trainable", 6032)})}, '
     'fractional="un nombre de paramètres est un entier")')
 
+# the 🐛 answers ⏳ while none of the four functions is touched (untouched, V4): their sha256 as the notebook gives them
+CHECK_22 = C2.CHECK_22
+for _name, _key in (("chunk_22", "«D_CHUNK»"), ("query_22", "«D_QUERY»"), ("prompt_ids_22", "«D_PROMPT»"),
+                    ("verify_22", "«D_VERIFY»")):
+    CHECK_22 = CHECK_22.replace(_key, source_digest_of(C2.TODO_22, _name))
+
 # ---------------------------------------------------------------------------------------------------------------------
 EX_22 = Ex("B4.22", "🐛", 2, 30, "Le RAG qui répond à côté : quatre défauts de découpage, d'encodage et de contexte",
            "trouver et corriger, par des diagnostics enchaînés, quatre défauts d'un RAG qui ne plantent pas.",
@@ -116,7 +122,7 @@ La cellule suivante donne `DOCS_22`, `ITEMS_22` (les 10 questions annotées de c
 **Répare la cellule de code sur place** (mêmes noms, mêmes signatures, mêmes retours), relance-la, puis relance la vérification, jusqu'aux quatre ✅. La cellule d'après fait alors tourner le RAG réparé sur les 6 questions (environ 15 s d'embeddings e5 la première fois, et 6 générations de Qwen2.5) et affiche, pour chacune, si le passage pertinent est parmi les 4, si la réponse est juste et si sa citation est vérifiée.
 
 Dans tes notes : pour chaque défaut, le symptôme que tu aurais vu sans les diagnostics, sur les réponses seules ; lequel serait passé inaperçu le plus longtemps, et pourquoi ? Pourquoi un tokenizer qui tronque ne lève-t-il pas d'erreur ? Que coûte la troncature quand on la remplace par un prompt complet (tokens, latence) ?""",
-           given=C2.GIVEN_22, todo=C2.TODO_22, check=C2.CHECK_22, solution=C2.SOLUTION_22 + "\n\n\n" + C2.CHECK_22,
+           given=C2.GIVEN_22, todo=C2.TODO_22, check=CHECK_22, solution=C2.SOLUTION_22 + "\n\n\n" + CHECK_22,
            after=[("code", C2.EXPERIMENT_22)])
 
 EX_23 = Ex("B4.23", "📈", 2, 20, "Évaluer le RAG : recall@k, exactitude des réponses, « je ne sais pas » et analyse des échecs",
