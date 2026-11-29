@@ -34,21 +34,23 @@ Les sections ci-dessous sont rangées dans l'ordre historique (celui du livre). 
 | 1 à 31 | 0A → CP5 (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
 | 32 | 29 · Datasets et préparation du projet final | 9,2 h | 498 h | 7,2 h | 293 h |
 | 33 | B1 · Transfer learning et modèles pré-entraînés | 18 h | 516 h | 10 h | 303 h |
-| 34 | B7 · Du notebook à la production | 17 h | 533 h | 9,5 h | 313 h |
+| 34 | B7 · Du notebook à la production | 17 h | 534 h | 9,5 h | 313 h |
 | 35 | B2 · Tokenisation et embeddings | 17 h | 551 h | 9,0 h | 322 h |
-| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 332 h |
-| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 592 h | 13 h | 345 h |
+| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 333 h |
+| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 593 h | 13 h | 345 h |
 | 38 | 25 · Autoencodeurs et VAE | 23 h | 616 h | 11 h | 356 h |
 | 39 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h | 632 h | 6,4 h | 363 h |
-| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 373 h |
+| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 374 h |
 | 41 | 26 · Apprentissage par renforcement | 24 h | 676 h | 12 h | 385 h |
 | 42 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 696 h | 6,5 h | 392 h |
 | 43 | 28 · Applications créatives — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
-| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 408 h |
+| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 409 h |
 | 45 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 736 h | 14 h | 422 h |
 | 46 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 777 h | 41 h | 463 h |
 
-Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (360ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (332ᵉ du rapide), contre la 639ᵉ (371ᵉ) dans l'ordre historique.
+Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (361ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (333ᵉ du rapide), contre la 640ᵉ (371ᵉ) dans l'ordre historique.
+
+Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du parcours et les flashcards ; pour un checkpoint, la révision, la synthèse, l'examen et le mini-projet) ; les lignes repliées des parcours, plus bas, ne comptent que les exercices.
 
 <!-- wb:end ordre2026 -->
 
@@ -631,12 +633,12 @@ Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322�
 
 - [ ] CP2.1 🧠 Vrai ou faux justifiés : huit affirmations sur la partie II ★ 10 min
 - [ ] CP2.2 ✏️ Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote ★ 5 min
-- [ ] CP2.3 ✏️ Une itération de k-means et l'inertie obtenue ★★ 15 min
+- [ ] CP2.3 ✏️ Une itération de k-means et l'inertie obtenue ★★ 16 min
 - [ ] CP2.4 ✏️ Densité d'échantillons et écorce en dimension d ★ 6 min
 - [ ] CP2.5 ✏️ Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites ★ 8 min
-- [ ] CP2.6 ∂ Ridge en dimension 1 : dériver w* et interpréter λ ★★ 15 min
+- [ ] CP2.6 ∂ Ridge en dimension 1 : dériver w* et interpréter λ ★★ 18 min
 - [ ] CP2.7 📈 Diagnostiquer trois paires de courbes d'apprentissage ★ 6 min
-- [ ] CP2.8 ✏️ Perceptron : une epoch sur NAND, puis pourquoi pas XOR ★★ 15 min
+- [ ] CP2.8 ✏️ Perceptron : une epoch sur NAND, puis pourquoi pas XOR ★★ 14 min
 - [ ] CP2.9 ✏️ Bandits et induction : regret, exploration, échantillon biaisé ★ 5 min
 - [ ] CP2.10 🐛 La fuite cachée d'une validation croisée ★ 9 min
 - [ ] CP2.11 🔨 Coder epsilon_greedy_action et une moyenne incrémentale ★ 9 min
@@ -816,8 +818,8 @@ Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322�
 - [ ] CP3.1 🔮 Prédire la sortie de six extraits scikit-learn (formes, scores, avertissements) ★ 7 min
 - [ ] CP3.2 ✏️ Standardiser et encoder un mini-tableau, puis transformer une ligne de test ★ 7 min
 - [ ] CP3.3 ✏️ Gini et meilleur seuil sur six points ★ 7 min
-- [ ] CP3.4 ✏️ kNN à la main avant et après standardisation ★★ 7 min
-- [ ] CP3.5 ✏️ Une itération d'AdaBoost et une de gradient boosting ★★ 10 min
+- [ ] CP3.4 ✏️ kNN à la main avant et après standardisation ★★ 9 min
+- [ ] CP3.5 ✏️ Une itération d'AdaBoost et une de gradient boosting ★★ 13 min
 - [ ] CP3.6 🐛 Trouver trois fuites dans un script d'entraînement ★★ 12 min
 - [ ] CP3.7 🔨 Coder le seuil de décision de coût minimal et le comparer au seuil théorique ★★ 14 min
 - [ ] CP3.8 📈 Lire une courbe de validation (max_depth) et une courbe de boosting ★ 6 min
@@ -1017,7 +1019,7 @@ Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322�
 ## CP4 — Checkpoint IV — Réseaux de neurones ⏱️ 11 h 30
 
 - [ ] CP4.1 🧠 Questions flash : formes, nombres de paramètres, valeurs d'activations ★ 7 min
-- [ ] CP4.2 ✏️ Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU ★★ 16 min
+- [ ] CP4.2 ✏️ Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU ★★ 19 min
 - [ ] CP4.3 ✏️ Deux pas de momentum, deux pas d'Adam, et le weight decay d'AdamW ★★ 10 min
 - [ ] CP4.4 ✏️ Dropout et batchnorm : mode entraînement contre mode évaluation ★ 8 min
 - [ ] CP4.5 ∂ Pourquoi le gradient s'évanouit à travers des sigmoïdes empilées ★★ 7 min
@@ -1029,8 +1031,8 @@ Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322�
 - [ ] CP4.11 ⚖️ Refus de crédit par un réseau : quelle explication fournir ? ★ 4 min
 - [ ] CP4.12 ✏️ Retour sur les parties I à III : cross-entropy, régularisation L2, standardisation sans fuite ★ 10 min
 - [ ] CP4.13 🔮 Prédire ce que font cinq extraits PyTorch ★ 6 min
-- [ ] CP4.14 🗣️ Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro ★ 4 min
-- [ ] CP4.15 📈 Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche ★ 5 min
+- [ ] CP4.14 🗣️ Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro ★ 3 min
+- [ ] CP4.15 📈 Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche ★ 4 min
 - [ ] Mini-projet MP4 — Un mini-framework de deep learning en NumPy, validé contre PyTorch (≈ 8 h)
 <!-- wb:end CP4 -->
 

@@ -48,7 +48,7 @@
 | [9](#ch-9) | Overfitting et underfitting | V1 ch. 9 | 50 | 15 h | 2 | `linear` |
 | [10](#ch-10) | Neurones | V1 ch. 10 | 41 | 12 h | 1 | `perceptron` |
 | [11](#ch-11) | Apprentissage et raisonnement | V1 ch. 11 | 46 | 13 h | 1 | `bandit` |
-| [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 13 h |  | — |
+| [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 14 h |  | — |
 | [12](#ch-12) | Préparation des données | V1 ch. 12 | 53 | 18 h | 2 | `preprocessing` |
 | [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 24 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
 | [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 18 h | 2 | `ensemble` |
@@ -59,7 +59,7 @@
 | [18](#ch-18) | Rétropropagation | V1 ch. 18 | 50 | 19 h | 2 | `nn/backward`, `autograd_mini` |
 | [19](#ch-19) | Optimiseurs | V1 ch. 19 | 48 | 16 h | 2 | `optim` |
 | [20](#ch-20) | Deep learning et premiers pas en PyTorch | V2 ch. 20 | 52 | 20 h | 2 | `nn/regularization` |
-| [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 15 | 11 h |  | — |
+| [CP4](#ch-cp4) | Checkpoint IV — Réseaux de neurones | — | 15 | 12 h |  | — |
 | [21](#ch-21) | Réseaux convolutifs (CNN) | V2 ch. 21 | 52 | 20 h | 2 | `conv` |
 | [22](#ch-22) | Réseaux récurrents (RNN, LSTM, GRU) | V2 ch. 22 | 49 | 18 h | 2 | `rnn`, `sequences` |
 | [23](#ch-23) | PyTorch en pratique 1 : du dataset au modèle sauvegardé | V2 ch. 23 | 50 | 16 h | 2 | — |
@@ -295,7 +295,7 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 18–19 | 1 févr. 2027 → 14 févr. 2027 | 9 · Overfitting et underfitting | 15 h |
 | 19–20 | 8 févr. 2027 → 21 févr. 2027 | 10 · Neurones | 12 h |
 | 20–21 | 15 févr. 2027 → 28 févr. 2027 | 11 · Apprentissage et raisonnement | 13 h |
-| 21–23 | 22 févr. 2027 → 14 mars 2027 | CP2 · Checkpoint II — Concepts | 13 h |
+| 21–23 | 22 févr. 2027 → 14 mars 2027 | CP2 · Checkpoint II — Concepts | 14 h |
 | 23–25 | 8 mars 2027 → 28 mars 2027 | 12 · Préparation des données | 18 h |
 | 25–27 | 22 mars 2027 → 11 avr. 2027 | 13 · Classifieurs | 24 h |
 | 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 18 h |
@@ -306,7 +306,7 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 34–36 | 24 mai 2027 → 13 juin 2027 | 18 · Rétropropagation | 19 h |
 | 36–37 | 7 juin 2027 → 20 juin 2027 | 19 · Optimiseurs | 16 h |
 | 37–39 | 14 juin 2027 → 4 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 20 h |
-| 39–41 | 28 juin 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 11 h |
+| 39–41 | 28 juin 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 12 h |
 | 41–43 | 12 juil. 2027 → 1 août 2027 | 21 · Réseaux convolutifs (CNN) | 20 h |
 | 43–44 | 26 juil. 2027 → 8 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 18 h |
 | 44–46 | 2 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
@@ -2048,7 +2048,7 @@ Chapitre conceptuel (logique, philosophie des sciences, behaviorisme) : composit
 
 ### CP2 — Checkpoint II — Concepts
 
-**Dossier** : `checkpoints/partie_2/` · chapitres : 7, 8, 9, 10, 11 · examen blanc 117 min sur 20 points · temps total 13 h 30
+**Dossier** : `checkpoints/partie_2/` · chapitres : 7, 8, 9, 10, 11 · examen blanc 120 min sur 20 points · temps total 13 h 30
 
 **Objectifs**
 
@@ -2065,12 +2065,12 @@ Chapitre conceptuel (logique, philosophie des sciences, behaviorisme) : composit
 |---|---|---|---|---|---|---|---|
 | CP2.1 | 🧠 | Vrai ou faux justifiés : huit affirmations sur la partie II | ★ | 10 | 2,5 | 7, 8, 9, 10, 11 | RMC |
 | CP2.2 | ✏️ | Un-contre-tous, un-contre-un : compter les modèles et dépouiller un vote | ★ | 5 | 1 | 7 | RMC |
-| CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | ★★ | 15 | 2 | 7 | RMC |
+| CP2.3 | ✏️ | Une itération de k-means et l'inertie obtenue | ★★ | 16 | 2 | 7 | RMC |
 | CP2.4 | ✏️ | Densité d'échantillons et écorce en dimension d | ★ | 6 | 1 | 7 | RMC |
 | CP2.5 | ✏️ | Plan d'évaluation : tailles des jeux, nombre d'entraînements, fuites | ★ | 8 | 1,5 | 8 | RMC |
-| CP2.6 | ∂ | Ridge en dimension 1 : dériver w* et interpréter λ | ★★ | 15 | 2 | 9 | RMC |
+| CP2.6 | ∂ | Ridge en dimension 1 : dériver w* et interpréter λ | ★★ | 18 | 2 | 9 | RMC |
 | CP2.7 | 📈 | Diagnostiquer trois paires de courbes d'apprentissage | ★ | 6 | 1,5 | 9 | RMC |
-| CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | ★★ | 15 | 2 | 10 | RMC |
+| CP2.8 | ✏️ | Perceptron : une epoch sur NAND, puis pourquoi pas XOR | ★★ | 14 | 2 | 10 | RMC |
 | CP2.9 | ✏️ | Bandits et induction : regret, exploration, échantillon biaisé | ★ | 5 | 1 | 11 | RMC |
 | CP2.10 | 🐛 | La fuite cachée d'une validation croisée | ★ | 9 | 1,5 | 8, 9 | RMC |
 | CP2.11 | 🔨 | Coder epsilon_greedy_action et une moyenne incrémentale | ★ | 9 | 1 | 11 | RMC |
@@ -2099,7 +2099,7 @@ Grille : Protocole sans fuite : test gelé et ouvert une seule fois, prétraitem
 
 Extensions : Validation croisée spatiale (folds par blocs géographiques) : le score sur des quartiers jamais vus, et le nombre de zones qu'elle choisit · Remplacer k-means par HDBSCAN pour les zones géographiques et comparer · Explorer la double descente avec des features aléatoires sur ce dataset · Choisir α comme un bandit (ucb_action de bandit.py) ou par successive halving, et comparer le coût à une grille · Aperçu du ch. 14 : comparer au HistGradientBoostingRegressor de scikit-learn · Carte interactive des résidus (folium ou plotly)
 
-*Examen blanc de 117 minutes (2 h au plus), noté sur 20 : ch. 7 = 4 pts (CP2.2-2.4), ch. 8 = 1,5 pt (CP2.5) + moitié de CP2.10 et CP2.12, ch. 9 = 3,5 pts (CP2.6-2.7) + moitié de CP2.10 et CP2.12, ch. 10 = 2 pts (CP2.8), ch. 11 = 2 pts (CP2.9, CP2.11), transversal 2,5 pts (CP2.1) ; 10 % (2 pts, CP2.13) sur la partie I. Types : 🧠, ✏️, ∂, 📈, 🐛, 🔨, 💼. Les questions de code (CP2.10, CP2.11) se font dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen, et le barème du corrigé fait la note. Mini-projet MP2 (≈ 10 h) après l'examen. Examen, synthèse et mini-projet font partie des quatre parcours.*
+*Examen blanc de 120 minutes (2 h au plus), noté sur 20 : ch. 7 = 4 pts (CP2.2-2.4), ch. 8 = 1,5 pt (CP2.5) + moitié de CP2.10 et CP2.12, ch. 9 = 3,5 pts (CP2.6-2.7) + moitié de CP2.10 et CP2.12, ch. 10 = 2 pts (CP2.8), ch. 11 = 2 pts (CP2.9, CP2.11), transversal 2,5 pts (CP2.1) ; 10 % (2 pts, CP2.13) sur la partie I. Types : 🧠, ✏️, ∂, 📈, 🐛, 🔨, 💼. Les questions de code (CP2.10, CP2.11) se font dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen, et le barème du corrigé fait la note. Mini-projet MP2 (≈ 10 h) après l'examen. Examen, synthèse et mini-projet font partie des quatre parcours.*
 
 ## Partie III · ML classique
 
@@ -2720,7 +2720,7 @@ Composition : 📦 = 13 (> 10, justifié : 12 au premier jet, 13 après la relec
 
 ### CP3 — Checkpoint III — ML classique
 
-**Dossier** : `checkpoints/partie_3/` · chapitres : 12, 13, 14, 15 · examen blanc 111 min sur 20 points · temps total 11 h 30
+**Dossier** : `checkpoints/partie_3/` · chapitres : 12, 13, 14, 15 · examen blanc 116 min sur 20 points · temps total 11 h 30
 
 **Objectifs**
 
@@ -2738,8 +2738,8 @@ Composition : 📦 = 13 (> 10, justifié : 12 au premier jet, 13 après la relec
 | CP3.1 | 🔮 | Prédire la sortie de six extraits scikit-learn (formes, scores, avertissements) | ★ | 7 | 1 | 12, 13, 14, 15 | RMC |
 | CP3.2 | ✏️ | Standardiser et encoder un mini-tableau, puis transformer une ligne de test | ★ | 7 | 1,5 | 12 | RMC |
 | CP3.3 | ✏️ | Gini et meilleur seuil sur six points | ★ | 7 | 1,5 | 13 | RMC |
-| CP3.4 | ✏️ | kNN à la main avant et après standardisation | ★★ | 7 | 1,5 | 12, 13 | RMC |
-| CP3.5 | ✏️ | Une itération d'AdaBoost et une de gradient boosting | ★★ | 10 | 2 | 14 | RMC |
+| CP3.4 | ✏️ | kNN à la main avant et après standardisation | ★★ | 9 | 1,5 | 12, 13 | RMC |
+| CP3.5 | ✏️ | Une itération d'AdaBoost et une de gradient boosting | ★★ | 13 | 2 | 14 | RMC |
 | CP3.6 | 🐛 | Trouver trois fuites dans un script d'entraînement | ★★ | 12 | 2 | 12, 15 | RMC |
 | CP3.7 | 🔨 | Coder le seuil de décision de coût minimal et le comparer au seuil théorique | ★★ | 14 | 2 | 15 | RMC |
 | CP3.8 | 📈 | Lire une courbe de validation (max_depth) et une courbe de boosting | ★ | 6 | 1 | 13, 14 | RMC |
@@ -2773,7 +2773,7 @@ Grille : pipeline unique sans fuite, vérifié par un test (4) · baseline et co
 
 Extensions : CatBoost et ses catégories natives (installation hors environnement figé) · calibration des probabilités (CalibratedClassifierCV) et imputation par tirage · explications SHAP des prédictions (B6) · données ACS récentes avec folktables (tâche ACSIncome) pour remplacer Adult · API de prédiction minimale qui charge model.joblib (B7)
 
-*Examen blanc de 111 minutes (2 h au plus), noté sur 20 : 14 questions de 10 types (🧠, ✏️, ∂, 🔮, 🔨, 🐛, 📈, 🧮, 🗣️, 💼) ; ≈ ch. 12 : 3,9 pts, ch. 13 : 4,4, ch. 14 : 4,6, ch. 15 : 5,1 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I et II (CP3.11 : precision, recall et F1, ch. 3 ; validation croisée stratifiée, ch. 8). Les deux questions de code (🐛 CP3.6, 🔨 CP3.7) se font dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen, et le barème du corrigé fait la note. Mini-projet MP3 après l'examen. Examen, synthèse et mini-projet font partie des quatre parcours.*
+*Examen blanc de 116 minutes (2 h au plus), noté sur 20 : 14 questions de 10 types (🧠, ✏️, ∂, 🔮, 🔨, 🐛, 📈, 🧮, 🗣️, 💼) ; ≈ ch. 12 : 3,9 pts, ch. 13 : 4,4, ch. 14 : 4,6, ch. 15 : 5,1 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I et II (CP3.11 : precision, recall et F1, ch. 3 ; validation croisée stratifiée, ch. 8). Les deux questions de code (🐛 CP3.6, 🔨 CP3.7) se font dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen, et le barème du corrigé fait la note. Mini-projet MP3 après l'examen. Examen, synthèse et mini-projet font partie des quatre parcours.*
 
 ## Partie IV · Réseaux
 
@@ -3445,7 +3445,7 @@ Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyT
 
 ### CP4 — Checkpoint IV — Réseaux de neurones
 
-**Dossier** : `checkpoints/partie_4/` · chapitres : 16, 17, 18, 19, 20 · examen blanc 119 min sur 20 points · temps total 11 h 30
+**Dossier** : `checkpoints/partie_4/` · chapitres : 16, 17, 18, 19, 20 · examen blanc 120 min sur 20 points · temps total 11 h 30
 
 **Objectifs**
 
@@ -3462,7 +3462,7 @@ Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyT
 | ID | Type | Titre | ★ | ⏱️ | Points | Couvre | Parcours |
 |---|---|---|---|---|---|---|---|
 | CP4.1 | 🧠 | Questions flash : formes, nombres de paramètres, valeurs d'activations | ★ | 7 | 1,5 | 16, 17, 20 | RMC |
-| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | ★★ | 16 | 2,5 | 16, 17, 18 | RMC |
+| CP4.2 | ✏️ | Passe avant, rétropropagation et un pas de SGD sur un réseau 2-2-1 à ReLU | ★★ | 19 | 2,5 | 16, 17, 18 | RMC |
 | CP4.3 | ✏️ | Deux pas de momentum, deux pas d'Adam, et le weight decay d'AdamW | ★★ | 10 | 2 | 19 | RMC |
 | CP4.4 | ✏️ | Dropout et batchnorm : mode entraînement contre mode évaluation | ★ | 8 | 1,5 | 20 | RMC |
 | CP4.5 | ∂ | Pourquoi le gradient s'évanouit à travers des sigmoïdes empilées | ★★ | 7 | 1 | 17, 18, 20 | RMC |
@@ -3474,8 +3474,8 @@ Chapitre charnière (BIBLE §8) : survey des couches du livre + premiers pas PyT
 | CP4.11 | ⚖️ | Refus de crédit par un réseau : quelle explication fournir ? | ★ | 4 | 0,5 | 20 | RMC |
 | CP4.12 | ✏️ | Retour sur les parties I à III : cross-entropy, régularisation L2, standardisation sans fuite | ★ | 10 | 2 | 6, 9, 12 | RMC |
 | CP4.13 | 🔮 | Prédire ce que font cinq extraits PyTorch | ★ | 6 | 1 | 18, 20 | RMC |
-| CP4.14 | 🗣️ | Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro | ★ | 4 | 0,5 | 16, 17 | RMC |
-| CP4.15 | 📈 | Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche | ★ | 5 | 0,5 | 16, 17, 18, 19 | RMC |
+| CP4.14 | 🗣️ | Expliquer en 5 lignes pourquoi on n'initialise pas les poids à zéro | ★ | 3 | 0,5 | 16, 17 | RMC |
+| CP4.15 | 📈 | Dessiner la courbe de loss d'un scénario, lire un histogramme de gradients par couche | ★ | 4 | 0,5 | 16, 17, 18, 19 | RMC |
 
 **Synthèse** (carte mentale et fiche d'une page) : Du graphe au calcul : DAG, ordre topologique, passe avant matricielle (z = xW + b), comptage des paramètres · Initialisation : symétrie, conservation de la variance, LeCun / Glorot / He · Activations : effondrement linéaire, ReLU et variantes, sigmoïde/tanh et saturation, GELU/SiLU, softmax et logits · Rétropropagation : delta, règle de la chaîne, forme matricielle, losses sur logits, vérification du gradient, autograd · Learning rate : trop grand, trop petit, plateaux, neurones morts · Optimiseurs : batch/SGD/mini-batch, momentum, Nesterov, Adagrad, RMSprop, Adadelta, Adam, AdamW · Plannings et stabilité : décroissance, warmup + cosinus, gradient clipping · Régularisation et normalisation : dropout, batchnorm, layer norm, weight decay, early stopping, résiduel · PyTorch : tenseurs, autograd, nn.Module, Dataset/DataLoader, boucle train/eval, device, state_dict · Survey des couches (conv, pooling, RNN, utilitaires) et explicabilité
 
@@ -3499,7 +3499,7 @@ Grille : Justesse du code : tests d'équivalence avec PyTorch verts pour toutes 
 
 Extensions : Couche Conv2d par im2col (aperçu du ch. 21) et comparaison avec nn.Conv2d · Autograd vectoriel : généraliser la classe Value du ch. 18 à des tableaux NumPy · Connexions résiduelles et layer norm dans minifw, entraînement d'un MLP de 20 couches · Sauvegarde/chargement au format .npz et reprise d'entraînement · Profilage (cProfile) et accélération des passes avant/arrière
 
-*Examen blanc de 119 minutes (2 h au plus), noté sur 20 : 15 questions de 11 types (🧠, ✏️, ∂, 🧮, 🐛, 📈, 🔨, 💼, ⚖️, 🔮, 🗣️) ; ≈ ch. 16 : 2,3 pts, ch. 17 : 2,1, ch. 18 : 4,2, ch. 19 : 3,8, ch. 20 : 5,7 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I à III (CP4.12 : cross-entropy du ch. 6, régularisation L2 du ch. 9, standardisation sans fuite du ch. 12, sur Penguins). La question de code (🔨 CP4.9 : une epoch d'AdamW avec clipping en NumPy, sur Fashion-MNIST) se fait dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen (53 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; sous 12/20, la remédiation du corrigé fait refaire les 🔨 des ch. 18 et 19 et le 📦 20.23 avant le mini-projet. Mini-projet MP4 après l'examen (≈ 8 h). Examen, synthèse et mini-projet font partie des quatre parcours.*
+*Examen blanc de 120 minutes (2 h au plus), noté sur 20 : 15 questions de 11 types (🧠, ✏️, ∂, 🧮, 🐛, 📈, 🔨, 💼, ⚖️, 🔮, 🗣️) ; ≈ ch. 16 : 2,3 pts, ch. 17 : 2,1, ch. 18 : 4,2, ch. 19 : 3,8, ch. 20 : 5,7 (questions partagées réparties à parts égales), et 2 pts, soit 10 %, sur les parties I à III (CP4.12 : cross-entropy du ch. 6, régularisation L2 du ch. 9, standardisation sans fuite du ch. 12, sur Penguins). La question de code (🔨 CP4.9 : une epoch d'AdamW avec clipping en NumPy, sur Fashion-MNIST) se fait dans la partie A du notebook d'examen ; la partie B vérifie les réponses chiffrées après l'examen (53 réponses, avec une piste par erreur fréquente), et le barème du corrigé fait la note ; sous 12/20, la remédiation du corrigé fait refaire les 🔨 des ch. 18 et 19 et le 📦 20.23 avant le mini-projet. Mini-projet MP4 après l'examen (≈ 8 h). Examen, synthèse et mini-projet font partie des quatre parcours.*
 
 ## Partie V · Architectures
 

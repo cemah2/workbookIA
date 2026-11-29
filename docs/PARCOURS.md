@@ -34,21 +34,23 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 | 1 à 31 | 0A → CP5 (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
 | 32 | 29 · Datasets et préparation du projet final | 9,2 h | 498 h | 7,2 h | 293 h |
 | 33 | B1 · Transfer learning et modèles pré-entraînés | 18 h | 516 h | 10 h | 303 h |
-| 34 | B7 · Du notebook à la production | 17 h | 533 h | 9,5 h | 313 h |
+| 34 | B7 · Du notebook à la production | 17 h | 534 h | 9,5 h | 313 h |
 | 35 | B2 · Tokenisation et embeddings | 17 h | 551 h | 9,0 h | 322 h |
-| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 332 h |
-| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 592 h | 13 h | 345 h |
+| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 333 h |
+| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 593 h | 13 h | 345 h |
 | 38 | 25 · Autoencodeurs et VAE | 23 h | 616 h | 11 h | 356 h |
 | 39 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h | 632 h | 6,4 h | 363 h |
-| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 373 h |
+| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 374 h |
 | 41 | 26 · Apprentissage par renforcement | 24 h | 676 h | 12 h | 385 h |
 | 42 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 696 h | 6,5 h | 392 h |
 | 43 | 28 · Applications créatives — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
-| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 408 h |
+| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 409 h |
 | 45 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 736 h | 14 h | 422 h |
 | 46 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 777 h | 41 h | 463 h |
 
-Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (360ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (332ᵉ du rapide), contre la 639ᵉ (371ᵉ) dans l'ordre historique.
+Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (361ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (333ᵉ du rapide), contre la 640ᵉ (371ᵉ) dans l'ordre historique.
+
+Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du parcours et les flashcards ; pour un checkpoint, la révision, la synthèse, l'examen et le mini-projet) ; les lignes repliées des parcours, plus bas, ne comptent que les exercices.
 
 <a id="complet"></a>
 
@@ -168,7 +170,7 @@ CP1.1–14
 
 </details>
 
-<details><summary><b>CP2</b> Checkpoint II — Concepts (complet) : 13 ex., 1,9 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
+<details><summary><b>CP2</b> Checkpoint II — Concepts (complet) : 13 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
 
 CP2.1–13
 
@@ -514,7 +516,7 @@ Corrigés à lire : 11.6, 11.11, 11.26.
 
 </details>
 
-<details><summary><b>CP2</b> Checkpoint II — Concepts (rapide) : 13 ex., 1,9 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
+<details><summary><b>CP2</b> Checkpoint II — Concepts (rapide) : 13 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
 
 CP2.1–13
 
@@ -874,7 +876,7 @@ CP1.1–14
 
 </details>
 
-<details><summary><b>CP2</b> Checkpoint II — Concepts (maths) : 13 ex., 1,9 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
+<details><summary><b>CP2</b> Checkpoint II — Concepts (maths) : 13 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
 
 CP2.1–13
 
@@ -1242,7 +1244,7 @@ Corrigés à lire : 11.2–4, 11.6, 11.8.
 
 </details>
 
-<details><summary><b>CP2</b> Checkpoint II — Concepts (code) : 13 ex., 1,9 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
+<details><summary><b>CP2</b> Checkpoint II — Concepts (code) : 13 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
 
 CP2.1–13
 

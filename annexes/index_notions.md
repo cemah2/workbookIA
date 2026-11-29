@@ -667,7 +667,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - Datasaurus → voir [quartet d'Anscombe, Datasaurus](#q)
 - *Datasaurus Dozen* → voir [quartet d'Anscombe, Datasaurus](#q)
 - **dataset** (*jeu de données*) — enseignée : [ch. 0A, 100.1.2 · Le workbook : setup, `wb.check`, `wb.attempt`,…][s1] ; [ch. 0B, 101.4.1 · Forme, éléments, transposée ; un dataset est une matrice][s2] ; [ch. 20, 20.9 · PyTorch en pratique][s3] · exercices : 0A.5, 0A.15, 0A.32, 0A.50, 0A.57, 0A.66–67, 0A.Q10, 20.19 · approfondie : ch. 23
-- **dataset card** — enseignée : [ch. 29, 29.4 · Les collections de datasets][s507] · exercices : 29.11, 29.Q7
+- **dataset card** — enseignée : [ch. 29, 29.4 · Les collections de datasets][s507] · exercices : 29.11, 29.Q7, PF.3
 - **Dataset généré à la volée** — enseignée : [ch. 24][s767]
 - **dataset retiré** (*retracted dataset*) — enseignée : [ch. 29, 29.1 · Les datasets publics][s509] · exercices : 15.7, 29.15, 29.Q8
 - *dataset shift* → voir [décalage de distribution](#d)
@@ -1343,7 +1343,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *grid* → voir [grille (d'hypothèses)](#g)
 - *grid search* → voir [recherche en grille](#r)
 - **GridSearchCV** — enseignée : [ch. 15, 15.9.3 · La recherche en grille][s338] · exercices : 13.18, 15.1, 15.8, 15.18, 15.22, 15.24, 15.28, 15.31, 15.Q10, CP3.1 (+ 7) · réutilisée : ch. 24
-- **grille (d'hypothèses)** (*grid*) — enseignée : [ch. 0A, 100.6.6 · `itertools` et `heapq` (aperçu)][s223] ; [ch. 4, Compléments (2) : la limite continue, la loi Beta][s222] · exercices : 0A.46, 4.19, 9.7, 9.26, 15.1, 15.20, 15.E2, 15.Q10, CP3.14, 18.R2 (+ 62) · réutilisée : ch. 19
+- **grille (d'hypothèses)** (*grid*) — enseignée : [ch. 0A, 100.6.6 · `itertools` et `heapq` (aperçu)][s223] ; [ch. 4, Compléments (2) : la limite continue, la loi Beta][s222] · exercices : 0A.46, 4.19, 9.7, 9.26, 15.1, 15.20, 15.E2, 15.Q10, CP3.14, 18.R2 (+ 63) · réutilisée : ch. 19
 - *ground truth* → voir [vérité terrain](#v)
 - *group k-fold* → voir [découpage par groupes](#d)
 - **group norm** (*group normalization*) — enseignée : [ch. B5, Un bloc résiduel conditionné par le pas][s623] · exercices : B5.21, B5.Q6
@@ -1478,7 +1478,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **inférence par batches, en ligne** (*batch inference, online inference*) — enseignée : [ch. B7, 207.7 · Empaqueter et servir : artefact de modèle, inférence par…][s672] · exercices : 0B.32, 2.24, 2.26, 2.32, B7.5–6, B7.10–11, B7.18, PF.11 (+ 31)
 - *inference to the best explanation* → voir [abduction](#a)
 - *influential point* → voir [point influent](#p)
-- **information (de Shannon), surprise** (*self-information, surprisal*) — enseignée : [ch. 6, Information : un mot, deux sens][s236] · exercices : 6.1, 6.11, 6.Q1–Q2, 6.Q5, 13.Q9, 26.Q2–Q3, B4.15, B5.Q4 (+ 44) · approfondie : ch. 13 · réutilisée : ch. 22, B2
+- **information (de Shannon), surprise** (*self-information, surprisal*) — enseignée : [ch. 6, Information : un mot, deux sens][s236] · exercices : 6.1, 6.11, 6.Q1–Q2, 6.Q5, 13.Q9, 26.Q2–Q3, B4.15, B5.Q4 (+ 45) · approfondie : ch. 13 · réutilisée : ch. 22, B2
 - **information de Shannon** — enseignée : [ch. 6, Information : un mot, deux sens][s236]
 - *information gain* → voir [gain (d'un split), gain d'information](#g)
 - **information mutuelle** (*mutual information*) — enseignée : [ch. 12, 12.6 · La sélection de features][s319] · exercices : B2.22, B5.11 · réutilisée : ch. B2
@@ -2595,7 +2595,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *reverse process* → voir [processus inverse](#p)
 - *reverse-mode automatic differentiation* → voir [différentiation automatique en mode inverse](#d)
 - *revision* → voir [révision (d'un dataset)](#r)
-- **révision (d'un dataset)** (*revision*) — enseignée : [ch. 29, 29.8 · Documenter et télécharger][s161] · exercices : 2.7, 29.10, 29.15, B1.11, B1.24, B2.13, B2.28, B4.4, B4.29, PF.2 (+ 2)
+- **révision (d'un dataset)** (*revision*) — enseignée : [ch. 29, 29.8 · Documenter et télécharger][s161] · exercices : 2.7, 29.10, 29.15, B1.11, B1.24, B2.13, B2.28, B4.4, B4.29, PF.2 (+ 3)
 - **revue de code** (*code review*) — enseignée : [ch. B8, Déboguer un agent qui n'apprend pas][s704] · exercices : B8.27
 - *reward* → voir [agent, environnement, action, récompense](#a)
 - *reward hacking* → voir [piratage de la récompense](#p)
