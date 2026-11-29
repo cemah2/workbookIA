@@ -85,7 +85,7 @@ Huit animations des chapitres 7 à 11, à regarder dans l'ordre. Avant de lire l
 
 *Regarde la jauge de patience : elle se vide à chaque record de la validation ; pleine, on s'arrête et l'on revient aux poids du record, pas à ceux de l'arrêt. — [version fixe](../../chapitres/ch09_overfitting/figures/anim_early_stopping.png)*
 
-**9 · Beaucoup de jeux de données : biais et variance**
+**9 · Beaucoup de datasets : biais et variance**
 
 ![Animation : deux panneaux, une forte et une minuscule pénalité sur des polynômes de degré 9 : à chaque image un nouveau jeu de 20 points bruités d'un sinus apparaît en gris et sa courbe ajustée rejoint le faisceau orange ; à la fin, le modèle moyen en bleu face à la courbe idéale en pointillés, avec le biais² et la variance sous chaque panneau](../../chapitres/ch09_overfitting/figures/anim_beaucoup_datasets.gif)
 
@@ -206,5 +206,7 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 4. **15 min** : redessine l'arbre de diagnostic de la section 4, de mémoire ; puis, pour chaque piège de la section 5, retrouve l'exercice où tu l'as rencontré.
 5. **10 min** : le vocabulaire de la section 7, à voix haute.
 6. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 2`, avec les cartes clés des chapitres 7 à 11, dont l'arbre de diagnostic), puis les flashcards en retard.
+
+**Le poster de la partie** : une fois cette révision faite, imprime [le poster de la partie](../../annexes/posters/partie_2.svg) (une page A4 : les formules, cinq schémas clés et tes fonctions `mylearn`, [mode d'emploi](../../annexes/posters/README.md)) et garde-le sous les yeux jusqu'à l'examen blanc.
 
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_2_california_validation/`).

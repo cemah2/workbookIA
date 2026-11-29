@@ -143,7 +143,7 @@ workbookIA/
 │                        06_mes_reponses, flashcards.csv, figures/
 ├── checkpoints/         partie_1 … partie_6 : examen blanc (sujet, notebook, corrigé, copie) et synthèse
 ├── projets/             les six mini-projets (depart/, solution/) et le projet final (cahier des charges, grille, indices, soutenance, exemple/, depart/)
-├── annexes/             glossaire, index des notions, formulaire, cheatsheets, erreurs fréquentes, Keras → PyTorch, Anki, ressources, métiers
+├── annexes/             glossaire, index des notions, formulaire, posters, cheatsheets, erreurs fréquentes, Keras → PyTorch, Anki, ressources, métiers
 ├── src/wb/              utilitaires du workbook : setup, wb.check, datasets, données synthétiques, graphiques…
 ├── templates/mylearn_stubs/   squelettes de mylearn (figés, MANIFEST.json)
 ├── solutions/mylearn_ref/     implémentation de référence de mylearn
@@ -169,6 +169,7 @@ workbookIA/
 | `python tools/repo_stats.py --write` | recompte les chiffres de ce README |
 | `python tools/run_all_notebooks.py` | outil de génération : exécute les notebooks du dépôt (jamais tes copies de `mon_travail/`) et mesure leur durée |
 | `python tools/build_answers.py` | outil de génération : construit `src/wb/answers.json` à partir des notebooks de solutions exécutés |
+| `python tools/build_posters.py` | outil de génération : redessine les posters A4 des parties (`annexes/posters/`) à partir des synthèses et des contrats `mylearn` |
 
 ### 📎 Annexes
 
@@ -177,6 +178,7 @@ workbookIA/
 | [Index des notions](annexes/index_notions.md) | chaque notion, de A à Z : le chapitre et la section de la fiche qui l'enseignent, les exercices qui la pratiquent, les chapitres qui la réutilisent ; renvois depuis l'anglais (généré) |
 | [Glossaire](annexes/glossaire.md) | les termes français ↔ anglais, avec leur définition courte et leur chapitre (BIBLE §5) |
 | [Formulaire](annexes/formulaire.md) | toutes les formules, par chapitre, et les conventions des bibliothèques |
+| [Posters des parties](annexes/posters/README.md) | une page A4 par partie (I à VI) à imprimer avant le checkpoint, après la révision : les formules clés, cinq schémas des fiches, tes fonctions `mylearn` |
 | [Cheatsheets](annexes/cheatsheets/) | NumPy, pandas, scikit-learn, PyTorch, git |
 | [Erreurs fréquentes](annexes/erreurs_frequentes.md) | les messages d'erreur et les bugs classiques, avec leur cause et leur remède |
 | [De Keras 2 à PyTorch](annexes/keras_vers_pytorch.md) | lire du vieux code Keras 2 (livres, tutoriels, dépôts de 2017-2019) : chaque appel, son équivalent PyTorch, ce qu'il est devenu dans Keras 3 et la section de fiche qui l'enseigne (ch. 23, 24) |

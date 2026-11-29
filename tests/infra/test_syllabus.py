@@ -538,6 +538,23 @@ def test_order_2026_warnings_are_the_known_ones(chapters):
     assert sorted(w.split(":")[0] for w in warnings) == ["B4.10"], warnings
 
 
+def test_each_step_of_the_order_2026_links_to_its_line_in_parcours(chapters):
+    """VL V8: the lists of PARCOURS are sorted by part, so the reader who follows the order 2026 jumps from part VI to
+    VII and back; each row of the table links to the chapter's line of the full track (« #complet-29 »), whose anchor
+    exists once; the dashboard, which has no such lines, keeps plain names."""
+    text = syllabus.build_parcours(chapters)
+    split = syllabus.ORDER_2026.index("CP5") + 1
+    for cid in syllabus.ORDER_2026[split:]:
+        if cid not in chapters:
+            continue
+        anchor = syllabus.track_anchor(cid)
+        assert f"](#{anchor}) " in text or f"](#{anchor})|" in text or f"](#{anchor}) —" in text, cid
+        assert text.count(f'<a id="{anchor}"></a>') == 1, cid
+    assert "[0A → CP5](#complet)" in text
+    dashboard = "\n".join(syllabus.render_order_2026(chapters, dashboard=True))
+    assert "](#complet" not in dashboard
+
+
 ORDER_LINE = re.compile(r"^\*\*Dans l'ordre 2026\*\* : (.+)$", re.M)
 CHAPTER_REF = re.compile(r"\bch\. ?(\d+)\b|\b(B\d|CP\d|PF)\b")
 

@@ -87,6 +87,8 @@ ratée si le journal dit ce qui bloque : c'est la question du tuteur de demain.
 - **1 séance d'1 h de révision** : les flashcards en retard, un exercice ★ d'un chapitre précédent refait sans
   regarder, et le paquet Rappels (`export_flashcards.py --due`) si un chapitre s'est terminé.
 - **1 h en pointillé** : les 💼 à voix haute en marchant, la lecture de la fiche suivante dans les transports.
+- **La semaine d'un checkpoint** : une fois la synthèse révisée, imprime le poster de la partie
+  ([`annexes/posters/`](../annexes/posters/README.md)) et garde-le sous les yeux jusqu'à l'examen blanc.
 
 À ce rythme : un chapitre de la partie I en une à deux semaines, le parcours rapide en un an environ, le complet en
 deux. Les en-têtes des fiches donnent des heures ; compte plutôt en **séances** : « ≈ 13 h » = six séances de 2 h.

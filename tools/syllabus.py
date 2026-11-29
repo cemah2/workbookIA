@@ -1430,8 +1430,15 @@ def hour_at(chapters: dict, track: str, order: list[str], cid: str) -> float:
     raise KeyError(cid)
 
 
+def track_anchor(cid: str) -> str:
+    """The anchor of a chapter's line in the full track of PARCOURS (« complet-29 », « complet-b1 »), the target of
+    the table of the order 2026: the lists are sorted by part, so each step of the table links to its line."""
+    return f"complet-{cid.lower()}"
+
+
 def render_order_2026(chapters: dict, dashboard: bool = False) -> list[str]:
-    """The section « Ordre conseillé 2026 » of PARCOURS, and of the dashboard (without the five reasons)."""
+    """The section « Ordre conseillé 2026 » of PARCOURS, and of the dashboard (without the five reasons). In
+    PARCOURS, each step of the table links to the chapter's line in the full track (``track_anchor``)."""
     plans = {k: track_plan(chapters, k) for k in ("complet", "rapide")}
     split = ORDER_2026.index("CP5") + 1
     before = {k: sum(plans[k][c]["total"] for c in ORDER_2026[:split] if c in chapters) for k in plans}
@@ -1445,7 +1452,8 @@ def render_order_2026(chapters: dict, dashboard: bool = False) -> list[str]:
     lines += ["", "**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis "
               + " → ".join(ORDER_2026[split:]) + ".", "",
               "| Étape | Chapitre | Complet | Cumul | Rapide | Cumul |", "|---|---|---|---|---|---|",
-              f"| 1 à {split} | 0A → CP5 (parties 0 à V, comme l'ordre historique) | "
+              f"| 1 à {split} | {'0A → CP5' if dashboard else '[0A → CP5](#complet)'} (parties 0 à V, comme l'ordre "
+              "historique) | "
               f"{fmt_hours(before['complet'])} | {fmt_hours(before['complet'])} | "
               f"{fmt_hours(before['rapide'])} | {fmt_hours(before['rapide'])} |"]
     cum = dict(before)
@@ -1455,7 +1463,9 @@ def render_order_2026(chapters: dict, dashboard: bool = False) -> list[str]:
         for k in plans:
             cum[k] += plans[k][cid]["total"]
         note = f" — {ORDER_2026_NOTES[cid]}" if cid in ORDER_2026_NOTES else ""
-        lines.append(f"| {i} | {cid} · {md_cell(chapters[cid]['title'])}{note} | "
+        name = f"{cid} · {md_cell(chapters[cid]['title'])}"
+        name = name if dashboard else f"[{name}](#{track_anchor(cid)})"
+        lines.append(f"| {i} | {name}{note} | "
                      f"{fmt_hours(plans['complet'][cid]['total'])} | {fmt_hours(cum['complet'])} | "
                      f"{fmt_hours(plans['rapide'][cid]['total'])} | {fmt_hours(cum['rapide'])} |")
     lines.append("")
@@ -1541,6 +1551,8 @@ def build_parcours(chapters: dict) -> str:
             lines += [f"### Partie {part} · {PART_TITLES[part]}", ""]
             for cid in ids:
                 if cid in chapters:
+                    if key == "complet":        # the target of the table of the order 2026
+                        lines += [f'<a id="{track_anchor(cid)}"></a>', ""]
                     lines += render_track_chapter(chapters[cid], plan[cid], key, exercises)
     return "\n".join(lines).rstrip() + "\n"
 

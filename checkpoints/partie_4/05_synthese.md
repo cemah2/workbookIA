@@ -254,4 +254,6 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 5. **10 min** : le vocabulaire de la section 8, à voix haute.
 6. **15 min** : le paquet de synthèse, des cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 4`, avec les cinq cartes clés de chacun des cinq chapitres), puis les flashcards en retard.
 
+**Le poster de la partie** : une fois cette révision faite, imprime [le poster de la partie](../../annexes/posters/partie_4.svg) (une page A4 : les formules, cinq schémas clés et tes fonctions `mylearn`, [mode d'emploi](../../annexes/posters/README.md)) et garde-le sous les yeux jusqu'à l'examen blanc.
+
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_4_mini_framework/`).

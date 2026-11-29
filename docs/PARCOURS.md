@@ -31,22 +31,22 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Étape | Chapitre | Complet | Cumul | Rapide | Cumul |
 |---|---|---|---|---|---|
-| 1 à 31 | 0A → CP5 (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
-| 32 | 29 · Datasets et préparation du projet final | 9,2 h | 498 h | 7,2 h | 293 h |
-| 33 | B1 · Transfer learning et modèles pré-entraînés | 18 h | 516 h | 10 h | 303 h |
-| 34 | B7 · Du notebook à la production | 17 h | 534 h | 9,5 h | 313 h |
-| 35 | B2 · Tokenisation et embeddings | 17 h | 551 h | 9,0 h | 322 h |
-| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 333 h |
-| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 593 h | 13 h | 345 h |
-| 38 | 25 · Autoencodeurs et VAE | 23 h | 616 h | 11 h | 356 h |
-| 39 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h | 632 h | 6,4 h | 363 h |
-| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 374 h |
-| 41 | 26 · Apprentissage par renforcement | 24 h | 676 h | 12 h | 385 h |
-| 42 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 696 h | 6,5 h | 392 h |
-| 43 | 28 · Applications créatives — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
-| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 409 h |
-| 45 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 736 h | 14 h | 422 h |
-| 46 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 777 h | 41 h | 463 h |
+| 1 à 31 | [0A → CP5](#complet) (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
+| 32 | [29 · Datasets et préparation du projet final](#complet-29) | 9,2 h | 498 h | 7,2 h | 293 h |
+| 33 | [B1 · Transfer learning et modèles pré-entraînés](#complet-b1) | 18 h | 516 h | 10 h | 303 h |
+| 34 | [B7 · Du notebook à la production](#complet-b7) | 17 h | 534 h | 9,5 h | 313 h |
+| 35 | [B2 · Tokenisation et embeddings](#complet-b2) | 17 h | 551 h | 9,0 h | 322 h |
+| 36 | [B3 · Attention et Transformers : un mini-GPT from scratch](#complet-b3) | 21 h | 571 h | 11 h | 333 h |
+| 37 | [B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA](#complet-b4) | 21 h | 593 h | 13 h | 345 h |
+| 38 | [25 · Autoencodeurs et VAE](#complet-25) | 23 h | 616 h | 11 h | 356 h |
+| 39 | [27 · Réseaux antagonistes génératifs (GAN)](#complet-27) | 16 h | 632 h | 6,4 h | 363 h |
+| 40 | [B5 · Modèles de diffusion : un DDPM minimal](#complet-b5) | 20 h | 652 h | 11 h | 374 h |
+| 41 | [26 · Apprentissage par renforcement](#complet-26) | 24 h | 676 h | 12 h | 385 h |
+| 42 | [B8 · RL moderne : DQN, gradient de politique, PPO et RLHF](#complet-b8) | 20 h | 696 h | 6,5 h | 392 h |
+| 43 | [28 · Applications créatives](#complet-28) — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
+| 44 | [B6 · Explicabilité, équité et éthique](#complet-b6) | 18 h | 723 h | 11 h | 409 h |
+| 45 | [CP6 · Checkpoint VI — Génératif et apprentissage par renforcement](#complet-cp6) | 14 h | 736 h | 14 h | 422 h |
+| 46 | [PF · Projet final : un projet de bout en bout sur ton propre dataset](#complet-pf) | 41 h | 777 h | 41 h | 463 h |
 
 Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (361ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (333ᵉ du rapide), contre la 640ᵉ (371ᵉ) dans l'ordre historique.
 
@@ -64,6 +64,8 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 ### Partie 0 · Prérequis
 
+<a id="complet-0a"></a>
+
 <details><summary><b>ch. 0A</b> Python, notebooks et outils (complet) : 84 ex., 20 h — Python et NumPy · classes · pytest · git · pandas</summary>
 
 0A.Q1–Q12, 0A.1–41, 0A.44, 0A.47, 0A.49, 0A.51–67, 0A.E1–E5
@@ -71,6 +73,8 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 0A.42 (facultatif), 0A.43 (facultatif), 0A.45 (facultatif), 0A.46 (facultatif), 0A.48 (facultatif), 0A.50 (facultatif)
 
 </details>
+
+<a id="complet-0b"></a>
 
 <details><summary><b>ch. 0B</b> Maths du lycée au ML (complet) : 74 ex., 17 h — dérivées et règle de la chaîne · vecteurs et matrices · lignes de niveau · probabilités</summary>
 
@@ -82,11 +86,15 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 ### Partie I · Fondations
 
+<a id="complet-1"></a>
+
 <details><summary><b>ch. 1</b> Introduction au machine learning et au deep learning (complet) : 43 ex., 9,5 h — vocabulaire du ML · boucle d'entraînement · généralisation · panorama 2026</summary>
 
 1.Q1–Q11, 1.R1–R3, 1.1–25, 1.E1–E4
 
 </details>
+
+<a id="complet-2"></a>
 
 <details><summary><b>ch. 2</b> Hasard et statistiques de base (complet) : 52 ex., 13 h — statistiques descriptives · bootstrap · intervalle de confiance · corrélation</summary>
 
@@ -96,17 +104,23 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 </details>
 
+<a id="complet-3"></a>
+
 <details><summary><b>ch. 3</b> Probabilités et mesure de la qualité (complet) : 49 ex., 13 h — probabilité conditionnelle · matrice de confusion · precision et recall · ROC et AUC · calibration</summary>
 
 3.Q1–Q12, 3.R1–R3, 3.1–29, 3.E1–E5
 
 </details>
 
+<a id="complet-4"></a>
+
 <details><summary><b>ch. 4</b> Règle de Bayes (complet) : 43 ex., 11 h — prior et posterior · mise à jour séquentielle · log-probabilités · MAP</summary>
 
 4.Q1–Q10, 4.R1–R3, 4.1–26, 4.E1–E4
 
 </details>
+
+<a id="complet-5"></a>
 
 <details><summary><b>ch. 5</b> Courbes et surfaces (complet) : 42 ex., 11 h — dérivée numérique · gradient · descente de gradient · point selle</summary>
 
@@ -116,11 +130,15 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 </details>
 
+<a id="complet-6"></a>
+
 <details><summary><b>ch. 6</b> Théorie de l'information (complet) : 46 ex., 13 h — entropie · cross-entropy · divergence KL · Huffman · perplexité</summary>
 
 6.Q1–Q12, 6.R1–R3, 6.1–27, 6.E1–E4
 
 </details>
+
+<a id="complet-cp1"></a>
 
 <details><summary><b>CP1</b> Checkpoint I — Fondations (complet) : 14 ex., 1,9 h — examen blanc · révision cumulative · mini-projet : détecteur de langue</summary>
 
@@ -130,6 +148,8 @@ CP1.1–14
 
 ### Partie II · Concepts
 
+<a id="complet-7"></a>
+
 <details><summary><b>ch. 7</b> Classification (complet) : 49 ex., 15 h — frontière de décision · k-means et k-means++ · silhouette · malédiction de la dimension</summary>
 
 7.Q1–Q11, 7.R1–R3, 7.1–4, 7.7–20, 7.22–31, 7.E1–E4
@@ -137,6 +157,8 @@ CP1.1–14
 7.5 (facultatif), 7.6 (facultatif), 7.21 (facultatif)
 
 </details>
+
+<a id="complet-8"></a>
 
 <details><summary><b>ch. 8</b> Entraînement et test (complet) : 47 ex., 13 h — validation et test · validation croisée · fuite de données · test par permutation</summary>
 
@@ -146,6 +168,8 @@ CP1.1–14
 
 </details>
 
+<a id="complet-9"></a>
+
 <details><summary><b>ch. 9</b> Overfitting et underfitting (complet) : 50 ex., 13 h — overfitting · Ridge et Lasso · courbes de validation · biais et variance</summary>
 
 9.Q1–Q10, 9.R1–R3, 9.1–5, 9.8–24, 9.28–31, 9.E1–E5
@@ -153,6 +177,8 @@ CP1.1–14
 9.Q11 (facultatif), 9.6 (facultatif), 9.7 (facultatif), 9.25 (facultatif), 9.26 (facultatif), 9.27 (facultatif)
 
 </details>
+
+<a id="complet-10"></a>
 
 <details><summary><b>ch. 10</b> Neurones (complet) : 41 ex., 10 h — perceptron · séparabilité linéaire · XOR</summary>
 
@@ -162,6 +188,8 @@ CP1.1–14
 
 </details>
 
+<a id="complet-11"></a>
+
 <details><summary><b>ch. 11</b> Apprentissage et raisonnement (complet) : 46 ex., 11 h — induction et biais d'échantillonnage · bandit manchot · ε-greedy, UCB, Thompson · regret</summary>
 
 11.Q1–Q6, 11.Q9–Q10, 11.R1–R3, 11.1–2, 11.4, 11.6–13, 11.17–27, 11.E1–E4
@@ -169,6 +197,8 @@ CP1.1–14
 11.Q7 (facultatif), 11.Q8 (facultatif), 11.Q11 (facultatif), 11.Q12 (facultatif), 11.3 (facultatif), 11.5 (facultatif), 11.14 (facultatif), 11.15 (facultatif), 11.16 (facultatif)
 
 </details>
+
+<a id="complet-cp2"></a>
 
 <details><summary><b>CP2</b> Checkpoint II — Concepts (complet) : 13 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : évaluation honnête</summary>
 
@@ -178,6 +208,8 @@ CP2.1–13
 
 ### Partie III · ML classique
 
+<a id="complet-12"></a>
+
 <details><summary><b>ch. 12</b> Préparation des données (complet) : 53 ex., 16 h — pandas · standardiser et encoder · imputation · PCA · fuite par le prétraitement</summary>
 
 12.Q1–Q11, 12.R1–R3, 12.1–4, 12.6–33, 12.E1–E5
@@ -186,11 +218,15 @@ CP2.1–13
 
 </details>
 
+<a id="complet-13"></a>
+
 <details><summary><b>ch. 13</b> Classifieurs (complet) : 56 ex., 22 h — kNN · SVM et noyau · arbre de décision · Naïve Bayes · régression logistique</summary>
 
 13.Q1–Q12, 13.R1–R3, 13.1–36, 13.E1–E5
 
 </details>
+
+<a id="complet-14"></a>
 
 <details><summary><b>ch. 14</b> Ensembles (complet) : 47 ex., 16 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
 
@@ -200,6 +236,8 @@ CP2.1–13
 
 </details>
 
+<a id="complet-15"></a>
+
 <details><summary><b>ch. 15</b> scikit-learn (complet) : 51 ex., 14 h — Pipeline · ColumnTransformer · GridSearchCV · seuil de décision · classes déséquilibrées</summary>
 
 15.Q1–Q12, 15.R1–R3, 15.1–12, 15.14, 15.17–31, 15.E1–E5
@@ -207,6 +245,8 @@ CP2.1–13
 15.13 (facultatif), 15.15 (facultatif), 15.16 (facultatif)
 
 </details>
+
+<a id="complet-cp3"></a>
 
 <details><summary><b>CP3</b> Checkpoint III — ML classique (complet) : 14 ex., 1,9 h — examen blanc · révision cumulative · mini-projet : pipeline tabulaire et équité</summary>
 
@@ -216,6 +256,8 @@ CP3.1–14
 
 ### Partie IV · Réseaux
 
+<a id="complet-16"></a>
+
 <details><summary><b>ch. 16</b> Réseaux feed-forward (complet) : 41 ex., 10 h — passe avant · formes d'un mini-batch · initialisation · comptage des paramètres</summary>
 
 16.Q1–Q5, 16.Q7–Q10, 16.R1–R3, 16.1–4, 16.6–24, 16.E1–E4
@@ -223,6 +265,8 @@ CP3.1–14
 16.Q6 (facultatif), 16.5 (facultatif)
 
 </details>
+
+<a id="complet-17"></a>
 
 <details><summary><b>ch. 17</b> Fonctions d'activation (complet) : 43 ex., 11 h — ReLU, GELU, sigmoïde · softmax stable · saturation · neurones morts</summary>
 
@@ -232,17 +276,23 @@ CP3.1–14
 
 </details>
 
+<a id="complet-18"></a>
+
 <details><summary><b>ch. 18</b> Rétropropagation (complet) : 50 ex., 18 h — rétropropagation · deltas · losses sur les logits · vérification du gradient</summary>
 
 18.Q1–Q12, 18.R1–R3, 18.1–30, 18.E1–E5
 
 </details>
 
+<a id="complet-19"></a>
+
 <details><summary><b>ch. 19</b> Optimiseurs (complet) : 48 ex., 14 h — momentum · Adam et AdamW · plannings de learning rate · gradient clipping</summary>
 
 19.Q1–Q12, 19.R1–R3, 19.1–28, 19.E1–E5
 
 </details>
+
+<a id="complet-20"></a>
 
 <details><summary><b>ch. 20</b> Deep learning et premiers pas en PyTorch (complet) : 52 ex., 18 h — tenseurs et autograd · boucle PyTorch · dropout et batchnorm · connexions résiduelles</summary>
 
@@ -252,6 +302,8 @@ CP3.1–14
 
 </details>
 
+<a id="complet-cp4"></a>
+
 <details><summary><b>CP4</b> Checkpoint IV — Réseaux de neurones (complet) : 15 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : mini-framework NumPy</summary>
 
 CP4.1–15
@@ -260,11 +312,15 @@ CP4.1–15
 
 ### Partie V · Architectures
 
+<a id="complet-21"></a>
+
 <details><summary><b>ch. 21</b> Réseaux convolutifs (CNN) (complet) : 52 ex., 19 h — convolution · padding et stride · champ récepteur · CNN en PyTorch · FGSM</summary>
 
 21.Q1–Q12, 21.R1–R3, 21.1–32, 21.E1–E5
 
 </details>
+
+<a id="complet-22"></a>
 
 <details><summary><b>ch. 22</b> Réseaux récurrents (RNN, LSTM, GRU) (complet) : 49 ex., 16 h — cellule RNN · LSTM et GRU · gradient évanescent · séries temporelles · génération de texte</summary>
 
@@ -272,11 +328,15 @@ CP4.1–15
 
 </details>
 
+<a id="complet-23"></a>
+
 <details><summary><b>ch. 23</b> PyTorch en pratique 1 : du dataset au modèle sauvegardé (complet) : 50 ex., 14 h — Dataset et DataLoader · fonction fit() · checkpoints · callbacks</summary>
 
 23.Q1–Q12, 23.R1–R3, 23.1–30, 23.E1–E5
 
 </details>
+
+<a id="complet-24"></a>
 
 <details><summary><b>ch. 24</b> PyTorch en pratique 2 : améliorer, chercher, CNN et RNN (complet) : 51 ex., 19 h — journal d'expériences · recherche d'hyperparamètres · CNN profonds · augmentation de données</summary>
 
@@ -286,6 +346,8 @@ CP4.1–15
 
 </details>
 
+<a id="complet-cp5"></a>
+
 <details><summary><b>CP5</b> Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) (complet) : 15 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : classifieur CIFAR-10</summary>
 
 CP5.1–15
@@ -294,11 +356,15 @@ CP5.1–15
 
 ### Partie VI · Génératif et RL
 
+<a id="complet-25"></a>
+
 <details><summary><b>ch. 25</b> Autoencodeurs et VAE (complet) : 59 ex., 22 h — autoencodeur · débruitage · VAE · reparamétrisation · détection d'anomalies</summary>
 
 25.Q1–Q12, 25.R1–R3, 25.1–39, 25.E1–E5
 
 </details>
+
+<a id="complet-26"></a>
 
 <details><summary><b>ch. 26</b> Apprentissage par renforcement (complet) : 58 ex., 22 h — Q-learning et SARSA · exploration · mémoire de rejeu · gymnasium</summary>
 
@@ -308,6 +374,8 @@ CP5.1–15
 
 </details>
 
+<a id="complet-27"></a>
+
 <details><summary><b>ch. 27</b> Réseaux antagonistes génératifs (GAN) (complet) : 46 ex., 14 h — générateur et discriminateur · DCGAN · effondrement de mode · distance de Fréchet</summary>
 
 27.Q1–Q10, 27.R1–R3, 27.1–18, 27.20, 27.22–28, 27.E1–E5
@@ -315,6 +383,8 @@ CP5.1–15
 27.19 (facultatif), 27.21 (facultatif)
 
 </details>
+
+<a id="complet-28"></a>
 
 <details><summary><b>ch. 28</b> Applications créatives (complet) : 46 ex., 7,3 h — hooks PyTorch · visualiser un filtre · matrice de Gram · transfert de style · décodage de texte</summary>
 
@@ -324,11 +394,15 @@ CP5.1–15
 
 </details>
 
+<a id="complet-29"></a>
+
 <details><summary><b>ch. 29</b> Datasets et préparation du projet final (complet) : 31 ex., 7,9 h — sources et licences · audit de qualité · décalage de distribution · data card</summary>
 
 29.Q1–Q8, 29.R1–R3, 29.1–16, 29.E1–E4
 
 </details>
+
+<a id="complet-cp6"></a>
 
 <details><summary><b>CP6</b> Checkpoint VI — Génératif et apprentissage par renforcement (complet) : 14 ex., 2,0 h — examen blanc · révision cumulative · mini-projet : VAE contre GAN</summary>
 
@@ -338,11 +412,15 @@ CP6.1–14
 
 ### Partie VII · Bonus
 
+<a id="complet-b1"></a>
+
 <details><summary><b>ch. B1</b> Transfer learning et modèles pré-entraînés (complet) : 47 ex., 16 h — extraction de features · fine-tuning · CLIP zéro-shot · oubli catastrophique</summary>
 
 B1.Q1–Q11, B1.R1–R3, B1.1–28, B1.E1–E5
 
 </details>
+
+<a id="complet-b2"></a>
 
 <details><summary><b>ch. B2</b> Tokenisation et embeddings (complet) : 51 ex., 15 h — Unicode · BPE from scratch · embeddings · recherche sémantique</summary>
 
@@ -350,11 +428,15 @@ B2.Q1–Q12, B2.R1–R3, B2.1–31, B2.E1–E5
 
 </details>
 
+<a id="complet-b3"></a>
+
 <details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (complet) : 50 ex., 19 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
 
 B3.Q1–Q12, B3.R1–R3, B3.1–30, B3.E1–E5
 
 </details>
+
+<a id="complet-b4"></a>
 
 <details><summary><b>ch. B4</b> LLM en pratique : Hugging Face, prompting, RAG et LoRA (complet) : 51 ex., 19 h — prompting · BM25 et RAG · LoRA · évaluation de LLM</summary>
 
@@ -362,11 +444,15 @@ B4.Q1–Q12, B4.R1–R3, B4.1–31, B4.E1–E5
 
 </details>
 
+<a id="complet-b5"></a>
+
 <details><summary><b>ch. B5</b> Modèles de diffusion : un DDPM minimal (complet) : 50 ex., 18 h — processus direct · pas DDPM et DDIM · U-Net · guidance · mémorisation</summary>
 
 B5.Q1–Q11, B5.R1–R3, B5.1–31, B5.E1–E5
 
 </details>
+
+<a id="complet-b6"></a>
 
 <details><summary><b>ch. B6</b> Explicabilité, équité et éthique (complet) : 49 ex., 16 h — Shapley et SHAP · Grad-CAM · audit d'équité · RGPD et AI Act</summary>
 
@@ -374,11 +460,15 @@ B6.Q1–Q12, B6.R1–R3, B6.1–29, B6.E1–E5
 
 </details>
 
+<a id="complet-b7"></a>
+
 <details><summary><b>ch. B7</b> Du notebook à la production (complet) : 44 ex., 15 h — paquet Python · tests et intégration continue · API FastAPI · Docker · dérive</summary>
 
 B7.Q1–Q11, B7.R1–R3, B7.1–25, B7.E1–E5
 
 </details>
+
+<a id="complet-b8"></a>
 
 <details><summary><b>ch. B8</b> RL moderne : DQN, gradient de politique, PPO et RLHF (complet) : 48 ex., 18 h — DQN · gradient de politique · PPO · RLHF et DPO · piratage de la récompense</summary>
 
@@ -387,6 +477,8 @@ B8.Q1–Q12, B8.R1–R3, B8.1–28, B8.E1–E5
 </details>
 
 ### Partie PF · Projet final
+
+<a id="complet-pf"></a>
 
 <details><summary><b>PF</b> Projet final : un projet de bout en bout sur ton propre dataset (complet) : 13 ex., 41 h — ton dataset · baselines · test scellé · ablations · soutenance</summary>
 

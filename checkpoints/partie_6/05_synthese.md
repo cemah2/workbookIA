@@ -213,4 +213,6 @@ Dis chaque définition à voix haute, avec un exemple, **avant** d'ouvrir la ré
 5. **10 min** : le vocabulaire de la section 9, à voix haute.
 6. **15 min** : le paquet de synthèse, 24 cartes qui relient les chapitres (`flashcards_synthese.csv`, importé par `python tools/export_flashcards.py --checkpoint 6`, avec les cartes clés des chapitres 25 à 29), puis les flashcards en retard de B5 et de B8.
 
+**Le poster de la partie** : une fois cette révision faite, imprime [le poster de la partie](../../annexes/posters/partie_6.svg) (une page A4 : les formules, cinq schémas clés et tes fonctions `mylearn`, [mode d'emploi](../../annexes/posters/README.md)) et garde-le sous les yeux jusqu'à l'examen blanc.
+
 Ensuite : l'examen blanc (`01_examen_sujet.md`), en conditions réelles, puis le mini-projet (`projets/partie_6_generatif/`).

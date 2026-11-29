@@ -1000,3 +1000,19 @@ def test_run_pytest_says_a_collection_error_in_one_line(capsys):
     assert "❌ pytest n'a pas pu lire tes tests : `NAMES_22` n'existe pas" in out
     assert "=" * 61 not in out and "_" * 61 not in out
     assert readable_output("=" * 900 + " 1 failed " + "=" * 900).count("=") == 120
+
+
+def test_properties_summary_says_not_yet_checked_rather_than_zero_out_of_zero():
+    """VL V8 (CP2, CP3): « Propriétés du code (CP2.10, CP2.11) : 0 sur 0 » when the code was not written yet."""
+    from wb.nbtools import properties_summary
+
+    assert properties_summary("CP2.10, CP2.11", []).startswith("Propriétés du code (CP2.10, CP2.11) : pas encore "
+                                                               "vérifiées")
+    assert properties_summary("CP3.6, CP3.7", [True, False, True]) == "Propriétés du code (CP3.6, CP3.7) : 2 sur 3."
+    note = "les parties de CP4.9 encore ⏳ ne sont pas comptées"
+    assert properties_summary("CP4.9", [True], note) == f"Propriétés du code (CP4.9) : 1 sur 1 ({note})."
+    assert "0 sur 0" not in properties_summary("CP4.9", [], note)
+    root = Path(__file__).resolve().parents[2]
+    for part in (1, 2, 3, 4):     # the exam notebooks of CP1 to CP4 print their summary with it
+        text = (root / "checkpoints" / f"partie_{part}" / "02_examen_notebook.ipynb").read_text(encoding="utf-8")
+        assert "properties_summary(" in text and "sur {len(checked)}" not in text, f"CP{part}"

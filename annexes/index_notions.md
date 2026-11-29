@@ -121,7 +121,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **API fonctionnelle** (*functional API*) — enseignée : [ch. 24, 24.6 · L'API fonctionnelle][s443] · exercices : 24.28, 24.Q12
 - **API gymnasium (reset, step, terminated, truncated)** — enseignée : [ch. 26, 26.1 · Pourquoi ce chapitre ?][s776]
 - **API HTTP, route** (*HTTP API, endpoint*) — enseignée : [ch. B7, Feuille de route][s657] · exercices : B7.18, PF.11
-- **API scikit-learn** — enseignée : [ch. 15, 15.2 · scikit-learn, NumPy et SciPy][s18] ; [checkpoint 3, 6. Anatomie de l'API scikit-learn][s741] ; [ch. 29, 29.3.1 · scikit-learn][s742] · réutilisée : ch. 16
+- **API scikit-learn** — enseignée : [ch. 15, 15.2 · scikit-learn, NumPy et SciPy][s18] ; [checkpoint 3, 7. Anatomie de l'API scikit-learn][s741] ; [ch. 29, 29.3.1 · scikit-learn][s742] · réutilisée : ch. 16
 - **aplatissement** (*flatten*) — enseignée : [ch. 20, 20.4.8 · Les couches utilitaires et la layer norm][s291] · exercices : 0A.54, 20.6, 20.20–21, 20.28, 20.Q9, 21.4, 21.22, B1.1
 - *appareil* → voir [device](#d)
 - *appeal to coincidence* → voir [induction paresseuse](#i)
@@ -323,7 +323,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **boucle agent-environnement** — enseignée : [ch. 26, Feuille de route][s775] · exercices : 11.21
 - **boucle d'entraînement** — enseignée : [ch. 8, 8.2 · La boucle d'entraînement][s9] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s38] ; [ch. 18][s366] · évoquée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s732] ; [ch. 23, 23.10 · Callbacks][s439] · exercices : 1.16, 8.Q1, 9.20, 18.19, 19.16, 20.15, 20.23, 20.E3, CP4.7, 26.21 (+ 17) · approfondie : ch. 27 · réutilisée : ch. 5, 19, 21, 22, 25, B2, B4, B5, B8
 - **boucle d'entraînement alternée (detach, deux optimiseurs)** — enseignée : [ch. 27][s777]
-- **boucle d'entraînement PyTorch** — enseignée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s732] ; [checkpoint 4, 4. La boucle d'entraînement PyTorch, et ses pièges][s758] · exercices : 20.23, 20.E3, CP4.7, CP5.6, 27.12, B2.25 · réutilisée : ch. B2, B4, B5, B8
+- **boucle d'entraînement PyTorch** — enseignée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s732] ; [checkpoint 4, 5. La boucle d'entraînement PyTorch, et ses pièges][s758] · exercices : 20.23, 20.E3, CP4.7, CP5.6, 27.12, B2.25 · réutilisée : ch. B2, B4, B5, B8
 - **boucle de rétroaction** (*feedback loop*) — enseignée : [ch. B6, D'où vient un biais][s647] · exercices : 16.Q3, B6.Q10
 - *boundary method* → voir [méthode à frontière](#m)
 - **BPE** (*byte-pair encoding*) — enseignée : [ch. B2, 202.4 · BPE au niveau octet, pré-tokenisation et tokens spéciaux][s30] · évoquée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s111] · exercices : B2.3–4, B2.10, B2.16, B2.19, B2.E2, B2.Q4–Q6, B3.26 (+ 12) · réutilisée : ch. B3
@@ -1196,7 +1196,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **fonctions affines et polynômes** — enseignée : [ch. 0B, 101.2 · Fonctions usuelles][s727]
 - **fonctions de deux variables, lignes de niveau (lecture)** — enseignée : [ch. 0B, 101.6.1 · Fonctions de deux variables et lignes de niveau][s127] · exercices : 0B.25, 0B.49, 0B.Q11, 5.17, 5.22, 5.Q7, 7.15 · approfondie : ch. 5 · réutilisée : ch. 5
 - **fonctions, valeurs par défaut, portée** — enseignée : [ch. 0A, 100.5 · Fonctions][s77] ; [ch. 0B, 101.2.1 · Fonction, graphe, fonction affine][s78] · exercices : 0A.6, 0A.23, 0A.30, 0A.41–42, 0A.44, 0A.Q6, 0B.36, 0B.40, 17.Q8 (+ 14) · réutilisée : ch. 0B, 6, 10, 11, 13, 16, 18
-- **fond** (*background*) — enseignée : [ch. B6, 206.3 · Valeurs de Shapley : jeu coopératif, propriétés, calcul…][s633] · exercices : 0B.13, 0B.Q4, 5.25, 19.14, 19.Q5, B6.1–2, B6.16, B6.Q4–Q5 (+ 31)
+- **fond** (*background*) — enseignée : [ch. B6, 206.3 · Valeurs de Shapley : jeu coopératif, propriétés, calcul…][s633] · exercices : 0B.13, 0B.Q4, 5.25, 19.14, 19.Q5, B6.1–2, B6.16, B6.Q4–Q5 (+ 32)
 - *FOR* → voir [taux de fausses découvertes, de fausses omissions](#t)
 - *forçage par l'enseignant* → voir [teacher forcing](#t)
 - **force de régularisation ($\lambda$, `alpha`, `C`)** (*regularization strength*) — enseignée : [ch. 9, 9.5 · La régularisation][s279] · exercices : CP2.5
@@ -1572,7 +1572,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **KL approchée** (*approximate KL*) — enseignée : [ch. B8, Les journaux de PPO][s685] · exercices : B8.21–22
 - *KL divergence* → voir [divergence KL, divergence de Kullback-Leibler](#d)
 - *KL penalty* → voir [pénalité KL](#p)
-- **kNN** — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s258] ; [checkpoint 3, 3. Quel classifieur quand ?][s739] · exercices : 13.1, 13.9, 13.13–15, 13.34, 13.E1, 13.Q3–Q4, CP3.4 (+ 15)
+- **kNN** — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s258] ; [checkpoint 3, 4. Quel classifieur quand ?][s739] · exercices : 13.1, 13.9, 13.13–15, 13.34, 13.E1, 13.Q3–Q4, CP3.4 (+ 15)
 - *knowledge distillation* → voir [distillation](#d)
 - *Kolmogorov-Smirnov test* → voir [test de Kolmogorov-Smirnov](#t)
 - *Kraft inequality* → voir [inégalité de Kraft](#i)
@@ -2781,7 +2781,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *soft thresholding* → voir [seuillage doux](#s)
 - *soft update* → voir [mise à jour douce (de Polyak)](#m)
 - *soft voting* → voir [vote dur, vote souple](#v)
-- **softmax** — enseignée : [ch. 17, 17.8 · La softmax][s250] · évoquée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s111] · exercices : 17.6–7, 17.15–16, 17.19, 17.E3, 17.Q11, 18.8, 18.14, 18.E5 (+ 48) · approfondie : ch. 18, 26 · réutilisée : ch. 18, 20, 21, 22, 23, 24, 26, B2, B3, B8
+- **softmax** — enseignée : [ch. 17, 17.8 · La softmax][s250] · évoquée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s111] · exercices : 17.6–7, 17.15–16, 17.19, 17.E3, 17.Q11, 18.8, 18.14, 18.E5 (+ 49) · approfondie : ch. 18, 26 · réutilisée : ch. 18, 20, 21, 22, 23, 24, 26, B2, B3, B8
 - **softmax en ligne** (*online softmax*) — enseignée : [ch. B3, La mémoire : la matrice $T \times T$][s420]
 - *softmax Jacobian* → voir [Jacobienne de la softmax](#j)
 - *softmax policy* → voir [politique softmax, de Boltzmann](#p)
@@ -4018,9 +4018,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 [s736]: ../chapitres/ch23_pytorch_1/01_fiche.md#2311--la-reproductibilité
 [s737]: ../chapitres/ch06_information/01_fiche.md#feuille-de-route
 [s738]: ../chapitres/ch07_classification/01_fiche.md#74--plusieurs-classes-avec-des-classifieurs-binaires-
-[s739]: ../checkpoints/partie_3/05_synthese.md#3-quel-classifieur-quand-
+[s739]: ../checkpoints/partie_3/05_synthese.md#4-quel-classifieur-quand-
 [s740]: ../chapitres/ch13_classifieurs/01_fiche.md#1351--construire-un-arbre-
-[s741]: ../checkpoints/partie_3/05_synthese.md#6-anatomie-de-lapi-scikit-learn
+[s741]: ../checkpoints/partie_3/05_synthese.md#7-anatomie-de-lapi-scikit-learn
 [s742]: ../chapitres/ch29_datasets/01_fiche.md#2931--scikit-learn-
 [s743]: ../chapitres/ch15_sklearn/01_fiche.md#1544--decision_function-et-predict_proba-
 [s744]: ../chapitres/ch15_sklearn/01_fiche.md#155--clustering-pca-ensembles--ce-que-tu-as-déjà-codé
@@ -4037,7 +4037,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 [s755]: ../chapitres/ch27_gan/01_fiche.md#275--un-gan-en-action-
 [s756]: ../chapitres/ch19_optimiseurs/01_fiche.md#192--lerreur-comme-géométrie
 [s757]: ../chapitres/ch20_deep_learning/01_fiche.md#207--construire-un-réseau-profond-
-[s758]: ../checkpoints/partie_4/05_synthese.md#4-la-boucle-dentraînement-pytorch-et-ses-pièges
+[s758]: ../checkpoints/partie_4/05_synthese.md#5-la-boucle-dentraînement-pytorch-et-ses-pièges
 [s759]: ../chapitres/ch20_deep_learning/01_fiche.md#204--un-tour-dhorizon-des-couches
 [s760]: ../chapitres/ch20_deep_learning/01_fiche.md#206--quelques-exemples-
 [s761]: ../chapitres/ch21_cnn/01_fiche.md#2172--la-rétropropagation-dune-convolution
