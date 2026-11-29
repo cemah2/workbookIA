@@ -1496,7 +1496,7 @@ def _make_evaluate_30():
             long_ = sum(r == "longue" for _, r, c, _ in rows["main"])
             challenge_report(
                 "B4.30", f"bonnes réponses citées sur {len(main)} (référence de {REFERENCE_30[1]} à "
-                f"{REFERENCE_30[0]}) :", good, GOAL_30, digits=0, see="B4.20, B4.21, B4.23",
+                f"{REFERENCE_30[0]}),", good, GOAL_30, digits=0, see="B4.20, B4.21, B4.23",
                 hints=[(uncited >= 1, f"{uncited} réponse(s) juste(s) sans passage qui contienne tous leurs mots : "
                                       "choisis la citation par programme (wbrag.supports) parmi les passages donnés."),
                        (long_ >= 1, f"{long_} réponse(s) de plus de {MAX_ANSWER_WORDS_30} mots : demande au modèle "

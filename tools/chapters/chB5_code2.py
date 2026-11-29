@@ -161,7 +161,7 @@ def sample_22(eps_fn, x, alpha_bars, generator):
 CHECK_22 = r'''repaired_22 = False
 given_22 = [(prepare_22, "«D_PREP»"), (noisy_22, "«D_NOISY»"), (sample_22, "«D_SAMPLE»")]
 if all(source_digest(fn) == digest for fn, digest in given_22):      # nothing touched yet: ⏳, never ❌
-    untouched("B5.22", sample_22, "«D_SAMPLE»", "le pipeline du collègue")
+    untouched("B5.22", sample_22, "«D_SAMPLE»", "la chaîne du collègue (prepare_22, noisy_22, sample_22)")
 else:
     with checked("B5.22"):
         repaired_22 = diagnose_22(prepare_22, noisy_22, sample_22)'''
@@ -1380,7 +1380,7 @@ def _make_evaluate_31():
     def from_before(p, by_shape, pointers):
         """The largest correlation of a parameter with a tensor of the same shape that existed before the run (1 for
         the same memory): about 0.96 for a model of the notebook fine-tuned 400 steps, below 0.91 for a new model,
-        even with the seed and the initialisation of a model of the notebook (history of session 72)."""
+        even with the seed and the initialisation of a model of the notebook (measured when the challenge was calibrated)."""
         if p.data_ptr() in pointers:
             return 1.0
         x = p.detach().flatten().double()

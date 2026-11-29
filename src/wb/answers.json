@@ -57724,6 +57724,9 @@
       "source": "chapitres/b5_diffusion/05_solutions.ipynb"
     },
     "B5.2k": {
+      "alt_coarse": [
+        "1ea6654e4b1daca80ffec7a24134d388d56802bacbf33a40d533e7d99192103e"
+      ],
       "decimals": 2,
       "hash": "0c95b2bf90edaaccc8304e5fb0b474f81e59c1ed1e01dc5604d0cb0e34643aea",
       "hash_coarse": "b5a9448f50a7d9571d10ea34f48da42489d58cac157a539e54ade3115a5e842a",
@@ -58928,23 +58931,23 @@
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "1d0008746d8f4c5f9108f2fd031efbcc97b6e531e17de8d2302bb26206b5ab93": "z = μ + σ ε, avec σ = exp(0,5 ln σ²), pas ln σ²",
         "27633c0bbbf1269b90dd5d644b3efc9e2d7f1c6ec1db27a153bf4cb9e7e45855": "vérifie le signe : ε = −2",
-        "ea380cbd28f2038e3a9b0895ecf26daccbf07fc6f1238f5671a0b0e9e9dbb475": "ln σ² = ln 0,25 : σ est la racine de 0,25, pas 0,25"
+        "9dbd13774081cd52d4037ab9a27f04f0716f1c3fbd46a6fca4e1b7e4f43debbf": "σ multiplie ε : on ajoute 0,5 × (−2), pas −2",
+        "ea380cbd28f2038e3a9b0895ecf26daccbf07fc6f1238f5671a0b0e9e9dbb475": "tu as écrêté dans [0, 1] : l'énoncé demande la valeur sans écrêtage"
       },
       "sign": -1,
       "source": "chapitres/b5_diffusion/05_solutions.ipynb"
     },
     "B5.R3b": {
       "decimals": 4,
-      "hash": "73a66e9612aa81154a4233733a66e20d6aedcf4e7e1426ac29e9ae347dc48788",
-      "hash_coarse": "bcbf3cb8f72efc38a22c0897eae033cec3ebdc3f73ca5e2c6da87e5206c6d433",
+      "hash": "2c04b5369cced319e58326c606db887922a00829698bc1916361898c3c36d274",
+      "hash_coarse": "0f7d0e5e13f74257a8e93123f22ceeb34ed70fcd2a0934ff1375921b8969557f",
       "kind": "float",
       "magnitude": -1,
       "mistakes": {
-        "42a511f3dce60b38f25218a5da75f01c30f8a09a3798e77c5cd80ae3d3dc2382": "σ² = 0,25 : relis le terme de variance de la formule",
-        "744a9b5fdf61334f15283a06bb6c76b42a4b8cc1c573f4cd06598c9f673254c0": "il manque le terme − ln σ²",
-        "77983f8233313ae7781115dd37d83a6323f4a3674cb422ec42a6641e1efb50b3": "n'oublie pas le facteur 1/2 de la formule"
+        "2cc76a00ef4d851744eb64aa29f3385e3ca1ebe5a4261ebab28d967277077d52": "c'est σ², la variance : prends la racine",
+        "6e4e851e640e9a3d8de4c60f7a88ca0dd5d7d7ac893f096e273981a96787a0e6": "divise la racine de 1 − ᾱ_t par la racine de ᾱ_t, pas par ᾱ_t",
+        "b5a7603771fcaa4adfa1fde91bcf8cb87502f82885a0a38e62c432a5294e5b52": "tu as gardé la racine de 1 − ᾱ_t : divise aussi par la racine de ᾱ_t"
       },
       "sign": 1,
       "source": "chapitres/b5_diffusion/05_solutions.ipynb"
@@ -58953,8 +58956,8 @@
       "hash": "352cb1b04e22286fc59491023e341657601ca40578e875104af175a1818e213a",
       "kind": "str",
       "mistakes": {
-        "a16bae3bdbec9d4b495b25af4acd191b5e92c8666381794f53465c77a0e4bf02": "la reparamétrisation change-t-elle la taille du latent ? Relis le ch. 25",
-        "f0f8f17ae82e9367b6ef7bcd8fd142f46be101b3afa9c273b32178011c2faa1c": "z reste-t-il aléatoire avec la reparamétrisation ? Relis le ch. 25"
+        "a16bae3bdbec9d4b495b25af4acd191b5e92c8666381794f53465c77a0e4bf02": "relis « Le U-Net et ses connexions de saut » (§205.4) : le réseau de diffusion en a-t-il ?",
+        "f0f8f17ae82e9367b6ef7bcd8fd142f46be101b3afa9c273b32178011c2faa1c": "relis « La loss simplifiée » (§205.3) : quelle loss entraîne le réseau de diffusion ?"
       },
       "source": "chapitres/b5_diffusion/05_solutions.ipynb"
     },
@@ -58962,7 +58965,7 @@
       "hash": "c398a6d639c0ea3792ad3f1b1b713da8a72941f1d7860867e0343a4ba2722df4",
       "kind": "bool",
       "mistakes": {
-        "581a22bc9fd732e9f2d6e7a2c48dddd90113af977cc504dca6bef6d5e8d61915": "relis l'encadré 🔗 « Lien avec la reparamétrisation (ch. 25) » (§205.3)"
+        "581a22bc9fd732e9f2d6e7a2c48dddd90113af977cc504dca6bef6d5e8d61915": "relis le ✋ « débruiter en un seul coup » et l'encadré 🧮 « la MSE apprend une moyenne » (§205.1)"
       },
       "source": "chapitres/b5_diffusion/05_solutions.ipynb"
     },
@@ -58970,7 +58973,7 @@
       "hash": "0a080ec5301e6179de5fa093fb68541cce5ec060f5926b79ca4ab3913dd2855f",
       "kind": "bool",
       "mistakes": {
-        "ad6da6ea75c544bda26552375fe83f0b99b8dba2a3371fbf023f80e19eceeddb": "relis « Le lien avec l'ELBO » (§205.3) : ce terme dépend-il des paramètres du réseau ?"
+        "ad6da6ea75c544bda26552375fe83f0b99b8dba2a3371fbf023f80e19eceeddb": "relis « Un pas à la main » (§205.5) : qu'est-ce que ta librairie écrête, x_t ou x̂₀ ?"
       },
       "source": "chapitres/b5_diffusion/05_solutions.ipynb"
     },
