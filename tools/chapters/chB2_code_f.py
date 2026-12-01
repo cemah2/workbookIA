@@ -258,7 +258,7 @@ TODO_35 = r'''def by_kind_35(kinds, y_true, pred_a, pred_b, stats):
 
 table_35 = ...      # by_kind_35 of the fine-tuned (a) against the frozen (b) predictions of B2.34
 n_shown_35 = ...    # the number of kinds whose interval of the difference excludes 0
-widest_35 = ...     # the letter ("A" to "D") of the kind whose interval is the widest'''
+largest_35 = ...    # the letter ("A" to "D") of the kind where the fine-tuning gains the most (largest diff)'''
 
 SOLUTION_35 = r'''def by_kind_35(kinds, y_true, pred_a, pred_b, stats):
     """DataFrame indexed by kind, columns acc_a, acc_b, diff, low, high: the accuracy of each model on the sentences
@@ -275,7 +275,7 @@ SOLUTION_35 = r'''def by_kind_35(kinds, y_true, pred_a, pred_b, stats):
 
 table_35 = by_kind_35(REVIEWS_TEST.kind, Y_TEST, pred_ft_34, pred_frozen_34, STATS)
 n_shown_35 = int(((table_35.low > 0) | (table_35.high < 0)).sum())
-widest_35 = wbclf.KIND_LETTERS[(table_35.high - table_35.low).idxmax()]
+largest_35 = wbclf.KIND_LETTERS[table_35["diff"].idxmax()]
 print(table_35.round(3).to_string())'''
 
 CHECK_35 = r'''with checked("B2.35"):
@@ -289,8 +289,8 @@ CHECK_35 = r'''with checked("B2.35"):
             "by_kind_35 : une ligne par construction (dans l'ordre), les deux accuracies et l'écart a − b.",
             "by_kind_35 sur un petit cas visible (x : 3 phrases, y : 3 phrases) : attendu acc_a 1 et acc_b 2/3 pour x, "
             "un écart de 1/3 pour y ; relis le contrat (l'index, les colonnes, a moins b).")
-    if table_35 is ... or n_shown_35 is ... or widest_35 is ...:
-        print("⏳ Ex B2.35 : remplis table_35, n_shown_35 et widest_35.")
+    if table_35 is ... or n_shown_35 is ... or largest_35 is ...:
+        print("⏳ Ex B2.35 : remplis table_35, n_shown_35 et largest_35.")
         raise StopCheck
     verdict("B2.35", list(table_35.index) == list(KINDS), "table_35 : les quatre constructions, dans l'ordre de KINDS.",
             f"table_35 doit avoir les quatre constructions {list(KINDS)} en index, reçu {list(table_35.index)}.")
@@ -304,14 +304,16 @@ CHECK_35 = r'''with checked("B2.35"):
     ax_35.set_title("L'écart par construction de phrase, avec son intervalle à 95 % (100 phrases chacune)")
     plt.show()
     wb.check("B2.35a", n_shown_35)
-    wb.check("B2.35b", widest_35)'''
+    wb.check("B2.35b", largest_35)'''
 
 RECORD_35 = r'''mistakes_35a = {"un écart positif ne suffit pas : compte les intervalles dont la borne basse dépasse 0":
                int((table_35["diff"] > 0).sum())}
-mistakes_35b = {"c'est la construction où l'écart est le plus grand : on demande l'intervalle le plus large (high − low)":
-               wbclf.KIND_LETTERS[table_35["diff"].idxmax()]}
+mistakes_35b = {"c'est l'intervalle le plus large : on demande le plus grand écart (la colonne diff)":
+               wbclf.KIND_LETTERS[(table_35.high - table_35.low).idxmax()],
+               "c'est là où le modèle figé réussit le mieux : on demande le plus grand écart (diff)":
+               wbclf.KIND_LETTERS[table_35.acc_b.idxmax()]}
 wb.record("B2.35a", n_shown_35, mistakes={k: v for k, v in mistakes_35a.items() if v != n_shown_35})
-wb.record("B2.35b", widest_35, mistakes={k: v for k, v in mistakes_35b.items() if v != widest_35})'''
+wb.record("B2.35b", largest_35, mistakes={k: v for k, v in mistakes_35b.items() if v != largest_35})'''
 
 RECORD_34 = r'''wb.record("B2.34a", True, mistakes={
     "l'écart apparié est plus grand que le bruit : relis la borne basse de l'intervalle affiché": False})

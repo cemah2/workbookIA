@@ -1204,7 +1204,7 @@ C'est B2.34 répété sur quatre sous-ensembles de 100 phrases : un masque par c
 </details>
 <details><summary>Indice 2</summary>
 
-Convertis les entrées en tableaux NumPy, parcours les constructions dans leur ordre d'apparition (`dict.fromkeys(kinds)` garde l'ordre), et pour chacune calcule les deux accuracies et le triplet de `paired_bootstrap_diff` ; un dictionnaire de lignes devient un DataFrame par `pd.DataFrame.from_dict(rows, orient="index")`. Un intervalle exclut 0 quand `low > 0` ou `high < 0` ; sa largeur est `high - low`.
+Convertis les entrées en tableaux NumPy, parcours les constructions dans leur ordre d'apparition (`dict.fromkeys(kinds)` garde l'ordre), et pour chacune calcule les deux accuracies et le triplet de `paired_bootstrap_diff` ; un dictionnaire de lignes devient un DataFrame par `pd.DataFrame.from_dict(rows, orient="index")`. Un intervalle exclut 0 quand `low > 0` ou `high < 0`.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -1219,6 +1219,6 @@ def by_kind_35(kinds, y_true, pred_a, pred_b, stats):
         rows[kind] = {...}                         # acc_a, acc_b, diff, low, high
     return pd.DataFrame.from_dict(rows, orient="index")
 ```
-Puis `n_shown_35` compte les lignes où `(low > 0) | (high < 0)`, et `widest_35` est la lettre (`wbclf.KIND_LETTERS`) de l'`idxmax` de `high - low`.
+Puis `n_shown_35` compte les lignes où `(low > 0) | (high < 0)`, et `largest_35` est la lettre (`wbclf.KIND_LETTERS`) de l'`idxmax` de la colonne qui convient.
 
 </details>

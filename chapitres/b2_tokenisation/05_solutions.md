@@ -710,3 +710,56 @@ Le code complet est dans `05_solutions.ipynb` (`gpt2_byte_table`, `LinesTokenize
 Ce qui gagne ici coûte ailleurs : des tokens de plusieurs mots rendent les séquences plus courtes, mais plus rares (une suite comme « de la » n'est plus apprise comme « de » puis « la ») ; un modèle de langue verrait des tokens peu fréquents, et la segmentation la plus courte peut changer brutalement quand une phrase change d'un caractère. C'est pourquoi les tokenizers des modèles gardent une pré-tokenisation : une bonne compression n'est qu'un critère parmi d'autres.
 **Erreurs fréquentes** : plus de 2 000 tokens (256 octets **plus** 2 000 fusions) ; un pré-tokenizer `'whitespace'`, qui perd les espaces ; un vocabulaire sans les 256 octets, qui ne sait plus coder un caractère absent de l'entraînement ; un token qui dépend de ses voisins (un code « avec contexte » n'est plus un tokenizer) ; apprendre sur la validation, ce que le contrôle voit : la référence qui ajouterait `VERNE_VAL` à son texte d'entraînement passerait de 3,437 à 3,551 octets par token, sans gagner autant sur le texte tenu à l'écart, et le contrôle la refuse ; apprendre sur la validation seule ferait des tokens absents de `VERNE_TRAIN` (22 de 4 octets ou plus), que la règle 3 signale ; réutiliser un tokenizer appris d'avance dans une autre cellule : le contrôle, un texte que la méthode n'a jamais vu, la fait vraiment s'entraîner, et son temps compte aussi.
 **Variante** : la même méthode à 1 000 tokens fait 2,777 octets par token (2,560 pour le BPE de B2.20), à 4 000 tokens 4,198 (3,382) : le gain grandit avec la taille, car un vocabulaire plus grand a la place d'apprendre plus de suites de mots.
+
+### Ex B2.32 — Embeddings figés et régression logistique : une baseline, avec son intervalle 📦
+**Réponse** : accuracy de test **0,835** (`acc_32` = 0,8350), intervalle bootstrap à 95 % **[0,7975 ; 0,8700]** ; l'accuracy d'entraînement est de 0,934. Les embeddings prennent environ 2 s sur deux cœurs, la régression logistique moins d'une seconde.
+**Démarche** :
+```python
+def frozen_classifier_32(X_train, y_train):
+    return LogisticRegression(C=10.0, max_iter=1000).fit(X_train, y_train)
+
+X_TRAIN_32 = SM_CLF.embed(list(REVIEWS_TRAIN.text))
+X_TEST_32 = SM_CLF.embed(list(REVIEWS_TEST.text))
+pred_32 = frozen_classifier_32(X_TRAIN_32, Y_TRAIN).predict(X_TEST_32)
+acc_32 = accuracy(Y_TEST, pred_32)
+ci_32 = STATS.bootstrap_ci(accuracy, Y_TEST, pred_32, n_boot=1000, seed=0)
+```
+L'encodeur ne voit jamais les labels : il fournit des features, et seul un modèle linéaire apprend (la même idée que l'extraction de features de B1). Un intervalle d'environ ± 3,6 points autour de 0,835 correspond à ± 14 phrases sur 400 : la règle de pouce de B9, $\sqrt{p(1-p)/n} = \sqrt{0{,}835 \times 0{,}165 / 400} \approx 0{,}019$, fois 1,96, le redit. L'écart entre l'entraînement (0,934) et le test (0,835) vient en partie des adjectifs **nouveaux** du test : le modèle a appris des directions de l'espace des embeddings liées aux huit adjectifs de l'entraînement, et les adjectifs du test n'y tombent qu'à peu près. Le test sans adjectif commun mesure ce qui se généralise, pas ce qui se mémorise.
+**Erreurs fréquentes** : rapporter l'accuracy d'entraînement ; garder le `C` par défaut (1) ; appeler `bootstrap_ci(accuracy(...), ...)` avec un nombre au lieu de la fonction ; rééchantillonner les embeddings au lieu des prédictions (l'intervalle porte sur le **test**, le modèle est fixé) ; mélanger l'ordre de `Y_TEST` et de `pred_32`.
+**Variante** : avec `C = 1`, l'accuracy de test tombe à 0,7725 [0,732 ; 0,813] : la régularisation plus forte écrase des directions utiles quand il y a 384 features et seulement 800 phrases. Le choix de `C` se ferait sur une validation séparée, jamais sur ce test.
+
+### Ex B2.33 — Fine-tuner le dernier bloc de MiniLM, le reste gelé 📦
+**Réponse** : accuracy de test **0,958** après 8 epochs (≈ 20 à 30 s sur deux cœurs ; la référence précalculée, même recette et même graine, donne 0,9575), **1 775 234** paramètres apprennent (1 774 464 pour le dernier bloc, 770 pour la tête) sur 22 713 986, soit 7,8 %.
+**Démarche** : la fonction complète est dans `05_solutions.ipynb` ; les trois points qui comptent :
+```python
+model = copy.deepcopy(model)                       # 1. a copy: SM_CLF.model stays the frozen encoder of B2.28-B2.32
+for p in model.parameters():
+    p.requires_grad_(False)
+for p in model.encoder.layer[-1].parameters():     # 2. only the last block learns
+    p.requires_grad_(True)
+opt = torch.optim.AdamW([{"params": block.parameters(), "lr": lr_block},   # 3. two groups, nothing frozen in them
+                         {"params": head.parameters(), "lr": lr_head}])
+```
+Pendant l'entraînement, `mean_pool_33` garde le graphe : le gradient part de la tête, traverse la moyenne et ne remonte que dans le dernier bloc, puisque les autres n'ont pas `requires_grad`. La passe avant traverse toujours les six blocs : le gain est en mémoire (pas d'activations à garder pour les blocs gelés, pas d'états d'AdamW pour leurs poids) et en calcul de la passe arrière. Un fine-tuning complet demanderait des états d'optimiseur pour 22,7 millions de paramètres au lieu de 1,8, et risquerait davantage de sur-apprendre 800 phrases.
+**Erreurs fréquentes** : entraîner `SM_CLF.model` lui-même (les cellules suivantes et B2.34 n'ont plus l'encodeur d'origine) ; donner `model.parameters()` à AdamW (le weight decay modifie alors les poids gelés, même sans gradient) ; normaliser la moyenne (la tête apprend quand même, mais ce n'est plus le contrat) ; prédire en mode `train()` (le dropout rend les prédictions aléatoires) ; oublier la tête dans `n_trainable_33`.
+**Variante** : relance avec `seed=1` puis `seed=2` (une autre tête de départ, un autre ordre des phrases). Réponse : 0,9525 et 0,955 sur le test, contre 0,9575 pour la graine 0 ; la courbe par epoch, elle, oscille (de 0,86 à 0,945 entre deux epochs voisines pour la graine 0). Une seule graine suffit à classer ces deux approches, mais pas à départager deux recettes de fine-tuning proches (B9).
+
+### Ex B2.34 — Prédire : figé contre fine-tuné, l'écart dépasse-t-il le bruit ? 🔮
+**Réponse** : a) **vrai** : l'écart apparié est de +0,123 (0,958 contre 0,835), intervalle à 95 % **[0,088 ; 0,160]**, loin de 0 ; McNemar compte 54 phrases que seul le fine-tuné réussit et 5 que seul le figé réussit (p ≈ 4 × 10⁻¹⁰). b) **C**, « mais » : 29 % d'erreurs pour le modèle figé (« bien que » 22 %, « négation » 15 %, « simple » 0 %).
+**Démarche** : a) Le bruit d'un test de 400 phrases est de quelques points (B2.32) ; un écart apparié porte sur les **mêmes** phrases, et les 341 phrases sur lesquelles ils sont d'accord (329 réussies par les deux, 12 ratées par les deux) n'y ajoutent aucune variance : seuls les 59 désaccords comptent, et ils penchent à 54 contre 5. b) Dans « mais » comme dans « bien que », les deux avis opposés ont les **mêmes mots** (✋ de §202.11) : seule la construction dit lequel compte, et une moyenne de vecteurs la voit mal. « bien que » fait un peu moins d'erreurs : les vecteurs contextuels de MiniLM portent déjà un peu de la construction, inégalement selon le mot de liaison, et la mesure seule le dit. « not » est un mot, que la moyenne garde : la négation est plus facile qu'on ne le croit pour un encodeur contextuel, mais pas gratuite (15 % d'erreurs).
+**Erreurs fréquentes** : juger l'écart avec deux intervalles séparés (ils se chevauchent moins qu'on ne le croit, mais la bonne mesure est appariée) ; croire que « not » est le cas le plus dur parce qu'il l'est pour un sac de mots **sans** contexte ; oublier qu'un écart mesurable ne dit rien du coût.
+**Variante** : si l'écart n'avait été que d'un point, l'intervalle apparié aurait contenu 0 : on garderait le modèle figé, moins cher et sans copie à maintenir, et l'on chercherait d'abord plus de données de test (B9, `sample_size_for_gap`).
+
+### Ex B2.35 — Lire les écarts par construction de phrase, avec leurs intervalles 📈
+**Réponse** : `n_shown_35` = **3** (négation, mais, bien que), `largest_35` = **"C"** (mais, +0,24).
+
+| construction | fine-tuné | figé | écart | intervalle à 95 % |
+|---|---|---|---|---|
+| simple | 1,00 | 1,00 | 0,00 | [0,00 ; 0,00] |
+| négation | 1,00 | 0,85 | +0,15 | [0,08 ; 0,23] |
+| mais | 0,95 | 0,71 | +0,24 | [0,16 ; 0,32] |
+| bien que | 0,88 | 0,78 | +0,10 | [0,02 ; 0,18] |
+
+**Démarche** : la même fonction de B9, sur 100 phrases au lieu de 400 : les intervalles sont environ deux fois plus larges ($\sqrt{4} = 2$). Sur « simple », les deux modèles font tout juste : il n'y avait rien à gagner, l'intervalle est réduit à 0. Le plus grand écart (« mais ») n'a pas l'intervalle le plus étroit : la largeur dépend du nombre de **désaccords**, pas de la taille de l'écart. Avec quatre sous-groupes, une correction de Bonferroni (α = 0,05 / 4) élargit chaque intervalle : « bien que », dont la borne basse n'est qu'à 0,02, est le seul verdict qui pourrait basculer ; « négation » et « mais » restent nets.
+**Erreurs fréquentes** : compter les écarts positifs au lieu des intervalles qui excluent 0 ; calculer `paired_bootstrap_diff` sur tout le test au lieu des 100 phrases du groupe ; laisser pandas trier les constructions par ordre alphabétique (`groupby` le fait par défaut, `sort=False` l'évite) ; lire « bien que » comme un gain sûr sans dire que sa borne est près de 0.
+**Variante** : le même tableau avec le fine-tuning de **ta** B2.33 (`predict_33(model_33, head_33, …)`) : avec la recette et la graine du contrat, tu retrouves les mêmes prédictions à l'arrondi près, donc le même tableau.

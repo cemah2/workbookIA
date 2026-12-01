@@ -54180,6 +54180,93 @@
       },
       "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
     },
+    "B2.32a": {
+      "decimals": 4,
+      "hash": "fcec6a1a4eb234f2d82a07664628fbd6dc1f7befaf07645693b838f70941dc3f",
+      "hash_coarse": "f413086abb82074efa03b1723fa2bc4ff2b81e37f057a8698c44621e08baab59",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "d170151570dd91bda8b3b46fee1f7eb45bb89c6046e740b30f00a282af03f1fb": "c'est l'accuracy d'entraînement : on demande celle du test",
+        "f24279a8b97ef189bbbbd343dcb6cd5c930ac508d8d5ccd46098f200f8782f38": "relis le contrat : C = 10 (le C par défaut de scikit-learn, 1, régularise plus)"
+      },
+      "sign": 1,
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.32b": {
+      "alt_coarse": [
+        "acd53462728a30b28bf3ae53d2cc3e3821fb92cc34474ede14215dd75bc039f8"
+      ],
+      "decimals": 4,
+      "hash": "359377136782ff7217a112ee277ec4a14b802ce73ecc63eb14bab909008afee0",
+      "hash_coarse": "af9a198f87d84b59113a7ca86c8e1fa51810abef8048dcb60d241a393eb14dd0",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "2c0471af1b4089877f4752f55678a40196a8c15c97a5f7f55b204deb0bbe9d90": "c'est la borne haute : on demande la borne basse",
+        "5273c8fb1f0431b514d0a2afd378e3a145c976f5c5c66b45c4eb50e85aa34dbd": "c'est un intervalle à 90 % : alpha = 0.05"
+      },
+      "sign": 1,
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.32c": {
+      "decimals": 4,
+      "hash": "479f38baef481f3b8790712127320e28241bc1c93d6a979e59514832b111202d",
+      "hash_coarse": "ee8e8cc2d6d974b1f6be24ad5aa4b4744d9d48514532f014b1c1ffbd1cf516f9",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "39e9630829f7f13b24c8a1138fa5fb2d26a5b268c762fa54d2eaaa44a6496e13": "c'est la borne basse : on demande la borne haute",
+        "5f513544de77ddfdb75b65d7ddbe9995611de45ad96246a5608539d87ef32eca": "c'est un intervalle à 90 % : alpha = 0.05"
+      },
+      "sign": 1,
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.33": {
+      "hash": "1acf40f8222e93df662abe982c82884b3dfbc3e7535e95fcf369975c90fee016",
+      "kind": "int",
+      "magnitude": 6,
+      "mistakes": {
+        "81e725772c2221dfe8d7810e3ab92cc632eb7d302b3f051d2032cc225dd703c9": "c'est tout MiniLM : seuls le dernier bloc et la tête apprennent",
+        "b5c5c0c5a4128e85b047bbfca0d8133f3248f986c0c69c7bbf0d19eaa7cfa1c6": "tu as oublié la tête : ses 384 × 2 poids et ses 2 biais apprennent aussi",
+        "cbb1a16790b8e98ecf19fe94ce90b3849ccd9e0740a3c58c24abf942b14b3815": "tu as oublié les biais ou les layer norms du bloc : compte avec p.numel() sur block.parameters()"
+      },
+      "sign": 1,
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.34a": {
+      "hash": "1cfff7ae58c12ea5bd9cf5b45541a2ad209372f3856044981102da337c4fbac2",
+      "kind": "bool",
+      "mistakes": {
+        "377863c9880c4e1c9eb2e8c4135ce57a1d89fad834cebbcbf640c016eda79cc8": "l'écart apparié est plus grand que le bruit : relis la borne basse de l'intervalle affiché"
+      },
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.34b": {
+      "hash": "029697ea288dad2e5901aae493c87848316244c001d0dfd57e64384f3db193f5",
+      "kind": "str",
+      "mistakes": {
+        "8ece4628737625993c24566962768630b52dc796e72c7017a8b9cd8f870dbf4f": "« négation » : « not » est un mot de la phrase, que la moyenne garde (relis les taux d'erreur affichés)",
+        "a8c14786d7ef73b85ed04c45e57018022d68d865ab5b3c44ea618ee05ed2b116": "« simple » : l'adjectif suffit, même à une moyenne de vecteurs (relis les taux d'erreur affichés)",
+        "d231767cc96fe155ff8b6c9495cbc6c501fe6eb4d5877aa6a1ca98b9f84341f5": "« bien que » : relis les taux d'erreur affichés, et le ✋ de §202.11"
+      },
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.35a": {
+      "hash": "f361b1bbf215a02babc61173f42e39a5f20fcc47bfa5f48a871762f95372e2e6",
+      "kind": "int",
+      "magnitude": 0,
+      "sign": 1,
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
+    "B2.35b": {
+      "hash": "63045f38044c81e9e8d9acee8bbde69ec4e8bad4542ff83f17427d4e7f910264",
+      "kind": "str",
+      "mistakes": {
+        "2d525ab5dc2ae8f47ed68bc785e6cdb861dd98aa0cf7016636ecd6b4aa914e31": "c'est là où le modèle figé réussit le mieux : on demande le plus grand écart (diff)"
+      },
+      "source": "chapitres/b2_tokenisation/05_solutions.ipynb"
+    },
     "B2.Q1a": {
       "hash": "e409042f12dbb0a0c98cc8712cac692ca9359e061d70b21ec5017d3fc60d7a53",
       "kind": "str",

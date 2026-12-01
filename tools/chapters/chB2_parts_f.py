@@ -81,8 +81,8 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
 **Contrat**
 - `by_kind_35(kinds, y_true, pred_a, pred_b, stats)` : un DataFrame, une ligne par construction (dans l'ordre où elles apparaissent dans `kinds`), les colonnes `acc_a`, `acc_b` (l'accuracy de chaque modèle sur ces phrases), `diff`, `low`, `high` (le triplet de `stats.paired_bootstrap_diff(accuracy, …, pred_a, pred_b, n_boot=1000, seed=0)` sur ces phrases).
 - `table_35` : `by_kind_35(REVIEWS_TEST.kind, Y_TEST, pred_ft_34, pred_frozen_34, STATS)` (a = fine-tuné, b = figé).
-- `n_shown_35` : le nombre de constructions dont l'intervalle de l'écart exclut 0 ; `widest_35` : la lettre (`"A"` à `"D"`, l'ordre de B2.34) de la construction dont l'intervalle est le plus large.
+- `n_shown_35` : le nombre de constructions dont l'intervalle de l'écart exclut 0 ; `largest_35` : la lettre (`"A"` à `"D"`, l'ordre de B2.34) de la construction où le fine-tuning gagne le plus (la plus grande valeur de `diff`).
 
-La vérification essaie `by_kind_35` sur un petit cas visible, trace les quatre écarts avec leurs intervalles, puis vérifie tes deux réponses. Dans tes notes : pourquoi les intervalles sont-ils plus larges qu'en B2.34 ? Où le fine-tuning ne change-t-il rien de mesurable ? Tu as regardé quatre sous-groupes : qu'en dit la correction de Bonferroni (B9), et le verdict change-t-il ?""",
+La vérification essaie `by_kind_35` sur un petit cas visible, trace les quatre écarts avec leurs intervalles, puis vérifie tes deux réponses. Dans tes notes : pourquoi les intervalles sont-ils plus larges qu'en B2.34 ? Où le fine-tuning ne change-t-il rien de mesurable, et pourquoi n'y avait-il rien à gagner ? Le plus grand écart a-t-il aussi l'intervalle le plus étroit ? Tu as regardé quatre sous-groupes : qu'en dit la correction de Bonferroni (B9), et le verdict change-t-il ?""",
        todo=C.TODO_35, check=C.CHECK_35, solution=C.SOLUTION_35 + "\n\n\n" + C.CHECK_35, record=C.RECORD_35),
 ])
