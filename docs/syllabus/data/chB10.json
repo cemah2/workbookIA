@@ -1,0 +1,858 @@
+{
+ "id": "B10",
+ "dir": "b10_sql",
+ "title": "SQL et la donnée avant le modèle",
+ "part": "VII",
+ "book": {
+  "volume": null,
+  "chapter": null,
+  "title_en": null,
+  "pages": null
+ },
+ "summary": "Avant le modèle, il y a la base : en entreprise, les données vivent dans des tables, et c'est une requête SQL qui fabrique le jeu d'entraînement. Avec sqlite3 (sans serveur), sur une petite base qui reprend Penguins, California, Verne et une boutique simulée, tu lis et agrèges une table, tu combines plusieurs tables par des jointures et des CTE, tu calcules des fenêtres (dernier événement, délai entre deux commandes, moyenne glissante), tu passes de pandas à SQL et retour, puis tu construis une table d'entraînement de churn sans fuite : chaque feature calculée à une date, sans jamais regarder l'avenir. Tu termines par l'hygiène (index, EXPLAIN, doublons) et les requêtes qui reviennent en entretien.",
+ "objectives": [
+  "Lire un schéma relationnel (tables, clés primaires et étrangères) et écrire des requêtes SELECT, WHERE, ORDER BY, GROUP BY et HAVING",
+  "Prévoir l'effet des NULL sur un filtre, un comptage et une moyenne",
+  "Combiner des tables par des jointures (INNER, LEFT, anti-jointure), des sous-requêtes et des CTE, en comptant les lignes produites",
+  "Calculer des fenêtres (ROW_NUMBER, LAG, moyennes glissantes) pour les séries et le dernier événement par client",
+  "Passer de pandas à SQL et retour (read_sql, to_sql, paramètres) et choisir où faire chaque calcul",
+  "Construire un jeu d'entraînement daté sans fuite : des features calculées à une date, des labels après elle",
+  "Diagnostiquer une requête lente avec EXPLAIN QUERY PLAN et un index, et écrire les requêtes classiques d'entretien"
+ ],
+ "sections": [
+  {
+   "ref": "210.1",
+   "title": "Le modèle relationnel en une page : tables, lignes, types, clés primaires et étrangères, schéma"
+  },
+  {
+   "ref": "210.2",
+   "title": "Lire une table : SELECT, WHERE, ORDER BY, LIMIT ; agrégats, GROUP BY, HAVING ; les NULL"
+  },
+  {
+   "ref": "210.3",
+   "title": "Combiner : jointures (INNER, LEFT, anti-jointure), sous-requêtes et CTE (WITH)"
+  },
+  {
+   "ref": "210.4",
+   "title": "Fenêtres : ROW_NUMBER, LAG, moyennes glissantes ; le dernier événement par client"
+  },
+  {
+   "ref": "210.5",
+   "title": "Le pont pandas ↔ SQL : read_sql, to_sql, paramètres ; quand faire quoi"
+  },
+  {
+   "ref": "210.6",
+   "title": "Un jeu d'entraînement sans fuite : features à une date (point-in-time), la jointure qui regarde l'avenir"
+  },
+  {
+   "ref": "210.7",
+   "title": "Hygiène et entretien : index, EXPLAIN QUERY PLAN, doublons, top-k par groupe, rétention par cohorte"
+  }
+ ],
+ "concepts": [
+  "table, ligne, colonne, type",
+  "clé primaire, clé étrangère",
+  "schéma",
+  "SELECT, WHERE, ORDER BY, LIMIT",
+  "agrégat, GROUP BY, HAVING",
+  "ordre logique d'exécution d'une requête",
+  "NULL, logique à trois valeurs, COALESCE",
+  "INNER JOIN, LEFT JOIN, anti-jointure",
+  "jointure qui multiplie les lignes (cardinalité)",
+  "sous-requête, CTE (WITH)",
+  "fonction de fenêtre, PARTITION BY, ORDER BY, cadre ROWS",
+  "ROW_NUMBER, RANK, LAG",
+  "moyenne glissante",
+  "dates ISO 8601 en texte, date(), julianday(), strftime()",
+  "requête paramétrée, injection SQL",
+  "pandas.read_sql_query, DataFrame.to_sql",
+  "feature à une date (point-in-time)",
+  "fenêtre d'observation, horizon du label",
+  "jointure qui regarde l'avenir",
+  "découpage temporel",
+  "index B-tree, SCAN, SEARCH, EXPLAIN QUERY PLAN",
+  "doublons",
+  "top-k par groupe",
+  "rétention par cohorte"
+ ],
+ "formulas": [
+  "$\\text{lignes}(A \\bowtie B) = \\sum_k n_A(k)\\, n_B(k)$ (jointure interne sur la clé $k$)",
+  "$\\text{lignes}(A ⟕ B) = \\sum_k n_A(k)\\,\\max(n_B(k), 1)$ (jointure à gauche)",
+  "fenêtre d'observation $[t - w,\\ t)$, horizon du label $[t,\\ t + h)$",
+  "$\\text{rétention}(c, k) = \\frac{\\#\\{\\text{clients de la cohorte } c \\text{ actifs au mois } k\\}}{\\#\\{\\text{clients de la cohorte } c\\}}$",
+  "pages lues par un index B-tree $\\approx \\lceil \\log_f N \\rceil$ ($f$ : clés par page)"
+ ],
+ "examples": [
+  "Penguins et California dans une base SQLite → Ex B10.8, B10.9",
+  "la boutique simulée (clients, produits, commandes, événements) → Ex B10.11 à B10.21",
+  "le texte de Verne découpé en lignes → Ex B10.14",
+  "une frise de commandes d'un client → Ex B10.4, B10.16"
+ ],
+ "figures": [
+  "Schéma relationnel de la boutique (tables, clés, jointures) → fiche §210.1",
+  "Animation : la jointure qui regarde l'avenir (frise et fenêtre qui glisse) → fiche §210.6",
+  "Heatmap de rétention par cohorte → 📦 Ex B10.19"
+ ],
+ "papers": [],
+ "teaches": [
+  "SQL de lecture (SELECT, agrégats)",
+  "jointures et CTE",
+  "fonctions de fenêtre",
+  "pandas et SQL",
+  "features point-in-time",
+  "jeu d'entraînement sans fuite",
+  "index et EXPLAIN",
+  "requêtes d'entretien"
+ ],
+ "requires": [
+  {
+   "notion": "pandas : DataFrame, groupby, merge, valeurs manquantes",
+   "from": "0A"
+  },
+  {
+   "notion": "AUC, courbe ROC",
+   "from": "3"
+  },
+  {
+   "notion": "fuite par le prétraitement, préparation apprise sur l'entraînement seul",
+   "from": "12"
+  },
+  {
+   "notion": "Pipeline, régression logistique, gradient boosting de scikit-learn",
+   "from": "15"
+  },
+  {
+   "notion": "fuite par le temps, découpage chronologique, audit d'un dataset (doublons, manquants)",
+   "from": "29"
+  },
+  {
+   "notion": "module sqlite3 de la bibliothèque standard, dates ISO 8601",
+   "from": "local"
+  }
+ ],
+ "updates": [
+  {
+   "topic": "SQLite et ses fonctions",
+   "book": "absent du livre (2018)",
+   "today": "fenêtres depuis SQLite 3.25 (septembre 2018), RIGHT et FULL OUTER JOIN depuis 3.39 (juin 2022) ; Colab (Ubuntu 24.04) et le workbook ont SQLite 3.45",
+   "keep": "oui",
+   "verify": "releaselog de sqlite.org ; apt-list de googlecolab/backend-info"
+  },
+  {
+   "topic": "pandas et les bases de données",
+   "book": "—",
+   "today": "read_sql_query accepte une connexion sqlite3 directement ; tout autre pilote DBAPI passe par SQLAlchemy (préinstallé sur Colab, absent de requirements.txt) ; pilotes ADBC depuis pandas 2.2",
+   "keep": "oui",
+   "verify": "doc pandas 2.2 read_sql_query"
+  },
+  {
+   "topic": "SQL analytique en local et feature stores",
+   "book": "—",
+   "today": "DuckDB et Polars (préinstallés sur Colab, absents de requirements.txt) exécutent du SQL analytique sur des DataFrames et des fichiers Parquet ; les feature stores (Feast) font la jointure point-in-time à notre place",
+   "keep": "mention, sans dépendance",
+   "verify": "googlecolab/backend-info pip-freeze ; doc Feast « point-in-time joins »"
+  }
+ ],
+ "mylearn": [
+  {
+   "file": "sqltools.py",
+   "purpose": "Trois briques pour une base SQLite : une requête de lecture en DataFrame (paramètres passés à SQLite, jamais collés dans le texte), le profil d'une table (lignes, NULL, valeurs distinctes, doublons) et les features de chaque client de la boutique à une date, calculées sur le passé seulement. Réutilisées par le défi du chapitre et le projet final.",
+   "api": [
+    {
+     "kind": "function",
+     "signature": "def query_df(conn: sqlite3.Connection, sql: str, params: Sequence | Mapping = ()) -> pd.DataFrame",
+     "summary": "Run one read-only query (SELECT or WITH) and return its result as a DataFrame.",
+     "params": {
+      "conn": "an open sqlite3 connection",
+      "sql": "one statement whose first word is SELECT or WITH",
+      "params": "values of the placeholders: tuple/list for ?, dict for :name"
+     },
+     "returns": "DataFrame: columns named and ordered as in cursor.description, rows in SQLite's order, default index",
+     "raises": "ValueError for a statement that does not read (or an empty text); TypeError when params is a string",
+     "oracle": "pandas.read_sql_query(sql, conn, params=params)",
+     "exercise": "B10.10"
+    },
+    {
+     "kind": "function",
+     "signature": "def table_profile(conn: sqlite3.Connection, table: str, subset: Sequence[str] | None = None) -> dict",
+     "summary": "Profile a table: rows, columns, NULL values and distinct values per column, duplicated rows.",
+     "params": {
+      "conn": "an open sqlite3 connection",
+      "table": "a table of sqlite_master (checked before any SQL)",
+      "subset": "the columns that define a duplicate (None: all)"
+     },
+     "returns": "dict table, n_rows, n_columns, n_duplicates, columns (DataFrame indexed by column: type, n_null, null_share, n_distinct)",
+     "raises": "ValueError for an unknown table or column",
+     "oracle": "pandas on the whole table: isna().sum(), nunique(), duplicated(subset).sum()",
+     "exercise": "B10.10"
+    },
+    {
+     "kind": "function",
+     "signature": "def point_in_time_features(conn: sqlite3.Connection, as_of: str, window_days: int = 90) -> pd.DataFrame",
+     "summary": "The features of each customer of the shop at the date as_of, from the rows dated strictly before it.",
+     "params": {
+      "conn": "a connection to the shop (customers, orders, events)",
+      "as_of": "the date, 'YYYY-MM-DD'",
+      "window_days": "length of the window [as_of - window_days, as_of)"
+     },
+     "returns": "DataFrame indexed by customer_id (signed up before as_of): tenure_days, n_orders, revenue, days_since_last, n_tickets",
+     "raises": "ValueError for a date not written 'YYYY-MM-DD' or a window that is not an integer >= 1",
+     "oracle": "a pandas transcription of the docstring on the whole tables; property: rows dated as_of or later never move a feature",
+     "exercise": "B10.16"
+    }
+   ]
+  }
+ ],
+ "recall_from": [
+  "29",
+  "12",
+  "0A"
+ ],
+ "interview_themes": [
+  "WHERE et HAVING, jointures et fenêtres",
+  "Dernier événement et top-k par groupe",
+  "Jeu d'entraînement sans fuite",
+  "Doublons et rétention par cohorte"
+ ],
+ "pro_skill": "Versionner une requête dans un fichier .sql et la tester par pytest sur une base minuscule construite par une fixture",
+ "flashcards": 16,
+ "reading_minutes": 45,
+ "generation_sessions": 1,
+ "notes": "SECTIONS : refs internes 210.x (210 = bonus B10). CHAPITRE DE COMPÉTENCES (ordre 2026 : après le ch. 29, avant B9) : ≈ 8 h d'étude, d'où une composition réduite et justifiée : 🧠 5 (au lieu de 8-12 : un quiz par grande notion, items courts), ✏️ 4 (calculs à la main de requêtes, de jointures, de fenêtres et de features datées ; aucune démonstration), 🔨/📦 7 (2 🔨 sqltools.py + 5 📦 de requêtes), 🔬 1, 🔮 2, 🐛 1, 📈 1 (lire un plan d'exécution), 🧮 1, 🗣️ 1, ⚖️ 1, 🛠️ 1, 🏆 1, 💼 3 ; pas de 📄 (l'article fondateur de Codd, 1970, est cité dans la fiche sans exercice). RAPPELS : 29 (N−1 dans l'ordre 2026 : fuite par le temps), 12 (fuite par le prétraitement), 0A (pandas). BASE : data/sql/workbook.sqlite (< 2 Mo, versionnée, construite par tools/build_datasets.py sql = wb.sqldata.build, déterministe), ouverte par wb.sqldata.connect() en copie en mémoire : penguins (344), california (4 000 districts tirés une fois), lines (Verne en entier, deux nouvelles de Holmes), et la boutique simulée de janvier 2025 à juin 2026 (600 clients, 26 produits, ≈ 4 950 commandes dont 2 % en double, ≈ 10 800 événements dont des visites en double, des manquants voulus). VÉRIFICATION DES REQUÊTES : chaque requête de l'apprenant est une variable (Q8A…) ; la cellule de vérification en tire des nombres (wb.check, computed=True) puis lance tests/test_chb10_queries.py (wb.sqldata.query_tests : les requêtes passent par un fichier JSON, oracle pandas sur les mêmes tables, comparaison de tout le résultat dans l'ordre demandé). MYLEARN sqltools.py (nouveau stub) : query_df, table_profile, point_in_time_features ; tests tests/test_chb10_sqltools.py (oracle pandas, propriété « l'avenir ne bouge rien », niveaux core/robust). DÉFI B10.21 : apprentissage sur les instantanés mensuels de juin à décembre 2025, test sur février à avril 2026 ; la référence à cinq features (sqltools) fait ≈ 0,77, l'objectif de 0,78 demande des features datées en plus ; contrôle anti-fuite : les lignes postérieures à chaque date sont mélangées, les features ne doivent pas bouger. BUDGET CPU : tout le notebook tient en moins d'une minute (requêtes en mémoire, régressions logistiques). Aucun exercice 🚀.",
+ "exercises": [
+  {
+   "id": "B10.Q1",
+   "type": "🧠",
+   "title": "Tables, clés primaires et clés étrangères : lire un schéma",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.1"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.Q2",
+   "type": "🧠",
+   "title": "L'ordre dans lequel une requête s'exécute vraiment",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.2"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.Q3",
+   "type": "🧠",
+   "title": "NULL : COUNT, comparaisons et logique à trois valeurs",
+   "stars": 2,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.2",
+    "210.3"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.Q4",
+   "type": "🧠",
+   "title": "Jointures, sous-requêtes et fenêtres : laquelle pour quelle question ?",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.3",
+    "210.4"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.Q5",
+   "type": "🧠",
+   "title": "Point-in-time, index et EXPLAIN : vrai ou faux",
+   "stars": 2,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.5",
+    "210.6",
+    "210.7"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.R1",
+   "type": "🔁",
+   "title": "La fuite par le temps et le découpage chronologique",
+   "stars": 1,
+   "minutes": 5,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "29"
+   ],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.R2",
+   "type": "🔁",
+   "title": "La fuite par le prétraitement : ce qui s'apprend sur l'entraînement seul",
+   "stars": 1,
+   "minutes": 5,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "12"
+   ],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.R3",
+   "type": "🔁",
+   "title": "pandas : groupby, merge et valeurs manquantes",
+   "stars": 1,
+   "minutes": 5,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "0A"
+   ],
+   "covers": [
+    "210.5"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.1",
+   "type": "✏️",
+   "title": "Exécuter une requête à la main : WHERE, GROUP BY et HAVING sur dix lignes",
+   "stars": 1,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.2"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.2",
+   "type": "✏️",
+   "title": "Combien de lignes ? INNER, LEFT et anti-jointure avec des clés répétées et des NULL",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "B10.1"
+   ],
+   "covers": [
+    "210.3"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.3",
+   "type": "✏️",
+   "title": "Fenêtres à la main : ROW_NUMBER, LAG et moyenne glissante sur une frise",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.4"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.4",
+   "type": "✏️",
+   "title": "Features à une date, à la main : la frise d'un client et la jointure qui regarde l'avenir",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.5",
+   "type": "🧮",
+   "title": "Fermi : un index sur 50 millions de commandes, combien de pages lues ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.7"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.6",
+   "type": "🗣️",
+   "title": "Expliquer la jointure qui regarde l'avenir à un collègue, en cinq lignes",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.7",
+   "type": "⚖️",
+   "title": "Une table de churn tirée de la base clients : finalité, minimisation, durée de conservation",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.6",
+    "210.7"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.8",
+   "type": "📦",
+   "title": "Premières requêtes : SELECT, WHERE, ORDER BY, GROUP BY et HAVING sur Penguins et California",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "Penguins/California",
+   "file": "03",
+   "prereq": [
+    "0A"
+   ],
+   "covers": [
+    "210.1",
+    "210.2"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check+pytest"
+  },
+  {
+   "id": "B10.9",
+   "type": "🔮",
+   "title": "Prédire : COUNT, AVG, DISTINCT et WHERE devant les NULL",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "Penguins",
+   "file": "03",
+   "prereq": [],
+   "covers": [
+    "210.2"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.10",
+   "type": "🔨",
+   "title": "query_df et table_profile : une requête en DataFrame, le profil d'une table",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.8"
+   ],
+   "covers": [
+    "210.5",
+    "210.7"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "pytest",
+   "mylearn": "sqltools.py:query_df, table_profile"
+  },
+  {
+   "id": "B10.11",
+   "type": "📦",
+   "title": "Jointures sur la boutique : INNER, LEFT, anti-jointure et CTE",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.8"
+   ],
+   "covers": [
+    "210.3"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check+pytest"
+  },
+  {
+   "id": "B10.12",
+   "type": "🐛",
+   "title": "Trois requêtes qui mentent : une jointure annulée, des lignes multipliées, une division entière",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.11"
+   ],
+   "covers": [
+    "210.2",
+    "210.3"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check+pytest"
+  },
+  {
+   "id": "B10.13",
+   "type": "📦",
+   "title": "Fenêtres : le dernier événement par client, le délai entre deux commandes, la moyenne glissante",
+   "stars": 3,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.11"
+   ],
+   "covers": [
+    "210.4"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check+pytest"
+  },
+  {
+   "id": "B10.14",
+   "type": "📦",
+   "title": "Le pont pandas ↔ SQL : la même question des deux côtés, puis to_sql",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.8"
+   ],
+   "covers": [
+    "210.5"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check+pytest"
+  },
+  {
+   "id": "B10.15",
+   "type": "🔮",
+   "title": "Prédire l'AUC d'un modèle de churn quand la jointure regarde l'avenir, puis en production",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.16",
+   "type": "🔨",
+   "title": "point_in_time_features : les features de chaque client à une date",
+   "stars": 3,
+   "minutes": 30,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "pytest",
+   "mylearn": "sqltools.py:point_in_time_features"
+  },
+  {
+   "id": "B10.17",
+   "type": "🔬",
+   "title": "La date de référence qui glisse : mesurer la fuite mois après mois",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.16"
+   ],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "maths",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.18",
+   "type": "📈",
+   "title": "Lire EXPLAIN QUERY PLAN : SCAN ou SEARCH, avant et après un index",
+   "stars": 1,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [],
+   "covers": [
+    "210.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B10.19",
+   "type": "📦",
+   "title": "Les classiques d'entretien : doublons, top-k par groupe, rétention par cohorte",
+   "stars": 3,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.13"
+   ],
+   "covers": [
+    "210.4",
+    "210.7"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check+pytest"
+  },
+  {
+   "id": "B10.20",
+   "type": "🛠️",
+   "title": "Versionner et tester une requête : un fichier .sql, une base minuscule, pytest",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.8"
+   ],
+   "covers": [
+    "210.7"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.21",
+   "type": "🏆",
+   "title": "Défi : la table d'entraînement d'un modèle de churn, sans fuite, AUC de test ≥ 0,78",
+   "stars": 3,
+   "minutes": 40,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B10.16"
+   ],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.E1",
+   "type": "💼",
+   "title": "Quelle est la différence entre WHERE et HAVING, et entre une jointure et une fenêtre ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.2",
+    "210.3",
+    "210.4"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.E2",
+   "type": "💼",
+   "title": "Écris la requête du dernier achat de chaque client, puis celle du top 3 par catégorie",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.4",
+    "210.7"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B10.E3",
+   "type": "💼",
+   "title": "Comment construis-tu un jeu d'entraînement daté sans fuite ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "210.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  }
+ ]
+}

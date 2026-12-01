@@ -105,6 +105,9 @@
     ],
     "B8": [
       "deep_rl.py"
+    ],
+    "B9": [
+      "eval_stats.py"
     ]
   }
 }

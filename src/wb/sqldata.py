@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-__all__ = ["DB_FILE", "SHOP_START", "SHOP_END", "build", "connect", "db_path", "tables", "schema", "add_days",
+__all__ = ["DB_FILE", "SCHEMA", "SHOP_SCHEMA", "SHOP_START", "SHOP_END", "build", "connect", "db_path", "tables", "schema", "add_days",
            "churn_labels"]
 
 DB_FILE = Path("data") / "sql" / "workbook.sqlite"
@@ -70,6 +70,9 @@ CREATE TABLE lines (
     line_no INTEGER NOT NULL,
     text    TEXT NOT NULL
 );
+"""
+
+SHOP_SCHEMA = """
 CREATE TABLE customers (
     customer_id INTEGER PRIMARY KEY,
     signup_date TEXT NOT NULL,
@@ -279,7 +282,7 @@ def build(path: str | Path | None = None, root: str | Path | None = None) -> Pat
     conn = sqlite3.connect(tmp)
     try:
         conn.execute("PRAGMA page_size = 4096")
-        conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA + SHOP_SCHEMA)
         conn.executemany("INSERT INTO penguins VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", _penguin_rows(root))
         conn.executemany("INSERT INTO california VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", _california_rows(root))
         conn.executemany("INSERT INTO lines VALUES (?, ?, ?, ?, ?)", _text_rows(root))
