@@ -1,0 +1,245 @@
+{
+ "description": "Passages of 400 characters of Holmes: 15 from the training split of the mini-GPT of B3 (train), 15 from its validation split (val), 10 edited copies of training passages (one word in five dropped); loss: the mean cross-entropy (nats per character) of the reference mini-GPT of B3 (fast mode) on each passage read alone.",
+ "passages": [
+  {
+   "id": "T01",
+   "source": "train",
+   "text": "but I have to let you see my little difficulties, if you are\nto understand the situation.”\n\n“I am following you closely,” I answered.\n\n“I was still balancing the matter in my mind when a hansom cab drove up\nto Briony Lodge, and a gentleman sprang out. He was a remarkably\nhandsome man, dark, aquiline, and moustached—evidently the man of whom\nI had heard. He appeared to be in a great hurry, shouted ",
+   "loss": 1.697
+  },
+  {
+   "id": "T02",
+   "source": "train",
+   "text": "the case in the direction of the floor. Suddenly my eyes caught\nthe glint of a light.\n\nAt first it was but a lurid spark upon the stone pavement. Then it\nlengthened out until it became a yellow line, and then, without any\nwarning or sound, a gash seemed to open and a hand appeared, a white,\nalmost womanly hand, which felt about in the centre of the little area\nof light. For a minute or more the ha",
+   "loss": 1.5433
+  },
+  {
+   "id": "T03",
+   "source": "train",
+   "text": "lower buttons out of five, and the other at\nthe first, third, and fifth. Now, when you see that a young lady,\notherwise neatly dressed, has come away from home with odd boots,\nhalf-buttoned, it is no great deduction to say that she came away in a\nhurry.”\n\n“And what else?” I asked, keenly interested, as I always was, by my\nfriend’s incisive reasoning.\n\n“I noted, in passing, that she had written a n",
+   "loss": 1.6406
+  },
+  {
+   "id": "T04",
+   "source": "train",
+   "text": "heart.”\n\n“I cannot admire his taste,” I remarked, “if it is indeed a fact that\nhe was averse to a marriage with so charming a young lady as this Miss\nTurner.”\n\n“Ah, thereby hangs a rather painful tale. This fellow is madly,\ninsanely, in love with her, but some two years ago, when he was only a\nlad, and before he really knew her, for she had been away five years at\na boarding-school, what does the ",
+   "loss": 1.6322
+  },
+  {
+   "id": "T05",
+   "source": "train",
+   "text": "if this is not Hatherley Farm upon the\nleft.”\n\n“Yes, that is it.” It was a widespread, comfortable-looking building,\ntwo-storied, slate-roofed, with great yellow blotches of lichen upon\nthe grey walls. The drawn blinds and the smokeless chimneys, however,\ngave it a stricken look, as though the weight of this horror still lay\nheavy upon it. We called at the door, when the maid, at Holmes’\nrequest, ",
+   "loss": 1.6056
+  },
+  {
+   "id": "T06",
+   "source": "train",
+   "text": "its advantages and all its disadvantages, to my\nbrother, your father, whence it will, no doubt, descend to you. If you\ncan enjoy it in peace, well and good! If you find you cannot, take my\nadvice, my boy, and leave it to your deadliest enemy. I am sorry to\ngive you such a two-edged thing, but I can’t say what turn things are\ngoing to take. Kindly sign the paper where Mr. Fordham shows you.’\n\n“I si",
+   "loss": 1.6377
+  },
+  {
+   "id": "T07",
+   "source": "train",
+   "text": "and that he was not to be cooped up, like a sheep in a pen, by\nman or devil. When these hot fits were over, however, he would rush\ntumultuously in at the door and lock and bar it behind him, like a man\nwho can brazen it out no longer against the terror which lies at the\nroots of his soul. At such times I have seen his face, even on a cold\nday, glisten with moisture, as though it were new raised fr",
+   "loss": 1.6863
+  },
+  {
+   "id": "T08",
+   "source": "train",
+   "text": "engaged in my professional work, and it was late in the\nevening before I returned to Baker Street. Sherlock Holmes had not come\nback yet. It was nearly ten o’clock before he entered, looking pale and\nworn. He walked up to the sideboard, and tearing a piece from the loaf\nhe devoured it voraciously, washing it down with a long draught of\nwater.\n\n“You are hungry,” I remarked.\n\n“Starving. It had escap",
+   "loss": 1.5751
+  },
+  {
+   "id": "T09",
+   "source": "train",
+   "text": "in all the evening papers. If this fail, I shall\nhave recourse to other methods.”\n\n“What will you say?”\n\n“Give me a pencil and that slip of paper. Now, then: ‘Found at the\ncorner of Goodge Street, a goose and a black felt hat. Mr. Henry Baker\ncan have the same by applying at 6:30 this evening at 221B, Baker\nStreet.’ That is clear and concise.”\n\n“Very. But will he see it?”\n\n“Well, he is sure to kee",
+   "loss": 1.5897
+  },
+  {
+   "id": "T10",
+   "source": "train",
+   "text": "Saxon families in England, the\nRoylotts of Stoke Moran, on the western border of Surrey.”\n\nHolmes nodded his head. “The name is familiar to me,” said he.\n\n“The family was at one time among the richest in England, and the\nestates extended over the borders into Berkshire in the north, and\nHampshire in the west. In the last century, however, four successive\nheirs were of a dissolute and wasteful disp",
+   "loss": 1.6682
+  },
+  {
+   "id": "T11",
+   "source": "train",
+   "text": "were twins, and we were only two years old at the time of\nmy mother’s re-marriage. She had a considerable sum of money—not less\nthan £ 1000 a year—and this she bequeathed to Dr. Roylott entirely\nwhile we resided with him, with a provision that a certain annual sum\nshould be allowed to each of us in the event of our marriage. Shortly\nafter our return to England my mother died—she was killed eight y",
+   "loss": 1.6569
+  },
+  {
+   "id": "T12",
+   "source": "train",
+   "text": "all over,” Holmes answered. “And perhaps, after\nall, it is for the best. Take your pistol, and we will enter Dr.\nRoylott’s room.”\n\nWith a grave face he lit the lamp and led the way down the corridor.\nTwice he struck at the chamber door without any reply from within. Then\nhe turned the handle and entered, I at his heels, with the cocked\npistol in my hand.\n\nIt was a singular sight which met our eyes",
+   "loss": 1.4859
+  },
+  {
+   "id": "T13",
+   "source": "train",
+   "text": "what it was when I\nheard a muttered exclamation in German and saw the cadaverous face of\nthe colonel looking down at me.\n\n“‘What are you doing there?’ he asked.\n\n“I felt angry at having been tricked by so elaborate a story as that\nwhich he had told me. ‘I was admiring your fuller’s-earth,’ said I; ‘I\nthink that I should be better able to advise you as to your machine if\nI knew what the exact purpo",
+   "loss": 1.5599
+  },
+  {
+   "id": "T14",
+   "source": "train",
+   "text": "discoloured and soaked in water. “There,”\nsaid he, putting a new wedding-ring upon the top of the pile. “There is\na little nut for you to crack, Master Holmes.”\n\n“Oh, indeed!” said my friend, blowing blue rings into the air. “You\ndragged them from the Serpentine?”\n\n“No. They were found floating near the margin by a park-keeper. They\nhave been identified as her clothes, and it seemed to me that if ",
+   "loss": 1.586
+  },
+  {
+   "id": "T15",
+   "source": "train",
+   "text": "a man without heart or\nconscience. Your niece knew nothing of such men. When he breathed his\nvows to her, as he had done to a hundred before her, she flattered\nherself that she alone had touched his heart. The devil knows best what\nhe said, but at least she became his tool and was in the habit of\nseeing him nearly every evening.”\n\n“I cannot, and I will not, believe it!” cried the banker with an as",
+   "loss": 1.4406
+  },
+  {
+   "id": "V01",
+   "source": "val",
+   "text": "were tied in the\nmatter. I went and saw him. At first, of course, he denied everything.\nBut when I gave him every particular that had occurred, he tried to\nbluster and took down a life-preserver from the wall. I knew my man,\nhowever, and I clapped a pistol to his head before he could strike.\nThen he became a little more reasonable. I told him that we would give\nhim a price for the stones he held—£",
+   "loss": 1.5158
+  },
+  {
+   "id": "V02",
+   "source": "val",
+   "text": "and took down a life-preserver from the wall. I knew my man,\nhowever, and I clapped a pistol to his head before he could strike.\nThen he became a little more reasonable. I told him that we would give\nhim a price for the stones he held—£ 1000 apiece. That brought out the\nfirst signs of grief that he had shown. ‘Why, dash it all!’ said he,\n‘I’ve let them go at six hundred for the three!’ I soon mana",
+   "loss": 1.7163
+  },
+  {
+   "id": "V03",
+   "source": "val",
+   "text": "egg, and with the brisk manner of a woman who has had her own\nway to make in the world.\n\n“You will excuse my troubling you, I am sure,” said she, as my\ncompanion rose to greet her, “but I have had a very strange experience,\nand as I have no parents or relations of any sort from whom I could ask\nadvice, I thought that perhaps you would be kind enough to tell me what\nI should do.”\n\n“Pray take a seat",
+   "loss": 1.3944
+  },
+  {
+   "id": "V04",
+   "source": "val",
+   "text": "considered artistic. I could not dream of sacrificing it in\nthis offhand fashion.\n\n“‘I am afraid that that is quite impossible,’ said I. He had been\nwatching me eagerly out of his small eyes, and I could see a shadow\npass over his face as I spoke.\n\n“‘I am afraid that it is quite essential,’ said he. ‘It is a little\nfancy of my wife’s, and ladies’ fancies, you know, madam, ladies’\nfancies must be c",
+   "loss": 1.5952
+  },
+  {
+   "id": "V05",
+   "source": "val",
+   "text": "on end, with knitted brows and an abstracted air, but he swept the\nmatter away with a wave of his hand when I mentioned it. “Data! data!\ndata!” he cried impatiently. “I can’t make bricks without clay.” And\nyet he would always wind up by muttering that no sister of his should\never have accepted such a situation.\n\nThe telegram which we eventually received came late one night just as I\nwas thinking o",
+   "loss": 1.7125
+  },
+  {
+   "id": "V06",
+   "source": "val",
+   "text": "the only thought which\ncomes to me is a feeling of their isolation and of the impunity with\nwhich crime may be committed there.”\n\n“Good heavens!” I cried. “Who would associate crime with these dear old\nhomesteads?”\n\n“They always fill me with a certain horror. It is my belief, Watson,\nfounded upon my experience, that the lowest and vilest alleys in London\ndo not present a more dreadful record of si",
+   "loss": 1.6531
+  },
+  {
+   "id": "V07",
+   "source": "val",
+   "text": "have had a fear for her. It is the five miles of country\nwhich makes the danger. Still, it is clear that she is not personally\nthreatened.”\n\n“No. If she can come to Winchester to meet us she can get away.”\n\n“Quite so. She has her freedom.”\n\n“What _can_ be the matter, then? Can you suggest no explanation?”\n\n“I have devised seven separate explanations, each of which would cover\nthe facts as far as w",
+   "loss": 1.6299
+  },
+  {
+   "id": "V08",
+   "source": "val",
+   "text": "_can_ be the matter, then? Can you suggest no explanation?”\n\n“I have devised seven separate explanations, each of which would cover\nthe facts as far as we know them. But which of these is correct can\nonly be determined by the fresh information which we shall no doubt\nfind waiting for us. Well, there is the tower of the cathedral, and we\nshall soon learn all that Miss Hunter has to tell.”\n\nThe Blac",
+   "loss": 1.5326
+  },
+  {
+   "id": "V09",
+   "source": "val",
+   "text": "and a perpetual smell of drink. Twice since I have\nbeen with them he has been quite drunk, and yet Mr. Rucastle seemed to\ntake no notice of it. His wife is a very tall and strong woman with a\nsour face, as silent as Mrs. Rucastle and much less amiable. They are a\nmost unpleasant couple, but fortunately I spend most of my time in the\nnursery and my own room, which are next to each other in one corn",
+   "loss": 1.6416
+  },
+  {
+   "id": "V10",
+   "source": "val",
+   "text": "face away from the\nwindow, so that I became consumed with the desire to see what was going\non behind my back. At first it seemed to be impossible, but I soon\ndevised a means. My hand-mirror had been broken, so a happy thought\nseized me, and I concealed a piece of the glass in my handkerchief. On\nthe next occasion, in the midst of my laughter, I put my handkerchief\nup to my eyes, and was able with ",
+   "loss": 1.6621
+  },
+  {
+   "id": "V11",
+   "source": "val",
+   "text": "highway, and there are usually\npeople there. This man, however, was leaning against the railings which\nbordered our field and was looking earnestly up. I lowered my\nhandkerchief and glanced at Mrs. Rucastle to find her eyes fixed upon\nme with a most searching gaze. She said nothing, but I am convinced\nthat she had divined that I had a mirror in my hand and had seen what\nwas behind me. She rose at ",
+   "loss": 1.6071
+  },
+  {
+   "id": "V12",
+   "source": "val",
+   "text": "in the morning. It was a\nbeautiful moonlight night, and the lawn in front of the house was\nsilvered over and almost as bright as day. I was standing, rapt in the\npeaceful beauty of the scene, when I was aware that something was\nmoving under the shadow of the copper beeches. As it emerged into the\nmoonshine I saw what it was. It was a giant dog, as large as a calf,\ntawny tinted, with hanging jowl, ",
+   "loss": 1.8165
+  },
+  {
+   "id": "V13",
+   "source": "val",
+   "text": "the savage creature, or who would venture to set him\nfree. I slipped in in safety and lay awake half the night in my joy at\nthe thought of seeing you. I had no difficulty in getting leave to come\ninto Winchester this morning, but I must be back before three o’clock,\nfor Mr. and Mrs. Rucastle are going on a visit, and will be away all\nthe evening, so that I must look after the child. Now I have tol",
+   "loss": 1.4862
+  },
+  {
+   "id": "V14",
+   "source": "val",
+   "text": "all, what I should do.”\n\nHolmes and I had listened spellbound to this extraordinary story. My\nfriend rose now and paced up and down the room, his hands in his\npockets, and an expression of the most profound gravity upon his face.\n\n“Is Toller still drunk?” he asked.\n\n“Yes. I heard his wife tell Mrs. Rucastle that she could do nothing\nwith him.”\n\n“That is well. And the Rucastles go out to-night?”\n\n“",
+   "loss": 1.5107
+  },
+  {
+   "id": "V15",
+   "source": "val",
+   "text": "you to have your pistol ready.”\n\nThe words were hardly out of his mouth before a man appeared at the\ndoor of the room, a very fat and burly man, with a heavy stick in his\nhand. Miss Hunter screamed and shrunk against the wall at the sight of\nhim, but Sherlock Holmes sprang forward and confronted him.\n\n“You villain!” said he, “where’s your daughter?”\n\nThe fat man cast his eyes round, and then up at",
+   "loss": 1.5121
+  },
+  {
+   "id": "E01",
+   "source": "edited",
+   "text": "but I have to you see my little if you are\nto understand situation.”\n\n“I am following you I answered.\n\n“I was still the matter in my when a hansom cab up\nto Briony Lodge, and gentleman sprang out. He a remarkably\nhandsome man, dark, and moustached—evidently the man whom\nI had heard. He to be in a hurry, shouted ",
+   "loss": 1.8511
+  },
+  {
+   "id": "E02",
+   "source": "edited",
+   "text": "the case in the of the floor. Suddenly eyes caught\nthe glint of light.\n\nAt first it was a lurid spark upon stone pavement. Then it\nlengthened until it became a line, and then, without or sound, a gash to open and a appeared, a white,\nalmost womanly which felt about in centre of the little light. For a minute more the ha",
+   "loss": 1.6295
+  },
+  {
+   "id": "E03",
+   "source": "edited",
+   "text": "lower buttons out of and the other at\nthe third, and fifth. Now, you see that a lady,\notherwise neatly dressed, has away from home with boots,\nhalf-buttoned, it is no deduction to say that came away in a\nhurry.”\n\n“And else?” I asked, keenly as I always was, my\nfriend’s incisive reasoning.\n\n“I noted, passing, that she had a n",
+   "loss": 1.66
+  },
+  {
+   "id": "E04",
+   "source": "edited",
+   "text": "heart.”\n\n“I cannot admire his I remarked, “if it indeed a fact that\nhe averse to a marriage so charming a young as this Miss\nTurner.”\n\n“Ah, thereby a rather painful tale. fellow is madly,\ninsanely, in with her, but some years ago, when he only a\nlad, and before really knew her, for had been away five at\na boarding-school, what does ",
+   "loss": 1.6808
+  },
+  {
+   "id": "E05",
+   "source": "edited",
+   "text": "if this is not Farm upon the\nleft.”\n\n“Yes, that it.” It was a comfortable-looking building,\ntwo-storied, slate-roofed, with yellow blotches of lichen grey walls. The drawn and the smokeless chimneys, it a stricken look, though the weight of horror still lay\nheavy upon We called at the when the maid, at ",
+   "loss": 1.8343
+  },
+  {
+   "id": "E06",
+   "source": "edited",
+   "text": "its advantages and all disadvantages, to my\nbrother, your whence it will, no descend to you. If enjoy it in peace, and good! If you you cannot, take my\nadvice, boy, and leave it your deadliest enemy. I sorry to\ngive you such two-edged thing, but I say what turn things to take. Kindly sign paper where Mr. Fordham you.’\n\n“I si",
+   "loss": 1.7511
+  },
+  {
+   "id": "E07",
+   "source": "edited",
+   "text": "and that he was to be cooped up, a sheep in a by\nman or devil. When hot fits were over, he would rush\ntumultuously in the door and lock bar it behind him, a man\nwho can brazen out no longer against terror which lies at of his soul. At times I have seen face, even on a glisten with moisture, as it were new raised",
+   "loss": 1.8416
+  },
+  {
+   "id": "E08",
+   "source": "edited",
+   "text": "engaged in my professional and it was late the\nevening before I returned Baker Street. Sherlock Holmes not come\nback yet. It nearly ten o’clock before entered, looking pale and\nworn. walked up to the and tearing a piece the loaf\nhe devoured it washing it down with long draught of\nwater.\n\n“You are I remarked.\n\n“Starving. It had",
+   "loss": 1.6302
+  },
+  {
+   "id": "E09",
+   "source": "edited",
+   "text": "in all the evening If this fail, I recourse to other methods.”\n\n“What you say?”\n\n“Give me a and that slip of Now, then: ‘Found at of Goodge Street, a and a black felt Mr. Henry Baker\ncan have same by applying at this evening at 221B, That is clear and But will he see he is sure to",
+   "loss": 1.7156
+  },
+  {
+   "id": "E10",
+   "source": "edited",
+   "text": "Saxon families in England, of Stoke Moran, on western border of Surrey.”\n\nHolmes his head. “The name familiar to me,” said family was at one among the richest in and the\nestates extended over borders into Berkshire in north, and\nHampshire in the In the last century, four successive\nheirs were of dissolute and wasteful disp",
+   "loss": 1.9541
+  }
+ ]
+}

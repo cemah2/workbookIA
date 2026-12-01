@@ -14,8 +14,8 @@
   "Expliquer pourquoi un ensemble réduit l'erreur et quand il échoue (erreurs corrélées, biais commun)",
   "Calculer à la main un vote pondéré, une itération d'AdaBoost et deux itérations de gradient boosting",
   "Implémenter le vote, le bagging, la forêt aléatoire, ExtraTrees, AdaBoost et un gradient boosting de régression",
-  "Utiliser HistGradientBoosting, XGBoost et LightGBM avec early stopping sur des données tabulaires",
-  "Interpréter l'importance des features (impureté contre permutation)",
+  "Utiliser HistGradientBoosting, XGBoost et LightGBM avec early stopping sur des données tabulaires, catégorielles comprises",
+  "Interpréter l'importance des features (impureté, gain, permutation) et expliquer une prédiction par ses valeurs SHAP",
   "Choisir entre bagging et boosting selon le biais et la variance du modèle de base"
  ],
  "sections": [
@@ -61,7 +61,8 @@
   "gradient boosting : ajuster les résidus, learning rate, early stopping",
   "XGBoost, LightGBM, HistGradientBoosting",
   "importance des features : impureté (MDI) contre permutation",
-  "stacking"
+  "stacking",
+  "le gradient boosting en pratique : early stopping intégré, catégorielles natives, importances par gain et par permutation, valeurs SHAP, budget de calcul"
  ],
  "formulas": [
   "$\\hat{y}(\\mathbf{x}) = \\arg\\max_k \\sum_m w_m\\,\\mathbb{1}[h_m(\\mathbf{x}) = k]$",
@@ -141,6 +142,12 @@
    "authors": "Grinsztajn, Oyallon, Varoquaux",
    "year": 2022,
    "use": "📄 14.10"
+  },
+  {
+   "title": "A Unified Approach to Interpreting Model Predictions",
+   "authors": "Lundberg, Lee",
+   "year": 2017,
+   "use": "fiche §14.9 ; 📦 14.32 (renvoi au bonus B6)"
   }
  ],
  "teaches": [
@@ -162,7 +169,13 @@
   "LightGBM",
   "HistGradientBoosting",
   "importance par permutation",
-  "stacking"
+  "stacking",
+  "early stopping intégré (HistGradientBoosting : validation_score_, n_iter_)",
+  "encodage natif des features catégorielles",
+  "importance par gain et par nombre de splits",
+  "valeurs SHAP d'un modèle d'arbres (TreeSHAP, aperçu)",
+  "dépendance partielle (aperçu)",
+  "budget de calcul (temps CPU)"
  ],
  "requires": [
   {
@@ -212,6 +225,14 @@
   {
    "notion": "limite de (1 − 1/n)^n et nombre e (admise, vérifiée numériquement)",
    "from": "local"
+  },
+  {
+   "notion": "one-hot encoding, encodage ordinal",
+   "from": "12"
+  },
+  {
+   "notion": "log-loss",
+   "from": "13"
   }
  ],
  "updates": [
@@ -270,6 +291,13 @@
    "today": "gère nativement les catégorielles ; non installé dans l'environnement figé (§21) : mentionné dans la fiche seulement",
    "keep": "mention",
    "verify": "doc CatBoost"
+  },
+  {
+   "topic": "features catégorielles du gradient boosting",
+   "book": "—",
+   "today": "HistGradientBoosting gère les catégorielles nativement depuis scikit-learn 0.24 ; categorical_features='from_dtype' (1.4) est le défaut depuis 1.6 : une colonne pandas de type category est catégorielle ; LightGBM (categorical_feature='auto') et XGBoost (enable_categorical=True) aussi ; CatBoost en a fait sa spécialité",
+   "keep": "ajout (§14.9, 🔮 14.30, 📦 14.34)",
+   "verify": "doc HistGradientBoostingClassifier (stable, versionchanged 1.6, vu le 2026-12-01) ; docstrings de scikit-learn 1.6.1, LightGBM 4.6.0 et XGBoost 3.4.1 installés"
   }
  ],
  "exercises": [
@@ -1137,6 +1165,136 @@
    "check": "manual"
   },
   {
+   "id": "14.29",
+   "type": "📦",
+   "title": "L'early stopping intégré de HistGradientBoosting, et sa courbe de validation",
+   "stars": 2,
+   "minutes": 30,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "14.26"
+   ],
+   "covers": [
+    "14.7"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "14.30",
+   "type": "🔮",
+   "title": "Catégorielles : encodage natif, one-hot ou codes entiers ?",
+   "stars": 1,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "12",
+    "14.26"
+   ],
+   "covers": [
+    "14.7"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "14.31",
+   "type": "📦",
+   "title": "Importance par gain, par nombre de splits et par permutation",
+   "stars": 3,
+   "minutes": 35,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "14.19",
+    "14.30"
+   ],
+   "covers": [
+    "14.5",
+    "14.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "14.32",
+   "type": "📦",
+   "title": "Expliquer un gradient boosting : valeurs SHAP et dépendance partielle",
+   "stars": 3,
+   "minutes": 40,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "14.31"
+   ],
+   "covers": [
+    "14.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "14.33",
+   "type": "🏆",
+   "title": "Défi : battre la forêt avec un boosting réglé en moins de 60 s de CPU",
+   "stars": 4,
+   "minutes": 90,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "14.29",
+    "14.30"
+   ],
+   "covers": [
+    "14.5",
+    "14.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "14.34",
+   "type": "📦",
+   "title": "LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "14.26",
+    "14.30"
+   ],
+   "covers": [
+    "14.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check",
+   "optional": true,
+   "optional_why": "même leçon que 14.30 avec deux autres bibliothèques : pour qui les utilise au travail"
+  },
+  {
    "id": "14.E1",
    "type": "💼",
    "title": "Bagging contre boosting : différences et cas d'usage",
@@ -1375,11 +1533,13 @@
   "Nombre d'arbres et overfitting d'une forêt",
   "Gradient boosting contre réseaux de neurones sur le tabulaire",
   "Fiabilité de l'importance des features",
-  "Réglage d'un gradient boosting (learning rate, profondeur, early stopping)"
+  "Réglage d'un gradient boosting (learning rate, profondeur, early stopping)",
+  "Encoder les catégorielles pour un gradient boosting (natif, one-hot, codes)",
+  "Importance par gain contre importance par permutation"
  ],
- "pro_skill": "Rendre un benchmark reproductible : graines, versions des bibliothèques, tableau de résultats généré par le code",
+ "pro_skill": "Rendre un benchmark reproductible : graines, versions des bibliothèques, tableau de résultats généré par le code ; tenir un budget de calcul mesuré (temps CPU)",
  "flashcards": 20,
  "reading_minutes": 145,
  "generation_sessions": 2,
- "notes": "Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part). V4 (session 80) : ✏️ 14.2 facultatif (A3-29), d'où le prérequis de 14.6 ramené à 14.1 ; 🔁 14.R1 reciblé sur le gradient de la log-loss de mémoire (A3-39 ; d et e, le Gini pondéré, gardés) ; §14.6 ExtraTrees fondu dans §14.5 (A3-44), le gradient boosting devient §14.8 ; flashcards 25 → 20."
+ "notes": "Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part). V4 (session 80) : ✏️ 14.2 facultatif (A3-29), d'où le prérequis de 14.6 ramené à 14.1 ; 🔁 14.R1 reciblé sur le gradient de la log-loss de mémoire (A3-39 ; d et e, le Gini pondéré, gardés) ; §14.6 ExtraTrees fondu dans §14.5 (A3-44), le gradient boosting devient §14.8 ; flashcards 25 → 20. V11 (2026-12-01) : nouvelle partie E « Le boosting tel qu'on l'utilise » (14.29 à 14.34, après 14.28 dont les ID ne bougent pas ; 14.34 facultatif) et section §14.9 de la fiche. Données : `wb.tabular_data.make_deliveries` (livraisons synthétiques, 100 villes, catégorielles pandas, probabilité vraie connue) plutôt que la boutique de B10 (ses commandes n'ont aucun signal porté par une catégorielle, et B10 vient après dans l'ordre 2026) ou Penguins (333 lignes : trop peu pour un early stopping). Mesuré (scikit-learn 1.6.1) : HGB par défaut natif 0,4605 de log-loss de validation, one-hot 0,4601, codes entiers 0,4727 ; profondeur 2 : natif 0,458, one-hot 0,484 ; le one-hot est 4 à 6 fois plus lent ; mêmes conclusions sur 4 tirages. SHAP : `shap.TreeExplainer` sur LightGBM (égal à `pred_contrib`) ; il refuse un HGB à catégorielles natives (0.54.1). `partial_dependence(method='recursion')` rend une courbe plate fausse pour un HGB à catégorielles natives (1.6.1) : la dépendance partielle de 14.32 est calculée à la main. 🏆 14.33 : log-loss ≤ 0,459 sur 50 000 livraisons neuves (oracle 0,4497, HGB par défaut 0,4609, forêt 0,506), intervalle apparié sous 0 contre la forêt, `fit` réglage compris ≤ 60 s de CPU et d'horloge ; référence 0,4574 en ≈ 6 s de CPU. Flashcards : 2 cartes ajoutées, 4 fusionnées en 2 (le plafond de 20 d'une fiche convertie)."
 }

@@ -158,12 +158,12 @@ Un juge coûte peu et ne se fatigue pas. Mais c'est un **modèle**, avec ses bia
 
 Le juge de l'animation est Qwen2.5-0,5B, à qui l'on ne montre pas la référence : un petit juge, aux biais plus visibles que ceux d'un grand. Le protocole, lui, est le même pour un grand modèle.
 
-> ✋ **Arrête-toi — un juge qui préfère A** — Un juge choisit toujours la réponse présentée en premier. Sur 100 paires présentées dans les deux ordres, combien de verdicts changent ?
+> ✋ **Arrête-toi — deux ordres, deux verdicts** — Sur 100 paires présentées dans les deux ordres, un juge rend le même vainqueur 70 fois. Que valent ses 30 autres verdicts, et comment les compter ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>
 >
-> Les 100 : dans l'ordre (x, y) il choisit x, dans l'ordre (y, x) il choisit y. Un taux d'incohérence de 100 % : ce juge ne dit rien des réponses.
+> Rien : sur ces 30 paires, c'est la position qui décide, pas les réponses. On les compte comme des égalités (ou on moyenne les deux probabilités), et on rapporte le taux d'incohérence, 30 %, avec le résultat.
 >
 > </details>
 
