@@ -1,0 +1,883 @@
+{
+  "id": "B11",
+  "dir": "b11_llm_eval",
+  "title": "Évaluer et servir un LLM",
+  "part": "VII",
+  "book": {
+    "volume": null,
+    "chapter": null,
+    "title_en": null,
+    "pages": null
+  },
+  "summary": "Un LLM qui marche dans un notebook n'est pas un LLM qu'on peut déployer : il faut savoir ce qu'il vaut, le prouver, puis le servir vite et pour pas cher. Sur les questions de Holmes et le RAG de B4, tu notes des réponses générées (exact match, F1 de tokens, ROUGE, embeddings), tu fais noter un modèle par un autre et tu mesures ses biais et son accord avec des notes humaines, tu audites un benchmark (contamination par n-grammes, variance des formulations, intervalles de B9), tu évalues un RAG (recall@k, fidélité, hallucinations sur des questions sans réponse) et sa résistance aux injections ; puis tu mesures ce que coûte le service (latence p50/p95, débit, tokens, KV cache, batch, int8, streaming, cache de réponses) et tu surveilles la production (dérive des questions, évaluation continue sur un échantillon). Tu termines par la fiche d'évaluation d'un petit RAG, chiffrée et défendue.",
+  "objectives": [
+    "Calculer et interpréter exact match, F1 de tokens, ROUGE-L et similarité d'embeddings, et dire ce que chacune ne voit pas",
+    "Mettre en place un juge automatique (grille, ordre, référence) et mesurer ses biais et son accord avec des notes humaines (kappa, Spearman)",
+    "Auditer un benchmark : contamination par chevauchement de n-grammes, variance entre formulations du prompt, intervalles et différences appariées",
+    "Évaluer un RAG pièce par pièce : recall@k du retrieval, fidélité de la réponse aux passages, taux d'hallucination sur des questions sans réponse",
+    "Écrire un jeu de tests adverses (injections, refus) et le rejouer à chaque changement de modèle ou de prompt",
+    "Mesurer et réduire le coût du service : latence p50/p95, débit, tokens, KV cache, batch, int8, streaming, cache de réponses",
+    "Surveiller un LLM en production : dérive des questions, journal, évaluation continue sur un échantillon"
+  ],
+  "sections": [
+    {
+      "ref": "211.1",
+      "title": "Noter une réponse générée : questions fermées, exact match, F1 de tokens, ROUGE, similarité d'embeddings"
+    },
+    {
+      "ref": "211.2",
+      "title": "Le juge automatique : protocole, biais de position, de longueur et de verbosité, accord avec des humains"
+    },
+    {
+      "ref": "211.3",
+      "title": "Benchmarks : ce qu'ils mesurent, contamination, variance des formulations, « +2 points » et les intervalles"
+    },
+    {
+      "ref": "211.4",
+      "title": "Évaluer un RAG : recall@k du retrieval, fidélité au contexte, hallucinations sur des questions sans réponse"
+    },
+    {
+      "ref": "211.5",
+      "title": "Sécurité minimale : injection de prompt, refus, jeu de tests adverses"
+    },
+    {
+      "ref": "211.6",
+      "title": "Servir : latence p50/p95, débit, coût par requête, KV cache, batch, quantification int8, streaming, cache de réponses"
+    },
+    {
+      "ref": "211.7",
+      "title": "Surveiller en production : dérive des questions, journal, évaluation continue sur un échantillon"
+    }
+  ],
+  "concepts": [
+    "question fermée, réponse courte",
+    "normalisation d'une réponse (SQuAD)",
+    "exact match",
+    "F1 de tokens",
+    "ROUGE-L, plus longue sous-séquence commune",
+    "similarité d'embeddings (cosinus)",
+    "juge automatique (LLM-as-a-judge)",
+    "notation par point, comparaison par paire",
+    "biais de position",
+    "biais de longueur, de verbosité",
+    "accord entre annotateurs",
+    "kappa de Cohen, kappa pondéré quadratique",
+    "corrélation de Spearman",
+    "benchmark, leaderboard",
+    "contamination",
+    "chevauchement de n-grammes",
+    "variance des formulations du prompt",
+    "intervalle de confiance d'un score, différence appariée",
+    "recall@k du retrieval",
+    "fidélité au contexte (groundedness)",
+    "hallucination, question sans réponse",
+    "injection de prompt",
+    "refus, refus abusif",
+    "jeu de tests adverses (red teaming)",
+    "latence p50, p95",
+    "débit",
+    "time to first token, streaming",
+    "coût par requête en tokens",
+    "KV cache",
+    "batch statique et continu",
+    "quantification int8",
+    "cache de réponses",
+    "dérive des questions",
+    "journal de production",
+    "évaluation continue sur un échantillon"
+  ],
+  "formulas": [
+    "$\\mathrm{F1} = \\frac{2PR}{P + R}$ avec $P = \\frac{c}{|\\hat{y}|}$, $R = \\frac{c}{|y|}$, $c = \\sum_t \\min(n_{\\hat{y}}(t), n_y(t))$ (F1 de tokens)",
+    "$\\kappa = \\frac{p_o - p_e}{1 - p_e}$, $p_e = \\sum_k p_{a}(k)\\, p_{b}(k)$ (kappa de Cohen)",
+    "$\\kappa_w = 1 - \\frac{\\sum_{i,j} w_{ij} O_{ij}}{\\sum_{i,j} w_{ij} E_{ij}}$, $w_{ij} = (i - j)^2$ (kappa quadratique)",
+    "$\\text{chevauchement}_n(x) = \\frac{\\#\\{n\\text{-grammes de } x \\text{ présents dans le corpus}\\}}{\\#\\{n\\text{-grammes de } x\\}}$",
+    "$\\text{KV cache} = 2 \\times L \\times n_{kv} \\times d_{tête} \\times T \\times \\text{octets}$ (par séquence)",
+    "$\\text{débit} = \\frac{n}{\\text{durée}}$ ; latence d'un batch statique $\\approx$ attente du remplissage + durée du batch"
+  ],
+  "examples": [
+    "les 30 questions de Holmes et le RAG de B4 (BM25 + SmolLM2, Qwen2.5) → Ex B11.9, B11.10, B11.12, B11.16, B11.22",
+    "un QCM de 40 questions (Holmes et Verne) sous cinq formulations → Ex B11.15",
+    "les passages d'entraînement et de validation du mini-GPT de B3 → Ex B11.14",
+    "un journal de production simulé de huit semaines → Ex B11.20, B11.21"
+  ],
+  "figures": [
+    "Carte du chapitre : de la question au tableau de bord → fiche, en tête",
+    "Animation : le juge qui préfère la réponse longue → fiche §211.2",
+    "Animation : p95 contre débit quand le batch grandit → fiche §211.6",
+    "Tableau de bord de production → 📈 Ex B11.21"
+  ],
+  "papers": [],
+  "teaches": [
+    "métriques de génération",
+    "juge automatique",
+    "accord entre annotateurs",
+    "contamination d'un benchmark",
+    "évaluation d'un RAG",
+    "tests adverses",
+    "latence et débit d'un LLM",
+    "quantification int8",
+    "surveillance d'un LLM"
+  ],
+  "requires": [
+    {
+      "notion": "precision, recall, F1-score",
+      "from": "3"
+    },
+    {
+      "notion": "embeddings de phrases, similarité cosinus",
+      "from": "B2"
+    },
+    {
+      "notion": "KV cache, génération token par token",
+      "from": "B3"
+    },
+    {
+      "notion": "chat template, génération avec Hugging Face, RAG, BM25, recall@k, injection de prompt",
+      "from": "B4"
+    },
+    {
+      "notion": "latence p50/p95, journal de prédictions, dérive (PSI)",
+      "from": "B7"
+    },
+    {
+      "notion": "intervalle bootstrap, différence appariée, McNemar",
+      "from": "B9"
+    }
+  ],
+  "updates": [
+    {
+      "topic": "Benchmarks des LLM",
+      "book": "absent du livre (2018)",
+      "today": "les benchmarks à choix multiples (MMLU) saturent et sont contaminés ; on évalue sur des jeux privés, des questions datées après la coupure des données, ou des arènes de comparaisons par paires",
+      "keep": "oui",
+      "verify": "Hendrycks et coll. 2021 (MMLU) ; Zheng et coll. 2023 (MT-Bench, Chatbot Arena)"
+    },
+    {
+      "topic": "Le juge automatique",
+      "book": "—",
+      "today": "un grand modèle note les réponses d'un autre ; Zheng et coll. (2023) mesurent les biais de position, de verbosité et d'auto-préférence et un accord avec les humains comparable à l'accord entre humains sur MT-Bench",
+      "keep": "oui, avec ses biais",
+      "verify": "arXiv 2306.05685"
+    },
+    {
+      "topic": "Servir un LLM",
+      "book": "—",
+      "today": "batch continu et PagedAttention (vLLM), quantification int8/int4 des poids, streaming ; sur CPU, torch.ao.quantization.quantize_dynamic est déprécié au profit de torchao",
+      "keep": "oui",
+      "verify": "Kwon et coll. 2023 (vLLM) ; documentation de PyTorch 2.11"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "B11.Q1",
+      "type": "🧠",
+      "title": "Exact match, F1 de tokens, ROUGE, embeddings : ce que chaque métrique voit",
+      "stars": 1,
+      "minutes": 3,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.1"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.Q2",
+      "type": "🧠",
+      "title": "Le juge automatique : protocole, biais de position, de longueur et de verbosité",
+      "stars": 1,
+      "minutes": 3,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.2"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.Q3",
+      "type": "🧠",
+      "title": "Benchmarks : ce qu'ils mesurent, contamination, formulations du prompt, intervalles",
+      "stars": 2,
+      "minutes": 3,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.3"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.Q4",
+      "type": "🧠",
+      "title": "RAG, sécurité, service et surveillance : vrai ou faux",
+      "stars": 2,
+      "minutes": 3,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.4",
+        "211.5",
+        "211.6",
+        "211.7"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.R1",
+      "type": "🔁",
+      "title": "Recall@k, MRR et la réponse citée d'un RAG",
+      "stars": 1,
+      "minutes": 5,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [
+        "B4"
+      ],
+      "covers": [
+        "211.4"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.R2",
+      "type": "🔁",
+      "title": "Bootstrap apparié et McNemar : quand un écart entre deux modèles est-il réel ?",
+      "stars": 2,
+      "minutes": 5,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [
+        "B9"
+      ],
+      "covers": [
+        "211.3"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.R3",
+      "type": "🔁",
+      "title": "Le KV cache : ce qu'il garde, ce qu'il évite de recalculer, ce qu'il coûte en mémoire",
+      "stars": 1,
+      "minutes": 5,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [
+        "B3"
+      ],
+      "covers": [
+        "211.6"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.1",
+      "type": "✏️",
+      "title": "Exact match et F1 de tokens à la main sur six réponses",
+      "stars": 2,
+      "minutes": 15,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.1"
+      ],
+      "tracks": [
+        "rapide",
+        "maths"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.2",
+      "type": "✏️",
+      "title": "Un juge et un humain sur dix réponses : accord, kappa de Cohen, kappa quadratique",
+      "stars": 2,
+      "minutes": 15,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.2"
+      ],
+      "tracks": [
+        "rapide",
+        "maths"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.3",
+      "type": "✏️",
+      "title": "Contamination à la main : les n-grammes qu'une question partage avec un corpus",
+      "stars": 2,
+      "minutes": 15,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.3"
+      ],
+      "tracks": [
+        "maths"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.4",
+      "type": "✏️",
+      "title": "Servir à la main : p50, p95, débit, coût en tokens et mémoire du KV cache",
+      "stars": 2,
+      "minutes": 20,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.6"
+      ],
+      "tracks": [
+        "rapide",
+        "maths"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.5",
+      "type": "🧮",
+      "title": "Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué",
+      "stars": 2,
+      "minutes": 15,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.6"
+      ],
+      "tracks": [
+        "rapide",
+        "maths"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.6",
+      "type": "🗣️",
+      "title": "« +2 points sur le benchmark » : répondre à une manager en cinq lignes",
+      "stars": 1,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.3"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "manual"
+    },
+    {
+      "id": "B11.7",
+      "type": "⚖️",
+      "title": "Évaluer avec les vraies questions des utilisateurs : journal, données personnelles, juge biaisé",
+      "stars": 2,
+      "minutes": 15,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.2",
+        "211.7"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "manual"
+    },
+    {
+      "id": "B11.8",
+      "type": "🔨",
+      "title": "exact_match, token_f1 et judge_agreement",
+      "stars": 2,
+      "minutes": 30,
+      "gpu": false,
+      "thread": "—",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.1",
+        "211.2"
+      ],
+      "tracks": [
+        "code"
+      ],
+      "check": "wb.check+pytest",
+      "mylearn": "llm_eval.py:exact_match, token_f1, judge_agreement"
+    },
+    {
+      "id": "B11.9",
+      "type": "🔮",
+      "title": "Prédire : quelle métrique se laisse tromper par cinq réponses piégées ?",
+      "stars": 1,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.1"
+      ],
+      "tracks": [
+        "rapide",
+        "maths",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.10",
+      "type": "📦",
+      "title": "Quatre métriques contre des notes humaines : SmolLM2 et Qwen2.5 sur trente questions",
+      "stars": 2,
+      "minutes": 25,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.1"
+      ],
+      "tracks": [
+        "rapide",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.11",
+      "type": "🔮",
+      "title": "Prédire : le juge change-t-il d'avis quand on échange les réponses A et B ?",
+      "stars": 1,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.2"
+      ],
+      "tracks": [
+        "rapide",
+        "maths",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.12",
+      "type": "📦",
+      "title": "Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé",
+      "stars": 3,
+      "minutes": 25,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [
+        "B11.10"
+      ],
+      "covers": [
+        "211.2"
+      ],
+      "tracks": [
+        "rapide",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.13",
+      "type": "🐛",
+      "title": "Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts",
+      "stars": 2,
+      "minutes": 25,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.2",
+        "211.3"
+      ],
+      "tracks": [
+        "rapide",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.14",
+      "type": "🔨",
+      "title": "ngram_overlap, puis l'audit de contamination d'un benchmark de passages",
+      "stars": 2,
+      "minutes": 30,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.3"
+      ],
+      "tracks": [
+        "maths",
+        "code"
+      ],
+      "check": "wb.check+pytest",
+      "mylearn": "llm_eval.py:ngram_overlap"
+    },
+    {
+      "id": "B11.15",
+      "type": "🔬",
+      "title": "Cinq formulations d'un QCM, deux modèles : la variance du prompt et les intervalles",
+      "stars": 3,
+      "minutes": 25,
+      "gpu": false,
+      "thread": "Holmes/Verne",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.3"
+      ],
+      "tracks": [
+        "rapide",
+        "maths",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.16",
+      "type": "📦",
+      "title": "Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse",
+      "stars": 3,
+      "minutes": 25,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.4"
+      ],
+      "tracks": [
+        "rapide",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.17",
+      "type": "🛠️",
+      "title": "Un jeu de tests adverses versionné : injections, refus, et le test qui attrape une régression",
+      "stars": 2,
+      "minutes": 25,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.5"
+      ],
+      "tracks": [
+        "rapide",
+        "code"
+      ],
+      "check": "wb.check+pytest"
+    },
+    {
+      "id": "B11.18",
+      "type": "🔨",
+      "title": "latency_summary",
+      "stars": 2,
+      "minutes": 15,
+      "gpu": false,
+      "thread": "—",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.6"
+      ],
+      "tracks": [
+        "code"
+      ],
+      "check": "wb.check+pytest",
+      "mylearn": "llm_eval.py:latency_summary"
+    },
+    {
+      "id": "B11.19",
+      "type": "🔮",
+      "title": "Prédire : SmolLM2 en int8, taille, vitesse sur CPU et réponses",
+      "stars": 1,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.6"
+      ],
+      "tracks": [
+        "rapide",
+        "maths",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.20",
+      "type": "📦",
+      "title": "Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés",
+      "stars": 3,
+      "minutes": 30,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.6"
+      ],
+      "tracks": [
+        "rapide",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.21",
+      "type": "📈",
+      "title": "Lire le tableau de bord de production : dérive des questions, « je ne sais pas », évaluation sur échantillon",
+      "stars": 2,
+      "minutes": 20,
+      "gpu": false,
+      "thread": "Holmes/Verne",
+      "file": "03",
+      "prereq": [],
+      "covers": [
+        "211.7"
+      ],
+      "tracks": [
+        "rapide",
+        "maths",
+        "code"
+      ],
+      "check": "wb.check"
+    },
+    {
+      "id": "B11.22",
+      "type": "🏆",
+      "title": "Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence",
+      "stars": 3,
+      "minutes": 40,
+      "gpu": false,
+      "thread": "Holmes",
+      "file": "03",
+      "prereq": [
+        "B11.18"
+      ],
+      "covers": [
+        "211.3",
+        "211.4",
+        "211.5",
+        "211.6"
+      ],
+      "tracks": [
+        "code"
+      ],
+      "check": "manual"
+    },
+    {
+      "id": "B11.E1",
+      "type": "💼",
+      "title": "Comment évalues-tu un assistant RAG avant de le mettre en production ?",
+      "stars": 2,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.4",
+        "211.5"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "manual"
+    },
+    {
+      "id": "B11.E2",
+      "type": "💼",
+      "title": "Peut-on faire confiance à un LLM comme juge ? Comment le vérifies-tu ?",
+      "stars": 2,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.2"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "manual"
+    },
+    {
+      "id": "B11.E3",
+      "type": "💼",
+      "title": "La latence de ton LLM est trop haute et la facture aussi : que fais-tu, dans quel ordre ?",
+      "stars": 2,
+      "minutes": 10,
+      "gpu": false,
+      "thread": "—",
+      "file": "02",
+      "prereq": [],
+      "covers": [
+        "211.6",
+        "211.7"
+      ],
+      "tracks": [
+        "rapide"
+      ],
+      "check": "manual"
+    }
+  ],
+  "mylearn": [
+    {
+      "file": "llm_eval.py",
+      "purpose": "Cinq briques pour évaluer un LLM : comparer une réponse courte à ses références (exact match, F1 de tokens, normalisation SQuAD fournie), mesurer l'accord de deux notateurs (kappa, kappa quadratique, Spearman), trouver les textes de test qu'un corpus contient déjà (chevauchement de n-grammes) et résumer les latences d'un service (p50, p95, débit). Réutilisées par le défi du chapitre et la variante LLM / RAG du projet final.",
+      "api": [
+        {
+          "kind": "function",
+          "signature": "def exact_match(prediction: str, references: str | Sequence[str]) -> float",
+          "summary": "1.0 when the normalised prediction equals one of the normalised references, else 0.0.",
+          "params": {
+            "prediction": "the answer of the model",
+            "references": "the accepted answers (at least one)"
+          },
+          "returns": "1.0 or 0.0",
+          "raises": "TypeError for a prediction that is not a string; ValueError for no reference",
+          "oracle": "a NumPy transcription of the SQuAD v1.1 rules",
+          "exercise": "B11.8"
+        },
+        {
+          "kind": "function",
+          "signature": "def token_f1(prediction: str, references: str | Sequence[str]) -> float",
+          "summary": "F1-score between the bags of normalised tokens of the prediction and of the best reference.",
+          "params": {
+            "prediction": "the answer of the model",
+            "references": "the accepted answers (at least one)"
+          },
+          "returns": "float in [0, 1]; both empty: 1.0, one empty: 0.0",
+          "raises": "TypeError, ValueError as exact_match",
+          "oracle": "np.unique counts and np.minimum (SQuAD v1.1 rules); symmetry",
+          "exercise": "B11.8"
+        },
+        {
+          "kind": "function",
+          "signature": "def judge_agreement(scores_a: ArrayLike, scores_b: ArrayLike, labels: Sequence[int] | None = None) -> dict",
+          "summary": "Agreement, Cohen's kappa, quadratic weighted kappa and Spearman correlation of two graders on the same items.",
+          "params": {
+            "scores_a": "integer grades of grader A",
+            "scores_b": "integer grades of grader B, same items",
+            "labels": "the categories of the scale, increasing"
+          },
+          "returns": "dict n, agreement, kappa, kappa_quadratic, spearman (nan when undefined)",
+          "raises": "ValueError for different lengths, fewer than 2 items, a non-integer grade or a grade outside labels",
+          "oracle": "sklearn.metrics.cohen_kappa_score (labels, weights='quadratic'), scipy.stats.spearmanr",
+          "exercise": "B11.8"
+        },
+        {
+          "kind": "function",
+          "signature": "def ngram_overlap(corpus: str | Sequence[str], texts: Sequence[str], n: int = 8) -> np.ndarray",
+          "summary": "For each test text, the share of its word n-grams (with repetitions) found among the n-grams of the corpus.",
+          "params": {
+            "corpus": "one text or several documents",
+            "texts": "the test texts",
+            "n": "the length of the n-grams, >= 1"
+          },
+          "returns": "array of floats in [0, 1], one per text (0.0 for a text shorter than n words)",
+          "raises": "TypeError for a single string as texts; ValueError for n < 1 or no text",
+          "oracle": "sklearn.feature_extraction.text.CountVectorizer(ngram_range=(n, n), token_pattern=r'(?u)\\b\\w+\\b')",
+          "exercise": "B11.14"
+        },
+        {
+          "kind": "function",
+          "signature": "def latency_summary(times: ArrayLike, wall_time: float | None = None) -> dict",
+          "summary": "Mean, p50, p95, p99 and max of the latencies, and the throughput n / wall_time.",
+          "params": {
+            "times": "latency of each request, seconds",
+            "wall_time": "total serving time (default: the sum of the latencies)"
+          },
+          "returns": "dict n, mean, p50, p95, p99, max, throughput",
+          "raises": "ValueError for no latency, a negative or non-finite one, or a wall time that is not positive",
+          "oracle": "np.percentile (linear), np.mean",
+          "exercise": "B11.18"
+        }
+      ]
+    }
+  ],
+  "recall_from": [
+    "B4",
+    "B9",
+    "B3"
+  ],
+  "interview_themes": [
+    "Évaluer un RAG avant la production",
+    "Le LLM comme juge et ses biais",
+    "Latence, coût et service d'un LLM"
+  ],
+  "pro_skill": "Versionner un jeu de tests adverses et le rejouer par pytest à chaque changement de modèle ou de prompt (test de non-régression d'un comportement)",
+  "flashcards": 18,
+  "reading_minutes": 50,
+  "generation_sessions": 1,
+  "notes": "SECTIONS : refs internes 211.x (211 = bonus B11). CHAPITRE DE PRATIQUE (ordre 2026 : après B4, avant le ch. 25 ; prérequis B4, B7, B9) : ≈ 9 h d'étude, d'où une composition réduite et justifiée : 🧠 4 (un quiz par grand bloc, items courts), ✏️ 4 (calculs de métriques, d'accord, de n-grammes et de service ; aucune démonstration : ∂ absent), 🔨/📦 8 (3 🔨 llm_eval.py + 5 📦), 🔬 1, 🔮 3, 🐛 1, 📈 1, 🧮 1, 🗣️ 1, ⚖️ 1, 🛠️ 1, 🏆 1, 💼 3 ; pas de 📄 (Zheng et coll. 2023 et le rapport de GPT-3 sur la contamination sont cités dans la fiche). RAPPELS : B4 (N−1 dans l'ordre 2026 : recall@k et RAG), B9 (intervalles appariés), B3 (KV cache). MODÈLES : SmolLM2-135M-Instruct et Qwen2.5-0.5B-Instruct de wb.llm (révisions figées de B4), multilingual-e5-small de B2, le mini-GPT de référence de B3 ; tout ce qui est lent (réponses des deux RAG, juge Qwen2.5, QCM sous cinq formulations, pertes du mini-GPT, mesures de service, embeddings) est précalculé par tools/chapters/precompute_chB11.py dans data/precomputed/chB11/ (< 2 Mo, versionné) et lu par wb.llm_eval_data. Seuls tournent en direct : SmolLM2 pour l'int8, le KV cache, le streaming et le défi (≈ 2 min en tout). NOTES HUMAINES : écrites à la main pour le workbook, réponse par réponse (0 faux, 1 partiel, 2 juste ; pour une question sans réponse, 2 = dit ne pas savoir). MYLEARN llm_eval.py (nouveau stub) : exact_match, token_f1, judge_agreement, ngram_overlap, latency_summary (normalize_answer fournie) ; tests tests/test_chb11_llm_eval.py (oracles scikit-learn, SciPy, NumPy ; niveaux core/robust). Les intervalles viennent de eval_stats.py (B9, repli sur la référence si absent). DÉFI B11.22 : la fiche d'évaluation du RAG BM25 + SmolLM2 (30 questions, 15 sans réponse, 6 injections, latences), chaque nombre recalculé depuis les sorties brutes, objectifs chiffrés (bonnes réponses, hallucinations, injections, p95 ramené à la vitesse de la machine). BUDGET CPU : notebook de solutions < 6 min. Aucun exercice 🚀."
+}

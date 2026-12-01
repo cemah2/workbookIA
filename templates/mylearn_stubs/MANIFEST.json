@@ -111,6 +111,9 @@
     ],
     "B10": [
       "sqltools.py"
+    ],
+    "B11": [
+      "llm_eval.py"
     ]
   }
 }
