@@ -1051,7 +1051,7 @@ CHECK_26 = r'''def challenge_check_26():
     c = CONCLUSION_26
     if abs(float(c["diff"]) - diff) > 1e-9:
         faults += 1
-        hints.append(f"diff ne vaut pas l'accuracy de MODEL_26 moins celle de la baseline sur le test ({diff:+.4f})")
+        hints.append(f"diff ne vaut pas l'accuracy de MODEL_26 moins celle de la baseline sur le test ({fr(diff, 4)})")
     if abs(float(c["low"]) - low_ref) > 0.006 or abs(float(c["high"]) - high_ref) > 0.006:
         faults += 1
         wider = (float(c["high"]) - float(c["low"])) > 1.3 * (high_ref - low_ref)
@@ -1061,13 +1061,13 @@ CHECK_26 = r'''def challenge_check_26():
     p = float(c["p_value"])
     if not (0.5 <= p / max(p_ref, 1e-300) <= 2 or (p < 1e-3 and p_ref < 1e-3)):
         faults += 1
-        hints.append(f"ta p-valeur ({p:.3g}) n'est pas celle d'un test apparié sur ces exemples (McNemar exact : "
-                     f"{p_ref:.3g}) ; un test qui ignore l'appariement se trompe ici")
+        hints.append(f"ta p-valeur ({fr(p)}) n'est pas celle d'un test apparié sur ces exemples (McNemar exact : "
+                     f"{fr(p_ref)}) ; un test qui ignore l'appariement se trompe ici")
     expected = "better" if low_ref > 0 else "worse" if high_ref < 0 else "not_shown"
     if c["claim"] != expected:
         faults += 1
-        hints.append(f"ton affirmation « {c['claim']} » ne suit pas ton intervalle : avec [{low_ref:+.4f} ; "
-                     f"{high_ref:+.4f}], la conclusion honnête est « {expected} »")
+        hints.append(f"ton affirmation « {c['claim']} » ne suit pas l'intervalle apparié : avec [{pts(low_ref)} ; "
+                     f"{pts(high_ref)}] points, la conclusion honnête est « {expected} »")
     if not isinstance(c["method"], str) or len(c["method"].split()) < 3:
         faults += 1
         hints.append("method : une ligne qui dit quel intervalle, quel test, combien de rééchantillons")
