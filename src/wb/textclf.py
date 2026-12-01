@@ -110,11 +110,11 @@ def trainable_parameters(*modules) -> int:
 
 
 def reference_finetune(root: str | Path | None = None) -> dict:
-    """The fine-tuning of the solution, precomputed by ``tools/chapters/precompute_chB2_textclf.py``: the recipe,
-    the test accuracy after each epoch (epoch 0 = the frozen encoder with the head trained alone is NOT recorded:
-    epoch 0 is the starting point, before any step), the test predictions of the final model (``pred``), its
-    training time on the machine that computed it, and the 2D coordinates of the test sentences after each epoch
-    (``frames``, for the animation of the sheet)."""
+    """The fine-tuning of the solution, precomputed by ``tools/chapters/precompute_chB2_textclf.py`` (the recipe of
+    📦 B2.33, seed 0): ``recipe``, ``accuracy_by_epoch`` (test accuracy before training, then after each epoch),
+    ``accuracy_by_kind``, ``pred`` (the 400 test predictions of the final model, an int64 array), ``labels``, ``kinds``,
+    ``seconds`` (training time on the machine that computed it) and ``frames`` (the 2D coordinates of the test
+    sentences before training and after each epoch, for the animation of the sheet)."""
     path = Path(root or repo_root()) / PRECOMPUTED
     data = json.loads(path.read_text(encoding="utf-8"))
     data["pred"] = np.array(data["pred"], dtype=np.int64)
