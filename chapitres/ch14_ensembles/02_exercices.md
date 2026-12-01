@@ -428,3 +428,9 @@ Les exercices suivants se font dans `03_notebook.ipynb` (ta copie : `mon_travail
 | 14.26 | HistGradientBoosting, XGBoost et LightGBM sur California | 📦 | ★★★ | 45 |
 | 14.27 | Un benchmark reproductible : graines, versions et tableau de résultats | 🛠️ | ★★ | 25 |
 | 14.28 | Défi : RMSE ≤ 0,45 sur California | 🏆 | ★★★★ | 100 |
+| 14.29 | L'early stopping intégré de HistGradientBoosting, et sa courbe de validation | 📦 | ★★ | 30 |
+| 14.30 | Catégorielles : encodage natif, one-hot ou codes entiers ? | 🔮 | ★ | 15 |
+| 14.31 | Importance par gain, par nombre de splits et par permutation | 📦 | ★★★ | 35 |
+| 14.32 | Expliquer un gradient boosting : valeurs SHAP et dépendance partielle | 📦 | ★★★ | 40 |
+| 14.33 | Défi : battre la forêt avec un boosting réglé en moins de 60 s de CPU | 🏆 | ★★★★ | 90 |
+| 14.34 | LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles (facultatif) | 📦 | ★★ | 25 |

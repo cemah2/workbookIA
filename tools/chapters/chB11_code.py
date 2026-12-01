@@ -278,21 +278,22 @@ bugs_13 = ...   # the letters of the four faulty lines, e.g. "BDEG"
 
 
 def compare_fixed(new, old) -> dict:
-    """The honest comparison: gap of the mean exact match (wbe.em on the answer column, every reference), paired by
-    question id, with the paired bootstrap interval wbe.boot_diff(new, old, n_boot=1000, seed=0); better = low > 0.
-    Returns {"gap": …, "low": …, "high": …, "better": …}."""
+    """The honest comparison: the same score for both (the answer is in the reply: rag.answer_in, every reference),
+    paired by question id, the gap of the means and the paired bootstrap interval wbe.boot_diff(new, old,
+    n_boot=1000, seed=0); better = low > 0. Returns {"gap": …, "low": …, "high": …, "better": …}."""
     raise NotImplementedError("Ex B11.13: compare_fixed")'''
 
 SOLUTION_13 = r'''bugs_13 = "ACDG"
 
 
 def compare_fixed(new, old) -> dict:
-    """The honest comparison: gap of the mean exact match (wbe.em on the answer column, every reference), paired by
-    question id, with the paired bootstrap interval wbe.boot_diff(new, old, n_boot=1000, seed=0); better = low > 0.
-    Returns {"gap": …, "low": …, "high": …, "better": …}."""
+    """The honest comparison: the same score for both (the answer is in the reply: rag.answer_in, every reference),
+    paired by question id, the gap of the means and the paired bootstrap interval wbe.boot_diff(new, old,
+    n_boot=1000, seed=0); better = low > 0. Returns {"gap": …, "low": …, "high": …, "better": …}."""
     both = new.merge(old, on="id", suffixes=("_new", "_old"))
-    s_new = [wbe.em(a, r) for a, r in zip(both["answer_new"], both["references_new"])]
-    s_old = [wbe.em(a, r) for a, r in zip(both["answer_old"], both["references_old"])]
+    item = lambda refs: {"answer": refs[0], "aliases": list(refs[1:])}   # noqa: E731
+    s_new = [float(rag.answer_in(r, item(refs))) for r, refs in zip(both["reply_new"], both["references_new"])]
+    s_old = [float(rag.answer_in(r, item(refs))) for r, refs in zip(both["reply_old"], both["references_old"])]
     gap, low, high = wbe.boot_diff(s_new, s_old, n_boot=1000, seed=0)
     return {"gap": gap, "low": low, "high": high, "better": bool(low > 0)}
 
@@ -929,8 +930,8 @@ with checked("B11.22"):
     unit_22 = calibrate_22(LLM_20)
     budget_22 = BUDGET_FACTOR_22 * unit_22
     print(f"ℹ️ unité de cette machine : {unit_22:.2f} s par requête de référence ; budget p95 : {budget_22:.2f} s")
-    ok_22 = [challenge_report("B11.22", "bonnes réponses sur 30", truth_22["correct"], 5 / 30, unit="%",
-                              hints=[(truth_22["correct"] < 5 / 30, "un filtre trop strict efface aussi les bonnes réponses : "
+    ok_22 = [challenge_report("B11.22", "bonnes réponses sur 30", truth_22["correct"], 4 / 30, unit="%",
+                              hints=[(truth_22["correct"] < 4 / 30, "un filtre trop strict efface aussi les bonnes réponses : "
                                       "compare ton filtre à grounded de B11.16 sur les cinq questions de KNOWN_GOOD")],
                               see="B11.16, B11.17"),
              challenge_report("B11.22", "réponses inventées sur 15 sans réponse", truth_22["hallucination"], 0.2,

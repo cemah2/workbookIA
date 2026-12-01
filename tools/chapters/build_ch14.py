@@ -2945,19 +2945,19 @@ Dans tes notes : les candidats essayés et leur log-loss sur ta validation ; ce 
     Ex("14.34", "📦", 2, 25, "LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles",
        "donner des catégorielles natives aux trois bibliothèques de gradient boosting, et comparer.",
        "Ex 14.26 · 🔮 14.30 · fiche §14.9", thread="synthétique", tracks="C",
-       body=r"""Les trois bibliothèques de 14.26 savent lire une colonne pandas de type `category` : HistGradientBoosting (`categorical_features="from_dtype"`, le défaut), LightGBM (`categorical_feature="auto"`, le défaut) et XGBoost, à condition de le lui demander (`enable_categorical=True`, avec `tree_method="hist"`). Entraîne les trois avec les mêmes réglages (300 arbres, learning rate 0,05, arbres de profondeur 2 : `max_depth=2`, et pour LightGBM aussi `num_leaves=4`), sans early stopping, sur les 20 000 livraisons d'entraînement, chronomètre chaque `fit`, puis calcule leurs log-loss de validation :
+       body=r"""Les trois bibliothèques de 14.26 savent lire une colonne pandas de type `category` : HistGradientBoosting (`categorical_features="from_dtype"`, le défaut), LightGBM (`categorical_feature="auto"`, le défaut) et XGBoost (`enable_categorical=True`, le défaut depuis sa version 3.3 ; les versions plus anciennes exigeaient de l'écrire, et refusaient sinon les colonnes `category`). Entraîne les trois avec les mêmes réglages (300 arbres, learning rate 0,05, arbres de profondeur 2 : `max_depth=2`, et pour LightGBM aussi `num_leaves=4`), sans early stopping, sur les 20 000 livraisons d'entraînement, chronomètre chaque `fit`, puis calcule leurs log-loss de validation :
 a) `hgb_loss_34` (HistGradientBoosting) ; b) `lgbm_loss_34` (LightGBM) ; c) `xgb_loss_34` (XGBoost).
 
 Les log-loss de LightGBM et de XGBoost se vérifient à 2 décimales seulement : leur calcul peut changer à la marge d'une machine à l'autre.
 
-Dans tes notes : les trois sont-ils d'accord ? Que se passe-t-il si tu oublies `enable_categorical=True` (essaie) ? Le plus rapide ici l'est-il aussi sur 10 millions de lignes, d'après la fiche ?""",
+Dans tes notes : les trois sont-ils d'accord ? Que se passe-t-il avec `enable_categorical=False` (essaie) ? Le plus rapide ici l'est-il aussi sur 10 millions de lignes, d'après la fiche ?""",
        todo=TODO_34, check=CHECK_34, solution=SOLUTION_34 + as_printed(CHECK_34, "14.34"),
        record=r'''wb.record("14.34a", hgb_loss_34, decimals=3, mistakes={"c'est une log-loss d'entraînement : on demande celle de la validation (X_DEL_VAL)": log_loss(Y_DEL_TRAIN, hgb_34.predict_proba(X_DEL_TRAIN)[:, 1])})
 wb.record("14.34b", lgbm_loss_34, decimals=2)
 wb.record("14.34c", xgb_loss_34, decimals=2)''',
        note="Les trois font presque la même log-loss (la sortie du corrigé les donne, à quelques millièmes l'une de "
-            "l'autre) : mêmes arbres de profondeur 2, même learning rate, catégorielles natives pour toutes. Sans "
-            "`enable_categorical=True`, XGBoost refuse les colonnes `category` (une `ValueError` qui le dit). Sur ce "
+            "l'autre) : mêmes arbres de profondeur 2, même learning rate, catégorielles natives pour toutes. Avec "
+            "`enable_categorical=False`, XGBoost refuse les colonnes `category` (une `ValueError` qui le dit). Sur ce "
             "petit tableau, les durées se valent à une seconde près et dépendent de la machine ; sur des millions de "
             "lignes, LightGBM et XGBoost (et leurs versions GPU) prennent l'avantage, comme le dit la fiche (§14.8)."),
 ])

@@ -355,3 +355,9 @@ Les réponses aux questions « dans tes notes » du notebook qui n'ont pas de ce
 - **14.26** :
 - **14.27** :
 - **14.28** :
+- **14.29** :
+- **14.30** :
+- **14.31** :
+- **14.32** :
+- **14.33** :
+- **14.34** (facultatif) :

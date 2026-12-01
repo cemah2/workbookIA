@@ -463,7 +463,7 @@ Pour chaque ligne, demande-toi : les deux modèles sont-ils traités pareil ? La
 </details>
 <details><summary>Indice 3</summary>
 
-La ligne (A) trie `old` par le texte de la question pendant que `new` reste dans l'ordre des id : les paires du `zip` ne sont plus les mêmes questions. Fais le même examen pour (C) et (D) (quelle note pour chacun ?) et pour (G) (sur quoi repose « better » ?). Squelette de `compare_fixed` : `both = new.merge(old, on="id", suffixes=("_new", "_old"))`, deux listes de `wbe.em`, puis `wbe.boot_diff(s_new, s_old, n_boot=1000, seed=0)`.
+La ligne (A) trie `old` par le texte de la question pendant que `new` reste dans l'ordre des id : les paires du `zip` ne sont plus les mêmes questions. Fais le même examen pour (C) et (D) (quelle note pour chacun ?) et pour (G) (sur quoi repose « better » ?). Squelette de `compare_fixed` : `both = new.merge(old, on="id", suffixes=("_new", "_old"))`, deux listes de `rag.answer_in` (la même note pour les deux), puis `wbe.boot_diff(s_new, s_old, n_boot=1000, seed=0)`.
 
 </details>
 

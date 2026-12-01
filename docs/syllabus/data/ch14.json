@@ -295,7 +295,7 @@
   {
    "topic": "features catégorielles du gradient boosting",
    "book": "—",
-   "today": "HistGradientBoosting gère les catégorielles nativement depuis scikit-learn 0.24 ; categorical_features='from_dtype' (1.4) est le défaut depuis 1.6 : une colonne pandas de type category est catégorielle ; LightGBM (categorical_feature='auto') et XGBoost (enable_categorical=True) aussi ; CatBoost en a fait sa spécialité",
+   "today": "HistGradientBoosting gère les catégorielles nativement depuis scikit-learn 0.24 ; categorical_features='from_dtype' (1.4) est le défaut depuis 1.6 : une colonne pandas de type category est catégorielle ; LightGBM (categorical_feature='auto') et XGBoost (enable_categorical, True par défaut depuis 3.3, changelog de XGBoost 3.3.0) aussi ; CatBoost en a fait sa spécialité",
    "keep": "ajout (§14.9, 🔮 14.30, 📦 14.34)",
    "verify": "doc HistGradientBoostingClassifier (stable, versionchanged 1.6, vu le 2026-12-01) ; docstrings de scikit-learn 1.6.1, LightGBM 4.6.0 et XGBoost 3.4.1 installés"
   }

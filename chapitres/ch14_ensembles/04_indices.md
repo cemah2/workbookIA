@@ -1002,3 +1002,133 @@ def build_model_28():
 Compare chaque essai à HistGradientBoosting par défaut, sur les mêmes 5 folds, et ne garde que ce qui gagne nettement.
 
 </details>
+
+### Ex 14.29 — L'early stopping intégré de HistGradientBoosting, et sa courbe de validation 📦
+
+<details><summary>Indice 1</summary>
+
+Tout est dans les attributs du modèle entraîné, et leur docstring dit ce qu'ils contiennent : `n_iter_` (les arbres construits), `validation_score_` (le score de la validation interne, une entrée de plus que d'arbres). Avec `scoring="loss"`, un score est l'opposé d'une loss : le meilleur est le plus grand. Et la loss `squared_error` de scikit-learn n'est pas tout à fait la MSE.
+
+</details>
+<details><summary>Indice 2</summary>
+
+b) La position du maximum de `validation_score_` ; l'entrée 0 est le modèle constant, d'avant le premier arbre : la position est donc déjà un nombre d'arbres. c) La loss `squared_error` vaut $\frac12 \text{MSE}$ (la forme qui donne le résidu comme gradient, §14.8) : passe du meilleur score à la loss, de la loss à la MSE, puis à la RMSE. d) Le `predict` du modèle tel quel, sur le test, et la fonction `rmse` de la partie A.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) `n_iter_29 = hgb_29.n_iter_`. Pour les autres : b) `np.argmax` sur `validation_score_`, sans ajouter 1 ; c) la racine de $-2 \times$ (le meilleur score) ; d) `rmse(Y_CAL_TEST, hgb_29.predict(X_CAL_TEST))`.
+
+</details>
+
+### Ex 14.30 — Catégorielles : encodage natif, one-hot ou codes entiers ? 🔮
+
+<details><summary>Indice 1</summary>
+
+Pense à ce qu'un **seul** split peut faire dans chaque encodage (le ✋ « un seuil ou une liste triée ? » de la fiche), puis à ce que **plusieurs** splits rattrapent : un arbre de 31 feuilles en a 30, un arbre de profondeur 2 n'en a que 3. Et pense aux petites villes : quelques dizaines de livraisons chacune.
+
+</details>
+<details><summary>Indice 2</summary>
+
+a) Le one-hot ne perd que ce que ses arbres ne peuvent pas rattraper : avec 30 splits par arbre et des dizaines d'arbres, combien de villes peuvent-ils isoler ? b) Les codes entiers imposent un ordre sans rapport avec le retard : combien de seuils faut-il pour regrouper des villes dispersées dans cet ordre, et un arbre de 31 feuilles les a-t-il pour **chaque** catégorielle ? c) Le split natif est le plus puissant, donc aussi le plus capable d'apprendre par cœur une ville de 30 livraisons ; et des arbres plus petits n'apprennent que des effets simples. La vraie probabilité de retard est-elle faite d'effets simples ?
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) Le critère : l'écart one-hot − natif dépasse-t-il 0,005 dans un sens ou dans l'autre, une fois que les grands arbres ont pu empiler leurs splits ? b) Le critère : l'ordre arbitraire des codes coûte-t-il moins de 0,005, entre 0,005 et 0,02, ou plus ? c) Le critère : avec des effets qui s'additionnent presque (une ville, un transporteur, une météo), des arbres de profondeur 2 perdent-ils de l'information, ou évitent-ils surtout d'apprendre le bruit des petites villes ? N'exécute l'expérience qu'après avoir écrit tes trois prédictions.
+
+</details>
+
+### Ex 14.31 — Importance par gain, par nombre de splits et par permutation 📦
+
+<details><summary>Indice 1</summary>
+
+Les deux premières importances se lisent sur le modèle entraîné (`feature_importances_`, et `booster_.feature_importance("gain")`) ; la troisième se calcule sur des données qu'il n'a pas vues (`permutation_importance`, comme en 14.19, avec `scoring="neg_log_loss"`). Un rang se lit dans une `Series` triée par ordre décroissant.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Construis chaque `Series` avec `index=X_DEL_TRAIN.columns`, puis `.sort_values(ascending=False)` ; le gain se divise par sa somme. Le rang d'une feature : sa position dans l'index trié, plus 1. Pour d) et e), entraîne un nouveau `LGBMClassifier` aux mêmes réglages sur `X_DEL_TRAIN_OH`, et range ses gains de la même façon, indexés par `X_DEL_TRAIN_OH.columns` ; les colonnes d'une ville commencent par `"city_"`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+split_31 = pd.Series(LGBM_E.feature_importances_, index=X_DEL_TRAIN.columns).sort_values(ascending=False)
+ref_split_31 = list(split_31.index).index("order_ref") + 1
+# gain_31 and perm_31: the same pattern; the gain divided by its sum; perm_31 from .importances_mean
+# d), e): fit lgbm_oh_31 on X_DEL_TRAIN_OH, a Series of its gain shares, then its first index,
+#         and the sum over the columns whose name starts with "city_"
+```
+
+</details>
+
+### Ex 14.32 — Expliquer un gradient boosting : valeurs SHAP et dépendance partielle 📦
+
+<details><summary>Indice 1</summary>
+
+`shap.TreeExplainer(LGBM_E)` donne un explainer ; sa méthode `shap_values` rend les contributions, et son attribut `expected_value` la base. Tout est en **log-odds** : pour revenir à une probabilité, la sigmoïde du ch. 13. La dépendance partielle n'a besoin d'aucune bibliothèque : une boucle sur les distances, une copie modifiée, une moyenne.
+
+</details>
+<details><summary>Indice 2</summary>
+
+a) Compare `base_32 + shap_32.sum(axis=1)` à `LGBM_E.predict(ROWS_32, raw_score=True)` avec `np.allclose(..., rtol=0, atol=1e-6)`. b) La ligne `row_32` de `shap_32`, puis la colonne de son maximum (`np.argmax`), puis son nom dans `ROWS_32.columns`. c) La sigmoïde de la base plus la somme de cette ligne. d) Pour chaque `k` de `KM_32` : `moved = PDP_ROWS_32.copy()`, `moved["distance_km"] = float(k)`, la moyenne de `predict_proba(moved)[:, 1]` ; puis `np.diff` et `np.argmax`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+explainer_32 = shap.TreeExplainer(LGBM_E)
+shap_32 = np.asarray(explainer_32.shap_values(ROWS_32))
+base_32 = float(np.ravel(explainer_32.expected_value)[0])
+# a) np.allclose(base + row sums, raw scores) · row_32: argmax of predict_proba(ROWS_32)[:, 1]
+# b) name of the largest SHAP value of that row · c) 1 / (1 + exp(-(base + its sum)))
+# d) one mean probability per k, then the k where np.diff is the largest
+```
+
+</details>
+
+### Ex 14.33 — Défi : battre la forêt avec un boosting réglé en moins de 60 s de CPU 🏆
+
+<details><summary>Indice 1</summary>
+
+Pars des réglages par défaut (0,4609) : il manque environ 0,002. Relis le résultat de 🔮 14.30 (quelle taille d'arbres convient à ces données ?) et la manipulation (un learning rate plus petit demande plus d'arbres : l'early stopping les compte pour toi). Chronomètre un entraînement avant de décider combien de candidats ton budget permet.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Dans `tune_and_fit_33` : tire une validation de `X` (`train_test_split(X, y, test_size=0.25, stratify=y, random_state=0)`), entraîne quelques candidats sur le reste (profondeur des arbres, `min_samples_leaf`, `l2_regularization`, un learning rate de 0,05 avec `early_stopping=True` et un `n_iter_no_change` patient), garde celui de plus petite log-loss de validation, puis réentraîne-le sur **tout** `X`. Une dizaine de candidats d'une seconde chacun tient largement dans 60 s. N'utilise aucune variable globale : seulement `X` et `y`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+def tune_and_fit_33(X, y):
+    X_fit, X_hold, y_fit, y_hold = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+    best_params, best_loss = None, np.inf
+    for ...:                                        # a few candidate settings
+        params = dict(learning_rate=0.05, max_iter=2000, early_stopping=True, n_iter_no_change=50,
+                      random_state=0, ...)          # the settings you try
+        ...                                         # fit on X_fit, log-loss on X_hold, keep the best
+    return HistGradientBoostingClassifier(**best_params).fit(X, y)
+```
+
+</details>
+
+### Ex 14.34 — LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles 📦
+
+<details><summary>Indice 1</summary>
+
+Les trois modèles ont la même interface scikit-learn (`fit`, `predict_proba`) ; seuls les noms des réglages changent : `max_iter` pour HistGradientBoosting, `n_estimators` pour les deux autres. Les colonnes `category` du `DataFrame` suffisent aux trois ; pour XGBoost, écris quand même `enable_categorical=True` : c'est explicite, et les anciennes versions l'exigeaient.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Entraîne les trois avec les réglages de la cellule, en chronométrant chaque `fit` avec `time.perf_counter()` ; puis la `log_loss` de validation de chacun, sur `predict_proba(X_DEL_VAL)[:, 1]`. Pour XGBoost : `tree_method="hist"` et `enable_categorical=True`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) `hgb_loss_34 = log_loss(Y_DEL_VAL, hgb_34.predict_proba(X_DEL_VAL)[:, 1])`. Pour b) et c) : le même calcul avec `lgbm_34` et `xgb_34`, une fois entraînés aux réglages de la cellule.
+
+</details>

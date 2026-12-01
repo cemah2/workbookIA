@@ -5,20 +5,20 @@
 | | |
 |---|---|
 | **Livre** | vol. 1, ch. 14 « Ensembles », p. 539-562 (§14.1 à §14.7) ; annexe repliée en fin de fiche |
-| **Temps total estimé** | ≈ 18 h : la fiche ≈ 1 h (ses ✋ et ses mini-exemples compris), exercices ≈ 16 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
+| **Temps total estimé** | ≈ 21 h : la fiche ≈ 1,2 h (ses ✋ et ses mini-exemples compris), exercices ≈ 19,5 h, 20 flashcards ≈ 0,7 h ; lecture d'origine facultative (annexe en fin de fiche) |
 | **Prérequis** | 0B (exponentielle, logarithme) · ch. 2 (bootstrap, loi de Bernoulli, variance) · ch. 3 (événements indépendants) · ch. 5 (descente de gradient) · ch. 8 (validation croisée, `clone`) · ch. 9 (biais et variance, MSE, early stopping) · ch. 13 (arbres de décision, régression logistique) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `ensemble.py` : `plurality_vote` et `bootstrap_indices` (14.12), `BaggingClassifier` (14.17), `RandomForestClassifier` et `ExtraTreesClassifier` (14.18), `AdaBoostClassifier` (14.24), `GradientBoostingRegressor` (14.25). Tous les membres sont **tes** arbres du ch. 13 (`tree.py`, finis en prologue du notebook : 13.25 et 13.26), créés par **ton** `clone` du ch. 8 |
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir construire, régler et choisir un ensemble d'arbres, et expliquer en une minute la différence entre bagging et boosting. **Temps :** ≈ 18 h, soit 7 séances de 2 h 30 ; parcours rapide ≈ 7 h.
+**Objectif en une phrase :** savoir construire, régler et choisir un ensemble d'arbres, et expliquer en une minute la différence entre bagging et boosting. **Temps :** ≈ 21 h, soit 8 à 9 séances de 2 h 30 ; parcours rapide ≈ 8 h.
 
 1. ☐ **Notebook, prologue** : finis ton arbre du ch. 13 (13.25, 13.26), puis la **mise en bouche**.
 2. ☐ **Lis** §14.1 à §14.3 → quiz Q1 à Q3, rappels R2 et R3 → papier ✏️ 14.1 et 14.5, cas ⚖️ 14.9 → notebook, partie A (14.11 à 14.14).
 3. ☐ **Lis** §14.4 et §14.5 → quiz Q4 à Q7, rappel R1 → papier ∂ 14.3 → notebook, partie B (14.15 à 14.19).
-4. ☐ **Lis** §14.7 et §14.8 → quiz Q8 à Q11 → papier ✏️ 14.6 et 14.7, ∂ 14.4, oral 🗣️ 14.8 → notebook, parties C et D (14.20 à 14.28), puis la **partie 0** (tes réponses courtes, en fin de notebook).
-5. ☐ **Lis** le bilan → lecture 📄 14.10.
+4. ☐ **Lis** §14.7 et §14.8 → quiz Q8 à Q11 → papier ✏️ 14.6 et 14.7, ∂ 14.4, oral 🗣️ 14.8 → notebook, parties C et D (14.20 à 14.28).
+5. ☐ **Lis** §14.9 et le bilan → notebook, partie E (14.29 à 14.33), puis la **partie 0** (tes réponses courtes, en fin de notebook) → lecture 📄 14.10.
 6. ☐ **Entretien** 14.E1 à 14.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au ch. 15).
 
 Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la fois. Les encadrés « 📚 Pour aller plus loin » et le ✏️ 14.2 sont facultatifs.
@@ -35,13 +35,14 @@ Si tu bloques : règle des 15 minutes, puis `04_indices.md`, un niveau à la foi
 | 14.5 Les forêts aléatoires, et ExtraTrees | Q6, Q7, R1 | | 14.15, 14.16, 14.18, 14.19 | E2, E4 |
 | 14.7 Le boosting | Q8, Q9, Q10 | 14.2 (facultatif), 14.6, 14.8 | 14.22, 14.23, 14.24 | E1 |
 | 14.8 Le gradient boosting | Q11, R1 | 14.4, 14.7, 14.10 | 14.20, 14.21, 14.25, 14.26, 14.27, 14.28 | E3, E5 |
+| 14.9 Le boosting en pratique | | | 14.29 à 14.33, 14.34 (facultatif) | E4, E5 |
 
 </details>
 
 <details>
 <summary>Lire les formules</summary>
 
-Un ensemble a $M$ **membres** (des classifieurs ou des régresseurs), numérotés $m = 1, \dots, M$ ; $h_m(\mathbf{x})$ est la prédiction du membre $m$ pour l'exemple $\mathbf{x}$. Comme au ch. 13, le jeu d'entraînement a $n$ exemples de $p$ features, $y$ est un label (ou une cible réelle en régression), et les classes sont numérotées $0, 1, \dots, K - 1$. Deux sortes de **poids** se croisent : le poids $w_m$ d'un **votant** (§14.3), que le boosting appelle $\alpha_m$, et le poids $w_i$ d'un **exemple** d'entraînement (AdaBoost) ; l'indice dit de quoi l'on parle ($m$ pour un membre, $i$ pour un exemple). $\mathbb{1}[\cdot]$ vaut 1 si la condition est vraie et 0 sinon. $\varepsilon_m$ est l'erreur pondérée du membre $m$ d'AdaBoost, $F_m(\mathbf{x})$ la prédiction d'un gradient boosting après $m$ étapes, $r_i$ un résidu et $\eta$ le learning rate. $\binom{M}{j}$ est le coefficient binomial (« $j$ parmi $M$ »), $q$ la probabilité qu'un votant ait raison, $\rho$ un coefficient de corrélation et $\sigma^2$ une variance. $\ln$ est le logarithme népérien.
+Un ensemble a $M$ **membres** (des classifieurs ou des régresseurs), numérotés $m = 1, \dots, M$ ; $h_m(\mathbf{x})$ est la prédiction du membre $m$ pour l'exemple $\mathbf{x}$. Comme au ch. 13, le jeu d'entraînement a $n$ exemples de $p$ features, $y$ est un label (ou une cible réelle en régression), et les classes sont numérotées $0, 1, \dots, K - 1$. Deux sortes de **poids** se croisent : le poids $w_m$ d'un **votant** (§14.3), que le boosting appelle $\alpha_m$, et le poids $w_i$ d'un **exemple** d'entraînement (AdaBoost) ; l'indice dit de quoi l'on parle ($m$ pour un membre, $i$ pour un exemple). $\mathbb{1}[\cdot]$ vaut 1 si la condition est vraie et 0 sinon. $\varepsilon_m$ est l'erreur pondérée du membre $m$ d'AdaBoost, $F_m(\mathbf{x})$ la prédiction d'un gradient boosting après $m$ étapes, $r_i$ un résidu et $\eta$ le learning rate ; $\phi_j$ est la valeur SHAP de la feature $j$ pour une prédiction (§14.9). $\binom{M}{j}$ est le coefficient binomial (« $j$ parmi $M$ »), $q$ la probabilité qu'un votant ait raison, $\rho$ un coefficient de corrélation et $\sigma^2$ une variance. $\ln$ est le logarithme népérien.
 
 </details>
 
@@ -51,15 +52,15 @@ Un ensemble a $M$ **membres** (des classifieurs ou des régresseurs), numéroté
 - **expliquer** pourquoi un ensemble réduit l'erreur et quand il échoue (erreurs corrélées, membres pires que le hasard, biais commun des données) ;
 - **calculer** à la main un vote pondéré, la probabilité qu'une majorité se trompe, la part des exemples oubliés par un bootstrap, une itération d'AdaBoost et deux itérations de gradient boosting ;
 - **implémenter** le vote, le bootstrap, le bagging, la forêt aléatoire, ExtraTrees, AdaBoost et un gradient boosting de régression, sur tes propres arbres ;
-- **utiliser** HistGradientBoosting, XGBoost et LightGBM avec early stopping sur des données tabulaires ;
-- **interpréter** l'importance des features d'une forêt, et savoir quand préférer l'importance par permutation ;
+- **utiliser** HistGradientBoosting, XGBoost et LightGBM avec early stopping sur des données tabulaires, catégorielles comprises, sous un budget de calcul ;
+- **interpréter** l'importance des features (impureté, gain, permutation), et expliquer une prédiction par ses valeurs SHAP ;
 - **choisir** entre bagging et boosting selon le biais et la variance du modèle de base.
 
 > 🎯 **Où tu vas t'en servir**
 > - **Mini-projet :** MP3 (revenus) : une forêt et un gradient boosting réglé par early stopping sont les modèles à battre du coffre de test, et l'importance par permutation sert l'audit des features.
 > - **Entretien :** « bagging ou boosting, quelle différence ? » (💼 14.E1), « plus d'arbres fait-il surapprendre une forêt ? » (14.E2), « XGBoost ou réseau de neurones sur un tableau ? » (14.E3), « peut-on se fier à `feature_importances_` ? » (14.E4), « comment régler un gradient boosting ? » (14.E5).
 > - **Métier :** sur des données tabulaires (crédit, fraude, demande, immobilier), le premier modèle sérieux après une régression linéaire ou logistique est une forêt ou un gradient boosting.
-> - **Ce que tu sauras montrer :** `mylearn.ensemble`, un bagging, une forêt, AdaBoost et un gradient boosting écrits sur tes propres arbres, identiques à scikit-learn, et un modèle sous 0,45 de RMSE sur California.
+> - **Ce que tu sauras montrer :** `mylearn.ensemble`, un bagging, une forêt, AdaBoost et un gradient boosting écrits sur tes propres arbres, identiques à scikit-learn, un modèle sous 0,45 de RMSE sur California, et un boosting réglé en moins de 60 s qui bat une forêt.
 > - **Si tu n'as que 20 minutes ce soir :** ✏️ 14.1, 🔮 14.11, les dix premières flashcards.
 
 ## L'essentiel en 10 lignes
@@ -323,6 +324,40 @@ Tous ont la même logique (un learning rate, un nombre d'arbres réglé par earl
 
 > 🧮 **Rappel outil — fixer les graines d'un ensemble** — Un ensemble tire beaucoup de nombres au hasard : bootstraps, features, seuils, sous-échantillons. Pour qu'une expérience soit **reproductible**, on fixe `random_state`. Ta librairie crée **un** générateur `np.random.default_rng(random_state)` au début de `fit`, et en tire tout le reste, y compris un entier par membre : un ensemble entier se reproduit à partir d'une seule graine. Deux pièges : comparer deux modèles sur **une seule** graine peut faire prendre la chance pour un progrès (on répète sur plusieurs graines) ; et une graine ne suffit pas d'une machine à l'autre, car les versions des bibliothèques et parfois le nombre de cœurs changent aussi les résultats : un benchmark note ses versions (🛠️ 14.27).
 
+## 14.9 · Le boosting en pratique ⏩
+
+Au travail, on n'écrit pas son gradient boosting : on règle HistGradientBoosting, LightGBM ou XGBoost. Le moteur reste celui de l'animation du §14.8 (des arbres qui s'ajoutent, un résidu qui fond) ; autour, cinq gestes, que la partie E du notebook pratique sur **les livraisons**, des colis à l'heure ou en retard.
+
+**L'early stopping intégré.** Avec `early_stopping=True` (ou `"auto"`, le défaut, qui l'active au-delà de 10 000 exemples), HistGradientBoosting met de côté une part de son entraînement (`validation_fraction`, 10 % par défaut), suit son score sur cette validation interne après chaque arbre, et s'arrête quand `n_iter_no_change` arbres de suite (10 par défaut) ne l'ont pas amélioré. Ses attributs en gardent la trace : `n_iter_` (les arbres construits), `train_score_` et `validation_score_`, dont l'entrée 0 est le modèle constant d'avant le premier arbre. Avec `scoring="loss"`, le score est l'**opposé** de la loss, et la loss `squared_error` vaut la moitié de la MSE : on remonte à une RMSE par $\sqrt{-2 \times \text{score}}$.
+
+> ✋ **Arrête-toi — combien d'arbres garde-t-on ?** — Un HistGradientBoosting réglé avec `n_iter_no_change=15` atteint son meilleur score de validation après 120 arbres, puis ne fait plus mieux. Combien d'arbres construit-il, et combien son `predict` en utilise-t-il ? Même question pour LightGBM avec `early_stopping(15)`.
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Les deux en construisent 135 (le meilleur, puis 15 sans progrès). HistGradientBoosting garde et utilise les 135 ; LightGBM retient `best_iteration_` = 120 et son `predict` s'arrête là. Les 15 derniers arbres ont peu d'effet, mais ils existent.
+>
+> </details>
+
+**Les features catégorielles.** Une colonne comme la ville d'une livraison (100 valeurs) entre de trois façons. En **one-hot** (ch. 12), une colonne 0/1 par ville : un split isole une ville du reste, et cent colonnes ralentissent l'entraînement. En **codes entiers**, chaque ville devient un numéro : un seuil « code ≤ 37 » regroupe des villes qui n'ont rien en commun, puisque l'ordre des numéros est arbitraire. En **natif**, l'arbre trie à chaque nœud les villes selon la moyenne de leur gradient (au premier arbre, leur taux de retard), puis coupe cette liste triée comme une feature numérique : il trouve en un split le meilleur partage des villes en deux groupes. Laquelle des trois gagne dépend de la taille des arbres et du nombre de valeurs rares : 🔮 14.30 te le fait mesurer.
+
+> ✋ **Arrête-toi — un seuil ou une liste triée ?** — Quatre entrepôts, codés 0, 1, 2 et 3, ont des taux de retard de 10 %, 40 %, 12 % et 45 %. Combien de seuils « code ≤ s » faut-il au minimum pour séparer les entrepôts lents (1 et 3) des rapides (0 et 2) ? Et combien de splits natifs ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Trois seuils (≤ 0, ≤ 1, ≤ 2), car lents et rapides alternent dans l'ordre des codes. Un seul split natif : triés par taux, les entrepôts se rangent 0, 2, 1, 3, et l'on coupe entre 2 et 1.
+>
+> </details>
+
+> 🕰️ **Mise à jour (2026) — les catégorielles du gradient boosting** — **En 2018 :** on encodait soi-même ses catégorielles (one-hot) avant scikit-learn ou XGBoost ; seuls LightGBM et CatBoost les prenaient telles quelles. · **Aujourd'hui :** HistGradientBoosting les gère nativement depuis scikit-learn 0.24, et `categorical_features="from_dtype"` est son défaut depuis la version 1.6 : une colonne pandas de type `category` est traitée comme catégorielle (255 valeurs au plus) ; XGBoost aussi (`enable_categorical`, activé par défaut depuis sa version 3.3). · **Faut-il quand même apprendre le one-hot ?** Oui : les modèles linéaires et les réseaux de neurones en ont besoin. · *Source :* [`HistGradientBoostingClassifier` (scikit-learn)](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html).
+
+**Les importances d'un boosting.** LightGBM et XGBoost en donnent deux sans calcul : le **nombre de splits** de chaque feature (le `feature_importances_` par défaut de LightGBM) et le **gain** total de ses splits (`importance_type="gain"`). Comme l'importance MDI (§14.5), elles se mesurent sur l'entraînement : une colonne aux valeurs toutes distinctes offre un seuil partout, et un arbre finit par s'en servir, même si elle n'est que du bruit. Et une catégorielle encodée en one-hot éparpille son importance sur ses colonnes : il faut les additionner. L'importance par permutation sur la validation mesure ce que le modèle perd sur des données qu'il n'a pas vues ; elle partage toujours l'importance de deux features corrélées (📦 14.31).
+
+**Expliquer une prédiction : les valeurs SHAP.** Une importance dit ce que le modèle utilise en général ; un client veut savoir pourquoi **son** colis est prédit en retard. Les **valeurs SHAP** (Lundberg et Lee, 2017) donnent, pour une prédiction, une contribution $\phi_j$ par feature, qui s'additionnent exactement : log-odds $= \text{base} + \sum_j \phi_j$, où « base » est la moyenne des log-odds du modèle. Pour des arbres, elles se calculent exactement et vite (`shap.TreeExplainer`, ou `pred_contrib=True` dans LightGBM) ; la moyenne des $|\phi_j|$ sur beaucoup de prédictions donne une importance globale. La **dépendance partielle** d'une feature fixe sa valeur pour tous les exemples et moyenne les prédictions (piège : une feature liée à une autre crée des exemples impossibles). La théorie est au bonus B6 ; 📦 14.32 calcule les deux.
+
+**Régler sous un budget.** Les réglages par défaut d'abord, comme référence ; puis un learning rate de 0,05 à 0,1 avec l'early stopping, la taille des arbres (`max_depth` de 2 à 6, ou `max_leaf_nodes` de 15 à 63), le minimum d'exemples par feuille et la régularisation L2, choisis sur une validation tirée de l'entraînement seul. Chaque essai coûte un entraînement : mesure-le (`time.process_time()`, le temps de CPU de tous les fils du processus) et fixe ton budget avant de chercher. 🏆 14.33 demande de battre une forêt en moins de 60 s de CPU.
+
 ## Bilan : bagging ou boosting ?
 
 | | bagging, forêt aléatoire, ExtraTrees | AdaBoost, gradient boosting |
@@ -353,6 +388,8 @@ Quelques règles de départ, celles de la carte du chapitre : une **forêt aléa
 | lire une importance basse comme « inutile » avec des features corrélées | deux mesures presque identiques, chacune peu importante par permutation | permuter les features corrélées ensemble, ou en retirer une et réévaluer |
 | oublier que le vote de scikit-learn est souple | « la forêt prédit la classe la plus votée par les arbres » | `predict` prend l'argmax des probabilités moyennes |
 | entraîner le méta-modèle d'un stacking sur des prédictions d'entraînement | le méta-modèle fait confiance au membre qui a tout appris par cœur | prédictions hors échantillon par validation croisée (`StackingClassifier`) |
+| lire `validation_score_` comme une RMSE | `np.sqrt(-score)` avec `loss="squared_error"` | la loss vaut la moitié de la MSE : $\sqrt{-2 \times \text{score}}$ |
+| se fier au nombre de splits de LightGBM | un numéro de commande parmi les features les plus coupées | permutation sur la validation ; additionner les colonnes d'une catégorielle en one-hot |
 | AdaBoost sur des labels très bruités | les poids des exemples aux labels faux explosent | nettoyer les labels, baisser le learning rate, ou passer au gradient boosting |
 | conclure sur une seule graine | « ExtraTrees bat la forêt de 0,4 point » sur un seul `random_state` | répéter sur plusieurs graines et regarder l'écart-type |
 
@@ -366,15 +403,16 @@ Quelques règles de départ, celles de la carte du chapitre : une **forêt aléa
 
 ## Guide de lecture et de travail
 
-**Lecture.** Toutes les sections numérotées sont marquées ⏩ (la 14.8 comprise) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et regarde les deux animations jusqu'à leur dernière image.
+**Lecture.** Toutes les sections numérotées sont marquées ⏩ (les 14.8 et 14.9 comprises) : le **parcours rapide** lit la fiche entière, sans les encadrés « 📚 Pour aller plus loin ». Refais chaque mini-exemple sur papier, réponds à chaque ✋ avant de déplier sa réponse, et regarde les deux animations jusqu'à leur dernière image.
 
-**Parcours rapide.** Les quiz et les trois rappels, les exercices 14.1, 14.5 et 14.7, l'oral 🗣️ 14.8 et le cas ⚖️ 14.9, puis dans le notebook 14.11, 14.13, 14.15, 14.20 et 14.26, et l'entretien. Les autres parcours : `docs/PARCOURS.md`.
+**Parcours rapide.** Les quiz et les trois rappels, les exercices 14.1, 14.5 et 14.7, l'oral 🗣️ 14.8 et le cas ⚖️ 14.9, puis dans le notebook 14.11, 14.13, 14.15, 14.20, 14.26, 14.29 et 14.30, et l'entretien. Les autres parcours : `docs/PARCOURS.md`.
 
 ## Pour aller plus loin
 
 - L. Breiman, [« Bagging predictors »](https://doi.org/10.1007/BF00058655), 1996, et [« Random forests »](https://doi.org/10.1023/A:1010933404324), 2001 : les deux articles fondateurs, très lisibles ; P. Geurts, D. Ernst et L. Wehenkel, [« Extremely randomized trees »](https://doi.org/10.1007/s10994-006-6226-1), 2006.
 - Y. Freund et R. E. Schapire, [« A decision-theoretic generalization of on-line learning and an application to boosting »](https://doi.org/10.1006/jcss.1997.1504), 1997 (AdaBoost) ; J. Zhu, H. Zou, S. Rosset et T. Hastie, [« Multi-class AdaBoost »](https://doi.org/10.4310/SII.2009.v2.n3.a8), 2009 (SAMME) ; J. H. Friedman, [« Greedy function approximation: a gradient boosting machine »](https://doi.org/10.1214/aos/1013203451), 2001.
 - T. Chen et C. Guestrin, [« XGBoost: a scalable tree boosting system »](https://doi.org/10.1145/2939672.2939785), KDD 2016 ; G. Ke et coll., [« LightGBM »](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html), NeurIPS 2017.
+- S. M. Lundberg et S.-I. Lee, [« A unified approach to interpreting model predictions »](https://arxiv.org/abs/1705.07874), NeurIPS 2017 (les valeurs SHAP) ; scikit-learn, [« Categorical Feature Support in Gradient Boosting »](https://scikit-learn.org/1.6/auto_examples/ensemble/plot_gradient_boosting_categorical.html).
 - T. Hastie, R. Tibshirani et J. Friedman, [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/), 2ᵉ éd., 2009 (en ligne, gratuit), chapitres 10, 15 et 16 ; scikit-learn, guide utilisateur [« Ensembles »](https://scikit-learn.org/1.6/modules/ensemble.html).
 
 <details>
@@ -408,7 +446,7 @@ Quelques règles de départ, celles de la carte du chapitre : une **forêt aléa
 <details>
 <summary>📖 Si tu lis Glassner — chapitre 14 (vol. 1, p. 539-562)</summary>
 
-**Correspondance.** Les sections 14.1 à 14.5 et 14.7 de la fiche portent les numéros du livre ; le §14.6 (ExtraTrees) est fondu dans le §14.5 ; le §14.8 (le gradient boosting) n'existe que dans la fiche, comme les maths des encadrés 🧮 (loi binomiale, limite de $(1 - 1/n)^n$, variance d'une moyenne corrélée, gradient par rapport aux prédictions), AdaBoost en détail et l'importance des features. Le chapitre (24 pages, une quinzaine de figures, sans formule) raconte : la redondance triple d'Apollo (§14.1, p. 541) ; les assemblées humaines, les biais des données, les modèles du climat et la prévision d'ensemble (§14.2, p. 542-543) ; la pluralité et le vote pondéré, avec des poids négatifs (§14.3, p. 543-544 ; ✏️ 14.1) ; trois bootstraps de 4 exemples parmi 8 (§14.4, p. 544-546, figures 14.1 et 14.2 ; ∂ 14.3) ; 3 features tirées parmi 5 à chaque nœud (§14.5, p. 547-548, figure 14.3) ; ExtraTrees (§14.6, p. 549) ; des classifieurs à peine meilleurs que le hasard, puis trois droites A, B, C qui votent avec des poids fixés à la main, et un second exemple à quatre droites (§14.7, p. 549-560, figures 14.4 à 14.15 ; ✏️ 14.2).
+**Correspondance.** Les sections 14.1 à 14.5 et 14.7 de la fiche portent les numéros du livre ; le §14.6 (ExtraTrees) est fondu dans le §14.5 ; les §14.8 (le gradient boosting) et §14.9 (le boosting en pratique) n'existent que dans la fiche, comme les maths des encadrés 🧮 (loi binomiale, limite de $(1 - 1/n)^n$, variance d'une moyenne corrélée, gradient par rapport aux prédictions), AdaBoost en détail et l'importance des features. Le chapitre (24 pages, une quinzaine de figures, sans formule) raconte : la redondance triple d'Apollo (§14.1, p. 541) ; les assemblées humaines, les biais des données, les modèles du climat et la prévision d'ensemble (§14.2, p. 542-543) ; la pluralité et le vote pondéré, avec des poids négatifs (§14.3, p. 543-544 ; ✏️ 14.1) ; trois bootstraps de 4 exemples parmi 8 (§14.4, p. 544-546, figures 14.1 et 14.2 ; ∂ 14.3) ; 3 features tirées parmi 5 à chaque nœud (§14.5, p. 547-548, figure 14.3) ; ExtraTrees (§14.6, p. 549) ; des classifieurs à peine meilleurs que le hasard, puis trois droites A, B, C qui votent avec des poids fixés à la main, et un second exemple à quatre droites (§14.7, p. 549-560, figures 14.4 à 14.15 ; ✏️ 14.2).
 
 **Le livre, corrigé.** Les encadrés de la fiche d'origine, résumés ; le texte complet est dans `annexes/errata_livre.md#ch14`.
 

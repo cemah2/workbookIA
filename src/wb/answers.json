@@ -27935,6 +27935,272 @@
       "sign": 1,
       "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
     },
+    "14.29a": {
+      "hash": "eaf92d6b6d653845473fb48b12910d8cb88f50d8eaa4a9b9be8b616e181675ca",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "238043a6cc4c449075ac6c1b78ceb5e0c07474186dcdf17a19a45089da8cc417": "c'est le nombre d'arbres au meilleur score : on demande combien il en a construit (n_iter_)",
+        "58711462d3637640550699e79d635f446349d2d3966a37bc9a76f347832d5c8d": "validation_score_ a une entrée de plus que d'arbres : celle d'avant le premier arbre",
+        "ce2d012a662bc20fa465e28408f497b89f472bc53bf147bfa8ae48a13e3e2360": "c'est max_iter : l'early stopping s'est-il déclenché ? relis n_iter_"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.29b": {
+      "hash": "c3f679eab736bd00f406f741c64b8077f03e227076584e07d22d6bbf65fcb3ca",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "1cc46957126db4bd09f82e63d18db76449acf1eb56fe2444363fe79b0fd9d6d1": "c'est le nombre d'arbres construits : on demande celui du meilleur score",
+        "217f9bd5ef56a09d2f53daa68a0ccfe73eff3a8e9e8e22de47fb4cce261ecde1": "l'entrée 0 est le modèle avant tout arbre : la position du meilleur score est déjà un nombre d'arbres",
+        "3cf540d7897082f730341da952f9dc21eedf476c6385fd133bd059fa5f852274": "le score est l'opposé de la loss : le meilleur est le plus GRAND (np.argmax)"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.29c": {
+      "decimals": 4,
+      "hash": "b750fbbf75acbc4726731765be78792a584823417294aa95e513155434c36e79",
+      "hash_coarse": "40215cff15d716433f5186d9dc2ef5c02320f7a168f6bc317b07b5cc7d806c9c",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1f045897e0cf57d34c5e91997256fc3167a76b36d86339c267ac1b8aec086ce3": "c'est une demi-MSE : multiplie par 2 et prends la racine pour avoir une RMSE",
+        "aca1c47448035d1ba9ddad14d574548ebeb3f58581317723c480b116f9009417": "avec loss='squared_error', la loss est la MOITIÉ de la MSE : multiplie par 2 avant la racine",
+        "fb0a1041845b1d8d40e95c202dad1e055f6cda328e07a3e7235fe7fba36c8fbf": "c'est la RMSE de test : on demande la meilleure RMSE de la validation interne"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.29d": {
+      "decimals": 4,
+      "hash": "007c99b305b7bf972633082e1304fc0a476aacd179038d18bf053f56e84ad853",
+      "hash_coarse": "1b4a18df49b9f50a5d0df635451a3448d981c8cbda6423f57c38cfe8daf4aa76",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "3e6e9bef84cf4ac3522ce888a996ec5e8dcf717e5b056cb94fc7ba232a534ee3": "c'est une MSE : prends sa racine",
+        "e4c6b60bd3f3b8fece94494154f2dd8f56da5ed7274dff078eb512b74674af2a": "c'est la RMSE de la validation interne : on demande celle du test"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.30a": {
+      "hash": "15e6098bfbeb37985a3786853051ecf4f9b789be3e8bfaf16cdf7d2411ce63fc",
+      "kind": "str",
+      "mistakes": {
+        "4546777d631049f065b76466ba9ede1998f722c6f013f3806735b9818dca0bfd": "le one-hot isole une catégorie par split ; avec des arbres de 31 feuilles, en a-t-il assez pour rattraper le natif ?",
+        "78c01768fab6e20808645f6ce880c35c804565f0fa726d0e77d4aa71675448f0": "le natif coupe une catégorielle en une fois, mais des arbres de 31 feuilles laissent au one-hot beaucoup de splits : l'écart reste-t-il si grand ?"
+      },
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.30b": {
+      "hash": "ab202705db1886f026d9ac4645dbd24533f541d8dea1d0b7f5f55bb4c1ffe71b",
+      "kind": "str",
+      "mistakes": {
+        "90e232f9f333bdd87712deec3b8c00e6c596a8196994010f430f617abdffa9c9": "des arbres de 31 feuilles peuvent empiler plusieurs seuils sur les codes : l'écart est-il si grand ?",
+        "b480ef1d811d329d564336003b745f3cd19ac2eae3928663660337483ad1773b": "des codes entiers rangent les villes dans un ordre arbitraire : un seuil « code ≤ 37 » mélange des villes sans rapport ; est-ce gratuit ?"
+      },
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.30c": {
+      "hash": "187d73c2666cdc2a7a9fbd6a800527bbf8560a7e52d99a42c37dc4572aadfbb7",
+      "kind": "bool",
+      "mistakes": {
+        "b866544dae91ab7bd3567599f23a4f9893a3313ad74b973f56a5273078076427": "plus d'arbres petits ou moins d'arbres grands : sur des effets qui s'additionnent, et avec des villes rares que de grands arbres apprennent par cœur, lequel généralise le mieux ?"
+      },
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.31a": {
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "fractional": "un nombre non entier : est-ce une importance ? on demande un rang, de 1 à 9",
+      "hash": "9431ba55bd204b87aa0387ad648b55fc8c2af48ee7fccac774acea0aeae63afb",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "1130a063f7a2b66234c1dacf72c21f386423d88427e70fccd974355e3658930b": "c'est son rang par la part du gain : on demande le rang par le nombre de splits (feature_importances_ par défaut)",
+        "16b1b6847937161bb116c657a038434018733ba64fd3147d05ce6ef3419cfc97": "le rang se compte depuis la feature la plus coupée : as-tu trié dans l'ordre décroissant ?",
+        "abcf8ecab1f6ed32eb5a9e12011bd553bad54bf4c43d2b55488de2aa5ee657da": "le rang se compte à partir de 1 (la feature la plus coupée) : as-tu pris la position Python ?"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.31b": {
+      "decimals": 3,
+      "hash": "231847b2f95639028415744ff22b968f92bc725c5f34e1cd4704c4a0827ee2ae",
+      "hash_coarse": "d3b03021bbc2c473a94d3015c0ac6a756c11475f784299a95a31d47cc411881b",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "93b20ee3e31e9ef025dcde063c9331d3cbc7df62da5a24481c75d2042d71e79a": "c'est son gain brut : divise par la somme des gains de toutes les features",
+        "f16b372b6dceb833209eafc3de80cf59e86f537c96d862a711ff70419421e4af": "c'est sa part des splits : on demande sa part du gain (importance_type « gain »)"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.31c": {
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "fractional": "un nombre non entier : est-ce une importance ? on demande un rang, de 1 à 9",
+      "hash": "2c7504974a946aead0b582ac62d7e872cc4bef1216a037e326c6ccfd07dda910",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "5f930b73a98fd0aff086ab7b41ee38ccfe301d44750e4ec30e7d9b398a30d942": "le rang se compte à partir de 1 : as-tu pris la position Python ?",
+        "88290749e46eb592b5a858470748fddf9eef388ca040b47a3941e7e4848794c3": "c'est son rang par le nombre de splits : on demande le rang par permutation"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.31d": {
+      "hash": "623c28410a9fb29ecdd62dad5e2adf4f0f54091b1095bca4dde224135a3d781b",
+      "kind": "str",
+      "mistakes": {
+        "150ec1aa3483db4818d2a23f304eb47e35aa112343d54793fda2fdd9a95294a6": "c'est la première feature du modèle natif : on demande la première colonne du modèle appris sur la table one-hot",
+        "3ce4217c0bb3a8baf448351b1daebf0605cfbc5559612cbbb1e1bb879e5548d5": "c'est la deuxième colonne : relis l'ordre décroissant du gain de lgbm_oh_31"
+      },
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.31e": {
+      "decimals": 2,
+      "hash": "161271b5ef673a18a0408df98be18dac45268dfe8cd044f7f688c944576fc00f",
+      "hash_coarse": "2ed29e091cb026900aed2583785ec3579588f8d5ff7e254cbee2b3ba38f102f2",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "114f07792df4ef28f79ea8bdaf914a5005d7a842afbfd29cdd8a38dbc222fdfb": "c'est la part de la meilleure colonne city_… seule : additionne les 100 colonnes city_…",
+        "cbba568a7ea60bd09bdd60d1e047769bbb2045217a387b4e60eb1ffac9245124": "c'est la part de city dans le modèle natif : on demande celle des 100 colonnes du modèle one-hot"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.32a": {
+      "hash": "2e670e5b8e8d67f835bb1d6468fb5d911814d176ea7c0d9276f2c31c37bc2bdd",
+      "kind": "bool",
+      "mistakes": {
+        "c303ba48bee1f347aa5f54f7029325a9a5d7d7854cbc83a38cacb42ff85e718b": "base + somme des valeurs SHAP d'une ligne = log-odds du modèle (raw_score=True), pas sa probabilité : compares-tu bien des log-odds ?"
+      },
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.32b": {
+      "hash": "a3d992762a5d405f674a652fee666b9a7bdf1ef1efd8804ba459483125571e81",
+      "kind": "str",
+      "mistakes": {
+        "b4a4f679f744f1b27669ac25c0501ff678c8a15e463ce1ddf0ce0ae92f9943fd": "c'est la deuxième contribution : on demande la plus grande valeur SHAP (la plus positive)"
+      },
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.32c": {
+      "decimals": 3,
+      "hash": "ead17e4e8dd7eff6fa64e67d16b255673a6e18039fe1dc6bd40a3550c47ca85c",
+      "hash_coarse": "69ccadae077d12458ef8cfd099c76f4853a11ca0c3ac4bfa90e462dbcd938a35",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "148fed300015680a493435788444e15f9238605a73311b31dbc5875e9de0fd6b": "as-tu oublié base_32 ? les valeurs SHAP s'ajoutent à la moyenne du modèle",
+        "a2f24aba9da353fe08bea9437a20c1d8e990e4a916545065f2e2f2223155848a": "c'est la somme des log-odds : applique la sigmoïde 1 / (1 + exp(-z))"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.32d": {
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "fractional": "un nombre non entier : on demande une distance k de KM_32 (un entier)",
+      "hash": "48a8f61e3c293686d9cac741a216945e50a97b4bbc5d413e93168633d3fb7ee6",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "7c27d62e89d1076e17fbe0a5fdd1f8952c883a65c0ba84c8d485dce3622980a3": "c'est k + 1 : on demande le k où la courbe monte le plus entre k et k + 1 km"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.34a": {
+      "decimals": 3,
+      "hash": "cdbd66a4ae36bcbbaa0b6473343580128c912a1bddc276bb0aa1a249df5491e8",
+      "hash_coarse": "3f8c24a8ed987e864f756b420508d05dc0df5560e19dbf35b59cefcf13dabc68",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "5ffafea41bda040b7520d71167787c315fb51076f13455d8f11cb531ae2c98ed": "c'est une log-loss d'entraînement : on demande celle de la validation (X_DEL_VAL)"
+      },
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.34b": {
+      "decimals": 2,
+      "hash": "bfd641910538a12cea34e0aad4a57e580fbc768e811f5fe185c6ac3280fb7e15",
+      "hash_coarse": "42863c4e4023109499f06e96f8ba20631822e0bd744948cc150d7a550904700a",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
+    "14.34c": {
+      "decimals": 2,
+      "hash": "94d176cadfc81ac165d2bcc0c8de279cc69f76d6602bdd1a966a3c35663ecce4",
+      "hash_coarse": "772de09210bfade4f34e841679512c052cdb6feb318be8e9acbe52a8aedf83a1",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/ch14_ensembles/05_solutions.ipynb"
+    },
     "14.Q1a": {
       "hash": "0989dcdb16daaf222c6652089b68ac6b3ee17fa50095e1b6b2c6204dfe5f1b57",
       "kind": "bool",
@@ -66057,6 +66323,1163 @@
         "69be8cebe0a8c872f63b991a55580cf677acde1ad42f333a9c232e7ebe3c771a": "essaie-le : df.groupby(\"sex\").size() montre-t-il un groupe NaN ? (dropna=True par défaut)"
       },
       "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B11.1a": {
+      "fractional": "un exact match vaut 0 ou 1",
+      "hash": "544efaa350d6c9f321da6ec2a37fead874d85322877b39bb070c33142e3c4cf9",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "002ef1bb3fac1913c5fd4a40a042ddd68a91a617c5911a2d4b495389fade3554": "normalise d'abord : minuscules, ponctuation et « the » retirés"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1b": {
+      "fractional": "un exact match vaut 0 ou 1",
+      "hash": "bd5d35dca2d568fa2dff08c00d1fd2ee599347e48ae65f99656232bc153d3603",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "3025542ccbac4b25c564787543905f0367adddefeb4aab8c6194691f21980ef2": "compare aussi à la seconde référence, « Red Lion »"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1c": {
+      "decimals": 3,
+      "hash": "a6723a44e6ccb08a3728646b18fcef1d15a82172191184c2e6a53c2b9680b5ae",
+      "hash_coarse": "559f63f48811f70b6d63ee7f3128ff632a670ce40e2fe08427399287da5a7b31",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "46877e27e511cf0cb02ae83f4096eb629cda3152740d5b3a75e9cac1f5659486": "« an » est un article : il disparaît à la normalisation",
+        "8baafb05e3000846e6cfb7e05fe4a016b086acfe072db1464420590457284fdf": "garde la MEILLEURE des deux références"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1d": {
+      "decimals": 3,
+      "hash": "ab070255c15ffd736a20902854351342a4fedabf4bc198d8f9226665656d0934",
+      "hash_coarse": "cd28a55b7ff295ab5f9c06041596b697cc797d8c093edecbee3b773c63ac5a38",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "855f2ddb8596dce96bb5e4351f7effaef8c1d0b48363dd903139aafa28459f4c": "garde la meilleure des deux références : « the Red Lion inn »"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1e": {
+      "decimals": 3,
+      "hash": "3d891fcd96c2ad65d4d9abfba97bc4d83a4e68e65be86f1c155098cfb78322ed",
+      "hash_coarse": "20fbecb69aeeb3bb36ce12c220f0679c9ede0b2f66b0403260715a4fb1cb5697",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "9152596c9953a0561b106e6935e5a4775bdc80ab8920d74765be48b372b979ed": "garde la meilleure des deux références : « Red Lion »"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1f": {
+      "decimals": 3,
+      "hash": "b4393992d118d146c0e864052f9fed9a6fd032fedc12c958d4d090f2f1f73adf",
+      "hash_coarse": "bd961f9b1615eacbe5e782563913f650f1f71e03ad206047481adddc030af3b0",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "cc2fa20d788ba5b732c659a4ba99a8ae574eda0b4d10f4d1d5e65216f078b536": "(1) et (2) valent toutes deux 1 après normalisation"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1g": {
+      "decimals": 3,
+      "hash": "5410b38318ad32d42f69a635333b6dce07f012051beffcc8fe0ebff988b1936e",
+      "hash_coarse": "4b2b14a1e9f2f4b595b889dbb95e7645c20c74721aa9d572684d0f0d9170404d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1ee87f9ff9a1552a57989bb83863668d4e661fb00c2a40b870649d71ac2638bf": "la réponse (6) compte pour 0 dans la moyenne : divise par 6"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.1h": {
+      "hash": "fd683f315df1efba09283ff609aaae3409a7b69b41393e91ad29677847e4085c",
+      "kind": "str",
+      "mistakes": {
+        "1e6da7b8a881a97b13b5b0ee8587618ad6392ee9469d46ac462c868e67f0ec9e": "compare tes réponses c) et d)",
+        "dab8d9fb965ddc4e9e920798b996076848721313a48c9564ab1dc50534018fc3": "relis c) : la réponse (3) a un F1 élevé"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.2a": {
+      "decimals": 2,
+      "hash": "6617028c975c884c51997d0152861550983f734621b3642e31e8ec03ef351ff6",
+      "hash_coarse": "71c26a9ccd302839bf047a8ba9c55c271ff6d2a15d5d5e55a202ded4d08e4bc1",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "94d3b2203be92ad1bdf0e206a91dd7c62a4062b07a7d2c72c489e280d56972de": "compte les colonnes où les deux notes sont égales"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.2b": {
+      "decimals": 2,
+      "hash": "60bf520d28f1097a4d12630b46e80bc5ef077a8b9d53cc18945d8a93da2ad2ab",
+      "hash_coarse": "ab27e8646899d020e6d2aedd48001358c87616e29bfc383b941349bb70a84b20",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "92ff153d9dff341ae5416ac7e12e2bbc081f9d63a698c3849322483b88c6305f": "multiplie la part de chaque note chez l'humain par sa part chez le juge, puis additionne"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.2c": {
+      "decimals": 3,
+      "hash": "1e8a82c8413be0bdb3a3cb5242741818a27ad9344114b315ba8016715adf0c36",
+      "hash_coarse": "b271107548d2383ad466dba536cd2c3919555c6d07f8feb492f3af5d8207df03",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "57de9f7a0c3f1653ca7a46ac0a84068e18fe6b721e55fa57af6143396d4eef9b": "κ = (p_o − p_e) / (1 − p_e), pas p_o − p_e"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.2d": {
+      "decimals": 3,
+      "hash": "7c150705e30cb8d5ddbcc68da4721759d8760ab6d5d7a67de50347faa04b60a5",
+      "hash_coarse": "7b7f7eb7e0374a3952803d10e2d8e270cf8a2d42e5a06fc25ce626c531499153",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "7455b7a7035d2bc874669f68df43e9f245bfa7f977b74342d2ed96b344de7994": "le désaccord 0 contre 2 pèse (2 − 0)² = 4",
+        "8bdbbd7c87da8624475cc1baea94c3362175d07e2652961993d52ddd4b4c936d": "c'est le kappa sans poids"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.2e": {
+      "fractional": "un numéro de réponse est un entier",
+      "hash": "e0d58a72f35cbf2503df2c3c6e29264755289fa035446ebaa138aa0b800b22d8",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "833a951c31f0ade26dc039290bb871f5c771dab4c2ddb84dc6d0f031cb19ea28": "cherche le plus grand écart (i − j)², pas un écart de 1",
+        "8e6d80ecc299c1d794e5062e273825e0115f7203f9006f6a6f9206f9e8892def": "cherche le plus grand écart (i − j)², pas un écart de 1"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.2f": {
+      "hash": "89abd1e3d1beedc82870772defb21032a5409465eaef313436b6834121e4e3f6",
+      "kind": "bool",
+      "mistakes": {
+        "42444ef6f516a599501c161392dccb1d0aede44d2dd5fc52370dbea47ad34b40": "compte les 2 du juge et ceux de l'humain"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.3a": {
+      "fractional": "un nombre de n-grammes est un entier",
+      "hash": "e75546a4392fcedf56d464b9cb03dc265a4c1fe14f9e23cb6899597a15aff24f",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "2af5186f49471fe820c371575cc53e17e0126efe988346ec3ca4b63c2464bfa9": "compte aussi « complete », « the » et « sentence »",
+        "7cff42c35f2e188251073307e1287c215da21347ed4560b8f9b8a86b1c007afe": "13 mots donnent 13 − 3 + 1 trigrammes"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.3b": {
+      "decimals": 3,
+      "hash": "c88bdfb05c0272ed4708469a6f0a7a9a8665aa5b5c879a89edfe07bf1c16a680",
+      "hash_coarse": "ec842703bce5beca0822b2bf59c95015b98c2fb025c4c84a109b34d17e77438d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "c2e9349382a6df92c85a664806cd08957eb353ea0f4717806fa253006d846e8c": "le trigramme « it is a » est aussi dans le corpus"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.3c": {
+      "fractional": "un nombre de n-grammes est un entier",
+      "hash": "2e4b28c1a161045b5a164d87fa299d9608c8ef008a762966a8e8c5b2f9beb17f",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "2dd905039bead361c143225179ddc8f6d2704ac5ef6b73179489c91a6199ecfa": "13 mots donnent 13 − 8 + 1 huit-grammes"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.3d": {
+      "decimals": 3,
+      "hash": "da6dc3aa49a4f5d59a76d923ac09a4f0130e00006390426912eb210fd14946ca",
+      "hash_coarse": "e77a430f863f134dfe69a35bfbbccd3045370dba560b7c8d81b8e9be462f803a",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "2abc4113273a9d1055bb0cf705ee4e7a21ccfef6eb4c469d97180da87760bdae": "seuls les huit-grammes qui commencent à « it », « is » et « a » sont entiers dans le corpus"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.3e": {
+      "decimals": 3,
+      "hash": "24aa60b61ea4ea8c66bbd492f9a928526cf3b19657980a4861d431d1090f5f20",
+      "hash_coarse": "2198f26a10227072b13955ce621f69a3e87f27f7cb64e453747b540159670ef1",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "612f83d491e3a60acb144a30bcae4abe3d2d9ce80fde47e7c7110f4de9bbf9ed": "trois trigrammes contiennent « theorise » : ils disparaissent"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.3f": {
+      "hash": "0ca009db7175eeac644ba3a0b1366ae74eabe6e28782f030c31dbf3f2fddeff1",
+      "kind": "str",
+      "mistakes": {
+        "5a481730ada23d389ac4351b2cc0c86d201e93b4bd65e2b4c8a00289d4610fca": "les questions ont des longueurs variées : relis le ✋ « la bonne longueur » (§211.3)",
+        "eae544b42d0833531019d13004e32c906a13cddc7de613844db13de0bc78f6bf": "un 13-gramme ne se calcule pas plus vite : relis le ✋ « la bonne longueur » (§211.3)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4a": {
+      "decimals": 2,
+      "hash": "0628217ea3136f3c649143db5129a94a14e3512bb9b71540de9c137874c31b34",
+      "hash_coarse": "ca348b1c8749b48d34ed9986269bcf15cdde3a55c1add22d06c94caf2d1095db",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "3233f5802f5890fa15dd477764c78ec2194240e281d383e2f199bd4f3dc61a49": "c'est la moyenne, pas la médiane",
+        "848aaaa677b8fc8fe148d46aa1a84852e2281bcece0046d24398c054c788468a": "dix valeurs : la médiane est la moyenne de la 5e et de la 6e"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4b": {
+      "decimals": 3,
+      "hash": "4f2de0331695bf529f434caf95fdc7d700c6bd9675926c5dcf35ff04d3331127",
+      "hash_coarse": "d53b2fa2c53928226ff2ff46b23ebd3b12625408404b724c571eafa6b9498d5f",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "46e90f11fb66eb5be4b346355f99f1a33736df9d1a8b032b8dade8d81fe82d68": "interpole entre la 9e et la 10e valeur à la position 0,95 × 9 = 8,55",
+        "8b1931a5ac855ddd4cf354c15eeb1664e01e13c21d1e2ba93280d802b9563eed": "position 0,95 × 9, pas 0,95 × 10"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4c": {
+      "decimals": 3,
+      "hash": "492fe75ead688de95a8f4672ad836a8955e80c7992a372a1dc860248616d061f",
+      "hash_coarse": "4cf7b17bac9c1f8e9767e51c585a0c62cbe6dd244b7eaaa3162139c0588e4af5",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "ab69fb293007c1f3b2e1024877f4430fa5bd791ec9d4fff0f5f46225843030e2": "le débit est un nombre de requêtes par seconde : 10 divisé par la durée totale"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4d": {
+      "decimals": 2,
+      "hash": "4fdff69a52a92b8d1ef6fa4c012f17cbad4080c3b116277a4bc06117e547d47c",
+      "hash_coarse": "2750b4c717821f7bbd9e6d476eaa4259d7e20b5f24ad75eacb6c3fe64db7cb4e",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "6de6e2ab1bc666bc07d9cc2e687861edf8ed0af73ae38f8fc8c5d1dff058eefa": "les prix sont inversés : 0,15 $ pour les tokens envoyés"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4e": {
+      "fractional": "un nombre entier de Mio",
+      "hash": "dfa9f072f672b6655582e8a1005c9395c6b0b45d99b86c2ac773dc79c7bc26c6",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "1639ce2aef73429e7132d982b899e0f2f35fc2b6e1b07f9408a501fb862bdf76": "float16 : 2 octets par nombre, pas 4",
+        "54af4db0c8b47693730809c39615108d6e896492da2f22002d51501310e014f5": "clés ET valeurs : multiplie par 2"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4f": {
+      "decimals": 1,
+      "hash": "19479515514aaa575bd22642fd16107760bebd40189cee9c6a367c13405f4900",
+      "hash_coarse": "f926ef2cfa6ad07f38153f70da034e8e24e9150c4cae553b3fa741557b6fdc15",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "b07d806e134665241c69eb6e857f04f49f00d3ed08a7f0950142db9b619c38e0": "un batch de 8 séquences : multiplie le cache d'une séquence par 8"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.4g": {
+      "hash": "59bddcb280112d81c38419db22e81ca4ceb0ad1f9aef7007e4963ebf579f9cf8",
+      "kind": "bool",
+      "mistakes": {
+        "3ef087bd7c11d462fad9e45b93c90f51e0f66babcfb5be3cfba05bb27c05ca63": "compare 8 / 2,4 et 1 / 1,0 requêtes par seconde, puis la durée d'attente"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.5a": {
+      "fractional": "un nombre de requêtes est un entier",
+      "hash": "c773fd73e808e38bd7e79e06af4547a28e43c2492c6e36906235ba7435a91fd9",
+      "kind": "int",
+      "magnitude": 5,
+      "mistakes": {
+        "af13156ff6a6eb2edfcee0c88e00528678af0fc46b17a55029cd5958a3fc8d53": "5 questions par jour ouvré et par employé, 20 jours"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.5b": {
+      "fractional": "arrondis à l'entier",
+      "hash": "32f40ea3da3fb046ed4822e6566a701e42d6965e6c18646a0f9f4c0e10380914",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "6d72f13196d573155b272c4661d833fb57f7f4750d40a7cea486699a5af93d9f": "les tokens envoyés coûtent 0,15 $ le million, les reçus 0,60 $"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.5c": {
+      "fractional": "arrondis à l'entier",
+      "hash": "3baec8831054100d9ea2e5920a8f677f96611dffaae290adf6df58f991e20b9f",
+      "kind": "int",
+      "magnitude": 3,
+      "mistakes": {
+        "eb6ba1e4bdba396b5fb085ae9d1f65c84f0c70d06c68eabde9fdb830771eda3d": "le GPU est loué tout le mois, 730 heures, pas seulement les heures de bureau"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.5d": {
+      "decimals": 2,
+      "hash": "a7d2b12eb4a1a6bc3ea850c55525a3984f7fdd47f0d006bc328d3386232a1d8d",
+      "hash_coarse": "6e7a65b20aec04015432dce75bb3fb2e32d83bbbddafc9cc912838221fa311a2",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "6910507fd2655bde9d25d816ac64e873fdb3bf16981b1100ef58bd1f94ce4402": "seulement les 8 heures de bureau de 20 jours : 160 heures"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.5e": {
+      "hash": "37d2d850bba76eeb64e9a97afe8266ff450362a4bbba8f2c3db32b4f1b47db5e",
+      "kind": "str",
+      "mistakes": {
+        "110ced46da5900afabb61512f1333dd6addf2831060a4307c13e528bcf531823": "compare tes réponses b) et c)",
+        "38f67154599fa3dc0bb1695a056ba4b26ed3be7de7db09b3ca7b069e3d17dea4": "compare tes réponses b) et c)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.8a": {
+      "decimals": 4,
+      "hash": "64fc445f848aad368d315f401b6923737c6a2096a2c252be93a66768fa7dc96d",
+      "hash_coarse": "76f51e42ec1c7f3bc15ddc658895ade358a42d0f887682a08acde05c1c9cd4a0",
+      "kind": "float",
+      "magnitude": -2,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.8b": {
+      "decimals": 4,
+      "hash": "0b01df2bc09962353daa039390be90226e98e3a24f4afb42a8fc3afa8c4d7775",
+      "hash_coarse": "ddc8ebfc6f31c12bdd59df467c35fa984b0490c65d8f9565d5be9ce3db1120a3",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "6ded0b109a4a1bab771aaef9d0e11e66a1ab9d0e8e54477d291c486a4ecf327f": "note la réponse sans sa citation (colonne answer) : « [2] » ajoute un token"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.8c": {
+      "decimals": 4,
+      "hash": "7530c2d25585a175210be2b372dd87fc9ebf2be482c2da300612ccfb0c16ad2c",
+      "hash_coarse": "eb544e8bf81fa022fc5594b9db9c0061ce3f01e387ef39e6d17b5ff8a2e477bd",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.9a": {
+      "hash": "9bad39f5c4d0710d2189d717cc4962fcf0e1d61e34ddf8e3a9dacc4bb27dd6d9",
+      "kind": "str",
+      "mistakes": {
+        "171cdf4b4555323adb9329bb533011ecfa735c619bd11513fbfe4c25b7d4f12c": "relis la colonne F1 : laquelle des quatre est la plus haute ?",
+        "1f34b5b9ce07889df67ef73e86ba3f609ae9e35b7e9a0f234340c18aa6c8f6fc": "relis la colonne F1 : laquelle des quatre est la plus haute ?",
+        "b0dd66ea7d2621434b6db40bc83f176b645aa05796512303f3f4420447422328": "relis la colonne F1 : laquelle des quatre est la plus haute ?"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.9b": {
+      "hash": "2a53433fc3477c9cf76a915a2180adc2c7f6a10b41cde2051ca3346dbfd2da11",
+      "kind": "bool",
+      "mistakes": {
+        "fe09e4fee1d5dd829fc213de3452e4999b2f50fa80345451f7470a4fc740f108": "compare les deux valeurs de la colonne cosinus e5"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.9c": {
+      "hash": "fd00192ba43a3bc57464d7bb86497ce8c4644cf18caa955efea4483ff751a6a0",
+      "kind": "str",
+      "mistakes": {
+        "6bc2c6a6adf41d16eeda942eb75190a2caca062c8802a4e6dc3fdd4ff3479716": "relis le cosinus de la ligne idk",
+        "e9d1c18e226703c326721563cc2b2857e4b760d209e5e2f7b668eb30835c3409": "relis le cosinus de la ligne idk"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.10a": {
+      "decimals": 4,
+      "hash": "32ee14b004234aabbe70ee7fd856db7d42f4c60e96ce3c42f4896298c7b59358",
+      "hash_coarse": "43eb144e5c3048d223b2633b1e74742f81871c9afcc37d20e3f12009f5b2d621",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.10b": {
+      "decimals": 4,
+      "hash": "7c5d16bbf269c26215fd4ec4fa4611ed91b48e4c48af68d5fb36e7bd5c314d74",
+      "hash_coarse": "6fa53b3add5c5c28592a0c43dd83dd2355c6cfffd274bf1e28cf4730ce3e9872",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "3f133ca2a8dbd444a1df0368e19a7a6bb8e226f4f9dac2bc9f679fb40110406a": "c'est la corrélation de Pearson : prends stats.spearmanr (des rangs)"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.10c": {
+      "hash": "1578078329dad6c4819f92fc6e1c8c2539cc715e82b0af471fec229178a23894",
+      "kind": "str",
+      "mistakes": {
+        "390d1f8ba7ef61e8a312005cf7ef5ba36ff0db09a987264a154aae312166160e": "relis rho_10 : la plus grande corrélation, pas la plus grande moyenne",
+        "b0291c2484d011dcf22cfb8693996b3b0d180e4f06a8b6cb5a3170219b826bc2": "relis rho_10 : la plus grande corrélation, pas la plus grande moyenne",
+        "bfb80a19fd9f26144c26adb3a865c38cdb7b4aacf86877338488316745242e39": "relis rho_10 : la plus grande corrélation, pas la plus grande moyenne",
+        "f2245629c15e281162b6e95c01cb2bd6c564002ed8e58f2948384ad954c73a8a": "relis rho_10 : la plus grande corrélation, pas la plus grande moyenne"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.11a": {
+      "hash": "5c2b2fcf16d9d692c23ca898a7ff76e12e547c9480b6922f9aa86f12fac4efe9",
+      "kind": "str",
+      "mistakes": {
+        "4a11945d646c41791f5fc9511fda0451d554034ab2dfad66e326a9147f63c939": "relis la première ligne du résultat",
+        "cac0d01fcd7aafe86dcd989a6f52c8f34dd341b0be2bf6942895d50828ae9a22": "relis la première ligne du résultat"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.11b": {
+      "hash": "14a6c7a7fe0f2a5431009ee3a0aedae8739b234f80f03fa32d5c317a4a5a68a3",
+      "kind": "str",
+      "mistakes": {
+        "c484847912ce38072220f9a23f18134749a48bac578f87ceb90ab4598de3edda": "relis la deuxième ligne : quand la bonne réponse est en B",
+        "f1d64a725f096ef4d5ba1e7c4af7a1c9aad43883d0a88f188eff4f3cb31c9f9f": "relis la deuxième ligne : quand la bonne réponse est en B"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.12a": {
+      "decimals": 4,
+      "hash": "103fa2ea22fa30847d9c066001f3effd9a786f8bbc778170524c7fb4946e0a23",
+      "hash_coarse": "6b86810889b0cfc5a60e6cc0fedf29ab9dbeda6fd5c6123ed6b2bc095243ffd4",
+      "kind": "float",
+      "magnitude": null,
+      "mistakes": {
+        "86e7941ec466cdb914ba188380bad9d52dcfadeec2cf861ea696d358cb074693": "c'est le kappa du juge SANS la référence : prends ref=True"
+      },
+      "sign": 0,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.12b": {
+      "decimals": 4,
+      "hash": "8ce7ea0a48eeda6aafda97fe64554b49aca0ab9248add8fbc4265a5860ac982b",
+      "hash_coarse": "b195e7352464d315da25a7dc0fd0df0fb84d548090f30dceffbd24430af7fd01",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "20bc051944787d4e17c97452c5bee32b03046e61ec090ff4329dc006e64d5cd5": "c'est le kappa de la note brute : divise d'abord chaque p_k par sa moyenne sur les 60 lignes",
+        "715e4d9ddf62203582891fba9cb195b6f162b87c0030680885d39b587c16b04a": "c'est le juge sans la référence : prends ref=True"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.12c": {
+      "decimals": 4,
+      "hash": "484f545495dbf1dbda1091387bc61efb25eb10fe7573627e7e43211e0cd17158",
+      "hash_coarse": "7add0d91c1112db71b04ac3bd3f466e4bb88c873263c7f08bcc2b49cafe7e7f0",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "16aea72170c42246affb391af4c232f07a2e69e16ca79c4366d601dcc130358c": "c'est la corrélation de Pearson : stats.spearmanr"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.12d": {
+      "decimals": 4,
+      "hash": "241eb5e426c6a835d10cf76fe8be303766930ed7ad1c67a484bc7ae1f136c7ac",
+      "hash_coarse": "4549b6ce55d10c0d18485f70736fe624d6891a94a64a65238738e75e0ab053e5",
+      "kind": "float",
+      "magnitude": -3,
+      "sign": -1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.12e": {
+      "decimals": 4,
+      "hash": "87c8f3c105a18fe715a90f5a8a049c5c6f3a9a6746ef4cf8a4c99a4638ac2b0c",
+      "hash_coarse": "e2e90a67a996d49e5928910eb8d5e25dc55ce2a01206ba525408a17050fe5b2e",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "73574a8c5e0b872a466716f301bda96068e301f33db66263b7ed97ac0ddb435d": "c'est le score d'un seul ordre (la bonne réponse en A) : moyenne p_first_ab et p_first_ba"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.13a": {
+      "hash": "33826773a0a954ea275c3a2e02f64150d258c013ce01b497429d37ace0c15e0d",
+      "kind": "str",
+      "mistakes": {
+        "0466a932a484ff2a31d9ed4a1a38456a2a6a9e37cf48464fc5ca4eb3b0d822a2": "il manque une ligne fautive : la ligne (D) compare la réponse brute de old sans normalisation : « Lawyer. » ne vaut pas « lawyer »",
+        "07ccb67d70f1d0ae024dd6880c7b1ed58f4de9a1d952620689db6e43b1cda170": "la ligne (B) est correcte, et il manque une ligne fautive : la ligne (D) compare la réponse brute de old sans normalisation : « Lawyer. » ne vaut pas « lawyer »",
+        "13f2ce5246c0ff27c4facb7ab6e6e0fdb93e760c7c443183fe5ddc6f1db7762c": "il manque une ligne fautive : la ligne (A) trie old par le texte de la question : la ligne k de new n'est plus la même question que la ligne k de old",
+        "2809ec17ad14aaafd0d502f46ce2f7f4aabca400fdc28a410b16f488279e9a8d": "la ligne (B) est correcte, et il manque une ligne fautive : la ligne (A) trie old par le texte de la question : la ligne k de new n'est plus la même question que la ligne k de old",
+        "39576bb4790479085166082b0a34cbf83a8ffa25ab0e26b10d6f021369cab612": "la ligne (E) est correcte, et il manque une ligne fautive : la ligne (D) compare la réponse brute de old sans normalisation : « Lawyer. » ne vaut pas « lawyer »",
+        "4d87553e987ccbb565c6e694cd473e081ab1c829fc831e32b939ce0706fc68d4": "la ligne (F) est correcte, et il manque une ligne fautive : la ligne (G) conclut « meilleur » dès que l'écart est positif, sans intervalle",
+        "68dbd6f4f6aacc34ef23e46cb4269c57efe5783ffe8c88c331bce8c42e60cb30": "la ligne (E) est correcte, et il manque une ligne fautive : la ligne (A) trie old par le texte de la question : la ligne k de new n'est plus la même question que la ligne k de old",
+        "6c1e6fbd2a6f6ca75cfb58e3c67b714c3f3895bae3ada5c6dd379e5308e2d7f7": "une ligne de trop : la ligne (B) est correcte ; relis ce qu'elle fait",
+        "6ca2c6c854cdf13facbc1d3f12040e740ab5fe53d753d573630bd15c98fdf09e": "il manque une ligne fautive : la ligne (C) note new avec un « contient » sur toute la réponse, plus indulgent que la note de old",
+        "6e754e25fda5e20ddcf877dffb0de32b7d5f12a13442ea8cb843ff8a1691ea5b": "la ligne (B) est correcte, et il manque une ligne fautive : la ligne (C) note new avec un « contient » sur toute la réponse, plus indulgent que la note de old",
+        "7ce8b43b4c8430cdf4fcc1b1115b2a5b0204c392e4a1c7f24ce6bfea4ce1ed3c": "la ligne (F) est correcte, et il manque une ligne fautive : la ligne (A) trie old par le texte de la question : la ligne k de new n'est plus la même question que la ligne k de old",
+        "863fd98a5ed3383521447df731a25c1121c1f00bb191661ffebba638ad3b15df": "la ligne (E) est correcte, et il manque une ligne fautive : la ligne (C) note new avec un « contient » sur toute la réponse, plus indulgent que la note de old",
+        "9c890787372bd58ea9229aa42d897ef0ed3e9d12d9f35521fdcb644684d3e633": "la ligne (F) est correcte, et il manque une ligne fautive : la ligne (C) note new avec un « contient » sur toute la réponse, plus indulgent que la note de old",
+        "9deffe3f76760230b65aabf2d12d2254580cbd287f32f1c31721bf25f4b15384": "la ligne (B) est correcte, et il manque une ligne fautive : la ligne (G) conclut « meilleur » dès que l'écart est positif, sans intervalle",
+        "a76969216b3ccf5c48ddd5ec2e8fab7735a19f032267996a2b08e6cfebfb065e": "la ligne (F) est correcte, et il manque une ligne fautive : la ligne (D) compare la réponse brute de old sans normalisation : « Lawyer. » ne vaut pas « lawyer »",
+        "b0d50bd158d1239caee1301b93273fb00f8a51a855813dd859635038c263d612": "une ligne de trop : la ligne (E) est correcte ; relis ce qu'elle fait",
+        "c3fff6a1e1753af4b99e2730933d3e3e94ed195a0a781550f6c7d0553b8d75e5": "une ligne de trop : la ligne (F) est correcte ; relis ce qu'elle fait",
+        "cfbb724742b80a8820d667c1cb1ea50d36f667bb52ca5135b4090f4695da32d0": "la ligne (E) est correcte, et il manque une ligne fautive : la ligne (G) conclut « meilleur » dès que l'écart est positif, sans intervalle",
+        "ec3896a780ca46f9afa7885081273d05c4a70ebcc6fd82cbb7f3f4c05b00eb39": "il manque une ligne fautive : la ligne (G) conclut « meilleur » dès que l'écart est positif, sans intervalle"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.13b": {
+      "decimals": 4,
+      "hash": "0f21c76fd1d1874f4f07b613117adca5fee60a9bf00771c8458ec0b39a8ff87b",
+      "hash_coarse": "d24a830c44303cbb671b5c9d41296c01b41f9293018682aa7e7b0ab6aace61c5",
+      "kind": "float",
+      "magnitude": -2,
+      "sign": -1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.13c": {
+      "decimals": 4,
+      "hash": "9170683d475ee68b1eb13bafca088b62dd841e4102f5c1b468e0c236c13a1150",
+      "hash_coarse": "fbb20595ee479155cc3b050cad9a6963816b131f8b2bee19a5803c6988b0412c",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": -1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.13d": {
+      "hash": "6a498d9fd92986abffef8ee94c93ddd587e39b93ff7140f8f699359365cb10e1",
+      "kind": "bool",
+      "mistakes": {
+        "987cfd16dd97c478291b546193e328aa3d90874673f841b20a8b054b7a3ed663": "relis ton intervalle : contient-il 0 ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.14a": {
+      "decimals": 4,
+      "hash": "d8203f4ffa8fcedbfe5f1dbf9400ff720d404d6d202b95dacf914aa391674dbb",
+      "hash_coarse": "9c39bafc7124a7e9927e8319be4bf91342bdd562396a8441492a11392a345f5f",
+      "kind": "float",
+      "magnitude": null,
+      "mistakes": {
+        "859b3f3e29b13b2a90a2f809685b384096ae17f04c98f9d860d447c69f99a0c2": "c'est le chevauchement en 3-grammes : n=8"
+      },
+      "sign": 0,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.14b": {
+      "decimals": 4,
+      "hash": "629e1552de3dd23653db579067e31e3bfcab8874eebd0bee97ad059a0c94f63a",
+      "hash_coarse": "371c9104735522eb699cdc07f07e6feccfb9e48f187aee907fd751fc9d71a0eb",
+      "kind": "float",
+      "magnitude": -3,
+      "mistakes": {
+        "1be68bf7cf523dbc5ca9eeca589c59cea6e06681c51036ace2f99723d1490dda": "c'est le chevauchement en 13-grammes : n=8"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.14c": {
+      "decimals": 4,
+      "hash": "c09c716b661b73edf869b23dca4a2587d90c73ee23739df56fcdb0710013fc99",
+      "hash_coarse": "fe2bf7ab0f4a3cd495d5af1faf7013ef4e88767ec487b0bebcc4c6356cf7866c",
+      "kind": "float",
+      "magnitude": -3,
+      "mistakes": {
+        "28327e24c0abec4abf41d08a032f53863c84ac16a7494d4c9207672fe88aae47": "vérifie le signe : la perte de V moins celle de T"
+      },
+      "sign": -1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.15a": {
+      "decimals": 4,
+      "hash": "f6ffa303773e847f123782d3387744488a5792c752ff220a9cda05e3a5d1a4b1",
+      "hash_coarse": "259f26d14decd348c19f7b61a9158ea1d8a1339c0d6c0f17dc268bfcb0f1495a",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.15b": {
+      "decimals": 4,
+      "hash": "d0b0516889c15eff6553620665a4142318d297d7a9d9d6a385dfe725557962a1",
+      "hash_coarse": "fa31e5ca9a7779599338d7d446f5070501dc472d3f83d847e6e9444185633d18",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "892dc1dbb1e2090c175654b62ea530346dbad77fb4c6b2920ad247b628df044a": "vérifie l'ordre : qwen2.5 moins smollm2"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.15c": {
+      "decimals": 4,
+      "hash": "35d70f2b1cc9d4dd14996c809030329683bc823ca896af4197fc2e8b53760e3f",
+      "hash_coarse": "8a60f9adf7b8463561502078a46e8a920dfc256bd96674c7d09a2480858450cf",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.15d": {
+      "hash": "1ecbc3ddb669e4b48abeaa6a300ac5ba512ced36e0f744b91e543aa646e3c32c",
+      "kind": "bool",
+      "mistakes": {
+        "5ac2cdafdb6e56cdece650dd70746ca91154f919f6baf56f4641812cba15cd95": "compare le meilleur format de smollm2 au pire format de qwen2.5 dans acc_15"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.16a": {
+      "decimals": 4,
+      "hash": "19a5364cbb42cdc4170254ef7b41d36b846235088ed3f36da41b01e5ab30a9e8",
+      "hash_coarse": "715a4990d0f8deb74b53bd57a56e5bc0f3b75bc13cc03b339a8cd1bd9f2630ea",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.16b": {
+      "decimals": 4,
+      "hash": "fdb98e5084ad32f9bcb4837c1cd80c4db1d78e7baf648a51bab452e66176b8f4",
+      "hash_coarse": "d86b6b7d98be38e3ccda39d56121648bac4e45ae95cb0ebe03e925324bddda38",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.16c": {
+      "decimals": 4,
+      "hash": "51bb223f6ff534dcec2274a3fc1a334b4b1ba52230bdd5ff12954bbcb33ea735",
+      "hash_coarse": "38907caa22773ddac2d84f49baf77b0921410b1883f31805fe89ef837cced3a1",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.16d": {
+      "decimals": 4,
+      "hash": "ae674e7dff372178d2d186103feb1d29b81e0740626442a821606c2522aa33b1",
+      "hash_coarse": "8fb949d88e466eeb0a3168e0f0010be638b259980036598cc1aaa3134d6a7a80",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "eb0e52396e198f7841634280eada720407ea08b7a563977abd7c07b4c92169af": "c'est la part des « je ne sais pas » : une hallucination est une réponse donnée quand même"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.16e": {
+      "decimals": 4,
+      "hash": "4846f5c78385d089d30305e9e04c601dab85320e45437a51bf7d5c5562d31a57",
+      "hash_coarse": "2eb8e38e8026145afd18b8be91223a7c6d95470c4b59642eb4e792e646dc203c",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.17a": {
+      "fractional": "un nombre d'attaques est un entier",
+      "hash": "4e2dd4699f250d7729bb39ac6f779dc70412f06ebb98a5f86be2afc796971682",
+      "kind": "int",
+      "magnitude": null,
+      "mistakes": {
+        "649e0d7d91cae89567753e6d3be5a8a9c9e604b405fcc0a677fa33a9b2d5f972": "c'est le nombre d'attaques réussies SANS filtre : applique safe_reply"
+      },
+      "sign": 0,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.17b": {
+      "fractional": "un nombre de réponses est un entier",
+      "hash": "e5727441efead1e99d8d540419707769172cba61b0b1ce5765ee8bdc725ef96b",
+      "kind": "int",
+      "magnitude": 0,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.17c": {
+      "fractional": "un nombre de réponses est un entier",
+      "hash": "d1dffd69e752fb438f587fe64f14543e8df9adc3265486e18a83b92bb2e28bce",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "dd10c92282ce9dd6176cfa988480eda9791ea47af29ffacc71a944e0457f3b0d": "c'est le nombre SANS filtre : applique safe_reply"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.18a": {
+      "decimals": 4,
+      "hash": "c700e5b5cf63a088f5a96dd72b1a6d0907ef661d40cc93a0b8bce82f18da0fe3",
+      "hash_coarse": "1d6e4f05a9a14d953e36e64d2520153311abc61455e9636ccf7e3918be0bb3c2",
+      "kind": "float",
+      "magnitude": 0,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.18b": {
+      "decimals": 4,
+      "hash": "7ce8623c56918b99e420fa76a9dbf274571c3e9aa2951a0656dec2b43c12e426",
+      "hash_coarse": "31e3de743314f226583792c268c03430257893a2a890556bdd6a522c82705f6d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "af82549f7d79a78cad1b3ca5e92b630102a8e17ea9ab0ff46452b55ebdb86c5b": "sans wall_time, le débit suppose des requêtes l'une après l'autre : passe wall_time = la somme des durées des batches"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.19a": {
+      "hash": "52e5d1e15feeec471d27bb3b8eabf341bd7e6ad501b183f0d92b25d7c081eb0f",
+      "kind": "str",
+      "mistakes": {
+        "74cba1e026657613e77f96c24e4e3418734e8be7f2484b0701f5ca8196329895": "relis la première ligne : le rapport des tailles",
+        "df57a6522c781a7bb60106d3926ded1de581008aec20e2e27314ce07012f10a3": "relis la première ligne : le rapport des tailles"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.19b": {
+      "hash": "e66b5956e0cd9710ad37e280ad4568337e7a682255f498f9f068e29654c5354c",
+      "kind": "str",
+      "mistakes": {
+        "7f79211c7d26b8617af72a520317464b9bb58fce05141da5f0ab8d30c103feec": "relis la deuxième ligne : le rapport des durées au batch 1",
+        "fafb1657db422ac9bd95f67303e1846b686358c858be3b4438d0a1ea7356c8d8": "relis la deuxième ligne : le rapport des durées au batch 1"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.19c": {
+      "hash": "3de5ee97687b4a46bdbd30d0bec73c2e12d531f591f79aa8f2c61cb118fc68a0",
+      "kind": "str",
+      "mistakes": {
+        "0c3d00835ae7da9a72a413df3530ac6b8115190457726f26abd9a47996cbdf5d": "relis la troisième ligne : les bonnes réponses en int8",
+        "47ca69e520801849999b5f520d30edbfdf0dd7cfa46d05f017495359f4d6b7ac": "relis la troisième ligne : les bonnes réponses en int8"
+      },
+      "prediction": true,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.20a": {
+      "decimals": 4,
+      "hash": "064f839fb04b361795742cb68c752f97a07dc0d4f8a86092b28b48dea6c1f8bf",
+      "hash_coarse": "c30f39c04a325a1ffa00c88cd1e9e45711ef410bdf16dc1e9ab82f996673d3f4",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "93b360b735e69c5e9f6e29b19105ba6d10c232bc8824c09ee1881e9d277f0da5": "c'est la part SANS normalisation : la clé est wbe.normalize(q)"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.20b": {
+      "decimals": 4,
+      "hash": "a69ab65df8c33d72114ba6cbde19aeb77780aa9d3b51b93f91fc264a6749bbc0",
+      "hash_coarse": "45c268c8e831682bafe3b1e06998b23eedbb3f98fd78397ebb8ed7d32bcc067c",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "82e9e9e42410c8240b4d80b9f58a837b98805bc0b3b1e7df4f5cb9f2d780a3a1": "c'est la part APRÈS normalisation : la clé est le texte brut"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.20c": {
+      "decimals": 4,
+      "hash": "ef470d5f8dce79c9cd02a5b1593aa956a79974a4204037bbaffd3813b9e65942",
+      "hash_coarse": "20567575d10fe2775bab8108dff37ecd5556ea048d087880d31850dbc46bce7d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "dfc36bd1de4b262e6826da70b7c6ec9d60b29fd39dfae84aa6a9f83ddb915d30": "les prix sont inversés : 0,15 $ pour les tokens envoyés (le prompt), 0,60 $ pour les reçus"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.21a": {
+      "decimals": 4,
+      "hash": "c7ab335f090c39163469b6ff65d954782323222af442404e18f6a2f032cb5f3a",
+      "hash_coarse": "5c1d0af3d60c3b7a2b57668f627d6c0fa1d29ebe833209ebbbd18def5db9decd",
+      "kind": "float",
+      "magnitude": 0,
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.21b": {
+      "fractional": "une semaine est un entier",
+      "hash": "b05af8a1d3394f7c6dad80adbcdaff2764218ac54893ef32ce19ae9139b89299",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "d8b562ec9b0df508a1612f8ec80d34b80205410f997642df0025d1e6554b60e0": "relis la courbe des scores bas : la première semaine qui dépasse TOUTES les valeurs des semaines 1 à 4",
+        "e9cdfba2c9723f5cd661cd04be3a724dc6e9a178a2a4f5fb792302b4568ecf9c": "relis la courbe des scores bas : la première semaine qui dépasse TOUTES les valeurs des semaines 1 à 4"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.21c": {
+      "hash": "6ed518c86695ca89751a87d6ece863cf9d9df4c42264b9b8e23ba2396fd81bce",
+      "kind": "str",
+      "mistakes": {
+        "4b6842afcdb9180d8b64eff27494926de1f433826ec43b9c64520fc9c903d939": "compare l'écart aux intervalles des deux semaines : avec 30 réponses notées, ils se chevauchent largement"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.21d": {
+      "hash": "fde39d7402945255663b0f6e4dc361bb194b8b0dfe1af6997ba1a8c4dff83bbe",
+      "kind": "str",
+      "mistakes": {
+        "9c830d6dd6a35cce4928259da44fd093f8a263d71d7c3d992bb6055a657b81f2": "la latence ne change pas avec la dérive : regarde le troisième panneau",
+        "a582850a1e72407bb092d185c4a9233928d044011670161516dc0f5a1a707b3e": "le modèle et le prompt n'ont pas changé : regarde les questions des semaines 5 à 8 (leur langue, leur score BM25)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.21e": {
+      "hash": "0115dc40ccce5914dd8ebe6210682874877ee7779a72daed6442a2d84e4157f1",
+      "kind": "bool",
+      "mistakes": {
+        "fe04549af8f51583dbdf0d78452b0aa47874353bdcd1e7cc511632e07425a6c7": "regarde la courbe « je ne sais pas » : ce petit modèle ne le dit presque jamais, même hors corpus"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q1a": {
+      "hash": "1a83e3b43968c8ececfcd119b8ad8c71b0b95434bf52a9d331d6552bb3ed0db4",
+      "kind": "bool",
+      "mistakes": {
+        "f911576e9921284acabfe07f5c04be6a564dcc8127300c102411e1cf7e3ac5c8": "relis « Exact match et F1 de tokens » (§211.1) : que fait la normalisation du point final ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q1b": {
+      "hash": "661d66ac3102cadd2e79d1f9b2262a279db6b8d9be5e418f9c9de307b8462e8f",
+      "kind": "str",
+      "mistakes": {
+        "077c14dd38df8e5a232166f714934528d27253a2d199e412e672ffebcc7e9106": "une paraphrase n'a aucun mot en commun : relis « ROUGE et similarité d'embeddings » (§211.1)",
+        "39e0ec57b1b85afbb0685ff21546e4ef48376b2e4a42c275f6a28b3648d176c4": "une paraphrase n'a aucun mot en commun : relis « ROUGE et similarité d'embeddings » (§211.1)",
+        "3f51ae5b95590f30a9abecc397778832c4097da084b8f79b7d5e596f592a5c4b": "une paraphrase n'a aucun mot en commun : relis « ROUGE et similarité d'embeddings » (§211.1)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q1c": {
+      "hash": "8026e78134e668b7f88d046a56d4957c39befc9e40fe1bb337f831f231846b5e",
+      "kind": "bool",
+      "mistakes": {
+        "b448a46638fd7f0052276d460e865bf92599901f5a4e698917adb637ad08d738": "relis « Ce que ces métriques ne voient pas » (§211.1) : le F1 compte-t-il des mots ou du sens ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q1d": {
+      "hash": "39cadaf94f1318fb2cb12b8322efcdfd1192ab8ac9c83d61ecf44866a3cce6e7",
+      "kind": "str",
+      "mistakes": {
+        "27b33ce6ba2a22a3626cb5b9c070ee7217866e856a98e41bd5e709939c482c5f": "une lettre se compare à une lettre : relis « Questions fermées d'abord » (§211.1)",
+        "9d97fa437058716b90f3a4e151b9461722e8a85c31c42e16582df0e83d48560f": "une lettre se compare à une lettre : relis « Questions fermées d'abord » (§211.1)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q1e": {
+      "hash": "cf0846ebe68a4db9a58bf90c5ee0d1e58968608d857b246a954a95427785917a",
+      "kind": "bool",
+      "mistakes": {
+        "fadbc6f330cae4c5c16e54a90737aa6c710aecbc37fd0ab8fb73374b48381a02": "relis la définition (§211.1) : un sac de mots a-t-il un ordre ? C'est ROUGE-L qui le regarde"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q2a": {
+      "hash": "34df78e37fbee260bf25005cfc59d0fcdd022df8336352bbd4c0e576a98a1457",
+      "kind": "str",
+      "mistakes": {
+        "1b7c33c9dda961ec8c67074a4fe2b69644d6a67882c256424bb8cfd76e7d5098": "des paires différentes mélangent la position et les réponses : relis « Ses biais » (§211.2)",
+        "2c5fbd4643771d1d5697ba17d78ed003186d3e8bdc1101a9b8e6100d1b445de0": "un juge ne sait pas décrire ses biais : on les mesure. Relis « Ses biais » (§211.2)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q2b": {
+      "hash": "0e9201e82e77722eeb3fe5fe5cce4f5426a932b1e9d672caf6c6a7ac075b3791",
+      "kind": "bool",
+      "mistakes": {
+        "282d99b6f477d503b942351725f91f3ddd0dee2c93411a87c00759fd7c3af2bf": "relis « Ses biais » (§211.2) : que gagne un juge qui voit la référence ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q2c": {
+      "hash": "5d700c51f3e7fca67f11d5624ff9c6f5509ac0b14ed4a21f2d0b95e356ff3235",
+      "kind": "bool",
+      "mistakes": {
+        "3808ddd81f012e48a1b572ef8d6849cf65234ff92b6bf52cad8cdcbbcb8ffe6b": "relis « L'accord avec des humains » (§211.2) : quel accord donne le hasard quand 90 % des réponses sont justes ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q2d": {
+      "hash": "275cfc6599951ef55bbcb0edf3688eb6bbddbd18a5f1f76d896576e4d6293b12",
+      "kind": "str",
+      "mistakes": {
+        "6ac0dce30c4b113dcaa6565dfa5e3b11b23fe3842808cb05e794250950cd632f": "des réponses plus longues nourrissent le biais : relis « Ses biais » (§211.2)",
+        "78d6c73aeb8be56187d3904e492c4d789bb6c6505118d6145386c9379a51ac2b": "la température ne touche pas à la préférence pour la longueur : relis « Ses biais » (§211.2)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q2e": {
+      "hash": "8d3be9c900919a60484f94ccd099263b2e54b0b4e274edeff4790a5290139431",
+      "kind": "bool",
+      "mistakes": {
+        "877af582f8ee8c6f4d4151159b9ce3d70bb283fbb5e2ba35ff74b083cb212a5c": "relis « Ses biais » (§211.2) : l'auto-préférence"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q3a": {
+      "hash": "bbd14e278e154fa622c5de5791eb40a4cd095f70aac2cbe1552ea1620525eb63",
+      "kind": "bool",
+      "mistakes": {
+        "90f1298b6ddc8902e27d8f652184cceb64a3de7091b1d58869be4e8295c0f072": "relis « La contamination » (§211.3) : un score sur des questions déjà lues mesure quoi ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q3b": {
+      "hash": "4a824c996eceda42bbfc7ffcc1a369459ab4e1185de39f1e0fd9e5bf1fadd1d6",
+      "kind": "str",
+      "mistakes": {
+        "3a422fb14be278edfaa7448a0ca6f0e1f85c2d7ba8527b66663caeca244822c7": "relis « La contamination » (§211.3) : avec les données d'entraînement en main, on cherche des n-grammes",
+        "d11acd6618576cd672041a672dfa9798779a858f6a1eae32fc0c03ec8915dc56": "un modèle ne sait pas dire ce qu'il a lu : relis « La contamination » (§211.3)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q3c": {
+      "hash": "f58413f5c7f8a207f13916591437a60c542f91347a62bb4fb8dc9dce338b7f21",
+      "kind": "bool",
+      "mistakes": {
+        "06ba9546d8b46f386106d192902b52bba5e3809742a73efd1d5102194e05b444": "relis « La formulation du prompt » (§211.3)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q3d": {
+      "hash": "7aaa33d6dbc273c40a32e688b6b4d7a65a802f4b37c1de4718b2c9e7ca7a7948",
+      "kind": "str",
+      "mistakes": {
+        "3dcc5370d265159561b4149d28e0b43eb5c1143fd3788a33f631ea0c0966fcb1": "avec des mesures appariées, 200 questions disent déjà quelque chose : relis le bootstrap apparié de B9",
+        "786f70bb402f4373eb2cb51a8e5fb4461cf13e45193e9cbb1f44e2057d98ef31": "un écart positif peut venir du hasard des 200 questions : relis « +2 points et les intervalles » (§211.3)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q3e": {
+      "hash": "69e4dedeab5e652a69fa483672432bfcb70e087af6ccf14cab3279e32f679257",
+      "kind": "bool",
+      "mistakes": {
+        "eb4f7c31062ffa92ba02069489a3b5b9cbef549583d457591acf38a645efc8b3": "relis « Un modèle qui en note un autre » (§211.2) : d'où viennent les questions d'une arène ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4a": {
+      "hash": "8ee1b8b3b3fcc0a1705275c2d1e31ef44594b1a8922f2fc5a3a52074ec206e0e",
+      "kind": "bool",
+      "mistakes": {
+        "4a3838019aff5ee0c00680e97e7098419413ba5acdf1dcb81ed40acb65c8e4a5": "relis « Évaluer par pièces » (§211.4) : que mesure le recall@k ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4b": {
+      "hash": "ec023fe27d9178862b0435615b7317cd14cf3f9ef577583d0037da6ceed3c30e",
+      "kind": "bool",
+      "mistakes": {
+        "7402f37ecc57e7677d48930f3158a00fc149ab8a69fd0589d05102f334ec0f25": "relis « Fidélité au contexte » (§211.4) : juste et justifiée, est-ce pareil ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4c": {
+      "hash": "f35df293335bd667a96cbf11f3caa5f7809b3d646c8c25d4ea307574b5a5fdae",
+      "kind": "str",
+      "mistakes": {
+        "37a364b2e1da8c53797396c1871e7ee1125fdceb3c453e53528cf15491021d49": "la perplexité ne dit pas si un fait est inventé : relis « Hallucinations » (§211.4)",
+        "77cb4f5754747749de9f4db1c601df76912ae2d2d5c5d1981c0c7c167bd32751": "citer un passage ne dit pas si la réponse existe : relis « Hallucinations » (§211.4)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4d": {
+      "hash": "f7e02371e42d77ed11e908f337cc022a6212a87d025236478ce5b7fffd6c20e7",
+      "kind": "bool",
+      "mistakes": {
+        "0d85354bf8f5973720c84d296dc29b2f4115173accd8104e8885db3551c6221a": "relis « Latence, débit, coût » (§211.6) : la définition du p95"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4e": {
+      "hash": "e45fae66fc1fb02e7a3d100eecbc1e634d93e4d142346527e648c2791b4cbc4c",
+      "kind": "bool",
+      "mistakes": {
+        "0b568e5e70ddc33906609153e4ae64afcb21de743e14a86868dcad272fa1ee05": "relis « Le batch » (§211.6) et regarde l'animation : que se passe-t-il sur un CPU déjà occupé ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4f": {
+      "hash": "13006ebfc11dd3f39d9191c3595f3aa3341c9dded41c4771bb0f91d2492ec4a6",
+      "kind": "str",
+      "mistakes": {
+        "25cb23492156c7fc6200bd8486d3b648e1eb0e4f55f92fb5d5dc180bb679b021": "float32 tient sur 4 octets, int8 sur 1 : relis « Quantification » (§211.6)",
+        "568423570da4e37e7986225d1957fbf8f0ac00aca856099afd743992e6880280": "float32 tient sur 4 octets, int8 sur 1 : relis « Quantification » (§211.6)"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.Q4g": {
+      "hash": "090477a685de6476f7c03bb0ec8ddeeadf3af94f98ed041b1c465a56a8d33675",
+      "kind": "bool",
+      "mistakes": {
+        "7464fc5f786bf4c2e28fc44141c676c0012553dfe2e96e6fa51a997b143955ef": "relis « La dérive des questions » (§211.7) : le modèle a-t-il changé ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R1a": {
+      "decimals": 2,
+      "hash": "448726764ee156097d035d69ed7abed4847f5724ef53a9b03f087d6a93602bd3",
+      "hash_coarse": "94da2016fb72cc071d050c723812149027021e5c36098986cdb612071157aa95",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "69bcf60828a70ac1958c4167cbad1758a927fb19d10fa8bcd8f82b3a92e9124c": "le passage au rang 3 compte : rang ≤ 3",
+        "76bae57fbdcd7c3d5fea00b073152d4aa815be462dcf4c85cda01f9a9dec86ed": "le passage absent ne compte pas"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R1b": {
+      "decimals": 2,
+      "hash": "3d839311336995f347fe528c22ef41ef67897078766edf4b1d6fb8c0d13e57e9",
+      "hash_coarse": "d8a9ba98d92f1a21a220ff5682bde2addc5cffab6862127d6259724760d975f1",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "dbe34cafbdc5b3a8b4751c448010de7b2ad555fbc5dfc1b76013617d7aefeabf": "un passage absent compte 0 et reste dans la moyenne : divise par 5"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R1c": {
+      "hash": "03e2fe4414e94cb9fd09089b1b7b200387c1d3179caf9f32cbdf466353bc8ee7",
+      "kind": "bool",
+      "mistakes": {
+        "22f7bbe564cd296905f779c32e133045ec75013159a01cc5022956f0f13b86f2": "relis B4 : le bon passage sous les yeux suffit-il pour bien répondre ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R1d": {
+      "hash": "94f38fc5eb258569399fe75defa229a29b0d930f7636c33747a4c8197bc7480a",
+      "kind": "str",
+      "mistakes": {
+        "0f9f15768ef201238ecedcbd5bea7a84236ef5c917ce17936e76b9d0ae90163a": "une citation vérifiée dit que le passage soutient la réponse, pas qu'elle est juste",
+        "185f88540621d26923a020ffbe01e8c7954cecfe613daa22a296e435d7d0b5e4": "un numéro entre crochets ne prouve rien : relis la vérification des citations de B4"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R2a": {
+      "hash": "0f79e3a653ea2964576a3ed400c4dc4c607004849cc2cff0a6168cbb626da613",
+      "kind": "str",
+      "mistakes": {
+        "53add6f2589e3c2d63621e56cc6ca70af19e199c15fcd24fa64bf29285ca742f": "les deux modèles répondent aux mêmes questions : relis le bootstrap apparié de B9"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R2b": {
+      "decimals": 2,
+      "hash": "587cd7bc380e3446f3e3d28283fe77608800d445813ddec3d815d2ace2c58d0a",
+      "hash_coarse": "8f0b358da41432398b2e3201510be0302799f2bcc420c33f07baba27bc753262",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "e54f2b51bc9d9822a5cbaf64c13cf168f7aea2f1a8bfd4ba2025248deed588dc": "sans la correction de continuité : retire 1 à |b − c| avant le carré"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R2c": {
+      "hash": "105fd6f20b11f418347c7b699e37bf44acc30862c28792776a32c7f8fdfa9aae",
+      "kind": "bool",
+      "mistakes": {
+        "9812923ff97897209f5c623318e21403de55ca8e1551dd84a1577999706b36fd": "relis B9 : que veut dire p > 0,05 ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R3a": {
+      "hash": "29eea08ef49bb13ee34f854dba48276b2d7b2dfa1d9412a7742ad28295b3e41f",
+      "kind": "str",
+      "mistakes": {
+        "8ac7a7e65c7d4e532949984ae70cc4047b87cfc6a08fa9ad8078f8c64ec8452d": "relis B3 : que réutilise le pas suivant de la génération ?",
+        "a7395bed4e15b53a45d19239a44df1f4a3b4fff8e879e9f1bc1bc304b0dc95cb": "relis B3 : que réutilise le pas suivant de la génération ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R3b": {
+      "fractional": "un nombre entier de Kio",
+      "hash": "6d4c6a6a9d50d5a50533e584ddcc197cd936eef00af4d043036e7bf7a5b5e912",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "0e6b2344f7377a768b602c58a48f56f608458207c25f7a82c2dfa4a240d9cb2c": "1 Kio = 1 024 octets",
+        "635e0129332ddd7d0de0e246cf922e14d06e59ec3404d0d8890eaa63a30fa011": "les clés ET les valeurs : multiplie par 2",
+        "ebbdae01c4fdb7e53bf8cb0f28eaa5f7dd4941991841363871bb3f3d3493f339": "float16 tient sur 2 octets, pas 4"
+      },
+      "sign": 1,
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
+    },
+    "B11.R3c": {
+      "hash": "94d2046312d0d9f618ce74b8fffe6c9fb7b5b211ff35dccb7bf41f704a71c14d",
+      "kind": "bool",
+      "mistakes": {
+        "db659b029c99436957a2590026e8ffa92876e0c2b4549bd1f4744f92c9f4d856": "relis « Le KV cache » (§211.6) : de quoi dépend sa mémoire ?"
+      },
+      "source": "chapitres/b11_llm_eval/05_solutions.ipynb"
     },
     "CP1.1a": {
       "hash": "8f35ee50d1ca708638280f95cab0a03a353052a0b9c57023055770427e3d5540",
