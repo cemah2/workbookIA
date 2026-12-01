@@ -4,7 +4,7 @@
 
 > **Généré** par `python tools/syllabus.py build` (`tools/build_index.py`) à partir du glossaire (`annexes/glossaire.md`), du contrat de chaque chapitre (`docs/syllabus/data/*.json` : notions enseignées, concepts, notions mobilisées, exercices), des fiches et des énoncés des exercices : on ne l'édite pas à la main.
 
-**1628 notions**, et **1658 renvois** depuis l'autre langue, un synonyme ou un mot commun à plusieurs entrées, dans l'ordre alphabétique (accents ignorés). Pour chaque notion :
+**1634 notions**, et **1664 renvois** depuis l'autre langue, un synonyme ou un mot commun à plusieurs entrées, dans l'ordre alphabétique (accents ignorés). Pour chaque notion :
 
 - **enseignée** : les chapitres qui la présentent, la leçon principale d'abord, chacun avec un lien vers la section de sa fiche : un titre qui porte sur elle ou qui la nomme, sinon sa définition (en gras ou suivie de sa glose), sinon la section qui en parle le plus ; **évoquée** : un chapitre qui la mentionne seulement, souvent avant la leçon (le panorama du ch. 1, par exemple) ;
 - **exercices** : ceux dont le titre la nomme, puis ceux dont l'énoncé la nomme, d'abord dans les chapitres qui l'enseignent (10 au plus, le nombre des autres entre parenthèses) ;
@@ -17,7 +17,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 ## A
 
 - *à quelques exemples* → voir [few-shot](#f)
-- **A/B test** — enseignée : [ch. B9, 209.5 · Le A/B test en ligne : hypothèse, taille, durée, arrêt…][s836] · exercices : 11.11, 11.E2, B9.5, B9.9, B9.20–22, B9.E3, B9.Q7
+- **A/A test** — enseignée : [ch. B9, Regarder trop tôt][s728] · exercices : B9.22
+- **A/B test** — enseignée : [ch. B9, 209.5 · Le A/B test en ligne : hypothèse, taille, durée, arrêt…][s727] · exercices : 11.11, 11.E2, B9.5, B9.9, B9.20–22, B9.E3, B9.Q7
 - **abandon du label (guidance sans classifieur)** (*label dropout, condition dropout*) — enseignée : [ch. B5, 205.7 · Conditionner : label de classe et guidance sans classifieur][s645] · exercices : B5.27
 - **abduction** (*inference to the best explanation*) — enseignée : [ch. 11, Logique 2 (§11.6.1) · Sherlock Holmes, « maître de la déduction »][s314] · exercices : 11.Q12
 - **ablation** (*ablation study*) — enseignée : [ch. 20, 20.10 · Régulariser un réseau][s405] · exercices : 20.29, B3.25, B3.30, B5.11, B8.15, PF.7
@@ -26,7 +27,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *absolute value* → voir [valeur absolue](#v)
 - **abstention** — enseignée : [ch. B4, Les hallucinations][s177] · exercices : B4.23
 - **accès contrôlé (dépôt)** (*gated, gated repository*) — enseignée : [ch. B2, Les tokenizers des modèles][s553] · exercices : B4.Q2
-- **accord entre annotateurs** — enseignée : [ch. B11, L'accord avec des humains : le kappa][s746] · exercices : B8.10
+- **accord entre annotateurs** — enseignée : [ch. B11, L'accord avec des humains : le kappa][s752] · exercices : B8.10
 - **accord top-1** (*top-1 agreement*) — enseignée : [ch. B1, L'oubli catastrophique][s529] · exercices : B1.23
 - *accumulated local effects* → voir [courbe ALE](#c)
 - **accumulation des gradients** (*gradient accumulation*) — enseignée : [ch. 18][s378] · exercices : 21.R2
@@ -35,7 +36,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **accuracy top-5** (*top-5 accuracy*) — enseignée : [ch. 20][s398] · exercices : 20.Q10
 - *ACP* → voir [PCA](#p)
 - acteur → voir [acteur-critique, acteur, critique](#a)
-- **acteur-critique et GAE** — enseignée : [ch. B8, Feuille de route][s830]
+- **acteur-critique et GAE** — enseignée : [ch. B8, Feuille de route][s836]
 - **acteur-critique, acteur, critique** (*actor-critic, actor, critic*) — enseignée : [ch. B8, 208.4 · Acteur-critique : fonction de valeur, erreur TD, avantage, GAE][s709] · exercices : B8.20
 - action → voir [agent, environnement, action, récompense](#a), [workflow, job, étape, action](#w)
 - *action mask* → voir [masque d'actions](#m)
@@ -100,7 +101,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **amorçage** (*bootstrapping, RL*) — enseignée : [ch. 26, 26.6.1 · Les valeurs Q et leur mise à jour][s484] · exercices : 26.21, B8.4, B8.18, B8.Q2, B8.R1
 - **amorce** (*seed*) — enseignée : [ch. 22, 22.9 · Un exemple : générer du Holmes caractère par caractère][s255] · exercices : 22.25, B8.18
 - analyse → voir [analyse d'erreurs](#a), [analyse d'impact sur les droits fondamentaux (FRIA)](#a), [analyse de sensibilité](#a), [analyse des erreurs](#a), [analyse exploratoire](#a), [analyse intersectionnelle](#a)
-- **analyse d'erreurs** — enseignée : [ch. 23, 23.8.3 · Analyser l'historique][s450] ; [projet final, PF.8 — Évaluation honnête sur le test scellé : une seule passe,…][s800] · exercices : PF.8
+- **analyse d'erreurs** — enseignée : [ch. 23, 23.8.3 · Analyser l'historique][s450] ; [projet final, PF.8 — Évaluation honnête sur le test scellé : une seule passe,…][s806] · exercices : PF.8
 - **analyse d'impact sur les droits fondamentaux (FRIA)** (*fundamental rights impact assessment*) — enseignée : [ch. B6, L'AI Act][s673] · exercices : B6.Q12
 - **analyse de sensibilité** (*sensitivity analysis*) — enseignée : [ch. 4][s227]
 - **analyse des erreurs** (*error analysis*) — enseignée : [ch. 23, 23.8.3 · Analyser l'historique][s450]
@@ -123,9 +124,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - AP → voir [average precision (AP)](#a)
 - **API de prédiction** — enseignée : [ch. B7, En ligne ou par batches, et une API HTTP][s692] · exercices : B7.18
 - **API fonctionnelle** (*functional API*) — enseignée : [ch. 24, 24.6 · L'API fonctionnelle][s455] · exercices : 24.28, 24.Q12
-- **API gymnasium (reset, step, terminated, truncated)** — enseignée : [ch. 26, 26.1 · Pourquoi ce chapitre ?][s811]
+- **API gymnasium (reset, step, terminated, truncated)** — enseignée : [ch. 26, 26.1 · Pourquoi ce chapitre ?][s817]
 - **API HTTP, route** (*HTTP API, endpoint*) — enseignée : [ch. B7, Feuille de route][s676] · exercices : B7.18, PF.11
-- **API scikit-learn** — enseignée : [ch. 15, 15.2 · scikit-learn, NumPy et SciPy][s18] ; [checkpoint 3, 7. Anatomie de l'API scikit-learn][s776] ; [ch. 29, 29.3.1 · scikit-learn][s777] · réutilisée : ch. 16
+- **API scikit-learn** — enseignée : [ch. 15, 15.2 · scikit-learn, NumPy et SciPy][s18] ; [checkpoint 3, 7. Anatomie de l'API scikit-learn][s782] ; [ch. 29, 29.3.1 · scikit-learn][s783] · réutilisée : ch. 16
 - **aplatissement** (*flatten*) — enseignée : [ch. 20, 20.4.8 · Les couches utilitaires et la layer norm][s301] · exercices : 0A.54, 20.6, 20.20–21, 20.28, 20.Q9, 21.4, 21.22, B1.1
 - *appareil* → voir [device](#d)
 - *appeal to coincidence* → voir [induction paresseuse](#i)
@@ -150,18 +151,18 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *approximate nearest neighbor search* → voir [recherche approchée des plus proches voisins](#r)
 - **approximation de fonction** (*function approximation*) — enseignée : [ch. B8, 208.1 · Des tables aux réseaux : approximation de fonction, états…][s701] · exercices : B8.Q2
 - **arbre de décision** (*decision tree*) — enseignée : [ch. 13, 13.5 · Les arbres de décision][s172] ; [ch. 1, 1.1.2 · Les systèmes experts et leurs limites][s145] · exercices : 1.18, 1.20, 1.Q5, 13.11, 13.24, 13.E2–E3, 13.Q2, 13.Q8, 13.Q12 (+ 10)
-- **arbre de régression** — enseignée : [ch. 13, 13.5.1 · Construire un arbre][s775] · exercices : 13.25–26, 14.4, 14.7, 14.25, CP3.8
+- **arbre de régression** — enseignée : [ch. 13, 13.5.1 · Construire un arbre][s781] · exercices : 13.25–26, 14.4, 14.7, 14.25, CP3.8
 - arbre des fréquences naturelles → voir [fréquences naturelles, arbre des fréquences naturelles](#f)
-- **architecture d'un réseau profond** — enseignée : [ch. 20, 20.7 · Construire un réseau profond][s792]
-- **architectures BERT/GPT/T5** — enseignée : [ch. B3, 203.7 · Familles : encodeur (BERT), décodeur (GPT),…][s820]
+- **architecture d'un réseau profond** — enseignée : [ch. 20, 20.7 · Construire un réseau profond][s798]
+- **architectures BERT/GPT/T5** — enseignée : [ch. B3, 203.7 · Familles : encodeur (BERT), décodeur (GPT),…][s826]
 - *area under the curve* → voir [AUC](#a)
 - **argparse et logging** — enseignée : [ch. B7, 207.2 · Scripts et ligne de commande : argparse, point d'entrée,…][s679] · exercices : B7.10, B7.25, B7.E1, B7.Q3
-- **\*args, \*\*kwargs, arguments keyword-only** — enseignée : [ch. 0A, 100.5.2 · Arguments positionnels et nommés, `*args`, `**kwargs`,…][s753] · exercices : 0A.40, 0A.Q6, 13.34, 22.18, B7.10
+- **\*args, \*\*kwargs, arguments keyword-only** — enseignée : [ch. 0A, 100.5.2 · Arguments positionnels et nommés, `*args`, `**kwargs`,…][s759] · exercices : 0A.40, 0A.Q6, 13.34, 22.18, B7.10
 - argument → voir [fonction, paramètre, argument](#f)
 - ARI → voir [indice de Rand ajusté (ARI)](#i)
 - *arithmetic coding* → voir [codage arithmétique](#c)
 - **array** (*tableau NumPy*) — enseignée : [ch. 0A, 100.8.1 · Créer des arrays : `dtype`, `shape`, `ndim`][s93] · exercices : 0A.9, 0A.27–29, 0A.35, 0A.49–50, 0A.Q10, 0B.R2, 23.Q5 (+ 26) · réutilisée : ch. 0B, 16, 20
-- **arrêt prématuré** — enseignée : [ch. B9, 209.5 · Le A/B test en ligne : hypothèse, taille, durée, arrêt…][s836] · exercices : B9.22, B9.Q7
+- **arrêt prématuré (d'un A/B test)** (*peeking, optional stopping*) — enseignée : [ch. B9, 209.5 · Le A/B test en ligne : hypothèse, taille, durée, arrêt…][s727] · exercices : B9.22, B9.Q7
 - **artefact** (*artifact*) — enseignée : [ch. B7, 207.5 · Suivi d'expériences : runs, métriques, artefacts, comparaison][s461] · exercices : B7.1, B7.14, B7.16–18, B7.21, B7.24–25, B7.Q7–Q8 (+ 4)
 - **artefact de modèle** (*model artifact*) — enseignée : [ch. B7, 207.7 · Empaqueter et servir : artefact de modèle, inférence par…][s691] · exercices : B7.Q8
 - **artefacts en damier** (*checkerboard artifacts*) — enseignée : [ch. 21, 21.8 · La convolution transposée][s416] · exercices : 21.Q9
@@ -195,7 +196,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *attribute* → voir [classe, objet, méthode, attribut](#c)
 - **attribution du crédit** (*credit assignment*) — enseignée : [ch. 26, 26.3.5 · La vue d'ensemble][s483] · exercices : 26.10, 26.12, 26.Q5
 - **AUC** (*area under the curve, ROC*) — enseignée : [ch. 3, 3.9 · La courbe ROC et l'AUC][s218] · exercices : 3.11, 3.24, 3.26, 3.28, 3.E3, 8.9, 12.31, B9.14, B10.15, B10.21 (+ 10) · réutilisée : ch. B6, B10
-- **audit de qualité** — enseignée : [ch. 29, 29.6 · Auditer un dataset][s517] ; [projet final, PF.3 — Exploration et audit de qualité : doublons, fuites,…][s814] · exercices : PF.3
+- **audit de qualité** — enseignée : [ch. 29, 29.6 · Auditer un dataset][s517] ; [projet final, PF.3 — Exploration et audit de qualité : doublons, fuites,…][s820] · exercices : PF.3
 - **augmentation de données** (*data augmentation*) — enseignée : [ch. 9, 9.2.2 · L'underfitting][s34] ; [ch. 24, 24.4.6 · L'augmentation de données][s302] · exercices : 9.9, 9.Q8, 24.8, 24.23, 24.E2, 24.Q8, CP5.15, 25.R1, 29.R1 · réutilisée : ch. 25, B1
 - **auto-apprentissage** (*self-play*) — enseignée : [ch. 26, 26.10 · Deux applications][s492] · exercices : 26.37, 26.Q12
 - **auto-attention** (*self-attention*) — enseignée : [ch. B3, Auto-attention et attention croisée][s576] · exercices : B3.1, B3.11, B3.14, B3.16, B3.31, B3.E2, B3.Q2, B3.Q5, B3.Q7, B3.R2 (+ 1)
@@ -205,7 +206,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **autoencodeur** (*autoencoder*) — enseignée : [ch. 25, 25.3 · Le plus simple des autoencodeurs][s156] · exercices : 25.1, 25.3, 25.8, 25.12, 25.14–15, 25.Q2, 25.Q7, 25.Q9–Q10 (+ 55)
 - **autoencodeur convolutif** — enseignée : [ch. 25, 25.7 · Autoencodeurs convolutifs][s397] · exercices : 25.3, 25.24
 - **autoencodeur débruiteur** (*denoising autoencoder*) — enseignée : [ch. 25, 25.3 · Le plus simple des autoencodeurs][s156] · exercices : 25.26, 25.Q10, B5.R3
-- **autoencodeur linéaire et ACP** — enseignée : [ch. 25, 25.6 · Discussion : l'autoencodeur et l'ACP][s808] · exercices : 25.Q9
+- **autoencodeur linéaire et ACP** — enseignée : [ch. 25, 25.6 · Discussion : l'autoencodeur et l'ACP][s814] · exercices : 25.Q9
 - **autoencodeur parcimonieux** (*sparse autoencoder*) — enseignée : [ch. B6, Global ou local][s663]
 - **autograd (aperçu)** — enseignée : [ch. 5, La différentiation automatique][s239] · exercices : 5.11, 5.21, 20.15–16, 20.22, 21.15, 21.27, 21.31, 22.16, 22.19 (+ 11) · approfondie : ch. 20 · réutilisée : ch. 21, 23, 25, 27, 28, B8
 - **autograd PyTorch** — enseignée : [ch. 20][s398] · réutilisée : ch. 27
@@ -231,7 +232,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *bag of words* → voir [sac de mots](#s)
 - **bagging** (*bootstrap aggregating*) — enseignée : [ch. 14, 14.4 · Le bagging][s194] · exercices : 14.8, 14.16–18, 14.24, 14.E1, 14.Q5–Q6, 14.Q10, 15.R1 (+ 1)
 - **balanced accuracy** (*accuracy équilibrée*) — enseignée : [ch. 3, 3.7.9 · Les autres mesures][s211] · exercices : 3.5, 3.18–19, 15.26, B6.29
-- **banc d'essai** (*benchmark*) — enseignée : [mini-projet 6, Une troisième entrée, facultative : le DDPM du bonus B5][s743] · exercices : 14.27, 19.25–26, 27.24
+- **banc d'essai** (*benchmark*) — enseignée : [mini-projet 6, Une troisième entrée, facultative : le DDPM du bonus B5][s749] · exercices : 14.27, 19.25–26, 27.24
 - **bandit contextuel** (*contextual bandit*) — enseignée : [ch. 11, Le bandit manchot][s159]
 - **bandit manchot** (*multi-armed bandit*) — enseignée : [ch. 11, Le bandit manchot][s159] · évoquée : [ch. 1][s32] · exercices : 11.11, 11.13, 11.19, B8.R3
 - **base de données vectorielle** (*vector database*) — enseignée : [ch. B4, Les bases de données vectorielles][s162] · évoquée : [ch. 7, 7.6.1 · Bizarreries de la grande dimension][s268] · exercices : B4.5, B4.17–20, B4.22, B4.Q9, B4.R3
@@ -242,7 +243,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **baseline** (*modèle de référence*) — enseignée : [ch. B8, La baseline et la variance][s141] ; [ch. 13, 13.1 · Pourquoi ce chapitre ?][s142] · évoquée : [ch. 0A, 100.6.4 · Sérialiser : `json` et `pickle`][s91] · exercices : 13.12, 13.E5, 13.Q1, 13.Q12, B8.7, B8.16–17, B8.Q6
 - **baseline (d'un gradient de politique)** — enseignée : [ch. B8, La baseline et la variance][s141] · exercices : B8.7, B8.16–17, B8.Q6
 - **batch** (*lot*) — enseignée : [ch. 19, 19.4.1 · La descente de gradient par batch][s6] · évoquée : [ch. 0A, 100.8.7 · Aléatoire reproductible et mini-batches][s7] · exercices : 0A.5, 10.14, 19.25, 19.Q8, 23.5, 23.Q10, 24.11, 24.27, 24.Q2, CP6.8 (+ 12) · réutilisée : ch. B3
-- **batch continu** (*continuous batching*) — enseignée : [ch. B11, Le batch][s751]
+- **batch continu** (*continuous batching*) — enseignée : [ch. B11, Le batch][s757]
 - *batch gradient descent* → voir [descente par batch](#d)
 - *batch inference* → voir [inférence par batches, en ligne](#i)
 - **batchnorm** (*normalisation par lot*) — enseignée : [ch. 20, 20.4.4 · La batchnorm][s300] ; [ch. 9, Pénalité sur les poids, dropout, batchnorm][s25] · exercices : 9.Q8, 20.4, 20.8, 20.28, 20.E2, 20.Q6, CP4.4, 24.21, 24.E3, 24.Q9 (+ 35) · réutilisée : ch. 24, 27, B1
@@ -260,6 +261,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *Bellman residual* → voir [résidu de Bellman](#r)
 - **benchmark** (*banc d'essai, référence*) — enseignée : [ch. B11, 211.3 · Benchmarks : ce qu'ils mesurent, contamination, variance…][s35] ; [ch. 1, 1.7 · Deep learning][s36] · exercices : 14.10, 14.27, 22.18, 27.24, B4.Q8, B9.Q8, B11.3, B11.6, B11.14, B11.Q3 (+ 3)
 - *benchmark contamination* → voir [contamination (d'un benchmark)](#c)
+- *benchmark overfitting* → voir [sur-ajustement au benchmark](#s)
 - **bénédiction de la non-uniformité, de la structure** (*blessing of non-uniformity*) — enseignée : [ch. 7, 7.6 · La malédiction de la dimension][s196] · exercices : 7.20, 7.Q10, 25.Q2
 - *Bernoulli distribution* → voir [loi de Bernoulli](#l)
 - *best checkpoint* → voir [meilleur checkpoint](#m)
@@ -278,10 +280,10 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **biais de fréquence (embeddings)** (*frequency bias*) — enseignée : [ch. B2, Les biais des embeddings][s569]
 - **biais de labels, de mesure, de déploiement** (*label, measurement, deployment bias*) — enseignée : [ch. B6, D'où vient un biais][s665] · exercices : 2.28, 3.15, 4.Q2, 7.R2, 9.10, 12.Q10, 13.34, CP3.10, B6.10, B6.Q10 (+ 5)
 - **biais de longueur (d'un modèle de récompense)** (*length bias*) — enseignée : [ch. B8, GAE : une moyenne de toutes les longueurs][s711] ; [ch. B11, Ses biais, et comment les mesurer][s723]
-- **biais de position** (*position bias*) — enseignée : [ch. B11, 211.2 · Le juge automatique : protocole, biais de position, de…][s749] · exercices : B11.11–12, B11.Q2
+- **biais de position** (*position bias*) — enseignée : [ch. B11, 211.2 · Le juge automatique : protocole, biais de position, de…][s755] · exercices : B11.11–12, B11.Q2
 - **biais de prédiction** (*prediction bias*) — enseignée : [ch. B7, Pourquoi un modèle se dégrade sans changer, et que surveiller][s698]
 - **biais de sélection** (*selection bias*) — enseignée : [ch. 20, 20.8.1 · Une explication satisfaisante][s407] · exercices : 20.11 · approfondie : ch. B9
-- **biais de sélection du meilleur modèle** — enseignée : [ch. B9, Le meilleur de vingt][s837]
+- **biais de sélection du meilleur modèle** — enseignée : [ch. B9, Le meilleur de vingt][s842]
 - **biais inductif** (*inductive bias*) — enseignée : [ch. 11, 11.2.3 · L'optimisation][s311] ; [ch. 13, 13.2 · Paramétrique ou non paramétrique ?][s312] · exercices : 14.10, B3.28
 - *bias* → voir [biais](#b), [biais (d'une pièce)](#b), [biais (statistique)](#b), [biais (équité)](#b)
 - *bias correction* → voir [correction de biais](#c)
@@ -328,10 +330,10 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *border point* → voir [point cœur, point de bord, bruit](#p)
 - *bottleneck* → voir [goulot](#g)
 - boucle → voir [boucle agent-environnement](#b), [boucle d'entraînement](#b), [boucle d'entraînement alternée (detach, deux optimiseurs)](#b), [boucle d'entraînement PyTorch](#b), [boucle de rétroaction](#b)
-- **boucle agent-environnement** — enseignée : [ch. 26, Feuille de route][s810] · exercices : 11.21
-- **boucle d'entraînement** — enseignée : [ch. 8, 8.2 · La boucle d'entraînement][s9] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s39] ; [ch. 18][s378] · évoquée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s767] ; [ch. 23, 23.10 · Callbacks][s451] · exercices : 1.16, 8.Q1, 9.20, 18.19, 19.16, 20.15, 20.23, 20.E3, CP4.7, 26.21 (+ 18) · approfondie : ch. 27 · réutilisée : ch. 5, 19, 21, 22, 25, B2, B4, B5, B8
-- **boucle d'entraînement alternée (detach, deux optimiseurs)** — enseignée : [ch. 27][s812]
-- **boucle d'entraînement PyTorch** — enseignée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s767] ; [checkpoint 4, 5. La boucle d'entraînement PyTorch, et ses pièges][s793] · exercices : 20.23, 20.E3, CP4.7, CP5.6, 27.12, B2.25 · réutilisée : ch. B2, B4, B5, B8
+- **boucle agent-environnement** — enseignée : [ch. 26, Feuille de route][s816] · exercices : 11.21
+- **boucle d'entraînement** — enseignée : [ch. 8, 8.2 · La boucle d'entraînement][s9] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s39] ; [ch. 18][s378] · évoquée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s773] ; [ch. 23, 23.10 · Callbacks][s451] · exercices : 1.16, 8.Q1, 9.20, 18.19, 19.16, 20.15, 20.23, 20.E3, CP4.7, 26.21 (+ 18) · approfondie : ch. 27 · réutilisée : ch. 5, 19, 21, 22, 25, B2, B4, B5, B8
+- **boucle d'entraînement alternée (detach, deux optimiseurs)** — enseignée : [ch. 27][s818]
+- **boucle d'entraînement PyTorch** — enseignée : [ch. 20, 20.1 · Pourquoi ce chapitre ?][s773] ; [checkpoint 4, 5. La boucle d'entraînement PyTorch, et ses pièges][s799] · exercices : 20.23, 20.E3, CP4.7, CP5.6, 27.12, B2.25 · réutilisée : ch. B2, B4, B5, B8
 - **boucle de rétroaction** (*feedback loop*) — enseignée : [ch. B6, D'où vient un biais][s665] · exercices : 16.Q3, B6.Q10
 - *boundary method* → voir [méthode à frontière](#m)
 - **BPE** (*byte-pair encoding*) — enseignée : [ch. B2, 202.4 · BPE au niveau octet, pré-tokenisation et tokens spéciaux][s30] · évoquée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s114] · exercices : B2.3–4, B2.10, B2.16, B2.19, B2.E2, B2.Q4–Q6, B3.26 (+ 12) · réutilisée : ch. B3
@@ -427,7 +429,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *checksum* → voir [somme de contrôle](#s)
 - **chemin de régularisation** (*regularization path*) — enseignée : [ch. 9, 9.5 · La régularisation][s289] · exercices : 9.19
 - **chemin relatif / absolu** (*relative / absolute path*) — enseignée : [ch. 0A, 100.1.3 · Le terminal : dossiers, chemins, lancer python, pytest…][s67] · exercices : 0A.Q1
-- **chevauchement de n-grammes** (*n-gram overlap*) — enseignée : [ch. B11, L'évaluation continue][s747]
+- **chevauchement de n-grammes** (*n-gram overlap*) — enseignée : [ch. B11, L'évaluation continue][s753]
 - *child* → voir [parent, enfant ; ancêtre, descendant](#p)
 - **choix d'un optimiseur** — enseignée : [ch. 19, 19.6 · Choisir un optimiseur][s273] · exercices : 19.11, 19.Q12
 - **choix du pas h** — enseignée : [ch. 5, Les arrondis et le choix du pas][s234]
@@ -445,10 +447,10 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *classification / regression* → voir [classification / régression](#c)
 - **classification / régression** (*classification / regression*) — enseignée : [ch. 1, 1.3.1 · Classification][s148] ; [ch. 7, 7.2.1 · Classification binaire en 2D][s131] · exercices : 1.8, 1.12, 1.25, 1.Q5, 1.Q7, 7.E2, 7.Q1–Q4 (+ 44) · approfondie : ch. 13, B2, B4 · réutilisée : ch. 3, 8, 13, 14, 15, 18, B1, B4, B9, B10
 - *classification and regression trees* → voir [CART](#c)
-- **classification binaire et multi-classe** — enseignée : [ch. 7, 7.4 · Plusieurs classes avec des classifieurs binaires][s773]
+- **classification binaire et multi-classe** — enseignée : [ch. 7, 7.4 · Plusieurs classes avec des classifieurs binaires][s779]
 - **classification binaire, multi-classe, multi-étiquette** (*binary, multi-class, multi-label classification*) — enseignée : [ch. 7, 7.2.1 · Classification binaire en 2D][s131] · exercices : 14.4
-- **classification de textes** — enseignée : [ch. B4, 204.9 · Classer des textes : encodeur fine-tuné, LLM en zéro-shot…][s825] · approfondie : ch. B2
-- **classification de textes avec un encodeur (figé ou fine-tuné)** — enseignée : [ch. B2, 202.11 · Classer des textes avec un petit encodeur][s819]
+- **classification de textes** — enseignée : [ch. B4, 204.9 · Classer des textes : encodeur fine-tuné, LLM en zéro-shot…][s831] · approfondie : ch. B2
+- **classification de textes avec un encodeur (figé ou fine-tuné)** — enseignée : [ch. B2, 202.11 · Classer des textes avec un petit encodeur][s825]
 - *classification token* → voir [token `[CLS]`](#t)
 - *classifier* → voir [classifieur, classe](#c)
 - *classifier guidance* → voir [guidance par classifieur](#g)
@@ -457,8 +459,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **classifieur paramétrique, non paramétrique** (*parametric, non-parametric classifier*) — enseignée : [ch. 13, 13.2 · Paramétrique ou non paramétrique ?][s312] · exercices : 13.Q2
 - **classifieur, classe** (*classifier, class*) — enseignée : [ch. 13, 13.2.1 · La régression logistique, le classifieur paramétrique de…][s112] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s39] · exercices : 7.1, 7.14, 10.R3, 13.12, 13.33, 13.36, 13.Q1, 13.Q12, 14.11, 14.14 (+ 60) · approfondie : ch. 7, B5 · réutilisée : ch. 8, 15, 27, 29, B7
 - clé → voir [requête, clé, valeur](#r)
-- **clé étrangère** (*foreign key, FK*) — enseignée : [ch. B10, Clés primaires et clés étrangères][s725]
-- **clé primaire** (*primary key, PK*) — enseignée : [ch. B10, Clés primaires et clés étrangères][s725] · exercices : B10.Q2
+- **clé étrangère** (*foreign key, FK*) — enseignée : [ch. B10, Clés primaires et clés étrangères][s731]
+- **clé primaire** (*primary key, PK*) — enseignée : [ch. B10, Clés primaires et clés étrangères][s731] · exercices : B10.Q2
 - CLIP → voir [échelle des logits (CLIP)](#e)
 - *clip fraction* → voir [fraction clippée](#f)
 - **CLIP score** — enseignée : [ch. B5, La mémorisation][s270]
@@ -469,7 +471,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *closure* → voir [fermeture](#f)
 - **clustering** (*partitionnement, regroupement*) — enseignée : [ch. 1, 1.4.1 · Clustering][s151] · exercices : 1.21, 1.Q8, 2.R1, 7.17–18, 7.31, 7.R1, 15.13
 - **clustering par densité** (*density-based clustering*) — enseignée : [ch. 7, Quand k-means échoue, et le clustering par densité][s269] · exercices : 7.18, 15.13
-- **CNN PyTorch (nn.Conv2d, nn.MaxPool2d)** — enseignée : [ch. 21][s797]
+- **CNN PyTorch (nn.Conv2d, nn.MaxPool2d)** — enseignée : [ch. 21][s803]
 - **CNN-LSTM** — enseignée : [ch. 22, 22.8.1 · Une ou plusieurs entrées et sorties][s440] · exercices : 22.8, 22.28
 - *co-occurrence matrix* → voir [matrice de co-occurrences](#m)
 - **coalition** — enseignée : [ch. B6, 206.3 · Valeurs de Shapley : jeu coopératif, propriétés, calcul…][s651] · exercices : B6.1–2, B6.7, B6.11, B6.14, B6.Q4
@@ -489,7 +491,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *code review* → voir [revue de code](#r)
 - **code, variables latentes** (*latent variables*) — enseignée : [ch. 25, 25.5.1 · Les variables latentes de près][s471] · exercices : 0A.Q5, 0B.35, 6.4, 6.6, 6.18, 6.24–25, 6.Q7, 6.Q10, 8.28 (+ 45) · approfondie : ch. 6 · réutilisée : ch. 6
 - **codes adaptatifs** — enseignée : [ch. 6, 6.6 · Les codes adaptatifs][s246] · exercices : 6.Q7
-- **codes de longueur fixe** — enseignée : [ch. 6, Feuille de route][s772]
+- **codes de longueur fixe** — enseignée : [ch. 6, Feuille de route][s778]
 - coefficient → voir [coefficient binomial](#c), [coefficient de détermination ($R^2$)](#c), [coefficient de silhouette](#c)
 - **coefficient binomial** (*binomial coefficient, « n choose k »*) — enseignée : [ch. 0B, 101.1.7 · Dénombrement : principe multiplicatif, factorielle,…][s13] · exercices : 0B.12, 7.1, 15.4 · réutilisée : ch. 7, 14, 15
 - **coefficient de détermination ($R^2$)** (*coefficient of determination*) — enseignée : [ch. 8][s276]
@@ -499,7 +501,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *Cohen's kappa* → voir [kappa de Cohen, kappa quadratique](#k)
 - cohérence → voir [précision locale, absence, cohérence](#p)
 - *cohort* → voir [cohorte, rétention](#c)
-- **cohorte, rétention** (*cohort, retention*) — enseignée : [ch. B10, 210.7 · Hygiène et entretien : index, EXPLAIN QUERY PLAN,…][s732] · exercices : B10.19
+- **cohorte, rétention** (*cohort, retention*) — enseignée : [ch. B10, 210.7 · Hygiène et entretien : index, EXPLAIN QUERY PLAN,…][s738] · exercices : B10.19
 - col → voir [point selle, col](#p)
 - **Colab / Jupyter : cellules, Markdown, noyau, « Tout exécuter »** — enseignée : [ch. 0A, 100.1.1 · Cellules, noyau, ordre d'exécution et « Tout exécuter »][s66] · exercices : 0A.10, 0A.E4, 0A.Q1, 21.24, 22.21, 23.17, 24.19, B1.18, B2.18, B7.14 (+ 1)
 - *cold start* → voir [démarrage à froid](#d)
@@ -522,7 +524,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *component* → voir [composante](#c)
 - **composante** (*component, entry*) — enseignée : [ch. 0B, 101.3.1 · Composantes, somme, produit par un scalaire][s117] · exercices : 0B.18, 0B.38, 0B.40, 0B.42, 0B.50, 1.R1, 2.5, 5.2, 12.24, 25.19 (+ 35)
 - **composante principale** (*principal component*) — enseignée : [ch. 12, 12.7.1 · L'analyse en composantes principales (PCA)][s202] · exercices : 12.7–8, 12.Q9, 25.8, 25.Q9
-- **composition de fonctions** — enseignée : [ch. 0B, 101.2.7 · Composition de fonctions][s763] · exercices : 0B.23, 0B.47, 0B.Q7, 0B.R3
+- **composition de fonctions** — enseignée : [ch. 0B, 101.2.7 · Composition de fonctions][s769] · exercices : 0B.23, 0B.47, 0B.Q7, 0B.R3
 - *comprehension* → voir [compréhension](#c)
 - **compréhension** (*comprehension*) — enseignée : [ch. 0A, 100.4.3 · Compréhensions de listes, de dictionnaires et d'ensembles][s77] · exercices : 0A.3, 0A.22, 0A.51, 0A.Q5, 0B.38–39, 0B.42–43, 0B.R1, 1.17 (+ 2) · réutilisée : ch. 0B
 - **compression (d'un tokenizer)** (*bytes per token*) — enseignée : [ch. B2, Un algorithme de compression devenu tokenizer][s258] · exercices : 6.19, 6.24, 6.Q10, 25.9–10, B2.13, B2.20–21, B2.31, B2.R3 (+ 5) · réutilisée : ch. 6
@@ -607,6 +609,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *coordinate descent* → voir [descente de coordonnées](#d)
 - *core point* → voir [point cœur, point de bord, bruit](#p)
 - *corner* → voir [point anguleux](#p)
+- *corrected resampled t-test* → voir [t corrigé (de Nadeau et Bengio)](#t)
 - **correction de biais** (*bias correction*) — enseignée : [ch. 19, 19.5.5 · Adam][s390] · exercices : 19.5, 19.8, 19.12, 19.16, 19.18, B8.R2
 - **correction de Bonferroni** (*Bonferroni correction*) — enseignée : [ch. B7, Le test de Kolmogorov-Smirnov][s697] · exercices : B2.35
 - **corrélation (de Pearson)** (*Pearson correlation coefficient*) — enseignée : [ch. 2, 2.8.2 · La corrélation][s200] · exercices : 2.7–8, 2.10, 2.26–28, 2.E4, 2.Q12, CP1.13, 21.Q3 (+ 25) · approfondie : ch. 21 · réutilisée : ch. 8, 12
@@ -664,9 +667,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *cross-tabulation* → voir [table de contingence](#t)
 - *cross-validation* → voir [validation croisée](#v)
 - **cross_val_score** — enseignée : [ch. 8, 8.5.2 · Données dépendantes : groupes et séries temporelles][s277] · exercices : 8.13, 8.19, 8.22–25, 8.28, 12.Q11, 14.14, 15.1 (+ 13) · réutilisée : ch. 9, 10, B9
-- **cross_validate** — enseignée : [ch. 15, 15.9.1 · La validation croisée][s780] · exercices : 15.17, 15.27
-- **CrossEntropyLoss et logits** — enseignée : [ch. 23, 23.6.3 · « Compiler » le modèle][s799]
-- **CTE** (*common table expression*) — enseignée : [ch. B10, 210.3 · Combiner : jointures (INNER, LEFT, anti-jointure),…][s726] · exercices : B10.11, B10.Q4
+- **cross_validate** — enseignée : [ch. 15, 15.9.1 · La validation croisée][s786] · exercices : 15.17, 15.27
+- **CrossEntropyLoss et logits** — enseignée : [ch. 23, 23.6.3 · « Compiler » le modèle][s805]
+- **CTE** (*common table expression*) — enseignée : [ch. B10, 210.3 · Combiner : jointures (INNER, LEFT, anti-jointure),…][s732] · exercices : B10.11, B10.Q4
 - *curse of dimensionality* → voir [malédiction de la dimension, fléau de la dimension](#m)
 - *curvature* → voir [dérivée seconde, courbure](#d)
 - **cv_results_** — enseignée : [ch. 15, 15.9.3 · La recherche en grille][s350] · exercices : 15.18, 15.23, 18.R2, 24.18
@@ -687,14 +690,14 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *data split* → voir [découpage (des données)](#d)
 - *data test* → voir [test de données](#t)
 - *data type* → voir [dtype](#d)
-- **dataclasses (@dataclass)** — enseignée : [ch. 0A, 100.7.1 · `class`, `__init__`, attributs et méthodes ; `@dataclass`][s761] ; [ch. B7, 207.3 · Configuration : dataclasses, YAML ou JSON, surcharges,…][s683] · réutilisée : ch. B4, B7
+- **dataclasses (@dataclass)** — enseignée : [ch. 0A, 100.7.1 · `class`, `__init__`, attributs et méthodes ; `@dataclass`][s767] ; [ch. B7, 207.3 · Configuration : dataclasses, YAML ou JSON, surcharges,…][s683] · réutilisée : ch. B4, B7
 - **DataFrame, Series** — enseignée : [ch. 0A, 100.9.1 · `DataFrame` et `Series` : `read_csv`, `head`, `info`,…][s100] · exercices : 0A.4, 0A.32, 1.R2, 2.R2, 3.20, 3.29, 4.23, 7.24, 8.22, B10.10 (+ 29) · réutilisée : ch. B10
 - DataLoader → voir [`Dataset`, `DataLoader`](#d)
 - Datasaurus → voir [quartet d'Anscombe, Datasaurus](#q)
 - *Datasaurus Dozen* → voir [quartet d'Anscombe, Datasaurus](#q)
 - **dataset** (*jeu de données*) — enseignée : [ch. 0A, 100.1.2 · Le workbook : setup, `wb.check`, `wb.attempt`,…][s1] ; [ch. 0B, 101.4.1 · Forme, éléments, transposée ; un dataset est une matrice][s2] ; [ch. 20, 20.9 · PyTorch en pratique][s3] · exercices : 0A.5, 0A.15, 0A.32, 0A.50, 0A.57, 0A.66–67, 0A.Q10, 20.19 · approfondie : ch. 23
 - **dataset card** — enseignée : [ch. 29, 29.4 · Les collections de datasets][s519] · exercices : 29.11, 29.Q7, PF.3
-- **Dataset généré à la volée** — enseignée : [ch. 24][s802]
+- **Dataset généré à la volée** — enseignée : [ch. 24][s808]
 - **dataset retiré** (*retracted dataset*) — enseignée : [ch. 29, 29.1 · Les datasets publics][s521] · exercices : 15.7, 29.15, 29.Q8
 - *dataset shift* → voir [décalage de distribution](#d)
 - **`Dataset`, `DataLoader`** (*data loader*) — enseignée : [ch. 0B, 101.4.1 · Forme, éléments, transposée ; un dataset est une matrice][s2] ; [ch. 20, 20.9 · PyTorch en pratique][s3] · exercices : 20.19
@@ -730,8 +733,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *decision stump* → voir [souche](#s)
 - *decision threshold* → voir [score, seuil de décision](#s)
 - *decision tree* → voir [arbre de décision](#a)
-- **decision_function** — enseignée : [ch. 15, 15.4.4 · decision_function et predict_proba][s778] · exercices : 7.14, 7.16, 7.22, 10.21, 13.32, 14.24, 15.2, 15.21, 15.Q5, CP3.1 (+ 1)
-- **DecisionBoundaryDisplay** — enseignée : [ch. 15, 15.9.6 · La frontière de décision][s782] · exercices : 15.21
+- **decision_function** — enseignée : [ch. 15, 15.4.4 · decision_function et predict_proba][s784] · exercices : 7.14, 7.16, 7.22, 10.21, 13.32, 14.24, 15.2, 15.21, 15.Q5, CP3.1 (+ 1)
+- **DecisionBoundaryDisplay** — enseignée : [ch. 15, 15.9.6 · La frontière de décision][s788] · exercices : 15.21
 - déclenché → voir [agent libre, déclenché](#a)
 - **décodage glouton** (*greedy decoding*) — enseignée : [ch. 22, 22.9 · Un exemple : générer du Holmes caractère par caractère][s255] · évoquée : [ch. 28, 28.5 · Générer du texte mot à mot][s442] · exercices : 22.25, 28.Q10
 - **décodage spéculatif** (*speculative decoding*) — enseignée : [ch. B3, Ce que coûte le cache][s594]
@@ -758,10 +761,10 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *delimiters* → voir [délimiteurs (d'un prompt)](#d)
 - **délimiteurs (d'un prompt)** (*delimiters*) — enseignée : [ch. B4, L'anatomie d'un prompt][s624] · exercices : B4.24
 - **delta (d'un neurone)** (*error term*) — enseignée : [ch. 18, 18.6 · Étape 1 : les deltas des neurones de sortie][s296] · exercices : 18.1–2, 18.4–6, 18.30, 18.Q4–Q6, 19.R1 (+ 20)
-- **delta d'un neurone** — enseignée : [ch. 18, Feuille de route][s787] · exercices : 18.1, 18.Q4, 18.Q9
+- **delta d'un neurone** — enseignée : [ch. 18, Feuille de route][s793] · exercices : 18.1, 18.Q4, 18.Q9
 - *delta degrees of freedom* → voir [ddof](#d)
 - *demande de fusion* → voir [pull request](#p)
-- **démarche expérimentale et journal d'expériences** — enseignée : [ch. 24][s802]
+- **démarche expérimentale et journal d'expériences** — enseignée : [ch. 24][s808]
 - **démarrage à froid** (*cold start*) — enseignée : [ch. B1][s543] · exercices : B1.14
 - **démo hébergée** (*hosted demo*) — enseignée : [ch. B7, Variables d'environnement et secrets][s681]
 - *demographic parity* → voir [parité démographique](#p)
@@ -801,9 +804,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **dérivée numérique** — enseignée : [ch. 5, Tangente et dérivée][s232] · exercices : 0B.47, 18.16 · réutilisée : ch. 18
 - **dérivée partielle** (*partial derivative*) — enseignée : [ch. 0B, 101.6.2 · Dérivées partielles][s128] · exercices : 5.Q10, 16.6
 - **dérivée seconde, courbure** (*second derivative, curvature*) — enseignée : [ch. 5, Tangente et dérivée][s232] · exercices : 5.4–5, 5.7, 5.11, 5.Q6, 5.R2, CP1.9, 27.5
-- **dérivées des activations** — enseignée : [ch. 17, 17.7 · La galerie des activations][s785] · exercices : 17.4
+- **dérivées des activations** — enseignée : [ch. 17, 17.7 · La galerie des activations][s791] · exercices : 17.4
 - **dérivées partielles, gradient, pas de descente** — enseignée : [ch. 0B, 101.6.2 · Dérivées partielles][s128] · exercices : 0B.25, 0B.29, 0B.32, 0B.51, 5.3, 5.R3, 6.R1, CP1.9, 8.R2, 9.2 (+ 14) · réutilisée : ch. 5, 9, 17, 18, B6
-- **dérivées usuelles (puissances, exp, ln) et règles (somme, produit, quotient)** — enseignée : [ch. 0B, 101.5.2 · Dérivées usuelles et règles (somme, produit, quotient,…][s765] · exercices : 0B.22, 0B.47, 0B.Q10
+- **dérivées usuelles (puissances, exp, ln) et règles (somme, produit, quotient)** — enseignée : [ch. 0B, 101.5.2 · Dérivées usuelles et règles (somme, produit, quotient,…][s771] · exercices : 0B.22, 0B.47, 0B.Q10
 - **déroulement** (*unrolling*) — enseignée : [ch. 22][s436] · exercices : 22.Q3
 - descendant → voir [parent, enfant ; ancêtre, descendant](#p)
 - descente → voir [descente de coordonnées](#d), [descente de gradient](#d), [descente de gradient stochastique (SGD)](#d), [descente par batch](#d), [descente par mini-batches](#d)
@@ -876,7 +879,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - divergence → voir [divergence de Jensen-Shannon](#d), [divergence KL entre gaussiennes](#d), [divergence KL, divergence de Kullback-Leibler](#d)
 - **divergence de Jensen-Shannon** (*Jensen-Shannon divergence*) — enseignée : [ch. 6, 6.9 · La divergence KL][s250] ; [ch. 27, 27.4.4 · Le jeu][s251] · exercices : 6.16, 6.18, 27.5, 27.13
 - divergence de Kullback-Leibler → voir [divergence KL, divergence de Kullback-Leibler](#d)
-- **divergence KL entre gaussiennes** — enseignée : [ch. 25][s809]
+- **divergence KL entre gaussiennes** — enseignée : [ch. 25][s815]
 - **divergence KL, divergence de Kullback-Leibler** (*KL divergence, relative entropy*) — enseignée : [ch. 6, 6.9 · La divergence KL][s250] · exercices : 6.5, 6.16, 6.E2, 6.E4, 25.7, 25.29, 25.R3, 27.5, CP6.2, CP6.8 (+ 3) · approfondie : ch. 25 · réutilisée : ch. 25, B7, B8
 - **Dockerfile, couche** (*layer*) — enseignée : [ch. B7, 207.9 · Conteneurs et déploiement : Dockerfile, variables…][s695] · exercices : B7.24, B7.Q4, PF.11
 - **docstring** — enseignée : [ch. 0A, 100.5.5 · Docstrings au format NumPy et annotations de type][s83] · exercices : 0A.26, 0A.61, 0A.63–66, 2.31, 10.20 · réutilisée : ch. 10
@@ -933,7 +936,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **échantillon biaisé** (*biased sample*) — enseignée : [ch. 11, 11.5.2 · Les sophismes inductifs][s319] · exercices : 2.10, 9.R3, 11.6, 11.17, 11.Q10, CP2.9, 14.R2
 - échantillonnage → voir [échantillonnage ancestral](#e), [échantillonnage avec ou sans remise](#e), [échantillonnage DDPM](#e), [échantillonnage de Thompson](#e), [échantillonnage négatif](#e)
 - **échantillonnage ancestral** (*ancestral sampling*) — enseignée : [ch. B5, L'algorithme][s634] · exercices : B5.4, B5.19–20
-- **échantillonnage avec ou sans remise** — enseignée : [ch. 2, 2.5.1 · Avec remise, 2.5.2 Sans remise][s770]
+- **échantillonnage avec ou sans remise** — enseignée : [ch. 2, 2.5.1 · Avec remise, 2.5.2 Sans remise][s776]
 - **échantillonnage DDPM** — enseignée : [ch. B5, 205.5 · Échantillonnage DDPM : moyenne du posterior, variance, T pas][s636] · exercices : B5.17, B5.Q7
 - **échantillonnage de Thompson** (*Thompson sampling*) — enseignée : [ch. 11, Le bandit manchot][s159] · exercices : 11.12
 - **échantillonnage négatif** (*negative sampling*) — enseignée : [ch. B2, word2vec : prédire plutôt que compter][s560] · exercices : B2.7, B2.25
@@ -967,7 +970,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *elementwise* → voir [par échantillon, par feature, par élément](#p)
 - **ELU** (*exponential linear unit*) — enseignée : [ch. 17, 17.5 · Les fonctions linéaires par morceaux][s241] · exercices : 17.2, 17.10, 17.14, 17.Q8, 17.Q10
 - *EMA* → voir [moyenne mobile exponentielle](#m)
-- **EMA des poids** — enseignée : [ch. B5, En pratique : la moyenne exponentielle des poids][s827]
+- **EMA des poids** — enseignée : [ch. B5, En pratique : la moyenne exponentielle des poids][s833]
 - **embedding** (*plongement, représentation vectorielle*) — enseignée : [ch. B2, 202.7 · Embeddings : de one-hot à `nn.Embedding`, entraînement et…][s22] ; [ch. 12, 12.7.2 · Standardisation et PCA pour des images][s23] · exercices : 24.30, B1.2, B1.13, B1.Q11, B2.5, B2.9, B2.24, B2.Q9, B2.Q12, B2.R1 (+ 55) · réutilisée : ch. 24, 28, B2, B3, B4, B11
 - **embedding de phrase** (*sentence embedding*) — enseignée : [ch. B2, Deux modèles d'embedding de phrases][s565]
 - **embedding figé** (*frozen embedding*) — enseignée : [ch. B1, Calculer les embeddings une fois][s523] · exercices : B2.R1
@@ -985,7 +988,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **encodage natif des features catégorielles** — enseignée : [ch. 14][s346]
 - *encodage one-hot* → voir [one-hot](#o)
 - **encodage ordinal** (*ordinal encoding*) — enseignée : [ch. 12, 12.3 · Les types de données][s322] · exercices : 12.1, 14.30 · réutilisée : ch. 14
-- **encodage par la cible** (*target encoding*) — enseignée : [checkpoint 2][s735]
+- **encodage par la cible** (*target encoding*) — enseignée : [checkpoint 2][s741]
 - **encodages de position (sinusoïdal, RoPE)** — enseignée : [ch. B3, Les positions apprises][s584] · exercices : B3.E5
 - *encoder* → voir [encodeur, décodeur](#e)
 - *encoder-decoder* → voir [encodeur-décodeur](#e)
@@ -1025,7 +1028,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **équation de Bellman** (*Bellman equation*) — enseignée : [ch. 26, 26.3.7 · Les récompenses][s157] · exercices : 26.8
 - **équations normales** (*normal equations*) — enseignée : [ch. 9][s293] · exercices : 9.17
 - **équilibre de Nash** (*Nash equilibrium*) — enseignée : [ch. 27, 27.4.4 · Le jeu][s251] · exercices : 27.Q5
-- **équité par aveuglement** (*fairness through unawareness*) — enseignée : [ch. B6, L'équité par aveuglement][s738] ; [mini-projet 3][s739] · exercices : B6.9, B6.26
+- **équité par aveuglement** (*fairness through unawareness*) — enseignée : [ch. B6, L'équité par aveuglement][s744] ; [mini-projet 3][s745] · exercices : B6.9, B6.26
 - *equivalence test* → voir [test d'équivalence](#t)
 - **équivariance par permutation** (*permutation equivariance*) — enseignée : [ch. B3][s582]
 - erreur → voir [erreur d'arrondi](#e), [erreur d'entraînement, erreur de généralisation](#e), [erreur de reconstruction](#e), [erreur de troncature](#e), [erreur du procureur](#e), [erreur du taux de base](#e), [erreur relative (d'un gradient)](#e), [erreur standard d'une métrique](#e), [erreur TD](#e), [erreur type](#e), [erreur type d'un score](#e)
@@ -1053,7 +1056,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *essaim d'abeilles* → voir [beeswarm](#b)
 - **estimateur (scikit-learn)** (*estimator*) — enseignée : [ch. 15, 15.4 · Les estimateurs][s262] · exercices : 8.16, 9.R3, 15.8–9, 15.17, 15.29, 15.Q3, 15.Q9, 16.R1, 24.16 (+ 8) · approfondie : ch. 24 · réutilisée : ch. 9, 14, 29
 - **estimateur \*straight-through\*** (*straight-through estimator, STE*) — enseignée : [ch. 10][s306]
-- **estimateur scikit-learn autour d'un réseau PyTorch** — enseignée : [ch. 24, 24.3.1 · Habiller un réseau en estimateur][s803]
+- **estimateur scikit-learn autour d'un réseau PyTorch** — enseignée : [ch. 24, 24.3.1 · Habiller un réseau en estimateur][s809]
 - *estimator* → voir [estimateur (scikit-learn)](#e)
 - étape → voir [workflow, job, étape, action](#w)
 - **étape de mise à jour** (*update step*) — enseignée : [ch. 18, 18.4 · Sorties des neurones et erreur du réseau][s373]
@@ -1066,11 +1069,11 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *Euler method* → voir [méthode d'Euler](#m)
 - *evaluation* → voir [évaluation](#e)
 - **évaluation** (*evaluation*) — enseignée : [ch. 11, 11.2.2 · L'évaluation][s310] · exercices : 8.23, 11.12, 11.Q1, CP2.5, 16.4, 16.Q7, CP4.4, 26.21, B5.29, B11.13 (+ 78) · approfondie : ch. B4, B5, B8, B11
-- **évaluation continue** (*continuous evaluation*) — enseignée : [ch. B11, L'évaluation continue][s747] · exercices : B11.7
-- **évaluation d'un RAG** — enseignée : [ch. B11, L'évaluation continue][s747]
-- **évaluation de LLM** — enseignée : [ch. B4, Ce que fait vraiment un LLM][s823]
+- **évaluation continue** (*continuous evaluation*) — enseignée : [ch. B11, L'évaluation continue][s753] · exercices : B11.7
+- **évaluation d'un RAG** — enseignée : [ch. B11, L'évaluation continue][s753]
+- **évaluation de LLM** — enseignée : [ch. B4, Ce que fait vraiment un LLM][s829]
 - *evaluation mode* → voir [mode entraînement, mode évaluation](#m)
-- **évaluation multi-graines** — enseignée : [ch. B8, 208.6 · Pratique du deep RL : hyperparamètres, graines,…][s831]
+- **évaluation multi-graines** — enseignée : [ch. B8, 208.6 · Pratique du deep RL : hyperparamètres, graines,…][s837]
 - **évaluation par distance de Fréchet** — enseignée : [ch. B5, La distance de Fréchet][s503]
 - **événement, issue** (*event, outcome*) — enseignée : [ch. 0B, 101.7.1 · Expérience aléatoire, événement, probabilité, complémentaire][s134] ; [ch. 3, 3.3 · Probabilité simple][s135] · exercices : 0B.16, 0B.26, 0B.52, 0B.Q12, 3.1, 3.3, 3.Q1, 3.Q4, 6.R2, B10.13 (+ 11) · réutilisée : ch. 2, 14
 - *event* → voir [événement, issue](#e)
@@ -1133,7 +1136,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **F-beta** (*F-beta score*) — enseignée : [ch. 3, 3.7.11 · Le score F1][s214] · exercices : 3.16, 3.25
 - *F-beta score* → voir [F-beta](#f)
 - **F1** — enseignée : [ch. 3, 3.7.11 · Le score F1][s214] · exercices : 3.2, 3.6, 3.8, 3.16, 3.E4, 3.Q12, CP3.11, B9.14, B11.1, B11.Q1 (+ 18) · réutilisée : ch. B9
-- **F1 de tokens** (*token F1*) — enseignée : [ch. B11, 211.1 · Noter une réponse générée : questions fermées, exact…][s745] · exercices : B11.1, B11.8–9, B11.Q1
+- **F1 de tokens** (*token F1*) — enseignée : [ch. B11, 211.1 · Noter une réponse générée : questions fermées, exact…][s751] · exercices : B11.1, B11.8–9, B11.Q1
 - **F1-score** (*score F1*) — enseignée : [ch. 3, 3.7.12 · Plusieurs classes : moyennes macro, micro et pondérée][s42] · exercices : 19.Q4, B4.28, B11.8 · réutilisée : ch. B11
 - **facteur d'actualisation** (*discount factor*) — enseignée : [ch. 26, 26.3.7 · Les récompenses][s157] · exercices : 26.7, 26.E2
 - *factorial* → voir [factorielle](#f)
@@ -1156,7 +1159,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - faux positif → voir [vrai positif, faux positif, faux négatif, vrai négatif](#v)
 - *FDR* → voir [taux de fausses découvertes, de fausses omissions](#t)
 - **feature** (*caractéristique, variable explicative*) — enseignée : [ch. 0A, 100.9.5 · De pandas à NumPy : `X` et `y`][s4] · exercices : 0A.46, 1.9, 1.Q3, 7.30, 7.Q9, 8.25, 8.27, 9.30, 12.5, 12.R2 (+ 25) · approfondie : ch. 9, 12, 14, B1, B10 · réutilisée : ch. 15, 21, B4
-- **feature à une date (point-in-time)** (*point-in-time feature*) — enseignée : [ch. B10, 210.6 · Un jeu d'entraînement sans fuite : features à une date…][s729]
+- **feature à une date (point-in-time)** (*point-in-time feature*) — enseignée : [ch. B10, 210.6 · Un jeu d'entraînement sans fuite : features à une date…][s735]
 - **feature bagging** (*tirage de features*) — enseignée : [ch. 14, 14.5 · Les forêts aléatoires, et ExtraTrees][s340]
 - *feature detector* → voir [détecteur de motif](#d)
 - **feature engineering** (*ingénierie des features*) — enseignée : [ch. 1, 1.1.2 · Les systèmes experts et leurs limites][s145] · exercices : 1.Q2, 12.34
@@ -1166,7 +1169,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *feature selection* → voir [sélection de features](#s)
 - *feature visualization* → voir [visualisation de features](#v)
 - **features aléatoires** (*random features*) — enseignée : [ch. 9, 9.6.4 · Le compromis biais-variance, et ses limites][s299] · exercices : 9.11, 9.30
-- **features point-in-time** — enseignée : [ch. B10, 210.6 · Un jeu d'entraînement sans fuite : features à une date…][s729] · exercices : B10.4
+- **features point-in-time** — enseignée : [ch. B10, 210.6 · Un jeu d'entraînement sans fuite : features à une date…][s735] · exercices : B10.4
 - **features polynomiales** (*polynomial features*) — enseignée : [ch. 9, Ajuster une courbe : complexité et capacité][s292] ; [ch. 15, 15.9.5 · Les pipelines][s15] · exercices : 9.15, 9.17, 9.28, 9.31, 9.Q7, CP2.5, 15.4, 15.22
 - *featurewise* → voir [par échantillon, par feature, par élément](#p)
 - *feed-forward network* → voir [réseau feed-forward, MLP](#r)
@@ -1195,9 +1198,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - fichier → voir [fichier de référence figé](#f), [fichier de verrouillage](#f), [fichiers texte, pathlib](#f)
 - **fichier de référence figé** (*golden file*) — enseignée : [ch. B2][s568]
 - **fichier de verrouillage** (*lock file*) — enseignée : [ch. B7, Les versions figées et l'empreinte des données][s684] · exercices : B7.Q6
-- **fichiers texte, pathlib** — enseignée : [ch. 0A, 100.6.3 · Fichiers texte et chemins avec `pathlib`][s755] · exercices : 0A.38, 0A.Q8 · réutilisée : ch. 11
+- **fichiers texte, pathlib** — enseignée : [ch. 0A, 100.6.3 · Fichiers texte et chemins avec `pathlib`][s761] · exercices : 0A.38, 0A.Q8 · réutilisée : ch. 11
 - **FID** (*Fréchet Inception distance*) — enseignée : [ch. 27, 27.8 · Mesurer un générateur][s502] · exercices : 27.22–23, 27.27, 27.E4, 27.R2, B5.Q10, B5.R2
-- **fidélité au contexte** (*groundedness, faithfulness*) — enseignée : [ch. B11, Fidélité au contexte][s748] · exercices : B11.16, B11.22, B11.E1, B11.Q4, B11.R1
+- **fidélité au contexte** (*groundedness, faithfulness*) — enseignée : [ch. B11, Fidélité au contexte][s754] · exercices : B11.16, B11.22, B11.E1, B11.Q4, B11.R1
 - **filigrane** (*watermark*) — enseignée : [ch. B5, Transparence et provenance des contenus générés][s480] · exercices : 27.9, B5.10
 - **fils rouges du workbook** — enseignée : [ch. 1, Les quatre fils rouges du workbook][s163]
 - *filter* → voir [noyau (d'une convolution)](#n)
@@ -1224,7 +1227,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **fold** (*pli*) — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.1, 8.15, 8.Q10, 9.R1, 15.R3, CP3.11, 24.Q4, B9.4, B9.19, B9.Q6 (+ 56)
 - fonction → voir [fonction d'activation](#f), [fonction de fenêtre](#f), [fonction de masse (pmf)](#f), [fonction de Rosenbrock](#f), [fonction de transfert](#f), [fonction de valeur](#f), [fonction de valeur (RL)](#f), [fonction fit() avec historique](#f), [fonction score](#f), [fonctions affines et polynômes](#f), [fonctions de deux variables, lignes de niveau (lecture)](#f), [fonctions de fenêtre](#f)
 - **fonction d'activation** (*activation function*) — enseignée : [ch. 17, 17.2 · Ce que fait une fonction d'activation][s54] ; [ch. 10, 10.3.3 · Les neurones modernes][s52] · exercices : 0B.54, 5.Q9, 10.E3, 10.Q8, 17.Q1–Q4, 18.29, 19.28 (+ 39)
-- **fonction de fenêtre** (*window function*) — enseignée : [ch. B10, Une fenêtre garde les lignes][s727] · exercices : B10.E1, B10.Q4
+- **fonction de fenêtre** (*window function*) — enseignée : [ch. B10, Une fenêtre garde les lignes][s733] · exercices : B10.E1, B10.Q4
 - **fonction de masse (pmf)** (*probability mass function*) — enseignée : [ch. 2, Variable aléatoire, tirage, loi discrète et densité][s183]
 - **fonction de Rosenbrock** (*Rosenbrock function*) — enseignée : [ch. 5, Descendre une surface pas à pas][s237] · exercices : 5.7, 5.15, 5.21, 19.15–19, 19.22, 19.26 · réutilisée : ch. 19
 - **fonction de transfert** (*transfer function*) — enseignée : [ch. 17, 17.2.1 · La forme d'une activation][s367] · exercices : 17.Q2
@@ -1234,9 +1237,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **fonction score** (*score function*) — enseignée : [ch. B8, Apprendre la politique elle-même][s706] · exercices : B8.7, B8.Q6
 - fonction signe → voir [marche unité, marche de Heaviside, fonction signe](#m)
 - **fonction, paramètre, argument** (*function, parameter*) — enseignée : [ch. 0A, 100.5 · Fonctions][s78] ; [ch. 0B, 101.2.1 · Fonction, graphe, fonction affine][s79] ; [ch. B10, Des paramètres, jamais des f-strings][s80] · exercices : 0A.23, 0A.30, 0A.41–42, 0A.44, 0B.36, 0B.40, 0B.R3, 4.23, 5.Q2 (+ 63) · approfondie : ch. 10, 23 · réutilisée : ch. 1, 5, 6, 7, 9, 10, 11, 13, 16, 17, 18, 19, 21, 23, 24, 26, 27, B1
-- **fonctions affines et polynômes** — enseignée : [ch. 0B, 101.2 · Fonctions usuelles][s762]
+- **fonctions affines et polynômes** — enseignée : [ch. 0B, 101.2 · Fonctions usuelles][s768]
 - **fonctions de deux variables, lignes de niveau (lecture)** — enseignée : [ch. 0B, 101.6.1 · Fonctions de deux variables et lignes de niveau][s130] · exercices : 0B.25, 0B.49, 0B.Q11, 5.17, 5.22, 5.Q7, 7.15 · approfondie : ch. 5 · réutilisée : ch. 5
-- **fonctions de fenêtre** — enseignée : [ch. B10, Quand faire quoi][s839] · exercices : B10.3, B10.13
+- **fonctions de fenêtre** — enseignée : [ch. B10, Quand faire quoi][s844] · exercices : B10.3, B10.13
 - **fonctions, valeurs par défaut, portée** — enseignée : [ch. 0A, 100.5 · Fonctions][s78] ; [ch. 0B, 101.2.1 · Fonction, graphe, fonction affine][s79] · exercices : 0A.6, 0A.23, 0A.30, 0A.41–42, 0A.44, 0A.Q6, 0B.36, 0B.40, 17.Q8 (+ 14) · approfondie : ch. B10 · réutilisée : ch. 0B, 6, 10, 11, 13, 16, 18
 - **fond** (*background*) — enseignée : [ch. B6, 206.3 · Valeurs de Shapley : jeu coopératif, propriétés, calcul…][s651] · exercices : 0B.13, 0B.Q4, 5.25, 19.14, 19.Q5, B6.1–2, B6.16, B6.Q4–Q5 (+ 33)
 - *FOR* → voir [taux de fausses découvertes, de fausses omissions](#t)
@@ -1248,7 +1251,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **forme (d'un tenseur)** (*shape*) — enseignée : [ch. 20, 20.2.1 · Les tenseurs][s240] · exercices : 20.1–2, 20.8, 20.12–17, 20.Q2 (+ 7)
 - **forme exec, forme shell** (*exec form, shell form*) — enseignée : [ch. B7, Image, conteneur et Dockerfile][s699] · exercices : B7.24
 - **forme fermée (du processus direct)** (*closed form*) — enseignée : [ch. B5, La forme fermée][s628] · exercices : 9.17, B5.6–7, B5.11–15, B5.18, B5.22 (+ 7) · réutilisée : ch. 11, 25
-- **forme matricielle des gradients** — enseignée : [ch. 18, 18.12.10 · Les formes, pas à pas][s788]
+- **forme matricielle des gradients** — enseignée : [ch. 18, 18.12.10 · Les formes, pas à pas][s794]
 - forme shell → voir [forme exec, forme shell](#f)
 - **formule des probabilités totales** (*law of total probability*) — enseignée : [ch. 3, 3.6 · Probabilité marginale et tables de contingence][s209] · exercices : 3.4, 4.3
 - *forward pass* → voir [passe avant, passe arrière](#p)
@@ -1327,12 +1330,12 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **génération contrainte** (*constrained decoding*) — enseignée : [ch. B4, La sortie structurée][s603]
 - **génération de texte avec température** — enseignée : [ch. 22][s436]
 - **génération de texte mot à mot** — enseignée : [ch. 28, 28.5 · Générer du texte mot à mot][s442]
-- **génération de texte par caractère et par mot** — enseignée : [ch. 24, 24.5.11 · Générer du texte][s807]
+- **génération de texte par caractère et par mot** — enseignée : [ch. 24, 24.5.11 · Générer du texte][s813]
 - *generative adversarial network* → voir [réseau antagoniste génératif (GAN)](#r)
 - *generative model* → voir [générateur (modèle génératif)](#g)
 - *generator* → voir [générateur](#g), [générateur (modèle génératif)](#g)
 - *geometric sequence* → voir [suite géométrique, raison](#s)
-- **géométrie de la surface d'erreur** — enseignée : [ch. 19, 19.2 · L'erreur comme géométrie][s791]
+- **géométrie de la surface d'erreur** — enseignée : [ch. 19, 19.2 · L'erreur comme géométrie][s797]
 - **gestionnaire de contexte** (*context manager*) — enseignée : [ch. B7][s687] · exercices : B7.18
 - **get_params/set_params/clone** — enseignée : [ch. 15, 15.9.3 · La recherche en grille][s350]
 - **Gini** — enseignée : [ch. 13, 13.5.2 · Choisir les splits][s150] · exercices : 3.11, 13.2–3, 13.20, 13.22, 13.24, 13.26, 13.E2, 13.Q9, CP3.3 (+ 2)
@@ -1402,6 +1405,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **GRPO** (*group relative policy optimization*) — enseignée : [ch. B8, GRPO et les récompenses vérifiables][s719] · exercices : B8.Q11
 - **GRU** (*gated recurrent unit*) — enseignée : [ch. 22, 22.7 · LSTM et GRU][s439] · exercices : 22.7, 22.17, 22.19, 22.29, 22.E3, 22.Q9, 23.R1, CP5.1, CP5.11
 - *guard* → voir [garde](#g)
+- *guardrail metric* → voir [métrique de garde](#m)
 - **guidance par classifieur** (*classifier guidance*) — enseignée : [ch. B5, Donner la classe au réseau][s643]
 - **guidance sans classifieur (CFG)** (*classifier-free guidance*) — enseignée : [ch. B5, La guidance sans classifieur][s644] · exercices : B5.1, B5.21, B5.26–27, B5.E4, B5.Q9
 - *guidance scale* → voir [échelle de guidance](#e)
@@ -1480,14 +1484,14 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **identifiant (d'un token)** (*id*) — enseignée : [ch. B2, Un modèle ne lit que des identifiants][s544] · exercices : 0A.45, 13.21, B2.3–5, B2.13, B2.15, B2.Q1, B2.R2, B7.14 (+ 28)
 - **identifiant de run** (*run ID*) — enseignée : [ch. B7][s687] · exercices : B7.14, B7.R1
 - *identity matrix* → voir [matrice identité](#m)
-- **if/for/while, enumerate, zip, compréhensions** — enseignée : [ch. 0A, 100.4.2 · Boucles : `for`, `range`, `enumerate`, `zip`, `while`,…][s752] · exercices : 0A.3, 0A.21, 0A.Q5
+- **if/for/while, enumerate, zip, compréhensions** — enseignée : [ch. 0A, 100.4.2 · Boucles : `for`, `range`, `enumerate`, `zip`, `while`,…][s758] · exercices : 0A.3, 0A.21, 0A.Q5
 - *illicit major* → voir [majeur illicite, mineur illicite](#m)
 - *illicit minor* → voir [majeur illicite, mineur illicite](#m)
 - **im2col** (*unfold*) — enseignée : [ch. 21, 21.3.2 · La vue « œil de mouche »][s420] · exercices : 21.14, 21.Q3
 - image → voir [conteneur, image](#c)
 - **image de contenu, référence de style, image générée** (*content image, style reference, generated image*) — enseignée : [ch. 28, 28.4 · Le transfert de style][s509] · exercices : 21.6, 28.1, 28.3, 28.9, 28.26, 28.Q6, 28.Q9, B5.10, B5.E1, B5.R2
 - image générée → voir [image de contenu, référence de style, image générée](#i)
-- **images en arrays (N, H, W), (N, C, H, W)** — enseignée : [ch. 0A, 100.8.8 · Les images sont des arrays : MNIST][s758] · exercices : 0A.54, 0A.Q10
+- **images en arrays (N, H, W), (N, C, H, W)** — enseignée : [ch. 0A, 100.8.8 · Les images sont des arrays : MNIST][s764] · exercices : 0A.54, 0A.Q10
 - *implementation invariance* → voir [sensibilité, invariance à l'implémentation](#s)
 - *implicit weights* → voir [poids implicites](#p)
 - importance → voir [importance des features (MDI)](#i), [importance par gain et par nombre de splits](#i), [importance par gain, par nombre de splits](#i), [importance par permutation](#i), [importance par retrait](#i)
@@ -1502,7 +1506,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *impurity* → voir [impureté](#i)
 - *impurity decrease* → voir [gain (d'un split), gain d'information](#g)
 - **imputation** — enseignée : [ch. 12, 12.4 · Le nettoyage de base][s323] · exercices : 12.9–10, 12.31
-- **imputation (d'enquête)** (*survey imputation*) — enseignée : [mini-projet 3, Le contexte][s741]
+- **imputation (d'enquête)** (*survey imputation*) — enseignée : [mini-projet 3, Le contexte][s747]
 - *in-context learning* → voir [apprentissage en contexte](#a)
 - *inceptionism* → voir [deep dream](#d)
 - **indépendance** (*independence*) — enseignée : [ch. 0B, 101.7.2 · Indépendance][s136] · exercices : 0B.26, 0B.52, 0B.Q12, 1.1, 2.20, 2.E4, 3.14, 4.8, 4.R2, 16.7 (+ 3) · réutilisée : ch. 2, 3, 6, 13, 14
@@ -1511,9 +1515,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *independence* → voir [indépendance](#i)
 - *independent and identically distributed* → voir [i.i.d.](#i)
 - *independent randomization* → voir [randomisation en cascade, indépendante](#r)
-- **index (de base de données), SCAN, SEARCH** (*table scan, index seek*) — enseignée : [ch. B10, Index et EXPLAIN][s731] · exercices : B10.5, B10.10, B10.14, B10.16–18, B10.Q5
+- **index (de base de données), SCAN, SEARCH** (*table scan, index seek*) — enseignée : [ch. B10, Index et EXPLAIN][s737] · exercices : B10.5, B10.10, B10.14, B10.16–18, B10.Q5
 - **index (recherche sémantique)** — enseignée : [ch. 0A, 100.9.1 · `DataFrame` et `Series` : `read_csv`, `head`, `info`,…][s100] ; [ch. B2, Un numéro n'est pas une représentation][s567] · exercices : 0A.4, 0A.33, 0A.38, B2.28
-- **index et EXPLAIN** — enseignée : [ch. B10, Index et EXPLAIN][s731] · exercices : B10.18, B10.Q5
+- **index et EXPLAIN** — enseignée : [ch. B10, Index et EXPLAIN][s737] · exercices : B10.18, B10.Q5
 - *index seek* → voir [index (de base de données), SCAN, SEARCH](#i)
 - **indicateurs d'équité par groupe** — enseignée : [ch. B6, 206.9 · Équité : indicateurs de groupe (parité démographique,…][s667] · exercices : B6.5–6, B6.10, B6.23–25, B6.E3, B6.Q11, B6.R3
 - **indice de Rand ajusté (ARI)** (*adjusted Rand index*) — enseignée : [ch. 7, 7.6.1 · Bizarreries de la grande dimension][s268] · exercices : 7.17–18, 15.13, 15.15
@@ -1524,7 +1528,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **inégalité de Kraft** (*Kraft inequality*) — enseignée : [ch. 6, 6.6 · Les codes adaptatifs][s246]
 - *inertia* → voir [inertie](#i)
 - **inertie** (*inertia, within-cluster sum of squares*) — enseignée : [ch. 7, Sans labels : k-means][s173] · exercices : 7.3, 7.26–27, 7.29, 7.Q8, 8.R1, CP2.3, 15.13, 15.Q6
-- **inférence avec eval et inference_mode** — enseignée : [ch. 23, 23.7 · Entraîner le modèle][s801]
+- **inférence avec eval et inference_mode** — enseignée : [ch. 23, 23.7 · Entraîner le modèle][s807]
 - *inference mode* → voir [mode inférence](#m)
 - **inférence par batches, en ligne** (*batch inference, online inference*) — enseignée : [ch. B7, 207.7 · Empaqueter et servir : artefact de modèle, inférence par…][s691] · exercices : 0B.32, 2.24, 2.26, 2.32, B7.5–6, B7.10–11, B7.18, PF.11 (+ 31)
 - *inference to the best explanation* → voir [abduction](#a)
@@ -1563,7 +1567,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *intersectional analysis* → voir [analyse intersectionnelle](#a)
 - *interval decay* → voir [planning par paliers](#p)
 - intervalle → voir [intervalle bootstrap d'une métrique](#i), [intervalle de confiance](#i), [intervalle de crédibilité](#i)
-- **intervalle bootstrap d'une métrique** — enseignée : [ch. B9, 209.2 · Intervalles par bootstrap : une métrique quelconque, puis…][s832] · exercices : B9.2, B9.12–15, B9.18, B9.25, B9.Q3–Q4, B9.R2 (+ 3)
+- **intervalle bootstrap d'une métrique** — enseignée : [ch. B9, 209.2 · Intervalles par bootstrap : une métrique quelconque, puis…][s838] · exercices : B9.2, B9.12–15, B9.18, B9.25, B9.Q3–Q4, B9.R2 (+ 3)
 - **intervalle de confiance** (*confidence interval*) — enseignée : [ch. 2, 2.6 · Le bootstrap][s193] ; [ch. B7, Rapporter un score : plusieurs graines et un intervalle][s195] · exercices : 2.10, 2.22–23, 2.E3, 2.Q10, 4.11, 4.25, CP1.5, 8.4, B2.32 (+ 1) · réutilisée : ch. 26, B6
 - **intervalle de crédibilité** (*credible interval*) — enseignée : [ch. 4, Compléments (3) : MAP et intervalle de crédibilité][s46] · exercices : 4.22, 4.25
 - *interventional* → voir [Shapley interventionnel, observationnel](#s)
@@ -1589,24 +1593,24 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **jeu à somme nulle** (*zero-sum game*) — enseignée : [ch. 27, 27.4.4 · Le jeu][s251] · exercices : 26.37, 27.2, 27.Q5
 - **jeu coopératif** (*cooperative game*) — enseignée : [ch. B6, 206.3 · Valeurs de Shapley : jeu coopératif, propriétés, calcul…][s651] · exercices : B6.1
 - **jeu d'entraînement / jeu de test** (*training set / test set*) — enseignée : [ch. 8, 8.3 · Le jeu de test][s147] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s39] · exercices : 1.E2, 1.Q6, 8.1, 8.3–4, 8.7, 8.11, 8.E1, 8.Q5–Q6 (+ 17) · approfondie : ch. B10 · réutilisée : ch. 3
-- **jeu d'entraînement sans fuite** — enseignée : [ch. B10, 210.6 · Un jeu d'entraînement sans fuite : features à une date…][s729] · exercices : B10.4, B10.6–7, B10.15–17, B10.21, B10.Q5, B10.R1–R2 (+ 1)
+- **jeu d'entraînement sans fuite** — enseignée : [ch. B10, 210.6 · Un jeu d'entraînement sans fuite : features à une date…][s735] · exercices : B10.4, B10.6–7, B10.15–17, B10.21, B10.Q5, B10.R1–R2 (+ 1)
 - **jeu de test** — enseignée : [ch. 8, 8.3 · Le jeu de test][s147] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s39] · exercices : 1.E2, 1.Q6, 8.1, 8.3–4, 8.7, 8.Q5–Q6, B9.7, B11.17 (+ 43) · réutilisée : ch. 3
-- **jeu de tests adverses** (*red teaming, adversarial test set*) — enseignée : [ch. B11, Un jeu de tests adverses, rejoué comme du code][s750] · exercices : B11.17
+- **jeu de tests adverses** (*red teaming, adversarial test set*) — enseignée : [ch. B11, Un jeu de tests adverses, rejoué comme du code][s756] · exercices : B11.17
 - **jeu de validation** (*validation set*) — enseignée : [ch. 8, 8.4 · Le jeu de validation][s171] ; [ch. 1, 1.2.3 · Généraliser : le jeu de test][s39] · exercices : 3.29, 8.1–2, 8.6, 8.17–18, 8.Q7–Q9, 9.9 (+ 8) · réutilisée : ch. 13, 14
 - job → voir [workflow, job, étape, action](#w)
 - *join* → voir [jointure](#j)
 - *joint probability* → voir [probabilité jointe](#p)
 - **jointure** (*join, merge*) — enseignée : [ch. 12, 12.12 · Assembler les données avec pandas et SQL][s334] · exercices : 12.14–15, B10.2, B10.4, B10.6, B10.11–12, B10.15, B10.E1, B10.Q4 (+ 2) · approfondie : ch. B10
-- **jointure à gauche, anti-jointure** (*left join, anti-join*) — enseignée : [ch. B10, 210.3 · Combiner : jointures (INNER, LEFT, anti-jointure),…][s726] · exercices : 12.14, B10.Q4, B10.R3
-- **jointure qui regarde l'avenir** (*future-looking join, temporal leakage*) — enseignée : [ch. B10, La jointure qui regarde l'avenir][s730] · exercices : B10.4, B10.6
-- **jointures et CTE** — enseignée : [ch. B10, 210.3 · Combiner : jointures (INNER, LEFT, anti-jointure),…][s726] · exercices : B10.2, B10.11–12, B10.E1, B10.Q3–Q4
+- **jointure à gauche, anti-jointure** (*left join, anti-join*) — enseignée : [ch. B10, 210.3 · Combiner : jointures (INNER, LEFT, anti-jointure),…][s732] · exercices : 12.14, B10.Q4, B10.R3
+- **jointure qui regarde l'avenir** (*future-looking join, temporal leakage*) — enseignée : [ch. B10, La jointure qui regarde l'avenir][s736] · exercices : B10.4, B10.6
+- **jointures et CTE** — enseignée : [ch. B10, 210.3 · Combiner : jointures (INNER, LEFT, anti-jointure),…][s732] · exercices : B10.2, B10.11–12, B10.E1, B10.Q3–Q4
 - joueur nul → voir [efficacité, symétrie, joueur nul, additivité](#e)
 - **journal d'expériences** (*experiment log, experiment tracking*) — enseignée : [ch. 24, 24.2.7 · Observations][s460] · exercices : 11.25, 24.9, 24.15, B7.14, B7.R1, PF.5 · réutilisée : ch. B7
 - *journalisation* → voir [logging](#l)
 - *JSON Lines* → voir [JSONL](#j)
 - **json, pickle** — enseignée : [ch. 0A, 100.6.4 · Sérialiser : `json` et `pickle`][s91] · exercices : 0A.39, 11.25, 15.30, 23.22, 24.15, 26.34, B1.5, B1.27, B2.30, B4.15 (+ 28) · réutilisée : ch. 11, 23, B4, B7
 - **JSONL** (*JSON Lines*) — enseignée : [ch. B7, 207.5 · Suivi d'expériences : runs, métriques, artefacts, comparaison][s461] · exercices : 24.15, B7.14, B7.R1, PF.4–5, PF.7–8, PF.11
-- **juge automatique** — enseignée : [ch. B11, 211.2 · Le juge automatique : protocole, biais de position, de…][s749] · exercices : B11.12, B11.Q1–Q2
+- **juge automatique** — enseignée : [ch. B11, 211.2 · Le juge automatique : protocole, biais de position, de…][s755] · exercices : B11.12, B11.Q1–Q2
 - **juge LLM** (*LLM-as-a-judge*) — enseignée : [ch. B4, Le juge LLM][s608] · exercices : B4.Q8
 
 ## K
@@ -1620,7 +1624,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *k-moyennes* → voir [k-means](#k)
 - *k-nearest neighbors* → voir [k plus proches voisins (kNN)](#k)
 - Kaiming → voir [initialisation LeCun, Glorot (Xavier), He (Kaiming)](#i)
-- **kappa de Cohen, kappa quadratique** (*Cohen's kappa, quadratic weighted kappa*) — enseignée : [ch. B11, L'accord avec des humains : le kappa][s746] · exercices : B11.2
+- **kappa de Cohen, kappa quadratique** (*Cohen's kappa, quadratic weighted kappa*) — enseignée : [ch. B11, L'accord avec des humains : le kappa][s752] · exercices : B11.2
 - kappa quadratique → voir [kappa de Cohen, kappa quadratique](#k)
 - *keep-alive* → voir [connexion persistante](#c)
 - *kernel* → voir [noyau](#n), [noyau (d'un SVM)](#n), [noyau (d'une convolution)](#n), [noyau (d'une opération)](#n)
@@ -1634,7 +1638,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **KL approchée** (*approximate KL*) — enseignée : [ch. B8, Les journaux de PPO][s704] · exercices : B8.21–22
 - *KL divergence* → voir [divergence KL, divergence de Kullback-Leibler](#d)
 - *KL penalty* → voir [pénalité KL](#p)
-- **kNN** — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s264] ; [checkpoint 3, 4. Quel classifieur quand ?][s774] · exercices : 13.1, 13.9, 13.13–15, 13.34, 13.E1, 13.Q3–Q4, CP3.4 (+ 15)
+- **kNN** — enseignée : [ch. 13, 13.3 · Les k plus proches voisins][s264] ; [checkpoint 3, 4. Quel classifieur quand ?][s780] · exercices : 13.1, 13.9, 13.13–15, 13.34, 13.E1, 13.Q3–Q4, CP3.4 (+ 15)
 - *knowledge distillation* → voir [distillation](#d)
 - *Kolmogorov-Smirnov test* → voir [test de Kolmogorov-Smirnov](#t)
 - *Kraft inequality* → voir [inégalité de Kraft](#i)
@@ -1652,7 +1656,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **label** (*étiquette*) — enseignée : [ch. 0A, 100.9.2 · Sélectionner : colonnes, `loc`, `iloc`, filtres][s5] · exercices : 0A.65, 1.9, 1.21, 1.Q3, 1.Q9, 7.17, 7.31, 7.E3, 7.Q1, 23.Q9 (+ 7)
 - *label dropout* → voir [abandon du label (guidance sans classifieur)](#a)
 - **label smoothing** (*lissage des étiquettes*) — enseignée : [ch. 6, 6.10 · Bits, nats, log loss et perplexité][s114] ; [ch. 9, Pénalité sur les poids, dropout, batchnorm][s25] · exercices : 24.31, B3.11
-- **lambda, fonctions en argument, Callable** — enseignée : [ch. 0A, 100.5.3 · Fonctions comme valeurs : `lambda`, `key=`, `Callable`][s754] · exercices : 0A.41, 0A.43, 0A.Q7, 0B.41, 0B.47, 0B.R3, 6.21, 9.3, 9.6, 19.6 (+ 22) · réutilisée : ch. 0B, 23
+- **lambda, fonctions en argument, Callable** — enseignée : [ch. 0A, 100.5.3 · Fonctions comme valeurs : `lambda`, `key=`, `Callable`][s760] · exercices : 0A.41, 0A.43, 0A.Q7, 0B.41, 0B.47, 0B.R3, 6.21, 9.3, 9.6, 19.6 (+ 22) · réutilisée : ch. 0B, 23
 - *Laplace prior* → voir [prior de Laplace](#p)
 - *Laplace smoothing* → voir [lissage de Laplace](#l)
 - *largest remainder method* → voir [règle du plus fort reste](#r)
@@ -1682,7 +1686,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *learning-rate schedule* → voir [planning (de learning rate)](#p)
 - *least squares* → voir [moindres carrés](#m)
 - **leave-one-out** (*validation croisée par exclusion d'un exemple, LOOCV*) — enseignée : [ch. 8, 8.5.1 · La validation croisée à k folds][s275] · exercices : 8.Q10, 15.R3
-- **lecture de dépréciations** — enseignée : [ch. 15, 15.3 · Conventions : importer, lire la documentation, suivre les…][s783]
+- **lecture de dépréciations** — enseignée : [ch. 15, 15.3 · Conventions : importer, lire la documentation, suivre les…][s789]
 - *LeCun* → voir [initialisation LeCun, Glorot (Xavier), He (Kaiming)](#i)
 - *left join* → voir [jointure à gauche, anti-jointure](#j)
 - *length bias* → voir [biais de longueur (d'un modèle de récompense)](#b)
@@ -1741,7 +1745,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **logarithme népérien** (*natural logarithm*) — enseignée : [ch. 0B, 101.2.4 · Logarithmes : ln, log₂, log₁₀, changement de base][s44] · exercices : 0B.16, 9.R2, 13.6, 18.12, 18.14 · réutilisée : ch. 11
 - **logger, handler** — enseignée : [ch. B7, Le logging plutôt que print][s682] · exercices : B7.10
 - **logging** (*journalisation*) — enseignée : [ch. B7, 207.2 · Scripts et ligne de commande : argparse, point d'entrée,…][s679] · exercices : B7.9–10, B7.Q3
-- **logique à trois valeurs** (*three-valued logic*) — enseignée : [ch. B10, Les NULL][s728] · exercices : B10.Q3
+- **logique à trois valeurs** (*three-valued logic*) — enseignée : [ch. B10, Les NULL][s734] · exercices : B10.Q3
 - *logistic function* → voir [sigmoïde](#s)
 - *logistic loss* → voir [log loss](#l)
 - *logistic regression* → voir [régression logistique](#r)
@@ -1760,7 +1764,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **loi normale, gaussienne** (*normal distribution, Gaussian distribution*) — enseignée : [ch. 2, 2.3.2 · La loi normale][s186] · exercices : 2.3, 2.17, 2.20, 2.Q1, 2.Q5, 5.R2, 7.15, 7.30, 7.Q11, 8.25 (+ 13) · réutilisée : ch. 5, 7, 9, 12, 13, 17, 25, B5, B9
 - **loi uniforme** (*uniform distribution*) — enseignée : [ch. 2, 2.3.1 · La loi uniforme][s185] · exercices : 2.Q4, 3.12, 6.8, 16.15, 16.Q9, CP6.1 · réutilisée : ch. 3
 - **lois d'échelle** (*scaling laws*) — enseignée : [ch. B3, 203.10 · Coût et passage à l'échelle : complexité quadratique,…][s427]
-- **lois usuelles** — enseignée : [ch. 2, 2.3 · Quelques lois usuelles][s769] · exercices : 2.5, 2.17
+- **lois usuelles** — enseignée : [ch. 2, 2.3 · Quelques lois usuelles][s775] · exercices : 2.5, 2.17
 - *long short-term memory* → voir [LSTM](#l)
 - *long-term dependency* → voir [dépendance à long terme](#d)
 - *LOOCV* → voir [leave-one-out](#l)
@@ -1778,7 +1782,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **loss quantile** (*pinball loss, quantile loss*) — enseignée : [ch. 9][s293]
 - *loss scaling* → voir [mise à l'échelle de la loss](#m)
 - **loss simplifiée** (*simplified objective, $L_\text{simple}$*) — enseignée : [ch. B5, La loss simplifiée][s633] · exercices : B5.19, B5.23
-- **losses de contenu, de style et de variation totale** — enseignée : [ch. 28, Feuille de route][s813] · exercices : 28.4
+- **losses de contenu, de style et de variation totale** — enseignée : [ch. 28, Feuille de route][s819] · exercices : 28.4
 - **losses et leurs gradients (MSE, BCE sur logits, cross-entropy softmax)** — enseignée : [ch. 18, 18.13 · Les losses calculées sur les logits][s376]
 - *lossless compression* → voir [compression sans perte](#c), [compression avec ou sans perte](#c)
 - *lossy* → voir [compression avec ou sans perte](#c)
@@ -1786,7 +1790,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **LP-FT** (*linear probing then fine-tuning*) — enseignée : [ch. B1, Pourquoi un learning rate beaucoup plus petit][s527] · exercices : B1.Q6
 - **LSTM** (*long short-term memory*) — enseignée : [ch. 22, 22.7 · LSTM et GRU][s439] · exercices : 22.3–4, 22.7, 22.18–19, 22.23, 22.25, 22.E1, 22.E3, 22.Q9 (+ 28) · approfondie : ch. 24 · réutilisée : ch. 24, 28, B3
 - **LSTM et GRU (ordre des portes PyTorch)** — enseignée : [ch. 22, 22.7 · LSTM et GRU][s439] · exercices : 22.11, 22.19, 22.E2, 22.Q7
-- **LSTM pour séries (fenêtres, scaler, RMSE)** — enseignée : [ch. 24, 24.5.1 · Générer des séries][s805]
+- **LSTM pour séries (fenêtres, scaler, RMSE)** — enseignée : [ch. 24, 24.5.1 · Générer des séries][s811]
 - **LSUV** (*layer-sequential unit-variance*) — enseignée : [ch. 16, 16.5 · Diagnostiquer l'évanouissement et l'explosion des activations][s366]
 
 ## M
@@ -1829,7 +1833,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **masques causal et de padding** — enseignée : [ch. B3, 203.3 · Masques : causal, padding ; auto-attention et attention…][s577] · exercices : B3.2, B3.11–12, B3.17–18, B3.29, B3.Q4–Q5
 - **masques d'actions** — enseignée : [ch. 26][s64] · exercices : 26.20–21
 - **masqueur (shap)** (*masker*) — enseignée : [ch. B6, Un exemple à deux features][s656]
-- **matplotlib : plot, scatter, hist, subplots, imshow, légendes ; wb.plot.show_images** — enseignée : [ch. 0A, 100.10.1 · `plot`, `scatter`, `hist` ; titres, axes et légendes][s759] · exercices : 0A.36, 0A.60, 0A.67, 0A.Q12 · réutilisée : ch. 0B, 1
+- **matplotlib : plot, scatter, hist, subplots, imshow, légendes ; wb.plot.show_images** — enseignée : [ch. 0A, 100.10.1 · `plot`, `scatter`, `hist` ; titres, axes et légendes][s765] · exercices : 0A.36, 0A.60, 0A.67, 0A.Q12 · réutilisée : ch. 0B, 1
 - matrice → voir [matrice de co-occurrences](#m), [matrice de confusion](#m), [matrice de corrélation](#m), [matrice de covariance, de corrélation](#m), [matrice de Gram](#m), [matrice hessienne](#m), [matrice identité](#m), [matrices : forme, transposée, produit matrice-vecteur, produit matriciel, vérification des formes](#m)
 - **matrice de co-occurrences** (*co-occurrence matrix*) — enseignée : [ch. B2, La matrice de co-occurrences][s558] · exercices : B2.6, B2.22
 - **matrice de confusion** (*confusion matrix*) — enseignée : [ch. 3, 3.7.2 · La matrice de confusion][s65] · exercices : 3.2, 3.15, 3.17, 3.Q7, CP1.6, 10.R3, CP2.13, 21.23, 23.20, B6.R3 (+ 12) · réutilisée : ch. 4, 7, 8, 10, 13, 20, 21, 23, B6, B9
@@ -1838,7 +1842,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **matrice de Gram** (*Gram matrix*) — enseignée : [ch. 28, 28.4.1 · Le style dans une matrice][s510] · exercices : 28.1–3, 28.8, 28.18, 28.25, 28.E2, 28.Q7, 28.R2, CP6.1
 - **matrice hessienne** (*Hessian matrix*) — enseignée : [ch. 5, Les points où le gradient s'annule][s236] · exercices : 5.24
 - **matrice identité** (*identity matrix*) — enseignée : [ch. 0B, 101.4.4 · Identité et idée de l'inverse][s123] · exercices : 0B.21, 0B.42, 0B.46, 0B.Q9
-- **matrices : forme, transposée, produit matrice-vecteur, produit matriciel, vérification des formes** — enseignée : [ch. 0B, 101.4.2 · Produit matrice-vecteur][s764] · exercices : 0B.9, 0B.20, 0B.30, 0B.42–45, 0B.54, 16.R3, 17.8 (+ 19) · réutilisée : ch. 9, 12, 16, 18, 28, B3
+- **matrices : forme, transposée, produit matrice-vecteur, produit matriciel, vérification des formes** — enseignée : [ch. 0B, 101.4.2 · Produit matrice-vecteur][s770] · exercices : 0B.9, 0B.20, 0B.30, 0B.42–45, 0B.54, 16.R3, 17.8 (+ 19) · réutilisée : ch. 9, 12, 16, 18, 28, B3
 - *matrix multiplication* → voir [produit matriciel](#p)
 - *Matthews correlation coefficient* → voir [MCC](#m)
 - **max et average pooling** — enseignée : [ch. 21, 21.4.2 · Le stride pour construire une hiérarchie][s421]
@@ -1893,8 +1897,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **méthode du coude** (*elbow method*) — enseignée : [ch. 7, Combien de clusters ?][s266]
 - **méthode hypothético-déductive** (*hypothetico-deductive method*) — enseignée : [ch. 11, 11.3 · Déduction et induction][s313]
 - méthode spécifique → voir [méthode agnostique, méthode spécifique](#m)
-- **méthodes spéciales : __repr__, __len__, __getitem__, __call__, surcharge d'opérateurs (__add__, __radd__, __mul__, __eq__)** — enseignée : [ch. 0A, 100.7.2 · Méthodes spéciales : `__repr__`, `__len__`,…][s756] · exercices : 18.26 · réutilisée : ch. 18
-- **métriques de génération** — enseignée : [ch. B11, Ce que ces métriques ne voient pas][s841]
+- **méthodes spéciales : __repr__, __len__, __getitem__, __call__, surcharge d'opérateurs (__add__, __radd__, __mul__, __eq__)** — enseignée : [ch. 0A, 100.7.2 · Méthodes spéciales : `__repr__`, `__len__`,…][s762] · exercices : 18.26 · réutilisée : ch. 18
+- **métrique de garde** (*guardrail metric*) — enseignée : [ch. B9, La métrique de garde][s726] · exercices : B9.Q7
+- **métriques de génération** — enseignée : [ch. B11, Ce que ces métriques ne voient pas][s846]
 - MHA → voir [attention multi-têtes (MHA)](#a)
 - micro → voir [moyenne macro, micro, pondérée](#m)
 - **micro-autograd** — enseignée : [ch. 18, 18.15 · Un micro-autograd][s379] · exercices : 18.26–28, 21.R2
@@ -1906,7 +1911,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - mineur illicite → voir [majeur illicite, mineur illicite](#m)
 - **mini-batch** (*mini-lot*) — enseignée : [ch. 0A, 100.8.7 · Aléatoire reproductible et mini-batches][s7] ; [ch. 19, 19.4.3 · La descente par mini-batches][s8] · exercices : 0A.5, 0A.66, 16.3, 18.Q11, 19.25, 19.E5, 19.Q8, 20.4, 20.19, 27.Q7 (+ 9) · approfondie : ch. 18 · réutilisée : ch. 18
 - *mini-batch gradient descent* → voir [descente par mini-batches](#d)
-- **mini-batches** — enseignée : [ch. 18, 18.12.5 · Les mini-batches][s789] · évoquée : [ch. 27, 27.5 · Un GAN en action][s790] · exercices : 0A.5, 0A.24, 0A.66, 2.21, 2.Q9, 18.11, 18.29, 18.Q11, 20.19, 27.Q7 (+ 64) · approfondie : ch. 0A
+- **mini-batches** — enseignée : [ch. 18, 18.12.5 · Les mini-batches][s795] · évoquée : [ch. 27, 27.5 · Un GAN en action][s796] · exercices : 0A.5, 0A.24, 0A.66, 2.21, 2.Q9, 18.11, 18.29, 18.Q11, 20.19, 27.Q7 (+ 64) · approfondie : ch. 0A
 - **mini-batches : iterate_minibatches, drop_last** — enseignée : [ch. 0A, 100.8.7 · Aléatoire reproductible et mini-batches][s7]
 - **mini-GPT PyTorch from scratch** — enseignée : [ch. B3, 203.8 · Mini-GPT from scratch : données, entraînement, loss,…][s254] · exercices : B3.10, B3.19–22, B3.26, B3.29–30, B3.Q10, B3.R1
 - *minibatch discrimination* → voir [discrimination par mini-batch](#d)
@@ -1970,7 +1975,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **modèle dérivé** (*derived model*) — enseignée : [ch. B1, Publier un modèle dérivé][s542] · exercices : B1.9, B1.27, B4.Q2
 - **modèle instruct** (*instruct model*) — enseignée : [ch. B4, Trois étapes, trois sortes de modèles][s596] · exercices : B4.14, B4.31, B4.Q1
 - **modèle pré-entraîné** (*pretrained model*) — enseignée : [ch. 23, 23.9.4 · Utiliser un modèle pré-entraîné][s452] ; [ch. B1, 201.2 · Trouver et charger un modèle pré-entraîné : torchvision,…][s453] · exercices : 23.10, 23.24, 29.Q1, B1.9, B1.E1, B1.E5, B1.Q1, B1.Q3, B1.Q8–Q9 (+ 2) · approfondie : ch. 20 · réutilisée : ch. B2
-- **modèle pré-entraîné torchvision** — enseignée : [ch. 20, 20.6 · Quelques exemples][s795] ; [ch. 23, 23.9.4 · Utiliser un modèle pré-entraîné][s452] · exercices : 23.24 · réutilisée : ch. B1
+- **modèle pré-entraîné torchvision** — enseignée : [ch. 20, 20.6 · Quelques exemples][s801] ; [ch. 23, 23.9.4 · Utiliser un modèle pré-entraîné][s452] · exercices : 23.24 · réutilisée : ch. B1
 - **modèle unigramme, bigramme, trigramme** (*unigram, bigram, trigram model*) — enseignée : [ch. 6, 6.11 · Le contexte réduit la surprise][s165] · exercices : 6.26
 - **modèle vision-langage (VLM)** (*vision-language model*) — enseignée : [ch. B4, Les modèles du chapitre][s622]
 - **modèles de fondation (DINOv2, CLIP)** — enseignée : [ch. B1, 201.8 · Modèles de fondation : auto-supervisé (DINOv2),…][s168] · exercices : B1.25
@@ -2076,7 +2081,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **nn.Embedding** — enseignée : [ch. B2, 202.7 · Embeddings : de one-hot à `nn.Embedding`, entraînement et…][s22] · exercices : CP5.8, CP5.11, 27.25, B2.5, B2.25, B2.Q9, B3.19, B5.21 · réutilisée : ch. 24, B3
 - **`nn.Module`** (*module*) — enseignée : [ch. 20, 20.9 · PyTorch en pratique][s3] · exercices : 20.15, 20.18, 20.20, 20.30–31, 21.32, 24.Q5, 25.30, B2.25, B3.18 (+ 8) · réutilisée : ch. 21, 22, 23, 25
 - **nn.RNN, nn.LSTM, nn.GRU** — enseignée : [ch. 22, 22.5 · Organiser les entrées][s429] · exercices : 20.20, 22.3, 22.15, 22.19
-- **nn.Sequential, nn.Flatten, nn.Linear** — enseignée : [ch. 23, 23.6.2 · Créer le modèle][s798] · exercices : 16.17, 20.21, 20.Q4, 21.22, 21.28, 23.16, 23.Q3, 24.16, 24.20, 24.28 (+ 11)
+- **nn.Sequential, nn.Flatten, nn.Linear** — enseignée : [ch. 23, 23.6.2 · Créer le modèle][s804] · exercices : 16.17, 20.21, 20.Q4, 21.22, 21.28, 23.16, 23.Q3, 24.16, 24.20, 24.28 (+ 11)
 - **No Free Lunch** — enseignée : [ch. 11, 11.2.3 · L'optimisation][s311] · exercices : 11.12, 11.26, 11.E3, 11.Q5, 19.26, 19.Q12 · réutilisée : ch. 19
 - *no free lunch theorem* → voir [théorème No Free Lunch](#t)
 - nœud interne → voir [racine, feuille, nœud interne](#r)
@@ -2096,7 +2101,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *normal distribution* → voir [loi normale, gaussienne](#l)
 - *normal equations* → voir [équations normales](#e)
 - normalisation → voir [normalisation de texte](#n), [normalisation et découpage stratifié](#n), [normalisation min-max](#n)
-- **normalisation de texte** — enseignée : [ch. B2, Le même texte, un autre prix selon la langue][s816]
+- **normalisation de texte** — enseignée : [ch. B2, Le même texte, un autre prix selon la langue][s822]
 - **normalisation et découpage stratifié** — enseignée : [ch. 23][s456]
 - **normalisation min-max** (*min-max scaling*) — enseignée : [ch. 12, 12.5.1 · La normalisation min-max][s324] · exercices : 0A.30, 0A.42, 12.2, 12.6, 12.17, 12.E2, 12.Q5, 15.3
 - **normaliser (une distribution)** (*normalize*) — enseignée : [ch. 12, 12.5 · Normaliser et standardiser][s181] ; [ch. 2][s182] · exercices : 4.7, 12.Q5, 14.24, 20.22, 28.2, 28.16, 29.R1, B1.2, B1.5, B1.Q4 (+ 2) · réutilisée : ch. 4, 13
@@ -2124,7 +2129,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *numerical data* → voir [donnée numérique (quantitative)](#d)
 - **NumPy : arrays, dtype, shape, indexation, masques, vues/copies** — enseignée : [ch. 0A, 100.8.2 · Indexation, tranches, masques booléens ; vues et copies][s97] · exercices : 0A.7, 0A.28–29, 0A.56, 0A.65, 0A.Q10 · réutilisée : ch. 0B
 - **NumPy : calcul vectorisé, broadcasting, réductions par axe, tri, argmax, unique** — enseignée : [ch. 0A, 100.8.4 · Broadcasting][s94] · exercices : 0A.49, 0A.51, 2.R2, 7.13, 7.27 · réutilisée : ch. 2, 7
-- **NumPy : reshape, transpose, empilement** — enseignée : [ch. 0A, 100.8.6 · `reshape`, transposition, empilement][s757] · exercices : 0A.7, 0A.53, 0A.Q11 · réutilisée : ch. 1
+- **NumPy : reshape, transpose, empilement** — enseignée : [ch. 0A, 100.8.6 · `reshape`, transposition, empilement][s763] · exercices : 0A.7, 0A.53, 0A.Q11 · réutilisée : ch. 1
 
 ## O
 
@@ -2172,6 +2177,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *optimization* → voir [optimisation](#o)
 - *optimizer* → voir [optimiseur](#o)
 - *optimizer state* → voir [tampon (d'un optimiseur)](#t)
+- *optional stopping* → voir [arrêt prématuré (d'un A/B test)](#a)
 - **oracle** — enseignée : [ch. 0A, 100.11.5 · mylearn : stubs, référence et tests fondés sur un oracle][s107] · exercices : 0A.63–66, 0B.38–39, 0B.42–43, 2.13, 2.15 (+ 57)
 - *order of magnitude* → voir [ordre de grandeur](#o)
 - *ordinal data* → voir [donnée ordinale](#d)
@@ -2203,6 +2209,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 
 ## P
 
+- **p-hacking** — enseignée : [ch. B9, 209.6 · Les pièges : le jeu qui a servi à choisir, le meilleur de…][s729] · exercices : B9.Q8
 - **p-valeur** (*p-value*) — enseignée : [ch. 8, 8.6 · Utiliser les résultats du test][s279] · exercices : 8.26, 8.E2, B7.22, B7.Q11, B9.3, B9.8, B9.16, B9.18, B9.Q5, B9.R1 (+ 4) · réutilisée : ch. B9
 - *p-value* → voir [p-valeur](#p)
 - **p50, p95, p99** — enseignée : [ch. B7, Latence, percentiles et débit][s537] ; [ch. B11, 211.6 · Servir : latence p50/p95, débit, coût par requête, KV…][s540] · exercices : B7.3, B7.20, B7.25, B7.Q9, B11.4, B11.18, B11.22, PF.11 · réutilisée : ch. B11
@@ -2263,6 +2270,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *peak signal-to-noise ratio* → voir [PSNR](#p)
 - *peaking phenomenon* → voir [phénomène de Hughes](#p)
 - *Pearson correlation coefficient* → voir [corrélation (de Pearson)](#c)
+- *peeking* → voir [arrêt prématuré (d'un A/B test)](#a)
 - **PEFT** (*parameter-efficient fine-tuning*) — enseignée : [ch. B4, 204.8 · Fine-tuning : complet ou PEFT ; LoRA (rang, alpha, modules…][s615] · exercices : B4.25–28
 - pénalité → voir [pénalité de gradient (WGAN-GP)](#p), [pénalité KL](#p), [pénalité L2 et weight decay](#p)
 - **pénalité de gradient (WGAN-GP)** (*gradient penalty*) — enseignée : [ch. 27, 27.7 · Les difficultés][s504] · exercices : 27.Q10
@@ -2270,8 +2278,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **pénalité L2 et weight decay** — enseignée : [ch. 20, 20.10 · Régulariser un réseau][s405] · exercices : B1.6
 - **pente centrée** (*central difference*) — enseignée : [ch. 0B, 101.5.1 · Taux d'accroissement, tangente, dérivée][s124] · exercices : 0B.47–48, 0B.51, 5.11, 5.Q9
 - **pente dans une direction, dérivée directionnelle** (*directional derivative*) — enseignée : [ch. 5, 5.4 · Le gradient][s129] · exercices : 5.2, 5.17
-- **percentile, quantile, quartile** — enseignée : [ch. 2, Mesurer la dispersion de données : variance, écart-type, ddof][s189] · exercices : 2.13, 2.15, 2.22, 2.24, 3.29, CP1.5, 8.26, 12.19, B7.3, B7.19 (+ 7) · réutilisée : ch. B7
-- **percentiles** — enseignée : [ch. 2, Mesurer la dispersion de données : variance, écart-type, ddof][s189] ; [ch. B7, Latence, percentiles et débit][s537] · exercices : 2.15, 2.22, 3.29, CP1.5, 8.26, B7.3, B7.19, B11.18 · réutilisée : ch. B7
+- **percentile, quantile, quartile** — enseignée : [ch. 2, Mesurer la dispersion de données : variance, écart-type, ddof][s189] · exercices : 2.13, 2.15, 2.22, 2.24, 3.29, CP1.5, 8.26, 12.19, B7.3, B7.19 (+ 8) · réutilisée : ch. B7
+- **percentiles** — enseignée : [ch. 2, Mesurer la dispersion de données : variance, écart-type, ddof][s189] ; [ch. B7, Latence, percentiles et débit][s537] · exercices : 2.15, 2.22, 3.29, CP1.5, 8.26, B7.3, B7.19, B9.25, B11.18 · réutilisée : ch. B7
 - **perceptron** — enseignée : [ch. 10, 10.3.1 · Le perceptron][s260] · exercices : 10.1, 10.4, 10.6–7, 10.11, 10.13, 10.17–18, 10.Q6, 10.Q8 (+ 33) · réutilisée : ch. 11, 13, 16, 17
 - *perceptron convergence theorem* → voir [théorème de convergence du perceptron](#t)
 - *perceptron cycling theorem* → voir [théorème du cycle du perceptron](#t)
@@ -2372,7 +2380,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *posterior collapse* → voir [effondrement du posterior](#e)
 - **posterior gaussien** — enseignée : [ch. B5, Le posterior : un pas en arrière quand on connaît $\mathbf{x}_0$][s631]
 - PPMI → voir [PMI, PPMI](#p)
-- **PPMI + SVD** — enseignée : [ch. B2, Les plus proches voisins][s817] · exercices : B2.24
+- **PPMI + SVD** — enseignée : [ch. B2, Les plus proches voisins][s823] · exercices : B2.24
 - PPO → voir [objectif clippé, PPO](#o)
 - *PR baseline* → voir [ligne de base d'une courbe precision-recall](#l)
 - *pre-activation* → voir [somme pondérée, pré-activation](#s)
@@ -2395,7 +2403,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **précision mixte et torch.compile** — enseignée : [ch. 24, 24.7 · Précision mixte et compilation][s467] · exercices : 24.29
 - *précision moyenne* → voir [average precision (AP)](#a)
 - *precision-recall curve* → voir [courbe precision-recall](#c)
-- **predict_proba** — enseignée : [ch. 15, 15.4.4 · decision_function et predict_proba][s778] · exercices : 1.19, 3.Q1, 15.2, 15.10, 15.21, 15.25–26, 15.E4, 15.Q5, CP3.10 (+ 21)
+- **predict_proba** — enseignée : [ch. 15, 15.4.4 · decision_function et predict_proba][s784] · exercices : 1.19, 3.Q1, 15.2, 15.10, 15.21, 15.25–26, 15.E4, 15.Q5, CP3.10 (+ 21)
 - *predicted value* → voir [valeur prédite](#v)
 - **prédicteur** (*predictor*) — enseignée : [ch. 15, 15.4 · Les estimateurs][s262] · exercices : 9.4, 9.11, 15.8, PF.5
 - *prediction* → voir [prédiction (principe inductif)](#p)
@@ -2459,7 +2467,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *prompt ensembling* → voir [ensemble de prompts](#e)
 - *prompt injection* → voir [injection de prompt](#i)
 - *prompt template* → voir [gabarit (de prompt)](#g)
-- **prompting et sortie structurée** — enseignée : [ch. B4, 204.4 · Prompting : zéro-shot, few-shot, instructions, sortie…][s822] · exercices : B4.15–16, B4.31, B4.E1, B4.Q6
+- **prompting et sortie structurée** — enseignée : [ch. B4, 204.4 · Prompting : zéro-shot, few-shot, instructions, sortie…][s828] · exercices : B4.15–16, B4.31, B4.E1, B4.Q6
 - *property-based test* → voir [test de propriété](#t)
 - *property-based testing* → voir [test de propriétés](#t)
 - *prosecutor's fallacy* → voir [erreur du procureur](#e)
@@ -2480,8 +2488,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **PSNR** (*peak signal-to-noise ratio*) — enseignée : [ch. 25, 25.8 · Débruiter][s477] · exercices : 25.25–27, 25.39
 - *public domain* → voir [domaine public](#d)
 - **puce neuromorphique** (*neuromorphic chip*) — enseignée : [ch. 10, 10.2 · Les vrais neurones][s53]
+- **puissance (d'un test)** (*statistical power*) — enseignée : [ch. 0B, 101.1.1 · Puissances, racines, notation scientifique, ordres de…][s108] ; [ch. B9, 209.4 · Puissance : combien d'exemples pour voir un écart donné][s725] · exercices : 0B.1, 0B.30, 0B.33–34, 0B.Q1, 11.Q2, B9.5, B9.20–21, B9.Q7 (+ 17) · réutilisée : ch. 11
 - **puissance de représentation** (*representational power*) — enseignée : [ch. 11, 11.2.1 · La représentation][s309] · exercices : 11.Q2
-- **puissance et taille d'échantillon** — enseignée : [ch. B9, Rééchantillonner les exemples du test][s835]
+- **puissance et taille d'échantillon** — enseignée : [ch. B9, Rééchantillonner les exemples du test][s841]
 - **puissances, racines, notation scientifique, ordres de grandeur** — enseignée : [ch. 0B, 101.1.1 · Puissances, racines, notation scientifique, ordres de…][s108] · exercices : 0B.1, 0B.30, 0B.33–34, 0B.Q1, 2.11, 5.9, 6.10, 7.4, 9.15 (+ 34) · réutilisée : ch. 11
 - **pull request** (*demande de fusion*) — enseignée : [ch. 0A, 100.11.2 · git : branches (aperçu)][s105] · exercices : 0A.E5
 - *punishment* → voir [renforcement, punition](#r)
@@ -2489,7 +2498,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **pureté (d'un clustering)** (*purity*) — enseignée : [ch. 7, Combien de clusters ?][s266] · évoquée : [ch. 13][s267] · exercices : 1.21, 7.17, 7.31
 - *purity* → voir [pureté (d'un clustering)](#p)
 - pydantic → voir [FastAPI, uvicorn, pydantic](#f)
-- **pytest : assert, approx, raises, parametrize ; doctest** — enseignée : [ch. 0A, 100.11.4 · doctest : des exemples exécutables dans les docstrings][s760] · exercices : 0A.61, 0A.Q12
+- **pytest : assert, approx, raises, parametrize ; doctest** — enseignée : [ch. 0A, 100.11.4 · doctest : des exemples exécutables dans les docstrings][s766] · exercices : 0A.61, 0A.Q12
 
 ## Q
 
@@ -2520,7 +2529,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **racine, feuille, nœud interne** (*root, leaf, internal node*) — enseignée : [ch. 13, Feuille de route][s337] · exercices : 0B.1, 0B.6, 0B.Q1, 13.19–20, 13.23–25, 13.Q7, B5.22 (+ 32) · approfondie : ch. 0B · réutilisée : ch. 2, 27
 - **racinisation** (*stemming*) — enseignée : [ch. B4, De TF-IDF à BM25][s371]
 - **RAG** (*retrieval-augmented generation, génération augmentée par recherche*) — enseignée : [ch. B4, 204.7 · RAG : récupérer, augmenter le prompt, générer, citer ;…][s175] · évoquée : [ch. 1, Panorama 2026 : où en est l'IA ?][s21] · exercices : B4.7–8, B4.21–23, B4.30, B4.E2, B4.E4, B4.Q10, B11.Q4 (+ 15) · approfondie : ch. B11 · réutilisée : ch. B11
-- **RAG avec citations** — enseignée : [ch. B4, RAG ou fine-tuning ?][s824]
+- **RAG avec citations** — enseignée : [ch. B4, RAG ou fine-tuning ?][s830]
 - raison → voir [suite géométrique, raison](#s)
 - *raisonnement pas à pas* → voir [chain-of-thought](#c)
 - *random features* → voir [features aléatoires](#f)
@@ -2537,7 +2546,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *rank-stabilized LoRA* → voir [rsLoRA](#r)
 - *rappel aux k premiers* → voir [recall@k](#r)
 - rapport → voir [rapport de résultats avec intervalles](#r), [rapport de vraisemblance](#r), [rapport signal sur bruit (SNR)](#r)
-- **rapport de résultats avec intervalles** — enseignée : [ch. B9, 209.7 · Rapporter un résultat : tableau avec intervalles, graines,…][s838]
+- **rapport de résultats avec intervalles** — enseignée : [ch. B9, 209.7 · Rapporter un résultat : tableau avec intervalles, graines,…][s843]
 - **rapport de vraisemblance** (*likelihood ratio*) — enseignée : [ch. 4, 4.4.2 · Retrouver la règle et nommer ses termes][s225]
 - **rapport signal sur bruit (SNR)** (*signal-to-noise ratio*) — enseignée : [ch. B5, Le rapport signal sur bruit][s630] · exercices : 19.12, B5.3, B5.13, B5.15, B5.Q3
 - *ratio* → voir [suite géométrique, raison](#s)
@@ -2588,14 +2597,14 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **règle d'apprentissage du perceptron** (*perceptron learning rule*) — enseignée : [ch. 10, 10.3.1 · Le perceptron][s260] · exercices : 10.6, 17.R3
 - règle d'arrêt → voir [test séquentiel, règle d'arrêt](#t)
 - **règle d'or (de la préparation)** — enseignée : [ch. 12, 12.2 · La règle d'or : apprendre la transformation sur l'entraînement][s161] · exercices : 8.Q5, 12.9, 12.33, 12.Q1, 12.R1, 15.14, 29.R2
-- **règle d'une erreur type** (*one-standard-error rule*) — enseignée : [mini-projet 2, Le protocole, le cœur du projet][s736] · exercices : 15.23
+- **règle d'une erreur type** (*one-standard-error rule*) — enseignée : [mini-projet 2, Le protocole, le cœur du projet][s742] · exercices : 15.23
 - **règle de Bayes, théorème de Bayes** (*Bayes' rule, Bayes' theorem*) — enseignée : [ch. 4, 4.4.1 · La règle de Bayes][s208] · exercices : 4.1, 4.3, 4.9–10, 4.14–15, 4.E1, 4.Q6, CP1.6, 7.R2 (+ 47) · réutilisée : ch. 7, 9, 11, 13
 - **règle de la chaîne** (*chain rule*) — enseignée : [ch. 0B, 101.5.3 · Règle de la chaîne][s127] · exercices : 0B.23–24, 0B.29, 0B.E4, 5.7, 5.21, 5.R2–R3, 13.8, 18.6 (+ 13) · approfondie : ch. 18 · réutilisée : ch. 5, 13, 17, 18, 22, 25, 28, B2
 - **règle de la chaîne à plusieurs chemins** (*multivariable chain rule*) — enseignée : [ch. 18, 18.8 · Étape 3 : les deltas des autres neurones][s374] · exercices : 18.6, 18.26
 - **règle de la chaîne à plusieurs variables (somme sur les chemins, version simple)** — enseignée : [ch. 0B, 101.6.4 · Règle de la chaîne à plusieurs variables : la somme sur…][s132] · exercices : 0B.29, 0B.51, 0B.E4, 0B.Q11
 - **règle de la chaîne multivariée** — enseignée : [ch. 18][s378]
 - **règle de succession de Laplace** (*rule of succession*) — enseignée : [ch. 4, 4.4.1 · La règle de Bayes][s208] · exercices : 11.6, 11.R3
-- **règle de trois** (*rule of three*) — enseignée : [mini-projet 1, La grille d'évaluation (sur 20)][s733]
+- **règle de trois** (*rule of three*) — enseignée : [mini-projet 1, La grille d'évaluation (sur 20)][s739]
 - **règle de Tukey** (*Tukey's fences*) — enseignée : [ch. 12, 12.4 · Le nettoyage de base][s323] · exercices : 12.19
 - **règle des quatre cinquièmes** (*four-fifths rule*) — enseignée : [ch. B6, Les critères][s668] · exercices : B6.5, B6.26
 - **règle du plus fort reste** (*largest remainder method*) — enseignée : [ch. 8, 8.3 · Le jeu de test][s147] · exercices : 8.1, 8.13
@@ -2643,12 +2652,12 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **représentation** (*representation*) — enseignée : [ch. 11, 11.2.1 · La représentation][s309] · exercices : 7.31, 11.1, 11.12, 11.18, 11.Q1–Q2, 15.8, 28.R2, B1.15, B3.31 (+ 1)
 - *representational power* → voir [capacité](#c), [puissance de représentation](#p)
 - **reproductibilité** — enseignée : [ch. B7, 207.4 · Reproductibilité : graines, déterminisme, versions figées,…][s686] · exercices : B7.E2
-- **reproductibilité (graine)** — enseignée : [ch. 23, 23.11 · La reproductibilité][s771] ; [ch. 2][s182] · exercices : 23.23, 23.29
+- **reproductibilité (graine)** — enseignée : [ch. 23, 23.11 · La reproductibilité][s777] ; [ch. 2][s182] · exercices : 23.23, 23.29
 - **reproductibilité d'un pipeline LLM** — enseignée : [ch. B4, Le pipeline : une ligne pour essayer][s16]
 - **reproductibilité en RL (graines multiples)** — enseignée : [ch. 26, 26.11 · Le RL et les modèles de langage][s493]
 - **requête paramétrée, injection SQL** (*parameterized query, SQL injection*) — enseignée : [ch. B10, Des paramètres, jamais des f-strings][s80]
 - **requête, clé, valeur** (*query, key, value*) — enseignée : [ch. B3, 203.2 · Attention par produit scalaire : requêtes, clés, valeurs,…][s574] · exercices : B3.13, B3.E1, B3.Q2, B4.2, B4.5, B7.5, B7.19, B10.1, B10.8, B10.Q2 (+ 67) · approfondie : ch. B10
-- **requêtes d'entretien** — enseignée : [ch. B10, Trois requêtes d'entretien][s840] · exercices : B10.19
+- **requêtes d'entretien** — enseignée : [ch. B10, Trois requêtes d'entretien][s845] · exercices : B10.19
 - réseau → voir [réseau antagoniste génératif (GAN)](#r), [réseau cible](#r), [réseau de neurones](#r), [réseau feed-forward, MLP](#r), [réseau impulsionnel](#r), [réseau récurrent (RNN)](#r)
 - **réseau antagoniste génératif (GAN)** (*generative adversarial network*) — enseignée : [ch. 27, 27.4 · Implémenter un GAN][s496] · exercices : 27.8, 27.12, 27.14, 27.16, 27.25, 27.27, 27.E1, 27.E3, 27.E5, 27.R1 (+ 48)
 - **réseau cible** (*target network*) — enseignée : [ch. B8, 208.2 · DQN : réseau Q, mémoire de rejeu, réseau cible, loss de…][s295] ; [ch. 26, 26.9 · Le rejeu d'expérience][s491] · exercices : 26.12, 26.E4, B8.1, B8.13, B8.15, B8.Q2–Q4, B8.Q9
@@ -2674,7 +2683,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *retrieval-augmented generation* → voir [RAG](#r)
 - **rétroaction** (*feedback*) — enseignée : [ch. 16, 16.2 · Les graphes de réseaux de neurones][s361] · exercices : 11.7, 16.Q3, B6.Q10, B7.8
 - **rétropropagation** (*backpropagation, backprop*) — enseignée : [ch. 18, 18.9 · La rétropropagation en action][s57] · exercices : 0B.E4, 18.4, 18.9–10, 18.E1–E2, 18.Q1, 18.Q9, CP4.2, CP4.10 (+ 64) · approfondie : ch. 21 · réutilisée : ch. 19, 20, 21, 22, 25, B2, B8
-- **rétropropagation d'une convolution** — enseignée : [ch. 21, 21.7.2 · La rétropropagation d'une convolution][s796] · exercices : 21.7, 21.31
+- **rétropropagation d'une convolution** — enseignée : [ch. 21, 21.7.2 · La rétropropagation d'une convolution][s802] · exercices : 21.7, 21.31
 - **rétropropagation dans le temps (BPTT)** (*backpropagation through time*) — enseignée : [ch. 22, 22.1 · Pourquoi ce chapitre ?][s437] · exercices : 22.Q6, 22.Q11, B3.R2
 - **rétropropagation tronquée dans le temps** (*truncated BPTT*) — enseignée : [ch. 24, 24.5.9 · Les RNN « stateful »][s465]
 - *return* → voir [retour, retour total (TFR)](#r)
@@ -2691,7 +2700,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *reweighing* → voir [repondération](#r)
 - **RFE** (*recursive feature elimination*) — enseignée : [ch. 12, 12.6 · La sélection de features][s329]
 - **RGPD** (*GDPR (règlement 2016/679), UE*) — enseignée : [ch. B6, Le RGPD, article 22][s409] · évoquée : [ch. 20, 20.8.1 · Une explication satisfaisante][s407] · exercices : 1.7, 14.9, 20.11, 29.Q2, B1.9, B3.10, B4.9, B6.8–10 (+ 3)
-- **RGPD et AI Act appliqués** — enseignée : [ch. B6, 206.11 · Éthique et régulation en pratique : fiches modèles,…][s829]
+- **RGPD et AI Act appliqués** — enseignée : [ch. B6, 206.11 · Éthique et régulation en pratique : fiches modèles,…][s835]
 - **Ridge (pénalité L2)** (*ridge regression, L2 penalty, Tikhonov regularization*) — enseignée : [ch. 9, La pénalité L2 : Ridge][s290] · exercices : 9.3, 9.6, 9.17, 9.22, 9.28, 9.Q7, CP2.6, 12.R2, 15.9, 15.22 (+ 18) · réutilisée : ch. 12, 15, 19, 20
 - *ridge regression* → voir [Ridge (pénalité L2)](#r)
 - *RL* → voir [amorçage](#a)
@@ -2711,7 +2720,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **robuste** (*robust*) — enseignée : [ch. 2, Résumer une liste de nombres : moyenne, médiane, mode][s179] · exercices : 9.10, 9.Q2, 12.19, B8.Q9
 - *ROC* → voir [AUC](#a)
 - *ROC curve* → voir [courbe ROC](#c)
-- **rôle de la non-linéarité** — enseignée : [ch. 17][s784]
+- **rôle de la non-linéarité** — enseignée : [ch. 17][s790]
 - *rollback* → voir [retour arrière](#r)
 - *rolling origin* → voir [validation glissante](#v)
 - **rollout** — enseignée : [ch. B8, Réutiliser un rollout sans tout casser][s712] · exercices : CP6.14, B8.4, B8.8, B8.18, B8.20–21, B8.Q7–Q9
@@ -2755,7 +2764,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **SARSA** — enseignée : [ch. 26, 26.7 · SARSA][s488] · exercices : 26.4, 26.20–21, 26.28–30, 26.E1, 26.Q11, CP6.3, B8.Q2
 - **SARSA espéré** (*expected SARSA*) — enseignée : [ch. 26, 26.7 · SARSA][s488]
 - **saturation** — enseignée : [ch. 17, 17.6 · Les fonctions lisses][s113] ; [ch. 18, 18.12.7 · Pourquoi la rétropropagation séduit][s370] ; [ch. B4, De TF-IDF à BM25][s371] · exercices : 16.10, 16.22, 17.21, 17.23, 17.Q8, 18.24, 18.Q10, 22.6, 22.19, 27.18 (+ 1)
-- **saturation et neurones morts** — enseignée : [ch. 17, 17.2 · Ce que fait une fonction d'activation][s54] ; [ch. 18, 18.12.4 · Garder les neurones en vie][s786]
+- **saturation et neurones morts** — enseignée : [ch. 17, 17.2 · Ce que fait une fonction d'activation][s54] ; [ch. 18, 18.12.4 · Garder les neurones en vie][s792]
 - **sauvegarde et reproductibilité** — enseignée : [ch. 20, 20.9 · PyTorch en pratique][s3]
 - *scaled dot-product attention* → voir [attention par produit scalaire mis à l'échelle](#a)
 - **scaler** (*objet de mise à l'échelle*) — enseignée : [ch. 12, 12.10 · Transformations et validation croisée][s17] · exercices : 12.4, 12.9, 12.19–20, 12.31, 12.Q11, 12.R1, 22.R3, 24.25, 24.Q10 (+ 10) · approfondie : ch. 24
@@ -2808,7 +2817,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - Series → voir [DataFrame, Series](#d)
 - *service level objective* → voir [SLO](#s)
 - *set* → voir [ensemble](#e)
-- **set_output** — enseignée : [ch. 15, 15.6 · Les transformateurs][s781] · exercices : 15.8
+- **set_output** — enseignée : [ch. 15, 15.6 · Les transformateurs][s787] · exercices : 15.8
 - **seuil d'interpolation** (*interpolation threshold*) — enseignée : [ch. 9, 9.6.4 · Le compromis biais-variance, et ses limites][s299] · exercices : 9.11, 9.30
 - seuil de décision → voir [score, seuil de décision](#s)
 - **seuillage doux** (*soft thresholding*) — enseignée : [ch. 9, La pénalité L1 : Lasso et les zéros exacts][s291] · exercices : 9.6, 9.23
@@ -2840,12 +2849,12 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **sigmoïde et tanh : définitions, allure, symétries** — enseignée : [ch. 0B, 101.2.5 · Sigmoïde et tangente hyperbolique : définitions et allure][s111] · exercices : 0B.17, 0B.36, 0B.Q6
 - *sign function* → voir [marche unité, marche de Heaviside, fonction signe](#m)
 - *signal-to-noise ratio* → voir [rapport signal sur bruit (SNR)](#r)
-- **silhouette** — enseignée : [ch. 15, 15.5 · Clustering, PCA, ensembles : ce que tu as déjà codé][s779] · exercices : 7.28–29, 8.R1, 15.13 · approfondie : ch. 7
+- **silhouette** — enseignée : [ch. 15, 15.5 · Clustering, PCA, ensembles : ce que tu as déjà codé][s785] · exercices : 7.28–29, 8.R1, 15.13 · approfondie : ch. 7
 - *silhouette coefficient* → voir [coefficient de silhouette](#c)
 - **SiLU, swish** (*sigmoid linear unit*) — enseignée : [ch. 17, 17.6 · Les fonctions lisses][s113] · exercices : 17.2, 17.4, 17.10, 17.14, 17.18, 17.E4, 17.Q9–Q10, B5.19, B5.21
 - sim-to-real → voir [écart simulation-réalité, sim-to-real](#e)
 - **similarité cosinus** (*cosine similarity*) — enseignée : [ch. 0B, 101.3.3 · Produit scalaire, angle, similarité cosinus][s119] ; [ch. B2, Le cosinus][s120] · exercices : 0B.7, 0B.18–19, 0B.39–41, 0B.E2, 0B.Q8, 28.2, B2.2 (+ 4) · réutilisée : ch. B1, B11
-- **similarité cosinus et analogies** — enseignée : [ch. B2, 202.9 · Géométrie des embeddings : cosinus, voisins, analogies,…][s818]
+- **similarité cosinus et analogies** — enseignée : [ch. B2, 202.9 · Géométrie des embeddings : cosinus, voisins, analogies,…][s824]
 - *simple probability* → voir [probabilité simple, marginale](#p)
 - *simplified objective* → voir [loss simplifiée](#l)
 - *Simpson's paradox* → voir [paradoxe de Simpson](#p)
@@ -2884,7 +2893,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **sophismes syllogistiques** — enseignée : [ch. 11, Logique 1 (§11.4.1) · Les sophismes syllogistiques][s315] · exercices : 11.16, 11.Q8
 - **sortie structurée** (*structured output*) — enseignée : [ch. B4, La sortie structurée][s603] · exercices : B4.15
 - *sorties d'une couche* → voir [fan-in, fan-out](#f)
-- **sorties de nn.LSTM et état porté** — enseignée : [ch. 24, Feuille de route][s806]
+- **sorties de nn.LSTM et état porté** — enseignée : [ch. 24, Feuille de route][s812]
 - **souche** (*decision stump*) — enseignée : [ch. 14, 14.7 · Le boosting][s338] · évoquée : [ch. 13][s267] · exercices : 13.3, 14.6–7, 14.22–24, 14.Q5, 14.Q8, 14.Q10, 15.16 (+ 2)
 - *sound* → voir [solide](#s)
 - **sources de datasets (HF Hub, Kaggle, OpenML, UCI)** — enseignée : [ch. 29, 29.4 · Les collections de datasets][s519] · exercices : 29.Q7
@@ -2912,7 +2921,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *squelette* → voir [stub](#s)
 - *src layout* → voir [layout `src/`](#l)
 - SSM → voir [modèle à espace d'états (SSM)](#m)
-- **stabilité numérique (log-sum-exp)** — enseignée : [ch. 17][s784] · exercices : 23.Q1
+- **stabilité numérique (log-sum-exp)** — enseignée : [ch. 17][s790] · exercices : 23.Q1
 - **stacking, méta-modèle** (*meta-learner*) — enseignée : [ch. 14, 14.3 · Le vote][s345] · exercices : 14.14
 - *stagewise additive modeling using a multi-class exponential loss* → voir [SAMME](#s)
 - *standard deviation* → voir [variance, écart-type](#v)
@@ -2933,8 +2942,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *stationary point* → voir [point critique, point stationnaire](#p)
 - statique → voir [quantification dynamique, statique](#q)
 - *statistical parity* → voir [parité démographique](#p)
+- *statistical power* → voir [puissance (d'un test)](#p)
 - *statistical syllogism* → voir [syllogisme statistique](#s)
-- **statistiques descriptives** — enseignée : [ch. 2, 2.1 · Pourquoi des statistiques ?][s768]
+- **statistiques descriptives** — enseignée : [ch. 2, 2.1 · Pourquoi des statistiques ?][s774]
 - **statistiques glissantes** (*running statistics*) — enseignée : [ch. 20, 20.4.4 · La batchnorm][s300] · exercices : 20.4, 20.8, 20.22, 20.Q6, 24.28, B1.4, B1.17–18, B1.Q7 · réutilisée : ch. B1
 - *status code* → voir [code de statut](#c)
 - *STE* → voir [estimateur \*straight-through\*](#e)
@@ -2951,7 +2961,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **stratégies de décodage (glouton, température, top-k, top-p)** — enseignée : [ch. 28][s423] · exercices : 28.28, 28.E3
 - **stratification** — enseignée : [ch. 8, 8.3 · Le jeu de test][s147] · exercices : 8.11, 8.13, 8.15, 15.11, 15.17, 23.15, 29.2 · réutilisée : ch. 15, 23, 24, 29
 - *stratified bootstrap* → voir [bootstrap stratifié (par groupe)](#b), [bootstrap stratifié (de runs)](#b)
-- **StratifiedKFold** — enseignée : [ch. 15, 15.9.1 · La validation croisée][s780] · exercices : 8.13, 8.21, 15.17, 15.24–25, 15.R3, CP3.11, 24.17–18, B10.R1 (+ 1)
+- **StratifiedKFold** — enseignée : [ch. 15, 15.9.1 · La validation croisée][s786] · exercices : 8.13, 8.21, 15.17, 15.24–25, 15.R3, CP3.11, 24.17–18, B10.R1 (+ 1)
 - **streaming** (*diffusion au fil de l'eau*) — enseignée : [ch. B4, Le streaming][s602] · exercices : B4.7, B4.14, B11.20
 - **stride** (*pas*) — enseignée : [ch. 21, 21.3.5 · Le stride][s28] · évoquée : [ch. 20, 20.4.5 à 20.4.7 · Convolution, pooling, couches récurrentes : le…][s26] · exercices : 21.3, 21.12, 21.15, 21.26, 21.E2, 21.Q5, 24.3, 24.Q9, 24.R2, 25.27 (+ 44) · réutilisée : ch. 24, 25, 27
 - *string* → voir [chaîne de caractères](#c)
@@ -2968,7 +2978,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *subsampling of frequent words* → voir [sous-échantillonnage des mots fréquents](#s)
 - *substitut* → voir [variable de substitution](#v)
 - **substitut local, LIME** (*local surrogate, local interpretable model-agnostic explanations*) — enseignée : [ch. B6, Deux autres explications locales : substitut et contrefactuel][s408]
-- **successive halving** (*réduction de moitié successive*) — enseignée : [ch. 15, 15.9.4 · La recherche aléatoire][s352] · évoquée : [mini-projet 2, Les extensions (pour aller plus loin)][s737] · exercices : 15.5, 15.31, 19.11
+- **successive halving** (*réduction de moitié successive*) — enseignée : [ch. 15, 15.9.4 · La recherche aléatoire][s352] · évoquée : [mini-projet 2, Les extensions (pour aller plus loin)][s743] · exercices : 15.5, 15.31, 19.11
 - **suite géométrique, raison** (*geometric sequence, ratio*) — enseignée : [ch. 0B, 101.1.5 · Suites géométriques et leur somme][s110] · exercices : 0B.Q4 · réutilisée : ch. 22, 26
 - **suites géométriques et leur somme (finie et infinie)** — enseignée : [ch. 0B, 101.1.5 · Suites géométriques et leur somme][s110] · exercices : 0B.13–14, 0B.34, 0B.Q4
 - **suivi d'expériences** — enseignée : [ch. B7, 207.5 · Suivi d'expériences : runs, métriques, artefacts, comparaison][s461] · exercices : B7.14, PF.7
@@ -2981,6 +2991,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *support vector* → voir [vecteur de support](#v)
 - *support vector machine* → voir [SVM, machine à vecteurs de support](#s)
 - *sur politique* → voir [on-policy, off-policy](#o)
+- **sur-ajustement au benchmark** (*benchmark overfitting*) — enseignée : [ch. B9, Fuite, benchmark, p-hacking][s730]
 - **sur-optimisation du modèle de récompense** (*reward model overoptimization*) — enseignée : [ch. B8, Le piratage de la récompense][s494]
 - **surcharge (de configuration)** (*override*) — enseignée : [ch. B7, 207.3 · Configuration : dataclasses, YAML ou JSON, surcharges,…][s683] · exercices : 18.26, B7.8, B7.11 · approfondie : ch. 0A · réutilisée : ch. 18
 - **surcoût de tokenisation** (*tokenization premium*) — enseignée : [ch. B2, 202.4 · BPE au niveau octet, pré-tokenisation et tokens spéciaux][s30] · exercices : B2.11
@@ -2989,9 +3000,9 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - *surprisal* → voir [information (de Shannon), surprise](#i)
 - surprise → voir [information (de Shannon), surprise](#i)
 - *surrogate objective* → voir [objectif de substitution](#o)
-- **surveillance d'un LLM** — enseignée : [ch. B11][s842]
+- **surveillance d'un LLM** — enseignée : [ch. B11][s847]
 - **surveillance de la dérive** — enseignée : [ch. B7, 207.10 · Surveiller en production : dérive des données et des…][s283]
-- **survey des couches (conv, pooling, RNN, utilitaires)** — enseignée : [ch. 20, 20.4 · Un tour d'horizon des couches][s794]
+- **survey des couches (conv, pooling, RNN, utilitaires)** — enseignée : [ch. 20, 20.4 · Un tour d'horizon des couches][s800]
 - *survey imputation* → voir [imputation (d'enquête)](#i)
 - **SVD** (*décomposition en valeurs singulières, singular value decomposition*) — enseignée : [ch. 12, 12.7.1 · L'analyse en composantes principales (PCA)][s202] ; [ch. B2, 202.8 · Embeddings distributionnels : co-occurrences, PPMI, SVD,…][s330] · exercices : 12.27, 15.1, B2.24 · approfondie : ch. B2 · réutilisée : ch. B2
 - **SVD tronquée** (*truncated SVD*) — enseignée : [ch. B2, Réduire : la SVD tronquée][s561] · exercices : B2.24
@@ -3014,7 +3025,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 
 ## T
 
-- **t apparié corrigé** — enseignée : [ch. B9, Le t apparié sur des folds, et sa correction][s834]
+- **t apparié corrigé** — enseignée : [ch. B9, Le t apparié sur des folds, et sa correction][s840]
+- **t corrigé (de Nadeau et Bengio)** (*corrected resampled t-test*) — enseignée : [ch. B9][s669] · exercices : B9.4, B9.19
 - *t-distributed stochastic neighbor embedding* → voir [t-SNE, UMAP](#t)
 - **t-SNE, UMAP** (*t-distributed stochastic neighbor embedding, uniform manifold approximation and projection*) — enseignée : [ch. 12, 12.11 · Voir des données en grande dimension][s331] · exercices : 12.29–30, B1.15, B2.27 · réutilisée : ch. B1, B2
 - **table de contingence** (*contingency table, cross-tabulation*) — enseignée : [ch. 3, 3.6 · Probabilité marginale et tables de contingence][s209] · exercices : 3.3, 3.14, 3.Q5, 4.15
@@ -3036,11 +3048,11 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **taux de compression** (*compression ratio*) — enseignée : [ch. 6, Mélanger les codes][s252] ; [ch. B2, Deux rapports][s253] · exercices : 6.24, 6.Q10, B2.R3
 - **taux de fausses découvertes, de fausses omissions** (*false discovery rate, false omission rate, FDR, FOR*) — enseignée : [ch. 3, 3.7.9 · Les autres mesures][s211] · exercices : 3.5
 - **taux de faux positifs, de faux négatifs** (*false positive rate, false negative rate*) — enseignée : [ch. 3, 3.7.9 · Les autres mesures][s211] · exercices : 3.2, 3.5, 3.7, 3.27, 4.Q8, 4.R1, CP1.7, 10.R3, 11.Q4, CP2.13 (+ 3)
-- **taux de sélection** (*selection rate*) — enseignée : [mini-projet 3, La grille d'évaluation (sur 20)][s740] · exercices : B6.5, B6.23, B6.25–26, B6.R3
+- **taux de sélection** (*selection rate*) — enseignée : [mini-projet 3, La grille d'évaluation (sur 20)][s746] · exercices : B6.5, B6.23, B6.25–26, B6.R3
 - *TDM* → voir [fouille de textes et de données](#f)
 - **teacher forcing** (*forçage par l'enseignant*) — enseignée : [ch. B3, Teacher forcing et décalage d'un token][s589] · exercices : B3.Q10
 - *technical debt* → voir [dette technique (du ML)](#d)
-- **téléchargement reproductible (révision, SHA-256)** — enseignée : [ch. 29, 29.8 · Documenter et télécharger][s164] ; [projet final, PF.2 — Données : data card complète, licence vérifiée, script de…][s815] · exercices : 29.15, PF.2
+- **téléchargement reproductible (révision, SHA-256)** — enseignée : [ch. 29, 29.8 · Documenter et télécharger][s164] ; [projet final, PF.2 — Données : data card complète, licence vérifiée, script de…][s821] · exercices : 29.15, PF.2
 - *temperature* → voir [température (d'une softmax)](#t)
 - **température (d'une softmax)** (*temperature*) — enseignée : [ch. 17, Feuille de route][s257] · exercices : 12.21, 17.6, 17.19, 22.1, 22.5, 22.24, 22.E5, 28.28, B4.13, B4.Q5 (+ 30) · approfondie : ch. 22, 28 · réutilisée : ch. 26, B3, B4, B8
 - *temporal leakage* → voir [jointure qui regarde l'avenir](#j)
@@ -3055,8 +3067,8 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **terminal : cd, chemins, lancer python et pytest** — enseignée : [ch. 0A, 100.1.3 · Le terminal : dossiers, chemins, lancer python, pytest…][s67] · exercices : 0A.10, 0A.Q1
 - *terminal state* → voir [état terminal, épisode tronqué](#e)
 - test → voir [test A/B](#t), [test d'équivalence](#t), [test d'overfitting d'un mini-batch](#t), [test de confirmation](#t), [test de données](#t), [test de Kolmogorov-Smirnov](#t), [test de McNemar](#t), [test de non-régression](#t), [test de propriété](#t), [test de propriétés](#t), [test de santé](#t), [test par mutation](#t), …
-- **test A/B** (*A/B test*) — enseignée : [checkpoint 1][s734] · exercices : 11.11, 11.E2
-- **test d'équivalence** (*equivalence test*) — enseignée : [mini-projet 4, Les livrables][s742]
+- **test A/B** (*A/B test*) — enseignée : [checkpoint 1][s740] · exercices : 11.11, 11.E2
+- **test d'équivalence** (*equivalence test*) — enseignée : [mini-projet 4, Les livrables][s748]
 - **test d'overfitting d'un mini-batch** (*overfit-one-batch test*) — enseignée : [ch. B7, Quatre familles de tests][s688]
 - **test de confirmation** (*confirmatory test*) — enseignée : [ch. 3, 3.8 · Appliquer la matrice de confusion : le piège de la prévalence][s212]
 - **test de données** (*data test*) — enseignée : [ch. B7, 207.6 · Tester un projet ML : tests unitaires, tests de données,…][s106] · exercices : B7.Q7
@@ -3068,14 +3080,14 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **test de santé** (*sanity check*) — enseignée : [ch. B6, Les tests de santé][s662] · exercices : B6.22, PF.9
 - **test par mutation** (*mutation testing*) — enseignée : [ch. 8, 8.6 · Utiliser les résultats du test][s279]
 - **test par permutation** (*permutation test*) — enseignée : [ch. 8, 8.6 · Utiliser les résultats du test][s279] · exercices : 8.26, B9.16, B9.Q5, B9.R1 · approfondie : ch. B9 · réutilisée : ch. B9
-- **test par permutation apparié** — enseignée : [ch. B9, Le test par permutation apparié][s833] · exercices : B9.16, B9.Q5
+- **test par permutation apparié** — enseignée : [ch. B9, Le test par permutation apparié][s839] · exercices : B9.16, B9.Q5
 - **test paramétré** (*parametrized test*) — enseignée : [ch. 17, 17.10 · Choisir une activation, et tester une famille de fonctions][s372] · exercices : 0A.62, 17.12–16, 18.25, 21.16
-- **test scellé** (*held-out test set, sealed test*) — enseignée : [projet final, La règle du test scellé][s744] · exercices : PF.4, PF.8
+- **test scellé** (*held-out test set, sealed test*) — enseignée : [projet final, La règle du test scellé][s750] · exercices : PF.4, PF.8
 - **test séquentiel, règle d'arrêt** (*sequential test, stopping rule*) — enseignée : [ch. 4, 4.4.2 · Retrouver la règle et nommer ses termes][s225] · exercices : 7.26, 23.6
 - **test unitaire** (*unit test*) — enseignée : [ch. B7, 207.6 · Tester un projet ML : tests unitaires, tests de données,…][s106] · évoquée : [ch. 0A, 100.1.3 · Le terminal : dossiers, chemins, lancer python, pytest…][s67] · exercices : 4.23
 - **tests adverses** — enseignée : [ch. B11, 211.5 · Sécurité minimale : injection de prompt, refus, jeu de…][s620] · exercices : B11.17
-- **tests de santé des explications** — enseignée : [ch. B6, 206.7 · Limites des explications : instabilité, tests de santé,…][s828] · exercices : B6.16, B6.22, B6.E2, B6.E4, B6.Q6, B6.Q9
-- **tests paramétrés pytest** — enseignée : [ch. 17][s784]
+- **tests de santé des explications** — enseignée : [ch. B6, 206.7 · Limites des explications : instabilité, tests de santé,…][s834] · exercices : B6.16, B6.22, B6.E2, B6.E4, B6.Q6, B6.Q9
+- **tests paramétrés pytest** — enseignée : [ch. 17][s790]
 - **tests pour le ML** — enseignée : [ch. B7, 207.6 · Tester un projet ML : tests unitaires, tests de données,…][s106] · exercices : B7.15, B7.23, B7.25, B7.E3, B7.Q7
 - **tête (d'un modèle)** (*head*) — enseignée : [ch. 23, 23.3.4 · La forme des tenseurs d'images][s449] ; [ch. B1, Backbone et tête][s457] · exercices : 16.E3, 23.24, B1.1, B1.4, B1.Q1, B1.R2, B3.19, B3.24–25, B3.Q6 (+ 80) · réutilisée : ch. B1
 - **tête d'attention** (*attention head*) — enseignée : [ch. B3, 203.4 · Attention multi-têtes : projections, découpage en têtes,…][s272]
@@ -3130,7 +3142,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - torch.export → voir [exporter (un modèle), `torch.export`](#e)
 - **torchao** — enseignée : [ch. B7, Accélérer sur CPU][s469]
 - **TorchScript** — enseignée : [ch. B7, torch.export et ONNX][s694] · exercices : B7.Q10
-- **torchvision.transforms.v2** — enseignée : [ch. 24, 24.4.2 · Préparer les données pour un CNN][s804] · exercices : 24.23
+- **torchvision.transforms.v2** — enseignée : [ch. 24, 24.4.2 · Préparer les données pour un CNN][s810] · exercices : 24.23
 - *total future reward* → voir [retour, retour total (TFR)](#r)
 - *total variation* → voir [variation totale](#v)
 - *TP* → voir [vrai positif, faux positif, faux négatif, vrai négatif](#v)
@@ -3157,7 +3169,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **Transformer** — enseignée : [ch. 1, Panorama 2026 : où en est l'IA ?][s21] ; [ch. 12, 12.8 · Transformer, puis revenir en arrière][s174] · exercices : 0A.22, 12.21, CP3.2, 17.E4, 21.E5, 22.E1, 22.Q12, B3.28, B3.E5, B3.Q8 (+ 44) · approfondie : ch. B3, B4 · réutilisée : ch. B1, B4, B7
 - *Transformer block* → voir [bloc Transformer](#b)
 - **transformer de diffusion (DiT)** (*diffusion transformer*) — enseignée : [ch. B5, Les transformers de diffusion][s646] · exercices : 11.E3, 18.Q3, B5.8, B5.10, B5.13, B5.18–20, B5.Q11, B6.Q6 (+ 5)
-- **transformers en pratique (5.x)** — enseignée : [ch. B4, 204.2 · Charger et exécuter un modèle avec transformers :…][s821]
+- **transformers en pratique (5.x)** — enseignée : [ch. B4, 204.2 · Charger et exécuter un modèle avec transformers :…][s827]
 - transition → voir [état, transition](#e)
 - *transpose* → voir [transposée](#t)
 - *transposed convolution* → voir [convolution transposée](#c)
@@ -3191,7 +3203,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 ## U
 
 - **U-Net** — enseignée : [ch. B5, Le U-Net et ses connexions de saut][s640] · exercices : B5.8, B5.21, B5.23–28, B5.30, B5.Q6 (+ 2)
-- **U-Net conditionné par le temps** — enseignée : [ch. B5, Dire au réseau quel est le pas : l'encodage du pas de temps][s826]
+- **U-Net conditionné par le temps** — enseignée : [ch. B5, Dire au réseau quel est le pas : l'encodage du pas de temps][s832]
 - **UCB** (*upper confidence bound*) — enseignée : [ch. 11, Le bandit manchot][s159] · exercices : 11.23, 11.26–27, 26.R3, B8.R3 · réutilisée : ch. 26
 - *UE* → voir [règlement européen sur l'IA](#r), [RGPD](#r)
 - UMAP → voir [t-SNE, UMAP](#t)
@@ -3281,7 +3293,7 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 - **variance, écart-type** (*standard deviation*) — enseignée : [ch. 0B, 101.7.4 · Variance et écart-type][s139] · exercices : 0B.24, 0B.27–28, 0B.53, 0B.E5, 0B.Q12
 - **variation totale** (*total variation*) — enseignée : [ch. 28, 28.4.5 · Réaliser le transfert][s514] · exercices : 28.4, 28.18, 28.20, 28.24, 28.Q9
 - *variational autoencoder* → voir [VAE (autoencodeur variationnel)](#v)
-- **variations, minimum et maximum (dérivée nulle)** — enseignée : [ch. 0B, 101.5.4 · Variations, minimum et maximum][s766] · exercices : 0A.47, 0B.48, 0B.50, 5.4, 21.Q11
+- **variations, minimum et maximum (dérivée nulle)** — enseignée : [ch. 0B, 101.5.4 · Variations, minimum et maximum][s772] · exercices : 0A.47, 0B.48, 0B.50, 5.4, 21.Q11
 - vecteur → voir [vecteur de contexte](#v), [vecteur de support](#v), [vecteur propre, valeur propre](#v), [vecteurs : somme, produit par un scalaire, norme (L1, L2, L∞), distance euclidienne](#v)
 - **vecteur de contexte** (*context vector*) — enseignée : [ch. B3, Traduire avec deux RNN][s571] · exercices : B3.Q1
 - **vecteur de support** (*support vector*) — enseignée : [ch. 13, 13.7 · Bilan : choisir un classifieur][s336] · exercices : 9.Q5, 13.18, 13.Q5
@@ -4107,121 +4119,126 @@ Entre parenthèses et en italique, l'autre langue. Une ligne « *terme* → voir
 [s722]: ../chapitres/b8_rl_moderne/01_fiche.md
 [s723]: ../chapitres/b11_llm_eval/01_fiche.md#ses-biais-et-comment-les-mesurer
 [s724]: ../chapitres/b8_rl_moderne/01_fiche.md#déboguer-un-agent-qui-napprend-pas
-[s725]: ../chapitres/b10_sql/01_fiche.md#clés-primaires-et-clés-étrangères
-[s726]: ../chapitres/b10_sql/01_fiche.md#2103--combiner--jointures-inner-left-anti-jointure-sous-requêtes-et-cte-with-
-[s727]: ../chapitres/b10_sql/01_fiche.md#une-fenêtre-garde-les-lignes
-[s728]: ../chapitres/b10_sql/01_fiche.md#les-null
-[s729]: ../chapitres/b10_sql/01_fiche.md#2106--un-jeu-dentraînement-sans-fuite--features-à-une-date-point-in-time-la-jointure-qui-regarde-lavenir-
-[s730]: ../chapitres/b10_sql/01_fiche.md#la-jointure-qui-regarde-lavenir
-[s731]: ../chapitres/b10_sql/01_fiche.md#index-et-explain
-[s732]: ../chapitres/b10_sql/01_fiche.md#2107--hygiène-et-entretien--index-explain-query-plan-doublons-top-k-par-groupe-rétention-par-cohorte-
-[s733]: ../projets/partie_1_detecteur_langue/README.md#la-grille-dévaluation-sur-20
-[s734]: ../checkpoints/partie_1/05_synthese.md
-[s735]: ../checkpoints/partie_2/05_synthese.md
-[s736]: ../projets/partie_2_california_validation/README.md#le-protocole-le-cœur-du-projet
-[s737]: ../projets/partie_2_california_validation/README.md#les-extensions-pour-aller-plus-loin
-[s738]: ../chapitres/b6_explicabilite/01_fiche.md#léquité-par-aveuglement
-[s739]: ../projets/partie_3_revenus/README.md
-[s740]: ../projets/partie_3_revenus/README.md#la-grille-dévaluation-sur-20
-[s741]: ../projets/partie_3_revenus/README.md#le-contexte
-[s742]: ../projets/partie_4_mini_framework/README.md#les-livrables
-[s743]: ../projets/partie_6_generatif/README.md#une-troisième-entrée-facultative--le-ddpm-du-bonus-b5
-[s744]: ../projets/projet_final/README.md#la-règle-du-test-scellé
-[s745]: ../chapitres/b11_llm_eval/01_fiche.md#2111--noter-une-réponse-générée--questions-fermées-exact-match-f1-de-tokens-rouge-similarité-dembeddings-
-[s746]: ../chapitres/b11_llm_eval/01_fiche.md#laccord-avec-des-humains--le-kappa
-[s747]: ../chapitres/b11_llm_eval/01_fiche.md#lévaluation-continue
-[s748]: ../chapitres/b11_llm_eval/01_fiche.md#fidélité-au-contexte
-[s749]: ../chapitres/b11_llm_eval/01_fiche.md#2112--le-juge-automatique--protocole-biais-de-position-de-longueur-et-de-verbosité-accord-avec-des-humains-
-[s750]: ../chapitres/b11_llm_eval/01_fiche.md#un-jeu-de-tests-adverses-rejoué-comme-du-code
-[s751]: ../chapitres/b11_llm_eval/01_fiche.md#le-batch
-[s752]: ../chapitres/ch00a_python/01_fiche.md#10042--boucles--for-range-enumerate-zip-while-break-continue
-[s753]: ../chapitres/ch00a_python/01_fiche.md#10052--arguments-positionnels-et-nommés-args-kwargs-arguments-keyword-only
-[s754]: ../chapitres/ch00a_python/01_fiche.md#10053--fonctions-comme-valeurs--lambda-key-callable
-[s755]: ../chapitres/ch00a_python/01_fiche.md#10063--fichiers-texte-et-chemins-avec-pathlib
-[s756]: ../chapitres/ch00a_python/01_fiche.md#10072--méthodes-spéciales--__repr__-__len__-__getitem__-__call__-opérateurs
-[s757]: ../chapitres/ch00a_python/01_fiche.md#10086--reshape-transposition-empilement
-[s758]: ../chapitres/ch00a_python/01_fiche.md#10088--les-images-sont-des-arrays--mnist
-[s759]: ../chapitres/ch00a_python/01_fiche.md#100101--plot-scatter-hist--titres-axes-et-légendes
-[s760]: ../chapitres/ch00a_python/01_fiche.md#100114--doctest--des-exemples-exécutables-dans-les-docstrings
-[s761]: ../chapitres/ch00a_python/01_fiche.md#10071--class-__init__-attributs-et-méthodes--dataclass
-[s762]: ../chapitres/ch00b_maths/01_fiche.md#1012--fonctions-usuelles
-[s763]: ../chapitres/ch00b_maths/01_fiche.md#10127--composition-de-fonctions
-[s764]: ../chapitres/ch00b_maths/01_fiche.md#10142--produit-matrice-vecteur
-[s765]: ../chapitres/ch00b_maths/01_fiche.md#10152--dérivées-usuelles-et-règles-somme-produit-quotient-exp-ln
-[s766]: ../chapitres/ch00b_maths/01_fiche.md#10154--variations-minimum-et-maximum
-[s767]: ../chapitres/ch20_deep_learning/01_fiche.md#201--pourquoi-ce-chapitre--
-[s768]: ../chapitres/ch02_stats/01_fiche.md#21--pourquoi-des-statistiques-
-[s769]: ../chapitres/ch02_stats/01_fiche.md#23--quelques-lois-usuelles
-[s770]: ../chapitres/ch02_stats/01_fiche.md#251--avec-remise-252-sans-remise-
-[s771]: ../chapitres/ch23_pytorch_1/01_fiche.md#2311--la-reproductibilité
-[s772]: ../chapitres/ch06_information/01_fiche.md#feuille-de-route
-[s773]: ../chapitres/ch07_classification/01_fiche.md#74--plusieurs-classes-avec-des-classifieurs-binaires-
-[s774]: ../checkpoints/partie_3/05_synthese.md#4-quel-classifieur-quand-
-[s775]: ../chapitres/ch13_classifieurs/01_fiche.md#1351--construire-un-arbre-
-[s776]: ../checkpoints/partie_3/05_synthese.md#7-anatomie-de-lapi-scikit-learn
-[s777]: ../chapitres/ch29_datasets/01_fiche.md#2931--scikit-learn-
-[s778]: ../chapitres/ch15_sklearn/01_fiche.md#1544--decision_function-et-predict_proba-
-[s779]: ../chapitres/ch15_sklearn/01_fiche.md#155--clustering-pca-ensembles--ce-que-tu-as-déjà-codé
-[s780]: ../chapitres/ch15_sklearn/01_fiche.md#1591--la-validation-croisée-
-[s781]: ../chapitres/ch15_sklearn/01_fiche.md#156--les-transformateurs-
-[s782]: ../chapitres/ch15_sklearn/01_fiche.md#1596--la-frontière-de-décision-
-[s783]: ../chapitres/ch15_sklearn/01_fiche.md#153--conventions--importer-lire-la-documentation-suivre-les-dépréciations-
-[s784]: ../chapitres/ch17_activations/01_fiche.md
-[s785]: ../chapitres/ch17_activations/01_fiche.md#177--la-galerie-des-activations-
-[s786]: ../chapitres/ch18_backprop/01_fiche.md#18124--garder-les-neurones-en-vie
-[s787]: ../chapitres/ch18_backprop/01_fiche.md#feuille-de-route
-[s788]: ../chapitres/ch18_backprop/01_fiche.md#181210--les-formes-pas-à-pas-
-[s789]: ../chapitres/ch18_backprop/01_fiche.md#18125--les-mini-batches-
-[s790]: ../chapitres/ch27_gan/01_fiche.md#275--un-gan-en-action-
-[s791]: ../chapitres/ch19_optimiseurs/01_fiche.md#192--lerreur-comme-géométrie
-[s792]: ../chapitres/ch20_deep_learning/01_fiche.md#207--construire-un-réseau-profond-
-[s793]: ../checkpoints/partie_4/05_synthese.md#5-la-boucle-dentraînement-pytorch-et-ses-pièges
-[s794]: ../chapitres/ch20_deep_learning/01_fiche.md#204--un-tour-dhorizon-des-couches
-[s795]: ../chapitres/ch20_deep_learning/01_fiche.md#206--quelques-exemples-
-[s796]: ../chapitres/ch21_cnn/01_fiche.md#2172--la-rétropropagation-dune-convolution
-[s797]: ../chapitres/ch21_cnn/01_fiche.md
-[s798]: ../chapitres/ch23_pytorch_1/01_fiche.md#2362--créer-le-modèle-
-[s799]: ../chapitres/ch23_pytorch_1/01_fiche.md#2363---compiler--le-modèle-
-[s800]: ../projets/projet_final/README.md#pf8--évaluation-honnête-sur-le-test-scellé--une-seule-passe-intervalles-bootstrap-analyse-derreurs-sous-groupes-robustesse---️-180-min
-[s801]: ../chapitres/ch23_pytorch_1/01_fiche.md#237--entraîner-le-modèle-
-[s802]: ../chapitres/ch24_pytorch_2/01_fiche.md
-[s803]: ../chapitres/ch24_pytorch_2/01_fiche.md#2431--habiller-un-réseau-en-estimateur-
-[s804]: ../chapitres/ch24_pytorch_2/01_fiche.md#2442--préparer-les-données-pour-un-cnn-
-[s805]: ../chapitres/ch24_pytorch_2/01_fiche.md#2451--générer-des-séries
-[s806]: ../chapitres/ch24_pytorch_2/01_fiche.md#feuille-de-route
-[s807]: ../chapitres/ch24_pytorch_2/01_fiche.md#24511--générer-du-texte
-[s808]: ../chapitres/ch25_autoencodeurs/01_fiche.md#256--discussion--lautoencodeur-et-lacp
-[s809]: ../chapitres/ch25_autoencodeurs/01_fiche.md
-[s810]: ../chapitres/ch26_rl/01_fiche.md#feuille-de-route
-[s811]: ../chapitres/ch26_rl/01_fiche.md#261--pourquoi-ce-chapitre-
-[s812]: ../chapitres/ch27_gan/01_fiche.md
-[s813]: ../chapitres/ch28_creatif/01_fiche.md#feuille-de-route
-[s814]: ../projets/projet_final/README.md#pf3--exploration-et-audit-de-qualité--doublons-fuites-déséquilibre-valeurs-manquantes-décalage-entre-découpages---️-180-min
-[s815]: ../projets/projet_final/README.md#pf2--données--data-card-complète-licence-vérifiée-script-de-téléchargement-reproductible-révision-figée-sha-256-️--️-90-min
-[s816]: ../chapitres/b2_tokenisation/01_fiche.md#le-même-texte-un-autre-prix-selon-la-langue
-[s817]: ../chapitres/b2_tokenisation/01_fiche.md#les-plus-proches-voisins
-[s818]: ../chapitres/b2_tokenisation/01_fiche.md#2029--géométrie-des-embeddings--cosinus-voisins-analogies-visualisation-biais-
-[s819]: ../chapitres/b2_tokenisation/01_fiche.md#20211--classer-des-textes-avec-un-petit-encodeur
-[s820]: ../chapitres/b3_transformers/01_fiche.md#2037--familles--encodeur-bert-décodeur-gpt-encodeur-décodeur-t5--objectifs-causal-et-masqué-
-[s821]: ../chapitres/b4_llm/01_fiche.md#2042--charger-et-exécuter-un-modèle-avec-transformers--tokenizer-modèle-pipeline-dtype-mémoire-
-[s822]: ../chapitres/b4_llm/01_fiche.md#2044--prompting--zéro-shot-few-shot-instructions-sortie-structurée-raisonnement-pas-à-pas-
-[s823]: ../chapitres/b4_llm/01_fiche.md#ce-que-fait-vraiment-un-llm
-[s824]: ../chapitres/b4_llm/01_fiche.md#rag-ou-fine-tuning-
-[s825]: ../chapitres/b4_llm/01_fiche.md#2049--classer-des-textes--encodeur-fine-tuné-llm-en-zéro-shot-ou-baseline-classique-
-[s826]: ../chapitres/b5_diffusion/01_fiche.md#dire-au-réseau-quel-est-le-pas--lencodage-du-pas-de-temps
-[s827]: ../chapitres/b5_diffusion/01_fiche.md#en-pratique--la-moyenne-exponentielle-des-poids
-[s828]: ../chapitres/b6_explicabilite/01_fiche.md#2067--limites-des-explications--instabilité-tests-de-santé-corrélation-nest-pas-causalité-
-[s829]: ../chapitres/b6_explicabilite/01_fiche.md#20611--éthique-et-régulation-en-pratique--fiches-modèles-supervision-humaine-rgpd-ai-act-
-[s830]: ../chapitres/b8_rl_moderne/01_fiche.md#feuille-de-route
-[s831]: ../chapitres/b8_rl_moderne/01_fiche.md#2086--pratique-du-deep-rl--hyperparamètres-graines-évaluation-bibliothèques-de-référence-
-[s832]: ../chapitres/b9_mesurer/01_fiche.md#2092--intervalles-par-bootstrap--une-métrique-quelconque-puis-la-différence-appariée-de-deux-modèles-
-[s833]: ../chapitres/b9_mesurer/01_fiche.md#le-test-par-permutation-apparié
-[s834]: ../chapitres/b9_mesurer/01_fiche.md#le-t-apparié-sur-des-folds-et-sa-correction
-[s835]: ../chapitres/b9_mesurer/01_fiche.md#rééchantillonner-les-exemples-du-test
-[s836]: ../chapitres/b9_mesurer/01_fiche.md#2095--le-ab-test-en-ligne--hypothèse-taille-durée-arrêt-prématuré-métrique-de-garde-
-[s837]: ../chapitres/b9_mesurer/01_fiche.md#le-meilleur-de-vingt
-[s838]: ../chapitres/b9_mesurer/01_fiche.md#2097--rapporter-un-résultat--tableau-avec-intervalles-graines-protocole-fiche-modèle-
-[s839]: ../chapitres/b10_sql/01_fiche.md#quand-faire-quoi
-[s840]: ../chapitres/b10_sql/01_fiche.md#trois-requêtes-dentretien
-[s841]: ../chapitres/b11_llm_eval/01_fiche.md#ce-que-ces-métriques-ne-voient-pas
-[s842]: ../chapitres/b11_llm_eval/01_fiche.md
+[s725]: ../chapitres/b9_mesurer/01_fiche.md#2094--puissance--combien-dexemples-pour-voir-un-écart-donné-
+[s726]: ../chapitres/b9_mesurer/01_fiche.md#la-métrique-de-garde
+[s727]: ../chapitres/b9_mesurer/01_fiche.md#2095--le-ab-test-en-ligne--hypothèse-taille-durée-arrêt-prématuré-métrique-de-garde-
+[s728]: ../chapitres/b9_mesurer/01_fiche.md#regarder-trop-tôt
+[s729]: ../chapitres/b9_mesurer/01_fiche.md#2096--les-pièges--le-jeu-qui-a-servi-à-choisir-le-meilleur-de-vingt-la-fuite-le-benchmark-le-p-hacking-
+[s730]: ../chapitres/b9_mesurer/01_fiche.md#fuite-benchmark-p-hacking
+[s731]: ../chapitres/b10_sql/01_fiche.md#clés-primaires-et-clés-étrangères
+[s732]: ../chapitres/b10_sql/01_fiche.md#2103--combiner--jointures-inner-left-anti-jointure-sous-requêtes-et-cte-with-
+[s733]: ../chapitres/b10_sql/01_fiche.md#une-fenêtre-garde-les-lignes
+[s734]: ../chapitres/b10_sql/01_fiche.md#les-null
+[s735]: ../chapitres/b10_sql/01_fiche.md#2106--un-jeu-dentraînement-sans-fuite--features-à-une-date-point-in-time-la-jointure-qui-regarde-lavenir-
+[s736]: ../chapitres/b10_sql/01_fiche.md#la-jointure-qui-regarde-lavenir
+[s737]: ../chapitres/b10_sql/01_fiche.md#index-et-explain
+[s738]: ../chapitres/b10_sql/01_fiche.md#2107--hygiène-et-entretien--index-explain-query-plan-doublons-top-k-par-groupe-rétention-par-cohorte-
+[s739]: ../projets/partie_1_detecteur_langue/README.md#la-grille-dévaluation-sur-20
+[s740]: ../checkpoints/partie_1/05_synthese.md
+[s741]: ../checkpoints/partie_2/05_synthese.md
+[s742]: ../projets/partie_2_california_validation/README.md#le-protocole-le-cœur-du-projet
+[s743]: ../projets/partie_2_california_validation/README.md#les-extensions-pour-aller-plus-loin
+[s744]: ../chapitres/b6_explicabilite/01_fiche.md#léquité-par-aveuglement
+[s745]: ../projets/partie_3_revenus/README.md
+[s746]: ../projets/partie_3_revenus/README.md#la-grille-dévaluation-sur-20
+[s747]: ../projets/partie_3_revenus/README.md#le-contexte
+[s748]: ../projets/partie_4_mini_framework/README.md#les-livrables
+[s749]: ../projets/partie_6_generatif/README.md#une-troisième-entrée-facultative--le-ddpm-du-bonus-b5
+[s750]: ../projets/projet_final/README.md#la-règle-du-test-scellé
+[s751]: ../chapitres/b11_llm_eval/01_fiche.md#2111--noter-une-réponse-générée--questions-fermées-exact-match-f1-de-tokens-rouge-similarité-dembeddings-
+[s752]: ../chapitres/b11_llm_eval/01_fiche.md#laccord-avec-des-humains--le-kappa
+[s753]: ../chapitres/b11_llm_eval/01_fiche.md#lévaluation-continue
+[s754]: ../chapitres/b11_llm_eval/01_fiche.md#fidélité-au-contexte
+[s755]: ../chapitres/b11_llm_eval/01_fiche.md#2112--le-juge-automatique--protocole-biais-de-position-de-longueur-et-de-verbosité-accord-avec-des-humains-
+[s756]: ../chapitres/b11_llm_eval/01_fiche.md#un-jeu-de-tests-adverses-rejoué-comme-du-code
+[s757]: ../chapitres/b11_llm_eval/01_fiche.md#le-batch
+[s758]: ../chapitres/ch00a_python/01_fiche.md#10042--boucles--for-range-enumerate-zip-while-break-continue
+[s759]: ../chapitres/ch00a_python/01_fiche.md#10052--arguments-positionnels-et-nommés-args-kwargs-arguments-keyword-only
+[s760]: ../chapitres/ch00a_python/01_fiche.md#10053--fonctions-comme-valeurs--lambda-key-callable
+[s761]: ../chapitres/ch00a_python/01_fiche.md#10063--fichiers-texte-et-chemins-avec-pathlib
+[s762]: ../chapitres/ch00a_python/01_fiche.md#10072--méthodes-spéciales--__repr__-__len__-__getitem__-__call__-opérateurs
+[s763]: ../chapitres/ch00a_python/01_fiche.md#10086--reshape-transposition-empilement
+[s764]: ../chapitres/ch00a_python/01_fiche.md#10088--les-images-sont-des-arrays--mnist
+[s765]: ../chapitres/ch00a_python/01_fiche.md#100101--plot-scatter-hist--titres-axes-et-légendes
+[s766]: ../chapitres/ch00a_python/01_fiche.md#100114--doctest--des-exemples-exécutables-dans-les-docstrings
+[s767]: ../chapitres/ch00a_python/01_fiche.md#10071--class-__init__-attributs-et-méthodes--dataclass
+[s768]: ../chapitres/ch00b_maths/01_fiche.md#1012--fonctions-usuelles
+[s769]: ../chapitres/ch00b_maths/01_fiche.md#10127--composition-de-fonctions
+[s770]: ../chapitres/ch00b_maths/01_fiche.md#10142--produit-matrice-vecteur
+[s771]: ../chapitres/ch00b_maths/01_fiche.md#10152--dérivées-usuelles-et-règles-somme-produit-quotient-exp-ln
+[s772]: ../chapitres/ch00b_maths/01_fiche.md#10154--variations-minimum-et-maximum
+[s773]: ../chapitres/ch20_deep_learning/01_fiche.md#201--pourquoi-ce-chapitre--
+[s774]: ../chapitres/ch02_stats/01_fiche.md#21--pourquoi-des-statistiques-
+[s775]: ../chapitres/ch02_stats/01_fiche.md#23--quelques-lois-usuelles
+[s776]: ../chapitres/ch02_stats/01_fiche.md#251--avec-remise-252-sans-remise-
+[s777]: ../chapitres/ch23_pytorch_1/01_fiche.md#2311--la-reproductibilité
+[s778]: ../chapitres/ch06_information/01_fiche.md#feuille-de-route
+[s779]: ../chapitres/ch07_classification/01_fiche.md#74--plusieurs-classes-avec-des-classifieurs-binaires-
+[s780]: ../checkpoints/partie_3/05_synthese.md#4-quel-classifieur-quand-
+[s781]: ../chapitres/ch13_classifieurs/01_fiche.md#1351--construire-un-arbre-
+[s782]: ../checkpoints/partie_3/05_synthese.md#7-anatomie-de-lapi-scikit-learn
+[s783]: ../chapitres/ch29_datasets/01_fiche.md#2931--scikit-learn-
+[s784]: ../chapitres/ch15_sklearn/01_fiche.md#1544--decision_function-et-predict_proba-
+[s785]: ../chapitres/ch15_sklearn/01_fiche.md#155--clustering-pca-ensembles--ce-que-tu-as-déjà-codé
+[s786]: ../chapitres/ch15_sklearn/01_fiche.md#1591--la-validation-croisée-
+[s787]: ../chapitres/ch15_sklearn/01_fiche.md#156--les-transformateurs-
+[s788]: ../chapitres/ch15_sklearn/01_fiche.md#1596--la-frontière-de-décision-
+[s789]: ../chapitres/ch15_sklearn/01_fiche.md#153--conventions--importer-lire-la-documentation-suivre-les-dépréciations-
+[s790]: ../chapitres/ch17_activations/01_fiche.md
+[s791]: ../chapitres/ch17_activations/01_fiche.md#177--la-galerie-des-activations-
+[s792]: ../chapitres/ch18_backprop/01_fiche.md#18124--garder-les-neurones-en-vie
+[s793]: ../chapitres/ch18_backprop/01_fiche.md#feuille-de-route
+[s794]: ../chapitres/ch18_backprop/01_fiche.md#181210--les-formes-pas-à-pas-
+[s795]: ../chapitres/ch18_backprop/01_fiche.md#18125--les-mini-batches-
+[s796]: ../chapitres/ch27_gan/01_fiche.md#275--un-gan-en-action-
+[s797]: ../chapitres/ch19_optimiseurs/01_fiche.md#192--lerreur-comme-géométrie
+[s798]: ../chapitres/ch20_deep_learning/01_fiche.md#207--construire-un-réseau-profond-
+[s799]: ../checkpoints/partie_4/05_synthese.md#5-la-boucle-dentraînement-pytorch-et-ses-pièges
+[s800]: ../chapitres/ch20_deep_learning/01_fiche.md#204--un-tour-dhorizon-des-couches
+[s801]: ../chapitres/ch20_deep_learning/01_fiche.md#206--quelques-exemples-
+[s802]: ../chapitres/ch21_cnn/01_fiche.md#2172--la-rétropropagation-dune-convolution
+[s803]: ../chapitres/ch21_cnn/01_fiche.md
+[s804]: ../chapitres/ch23_pytorch_1/01_fiche.md#2362--créer-le-modèle-
+[s805]: ../chapitres/ch23_pytorch_1/01_fiche.md#2363---compiler--le-modèle-
+[s806]: ../projets/projet_final/README.md#pf8--évaluation-honnête-sur-le-test-scellé--une-seule-passe-intervalles-bootstrap-analyse-derreurs-sous-groupes-robustesse---️-180-min
+[s807]: ../chapitres/ch23_pytorch_1/01_fiche.md#237--entraîner-le-modèle-
+[s808]: ../chapitres/ch24_pytorch_2/01_fiche.md
+[s809]: ../chapitres/ch24_pytorch_2/01_fiche.md#2431--habiller-un-réseau-en-estimateur-
+[s810]: ../chapitres/ch24_pytorch_2/01_fiche.md#2442--préparer-les-données-pour-un-cnn-
+[s811]: ../chapitres/ch24_pytorch_2/01_fiche.md#2451--générer-des-séries
+[s812]: ../chapitres/ch24_pytorch_2/01_fiche.md#feuille-de-route
+[s813]: ../chapitres/ch24_pytorch_2/01_fiche.md#24511--générer-du-texte
+[s814]: ../chapitres/ch25_autoencodeurs/01_fiche.md#256--discussion--lautoencodeur-et-lacp
+[s815]: ../chapitres/ch25_autoencodeurs/01_fiche.md
+[s816]: ../chapitres/ch26_rl/01_fiche.md#feuille-de-route
+[s817]: ../chapitres/ch26_rl/01_fiche.md#261--pourquoi-ce-chapitre-
+[s818]: ../chapitres/ch27_gan/01_fiche.md
+[s819]: ../chapitres/ch28_creatif/01_fiche.md#feuille-de-route
+[s820]: ../projets/projet_final/README.md#pf3--exploration-et-audit-de-qualité--doublons-fuites-déséquilibre-valeurs-manquantes-décalage-entre-découpages---️-180-min
+[s821]: ../projets/projet_final/README.md#pf2--données--data-card-complète-licence-vérifiée-script-de-téléchargement-reproductible-révision-figée-sha-256-️--️-90-min
+[s822]: ../chapitres/b2_tokenisation/01_fiche.md#le-même-texte-un-autre-prix-selon-la-langue
+[s823]: ../chapitres/b2_tokenisation/01_fiche.md#les-plus-proches-voisins
+[s824]: ../chapitres/b2_tokenisation/01_fiche.md#2029--géométrie-des-embeddings--cosinus-voisins-analogies-visualisation-biais-
+[s825]: ../chapitres/b2_tokenisation/01_fiche.md#20211--classer-des-textes-avec-un-petit-encodeur
+[s826]: ../chapitres/b3_transformers/01_fiche.md#2037--familles--encodeur-bert-décodeur-gpt-encodeur-décodeur-t5--objectifs-causal-et-masqué-
+[s827]: ../chapitres/b4_llm/01_fiche.md#2042--charger-et-exécuter-un-modèle-avec-transformers--tokenizer-modèle-pipeline-dtype-mémoire-
+[s828]: ../chapitres/b4_llm/01_fiche.md#2044--prompting--zéro-shot-few-shot-instructions-sortie-structurée-raisonnement-pas-à-pas-
+[s829]: ../chapitres/b4_llm/01_fiche.md#ce-que-fait-vraiment-un-llm
+[s830]: ../chapitres/b4_llm/01_fiche.md#rag-ou-fine-tuning-
+[s831]: ../chapitres/b4_llm/01_fiche.md#2049--classer-des-textes--encodeur-fine-tuné-llm-en-zéro-shot-ou-baseline-classique-
+[s832]: ../chapitres/b5_diffusion/01_fiche.md#dire-au-réseau-quel-est-le-pas--lencodage-du-pas-de-temps
+[s833]: ../chapitres/b5_diffusion/01_fiche.md#en-pratique--la-moyenne-exponentielle-des-poids
+[s834]: ../chapitres/b6_explicabilite/01_fiche.md#2067--limites-des-explications--instabilité-tests-de-santé-corrélation-nest-pas-causalité-
+[s835]: ../chapitres/b6_explicabilite/01_fiche.md#20611--éthique-et-régulation-en-pratique--fiches-modèles-supervision-humaine-rgpd-ai-act-
+[s836]: ../chapitres/b8_rl_moderne/01_fiche.md#feuille-de-route
+[s837]: ../chapitres/b8_rl_moderne/01_fiche.md#2086--pratique-du-deep-rl--hyperparamètres-graines-évaluation-bibliothèques-de-référence-
+[s838]: ../chapitres/b9_mesurer/01_fiche.md#2092--intervalles-par-bootstrap--une-métrique-quelconque-puis-la-différence-appariée-de-deux-modèles-
+[s839]: ../chapitres/b9_mesurer/01_fiche.md#le-test-par-permutation-apparié
+[s840]: ../chapitres/b9_mesurer/01_fiche.md#le-t-apparié-sur-des-folds-et-sa-correction
+[s841]: ../chapitres/b9_mesurer/01_fiche.md#rééchantillonner-les-exemples-du-test
+[s842]: ../chapitres/b9_mesurer/01_fiche.md#le-meilleur-de-vingt
+[s843]: ../chapitres/b9_mesurer/01_fiche.md#2097--rapporter-un-résultat--tableau-avec-intervalles-graines-protocole-fiche-modèle-
+[s844]: ../chapitres/b10_sql/01_fiche.md#quand-faire-quoi
+[s845]: ../chapitres/b10_sql/01_fiche.md#trois-requêtes-dentretien
+[s846]: ../chapitres/b11_llm_eval/01_fiche.md#ce-que-ces-métriques-ne-voient-pas
+[s847]: ../chapitres/b11_llm_eval/01_fiche.md

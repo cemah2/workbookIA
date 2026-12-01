@@ -124,11 +124,11 @@ Préfère la commande du chapitre (`python -m pytest tests/test_ch18_backward.py
 | **Exercices** | **2 153** : 2 055 dans les 42 chapitres (0A, 0B, 1 à 29, B1 à B11), 85 dans les 6 examens blancs, 13 étapes du projet final |
 | **Par type** | 🧠 465 · 🔁 123 · ✏️ 266 · ∂ 72 · 🔨 205 · 📦 209 · 🔬 124 · 🔮 97 · 🐛 53 · 📈 53 · 🧮 40 · 🗣️ 48 · ⚖️ 42 · 📄 36 · 🎨 27 · 🏆 43 · 💼 200 · 🛠️ 50 |
 | **Vérifications automatiques** | 6 205 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
-| **Tests** | **6 747 tests** pytest : 5 244 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 503 pour l'outillage du workbook |
+| **Tests** | **6 749 tests** pytest : 5 244 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 505 pour l'outillage du workbook |
 | **Notebooks** | 126 : 84 dans les chapitres (exercices et solutions exécutées), 24 pour les examens blancs, 15 pour les mini-projets et le projet final, 3 pour la mise en place |
 | **Flashcards** | 786 cartes en 42 sous-paquets Anki |
 | **mylearn** | 41 modules, 287 fonctions et classes publiques aux signatures figées |
-| **Index et glossaire** | 1 628 notions et 1 658 renvois, 1 292 termes au glossaire |
+| **Index et glossaire** | 1 634 notions et 1 664 renvois, 1 299 termes au glossaire |
 
 *Compté le 2026-12-01 par `python tools/repo_stats.py --write` : exercices du contrat (`docs/syllabus/data/*.json`), réponses de `src/wb/answers.json`, cartes acceptées par `export_flashcards.py --check`, tests de `pytest --collect-only --impl=ref`, fichiers `.ipynb` hors `mon_travail/`, stubs de `MANIFEST.json`, en-tête de l'index.*
 <!-- wb:end chiffres -->
