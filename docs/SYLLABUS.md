@@ -2,7 +2,7 @@
 
 > **Statut : contrat.** Ce document fixe, pour chaque chapitre, les exercices (ID **stables**), les signatures de `mylearn` (**figées**), les sections du livre couvertes, les rappels, les points de modernisation et le temps d'étude. Il est **généré** à partir de `docs/syllabus/data/*.json` et des stubs `templates/mylearn_stubs/` par `python tools/syllabus.py build` : on ne l'édite pas à la main. Tout écart pendant la génération d'un chapitre est consigné dans `suivi/PROGRESS.md` (§ Écarts).
 
-**En chiffres** : 39 chapitres, 6 checkpoints et le projet final · **2037 exercices** · **≈ 777 h d'étude** · 67 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
+**En chiffres** : 42 chapitres, 6 checkpoints et le projet final · **2153 exercices** · **≈ 815 h d'étude** · 70 sessions de génération de chapitres (+ checkpoints, audits et finalisation).
 
 ## Sommaire
 
@@ -51,7 +51,7 @@
 | [CP2](#ch-cp2) | Checkpoint II — Concepts | — | 13 | 14 h |  | — |
 | [12](#ch-12) | Préparation des données | V1 ch. 12 | 53 | 18 h | 2 | `preprocessing` |
 | [13](#ch-13) | Classifieurs | V1 ch. 13 | 56 | 24 h | 2 | `neighbors`, `tree`, `naive_bayes`, `logistic` |
-| [14](#ch-14) | Ensembles | V1 ch. 14 | 47 | 18 h | 2 | `ensemble` |
+| [14](#ch-14) | Ensembles | V1 ch. 14 | 53 | 21 h | 2 | `ensemble` |
 | [15](#ch-15) | scikit-learn | V1 ch. 15 | 51 | 15 h | 2 | — |
 | [CP3](#ch-cp3) | Checkpoint III — ML classique | — | 14 | 11 h |  | — |
 | [16](#ch-16) | Réseaux feed-forward | V1 ch. 16 | 41 | 12 h | 1 | `nn/layers` |
@@ -72,13 +72,16 @@
 | [29](#ch-29) | Datasets et préparation du projet final | V2 ch. 29 | 31 | 9,2 h | 1 | — |
 | [CP6](#ch-cp6) | Checkpoint VI — Génératif et apprentissage par renforcement | — | 14 | 14 h |  | — |
 | [B1](#ch-b1) | Transfer learning et modèles pré-entraînés | — | 47 | 18 h | 2 | — |
-| [B2](#ch-b2) | Tokenisation et embeddings | — | 51 | 17 h | 2 | `tokenizer`, `embeddings` |
-| [B3](#ch-b3) | Attention et Transformers : un mini-GPT from scratch | — | 50 | 21 h | 2 | `attention` |
+| [B2](#ch-b2) | Tokenisation et embeddings | — | 55 | 19 h | 2 | `tokenizer`, `embeddings` |
+| [B3](#ch-b3) | Attention et Transformers : un mini-GPT from scratch | — | 51 | 22 h | 2 | `attention` |
 | [B4](#ch-b4) | LLM en pratique : Hugging Face, prompting, RAG et LoRA | — | 51 | 21 h | 2 | `retrieval` |
 | [B5](#ch-b5) | Modèles de diffusion : un DDPM minimal | — | 50 | 20 h | 2 | `diffusion` |
 | [B6](#ch-b6) | Explicabilité, équité et éthique | — | 49 | 18 h | 2 | `explain` |
 | [B7](#ch-b7) | Du notebook à la production | — | 44 | 17 h | 2 | — |
 | [B8](#ch-b8) | RL moderne : DQN, gradient de politique, PPO et RLHF | — | 48 | 20 h | 2 | `deep_rl` |
+| [B9](#ch-b9) | Mesurer sans se mentir : statistiques de l'évaluation | — | 41 | 14 h | 1 | `eval_stats` |
+| [B10](#ch-b10) | SQL et la donnée avant le modèle | — | 32 | 8,4 h | 1 | `sqltools` |
+| [B11](#ch-b11) | Évaluer et servir un LLM | — | 32 | 9,3 h | 1 | `llm_eval` |
 | [PF](#ch-pf) | Projet final : un projet de bout en bout sur ton propre dataset | — | 13 | 41 h |  | — |
 
 <a id="totaux"></a>
@@ -90,22 +93,22 @@
 | 0 · Prérequis | 24 | 3 | 31 | 6 | 36 | 20 | 3 | 6 | 5 | 3 | 1 | 2 | 0 | 0 | 0 | 2 | 10 | 6 | **158** | 46 h |
 | I · Fondations | 68 | 18 | 39 | 10 | 33 | 15 | 15 | 13 | 7 | 5 | 4 | 7 | 5 | 6 | 5 | 6 | 27 | 6 | **289** | 93 h |
 | II · Concepts | 55 | 15 | 32 | 11 | 33 | 9 | 15 | 11 | 6 | 6 | 1 | 5 | 5 | 4 | 5 | 5 | 23 | 5 | **246** | 84 h |
-| III · ML classique | 47 | 12 | 28 | 6 | 20 | 30 | 11 | 9 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 4 | 21 | 4 | **221** | 87 h |
+| III · ML classique | 47 | 12 | 28 | 6 | 20 | 34 | 11 | 10 | 7 | 5 | 3 | 5 | 4 | 2 | 3 | 5 | 21 | 4 | **227** | 90 h |
 | IV · Réseaux | 59 | 15 | 31 | 13 | 27 | 11 | 10 | 11 | 6 | 7 | 6 | 6 | 3 | 5 | 5 | 5 | 24 | 5 | **249** | 91 h |
 | V · Architectures | 49 | 12 | 26 | 5 | 14 | 31 | 9 | 9 | 5 | 6 | 5 | 5 | 5 | 4 | 2 | 4 | 21 | 5 | **217** | 88 h |
 | VI · Génératif et RL | 53 | 15 | 25 | 10 | 13 | 22 | 27 | 12 | 6 | 6 | 8 | 5 | 6 | 5 | 7 | 5 | 24 | 5 | **254** | 95 h |
-| VII · Bonus | 93 | 24 | 40 | 10 | 21 | 51 | 27 | 16 | 8 | 9 | 9 | 8 | 10 | 8 | 0 | 8 | 40 | 8 | **390** | 153 h |
+| VII · Bonus | 110 | 33 | 53 | 11 | 29 | 64 | 33 | 25 | 11 | 13 | 12 | 11 | 13 | 10 | 0 | 11 | 50 | 11 | **500** | 187 h |
 | PF · Projet final | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 3 | **13** | 41 h |
-| **Total** | **448** | **114** | **253** | **71** | **197** | **192** | **118** | **87** | **50** | **49** | **37** | **45** | **39** | **34** | **27** | **39** | **190** | **47** | **2037** | **777 h** |
+| **Total** | **465** | **123** | **266** | **72** | **205** | **209** | **124** | **97** | **53** | **53** | **40** | **48** | **42** | **36** | **27** | **43** | **200** | **50** | **2153** | **815 h** |
 
 Légende des types : 🧠 quiz · 🔁 rappel · ✏️ calcul · ∂ démonstration · 🔨 from scratch · 📦 librairie · 🔬 expérience · 🔮 prédiction · 🐛 bug · 📈 graphique · 🧮 Fermi · 🗣️ Feynman · ⚖️ éthique · 📄 article · 🎨 figure · 🏆 défi · 💼 entretien · 🛠️ pro
 
 | Parcours | Exercices | Temps d'exercices | Temps total | Part du temps total |
 |---|---|---|---|---|
-| Complet | 2037 | 641 h | 777 h | 100 % |
-| Rapide | 1316 | 319 h | 463 h | 60 % |
-| Maths | 819 | 305 h | 442 h | 57 % |
-| Code | 898 | 444 h | 599 h | 77 % |
+| Complet | 2153 | 674 h | 815 h | 100 % |
+| Rapide | 1396 | 337 h | 486 h | 60 % |
+| Maths | 852 | 315 h | 456 h | 56 % |
+| Code | 954 | 467 h | 627 h | 77 % |
 
 Temps total d'un parcours = ses exercices + les corrigés de ses prérequis hors parcours (un tiers du temps) + la lecture (sélective pour le parcours rapide) + flashcards, synthèses, mini-projets et projet final (communs). Détail : `docs/PARCOURS.md`.
 
@@ -173,6 +176,9 @@ flowchart TD
     nB6["B6 · Explicabilité, équité et éthique"]
     nB7["B7 · Du notebook à la production"]
     nB8["B8 · RL moderne : DQN, gradient de politique, PPO et RLHF"]
+    nB9["B9 · Mesurer sans se mentir : statistiques de l'évaluation"]
+    nB10["B10 · SQL et la donnée avant le modèle"]
+    nB11["B11 · Évaluer et servir un LLM"]
   end
   n0A --> n0B
   n0B --> n1
@@ -191,6 +197,7 @@ flowchart TD
   n13 --> n14
   n14 --> n15
   n15 --> n16
+  n15 --> nB9
   n16 --> n17
   n17 --> n18
   n18 --> n19
@@ -209,12 +216,15 @@ flowchart TD
   n27 --> nB5
   n28 --> nB4
   n29 --> nB1
+  n29 --> nB10
   nB1 --> nB2
   nB1 --> nB6
   nB2 --> nB3
   nB3 --> nB4
   nB3 --> nB5
   nB4 --> nB8
+  nB4 --> nB11
+  nB9 --> nB11
 ```
 
 ### Modules mylearn
@@ -262,6 +272,9 @@ flowchart LR
   mdiffusion["diffusion (B5)"]
   mexplain["explain (B6)"]
   mdeep_rl["deep_rl (B8)"]
+  meval_stats["eval_stats (B9)"]
+  msqltools["sqltools (B10)"]
+  mllm_eval["llm_eval (B11)"]
   minfo --> mlogistic
   mmodel_selection --> mensemble
   mtree --> mensemble
@@ -298,37 +311,40 @@ Rythme régulier de **10 h par semaine** (≈ 1 h 30 par jour), parcours complet
 | 21–23 | 22 févr. 2027 → 14 mars 2027 | CP2 · Checkpoint II — Concepts | 14 h |
 | 23–25 | 8 mars 2027 → 28 mars 2027 | 12 · Préparation des données | 18 h |
 | 25–27 | 22 mars 2027 → 11 avr. 2027 | 13 · Classifieurs | 24 h |
-| 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 18 h |
-| 29–30 | 19 avr. 2027 → 2 mai 2027 | 15 · scikit-learn | 15 h |
-| 30–31 | 26 avr. 2027 → 9 mai 2027 | CP3 · Checkpoint III — ML classique | 11 h |
-| 31–33 | 3 mai 2027 → 23 mai 2027 | 16 · Réseaux feed-forward | 12 h |
+| 27–29 | 5 avr. 2027 → 25 avr. 2027 | 14 · Ensembles | 21 h |
+| 29–31 | 19 avr. 2027 → 9 mai 2027 | 15 · scikit-learn | 15 h |
+| 31–32 | 3 mai 2027 → 16 mai 2027 | CP3 · Checkpoint III — ML classique | 11 h |
+| 32–33 | 10 mai 2027 → 23 mai 2027 | 16 · Réseaux feed-forward | 12 h |
 | 33–34 | 17 mai 2027 → 30 mai 2027 | 17 · Fonctions d'activation | 13 h |
 | 34–36 | 24 mai 2027 → 13 juin 2027 | 18 · Rétropropagation | 19 h |
-| 36–37 | 7 juin 2027 → 20 juin 2027 | 19 · Optimiseurs | 16 h |
-| 37–39 | 14 juin 2027 → 4 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 20 h |
-| 39–41 | 28 juin 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 12 h |
+| 36–38 | 7 juin 2027 → 27 juin 2027 | 19 · Optimiseurs | 16 h |
+| 38–40 | 21 juin 2027 → 11 juil. 2027 | 20 · Deep learning et premiers pas en PyTorch | 20 h |
+| 40–41 | 5 juil. 2027 → 18 juil. 2027 | CP4 · Checkpoint IV — Réseaux de neurones | 12 h |
 | 41–43 | 12 juil. 2027 → 1 août 2027 | 21 · Réseaux convolutifs (CNN) | 20 h |
-| 43–44 | 26 juil. 2027 → 8 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 18 h |
-| 44–46 | 2 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
+| 43–45 | 26 juil. 2027 → 15 août 2027 | 22 · Réseaux récurrents (RNN, LSTM, GRU) | 18 h |
+| 45–46 | 9 août 2027 → 22 août 2027 | 23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé | 16 h |
 | 46–48 | 16 août 2027 → 5 sept. 2027 | 24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN | 20 h |
-| 48–49 | 30 août 2027 → 12 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 14 h |
-| 49–52 | 6 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 23 h |
+| 48–50 | 30 août 2027 → 19 sept. 2027 | CP5 · Checkpoint V — Architectures (CNN, RNN, PyTorch en pratique) | 14 h |
+| 50–52 | 13 sept. 2027 → 3 oct. 2027 | 25 · Autoencodeurs et VAE | 23 h |
 | 52–54 | 27 sept. 2027 → 17 oct. 2027 | 26 · Apprentissage par renforcement | 24 h |
 | 54–56 | 11 oct. 2027 → 31 oct. 2027 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h |
 | 56–57 | 25 oct. 2027 → 7 nov. 2027 | 28 · Applications créatives | 8,5 h |
-| 57 | 1 nov. 2027 → 7 nov. 2027 | 29 · Datasets et préparation du projet final | 9,2 h |
-| 57–59 | 1 nov. 2027 → 21 nov. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h |
+| 57–58 | 1 nov. 2027 → 14 nov. 2027 | 29 · Datasets et préparation du projet final | 9,2 h |
+| 58–59 | 8 nov. 2027 → 21 nov. 2027 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h |
 | 59–61 | 15 nov. 2027 → 5 déc. 2027 | B1 · Transfer learning et modèles pré-entraînés | 18 h |
-| 61–62 | 29 nov. 2027 → 12 déc. 2027 | B2 · Tokenisation et embeddings | 17 h |
-| 62–64 | 6 déc. 2027 → 26 déc. 2027 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h |
-| 64–67 | 20 déc. 2027 → 16 janv. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
+| 61–63 | 29 nov. 2027 → 19 déc. 2027 | B2 · Tokenisation et embeddings | 19 h |
+| 63–65 | 13 déc. 2027 → 2 janv. 2028 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h |
+| 65–67 | 27 déc. 2027 → 16 janv. 2028 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h |
 | 67–69 | 10 janv. 2028 → 30 janv. 2028 | B5 · Modèles de diffusion : un DDPM minimal | 20 h |
-| 69–70 | 24 janv. 2028 → 6 févr. 2028 | B6 · Explicabilité, équité et éthique | 18 h |
-| 70–72 | 31 janv. 2028 → 20 févr. 2028 | B7 · Du notebook à la production | 17 h |
-| 72–74 | 14 févr. 2028 → 5 mars 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h |
-| 74–78 | 28 févr. 2028 → 2 avr. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
+| 69–71 | 24 janv. 2028 → 13 févr. 2028 | B6 · Explicabilité, équité et éthique | 18 h |
+| 71–73 | 7 févr. 2028 → 27 févr. 2028 | B7 · Du notebook à la production | 17 h |
+| 73–75 | 21 févr. 2028 → 12 mars 2028 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h |
+| 75–76 | 6 mars 2028 → 19 mars 2028 | B9 · Mesurer sans se mentir : statistiques de l'évaluation | 14 h |
+| 76–77 | 13 mars 2028 → 26 mars 2028 | B10 · SQL et la donnée avant le modèle | 8,4 h |
+| 77–78 | 20 mars 2028 → 2 avr. 2028 | B11 · Évaluer et servir un LLM | 9,3 h |
+| 78–82 | 27 mars 2028 → 30 avr. 2028 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h |
 
-Fin estimée : semaine 78 (2 avr. 2028), soit environ 1,5 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
+Fin estimée : semaine 82 (30 avr. 2028), soit environ 1,6 an à ce rythme. La génération garde deux chapitres d'avance sur l'étude (GENERATION §1).
 
 <a id="plan-détaillé"></a>
 
@@ -2463,11 +2479,11 @@ Composition : 🔨/📦 = 14 (> 10, justifié : chapitre dense) : 4 modules à �
 | **Partie** | III · ML classique |
 | **Livre** | vol. 1, ch. 14 « Ensembles », p. 539-562 |
 | **Dossier** | `chapitres/ch14_ensembles/` |
-| **Exercices** | 47 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 4 · 🔬 2 · 🔮 2 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **18 h** (lecture 1,0 h, exercices 16 h, 20 flashcards 0,7 h) |
+| **Exercices** | 53 : 🧠 11 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 5 · 📦 8 · 🔬 2 · 🔮 3 · 🐛 1 · 📈 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🎨 1 · 🏆 2 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **21 h** (lecture 1,2 h, exercices 20 h, 20 flashcards 0,7 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. 13, 11, 7 |
-| **Compétence 🛠️** | Rendre un benchmark reproductible : graines, versions des bibliothèques, tableau de résultats généré par le code |
+| **Compétence 🛠️** | Rendre un benchmark reproductible : graines, versions des bibliothèques, tableau de résultats généré par le code ; tenir un budget de calcul mesuré (temps CPU) |
 
 Un groupe d'apprenants imparfaits peut battre chacun de ses membres : vote, bagging, forêts aléatoires, ExtraTrees et boosting. Le workbook ajoute ce que le livre n'aborde pas : le gradient boosting (HistGradientBoosting, XGBoost, LightGBM), état de l'art actuel sur les données tabulaires. Tu codes le vote, le bagging, la forêt, AdaBoost et un gradient boosting minimal avec tes arbres du ch. 13, puis tu bats une baseline sur California.
 
@@ -2476,17 +2492,17 @@ Un groupe d'apprenants imparfaits peut battre chacun de ses membres : vote, bagg
 - Expliquer pourquoi un ensemble réduit l'erreur et quand il échoue (erreurs corrélées, biais commun)
 - Calculer à la main un vote pondéré, une itération d'AdaBoost et deux itérations de gradient boosting
 - Implémenter le vote, le bagging, la forêt aléatoire, ExtraTrees, AdaBoost et un gradient boosting de régression
-- Utiliser HistGradientBoosting, XGBoost et LightGBM avec early stopping sur des données tabulaires
-- Interpréter l'importance des features (impureté contre permutation)
+- Utiliser HistGradientBoosting, XGBoost et LightGBM avec early stopping sur des données tabulaires, catégorielles comprises
+- Interpréter l'importance des features (impureté, gain, permutation) et expliquer une prédiction par ses valeurs SHAP
 - Choisir entre bagging et boosting selon le biais et la variance du modèle de base
 
 **Sections du livre couvertes** : 7 sections et sous-sections, toutes couvertes (§14.1 à §14.7 ; détail dans la matrice de couverture).
 
-**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,0 h) : toutes les sections.
+**Lecture du parcours rapide** (fiche complète + sections ⏩ du livre, ≈ 1,2 h) : toutes les sections.
 
-**Notions enseignées** : ensemble ; vote pondéré ; vote souple ; bootstrap ; out-of-bag ; bagging ; forêt aléatoire ; ExtraTrees ; souche ; AdaBoost ; SAMME ; gradient boosting ; learning rate (boosting) ; early stopping (boosting) ; XGBoost ; LightGBM ; HistGradientBoosting ; importance par permutation ; stacking
+**Notions enseignées** : ensemble ; vote pondéré ; vote souple ; bootstrap ; out-of-bag ; bagging ; forêt aléatoire ; ExtraTrees ; souche ; AdaBoost ; SAMME ; gradient boosting ; learning rate (boosting) ; early stopping (boosting) ; XGBoost ; LightGBM ; HistGradientBoosting ; importance par permutation ; stacking ; early stopping intégré (HistGradientBoosting : validation_score_, n_iter_) ; encodage natif des features catégorielles ; importance par gain et par nombre de splits ; valeurs SHAP d'un modèle d'arbres (TreeSHAP, aperçu) ; dépendance partielle (aperçu) ; budget de calcul (temps CPU)
 
-**Notions mobilisées** : arbres de décision (mylearn tree.py avec sample_weight, max_features, splitter, DecisionTreeRegressor) (ch. 13) ; bootstrap (ch. 2) ; loi de Bernoulli, indépendance (ch. 2) ; probabilités d'événements indépendants (ch. 3) ; validation croisée, jeu de validation (ch. 8) ; clone d'un estimateur (mylearn.model_selection.clone) (ch. 8) ; biais/variance, MSE, régression (ch. 9) ; descente de gradient (ch. 5) ; un-contre-tous (ch. 7) ; exp, ln et leurs propriétés (ch. 0B) ; coefficient binomial et loi binomiale (introduite ici, encadré 🧮) ; limite de (1 − 1/n)^n et nombre e (admise, vérifiée numériquement) (introduite ici, encadré 🧮)
+**Notions mobilisées** : arbres de décision (mylearn tree.py avec sample_weight, max_features, splitter, DecisionTreeRegressor) (ch. 13) ; bootstrap (ch. 2) ; loi de Bernoulli, indépendance (ch. 2) ; probabilités d'événements indépendants (ch. 3) ; validation croisée, jeu de validation (ch. 8) ; clone d'un estimateur (mylearn.model_selection.clone) (ch. 8) ; biais/variance, MSE, régression (ch. 9) ; descente de gradient (ch. 5) ; un-contre-tous (ch. 7) ; exp, ln et leurs propriétés (ch. 0B) ; coefficient binomial et loi binomiale (introduite ici, encadré 🧮) ; limite de (1 − 1/n)^n et nombre e (admise, vérifiée numériquement) (introduite ici, encadré 🧮) ; one-hot encoding, encodage ordinal (ch. 12) ; log-loss (ch. 13)
 
 **Exercices**
 
@@ -2534,6 +2550,12 @@ Un groupe d'apprenants imparfaits peut battre chacun de ses membres : vote, bagg
 | 14.26 | 📦 | HistGradientBoosting, XGBoost et LightGBM sur California | ★★★ | 45 | California | 03 | 14.7, 8, 9 | RC | wb.check |
 | 14.27 | 🛠️ | Un benchmark reproductible : graines, versions et tableau de résultats | ★★ | 25 | California | 03 | 14.26 | C | manual |
 | 14.28 | 🏆 | Défi : RMSE ≤ 0,45 sur California | ★★★★ | 100 | California | 03 | 14.26 | C | manual |
+| 14.29 | 📦 | L'early stopping intégré de HistGradientBoosting, et sa courbe de validation | ★★ | 30 | California | 03 | 14.26 | RC | wb.check |
+| 14.30 | 🔮 | Catégorielles : encodage natif, one-hot ou codes entiers ? | ★ | 15 | synth | 03 | 12, 14.26 | RC | wb.check |
+| 14.31 | 📦 | Importance par gain, par nombre de splits et par permutation | ★★★ | 35 | synth | 03 | 14.19, 14.30 | C | wb.check |
+| 14.32 | 📦 | Expliquer un gradient boosting : valeurs SHAP et dépendance partielle | ★★★ | 40 | synth | 03 | 14.31 | C | wb.check |
+| 14.33 | 🏆 | Défi : battre la forêt avec un boosting réglé en moins de 60 s de CPU | ★★★★ | 90 | synth | 03 | 14.29, 14.30 | C | manual |
+| 14.34 | 📦 | LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles (facultatif) | ★★ | 25 | synth | 03 | 14.26, 14.30 | C | wb.check |
 | 14.E1 | 💼 | Bagging contre boosting : différences et cas d'usage | ★★ | 10 | — | 02 | — | R | manual |
 | 14.E2 | 💼 | Ajouter des arbres à une forêt fait-il surapprendre ? | ★★ | 10 | — | 02 | — | R | manual |
 | 14.E3 | 💼 | XGBoost ou réseau de neurones sur un tableau de données ? | ★★ | 10 | — | 02 | — | R | manual |
@@ -2590,14 +2612,15 @@ class GradientBoostingRegressor:
 - **importance des features** — livre : absente · aujourd'hui : feature_importances_ (MDI, biaisée vers les features à forte cardinalité) contre permutation_importance ; SHAP (B6) · à vérifier : exemple scikit-learn « Permutation Importance vs Random Forest Feature Importance (MDI) »
 - **max_features** — livre : une fraction ou une formule selon la bibliothèque · aujourd'hui : 'sqrt' par défaut pour RandomForestClassifier, 1.0 pour RandomForestRegressor ('auto' retiré en 1.3) ; ExtraTrees sans bootstrap par défaut · à vérifier : vérifié sur scikit-learn 1.6.1 (2026-09-30)
 - **CatBoost** — livre : — · aujourd'hui : gère nativement les catégorielles ; non installé dans l'environnement figé (§21) : mentionné dans la fiche seulement · à vérifier : doc CatBoost
+- **features catégorielles du gradient boosting** — livre : — · aujourd'hui : HistGradientBoosting gère les catégorielles nativement depuis scikit-learn 0.24 ; categorical_features='from_dtype' (1.4) est le défaut depuis 1.6 : une colonne pandas de type category est catégorielle ; LightGBM (categorical_feature='auto') et XGBoost (enable_categorical, True par défaut depuis 3.3, changelog de XGBoost 3.3.0) aussi ; CatBoost en a fait sa spécialité · à vérifier : doc HistGradientBoostingClassifier (stable, versionchanged 1.6, vu le 2026-12-01) ; docstrings de scikit-learn 1.6.1, LightGBM 4.6.0 et XGBoost 3.4.1 installés
 
-**Thèmes 💼** : Bagging contre boosting · Nombre d'arbres et overfitting d'une forêt · Gradient boosting contre réseaux de neurones sur le tabulaire · Fiabilité de l'importance des features · Réglage d'un gradient boosting (learning rate, profondeur, early stopping)
+**Thèmes 💼** : Bagging contre boosting · Nombre d'arbres et overfitting d'une forêt · Gradient boosting contre réseaux de neurones sur le tabulaire · Fiabilité de l'importance des features · Réglage d'un gradient boosting (learning rate, profondeur, early stopping) · Encoder les catégorielles pour un gradient boosting (natif, one-hot, codes) · Importance par gain contre importance par permutation
 
-**Articles 📄** : Breiman (1996), *Bagging predictors* · Breiman (2001), *Random Forests* · Geurts, Ernst, Wehenkel (2006), *Extremely randomized trees* · Freund, Schapire (1997), *A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting* · Zhu, Zou, Rosset, Hastie (2009), *Multi-class AdaBoost* · Friedman (2001), *Greedy Function Approximation: A Gradient Boosting Machine* · Chen, Guestrin (2016), *XGBoost: A Scalable Tree Boosting System* · Ke, Meng, Finley, Wang, Chen, Ma, Ye, Liu (2017), *LightGBM: A Highly Efficient Gradient Boosting Decision Tree* · Grinsztajn, Oyallon, Varoquaux (2022), *Why do tree-based models still outperform deep learning on typical tabular data?*
+**Articles 📄** : Breiman (1996), *Bagging predictors* · Breiman (2001), *Random Forests* · Geurts, Ernst, Wehenkel (2006), *Extremely randomized trees* · Freund, Schapire (1997), *A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting* · Zhu, Zou, Rosset, Hastie (2009), *Multi-class AdaBoost* · Friedman (2001), *Greedy Function Approximation: A Gradient Boosting Machine* · Chen, Guestrin (2016), *XGBoost: A Scalable Tree Boosting System* · Ke, Meng, Finley, Wang, Chen, Ma, Ye, Liu (2017), *LightGBM: A Highly Efficient Gradient Boosting Decision Tree* · Grinsztajn, Oyallon, Varoquaux (2022), *Why do tree-based models still outperform deep learning on typical tabular data?* · Lundberg, Lee (2017), *A Unified Approach to Interpreting Model Predictions*
 
 <details><summary>Notes de planification</summary>
 
-Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part). V4 (session 80) : ✏️ 14.2 facultatif (A3-29), d'où le prérequis de 14.6 ramené à 14.1 ; 🔁 14.R1 reciblé sur le gradient de la log-loss de mémoire (A3-39 ; d et e, le Gini pondéré, gardés) ; §14.6 ExtraTrees fondu dans §14.5 (A3-44), le gradient boosting devient §14.8 ; flashcards 25 → 20.
+Composition : 🔨/📦 = 9. 📄 inclus avant le ch. 16 (Grinsztajn et coll. 2022) car il fonde l'affirmation « état de l'art sur le tabulaire » exigée par la bible §8. Gradient boosting from scratch : régression (loss quadratique) seulement, avec les DecisionTreeRegressor du ch. 13 ; vérifié sur scikit-learn 1.6.1 que train_score_ = MSE complète et que la boucle manuelle (moyenne initiale + arbres sur les résidus) reproduit exactement GradientBoostingRegressor(criterion='squared_error'). La classification par gradient boosting passe par HistGradientBoosting/XGBoost/LightGBM (📦). AdaBoost : SAMME multi-classe (vérifié : α = ln((1−ε)/ε) + ln(K−1), algorithm déprécié en 1.6), ce qui contredit l'affirmation du livre sur le binaire. Vote : Bagging/Forest prédisent par vote souple comme scikit-learn ; le vote dur du livre est plurality_vote, comparé en 🔬. Membres créés avec mylearn.model_selection.clone (ch. 8, exercice 8.22 : type(est)(**hyperparamètres)), d'où la convention stricte « __init__ ne fait que stocker » dans tree.py. Oracles statistiques pour bagging/forêt/ExtraTrees (flux aléatoires différents) ; exacts pour AdaBoost et le gradient boosting sur données continues sans égalités. 🏆 14.28 : RMSE ≤ 0,45 sur le test (train_test_split 20 %, random_state=42) ; vérifié : HistGradientBoosting par défaut 0,462, réglé 0,444 en 1,4 s ; forêt 0,505 ; ridge 0,746. CatBoost cité par la bible mais absent de l'environnement figé : mention seulement. Rappels : 13 (N−1), 11 (N−3), 7 (N−7) ; le bootstrap (ch. 2) n'est pas pris comme rappel car tout le chapitre le réemploie. V4 (session 80, A3-11) : 13.25 (options de l'arbre pour les ensembles) et 13.26 (arbre de régression) se font en prologue de ce notebook ; ils restent au contrat du ch. 13 (ID inchangés), leur code vient de build_ch13.py (tree_prologue_part). V4 (session 80) : ✏️ 14.2 facultatif (A3-29), d'où le prérequis de 14.6 ramené à 14.1 ; 🔁 14.R1 reciblé sur le gradient de la log-loss de mémoire (A3-39 ; d et e, le Gini pondéré, gardés) ; §14.6 ExtraTrees fondu dans §14.5 (A3-44), le gradient boosting devient §14.8 ; flashcards 25 → 20. V11 (2026-12-01) : nouvelle partie E « Le boosting tel qu'on l'utilise » (14.29 à 14.34, après 14.28 dont les ID ne bougent pas ; 14.34 facultatif) et section §14.9 de la fiche. Données : `wb.tabular_data.make_deliveries` (livraisons synthétiques, 100 villes, catégorielles pandas, probabilité vraie connue) plutôt que la boutique de B10 (ses commandes n'ont aucun signal porté par une catégorielle, et B10 vient après dans l'ordre 2026) ou Penguins (333 lignes : trop peu pour un early stopping). Mesuré (scikit-learn 1.6.1) : HGB par défaut natif 0,4605 de log-loss de validation, one-hot 0,4601, codes entiers 0,4727 ; profondeur 2 : natif 0,458, one-hot 0,484 ; le one-hot est 4 à 6 fois plus lent ; mêmes conclusions sur 4 tirages. SHAP : `shap.TreeExplainer` sur LightGBM (égal à `pred_contrib`) ; il refuse un HGB à catégorielles natives (0.54.1). `partial_dependence(method='recursion')` rend une courbe plate fausse pour un HGB à catégorielles natives (1.6.1) : la dépendance partielle de 14.32 est calculée à la main. 🏆 14.33 : log-loss ≤ 0,459 sur 50 000 livraisons neuves (oracle 0,4497, HGB par défaut 0,4609, forêt 0,506), intervalle apparié sous 0 contre la forêt, `fit` réglage compris ≤ 60 s de CPU et d'horloge ; référence 0,4574 en ≈ 6 s de CPU. Flashcards : 2 cartes ajoutées, 4 fusionnées en 2 (le plafond de 20 d'une fiche convertie).
 
 </details>
 
@@ -4818,8 +4841,8 @@ SECTIONS : chapitre sans équivalent dans le livre ; refs internes 201.x (conven
 | **Partie** | VII · Bonus |
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b2_tokenisation/` |
-| **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 1 · 🔨 5 · 📦 5 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 2 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **17 h** (lecture 1,2 h, exercices 15 h, 18 flashcards 0,6 h) |
+| **Exercices** | 55 : 🧠 12 · 🔁 3 · ✏️ 6 · ∂ 1 · 🔨 5 · 📦 7 · 🔬 3 · 🔮 3 · 🐛 1 · 📈 2 · 🧮 2 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **19 h** (lecture 1,2 h, exercices 17 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. B1, 22, 6 |
 | **Compétence 🛠️** | Sauvegarder un artefact de prétraitement (tokenizer JSON) et le protéger par un test de non-régression |
@@ -4835,9 +4858,9 @@ Avant qu'un modèle de langue lise un texte, il faut le découper en tokens puis
 - Construire des embeddings par co-occurrences (PPMI + SVD) et les interroger (voisins, analogies)
 - Utiliser des embeddings de phrases pour une recherche sémantique et discuter leurs biais
 
-**Sections du chapitre** : 202.1 Du texte aux nombres : caractères, mots, sous-mots (vocabulaire, mots inconnus, longueur) · 202.2 Unicode, UTF-8 et normalisation (octets, points de code, NFC/NFD, casse, accents) · 202.3 Byte Pair Encoding : apprendre et appliquer les fusions · 202.4 BPE au niveau octet, pré-tokenisation et tokens spéciaux · 202.5 WordPiece, Unigram, SentencePiece ; la bibliothèque tokenizers et les tokenizers des modèles · 202.6 Coûts et biais de la tokenisation : fertilité selon la langue, contexte, prix, chiffres · 202.7 Embeddings : de one-hot à nn.Embedding, entraînement et poids liés · 202.8 Embeddings distributionnels : co-occurrences, PPMI, SVD, word2vec · 202.9 Géométrie des embeddings : cosinus, voisins, analogies, visualisation, biais · 202.10 Embeddings contextuels et embeddings de phrases ; recherche sémantique
+**Sections du chapitre** : 202.1 Du texte aux nombres : caractères, mots, sous-mots (vocabulaire, mots inconnus, longueur) · 202.2 Unicode, UTF-8 et normalisation (octets, points de code, NFC/NFD, casse, accents) · 202.3 Byte Pair Encoding : apprendre et appliquer les fusions · 202.4 BPE au niveau octet, pré-tokenisation et tokens spéciaux · 202.5 WordPiece, Unigram, SentencePiece ; la bibliothèque tokenizers et les tokenizers des modèles · 202.6 Coûts et biais de la tokenisation : fertilité selon la langue, contexte, prix, chiffres · 202.7 Embeddings : de one-hot à nn.Embedding, entraînement et poids liés · 202.8 Embeddings distributionnels : co-occurrences, PPMI, SVD, word2vec · 202.9 Géométrie des embeddings : cosinus, voisins, analogies, visualisation, biais · 202.10 Embeddings contextuels et embeddings de phrases ; recherche sémantique · 202.11 Classer des textes avec un petit encodeur : embeddings figés ou fine-tuning du dernier bloc
 
-**Notions enseignées** : Unicode et UTF-8 ; normalisation de texte ; BPE from scratch ; BPE au niveau octet ; bibliothèque tokenizers ; fertilité et coût des tokens ; nn.Embedding ; PPMI + SVD ; word2vec skip-gram ; similarité cosinus et analogies ; embeddings de phrases ; recherche sémantique
+**Notions enseignées** : Unicode et UTF-8 ; normalisation de texte ; BPE from scratch ; BPE au niveau octet ; bibliothèque tokenizers ; fertilité et coût des tokens ; nn.Embedding ; PPMI + SVD ; word2vec skip-gram ; similarité cosinus et analogies ; embeddings de phrases ; recherche sémantique ; classification de textes avec un encodeur (figé ou fine-tuné)
 
 **Notions mobilisées** : vocabulaire, encode/decode, token inconnu (ch. 22) ; embeddings appris (nn.Embedding) pour la génération mot à mot (ch. 24) ; entropie, information, codage de Huffman, perplexité (ch. 6) ; PCA et UMAP pour visualiser (ch. 12) ; softmax, sigmoïde, log-sum-exp (ch. 17) ; rétropropagation, règle de la chaîne (ch. 18) ; boucle d'entraînement PyTorch (ch. 20) ; embedding d'image extrait d'un modèle pré-entraîné (ch. B1) ; similarité cosinus, produit scalaire, norme (ch. 0B) ; chaînes Python, bytes, str.encode/decode, module re (expressions régulières) (ch. 0A) ; module unicodedata (normalisation NFC/NFD) (introduite ici, encadré 🧮) ; SVD tronquée (np.linalg.svd, TruncatedSVD) présentée comme la PCA sans centrage (introduite ici, encadré 🧮) ; information mutuelle ponctuelle (PMI) : log p(x, y) / (p(x) p(y)), et sa version positive PPMI (introduite ici, encadré 🧮)
 
@@ -4891,6 +4914,10 @@ Avant qu'un modèle de langue lise un texte, il faut le découper en tokens puis
 | B2.29 | 🔬 | Statique contre contextuel : le même mot dans deux phrases | ★★ | 25 | Holmes/Verne | 03 | B2.28 | C | manual |
 | B2.30 | 🛠️ | Sauvegarder un tokenizer en JSON et écrire son test de non-régression | ★★ | 20 | Holmes/Verne | 03 | B2.17 | RC | manual |
 | B2.31 | 🏆 | Défi : la meilleure compression sans perte de Verne avec 2 000 tokens, en moins de 2 min de CPU | ★★★★ | 90 | Verne | 03 | B2.20 | C | manual |
+| B2.32 | 📦 | Embeddings figés et régression logistique : une baseline, avec son intervalle | ★★ | 30 | synth | 03 | B2.28 | C | wb.check |
+| B2.33 | 📦 | Fine-tuner le dernier bloc de MiniLM, le reste gelé | ★★★ | 50 | synth | 03 | B2.32 | C | wb.check |
+| B2.34 | 🔮 | Prédire : figé contre fine-tuné, l'écart dépasse-t-il le bruit ? | ★★ | 20 | synth | 03 | B2.33 | C | wb.check |
+| B2.35 | 📈 | Lire les écarts par construction de phrase, avec leurs intervalles | ★★ | 25 | synth | 03 | B2.34 | C | wb.check |
 | B2.E1 | 💼 | Pourquoi les LLM découpent-ils le texte en sous-mots plutôt qu'en mots ou en caractères ? | ★★ | 10 | — | 02 | — | R | manual |
 | B2.E2 | 💼 | Explique BPE, puis ce qui le distingue de WordPiece | ★★ | 10 | — | 02 | — | R | manual |
 | B2.E3 | 💼 | Que se passe-t-il si l'on change de tokenizer sans ré-entraîner le modèle ? | ★★ | 10 | — | 02 | — | R | manual |
@@ -4939,7 +4966,7 @@ def most_similar(E: ArrayLike, query: ArrayLike, k: int=10, exclude: Sequence[in
 
 <details><summary>Notes de planification</summary>
 
-SECTIONS : refs internes 202.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, 🧮 2 (coût des tokens et poids des embeddings, deux ordres de grandeur utiles en entretien), 🔨/📦 10 (5 🔨 mylearn + 5 📦), 🔬 3, 🔮 2, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 5. ORDRE DU NOTEBOOK : deux phases (tokenisation : tokenizers réels → BPE from scratch → expériences ; embeddings : co-occurrences → word2vec → phrases), difficulté croissante dans chaque phase. RAPPELS : B1 (N−1), 22 (vocabulaire et encodage, base directe du chapitre), 6 (entropie et compression : BPE est un compresseur). MYLEARN : tokenizer.py (imposé par le brief) + embeddings.py (ajout justifié : la PPMI relie l'information mutuelle du ch. 6 à la géométrie des vecteurs, et most_similar/cosine_similarity_matrix resservent en B4 pour la recherche dense). Conventions : bibliothèque standard + NumPy ; BPETokenizer suit l'API scikit-learn (hyperparamètres dans __init__, fit -> self, attributs appris suffixés _). Le niveau caractère avec pre_tokenizer='whitespace' reproduit exactement BpeTrainer (oracle exact) ; le niveau octet est validé par propriétés (aller-retour sans perte, taille comparable), car ByteLevel de tokenizers réordonne l'alphabet selon sa table octet → caractère. PIÈGE D'IMPLÉMENTATION : le motif GPT-2 utilise \p{L} et \p{N} (module regex, dépendance de transformers mais hors bibliothèque standard) : mylearn l'approche avec re ([^\W\d_] et \d) et le documente. PRÉCISIONS : B2.18 plante décodage token par token avec errors='strict' (octets UTF-8 coupés), texte en NFD à l'entraînement et NFC à l'usage, fusions appliquées dans l'ordre de découverte du texte au lieu du rang ; B2.19 compare aussi la vitesse (Rust contre Python) ; B2.25 : Verne ≈ 70 000 mots, fenêtre 2, 5 négatifs, sous-échantillonnage des mots fréquents, 2 epochs ≈ 1 min CPU en FAST_MODE ; B2.28 : all-MiniLM-L6-v2 (anglais, Holmes) ; pour Verne, intfloat/multilingual-e5-small (préfixes obligatoires) à valider sur Colab. TOKENIZERS RÉELS (B2.13) : openai-community/gpt2, google-bert/bert-base-uncased, HuggingFaceTB/SmolLM2-135M, Qwen/Qwen3-0.6B, almanach/camembert-base : seuls les fichiers de tokenizer sont téléchargés (quelques Mo). Noms de dépôts à revérifier à la génération. B2.31 : compression mesurée en octets par token sur un extrait de validation de Verne, seuil calibré sur la solution de référence. DÉPENDANCES : aucune obligatoire ; sentence-transformers 5.7.0 et tiktoken 0.14.0 sont préinstallés sur Colab (vérifié le 2026-09-30 dans googlecolab/backend-info, pip-freeze.txt) mais absents de requirements.txt : le chapitre s'en passe (transformers + mean pooling), mention en option.
+SECTIONS : refs internes 202.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, 🧮 2 (coût des tokens et poids des embeddings, deux ordres de grandeur utiles en entretien), 🔨/📦 10 (5 🔨 mylearn + 5 📦), 🔬 3, 🔮 2, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 5. ORDRE DU NOTEBOOK : deux phases (tokenisation : tokenizers réels → BPE from scratch → expériences ; embeddings : co-occurrences → word2vec → phrases), difficulté croissante dans chaque phase. RAPPELS : B1 (N−1), 22 (vocabulaire et encodage, base directe du chapitre), 6 (entropie et compression : BPE est un compresseur). MYLEARN : tokenizer.py (imposé par le brief) + embeddings.py (ajout justifié : la PPMI relie l'information mutuelle du ch. 6 à la géométrie des vecteurs, et most_similar/cosine_similarity_matrix resservent en B4 pour la recherche dense). Conventions : bibliothèque standard + NumPy ; BPETokenizer suit l'API scikit-learn (hyperparamètres dans __init__, fit -> self, attributs appris suffixés _). Le niveau caractère avec pre_tokenizer='whitespace' reproduit exactement BpeTrainer (oracle exact) ; le niveau octet est validé par propriétés (aller-retour sans perte, taille comparable), car ByteLevel de tokenizers réordonne l'alphabet selon sa table octet → caractère. PIÈGE D'IMPLÉMENTATION : le motif GPT-2 utilise \p{L} et \p{N} (module regex, dépendance de transformers mais hors bibliothèque standard) : mylearn l'approche avec re ([^\W\d_] et \d) et le documente. PRÉCISIONS : B2.18 plante décodage token par token avec errors='strict' (octets UTF-8 coupés), texte en NFD à l'entraînement et NFC à l'usage, fusions appliquées dans l'ordre de découverte du texte au lieu du rang ; B2.19 compare aussi la vitesse (Rust contre Python) ; B2.25 : Verne ≈ 70 000 mots, fenêtre 2, 5 négatifs, sous-échantillonnage des mots fréquents, 2 epochs ≈ 1 min CPU en FAST_MODE ; B2.28 : all-MiniLM-L6-v2 (anglais, Holmes) ; pour Verne, intfloat/multilingual-e5-small (préfixes obligatoires) à valider sur Colab. TOKENIZERS RÉELS (B2.13) : openai-community/gpt2, google-bert/bert-base-uncased, HuggingFaceTB/SmolLM2-135M, Qwen/Qwen3-0.6B, almanach/camembert-base : seuls les fichiers de tokenizer sont téléchargés (quelques Mo). Noms de dépôts à revérifier à la génération. B2.31 : compression mesurée en octets par token sur un extrait de validation de Verne, seuil calibré sur la solution de référence. DÉPENDANCES : aucune obligatoire ; sentence-transformers 5.7.0 et tiktoken 0.14.0 sont préinstallés sur Colab (vérifié le 2026-09-30 dans googlecolab/backend-info, pip-freeze.txt) mais absents de requirements.txt : le chapitre s'en passe (transformers + mean pooling), mention en option. PARTIE F (ajout 2026-12, parcours C, ≈ 2 h) : classer des avis courts étiquetés par règle (wb.textclf : simple, négation, « but », « although » ; test aux adjectifs jamais vus), MiniLM figé + régression logistique (B2.32), fine-tuning du dernier bloc seul (B2.33, ≈ 1 min CPU), comparaison appariée avec les intervalles de B9 (eval_stats de l'apprenant, sinon sa référence chargée sous un autre nom : B9 vient avant B2 dans l'ordre 2026 mais après dans ORDER, donc pas de prérequis déclaré ni de repli automatique). Le 🔮 B2.34 et le 📈 B2.35 jugent les prédictions précalculées du corrigé (data/precomputed/chB2/finetune.json), les mêmes pour tous.
 
 </details>
 
@@ -4952,8 +4979,8 @@ SECTIONS : refs internes 202.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 | **Partie** | VII · Bonus |
 | **Livre** | — (chapitre propre au workbook) |
 | **Dossier** | `chapitres/b3_transformers/` |
-| **Exercices** | 50 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 4 · 📦 5 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 2 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 5 · 🛠️ 1 |
-| **Temps d'étude** | **21 h** (lecture 1,2 h, exercices 19 h, 18 flashcards 0,6 h) |
+| **Exercices** | 51 : 🧠 12 · 🔁 3 · ✏️ 5 · ∂ 2 · 🔨 4 · 📦 5 · 🔬 3 · 🔮 2 · 🐛 1 · 📈 2 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 2 · 🏆 1 · 💼 5 · 🛠️ 1 |
+| **Temps d'étude** | **22 h** (lecture 1,2 h, exercices 20 h, 18 flashcards 0,6 h) |
 | **Génération** | 2 session(s) |
 | **Rappels 🔁** | ch. B2, 22, 20 |
 | **Compétence 🛠️** | Écrire un test de propriété qui garantit un invariant du modèle (causalité) avec pytest |
@@ -5025,6 +5052,7 @@ L'attention permet à chaque position d'une séquence d'aller chercher directeme
 | B3.28 | 📦 | Un Vision Transformer minuscule : Fashion-MNIST découpé en patchs 🚀 | ★★★ | 45 | Fashion-MNIST | 03 | B3.19, 21 | C | manual |
 | B3.29 | 🛠️ | Un test pytest qui prouve la causalité : modifier le futur ne change pas les logits passés | ★★ | 20 | Holmes | 03 | B3.19 | C | manual |
 | B3.30 | 🏆 | Défi : la meilleure perplexité caractère sur Holmes avec au plus 1 M de paramètres et 10 min de CPU | ★★★★ | 120 | Holmes | 03 | B3.20 | C | manual |
+| B3.31 | 📄 | Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord | ★★ | 45 | — | 02 | — | RC | wb.check |
 | B3.E1 | 💼 | Explique le mécanisme d'attention, de la requête à la sortie | ★★ | 10 | — | 02 | — | R | manual |
 | B3.E2 | 💼 | Quel est le coût de l'auto-attention en fonction de la longueur, et comment traite-t-on les contextes longs ? | ★★ | 10 | — | 02 | — | R | manual |
 | B3.E3 | 💼 | Encodeur, décodeur ou encodeur-décodeur : lequel pour quelle tâche ? | ★★ | 10 | — | 02 | — | R | manual |
@@ -5061,7 +5089,7 @@ def transformer_block(x: ArrayLike, params: Mapping[str, np.ndarray], n_heads: i
 
 <details><summary>Notes de planification</summary>
 
-SECTIONS : refs internes 203.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, 🧮 1, 🔨/📦 9 (4 🔨 attention.py + 5 📦 PyTorch écrits from scratch, sans nn.Transformer), 🔬 3, 🔮 2, 🐛 1, 📈 2 (courbes et cartes d'attention : deux lectures différentes), 🛠️ 1, 🏆 1, 💼 5, ⚖️ 1 (mémorisation ; B3 n'est pas un chapitre d'éthique mais le mini-GPT permet de mesurer ce phénomène). ORDRE DU NOTEBOOK : deux phases (briques NumPy de attention.py, jusqu'au bloc complet ★★★★ → mini-GPT PyTorch, génération, expériences, ViT), difficulté croissante dans chaque phase. 💼 : pas de doublon avec 22.E1 (« Pourquoi les Transformers ont remplacé les RNN ») : ici complexité, familles, KV cache et positions. MYLEARN attention.py : l'esquisse du brief (scaled_dot_product_attention, causal_mask, multi_head_attention, positional_encoding) est complétée par padding_mask, split_heads/merge_heads (le point où les débutants se trompent de reshape), apply_rope (standard de 2026) et transformer_block (synthèse de mylearn : layer_norm du ch. 20, gelu du ch. 17). Convention de masque choisie = celle de F.scaled_dot_product_attention (True = autorisé) ; la convention inverse de nn.MultiheadAttention est explicitement exploitée dans l'oracle et dans le 🐛. causal_mask est aligné en bas à droite (cas du KV cache) ; il coïncide avec is_causal=True quand L = S. RAPPELS : B2 (N−1), 22 (RNN), 20 (layer norm et résiduel). BUDGET CPU (FAST_MODE) : mini-GPT caractère 4 couches, 4 têtes, d = 128, contexte 128 (≈ 0,8 M paramètres), 600 itérations de 32 séquences ≈ 2 min ; mode complet 5 000 itérations et ablations/BPE/ViT sur données complètes > 15 min CPU → 🚀 pour B3.20, B3.25, B3.26, B3.28 ; le défi B3.30 impose lui-même 10 min de CPU. Le mini-GPT entraîné est sauvegardé une fois et rechargé par B3.21, B3.22, B3.23, B3.24, B3.29. PRÉCISIONS : B3.17 plante un masque True/False inversé en passant de F.scaled_dot_product_attention à nn.MultiheadAttention, un masque causal transposé (le modèle voit le futur : loss anormalement basse), des positions de padding comptées dans la cross-entropy (ignore_index oublié) ; B3.18 vérifie par wb.check l'écart maximal avec la version NumPy ; B3.27 compare aussi le noyau math et le noyau efficace de SDPA sur CPU ; B3.30 : seuil calibré sur la solution de référence (+5 %). RÉFÉRENCE DE CODE : nanoGPT (Karpathy, licence MIT) pour la structure, à créditer dans la fiche. DÉPENDANCES : aucune. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : B3.23 (KV cache seulement : température, top-k et top-p sont traités aux ch. 17, 22 et 28).
+SECTIONS : refs internes 203.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, 🧮 1, 🔨/📦 9 (4 🔨 attention.py + 5 📦 PyTorch écrits from scratch, sans nn.Transformer), 🔬 3, 🔮 2, 🐛 1, 📈 2 (courbes et cartes d'attention : deux lectures différentes), 🛠️ 1, 🏆 1, 💼 5, ⚖️ 1 (mémorisation ; B3 n'est pas un chapitre d'éthique mais le mini-GPT permet de mesurer ce phénomène). ORDRE DU NOTEBOOK : deux phases (briques NumPy de attention.py, jusqu'au bloc complet ★★★★ → mini-GPT PyTorch, génération, expériences, ViT), difficulté croissante dans chaque phase. 💼 : pas de doublon avec 22.E1 (« Pourquoi les Transformers ont remplacé les RNN ») : ici complexité, familles, KV cache et positions. MYLEARN attention.py : l'esquisse du brief (scaled_dot_product_attention, causal_mask, multi_head_attention, positional_encoding) est complétée par padding_mask, split_heads/merge_heads (le point où les débutants se trompent de reshape), apply_rope (standard de 2026) et transformer_block (synthèse de mylearn : layer_norm du ch. 20, gelu du ch. 17). Convention de masque choisie = celle de F.scaled_dot_product_attention (True = autorisé) ; la convention inverse de nn.MultiheadAttention est explicitement exploitée dans l'oracle et dans le 🐛. causal_mask est aligné en bas à droite (cas du KV cache) ; il coïncide avec is_causal=True quand L = S. RAPPELS : B2 (N−1), 22 (RNN), 20 (layer norm et résiduel). BUDGET CPU (FAST_MODE) : mini-GPT caractère 4 couches, 4 têtes, d = 128, contexte 128 (≈ 0,8 M paramètres), 600 itérations de 32 séquences ≈ 2 min ; mode complet 5 000 itérations et ablations/BPE/ViT sur données complètes > 15 min CPU → 🚀 pour B3.20, B3.25, B3.26, B3.28 ; le défi B3.30 impose lui-même 10 min de CPU. Le mini-GPT entraîné est sauvegardé une fois et rechargé par B3.21, B3.22, B3.23, B3.24, B3.29. PRÉCISIONS : B3.17 plante un masque True/False inversé en passant de F.scaled_dot_product_attention à nn.MultiheadAttention, un masque causal transposé (le modèle voit le futur : loss anormalement basse), des positions de padding comptées dans la cross-entropy (ignore_index oublié) ; B3.18 vérifie par wb.check l'écart maximal avec la version NumPy ; B3.27 compare aussi le noyau math et le noyau efficace de SDPA sur CPU ; B3.30 : seuil calibré sur la solution de référence (+5 %). RÉFÉRENCE DE CODE : nanoGPT (Karpathy, licence MIT) pour la structure, à créditer dans la fiche. DÉPENDANCES : aucune. Relecture indépendante (session 2) : exercices réorientés ou modifiés, le titre et les champs de l'exercice font foi sur les notes ci-dessus : B3.23 (KV cache seulement : température, top-k et top-p sont traités aux ch. 17, 22 et 28). AJOUT (2026-12) : 📄 B3.31 « Lire un article en 40 minutes », parcours R et C (B3.11 reste l'étude approfondie du parcours M) : une méthode en six étapes sur le même article, des réponses lues dans la figure 1, les tableaux 1 et 2 et la section 3, vérifiées par wb.check en partie 0, et un 🗣️ « explique la figure 1 à voix haute ».
 
 </details>
 
@@ -5643,6 +5671,304 @@ SECTIONS : refs internes 208.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, �
 
 </details>
 
+<a id="ch-b9"></a>
+
+### B9 — Mesurer sans se mentir : statistiques de l'évaluation
+
+| | |
+|---|---|
+| **Partie** | VII · Bonus |
+| **Livre** | — (chapitre propre au workbook) |
+| **Dossier** | `chapitres/b9_mesurer/` |
+| **Exercices** | 41 : 🧠 8 · 🔁 3 · ✏️ 5 · ∂ 1 · 🔨 3 · 📦 2 · 🔬 4 · 🔮 3 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 📄 1 · 🏆 1 · 💼 4 · 🛠️ 1 |
+| **Temps d'étude** | **14 h** (lecture 1,2 h, exercices 12 h, 18 flashcards 0,6 h) |
+| **Génération** | 1 session(s) |
+| **Rappels 🔁** | ch. 8, 2, 15 |
+| **Compétence 🛠️** | Tester du code statistique : un test de couverture reproductible (graine fixée, tolérance calculée) qui attrape un mutant |
+
+Un score sur un jeu de test n'est pas un nombre exact : il change avec la graine, le découpage et la taille du test. Tu mesures cette variance, tu construis des intervalles par bootstrap pour n'importe quelle métrique, un bootstrap apparié pour la différence entre deux modèles, et les tests qui les départagent (permutation, McNemar, t apparié sur des folds, corrigé parce que les folds ne sont pas indépendants). Tu calcules combien d'exemples il faut pour voir un écart donné, tu prépares un A/B test sans l'arrêter trop tôt, tu reconnais les façons involontaires de se mentir (choisir sur le test, garder le meilleur de vingt, fuite, p-hacking) et tu apprends à écrire le résultat : un tableau avec intervalles, graines et protocole.
+
+**Objectifs d'apprentissage**
+
+- Estimer la variance d'une métrique et ses sources (graine, découpage, taille du test), et dire ce que vaut un écart de 0,5 point
+- Construire un intervalle de confiance par bootstrap pour une métrique quelconque, et un bootstrap apparié pour la différence entre deux modèles
+- Choisir et appliquer un test : permutation appariée, McNemar, t apparié corrigé sur des folds
+- Calculer combien d'exemples il faut pour voir un écart donné avec une puissance donnée, et dimensionner un A/B test
+- Reconnaître les pièges de l'évaluation (sélection sur le test, meilleur de m, fuite, sur-ajustement au benchmark, arrêt prématuré) et les corriger
+- Rapporter un résultat honnête : estimation, intervalle, test, graines, protocole, dans un tableau et une fiche modèle
+
+**Sections du chapitre** : 209.1 Une métrique est une variable aléatoire : graines, découpages, taille du test, erreur standard · 209.2 Intervalles par bootstrap : une métrique quelconque, puis la différence appariée de deux modèles · 209.3 Tests : permutation, McNemar, t apparié sur des folds et pourquoi les folds ne sont pas indépendants · 209.4 Puissance : combien d'exemples pour voir un écart donné · 209.5 Le A/B test en ligne : hypothèse, taille, durée, arrêt prématuré, métrique de garde · 209.6 Les pièges : le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark, le p-hacking · 209.7 Rapporter un résultat : tableau avec intervalles, graines, protocole, fiche modèle
+
+**Notions enseignées** : erreur standard d'une métrique ; intervalle bootstrap d'une métrique ; bootstrap apparié ; test de McNemar ; test par permutation apparié ; t apparié corrigé ; puissance et taille d'échantillon ; A/B test ; arrêt prématuré ; comparaisons multiples et Bonferroni ; biais de sélection du meilleur modèle ; rapport de résultats avec intervalles
+
+**Notions mobilisées** : moyenne, écart-type, erreur type, bootstrap (stats.bootstrap_ci), loi normale (ch. 2) ; accuracy, F1, ROC-AUC, matrice de confusion (metrics.py) (ch. 3) ; jeux d'entraînement, validation et test, validation croisée, test par permutation sur les désaccords, p-valeur (ch. 8) ; régression (RMSE) sur California (ch. 9) ; gradient boosting (HistGradientBoosting), forêt aléatoire (ch. 14) ; Pipeline, cross_val_score, GridSearchCV, validation croisée imbriquée (ch. 15) ; fiche modèle (mini-projet MP5) (ch. CP5) ; data card, doublons et fuite d'un vrai dataset (ch. 29) ; loi de Student et loi du χ² comme outils (scipy.stats.t, scipy.stats.chi2), sans démonstration (introduite ici, encadré 🧮) ; loi binomiale : P(Bin(n, 1/2) ≤ k) par comptage (introduite ici, encadré 🧮)
+
+**Exercices**
+
+| ID | Type | Titre | ★ | ⏱️ | Fil rouge | Fichier | Prérequis | Parcours | Vérif. |
+|---|---|---|---|---|---|---|---|---|---|
+| B9.Q1 | 🧠 | Une accuracy est une variable aléatoire : graine, découpage, taille du test | ★ | 3 | — | 02 | — | R | wb.check |
+| B9.Q2 | 🧠 | L'erreur standard d'une accuracy : ce que vaut un gain de 0,5 point | ★ | 3 | — | 02 | — | RM | wb.check |
+| B9.Q3 | 🧠 | Le bootstrap d'une métrique : qu'est-ce qu'on rééchantillonne ? | ★ | 3 | — | 02 | — | R | wb.check |
+| B9.Q4 | 🧠 | Deux intervalles qui se chevauchent, une différence appariée qui exclut 0 : qui croire ? | ★★ | 3 | — | 02 | — | R | wb.check |
+| B9.Q5 | 🧠 | McNemar et permutation : seuls les désaccords comptent ; bien lire une p-valeur | ★ | 3 | — | 02 | — | R | wb.check |
+| B9.Q6 | 🧠 | Le t apparié sur des folds : pourquoi les folds ne sont pas indépendants | ★★ | 3 | — | 02 | — | M | wb.check |
+| B9.Q7 | 🧠 | A/B test : hypothèse, taille, durée, arrêt prématuré et métrique de garde | ★ | 3 | — | 02 | — | R | wb.check |
+| B9.Q8 | 🧠 | Le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark | ★ | 3 | — | 02 | — | R | wb.check |
+| B9.R1 | 🔁 | Test par permutation sur les désaccords et p-valeur | ★ | 5 | — | 02 | 8 | R | wb.check |
+| B9.R2 | 🔁 | Erreur type, bootstrap et couverture d'un intervalle | ★ | 5 | — | 02 | 2 | R | wb.check |
+| B9.R3 | 🔁 | Validation croisée imbriquée : pourquoi le score du gagnant est optimiste | ★ | 5 | — | 02 | 15 | R | wb.check |
+| B9.1 | ✏️ | Erreur standard d'une accuracy : un gain de 0,5 point sur 2 000 exemples | ★ | 15 | — | 02 | 2 | RM | wb.check |
+| B9.2 | ✏️ | Bootstrap apparié à la main : huit exemples, quatre rééchantillons | ★★ | 20 | — | 02 | 2 | M | wb.check |
+| B9.3 | ✏️ | McNemar à la main : la table des désaccords, la statistique corrigée et le test exact | ★★ | 20 | — | 02 | 8 | RM | wb.check |
+| B9.4 | ✏️ | t apparié sur dix folds, puis corrigé à la manière de Nadeau et Bengio | ★★ | 20 | — | 02 | 8 | M | wb.check |
+| B9.5 | ✏️ | Puissance et taille : combien d'exemples pour voir 2 points, et combien de jours d'A/B test | ★★ | 20 | — | 02 | B9.1 | RM | wb.check |
+| B9.6 | ∂ | Le meilleur de m modèles identiques : le biais du maximum et la borne de Bonferroni | ★★★ | 30 | — | 02 | B9.1 | M | manual |
+| B9.7 | 🧮 | Fermi : annoter un jeu de test qui départage deux modèles à un point près | ★★ | 15 | — | 02 | B9.5 | RM | manual |
+| B9.8 | 🗣️ | « +0,5 point, on déploie ? » : répondre à une manager en cinq lignes | ★ | 10 | — | 02 | — | R | manual |
+| B9.9 | ⚖️ | Arrêter un A/B test dès que p < 0,05, publier la meilleure graine : où commence la tricherie ? | ★★ | 20 | — | 02 | — | R | manual |
+| B9.10 | 📄 | Dietterich (1998) : « Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms » | ★★★ | 40 | — | 02 | B9.3, B9.4 | M | manual |
+| B9.11 | 🔬 | D'où vient la variance d'une accuracy : graine, découpage, taille du test | ★★ | 25 | California | 03 | 8, 14 | C | wb.check |
+| B9.12 | 🔮 | Prédire : seize fois plus de rééchantillons, une accuracy de 99 % : que devient l'intervalle ? | ★ | 10 | California | 03 | B9.11 | C | wb.check |
+| B9.13 | 🔨 | bootstrap_ci et paired_bootstrap_diff | ★★ | 35 | — | 03 | B9.2, 2 | RMC | pytest |
+| B9.14 | 📦 | Quatre métriques, quatre intervalles : accuracy, F1 et AUC sur California classée, RMSE sur California | ★★ | 30 | California | 03 | B9.13, 3, 15 | RC | wb.check |
+| B9.15 | 📈 | Lire un graphique d'intervalles : chevauchement, différence appariée, conclusion | ★★ | 15 | California | 03 | B9.14 | C | wb.check |
+| B9.16 | 🔨 | mcnemar_test et permutation_test | ★★ | 35 | — | 03 | B9.3, B9.13 | RMC | pytest |
+| B9.17 | 🔮 | Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ? | ★ | 10 | synth | 03 | B9.16 | C | wb.check |
+| B9.18 | 🐛 | La fonction compare_models qui conclut trop vite : quatre erreurs à trouver | ★★ | 25 | Penguins | 03 | B9.16 | RC | wb.check |
+| B9.19 | 🔬 | Les folds ne sont pas indépendants : faux positifs du t apparié naïf et du t corrigé | ★★★ | 30 | synth | 03 | B9.4 | C | wb.check |
+| B9.20 | 🔨 | sample_size_for_gap | ★★ | 20 | — | 03 | B9.5 | RMC | pytest |
+| B9.21 | 🔬 | La puissance par simulation : un test qui ne voit rien n'a rien prouvé | ★★ | 25 | synth | 03 | B9.20 | C | wb.check |
+| B9.22 | 🔮 | Prédire : un A/A test regardé chaque jour et arrêté dès que p < 0,05, combien de faux gagnants ? | ★ | 10 | synth | 03 | B9.20 | RC | wb.check |
+| B9.23 | 🔬 | Vingt modèles de même valeur : le gagnant de la validation, revu sur un test à part | ★★ | 25 | synth | 03 | B9.16, 15 | RC | wb.check |
+| B9.24 | 📦 | Rapporter un résultat : le tableau avec intervalles, les graines, le protocole, la fiche modèle | ★★ | 25 | California | 03 | B9.13, B9.16 | RC | manual |
+| B9.25 | 🛠️ | Tester du code statistique : un test de couverture reproductible qui attrape un mutant | ★★ | 20 | — | 03 | B9.13 | C | manual |
+| B9.26 | 🏆 | Défi : prouve que ton modèle bat la baseline, ou dis honnêtement que tu ne peux pas | ★★★★ | 90 | synth | 03 | B9.13, B9.16, B9.24 | C | manual |
+| B9.E1 | 💼 | Ton nouveau modèle gagne 0,5 point d'accuracy : le mets-tu en production ? | ★★ | 10 | — | 02 | — | R | manual |
+| B9.E2 | 💼 | Comment compares-tu deux modèles de façon rigoureuse ? | ★★ | 10 | — | 02 | — | R | manual |
+| B9.E3 | 💼 | Comment dimensionnes-tu et mènes-tu un A/B test ? | ★★ | 10 | — | 02 | — | R | manual |
+| B9.E4 | 💼 | Tu as essayé vingt variantes et la meilleure gagne 2 points : que rapportes-tu ? | ★★ | 10 | — | 02 | — | R | manual |
+
+**mylearn : signatures figées** (source : `templates/mylearn_stubs/`)
+
+**`eval_stats.py`**
+
+```python
+def bootstrap_ci(metric_fn: Callable[[np.ndarray, np.ndarray], float], y_true: ArrayLike, y_pred: ArrayLike, n_boot: int=1000, seed: int=0, alpha: float=0.05) -> tuple[float, float, float]
+def paired_bootstrap_diff(metric_fn: Callable[[np.ndarray, np.ndarray], float], y_true: ArrayLike, pred_a: ArrayLike, pred_b: ArrayLike, n_boot: int=1000, seed: int=0, alpha: float=0.05) -> tuple[float, float, float]
+def mcnemar_test(y_true: ArrayLike, pred_a: ArrayLike, pred_b: ArrayLike, exact: bool | None=None) -> tuple[int, int, float]
+def permutation_test(metric_fn: Callable[[np.ndarray, np.ndarray], float], y_true: ArrayLike, pred_a: ArrayLike, pred_b: ArrayLike, n_perm: int=1000, seed: int=0) -> tuple[float, float]
+def sample_size_for_gap(p: float, gap: float, power: float=0.8, alpha: float=0.05) -> int
+```
+
+**Points 🕰️ à traiter** (à vérifier par recherche web à la génération)
+
+- **intervalles et tests dans les bibliothèques** — livre : — · aujourd'hui : scipy.stats.bootstrap (BCa par défaut, paired=True), scipy.stats.permutation_test, scipy.stats.binomtest ; statsmodels (mcnemar, NormalIndPower) préinstallé sur Colab, absent de requirements.txt · à vérifier : doc SciPy 1.16 ; googlecolab/backend-info (statsmodels 0.15.0)
+- **rapporter la variance** — livre : — · aujourd'hui : plusieurs graines et intervalles exigés par les grilles de relecture (NeurIPS Paper Checklist : « Experiment statistical significance ») · à vérifier : NeurIPS Paper Checklist 2025
+- **A/B tests** — livre : — · aujourd'hui : tests séquentiels toujours valides (mSPRT, intervalles « always valid ») et réduction de variance CUPED dans les plateformes d'expérimentation · à vérifier : Johari et coll. (2017) ; Deng et coll. (2013)
+- **benchmarks et contamination** — livre : — · aujourd'hui : contamination des benchmarks par les données d'entraînement des LLM ; benchmarks renouvelés (LiveBench) · à vérifier : ch. 8, 🕰️ « tests et contamination »
+
+**Thèmes 💼** : Un gain de 0,5 point · Comparer deux modèles · A/B test · Comparaisons multiples et sélection
+
+**Articles 📄** : Dietterich (1998), *Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms* · Nadeau, Bengio (2003), *Inference for the Generalization Error* · Efron, Tibshirani (1993), *An Introduction to the Bootstrap* · Bouthillier et coll. (2021), *Accounting for Variance in Machine Learning Benchmarks* · Kohavi, Tang, Xu (2020), *Trustworthy Online Controlled Experiments*
+
+<details><summary>Notes de planification</summary>
+
+SECTIONS : refs internes 209.x. COMPOSITION : 🧠 8, 🔁 3, ✏️/∂ 6 (5 ✏️ + 1 ∂), 🧮 1, 🗣️ 1, ⚖️ 1, 📄 1, 🔨/📦 5 (3 🔨 eval_stats.py + 2 📦), 🔬 4, 🔮 3, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 4. Chapitre de méthode : peu de 📦, beaucoup de 🔬 (on mesure la variance, on ne la démontre pas). NOTEBOOK en cinq parties : A la variance (B9.11, B9.12), B les intervalles (B9.13 à B9.15), C les tests (B9.16 à B9.19), D la puissance et l'A/B test (B9.20 à B9.22), E les pièges et le rapport (B9.23 à B9.26). RAPPELS : ch. 8 (permutation, p-valeur), ch. 2 (bootstrap, erreur type), ch. 15 (validation croisée imbriquée) ; N−1 dans l'ordre 2026 = B10 (tabulaire moderne), sans lien utile pour un rappel. FILS ROUGES : California (classée : prix au-dessus de la médiane ; et la régression pour la RMSE), Penguins (B9.18), synthétiques pour les simulations (B9.17, B9.19, B9.21, B9.22, défi). MYLEARN eval_stats.py (nouveau module) : une vraie brique réutilisable (défi, projet final, B11) ; les tirages sont prescrits (rng.integers(0, n, size=n) par rééchantillon, rng.random(n) < 0,5 par permutation) pour des tests exacts, scipy.stats.bootstrap et permutation_test en contrôle à la tolérance de Monte-Carlo. ORACLES : scipy.stats (bootstrap, permutation_test, binomtest, chi2, norm), sklearn.metrics, statsmodels quand il est installé (préinstallé sur Colab, 0.15.0 ; absent de requirements.txt : formules fermées sinon). BUDGET CPU (FAST_MODE) : gradient boostings sur 12 000 lignes de California (≈ 0,5 s chacun), bootstrap à 1 000 tirages, simulations vectorisées ; aucun exercice 🚀. DÉFI B9.26 : la différence vraie (mesurée sur 200 000 exemples tirés du même générateur) est d'environ un point, à peine visible sur le test de 2 000 exemples : le défi juge la conclusion et le protocole (test ouvert une fois, intervalle et p-valeur cohérents, affirmation qui ne dépasse pas la preuve), pas le score.
+
+</details>
+
+<a id="ch-b10"></a>
+
+### B10 — SQL et la donnée avant le modèle
+
+| | |
+|---|---|
+| **Partie** | VII · Bonus |
+| **Livre** | — (chapitre propre au workbook) |
+| **Dossier** | `chapitres/b10_sql/` |
+| **Exercices** | 32 : 🧠 5 · 🔁 3 · ✏️ 4 · 🔨 2 · 📦 5 · 🔬 1 · 🔮 2 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 🏆 1 · 💼 3 · 🛠️ 1 |
+| **Temps d'étude** | **8,4 h** (lecture 0,8 h, exercices 7,2 h, 16 flashcards 0,5 h) |
+| **Génération** | 1 session(s) |
+| **Rappels 🔁** | ch. 29, 12, 0A |
+| **Compétence 🛠️** | Versionner une requête dans un fichier .sql et la tester par pytest sur une base minuscule construite par une fixture |
+
+Avant le modèle, il y a la base : en entreprise, les données vivent dans des tables, et c'est une requête SQL qui fabrique le jeu d'entraînement. Avec sqlite3 (sans serveur), sur une petite base qui reprend Penguins, California, Verne et une boutique simulée, tu lis et agrèges une table, tu combines plusieurs tables par des jointures et des CTE, tu calcules des fenêtres (dernier événement, délai entre deux commandes, moyenne glissante), tu passes de pandas à SQL et retour, puis tu construis une table d'entraînement de churn sans fuite : chaque feature calculée à une date, sans jamais regarder l'avenir. Tu termines par l'hygiène (index, EXPLAIN, doublons) et les requêtes qui reviennent en entretien.
+
+**Objectifs d'apprentissage**
+
+- Lire un schéma relationnel (tables, clés primaires et étrangères) et écrire des requêtes SELECT, WHERE, ORDER BY, GROUP BY et HAVING
+- Prévoir l'effet des NULL sur un filtre, un comptage et une moyenne
+- Combiner des tables par des jointures (INNER, LEFT, anti-jointure), des sous-requêtes et des CTE, en comptant les lignes produites
+- Calculer des fenêtres (ROW_NUMBER, LAG, moyennes glissantes) pour les séries et le dernier événement par client
+- Passer de pandas à SQL et retour (read_sql, to_sql, paramètres) et choisir où faire chaque calcul
+- Construire un jeu d'entraînement daté sans fuite : des features calculées à une date, des labels après elle
+- Diagnostiquer une requête lente avec EXPLAIN QUERY PLAN et un index, et écrire les requêtes classiques d'entretien
+
+**Sections du chapitre** : 210.1 Le modèle relationnel en une page : tables, lignes, types, clés primaires et étrangères, schéma · 210.2 Lire une table : SELECT, WHERE, ORDER BY, LIMIT ; agrégats, GROUP BY, HAVING ; les NULL · 210.3 Combiner : jointures (INNER, LEFT, anti-jointure), sous-requêtes et CTE (WITH) · 210.4 Fenêtres : ROW_NUMBER, LAG, moyennes glissantes ; le dernier événement par client · 210.5 Le pont pandas ↔ SQL : read_sql, to_sql, paramètres ; quand faire quoi · 210.6 Un jeu d'entraînement sans fuite : features à une date (point-in-time), la jointure qui regarde l'avenir · 210.7 Hygiène et entretien : index, EXPLAIN QUERY PLAN, doublons, top-k par groupe, rétention par cohorte
+
+**Notions enseignées** : SQL de lecture (SELECT, agrégats) ; jointures et CTE ; fonctions de fenêtre ; pandas et SQL ; features point-in-time ; jeu d'entraînement sans fuite ; index et EXPLAIN ; requêtes d'entretien
+
+**Notions mobilisées** : pandas : DataFrame, groupby, merge, valeurs manquantes (ch. 0A) ; AUC, courbe ROC (ch. 3) ; fuite par le prétraitement, préparation apprise sur l'entraînement seul (ch. 12) ; Pipeline, régression logistique, gradient boosting de scikit-learn (ch. 15) ; fuite par le temps, découpage chronologique, audit d'un dataset (doublons, manquants) (ch. 29) ; module sqlite3 de la bibliothèque standard, dates ISO 8601 (introduite ici, encadré 🧮)
+
+**Exercices**
+
+| ID | Type | Titre | ★ | ⏱️ | Fil rouge | Fichier | Prérequis | Parcours | Vérif. |
+|---|---|---|---|---|---|---|---|---|---|
+| B10.Q1 | 🧠 | Tables, clés primaires et clés étrangères : lire un schéma | ★ | 3 | — | 02 | — | R | wb.check |
+| B10.Q2 | 🧠 | L'ordre dans lequel une requête s'exécute vraiment | ★ | 3 | — | 02 | — | R | wb.check |
+| B10.Q3 | 🧠 | NULL : COUNT, comparaisons et logique à trois valeurs | ★★ | 3 | — | 02 | — | R | wb.check |
+| B10.Q4 | 🧠 | Jointures, sous-requêtes et fenêtres : laquelle pour quelle question ? | ★ | 3 | — | 02 | — | R | wb.check |
+| B10.Q5 | 🧠 | Point-in-time, index et EXPLAIN : vrai ou faux | ★★ | 3 | — | 02 | — | R | wb.check |
+| B10.R1 | 🔁 | La fuite par le temps et le découpage chronologique | ★ | 5 | — | 02 | 29 | R | wb.check |
+| B10.R2 | 🔁 | La fuite par le prétraitement : ce qui s'apprend sur l'entraînement seul | ★ | 5 | — | 02 | 12 | R | wb.check |
+| B10.R3 | 🔁 | pandas : groupby, merge et valeurs manquantes | ★ | 5 | — | 02 | 0A | R | wb.check |
+| B10.1 | ✏️ | Exécuter une requête à la main : WHERE, GROUP BY et HAVING sur dix lignes | ★ | 15 | — | 02 | — | RM | wb.check |
+| B10.2 | ✏️ | Combien de lignes ? INNER, LEFT et anti-jointure avec des clés répétées et des NULL | ★★ | 15 | — | 02 | B10.1 | M | wb.check |
+| B10.3 | ✏️ | Fenêtres à la main : ROW_NUMBER, LAG et moyenne glissante sur une frise | ★★ | 15 | — | 02 | — | M | wb.check |
+| B10.4 | ✏️ | Features à une date, à la main : la frise d'un client et la jointure qui regarde l'avenir | ★★ | 15 | — | 02 | — | RM | wb.check |
+| B10.5 | 🧮 | Fermi : un index sur 50 millions de commandes, combien de pages lues ? | ★★ | 10 | — | 02 | — | M | manual |
+| B10.6 | 🗣️ | Expliquer la jointure qui regarde l'avenir à un collègue, en cinq lignes | ★ | 10 | — | 02 | — | R | manual |
+| B10.7 | ⚖️ | Une table de churn tirée de la base clients : finalité, minimisation, durée de conservation | ★★ | 15 | — | 02 | — | R | manual |
+| B10.8 | 📦 | Premières requêtes : SELECT, WHERE, ORDER BY, GROUP BY et HAVING sur Penguins et California | ★★ | 15 | Penguins/California | 03 | 0A | RC | wb.check+pytest |
+| B10.9 | 🔮 | Prédire : COUNT, AVG, DISTINCT et WHERE devant les NULL | ★ | 10 | Penguins | 03 | — | RMC | wb.check |
+| B10.10 | 🔨 | query_df et table_profile : une requête en DataFrame, le profil d'une table | ★★ | 25 | — | 03 | B10.8 | C | wb.check+pytest |
+| B10.11 | 📦 | Jointures sur la boutique : INNER, LEFT, anti-jointure et CTE | ★★ | 20 | — | 03 | B10.8 | RC | wb.check+pytest |
+| B10.12 | 🐛 | Trois requêtes qui mentent : une jointure annulée, des lignes multipliées, une division entière | ★★ | 20 | — | 03 | B10.11 | C | wb.check+pytest |
+| B10.13 | 📦 | Fenêtres : le dernier événement par client, le délai entre deux commandes, la moyenne glissante | ★★★ | 20 | — | 03 | B10.11 | RC | wb.check+pytest |
+| B10.14 | 📦 | Le pont pandas ↔ SQL : la même question des deux côtés, puis to_sql | ★★ | 15 | — | 03 | B10.8 | C | wb.check+pytest |
+| B10.15 | 🔮 | Prédire l'AUC d'un modèle de churn quand la jointure regarde l'avenir, puis en production | ★ | 10 | — | 03 | — | RMC | wb.check |
+| B10.16 | 🔨 | point_in_time_features : les features de chaque client à une date | ★★★ | 30 | — | 03 | — | RMC | wb.check+pytest |
+| B10.17 | 🔬 | La date de référence qui glisse : mesurer la fuite mois après mois | ★★ | 15 | — | 03 | B10.16 | MC | wb.check |
+| B10.18 | 📈 | Lire EXPLAIN QUERY PLAN : SCAN ou SEARCH, avant et après un index | ★ | 15 | — | 03 | — | C | wb.check |
+| B10.19 | 📦 | Les classiques d'entretien : doublons, top-k par groupe, rétention par cohorte | ★★★ | 20 | — | 03 | B10.13 | RC | wb.check+pytest |
+| B10.20 | 🛠️ | Versionner et tester une requête : un fichier .sql, une base minuscule, pytest | ★★ | 20 | — | 03 | B10.8 | C | manual |
+| B10.21 | 🏆 | Défi : la table d'entraînement d'un modèle de churn, sans fuite, AUC de test ≥ 0,78 | ★★★ | 40 | — | 03 | B10.16 | C | manual |
+| B10.E1 | 💼 | Quelle est la différence entre WHERE et HAVING, et entre une jointure et une fenêtre ? | ★★ | 10 | — | 02 | — | R | manual |
+| B10.E2 | 💼 | Écris la requête du dernier achat de chaque client, puis celle du top 3 par catégorie | ★★ | 10 | — | 02 | — | R | manual |
+| B10.E3 | 💼 | Comment construis-tu un jeu d'entraînement daté sans fuite ? | ★★ | 10 | — | 02 | — | R | manual |
+
+**mylearn : signatures figées** (source : `templates/mylearn_stubs/`)
+
+**`sqltools.py`**
+
+```python
+def query_df(conn: sqlite3.Connection, sql: str, params: Sequence | Mapping=()) -> pd.DataFrame
+def table_profile(conn: sqlite3.Connection, table: str, subset: Sequence[str] | None=None) -> dict
+def point_in_time_features(conn: sqlite3.Connection, as_of: str, window_days: int=90) -> pd.DataFrame
+```
+
+**Points 🕰️ à traiter** (à vérifier par recherche web à la génération)
+
+- **SQLite et ses fonctions** — livre : absent du livre (2018) · aujourd'hui : fenêtres depuis SQLite 3.25 (septembre 2018), RIGHT et FULL OUTER JOIN depuis 3.39 (juin 2022) ; Colab (Ubuntu 24.04) et le workbook ont SQLite 3.45 · à vérifier : releaselog de sqlite.org ; apt-list de googlecolab/backend-info
+- **pandas et les bases de données** — livre : — · aujourd'hui : read_sql_query accepte une connexion sqlite3 directement ; tout autre pilote DBAPI passe par SQLAlchemy (préinstallé sur Colab, absent de requirements.txt) ; pilotes ADBC depuis pandas 2.2 · à vérifier : doc pandas 2.2 read_sql_query
+- **SQL analytique en local et feature stores** — livre : — · aujourd'hui : DuckDB et Polars (préinstallés sur Colab, absents de requirements.txt) exécutent du SQL analytique sur des DataFrames et des fichiers Parquet ; les feature stores (Feast) font la jointure point-in-time à notre place · à vérifier : googlecolab/backend-info pip-freeze ; doc Feast « point-in-time joins »
+
+**Thèmes 💼** : WHERE et HAVING, jointures et fenêtres · Dernier événement et top-k par groupe · Jeu d'entraînement sans fuite · Doublons et rétention par cohorte
+
+<details><summary>Notes de planification</summary>
+
+SECTIONS : refs internes 210.x (210 = bonus B10). CHAPITRE DE COMPÉTENCES (ordre 2026 : après le ch. 29, avant B9) : ≈ 8 h d'étude, d'où une composition réduite et justifiée : 🧠 5 (au lieu de 8-12 : un quiz par grande notion, items courts), ✏️ 4 (calculs à la main de requêtes, de jointures, de fenêtres et de features datées ; aucune démonstration), 🔨/📦 7 (2 🔨 sqltools.py + 5 📦 de requêtes), 🔬 1, 🔮 2, 🐛 1, 📈 1 (lire un plan d'exécution), 🧮 1, 🗣️ 1, ⚖️ 1, 🛠️ 1, 🏆 1, 💼 3 ; pas de 📄 (l'article fondateur de Codd, 1970, est cité dans la fiche sans exercice). RAPPELS : 29 (N−1 dans l'ordre 2026 : fuite par le temps), 12 (fuite par le prétraitement), 0A (pandas). BASE : data/sql/workbook.sqlite (< 2 Mo, versionnée, construite par tools/build_datasets.py sql = wb.sqldata.build, déterministe), ouverte par wb.sqldata.connect() en copie en mémoire : penguins (344), california (4 000 districts tirés une fois), lines (Verne en entier, deux nouvelles de Holmes), et la boutique simulée de janvier 2025 à juin 2026 (600 clients, 26 produits, ≈ 4 950 commandes dont 2 % en double, ≈ 10 800 événements dont des visites en double, des manquants voulus). VÉRIFICATION DES REQUÊTES : chaque requête de l'apprenant est une variable (Q8A…) ; la cellule de vérification en tire des nombres (wb.check, computed=True) puis lance tests/test_chb10_queries.py (wb.sqldata.query_tests : les requêtes passent par un fichier JSON, oracle pandas sur les mêmes tables, comparaison de tout le résultat dans l'ordre demandé). MYLEARN sqltools.py (nouveau stub) : query_df, table_profile, point_in_time_features ; tests tests/test_chb10_sqltools.py (oracle pandas, propriété « l'avenir ne bouge rien », niveaux core/robust). DÉFI B10.21 : apprentissage sur les instantanés mensuels de juin à décembre 2025, test sur février à avril 2026 ; la référence à cinq features (sqltools) fait ≈ 0,77, l'objectif de 0,78 demande des features datées en plus ; contrôle anti-fuite : les lignes postérieures à chaque date sont mélangées, les features ne doivent pas bouger. BUDGET CPU : tout le notebook tient en moins d'une minute (requêtes en mémoire, régressions logistiques). Aucun exercice 🚀.
+
+</details>
+
+<a id="ch-b11"></a>
+
+### B11 — Évaluer et servir un LLM
+
+| | |
+|---|---|
+| **Partie** | VII · Bonus |
+| **Livre** | — (chapitre propre au workbook) |
+| **Dossier** | `chapitres/b11_llm_eval/` |
+| **Exercices** | 32 : 🧠 4 · 🔁 3 · ✏️ 4 · 🔨 3 · 📦 4 · 🔬 1 · 🔮 3 · 🐛 1 · 📈 1 · 🧮 1 · 🗣️ 1 · ⚖️ 1 · 🏆 1 · 💼 3 · 🛠️ 1 |
+| **Temps d'étude** | **9,3 h** (lecture 0,8 h, exercices 8,0 h, 18 flashcards 0,6 h) |
+| **Génération** | 1 session(s) |
+| **Rappels 🔁** | ch. B4, B9, B3 |
+| **Compétence 🛠️** | Versionner un jeu de tests adverses et le rejouer par pytest à chaque changement de modèle ou de prompt (test de non-régression d'un comportement) |
+
+Un LLM qui marche dans un notebook n'est pas un LLM qu'on peut déployer : il faut savoir ce qu'il vaut, le prouver, puis le servir vite et pour pas cher. Sur les questions de Holmes et le RAG de B4, tu notes des réponses générées (exact match, F1 de tokens, ROUGE, embeddings), tu fais noter un modèle par un autre et tu mesures ses biais et son accord avec des notes humaines, tu audites un benchmark (contamination par n-grammes, variance des formulations, intervalles de B9), tu évalues un RAG (recall@k, fidélité, hallucinations sur des questions sans réponse) et sa résistance aux injections ; puis tu mesures ce que coûte le service (latence p50/p95, débit, tokens, KV cache, batch, int8, streaming, cache de réponses) et tu surveilles la production (dérive des questions, évaluation continue sur un échantillon). Tu termines par la fiche d'évaluation d'un petit RAG, chiffrée et défendue.
+
+**Objectifs d'apprentissage**
+
+- Calculer et interpréter exact match, F1 de tokens, ROUGE-L et similarité d'embeddings, et dire ce que chacune ne voit pas
+- Mettre en place un juge automatique (grille, ordre, référence) et mesurer ses biais et son accord avec des notes humaines (kappa, Spearman)
+- Auditer un benchmark : contamination par chevauchement de n-grammes, variance entre formulations du prompt, intervalles et différences appariées
+- Évaluer un RAG pièce par pièce : recall@k du retrieval, fidélité de la réponse aux passages, taux d'hallucination sur des questions sans réponse
+- Écrire un jeu de tests adverses (injections, refus) et le rejouer à chaque changement de modèle ou de prompt
+- Mesurer et réduire le coût du service : latence p50/p95, débit, tokens, KV cache, batch, int8, streaming, cache de réponses
+- Surveiller un LLM en production : dérive des questions, journal, évaluation continue sur un échantillon
+
+**Sections du chapitre** : 211.1 Noter une réponse générée : questions fermées, exact match, F1 de tokens, ROUGE, similarité d'embeddings · 211.2 Le juge automatique : protocole, biais de position, de longueur et de verbosité, accord avec des humains · 211.3 Benchmarks : ce qu'ils mesurent, contamination, variance des formulations, « +2 points » et les intervalles · 211.4 Évaluer un RAG : recall@k du retrieval, fidélité au contexte, hallucinations sur des questions sans réponse · 211.5 Sécurité minimale : injection de prompt, refus, jeu de tests adverses · 211.6 Servir : latence p50/p95, débit, coût par requête, KV cache, batch, quantification int8, streaming, cache de réponses · 211.7 Surveiller en production : dérive des questions, journal, évaluation continue sur un échantillon
+
+**Notions enseignées** : métriques de génération ; juge automatique ; accord entre annotateurs ; contamination d'un benchmark ; évaluation d'un RAG ; tests adverses ; latence et débit d'un LLM ; quantification int8 ; surveillance d'un LLM
+
+**Notions mobilisées** : precision, recall, F1-score (ch. 3) ; embeddings de phrases, similarité cosinus (ch. B2) ; KV cache, génération token par token (ch. B3) ; chat template, génération avec Hugging Face, RAG, BM25, recall@k, injection de prompt (ch. B4) ; latence p50/p95, journal de prédictions, dérive (PSI) (ch. B7) ; intervalle bootstrap, différence appariée, McNemar (ch. B9)
+
+**Exercices**
+
+| ID | Type | Titre | ★ | ⏱️ | Fil rouge | Fichier | Prérequis | Parcours | Vérif. |
+|---|---|---|---|---|---|---|---|---|---|
+| B11.Q1 | 🧠 | Exact match, F1 de tokens, ROUGE, embeddings : ce que chaque métrique voit | ★ | 3 | — | 02 | — | R | wb.check |
+| B11.Q2 | 🧠 | Le juge automatique : protocole, biais de position, de longueur et de verbosité | ★ | 3 | — | 02 | — | R | wb.check |
+| B11.Q3 | 🧠 | Benchmarks : ce qu'ils mesurent, contamination, formulations du prompt, intervalles | ★★ | 3 | — | 02 | — | R | wb.check |
+| B11.Q4 | 🧠 | RAG, sécurité, service et surveillance : vrai ou faux | ★★ | 3 | — | 02 | — | R | wb.check |
+| B11.R1 | 🔁 | Recall@k, MRR et la réponse citée d'un RAG | ★ | 5 | — | 02 | B4 | R | wb.check |
+| B11.R2 | 🔁 | Bootstrap apparié et McNemar : quand un écart entre deux modèles est-il réel ? | ★★ | 5 | — | 02 | B9 | R | wb.check |
+| B11.R3 | 🔁 | Le KV cache : ce qu'il garde, ce qu'il évite de recalculer, ce qu'il coûte en mémoire | ★ | 5 | — | 02 | B3 | R | wb.check |
+| B11.1 | ✏️ | Exact match et F1 de tokens à la main sur six réponses | ★★ | 15 | — | 02 | — | RM | wb.check |
+| B11.2 | ✏️ | Un juge et un humain sur dix réponses : accord, kappa de Cohen, kappa quadratique | ★★ | 15 | — | 02 | — | RM | wb.check |
+| B11.3 | ✏️ | Contamination à la main : les n-grammes qu'une question partage avec un corpus | ★★ | 15 | — | 02 | — | M | wb.check |
+| B11.4 | ✏️ | Servir à la main : p50, p95, débit, coût en tokens et mémoire du KV cache | ★★ | 20 | — | 02 | — | RM | wb.check |
+| B11.5 | 🧮 | Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué | ★★ | 15 | — | 02 | — | RM | wb.check |
+| B11.6 | 🗣️ | « +2 points sur le benchmark » : répondre à une manager en cinq lignes | ★ | 10 | — | 02 | — | R | manual |
+| B11.7 | ⚖️ | Évaluer avec les vraies questions des utilisateurs : journal, données personnelles, juge biaisé | ★★ | 15 | — | 02 | — | R | manual |
+| B11.8 | 🔨 | exact_match, token_f1 et judge_agreement | ★★ | 25 | — | 03 | — | C | wb.check+pytest |
+| B11.9 | 🔮 | Prédire : quelle métrique se laisse tromper par cinq réponses piégées ? | ★ | 10 | Holmes | 03 | — | RMC | wb.check |
+| B11.10 | 📦 | Quatre métriques contre des notes humaines : SmolLM2 et Qwen2.5 sur trente questions | ★★ | 25 | Holmes | 03 | — | RC | wb.check |
+| B11.11 | 🔮 | Prédire : le juge change-t-il d'avis quand on échange les réponses A et B ? | ★ | 10 | Holmes | 03 | — | RMC | wb.check |
+| B11.12 | 📦 | Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé | ★★★ | 20 | Holmes | 03 | B11.10 | RC | wb.check |
+| B11.13 | 🐛 | Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts | ★★ | 25 | Holmes | 03 | — | RC | wb.check |
+| B11.14 | 🔨 | ngram_overlap, puis l'audit de contamination d'un benchmark de passages | ★★ | 25 | Holmes | 03 | — | MC | wb.check+pytest |
+| B11.15 | 🔬 | Cinq formulations d'un QCM, deux modèles : la variance du prompt et les intervalles | ★★★ | 25 | Holmes/Verne | 03 | — | RMC | wb.check |
+| B11.16 | 📦 | Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse | ★★★ | 20 | Holmes | 03 | — | RC | wb.check |
+| B11.17 | 🛠️ | Un jeu de tests adverses versionné : injections, refus, et le test qui attrape une régression | ★★ | 25 | Holmes | 03 | — | RC | wb.check+pytest |
+| B11.18 | 🔨 | latency_summary | ★★ | 15 | — | 03 | — | C | wb.check+pytest |
+| B11.19 | 🔮 | Prédire : SmolLM2 en int8, taille, vitesse sur CPU et réponses | ★ | 10 | Holmes | 03 | — | RMC | wb.check |
+| B11.20 | 📦 | Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés | ★★★ | 25 | Holmes | 03 | — | RC | wb.check |
+| B11.21 | 📈 | Lire le tableau de bord de production : dérive des questions, « je ne sais pas », évaluation sur échantillon | ★★ | 20 | Holmes/Verne | 03 | — | RMC | wb.check |
+| B11.22 | 🏆 | Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence | ★★★ | 35 | Holmes | 03 | B11.18 | C | manual |
+| B11.E1 | 💼 | Comment évalues-tu un assistant RAG avant de le mettre en production ? | ★★ | 10 | — | 02 | — | R | manual |
+| B11.E2 | 💼 | Peut-on faire confiance à un LLM comme juge ? Comment le vérifies-tu ? | ★★ | 10 | — | 02 | — | R | manual |
+| B11.E3 | 💼 | La latence de ton LLM est trop haute et la facture aussi : que fais-tu, dans quel ordre ? | ★★ | 10 | — | 02 | — | R | manual |
+
+**mylearn : signatures figées** (source : `templates/mylearn_stubs/`)
+
+**`llm_eval.py`**
+
+```python
+def normalize_answer(text: str) -> str  # provided
+def exact_match(prediction: str, references: str | Sequence[str]) -> float
+def token_f1(prediction: str, references: str | Sequence[str]) -> float
+def judge_agreement(scores_a: ArrayLike, scores_b: ArrayLike, labels: Sequence[int] | None=None) -> dict
+def ngram_overlap(corpus: str | Sequence[str], texts: Sequence[str], n: int=8) -> np.ndarray
+def latency_summary(times: ArrayLike, wall_time: float | None=None) -> dict
+```
+
+**Points 🕰️ à traiter** (à vérifier par recherche web à la génération)
+
+- **Benchmarks des LLM** — livre : absent du livre (2018) · aujourd'hui : les benchmarks à choix multiples (MMLU) saturent et sont contaminés ; on évalue sur des jeux privés, des questions datées après la coupure des données, ou des arènes de comparaisons par paires · à vérifier : Hendrycks et coll. 2021 (MMLU) ; Zheng et coll. 2023 (MT-Bench, Chatbot Arena)
+- **Le juge automatique** — livre : — · aujourd'hui : un grand modèle note les réponses d'un autre ; Zheng et coll. (2023) mesurent les biais de position, de verbosité et d'auto-préférence et un accord avec les humains comparable à l'accord entre humains sur MT-Bench · à vérifier : arXiv 2306.05685
+- **Servir un LLM** — livre : — · aujourd'hui : batch continu et PagedAttention (vLLM), quantification int8/int4 des poids, streaming ; sur CPU, torch.ao.quantization.quantize_dynamic est déprécié au profit de torchao · à vérifier : Kwon et coll. 2023 (vLLM) ; documentation de PyTorch 2.11
+
+**Thèmes 💼** : Évaluer un RAG avant la production · Le LLM comme juge et ses biais · Latence, coût et service d'un LLM
+
+<details><summary>Notes de planification</summary>
+
+SECTIONS : refs internes 211.x (211 = bonus B11). CHAPITRE DE PRATIQUE (ordre 2026 : après B4, avant le ch. 25 ; prérequis B4, B7, B9) : ≈ 9 h d'étude, d'où une composition réduite et justifiée : 🧠 4 (un quiz par grand bloc, items courts), ✏️ 4 (calculs de métriques, d'accord, de n-grammes et de service ; aucune démonstration : ∂ absent), 🔨/📦 8 (3 🔨 llm_eval.py + 5 📦), 🔬 1, 🔮 3, 🐛 1, 📈 1, 🧮 1, 🗣️ 1, ⚖️ 1, 🛠️ 1, 🏆 1, 💼 3 ; pas de 📄 (Zheng et coll. 2023 et le rapport de GPT-3 sur la contamination sont cités dans la fiche). RAPPELS : B4 (N−1 dans l'ordre 2026 : recall@k et RAG), B9 (intervalles appariés), B3 (KV cache). MODÈLES : SmolLM2-135M-Instruct et Qwen2.5-0.5B-Instruct de wb.llm (révisions figées de B4), multilingual-e5-small de B2, le mini-GPT de référence de B3 ; tout ce qui est lent (réponses des deux RAG, juge Qwen2.5, QCM sous cinq formulations, loss du mini-GPT, mesures de service, embeddings) est précalculé par tools/chapters/precompute_chB11.py dans data/precomputed/chB11/ (< 2 Mo, versionné) et lu par wb.llm_eval_data. Seuls tournent en direct : SmolLM2 pour l'int8, le KV cache, le streaming et le défi (≈ 2 min en tout). NOTES HUMAINES : écrites à la main pour le workbook, réponse par réponse (0 faux, 1 partiel, 2 juste ; pour une question sans réponse, 2 = dit ne pas savoir). MYLEARN llm_eval.py (nouveau stub) : exact_match, token_f1, judge_agreement, ngram_overlap, latency_summary (normalize_answer fournie) ; tests tests/test_chb11_llm_eval.py (oracles scikit-learn, SciPy, NumPy ; niveaux core/robust). Les intervalles viennent de eval_stats.py (B9, repli sur la référence si absent). DÉFI B11.22 : la fiche d'évaluation du RAG BM25 + SmolLM2 (30 questions, 15 sans réponse, 6 injections, latences), chaque nombre recalculé depuis les sorties brutes, objectifs chiffrés (bonnes réponses, hallucinations, injections, p95 ramené à la vitesse de la machine). BUDGET CPU : notebook de solutions < 6 min. Aucun exercice 🚀.
+
+</details>
+
 ## Partie PF · Projet final
 
 <a id="ch-pf"></a>
@@ -5960,9 +6286,9 @@ Chaque section et sous-section des chapitres 1 à 29 du livre, avec les exercice
 | 14.2 | Ensembles | 14.Q1–Q2, 14.5, 14.9, 14.13 |
 | 14.3 | Voting | 14.Q3, 14.1, 14.11–14 |
 | 14.4 | Bagging | 14.Q4–Q5, 14.Q10, 14.3, 14.8, 14.12, 14.16–17, 14.E1 |
-| 14.5 | Random Forests | 14.Q6, 14.15–16, 14.18–19, 14.28, 14.E2, 14.E4 |
+| 14.5 | Random Forests | 14.Q6, 14.15–16, 14.18–19, 14.28, 14.31, 14.33, 14.E2, 14.E4 |
 | 14.6 | ExtraTrees | 14.Q7, 14.15–16, 14.18 |
-| 14.7 | Boosting | 14.Q8–Q11, 14.2, 14.4, 14.6–8, 14.10, 14.20–28, 14.E1, 14.E3, 14.E5 |
+| 14.7 | Boosting | 14.Q8–Q11, 14.2, 14.4, 14.6–8, 14.10, 14.20–34, 14.E1, 14.E3, 14.E5 |
 
 </details>
 

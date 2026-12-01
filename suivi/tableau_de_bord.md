@@ -27,28 +27,31 @@ Légende : ★ application directe · ★★ standard · ★★★ approfondi ·
 
 Les sections ci-dessous sont rangées dans l'ordre historique (celui du livre). L'ordre conseillé est le même jusqu'à CP5, puis change pour la partie VI et les bonus : coche dans l'ordre que tu suis. Pourquoi cet ordre : `docs/PARCOURS.md`, section « Ordre conseillé 2026 ».
 
-**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis 29 → B1 → B7 → B2 → B3 → B4 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF.
+**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis 29 → B10 → B9 → B1 → B7 → B2 → B3 → B4 → B11 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF.
 
 | Étape | Chapitre | Complet | Cumul | Rapide | Cumul |
 |---|---|---|---|---|---|
-| 1 à 31 | 0A → CP5 (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
-| 32 | 29 · Datasets et préparation du projet final | 9,2 h | 498 h | 7,2 h | 293 h |
-| 33 | B1 · Transfer learning et modèles pré-entraînés | 18 h | 516 h | 10 h | 303 h |
-| 34 | B7 · Du notebook à la production | 17 h | 534 h | 9,5 h | 313 h |
-| 35 | B2 · Tokenisation et embeddings | 17 h | 551 h | 9,0 h | 322 h |
-| 36 | B3 · Attention et Transformers : un mini-GPT from scratch | 21 h | 571 h | 11 h | 333 h |
-| 37 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 593 h | 13 h | 345 h |
-| 38 | 25 · Autoencodeurs et VAE | 23 h | 616 h | 11 h | 356 h |
-| 39 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h | 632 h | 6,4 h | 363 h |
-| 40 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 652 h | 11 h | 374 h |
-| 41 | 26 · Apprentissage par renforcement | 24 h | 676 h | 12 h | 385 h |
-| 42 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 696 h | 6,5 h | 392 h |
-| 43 | 28 · Applications créatives — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
-| 44 | B6 · Explicabilité, équité et éthique | 18 h | 723 h | 11 h | 409 h |
-| 45 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 736 h | 14 h | 422 h |
-| 46 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 777 h | 41 h | 463 h |
+| 1 à 31 | 0A → CP5 (parties 0 à V, comme l'ordre historique) | 492 h | 492 h | 287 h | 287 h |
+| 32 | 29 · Datasets et préparation du projet final | 9,2 h | 502 h | 7,2 h | 294 h |
+| 33 | B10 · SQL et la donnée avant le modèle | 8,4 h | 510 h | 5,3 h | 300 h |
+| 34 | B9 · Mesurer sans se mentir : statistiques de l'évaluation | 14 h | 524 h | 8,2 h | 308 h |
+| 35 | B1 · Transfer learning et modèles pré-entraînés | 18 h | 542 h | 10 h | 318 h |
+| 36 | B7 · Du notebook à la production | 17 h | 559 h | 9,5 h | 327 h |
+| 37 | B2 · Tokenisation et embeddings | 19 h | 579 h | 9,0 h | 336 h |
+| 38 | B3 · Attention et Transformers : un mini-GPT from scratch | 22 h | 600 h | 11 h | 348 h |
+| 39 | B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA | 21 h | 621 h | 13 h | 360 h |
+| 40 | B11 · Évaluer et servir un LLM | 9,3 h | 631 h | 7,4 h | 368 h |
+| 41 | 25 · Autoencodeurs et VAE | 23 h | 654 h | 11 h | 379 h |
+| 42 | 27 · Réseaux antagonistes génératifs (GAN) | 16 h | 670 h | 6,4 h | 385 h |
+| 43 | B5 · Modèles de diffusion : un DDPM minimal | 20 h | 690 h | 11 h | 396 h |
+| 44 | 26 · Apprentissage par renforcement | 24 h | 714 h | 12 h | 408 h |
+| 45 | B8 · RL moderne : DQN, gradient de politique, PPO et RLHF | 20 h | 734 h | 6,5 h | 414 h |
+| 46 | 28 · Applications créatives — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 742 h | 5,3 h | 420 h |
+| 47 | B6 · Explicabilité, équité et éthique | 18 h | 761 h | 11 h | 431 h |
+| 48 | CP6 · Checkpoint VI — Génératif et apprentissage par renforcement | 14 h | 774 h | 14 h | 445 h |
+| 49 | PF · Projet final : un projet de bout en bout sur ton propre dataset | 41 h | 815 h | 41 h | 486 h |
 
-Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (361ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (333ᵉ du rapide), contre la 640ᵉ (371ᵉ) dans l'ordre historique.
+Les Transformers (B3) commencent vers la 579ᵉ heure du parcours complet (336ᵉ du rapide), contre la 625ᵉ (362ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 600ᵉ heure du parcours complet (348ᵉ du rapide), contre la 646ᵉ (373ᵉ) dans l'ordre historique.
 
 Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du parcours et les flashcards ; pour un checkpoint, la révision, la synthèse, l'examen et le mini-projet) ; les lignes repliées des parcours, plus bas, ne comptent que les exercices.
 
@@ -736,7 +739,7 @@ Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du p
 <!-- wb:end 13 -->
 
 <!-- wb:section 14 -->
-## 14 — Ensembles ⏱️ 18 h
+## 14 — Ensembles ⏱️ 21 h
 
 - [ ] 14.Q1–Q11 🧠 Quiz (11 questions, 35 min)
 - [ ] 14.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -768,6 +771,12 @@ Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du p
 - [ ] 14.26 📦 HistGradientBoosting, XGBoost et LightGBM sur California ★★★ 45 min
 - [ ] 14.27 🛠️ Un benchmark reproductible : graines, versions et tableau de résultats ★★ 25 min
 - [ ] 14.28 🏆 Défi : RMSE ≤ 0,45 sur California ★★★★ 100 min
+- [ ] 14.29 📦 L'early stopping intégré de HistGradientBoosting, et sa courbe de validation ★★ 30 min
+- [ ] 14.30 🔮 Catégorielles : encodage natif, one-hot ou codes entiers ? ★ 15 min
+- [ ] 14.31 📦 Importance par gain, par nombre de splits et par permutation ★★★ 35 min
+- [ ] 14.32 📦 Expliquer un gradient boosting : valeurs SHAP et dépendance partielle ★★★ 40 min
+- [ ] 14.33 🏆 Défi : battre la forêt avec un boosting réglé en moins de 60 s de CPU ★★★★ 90 min
+- [ ] 14.34 📦 LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles (facultatif) ★★ 25 min
 - [ ] 14.E1–E5 💼 Entretien (5 questions, 50 min)
 - [ ] Flashcards importées dans Anki (20 cartes)
 <!-- wb:end 14 -->
@@ -1468,7 +1477,7 @@ Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du p
 <!-- wb:end B1 -->
 
 <!-- wb:section B2 -->
-## B2 — Tokenisation et embeddings ⏱️ 17 h
+## B2 — Tokenisation et embeddings ⏱️ 19 h
 
 - [ ] B2.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] B2.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1503,12 +1512,16 @@ Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du p
 - [ ] B2.29 🔬 Statique contre contextuel : le même mot dans deux phrases ★★ 25 min
 - [ ] B2.30 🛠️ Sauvegarder un tokenizer en JSON et écrire son test de non-régression ★★ 20 min
 - [ ] B2.31 🏆 Défi : la meilleure compression sans perte de Verne avec 2 000 tokens, en moins de 2 min de CPU ★★★★ 90 min
+- [ ] B2.32 📦 Embeddings figés et régression logistique : une baseline, avec son intervalle ★★ 30 min
+- [ ] B2.33 📦 Fine-tuner le dernier bloc de MiniLM, le reste gelé ★★★ 50 min
+- [ ] B2.34 🔮 Prédire : figé contre fine-tuné, l'écart dépasse-t-il le bruit ? ★★ 20 min
+- [ ] B2.35 📈 Lire les écarts par construction de phrase, avec leurs intervalles ★★ 25 min
 - [ ] B2.E1–E5 💼 Entretien (5 questions, 50 min)
 - [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B2 -->
 
 <!-- wb:section B3 -->
-## B3 — Attention et Transformers : un mini-GPT from scratch ⏱️ 21 h
+## B3 — Attention et Transformers : un mini-GPT from scratch ⏱️ 22 h
 
 - [ ] B3.Q1–Q12 🧠 Quiz (12 questions, 36 min)
 - [ ] B3.R1–R3 🔁 Rappels (3 questions, 15 min)
@@ -1542,6 +1555,7 @@ Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du p
 - [ ] B3.28 📦 Un Vision Transformer minuscule : Fashion-MNIST découpé en patchs ★★★ 45 min 🚀
 - [ ] B3.29 🛠️ Un test pytest qui prouve la causalité : modifier le futur ne change pas les logits passés ★★ 20 min
 - [ ] B3.30 🏆 Défi : la meilleure perplexité caractère sur Holmes avec au plus 1 M de paramètres et 10 min de CPU ★★★★ 120 min
+- [ ] B3.31 📄 Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord ★★ 45 min
 - [ ] B3.E1–E5 💼 Entretien (5 questions, 50 min)
 - [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B3 -->
@@ -1734,6 +1748,102 @@ Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du p
 - [ ] B8.E1–E5 💼 Entretien (5 questions, 50 min)
 - [ ] Flashcards importées dans Anki (18 cartes)
 <!-- wb:end B8 -->
+
+<!-- wb:section B9 -->
+## B9 — Mesurer sans se mentir : statistiques de l'évaluation ⏱️ 14 h
+
+- [ ] B9.Q1–Q8 🧠 Quiz (8 questions, 24 min)
+- [ ] B9.R1–R3 🔁 Rappels (3 questions, 15 min)
+- [ ] B9.1 ✏️ Erreur standard d'une accuracy : un gain de 0,5 point sur 2 000 exemples ★ 15 min
+- [ ] B9.2 ✏️ Bootstrap apparié à la main : huit exemples, quatre rééchantillons ★★ 20 min
+- [ ] B9.3 ✏️ McNemar à la main : la table des désaccords, la statistique corrigée et le test exact ★★ 20 min
+- [ ] B9.4 ✏️ t apparié sur dix folds, puis corrigé à la manière de Nadeau et Bengio ★★ 20 min
+- [ ] B9.5 ✏️ Puissance et taille : combien d'exemples pour voir 2 points, et combien de jours d'A/B test ★★ 20 min
+- [ ] B9.6 ∂ Le meilleur de m modèles identiques : le biais du maximum et la borne de Bonferroni ★★★ 30 min
+- [ ] B9.7 🧮 Fermi : annoter un jeu de test qui départage deux modèles à un point près ★★ 15 min
+- [ ] B9.8 🗣️ « +0,5 point, on déploie ? » : répondre à une manager en cinq lignes ★ 10 min
+- [ ] B9.9 ⚖️ Arrêter un A/B test dès que p < 0,05, publier la meilleure graine : où commence la tricherie ? ★★ 20 min
+- [ ] B9.10 📄 Dietterich (1998) : « Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms » ★★★ 40 min
+- [ ] B9.11 🔬 D'où vient la variance d'une accuracy : graine, découpage, taille du test ★★ 25 min
+- [ ] B9.12 🔮 Prédire : seize fois plus de rééchantillons, une accuracy de 99 % : que devient l'intervalle ? ★ 10 min
+- [ ] B9.13 🔨 bootstrap_ci et paired_bootstrap_diff ★★ 35 min
+- [ ] B9.14 📦 Quatre métriques, quatre intervalles : accuracy, F1 et AUC sur California classée, RMSE sur California ★★ 30 min
+- [ ] B9.15 📈 Lire un graphique d'intervalles : chevauchement, différence appariée, conclusion ★★ 15 min
+- [ ] B9.16 🔨 mcnemar_test et permutation_test ★★ 35 min
+- [ ] B9.17 🔮 Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ? ★ 10 min
+- [ ] B9.18 🐛 La fonction compare_models qui conclut trop vite : quatre erreurs à trouver ★★ 25 min
+- [ ] B9.19 🔬 Les folds ne sont pas indépendants : faux positifs du t apparié naïf et du t corrigé ★★★ 30 min
+- [ ] B9.20 🔨 sample_size_for_gap ★★ 20 min
+- [ ] B9.21 🔬 La puissance par simulation : un test qui ne voit rien n'a rien prouvé ★★ 25 min
+- [ ] B9.22 🔮 Prédire : un A/A test regardé chaque jour et arrêté dès que p < 0,05, combien de faux gagnants ? ★ 10 min
+- [ ] B9.23 🔬 Vingt modèles de même valeur : le gagnant de la validation, revu sur un test à part ★★ 25 min
+- [ ] B9.24 📦 Rapporter un résultat : le tableau avec intervalles, les graines, le protocole, la fiche modèle ★★ 25 min
+- [ ] B9.25 🛠️ Tester du code statistique : un test de couverture reproductible qui attrape un mutant ★★ 20 min
+- [ ] B9.26 🏆 Défi : prouve que ton modèle bat la baseline, ou dis honnêtement que tu ne peux pas ★★★★ 90 min
+- [ ] B9.E1–E4 💼 Entretien (4 questions, 40 min)
+- [ ] Flashcards importées dans Anki (18 cartes)
+<!-- wb:end B9 -->
+
+<!-- wb:section B10 -->
+## B10 — SQL et la donnée avant le modèle ⏱️ 8,4 h
+
+- [ ] B10.Q1–Q5 🧠 Quiz (5 questions, 15 min)
+- [ ] B10.R1–R3 🔁 Rappels (3 questions, 15 min)
+- [ ] B10.1 ✏️ Exécuter une requête à la main : WHERE, GROUP BY et HAVING sur dix lignes ★ 15 min
+- [ ] B10.2 ✏️ Combien de lignes ? INNER, LEFT et anti-jointure avec des clés répétées et des NULL ★★ 15 min
+- [ ] B10.3 ✏️ Fenêtres à la main : ROW_NUMBER, LAG et moyenne glissante sur une frise ★★ 15 min
+- [ ] B10.4 ✏️ Features à une date, à la main : la frise d'un client et la jointure qui regarde l'avenir ★★ 15 min
+- [ ] B10.5 🧮 Fermi : un index sur 50 millions de commandes, combien de pages lues ? ★★ 10 min
+- [ ] B10.6 🗣️ Expliquer la jointure qui regarde l'avenir à un collègue, en cinq lignes ★ 10 min
+- [ ] B10.7 ⚖️ Une table de churn tirée de la base clients : finalité, minimisation, durée de conservation ★★ 15 min
+- [ ] B10.8 📦 Premières requêtes : SELECT, WHERE, ORDER BY, GROUP BY et HAVING sur Penguins et California ★★ 15 min
+- [ ] B10.9 🔮 Prédire : COUNT, AVG, DISTINCT et WHERE devant les NULL ★ 10 min
+- [ ] B10.10 🔨 query_df et table_profile : une requête en DataFrame, le profil d'une table ★★ 25 min
+- [ ] B10.11 📦 Jointures sur la boutique : INNER, LEFT, anti-jointure et CTE ★★ 20 min
+- [ ] B10.12 🐛 Trois requêtes qui mentent : une jointure annulée, des lignes multipliées, une division entière ★★ 20 min
+- [ ] B10.13 📦 Fenêtres : le dernier événement par client, le délai entre deux commandes, la moyenne glissante ★★★ 20 min
+- [ ] B10.14 📦 Le pont pandas ↔ SQL : la même question des deux côtés, puis to_sql ★★ 15 min
+- [ ] B10.15 🔮 Prédire l'AUC d'un modèle de churn quand la jointure regarde l'avenir, puis en production ★ 10 min
+- [ ] B10.16 🔨 point_in_time_features : les features de chaque client à une date ★★★ 30 min
+- [ ] B10.17 🔬 La date de référence qui glisse : mesurer la fuite mois après mois ★★ 15 min
+- [ ] B10.18 📈 Lire EXPLAIN QUERY PLAN : SCAN ou SEARCH, avant et après un index ★ 15 min
+- [ ] B10.19 📦 Les classiques d'entretien : doublons, top-k par groupe, rétention par cohorte ★★★ 20 min
+- [ ] B10.20 🛠️ Versionner et tester une requête : un fichier .sql, une base minuscule, pytest ★★ 20 min
+- [ ] B10.21 🏆 Défi : la table d'entraînement d'un modèle de churn, sans fuite, AUC de test ≥ 0,78 ★★★ 40 min
+- [ ] B10.E1–E3 💼 Entretien (3 questions, 30 min)
+- [ ] Flashcards importées dans Anki (16 cartes)
+<!-- wb:end B10 -->
+
+<!-- wb:section B11 -->
+## B11 — Évaluer et servir un LLM ⏱️ 9,3 h
+
+- [ ] B11.Q1–Q4 🧠 Quiz (4 questions, 12 min)
+- [ ] B11.R1–R3 🔁 Rappels (3 questions, 15 min)
+- [ ] B11.1 ✏️ Exact match et F1 de tokens à la main sur six réponses ★★ 15 min
+- [ ] B11.2 ✏️ Un juge et un humain sur dix réponses : accord, kappa de Cohen, kappa quadratique ★★ 15 min
+- [ ] B11.3 ✏️ Contamination à la main : les n-grammes qu'une question partage avec un corpus ★★ 15 min
+- [ ] B11.4 ✏️ Servir à la main : p50, p95, débit, coût en tokens et mémoire du KV cache ★★ 20 min
+- [ ] B11.5 🧮 Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué ★★ 15 min
+- [ ] B11.6 🗣️ « +2 points sur le benchmark » : répondre à une manager en cinq lignes ★ 10 min
+- [ ] B11.7 ⚖️ Évaluer avec les vraies questions des utilisateurs : journal, données personnelles, juge biaisé ★★ 15 min
+- [ ] B11.8 🔨 exact_match, token_f1 et judge_agreement ★★ 25 min
+- [ ] B11.9 🔮 Prédire : quelle métrique se laisse tromper par cinq réponses piégées ? ★ 10 min
+- [ ] B11.10 📦 Quatre métriques contre des notes humaines : SmolLM2 et Qwen2.5 sur trente questions ★★ 25 min
+- [ ] B11.11 🔮 Prédire : le juge change-t-il d'avis quand on échange les réponses A et B ? ★ 10 min
+- [ ] B11.12 📦 Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé ★★★ 20 min
+- [ ] B11.13 🐛 Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts ★★ 25 min
+- [ ] B11.14 🔨 ngram_overlap, puis l'audit de contamination d'un benchmark de passages ★★ 25 min
+- [ ] B11.15 🔬 Cinq formulations d'un QCM, deux modèles : la variance du prompt et les intervalles ★★★ 25 min
+- [ ] B11.16 📦 Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse ★★★ 20 min
+- [ ] B11.17 🛠️ Un jeu de tests adverses versionné : injections, refus, et le test qui attrape une régression ★★ 25 min
+- [ ] B11.18 🔨 latency_summary ★★ 15 min
+- [ ] B11.19 🔮 Prédire : SmolLM2 en int8, taille, vitesse sur CPU et réponses ★ 10 min
+- [ ] B11.20 📦 Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés ★★★ 25 min
+- [ ] B11.21 📈 Lire le tableau de bord de production : dérive des questions, « je ne sais pas », évaluation sur échantillon ★★ 20 min
+- [ ] B11.22 🏆 Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence ★★★ 35 min
+- [ ] B11.E1–E3 💼 Entretien (3 questions, 30 min)
+- [ ] Flashcards importées dans Anki (18 cartes)
+<!-- wb:end B11 -->
 
 <!-- wb:section PF -->
 ## PF — Projet final : un projet de bout en bout sur ton propre dataset ⏱️ 41 h

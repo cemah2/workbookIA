@@ -34,7 +34,7 @@ Le pas à pas, clic par clic, avec « ce que tu dois voir » à chaque étape : 
 | **IV · Réseaux** | ✅ [16 · Réseaux feed-forward](chapitres/ch16_feedforward/01_fiche.md)<br>✅ [17 · Fonctions d'activation](chapitres/ch17_activations/01_fiche.md)<br>✅ [18 · Rétropropagation](chapitres/ch18_backprop/01_fiche.md)<br>✅ [19 · Optimiseurs](chapitres/ch19_optimiseurs/01_fiche.md)<br>✅ [20 · Deep learning et premiers pas en PyTorch](chapitres/ch20_deep_learning/01_fiche.md) | ✅ [CP4](checkpoints/partie_4/README.md) · mini-projet [MP4 Un mini-framework de deep learning en NumPy, validé contre PyTorch](projets/partie_4_mini_framework/) |
 | **V · Architectures** | ✅ [21 · Réseaux convolutifs (CNN)](chapitres/ch21_cnn/01_fiche.md)<br>✅ [22 · Réseaux récurrents (RNN, LSTM, GRU)](chapitres/ch22_rnn/01_fiche.md)<br>✅ [23 · PyTorch en pratique 1 : du dataset au modèle sauvegardé](chapitres/ch23_pytorch_1/01_fiche.md)<br>✅ [24 · PyTorch en pratique 2 : améliorer, chercher, CNN et RNN](chapitres/ch24_pytorch_2/01_fiche.md) | ✅ [CP5](checkpoints/partie_5/README.md) · mini-projet [MP5 Classifieur d'images CIFAR-10 de bout en bout](projets/partie_5_classifieur_cifar10/) |
 | **VI · Génératif et RL** | ✅ [25 · Autoencodeurs et VAE](chapitres/ch25_autoencodeurs/01_fiche.md)<br>✅ [26 · Apprentissage par renforcement](chapitres/ch26_rl/01_fiche.md)<br>✅ [27 · Réseaux antagonistes génératifs (GAN)](chapitres/ch27_gan/01_fiche.md)<br>✅ [28 · Applications créatives](chapitres/ch28_creatif/01_fiche.md)<br>✅ [29 · Datasets et préparation du projet final](chapitres/ch29_datasets/01_fiche.md) | ✅ [CP6](checkpoints/partie_6/README.md) · mini-projet [MP6 Banc d'essai génératif : VAE contre GAN sur Fashion-MNIST](projets/partie_6_generatif/) *(dans l'[ordre 2026](docs/PARCOURS.md#ordre-2026) : après B6)* |
-| **VII · Bonus** | ✅ [B1 · Transfer learning et modèles pré-entraînés](chapitres/b1_transfer/01_fiche.md)<br>✅ [B2 · Tokenisation et embeddings](chapitres/b2_tokenisation/01_fiche.md)<br>✅ [B3 · Attention et Transformers : un mini-GPT from scratch](chapitres/b3_transformers/01_fiche.md)<br>✅ [B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA](chapitres/b4_llm/01_fiche.md)<br>✅ [B5 · Modèles de diffusion : un DDPM minimal](chapitres/b5_diffusion/01_fiche.md)<br>✅ [B6 · Explicabilité, équité et éthique](chapitres/b6_explicabilite/01_fiche.md)<br>✅ [B7 · Du notebook à la production](chapitres/b7_production/01_fiche.md)<br>✅ [B8 · RL moderne : DQN, gradient de politique, PPO et RLHF](chapitres/b8_rl_moderne/01_fiche.md) | — |
+| **VII · Bonus** | ✅ [B1 · Transfer learning et modèles pré-entraînés](chapitres/b1_transfer/01_fiche.md)<br>✅ [B2 · Tokenisation et embeddings](chapitres/b2_tokenisation/01_fiche.md)<br>✅ [B3 · Attention et Transformers : un mini-GPT from scratch](chapitres/b3_transformers/01_fiche.md)<br>✅ [B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA](chapitres/b4_llm/01_fiche.md)<br>✅ [B5 · Modèles de diffusion : un DDPM minimal](chapitres/b5_diffusion/01_fiche.md)<br>✅ [B6 · Explicabilité, équité et éthique](chapitres/b6_explicabilite/01_fiche.md)<br>✅ [B7 · Du notebook à la production](chapitres/b7_production/01_fiche.md)<br>✅ [B8 · RL moderne : DQN, gradient de politique, PPO et RLHF](chapitres/b8_rl_moderne/01_fiche.md)<br>✅ [B9 · Mesurer sans se mentir : statistiques de l'évaluation](chapitres/b9_mesurer/01_fiche.md)<br>✅ [B10 · SQL et la donnée avant le modèle](chapitres/b10_sql/01_fiche.md)<br>✅ [B11 · Évaluer et servir un LLM](chapitres/b11_llm_eval/01_fiche.md) | — |
 | **Fin** | ✅ [Projet final : un projet de bout en bout sur ton propre dataset](projets/projet_final/) | — |
 
 ✅ publié · 🛠️ en cours de génération · 📅 planifié. Les liens des chapitres mènent à leur fiche (`01_fiche.md`) ; le dossier contient aussi les exercices, le notebook, les indices, les solutions, ta feuille de réponses et les flashcards. Le tableau suit l'ordre historique (celui du livre) ; l'ordre conseillé, le même jusqu'à CP5, entrelace ensuite la partie VI et les bonus : voir « Quatre parcours » ci-dessous.
@@ -47,12 +47,12 @@ Le plan détaillé (exercices, signatures `mylearn`, sections du livre couvertes
 <!-- wb:readme parcours -->
 | Parcours | Pour qui | Exercices | Temps total | À 10 h par semaine |
 |---|---|---|---|---|
-| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2037 | ≈ 777 h | ≈ 78 semaines |
-| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1316 | ≈ 463 h | ≈ 46 semaines |
-| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 819 | ≈ 442 h | ≈ 44 semaines |
-| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 898 | ≈ 599 h | ≈ 60 semaines |
+| [Parcours complet](docs/PARCOURS.md#complet) | tout le workbook, dans l'ordre | 2153 | ≈ 815 h | ≈ 82 semaines |
+| [Parcours rapide](docs/PARCOURS.md#rapide) | l'essentiel pour être employable | 1396 | ≈ 486 h | ≈ 49 semaines |
+| [Parcours orienté maths](docs/PARCOURS.md#maths) | comprendre en profondeur (calculs, démonstrations) | 852 | ≈ 456 h | ≈ 46 semaines |
+| [Parcours orienté code](docs/PARCOURS.md#code) | devenir solide en implémentation (from scratch, bibliothèques, débogage) | 954 | ≈ 627 h | ≈ 63 semaines |
 
-**Ordre conseillé : l'ordre 2026.** Jusqu'à CP5, celui du plan ci-dessus ; ensuite 29 → B1 → B7 → B2 → B3 → B4 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF : les données et le transfer learning d'abord, puis la piste texte (jusqu'aux LLM), la piste générative, l'apprentissage par renforcement et l'éthique ([pourquoi, et les heures cumulées](docs/PARCOURS.md#ordre-2026)). L'ordre historique, celui du livre, reste possible : les ID et les prérequis sont les mêmes.
+**Ordre conseillé : l'ordre 2026.** Jusqu'à CP5, celui du plan ci-dessus ; ensuite 29 → B10 → B9 → B1 → B7 → B2 → B3 → B4 → B11 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF : les données et le transfer learning d'abord, puis la piste texte (jusqu'aux LLM), la piste générative, l'apprentissage par renforcement et l'éthique ([pourquoi, et les heures cumulées](docs/PARCOURS.md#ordre-2026)). L'ordre historique, celui du livre, reste possible : les ID et les prérequis sont les mêmes.
 
 Les temps comptent la lecture (livre et fiche), les exercices, les corrigés des prérequis hors parcours, les flashcards, les synthèses, les mini-projets et le projet final, communs aux quatre parcours (détail : [`docs/PARCOURS.md`](docs/PARCOURS.md), généré par `python tools/syllabus.py build`).
 <!-- wb:end parcours -->
@@ -121,16 +121,16 @@ Préfère la commande du chapitre (`python -m pytest tests/test_ch18_backward.py
 <!-- wb:readme chiffres -->
 | | |
 |---|---|
-| **Exercices** | **2 037** : 1 939 dans les 39 chapitres (0A, 0B, 1 à 29, B1 à B8), 85 dans les 6 examens blancs, 13 étapes du projet final |
-| **Par type** | 🧠 448 · 🔁 114 · ✏️ 253 · ∂ 71 · 🔨 197 · 📦 192 · 🔬 118 · 🔮 87 · 🐛 50 · 📈 49 · 🧮 37 · 🗣️ 45 · ⚖️ 39 · 📄 34 · 🎨 27 · 🏆 39 · 💼 190 · 🛠️ 47 |
-| **Vérifications automatiques** | 5 838 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
-| **Tests** | **6 427 tests** pytest : 5 003 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 424 pour l'outillage du workbook |
-| **Notebooks** | 120 : 78 dans les chapitres (exercices et solutions exécutées), 24 pour les examens blancs, 15 pour les mini-projets et le projet final, 3 pour la mise en place |
-| **Flashcards** | 734 cartes en 39 sous-paquets Anki |
-| **mylearn** | 38 modules, 273 fonctions et classes publiques aux signatures figées |
-| **Index et glossaire** | 1 572 notions et 1 611 renvois, 1 267 termes au glossaire |
+| **Exercices** | **2 153** : 2 055 dans les 42 chapitres (0A, 0B, 1 à 29, B1 à B11), 85 dans les 6 examens blancs, 13 étapes du projet final |
+| **Par type** | 🧠 465 · 🔁 123 · ✏️ 266 · ∂ 72 · 🔨 205 · 📦 209 · 🔬 124 · 🔮 97 · 🐛 53 · 📈 53 · 🧮 40 · 🗣️ 48 · ⚖️ 42 · 📄 36 · 🎨 27 · 🏆 43 · 💼 200 · 🛠️ 50 |
+| **Vérifications automatiques** | 6 205 réponses vérifiées par `wb.check` (empreinte, jamais la réponse en clair) |
+| **Tests** | **6 747 tests** pytest : 5 244 pour `mylearn` (ton code, comparé à NumPy, scikit-learn ou PyTorch) et 1 503 pour l'outillage du workbook |
+| **Notebooks** | 126 : 84 dans les chapitres (exercices et solutions exécutées), 24 pour les examens blancs, 15 pour les mini-projets et le projet final, 3 pour la mise en place |
+| **Flashcards** | 786 cartes en 42 sous-paquets Anki |
+| **mylearn** | 41 modules, 287 fonctions et classes publiques aux signatures figées |
+| **Index et glossaire** | 1 628 notions et 1 658 renvois, 1 292 termes au glossaire |
 
-*Compté le 2026-11-29 par `python tools/repo_stats.py --write` : exercices du contrat (`docs/syllabus/data/*.json`), réponses de `src/wb/answers.json`, cartes acceptées par `export_flashcards.py --check`, tests de `pytest --collect-only --impl=ref`, fichiers `.ipynb` hors `mon_travail/`, stubs de `MANIFEST.json`, en-tête de l'index.*
+*Compté le 2026-12-01 par `python tools/repo_stats.py --write` : exercices du contrat (`docs/syllabus/data/*.json`), réponses de `src/wb/answers.json`, cartes acceptées par `export_flashcards.py --check`, tests de `pytest --collect-only --impl=ref`, fichiers `.ipynb` hors `mon_travail/`, stubs de `MANIFEST.json`, en-tête de l'index.*
 <!-- wb:end chiffres -->
 
 ### 🗂️ Structure du dépôt

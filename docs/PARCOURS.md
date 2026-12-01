@@ -10,12 +10,12 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 
 | Parcours | Exercices | Exercices (temps) | Corrigés à lire | Lecture | Flashcards, synthèses, projets | **Total** |
 |---|---|---|---|---|---|---|
-| [Parcours complet](#complet) | 2037 | 641 h | 0 (0,0 h) | 48 h | 88 h | **777 h** |
-| [Parcours rapide](#rapide) | 1316 | 319 h | 57 (7,2 h) | 48 h | 88 h | **463 h** |
-| [Parcours orienté maths](#maths) | 819 | 305 h | 9 (0,4 h) | 48 h | 88 h | **442 h** |
-| [Parcours orienté code](#code) | 898 | 444 h | 186 (19 h) | 48 h | 88 h | **599 h** |
+| [Parcours complet](#complet) | 2153 | 674 h | 0 (0,0 h) | 51 h | 90 h | **815 h** |
+| [Parcours rapide](#rapide) | 1396 | 337 h | 58 (7,3 h) | 51 h | 90 h | **486 h** |
+| [Parcours orienté maths](#maths) | 852 | 315 h | 9 (0,4 h) | 51 h | 90 h | **456 h** |
+| [Parcours orienté code](#code) | 954 | 467 h | 190 (19 h) | 51 h | 90 h | **627 h** |
 
-À 10 h par semaine : complet ≈ 78 semaines, rapide ≈ 46 semaines.
+À 10 h par semaine : complet ≈ 82 semaines, rapide ≈ 49 semaines.
 
 <a id="ordre-2026"></a>
 
@@ -27,28 +27,31 @@ Quel que soit le parcours : fiche du chapitre, flashcards chaque jour, **checkpo
 4. Chaque notion historique arrive juste avant son successeur moderne : autoencodeur, GAN puis diffusion (25 → 27 → B5), Q-learning puis DQN, PPO et RLHF (26 → B8) ; le ch. 28 vient avant B6, qui n'en demande que la partie A.
 5. Les ID, les dossiers et les prérequis ne bougent pas : l'ordre historique (celui des listes ci-dessous) reste possible, et chaque notion requise par un chapitre est vue avant lui dans les deux ordres (vérifié).
 
-**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis 29 → B1 → B7 → B2 → B3 → B4 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF.
+**L'ordre** : 0A → … → CP5 comme dans l'ordre historique, puis 29 → B10 → B9 → B1 → B7 → B2 → B3 → B4 → B11 → 25 → 27 → B5 → 26 → B8 → 28 → B6 → CP6 → PF.
 
 | Étape | Chapitre | Complet | Cumul | Rapide | Cumul |
 |---|---|---|---|---|---|
-| 1 à 31 | [0A → CP5](#complet) (parties 0 à V, comme l'ordre historique) | 489 h | 489 h | 286 h | 286 h |
-| 32 | [29 · Datasets et préparation du projet final](#complet-29) | 9,2 h | 498 h | 7,2 h | 293 h |
-| 33 | [B1 · Transfer learning et modèles pré-entraînés](#complet-b1) | 18 h | 516 h | 10 h | 303 h |
-| 34 | [B7 · Du notebook à la production](#complet-b7) | 17 h | 534 h | 9,5 h | 313 h |
-| 35 | [B2 · Tokenisation et embeddings](#complet-b2) | 17 h | 551 h | 9,0 h | 322 h |
-| 36 | [B3 · Attention et Transformers : un mini-GPT from scratch](#complet-b3) | 21 h | 571 h | 11 h | 333 h |
-| 37 | [B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA](#complet-b4) | 21 h | 593 h | 13 h | 345 h |
-| 38 | [25 · Autoencodeurs et VAE](#complet-25) | 23 h | 616 h | 11 h | 356 h |
-| 39 | [27 · Réseaux antagonistes génératifs (GAN)](#complet-27) | 16 h | 632 h | 6,4 h | 363 h |
-| 40 | [B5 · Modèles de diffusion : un DDPM minimal](#complet-b5) | 20 h | 652 h | 11 h | 374 h |
-| 41 | [26 · Apprentissage par renforcement](#complet-26) | 24 h | 676 h | 12 h | 385 h |
-| 42 | [B8 · RL moderne : DQN, gradient de politique, PPO et RLHF](#complet-b8) | 20 h | 696 h | 6,5 h | 392 h |
-| 43 | [28 · Applications créatives](#complet-28) — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 704 h | 5,3 h | 397 h |
-| 44 | [B6 · Explicabilité, équité et éthique](#complet-b6) | 18 h | 723 h | 11 h | 409 h |
-| 45 | [CP6 · Checkpoint VI — Génératif et apprentissage par renforcement](#complet-cp6) | 14 h | 736 h | 14 h | 422 h |
-| 46 | [PF · Projet final : un projet de bout en bout sur ton propre dataset](#complet-pf) | 41 h | 777 h | 41 h | 463 h |
+| 1 à 31 | [0A → CP5](#complet) (parties 0 à V, comme l'ordre historique) | 492 h | 492 h | 287 h | 287 h |
+| 32 | [29 · Datasets et préparation du projet final](#complet-29) | 9,2 h | 502 h | 7,2 h | 294 h |
+| 33 | [B10 · SQL et la donnée avant le modèle](#complet-b10) | 8,4 h | 510 h | 5,3 h | 300 h |
+| 34 | [B9 · Mesurer sans se mentir : statistiques de l'évaluation](#complet-b9) | 14 h | 524 h | 8,2 h | 308 h |
+| 35 | [B1 · Transfer learning et modèles pré-entraînés](#complet-b1) | 18 h | 542 h | 10 h | 318 h |
+| 36 | [B7 · Du notebook à la production](#complet-b7) | 17 h | 559 h | 9,5 h | 327 h |
+| 37 | [B2 · Tokenisation et embeddings](#complet-b2) | 19 h | 579 h | 9,0 h | 336 h |
+| 38 | [B3 · Attention et Transformers : un mini-GPT from scratch](#complet-b3) | 22 h | 600 h | 11 h | 348 h |
+| 39 | [B4 · LLM en pratique : Hugging Face, prompting, RAG et LoRA](#complet-b4) | 21 h | 621 h | 13 h | 360 h |
+| 40 | [B11 · Évaluer et servir un LLM](#complet-b11) | 9,3 h | 631 h | 7,4 h | 368 h |
+| 41 | [25 · Autoencodeurs et VAE](#complet-25) | 23 h | 654 h | 11 h | 379 h |
+| 42 | [27 · Réseaux antagonistes génératifs (GAN)](#complet-27) | 16 h | 670 h | 6,4 h | 385 h |
+| 43 | [B5 · Modèles de diffusion : un DDPM minimal](#complet-b5) | 20 h | 690 h | 11 h | 396 h |
+| 44 | [26 · Apprentissage par renforcement](#complet-26) | 24 h | 714 h | 12 h | 408 h |
+| 45 | [B8 · RL moderne : DQN, gradient de politique, PPO et RLHF](#complet-b8) | 20 h | 734 h | 6,5 h | 414 h |
+| 46 | [28 · Applications créatives](#complet-28) — B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) se fait quand tu veux | 8,5 h | 742 h | 5,3 h | 420 h |
+| 47 | [B6 · Explicabilité, équité et éthique](#complet-b6) | 18 h | 761 h | 11 h | 431 h |
+| 48 | [CP6 · Checkpoint VI — Génératif et apprentissage par renforcement](#complet-cp6) | 14 h | 774 h | 14 h | 445 h |
+| 49 | [PF · Projet final : un projet de bout en bout sur ton propre dataset](#complet-pf) | 41 h | 815 h | 41 h | 486 h |
 
-Les Transformers (B3) commencent vers la 551ᵉ heure du parcours complet (322ᵉ du rapide), contre la 619ᵉ (361ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 571ᵉ heure du parcours complet (333ᵉ du rapide), contre la 640ᵉ (371ᵉ) dans l'ordre historique.
+Les Transformers (B3) commencent vers la 579ᵉ heure du parcours complet (336ᵉ du rapide), contre la 625ᵉ (362ᵉ) dans l'ordre historique. Les grands modèles de langage (B4) commencent vers la 600ᵉ heure du parcours complet (348ᵉ du rapide), contre la 646ᵉ (373ᵉ) dans l'ordre historique.
 
 Les heures de ce tableau comptent tout le chapitre (la fiche, les exercices du parcours et les flashcards ; pour un checkpoint, la révision, la synthèse, l'examen et le mini-projet) ; les lignes repliées des parcours, plus bas, ne comptent que les exercices.
 
@@ -60,7 +63,7 @@ Tout le workbook, dans l'ordre : l'objectif d'exhaustivité de la bible.
 
 ![Parcours complet : une case par chapitre, proportionnelle à son temps, dans l'ordre 2026 ci-dessus](figures/frise_complet.svg)
 
-**2037 exercices, 641 h d'exercices, ≈ 777 h au total.** La frise suit l'ordre 2026 ci-dessus ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
+**2153 exercices, 674 h d'exercices, ≈ 815 h au total.** La frise suit l'ordre 2026 ci-dessus ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
 
 ### Partie 0 · Prérequis
 
@@ -228,11 +231,11 @@ CP2.1–13
 
 <a id="complet-14"></a>
 
-<details><summary><b>ch. 14</b> Ensembles (complet) : 47 ex., 16 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
+<details><summary><b>ch. 14</b> Ensembles (complet) : 53 ex., 20 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
 
-14.Q1–Q11, 14.R1–R3, 14.1, 14.3–28, 14.E1–E5
+14.Q1–Q11, 14.R1–R3, 14.1, 14.3–33, 14.E1–E5
 
-14.2 (facultatif)
+14.2 (facultatif), 14.34 (facultatif)
 
 </details>
 
@@ -422,17 +425,17 @@ B1.Q1–Q11, B1.R1–R3, B1.1–28, B1.E1–E5
 
 <a id="complet-b2"></a>
 
-<details><summary><b>ch. B2</b> Tokenisation et embeddings (complet) : 51 ex., 15 h — Unicode · BPE from scratch · embeddings · recherche sémantique</summary>
+<details><summary><b>ch. B2</b> Tokenisation et embeddings (complet) : 55 ex., 17 h — Unicode · BPE from scratch · embeddings · recherche sémantique</summary>
 
-B2.Q1–Q12, B2.R1–R3, B2.1–31, B2.E1–E5
+B2.Q1–Q12, B2.R1–R3, B2.1–35, B2.E1–E5
 
 </details>
 
 <a id="complet-b3"></a>
 
-<details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (complet) : 50 ex., 19 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
+<details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (complet) : 51 ex., 20 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
 
-B3.Q1–Q12, B3.R1–R3, B3.1–30, B3.E1–E5
+B3.Q1–Q12, B3.R1–R3, B3.1–31, B3.E1–E5
 
 </details>
 
@@ -476,6 +479,30 @@ B8.Q1–Q12, B8.R1–R3, B8.1–28, B8.E1–E5
 
 </details>
 
+<a id="complet-b9"></a>
+
+<details><summary><b>ch. B9</b> Mesurer sans se mentir : statistiques de l'évaluation (complet) : 41 ex., 12 h — Le meilleur de m modèles identiques · bootstrap_ci et paired_bootstrap_diff · mcnemar_test et permutation_test · prouve que ton modèle bat la…</summary>
+
+B9.Q1–Q8, B9.R1–R3, B9.1–26, B9.E1–E4
+
+</details>
+
+<a id="complet-b10"></a>
+
+<details><summary><b>ch. B10</b> SQL et la donnée avant le modèle (complet) : 32 ex., 7,2 h — query_df et table_profile · Jointures sur la boutique · point_in_time_features · la table d'entraînement d'un modèle de…</summary>
+
+B10.Q1–Q5, B10.R1–R3, B10.1–21, B10.E1–E3
+
+</details>
+
+<a id="complet-b11"></a>
+
+<details><summary><b>ch. B11</b> Évaluer et servir un LLM (complet) : 32 ex., 8,0 h — exact_match, token_f1 et judge_agreement · Quatre métriques contre des notes humaines · Le harnais d'évaluation qui flatte le… · la fiche d'évaluation d'un petit RAG</summary>
+
+B11.Q1–Q4, B11.R1–R3, B11.1–22, B11.E1–E3
+
+</details>
+
 ### Partie PF · Projet final
 
 <a id="complet-pf"></a>
@@ -494,7 +521,7 @@ L'essentiel pour être employable (data scientist, ML engineer) : concepts centr
 
 ![Parcours rapide : une case par chapitre, proportionnelle à son temps, dans l'ordre 2026 ci-dessus](figures/frise_rapide.svg)
 
-**1316 exercices, 319 h d'exercices, ≈ 463 h au total.** La frise suit l'ordre 2026 ci-dessus ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
+**1396 exercices, 337 h d'exercices, ≈ 486 h au total.** La frise suit l'ordre 2026 ci-dessus ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
 
 ### Partie 0 · Prérequis
 
@@ -632,9 +659,9 @@ Corrigés à lire : 13.4.
 
 </details>
 
-<details><summary><b>ch. 14</b> Ensembles (rapide) : 29 ex., 5,4 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
+<details><summary><b>ch. 14</b> Ensembles (rapide) : 31 ex., 6,2 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
 
-14.Q1–Q11, 14.R1–R3, 14.1, 14.5, 14.7–9, 14.11, 14.13, 14.15, 14.20, 14.26, 14.E1–E5
+14.Q1–Q11, 14.R1–R3, 14.1, 14.5, 14.7–9, 14.11, 14.13, 14.15, 14.20, 14.26, 14.29–30, 14.E1–E5
 
 Corrigés à lire : 14.4.
 
@@ -796,9 +823,9 @@ Corrigés à lire : B2.2, B2.4.
 
 </details>
 
-<details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (rapide) : 32 ex., 8,7 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
+<details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (rapide) : 33 ex., 9,4 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
 
-B3.Q1–Q7, B3.Q9–Q11, B3.R1–R3, B3.1–3, B3.5, B3.8–9, B3.12, B3.14–15, B3.17–20, B3.23, B3.E1–E5
+B3.Q1–Q7, B3.Q9–Q11, B3.R1–R3, B3.1–3, B3.5, B3.8–9, B3.12, B3.14–15, B3.17–20, B3.23, B3.31, B3.E1–E5
 
 Corrigés à lire : B3.4, B3.7.
 
@@ -844,6 +871,26 @@ Corrigés à lire : B8.2–3.
 
 </details>
 
+<details><summary><b>ch. B9</b> Mesurer sans se mentir : statistiques de l'évaluation (rapide) : 28 ex., 6,3 h — bootstrap_ci et paired_bootstrap_diff · Quatre métriques · mcnemar_test et permutation_test · La fonction compare_models qui conclut trop…</summary>
+
+B9.Q1–Q5, B9.Q7–Q8, B9.R1–R3, B9.1, B9.3, B9.5, B9.7–9, B9.13–14, B9.16, B9.18, B9.20, B9.22–24, B9.E1–E4
+
+Corrigés à lire : B9.2.
+
+</details>
+
+<details><summary><b>ch. B10</b> SQL et la donnée avant le modèle (rapide) : 22 ex., 4,0 h — Jointures sur la boutique · le dernier événement par client · point_in_time_features · Les classiques d'entretien</summary>
+
+B10.Q1–Q5, B10.R1–R3, B10.1, B10.4, B10.6–9, B10.11, B10.13, B10.15–16, B10.19, B10.E1–E3
+
+</details>
+
+<details><summary><b>ch. B11</b> Évaluer et servir un LLM (rapide) : 27 ex., 6,0 h — Quatre métriques contre des notes humaines · Le harnais d'évaluation qui flatte le… · Cinq formulations d'un QCM · Un jeu de tests adverses versionné</summary>
+
+B11.Q1–Q4, B11.R1–R3, B11.1–2, B11.4–7, B11.9–13, B11.15–17, B11.19–21, B11.E1–E3
+
+</details>
+
 ### Partie PF · Projet final
 
 <details><summary><b>PF</b> Projet final : un projet de bout en bout sur ton propre dataset (rapide) : 13 ex., 41 h — ton dataset · baselines · test scellé · ablations · soutenance</summary>
@@ -860,7 +907,7 @@ Pour comprendre en profondeur : calculs à la main, démonstrations, estimations
 
 ![Parcours orienté maths : une case par chapitre, proportionnelle à son temps, dans l'ordre historique](figures/frise_maths.svg)
 
-**819 exercices, 305 h d'exercices, ≈ 442 h au total.** La frise suit l'ordre historique ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
+**852 exercices, 315 h d'exercices, ≈ 456 h au total.** La frise suit l'ordre historique ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
 
 ### Partie 0 · Prérequis
 
@@ -1186,6 +1233,24 @@ B8.Q6, B8.1–8, B8.11, B8.18–19, B8.25
 
 </details>
 
+<details><summary><b>ch. B9</b> Mesurer sans se mentir : statistiques de l'évaluation (maths) : 13 ex., 4,6 h — Bootstrap apparié à la main · Le meilleur de m modèles identiques · bootstrap_ci et paired_bootstrap_diff · mcnemar_test et permutation_test</summary>
+
+B9.Q2, B9.Q6, B9.1–7, B9.10, B9.13, B9.16, B9.20
+
+</details>
+
+<details><summary><b>ch. B10</b> SQL et la donnée avant le modèle (maths) : 9 ex., 2,2 h — Exécuter une requête à la main · Combien de lignes ? INNER · Fenêtres à la main · point_in_time_features</summary>
+
+B10.1–5, B10.9, B10.15–17
+
+</details>
+
+<details><summary><b>ch. B11</b> Évaluer et servir un LLM (maths) : 11 ex., 3,0 h — Servir à la main · ngram_overlap, puis l'audit de contamination d'un… · Cinq formulations d'un QCM · Lire le tableau de bord de…</summary>
+
+B11.1–5, B11.9, B11.11, B11.14–15, B11.19, B11.21
+
+</details>
+
 ### Partie PF · Projet final
 
 <details><summary><b>PF</b> Projet final : un projet de bout en bout sur ton propre dataset (maths) : 13 ex., 41 h — ton dataset · baselines · test scellé · ablations · soutenance</summary>
@@ -1202,7 +1267,7 @@ Pour devenir solide en implémentation : from scratch, bibliothèques, chasses a
 
 ![Parcours orienté code : une case par chapitre, proportionnelle à son temps, dans l'ordre historique](figures/frise_code.svg)
 
-**898 exercices, 444 h d'exercices, ≈ 599 h au total.** La frise suit l'ordre historique ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
+**954 exercices, 467 h d'exercices, ≈ 627 h au total.** La frise suit l'ordre historique ; les chapitres ci-dessous sont rangés par partie (clique sur une ligne pour voir ses ID).
 
 ### Partie 0 · Prérequis
 
@@ -1362,9 +1427,11 @@ Corrigés à lire : 13.1, 13.3–8.
 
 </details>
 
-<details><summary><b>ch. 14</b> Ensembles (code) : 22 ex., 12 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
+<details><summary><b>ch. 14</b> Ensembles (code) : 28 ex., 15 h — bagging et forêt aléatoire · AdaBoost · gradient boosting · stacking</summary>
 
-14.R1–R3, 14.10–28
+14.R1–R3, 14.10–33
+
+14.34 (facultatif)
 
 Corrigés à lire : 14.1, 14.3, 14.5–7.
 
@@ -1542,17 +1609,17 @@ Corrigés à lire : B1.3, B1.5, B1.10.
 
 </details>
 
-<details><summary><b>ch. B2</b> Tokenisation et embeddings (code) : 19 ex., 9,8 h — Unicode · BPE from scratch · embeddings · recherche sémantique</summary>
+<details><summary><b>ch. B2</b> Tokenisation et embeddings (code) : 23 ex., 12 h — Unicode · BPE from scratch · embeddings · recherche sémantique</summary>
 
-B2.13–31
+B2.13–35
 
 Corrigés à lire : B2.2–4, B2.6–7.
 
 </details>
 
-<details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (code) : 19 ex., 13 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
+<details><summary><b>ch. B3</b> Attention et Transformers : un mini-GPT from scratch (code) : 20 ex., 14 h — attention multi-têtes · masque causal · mini-GPT · KV cache</summary>
 
-B3.12–30
+B3.12–31
 
 Corrigés à lire : B3.2–4, B3.6–7.
 
@@ -1595,6 +1662,26 @@ Corrigés à lire : B7.1–4.
 B8.12–28
 
 Corrigés à lire : B8.1–2, B8.4–7.
+
+</details>
+
+<details><summary><b>ch. B9</b> Mesurer sans se mentir : statistiques de l'évaluation (code) : 16 ex., 7,2 h — bootstrap_ci et paired_bootstrap_diff · Quatre métriques · mcnemar_test et permutation_test · prouve que ton modèle bat la…</summary>
+
+B9.11–26
+
+Corrigés à lire : B9.2–5.
+
+</details>
+
+<details><summary><b>ch. B10</b> SQL et la donnée avant le modèle (code) : 14 ex., 4,6 h — query_df et table_profile · Jointures sur la boutique · point_in_time_features · la table d'entraînement d'un modèle de…</summary>
+
+B10.8–21
+
+</details>
+
+<details><summary><b>ch. B11</b> Évaluer et servir un LLM (code) : 15 ex., 5,2 h — exact_match, token_f1 et judge_agreement · Quatre métriques contre des notes humaines · Le harnais d'évaluation qui flatte le… · la fiche d'évaluation d'un petit RAG</summary>
+
+B11.8–22
 
 </details>
 
