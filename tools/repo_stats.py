@@ -125,7 +125,7 @@ def render(stats: dict, tests: dict | None, today: dt.date | None = None) -> str
         "| | |",
         "|---|---|",
         f"| **Exercices** | **{fmt(e['total'])}** : {fmt(e['in_chapters'])} dans les {e['chapters']} chapitres "
-        f"(0A, 0B, 1 à 29, B1 à B8), {fmt(e['in_checkpoints'])} dans les {e['checkpoints']} examens blancs, "
+        f"(0A, 0B, 1 à 29, B1 à B11), {fmt(e['in_checkpoints'])} dans les {e['checkpoints']} examens blancs, "
         f"{fmt(e['in_final_project'])} étapes du projet final |",
         f"| **Par type** | {types} |",
         f"| **Vérifications automatiques** | {fmt(stats['answers'])} réponses vérifiées par `wb.check` (empreinte, "

@@ -35,12 +35,12 @@ STUBS = ROOT / "templates" / "mylearn_stubs"
 ORDER = ["0A", "0B", "1", "2", "3", "4", "5", "6", "CP1", "7", "8", "9", "10", "11", "CP2",
          "12", "13", "14", "15", "CP3", "16", "17", "18", "19", "20", "CP4",
          "21", "22", "23", "24", "CP5", "25", "26", "27", "28", "29", "CP6",
-         "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "PF"]
+         "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "PF"]
 # The recommended study order (AMÉLIORATIONS §2.10): identical to ORDER up to CP5, then data and transfer learning,
 # production while MP5 is fresh, the text track (B2 → B3 → B4), the generative track (25 → 27 → B5), the RL track
 # (26 → B8), ch. 28 (B6 only needs its part A, the hooks) and B6. ORDER stays the key of the ids and of the rule
 # « a prerequisite comes earlier »; ``validate`` checks that every requirement also comes earlier in ORDER_2026.
-ORDER_2026 = ORDER[:ORDER.index("CP5") + 1] + ["29", "B1", "B7", "B2", "B3", "B4", "25", "27", "B5", "26", "B8",
+ORDER_2026 = ORDER[:ORDER.index("CP5") + 1] + ["29", "B10", "B9", "B1", "B7", "B2", "B3", "B4", "B11", "25", "27", "B5", "26", "B8",
                                                "28", "B6", "CP6", "PF"]
 ORDER_2026_NOTES = {"28": "B6 n'en demande que la partie A, les hooks (≈ 2 h) ; l'atelier facultatif (parties B à D) "
                           "se fait quand tu veux"}
@@ -48,7 +48,7 @@ PARTS = {"0": ["0A", "0B"], "I": ["1", "2", "3", "4", "5", "6", "CP1"],
          "II": ["7", "8", "9", "10", "11", "CP2"], "III": ["12", "13", "14", "15", "CP3"],
          "IV": ["16", "17", "18", "19", "20", "CP4"], "V": ["21", "22", "23", "24", "CP5"],
          "VI": ["25", "26", "27", "28", "29", "CP6"],
-         "VII": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"], "PF": ["PF"]}
+         "VII": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11"], "PF": ["PF"]}
 PART_TITLES = {"0": "Prérequis", "I": "Fondations", "II": "Concepts", "III": "ML classique",
                "IV": "Réseaux", "V": "Architectures", "VI": "Génératif et RL",
                "VII": "Bonus", "PF": "Projet final"}
