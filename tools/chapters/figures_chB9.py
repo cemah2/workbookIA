@@ -69,11 +69,11 @@ def _clean(ax) -> None:
 # --- carte.png -------------------------------------------------------------------------------------------------------
 def figure_map() -> None:
     steps = [
-        ("la mesure", "209.1", "un score sur n exemples :\nune variable aléatoire"),
-        ("son incertitude", "209.1 · 209.2", "erreur standard, intervalle\npar bootstrap"),
-        ("la comparaison", "209.2 · 209.3", "bootstrap apparié, McNemar,\npermutation, t corrigé"),
-        ("la décision", "209.4 · 209.5", "puissance, taille du test,\nA/B test sans regarder trop tôt"),
-        ("la phrase du rapport", "209.7", "estimation, intervalle, test,\ngraines, protocole"),
+        ("la mesure", "209.1", "un score sur\nn exemples : une\nvariable aléatoire"),
+        ("l'incertitude", "209.1 · 209.2", "erreur standard,\nintervalle\npar bootstrap"),
+        ("la comparaison", "209.2 · 209.3", "bootstrap apparié,\nMcNemar, permutation,\nt corrigé"),
+        ("la décision", "209.4 · 209.5", "puissance, taille\ndu test, A/B test\nsans regarder trop tôt"),
+        ("le rapport", "209.7", "estimation, intervalle,\ntest, graines,\nprotocole"),
     ]
     fig, ax = plt.subplots(figsize=(10.6, 4.2))
     ax.set_xlim(0, 5)
@@ -90,7 +90,7 @@ def figure_map() -> None:
                                     ec=color, lw=1.4))
         ax.text(k + 0.5, y0 + 0.255, tag, ha="center", va="center", fontsize=10, fontweight="bold", color=color)
         ax.text(k + 0.5, y0 + 0.205, where, ha="center", va="center", fontsize=7.5, color=MUTED)
-        ax.text(k + 0.5, y0 + 0.09, text, ha="center", va="center", fontsize=8.4, color=INK)
+        ax.text(k + 0.5, y0 + 0.085, text, ha="center", va="center", fontsize=8, color=INK, linespacing=1.15)
         if k < len(steps) - 1:
             ax.annotate("", xy=(k + 1.06, y0 + 0.15), xytext=(k + 0.94, y0 + 0.15),
                         arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.1))
@@ -138,6 +138,7 @@ def _draw_interval(axes, t: int) -> None:
     rng = np.random.default_rng(7)
     jitter = rng.uniform(-0.32, 0.32, size=N_BOOT)
     ax.set_xlim(0.5, 1.0)
+    ax.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0], ["0,5", "0,6", "0,7", "0,8", "0,9", "1"])
     ax.set_ylim(-1, 1)
     ax.axvline(P_TRUE, color=MUTED, lw=1.2, ls="--")
     ax.text(P_TRUE, 0.9, "vraie accuracy 0,75", ha="center", fontsize=8.5, color=MUTED)
@@ -171,7 +172,7 @@ def _draw_interval(axes, t: int) -> None:
 
 
 def anim_interval() -> None:
-    anim.gif(OUT / "anim_intervalle.gif", _draw_interval, frames=len(SIZES), fps=1.5, hold_last=3.0,
+    anim.gif(OUT / "anim_intervalle.gif", _draw_interval, frames=len(SIZES), fps=2, hold_last=2.5,
              size=(720, 330), setup=_setup_interval)
 
 
@@ -204,8 +205,8 @@ def _draw_twenty(ax, t: int) -> None:
     ax.set_xlim(-0.8, N_MODELS - 0.2)
     ax.set_ylim(0.5, 0.72)
     ax.axhline(TRUTH20, color=MUTED, lw=1.2, ls="--")
-    ax.text(N_MODELS - 0.3, TRUTH20 - 0.012, f"valeur vraie commune ≈ {fr(TRUTH20, 3)}", ha="right", fontsize=8.5,
-            color=MUTED)
+    ax.text(N_MODELS - 0.3, 0.712, f"- - - valeur vraie commune ≈ {fr(TRUTH20, 3)}", ha="right", va="top",
+            fontsize=8.5, color=MUTED)
     leader = int(np.argmax(VAL20[:shown]))
     for k in range(shown):
         color = C[1] if k == leader else C[0]
@@ -213,10 +214,10 @@ def _draw_twenty(ax, t: int) -> None:
         ax.bar(k, VAL20[k] - 0.5, bottom=0.5, color=color, alpha=alpha, width=0.75)
     if reveal:
         ax.bar(WINNER + 0.0, NEW20[WINNER] - 0.5, bottom=0.5, color="none", ec=INK, lw=1.8, width=0.75, hatch="//")
-        ax.annotate(f"le gagnant, sur 20 000 exemples neufs : {fr(NEW20[WINNER], 3)}",
-                    xy=(WINNER, NEW20[WINNER]), xytext=(WINNER + (2.5 if WINNER < 10 else -9.5), 0.705),
+        ax.annotate(f"revu sur 20 000 exemples neufs (hachures) : {fr(NEW20[WINNER], 3)}",
+                    xy=(WINNER, NEW20[WINNER] - 0.01), xytext=(-0.5, 0.672),
                     fontsize=9, color=INK, arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.9))
-    ax.text(-0.5, 0.708, f"meilleur en validation : modèle {leader + 1}, {fr(VAL20[leader], 3)}", fontsize=9.5,
+    ax.text(-0.5, 0.712, f"meilleur en validation : modèle {leader + 1}, {fr(VAL20[leader], 3)}", fontsize=9.5,
             color=C[1], family="monospace", va="top")
     ax.set_xticks(range(N_MODELS), [str(k + 1) for k in range(N_MODELS)], fontsize=7.5)
     ax.set_yticks([0.5, 0.55, 0.6, 0.65, 0.7], ["0,50", "0,55", "0,60", "0,65", "0,70"])
@@ -227,7 +228,7 @@ def _draw_twenty(ax, t: int) -> None:
 
 
 def anim_twenty() -> None:
-    anim.gif(OUT / "anim_vingt_modeles.gif", _draw_twenty, frames=N_MODELS + 2, fps=3, hold_last=3.5,
+    anim.gif(OUT / "anim_vingt_modeles.gif", _draw_twenty, frames=N_MODELS + 2, fps=4, hold_last=3.0,
              size=(720, 340))
 
 
@@ -326,23 +327,27 @@ def figure_peeking() -> None:
 # --- anki_*.png ------------------------------------------------------------------------------------------------------
 def anki_intervals() -> None:
     """Two overlapping intervals (an invented F1) and the paired difference, without its verdict."""
-    fig, ax = plt.subplots(figsize=(6.0, 2.6))
-    rows = [("modèle A", 0.812, 0.793, 0.830, C[0]), ("modèle B", 0.798, 0.779, 0.817, C[0]),
-            ("A − B (apparié)", 0.014, 0.004, 0.024, C[1])]
-    for k, (name, est, low, high, color) in enumerate(rows):
-        y = 2 - k
-        offset = 0.0 if k < 2 else 0.8
-        ax.plot([low + offset, high + offset], [y, y], color=color, lw=3)
-        ax.plot([est + offset], [y], "o", color=INK, ms=5)
-        ax.text(0.765, y, name, ha="right", va="center", fontsize=9)
-    ax.axvline(0.8, color=MUTED, lw=0.9, ls=":")
-    ax.text(0.8, -0.65, "0 pour la différence", fontsize=7.5, color=MUTED, ha="center")
-    ax.set_xlim(0.69, 0.85)
-    ax.set_ylim(-0.8, 2.6)
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 2.3), gridspec_kw={"width_ratios": [1.3, 1], "wspace": 0.35})
+    for k, (name, est, low, high) in enumerate((("modèle A", 0.812, 0.793, 0.830), ("modèle B", 0.798, 0.779, 0.817))):
+        ax.plot([low, high], [1 - k, 1 - k], color=C[0], lw=3)
+        ax.plot([est], [1 - k], "o", color=INK, ms=5)
+        ax.text(0.772, 1 - k, name, ha="right", va="center", fontsize=9)
+    ax.set_xlim(0.745, 0.84)
+    ax.set_ylim(-0.6, 1.6)
+    ax.set_xticks([0.78, 0.80, 0.82, 0.84], ["0,78", "0,80", "0,82", "0,84"])
     ax.set_yticks([])
-    ax.set_xticks([0.78, 0.8, 0.82, 0.84], ["F1 0,78", "0,80 · Δ 0", "0,82 · Δ +0,02", "0,84"], fontsize=7.5)
-    _clean(ax)
-    ax.spines["left"].set_visible(False)
+    ax.set_title("F1 de chaque modèle (IC 95 %)", fontsize=9.5)
+    bx.plot([0.004, 0.024], [0, 0], color=C[1], lw=3)
+    bx.plot([0.014], [0], "o", color=INK, ms=5)
+    bx.axvline(0, color=MUTED, lw=1, ls=":")
+    bx.set_xlim(-0.02, 0.03)
+    bx.set_ylim(-0.6, 0.6)
+    bx.set_xticks([-0.02, 0, 0.02], ["−0,02", "0", "+0,02"])
+    bx.set_yticks([])
+    bx.set_title("A − B, bootstrap apparié", fontsize=9.5)
+    for a in (ax, bx):
+        _clean(a)
+        a.spines["left"].set_visible(False)
     fig.savefig(OUT / "anki_intervalles.png", dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

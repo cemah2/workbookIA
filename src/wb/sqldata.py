@@ -252,9 +252,10 @@ def _shop_rows() -> dict[str, list[tuple]]:
     for r in orders:
         out_orders.append((next_id,) + r)
         next_id += 1
-        if rng.random() < 0.02:
-            out_orders.append((next_id,) + r)
-            next_id += 1
+        if rng.random() < 0.02:                                         # a double (or triple) submission
+            for _ in range(2 if rng.random() < 0.25 else 1):
+                out_orders.append((next_id,) + r)
+                next_id += 1
     events = sorted(events, key=lambda r: (r[1], r[0]))
     out_events, next_id = [], 1
     for r in events:
@@ -363,3 +364,103 @@ def churn_labels(conn: sqlite3.Connection, as_of: str, horizon_days: int = 60, a
     """
     params = {"as_of": as_of, "start": add_days(as_of, -active_days), "end": add_days(as_of, horizon_days)}
     return pd.read_sql_query(sql, conn, params=params, index_col="customer_id")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Helpers of the verification cells of the notebook (chapter B10)
+# ---------------------------------------------------------------------------------------------------------------------
+def result_of(conn: sqlite3.Connection, ex_id: str, name: str, query):
+    """The result of the learner's query ``name`` (a DataFrame), or None after one line: ⏳ while the variable is
+    still ``...`` (or empty), ❌ when SQLite refuses the query (its message, first line)."""
+    import pandas as pd
+
+    from wb.nbtools import said
+
+    if not isinstance(query, str) or not query.strip():
+        said(ex_id, "pending", f"⏳ Ex {ex_id} : {name} n'est pas encore écrite.")
+        return None
+    try:
+        return pd.read_sql_query(query, conn)
+    except Exception as exc:  # noqa: BLE001 - any error of the learner's SQL becomes one line
+        message = str(exc).strip().splitlines()[0] if str(exc).strip() else type(exc).__name__
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {name} ne s'exécute pas : {type(exc).__name__} : {message}")
+        return None
+
+
+def pick(ex_id: str, frame, column: str, where: dict | None = None, name: str = "ta requête"):
+    """One value of a result: the column ``column`` of the single row whose columns equal ``where`` (or of the only
+    row when ``where`` is None). None after a ❌ line that says what is missing (a column, the row, several rows)."""
+    from wb.nbtools import said
+
+    if frame is None:
+        return None
+    needed = [column] + list((where or {}).keys())
+    missing = [c for c in needed if c not in frame.columns]
+    if missing:
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {name} n'a pas la colonne {missing[0]!r} (colonnes : "
+                             f"{list(frame.columns)}) : nomme-la avec AS.")
+        return None
+    rows = frame
+    for key, value in (where or {}).items():
+        rows = rows[rows[key] == value]
+    if len(rows) != 1:
+        what = ", ".join(f"{k} = {v!r}" for k, v in (where or {}).items()) or "une seule ligne"
+        said(ex_id, "wrong", f"❌ Ex {ex_id} : {name} devrait avoir une ligne {what} ; elle en a {len(rows)}.")
+        return None
+    value = rows[column].iloc[0]
+    return value.item() if hasattr(value, "item") else value
+
+
+def query_tests(ex_id: str, queries: dict, impl: str = "learner", **kwargs) -> None:
+    """Run the tests of the queries of exercise ``ex_id`` (``tests/test_chb10_queries.py``, group
+    ``test_b10_<n>_queries``): the queries are written to a temporary JSON file whose path is passed in the
+    environment variable ``WB_B10_QUERIES``. A query still ``...`` is reported ⏳ by its test."""
+    import json
+    import tempfile
+
+    from wb.nbtools import run_pytest_group
+
+    from wb.nbtools import said
+
+    number = ex_id.split(".", 1)[1]
+    data = {name: (q if isinstance(q, str) and q.strip() else None) for name, q in queries.items()}
+    if impl == "learner" and not any(data.values()):
+        said(ex_id, "pending", f"⏳ Ex {ex_id} : les tests attendent tes requêtes ({', '.join(data)}).")
+        return None
+    with tempfile.TemporaryDirectory(prefix="wb_b10_") as tmp:
+        path = Path(tmp) / "queries.json"
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        run_pytest_group("tests/test_chb10_queries.py", f"test_b10_{number}_queries", impl,
+                         env={"WB_B10_QUERIES": str(path)}, **kwargs)
+    return None
+
+
+def shuffle_future(conn: sqlite3.Connection, as_of: str, seed: int = 0) -> sqlite3.Connection:
+    """A copy of ``conn`` in which every order and event dated ``as_of`` or later is given to another customer (the
+    customers of those rows are shuffled), one in three of them is removed, and each customer gets a paid order and a
+    ticket at ``as_of`` 00:00:00. The past is untouched: a feature that reads only the past does not move; the labels,
+    which read the future, do."""
+    copy = sqlite3.connect(":memory:")
+    conn.backup(copy)
+    rng = np.random.default_rng(seed)
+    for table, date_col, key in (("orders", "ordered_at", "order_id"), ("events", "event_at", "event_id")):
+        rows = copy.execute(f"SELECT {key}, customer_id FROM {table} WHERE {date_col} >= ?", (as_of,)).fetchall()
+        if not rows:
+            continue
+        ids = [r[0] for r in rows]
+        shuffled = rng.permutation([r[1] for r in rows])
+        copy.executemany(f"UPDATE {table} SET customer_id = ? WHERE {key} = ?",
+                         [(int(c), int(i)) for c, i in zip(shuffled, ids)])
+        copy.executemany(f"DELETE FROM {table} WHERE {key} = ?", [(int(i),) for i in ids[::3]])
+    copy.execute("INSERT INTO orders (customer_id, product_id, ordered_at, quantity, unit_price, status) "
+                 "SELECT customer_id, 1, ? || ' 00:00:00', 1, 6.5, 'paid' FROM customers", (as_of,))
+    copy.execute("INSERT INTO events (customer_id, event_at, event_type) "
+                 "SELECT customer_id, ? || ' 00:00:00', 'ticket' FROM customers", (as_of,))
+    copy.commit()
+    return copy
+
+
+def plan(conn: sqlite3.Connection, query: str, params=()) -> list[str]:
+    """The lines of ``EXPLAIN QUERY PLAN`` for ``query`` (the ``detail`` column: « SCAN events », « SEARCH events
+    USING INDEX … »)."""
+    return [row[3] for row in conn.execute("EXPLAIN QUERY PLAN " + query, params).fetchall()]
