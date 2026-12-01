@@ -20,5 +20,6 @@ Une fiche par dataset fil rouge (BIBLE §9) : provenance, licence, taille, varia
 | Questions annotées sur Holmes et Verne (RAG, bonus B4) | `wb.rag.load_qa()`, `load_unanswerable()`, `load_control()` | versionné (`data/qa/`, ≈ 22 Ko) | [qa.md](qa.md) |
 | 20 Newsgroups (classification de textes, bonus B4) | `wb.datasets.load_20newsgroups()` | scikit-learn, téléchargé (≈ 15 Mo) | [newsgroups.md](newsgroups.md) |
 | Dataset piégé des fruits (audit du ch. 29) | `wb.datasets.make_trap_dataset()` | généré | [trap.md](trap.md) |
+| Base SQLite du bonus B10 (Penguins, California, Verne et Holmes en lignes, une boutique simulée) | `wb.sqldata.connect()` | versionné (`data/sql/workbook.sqlite`, 1,8 Mo), construit par `tools/build_datasets.py sql` | [sql_workbook.md](sql_workbook.md) |
 
 Les fichiers versionnés sont reconstruits depuis leurs sources officielles par `python tools/build_datasets.py` (téléchargés le 2026-09-29). Les téléchargements vont dans `data/downloads/` en local et dans `/content/wb_cache` sur Colab ; ils ne sont jamais versionnés.

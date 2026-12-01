@@ -899,3 +899,17 @@ Notations : $Q_\theta$ le réseau en ligne, $Q_{\bar\theta}$ le réseau cible ; 
 | DPO | marge $m = \beta\big[(\log\pi_\theta(y_w) - \log\pi_{\text{ref}}(y_w)) - (\log\pi_\theta(y_l) - \log\pi_{\text{ref}}(y_l))\big]$ ; $L_{\text{DPO}} = -\log\sigma(m)$ ($\ln 2$ au départ) | `-F.logsigmoid(margin).mean()` ; `dpo_loss` |
 | avantage de GRPO | $\hat A_i = \frac{r_i - \operatorname{moyenne}(r_1, \dots, r_G)}{\operatorname{écart\text{-}type}(r_1, \dots, r_G)}$ | |
 | espérance du max (surestimation) | $m$ actions de valeur 0, bruit $\mathcal N(0, 1)$ : $\mathbb{E}[\max] \approx 0{,}56$ ($m = 2$), 1,03 (4), 1,54 (10) | |
+
+### B10 · SQL et la donnée avant le modèle
+
+Notations : $n_A(k)$ le nombre de lignes de la table $A$ de clé $k$ ; $t$ la date de référence (`as_of`), $w$ la fenêtre des features, $h$ l'horizon du label ; $N$ un nombre de lignes, $f$ le nombre de clés par page d'un index.
+
+| Notion | Formule | En code |
+|---|---|---|
+| ordre logique d'une requête | `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT` | |
+| lignes d'une jointure interne | $\sum_k n_A(k)\,n_B(k)$ | `SELECT COUNT(*) FROM a JOIN b ON b.k = a.k` |
+| lignes d'une jointure à gauche | $\sum_k n_A(k)\,\max\big(n_B(k), 1\big)$ | `LEFT JOIN` ; anti-jointure : `… WHERE b.k IS NULL` |
+| moyenne et NULL | $\operatorname{AVG}(x) = \frac{\sum x_i}{\#\{x_i \text{ non NULL}\}}$ | `AVG(x)` ; `AVG(COALESCE(x, 0))` si un manquant vaut 0 |
+| fenêtres d'une table datée | features sur $[t - w,\ t)$, label sur $[t,\ t + h)$ | `ordered_at >= :start AND ordered_at < :as_of` ; `sqldata.churn_labels` ; `point_in_time_features` |
+| rétention par cohorte | $\frac{\#\{\text{clients de la cohorte } c \text{ actifs au mois } k\}}{\#\{\text{clients de la cohorte } c\}}$, mois $= 12 \times \text{année} + \text{mois}$ | `strftime('%Y', d) * 12 + strftime('%m', d)` |
+| profondeur d'un index B-tree | $\lceil \log_f N \rceil$ pages | `EXPLAIN QUERY PLAN …` : `SCAN` ou `SEARCH … USING INDEX` |

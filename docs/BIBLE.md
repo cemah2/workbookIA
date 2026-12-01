@@ -160,6 +160,8 @@ Les chapitres 23 et 24 du livre (Keras) deviennent « PyTorch en pratique ». Le
 | | B6 | Explicabilité, équité, éthique (SHAP, Grad-CAM, biais) | — | Penguins, California, CIFAR | — | |
 | | B7 | Du notebook à la production (scripts, config, suivi d'expériences, API, reproductibilité) | — | projet de la partie V | — | |
 | | B8 | RL moderne (DQN, policy gradient, PPO, idée du RLHF) | — | CartPole | — | |
+| | B9 | Mesurer sans se mentir : statistiques de l'évaluation (variance d'une métrique, bootstrap apparié, McNemar, permutation, t corrigé, puissance, A/B test, pièges, rapport) | — | California (classée et régression), Penguins, synth | `eval_stats` (bootstrap_ci, paired_bootstrap_diff, mcnemar_test, permutation_test, sample_size_for_gap) | `scipy.stats.bootstrap` (BCa), tests séquentiels et CUPED en A/B test ; barres d'erreur exigées par les conférences |
+| | B10 | SQL et la donnée avant le modèle (relationnel, jointures, fenêtres, pandas ↔ SQL, features à une date sans fuite) | — | Penguins, California, Verne/Holmes en lignes, boutique simulée (`data/sql/workbook.sqlite`) | `sqltools` (query_df, table_profile, point_in_time_features) | SQLite 3.25 (fenêtres) et 3.39 (`RIGHT`/`FULL JOIN`) ; DuckDB, Polars ; feature stores (jointure point-in-time) |
 | **Fin** | PF | Projet final | — | dataset choisi par l'apprenant | — | |
 
 Un checkpoint (examen blanc, synthèse et mini-projet) clôt chacune des parties I à VI.

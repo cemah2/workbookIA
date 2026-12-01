@@ -178,6 +178,12 @@ def chapter_order() -> list[str]:
     return [cid for cid in syllabus.ORDER if not syllabus.is_cp(cid) and cid != "PF"]
 
 
+def _bonus_label(cid: str) -> str:
+    """« B3 » stays « B3 » (published decks keep their names); « B10 » becomes « B·10 », which Anki sorts after « B9 »
+    (the middle dot comes after the digits), so the bonus decks stay in study order."""
+    return f"B·{cid[1:]}" if cid.startswith("B") and len(cid) > 2 else cid
+
+
 def deck_of(folder: Path) -> str:
     """The sub-deck of a chapter: ``Deep Learning Workbook::Partie IV::Ch. 18 Rétropropagation``.
 
@@ -193,7 +199,7 @@ def deck_of(folder: Path) -> str:
     if syllabus.is_cp(cid):
         label = f"Checkpoint {cid[2:]} {title}"
     else:
-        label = f"Ch. {cid.zfill(2) if cid.isdigit() else cid} {title}"
+        label = f"Ch. {cid.zfill(2) if cid.isdigit() else _bonus_label(cid)} {title}"
     return f"{DECK}::Partie {syllabus.part_of(cid)}::{label}"
 
 

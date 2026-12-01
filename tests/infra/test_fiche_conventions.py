@@ -70,7 +70,7 @@ TARGET = re.compile(r"^> 🎯 \*\*Où tu vas t'en servir\*\*\s*$")
 UPDATE = re.compile(r"^> 🕰️ \*\*Mise à jour")
 DETAILS = re.compile(r"<details\b.*?</details>", re.S | re.I)
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
-EXERCISE_ID = re.compile(r"\b((?:\d+|0A|0B|B\d)\.(?:[QRE]?\d+))\b")
+EXERCISE_ID = re.compile(r"\b((?:\d+|0A|0B|B\d+)\.(?:[QRE]?\d+))\b")
 BOOK = re.compile(r"\ble livre\b|\bGlassner\b|\bp\. ?\d{2,4}\b", re.I)
 
 
@@ -363,9 +363,10 @@ def exercises(chapters):
 
 
 def test_every_sheet_is_published_and_converted(chapters):
-    """All 39 sheets are converted and published; those of a book chapter (1 to 29) end with their annexe « Si tu lis
-    Glassner », the marker of ``syllabus.converted`` (0A, 0B and the bonus chapters have no book chapter)."""
-    assert len(SHEETS) == 39, SHEETS
+    """All 42 sheets are converted and published (39, then the bonus chapters B9 to B11 of 2026-12); those of a book
+    chapter (1 to 29) end with their annexe « Si tu lis Glassner », the marker of ``syllabus.converted`` (0A, 0B and
+    the bonus chapters have no book chapter)."""
+    assert len(SHEETS) == 42, SHEETS
     for cid in SHEETS:
         assert syllabus.published(chapters[cid]), f"expected chapter {cid} to be published"
         has_book = bool((chapters[cid].get("book") or {}).get("chapter"))

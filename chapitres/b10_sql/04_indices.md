@@ -120,7 +120,7 @@ a) **B** : le modèle s'appuie sur le lendemain, que la production n'aura pas. P
 
 </details>
 
-### B10.R2 — Ch. 12 : la fuite par le prétraitement, ce qui s'apprend sur l'entraînement seul
+### B10.R2 — Ch. 12 : la fuite par le prétraitement : ce qui s'apprend sur l'entraînement seul
 
 <details><summary>Indice 1</summary>
 
@@ -138,7 +138,7 @@ a) **B** : les lignes de test ont servi à calculer la moyenne. Pour b), que fai
 
 </details>
 
-### B10.R3 — 0A : pandas, groupby, merge et valeurs manquantes
+### B10.R3 — Ch. 0A : pandas : groupby, merge et valeurs manquantes
 
 <details><summary>Indice 1</summary>
 

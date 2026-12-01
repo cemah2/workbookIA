@@ -1278,6 +1278,17 @@ Règle du workbook (BIBLE §5) : on garde le terme anglais quand c'est l'usage p
 | biais de longueur (d'un modèle de récompense) | length bias | un modèle de récompense qui préfère surtout les réponses (ou les trajectoires) les plus longues, parce que la longueur explique la plupart des préférences de ses données ; un agent qui l'optimise allonge ses réponses sans les améliorer | B8 |
 | revue de code | code review | relire une implémentation ligne à ligne (face à une référence, ou avant de la fusionner) et documenter chaque écart : ce qu'il change, dans quel cas, et la décision prise | B8 |
 | budget de pas (d'environnement) | environment step budget | le nombre maximal d'interactions qu'un entraînement de RL peut consommer, toutes copies et évaluations comprises : la mesure de son efficacité en échantillons | B8 |
+| clé primaire | primary key (PK) | colonne (ou groupe de colonnes) qui identifie chaque ligne d'une table : unique et stable | B10 |
+| clé étrangère | foreign key (FK) | colonne qui contient la clé primaire d'une autre table (`orders.customer_id`) : le chemin d'une jointure | B10 |
+| jointure à gauche, anti-jointure | left join, anti-join | toutes les lignes de gauche, complétées par `NULL` sans correspondant ; l'anti-jointure ne garde que celles sans correspondant (`LEFT JOIN … WHERE droite.cle IS NULL`) | B10 |
+| CTE | common table expression | sous-requête nommée par `WITH nom AS (…)`, qui n'existe que le temps de la requête | B10 |
+| fonction de fenêtre | window function | calcul sur un groupe de lignes (`OVER (PARTITION BY … ORDER BY …)`) qui garde toutes les lignes : `ROW_NUMBER`, `LAG`, cumul, moyenne glissante | B10 |
+| logique à trois valeurs | three-valued logic | en SQL, une condition est vraie, fausse ou inconnue (toute comparaison avec `NULL`) ; `WHERE` ne garde que le vrai | B10 |
+| requête paramétrée, injection SQL | parameterized query, SQL injection | une valeur passée à la base à part du texte (`?`, `:nom`) ; sinon un texte bien choisi s'exécute comme du SQL | B10 |
+| feature à une date (point-in-time) | point-in-time feature | feature calculée avec les seules lignes datées avant la date de référence, sur $[t - w, t)$ | B10 |
+| jointure qui regarde l'avenir | future-looking join, temporal leakage | jointure sans condition `< t` : elle compte des lignes postérieures à la date, que le label regarde | B10 |
+| index (de base de données), SCAN, SEARCH | index, table scan, index seek | copie triée d'une ou plusieurs colonnes (un B-tree) qui transforme la lecture de toute la table (`SCAN`) en une descente de quelques pages (`SEARCH`) | B10 |
+| cohorte, rétention | cohort, retention | les clients inscrits le même mois ; la part d'entre eux encore actifs $k$ mois plus tard | B10 |
 
 ## Termes des checkpoints et des mini-projets (parties I à VI)
 

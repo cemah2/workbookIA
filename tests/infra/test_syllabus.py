@@ -556,7 +556,7 @@ def test_each_step_of_the_order_2026_links_to_its_line_in_parcours(chapters):
 
 
 ORDER_LINE = re.compile(r"^\*\*Dans l'ordre 2026\*\* : (.+)$", re.M)
-CHAPTER_REF = re.compile(r"\bch\. ?(\d+)\b|\b(B\d|CP\d|PF)\b")
+CHAPTER_REF = re.compile(r"\bch\. ?(\d+)\b|\b(B\d+|CP\d|PF)\b")
 
 
 def test_order_2026_lines_of_the_fiches_agree_with_the_order(chapters):

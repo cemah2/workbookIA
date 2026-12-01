@@ -6,7 +6,8 @@
     python tools/build_datasets.py --list
 
 Documents the provenance of every versioned file (see data/cards/). Needs
-internet. The learner never has to run it: the files are already in git.
+internet (except ``sql``, built from the other files). The learner never has to run it: the files are
+already in git.
 """
 
 from __future__ import annotations
@@ -110,6 +111,14 @@ def build_adult() -> list[Path]:
     return [dest]
 
 
+def build_sql() -> list[Path]:
+    """The SQLite database of chapter B10 (data/sql/workbook.sqlite, < 2 Mo), from the versioned threads (Penguins,
+    California, the texts) and a simulated shop: no network, deterministic content (wb.sqldata.build)."""
+    from wb import sqldata
+
+    return [sqldata.build(root=ROOT)]
+
+
 BUILDERS = {
     "penguins": build_penguins,
     "holmes": build_holmes,
@@ -118,6 +127,7 @@ BUILDERS = {
     "california": build_california,
     "mnist": build_mnist,
     "adult": build_adult,
+    "sql": build_sql,
 }
 
 

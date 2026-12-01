@@ -85,14 +85,14 @@ b) Vrai ou faux : pour des données datées, l'entraînement vient avant la vali
 c) Quel outil de scikit-learn fait une validation croisée qui respecte le temps : (A) `KFold(shuffle=True)` ; (B) `StratifiedKFold` ; (C) `TimeSeriesSplit` ?
 d) Vrai ou faux : un même client peut apparaître dans l'instantané d'entraînement de mars et dans celui de test de novembre sans fuite, si chacune de ses features ne lit que le passé de sa propre date.
 
-### B10.R2 — Ch. 12 : la fuite par le prétraitement, ce qui s'apprend sur l'entraînement seul 🔁 ★ ⏱️ 5 min
+### B10.R2 — Ch. 12 : la fuite par le prétraitement : ce qui s'apprend sur l'entraînement seul 🔁 ★ ⏱️ 5 min
 *Fiche §210.6 · ch. 12 · parcours R*
 
 a) On standardise toutes les données avec leur moyenne et leur écart-type, **puis** on découpe en entraînement et test : (A) correct ; (B) une fuite : les lignes de test ont servi à calculer la moyenne.
 b) Vrai ou faux : dans un `Pipeline` passé à `cross_val_score`, le scaler est réappris sur la partie entraînement de chaque fold.
 c) Une imputation par la médiane apprend sa médiane sur : (A) l'entraînement seul ; (B) tout le dataset ; (C) le test seul.
 
-### B10.R3 — 0A : pandas, groupby, merge et valeurs manquantes 🔁 ★ ⏱️ 5 min
+### B10.R3 — Ch. 0A : pandas : groupby, merge et valeurs manquantes 🔁 ★ ⏱️ 5 min
 *Fiche §210.5 · 0A · parcours R*
 
 a) Vrai ou faux : `df.groupby("species")["body_mass_g"].mean()` ignore les `NaN`.

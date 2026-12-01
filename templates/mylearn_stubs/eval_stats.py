@@ -33,8 +33,9 @@ def bootstrap_ci(
 
     The examples are resampled with replacement: for each of the ``n_boot`` resamples, in
     order, draw ``index = rng.integers(0, n, size=n)`` with ``rng = np.random.default_rng(seed)``
-    (one call per resample) and compute ``metric_fn(y_true[index], y_pred[index])``. The
-    interval keeps the central ``1 - alpha`` of these values.
+    (one call per resample) and compute ``metric_fn(y_true[index], y_pred[index])``. Drawing
+    all the indices at once, ``rng.integers(0, n, size=(n_boot, n))``, gives the same indices,
+    row by row. The interval keeps the central ``1 - alpha`` of these values.
 
     Parameters
     ----------
@@ -215,7 +216,8 @@ def permutation_test(
 
     Under the null hypothesis, the two predictions of an example can be swapped. For each of
     the ``n_perm`` permutations, in order, draw ``swap = rng.random(n) < 0.5`` with
-    ``rng = np.random.default_rng(seed)`` (one call per permutation): where ``swap`` is True,
+    ``rng = np.random.default_rng(seed)`` (one call per permutation; ``rng.random((n_perm, n))``
+    gives the same draws, row by row): where ``swap`` is True,
     the example gives A's prediction to B and B's to A; compute
     ``d* = metric_fn(y_true, a*) - metric_fn(y_true, b*)``. Count the ``C`` permutations with
     ``|d*| >= |d| - 1e-12`` (at least as extreme; the ``1e-12`` absorbs rounding) and return

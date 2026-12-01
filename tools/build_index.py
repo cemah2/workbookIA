@@ -69,7 +69,7 @@ SECTION_KIND = {"Termes gardés en anglais": "fr", "Termes dits en français": "
 STATEMENT_PAGES = ("chapitres/*/02_exercices.md", "checkpoints/*/01_examen_sujet.md", "projets/*/README.md")
 STATEMENT_NOTEBOOKS = ("chapitres/*/03_notebook.ipynb", "checkpoints/*/02_examen_notebook.ipynb",
                        "projets/*/depart/*.ipynb")
-EXERCISE_HEADING = re.compile(r"^#{2,4} (?:Ex )?((?:\d+[AB]?|B\d|CP\d|MP\d|PF)\.[A-Z]?\d+)[a-z]?\b")
+EXERCISE_HEADING = re.compile(r"^#{2,4} (?:Ex )?((?:\d+[AB]?|B\d+|CP\d|MP\d|PF)\.[A-Z]?\d+)[a-z]?\b")
 # a teaches notion that only adds how it is practised is merged with the entry it names (« LoRA from scratch »)
 QUALIFIER = re.compile(r"\s+(?:from scratch|en pytorch|en numpy|en pratique|avec (?:pytorch|scikit-learn|numpy))$"
                        r"|\s*\((?:usage|aperçu|intuition|bases?)\)$", re.I)

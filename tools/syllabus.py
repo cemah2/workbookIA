@@ -366,7 +366,7 @@ def manifest(chapters: dict) -> dict:
 # ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
-RECALL_PREFIX = re.compile(r"^(Rappel\s+)?(Ch\. ?\d+|ch\. ?\d+|0A|0B|B\d)\s*[—:]")   # added at publication, never in the contract
+RECALL_PREFIX = re.compile(r"^(Rappel\s+)?(Ch\. ?\d+|ch\. ?\d+|0A|0B|B\d+)\s*[—:]")   # added at publication, never in the contract
 
 
 def answered_ids(path: Path = ROOT / "src" / "wb" / "answers.json") -> set[str]:
@@ -376,7 +376,7 @@ def answered_ids(path: Path = ROOT / "src" / "wb" / "answers.json") -> set[str]:
     data = json.loads(path.read_text(encoding="utf-8"))
     keys = data.get("answers", data).keys()
     return {m.group(1) for key in keys
-            if (m := re.match(r"^((?:\d+|0A|0B|CP\d|MP\d|B\d)\.(?:[QRE]?\d+))[a-z]?\d*$", key))}
+            if (m := re.match(r"^((?:\d+|0A|0B|CP\d|MP\d|B\d+)\.(?:[QRE]?\d+))[a-z]?\d*$", key))}
 
 
 _ANSWERED: set[str] | None = None
