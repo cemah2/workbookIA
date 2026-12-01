@@ -1,0 +1,1149 @@
+{
+ "id": "B9",
+ "dir": "b9_mesurer",
+ "title": "Mesurer sans se mentir : statistiques de l'évaluation",
+ "part": "VII",
+ "book": {
+  "volume": null,
+  "chapter": null,
+  "title_en": null,
+  "pages": null
+ },
+ "summary": "Un score sur un jeu de test n'est pas un nombre exact : il change avec la graine, le découpage et la taille du test. Tu mesures cette variance, tu construis des intervalles par bootstrap pour n'importe quelle métrique, un bootstrap apparié pour la différence entre deux modèles, et les tests qui les départagent (permutation, McNemar, t apparié sur des folds, corrigé parce que les folds ne sont pas indépendants). Tu calcules combien d'exemples il faut pour voir un écart donné, tu prépares un A/B test sans l'arrêter trop tôt, tu reconnais les façons involontaires de se mentir (choisir sur le test, garder le meilleur de vingt, fuite, p-hacking) et tu apprends à écrire le résultat : un tableau avec intervalles, graines et protocole.",
+ "objectives": [
+  "Estimer la variance d'une métrique et ses sources (graine, découpage, taille du test), et dire ce que vaut un écart de 0,5 point",
+  "Construire un intervalle de confiance par bootstrap pour une métrique quelconque, et un bootstrap apparié pour la différence entre deux modèles",
+  "Choisir et appliquer un test : permutation appariée, McNemar, t apparié corrigé sur des folds",
+  "Calculer combien d'exemples il faut pour voir un écart donné avec une puissance donnée, et dimensionner un A/B test",
+  "Reconnaître les pièges de l'évaluation (sélection sur le test, meilleur de m, fuite, sur-ajustement au benchmark, arrêt prématuré) et les corriger",
+  "Rapporter un résultat honnête : estimation, intervalle, test, graines, protocole, dans un tableau et une fiche modèle"
+ ],
+ "sections": [
+  {
+   "ref": "209.1",
+   "title": "Une métrique est une variable aléatoire : graines, découpages, taille du test, erreur standard"
+  },
+  {
+   "ref": "209.2",
+   "title": "Intervalles par bootstrap : une métrique quelconque, puis la différence appariée de deux modèles"
+  },
+  {
+   "ref": "209.3",
+   "title": "Tests : permutation, McNemar, t apparié sur des folds et pourquoi les folds ne sont pas indépendants"
+  },
+  {
+   "ref": "209.4",
+   "title": "Puissance : combien d'exemples pour voir un écart donné"
+  },
+  {
+   "ref": "209.5",
+   "title": "Le A/B test en ligne : hypothèse, taille, durée, arrêt prématuré, métrique de garde"
+  },
+  {
+   "ref": "209.6",
+   "title": "Les pièges : le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark, le p-hacking"
+  },
+  {
+   "ref": "209.7",
+   "title": "Rapporter un résultat : tableau avec intervalles, graines, protocole, fiche modèle"
+  }
+ ],
+ "concepts": [
+  "variance d'une métrique",
+  "erreur standard d'une proportion",
+  "graine, découpage, taille du test",
+  "intervalle de confiance par bootstrap (percentile)",
+  "bootstrap apparié",
+  "hypothèse nulle, p-valeur",
+  "test par permutation apparié",
+  "test de McNemar (exact, corrigé)",
+  "t apparié, degrés de liberté",
+  "dépendance des folds, correction de Nadeau et Bengio",
+  "erreurs de type I et II",
+  "puissance, taille d'échantillon",
+  "écart minimal détectable",
+  "A/B test, A/A test",
+  "arrêt prématuré (peeking)",
+  "métrique de garde",
+  "comparaisons multiples, correction de Bonferroni",
+  "biais du maximum (gagnant de la validation)",
+  "fuite",
+  "sur-ajustement au benchmark",
+  "p-hacking",
+  "protocole fixé d'avance",
+  "tableau de résultats, fiche modèle"
+ ],
+ "formulas": [
+  "$\\operatorname{SE}(\\hat p) = \\sqrt{\\hat p(1 - \\hat p)/n}$ ; intervalle approché $\\hat p \\pm 1{,}96\\,\\operatorname{SE}$",
+  "intervalle bootstrap percentile : $[q_{\\alpha/2}, q_{1 - \\alpha/2}]$ des $B$ valeurs $m(\\mathbf{y}^{*b}, \\hat{\\mathbf{y}}^{*b})$",
+  "McNemar : $\\chi^2 = \\frac{(|b - c| - 1)^2}{b + c}$ (1 degré de liberté) ; exact : $p = \\min\\big(1, 2\\,P(\\operatorname{Bin}(b + c, \\tfrac12) \\le \\min(b, c))\\big)$",
+  "t apparié : $t = \\frac{\\bar d}{s_d/\\sqrt{k}}$ ; corrigé (Nadeau et Bengio) : $t = \\frac{\\bar d}{\\sqrt{(\\frac1k + \\frac{n_{\\text{test}}}{n_{\\text{train}}})\\,s_d^2}}$",
+  "$n = \\frac{\\left(z_{1-\\alpha/2}\\sqrt{2\\bar p\\bar q} + z_{1-\\beta}\\sqrt{p_1q_1 + p_2q_2}\\right)^2}{(p_2 - p_1)^2}$ par groupe",
+  "Bonferroni : $P(\\text{au moins un faux positif}) = 1 - (1 - \\alpha)^m \\le m\\alpha$ ; seuil $\\alpha/m$"
+ ],
+ "examples": [
+  "California classée (prix au-dessus de la médiane) : variance d'une accuracy selon la graine, le découpage, la taille du test → Ex B9.11, B9.12",
+  "deux modèles de la partie III, quatre métriques et leurs intervalles → Ex B9.14, B9.15, B9.24",
+  "vingt gradient boostings qui ne diffèrent que par la graine → Ex B9.23 et l'animation « vingt modèles identiques »",
+  "un A/A test regardé chaque jour → Ex B9.22",
+  "un jeu synthétique où le modèle bat à peine la baseline → 🏆 B9.26"
+ ],
+ "figures": [
+  "L'intervalle bootstrap qui se resserre quand n grandit (animation) → Ex B9.12",
+  "Vingt modèles identiques, le meilleur a l'air bon (animation) → Ex B9.23",
+  "Graphique en forêt de deux modèles et de leur différence appariée → 📈 Ex B9.15",
+  "Courbe de puissance selon n et l'écart vrai → manipulation avant Ex B9.21"
+ ],
+ "papers": [
+  {
+   "title": "Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms",
+   "authors": "Dietterich",
+   "year": 1998,
+   "use": "📄 Ex B9.10 (Neural Computation 10 (7))"
+  },
+  {
+   "title": "Inference for the Generalization Error",
+   "authors": "Nadeau, Bengio",
+   "year": 2003,
+   "use": "✏️ B9.4, 🔬 B9.19 (Machine Learning 52)"
+  },
+  {
+   "title": "An Introduction to the Bootstrap",
+   "authors": "Efron, Tibshirani",
+   "year": 1993,
+   "use": "fiche 209.2"
+  },
+  {
+   "title": "Accounting for Variance in Machine Learning Benchmarks",
+   "authors": "Bouthillier et coll.",
+   "year": 2021,
+   "use": "fiche 209.1 et 209.6 (MLSys 2021)"
+  },
+  {
+   "title": "Trustworthy Online Controlled Experiments",
+   "authors": "Kohavi, Tang, Xu",
+   "year": 2020,
+   "use": "fiche 209.5 (livre, Cambridge University Press)"
+  }
+ ],
+ "teaches": [
+  "erreur standard d'une métrique",
+  "intervalle bootstrap d'une métrique",
+  "bootstrap apparié",
+  "test de McNemar",
+  "test par permutation apparié",
+  "t apparié corrigé",
+  "puissance et taille d'échantillon",
+  "A/B test",
+  "arrêt prématuré",
+  "comparaisons multiples et Bonferroni",
+  "biais de sélection du meilleur modèle",
+  "rapport de résultats avec intervalles"
+ ],
+ "requires": [
+  {
+   "notion": "moyenne, écart-type, erreur type, bootstrap (stats.bootstrap_ci), loi normale",
+   "from": "2"
+  },
+  {
+   "notion": "accuracy, F1, ROC-AUC, matrice de confusion (metrics.py)",
+   "from": "3"
+  },
+  {
+   "notion": "jeux d'entraînement, validation et test, validation croisée, test par permutation sur les désaccords, p-valeur",
+   "from": "8"
+  },
+  {
+   "notion": "régression (RMSE) sur California",
+   "from": "9"
+  },
+  {
+   "notion": "gradient boosting (HistGradientBoosting), forêt aléatoire",
+   "from": "14"
+  },
+  {
+   "notion": "Pipeline, cross_val_score, GridSearchCV, validation croisée imbriquée",
+   "from": "15"
+  },
+  {
+   "notion": "fiche modèle (mini-projet MP5)",
+   "from": "CP5"
+  },
+  {
+   "notion": "data card, doublons et fuite d'un vrai dataset",
+   "from": "29"
+  },
+  {
+   "notion": "loi de Student et loi du χ² comme outils (scipy.stats.t, scipy.stats.chi2), sans démonstration",
+   "from": "local"
+  },
+  {
+   "notion": "loi binomiale : P(Bin(n, 1/2) ≤ k) par comptage",
+   "from": "local"
+  }
+ ],
+ "updates": [
+  {
+   "topic": "intervalles et tests dans les bibliothèques",
+   "book": "—",
+   "today": "scipy.stats.bootstrap (BCa par défaut, paired=True), scipy.stats.permutation_test, scipy.stats.binomtest ; statsmodels (mcnemar, NormalIndPower) préinstallé sur Colab, absent de requirements.txt",
+   "keep": "oui",
+   "verify": "doc SciPy 1.16 ; googlecolab/backend-info (statsmodels 0.15.0)"
+  },
+  {
+   "topic": "rapporter la variance",
+   "book": "—",
+   "today": "plusieurs graines et intervalles exigés par les grilles de relecture (NeurIPS Paper Checklist : « Experiment statistical significance »)",
+   "keep": "oui",
+   "verify": "NeurIPS Paper Checklist 2025"
+  },
+  {
+   "topic": "A/B tests",
+   "book": "—",
+   "today": "tests séquentiels toujours valides (mSPRT, intervalles « always valid ») et réduction de variance CUPED dans les plateformes d'expérimentation",
+   "keep": "mention",
+   "verify": "Johari et coll. (2017) ; Deng et coll. (2013)"
+  },
+  {
+   "topic": "benchmarks et contamination",
+   "book": "—",
+   "today": "contamination des benchmarks par les données d'entraînement des LLM ; benchmarks renouvelés (LiveBench)",
+   "keep": "rappel du ch. 8",
+   "verify": "ch. 8, 🕰️ « tests et contamination »"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "B9.Q1",
+   "type": "🧠",
+   "title": "Une accuracy est une variable aléatoire : graine, découpage, taille du test",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.1"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q2",
+   "type": "🧠",
+   "title": "L'erreur standard d'une accuracy : ce que vaut un gain de 0,5 point",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.1"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q3",
+   "type": "🧠",
+   "title": "Le bootstrap d'une métrique : qu'est-ce qu'on rééchantillonne ?",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.2"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q4",
+   "type": "🧠",
+   "title": "Deux intervalles qui se chevauchent, une différence appariée qui exclut 0 : qui croire ?",
+   "stars": 2,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.2"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q5",
+   "type": "🧠",
+   "title": "McNemar et permutation : seuls les désaccords comptent ; bien lire une p-valeur",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q6",
+   "type": "🧠",
+   "title": "Le t apparié sur des folds : pourquoi les folds ne sont pas indépendants",
+   "stars": 2,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q7",
+   "type": "🧠",
+   "title": "A/B test : hypothèse, taille, durée, arrêt prématuré et métrique de garde",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.4",
+    "209.5"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.Q8",
+   "type": "🧠",
+   "title": "Le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark",
+   "stars": 1,
+   "minutes": 3,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.R1",
+   "type": "🔁",
+   "title": "Test par permutation sur les désaccords et p-valeur",
+   "stars": 1,
+   "minutes": 5,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "8"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.R2",
+   "type": "🔁",
+   "title": "Erreur type, bootstrap et couverture d'un intervalle",
+   "stars": 1,
+   "minutes": 5,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "2"
+   ],
+   "covers": [
+    "209.1",
+    "209.2"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.R3",
+   "type": "🔁",
+   "title": "Validation croisée imbriquée : pourquoi le score du gagnant est optimiste",
+   "stars": 1,
+   "minutes": 5,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "15"
+   ],
+   "covers": [
+    "209.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.1",
+   "type": "✏️",
+   "title": "Erreur standard d'une accuracy : un gain de 0,5 point sur 2 000 exemples",
+   "stars": 1,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "2"
+   ],
+   "covers": [
+    "209.1"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.2",
+   "type": "✏️",
+   "title": "Bootstrap apparié à la main : huit exemples, quatre rééchantillons",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "2"
+   ],
+   "covers": [
+    "209.2"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.3",
+   "type": "✏️",
+   "title": "McNemar à la main : la table des désaccords, la statistique corrigée et le test exact",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "8"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.4",
+   "type": "✏️",
+   "title": "t apparié sur dix folds, puis corrigé à la manière de Nadeau et Bengio",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "8"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.5",
+   "type": "✏️",
+   "title": "Puissance et taille : combien d'exemples pour voir 2 points, et combien de jours d'A/B test",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "B9.1"
+   ],
+   "covers": [
+    "209.4",
+    "209.5"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.6",
+   "type": "∂",
+   "title": "Le meilleur de m modèles identiques : le biais du maximum et la borne de Bonferroni",
+   "stars": 3,
+   "minutes": 30,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "B9.1"
+   ],
+   "covers": [
+    "209.6"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.7",
+   "type": "🧮",
+   "title": "Fermi : annoter un jeu de test qui départage deux modèles à un point près",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "B9.5"
+   ],
+   "covers": [
+    "209.4"
+   ],
+   "tracks": [
+    "rapide",
+    "maths"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.8",
+   "type": "🗣️",
+   "title": "« +0,5 point, on déploie ? » : répondre à une manager en cinq lignes",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.1",
+    "209.7"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.9",
+   "type": "⚖️",
+   "title": "Arrêter un A/B test dès que p < 0,05, publier la meilleure graine : où commence la tricherie ?",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.5",
+    "209.6"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.10",
+   "type": "📄",
+   "title": "Dietterich (1998) : « Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms »",
+   "stars": 3,
+   "minutes": 40,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [
+    "B9.3",
+    "B9.4"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "maths"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.11",
+   "type": "🔬",
+   "title": "D'où vient la variance d'une accuracy : graine, découpage, taille du test",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "8",
+    "14"
+   ],
+   "covers": [
+    "209.1"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.12",
+   "type": "🔮",
+   "title": "Prédire : quatre fois plus d'exemples de test, seize fois plus de rééchantillons, que devient l'intervalle ?",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "B9.11"
+   ],
+   "covers": [
+    "209.1",
+    "209.2"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.13",
+   "type": "🔨",
+   "title": "bootstrap_ci et paired_bootstrap_diff",
+   "stars": 2,
+   "minutes": 35,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B9.2",
+    "2"
+   ],
+   "covers": [
+    "209.2"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "pytest",
+   "mylearn": "eval_stats.py:bootstrap_ci, paired_bootstrap_diff"
+  },
+  {
+   "id": "B9.14",
+   "type": "📦",
+   "title": "Quatre métriques, quatre intervalles : accuracy, F1 et AUC sur California classée, RMSE sur California",
+   "stars": 2,
+   "minutes": 30,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "B9.13",
+    "3",
+    "15"
+   ],
+   "covers": [
+    "209.2"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.15",
+   "type": "📈",
+   "title": "Lire un graphique d'intervalles : chevauchement, différence appariée, conclusion",
+   "stars": 2,
+   "minutes": 15,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "B9.14"
+   ],
+   "covers": [
+    "209.2",
+    "209.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.16",
+   "type": "🔨",
+   "title": "mcnemar_test et permutation_test",
+   "stars": 2,
+   "minutes": 35,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B9.3",
+    "B9.13"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "pytest",
+   "mylearn": "eval_stats.py:mcnemar_test, permutation_test"
+  },
+  {
+   "id": "B9.17",
+   "type": "🔮",
+   "title": "Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ?",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B9.16"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.18",
+   "type": "🐛",
+   "title": "La fonction compare_models qui conclut trop vite : quatre erreurs à trouver",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "Penguins",
+   "file": "03",
+   "prereq": [
+    "B9.16"
+   ],
+   "covers": [
+    "209.2",
+    "209.3"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.19",
+   "type": "🔬",
+   "title": "Les folds ne sont pas indépendants : faux positifs du t apparié naïf et du t corrigé",
+   "stars": 3,
+   "minutes": 30,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B9.4"
+   ],
+   "covers": [
+    "209.3"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.20",
+   "type": "🔨",
+   "title": "sample_size_for_gap",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B9.5"
+   ],
+   "covers": [
+    "209.4"
+   ],
+   "tracks": [
+    "rapide",
+    "maths",
+    "code"
+   ],
+   "check": "pytest",
+   "mylearn": "eval_stats.py:sample_size_for_gap"
+  },
+  {
+   "id": "B9.21",
+   "type": "🔬",
+   "title": "La puissance par simulation : un test qui ne voit rien n'a rien prouvé",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B9.20"
+   ],
+   "covers": [
+    "209.4"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.22",
+   "type": "🔮",
+   "title": "Prédire : un A/A test regardé chaque jour et arrêté dès que p < 0,05, combien de faux gagnants ?",
+   "stars": 1,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B9.20"
+   ],
+   "covers": [
+    "209.5"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.23",
+   "type": "🔬",
+   "title": "Vingt modèles presque identiques : le gagnant de la validation, revu sur un test à part",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "B9.16",
+    "15"
+   ],
+   "covers": [
+    "209.6"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B9.24",
+   "type": "📦",
+   "title": "Rapporter un résultat : le tableau avec intervalles, les graines, le protocole, la fiche modèle",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "California",
+   "file": "03",
+   "prereq": [
+    "B9.13",
+    "B9.16"
+   ],
+   "covers": [
+    "209.7"
+   ],
+   "tracks": [
+    "rapide",
+    "code"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.25",
+   "type": "🛠️",
+   "title": "Tester du code statistique : un test de couverture reproductible qui attrape un mutant",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "—",
+   "file": "03",
+   "prereq": [
+    "B9.13"
+   ],
+   "covers": [
+    "209.2",
+    "209.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.26",
+   "type": "🏆",
+   "title": "Défi : prouve que ton modèle bat la baseline, ou dis honnêtement que tu ne peux pas",
+   "stars": 4,
+   "minutes": 90,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B9.13",
+    "B9.16",
+    "B9.24"
+   ],
+   "covers": [
+    "209.2",
+    "209.3",
+    "209.6",
+    "209.7"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.E1",
+   "type": "💼",
+   "title": "Ton nouveau modèle gagne 0,5 point d'accuracy : le mets-tu en production ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.1",
+    "209.2",
+    "209.7"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.E2",
+   "type": "💼",
+   "title": "Comment compares-tu deux modèles de façon rigoureuse ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.2",
+    "209.3"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.E3",
+   "type": "💼",
+   "title": "Comment dimensionnes-tu et mènes-tu un A/B test ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.4",
+    "209.5"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  },
+  {
+   "id": "B9.E4",
+   "type": "💼",
+   "title": "Tu as essayé vingt variantes et la meilleure gagne 2 points : que rapportes-tu ?",
+   "stars": 2,
+   "minutes": 10,
+   "gpu": false,
+   "thread": "—",
+   "file": "02",
+   "prereq": [],
+   "covers": [
+    "209.6",
+    "209.7"
+   ],
+   "tracks": [
+    "rapide"
+   ],
+   "check": "manual"
+  }
+ ],
+ "mylearn": [
+  {
+   "file": "eval_stats.py",
+   "purpose": "Statistiques de l'évaluation en NumPy et SciPy : intervalle bootstrap d'une métrique quelconque, bootstrap apparié de la différence entre deux modèles, test de McNemar, test par permutation apparié et taille d'échantillon pour voir un écart entre deux proportions. Réutilisé par le défi B9.26, le projet final (PF.8) et B11.",
+   "api": [
+    {
+     "kind": "function",
+     "signature": "def bootstrap_ci(metric_fn: Callable[[np.ndarray, np.ndarray], float], y_true: ArrayLike, y_pred: ArrayLike, n_boot: int = 1000, seed: int = 0, alpha: float = 0.05) -> tuple[float, float, float]",
+     "summary": "Percentile bootstrap interval of a metric over the test examples: resample the examples with replacement, recompute the metric, keep the central 1 - alpha of the values.",
+     "params": {
+      "metric_fn": "metric_fn(y_true, y_pred) -> float (accuracy_score, f1_score, roc_auc_score, a RMSE…)",
+      "y_true": "(n,) truth",
+      "y_pred": "(n,) or (n, k) predictions, labels or scores",
+      "n_boot": "number of resamples (≥ 1)",
+      "seed": "seed of np.random.default_rng",
+      "alpha": "1 - confidence level, in (0, 1)"
+     },
+     "returns": "(estimate on all the examples, low, high): the percentiles 100·alpha/2 and 100·(1 − alpha/2) of the bootstrap values (np.percentile, linear)",
+     "raises": "ValueError for lengths that differ, fewer than 2 examples, n_boot < 1, alpha outside (0, 1)",
+     "oracle": "transcription with the prescribed draws (rng.integers(0, n, size=n) for each resample, in order) and np.percentile; scipy.stats.bootstrap(method='percentile', paired=True) within Monte Carlo tolerance; coverage on simulated data",
+     "exercise": "B9.13"
+    },
+    {
+     "kind": "function",
+     "signature": "def paired_bootstrap_diff(metric_fn: Callable[[np.ndarray, np.ndarray], float], y_true: ArrayLike, pred_a: ArrayLike, pred_b: ArrayLike, n_boot: int = 1000, seed: int = 0, alpha: float = 0.05) -> tuple[float, float, float]",
+     "summary": "Paired bootstrap interval of metric(A) - metric(B): each resample keeps, for every drawn example, the predictions of both models.",
+     "params": {
+      "pred_a": "predictions of model A (yours)",
+      "pred_b": "predictions of model B (the baseline), same shape"
+     },
+     "returns": "(diff on all the examples, low, high)",
+     "raises": "ValueError as bootstrap_ci, and if pred_a and pred_b do not have the same shape",
+     "oracle": "transcription with the same draws; scipy.stats.bootstrap(paired=True) on the difference within Monte Carlo tolerance; identical predictions give (0, 0, 0)",
+     "exercise": "B9.13"
+    },
+    {
+     "kind": "function",
+     "signature": "def mcnemar_test(y_true: ArrayLike, pred_a: ArrayLike, pred_b: ArrayLike, exact: bool | None = None) -> tuple[int, int, float]",
+     "summary": "McNemar's test of two classifiers on the same examples, from their disagreements only.",
+     "params": {
+      "exact": "True: exact binomial test; False: chi-square with continuity correction; None: exact when b + c < 25"
+     },
+     "returns": "(b = A right and B wrong, c = A wrong and B right, two-sided p-value)",
+     "raises": "ValueError for lengths that differ or empty inputs",
+     "oracle": "statsmodels.stats.contingency_tables.mcnemar when installed, otherwise scipy.stats.binomtest and scipy.stats.chi2.sf",
+     "exercise": "B9.16"
+    },
+    {
+     "kind": "function",
+     "signature": "def permutation_test(metric_fn: Callable[[np.ndarray, np.ndarray], float], y_true: ArrayLike, pred_a: ArrayLike, pred_b: ArrayLike, n_perm: int = 1000, seed: int = 0) -> tuple[float, float]",
+     "summary": "Paired permutation test of metric(A) - metric(B): under H0 the two predictions of an example can be swapped; two-sided p-value (C + 1) / (n_perm + 1).",
+     "params": {
+      "n_perm": "number of random swaps (≥ 1)",
+      "seed": "seed of np.random.default_rng"
+     },
+     "returns": "(observed difference, p-value)",
+     "raises": "ValueError for lengths or shapes that differ, n_perm < 1",
+     "oracle": "transcription with the prescribed draws (rng.random(n) < 0.5 for each permutation); scipy.stats.permutation_test(permutation_type='samples') exact on small n",
+     "exercise": "B9.16"
+    },
+    {
+     "kind": "function",
+     "signature": "def sample_size_for_gap(p: float, gap: float, power: float = 0.8, alpha: float = 0.05) -> int",
+     "summary": "Examples per group to detect the gap between two proportions p and p + gap with a two-sided z-test.",
+     "params": {
+      "p": "proportion of group A in (0, 1)",
+      "gap": "difference to detect, p + gap in (0, 1), not 0",
+      "power": "in (0, 1)",
+      "alpha": "in (0, 1)"
+     },
+     "returns": "the smallest whole n of the closed formula, n = ceil((z_{1-α/2} √(2 p̄ q̄) + z_{power} √(p₁q₁ + p₂q₂))² / gap²)",
+     "raises": "ValueError for proportions, power or alpha outside (0, 1), gap = 0",
+     "oracle": "scipy.stats.norm (the power of the z-test reaches the target at n and not at n - 1), a simulation, statsmodels NormalIndPower when installed (arcsine effect size, within a few %)",
+     "exercise": "B9.20"
+    }
+   ]
+  }
+ ],
+ "recall_from": [
+  "8",
+  "2",
+  "15"
+ ],
+ "interview_themes": [
+  "Un gain de 0,5 point",
+  "Comparer deux modèles",
+  "A/B test",
+  "Comparaisons multiples et sélection"
+ ],
+ "pro_skill": "Tester du code statistique : un test de couverture reproductible (graine fixée, tolérance calculée) qui attrape un mutant",
+ "flashcards": 18,
+ "reading_minutes": 70,
+ "generation_sessions": 1,
+ "notes": "SECTIONS : refs internes 209.x. COMPOSITION : 🧠 8, 🔁 3, ✏️/∂ 6 (5 ✏️ + 1 ∂), 🧮 1, 🗣️ 1, ⚖️ 1, 📄 1, 🔨/📦 5 (3 🔨 eval_stats.py + 2 📦), 🔬 4, 🔮 3, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 4. Chapitre de méthode : peu de 📦, beaucoup de 🔬 (on mesure la variance, on ne la démontre pas). NOTEBOOK en cinq parties : A la variance (B9.11, B9.12), B les intervalles (B9.13 à B9.15), C les tests (B9.16 à B9.19), D la puissance et l'A/B test (B9.20 à B9.22), E les pièges et le rapport (B9.23 à B9.26). RAPPELS : ch. 8 (permutation, p-valeur), ch. 2 (bootstrap, erreur type), ch. 15 (validation croisée imbriquée) ; N−1 dans l'ordre 2026 = B10 (tabulaire moderne), sans lien utile pour un rappel. FILS ROUGES : California (classée : prix au-dessus de la médiane ; et la régression pour la RMSE), Penguins (B9.18), synthétiques pour les simulations (B9.17, B9.19, B9.21, B9.22, défi). MYLEARN eval_stats.py (nouveau module) : une vraie brique réutilisable (défi, projet final, B11) ; les tirages sont prescrits (rng.integers(0, n, size=n) par rééchantillon, rng.random(n) < 0,5 par permutation) pour des tests exacts, scipy.stats.bootstrap et permutation_test en contrôle à la tolérance de Monte-Carlo. ORACLES : scipy.stats (bootstrap, permutation_test, binomtest, chi2, norm), sklearn.metrics, statsmodels quand il est installé (préinstallé sur Colab, 0.15.0 ; absent de requirements.txt : formules fermées sinon). BUDGET CPU (FAST_MODE) : gradient boostings sur 12 000 lignes de California (≈ 0,5 s chacun), bootstrap à 1 000 tirages, simulations vectorisées ; aucun exercice 🚀. DÉFI B9.26 : la différence vraie (mesurée sur 200 000 exemples tirés du même générateur) est d'environ un point, à peine visible sur le test de 2 000 exemples : le défi juge la conclusion et le protocole (test ouvert une fois, intervalle et p-valeur cohérents, affirmation qui ne dépasse pas la preuve), pas le score."
+}
