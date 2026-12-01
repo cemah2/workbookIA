@@ -266,15 +266,15 @@ def draw_anki() -> None:
     ax.set_ylim(-0.8, 1.6)
     ax.axis("off")
     as_of = 120
-    ax.axvspan(as_of - 90, as_of, color=BLUE, alpha=0.12)
-    ax.axvline(as_of, color=INK, lw=1.5)
+    ax.add_patch(Rectangle((as_of - 90, 0.0), 90, 0.85, color=BLUE, alpha=0.12, lw=0))
+    ax.vlines(as_of, 0.0, 1.05, color=INK, lw=1.5)
     ax.hlines(0.4, 0, 195, color="#e4e3df")
     for d in (40, 70, 100, 135, 170):
         ax.plot(d, 0.4, "o", ms=8, color=MUTED)
-    ax.text(as_of, 1.15, "date du label", ha="center", fontsize=9)
-    ax.text(0, -0.55, "f₁ = COUNT(*) des commandes du client\nf₂ = COUNT(*) des commandes avec ordered_at < date",
+    ax.text(as_of + 3, 0.95, "date du label", ha="left", fontsize=9)
+    ax.text(0, -0.45, "f₁ = COUNT(*) des commandes du client\nf₂ = COUNT(*) des commandes avec ordered_at < date",
             fontsize=9, family=MONO, va="center")
-    ax.text(140, -0.4, "Laquelle fuit ?", fontsize=10.5, fontweight="bold")
+    ax.text(0, 1.3, "Laquelle des deux features fuit ?", fontsize=10.5, fontweight="bold", va="center")
     save(fig, "anki_fuite.png")
 
 

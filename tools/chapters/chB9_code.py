@@ -60,6 +60,16 @@ def pts(x, digits=1):
     return f"{100 * x:.{digits}f}".replace(".", ",").replace("-", "−")
 
 
+def points(x, digits=1):
+    """A gap with its unit, the French way: 0.016 -> '1,6 point', 0.044 -> '4,4 points'."""
+    return f"{pts(x, digits)} point" + ("s" if abs(round(100 * x, digits)) >= 2 else "")
+
+
+def fr(x, digits=3):
+    """A number with a decimal comma: 0.0336 -> '0,034'."""
+    return f"{x:.{digits}f}".replace(".", ",").replace("-", "−")
+
+
 print(f"California classée : {len(X_TRAIN)} districts d'entraînement, {len(X_TEST)} de test, {len(CAL.X_val)} de "
       f"validation ; classe 1 = prix au-dessus de {CAL.threshold:.3f} (cent mille dollars), la médiane.\n"
       f"Modèle A (HistGradientBoosting) : accuracy de test {pts(accuracy(Y_TEST, PRED_A))} % ; modèle B (forêt "
@@ -74,10 +84,11 @@ gaps_teaser = right_a[draws_teaser].mean(axis=1) - right_b[draws_teaser].mean(ax
 low_teaser, high_teaser = np.percentile(gaps_teaser, [2.5, 97.5])
 b_teaser, c_teaser = int(np.sum(right_a & ~right_b)), int(np.sum(~right_a & right_b))
 p_teaser = stats.binomtest(min(b_teaser, c_teaser), b_teaser + c_teaser, 0.5).pvalue
-print(f"A − B = {pts(right_a.mean() - right_b.mean())} points d'accuracy, IC 95 % apparié [{pts(low_teaser)} ; "
-      f"{pts(high_teaser)}] ; désaccords : A gagne {b_teaser}, B gagne {c_teaser}, McNemar exact p = {p_teaser:.3f}.")
-print("La phrase du rapport : « A bat B de " + pts(right_a.mean() - right_b.mean()) + " points [" + pts(low_teaser)
-      + " ; " + pts(high_teaser) + "] sur 2 000 exemples de test ouverts une fois. »")'''
+print(f"accuracy de A moins celle de B : {points(right_a.mean() - right_b.mean())}, IC 95 % apparié [{pts(low_teaser)} ; "
+      f"{pts(high_teaser)}] ; désaccords : A en gagne {b_teaser}, B {c_teaser} ; McNemar exact p = {fr(p_teaser)}.")
+print("La phrase du rapport : « A bat B de " + points(right_a.mean() - right_b.mean()) + " d'accuracy, IC 95 % ["
+      + pts(low_teaser) + " ; " + pts(high_teaser) + "], McNemar p = " + fr(p_teaser) + ", sur 2 000 exemples de "
+      "test ouverts une fois. »")'''
 
 # --- 🔬 B9.11 --------------------------------------------------------------------------------------------------------
 TODO_11 = r'''def seed_spread_11(seeds):
@@ -186,9 +197,9 @@ w250_12, w4000_12 = boot_width_12(test_12, 250), boot_width_12(test_12, 4000)
 sharp_12 = (np.random.default_rng(12).random(2000) < 0.99).astype(int)    # a model right on 99 % of the examples
 w_a_12, w99_12 = boot_width_12(test_12, 1000), boot_width_12(sharp_12, 1000)
 print(f"modèle A ({pts(test_12.mean())} %), 2 000 exemples : n_boot = 250 → {pts(w250_12, 2)} points ; "
-      f"n_boot = 4 000 → {pts(w4000_12, 2)} (rapport {w4000_12 / w250_12:.2f})")
+      f"n_boot = 4 000 → {pts(w4000_12, 2)} (rapport {fr(w4000_12 / w250_12, 2)})")
 print(f"modèle à {pts(sharp_12.mean())} % : largeur {pts(w99_12, 2)} points, contre {pts(w_a_12, 2)} pour A "
-      f"(rapport {w99_12 / w_a_12:.2f})")
+      f"(rapport {fr(w99_12 / w_a_12, 2)})")
 wb.check("B9.12a", boot_ratio_12)
 wb.check("B9.12b", high_acc_12)'''
 
@@ -457,9 +468,9 @@ pa_17, pb_17, n_17 = 0.85, 0.86, 2000
 pooled_17 = (pa_17 + pb_17) / 2
 z_17 = (pb_17 - pa_17) / math.sqrt(2 * pooled_17 * (1 - pooled_17) / n_17)
 p_unpaired_17 = float(2 * stats.norm.sf(abs(z_17)))
-print(f"FEW_17  : A gagne {counts_few_17[0]}, B gagne {counts_few_17[1]} : McNemar p = {p_few_17:.4f}")
-print(f"MANY_17 : A gagne {counts_many_17[0]}, B gagne {counts_many_17[1]} : McNemar p = {p_many_17:.4f}")
-print(f"sans appariement (deux proportions) : z = {z_17:.2f}, p = {p_unpaired_17:.4f}")
+print(f"FEW_17  : A gagne {counts_few_17[0]}, B gagne {counts_few_17[1]} : McNemar p = {fr(p_few_17, 4)}")
+print(f"MANY_17 : A gagne {counts_many_17[0]}, B gagne {counts_many_17[1]} : McNemar p = {fr(p_many_17, 4)}")
+print(f"sans appariement (deux proportions) : z = {fr(z_17, 2)}, p = {fr(p_unpaired_17, 4)}")
 wb.check("B9.17a", few_17)
 wb.check("B9.17b", many_17)
 wb.check("B9.17c", unpaired_17)'''
@@ -544,8 +555,8 @@ with checked("B9.18"):
         better_18 = ("A" if gap_18 > 0 else "B") if p_18 < 0.05 else "aucun"
         verdict("B9.18", got_18["better"] == better_18, f"better = {better_18!r}.",
                 f"better vaut {got_18['better']!r}, attendu {better_18!r}.")
-        print(f"Penguins : A − B = {pts(gap_18)} points [{pts(low_18)} ; {pts(high_18)}], désaccords {b_18} contre "
-              f"{c_18}, p = {p_18:.3f}")'''
+        print(f"Penguins : A − B = {points(gap_18)} [{pts(low_18)} ; {pts(high_18)}], désaccords : A en gagne {b_18}, "
+              f"B {c_18} ; McNemar corrigé p = {fr(p_18)}")'''
 
 # --- 🔬 B9.19 --------------------------------------------------------------------------------------------------------
 TODO_19 = r'''def naive_t_19(diffs):
@@ -789,7 +800,7 @@ with checked("B9.23"):
         best_test_23.append(test[int(np.argmax(val))])
     OPTIMISM_23 = float(np.mean(gaps_23))
     print(f"30 validations de 300 exemples : le gagnant y fait en moyenne {pts(np.mean(best_val_23))} %, "
-          f"puis {pts(np.mean(best_test_23))} % sur un test de 2 000 exemples (optimisme moyen {pts(OPTIMISM_23)} points)")
+          f"puis {pts(np.mean(best_test_23))} % sur un test de 2 000 exemples (optimisme moyen {points(OPTIMISM_23)})")
     wb.check("B9.23", OPTIMISM_23, computed=True)
     null_p_23 = np.random.default_rng(23).random((5000, 20))   # 20 comparisons where nothing differs, 5 000 times
     print(f"20 comparaisons sans aucun écart vrai : au moins un « gagnant » à 5 % dans "
@@ -810,28 +821,28 @@ wb.record("B9.23", float(np.mean(gaps_r23)), decimals=4, mistakes={
         np.mean(mean_gap_r23))})'''
 
 # --- 📦 B9.24 --------------------------------------------------------------------------------------------------------
-TODO_24 = r'''def fr_interval_24(estimate, low, high, digits=1, percent=True):
-    """'89,9 % [88,5 ; 91,2]': the three values × 100 when percent (then " %" after the estimate), rounded to `digits`
-    decimals with a decimal comma; without percent, the values as they are ('0,964 [0,957 ; 0,971]' with digits=3).
-    A negative value is written with a minus sign "−" (U+2212)."""
+TODO_24 = r'''def fr_interval_24(estimate, low, high, digits=1, unit="%"):
+    """'89,9 % [88,5 ; 91,2]': with unit "%" or "points", the three values × 100, the unit after the estimate (" %",
+    " points"); with unit "", the values as they are ('0,964 [0,957 ; 0,971]' with digits=3). Rounded to `digits`
+    decimals with a decimal comma; a negative value is written with a minus sign "−" (U+2212)."""
     raise NotImplementedError("Ex B9.24: fr_interval_24")
 
 
 def results_table_24(n_boot=1000, seed=0):
     """A DataFrame, one row per line of the report, in this order: "A accuracy", "B accuracy", "A AUC", "B AUC",
     "A − B accuracy", "A − B AUC"; columns "ligne", "estimation", "basse", "haute" (floats) and "texte"
-    (fr_interval_24 in percent, 1 decimal). mylearn.eval_stats: bootstrap_ci for one model (PRED_* for the accuracy,
+    (fr_interval_24 with 1 decimal: unit "%" for a model, "points" for a difference). mylearn.eval_stats: bootstrap_ci for one model (PRED_* for the accuracy,
     PROBA_* for the AUC), paired_bootstrap_diff for A − B, all with n_boot and seed."""
     raise NotImplementedError("Ex B9.24: results_table_24")'''
 
-SOLUTION_24 = r'''def fr_interval_24(estimate, low, high, digits=1, percent=True):
+SOLUTION_24 = r'''def fr_interval_24(estimate, low, high, digits=1, unit="%"):
     """An estimate and its interval, written the French way."""
-    scale, unit = (100, " %") if percent else (1, "")
+    scale = 100 if unit else 1
 
     def f(x):
         return f"{scale * x:.{digits}f}".replace(".", ",").replace("-", "−")
 
-    return f"{f(estimate)}{unit} [{f(low)} ; {f(high)}]"
+    return f"{f(estimate)}{' ' + unit if unit else ''} [{f(low)} ; {f(high)}]"
 
 
 def results_table_24(n_boot=1000, seed=0):
@@ -843,14 +854,15 @@ def results_table_24(n_boot=1000, seed=0):
              ("B AUC", S.bootstrap_ci(roc_auc_score, Y_TEST, PROBA_B, n_boot=n_boot, seed=seed)),
              ("A − B accuracy", S.paired_bootstrap_diff(accuracy_score, Y_TEST, PRED_A, PRED_B, n_boot=n_boot, seed=seed)),
              ("A − B AUC", S.paired_bootstrap_diff(roc_auc_score, Y_TEST, PROBA_A, PROBA_B, n_boot=n_boot, seed=seed))]
-    return pd.DataFrame([{"ligne": name, "estimation": e, "basse": lo, "haute": hi, "texte": fr_interval_24(e, lo, hi)}
+    return pd.DataFrame([{"ligne": name, "estimation": e, "basse": lo, "haute": hi,
+                          "texte": fr_interval_24(e, lo, hi, unit="points" if name.startswith("A − B") else "%")}
                          for name, (e, lo, hi) in lines])'''
 
 CHECK_24 = r'''REPORT_24 = None
 with checked("B9.24"):
-    for args_24, want_24 in (((0.8993, 0.885, 0.9115), "89,9 % [88,5 ; 91,2]"),
-                             ((0.0165, -0.0021, 0.027), "1,6 % [−0,2 ; 2,7]"),
-                             ((0.96436, 0.95731, 0.97108, 3, False), "0,964 [0,957 ; 0,971]")):
+    for args_24, want_24 in (((0.8993, 0.8851, 0.9116), "89,9 % [88,5 ; 91,2]"),
+                             ((0.0172, -0.0021, 0.0274, 1, "points"), "1,7 points [−0,2 ; 2,7]"),
+                             ((0.96436, 0.95731, 0.97108, 3, ""), "0,964 [0,957 ; 0,971]")):
         got_24 = fr_interval_24(*args_24)
         verdict("B9.24", got_24 == want_24, f"fr_interval_24{args_24} = {want_24!r}.",
                 f"fr_interval_24{args_24} : attendu {want_24!r}, reçu {got_24!r}.")
@@ -869,6 +881,9 @@ with checked("B9.24"):
     names_24 = ["A accuracy", "B accuracy", "A AUC", "B AUC", "A − B accuracy", "A − B AUC"]
     verdict("B9.24", list(table_24["ligne"]) == names_24, "les six lignes, dans l'ordre.",
             f"les lignes doivent être {names_24}, reçu {list(table_24['ligne'])}.")
+    texts_24 = [fr_interval_24(*r, unit="points" if k >= 4 else "%") for k, r in enumerate(refs_24)]
+    verdict("B9.24", list(table_24["texte"]) == texts_24, "la colonne texte est celle de fr_interval_24.",
+            f"la colonne texte : attendu {texts_24[:2]}…, reçu {list(table_24['texte'])[:2]}…")
     same("B9.24", "estimation, basse, haute des six lignes (n_boot=200, seed=2)",
          table_24[["estimation", "basse", "haute"]].to_numpy(dtype=float), np.array(refs_24))
     REPORT_24 = results_table_24()
@@ -889,13 +904,13 @@ else:
     display(Markdown(
         "## Résultats\n\n"
         "| | Modèle A (HistGradientBoosting) | Modèle B (forêt aléatoire) | A − B (apparié) |\n|---|---|---|---|\n"
-        f"| accuracy | {text_24['A accuracy']} | {text_24['B accuracy']} | {text_24['A − B accuracy']} points |\n"
-        f"| AUC | {text_24['A AUC']} | {text_24['B AUC']} | {text_24['A − B AUC']} points |\n\n"
+        f"| accuracy | {text_24['A accuracy']} | {text_24['B accuracy']} | {text_24['A − B accuracy']} |\n"
+        f"| AUC | {text_24['A AUC']} | {text_24['B AUC']} | {text_24['A − B AUC']} |\n\n"
         f"**Protocole.** California, classe « prix au-dessus de la médiane » ; {len(X_TRAIN)} districts d'entraînement, "
         f"{len(Y_TEST)} de test, ouverts une fois, après le choix des modèles ; intervalles à 95 % par bootstrap "
         "percentile (1 000 rééchantillons des exemples de test, apparié pour les différences).\n\n"
         f"**Test.** McNemar (χ² corrigé) sur les {nb_24 + nc_24} désaccords : A en gagne {nb_24}, B {nc_24}, p = "
-        f"{p_24:.3f}.\n\n"
+        f"{fr(p_24)}.\n\n"
         f"**Graines.** Modèle A refait avec trois graines (max_features = 0,5) : {pts(np.mean(seeds_24))} % ± "
         f"{pts(np.std(seeds_24, ddof=1), 2)} (écart-type).\n\n"
         "**Limites.** Un seul découpage ; données de 1990 ; le test ne dit rien d'un autre territoire."))'''
@@ -1061,8 +1076,8 @@ CHECK_26 = r'''def challenge_check_26():
     if ok:
         truth_model, truth_base = CH.truth(MODEL_26, BASELINE_26)
         print(f"Ce que le test ne faisait qu'estimer (200 000 exemples neufs) : ton modèle {pts(truth_model)} %, la "
-              f"baseline {pts(truth_base)} %, soit {pts(truth_model - truth_base)} points d'écart vrai. Ton test de "
-              f"2 000 exemples mesurait {pts(diff)} points [{pts(low_ref)} ; {pts(high_ref)}].")
+              f"baseline {pts(truth_base)} %, soit un écart vrai de {points(truth_model - truth_base)}. Ton test de "
+              f"2 000 exemples mesurait {points(diff)}, IC 95 % [{pts(low_ref)} ; {pts(high_ref)}].")
 
 
 challenge_check_26()'''
