@@ -368,6 +368,29 @@ Mes cinq lignes :
 **9.**
 
 
+### Ex B3.31 — Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord
+
+**1. Affirmation et preuves annoncées**
+
+
+**2. a) (partie 0) · 🗣️ ce que j'ai oublié de dire**
+
+
+**3. e) (partie 0) · comparaisons et dernière colonne**
+
+
+**4. b) c) d) (partie 0) · équation (1)**
+
+
+**5. f) g) h) i) (partie 0) · ce que je reproduis, ce que je ne reproduis pas**
+
+
+**6. Trois affirmations à vérifier**
+
+
+**Ma fiche de lecture en cinq lignes**
+
+
 ## 💼 Entretien
 
 ### B3.E1 — Explique le mécanisme d'attention, de la requête à la sortie

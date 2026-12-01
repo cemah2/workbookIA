@@ -180,6 +180,7 @@ workbookIA/
 | [Formulaire](annexes/formulaire.md) | toutes les formules, par chapitre, et les conventions des bibliothèques |
 | [Posters des parties](annexes/posters/README.md) | une page A4 par partie (I à VI) à imprimer avant le checkpoint, après la révision : les formules clés, cinq schémas des fiches, tes fonctions `mylearn` |
 | [Cheatsheets](annexes/cheatsheets/) | NumPy, pandas, scikit-learn, PyTorch, git |
+| [L'algèbre linéaire comme outil](annexes/algebre_lineaire_outil.md) | quatre images (une matrice transforme le plan, valeurs propres, SVD, rang et conditionnement) et ce qu'elles expliquent : PCA, initialisation et explosion des gradients, normalisation spectrale, LoRA, attention |
 | [Erreurs fréquentes](annexes/erreurs_frequentes.md) | les messages d'erreur et les bugs classiques, avec leur cause et leur remède |
 | [De Keras 2 à PyTorch](annexes/keras_vers_pytorch.md) | lire du vieux code Keras 2 (livres, tutoriels, dépôts de 2017-2019) : chaque appel, son équivalent PyTorch, ce qu'il est devenu dans Keras 3 et la section de fiche qui l'enseigne (ch. 23, 24) |
 | [Errata du livre](annexes/errata_livre.md) | si tu lis Glassner en parallèle : les coquilles et les corrections du livre, chapitre par chapitre |

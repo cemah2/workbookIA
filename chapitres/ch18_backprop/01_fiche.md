@@ -419,6 +419,7 @@ Ton `Value` (🔨 18.26) sera lent (une `Value` par nombre, des boucles Python) 
 - **Ch. 16 et 17** : `mlp_forward` et son cache $(\mathbf{a}_{\text{prev}}, \mathbf{z})$, que `mlp_backward` consomme ; l'ordre topologique, que `Value.backward` parcourt à l'envers ; les dérivées en $z$ et `log_softmax`.
 - **Ch. 19** : les optimiseurs remplacent la mise à jour $w \leftarrow w - \eta\,g$ ; la rétropropagation, elle, ne change pas.
 - **Ch. 20 à 22** : les mêmes calculs en PyTorch, avec `loss.backward()` ; la rétropropagation à travers une convolution et à travers le temps ; **MP4** : ton mini-framework repose sur `dense_backward`, les losses et `gradient_check`.
+- **Annexe [L'algèbre linéaire comme outil](../../annexes/algebre_lineaire_outil.md)** (§5.2) : le gradient traverse un produit de matrices transposées ; la plus grande valeur singulière dit s'il explose ou s'éteint.
 
 ## Guide de lecture et de travail
 

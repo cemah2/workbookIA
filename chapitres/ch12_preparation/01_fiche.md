@@ -567,6 +567,7 @@ La règle d'or dit lesquels demandent un `fit` : **ce qui se calcule à partir d
 - **Ch. 13** : arbres insensibles à l'échelle, k plus proches voisins et SVM qui en dépendent.
 - **Ch. 15 et MP3** : `Pipeline`, `ColumnTransformer`, recherche d'hyperparamètres, sauvegarde.
 - **Ch. 22 à 24, bonus B1** : tes scalers sur des séries temporelles ; les embeddings, successeurs de la PCA des pixels.
+- **Annexe [L'algèbre linéaire comme outil](../../annexes/algebre_lineaire_outil.md)** : la PCA vue comme les axes d'une ellipse, entre valeurs propres, SVD et approximation de rang faible.
 
 ## Guide de lecture et de travail
 

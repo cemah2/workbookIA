@@ -356,7 +356,7 @@ RECORD_14 = r'''overlap13_14 = float(np.mean(mylearn.llm_eval.ngram_overlap(TRAI
 overlap3_14 = float(np.mean(mylearn.llm_eval.ngram_overlap(TRAIN_TEXT, PASSAGES.loc[PASSAGES.source == "val", "text"].tolist(), n=3)))
 wb.record("B11.14a", float(by_source_14.loc["val", "overlap"]), decimals=4, mistakes=apart(by_source_14.loc['val', 'overlap'], {"c'est le chevauchement en 3-grammes : n=8": overlap3_14}))
 wb.record("B11.14b", float(by_source_14.loc["edited", "overlap"]), decimals=4, mistakes=apart(by_source_14.loc['edited', 'overlap'], {"c'est le chevauchement en 13-grammes : n=8": overlap13_14}))
-wb.record("B11.14c", gap_14, decimals=4, mistakes=apart(gap_14, {"vérifie le signe : la perte de V moins celle de T": -gap_14}))'''
+wb.record("B11.14c", gap_14, decimals=4, mistakes=apart(gap_14, {"vérifie le signe : la loss de V moins celle de T": -gap_14}))'''
 
 # --------------------------------------------------------------------------------------------------- B11.15 (🔬)
 GIVEN_15 = r'''# Provided: the closed-book MCQ (40 questions, 4 options) under five formats, for both models (precomputed letters)

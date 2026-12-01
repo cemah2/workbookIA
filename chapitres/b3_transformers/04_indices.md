@@ -488,6 +488,24 @@ Les chiffres sont aux sections 3.1 (couches), 3.2.2 (têtes), 3.3 (MLP), 5.1 à 
 
 </details>
 
+### Ex B3.31 — Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord 📄
+
+<details><summary>Indice 1</summary>
+
+La méthode compte plus que les réponses : à chaque étape, tu ne lis **que** ce que l'étape nomme, et tu t'arrêtes quand le minuteur sonne. Un nombre se cherche là où l'auteur le met en évidence : une figure, un tableau, la première phrase d'une sous-section.
+
+</details>
+<details><summary>Indice 2</summary>
+
+a se lit dans la figure 1 (« N× ») et la première phrase de la section 3.1 ; e dans le tableau 2, ligne *Transformer (big)* ; b, c et d dans les sections 3.1 et 3.2.2 (ou la ligne *base* du tableau 3) ; f à i dans le tableau 1, où $n$ est la longueur et $d$ la dimension des représentations. Pour g et h, écris les deux complexités et simplifie leur rapport avant de remplacer par des nombres. Pour le 🗣️, la figure se lit de bas en haut, l'encodeur à gauche, le décodeur à droite.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) La figure 1 écrit « N× » à côté de chaque pile, et la section 3.1 commence par « The encoder is composed of a stack of N = 6 identical layers » : la réponse est 6 (et non 12 : la question porte sur l'encodeur seul). Pour b et c, cherche « $d_{\text{model}}$ = » et « h = » dans les sections 3.1 et 3.2.2 ; pour d, la section 3.2.2 donne $d_k = d_v = d_{\text{model}}/h$. Pour e, lis la colonne EN-DE à la ligne du grand modèle, pas à celle du modèle de base. Pour f, cherche la ligne dont la complexité par couche contient $n^2$. Pour g, le rapport vaut $\frac{n^2 d}{n d^2} = \frac{n}{d}$ : remplace $n$ et $d$. Pour h, résous $n^2 d = n d^2$. Pour i, lis la colonne *Sequential Operations*. Pour l'étape 6, mets côte à côte la phrase du résumé et celle de la section 6.1 qui donnent le BLEU anglais-français.
+
+</details>
+
 <a id="entretien"></a>
 
 ## 💼 Entretien

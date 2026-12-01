@@ -10,7 +10,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `vae.py` : la reparamétrisation (passes avant et arrière), la divergence KL gaussienne et son gradient, l'interpolation linéaire et sphérique entre deux codes ; resservira au ch. 27 (les GAN), au MP6 et en B5 |
 
-**Dans l'ordre 2026** : ce chapitre vient après B4 (les grands modèles de langage) et prépare le ch. 27 (les GAN), puis B5 (la diffusion), qui reprend son débruiteur et son espace latent.
+**Dans l'ordre 2026** : ce chapitre vient après B11 (évaluer et servir un LLM), qui suit B4 (les grands modèles de langage), et prépare le ch. 27 (les GAN), puis B5 (la diffusion), qui reprend son débruiteur et son espace latent.
 
 ## Feuille de route
 

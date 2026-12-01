@@ -45,7 +45,7 @@
 
 ## 🔁 Rappels
 
-### B11.R1 — Ch. B4 : Recall@k, MRR et la réponse citée d'un RAG
+### B11.R1 — Ch. B4 : recall@k, MRR et la réponse citée d'un RAG
 
 - a) :
 - b) :
@@ -53,14 +53,14 @@
 - d) :
 
 
-### B11.R2 — Ch. B9 : Bootstrap apparié et McNemar : quand un écart entre deux modèles est-il réel ?
+### B11.R2 — Ch. B9 : bootstrap apparié et McNemar : quand un écart entre deux modèles est-il réel ?
 
 - a) :
 - b) :
 - c) :
 
 
-### B11.R3 — Ch. B3 : Le KV cache : ce qu'il garde, ce qu'il évite de recalculer, ce qu'il coûte en mémoire
+### B11.R3 — Ch. B3 : le KV cache : ce qu'il garde, ce qu'il évite de recalculer, ce qu'il coûte en mémoire
 
 - a) :
 - b) :

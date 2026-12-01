@@ -913,3 +913,18 @@ Notations : $n_A(k)$ le nombre de lignes de la table $A$ de clé $k$ ; $t$ la da
 | fenêtres d'une table datée | features sur $[t - w,\ t)$, label sur $[t,\ t + h)$ | `ordered_at >= :start AND ordered_at < :as_of` ; `sqldata.churn_labels` ; `point_in_time_features` |
 | rétention par cohorte | $\frac{\#\{\text{clients de la cohorte } c \text{ actifs au mois } k\}}{\#\{\text{clients de la cohorte } c\}}$, mois $= 12 \times \text{année} + \text{mois}$ | `strftime('%Y', d) * 12 + strftime('%m', d)` |
 | profondeur d'un index B-tree | $\lceil \log_f N \rceil$ pages | `EXPLAIN QUERY PLAN …` : `SCAN` ou `SEARCH … USING INDEX` |
+
+### B11 · Évaluer et servir un LLM
+
+Notations : $\hat{y}$ la réponse du modèle, $y$ la référence, vues comme des sacs de mots normalisés ; $n_{\hat{y}}(t)$ le nombre d'occurrences du mot $t$ ; $p_o$ l'accord observé, $p_e$ l'accord attendu par hasard ; $L$ couches, $n_{kv}$ têtes de clés et de valeurs de dimension $d_{tête}$, $T$ tokens.
+
+| Notion | Formule | En code |
+|---|---|---|
+| F1 de tokens | $\frac{2PR}{P + R}$, $P = \frac{c}{\lvert\hat{y}\rvert}$, $R = \frac{c}{\lvert y\rvert}$, $c = \sum_t \min(n_{\hat{y}}(t), n_y(t))$ | `llm_eval.token_f1(pred, refs)` |
+| kappa de Cohen | $\kappa = \frac{p_o - p_e}{1 - p_e}$, $p_e = \sum_k p_a(k)\,p_b(k)$ | `cohen_kappa_score(a, b)` ; `llm_eval.judge_agreement(a, b)["kappa"]` |
+| kappa quadratique | $1 - \frac{\sum_{ij} (i - j)^2 O_{ij}}{\sum_{ij} (i - j)^2 E_{ij}}$ | `cohen_kappa_score(a, b, weights="quadratic")` |
+| chevauchement de n-grammes | $\frac{\#\{n\text{-grammes de } x \text{ dans le corpus}\}}{\#\{n\text{-grammes de } x\}}$ | `llm_eval.ngram_overlap(corpus, texts, n=8)` |
+| erreur type d'un taux | $\sqrt{p(1-p)/n}$ | `eval_stats.bootstrap_ci` (B9) |
+| KV cache par séquence | $2 \times L \times n_{kv} \times d_{tête} \times T \times$ octets | |
+| débit | $\frac{n}{\text{durée de service}}$ | `llm_eval.latency_summary(times, wall_time)["throughput"]` |
+| coût d'une requête | $\text{tokens envoyés} \times \text{prix}_{in} + \text{tokens reçus} \times \text{prix}_{out}$ | |

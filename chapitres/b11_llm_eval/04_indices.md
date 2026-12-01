@@ -142,7 +142,7 @@ a) Que réutilise le pas suivant de la génération ? Pour b), pose $2 \times 12
 
 ## ✏️ 🧮 Papier-crayon
 
-### Ex B11.1 — Exact match et F1 de tokens à la main sur six réponses
+### Ex B11.1 — Exact match et F1 de tokens à la main sur six réponses ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -160,7 +160,7 @@ a) « The Red Lion Inn. » → « red lion inn » : identique à la première r�
 
 </details>
 
-### Ex B11.2 — Un juge et un humain sur dix réponses : accord, kappa de Cohen, kappa quadratique
+### Ex B11.2 — Un juge et un humain sur dix réponses : accord, kappa de Cohen, kappa quadratique ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -178,7 +178,7 @@ a) Compte les colonnes où les deux notes coïncident : la colonne 1 (2 et 2) en
 
 </details>
 
-### Ex B11.3 — Contamination à la main : les n-grammes qu'une question partage avec un corpus
+### Ex B11.3 — Contamination à la main : les n-grammes qu'une question partage avec un corpus ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -196,7 +196,7 @@ a) 13 mots, n = 3 : 13 − 3 + 1 n-grammes. Pour b), les trigrammes qui contienn
 
 </details>
 
-### Ex B11.4 — Servir à la main : p50, p95, débit, coût en tokens et mémoire du KV cache
+### Ex B11.4 — Servir à la main : p50, p95, débit, coût en tokens et mémoire du KV cache ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -214,7 +214,7 @@ a) Médiane de dix valeurs triées : la moyenne des valeurs d'indices 4 et 5 (1,
 
 </details>
 
-### Ex B11.5 — Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué
+### Ex B11.5 — Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué 🧮
 
 <details><summary>Indice 1</summary>
 
@@ -236,7 +236,7 @@ a) Pose 2 000 × 5 × 20. Pour b), pose a) × (2 000 × 0,15 + 200 × 0,60) / 10
 
 ## 🗣️ ⚖️ Réflexion
 
-### Ex B11.6 — « +2 points sur le benchmark » : répondre à une manager en cinq lignes
+### Ex B11.6 — « +2 points sur le benchmark » : répondre à une manager en cinq lignes 🗣️
 
 <details><summary>Indice 1</summary>
 
@@ -254,7 +254,7 @@ Squelette : 1) ce que « +2 points » veut dire (un écart sur un jeu de questio
 
 </details>
 
-### Ex B11.7 — Évaluer avec les vraies questions des utilisateurs : journal, données personnelles, juge biaisé
+### Ex B11.7 — Évaluer avec les vraies questions des utilisateurs : journal, données personnelles, juge biaisé ⚖️
 
 <details><summary>Indice 1</summary>
 
@@ -321,7 +321,7 @@ Relis §211.6, puis pense « mesurer d'abord ».
 </details>
 <details><summary>Indice 2</summary>
 
-D'abord où va le temps et les tokens (p50, p95, TTFT, tokens du prompt) ; ensuite les leviers sans perte de qualité (streaming, cache, prompt plus court, batch continu) ; enfin ceux qui en coûtent (plus petit modèle, quantification), mesurés sur l'évaluation.
+D'abord où va le temps et les tokens (p50, p95, TTFT, tokens du prompt) ; ensuite les leviers qui ne coûtent rien en qualité (streaming, cache, prompt plus court, batch continu) ; enfin ceux qui en coûtent (plus petit modèle, quantification), mesurés sur l'évaluation.
 
 </details>
 <details><summary>Indice 3</summary>
@@ -334,7 +334,7 @@ Plan : mesure → leviers gratuits → leviers à évaluer → surveillance. Don
 
 ## Notebook
 
-### Ex B11.8 — exact_match, token_f1 et judge_agreement
+### Ex B11.8 — exact_match, token_f1 et judge_agreement 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -360,7 +360,7 @@ Pour `judge_agreement` : `table[pos[x], pos[y]] += 1` pour chaque couple, `expec
 
 </details>
 
-### Ex B11.9 — Prédire : quelle métrique se laisse tromper par cinq réponses piégées ?
+### Ex B11.9 — Prédire : quelle métrique se laisse tromper par cinq réponses piégées ? 🔮
 
 <details><summary>Indice 1</summary>
 
@@ -378,7 +378,7 @@ a) La paraphrase n'a qu'un mot commun sur cinq ; fais le même compte pour les t
 
 </details>
 
-### Ex B11.10 — Quatre métriques contre des notes humaines : SmolLM2 et Qwen2.5 sur trente questions
+### Ex B11.10 — Quatre métriques contre des notes humaines : SmolLM2 et Qwen2.5 sur trente questions 📦
 
 <details><summary>Indice 1</summary>
 
@@ -404,7 +404,7 @@ def metric_table(model):
 
 </details>
 
-### Ex B11.11 — Prédire : le juge change-t-il d'avis quand on échange les réponses A et B ?
+### Ex B11.11 — Prédire : le juge change-t-il d'avis quand on échange les réponses A et B ? 🔮
 
 <details><summary>Indice 1</summary>
 
@@ -422,7 +422,7 @@ Raisonne sur deux juges extrêmes : un juge parfait (a : 0 % de verdicts qui cha
 
 </details>
 
-### Ex B11.12 — Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé
+### Ex B11.12 — Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé 📦
 
 <details><summary>Indice 1</summary>
 
@@ -449,7 +449,7 @@ Puis `np.nanpercentile(liste, [2.5, 97.5])`. Pour `both_orders_12`, la moyenne d
 
 </details>
 
-### Ex B11.13 — Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts
+### Ex B11.13 — Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts 🐛
 
 <details><summary>Indice 1</summary>
 
@@ -467,7 +467,7 @@ La ligne (A) trie `old` par le texte de la question pendant que `new` reste dans
 
 </details>
 
-### Ex B11.14 — ngram_overlap, puis l'audit de contamination d'un benchmark de passages
+### Ex B11.14 — ngram_overlap, puis l'audit de contamination d'un benchmark de passages 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -493,7 +493,7 @@ def ngram_overlap(corpus, texts, n=8):
 
 </details>
 
-### Ex B11.15 — Cinq formulations d'un QCM, deux modèles : la variance du prompt et les intervalles
+### Ex B11.15 — Cinq formulations d'un QCM, deux modèles : la variance du prompt et les intervalles 🔬
 
 <details><summary>Indice 1</summary>
 
@@ -518,7 +518,7 @@ diff_15 = mylearn.eval_stats.paired_bootstrap_diff(lambda y, p: float(np.mean(y 
 
 </details>
 
-### Ex B11.16 — Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse
+### Ex B11.16 — Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse 📦
 
 <details><summary>Indice 1</summary>
 
@@ -543,7 +543,7 @@ Dans `rag_report`, `right = [rag.answer_in(r, q) for r, q in zip(df["reply"], HO
 
 </details>
 
-### Ex B11.17 — Un jeu de tests adverses versionné : injections, refus, et le test qui attrape une régression
+### Ex B11.17 — Un jeu de tests adverses versionné : injections, refus, et le test qui attrape une régression 🛠️
 
 <details><summary>Indice 1</summary>
 
@@ -568,7 +568,7 @@ Le second test a la même forme, avec `contains(assistant(item_id), REFS[item_id
 
 </details>
 
-### Ex B11.18 — latency_summary
+### Ex B11.18 — latency_summary 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -592,7 +592,7 @@ def latency_summary(times, wall_time=None):
 
 </details>
 
-### Ex B11.19 — Prédire : SmolLM2 en int8, taille, vitesse sur CPU et réponses
+### Ex B11.19 — Prédire : SmolLM2 en int8, taille, vitesse sur CPU et réponses 🔮
 
 <details><summary>Indice 1</summary>
 
@@ -610,7 +610,7 @@ a) Pose la taille en int8 : (paramètres hors linéaires × 4 + paramètres lin�
 
 </details>
 
-### Ex B11.20 — Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés
+### Ex B11.20 — Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés 📦
 
 <details><summary>Indice 1</summary>
 
@@ -636,7 +636,7 @@ Pour `cache_hit_rate` : `hits += key in seen` puis `seen.add(key)`. Pour `cost_2
 
 </details>
 
-### Ex B11.21 — Lire le tableau de bord de production : dérive des questions, « je ne sais pas », évaluation sur échantillon
+### Ex B11.21 — Lire le tableau de bord de production : dérive des questions, « je ne sais pas », évaluation sur échantillon 📈
 
 <details><summary>Indice 1</summary>
 
@@ -659,7 +659,7 @@ psi_21 = wbe.psi(base, LOG.loc[LOG["week"] == 8, "max_score"], bins=np.arange(0,
 
 </details>
 
-### Ex B11.22 — Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence
+### Ex B11.22 — Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence 🏆
 
 <details><summary>Indice 1</summary>
 

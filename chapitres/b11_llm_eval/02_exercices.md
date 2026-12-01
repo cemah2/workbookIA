@@ -222,20 +222,20 @@ Ces exercices sont dans `03_notebook.ipynb`, en six parties : **noter une répon
 
 | ID | Titre | Type | ★ | ⏱️ | 🚀 |
 |---|---|---|---|---|---|
-| B11.8 | exact_match, token_f1 et judge_agreement | 🔨 | ★★ | 30 | |
+| B11.8 | exact_match, token_f1 et judge_agreement | 🔨 | ★★ | 25 | |
 | B11.9 | Prédire : quelle métrique se laisse tromper par cinq réponses piégées ? | 🔮 | ★ | 10 | |
 | B11.10 | Quatre métriques contre des notes humaines : SmolLM2 et Qwen2.5 sur trente questions | 📦 | ★★ | 25 | |
 | B11.11 | Prédire : le juge change-t-il d'avis quand on échange les réponses A et B ? | 🔮 | ★ | 10 | |
-| B11.12 | Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé | 📦 | ★★★ | 25 | |
+| B11.12 | Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé | 📦 | ★★★ | 20 | |
 | B11.13 | Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts | 🐛 | ★★ | 25 | |
-| B11.14 | ngram_overlap, puis l'audit de contamination d'un benchmark de passages | 🔨 | ★★ | 30 | |
+| B11.14 | ngram_overlap, puis l'audit de contamination d'un benchmark de passages | 🔨 | ★★ | 25 | |
 | B11.15 | Cinq formulations d'un QCM, deux modèles : la variance du prompt et les intervalles | 🔬 | ★★★ | 25 | |
-| B11.16 | Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse | 📦 | ★★★ | 25 | |
+| B11.16 | Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse | 📦 | ★★★ | 20 | |
 | B11.17 | Un jeu de tests adverses versionné : injections, refus, et le test qui attrape une régression | 🛠️ | ★★ | 25 | |
 | B11.18 | latency_summary | 🔨 | ★★ | 15 | |
 | B11.19 | Prédire : SmolLM2 en int8, taille, vitesse sur CPU et réponses | 🔮 | ★ | 10 | |
-| B11.20 | Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés | 📦 | ★★★ | 30 | |
+| B11.20 | Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés | 📦 | ★★★ | 25 | |
 | B11.21 | Lire le tableau de bord de production : dérive des questions, « je ne sais pas », évaluation sur échantillon | 📈 | ★★ | 20 | |
-| B11.22 | Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence | 🏆 | ★★★ | 40 | |
+| B11.22 | Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence | 🏆 | ★★★ | 35 | |
 
 Tout tourne sur CPU : les réponses des modèles, le juge et les mesures lentes sont précalculés ; seuls l'int8, le KV cache, le streaming et le défi font tourner SmolLM2 en direct (≈ 2 min en tout). Aucun exercice n'est marqué 🚀.

@@ -5,16 +5,16 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook : cette fiche est le cours ; sections 211.1 à 211.7, 211 = bonus B11) |
-| **Temps total estimé** | ≈ 9 h : la fiche ≈ 50 min (ses ✋ et ses mini-exemples compris), exercices ≈ 8 h, 18 flashcards ≈ 0,5 h ; parcours rapide ≈ 5,5 h |
+| **Temps total estimé** | ≈ 9,3 h : la fiche ≈ 45 min (ses ✋ et ses mini-exemples compris), exercices ≈ 8 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 7,4 h |
 | **Prérequis** | ch. 3 (precision, recall, F1-score) · B2 (embeddings de phrases) · B3 (KV cache) · B4 (Hugging Face, chat template, RAG, BM25, recall@k, injection) · B7 (latence p50/p95, journal, dérive) · B9 (intervalle bootstrap, différence appariée, McNemar) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `llm_eval.py` : `exact_match` et `token_f1` (noter une réponse courte), `judge_agreement` (l'accord de deux notateurs), `ngram_overlap` (la contamination), `latency_summary` (p50, p95, débit) |
 
-**Dans l'ordre 2026** : ce chapitre vient juste après le bonus B4 (le RAG et les petits modèles qu'on évalue ici) et avant le ch. 25 (autoencodeurs) ; il s'appuie aussi sur B9 (les intervalles) et B7 (la latence et le journal), tous deux lus plus tôt. Il prépare la variante LLM / RAG de ton projet final et les questions d'entretien d'un poste d'AI engineer. Tout tourne sur CPU : les réponses des modèles, le juge et les mesures lentes sont précalculés, et seul SmolLM2 tourne en direct, quelques minutes.
+**Dans l'ordre 2026** : ce chapitre vient juste après le bonus B4 (le RAG et les petits modèles qu'on évalue ici) ; il s'appuie aussi sur B9 (les intervalles) et B7 (la latence et le journal), lus plus tôt. Il prépare la variante LLM / RAG de ton projet final et les questions d'entretien d'un poste d'AI engineer ; ensuite vient le ch. 25 (autoencodeurs). Tout tourne sur CPU : les réponses des modèles, le juge et les mesures lentes sont précalculés, et seul SmolLM2 tourne en direct, quelques minutes.
 
 ## Feuille de route
 
-**Objectif en une phrase :** mesurer ce que vaut un LLM et ce qu'il coûte à servir, avec des chiffres qu'on peut défendre. **Temps :** ≈ 9 h, soit 3 séances de 3 h ; parcours rapide ≈ 5,5 h.
+**Objectif en une phrase :** mesurer ce que vaut un LLM et ce qu'il coûte à servir, avec des chiffres qu'on peut défendre. **Temps :** ≈ 9,3 h, soit 3 séances de 3 h ; parcours rapide ≈ 7,4 h.
 
 1. ☐ **Lis** 211.1 et 211.2 (réponds à chaque ✋ avant de déplier ; regarde l'animation du juge) → quiz Q1 et Q2 → ✏️ B11.1 et B11.2 → **notebook** B11.8 à B11.13 (ta librairie, les métriques piégées, le juge).
 2. ☐ **Lis** 211.3 → quiz Q3, rappel R2 → ✏️ B11.3, 🗣️ B11.6 → **notebook** B11.14 et B11.15 (contamination, formulations du prompt).
@@ -215,7 +215,7 @@ Un modèle entraîné sur une partie d'Internet a peut-être lu les questions du
 
 $$\text{chevauchement}_n(x) = \frac{\#\{n\text{-grammes de } x \text{ présents dans le corpus}\}}{\#\{n\text{-grammes de } x\}}$$
 
-Sans accès aux données d'entraînement (le cas des modèles fermés), on teste la **mémorisation** : le modèle complète-t-il mot pour mot le début d'une question ? Sa perte est-elle plus basse sur les textes qu'il a pu voir que sur des textes du même genre écrits après sa date de coupure ? Le notebook le mesure sur le mini-GPT de B3, dont on connaît exactement le corpus. La parade de fond : des questions **privées** ou **datées après** la coupure des données, renouvelées.
+Sans accès aux données d'entraînement (le cas des modèles fermés), on teste la **mémorisation** : le modèle complète-t-il mot pour mot le début d'une question ? Sa loss est-elle plus basse sur les textes qu'il a pu voir que sur des textes du même genre écrits après sa date de coupure ? Le notebook le mesure sur le mini-GPT de B3, dont on connaît exactement le corpus. La parade de fond : des questions **privées** ou **datées après** la coupure des données, renouvelées.
 
 ### La formulation du prompt
 
@@ -324,7 +324,7 @@ Servir plusieurs requêtes **ensemble** (un batch) partage le coût de lire les 
 
 ### Quantification, streaming, cache de réponses
 
-La **quantification** stocke les poids sur moins de bits : int8 (1 octet au lieu de 4 en float32) divise par 4 la taille des couches linéaires. La quantification **dynamique** garde les activations en float et convertit à la volée. Le gain de vitesse dépend du matériel (les instructions int8 du processeur, la bande passante mémoire) et la perte de qualité se **mesure** sur l'évaluation du modèle : elle est faible sur un grand modèle, parfois forte sur un tout petit. Le **cache de réponses** garde la réponse d'une question déjà posée : une clé normalisée (minuscules, ponctuation retirée) attrape « Who is Watson? » et « who is watson » ; une clé sémantique (un embedding proche) en attrape plus, au risque de servir la réponse d'une question voisine mais différente.
+La **quantification** stocke les poids sur moins de bits : int8 (1 octet au lieu de 4 en float32) divise par 4 la taille des couches linéaires. La quantification **dynamique** garde les activations en float et convertit à la volée. Le gain de vitesse dépend du matériel (les instructions int8 du processeur, la bande passante mémoire) et la baisse de qualité se **mesure** sur l'évaluation du modèle : elle est faible sur un grand modèle, parfois forte sur un tout petit. Le **cache de réponses** garde la réponse d'une question déjà posée : une clé normalisée (minuscules, ponctuation retirée) attrape « Who is Watson? » et « who is watson » ; une clé sémantique (un embedding proche) en attrape plus, au risque de servir la réponse d'une question voisine mais différente.
 
 > ✋ **Arrête-toi — un batch de 8** — Une requête seule prend 1,0 s ; un batch de 8 prend 3,0 s. Que deviennent le débit et la latence ?
 > Écris ta réponse avant de lire la suite.

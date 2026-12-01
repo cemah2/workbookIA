@@ -1,7 +1,7 @@
 # B3 · Attention et Transformers : un mini-GPT from scratch — quiz, rappels, exercices papier, réflexion et entretien
 
 > Écris tes réponses dans **ta copie** `mon_travail/b3_transformers/06_mes_reponses.md` (créée par `python tools/start_chapter.py B3`), jamais dans ce fichier : il est mis à jour par Claude.
-> Les réponses courtes des **quiz**, des **rappels** et des exercices ✏️ B3.1 à B3.5 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les dérivations ∂ B3.6 et B3.7, l'estimation 🧮 B3.8, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
+> Les réponses courtes des **quiz**, des **rappels**, des exercices ✏️ B3.1 à B3.5 et de la lecture 📄 B3.31 se vérifient dans la **partie 0** du notebook (`wb.check`). Les questions marquées « dans ta copie », les dérivations ∂ B3.6 et B3.7, l'estimation 🧮 B3.8, la réflexion (🗣️ ⚖️ 📄) et l'entretien se corrigent avec `05_solutions.md`. Indices : `04_indices.md`.
 > Formats de réponse : un nombre (`0.3` ou `"0,3"`), `True` ou `False` pour un vrai ou faux, une lettre seule entre guillemets pour un choix (`"E"`), une forme de tableau entre guillemets (`"(2, 3)"`), un vecteur ou une ligne de matrice en liste (`[0.5, -1, 3]`).
 > Conventions du chapitre (fiche, encadré 📐) : un batch contient $N$ séquences de $T$ tokens ; dans une attention, $L$ est le nombre de requêtes et $S$ le nombre de clés ; $d$ est la dimension du modèle, $H$ le nombre de têtes, $d_h = d/H$, $d_k$ et $d_v$ les tailles des clés et des valeurs, $F$ la largeur du MLP, $V$ la taille du vocabulaire. Les couches denses suivent la convention de `mylearn` : $\mathbf{z} = \mathbf{x}\mathbf{W} + \mathbf{b}$, une ligne par token. Un masque booléen vaut `True` là où la requête **a le droit** de regarder la clé (convention de `F.scaled_dot_product_attention` et de ta librairie). Les tokens, les positions et les têtes sont numérotés à partir de 0 ; $\log$ est le logarithme naturel.
 
@@ -349,6 +349,34 @@ Lis A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. Gomez, Ł. Kai
 7. **L'entraînement** (section 5). Sur quelles données, avec quel vocabulaire ? Combien de temps par pas et combien de pas pour le modèle de base, et pour le grand modèle ? Écris l'équation (3) du learning rate et calcule sa valeur maximale pour $d_{\text{model}} = 512$ et 4 000 pas de warmup. Quelles régularisations, et que fait le label smoothing à la perplexité ?
 8. **Les résultats** (tableaux 2 et 3, section 6). Quels BLEU sur l'anglais-allemand et sur l'anglais-français ? Compare le BLEU anglais-français du résumé et celui de la section 6.1 : que remarques-tu ? Retrouve le coût d'entraînement du modèle de base du tableau 2 à partir de la note 5 et de la section 5.2. Que montrent les lignes (A) du tableau 3 sur le nombre de têtes ? Compte enfin les paramètres du modèle de base (6 + 6 couches, $d_{\text{model}} = 512$, $d_{ff} = 2\,048$, un vocabulaire partagé de 37 000 tokens, une seule matrice d'embedding) et compare aux 65 millions du tableau 3.
 9. **Et aujourd'hui** (fiche §203.6 et §203.7). Donne quatre différences entre ce Transformer de 2017 et le bloc d'un LLM de 2026.
+
+### Ex B3.31 — Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord 📄 ★★ ⏱️ 45 min
+**Objectif :** appliquer une méthode de lecture en six étapes, minutée, qui tire l'essentiel d'un article sans le lire de la première à la dernière ligne.
+**Prérequis :** fiche §203.2, §203.4, §203.6, §203.10 · **Parcours :** R, C
+
+En entreprise, personne ne lit un article de la première à la dernière ligne : on cherche ce qu'il affirme, la preuve qu'il en donne, et ce qu'on pourrait en refaire. Tu t'entraînes sur l'article du Transformer : A. Vaswani et coll., « Attention Is All You Need » ([arXiv:1706.03762](https://arxiv.org/abs/1706.03762), NeurIPS 2017). Ouvre-le à côté de ce texte, lance un minuteur et respecte les temps. Les réponses courtes (a à i) se lisent dans la figure 1, les tableaux 1 et 2 et la section 3 ; elles se vérifient dans la partie 0 du notebook. Le reste va dans ta copie. Si tu fais aussi 📄 B3.11, fais celui-ci d'abord : B3.11 relit le même article en détail.
+
+1. **Titre, résumé, figures (5 min).** Lis le titre et le résumé, puis feuillette l'article en ne regardant que les figures et les tableaux. Dans ta copie : en une phrase, ce que l'article affirme ; en une ligne, les preuves qu'il annonce (quelles tâches, quels chiffres, quel coût).
+2. **La figure 1 (10 min).** Suis un token de l'entrée jusqu'à la sortie, sans lire le texte. Puis lis le début de la section 3.1, sous la figure.
+   - a) Combien de couches identiques empile l'encodeur du modèle de base (le « N× » de la figure) ?
+   - 🗣️ **Explique la figure 1 à voix haute**, en deux minutes chronométrées, comme à un collègue qui ne l'a jamais vue : enregistre-toi avec ton téléphone, ou parle à quelqu'un. Puis réécoute-toi en cochant dans ta copie : les deux piles ; les trois attentions (laquelle est masquée, d'où viennent ses requêtes, ses clés et ses valeurs) ; « Add & Norm » ; les positions ; pourquoi les sorties sont « décalées d'un cran vers la droite » ; ce que rendent la couche linéaire et la softmax. Ce que tu n'as pas su dire, c'est ce qu'il te faut relire.
+3. **Le tableau des résultats (5 min).** Le tableau 2, et seulement lui.
+   - e) Quel BLEU obtient le grand modèle (*Transformer (big)*) en anglais-allemand (EN-DE) ? Une décimale.
+   - Dans ta copie : contre quoi l'article se compare-t-il (des modèles seuls, des ensembles) ? Que mesure la dernière colonne, et dans quelle unité ?
+4. **La section modèle (10 min).** Seulement les sections 3.1 et 3.2, et la ligne « base » du tableau 3.
+   - b) Que vaut $d_{	ext{model}}$ dans le modèle de base ?
+   - c) Combien de têtes $h$ ?
+   - d) Que vaut $d_k$, la taille des clés d'une tête ?
+   - Dans ta copie : recopie l'équation (1), et dis en une ligne où tu l'as déjà codée.
+5. **Ce qu'on reproduit (5 min).** Le tableau 1 (section 4) : $n$ est la longueur de la séquence, $d$ la dimension des représentations.
+   - f) Quel type de couche coûte $O(n^2 \cdot d)$ par couche ? A. l'auto-attention ; B. la couche récurrente ; C. la convolution ; D. l'auto-attention restreinte.
+   - g) Le rapport du coût par couche de l'auto-attention à celui d'une couche récurrente, d'après leurs complexités du tableau 1 (constantes ignorées), pour une phrase de $n = 50$ tokens et $d = 512$. Trois décimales.
+   - h) Pour $d = 512$, à partir de quelle longueur $n$ l'auto-attention coûte-t-elle autant par couche qu'une couche récurrente ?
+   - i) Vrai ou faux : d'après le tableau 1, le nombre d'opérations **séquentielles** d'une couche récurrente croît avec $n$.
+   - Dans ta copie : ce que tu peux refaire de cet article avec ce que tu as écrit dans ce chapitre, et ce que tu ne peux pas refaire sur ton ordinateur (relis la section 5.2 : quel matériel, combien de temps ?).
+6. **Ce qu'on ne croit pas sur parole (5 min).** Note dans ta copie trois affirmations que tu vérifierais avant de les répéter en réunion, avec pour chacune comment la vérifier. Pistes : compare le BLEU anglais-français du résumé à celui de la section 6.1 ; relis la note du tableau 2 qui dit comment le coût d'entraînement est estimé ; d'où viennent les chiffres des autres modèles ; sur combien de tâches et de langues la conclusion repose-t-elle ?
+
+Garde ta fiche de lecture (cinq lignes : affirmation, preuve, chiffres clés, ce que tu reproduirais, tes doutes) : c'est le format que tu réutiliseras pour chaque article du projet final.
 
 <a id="entretien"></a>
 

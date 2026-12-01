@@ -66942,7 +66942,7 @@
       "kind": "float",
       "magnitude": -3,
       "mistakes": {
-        "28327e24c0abec4abf41d08a032f53863c84ac16a7494d4c9207672fe88aae47": "vérifie le signe : la perte de V moins celle de T"
+        "28327e24c0abec4abf41d08a032f53863c84ac16a7494d4c9207672fe88aae47": "vérifie le signe : la loss de V moins celle de T"
       },
       "sign": -1,
       "source": "chapitres/b11_llm_eval/05_solutions.ipynb"

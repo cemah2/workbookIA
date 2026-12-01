@@ -1012,6 +1012,7 @@ Les ⚠️ de la fiche, réunis en un tableau à relire avant le checkpoint.
 - **Ch. 9, 10 et 13** : la régression linéaire $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$, le neurone $z = \mathbf{w} \cdot \mathbf{x} + b$, la sigmoïde de la régression logistique ; distances et $\binom{K}{2}$ classifieurs « un-contre-un » (ch. 7, 12, 13).
 - **Ch. 16 à 18** : formes des couches, dérivées des activations, somme sur les chemins pour la rétropropagation ; `mylearn.linalg_basics` montre ce que cache `@`.
 - **Ch. 19, 22, 26, B2 et B4** : suites géométriques (momentum, gradient évanescent, facteur $\gamma$), planning en cosinus, similarité cosinus des embeddings.
+- **Annexe [L'algèbre linéaire comme outil](../../annexes/algebre_lineaire_outil.md)** : la suite de §101.4 en images (une matrice transforme le plan, valeurs propres, SVD, rang), et ce qu'elle explique de la PCA aux LLM.
 
 </details>
 

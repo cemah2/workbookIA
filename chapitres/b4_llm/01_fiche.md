@@ -987,6 +987,7 @@ La directive (UE) 2019/790 autorise la fouille de textes et de données : art. 3
 - **B1** : extraction de features ou fine-tuning selon le nombre d'exemples ; fiche modèle, révision figée et licence des poids.
 - **B2** : les tokenizers et leurs tokens spéciaux, que le chat template utilise ; MiniLM, e5 et leurs préfixes ; ta `cosine_similarity_matrix`, que `cosine_top_k` réutilise ; le prix d'un token.
 - **B3** : le décodeur, le masque causal et le KV cache derrière `generate()` ; les projections $\mathbf{W}_Q$, $\mathbf{W}_K$, $\mathbf{W}_V$, $\mathbf{W}_O$ que cible LoRA (`c_attn` de GPT-2).
+- **Annexe [L'algèbre linéaire comme outil](../../annexes/algebre_lineaire_outil.md)** (§4 et §5.4) : le rang, la SVD tronquée et pourquoi une mise à jour de rang $r$ suffit souvent.
 - **B5** : un modèle texte vers image lit son prompt avec un encodeur de texte (CLIP ou T5), cousin des encodeurs de ce chapitre.
 - **B6** : fiches modèles, biais, supervision humaine, RGPD et AI Act, vus du côté de l'explicabilité et de l'équité.
 - **B7** : servir un modèle par une API, mesurer sa latence, la précision réduite et la quantification, et la reproductibilité d'un pipeline, dont ton 🛠️ B4.29 est un exemple.

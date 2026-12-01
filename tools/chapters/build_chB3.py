@@ -542,12 +542,36 @@ PAPER = [
           "relis la question : les tables d'embedding et la layer norm finale comptent aussi": MINI_B35["blocks"],
           "n'oublie pas la layer norm finale": MINI_B35["total"] - MINI_B35["ln_f"]}'''),
     ]),
+    # 📄 B3.31: read in the figure 1, the tables 1 and 2 and the section 3 of arXiv:1706.03762 (v7); 05_solutions.md
+    Paper("B3.31", "Lire un article en 40 minutes : « Attention Is All You Need », figures et tableaux d'abord", [
+        ("a", WHOLE, "6", r'''mistakes={"relis la question : l'encodeur seul, pas l'encodeur et le décodeur": 12,
+          "c'est le nombre de têtes : on demande le nombre de couches (N)": 8}'''),
+        ("b", WHOLE, "512", r'''mistakes={"c'est la largeur du MLP (d_ff) : on demande d_model": 2048,
+          "c'est le grand modèle : on demande le modèle de base": 1024,
+          "c'est la taille d'une tête (d_k) : on demande d_model": 64}'''),
+        ("c", WHOLE, "8", r'''mistakes={"c'est le grand modèle : on demande le modèle de base": 16,
+          "c'est le nombre de couches : on demande le nombre de têtes": 6}'''),
+        ("d", WHOLE, "512 // 8", r'''mistakes={"c'est d_model : chaque tête en reçoit une part (section 3.2.2)": 512,
+          "d_k = d_model / h, pas d_model / N": 85,
+          "c'est la largeur du MLP divisée par h : on demande d_model / h": 256}'''),
+        ("e", DEC1, "28.4", r'''decimals=1, mistakes={"c'est le modèle de base : on demande la ligne Transformer (big)": 27.3,
+          "c'est l'anglais-français : on demande la colonne EN-DE": 41.8,
+          "c'est l'anglais-français de la section 6.1 : on demande la colonne EN-DE du tableau 2": 41.0}'''),
+        ("f", LETTER, '"A"', letters("A", {"B": "relis la ligne Recurrent du tableau 1 : n·d², pas n²·d",
+                                           "C": "relis la ligne Convolutional : k·n·d²",
+                                           "D": "relis la ligne Self-Attention (restricted) : r·n·d"})),
+        ("g", DEC3, "50 / 512", r'''decimals=3, mistakes={"tu as fait l'inverse : n²·d divisé par n·d²": 512 / 50,
+          "n²·d / (n·d²) se simplifie en n / d, sans carré": (50 / 512) ** 2}'''),
+        ("h", WHOLE, "512", r'''mistakes={"n²·d = n·d² quand n = d, la dimension des représentations, pas d_k": 64,
+          "n²·d = n·d² quand n = d : prends d = 512, pas d_ff": 2048}'''),
+        ("i", TF, "True", r'''mistakes={"relis la colonne Sequential Operations : O(n) pour Recurrent": False}'''),
+    ]),
 ]
 for _p in PAPER:
     for _sub in _p.subs:
         check_unique_keys(f"f({_sub[3]})", f"{_p.id}{_sub[0]}")
 
-PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B3.1 à B3.5)\n\n"
+PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, ✏️ B3.1 à B3.5, 📄 B3.31)\n\n"
                "Les {N_SUBS} réponses courtes à reporter depuis ta copie de `06_mes_reponses.md` ; chaque titre "
                "ci-dessous apparaît dans la table des matières de Colab.\n\n"
                "Fais d'abord les quiz, les rappels et les exercices de `02_exercices.md` **sur papier**, dans ta "
@@ -558,8 +582,8 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, �
                "une forme de tableau : entre guillemets (`\"(2, 3)\"`) ; un vecteur ou une ligne de matrice : une "
                "liste (`[0.5, -1, 3]`). Arrondis comme l'énoncé le demande, et seulement à la fin du calcul. Les "
                "réponses pas encore remplies affichent ⏳. Les questions « dans ta copie », les dérivations ∂ B3.6 "
-               "et B3.7, l'estimation 🧮 B3.8, la réflexion (🗣️ B3.9, ⚖️ B3.10, 📄 B3.11) et l'entretien se "
-               "corrigent avec `05_solutions.md`.")
+               "et B3.7, l'estimation 🧮 B3.8, la réflexion (🗣️ B3.9, ⚖️ B3.10, 📄 B3.11, les questions « dans ta "
+               "copie » de 📄 B3.31) et l'entretien se corrigent avec `05_solutions.md`.")
 
 # ---------------------------------------------------------------------------
 # Parts A to E (exercises B3.12 to B3.30)
@@ -577,8 +601,8 @@ def header_cells(kind: str) -> list:
     for part in PARTS:
         for i, ex in enumerate(part.exercises):
             rows.append(ex.table_row(part.key if i == 0 else ""))
-    rows.append("| 0 (en fin de notebook) | B3.Q1 à B3.Q12, B3.R1 à B3.R3, B3.1 à B3.5 | vérifier tes réponses courtes "
-                "| 🧠 🔁 ✏️ | ★ à ★★ | |")
+    rows.append("| 0 (en fin de notebook) | B3.Q1 à B3.Q12, B3.R1 à B3.R3, B3.1 à B3.5, B3.31 | vérifier tes réponses "
+                "courtes | 🧠 🔁 ✏️ 📄 | ★ à ★★ | |")
     if kind == "exercise":
         title = "# B3 · Attention et Transformers : un mini-GPT from scratch — notebook d'exercices"
         how = ("La partie 0, en fin de notebook, vérifie tes réponses courtes aux quiz, aux rappels et aux exercices "

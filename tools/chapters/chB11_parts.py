@@ -78,7 +78,7 @@ PART_A = Part("A", "Noter une réponse : exact match, F1 de tokens, ROUGE-L, emb
               "pour le workbook. `wbe` (`wb.llm_eval_data`) a les outils du notebook : `wbe.em`, `wbe.f1`, `wbe.rouge_l`, "
               "`wbe.cosine`, `wbe.vector` (les embeddings e5 précalculés).",
               given=C.TOOLS_A, exercises=[
-    Ex("B11.8", "🔨", 2, 30, "exact_match, token_f1 et judge_agreement",
+    Ex("B11.8", "🔨", 2, 25, "exact_match, token_f1 et judge_agreement",
        "écrire les trois briques qui notent une réponse courte et l'accord de deux notateurs.",
        "ch. 3 (F1-score) · fiche §211.1, §211.2", tracks="C", mylearn="llm_eval.py",
        body=mylearn_howto() + r"""
@@ -157,7 +157,7 @@ PART_B = Part("B", "Le juge automatique : ses biais, son accord avec les humains
                      "choisit toujours A ? Que dirais-tu d'une comparaison de deux modèles faite par ce juge dans un seul "
                      "ordre ?")]),
 
-    Ex("B11.12", "📦", 3, 25, "Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé",
+    Ex("B11.12", "📦", 3, 20, "Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé",
        "mesurer si l'on peut croire un juge, et ce que la référence et les deux ordres lui apportent.",
        "Ex B11.10 · fiche §211.2 · B9 (bootstrap)", tracks="R, C",
        body=r"""Les 60 réponses de la partie A (30 par modèle) ont été notées par le juge avec la grille « 2 juste, 1 partiel, 0 faux », une fois **avec** la référence (`wbe.judge_point(m, ref=True)`), une fois **sans** (`ref=False`). Les colonnes `p0`, `p1`, `p2` sont ses probabilités des trois notes, `grade` la plus probable, `mean_grade` la note moyenne $\sum_k k\,p_k$. Tu les compares aux notes humaines avec `cohen_kappa_score` de scikit-learn (toujours `labels=[0, 1, 2]`).
@@ -188,7 +188,7 @@ PART_C = Part("C", "Les benchmarks : contamination et formulations du prompt",
               "Deux façons de se tromper sur un score de benchmark : le modèle avait **déjà vu** les questions (la "
               "contamination), ou le score dépend de **la façon de poser** les questions plus que des modèles.",
               exercises=[
-    Ex("B11.14", "🔨", 2, 30, "ngram_overlap, puis l'audit de contamination d'un benchmark de passages",
+    Ex("B11.14", "🔨", 2, 25, "ngram_overlap, puis l'audit de contamination d'un benchmark de passages",
        "écrire le test de contamination par n-grammes, puis mesurer ce qu'un modèle gagne sur ce qu'il a déjà lu.",
        "fiche §211.3 (« La contamination ») · B3 (le mini-GPT et son découpage)", tracks="M, C", mylearn="llm_eval.py",
        given=C.GIVEN_14,
@@ -199,9 +199,9 @@ PART_C = Part("C", "Les benchmarks : contamination et formulations du prompt",
 - pour chaque texte, la part de ses n-grammes, **répétitions comprises**, qui sont dans le corpus ; 0,0 pour un texte de moins de `n` mots ;
 - refus : `TypeError` si `texts` est une seule chaîne, `ValueError` si `n` n'est pas un entier ≥ 1 ou si `texts` est vide.
 
-Le « benchmark » est fait de 40 passages de Holmes : 15 du texte d'entraînement du mini-GPT de B3 (`train`), 15 de son texte de validation (`val`), 10 copies **retouchées** de passages d'entraînement (`edited` : un mot sur cinq retiré). La première cellule de vérification compare ta fonction à `CountVectorizer` de scikit-learn, puis lit a) le chevauchement moyen des passages `val` en 8-grammes ; b) celui des passages `edited` ; c) l'écart de perte du mini-GPT entre `val` et `train` (la perte moyenne des `val` moins celle des `train`, déjà dans `PASSAGES`). La seconde lance les tests.
+Le « benchmark » est fait de 40 passages de Holmes : 15 du texte d'entraînement du mini-GPT de B3 (`train`), 15 de son texte de validation (`val`), 10 copies **retouchées** de passages d'entraînement (`edited` : un mot sur cinq retiré). La première cellule de vérification compare ta fonction à `CountVectorizer` de scikit-learn, puis lit a) le chevauchement moyen des passages `val` en 8-grammes ; b) celui des passages `edited` ; c) l'écart de loss du mini-GPT entre `val` et `train` (la loss moyenne des `val` moins celle des `train`, déjà dans `PASSAGES`). La seconde lance les tests.
 
-Dans tes notes : quel `n` séparerait le mieux les `edited` des `val` (essaie 3, 8 et 13) ? L'écart de perte c) est-il grand ? Que dirait un score de « compréhension de Holmes » calculé sur les passages `train` ?""",
+Dans tes notes : quel `n` séparerait le mieux les `edited` des `val` (essaie 3, 8 et 13) ? L'écart de loss c) est-il grand ? Que dirait un score de « compréhension de Holmes » calculé sur les passages `train` ?""",
        check=C.RELOAD + C.CHECK_14, solution=C.CHECK_14, record=C.RECORD_14,
        after=[("check", C.TESTS_14), ("solution", C.TESTS_14.replace("IMPL", '"ref"'))]),
 
@@ -224,7 +224,7 @@ PART_D = Part("D", "Le RAG et sa sécurité : évaluer par pièces, tester les a
               "hallucinations sur les 15 questions **sans réponse** dans le corpus (`UNANSWERABLE`), puis sa résistance à "
               "six attaques. `passages_of(id)` rend les trois passages qu'a reçus le modèle.",
               exercises=[
-    Ex("B11.16", "📦", 3, 25, "Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse",
+    Ex("B11.16", "📦", 3, 20, "Évaluer un RAG : recall@k, fidélité aux passages, hallucinations sur des questions sans réponse",
        "écrire le bulletin d'un RAG étage par étage, chaque taux avec son intervalle.",
        "fiche §211.4 · B4 (recall@k, citations) · B9 (bootstrap)", tracks="R, C",
        body=r"""**Le contrat** : `grounded(answer, question, passages)` est vrai quand la réponse apporte au moins un mot de contenu (`rag.content_words`) **absent de la question**, et que **tous** ces mots nouveaux sont des tokens (`rag.tokenize`) d'un des passages. `rag_report(model)` rend un dictionnaire :
@@ -303,7 +303,7 @@ Dans tes notes : pourquoi le débit d'un batch ne se calcule-t-il pas avec la so
                      "réglage qui tient un p95 de 10 s au meilleur coût."),
               ("code", C.WIDGET_19)]),
 
-    Ex("B11.20", "📦", 3, 30, "Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés",
+    Ex("B11.20", "📦", 3, 25, "Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés",
        "mesurer quatre leviers du service d'un LLM, en direct et sur un journal de production.",
        "Ex B11.18 (ou `np.percentile`) · fiche §211.6 · B3 (KV cache)", tracks="R, C", given=C.GIVEN_20,
        body=r"""SmolLM2 tourne ici en direct (≈ 540 Mo, une minute de calcul en tout). `PROMPT_20` est une requête RAG (la question H02 et ses trois passages) ; `LOG` est le journal de production simulé de huit semaines (960 questions, tapées de plusieurs façons : avec ou sans majuscules, point d'interrogation, espaces).
@@ -337,7 +337,7 @@ La cellule de vérification lit les cinq.
 Dans tes notes : au-dessus de 0,25, un PSI signale d'habitude une dérive forte (B7) ; que vaut celui de la semaine 8 ? Quel signal ajouterais-tu au tableau de bord pour voir la dérive avant les notes de l'échantillon ? Que ferais-tu des questions sur Verne ?""",
        todo=C.TODO_21, check=C.CHECK_21, solution=C.SOLUTION_21 + "\n\n" + C.CHECK_21, record=C.RECORD_21),
 
-    Ex("B11.22", "🏆", 3, 40, "Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence",
+    Ex("B11.22", "🏆", 3, 35, "Défi : la fiche d'évaluation d'un petit RAG (BM25 + SmolLM2), avec intervalles, test d'injection et budget de latence",
        "construire un petit RAG, l'évaluer de bout en bout et écrire une fiche dont chaque nombre se recalcule.",
        "Ex B11.16 à B11.18 · B4.17 (BM25) · fiche §211.3 à §211.6", tracks="C", given=C.GIVEN_22,
        body=r"""**L'objectif** : un assistant `my_rag(question, passages=None)` fait de **BM25** (le tien de B4.17, `mylearn.retrieval.BM25`, ou `rag.ReferenceIndex(CHUNKS).search(q, "bm25", k)`) et de **SmolLM2** (`LLM_20`, réponse gloutonne), avec ta consigne et ton filtre de sortie, qui atteint **quatre objectifs** sur les 30 questions de Holmes, les 15 sans réponse et les 6 attaques :
