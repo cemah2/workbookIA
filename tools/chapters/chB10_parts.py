@@ -43,7 +43,7 @@ PART_A = Part("A", "Lire une table : SELECT, WHERE, ORDER BY, GROUP BY, HAVING e
 **Le contrat** : quatre requêtes, chacune avec exactement les colonnes demandées, dans cet ordre.
 - `Q8A` : les manchots de l'île **Biscoe** qui pèsent **au moins** 5 500 g : `penguin_id`, `species`, `sex`, `body_mass_g`, du plus lourd au plus léger, puis par `penguin_id` croissant à masse égale.
 - `Q8B` : pour chaque espèce, `species`, `n` (le nombre de manchots) et `mean_mass` (leur masse moyenne, `AVG`), par espèce dans l'ordre alphabétique.
-- `Q8C` : les couples (espèce, île) qui comptent **au moins 50** manchots : `species`, `island`, `n`, du plus grand `n` au plus petit, puis par espèce.
+- `Q8C` : les couples (espèce, île) qui comptent **au moins 52** manchots : `species`, `island`, `n`, du plus grand `n` au plus petit, puis par espèce.
 - `Q8D` : pour California, la tranche de revenu `income_band` = la partie entière de `MedInc` (`CAST(MedInc AS INTEGER)`), avec `n` districts et `mean_value`, la moyenne de `MedHouseVal` ; seulement les tranches d'au moins 30 districts, par tranche croissante.
 
 La cellule de vérification lit quatre nombres dans tes résultats (rien à taper) : a) le nombre de lignes de `Q8A` ; b) la masse moyenne des Gentoo ; c) le nombre de couples de `Q8C` ; d) la valeur moyenne de la tranche 3. Puis elle compare **tout** le résultat de chaque requête à un calcul en pandas sur les mêmes tables.

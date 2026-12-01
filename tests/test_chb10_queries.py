@@ -125,7 +125,7 @@ def o8b(t):
 
 def o8c(t):
     d = t["penguins"].groupby(["species", "island"]).size().rename("n").reset_index()
-    return d[d["n"] >= 50].sort_values(["n", "species"], ascending=[False, True])
+    return d[d["n"] >= 52].sort_values(["n", "species"], ascending=[False, True])
 
 
 def o8d(t):

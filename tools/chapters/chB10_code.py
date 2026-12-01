@@ -81,7 +81,7 @@ print(f"{len(train_t)} lignes d'entraînement, {len(test_t)} de test ; AUC de te
 TODO_8 = r'''# Ex B10.8: your four queries, each a text between triple quotes ("""SELECT ...""")
 Q8A = ...  # a) Biscoe, at least 5500 g: penguin_id, species, sex, body_mass_g; heaviest first, then by penguin_id
 Q8B = ...  # b) per species: species, n, mean_mass; ordered by species
-Q8C = ...  # c) the (species, island) pairs with at least 50 penguins: species, island, n; n descending, then species
+Q8C = ...  # c) the (species, island) pairs with at least 52 penguins: species, island, n; n descending, then species
 Q8D = ...  # d) California: income_band, n, mean_value; bands with at least 30 districts; ordered by income_band'''
 
 CHECK_8 = r'''# Ex B10.8: three numbers read in your results, then the tests (each result compared with pandas)
@@ -102,16 +102,14 @@ if v8d is not None:
 sqldata.query_tests("B10.8", {"Q8A": Q8A, "Q8B": Q8B, "Q8C": Q8C, "Q8D": Q8D}, impl=IMPL)'''
 
 RECORD_8 = r'''n_gt_8 = len(sql("SELECT 1 FROM penguins WHERE island = 'Biscoe' AND body_mass_g > 5500"))
-n_all_islands_8 = len(sql("SELECT 1 FROM penguins WHERE body_mass_g >= 5500"))
 zero_mass_8 = sql("SELECT 1.0 * SUM(body_mass_g) / COUNT(*) AS m FROM penguins WHERE species = 'Gentoo'")["m"][0]
-n_gt50_8 = len(sql("SELECT 1 FROM penguins GROUP BY species, island HAVING COUNT(*) > 50"))
+n_gt50_8 = len(sql("SELECT 1 FROM penguins GROUP BY species, island HAVING COUNT(*) > 52"))
 n_where_8 = len(sql("SELECT 1 FROM penguins GROUP BY species, island"))
 round_band_8 = sql("SELECT AVG(MedHouseVal) AS v FROM california WHERE ROUND(MedInc) = 3")["v"][0]
-wb.record("B10.8a", len(d8a), mistakes={"relis le seuil : « au moins 5 500 g » garde aussi 5 500 g (>=, pas >)": n_gt_8,
-                                      "relis la question : les manchots de Biscoe seulement": n_all_islands_8},
+wb.record("B10.8a", len(d8a), mistakes={"relis le seuil : « au moins 5 500 g » garde aussi 5 500 g (>=, pas >)": n_gt_8},
           fractional="un nombre de lignes est un entier")
 wb.record("B10.8b", v8b, decimals=4, mistakes={"une moyenne qui compte la masse manquante comme un zéro : AVG ignore les NULL, SUM / COUNT(*) non": zero_mass_8})
-wb.record("B10.8c", len(d8c), mistakes={"relis le seuil : « au moins 50 » (>=, pas >)": n_gt50_8,
+wb.record("B10.8c", len(d8c), mistakes={"relis le seuil : « au moins 52 » (>=, pas >)": n_gt50_8,
                                       "le filtre sur les groupes va dans HAVING, après GROUP BY": n_where_8},
           fractional="un nombre de lignes est un entier")
 wb.record("B10.8d", v8d, decimals=4, mistakes={"CAST tronque (3,7 donne 3) ; ROUND arrondit à l'entier le plus proche : relis la définition de la tranche": round_band_8})'''

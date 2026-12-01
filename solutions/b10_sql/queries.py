@@ -22,7 +22,7 @@ ORDER BY species
 SELECT species, island, COUNT(*) AS n
 FROM penguins
 GROUP BY species, island
-HAVING COUNT(*) >= 50
+HAVING COUNT(*) >= 52
 ORDER BY n DESC, species
 """,
     "Q8D": """
