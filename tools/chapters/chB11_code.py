@@ -159,6 +159,9 @@ print(table_10.groupby("model")[["human", "em", "f1", "contains", "rouge_l", "co
 print({k: round(v, 3) for k, v in rho_10.items()}, "->", best_10)'''
 
 CHECK_10 = r'''with checked("B11.10"):
+    if not filled(table_10, rho_10, best_10):
+        print("⏳ Ex B11.10 : écris metric_table, puis remplis table_10, rho_10 et best_10.")
+        raise StopCheck
     if not isinstance(table_10, pd.DataFrame) or len(table_10) != 60:
         print(f"❌ Ex B11.10 : table_10 doit être un DataFrame de 60 lignes (30 questions × 2 modèles), reçu "
               f"{type(table_10).__name__} de longueur {len(table_10) if hasattr(table_10, '__len__') else '?'}.")
