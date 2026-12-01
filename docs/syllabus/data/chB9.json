@@ -362,7 +362,7 @@
   {
    "id": "B9.R1",
    "type": "🔁",
-   "title": "Test par permutation sur les désaccords et p-valeur",
+   "title": "test par permutation sur les désaccords et p-valeur",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -382,7 +382,7 @@
   {
    "id": "B9.R2",
    "type": "🔁",
-   "title": "Erreur type, bootstrap et couverture d'un intervalle",
+   "title": "erreur type, bootstrap et couverture d'un intervalle",
    "stars": 1,
    "minutes": 5,
    "gpu": false,
@@ -403,7 +403,7 @@
   {
    "id": "B9.R3",
    "type": "🔁",
-   "title": "Validation croisée imbriquée : pourquoi le score du gagnant est optimiste",
+   "title": "validation croisée imbriquée : pourquoi le score du gagnant est optimiste",
    "stars": 1,
    "minutes": 5,
    "gpu": false,

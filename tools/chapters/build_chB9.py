@@ -240,20 +240,20 @@ PAPER = [
         ("d", LETTER, '"A"', letters("A", {"B": "un intervalle mesure le hasard du tirage, pas une erreur de protocole"})),
         ("e", TF, "True", flip(True, "garder l'analyse qui donne p < 0,05, c'est choisir sur le bruit")),
     ]),
-    Paper("B9.R1", "Test par permutation sur les désaccords et p-valeur", [
+    Paper("B9.R1", "test par permutation sur les désaccords et p-valeur", [
         ("a", DEC2, "R1A", r'''decimals=2, mistakes={"tu n'as compté qu'un côté : |D| ≥ 4 arrive aussi quand A gagne": R1A / 2,
           "compte les cas où |D| ≥ 4, pas seulement D = 4": 2 * 6 / 64}'''),
         ("b", DEC3, "R1B", r'''decimals=3, mistakes={"n'oublie pas le + 1 au numérateur et au dénominateur": 24 / 999}'''),
         ("c", LETTER, '"A"', letters("A", {"B": "le + 1 compte les données observées parmi les permutations"})),
         ("d", TF, "True", flip(True, "un exemple réussi par les deux donne d = 0, échangé ou non")),
     ]),
-    Paper("B9.R2", "Erreur type, bootstrap et couverture d'un intervalle", [
+    Paper("B9.R2", "erreur type, bootstrap et couverture d'un intervalle", [
         ("a", DEC1, "R2A", r'''decimals=1, mistakes={"l'erreur type divise l'écart-type par √n, pas par n": 10 / 25}'''),
         ("b", WHOLE, "190", r'''mistakes={"95 % de 200": 195}'''),
         ("c", TF, "False", flip(False, "une fois les données tirées, l'intervalle contient la valeur ou non : 95 % décrit la méthode")),
         ("d", WHOLE, "R2D", r'''mistakes={"à l'ordre près : ce ne sont pas les 3³ suites": 27}'''),
     ]),
-    Paper("B9.R3", "Validation croisée imbriquée : pourquoi le score du gagnant est optimiste", [
+    Paper("B9.R3", "validation croisée imbriquée : pourquoi le score du gagnant est optimiste", [
         ("a", LETTER, '"B"', letters("B", {"A": "best_score_ est le meilleur parmi les réglages essayés"})),
         ("b", WHOLE, "R3B", r'''mistakes={"chaque tour externe refait toute la recherche interne": 3 * 8,
           "n'oublie pas les 3 folds internes de chaque réglage": 5 * 8}'''),

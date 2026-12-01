@@ -10,7 +10,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` à `06_mes_reponses.md`, `flashcards.csv` |
 | **mylearn** | `retrieval.py` : `chunk_text` et `BM25` (B4.17), `cosine_top_k`, `reciprocal_rank_fusion`, `recall_at_k` et `mean_reciprocal_rank` (B4.18). `cosine_top_k` réutilise ta `cosine_similarity_matrix` (B2). Le module resservira dans ton projet final |
 
-**Dans l'ordre 2026** : ce chapitre vient après B3 (le Transformer écrit à la main), dont il charge des versions réelles et pré-entraînées, et prépare B8 (RLHF, DPO), qui dit comment un modèle de base devient le modèle instruct que tu utilises ici ; le chapitre suivant est le ch. 25 (autoencodeurs), première étape de la piste générative d'images.
+**Dans l'ordre 2026** : ce chapitre vient après B3 (le Transformer écrit à la main), dont il charge des versions réelles et pré-entraînées, et prépare B8 (RLHF, DPO), qui dit comment un modèle de base devient le modèle instruct que tu utilises ici ; le chapitre suivant est B11 (évaluer et servir un LLM), qui mesure les modèles que tu charges ici ; vient ensuite le ch. 25 (autoencodeurs), première étape de la piste générative d'images.
 
 ## Feuille de route
 

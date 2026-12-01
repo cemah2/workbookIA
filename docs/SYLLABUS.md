@@ -5715,9 +5715,9 @@ Un score sur un jeu de test n'est pas un nombre exact : il change avec la graine
 | B9.Q6 | 🧠 | Le t apparié sur des folds : pourquoi les folds ne sont pas indépendants | ★★ | 3 | — | 02 | — | M | wb.check |
 | B9.Q7 | 🧠 | A/B test : hypothèse, taille, durée, arrêt prématuré et métrique de garde | ★ | 3 | — | 02 | — | R | wb.check |
 | B9.Q8 | 🧠 | Le jeu qui a servi à choisir, le meilleur de vingt, la fuite, le benchmark | ★ | 3 | — | 02 | — | R | wb.check |
-| B9.R1 | 🔁 | Test par permutation sur les désaccords et p-valeur | ★ | 5 | — | 02 | 8 | R | wb.check |
-| B9.R2 | 🔁 | Erreur type, bootstrap et couverture d'un intervalle | ★ | 5 | — | 02 | 2 | R | wb.check |
-| B9.R3 | 🔁 | Validation croisée imbriquée : pourquoi le score du gagnant est optimiste | ★ | 5 | — | 02 | 15 | R | wb.check |
+| B9.R1 | 🔁 | test par permutation sur les désaccords et p-valeur | ★ | 5 | — | 02 | 8 | R | wb.check |
+| B9.R2 | 🔁 | erreur type, bootstrap et couverture d'un intervalle | ★ | 5 | — | 02 | 2 | R | wb.check |
+| B9.R3 | 🔁 | validation croisée imbriquée : pourquoi le score du gagnant est optimiste | ★ | 5 | — | 02 | 15 | R | wb.check |
 | B9.1 | ✏️ | Erreur standard d'une accuracy : un gain de 0,5 point sur 2 000 exemples | ★ | 15 | — | 02 | 2 | RM | wb.check |
 | B9.2 | ✏️ | Bootstrap apparié à la main : huit exemples, quatre rééchantillons | ★★ | 20 | — | 02 | 2 | M | wb.check |
 | B9.3 | ✏️ | McNemar à la main : la table des désaccords, la statistique corrigée et le test exact | ★★ | 20 | — | 02 | 8 | RM | wb.check |

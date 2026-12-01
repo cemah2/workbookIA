@@ -516,8 +516,9 @@ def test_order_2026_is_the_historical_order_up_to_cp5():
     assert syllabus.ORDER_2026[:split] == syllabus.ORDER[:split]
     assert sorted(syllabus.ORDER_2026) == sorted(syllabus.ORDER) and len(set(syllabus.ORDER_2026)) == len(syllabus.ORDER)
     after = syllabus.ORDER_2026[split:]
-    assert after[:3] == ["29", "B1", "B7"] and after[-2:] == ["CP6", "PF"]
+    assert after[:5] == ["29", "B10", "B9", "B1", "B7"] and after[-2:] == ["CP6", "PF"]
     assert after.index("28") < after.index("B6"), "B6 requires the hooks of ch. 28 (part A)"
+    assert after.index("B4") < after.index("B11") < after.index("25"), "B11 evaluates the models of B4"
 
 
 def test_check_refuses_a_requirement_that_comes_later_in_the_order_2026(chapters, monkeypatch):

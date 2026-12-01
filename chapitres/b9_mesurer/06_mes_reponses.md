@@ -79,7 +79,7 @@
 
 ## 🔁 Rappels
 
-### B9.R1 — Ch. 8 : Test par permutation sur les désaccords et p-valeur
+### B9.R1 — Ch. 8 : test par permutation sur les désaccords et p-valeur
 
 - a) :
 - b) :
@@ -87,7 +87,7 @@
 - d) :
 
 
-### B9.R2 — Ch. 2 : Erreur type, bootstrap et couverture d'un intervalle
+### B9.R2 — Ch. 2 : erreur type, bootstrap et couverture d'un intervalle
 
 - a) :
 - b) :
@@ -95,7 +95,7 @@
 - d) :
 
 
-### B9.R3 — Ch. 15 : Validation croisée imbriquée : pourquoi le score du gagnant est optimiste
+### B9.R3 — Ch. 15 : validation croisée imbriquée : pourquoi le score du gagnant est optimiste
 
 - a) :
 - b) :

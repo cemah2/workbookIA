@@ -10,7 +10,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module : les outils d'audit tiennent en quelques lignes de pandas, et le livrable est la data card de ton projet |
 
-**Dans l'ordre 2026** : ce chapitre vient juste après le checkpoint de la partie V (CP5) et prépare B1 (le transfer learning, qui y puise ses datasets et ses licences), puis B7 et le projet final, dont il pose les deux premiers livrables.
+**Dans l'ordre 2026** : ce chapitre vient juste après le checkpoint de la partie V (CP5) et prépare B10 (SQL et la table d'entraînement datée), puis B9 et B1 (le transfer learning, qui y puise ses datasets et ses licences), B7 et le projet final, dont il pose les deux premiers livrables.
 
 ## Feuille de route
 

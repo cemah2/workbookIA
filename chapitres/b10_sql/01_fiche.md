@@ -10,7 +10,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `sqltools.py` : `query_df` (une requête de lecture en DataFrame), `table_profile` (le profil d'une table), `point_in_time_features` (les features d'un client à une date) |
 
-**Dans l'ordre 2026** : ce chapitre vient juste après le ch. 29 (les datasets et la fuite par le temps) et avant le bonus B9 (mesurer sans se mentir) ; il ne demande que la partie III et le ch. 29. Il prépare la collecte des données de ton projet final et les questions SQL d'un entretien de data analyst ou de data scientist. Tout tourne dans le notebook avec `sqlite3`, de la bibliothèque standard : ni serveur ni installation.
+**Dans l'ordre 2026** : ce chapitre vient juste après le ch. 29 (les datasets et la fuite par le temps), dont il prolonge l'audit, et ne demande que la partie III et ce ch. 29 ; ensuite vient le bonus B9 (mesurer sans se mentir). Il prépare la collecte des données de ton projet final et les questions SQL d'un entretien de data analyst ou de data scientist. Tout tourne dans le notebook avec `sqlite3`, de la bibliothèque standard : ni serveur ni installation.
 
 ## Feuille de route
 

@@ -11,7 +11,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `eval_stats.py` : `bootstrap_ci` et `paired_bootstrap_diff` (B9.13), `mcnemar_test` et `permutation_test` (B9.16), `sample_size_for_gap` (B9.20) ; NumPy et la bibliothèque standard |
 
-**Dans l'ordre 2026** : ce chapitre vient après le bonus B10 (le tabulaire moderne), dont il mesure les écarts entre modèles, et avant le bonus B1 ; il prépare le projet final (son évaluation, PF.8, et sa fiche modèle) et chaque défi 🏆 des chapitres qui suivent : « mon modèle fait mieux » devient une phrase qu'on prouve.
+**Dans l'ordre 2026** : ce chapitre vient après le bonus B10 (SQL et la table d'entraînement), dont il évalue les modèles, et avant le bonus B1 (le transfer learning) ; il prépare le projet final (son évaluation, PF.8, et sa fiche modèle) et chaque défi 🏆 des chapitres qui suivent : « mon modèle fait mieux » devient une phrase qu'on prouve.
 
 ## Feuille de route
 
