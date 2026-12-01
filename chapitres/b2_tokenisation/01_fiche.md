@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook ; sections 202.1 à 202.10, 202 = bonus B2) |
-| **Temps total estimé** | ≈ 17 h : la fiche ≈ 1 h 10 (ses ✋ et son animation compris), exercices ≈ 15,5 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 9 h |
+| **Temps total estimé** | ≈ 19 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 17,5 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 9 h |
 | **Prérequis** | 0A (chaînes, UTF-8, `re`) · 0B (cosinus) · ch. 6 (entropie, Huffman) · ch. 12 (one-hot, PCA, SVD, information mutuelle) · ch. 13 (régression logistique) · ch. 17 (sigmoïde, log-sum-exp) · ch. 18 (règle de la chaîne) · ch. 20 (boucle PyTorch) · ch. 22 (vocabulaire, `encode`, `decode`) · ch. 24 (`nn.Embedding`) · B1 (embeddings pré-entraînés, fiches modèles) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `tokenizer.py` : `get_pair_counts` et `merge_pair` (B2.15), `BPETokenizer.fit` (B2.16), `encode`, `decode` et `tokenize` (B2.17) ; `pre_tokenize`, `save` et `load` sont fournis · `embeddings.py` : `cooccurrence_matrix` et `ppmi` (B2.22), `cosine_similarity_matrix` et `most_similar` (B2.23). Le tokenizer resservira en B3 (un mini-GPT sur des tokens BPE), `most_similar` en B4 (recherche dense) |
@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de « un modèle lit du texte » à « je sais en quels nombres il le lit, combien ça coûte, et comment ces nombres deviennent des vecteurs qui ont un sens ». **Temps :** ≈ 17 h ; parcours rapide ≈ 9 h.
+**Objectif en une phrase :** passer de « un modèle lit du texte » à « je sais en quels nombres il le lit, combien ça coûte, et comment ces nombres deviennent des vecteurs qui ont un sens ». **Temps :** ≈ 19 h ; parcours rapide ≈ 9 h.
 
 1. ☐ **Lis** §202.1 et §202.2 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q3, rappel R2 → ✏️ B2.1.
 2. ☐ **Lis** §202.3 et §202.4 (regarde l'animation des fusions) → quiz Q4 à Q6, rappel R3 → ✏️ B2.3, B2.4, 🗣️ B2.10, 📄 B2.12.

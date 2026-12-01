@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook ; sections 203.1 à 203.10, 203 = bonus B3) |
-| **Temps total estimé** | ≈ 21 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 19 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 11 h |
+| **Temps total estimé** | ≈ 22 h : la fiche ≈ 1 h 10 (ses ✋ et ses animations compris), exercices ≈ 20 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 11,5 h |
 | **Prérequis** | ch. 2, 6, 16 à 20 (variance, cross-entropy, couche dense, softmax et GELU, AdamW, layer norm et résiduel) · ch. 22 (RNN, génération caractère par caractère) · B2 (tokens, `nn.Embedding`, poids liés) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `attention.py` : `causal_mask`, `padding_mask` et `scaled_dot_product_attention` (B3.12), `split_heads`, `merge_heads` et `multi_head_attention` (B3.14), `positional_encoding` et `apply_rope` (B3.15), `transformer_block` (B3.16). Il réutilise tes `softmax` et `gelu` (ch. 17) et ta `layer_norm` (ch. 20) ; `positional_encoding` resservira en B5 |
@@ -14,12 +14,12 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** passer de « un Transformer, c'est de l'attention » à « je sais l'écrire, l'entraîner, le faire générer vite et chiffrer ce qu'il coûte ». **Temps :** ≈ 21 h ; parcours rapide ≈ 11 h.
+**Objectif en une phrase :** passer de « un Transformer, c'est de l'attention » à « je sais l'écrire, l'entraîner, le faire générer vite et chiffrer ce qu'il coûte ». **Temps :** ≈ 22 h ; parcours rapide ≈ 11,5 h.
 
 1. ☐ **Lis** §203.1 et §203.2 (réponds à chaque ✋ avant de déplier ; regarde les deux animations) → quiz Q1 à Q3, rappel R2 → ✏️ B3.1, 🗣️ B3.9.
 2. ☐ **Lis** §203.3 et §203.4 → quiz Q4 à Q6 → ✏️ B3.2, B3.3 → **notebook** partie A jusqu'à B3.14 (tes masques, ton attention, tes têtes).
 3. ☐ **Lis** §203.5 et §203.6 → quiz Q7, Q8, rappel R3 → ✏️ B3.4, ∂ B3.6, B3.7 → **notebook** B3.15 à B3.17 (le bloc complet en trois marches).
-4. ☐ **Lis** §203.7 et §203.8 → quiz Q9, Q10, rappel R1 → ✏️ B3.5, ⚖️ B3.10, 📄 B3.11 → **notebook** partie B (B3.18 à B3.20 : ton mini-GPT entraîné sur Holmes).
+4. ☐ **Lis** §203.7 et §203.8 → quiz Q9, Q10, rappel R1 → ✏️ B3.5, ⚖️ B3.10, 📄 B3.31 (R, C) ou B3.11 (M) → **notebook** partie B (B3.18 à B3.20 : ton mini-GPT entraîné sur Holmes).
 5. ☐ **Lis** §203.9 et §203.10 → quiz Q11, Q12 → 🧮 B3.8 → **notebook** parties C à E (B3.21 à B3.30), puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
 6. ☐ **Entretien** B3.E1 à B3.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
 
@@ -31,15 +31,15 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 | Section | Quiz 🧠 et rappels 🔁 | Papier ✏️ ∂ 🧮 et réflexion | Notebook | Entretien 💼 |
 |---|---|---|---|---|
 | 203.1 Des RNN à l'attention | Q1, R2 | | | |
-| 203.2 Attention par produit scalaire | Q2, Q3 | B3.1, B3.6, B3.9, B3.11 | B3.12, B3.13, B3.18 | E1 |
+| 203.2 Attention par produit scalaire | Q2, Q3 | B3.1, B3.6, B3.9, B3.11, B3.31 | B3.12, B3.13, B3.18 | E1 |
 | 203.3 Masques | Q4, Q5 | B3.2, B3.11 | B3.12, B3.17, B3.18, B3.29 | |
-| 203.4 Attention multi-têtes | Q6 | B3.3, B3.11 | B3.14, B3.18, B3.24 | E1 |
+| 203.4 Attention multi-têtes | Q6 | B3.3, B3.11, B3.31 | B3.14, B3.18, B3.24 | E1 |
 | 203.5 Positions | Q7 | B3.4, B3.7, B3.11 | B3.15, B3.25 | E5 |
-| 203.6 Le bloc Transformer | Q8, R3 | B3.5, B3.11 | B3.16, B3.19, B3.25 | |
+| 203.6 Le bloc Transformer | Q8, R3 | B3.5, B3.11, B3.31 | B3.16, B3.19, B3.25 | |
 | 203.7 Familles | Q5, Q9 | B3.5, B3.11 | B3.19, B3.28 | E3 |
 | 203.8 Mini-GPT from scratch | Q10, R1 | B3.10 | B3.19, B3.20, B3.21, B3.26, B3.29, B3.30 | |
 | 203.9 Génération | Q11 | B3.8 | B3.22, B3.23 | E4 |
-| 203.10 Coût et passage à l'échelle | Q12 | B3.8, B3.10 | B3.27, B3.28 | E2 |
+| 203.10 Coût et passage à l'échelle | Q12 | B3.8, B3.10, B3.31 | B3.27, B3.28 | E2 |
 
 </details>
 
