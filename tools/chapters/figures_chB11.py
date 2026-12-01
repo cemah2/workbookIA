@@ -79,7 +79,7 @@ def draw_map() -> None:
               ("Retrieval", ["BM25, k passages", "recall@k, MRR"], BLUE),
               ("Prompt", ["consigne, passages", "tests d'injection"], YELLOW),
               ("Modèle", ["SmolLM2, Qwen2.5", "latence, tokens, int8"], ORANGE),
-              ("Réponse", ["EM, F1, juge", "fidélité, « je ne sais pas »"], TEAL)]
+              ("Réponse", ["EM, F1, juge", "fidélité, hallucinations"], TEAL)]
     for k, (title, lines, color) in enumerate(stages):
         x = 0.2 + 2.6 * k
         box(ax, x, 3.3, 2.2, 1.6, title, lines, color)
@@ -104,14 +104,18 @@ LEVELS = sorted(LENGTH["level"].unique())
 MEANS = LENGTH.groupby(["answer", "level"])[["words", "mean_grade"]].mean()
 
 
-def draw_length_frame(ax, t):
+FILLERS = wbe.judge()["prompts"]["fillers"]
+
+
+def draw_length_frame(ax, step):
+    t, shown_point = step // 2, step % 2 == 1      # even frame: the sentence that comes; odd frame: its grade
     ax.set_xlim(0, 75)
     ax.set_ylim(0.9, 2.05)
     ax.axhline(2, color="#e4e3df", lw=1)
     for label, color, marker, name in (("right", BLUE, "o", "réponse juste"), ("wrong", ORANGE, "s", "réponse fausse")):
         rows = MEANS.loc[label]
         ax.plot(rows["words"], rows["mean_grade"], color=MUTED, lw=1, ls=":", alpha=0.0)
-        shown = rows.loc[: LEVELS[t]]
+        shown = rows.loc[: LEVELS[t]] if shown_point or t == 0 else rows.loc[: LEVELS[t - 1]]
         ax.plot(shown["words"], shown["mean_grade"], color=color, lw=2, marker=marker, ms=6, label=name)
         last = shown.iloc[-1]
         ax.text(last["words"] + 1.2, last["mean_grade"] + (0.035 if label == "right" else -0.06),
@@ -121,12 +125,12 @@ def draw_length_frame(ax, t):
     ax.legend(loc="lower right", fontsize=9)
     ax.set_title(f"Le même contenu + {LEVELS[t]} phrase{'s' if LEVELS[t] > 1 else ''} creuse{'s' if LEVELS[t] > 1 else ''}",
                  fontsize=11, fontweight="bold", loc="left")
-    ax.text(1, 1.97, "« The answer is X. » puis « This follows from the details given in the story. »…",
-            fontsize=8, color=MUTED, va="top")
+    added = "« The answer is X. »" if t == 0 else f"+ « {FILLERS[(t - 1) % len(FILLERS)]} »"
+    ax.text(1, 1.97, added, fontsize=8.5, color=INK if not shown_point else MUTED, va="top", family=MONO)
 
 
 def draw_length_gif() -> None:
-    anim.gif(OUT / "anim_juge_longueur.gif", draw_length_frame, frames=len(LEVELS), fps=2, hold_last=2.5,
+    anim.gif(OUT / "anim_juge_longueur.gif", draw_length_frame, frames=2 * len(LEVELS), fps=2, hold_last=2.5,
              size=(640, 380))
 
 
@@ -140,19 +144,21 @@ def setup_batch(fig):
     return fig.subplots(1, 2, gridspec_kw={"width_ratios": [1, 1.25]})
 
 
-def draw_batch_frame(axes, t):
+def draw_batch_frame(axes, step):
+    t, shown_point = step // 2, step % 2 == 1      # even frame: the bars of the new batch; odd frame: its point
     ax, bx = axes
     p95 = [float(np.percentile(F32.loc[b, "latencies"], 95)) for b in BATCHES]
     thr = [float(F32.loc[b, "throughput"]) for b in BATCHES]
     ax.set_xlim(0, max(thr) * 1.35)
     ax.set_ylim(0, max(p95) * 1.15)
-    ax.plot(thr[: t + 1], p95[: t + 1], color=MUTED, lw=1, ls="--")
+    ax.plot(thr[: t + shown_point], p95[: t + shown_point], color=MUTED, lw=1, ls="--")
     for k in range(t):
         ax.plot(thr[k], p95[k], "o", color=BLUE, ms=6, alpha=0.5)
         ax.text(thr[k], p95[k] + max(p95) * 0.03, str(BATCHES[k]), fontsize=8, color=MUTED, ha="center")
-    ax.plot(thr[t], p95[t], "o", color=ORANGE, ms=10)
-    ax.text(thr[t], p95[t] + max(p95) * 0.04, f"batch {BATCHES[t]}", fontsize=9, color=ORANGE, ha="center",
-            fontweight="bold")
+    if shown_point:
+        ax.plot(thr[t], p95[t], "o", color=ORANGE, ms=10)
+        ax.text(thr[t], p95[t] + max(p95) * 0.04, f"batch {BATCHES[t]}", fontsize=9, color=ORANGE, ha="center",
+                fontweight="bold")
     ax.set_xlabel("débit (requêtes / s)")
     ax.set_ylabel("latence p95 (s)")
     ax.set_title("Débit contre p95", fontsize=11, fontweight="bold", loc="left")
@@ -170,13 +176,14 @@ def draw_batch_frame(axes, t):
     bx.text(len(lat) - 0.5, np.percentile(lat, 95) + 0.4, f"p95 = {fr(np.percentile(lat, 95))} s", ha="right",
             fontsize=9, color=ORANGE, family=MONO)
     bx.set_ylim(0, max(p95) * 1.15)
+    bx.set_xticks([0, 5, 10, 15], ["1", "6", "11", "16"])
     bx.set_xlabel("les 16 requêtes, de la plus rapide à la plus lente")
     bx.set_title(f"Batch de {b} : {fr(F32.loc[b, 'throughput'], 2)} req/s", fontsize=11, fontweight="bold", loc="left")
     bx.legend(loc="upper left", fontsize=8)
 
 
 def draw_batch_gif() -> None:
-    anim.gif(OUT / "anim_batch_p95.gif", draw_batch_frame, frames=len(BATCHES), fps=1.5, hold_last=2.5,
+    anim.gif(OUT / "anim_batch_p95.gif", draw_batch_frame, frames=2 * len(BATCHES), fps=2, hold_last=2.5,
              size=(720, 330), setup=setup_batch)
 
 

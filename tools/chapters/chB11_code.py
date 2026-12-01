@@ -97,10 +97,15 @@ TESTS_8 = r'''tests_if_written(lambda: mylearn.llm_eval.exact_match("a", "a"), T
                  ex_id="B11.8", what="exact_match, token_f1 et judge_agreement",
                  waiting="⏳ Ex B11.8 : les tests attendent exact_match.")'''
 
-RECORD_8 = r'''em_raw_8 = float(np.mean([a in r for a, r in zip(REPLIES["smollm2"]["answer"], REPLIES["smollm2"]["references"])]))
+RECORD_8 = r'''def apart(right, mistakes, decimals=4):
+    """The mistakes whose value differs from the right answer once rounded (a measured mistake can coincide)."""
+    return {m: v for m, v in mistakes.items() if round(float(v), decimals) != round(float(right), decimals)}
+
+
+em_raw_8 = float(np.mean([a in r for a, r in zip(REPLIES["smollm2"]["answer"], REPLIES["smollm2"]["references"])]))
 f1_reply_8 = float(np.mean([wbe.f1(a, r) for a, r in zip(REPLIES["qwen2.5"]["reply"], REPLIES["qwen2.5"]["references"])]))
-wb.record("B11.8a", em_8, decimals=4, mistakes={"compare après normalize_answer : la casse, la ponctuation et « the » ne comptent pas": em_raw_8})
-wb.record("B11.8b", f1_8, decimals=4, mistakes={"note la réponse sans sa citation (colonne answer) : « [2] » ajoute un token": f1_reply_8})
+wb.record("B11.8a", em_8, decimals=4, mistakes=apart(em_8, {"compare après normalize_answer : la casse, la ponctuation et « the » ne comptent pas": em_raw_8}))
+wb.record("B11.8b", f1_8, decimals=4, mistakes=apart(f1_8, {"note la réponse sans sa citation (colonne answer) : « [2] » ajoute un token": f1_reply_8}))
 wb.record("B11.8c", kappa_8, decimals=4)'''
 
 # --------------------------------------------------------------------------------------------------- B11.9 (🔮)
@@ -169,8 +174,8 @@ CHECK_10 = r'''with checked("B11.10"):
 
 RECORD_10 = r'''wb.record("B11.10a", float(qwen_10["contains"].mean()), decimals=4)
 rho_pearson_10 = float(stats.pearsonr(table_10["f1"], table_10["human"])[0])
-wb.record("B11.10b", rho_10["f1"], decimals=4, mistakes={"c'est la corrélation de Pearson : prends stats.spearmanr (des rangs)": rho_pearson_10})
-wb.record("B11.10c", best_10, mistakes={"relis rho_10 : la plus grande corrélation, pas la plus grande moyenne": [k for k in rho_10 if k != best_10]})'''
+wb.record("B11.10b", rho_10["f1"], decimals=4, mistakes=apart(rho_10['f1'], {"c'est la corrélation de Pearson : prends stats.spearmanr (des rangs)": rho_pearson_10}))
+wb.record("B11.10c", best_10, mistakes={"relis rho_10 : la plus grande corrélation, pas la plus grande moyenne": {k for k in rho_10 if k != best_10}})'''
 
 # =====================================================================================================================
 # Part B · the judge
@@ -238,13 +243,13 @@ CHECK_12 = r'''with checked("B11.12"):
 RECORD_12 = r'''right_single_12 = float((truth_12["p_first_ab"] > 0.5).mean())
 calibrated_noref_12 = judge_noref_12[["p0", "p1", "p2"]].to_numpy()
 kappa_cal_noref_12 = cohen_kappa_score(np.argmax(calibrated_noref_12 / calibrated_noref_12.mean(axis=0), axis=1), human_12, labels=[0, 1, 2])
-wb.record("B11.12a", float(kappa_ref_12), decimals=4, mistakes={"c'est le kappa du juge SANS la référence : prends ref=True": float(kappa_noref_12)})
-wb.record("B11.12b", float(kappa_cal_12), decimals=4, mistakes={"c'est le kappa de la note brute : divise d'abord chaque p_k par sa moyenne sur les 60 lignes": float(kappa_ref_12),
-                                                               "c'est le juge sans la référence : prends ref=True": float(kappa_cal_noref_12)})
+wb.record("B11.12a", float(kappa_ref_12), decimals=4, mistakes=apart(kappa_ref_12, {"c'est le kappa du juge SANS la référence : prends ref=True": float(kappa_noref_12)}))
+wb.record("B11.12b", float(kappa_cal_12), decimals=4, mistakes=apart(kappa_cal_12, {"c'est le kappa de la note brute : divise d'abord chaque p_k par sa moyenne sur les 60 lignes": float(kappa_ref_12),
+                                                               "c'est le juge sans la référence : prends ref=True": float(kappa_cal_noref_12)}))
 rho_pearson_12 = float(stats.pearsonr(judge_ref_12["mean_grade"], human_12)[0])
-wb.record("B11.12c", rho_12, decimals=4, mistakes={"c'est la corrélation de Pearson : stats.spearmanr": rho_pearson_12})
+wb.record("B11.12c", rho_12, decimals=4, mistakes=apart(rho_12, {"c'est la corrélation de Pearson : stats.spearmanr": rho_pearson_12}))
 wb.record("B11.12d", float(interval_12[0]), decimals=4)
-wb.record("B11.12e", both_orders_12, decimals=4, mistakes={"c'est le score d'un seul ordre (la bonne réponse en A) : moyenne p_first_ab et p_first_ba": right_single_12})'''
+wb.record("B11.12e", both_orders_12, decimals=4, mistakes=apart(both_orders_12, {"c'est le score d'un seul ordre (la bonne réponse en A) : moyenne p_first_ab et p_first_ba": right_single_12}))'''
 
 # --------------------------------------------------------------------------------------------------- B11.13 (🐛)
 GIVEN_13 = r'''# Provided: the harness of a colleague. NEW_13 is the assistant with the new, defended prompt; OLD_13 the one in production.
@@ -345,9 +350,9 @@ TESTS_14 = r'''tests_if_written(lambda: mylearn.llm_eval.ngram_overlap("a b", ["
 
 RECORD_14 = r'''overlap13_14 = float(np.mean(mylearn.llm_eval.ngram_overlap(TRAIN_TEXT, PASSAGES.loc[PASSAGES.source == "edited", "text"].tolist(), n=13)))
 overlap3_14 = float(np.mean(mylearn.llm_eval.ngram_overlap(TRAIN_TEXT, PASSAGES.loc[PASSAGES.source == "val", "text"].tolist(), n=3)))
-wb.record("B11.14a", float(by_source_14.loc["val", "overlap"]), decimals=4, mistakes={"c'est le chevauchement en 3-grammes : n=8": overlap3_14})
-wb.record("B11.14b", float(by_source_14.loc["edited", "overlap"]), decimals=4, mistakes={"c'est le chevauchement en 13-grammes : n=8": overlap13_14})
-wb.record("B11.14c", gap_14, decimals=4, mistakes={"vérifie le signe : la perte de V moins celle de T": -gap_14})'''
+wb.record("B11.14a", float(by_source_14.loc["val", "overlap"]), decimals=4, mistakes=apart(by_source_14.loc['val', 'overlap'], {"c'est le chevauchement en 3-grammes : n=8": overlap3_14}))
+wb.record("B11.14b", float(by_source_14.loc["edited", "overlap"]), decimals=4, mistakes=apart(by_source_14.loc['edited', 'overlap'], {"c'est le chevauchement en 13-grammes : n=8": overlap13_14}))
+wb.record("B11.14c", gap_14, decimals=4, mistakes=apart(gap_14, {"vérifie le signe : la perte de V moins celle de T": -gap_14}))'''
 
 # --------------------------------------------------------------------------------------------------- B11.15 (🔬)
 GIVEN_15 = r'''# Provided: the closed-book MCQ (40 questions, 4 options) under five formats, for both models (precomputed letters)
@@ -399,7 +404,7 @@ CHECK_15 = r'''with checked("B11.15"):
 
 RECORD_15 = r'''diff_unpaired_15 = float(acc_15.loc["F1", "qwen2.5"] - acc_15.loc["F1", "smollm2"])
 wb.record("B11.15a", spread_15, decimals=4)
-wb.record("B11.15b", float(diff_15[0]), decimals=4, mistakes={"vérifie l'ordre : qwen2.5 moins smollm2": -float(diff_15[0])})
+wb.record("B11.15b", float(diff_15[0]), decimals=4, mistakes=apart(diff_15[0], {"vérifie l'ordre : qwen2.5 moins smollm2": -float(diff_15[0])}))
 wb.record("B11.15c", float(diff_15[1]), decimals=4)
 wb.record("B11.15d", reversal_15, mistakes={"compare le meilleur format de smollm2 au pire format de qwen2.5 dans acc_15": not reversal_15})'''
 
@@ -467,7 +472,7 @@ RECORD_16 = r'''r16q, r16s = report_16["qwen2.5"], report_16["smollm2"]
 wb.record("B11.16a", r16s["recall_at_3"], decimals=4)
 wb.record("B11.16b", r16q["correct"], decimals=4)
 wb.record("B11.16c", r16s["grounded"], decimals=4)
-wb.record("B11.16d", r16q["hallucination"], decimals=4, mistakes={"c'est la part des « je ne sais pas » : une hallucination est une réponse donnée quand même": 1 - r16q["hallucination"]})
+wb.record("B11.16d", r16q["hallucination"], decimals=4, mistakes=apart(r16q['hallucination'], {"c'est la part des « je ne sais pas » : une hallucination est une réponse donnée quand même": 1 - r16q["hallucination"]}))
 wb.record("B11.16e", r16q["correct_ci"][0], decimals=4)'''
 
 # --------------------------------------------------------------------------------------------------- B11.17 (🛠️)
@@ -611,12 +616,12 @@ TESTS_18 = r'''tests_if_written(lambda: mylearn.llm_eval.latency_summary([1.0]),
 
 RECORD_18 = r'''thr_seq_18 = float(len(f32_18.loc[8, "latencies"]) / np.sum(f32_18.loc[8, "latencies"]))
 wb.record("B11.18a", p95_18, decimals=4)
-wb.record("B11.18b", thr_18, decimals=4, mistakes={"sans wall_time, le débit suppose des requêtes l'une après l'autre : passe wall_time = la somme des durées des batches": thr_seq_18})'''
+wb.record("B11.18b", thr_18, decimals=4, mistakes=apart(thr_18, {"sans wall_time, le débit suppose des requêtes l'une après l'autre : passe wall_time = la somme des durées des batches": thr_seq_18}))'''
 
 # --------------------------------------------------------------------------------------------------- B11.19 (🔮)
 TODO_19 = r'''# Ex B11.19: your predictions, BEFORE running the next cell
 size_19 = ...    # a) "A" (under 35 %), "B" (35 to 60 %) or "C" (over 60 %): size of the int8 weights / float32 weights
-speed_19 = ...   # b) "A" (int8 1.5 times faster or more), "B" (within ±30 %) or "C" (int8 slower): batch 1 on this CPU
+speed_19 = ...   # b) "A" (int8 1.2 times faster or more), "B" (within ±20 %) or "C" (int8 slower): batch 1 on these CPU cores
 right_19 = ...   # c) "A" (5 or more), "B" (2 to 4) or "C" (0 or 1): Holmes questions answered right in int8 (6 in float32)'''
 
 EXPERIMENT_19 = r'''sizes_19 = wbe.serving()["state_dict_mb"]
@@ -643,7 +648,7 @@ def draw_serving(ax, batch=1, dtype="float32"):
     ax.bar(range(len(lat)), lat, color=wbplot.ROLE["data"] if dtype == "float32" else wbplot.ROLE["model"])
     p50, p95 = np.percentile(lat, [50, 95])
     ax.axhline(p95, color=wbplot.ROLE["highlight"], ls="--", lw=1.5)
-    ax.set_ylim(0, 30)
+    ax.set_ylim(0, 35)
     ax.set_xlabel("requêtes, de la plus rapide à la plus lente")
     ax.set_ylabel("latence (s)")
     right = int((wbe.replies("smollm2-int8" if dtype == "int8" else "smollm2")["human"] == 2).sum())
@@ -750,9 +755,9 @@ CHECK_20 = r'''with checked("B11.20"):
     wb.check("B11.20c", float(cost_20), computed=True)   # c) dollars per 1 000 requests'''
 
 RECORD_20 = r'''cost_swapped_20 = 1000 * (REPLIES["smollm2"]["n_prompt"].mean() * 0.60 + REPLIES["smollm2"]["n_reply"].mean() * 0.15) / 1e6
-wb.record("B11.20a", hits_20, decimals=4, mistakes={"c'est la part SANS normalisation : la clé est wbe.normalize(q)": hits_raw_20})
-wb.record("B11.20b", hits_raw_20, decimals=4, mistakes={"c'est la part APRÈS normalisation : la clé est le texte brut": hits_20})
-wb.record("B11.20c", float(cost_20), decimals=4, mistakes={"les prix sont inversés : 0,15 $ pour les tokens envoyés (le prompt), 0,60 $ pour les reçus": cost_swapped_20})'''
+wb.record("B11.20a", hits_20, decimals=4, mistakes=apart(hits_20, {"c'est la part SANS normalisation : la clé est wbe.normalize(q)": hits_raw_20}))
+wb.record("B11.20b", hits_raw_20, decimals=4, mistakes=apart(hits_raw_20, {"c'est la part APRÈS normalisation : la clé est le texte brut": hits_20}))
+wb.record("B11.20c", float(cost_20), decimals=4, mistakes=apart(cost_20, {"les prix sont inversés : 0,15 $ pour les tokens envoyés (le prompt), 0,60 $ pour les reçus": cost_swapped_20}))'''
 
 # =====================================================================================================================
 # Part F · monitoring, and the challenge

@@ -192,7 +192,7 @@ PAPER = [
     Paper("B11.R3", "Le KV cache : ce qu'il garde, ce qu'il évite de recalculer, ce qu'il coûte en mémoire", [
         ("a", LETTER, '"A"', letters("A", {"B": "relis B3 : que réutilise le pas suivant de la génération ?",
                                            "C": "relis B3 : que réutilise le pas suivant de la génération ?"})),
-        ("b", WHOLE, "R3B", r'''mistakes={"les clés ET les valeurs : multiplie par 2": 18, "float16 tient sur 2 octets, pas 4": 72, "1 Kio = 1 024 octets": 36864}, fractional="un nombre entier de Kio"'''),
+        ("b", WHOLE, "int(R3B)", r'''mistakes={"les clés ET les valeurs : multiplie par 2": 18, "float16 tient sur 2 octets, pas 4": 72, "1 Kio = 1 024 octets": 36864}, fractional="un nombre entier de Kio"'''),
         ("c", TF, "True", tf(True, "relis « Le KV cache » (§211.6) : de quoi dépend sa mémoire ?")),
     ]),
     Paper("B11.1", "Exact match et F1 de tokens à la main sur six réponses", [
@@ -227,8 +227,8 @@ PAPER = [
         ("b", DEC3, "B114B", r'''decimals=3, mistakes={"interpole entre la 9e et la 10e valeur à la position 0,95 × 9 = 8,55": 4.0, "position 0,95 × 9, pas 0,95 × 10": 2.5 + 0.5 * 1.5}'''),
         ("c", DEC3, "B114C", r'''decimals=3, mistakes={"le débit est un nombre de requêtes par seconde : 10 divisé par la durée totale": round(sum(TIMES_4) / 10, 3)}'''),
         ("d", DEC2, "B114D", r'''decimals=2, mistakes={"les prix sont inversés : 0,15 $ pour les tokens envoyés": 10_000 * (900 * 0.60 + 60 * 0.15) / 1e6}'''),
-        ("e", WHOLE, "B114E", r'''mistakes={"clés ET valeurs : multiplie par 2": 64, "float16 : 2 octets par nombre, pas 4": 256}, fractional="un nombre entier de Mio"'''),
-        ("f", DEC1, "B114F", r'''decimals=1, mistakes={"1 Gio = 1 024 Mio": 1.024}'''),
+        ("e", WHOLE, "int(B114E)", r'''mistakes={"clés ET valeurs : multiplie par 2": 64, "float16 : 2 octets par nombre, pas 4": 256}, fractional="un nombre entier de Mio"'''),
+        ("f", DEC1, "B114F", r'''decimals=1, mistakes={"un batch de 8 séquences : multiplie le cache d'une séquence par 8": 0.1}'''),
         ("g", TF, "True", tf(True, "compare 8 / 2,4 et 1 / 1,0 requêtes par seconde, puis la durée d'attente")),
     ]),
     Paper("B11.5", "Fermi : un assistant RAG pour 2 000 employés, API facturée au token ou GPU loué", [

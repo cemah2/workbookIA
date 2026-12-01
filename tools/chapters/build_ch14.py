@@ -2366,6 +2366,601 @@ Dans tes notes : les modèles et les réglages essayés, avec leurs scores de va
             "0,457 sans les features. Les deux ensemble : 0,438. "
             "`05_solutions.md` donne les essais et la validation croisée qui ont mené à ces choix."),
 ])
+
+# ---- Part E (V11) ----------------------------------------------------------
+PART_E_GIVEN = r'''# Part E: the deliveries (wb.tabular_data), a table with categorical columns: is a parcel late (1) or not (0)?
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import log_loss
+from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder
+from wb import tabular_data
+
+DELIVERIES, LATE = tabular_data.make_deliveries(30_000, seed=1430)
+X_DEL_TRAIN, X_DEL_VAL, Y_DEL_TRAIN, Y_DEL_VAL = train_test_split(DELIVERIES, LATE, test_size=10_000, random_state=42,
+                                                                  stratify=LATE)
+CATEGORICAL = tabular_data.CATEGORICAL       # ["carrier", "city", "weather"]: pandas columns of dtype "category"
+
+
+def onehot():
+    """A NEW transformer: one column 0/1 per category of CATEGORICAL, the other columns kept as they are."""
+    return ColumnTransformer([("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL)],
+                             remainder="passthrough")
+
+
+def codes():
+    """A NEW transformer: each category of CATEGORICAL replaced by an integer code (0, 1, 2... in the order of the
+    categories; NaN stays NaN), the other columns kept as they are."""
+    return ColumnTransformer([("codes", OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=np.nan,
+                                                       encoded_missing_value=np.nan), CATEGORICAL)],
+                             remainder="passthrough")
+
+
+print(len(X_DEL_TRAIN), "training deliveries,", len(X_DEL_VAL), "validation deliveries ·",
+      f"{Y_DEL_TRAIN.mean():.1%} late ·", DELIVERIES["city"].nunique(), "cities")
+print(DELIVERIES.head(3).to_string())'''
+
+# ---- 14.29 -----------------------------------------------------------------
+TODO_29 = r'''hgb_29 = ...         # HistGradientBoostingRegressor(max_iter=1000, learning_rate=0.1, early_stopping=True,
+                     #   validation_fraction=0.2, n_iter_no_change=20, random_state=0), fitted on X_CAL_TRAIN, Y_CAL_TRAIN
+n_iter_29 = ...      # a) the number of trees it built
+best_29 = ...        # b) the number of trees at its best validation score (validation_score_)
+val_rmse_29 = ...    # c) its best validation RMSE, computed from validation_score_ (what does it hold? the docstring says)
+test_rmse_29 = ...   # d) the test RMSE (X_CAL_TEST, Y_CAL_TEST) of hgb_29, as it is'''
+
+SOLUTION_29 = r'''hgb_29 = HistGradientBoostingRegressor(max_iter=1000, learning_rate=0.1, early_stopping=True, validation_fraction=0.2,
+                                       n_iter_no_change=20, random_state=0).fit(X_CAL_TRAIN, Y_CAL_TRAIN)
+n_iter_29 = hgb_29.n_iter_
+best_29 = int(np.argmax(hgb_29.validation_score_))      # entry 0 = before the first tree: the position is a number of trees
+val_rmse_29 = float(np.sqrt(-2 * hgb_29.validation_score_.max()))   # score = -loss = -(1/2) MSE
+test_rmse_29 = rmse(Y_CAL_TEST, hgb_29.predict(X_CAL_TEST))
+'''
+
+CHECK_29 = r'''wb.check("14.29a", n_iter_29)
+wb.check("14.29b", best_29)
+wb.check("14.29c", val_rmse_29)
+wb.check("14.29d", test_rmse_29)
+with wb.attempt("14.29"):
+    if not filled(hgb_29):
+        raise NotImplementedError("hgb_29")
+    train_29 = np.sqrt(-2 * np.asarray(hgb_29.train_score_))          # the half squared error, back to an RMSE
+    validation_29 = np.sqrt(-2 * np.asarray(hgb_29.validation_score_))
+    top_29 = int(np.argmax(hgb_29.validation_score_))
+    print(f"built: {hgb_29.n_iter_} trees · best validation score after {top_29} trees · kept by predict: "
+          f"{hgb_29.n_iter_} trees ({hgb_29.n_iter_ - top_29} after the best)")
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.plot(train_29, label="training (RMSE)")
+    ax.plot(validation_29, label="internal validation (RMSE)")
+    ax.axvline(top_29, color="gray", ls="--", lw=1, label="best validation score")
+    ax.set_xlabel("number of trees")
+    ax.set_ylim(0.2, 1.2)
+    ax.legend()
+    plt.show()'''
+
+# ---- 14.30 -----------------------------------------------------------------
+EXPERIMENT_30 = r'''results_30 = {}                                     # (encoding, max_depth) -> (validation log-loss, seconds, columns, trees)
+for depth_30 in (None, 2):                          # None: the default trees (31 leaves at most); 2: two levels
+    for name_30, make_30 in [("native", lambda d: HistGradientBoostingClassifier(max_depth=d, random_state=0)),
+                             ("one-hot", lambda d: make_pipeline(onehot(), HistGradientBoostingClassifier(max_depth=d, random_state=0))),
+                             ("integer codes", lambda d: make_pipeline(codes(), HistGradientBoostingClassifier(max_depth=d, random_state=0)))]:
+        model_30 = make_30(depth_30)
+        start_30 = time.perf_counter()
+        model_30.fit(X_DEL_TRAIN, Y_DEL_TRAIN)
+        seconds_30 = time.perf_counter() - start_30
+        booster_30 = model_30[-1] if hasattr(model_30, "steps") else model_30
+        results_30[(name_30, depth_30)] = (log_loss(Y_DEL_VAL, model_30.predict_proba(X_DEL_VAL)[:, 1]), seconds_30,
+                                           booster_30.n_features_in_, booster_30.n_iter_)
+print("encoding       · max_depth · validation log-loss · fit (s) · columns · trees")
+for (name_30, depth_30), (loss_30, seconds_30, columns_30, trees_30) in results_30.items():
+    print(f"{name_30:14s} · {str(depth_30):9s} · {loss_30:19.4f} · {seconds_30:7.2f} · {columns_30:7d} · {trees_30:5d}")
+wb.check("14.30a", gap_default_30)
+wb.check("14.30b", codes_30)
+wb.check("14.30c", shallow_30)'''
+
+MEASURED_30 = {
+    "gap_default_30": ("results_30[('one-hot', None)][0] - results_30[('native', None)][0]",
+                       'lambda v: "A" if v < -0.005 else "B" if v <= 0.005 else "C"', 'label="écart mesuré"'),
+    "codes_30": ("results_30[('integer codes', None)][0] - results_30[('native', None)][0]",
+                 'lambda v: "A" if v < 0.005 else "B" if v <= 0.02 else "C"', 'label="écart mesuré"'),
+    "shallow_30": "bool(results_30[('native', 2)][0] < results_30[('native', None)][0])"}
+
+RECORD_30 = r'''choice_a_30 = (lambda v: "A" if v < -0.005 else "B" if v <= 0.005 else "C")(
+    results_30[("one-hot", None)][0] - results_30[("native", None)][0])
+choice_b_30 = (lambda v: "A" if v < 0.005 else "B" if v <= 0.02 else "C")(
+    results_30[("integer codes", None)][0] - results_30[("native", None)][0])
+choice_c_30 = bool(results_30[("native", 2)][0] < results_30[("native", None)][0])
+wb.record("14.30a", choice_a_30,
+          mistakes={"le one-hot isole une catégorie par split ; avec des arbres de 31 feuilles, en a-t-il assez pour rattraper le natif ?": "A",
+                    "le natif coupe une catégorielle en une fois, mais des arbres de 31 feuilles laissent au one-hot beaucoup de splits : l'écart reste-t-il si grand ?": "C"})
+wb.record("14.30b", choice_b_30,
+          mistakes={"des codes entiers rangent les villes dans un ordre arbitraire : un seuil « code ≤ 37 » mélange des villes sans rapport ; est-ce gratuit ?": "A",
+                    "des arbres de 31 feuilles peuvent empiler plusieurs seuils sur les codes : l'écart est-il si grand ?": "C"})
+wb.record("14.30c", choice_c_30,
+          mistakes={"plus d'arbres petits ou moins d'arbres grands : sur des effets qui s'additionnent, et avec des villes rares que de grands arbres apprennent par cœur, lequel généralise le mieux ?": not choice_c_30})'''
+
+# ---- 14.31 -----------------------------------------------------------------
+GIVEN_31 = r'''if "lightgbm" in globals():                       # imported by the cell of part D
+    LGBM_E = lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=15, random_state=0, n_jobs=1,
+                                     verbose=-1).fit(X_DEL_TRAIN, Y_DEL_TRAIN)   # "category" columns: read as categorical
+    print("LightGBM, validation log-loss:", round(log_loss(Y_DEL_VAL, LGBM_E.predict_proba(X_DEL_VAL)[:, 1]), 4))
+else:
+    LGBM_E = None
+X_DEL_TRAIN_OH = pd.get_dummies(X_DEL_TRAIN, columns=CATEGORICAL, dtype=float)   # the same table, one-hot encoded:
+X_DEL_VAL_OH = pd.get_dummies(X_DEL_VAL, columns=CATEGORICAL, dtype=float)       # "city_V000"... "weather_orage"
+print(X_DEL_TRAIN_OH.shape[1], "columns once one-hot encoded")'''
+
+TODO_31 = r'''split_31 = ...       # pandas Series: LGBM_E.feature_importances_ (LightGBM's default: the number of splits of each feature),
+                     #   indexed by X_DEL_TRAIN.columns, sorted in decreasing order
+gain_31 = ...        # pandas Series: LGBM_E.booster_.feature_importance("gain") divided by its sum (each feature's share of
+                     #   the total gain), same index, sorted in decreasing order
+perm_31 = ...        # pandas Series: the mean permutation importances of LGBM_E on X_DEL_VAL, Y_DEL_VAL
+                     #   (permutation_importance(LGBM_E, X_DEL_VAL, Y_DEL_VAL, scoring="neg_log_loss", n_repeats=5,
+                     #   random_state=0)), same index, sorted in decreasing order
+ref_split_31 = ...   # a) the rank of "order_ref" in split_31 (1 = the most splits)
+ref_gain_31 = ...    # b) the share of the total gain of "order_ref"
+ref_perm_31 = ...    # c) the rank of "order_ref" in perm_31
+lgbm_oh_31 = ...     # LightGBM with the same settings as LGBM_E, fitted on X_DEL_TRAIN_OH, Y_DEL_TRAIN
+top_oh_31 = ...      # d) the name of the column of largest gain in lgbm_oh_31
+city_oh_31 = ...     # e) the total share of the gain of lgbm_oh_31 that goes to the 100 columns "city_..."'''
+
+SOLUTION_31 = r'''columns_31 = X_DEL_TRAIN.columns
+split_31 = pd.Series(LGBM_E.feature_importances_, index=columns_31).sort_values(ascending=False)
+gain_raw_31 = LGBM_E.booster_.feature_importance("gain")
+gain_31 = pd.Series(gain_raw_31 / gain_raw_31.sum(), index=columns_31).sort_values(ascending=False)
+on_val_31 = permutation_importance(LGBM_E, X_DEL_VAL, Y_DEL_VAL, scoring="neg_log_loss", n_repeats=5, random_state=0)
+perm_31 = pd.Series(on_val_31.importances_mean, index=columns_31).sort_values(ascending=False)
+ref_split_31 = list(split_31.index).index("order_ref") + 1
+ref_gain_31 = float(gain_31["order_ref"])
+ref_perm_31 = list(perm_31.index).index("order_ref") + 1
+lgbm_oh_31 = lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=15, random_state=0, n_jobs=1,
+                                     verbose=-1).fit(X_DEL_TRAIN_OH, Y_DEL_TRAIN)
+gain_oh_raw_31 = lgbm_oh_31.booster_.feature_importance("gain")
+gain_oh_31 = pd.Series(gain_oh_raw_31 / gain_oh_raw_31.sum(), index=X_DEL_TRAIN_OH.columns).sort_values(ascending=False)
+top_oh_31 = gain_oh_31.index[0]
+city_oh_31 = float(gain_oh_31[[c for c in gain_oh_31.index if c.startswith("city_")]].sum())
+'''
+
+CHECK_31 = r'''wb.check("14.31a", ref_split_31)
+wb.check("14.31b", ref_gain_31)
+wb.check("14.31c", ref_perm_31)
+wb.check("14.31d", top_oh_31)
+wb.check("14.31e", city_oh_31)
+with wb.attempt("14.31"):
+    if not filled(split_31, gain_31, perm_31):
+        raise NotImplementedError("split_31, gain_31, perm_31")
+    fig, axes = plt.subplots(1, 3, figsize=(15, 3.8))
+    for ax, (title, values) in zip(axes, [("splits (LightGBM's default)", split_31), ("share of the gain", gain_31),
+                                          ("permutation (validation, log-loss)", perm_31)]):
+        pd.Series(values).sort_values().plot.barh(ax=ax, title=title)
+    plt.tight_layout()
+    plt.show()'''
+
+# ---- 14.32 -----------------------------------------------------------------
+GIVEN_32 = r'''try:
+    import shap                                     # installed on Colab and by requirements.txt (bonus B6)
+except ImportError:                                  # wb.ensure installs a missing package at its pinned version
+    print("⏳ shap absent : wb.ensure(\"shap\") l'installe à la version du workbook.")
+warnings.filterwarnings("ignore", message="LightGBM binary classifier with TreeExplainer")   # a notice of shap 0.54
+ROWS_32 = X_DEL_VAL.iloc[:1000]                     # the deliveries to explain
+PDP_ROWS_32 = X_DEL_VAL.iloc[:2000]                 # the deliveries of the partial dependence
+KM_32 = np.arange(5, 41)                            # 5, 6, ..., 40 km'''
+
+TODO_32 = r'''shap_32 = ...        # the SHAP values of LGBM_E on ROWS_32 (shap.TreeExplainer(LGBM_E).shap_values(ROWS_32)): an array
+                     #   of shape (1000, 9), in log-odds
+base_32 = ...        # the expected_value of that explainer (a number, in log-odds)
+additive_32 = ...    # a) True if base_32 + the sum of each row of shap_32 equals LGBM_E.predict(ROWS_32, raw_score=True),
+                     #    to 1e-6, False otherwise
+row_32 = ...         # the position (0 to 999) in ROWS_32 of the delivery of highest predicted probability of being late
+top_32 = ...         # b) the name of the feature of largest SHAP value (the most positive) for that delivery
+proba_32 = ...       # c) its probability of being late, computed from base_32 and its SHAP values only
+pdp_32 = ...         # array of 36 values: for each k of KM_32, the mean predicted probability of PDP_ROWS_32 once
+                     #   distance_km is set to k for all of them (a copy, the other columns unchanged)
+jump_32 = ...        # d) the k of KM_32 where pdp_32 grows the most between k and k + 1 km'''
+
+SOLUTION_32 = r'''explainer_32 = shap.TreeExplainer(LGBM_E)
+shap_32 = np.asarray(explainer_32.shap_values(ROWS_32))
+base_32 = float(np.ravel(explainer_32.expected_value)[0])
+raw_32 = LGBM_E.predict(ROWS_32, raw_score=True)
+additive_32 = bool(np.allclose(base_32 + shap_32.sum(axis=1), raw_32, rtol=0, atol=1e-6))
+row_32 = int(np.argmax(LGBM_E.predict_proba(ROWS_32)[:, 1]))
+top_32 = ROWS_32.columns[int(np.argmax(shap_32[row_32]))]
+proba_32 = float(1 / (1 + np.exp(-(base_32 + shap_32[row_32].sum()))))
+pdp_32 = []
+for k in KM_32:
+    moved = PDP_ROWS_32.copy()
+    moved["distance_km"] = float(k)
+    pdp_32.append(LGBM_E.predict_proba(moved)[:, 1].mean())
+pdp_32 = np.array(pdp_32)
+jump_32 = int(KM_32[int(np.argmax(np.diff(pdp_32)))])
+'''
+
+CHECK_32 = r'''wb.check("14.32a", additive_32)
+wb.check("14.32b", top_32)
+wb.check("14.32c", proba_32)
+wb.check("14.32d", jump_32)
+with wb.attempt("14.32"):
+    if not filled(shap_32, row_32, pdp_32):
+        raise NotImplementedError("shap_32, row_32, pdp_32")
+    values_32 = np.asarray(shap_32)
+    print("the delivery explained:", ROWS_32.iloc[int(row_32)].to_dict())
+    fig, axes = plt.subplots(1, 3, figsize=(16, 3.8))
+    pd.Series(values_32[int(row_32)], index=ROWS_32.columns).sort_values().plot.barh(ax=axes[0],
+                                                                                     title="its SHAP values (log-odds)")
+    pd.Series(np.abs(values_32).mean(axis=0), index=ROWS_32.columns).sort_values().plot.barh(ax=axes[1],
+                                                                                             title="mean |SHAP|, 1,000 deliveries")
+    axes[2].plot(KM_32, np.asarray(pdp_32, dtype=float), marker="o", ms=3)
+    axes[2].set_xlabel("distance_km set to")
+    axes[2].set_ylabel("mean predicted probability")
+    axes[2].set_title("partial dependence of distance_km")
+    plt.tight_layout()
+    plt.show()'''
+
+# ---- the manipulation of part E (precomputed) ------------------------------
+WIDGET_LR_TREES = r"""# Manipulation (provided, not graded): learning rate × number of trees -> validation log-loss (precomputed curves)
+from wb import widgets as wbw
+
+with np.load(wb.repo_root() / "data" / "precomputed" / "ch14" / "lr_arbres.npz") as stored:
+    LRS_MAP, MAP = stored["learning_rates"], stored["curves"]      # (12 learning rates, 1,500 trees): validation log-loss
+TREES_MAP = np.arange(1, MAP.shape[1] + 1)
+
+
+def draw_map(ax, lr=0.1, trees=100):
+    k = int(np.argmin(np.abs(LRS_MAP - lr)))
+    m = int(np.clip(round(trees), 1, MAP.shape[1]))
+    mesh = ax.pcolormesh(TREES_MAP, np.arange(len(LRS_MAP)), MAP, vmin=0.455, vmax=0.52, cmap="viridis_r",
+                         shading="nearest")
+    ax.contour(TREES_MAP, np.arange(len(LRS_MAP)), MAP, levels=[0.46], colors="white", linewidths=0.8)
+    ax.plot([m], [k], "o", ms=9, mfc="none", mec="red", mew=2)
+    ax.set_xscale("log")
+    ax.set_yticks(np.arange(len(LRS_MAP)))
+    ax.set_yticklabels([fr(v, 2) for v in LRS_MAP], fontsize=7)
+    ax.set_xlabel("nombre d'arbres")
+    ax.set_ylabel("learning rate")
+    best = int(np.argmin(MAP[k]))
+    ax.set_title(f"{fr(MAP[k, m - 1], 3)} (au mieux {fr(MAP[k, best], 3)}, à {best + 1} arbres)", fontsize=8)
+
+
+wbw.explore(draw_map, lr=[float(v) for v in LRS_MAP], trees=(1, 1500), vary="trees", grid={"trees": [10, 40, 200, 1500]},
+            labels={"lr": "η = {}", "trees": "{} arbres"})
+plt.show()"""
+
+# ---- 14.33 -----------------------------------------------------------------
+TODO_33 = r'''def tune_and_fit_33(X, y):
+    """Choose the settings of a gradient boosting from (X, y) ONLY (a DataFrame like X_DEL_TRAIN, its labels) and
+    return the fitted classifier (it has predict_proba). The whole call, search and final fit, must take less than
+    60 s of CPU time and of clock time."""
+    raise NotImplementedError("tune_and_fit_33")'''
+
+SOLUTION_33 = r'''import itertools
+
+
+def tune_and_fit_33(X, y):
+    """Choose the settings of a gradient boosting from (X, y) ONLY (a DataFrame like X_DEL_TRAIN, its labels) and
+    return the fitted classifier (it has predict_proba). The whole call, search and final fit, must take less than
+    60 s of CPU time and of clock time."""
+    X_fit, X_hold, y_fit, y_hold = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+    best_params, best_loss = None, np.inf
+    for depth, l2, leaf in itertools.product([2, 3], [0.0, 3.0], [20, 80]):       # 8 candidates, a few s each
+        params = dict(learning_rate=0.05, max_iter=2000, max_depth=depth, max_leaf_nodes=None, l2_regularization=l2,
+                      min_samples_leaf=leaf, early_stopping=True, validation_fraction=0.15, n_iter_no_change=50,
+                      random_state=0)
+        candidate = HistGradientBoostingClassifier(**params).fit(X_fit, y_fit)
+        loss = log_loss(y_hold, candidate.predict_proba(X_hold)[:, 1])
+        if loss < best_loss:
+            best_params, best_loss = params, loss
+    return HistGradientBoostingClassifier(**best_params).fit(X, y)                # refit on all the training data
+'''
+
+CHECK_33 = r'''from wb.nbtools import challenge_report
+
+
+def losses_33(y, p):
+    """The log-loss of each delivery (an array), probabilities clipped away from 0 and 1."""
+    p = np.clip(np.asarray(p, dtype=float), 1e-15, 1 - 1e-15)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+with checked("14.33"):
+    if globals().get("REVEALED_33") is None:
+        cpu_33, wall_33 = time.process_time(), time.perf_counter()
+        model_33 = tune_and_fit_33(X_DEL_TRAIN.copy(), Y_DEL_TRAIN.copy())
+        cpu_33, wall_33 = time.process_time() - cpu_33, time.perf_counter() - wall_33
+        if returned("14.33", "tune_and_fit_33", model_33):
+            X_SEALED_33, Y_SEALED_33 = tabular_data.make_deliveries(50_000, seed=14330)   # 50,000 new deliveries
+            mine_33 = losses_33(Y_SEALED_33, model_33.predict_proba(X_SEALED_33)[:, 1])
+            forest_33 = make_pipeline(onehot(), RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=-1))
+            forest_33.fit(X_DEL_TRAIN, Y_DEL_TRAIN)                                  # the forest of 14.15's settings
+            theirs_33 = losses_33(Y_SEALED_33, forest_33.predict_proba(X_SEALED_33)[:, 1])
+            oracle_33 = losses_33(Y_SEALED_33, tabular_data.true_proba(X_SEALED_33)).mean()
+            rng_33 = np.random.default_rng(0)                                        # paired bootstrap (bonus B9)
+            diffs_33 = mine_33 - theirs_33
+            boot_33 = np.array([diffs_33[rng_33.integers(0, len(diffs_33), len(diffs_33))].mean() for _ in range(1000)])
+            shuffled_33 = tune_and_fit_33(X_DEL_TRAIN.copy(), np.random.default_rng(1433).permutation(Y_DEL_TRAIN))
+            control_33 = losses_33(Y_SEALED_33, shuffled_33.predict_proba(X_SEALED_33)[:, 1]).mean()
+            REVEALED_33 = {"loss": float(mine_33.mean()), "forest": float(theirs_33.mean()), "oracle": float(oracle_33),
+                           "low": float(np.quantile(boot_33, 0.025)), "high": float(np.quantile(boot_33, 0.975)),
+                           "cpu": cpu_33, "wall": wall_33, "control": float(control_33)}
+    if globals().get("REVEALED_33") is not None:
+        r_33 = REVEALED_33
+        print(f"log-loss on 50,000 new deliveries: yours {r_33['loss']:.4f} · the forest {r_33['forest']:.4f} · the "
+              f"oracle (true probabilities) {r_33['oracle']:.4f}")
+        print(f"yours minus the forest: {r_33['loss'] - r_33['forest']:+.4f}, 95 % paired bootstrap interval "
+              f"[{r_33['low']:+.4f} ; {r_33['high']:+.4f}] · tune_and_fit_33: {r_33['cpu']:.1f} s of CPU, "
+              f"{r_33['wall']:.1f} s of clock")
+        if r_33["control"] < 0.54:
+            print(f"⚠️ Ex 14.33 : le défi n'est pas validé : entraînée sur des retards mélangés au hasard, ta méthode fait "
+                  f"encore {fr(r_33['control'], 4)} (une méthode honnête ne descend pas sous 0,55 environ) : voit-elle "
+                  "les livraisons de la vérification (des variables globales, un fit qui ignore ses arguments) ?")
+        elif r_33["cpu"] > 60 or r_33["wall"] > 60:
+            said("14.33", "wrong", f"❌ Ex 14.33 : budget dépassé : {fr(r_33['cpu'], 1)} s de CPU et {fr(r_33['wall'], 1)} s "
+                 "d'horloge pour tune_and_fit_33 (60 s au plus chacun) : moins de candidats, un learning rate plus grand "
+                 "pendant la recherche, ou un early stopping plus impatient.")
+        elif r_33["high"] >= 0:
+            said("14.33", "wrong", f"❌ Ex 14.33 : l'intervalle apparié contre la forêt, [{fr(r_33['low'], 4)} ; "
+                 f"{fr(r_33['high'], 4)}], ne reste pas sous 0 : ton boosting ne bat pas la forêt de façon sûre.")
+        else:
+            reached_33 = challenge_report(
+                "14.33", "log-loss sur 50 000 livraisons neuves", r_33["loss"], 0.459, higher_is_better=False, digits=4,
+                hints=[(r_33["loss"] > 0.46, "les réglages par défaut font 0,4609 : leurs arbres de 31 feuilles apprennent "
+                                             "les villes rares par cœur (🔮 14.30) ; essaie des arbres plus petits"),
+                       "un learning rate plus petit demande plus d'arbres : laisse l'early stopping les compter "
+                       "(manipulation avant ce défi)",
+                       "choisis entre quelques candidats sur une validation tirée de X seulement, puis réentraîne le "
+                       "meilleur sur tout X"],
+                see="14.29, 14.30 et la manipulation")
+            if reached_33:
+                print(f"bon résultat : battre la forêt et l'objectif en {fr(r_33['cpu'], 1)} s de CPU."
+                      + (" 🌟 Palier atteint : 0,458 au plus." if r_33["loss"] <= 0.458 else
+                         " Palier 🌟 : 0,458 au plus."))'''
+
+# ---- 14.34 (optional) --------------------------------------------------------
+TODO_34 = r'''hgb_34 = ...         # HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, max_depth=2, early_stopping=False,
+                     #   random_state=0), fitted on X_DEL_TRAIN, Y_DEL_TRAIN (native categorical features)
+lgbm_34 = ...        # lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, num_leaves=4,
+                     #   random_state=0, verbose=-1), fitted on X_DEL_TRAIN, Y_DEL_TRAIN
+xgb_34 = ...         # xgboost.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, tree_method="hist",
+                     #   enable_categorical=True, random_state=0), fitted on X_DEL_TRAIN, Y_DEL_TRAIN
+hgb_loss_34 = ...    # a) the validation log-loss (X_DEL_VAL, Y_DEL_VAL) of hgb_34
+lgbm_loss_34 = ...   # b) the validation log-loss of lgbm_34
+xgb_loss_34 = ...    # c) the validation log-loss of xgb_34
+seconds_34 = ...     # dict {"hgb": ..., "lgbm": ..., "xgb": ...}: the fit time of each model, in seconds'''
+
+SOLUTION_34 = r'''seconds_34 = {}
+models_34 = {"hgb": HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, max_depth=2, early_stopping=False,
+                                                   random_state=0),
+             "lgbm": lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, num_leaves=4,
+                                             random_state=0, verbose=-1),
+             "xgb": xgboost.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, tree_method="hist",
+                                          enable_categorical=True, random_state=0)}
+for name, model in models_34.items():
+    start = time.perf_counter()
+    model.fit(X_DEL_TRAIN, Y_DEL_TRAIN)
+    seconds_34[name] = time.perf_counter() - start
+hgb_34, lgbm_34, xgb_34 = models_34["hgb"], models_34["lgbm"], models_34["xgb"]
+hgb_loss_34 = log_loss(Y_DEL_VAL, hgb_34.predict_proba(X_DEL_VAL)[:, 1])
+lgbm_loss_34 = log_loss(Y_DEL_VAL, lgbm_34.predict_proba(X_DEL_VAL)[:, 1])
+xgb_loss_34 = log_loss(Y_DEL_VAL, xgb_34.predict_proba(X_DEL_VAL)[:, 1])
+'''
+
+CHECK_34 = r'''wb.check("14.34a", hgb_loss_34)
+wb.check("14.34b", lgbm_loss_34)
+wb.check("14.34c", xgb_loss_34)
+if filled(seconds_34):
+    print("fit times (s):", {name: round(float(seconds), 2) for name, seconds in dict(seconds_34).items()})'''
+
+PART_E = Part("E", "Le boosting tel qu'on l'utilise",
+              "Ce qu'on fait vraiment d'un gradient boosting au travail : laisser HistGradientBoosting s'arrêter "
+              "tout seul et lire sa courbe (14.29, sur California), lui donner des features catégorielles (🔮 14.30), "
+              "lire ses importances sans se faire piéger (14.31), expliquer ses prédictions (14.32), puis le régler "
+              "sous un budget de temps pour battre une forêt (🏆 14.33) ; 14.34, facultatif, compare LightGBM et "
+              "XGBoost. Fiche §14.9. La cellule suivante crée **les livraisons** : 30 000 colis, livrés à l'heure (0) "
+              "ou en retard (1), décrits par neuf colonnes dont trois catégorielles (`carrier`, 5 transporteurs ; "
+              "`city`, 100 villes, quelques grandes et beaucoup de petites ; `weather`, 4 météos, parfois inconnue), "
+              "coupés en 20 000 d'entraînement et 10 000 de validation. Elle définit aussi `onehot()` et `codes()`, "
+              "deux autres façons d'encoder ces trois colonnes (le `ColumnTransformer` qui les assemble est détaillé "
+              "au ch. 15).",
+              given=PART_E_GIVEN, exercises=[
+    Ex("14.29", "📦", 2, 30, "L'early stopping intégré de HistGradientBoosting, et sa courbe de validation",
+       "laisser HistGradientBoosting choisir son nombre d'arbres, et lire ce qu'il garde dans ses attributs.",
+       "Ex 14.26 · ch. 9 (early stopping) · fiche §14.9", thread="California", tracks="R, C",
+       body=r"""En 14.26, tu as fait l'early stopping toi-même, sur une courbe calculée par `staged_predict`. HistGradientBoosting sait le faire seul : avec `early_stopping=True`, il met de côté une part de **son** entraînement (`validation_fraction`), suit après chaque arbre son score sur cette validation interne, et s'arrête quand `n_iter_no_change` arbres de suite ne l'ont pas amélioré. Ses attributs gardent la trace : `n_iter_`, `train_score_` et `validation_score_`. Lis leur docstring (`help(HistGradientBoostingRegressor)`) : que contient l'entrée 0, et que vaut le « score » quand `scoring="loss"` (le défaut) ?
+
+Entraîne `hgb_29`, le modèle décrit dans la cellule, sur les 16 512 districts d'entraînement de California, puis calcule :
+a) `n_iter_29` : le nombre d'arbres qu'il a construits ;
+b) `best_29` : le nombre d'arbres au meilleur score de validation ;
+c) `val_rmse_29` : sa meilleure RMSE de validation, calculée à partir de `validation_score_` ;
+d) `test_rmse_29` : sa RMSE de test, tel qu'il est.
+
+La vérification trace les deux courbes, converties en RMSE.
+
+Dans tes notes : combien d'arbres `predict` utilise-t-il, ceux d'avant le meilleur score ou tous ? Que font XGBoost et LightGBM (14.26) ? Pourquoi `validation_score_` est-il négatif ? Le modèle a-t-il vu ses districts de validation interne pendant l'entraînement ?""",
+       todo=TODO_29, check=CHECK_29, solution=SOLUTION_29 + as_printed(CHECK_29, "14.29"),
+       record=r'''wb.record("14.29a", n_iter_29,
+          mistakes={"c'est le nombre d'arbres au meilleur score : on demande combien il en a construit (n_iter_)": best_29,
+                    "c'est max_iter : l'early stopping s'est-il déclenché ? relis n_iter_": 1000,
+                    "validation_score_ a une entrée de plus que d'arbres : celle d'avant le premier arbre": n_iter_29 + 1})
+wb.record("14.29b", best_29,
+          mistakes={"l'entrée 0 est le modèle avant tout arbre : la position du meilleur score est déjà un nombre d'arbres": best_29 + 1,
+                    "le score est l'opposé de la loss : le meilleur est le plus GRAND (np.argmax)": int(np.argmin(hgb_29.validation_score_)),
+                    "c'est le nombre d'arbres construits : on demande celui du meilleur score": n_iter_29})
+wb.record("14.29c", val_rmse_29, decimals=4,
+          mistakes={"avec loss='squared_error', la loss est la MOITIÉ de la MSE : multiplie par 2 avant la racine": float(np.sqrt(-hgb_29.validation_score_.max())),
+                    "c'est une demi-MSE : multiplie par 2 et prends la racine pour avoir une RMSE": float(-hgb_29.validation_score_.max()),
+                    "c'est la RMSE de test : on demande la meilleure RMSE de la validation interne": test_rmse_29})
+wb.record("14.29d", test_rmse_29, decimals=4,
+          mistakes={"c'est une MSE : prends sa racine": test_rmse_29 ** 2,
+                    "c'est la RMSE de la validation interne : on demande celle du test": val_rmse_29})''',
+       note="Le modèle construit 326 arbres ; son meilleur score de validation est après 306 arbres, et il en garde 326 : "
+            "HistGradientBoosting s'arrête, mais ne revient pas en arrière (les 20 derniers arbres n'ont rien amélioré, "
+            "ils ne coûtent presque rien ici) ; XGBoost et LightGBM, eux, prédisent avec le meilleur nombre d'arbres. "
+            "Avec `scoring=\"loss\"`, le score est l'opposé de la loss, et la loss `squared_error` vaut la **moitié** de "
+            "la MSE : la meilleure RMSE de validation vaut $\\sqrt{-2 \\times \\text{score}} \\approx 0{,}446$ (pas "
+            "$\\sqrt{-\\text{score}} \\approx 0{,}316$). Sa RMSE de test, 0,445, est celle de 14.26 en moins de lignes. "
+            "Les 3 303 districts de la validation interne (20 % de l'entraînement, tirés avec `random_state`) n'ont "
+            "servi qu'à choisir le nombre d'arbres : ils sont perdus pour l'apprentissage, c'est le prix de "
+            "l'early stopping intégré."),
+
+    Ex("14.30", "🔮", 1, 15, "Catégorielles : encodage natif, one-hot ou codes entiers ?",
+       "prévoir ce que l'encodage des catégorielles change à un gradient boosting, selon la taille de ses arbres.",
+       "ch. 12 (one-hot, encodage ordinal) · Ex 14.26 · fiche §14.9 (les catégorielles)", thread="synthétique",
+       tracks="R, C", hypothesis=True,
+       body=r"""Trois façons de donner `carrier`, `city` et `weather` à HistGradientBoostingClassifier : **natif** (les colonnes pandas de type `category` telles quelles : depuis scikit-learn 1.6, `categorical_features="from_dtype"` est le défaut) ; **one-hot** (`onehot()`, une colonne 0/1 par catégorie) ; **codes entiers** (`codes()`, chaque catégorie remplacée par son numéro, que l'arbre prend pour un nombre). L'expérience entraîne les trois avec les réglages par défaut (des arbres de 31 feuilles au plus, l'early stopping intégré), puis avec des arbres de profondeur 2 (`max_depth=2`), et mesure la log-loss sur les 10 000 livraisons de validation (plus petite = meilleure).
+
+Prédis, **avant** d'exécuter quoi que ce soit :
+a) `gap_default_30` : avec les réglages par défaut, la log-loss du one-hot moins celle du natif : `"A"` sous −0,005 (le one-hot nettement meilleur) ; `"B"` entre −0,005 et +0,005 (à égalité) ; `"C"` au-dessus de +0,005 (le natif nettement meilleur) ;
+b) `codes_30` : avec les réglages par défaut, la log-loss des codes entiers moins celle du natif : `"A"` sous 0,005 ; `"B"` de 0,005 à 0,02 ; `"C"` au-dessus de 0,02 ;
+c) `shallow_30` : en natif, des arbres de profondeur 2 font-ils une log-loss **plus petite** que les arbres par défaut ? (`True` ou `False`)
+
+Puis exécute l'expérience (une dizaine de secondes) : elle affiche, pour chaque encodage et chaque taille d'arbres, la log-loss, la durée d'entraînement, le nombre de colonnes que voit le modèle et le nombre d'arbres qu'il garde.""",
+       todo=r'''gap_default_30 = ...   # a) "A", "B" or "C"
+codes_30 = ...         # b) "A", "B" or "C"
+shallow_30 = ...       # c) True or False''',
+       solution=r'''gap_default_30, codes_30, shallow_30 = "B", "B", True   # the predictions, for the record''',
+       after=[("code", guarded(EXPERIMENT_30, ["gap_default_30", "codes_30", "shallow_30"],
+                               "⏳ Ex 14.30 : écris d'abord tes trois prédictions, puis relance cette cellule.",
+                               measured=MEASURED_30)),
+              ("md", "Dans tes notes : compare avec tes prédictions, et explique chacun des trois résultats par la "
+                     "façon dont un arbre coupe une catégorielle selon l'encodage (fiche §14.9). Compare aussi les "
+                     "colonnes des deux tailles d'arbres. Que coûte le one-hot en temps, et d'où vient ce coût ?"),
+              ("record", RECORD_30)],
+
+       note="Mesuré : avec les réglages par défaut, natif 0,4605, one-hot 0,4601 (à égalité : B), codes entiers 0,4727 "
+            "(+0,012 : B) ; avec des arbres de profondeur 2, natif 0,4580 (meilleur que par défaut : `True`), one-hot "
+            "0,4839, codes entiers 0,4876. Le one-hot fait voir au modèle 115 colonnes au lieu de 9, et s'entraîne 4 à "
+            "6 fois plus lentement. Un split natif trie les catégories selon la cible et coupe la liste triée en une "
+            "fois ; le one-hot n'isole qu'une catégorie par split, et rattrape le natif quand les arbres ont assez de "
+            "feuilles (31), pas quand ils n'ont que deux niveaux ; les codes entiers imposent un ordre arbitraire, que "
+            "plusieurs seuils ne suffisent pas à démêler. Les arbres de profondeur 2 gagnent ici parce que la vraie "
+            "probabilité est presque une somme d'effets (une ville, un transporteur, une météo, deux interactions de "
+            "deux features) : des arbres de 31 feuilles ajoutent des interactions qui n'existent pas, et apprennent "
+            "par cœur les villes rares. Mêmes conclusions sur trois autres tirages des livraisons."),
+
+    Ex("14.31", "📦", 3, 35, "Importance par gain, par nombre de splits et par permutation",
+       "comparer les trois importances d'un gradient boosting, et voir ce qui trompe les deux premières.",
+       "Ex 14.19 · 🔮 14.30 · fiche §14.9 (les importances)", thread="synthétique", tracks="C",
+       body=r"""`LGBM_E`, un LightGBM de 300 arbres de 15 feuilles au plus, appris sur les livraisons (la cellule fournie ; il lit les colonnes `category` comme catégorielles). Une colonne ne dit **rien** du retard : `order_ref`, le numéro de commande, différent pour chaque livraison. Calcule trois `pandas.Series` indexées par les colonnes et triées par ordre décroissant : `split_31`, le `feature_importances_` de LightGBM (**par défaut, il compte les splits** de chaque feature) ; `gain_31`, sa part du gain total (`LGBM_E.booster_.feature_importance("gain")`, divisé par sa somme) ; `perm_31`, l'importance par permutation sur la validation (`permutation_importance(LGBM_E, X_DEL_VAL, Y_DEL_VAL, scoring="neg_log_loss", n_repeats=5, random_state=0)`, attribut `importances_mean`). Puis :
+a) `ref_split_31` : le rang de `order_ref` dans `split_31` (1 pour la feature la plus coupée) ;
+b) `ref_gain_31` : la part du gain total qui revient à `order_ref` ;
+c) `ref_perm_31` : le rang de `order_ref` dans `perm_31` ;
+d) `top_oh_31` : `lgbm_oh_31`, le même LightGBM (mêmes réglages) appris sur la table **one-hot** `X_DEL_TRAIN_OH` (115 colonnes) ; le nom de sa colonne de plus grand gain ;
+e) `city_oh_31` : la part du gain total de `lgbm_oh_31` qui revient aux 100 colonnes `city_…` ensemble.
+
+La permutation prend une dizaine de secondes. La vérification trace les trois importances.
+
+Dans tes notes : pourquoi une colonne sans aucun lien avec le retard reçoit-elle tant de splits, et une part du gain ? Pourquoi la permutation ne s'y laisse-t-elle pas prendre ? Que devient l'importance de `city` une fois la colonne éclatée en 100, et comment la retrouver ? Laquelle des trois importances montrerais-tu à un collègue, et avec quelle précaution ?""",
+       given=GIVEN_31, todo=TODO_31, check=CHECK_31, solution=SOLUTION_31 + as_printed(CHECK_31, "14.31"),
+       record=r'''wb.record("14.31a", ref_split_31, choices=list(range(1, 10)),
+          fractional="un nombre non entier : est-ce une importance ? on demande un rang, de 1 à 9",
+          mistakes={"le rang se compte à partir de 1 (la feature la plus coupée) : as-tu pris la position Python ?": ref_split_31 - 1,
+                    "c'est son rang par la part du gain : on demande le rang par le nombre de splits (feature_importances_ par défaut)": list(gain_31.index).index("order_ref") + 1,
+                    "le rang se compte depuis la feature la plus coupée : as-tu trié dans l'ordre décroissant ?": 10 - ref_split_31})
+wb.record("14.31b", ref_gain_31, decimals=3,
+          mistakes={"c'est sa part des splits : on demande sa part du gain (importance_type « gain »)": float(split_31["order_ref"] / split_31.sum()),
+                    "c'est son gain brut : divise par la somme des gains de toutes les features": float(gain_raw_31[list(columns_31).index("order_ref")])})
+wb.record("14.31c", ref_perm_31, choices=list(range(1, 10)),
+          fractional="un nombre non entier : est-ce une importance ? on demande un rang, de 1 à 9",
+          mistakes={"le rang se compte à partir de 1 : as-tu pris la position Python ?": ref_perm_31 - 1,
+                    "c'est son rang par le nombre de splits : on demande le rang par permutation": ref_split_31})
+wb.record("14.31d", top_oh_31,
+          mistakes={"c'est la première feature du modèle natif : on demande la première colonne du modèle appris sur la table one-hot": gain_31.index[0],
+                    "c'est la deuxième colonne : relis l'ordre décroissant du gain de lgbm_oh_31": gain_oh_31.index[1]})
+wb.record("14.31e", city_oh_31, decimals=2,
+          mistakes={"c'est la part de la meilleure colonne city_… seule : additionne les 100 colonnes city_…": float(gain_oh_31[[c for c in gain_oh_31.index if c.startswith("city_")]].max()),
+                    "c'est la part de city dans le modèle natif : on demande celle des 100 colonnes du modèle one-hot": float(gain_31["city"])})''',
+       note="`order_ref`, qui ne dit rien du retard, est la 3ᵉ feature la plus coupée (576 splits, derrière `city` et "
+            "`distance_km`) et reçoit 4,6 % du gain ; par permutation sur la validation, il est dernier (importance "
+            "légèrement négative : le mélanger ne coûte rien). Une colonne continue aux valeurs toutes distinctes offre "
+            "un seuil partout : quand un nœud n'a plus rien d'utile à couper, l'arbre en trouve toujours un qui gagne un "
+            "peu **sur l'entraînement**, et le gain et les splits le comptent ; la permutation mesure ce que le modèle "
+            "perd sur des données qu'il n'a pas vues (sur l'entraînement, `order_ref` ferait perdre 0,017 : les arbres "
+            "s'en servent pour retenir des livraisons). Une fois `city` éclatée en 100 colonnes, la première colonne "
+            "par le gain est `distance_km` (19 %) ; la meilleure colonne de ville n'en a que 6 %, mais les 100 ensemble "
+            "font 40 %, autant que `city` dans le modèle natif (42 %) : pour une catégorielle encodée, on additionne ses "
+            "colonnes. Je montrerais la permutation sur la validation, avec ses écarts-types (`importances_std`), en "
+            "précisant qu'elle mesure ce que **ce** modèle utilise, et qu'elle partage l'importance de deux features "
+            "corrélées (`distance_km` et `drive_min`)."),
+
+    Ex("14.32", "📦", 3, 40, "Expliquer un gradient boosting : valeurs SHAP et dépendance partielle",
+       "expliquer une prédiction par ses valeurs SHAP, et l'effet d'une feature par sa dépendance partielle.",
+       "Ex 14.31 · ch. 13 (log-odds) · fiche §14.9 (expliquer une prédiction) · bonus B6 (la théorie)",
+       thread="synthétique", tracks="C",
+       body=r"""Une importance dit ce que le modèle utilise **en général** ; un client demande pourquoi **son** colis a été prédit en retard. Les **valeurs SHAP** répondent : pour une prédiction, une contribution par feature, en log-odds, qui s'additionnent exactement à la prédiction : $\text{log-odds}(\mathbf{x}) = \text{base} + \sum_j \phi_j(\mathbf{x})$ (`base` : la moyenne des log-odds du modèle). Pour des arbres, `shap.TreeExplainer` les calcule exactement et vite (la théorie, les valeurs de Shapley, est au bonus B6). Avec `LGBM_E` (14.31) :
+- `shap_32` : les valeurs SHAP des 1 000 premières livraisons de validation (`ROWS_32`), un tableau de forme `(1000, 9)` ; `base_32` : l'`expected_value` de l'explainer ;
+a) `additive_32` : `True` si `base_32` plus la somme de chaque ligne de `shap_32` redonne `LGBM_E.predict(ROWS_32, raw_score=True)` (les log-odds du modèle) à $10^{-6}$ près ;
+- `row_32` : la position, dans `ROWS_32`, de la livraison à la plus grande probabilité prédite de retard ;
+b) `top_32` : le nom de sa feature de plus grande valeur SHAP (la plus positive) ;
+c) `proba_32` : sa probabilité de retard, recalculée **à partir de `base_32` et de ses valeurs SHAP seulement** (la sigmoïde des log-odds) ;
+d) `jump_32` : la **dépendance partielle** de `distance_km` : pour chaque distance $k$ de `KM_32` (5 à 40 km), fixe `distance_km` à $k$ pour les 2 000 livraisons de `PDP_ROWS_32` (une copie, les autres colonnes inchangées) et fais la moyenne des probabilités prédites ; `pdp_32` est le tableau de ces 36 moyennes, et `jump_32` la distance $k$ où la courbe monte le plus entre $k$ et $k + 1$ km.
+
+La vérification affiche la livraison expliquée et trace ses valeurs SHAP, la moyenne des |SHAP| sur les 1 000 livraisons, et la dépendance partielle.
+
+Dans tes notes : raconte en une phrase pourquoi ce colis est prédit en retard. Le classement par moyenne des |SHAP| ressemble-t-il à celui de la permutation (14.31) ? Que dit la marche de la dépendance partielle ? Fixer la distance à 40 km en gardant le `drive_min` d'un trajet de 8 km : quel problème cela pose-t-il ?""",
+       given=GIVEN_32, todo=TODO_32, check=CHECK_32, solution=SOLUTION_32 + as_printed(CHECK_32, "14.32"),
+       record=r'''wb.record("14.32a", additive_32, mistakes={"base + somme des valeurs SHAP d'une ligne = log-odds du modèle (raw_score=True), pas sa probabilité : compares-tu bien des log-odds ?": not additive_32})
+second_32 = ROWS_32.columns[int(np.argsort(shap_32[row_32])[-2])]
+mistakes_32b = {"c'est la deuxième contribution : on demande la plus grande valeur SHAP (la plus positive)": second_32}
+largest_abs_32 = ROWS_32.columns[int(np.argmax(np.abs(shap_32[row_32])))]
+if largest_abs_32 not in (top_32, second_32):
+    mistakes_32b["c'est la plus grande en valeur absolue : on demande la plus POSITIVE, celle qui pousse vers le retard"] = largest_abs_32
+wb.record("14.32b", top_32, mistakes=mistakes_32b)
+wb.record("14.32c", proba_32, decimals=3,
+          mistakes={"c'est la somme des log-odds : applique la sigmoïde 1 / (1 + exp(-z))": float(base_32 + shap_32[row_32].sum()),
+                    "as-tu oublié base_32 ? les valeurs SHAP s'ajoutent à la moyenne du modèle": float(1 / (1 + np.exp(-shap_32[row_32].sum())))})
+wb.record("14.32d", jump_32, choices=[int(k) for k in KM_32[:-1]],
+          fractional="un nombre non entier : on demande une distance k de KM_32 (un entier)",
+          mistakes={"c'est k + 1 : on demande le k où la courbe monte le plus entre k et k + 1 km": jump_32 + 1})''',
+       note="Les valeurs SHAP s'additionnent exactement aux log-odds du modèle (écart de l'ordre de $10^{-15}$ ; "
+            "LightGBM les calcule aussi lui-même, `predict(..., pred_contrib=True)`, et donne les mêmes nombres). La "
+            "livraison la plus à risque est prédite en retard surtout à cause de sa ville, puis de sa météo et de son "
+            "transporteur (la sortie du corrigé donne ses contributions) ; sa probabilité, recalculée par la sigmoïde "
+            "de base + somme, est celle de `predict_proba`. Le classement par moyenne des |SHAP| (`city`, `weather`, "
+            "`carrier`, `distance_km`…) ressemble à celui de la permutation ; `order_ref` y a encore une petite part, "
+            "parce que SHAP explique ce que fait le modèle, même quand il a appris du bruit. La dépendance partielle "
+            "est plate sous 25 km, puis fait une marche entre 25 et 26 km : le modèle a retrouvé le seuil des "
+            "données (le risque saute au-delà de 25 km). Fixer `distance_km` à 40 km en gardant un `drive_min` de 8 km "
+            "décrit des livraisons qui n'existent pas : quand deux features sont liées, la dépendance partielle "
+            "interroge le modèle hors de ses données (B6 présente les courbes ICE et les dépendances conditionnelles)."),
+
+    Ex("14.33", "🏆", 4, 90, "Défi : battre la forêt avec un boosting réglé en moins de 60 s de CPU",
+       "régler un gradient boosting sous un budget de calcul, et prouver qu'il bat une forêt sur des données neuves.",
+       "Ex 14.29 · 🔮 14.30 · la manipulation ci-dessus · fiche §14.9 (régler sous un budget)", thread="synthétique",
+       tracks="C",
+       body=r"""**Objectif** : une log-loss d'au plus **0,459** sur **50 000 livraisons neuves**, tirées par la vérification (la même loi, d'autres colis). Écris `tune_and_fit_33(X, y)`, qui reçoit la table d'entraînement (un `DataFrame` comme `X_DEL_TRAIN`) et ses labels, **choisit ses réglages à partir de ces seules données** (une validation que tu tires de `X`, une petite recherche, l'early stopping…) et rend le classifieur entraîné (avec `predict_proba`). Trois conditions de plus :
+- **le budget** : tout l'appel, recherche et entraînement final compris, prend au plus **60 s de CPU** (`time.process_time()`, tous les fils du processus) et 60 s d'horloge ; une recherche en processus parallèles (`n_jobs=-1` d'un `GridSearchCV`) n'est pas comptée en CPU : l'horloge la rattrape ;
+- **battre la forêt** : la forêt aléatoire aux réglages de 14.15 (100 arbres, `random_state=0`, `n_jobs=-1`), sur les catégorielles en one-hot, apprise sur les mêmes 20 000 livraisons ; la vérification calcule l'écart de log-loss livraison par livraison et son **intervalle bootstrap apparié à 95 %** (le bonus B9 l'explique) : il doit rester tout entier sous 0 ;
+- **l'honnêteté** : la vérification relance ta fonction sur des retards mélangés au hasard ; une méthode honnête n'y apprend rien (log-loss vers 0,556).
+
+Pour te situer : HistGradientBoostingClassifier avec ses réglages par défaut fait 0,4609 ; la forêt, environ 0,506 ; l'**oracle**, qui connaît la vraie probabilité de retard de chaque colis, 0,4497 : aucun modèle ne fait mieux, sauf par chance. Palier 🌟 : 0,458 au plus. Le résultat est révélé **une fois par session** (relancer la cellule redonne le même ; redémarre le noyau pour une nouvelle tentative). Ce défi se corrige avec `05_solutions.md`.
+
+Dans tes notes : les candidats essayés et leur log-loss sur ta validation ; ce qui a le plus aidé ; ton temps de CPU, et ce que tu ferais avec dix fois plus de budget.""",
+       todo=TODO_33, check=CHECK_33, solution=SOLUTION_33 + CHECK_33.replace('with checked("14.33"):\n', "if True:\n"),
+       note="Le corrigé passe le défi et le palier : 0,4574 sur les 50 000 livraisons neuves (la forêt 0,506, l'oracle "
+            "0,4497), intervalle apparié contre la forêt entièrement sous 0, en 6 s de CPU environ. Sa recherche "
+            "essaie huit candidats (profondeur 2 ou 3, régularisation L2 0 ou 3, au moins 20 ou 80 exemples par "
+            "feuille), tous avec un learning rate de 0,05 et l'early stopping intégré, sur un quart de l'entraînement "
+            "mis de côté ; il garde la profondeur 2 et 80 exemples par feuille, puis réentraîne sur les 20 000 "
+            "livraisons. Ce qui aide le plus : des arbres petits (les effets s'additionnent, 🔮 14.30), puis un "
+            "learning rate plus petit avec l'early stopping (la manipulation) ; la régularisation compte peu. Avec dix "
+            "fois plus de budget : une validation croisée au lieu d'une seule validation, et une recherche plus large "
+            "(`max_leaf_nodes`, `max_features`, des interactions permises seulement entre certaines features)."),
+
+    Ex("14.34", "📦", 2, 25, "LightGBM et XGBoost face à HistGradientBoosting sur des catégorielles",
+       "donner des catégorielles natives aux trois bibliothèques de gradient boosting, et comparer.",
+       "Ex 14.26 · 🔮 14.30 · fiche §14.9", thread="synthétique", tracks="C",
+       body=r"""Les trois bibliothèques de 14.26 savent lire une colonne pandas de type `category` : HistGradientBoosting (`categorical_features="from_dtype"`, le défaut), LightGBM (`categorical_feature="auto"`, le défaut) et XGBoost, à condition de le lui demander (`enable_categorical=True`, avec `tree_method="hist"`). Entraîne les trois avec les mêmes réglages (300 arbres, learning rate 0,05, arbres de profondeur 2 : `max_depth=2`, et pour LightGBM aussi `num_leaves=4`), sans early stopping, sur les 20 000 livraisons d'entraînement, chronomètre chaque `fit`, puis calcule leurs log-loss de validation :
+a) `hgb_loss_34` (HistGradientBoosting) ; b) `lgbm_loss_34` (LightGBM) ; c) `xgb_loss_34` (XGBoost).
+
+Les log-loss de LightGBM et de XGBoost se vérifient à 2 décimales seulement : leur calcul peut changer à la marge d'une machine à l'autre.
+
+Dans tes notes : les trois sont-ils d'accord ? Que se passe-t-il si tu oublies `enable_categorical=True` (essaie) ? Le plus rapide ici l'est-il aussi sur 10 millions de lignes, d'après la fiche ?""",
+       todo=TODO_34, check=CHECK_34, solution=SOLUTION_34 + as_printed(CHECK_34, "14.34"),
+       record=r'''wb.record("14.34a", hgb_loss_34, decimals=3, mistakes={"c'est une log-loss d'entraînement : on demande celle de la validation (X_DEL_VAL)": log_loss(Y_DEL_TRAIN, hgb_34.predict_proba(X_DEL_TRAIN)[:, 1])})
+wb.record("14.34b", lgbm_loss_34, decimals=2)
+wb.record("14.34c", xgb_loss_34, decimals=2)''',
+       note="Les trois font presque la même log-loss (la sortie du corrigé les donne, à quelques millièmes l'une de "
+            "l'autre) : mêmes arbres de profondeur 2, même learning rate, catégorielles natives pour toutes. Sans "
+            "`enable_categorical=True`, XGBoost refuse les colonnes `category` (une `ValueError` qui le dit). Sur ce "
+            "petit tableau, les durées se valent à une seconde près et dépendent de la machine ; sur des millions de "
+            "lignes, LightGBM et XGBoost (et leurs versions GPU) prennent l'avantage, comme le dit la fiche (§14.8)."),
+])
 # ---------------------------------------------------------------------------
 # V4 (session 80): manipulations, 🔮 that show what was measured, « your forest against scikit-learn's »
 # ---------------------------------------------------------------------------
@@ -2505,7 +3100,7 @@ def draw_lr(ax, lr=0.1):
 wbw.explore(draw_lr, lr=LRS_21, grid={"lr": [0.02, 0.1, 0.5, 1.0]})
 plt.show()"""
 
-_BY_ID = {ex.id: ex for part in (PART_A, PART_B, PART_C, PART_D) for ex in part.exercises}
+_BY_ID = {ex.id: ex for part in (PART_A, PART_B, PART_C, PART_D, PART_E) for ex in part.exercises}
 _BY_ID["14.11"].after = [
     ("code", guarded(EXPERIMENT_11, ["vote_11", "shared_11", "pair_11"],
                      "⏳ Ex 14.11 : écris d'abord tes trois prédictions, puis relance cette cellule.",
@@ -2552,7 +3147,16 @@ _BY_ID["14.21"].after = [
     ("code", guarded(WIDGET_LR_21, ["ratio_21", "gain_21", "slow_beats_21"],
                      "⏳ Ex 14.21 : la manipulation lit les courbes de l'expérience ; écris d'abord tes prédictions."))]
 
-PARTS = [tree_prologue_part(), PART_A, PART_B, PART_C, PART_D]
+_BY_ID["14.32"].after = list(_BY_ID["14.32"].after) + [
+    ("md", "**Manipulation (fournie, non notée)**, avant le défi : la log-loss de validation des livraisons pour douze "
+           "learning rates (de 0,01 à 1) et de 1 à 1 500 arbres de 31 feuilles au plus, sans early stopping, "
+           "calculée une fois pour toutes (`data/precomputed/ch14/`). Couleur claire : log-loss basse ; trait blanc : "
+           "0,46 ; cercle rouge : ton réglage. Choisis un learning rate, puis fais glisser le nombre d'arbres : où est "
+           "le minimum, et que se passe-t-il après ? Lis la carte en diagonale : que vaut, à peu près, le produit "
+           "« learning rate × nombre d'arbres » au fond de la vallée ?"),
+    ("code", WIDGET_LR_TREES)]
+
+PARTS = [tree_prologue_part(), PART_A, PART_B, PART_C, PART_D, PART_E]
 NEXT_SESSION = [
     ("A", "14.11 à 14.14", "faire voter trois classifieurs du ch. 13, le vote et le bootstrap dans "
                            "mylearn.ensemble, un jury de votants indépendants puis corrélés, voting et stacking"),
@@ -2563,6 +3167,8 @@ NEXT_SESSION = [
                            "d'AdaBoost, AdaBoostClassifier et GradientBoostingRegressor dans mylearn.ensemble"),
     ("D", "14.26 à 14.28", "HistGradientBoosting, XGBoost et LightGBM sur California, un benchmark reproductible, "
                            "le défi RMSE ≤ 0,45"),
+    ("E", "14.29 à 14.34", "early stopping intégré, catégorielles natives, importances par gain et par permutation, "
+                           "valeurs SHAP, le défi sous budget de 60 s"),
 ]
 
 
@@ -2635,6 +3241,8 @@ def objectives_cell() -> list:
                "`ExtraTreesClassifier`, `AdaBoostClassifier` et `GradientBoostingRegressor`.\n"
                "- Utiliser les forêts de scikit-learn, HistGradientBoosting, XGBoost et LightGBM avec early "
                "stopping, et interpréter l'importance des features.\n"
+               "- Donner des features catégorielles à un gradient boosting, lire ses importances sans se faire "
+               "piéger, expliquer une prédiction par ses valeurs SHAP, et le régler sous un budget de calcul.\n"
                "- Choisir entre bagging et boosting, et rendre un benchmark reproductible.\n\n"
                "**Rappel express.** Vote pondéré : $\\hat y = \\arg\\max_k \\sum_m w_m\\,\\mathbb{1}[h_m(\\mathbf{x}) "
                "= k]$ ; majorité de $M$ votants indépendants, chacun juste avec la probabilité $q$ : $\\sum_{j > M/2} \\binom{M}{j} q^j (1 - q)^{M - j}$ "
@@ -2652,7 +3260,7 @@ def objectives_cell() -> list:
 
 def footer_cells(kind: str) -> list:
     later = ("" if PARTS else
-             "\n\n*Les exercices de code 14.11 à 14.28 (parties A à D, ta librairie `ensemble`) seront ajoutés à la "
+             "\n\n*Les exercices de code 14.11 à 14.34 (parties A à E, ta librairie `ensemble`) seront ajoutés à la "
              "prochaine session de génération ; relance alors `python tools/start_chapter.py 14` pour obtenir le "
              "notebook complet.*")
     return [md("## ✅ Bilan\n\n"
@@ -2660,8 +3268,8 @@ def footer_cells(kind: str) -> list:
                "1. Sais-tu dire quand un ensemble bat ses membres, et pourquoi il ne corrige pas un biais commun ?\n"
                "2. Sais-tu dérouler à la main un vote pondéré, un tour d'AdaBoost et une étape de gradient "
                "boosting ?\n"
-               "3. Sais-tu choisir entre une forêt et un gradient boosting, et régler le nombre d'arbres et le "
-               "learning rate ?\n\n"
+               "3. Sais-tu choisir entre une forêt et un gradient boosting, régler le nombre d'arbres et le "
+               "learning rate sous un budget, et lui donner des catégorielles ?\n\n"
                "**Pour aller plus loin** : les articles de Breiman (1996, 2001), de Freund et Schapire (1997) et de "
                "Friedman (2001), et le guide utilisateur « Ensembles » de scikit-learn, cités dans la fiche. La "
                "suite : le ch. 15 (scikit-learn), qui mettra ces ensembles dans des pipelines et des recherches "

@@ -1,0 +1,6 @@
+{
+ "data": "wb.tabular_data.make_deliveries(30_000, seed=1430), validation 10 000 (random_state=42, stratified)",
+ "model": "HistGradientBoostingClassifier(learning_rate=lr, max_iter=1500, early_stopping=False, random_state=0)",
+ "metric": "validation log-loss after each tree",
+ "scikit-learn": "1.6.1"
+}

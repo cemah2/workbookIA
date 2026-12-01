@@ -26,7 +26,8 @@ def mylearn_howto() -> str:
 
 def prediction_record(ex_id: str, value, message: str, others) -> str:
     """wb.record of a prediction: the right value, one neutral hint for every other option."""
-    return (f'wb.record("{ex_id}", {value!r}, mistakes={{"{message}": {sorted(others)!r}}}, prediction=True)'
+    others_set = "{" + ", ".join(repr(o) for o in sorted(others)) + "}"
+    return (f'wb.record("{ex_id}", {value!r}, mistakes={{"{message}": {others_set}}}, prediction=True)'
             if len(others) > 1 else
             f'wb.record("{ex_id}", {value!r}, mistakes={{"{message}": {next(iter(others))!r}}}, prediction=True)')
 
@@ -53,7 +54,7 @@ SIZE_19 = _sizes["int8"] / _sizes["float32"]
 SPEED_19 = _serve[("float32", 1)] / _serve[("int8", 1)]
 RIGHT_19 = int((wbe.replies("smollm2-int8")["human"] == 2).sum())
 ANSWER_19 = {"a": tranche(SIZE_19, (0.35, 0.6)),
-             "b": "A" if SPEED_19 >= 1.5 else "B" if SPEED_19 >= 1 / 1.3 else "C",
+             "b": "A" if SPEED_19 >= 1.2 else "B" if SPEED_19 >= 1 / 1.2 else "C",
              "c": "A" if RIGHT_19 >= 5 else "B" if RIGHT_19 >= 2 else "C"}
 
 RECORD_13 = (f'wb.record("B11.13a", "ACDG", mistakes='
@@ -280,7 +281,7 @@ Dans tes notes : pourquoi le débit d'un batch ne se calcule-t-il pas avec la so
        "fiche §211.6 (« Quantification ») · 🧠 Q4", tracks="R, M, C", hypothesis=True,
        body=r"""SmolLM2-135M a été quantifié par `torch.ao.quantization.quantize_dynamic` : les poids de ses couches **linéaires** passent en int8 (1 octet au lieu de 4), les activations restent en float32. Mêmes 16 requêtes RAG, mêmes 30 questions de Holmes. **Avant d'exécuter**, prédis :
 - a) `size_19` : la taille des poids enregistrés en int8 rapportée à celle en float32 : (A) moins de 35 % ; (B) de 35 à 60 % ; (C) plus de 60 % ;
-- b) `speed_19` : au batch 1, sur ces deux cœurs de CPU : (A) int8 au moins 1,5 fois plus rapide ; (B) à ± 30 % près, la même vitesse ; (C) int8 plus lent ;
+- b) `speed_19` : au batch 1, sur ces deux cœurs de CPU : (A) int8 au moins 1,2 fois plus rapide ; (B) à ± 20 % près, la même vitesse ; (C) int8 nettement plus lent ;
 - c) `right_19` : le nombre de bonnes réponses (notes humaines) sur les 30, contre 6 en float32 : (A) 5 ou plus ; (B) 2 à 4 ; (C) 0 ou 1.""",
        todo=C.TODO_19,
        solution=f"size_19, speed_19, right_19 = {ANSWER_19['a']!r}, {ANSWER_19['b']!r}, {ANSWER_19['c']!r}",
@@ -291,7 +292,7 @@ Dans tes notes : pourquoi le débit d'un batch ne se calcule-t-il pas avec la so
        after=[("code", guarded(C.EXPERIMENT_19, ["size_19", "speed_19", "right_19"],
                                "⏳ Ex B11.19 : écris d'abord tes trois prédictions dans la cellule précédente.",
                                measured={"size_19": ("ratio_size_19", 'lambda v: "A" if v < 0.35 else "B" if v <= 0.6 else "C"', 'unit="%"'),
-                                         "speed_19": ("ratio_speed_19", 'lambda v: "A" if v >= 1.5 else "B" if v >= 1 / 1.3 else "C"'),
+                                         "speed_19": ("ratio_speed_19", 'lambda v: "A" if v >= 1.2 else "B" if v >= 1 / 1.2 else "C"'),
                                          "right_19": ("right_int8_19", 'lambda v: "A" if v >= 5 else "B" if v >= 2 else "C"')})),
               ("md", "Dans tes notes : quelles couches de SmolLM2 ne sont pas linéaires, et que pèsent-elles (regarde "
                      "`vocab_size` et `hidden_size` de sa configuration) ? Lis les réponses int8 affichées : le modèle "
