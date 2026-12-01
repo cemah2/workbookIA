@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V10) **terminée et vérifiée** ; V10 = animations contrôlables (demande de l'apprenant). **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V11) **terminée et vérifiée** ; V10 = animations contrôlables, V11 = nouveaux contenus (B9, B10, B11, ch. 14 E, annexe algèbre, B2 F, B3.31). **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,20 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (V11) : nouveaux contenus ✅
+
+**Fait** (BIBLE §22, deux lignes) : bonus B9 « Mesurer sans se mentir », B10 « SQL et la donnée avant le modèle », B11 « Évaluer et servir un LLM » ; ch. 14 partie E (boosting en pratique) ; annexe « l'algèbre linéaire comme outil » ; B2 partie F (classer des textes avec un petit encodeur) ; B3.31 (lire un article). Vérifiés par relecteur (127 réponses re-résolues à l'aveugle) et apprenant simulé (modules réécrits autrement : 222 tests verts au premier essai). 1489 tests infra, 49 chapitres, 2 153 exercices.
+
+**Écarts** : nouveaux ID B9.*, B10.*, B11.*, 14.29-14.34, B2.32-B2.35, B3.31 ; nouveaux stubs `eval_stats`, `sqltools`, `llm_eval` (MANIFEST +3) ; `ORDER` et `ORDER_2026` étendus ; `reading_minutes` B9 50, B10 45, B11 45 ; aucune réponse existante changée ; `statsmodels` non ajouté (oracle optionnel) ; `data/sql/workbook.sqlite`, `data/precomputed/ch14,chB2,chB11/` versionnés.
+
+**Leçons** :
+- un petit modèle juge ne vaut rien : on l'enseigne tel quel plutôt que de le remplacer par un gros ;
+- une génération mesurée (streaming) impose `min_new_tokens` ou la mesure n'a pas de sens ;
+- un mutant de test ne tombe jamais sur la borne exacte du contrat ;
+- un nouvel ID à deux chiffres (`B10`) casse toutes les regex `B\d` : les généraliser d'emblée.
+
+**À confirmer sur Colab** : statsmodels (B9), le streaming de B11.20, le sous-processus pytest de B10.20.
 
 ## Session 80 (V10) : animations à ton rythme ✅
 

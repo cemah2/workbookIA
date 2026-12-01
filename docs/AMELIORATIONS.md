@@ -427,3 +427,15 @@ Tout item « reporté » ou « si le budget le permet » est repris dans le bila
 3. **Dans `suivi/PROGRESS.md`** : une section « Vague VN (dates) » au format des sessions (ce qui est fait, les choix, les « toujours valable » nouveaux), et la ligne « Prochaine étape » qui nomme la vague suivante et son premier chapitre ; la section « Côté apprenant » dit ce qui change pour lui (ex. : « le ch. 9 est plus court de 7 h ; ses exercices 9.23, 9.26 et 9.27 sont facultatifs ; relance `start_chapter.py 9` pour la nouvelle version du notebook, tes fichiers ne sont jamais écrasés »).
 4. **Chiffres de contrôle** à chaque clôture de vague, reportés dans la section PROGRESS de la vague : mots visibles par fiche, nombre de ✋, de GIF et de widgets par chapitre, cartes par chapitre, heures du chapitre dans les quatre parcours, durée du notebook de solutions sur machine calme. Le tableau du §1.1 est refait en V8.
 5. **Commits** : `amélio-V2 ch09: …` (un par chapitre), puis `amélio-V2: clôture` qui met à jour ce fichier, PROGRESS et le §22 ; `git fetch origin main` et rebase avant de pousser (CLAUDE.md).
+
+### V11 — Nouveaux contenus (2026-12-01, demande de l'utilisateur)
+
+| Fait | ID | Où | Type | Description | Imp. | Eff. |
+|---|---|---|---|---|---|---|
+| ☑ | V11-B9 | `chapitres/b9_mesurer` | ajout | Bonus « Mesurer sans se mentir » (statistiques de l'évaluation, `eval_stats`) | F | G |
+| ☑ | V11-B10 | `chapitres/b10_sql` | ajout | Bonus « SQL et la donnée avant le modèle » (`sqltools`, base SQLite versionnée) | F | G |
+| ☑ | V11-B11 | `chapitres/b11_llm_eval` | ajout | Bonus « Évaluer et servir un LLM » (`llm_eval`, précalculs) | F | G |
+| ☑ | V11-14E | ch. 14 | ajout | Partie E « Le boosting tel qu'on l'utilise » (14.29-14.34) | M | M |
+| ☑ | V11-ALG | `annexes/algebre_lineaire_outil.md` | ajout | Annexe illustrée, citée par 0B, 12, 18, B4 | M | P |
+| ☑ | V11-B2F | B2 | ajout | Partie F « Classer des textes avec un petit encodeur » (B2.32-B2.35) | M | P |
+| ☑ | V11-B3 | B3 | ajout | 📄 B3.31 « Lire un article en 40 minutes » | M | P |
