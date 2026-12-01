@@ -84,12 +84,12 @@
  "examples": [
   "California classée (prix au-dessus de la médiane) : variance d'une accuracy selon la graine, le découpage, la taille du test → Ex B9.11, B9.12",
   "deux modèles de la partie III, quatre métriques et leurs intervalles → Ex B9.14, B9.15, B9.24",
-  "vingt gradient boostings qui ne diffèrent que par la graine → Ex B9.23 et l'animation « vingt modèles identiques »",
+  "vingt régressions logistiques de même valeur (vingt features symétriques) → Ex B9.23 et l'animation « vingt modèles identiques »",
   "un A/A test regardé chaque jour → Ex B9.22",
   "un jeu synthétique où le modèle bat à peine la baseline → 🏆 B9.26"
  ],
  "figures": [
-  "L'intervalle bootstrap qui se resserre quand n grandit (animation) → Ex B9.12",
+  "L'intervalle bootstrap qui se resserre quand n grandit (animation) → fiche 209.1, Ex B9.11",
   "Vingt modèles identiques, le meilleur a l'air bon (animation) → Ex B9.23",
   "Graphique en forêt de deux modèles et de leur différence appariée → 📈 Ex B9.15",
   "Courbe de puissance selon n et l'écart vrai → manipulation avant Ex B9.21"
@@ -648,7 +648,7 @@
   {
    "id": "B9.12",
    "type": "🔮",
-   "title": "Prédire : quatre fois plus d'exemples de test, seize fois plus de rééchantillons, que devient l'intervalle ?",
+   "title": "Prédire : seize fois plus de rééchantillons, une accuracy de 99 % : que devient l'intervalle ?",
    "stars": 1,
    "minutes": 10,
    "gpu": false,
@@ -887,11 +887,11 @@
   {
    "id": "B9.23",
    "type": "🔬",
-   "title": "Vingt modèles presque identiques : le gagnant de la validation, revu sur un test à part",
+   "title": "Vingt modèles de même valeur : le gagnant de la validation, revu sur un test à part",
    "stars": 2,
    "minutes": 25,
    "gpu": false,
-   "thread": "California",
+   "thread": "synth",
    "file": "03",
    "prereq": [
     "B9.16",

@@ -14,7 +14,7 @@ TEST = "tests/test_chb9_eval_stats.py"
 DIGEST_18 = source_digest_of(C.BUGGY_18, "compare_models_18")
 
 # The predictions of the 🔮 in the solutions notebook: what the experiments measure (checked by `predicted`)
-P12 = {"width_ratio": "B", "boot_ratio": "C", "formula": "B"}
+P12 = {"boot_ratio": "C", "high_acc": "B"}
 P17 = {"few": True, "many": False, "unpaired": False}
 P22 = {"peek": "C", "end": "A"}
 
@@ -86,36 +86,29 @@ La cellule de vérification compare tes trois fonctions à une référence (6 gr
 Dans tes notes : range les trois sources de la plus faible à la plus forte. Laquelle domine pour un test de 2 000 exemples ? Que mesure vraiment l'écart-type des découpages, qui change à la fois l'entraînement et le test ? La formule $\sqrt{p(1-p)/n}$ prédit-elle bien l'écart-type des tests de 100, 400 et 1 600 exemples ? Un collègue annonce « +0,5 point » avec une seule graine et un seul découpage : qu'en dis-tu ?""",
        todo=C.TODO_11, check=C.CHECK_11, solution=C.SOLUTION_11 + "\n\n\n" + C.CHECK_11, record=C.RECORD_11),
 
-    Ex("B9.12", "🔮", 1, 10,
-       "Prédire : quatre fois plus d'exemples de test, seize fois plus de rééchantillons, que devient l'intervalle ?",
-       "prédire ce qui rétrécit un intervalle bootstrap, et ce qui ne le rétrécit pas.",
+    Ex("B9.12", "🔮", 1, 10, "Prédire : seize fois plus de rééchantillons, une accuracy de 99 % : que devient l'intervalle ?",
+       "prédire ce qui change la largeur d'un intervalle bootstrap, et ce qui ne la change pas.",
        "Ex B9.11 · fiche §209.1 (« L'erreur standard d'une accuracy ») et §209.2 (« Rééchantillonner les exemples du "
-       "test ») · l'animation « l'intervalle qui se resserre »", thread="California", tracks="C", hypothesis=True,
-       body=r"""L'expérience calcule la **largeur** de l'intervalle bootstrap à 95 % (percentile) de l'accuracy du modèle A, avec `boot_width_12(correct, n_boot)` (donnée), sur les 500 premiers exemples du test puis sur les 2 000, avec 250 puis 4 000 rééchantillons, et la compare à la largeur de l'intervalle normal $2 \times 1{,}96\sqrt{p(1-p)/n}$. **Avant d'exécuter**, écris tes trois prédictions :
-- a) `width_ratio_12` : largeur avec 500 exemples divisée par largeur avec 2 000 : `"A"` ≈ 4 ; `"B"` ≈ 2 ; `"C"` ≈ 1 ; `"D"` ≈ 1/2 ;
-- b) `boot_ratio_12` : sur les mêmes 2 000 exemples, largeur avec `n_boot = 4000` divisée par largeur avec `n_boot = 250` : `"A"` ≈ 1/4 ; `"B"` ≈ 1/2 ; `"C"` ≈ 1 ;
-- c) `formula_12` : sur les 2 000 exemples, largeur bootstrap divisée par $2 \times 1{,}96\sqrt{p(1-p)/n}$ : `"A"` nettement plus large (rapport > 1,1) ; `"B"` à peu près la même (0,9 à 1,1) ; `"C"` nettement plus étroite (< 0,9).
+       "test »)", thread="California", tracks="C", hypothesis=True,
+       body=r"""L'expérience calcule la **largeur** de l'intervalle bootstrap à 95 % (percentile) d'une accuracy avec `boot_width_12(correct, n_boot)` (donnée). **Avant d'exécuter**, écris tes deux prédictions :
+- a) `boot_ratio_12` : sur les 2 000 exemples de test du modèle A, largeur avec `n_boot = 4000` divisée par largeur avec `n_boot = 250` : `"A"` ≈ 1/4 ; `"B"` ≈ 1/2 ; `"C"` ≈ 1 ;
+- b) `high_acc_12` : un modèle (simulé) qui a raison sur 99 % de 2 000 exemples, comparé au modèle A (≈ 90 %) sur ses 2 000 exemples, avec le même `n_boot` : largeur du premier divisée par largeur du second : `"A"` ≈ 1 (la largeur ne dépend que de $n$) ; `"B"` ≈ 1/3 ; `"C"` ≈ 3.
 
-La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont pas écrites ; elle les vérifie à la fin. Rien n'y dépend de ton code.
+La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont pas écrites ; elle les vérifie à la fin. Rien n'y dépend de ton code.
 
-Dans tes notes, après coup : pourquoi augmenter `n_boot` ne rend-il pas le résultat plus sûr ? Que faudrait-il pour diviser la largeur par 10 ? Quand la formule normale cesse-t-elle d'être une bonne approximation (pense à une accuracy de 99,5 % sur 200 exemples) ?""",
+Dans tes notes, après coup : pourquoi augmenter `n_boot` ne rend-il pas le résultat plus sûr ? Que faudrait-il pour diviser la largeur par 10 ? Pourquoi un modèle presque parfait a-t-il un intervalle plus étroit, et quand l'intervalle normal $\hat p \pm 1{,}96\sqrt{\hat p(1-\hat p)/n}$ devient-il trompeur (pense à 199 réussites sur 200) ?""",
        given=C.GIVEN_12, todo=C.TODO_12,
-       solution=(f'width_ratio_12, boot_ratio_12, formula_12 = "{P12["width_ratio"]}", "{P12["boot_ratio"]}", '
-                 f'"{P12["formula"]}"'),
+       solution=f'boot_ratio_12, high_acc_12 = "{P12["boot_ratio"]}", "{P12["high_acc"]}"',
        record="\n".join([
-           letters_record("B9.12a", P12["width_ratio"], {
-               "A": "la largeur suit 1/√n, pas 1/n : quatre fois plus d'exemples ne la divisent pas par quatre",
-               "C": "la largeur dépend de n : relis les deux largeurs affichées",
-               "D": "plus d'exemples donnent un intervalle plus étroit, pas plus large"}, prediction=True),
-           letters_record("B9.12b", P12["boot_ratio"], {
+           letters_record("B9.12a", P12["boot_ratio"], {
                "A": "n_boot ne change que la précision du calcul des percentiles, pas l'incertitude du test",
                "B": "n_boot ne change que la précision du calcul des percentiles, pas l'incertitude du test"},
                prediction=True),
-           letters_record("B9.12c", P12["formula"], {
-               "A": "lis le rapport bootstrap / formule affiché par l'expérience",
-               "C": "lis le rapport bootstrap / formule affiché par l'expérience"}, prediction=True)]),
-       after=[("code", guarded(C.EXPERIMENT_12, ["width_ratio_12", "boot_ratio_12", "formula_12"],
-                               "⏳ Ex B9.12 : écris d'abord tes trois prédictions dans la cellule précédente.",
+           letters_record("B9.12b", P12["high_acc"], {
+               "A": "la largeur dépend aussi de p, par p(1 − p) : lis les deux largeurs affichées",
+               "C": "près de 100 %, p(1 − p) est petit : l'intervalle rétrécit"}, prediction=True)]),
+       after=[("code", guarded(C.EXPERIMENT_12, ["boot_ratio_12", "high_acc_12"],
+                               "⏳ Ex B9.12 : écris d'abord tes deux prédictions dans la cellule précédente.",
                                measured=C.MEASURED_12))]),
 ])
 
@@ -228,7 +221,7 @@ Dans tes notes : sur A contre B, combien d'exemples comptent vraiment pour McNem
 
     Ex("B9.17", "🔮", 1, 10, "Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ?",
        "prédire l'effet du nombre de désaccords sur un test apparié, à écart égal.",
-       "Ex B9.16 · fiche §209.3 (« McNemar ») · 🧠 Q5", thread="synthétique", tracks="C", hypothesis=True,
+       "Ex B9.16 · fiche §209.3 (« McNemar ») · 🧠 Q5", thread="synth", tracks="C", hypothesis=True,
        body=r"""La cellule donnée fabrique deux scénarios de 2 000 exemples où A a 85,0 % d'accuracy et B 86,0 % : **le même écart d'un point**. Dans `FEW_17`, les deux modèles ne sont en désaccord que sur 80 exemples (A en gagne 30, B 50) ; dans `MANY_17`, sur 400 (A en gagne 190, B 210). **Avant d'exécuter**, prédis :
 - a) `few_17` : sur `FEW_17`, McNemar (χ² corrigé) conclut-il à un écart, au niveau 5 % ? `True` ou `False` ;
 - b) `many_17` : et sur `MANY_17` ? `True` ou `False` ;
@@ -260,7 +253,7 @@ Dans tes notes : pour chaque erreur, ce qu'elle change au résultat (plus large,
     Ex("B9.19", "🔬", 3, 30, "Les folds ne sont pas indépendants : faux positifs du t apparié naïf et du t corrigé",
        "mesurer le taux de faux positifs d'un t apparié sur des folds, naïf puis corrigé, quand les deux modèles se "
        "valent.",
-       "✏️ B9.4 · fiche §209.3 (« Le t apparié sur des folds, et sa correction ») · 🧠 Q6", thread="synthétique",
+       "✏️ B9.4 · fiche §209.3 (« Le t apparié sur des folds, et sa correction ») · 🧠 Q6", thread="synth",
        tracks="C",
        body=r"""`eval_data.null_cv_diffs(seed)` (donnée) tire un dataset de 300 exemples, puis rend les 100 différences d'accuracy A − B d'une validation croisée à 10 folds **répétée 10 fois** ; ses 10 premières valeurs sont une validation croisée simple. A est un `GaussianNB` sur les features 1 et 2, B le même sur les features 3 et 4 : le générateur donne le **même poids** aux quatre features, donc A et B se valent exactement. Un test au niveau 5 % devrait conclure à un écart dans environ 5 % des datasets. **Contrat** :
 - `naive_t_19(diffs)` rend la p-valeur bilatérale du t apparié : $t = \bar d/(s/\sqrt k)$, $s$ l'écart-type corrigé (`ddof=1`), $k - 1$ degrés de liberté (`stats.t.sf`) ;
@@ -297,7 +290,7 @@ Dans tes notes : combien d'exemples par groupe pour voir 2 points à 80 %, et po
 
     Ex("B9.21", "🔬", 2, 25, "La puissance par simulation : un test qui ne voit rien n'a rien prouvé",
        "retrouver la puissance d'un test par simulation, et comprendre ce qu'un résultat non significatif ne dit pas.",
-       "Ex B9.20 · fiche §209.4 (« Les deux erreurs », « Combien d'exemples »)", thread="synthétique", tracks="C",
+       "Ex B9.20 · fiche §209.4 (« Les deux erreurs », « Combien d'exemples »)", thread="synth", tracks="C",
        body=r"""**Manipulation** (cellule fournie juste au-dessus) : la courbe de puissance d'un test z bilatéral à 5 % quand le groupe A est à 80 %, selon le nombre d'exemples par groupe ; le point orange est le réglage du curseur `n`, l'autre curseur est l'écart vrai. Cherche à partir de combien d'exemples on voit 1 point, puis 4 points, avec 80 % de chances.
 
 **Contrat** de `simulated_power_21(p, gap, n, n_sims=4000, seed=0)` : `rng = np.random.default_rng(seed)` ; `x_a = rng.binomial(n, p, n_sims)` **puis** `x_b = rng.binomial(n, p + gap, n_sims)` (les succès de chaque groupe, pour `n_sims` A/B tests simulés) ; $\hat p = (x_a + x_b)/(2n)$, $z = (x_b/n - x_a/n)/\sqrt{2\hat p(1-\hat p)/n}$ ; le test voit l'écart quand $|z| > 1{,}959964$ ; la fonction rend la part des A/B tests simulés qui le voient, un `float`.
@@ -310,7 +303,7 @@ Dans tes notes : avec $n_{80}/4$ exemples par groupe, combien de fois sur dix ce
     Ex("B9.22", "🔮", 1, 10,
        "Prédire : un A/A test regardé chaque jour et arrêté dès que p < 0,05, combien de faux gagnants ?",
        "prédire ce que coûte l'arrêt prématuré d'un A/B test.",
-       "Ex B9.20 · fiche §209.5 (« Regarder trop tôt ») · 🧠 Q7", thread="synthétique", tracks="R, C",
+       "Ex B9.20 · fiche §209.5 (« Regarder trop tôt ») · 🧠 Q7", thread="synth", tracks="R, C",
        hypothesis=True,
        body=r"""Un **A/A test** compare une version à elle-même : aucun écart vrai. L'expérience simule 4 000 A/A tests de 20 jours, 500 visiteurs par groupe et par jour, un taux de conversion de 5 % dans les deux groupes. Chaque soir, on recalcule le test z sur tout ce qui a été vu depuis le premier jour. **Avant d'exécuter**, prédis :
 - a) `peek_22` : si l'on arrête le test **dès qu'un soir** donne p < 0,05 et qu'on déclare un gagnant, quelle part des 4 000 A/A tests déclarent un gagnant ? `"A"` ≈ 5 % ; `"B"` ≈ 10 % ; `"C"` de 15 à 35 % ; `"D"` plus de 50 % ;
@@ -344,7 +337,7 @@ PART_E = Part("E", "Les pièges, et la phrase du rapport",
     Ex("B9.23", "🔬", 2, 25, "Vingt modèles de même valeur : le gagnant de la validation, revu sur un test à part",
        "mesurer l'optimisme du meilleur de vingt sur la validation, et le taux d'erreur d'une famille de tests.",
        "Ex B9.16 · ch. 15 (validation croisée imbriquée) · ∂ B9.6 · fiche §209.6 (« Le meilleur de vingt ») · "
-       "l'animation « vingt modèles identiques »", thread="synthétique", tracks="R, C",
+       "l'animation « vingt modèles identiques »", thread="synth", tracks="R, C",
        body=r"""`eval_data.symmetric_data(n, seed)` (donnée) tire `n` exemples de 20 features qui pèsent **toutes autant** dans la classe. Le modèle $k$ est une régression logistique sur trois features voisines, `eval_data.window(k)` (le modèle 19 voit les features 19, 0 et 1) : par symétrie, les vingt modèles valent **exactement** autant. **Contrat** :
 - `twenty_models_23(X_train, y_train)` rend la liste des 20 `LogisticRegression()` ajustées, le modèle $k$ sur les colonnes `window(k)` ;
 - `scores_23(models, X, y)` rend les 20 accuracies, chaque modèle sur ses propres colonnes ;
@@ -384,7 +377,7 @@ Dans tes notes : pourquoi la plage acceptée est-elle $[0{,}90 ; 0{,}99]$ et pas
 
     Ex("B9.26", "🏆", 4, 90, "Défi : prouve que ton modèle bat la baseline, ou dis honnêtement que tu ne peux pas",
        "conduire une comparaison de bout en bout et conclure ce que la preuve permet, ni plus ni moins.",
-       "Ex B9.13, B9.16, B9.23, B9.24 · fiche §209.6 et §209.7", thread="synthétique", tracks="C",
+       "Ex B9.13, B9.16, B9.23, B9.24 · fiche §209.6 et §209.7", thread="synth", tracks="C",
        body=r"""`eval_data.challenge()` (donnée) fournit un problème de classification synthétique : 3 000 exemples d'entraînement `CH.X_train`, 1 000 de validation `CH.X_val`, et un test de 2 000 exemples **scellé**, qui ne s'ouvre qu'une fois par `CH.open_test(model)` (une seconde ouverture est refusée et comptée). La baseline `BASELINE_26` est une régression logistique. Ton client te demande : « ton modèle bat-il la baseline ? ». Le défi n'est **pas** d'augmenter le score : c'est de **conclure correctement**.
 
 **Contrat** :
@@ -398,6 +391,4 @@ Dans tes notes : ta validation disait-elle la même chose que ton test, et pourq
        given=C.GIVEN_26, todo=C.TODO_26, check=C.CHECK_26, solution=C.SOLUTION_26 + "\n\n\n" + C.CHECK_26),
 ])
 
-# the provided teaser of the chapter (« mise en bouche »), right after the tools of part A
-PART_A.given = C.TOOLS_A
 PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]

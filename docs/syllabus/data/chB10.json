@@ -564,10 +564,9 @@
     "210.7"
    ],
    "tracks": [
-    "rapide",
     "code"
    ],
-   "check": "pytest",
+   "check": "wb.check+pytest",
    "mylearn": "sqltools.py:query_df, table_profile"
   },
   {
@@ -649,7 +648,6 @@
     "210.5"
    ],
    "tracks": [
-    "rapide",
     "code"
    ],
    "check": "wb.check+pytest"
@@ -692,7 +690,7 @@
     "maths",
     "code"
    ],
-   "check": "pytest",
+   "check": "wb.check+pytest",
    "mylearn": "sqltools.py:point_in_time_features"
   },
   {
@@ -772,7 +770,6 @@
     "210.7"
    ],
    "tracks": [
-    "rapide",
     "code"
    ],
    "check": "manual"

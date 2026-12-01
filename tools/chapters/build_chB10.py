@@ -74,11 +74,11 @@ B102F = n_cmd[4] * n_tk[4]                                       # the COUNT(*) 
 B102G = sum(n_tk.values())                                       # LEFT JOIN tickets, then WHERE t.client_id IS NOT NULL
 
 # ✏️ B10.3: purchases of A and B
-ACHATS = [("A", "2026-01-03", 20), ("A", "2026-01-10", 35), ("A", "2026-01-12", 15), ("A", "2026-02-01", 40),
+ACHATS = [("A", "2026-01-03", 20), ("A", "2026-01-10", 35), ("A", "2026-01-12", 15), ("A", "2026-02-01", 46),
           ("B", "2026-01-05", 10), ("B", "2026-01-20", 30), ("B", "2026-01-21", 50)]
 B103A = 50                                                       # the latest purchase of B
 B103B = (dt.date(2026, 1, 12) - dt.date(2026, 1, 10)).days       # LAG on A's 2026-01-12
-B103D = (35 + 15 + 40) / 3                                       # 3-row mean on A's 2026-02-01
+B103D = (35 + 15 + 46) / 3                                       # 3-row mean on A's 2026-02-01
 B103E = (20 + 35) / 2                                            # on A's 2026-01-10 (two rows only)
 B103F = (20 + 10) / 2                                            # no PARTITION BY: B's 2026-01-05 follows A's 01-03
 B103G = 20 + 35 + 15                                             # running sum of A up to 2026-01-12
@@ -199,7 +199,7 @@ assert w.loc[("B", "2026-01-05"), "m3_all"] == B103F and w.loc[("A", "2026-01-12
 
 # ✏️ B10.4: the same customer in the shop's schema, and the reference point_in_time_features
 from wb import sqldata
-from mylearn_ref import sqltools as ref_sqltools
+ref_sqltools = mylearn.sqltools                     # the solutions notebook loads the reference library
 
 shop = sqlite3.connect(":memory:")
 shop.executescript(sqldata.SHOP_SCHEMA)
@@ -362,18 +362,19 @@ PAPER = [
         ("b", WHOLE, "B103B", r'''mistakes={"LAG donne la ligne PRÉCÉDENTE du même client, dans l'ordre des jours": 9}, fractional="un écart en jours entiers"'''),
         ("c", LETTER, '"B"', letters("B", {"A": "LAG ne trouve aucune ligne avant la première d'une partition : que rend-il ?",
                                            "C": "PARTITION BY client sépare A et B : relis « Les fonctions de fenêtre » (§210.4)"})),
-        ("d", DEC1, "B103D", r'''decimals=1, mistakes={"ROWS BETWEEN 2 PRECEDING AND CURRENT ROW : trois lignes, la courante comprise": (15 + 40) / 2,
-          "la moyenne de tous les achats de A : relis le cadre de la fenêtre": (20 + 35 + 15 + 40) / 4}'''),
+        ("d", DEC1, "B103D", r'''decimals=1, mistakes={"ROWS BETWEEN 2 PRECEDING AND CURRENT ROW : trois lignes, la courante comprise": (15 + 46) / 2,
+          "la moyenne de tous les achats de A : relis le cadre de la fenêtre": (20 + 35 + 15 + 46) / 4}'''),
         ("e", DEC1, "B103E", r'''decimals=1, mistakes={"il n'y a qu'une ligne avant celle-ci : la fenêtre en a deux, pas trois": (20 + 35) / 3}'''),
         ("f", DEC1, "B103F", r'''decimals=1, mistakes={"sans PARTITION BY, la ligne précédente peut être celle de A : range les sept lignes par jour": 10.0}'''),
-        ("g", WHOLE, "B103G", r'''mistakes={"avec ORDER BY, la fenêtre par défaut s'arrête à la ligne courante : un cumul, pas le total de A": 110,
+        ("g", WHOLE, "B103G", r'''mistakes={"avec ORDER BY, la fenêtre par défaut s'arrête à la ligne courante : un cumul, pas le total de A": 116,
           "le cumul compte la ligne courante": 55}, fractional="une somme de montants entiers"'''),
     ]),
     Paper("B10.4", "Features à une date, à la main : la frise d'un client et la jointure qui regarde l'avenir", [
         ("a", WHOLE, "B104A", r'''mistakes={"compte les jours du 20 novembre au 1er mars : novembre a 30 jours, février 28": 100,
           "relis les mois : décembre et janvier ont 31 jours, février 28 en 2026": 102}, fractional="un nombre de jours entier"'''),
-        ("b", WHOLE, "B104B", r'''mistakes={"la commande du 1er mars à 8 h 10 est déjà dans le futur de as_of (< '2026-03-01')": 4,
-          "la commande annulée ne compte pas": 4, "relis la fenêtre : elle commence le 1er décembre 2025": 2}, fractional="un nombre de commandes entier"'''),
+        ("b", WHOLE, "B104B", r'''mistakes={"une commande de trop : relis le statut de chaque commande, et la borne as_of (exclue) de la fenêtre": 4,
+          "deux commandes de trop : la commande annulée ne compte pas, et celle du 1er mars est déjà dans le futur": 5,
+          "relis la fenêtre : elle commence le 1er décembre 2025": 2}, fractional="un nombre de commandes entier"'''),
         ("c", DEC1, "B104C", r'''decimals=1, mistakes={"la commande du 1er mars à 8 h 10 est déjà dans le futur de as_of": B104C + 40.0,
           "la commande annulée ne compte pas": B104C + 50.0}'''),
         ("d", WHOLE, "B104D", r'''mistakes={"la dernière commande AVANT as_of est celle du 20 février": 0, "février 2026 a 28 jours": 10},

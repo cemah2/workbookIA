@@ -176,31 +176,25 @@ GIVEN_12 = r'''def boot_width_12(correct, n_boot, seed=0):
     low, high = np.percentile(correct[draws].mean(axis=1), [2.5, 97.5])
     return float(high - low)'''
 
-TODO_12 = r'''width_ratio_12 = ...   # a) width with 500 test examples / width with 2 000: "A" ≈ 4, "B" ≈ 2, "C" ≈ 1, "D" ≈ 1/2
-boot_ratio_12 = ...    # b) width with n_boot = 4 000 / width with n_boot = 250 (the same 2 000 examples): "A" ≈ 1/4,
-                       #    "B" ≈ 1/2, "C" ≈ 1
-formula_12 = ...       # c) bootstrap width / 2 × 1.96 × √(p(1 − p)/n), on the 2 000 examples: "A" clearly wider (> 1.1),
-                       #    "B" about the same (0.9 to 1.1), "C" clearly narrower (< 0.9)'''
+TODO_12 = r'''boot_ratio_12 = ...   # a) on the 2 000 test examples of model A: width with n_boot = 4 000 / width with
+                      #    n_boot = 250: "A" ≈ 1/4, "B" ≈ 1/2, "C" ≈ 1
+high_acc_12 = ...     # b) a model right on 99 % of 2 000 examples / model A (≈ 90 %) on its 2 000 examples, the same
+                      #    n_boot: "A" ≈ 1 (the width only depends on n), "B" ≈ 1/3, "C" ≈ 3'''
 
 EXPERIMENT_12 = r'''test_12 = CORRECT_POOL[:2000]                       # the 2 000 test districts: 1 where model A is right
-w500_12, w2000_12 = boot_width_12(test_12[:500], 1000), boot_width_12(test_12, 1000)
 w250_12, w4000_12 = boot_width_12(test_12, 250), boot_width_12(test_12, 4000)
-p_12 = test_12.mean()
-formula_width_12 = 2 * 1.96 * math.sqrt(p_12 * (1 - p_12) / 2000)
-print(f"largeur à 500 exemples : {pts(w500_12, 2)} points ; à 2 000 : {pts(w2000_12, 2)} (rapport {w500_12 / w2000_12:.2f})")
-print(f"2 000 exemples, n_boot = 250 : {pts(w250_12, 2)} points ; n_boot = 4 000 : {pts(w4000_12, 2)} "
-      f"(rapport {w4000_12 / w250_12:.2f})")
-print(f"formule 2 × 1,96 × √(p(1 − p)/n) : {pts(formula_width_12, 2)} points (rapport bootstrap / formule "
-      f"{w2000_12 / formula_width_12:.2f})")
-wb.check("B9.12a", width_ratio_12)
-wb.check("B9.12b", boot_ratio_12)
-wb.check("B9.12c", formula_12)'''
+sharp_12 = (np.random.default_rng(12).random(2000) < 0.99).astype(int)    # a model right on 99 % of the examples
+w_a_12, w99_12 = boot_width_12(test_12, 1000), boot_width_12(sharp_12, 1000)
+print(f"modèle A ({pts(test_12.mean())} %), 2 000 exemples : n_boot = 250 → {pts(w250_12, 2)} points ; "
+      f"n_boot = 4 000 → {pts(w4000_12, 2)} (rapport {w4000_12 / w250_12:.2f})")
+print(f"modèle à {pts(sharp_12.mean())} % : largeur {pts(w99_12, 2)} points, contre {pts(w_a_12, 2)} pour A "
+      f"(rapport {w99_12 / w_a_12:.2f})")
+wb.check("B9.12a", boot_ratio_12)
+wb.check("B9.12b", high_acc_12)'''
 
 MEASURED_12 = {
-    "width_ratio_12": ("w500_12 / w2000_12",
-                       'lambda v: "A" if v > 3 else "B" if v > 1.5 else "C" if v > 0.75 else "D"'),
     "boot_ratio_12": ("w4000_12 / w250_12", 'lambda v: "A" if v < 0.375 else "B" if v < 0.75 else "C"'),
-    "formula_12": ("w2000_12 / formula_width_12", 'lambda v: "A" if v > 1.1 else "B" if v >= 0.9 else "C"'),
+    "high_acc_12": ("w99_12 / w_a_12", 'lambda v: "C" if v > 2 else "A" if v > 0.6 else "B"'),
 }
 
 # =====================================================================================================================

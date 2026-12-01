@@ -63748,6 +63748,1168 @@
       },
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
     },
+    "B10.1a": {
+      "fractional": "un COUNT est un entier",
+      "hash": "e1434dd4721e97dd3ad1b4a3201825a33b77fbd32cfa32db13911480af0a002b",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "0abf86e9b88caa24e4f23d1843956c2337f141188df5e577c7d4772dfc1f175e": "relis la condition : strictement plus de 10 €",
+        "df45aebfe278a4c648e15b2437c6146fda87c9456d4c95f0b149ac96fe72d773": "compte les lignes à 17 € et à 24 €"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.1b": {
+      "decimals": 1,
+      "hash": "e084098ff86e05ca62b15587dcd85364afd78b49c8f66f4f9988a1629c3136bd",
+      "hash_coarse": "a0c2f102135878b08343039bb6f561ad00869d772d44344f3d0ab81536ac0bdf",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "2d904bb61ce1128244e61c194430688facf9526b5e1f7d0b4c2fcb511573870a": "la ligne 4 a une quantité NULL : NULL × 17 vaut NULL, que SUM ignore",
+        "7fd2ae5eaf9a086c39e938fa60fbb8efbb615f96669c1375fedcccf9de3ac6d1": "relis la condition : les ventes de Paris seulement"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.1c": {
+      "fractional": "une somme de quantités entières est un entier",
+      "hash": "93d9ca11767847abe308d432ea7a3777a2c1ebc8b33ce13319174a5ade44098c",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "2c37b15730ccc1ab7bcca1380be2d67323412d5e2e4f170fee3328902057062f": "relis la question : la SOMME des quantités, pas le nombre de lignes",
+        "98af36a8541ff68091b798b4cbbb02b125ceb184038b632607bb1ede3b857c60": "SUM ignore la quantité NULL : elle ne compte pas pour 1"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.1d": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "e15ec3b50940bbce99ae653204a9cb9b4c0d787591c9ea1e6792cbb0200dde23",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "2ef1afaba0acd4178e17ebded91b0cd6e39bb51ab6c368139bab625e4b32a096": "HAVING garde les groupes dont la somme atteint 6 : calcule les trois sommes",
+        "b33ea663b7023f588f404a67c2dc3985ba7494dd3ec32f087ae50679c4b4d8d6": "relis le seuil : au moins 6 (>=)"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.1e": {
+      "decimals": 1,
+      "hash": "d45adfc90f30d4f24b372664328df5d92616ef6c5fba74311aa065e31ab5e8ac",
+      "hash_coarse": "3066a037813625c1d2bf9f27e89fed05c5fd3e018389582a5ac8ada01648ba33",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "d2757b3443af0cd503ceaea45c66aabac2dfae3da2e59eaf82b693fe8b320360": "AVG ignore la quantité NULL : divise par le nombre de quantités présentes"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.1f": {
+      "hash": "036a71eafb2406a2dd8ad842532eaf65adbcbb264e4ed636c64a4cc4823f1251",
+      "kind": "str",
+      "mistakes": {
+        "13133f9d517aeb3a4a050388f553799d93fe8b1947b0253a212d9d995848abf6": "WHERE garde d'abord les quantités d'au moins 2 : combien en reste-t-il à Lille ?",
+        "fe21c3be185d8a52d88573bae86e586217add934f2b773d2588184ecef1620c3": "Paris est aussi dans le résultat : lequel des deux vient en premier par ordre alphabétique ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2a": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "1ca2eb4c1b750e0af284ca44171185e18cf868c90a74cd0c8c9d24091b136ea3",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "09cf66546f440012bab922420eb686bf9172b884fb7f756b5847d37197f3efc8": "une jointure garde une ligne par COUPLE (client, commande), pas une par client",
+        "f7029896e822b4f40894d2d89ac9d260d519dd402d93716294836dec80e1b376": "la commande au client NULL et celle du client 7 ne trouvent aucun client : elles disparaissent"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2b": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "1c5ffa8432d2924e363c3d687d18b04eda6cf78c4e42bc1d46a17ac32023ecdc",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "9758e362328d7b55f0150ff2c2b50758da1342ce80ebf94e7ff87969642ec8f4": "relis la question : les clients 5 et 6 non plus n'ont pas de commande",
+        "f2593a4228f1516295a631826b176e9fd7f274a383548b40b1866322185218f5": "un client sans commande garde UNE ligne, complétée par des NULL"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2c": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "a926c1a9deb3f2506246d77bd79f570cb8aa6d4212e31a5215fa66d407a5607e",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "2e25f529cb45d9df1b9bc57b1c3f59827dc871970c1b56a23ce4b714f4f21486": "relis la liste des clients : 1 à 6"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2d": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "655c1d40d3bbd81a350f8bd5c24b10041daa54d316b462e7d08fba70217caad5",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "7daebb40f9c3c138b95ef58af2050eae26573397d307af4d5549243e4b6f3d56": "une jointure à gauche garde toutes les lignes de gauche, même celles qui ne trouvent rien"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2e": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "2e5664a0b2605995855bcfa0a71560f2d517a4cd3cc9ecdc0168225a149b1f9f",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "f4f726bdc4f746e685cf1a858c1db1e240a7f19559c1faa46018e7282fdd1f93": "relis les tickets : le client 4 en a deux",
+        "fcf5f3527758803cdb73e9707943c18650b284be24b74664ba89d42010b0da4e": "chaque commande d'un client rencontre CHACUN de ses tickets : multiplie, client par client"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2f": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "340f9fbf549315e04aaf5b186d5dd28337a6081fc531d32b5c720e82cc9c8197",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "158fcb65248f08c42520d7605de4ab3196f82535de9ee609f654b1db5623b0fb": "le COUNT(*) compte les couples (commande, ticket) du client 4"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.2g": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "376035dee0907af29c4ff9a847ce50d3e5fd85ecfbe077c367b4c10fbd0ae835",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "b5095a83b97e9403d5b4a39d12f61c07233f83b06a673f3cda13ed9aacda693c": "relis les tickets : cinq lignes, dont deux pour le client 1 et deux pour le client 4",
+        "ec7e134fdf945ec455fce93fa6403d2f00ef5de2a67bf847ba63596fd7b8a971": "le WHERE sur la table de droite retire les clients sans ticket : la jointure à gauche devient interne"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3a": {
+      "fractional": "un montant entier",
+      "hash": "b7974ee47aaf73f19b516504bcb54dce9fa39fa065d7f833046a0bed87df73c0",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "cda4dd8dc0f680140a7b22ac502565b64dd36abbfc61676a143820ad835a36dd": "ORDER BY jour DESC : le numéro 1 est l'achat le plus RÉCENT de B"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3b": {
+      "fractional": "un écart en jours entiers",
+      "hash": "009e304667b5ed0a3c176045cf6d1a570ef57b5509031d9a43a82a1557da6366",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "451367411c98bfe837bf682e2dfaa0f9829e188d5462f4a13c837efee831212f": "LAG donne la ligne PRÉCÉDENTE du même client, dans l'ordre des jours"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3c": {
+      "hash": "6e6399144a6c32fe6c267be290791c70b293e3d68d1af7a6667939f4886130ce",
+      "kind": "str",
+      "mistakes": {
+        "6adbeb4cf5a05899962e5ddf9d1b1dc074dbf803b2465dee49032c4ef0f65e88": "LAG ne trouve aucune ligne avant la première d'une partition : que rend-il ?",
+        "a0b8627899cf922ff2c4dffe08cc1d9de2b200203d0f32b019968cfc003fb96e": "PARTITION BY client sépare A et B : relis « Les fonctions de fenêtre » (§210.4)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3d": {
+      "decimals": 1,
+      "hash": "521af57168af5f5626940d28ba36a4d7bc423a41978823bf27136462fd8687ef",
+      "hash_coarse": "c9857cf26a4f0c2e080a96b76eb989521a18986dcf3dea7a30c220a65cd8478f",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "6d8bb924a94507bada85a740ac4c5f681dad21cfa2c3729abc786accb8ed6047": "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW : trois lignes, la courante comprise",
+        "6fd0fb3221fb3e6b04a5abc7799ee000f1260cdab5940618652a193f3d367965": "la moyenne de tous les achats de A : relis le cadre de la fenêtre"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3e": {
+      "decimals": 1,
+      "hash": "785808c2d0ea924110af04b3a86bfdffa5420565bbf7d72e2036fe02656140d6",
+      "hash_coarse": "92b962c27eafaec368b04dec51587921c8b7f6e2af4f782cacdb512069ff6486",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "8858e3216c77cdd75a97ab01bb066191ab6a02e7fc6b4b995e3b89de881e1baa": "il n'y a qu'une ligne avant celle-ci : la fenêtre en a deux, pas trois"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3f": {
+      "decimals": 1,
+      "hash": "648d45f6449a12a324052160874c49ca5d2dedd0afaa4e20edac84c24524afe1",
+      "hash_coarse": "d3419087cdae4cc576303529c7c01de76a390f916497df5e72ea4d434b6f4db3",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "6ab8f1253cec3113bd50bbdce2d1abbd82d32853f41c22afd9032d0effc5fbd4": "sans PARTITION BY, la ligne précédente peut être celle de A : range les sept lignes par jour"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.3g": {
+      "fractional": "une somme de montants entiers",
+      "hash": "ec7605de3fe801bd066a20f57c713c19ebe9699ac133616d012566ba9b1be3d6",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "15107face3ea07fff92f7edd0feefd25c461af5f128f5450a049f439ec918d60": "avec ORDER BY, la fenêtre par défaut s'arrête à la ligne courante : un cumul, pas le total de A",
+        "74a85b5e564edf0283c7ca77b63a1a309db190e267e9e88fd1725e9bf2a9cd79": "le cumul compte la ligne courante"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4a": {
+      "fractional": "un nombre de jours entier",
+      "hash": "ddf5701129c17648fe725144dd8fa84ffd0e78d17907856eb7c8b17a15c73376",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "2c7487647d5764b4efda45f29e9c41a4e1ebdfb347b078bb1e1cc41606f8ea95": "relis les mois : décembre et janvier ont 31 jours, février 28 en 2026",
+        "ff73df9660cf7f0cd49362e03a1e2fc2debbfd827a894455ca49ae73251fd741": "compte les jours du 20 novembre au 1er mars : novembre a 30 jours, février 28"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4b": {
+      "fractional": "un nombre de commandes entier",
+      "hash": "8a35d17f29a2951335b7c12fc3f655dc8867837ecd4c594c5743b752e563fe7b",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "3c5a3bdb731f28c0ab873f18d13b10f8e60af5b9332de8026f550d91c24dbae5": "une commande de trop : relis le statut de chaque commande, et la borne as_of (exclue) de la fenêtre",
+        "503f4ccc660f997537e1e2f2d4b01e3e9d4734f4a24560459de3dfb7cd037361": "relis la fenêtre : elle commence le 1er décembre 2025",
+        "d21f658efb68e7d1b87228e2056053385fb5e169ca2f17d061169b8c74dc1a2a": "deux commandes de trop : la commande annulée ne compte pas, et celle du 1er mars est déjà dans le futur"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4c": {
+      "decimals": 1,
+      "hash": "f04c79e985a64c91d300fbfc5c48f1f434827a0b36f9cbbf1765997234bd2fd1",
+      "hash_coarse": "ccbc570ac4180c31591bb911dc85507ece2b0796e280c2a120a04f7a71bc525b",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "1501e09149c204ed7e1b7c50219bb546b4e86cf0b969848773f5c7856bc4afd5": "la commande du 1er mars à 8 h 10 est déjà dans le futur de as_of",
+        "471d605806c562ef7349502673dd3e2353c075e2c8a31e06e3a1b8eeaf48446b": "la commande annulée ne compte pas"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4d": {
+      "fractional": "un nombre de jours entier",
+      "hash": "f85da5df16d8d370b6eba8565b85d9838937246a2ed7d1ebcd5f561d4ee27509",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "26a0a9396422b682f1bfdaf4bf4c704c4a5738183de230afd0548cdf073f93dc": "la dernière commande AVANT as_of est celle du 20 février",
+        "c3115519c992ac47d1c13ed9bb0ec3fad1f4bbdda912edccf1163621c13bec64": "février 2026 a 28 jours"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4e": {
+      "fractional": "un nombre de tickets entier",
+      "hash": "8dd28dfec32c9ba8e5c52877d4a14b5c8a4b571775a1c536d6fa016da5470356",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "268c34d1cf4864ec3f00cc4b67ed9908928a4464dad757ec40571cad3b15731d": "le ticket du 15 mars est après as_of"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4f": {
+      "hash": "0010a9dedeb3c23a645ed5a2b43727e77b3e6488a324fe0b6de47426507a6689",
+      "kind": "bool",
+      "mistakes": {
+        "57d4051afa471ea0c2702411edb59ea01848a57f0fb7f5b6a56807ed6e5f1546": "relis la frise : une commande payée tombe-t-elle dans les 60 jours qui suivent le 1er mars ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4g": {
+      "fractional": "un nombre de commandes entier",
+      "hash": "50dfb04d6ebdc363df3e0a765eabb0643409759f2a1c881f4ee96b7e28bdf22b",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "ca065bc38d14d33755c0d2e4f59832353682db25571259765c5acab49a030cbc": "la commande annulée reste filtrée par le statut",
+        "e40067c79a9b59caa11812a6b5695eaa9103006abf7fc6292d29515c8fdf89fd": "sans filtre de date, la jointure garde TOUTES les commandes payées, celles d'après as_of comprises"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4h": {
+      "fractional": "un nombre de jours entier",
+      "hash": "83b97726c7acf89f74f27055b65c8a212602208e8be815d144043a5153512cd5",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "2b9a33495ccf01784a2243927eb50609b1460fb2f8aa53fc10d3102ac34e912c": "c'est la récence honnête : la jointure qui fuit prend le MAX de toute la table",
+        "ea3b895ce31f8efe2ce26c6ba82e672ba908a1fd092c30cd42cabf9424fe7a63": "la dernière commande de toute la table est celle du 10 avril : as_of moins le 10 avril est négatif"
+      },
+      "sign": -1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.4i": {
+      "hash": "07b5011b6e2b090633dbd41aff1b41c15c95175e4b641efdb1e318d1529789c5",
+      "kind": "str",
+      "mistakes": {
+        "954eaf631c5cadc751b785c1cbe57456876044962d5f520eb714eab17b30595b": "relis g) et h) : un compte qui dépasse le compte honnête ne dit-il rien ?",
+        "c19a3d71b8926c6efc9c43212b66c4fd538e56025151ee6311b261f0b828c75d": "relis g) et h) : la récence qui fuit ne dit-elle rien ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.8a": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "e9d6e8fdd4fce0683534d6ad0ace416620c3143dc1bd0c608b5a7b49277b3dcc",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "a988688835e3c26843b030953984a4da7ffe7b52e4869325d1724e13c9e23372": "relis le seuil : « au moins 5 500 g » garde aussi 5 500 g (>=, pas >)"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.8b": {
+      "decimals": 4,
+      "hash": "29cdb44923ee4ff86f04f10def3d6e6e59eecf61b25a4c8dcda5894e41b84088",
+      "hash_coarse": "c3874e8cca28994e0a6ee2bef5be34351d0a7e0a12d5fd280189361dd8640747",
+      "kind": "float",
+      "magnitude": 3,
+      "mistakes": {
+        "94336d4aced9f079be6fad4bd8a878f2b6fd560d8eb01a736896b95b3daf9fea": "une moyenne qui compte la masse manquante comme un zéro : AVG ignore les NULL, SUM / COUNT(*) non"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.8c": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "1d6dcb64a592e5423d4bb1577323a23c0d4e8620dc289f2d337fd15ca6894f69",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "23fbbb0f2d79d6e535eb7ce84587434bd6adabd35927ff65166f6065d732c0d9": "relis le seuil : « au moins 52 » (>=, pas >)",
+        "cff95a1b0073f5e13c99f93ab76e44d42f0cdb697d5d82b584eeec6fe725f3ad": "le filtre sur les groupes va dans HAVING, après GROUP BY"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.8d": {
+      "decimals": 4,
+      "hash": "bf905870bd9a22d57cd43165faf8712aeceb2f9f263e3b08373d7fcb6a4cbe31",
+      "hash_coarse": "4854b0448502c315677eea58e9781ecbf80a7ed80e2314d216e2549c58acc7ff",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "0540eb3f6f4e1725dce3251b57dae88916f6174904dcba1baa6e43ba9941da7b": "CAST tronque (3,7 donne 3) ; ROUND arrondit à l'entier le plus proche : relis la définition de la tranche"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.9a": {
+      "fractional": "un COUNT est un entier",
+      "hash": "81c7c758ab116a6e5124b9be778bbbd866aa246a2db9a5daf96bb77c27925248",
+      "kind": "int",
+      "magnitude": null,
+      "mistakes": {
+        "02d49f4fae05b0b5925875466c2536653cd748156c01649500729ac82e926074": "relis le résultat a) : que vaut sex <> NULL pour un manchot femelle ?",
+        "927f2342257bac582d16f86a50695cdc5725267c8a5784a2551caeac7c69f3b3": "relis le résultat a) : que vaut sex <> NULL pour un manchot femelle ?"
+      },
+      "prediction": true,
+      "sign": 0,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.9b": {
+      "hash": "11a0ce11de7763621ce95df8c59b98d288e31b5fd04a0b19754bc728266ca952",
+      "kind": "str",
+      "mistakes": {
+        "b3c15accc4fb648be72405d1eea3ae6492e7e0ee58f56507869f57c9df7b593b": "relis le résultat b) : la somme de rien, en SQL",
+        "e8ef33d170f8d1b3717500409386fc6bb07377a56c58902973e8aa442a0316b5": "relis le résultat b) : la somme de rien, en SQL"
+      },
+      "prediction": true,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.9c": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "1352607bea34c671217981de7e5f2bf8b629c38726a8ca463c62ed485cdeee7d",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "7f4ecff7f37bbb60acae5f82234ed723e774be6bac75e5237e6621843935fbca": "relis le résultat c) : où vont les manchots sans sexe ?",
+        "c30cbfdd613e97c62399dd92a6080e7093541368a917cbefdd7e2c9d4fc5990a": "relis le résultat c) : où vont les manchots sans sexe ?"
+      },
+      "prediction": true,
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.9d": {
+      "hash": "3046af5c4c00ac773599b9b7656b2d4e439e50a8602aee95c5c1fbb55668fa2e",
+      "kind": "bool",
+      "mistakes": {
+        "14d3871ea860f4b7f2615925d295771000b0967fad10b837095771a841c18cf1": "relis le résultat d) : les trois premières lignes"
+      },
+      "prediction": true,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.9e": {
+      "fractional": "un COUNT est un entier",
+      "hash": "176c633ba967b18d563cf94fd9675da8e1b51fe472ae5b65fb10e817cd96b935",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "a324eed3f294d5beacc5becc51efa1470d47931cb25dfb54a9db0e68e48368bb": "relis le résultat e) : que vaut NULL != 'male' pour WHERE ?",
+        "cc5349893c6cf74baa860832f2007a7040a1efae48cd67ca44a887e5eb617a12": "relis le résultat e) : que vaut NULL != 'male' pour WHERE ?"
+      },
+      "prediction": true,
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.10a": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "4b38781662970d0fd75d36e120ea9d1078b285e5c1cd94881c5a65b66808ef0f",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "b30254c602fa51606cad28b49a6ceca00f3655d4a28dadd500747de41e3a07df": "c'est le nombre de groupes répétés ; on compte les lignes en trop : n_rows moins le nombre de combinaisons distinctes"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.10b": {
+      "decimals": 4,
+      "hash": "142fb61ade40370f44ad8284a133940a0f9bde9890c400cca2417b173fa45396",
+      "hash_coarse": "b73b622fa2223fc840e7ec009f9b7a80423f007839c9bdd60c1c708909ae9663",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.11a": {
+      "decimals": 4,
+      "hash": "052b5a16909071ffef234be21dbfa0f0731cb18ba5766e314367a935bcbf6db0",
+      "hash_coarse": "51ad41565548577493b930a695442c30359d8f238a61b2ca66caf8e0fd6dbeaf",
+      "kind": "float",
+      "magnitude": 3,
+      "mistakes": {
+        "f3d90642eb7de1524641b3172cb343ccf136498a9bba0552a7b71765481710de": "relis la question : les commandes payées seulement (status = 'paid')"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.11b": {
+      "fractional": "un nombre de clients est un entier",
+      "hash": "11edb4a3fd6099e6787c725b9f41a985eba519eb83db67d6ae6aaac817cfee05",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "455fcc0f034f2ba8a78326c6da7a75656689ef7a84469dac350a3c4bc469ba66": "relis la question : jamais commandé, quel que soit le statut de la commande"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.11c": {
+      "fractional": "un nombre de clients est un entier",
+      "hash": "1a0b16e4f6cb1faacbb100d3060fa84113f33f0ce6a9589d2057cfe8a8b79686",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "a086a9b77df619fbf479265ad7051829efa906aa56596757a59aa4776de61fe5": "tu comptes des lignes de commandes : compte des clients distincts (COUNT(DISTINCT …))",
+        "a5e6d4e3b26c871c2ac8b3f2122301473344e18a599315ffbd85a0d882d36075": "relis la question : un acheteur a au moins une commande PAYÉE"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.11d": {
+      "fractional": "un nombre de clients est un entier",
+      "hash": "f500bf354d27c4889c3becbe7e69054d52818b7c987314c99e18ee37da0e08c6",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "847da24aa8d9ad313b1b330eb1b9dcce646b982b1dadc0085c46d7fa3a357eb5": "les clients sans pays ont disparu : une jointure sur une clé NULL ne trouve rien, d'où COALESCE avant la jointure"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.12a": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "95b0c401357e68afd64716f396e25d8025321c32ad8cb24770b26c9408bff79c",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "91d263c4ab977fda119658370eed18fd78f9075f076f5366a2e66a6fb1715ba9": "le WHERE sur une colonne de la table de droite retire les clients sans commande payée : la condition va dans ON"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.12b": {
+      "fractional": "un nombre de commandes est un entier",
+      "hash": "e482e7100463eee6737ad6c97c5b1ae309cd82d8f237a08f910fa30afbd10570",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "c0cc459820475b7f5262ea351d6483898803534a9c645a6567cf6d7c92a2a444": "une ligne par couple (commande, ticket) : les comptes sont multipliés ; agrège chaque table avant la jointure"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.12c": {
+      "decimals": 4,
+      "hash": "d88dc9c0815505653825dace2caab7389e682b27204be63b7afe1692c4cb3832",
+      "hash_coarse": "2501e003b20fcecc1751f5a3e6269ff3f16bae2da4ca79b828320751fb0c172c",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "20fbcb9fb921b4306390c3233149d65ebbeb00b03e9b7f64a94403e9a0ce9807": "SUM d'entiers divisé par COUNT, deux entiers : SQLite fait une division entière"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.13a": {
+      "hash": "5728d7b4cf015ad0b7c26219d9dac005c93d27629a374c213456005ecb12763a",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "fb57c9a27a6a725a29219582c68292480e4edd017f4b27e6edcdfa899220385a": "ORDER BY event_at sans DESC : tu gardes le PREMIER événement de chaque client"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.13b": {
+      "decimals": 4,
+      "hash": "901cc3f9b4e6dc6a1aa7066f86198bf50d3744e8cfa30775a20fc4521380cb42",
+      "hash_coarse": "ec5317e429a44eeaf466accad2025d60e430e8a65e26cf3e183e628c703053b9",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "25e4eed2913cb416169717e27a03ed30c93cf54a191ae41fd784ead1f3b28e39": "relis la question : les commandes payées seulement",
+        "6c554e40a3bedd3d694d4a441c0c9272c7b1b13f4664bed708409be17ae5feee": "sans PARTITION BY customer_id, LAG prend la commande précédente de n'importe quel client"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.13c": {
+      "decimals": 4,
+      "hash": "b4df1c251f6ad2343799b82e45c7c2efc978f61f55b6f7309915e10734d19646",
+      "hash_coarse": "4723de8da1eeb164e2c4c635667a711a0e85a13d761f793317d1eaf3a0f11e5f",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "1f4f8ec39d7a3621eb779c9964d9a429095a9c05e2b87e7423e06360a1367566": "une moyenne sur 7 JOURS de calendrier, pas sur 7 lignes : relis le cadre ROWS BETWEEN 6 PRECEDING AND CURRENT ROW"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.14a": {
+      "decimals": 4,
+      "hash": "b0efb4fbdc0d0d3cc756a54f15fcc07c381f824975fefcb4a54a95a618c82cec",
+      "hash_coarse": "5ab94e3ce651ad597c19f322524d04e746d22825c7c40ca012c7b7b9df6e60ef",
+      "kind": "float",
+      "magnitude": 4,
+      "mistakes": {
+        "14bf39ca70f744fe2c1566d8f8eea6512ebb7caf02b515538681c2c34bb2953c": "relis la question : les commandes payées seulement"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.14c": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "f08c0590bf78ec52b322c8b8d7f96538bb1cea7345c3e7f3ceb7d119f533f2af",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "4e65e5a96b4906c21c11038b54d5eff802781a8b089e75e75cd5fe1d40120d33": "str.contains respecte la casse ; LIKE ne la respecte pas pour les lettres ASCII : « FOGG » compte aussi"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.15a": {
+      "hash": "5458d75a167818c71b4b28b2b7f081a9b544248e19685c75be483f419fa10988",
+      "kind": "str",
+      "mistakes": {
+        "74a21642393219eee61948561b2c4ebb4460f9e6b8cad59baac799a68749fa63": "relis la première ligne mesurée et la tranche qui la contient",
+        "8f83412a7dc4dd896d8ee45dea8984157b19e8323580779254c0534848ac00bd": "relis la première ligne mesurée et la tranche qui la contient"
+      },
+      "prediction": true,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.15b": {
+      "hash": "6fb8d2f2eeb78586495691e8e03b4c007aa41c1fa3c6b299683d89aeaf7324db",
+      "kind": "str",
+      "mistakes": {
+        "3177c4a49d49898e28ccc0402f2ed60743135f3b2198e376b3d03d430da8d23a": "relis la deuxième ligne mesurée et la tranche qui la contient",
+        "9d5adfbb58fe67ba8e801f5c7055b5f33aa9d972aff1c3c995f6293118ebbb51": "relis la deuxième ligne mesurée et la tranche qui la contient"
+      },
+      "prediction": true,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.15c": {
+      "hash": "4f96ded256a9fe9821ec109021a1fe832568cb87e213f681df5d09b1643b6a23",
+      "kind": "bool",
+      "mistakes": {
+        "dbb1a2f3aa7a258276f3de3863989c97c2c6842d56b0d59ace83053462bd12c5": "compare la troisième ligne mesurée à la première"
+      },
+      "prediction": true,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.16a": {
+      "fractional": "un nombre de clients est un entier",
+      "hash": "9bed0437011221552373c023d5c81f83447269d6801682fffe2387205a5b6376",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "600365cddbaf574cb4f935edecf5675c4fe41dd109545d19e467bd8f0fde21e7": "le client inscrit le jour même n'a pas encore de passé : signup_date < as_of, pas <="
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.16b": {
+      "decimals": 4,
+      "hash": "952d4ce86624a1b6341937a859a84526465cc2ffe730c2063142d72c5efd77f7",
+      "hash_coarse": "3dca93637b426106919e0e3ae6f3541ee997342b2587e36b23598178bc79cd3c",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "70d0d517687af87bd32c6e712201c8336eda7e6676cf4386c2fee0e265f8a4c7": "la dernière commande est cherchée dans TOUTE la table, futur compris : filtre ordered_at < as_of"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.16c": {
+      "fractional": "un nombre de tickets est un entier",
+      "hash": "f1e62a4561f6b4b656067eb27ce0e34d7bc3d28e8a59f67b55c32570dfa7429f",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "b65f76b6f07280b06cd27707151bb71f5aeed6fb598d894d17b6ba9dbc4c3f94": "relis la fenêtre : les tickets des 90 jours avant as_of, pas tous ceux d'avant"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.17a": {
+      "decimals": 4,
+      "hash": "ad250b6b931cae83425b3702ff8ac80e5625f6a29d4445e1dde1a0bc42f08d0e",
+      "hash_coarse": "c307c9c8f2437f88cde53d14479d22208cc265bce33ff99d9796f6fe96feab20",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "9760a386ce01662f0080920961c56354926c7ec19d2fe56a2064e6e4d8823374": "un score sous 0,5 : le signe est inversé (plus de jours depuis la dernière commande, c'est plus de risque de partir)"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.17b": {
+      "decimals": 4,
+      "hash": "7568591f0a830dc3163a1175223efc64b8284bb658307666d00a1e484c0a9806",
+      "hash_coarse": "a37003075b8b0c03101dfb86ac1e5d2bcb1865eb87ff782c05b9f7114477062d",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.18a": {
+      "hash": "6810afb820b0afaa15c621c86e3af4b8889020dc50d303aa8f5cda220f993ca6",
+      "kind": "str",
+      "mistakes": {
+        "2dafb67855246caafbd02a85c66acc79ebca26a970693f1836dd8e63089a2511": "sans index sur customer_id, SQLite ne sait pas où sont les lignes du client : relis la première ligne du bloc AVANT"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.18b": {
+      "hash": "813056e8ec0b99d6ac6242f827cb69f1897af2e4aadb04d73c2e58e0ceaf632e",
+      "kind": "str",
+      "mistakes": {
+        "c9eda82762127a8a840033895089d93d73a8eaa260f788e455aadf48f0017abe": "relis la ligne de la requête 1 dans le bloc APRÈS : USING INDEX"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.18c": {
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "fractional": "le numéro d'une requête : 1, 2 ou 3",
+      "hash": "f98b9cc147dee30d97b65d6dfdb8cef62d18e9e7a2685d8f2097e60385a1af9d",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "6b47ac53521ff28bb5ee29539977ec28b70f8e850a36fee3bdf4877037a56477": "relis les plans du bloc APRÈS : laquelle commence encore par SCAN ?",
+        "fbb64dd5ebb078968eddeb555fffe7c2d23fca7ba8f1ad7916029b1dc765bba9": "relis les plans du bloc APRÈS : laquelle commence encore par SCAN ?"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.18d": {
+      "hash": "8ab01745da94f9ffd17ec6749afa3303ceb0314e5728101faa3af888f418c80d",
+      "kind": "bool",
+      "mistakes": {
+        "57ad4748fb2154bb38d974b513ee566f3d73061b3497420f8875f5dee7c84f55": "relis la ligne de la requête 2 : (customer_id=? AND event_at>?)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.19a": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "efd0407e8d92a49cd92c96af873e9926741dc9830a1978d986bf5a9e2970608c",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "281cf8e196ae0509f2a3522e2b312c519ca1a5b31a17f9227e175f7ea00fcaab": "c'est le nombre de groupes ; une ligne de trop par répétition : somme des n − 1"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.19b": {
+      "decimals": 4,
+      "hash": "e0dbf4b283bb2eef7596075731f37a1a0fd8ec5ea37a8330486a37b72013588e",
+      "hash_coarse": "138c3eeb618908a01b717c434d0219f5652ae3c2828827c10a88fe02ac3541e6",
+      "kind": "float",
+      "magnitude": 3,
+      "mistakes": {
+        "4136278d323846c1e8e54f0c99268db200a5254c9584962219f1c05fca1c836e": "les commandes en double comptent deux fois : retire-les (DISTINCT) avant de sommer"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.19c": {
+      "decimals": 4,
+      "hash": "0b63a1057eaf5cbba6ff921a99c7d029d38e57c4529bddab366b5692b34bc900",
+      "hash_coarse": "13e1234c984e95cfe8ddc3364dde11fc3cc7006ddb8c23e8fca2e75f8ec952ea",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q1a": {
+      "fractional": "un nombre de clés est un entier",
+      "hash": "cba414136bb88333e91f208685278c3d9fad39f4f2090ebd591909dfeaa87b72",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "5c6cc52492429237a70cef3b86fdd96eb289c6fbbd1b93c6d70f3a4c15802721": "une clé étrangère est une colonne qui pointe vers la clé primaire d'une autre table : compte les flèches du schéma (§210.1)",
+        "d8675e3f00563817525a6bf70a3d406843e1abe1c945033e000d61866def5c04": "relis le schéma (§210.1) : orders pointe vers deux tables, et events vers une"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q1b": {
+      "hash": "28982561276cbcf04c66fee43250b326f14e9824c9906e979276eadecbd2e614",
+      "kind": "bool",
+      "mistakes": {
+        "bf3dd5536e9c44d5d83cbe918ce41ac79f8d767270146ebcc1a4b61ab69ba418": "relis « Clés primaires et clés étrangères » (§210.1) : la clé étrangère d'une commande doit-elle être unique ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q1c": {
+      "hash": "c637c09dae8f383a36be0726fb0376f6e8e15f3facdef1d2280900f6518de340",
+      "kind": "bool",
+      "mistakes": {
+        "0b212d6b08c525e739f556e72f6aa01233c179100822d74b862727db96ec2a8f": "relis « Clés primaires et clés étrangères » (§210.1) : que garantit une clé primaire ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q1d": {
+      "hash": "447ca465b8063750d34348c2db6586a7a00ce697db11737129ec01c266b86269",
+      "kind": "str",
+      "mistakes": {
+        "11851897ffdcb7800bbf3e48efeaf31711fcbab41529a581500beb1597318ba6": "relis la fin de §210.1 : que fait SQLite d'une clé étrangère qui ne pointe sur rien, quand on lui demande de les vérifier ?",
+        "8eff245f724dfc0a326b6dc8fcaae8ac354c694152e64434f626920ea637b426": "une base ne crée jamais une ligne d'elle-même : relis la fin de §210.1"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q1e": {
+      "hash": "6238be5479ffeb37cbdca25ff99bb2d2981ea8388ef45a3de23a4773b404a252",
+      "kind": "str",
+      "mistakes": {
+        "3305eeaf498a1996323e179b9fdbf5ca2d12999ca1e6d4a824e4afe765d54d62": "une commande appartient-elle à plusieurs clients ? Relis le schéma (§210.1)",
+        "b0cfd9d810aca29b2aa68a3d41cac5d5abcf042d6e6398630da9babe68adbdbc": "un client peut-il avoir plusieurs commandes ? Relis le schéma (§210.1)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q1f": {
+      "hash": "e75d708afb5a4ec25af93d975cfc409c6fdb6a4139430a109fac99d77a718c35",
+      "kind": "str",
+      "mistakes": {
+        "a0dcca67d0e4a05cd984b7a63611f486a8236728b5083fbe5f0876e392fb8fac": "une cellule qui contient une liste ne se joint ni ne se filtre : relis « Une table, des lignes, des colonnes » (§210.1)",
+        "cc175a54cb59ad29ab55afd616e6f8f5aeba862833a930e57e43d67dab7dced7": "copier les produits multiplierait les prix à tenir à jour : relis « Clés primaires et clés étrangères » (§210.1)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q2a": {
+      "hash": "e2f0b45ad004d504d56a4c3ea4f6597efe262c3fa13755ec6f4207ffd281d6c8",
+      "kind": "str",
+      "mistakes": {
+        "7778e61b84802c195657065368ee4035e1985ea216d9465cf704fd7e77f28f1d": "SELECT s'écrit en premier, mais s'évalue tard : relis « L'ordre logique » (§210.2)",
+        "bf0aa058eed8c04fe6deab822cd6b81eda28b0a4a738edbb97a2f9e8ddf47d4d": "WHERE filtre des lignes : il lui faut d'abord une table. Relis « L'ordre logique » (§210.2)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q2b": {
+      "hash": "3fcf650c4ee4086ff368fbf004086da60561e772d526fe4594c5a8804b20f0ea",
+      "kind": "str",
+      "mistakes": {
+        "213cb70438961e2ba48588e25d60fea46fea0e939103c172c635d175d107e557": "relis « L'ordre logique » (§210.2) : WHERE voit-il des manchots, ou des moyennes ?",
+        "c997482619091eec5ff4feb2e8564a339827c13aa758fcd869f13c339727bfbe": "un agrégat se calcule sur un groupe : existe-t-il déjà au moment du WHERE ? Relis « L'ordre logique » (§210.2)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q2c": {
+      "hash": "a798f912d38c10ff29240c9b1db4170d25f50d40cd8e1856057fed62078aca52",
+      "kind": "bool",
+      "mistakes": {
+        "224dcdffcc18bf3d579b442dce7668a7b848fddba241aef24897af4261026453": "relis « Grouper et filtrer les groupes » (§210.2) : lequel voit des lignes, lequel des groupes ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q2d": {
+      "hash": "8dea7542edbfab53e32dc721e363d265e9f7443607ff6c8498544468fef2922d",
+      "kind": "bool",
+      "mistakes": {
+        "02fb1d38f5d80f7a8fd1cbd1d63d26034966c0001cd429b741f6dbc73d92094d": "relis « L'ordre logique » (§210.2) : WHERE a-t-il déjà retiré les mâles quand HAVING compte ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q2e": {
+      "hash": "24432170520eeb83879c22f1c01a3392cc7f7f7c5db007a1f9a0f834e4f199c5",
+      "kind": "bool",
+      "mistakes": {
+        "326f0e6840f83311bb9dd349134c187edc6238993fdff8bfbbe47bb3d7dcf30f": "relis « L'ordre logique » (§210.2) : ORDER BY vient-il avant ou après SELECT ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q2f": {
+      "hash": "bc20031608dd34ca54d56a86f5675cb4e2f416eb7979cb43fd6bd70aa2ddee13",
+      "kind": "str",
+      "mistakes": {
+        "323b428403cdaa0cb4d659febb3fa7943e8c1fdad38488e2a3a21ec3108f9273": "relis « Trier et limiter » (§210.2) : une table relationnelle a-t-elle un ordre ?",
+        "8be9eeb51100df8bf73e6c835ac6610fab82e602b6791ae3f709dd1563693388": "relis « Trier et limiter » (§210.2) : qu'est-ce qui garantit un ordre, en SQL ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3a": {
+      "fractional": "un COUNT est un entier",
+      "hash": "3c5ad5ddd7c12f1f1e531632d91270645fefb29ac98b34047ebedbd82063d123",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "4afc8cd5dadbb5a3fb3177cc49a43549721eb959f09e4dd2a98c6d2d1150dd40": "COUNT(*) compte les lignes, quelles que soient leurs valeurs : relis « Les NULL » (§210.2)"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3b": {
+      "fractional": "un COUNT est un entier",
+      "hash": "a84d2357a4e22edde455ce63d8eb98ee85ae8c007ef79978e561665ec755f5e1",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "9b4b303b05ae9dfa7e5910872c2e60b142022da0750423f1bec5347af4bc522f": "COUNT(x) ne compte que les valeurs présentes : relis « Les NULL » (§210.2)"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3c": {
+      "decimals": 2,
+      "hash": "55ad0b48e0165cbc812afd697cdebe8c314c27285ba71d0280c4491e66f5bb4e",
+      "hash_coarse": "4014182d863c7d160828754f41ee53d363fc16b4ad51dff8e6434537b971ac74",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "0628086af3cebe7e03b1299b2aa98ec0a9b1aa952a53e5631f531ed4630050cd": "AVG ignore les NULL : divise par le nombre de valeurs présentes"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3d": {
+      "fractional": "un COUNT est un entier",
+      "hash": "420479f8fb221ed8298221ba926ffa73d76f672ad2f02c4047e9928d16377c1e",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "f56e924048e0e1e9d4ac5386473ac7baae1cd8f762623c80f9fcdf16f31fb528": "que vaut NULL <> 3 ? WHERE ne garde que ce qui est vrai : relis « Les NULL » (§210.2)"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3e": {
+      "hash": "92b7478fd482d5bb6167be5835eaf36586f317aa0c9e8c7265a27df1952f9fd6",
+      "kind": "str",
+      "mistakes": {
+        "0883ef3528278bf722107b20bd724d95e8266986e9f6d06ae572eaca3c0f70a8": "relis « Les NULL » (§210.2) : comparer deux inconnus donne-t-il faux, ou inconnu ?",
+        "416df8191c49afb8bf2cb2fa2caaaef548f7f095666d8225cb41aedf154d0a70": "relis « Les NULL » (§210.2) : comparer deux inconnus donne-t-il vrai ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3f": {
+      "decimals": 1,
+      "hash": "bf6762c78c6cce77ae981db51e9a85bebfe219264d0fddf7a30d6bbb75828304",
+      "hash_coarse": "180a63bf43a7f5424a172a355251f2044c5c96ddb6b25a97c25a3afd372d004a",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "3bce9b501a927a81531033b8fd44b009424db29edcc72eeb6395767de0fff602": "COALESCE remplace d'abord les NULL par 0 : AVG voit alors cinq valeurs"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q3g": {
+      "hash": "818d4ad477c641de5e02913bd928b17f56670d1c518efe51caa42b0e80a7a5ae",
+      "kind": "bool",
+      "mistakes": {
+        "e10759abdfb60a3f363d8cd7da9fb27d963efc8e0d5a609ff7fd42f655eab54f": "relis « Les NULL » (§210.2) : que rend x = NULL, et que garde WHERE ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4a": {
+      "hash": "0f867b43f3ecc29e696aec5cf458e512385dcb706c7af3d1e9ea19bc0f699084",
+      "kind": "str",
+      "mistakes": {
+        "729a23fab8677784c7293cbac60ee68242903a0b97cd1aa8ff406048534bb4ff": "un GROUP BY sur la seule table des commandes oublie les clients sans commande",
+        "7d537c5737fbfe20989b68bd4d6776b945edd917a566da9bfd1b679284264b3e": "un comptage par client réduit les lignes : une fenêtre n'est pas nécessaire. Relis §210.3",
+        "bbd4d1433de80692f36ff7f99e2454d56721827ca3324b5379da92e1480a7370": "on veut tous les clients, pas seulement ceux sans commande : relis §210.3",
+        "c78108cb811bff66c7a347a648b902d741d6e1542eece96b175725860d07bafc": "une jointure interne garde-t-elle les clients sans commande ? Relis §210.3"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4b": {
+      "hash": "767c9379857d154db73dc9071a6b6b35d2887f5a8b22c32e8dd318145994e58a",
+      "kind": "str",
+      "mistakes": {
+        "c2d6abe1442e84a1888e5772ea428a63202516300caf919838df8feeeaa43596": "une jointure à gauche garde tout le monde : quelle condition retire ceux qui ont un ticket ?",
+        "f4274c82a325db43adc149232f92b1d8abcf2b3f9a5ae18765cc5d41073b154d": "un GROUP BY regroupe des lignes qui existent : relis « L'anti-jointure » (§210.3)",
+        "fb2660a40c0ecc2181ea121d004bf2bb992756a32890cee27eee42fcda0d307b": "une jointure interne garde ceux qui ont un ticket : relis « L'anti-jointure » (§210.3)",
+        "fd9f07600e162487facd284e3b7564beb69fc871c84a443fd2b8022eee2fbbbb": "il n'y a ni ordre ni voisin dans cette question : relis §210.3"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4c": {
+      "hash": "5dd7aeced5b5674f93c5a9cbe2c50664e53c65f1ed53693d1a112896fe8c13d2",
+      "kind": "str",
+      "mistakes": {
+        "572ebb6ac3a0fa3fa0bb1fc7448fcc468e6fa1c1308e7a235e7202c477a65104": "le nom du produit vient d'une autre table : relis §210.3",
+        "591e0b339144baa8e00318639685d2e9d5f413525c3af8c12f81cf52c62cd8b2": "chaque commande a un produit : la jointure à gauche n'ajoute rien ici. Relis §210.3",
+        "85a5df10432a2cb26e5d7063c01308193308c6a8c5d3bda5bfb585f448ff048e": "on veut les commandes AVEC leur produit : relis §210.3",
+        "b429f11ac0de1443abe84bfdacd4963daeb767bc583093dd5d32cd271bf8b812": "le nom du produit vient d'une autre table : relis §210.3"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4d": {
+      "hash": "3201f573039a6454072d68edecbff6184bbc5fb2f14fbe010696230353e7efab",
+      "kind": "str",
+      "mistakes": {
+        "03f7f190612022a9cb70c1038dc32ba44c5a445d75cc8ab9654c36b62972e130": "la commande précédente est une ligne voisine de la même table : relis §210.4",
+        "24f87e92cc1aaff3ea13a6af04da64374b1ad4e41577a0a10527d80f8e6d4a49": "un GROUP BY garde-t-il chaque commande ? Relis « Une fenêtre garde les lignes » (§210.4)",
+        "bb12e12b1123f1fdf0824ec33ee75d5d9c64b50d3df050b6a58ce5e4282be68c": "la commande précédente est une ligne voisine de la même table : relis §210.4",
+        "e326045355d82103e4815a4e83b574427189b2facae38bdf6c92019061ad0257": "la commande précédente est une ligne voisine de la même table : relis §210.4"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4e": {
+      "hash": "d54635829e0e7fa96fd48d47e77e84f2e3cd0319398975c052f1708829a6807c",
+      "kind": "str",
+      "mistakes": {
+        "5c60272b779662d1960a2c6921203ed54b33dd4d0edb70dfb01dbe40b0b70c3a": "on veut une ligne par mois, pas une par commande : relis « Une fenêtre garde les lignes » (§210.4)",
+        "9d6843ebbaf74ffb5fda2bb61ff89289567d1dd2129f0f61e113c3bd382af585": "on ne cherche pas ce qui manque : relis §210.2",
+        "9f5aeb52dc482357024bb9859d08febdec26cf8f44a57a8b950d831f15311b55": "tout est dans la table des commandes : relis §210.2",
+        "b8c4db3625e8863056bffc6d69761a1454bb68d21c35214cf80da1a084792149": "tout est dans la table des commandes : relis §210.2"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4f": {
+      "hash": "119e12b43992418e26d9221e11748921ac5a56ff5f3b2db4e57e6c652346c117",
+      "kind": "bool",
+      "mistakes": {
+        "bee7d24eaf95ebaf3201dd670cbeeff50f90984fd8c87fcaafd73a361d6d6322": "relis « Une fenêtre garde les lignes » (§210.4)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q4g": {
+      "hash": "85ad0926d1f6c7b85f55025756339ec1b1d43c911b87cd48075f3280e90eb6e9",
+      "kind": "str",
+      "mistakes": {
+        "8c5852a6e52904641b95dc18e4521c036806b9cc4eb3fe64a98dd98c3b7b18ff": "relis « Sous-requêtes et CTE » (§210.3) : qu'est-ce qui change, pour la base, entre les deux écritures ?",
+        "c48f2f7261b46c1a3cec98d15104a562f77c8d653d7b84370d4a67e742fd3167": "relis « Sous-requêtes et CTE » (§210.3) : que reste-t-il d'une CTE après la requête ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q5a": {
+      "hash": "972f4d26bc6110000206289348984c2b017647d2c94dc53cae5ceb1c6764b16b",
+      "kind": "bool",
+      "mistakes": {
+        "db61da020f7f0bff21bb06c061cb97e3d380daa6553c27b4aa37bac1c51f3237": "relis « Des paramètres, jamais des f-strings » (§210.5) : qui reçoit la valeur, et sous quelle forme ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q5b": {
+      "hash": "6f2d686939a1ab5ef291381a507161ea318479a7d28c97cfac0ec731aa2bc820",
+      "kind": "str",
+      "mistakes": {
+        "15985165a832c7be62d7bbbf6af1d30351365913f1bdb403104ad1f8fe2b2eb8": "relis « La jointure qui regarde l'avenir » (§210.6) : les commandes d'après le 1er mars sont-elles connues le 1er mars ?",
+        "2274d69c26ce58b78576a488b3ccb3d8c1160d9587a000d6550f3c8e234de77a": "découper par client ne retire pas les commandes futures de chaque client : relis §210.6"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q5c": {
+      "hash": "808c84b73b7c8893d4528697a1fb7fba48f143db3b0815ad21604593794b905f",
+      "kind": "bool",
+      "mistakes": {
+        "385c482a2d0c441412215ca88665cc5a69503e2204a433c0366983651e2db013": "compare les deux chaînes caractère par caractère : laquelle est la plus longue, à préfixe égal ? Relis « Les dates sont du texte » (§210.6)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q5d": {
+      "hash": "7f13318d1228e051dca537f0ac81ea3a59400d5b42e443b665f34847e364f638",
+      "kind": "str",
+      "mistakes": {
+        "7135ff7ef392b99f5efbad942c1808fc618df23f5d914956a18201c4449b3c0d": "relis « Index et EXPLAIN » (§210.7) : à quoi sert un index sur la colonne filtrée ?",
+        "e511a5bef82ab0fb835c805ffa6c91a91d7bc3b64ecae32cae7126e9645c8e60": "relis « Index et EXPLAIN » (§210.7) : lequel des deux mots veut dire « toute la table » ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q5e": {
+      "hash": "efbac6d463d51db57c30ace404ad359f35ef53a4641a758a2e1b1a2053b573b9",
+      "kind": "bool",
+      "mistakes": {
+        "fe25c1c9272655d5e215dfd06a75bc8183dc2324fa4f5cca1e3364878ba8ac21": "relis « Index et EXPLAIN » (§210.7) : l'index range ordered_at ; range-t-il substr(ordered_at, 1, 7) ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.Q5f": {
+      "hash": "ca774dab060c3710d5b7670c68ac186f5c9525d81f6714cec24044d066da0b56",
+      "kind": "bool",
+      "mistakes": {
+        "8c8f49120097ea17113b029a11b6068c13f04166181356c90af960b39423f3c4": "relis « Index et EXPLAIN » (§210.7) : que doit faire la base à chaque INSERT, pour chaque index ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R1a": {
+      "hash": "2ba9d1d9bb16efe89249d01996b6589fa49321adc7384e29bb76fb243b240561",
+      "kind": "str",
+      "mistakes": {
+        "22af28b9ac51bac2789d3e7f9e3af74b3d59bc801c23288e691851f253994583": "relis la fuite par le temps du ch. 29 : de quels jours un jour de test est-il entouré ?",
+        "aafb4bd4a32439b86b754b2e8db189af791d142409e9a8eb9385abe3a2017d22": "relis la fuite par le temps du ch. 29 : le modèle s'appuie-t-il sur des voisins proches ou lointains ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R1b": {
+      "hash": "b0335a4a13de92a4e60c7d3c5bcbb4c1496578487a3805dc4ae90e7d0163152e",
+      "kind": "bool",
+      "mistakes": {
+        "96a15ec392a079949ed8322c1235b4da7d142b758a7f6d72c7680229b2f94e58": "relis la règle du ch. 29 pour les données datées"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R1c": {
+      "hash": "012e89ff82e236ac92bf5451306901436941d3e38852bd66121372b7bc319bd4",
+      "kind": "str",
+      "mistakes": {
+        "1cad534fb640d24669680745da9d5ea57d3e74c5e5d9e25e536a6dd3fb887b8d": "KFold(shuffle=True) mélange les dates : relis le ch. 29",
+        "8f9dab60934fcf41606bc9fa2a90121e0717c60b87f1a485caa6851d556cda7c": "StratifiedKFold garde les proportions des classes, pas l'ordre du temps : relis le ch. 29"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R1d": {
+      "hash": "11bf5ad78f6af4b5431f824596295062a1161c727efbfc100731d2efc9198cae",
+      "kind": "bool",
+      "mistakes": {
+        "27c5de0ddd4339eb4919a718782b0d4a2a58740dc9a11fa4bad00f744eb2fac7": "ce qui fuit, c'est une information postérieure à la date de chaque ligne : relis §210.6"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R2a": {
+      "hash": "28215be7fd3812abfc884d8274a97dc065bffcd94b80d4d8a20c307eaf57ba14",
+      "kind": "str",
+      "mistakes": {
+        "d5794262fcc3ccea4ac1b88c4408d92ca25c50af91f4ec3a6d14033eedb7eb9f": "relis la fuite par le prétraitement du ch. 12 : quelles lignes ont servi à calculer la moyenne ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R2b": {
+      "hash": "3405d8e51946cffd9de5e63ab64a4ab1a9bcfcf786911b0d3eab447e6525e9c6",
+      "kind": "bool",
+      "mistakes": {
+        "70fb56630456e23ceb5a02c778b9f4ad29703afa6a8c4bfcff53c31ba7ce91d8": "relis le Pipeline du ch. 12 et du ch. 15 : que fait cross_val_score de chaque étape, à chaque fold ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R2c": {
+      "hash": "7d71a57fc5f85157238802175fff307c9f32b5ec2569f3f01bc5507e822e25de",
+      "kind": "str",
+      "mistakes": {
+        "256ce946ba65f85ebbb563184082e612d70412a70b140fb6906339ed9e99a841": "relis le ch. 12 : la médiane du test fait-elle partie de ce qu'on sait en entraînant ?",
+        "dd54e6549d561c7bf99c3d7853ab13d5e9653fbe441fab3579d198f139bdfb04": "relis le ch. 12 : on apprend sur quelles lignes, on applique sur quelles lignes ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R3a": {
+      "hash": "bffd822d3c492b1b9f54c6ac4882eb88ce5fc0352b7765f364b9bc6cf196e316",
+      "kind": "bool",
+      "mistakes": {
+        "6689b9fa8f08e1f9cfb4bba1093999304ca590ef3da261242c1f89ab4553554c": "relis les agrégats de pandas (0A) : que fait mean() d'un NaN ?"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R3b": {
+      "hash": "4875d57aa4ea8cbb80307c8e2ad277cae9d7b9a3aac8ba301e5045648ef51a1d",
+      "kind": "str",
+      "mistakes": {
+        "c8ee59c8eed923f105395a2d59efa5cc01f259201cceec2cfeb5ee5fb846158d": "how='left' garde toutes les lignes de gauche : relis §210.5",
+        "dfb909f904f5b6cf70d7c58d0075daf71ba731c91486b05e5fe28d346e7b081b": "merge garde des lignes qui se correspondent ; l'anti-jointure garde celles qui n'en ont pas"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R3c": {
+      "fractional": "un nombre de lignes est un entier",
+      "hash": "36eecc3829d0d2f6127de65fc6d95ddfaea5dc78d25075f0e5d644ff212279c7",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "27e40150917dcebbfee9bd67e53f957399e76dab77200c4044be7879aec4f5ca": "chaque ligne de gauche rencontre chaque ligne de droite de même clé : multiplie",
+        "f0800fffaa6df5c16e062b8586eab3f7648eaf7b1b8b0b32bf4c0977fde832cd": "chaque ligne de gauche rencontre chaque ligne de droite de même clé : multiplie, n'en garde pas une seule par clé"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R3d": {
+      "fractional": "un compte est un entier",
+      "hash": "25f5de3777d61815b3a16bb6e3f60c0b0c5040e7db7694ce89f3cf70a9438354",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "a9cfe4619b50e413f5a47b8100378b78a7f275d35206339ede20450ed480da64": "count() compte les valeurs présentes, pas les lignes"
+      },
+      "sign": 1,
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
+    "B10.R3e": {
+      "hash": "27ba66e046d3af652fca34837fc43d4e46d2d23ad7b118f3182ae24ce34eb4d5",
+      "kind": "bool",
+      "mistakes": {
+        "69be8cebe0a8c872f63b991a55580cf677acde1ad42f333a9c232e7ebe3c771a": "essaie-le : df.groupby(\"sex\").size() montre-t-il un groupe NaN ? (dropna=True par défaut)"
+      },
+      "source": "chapitres/b10_sql/05_solutions.ipynb"
+    },
     "CP1.1a": {
       "hash": "8f35ee50d1ca708638280f95cab0a03a353052a0b9c57023055770427e3d5540",
       "kind": "bool",

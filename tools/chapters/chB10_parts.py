@@ -155,7 +155,7 @@ Dans tes notes, pour chaque requête : le symptôme (un nombre de lignes, des va
 - `Q13B` : pour chaque commande **payée**, l'écart en jours avec la commande payée précédente du même client (`julianday` de la date moins celui de la précédente, la précédente prise dans l'ordre `ordered_at`, puis `order_id`) : `customer_id`, `order_id`, `ordered_at`, `gap_days` (NULL pour la première commande d'un client), par `customer_id`, `ordered_at`, `order_id`.
 - `Q13C` : le chiffre d'affaires des commandes payées de chaque jour (`date(ordered_at)`), puis sa moyenne glissante sur **la ligne et les 6 lignes précédentes** : `day`, `revenue`, `revenue_7`, par jour.
 
-La cellule de vérification lit trois nombres dans tes résultats : a) le nombre de clients dont le dernier événement est un ticket ; b) la médiane de `gap_days` ; c) `revenue_7` du 2 mars 2026. Puis les tests, puis le graphique des ventes.
+La cellule de vérification lit trois nombres dans tes résultats : a) le nombre de clients dont le dernier événement est un ticket ; b) la médiane de `gap_days` ; c) `revenue_7` du 9 février 2025. Puis les tests, puis le graphique des ventes.
 
 Dans tes notes : combien de lignes aurait `Q13A` avec `GROUP BY customer_id` et `MAX(event_at)`, et que perdrais-tu (le type de l'événement) ? Pourquoi la médiane de `gap_days` est-elle si petite (regarde les écarts nuls) ? Les jours sans vente manquent dans `Q13C` : sur combien de jours de calendrier porte vraiment une moyenne « sur 7 lignes » en janvier 2025 ?""",
        todo=C.TODO_13, check=C.CHECK_13, solution=C.sql_assign(["Q13A", "Q13B", "Q13C"]) + "\n\n" + C.CHECK_13,
@@ -190,16 +190,16 @@ Dans tes notes : qu'est-ce qui a fait différer ton premier essai de `fogg_14` e
        "prédire ce qu'une jointure sans filtre de date fait au score d'un modèle, hors ligne puis en production.",
        "✏️ B10.4 · ch. 29 (fuite par le temps) · fiche §210.6", tracks="R, M, C", hypothesis=True,
        body=r"""La cellule donnée définit deux requêtes de features presque identiques : `HONEST_15` compte les commandes payées du client dans `[as_of − 90 jours, as_of)` et les jours depuis la dernière ; `LEAKY_15` a **oublié** `AND o.ordered_at < :as_of` dans sa jointure. Une régression logistique (standardisée) apprend le churn sur les instantanés mensuels de juin à décembre 2025 et se teste sur ceux de février à avril 2026 (un découpage par le temps, ch. 29). **Avant d'exécuter**, prédis :
-- a) `auc_honest_15` : l'AUC de test du modèle honnête : (A) moins de 0,6 ; (B) de 0,6 à 0,8 ; (C) de 0,8 à 0,9 ; (D) plus de 0,9 ;
+- a) `auc_honest_15` : l'AUC de test du modèle honnête : (A) moins de 0,6 ; (B) de 0,6 à 0,8 ; (C) plus de 0,8 ;
 - b) `auc_leak_15` : l'AUC de test du modèle qui fuit, testé sur des features qui fuient (les mêmes tranches) ;
 - c) `prod_better_15` (`True` ou `False`) : **en production**, l'avenir est inconnu et les features se calculent forcément comme `HONEST_15` ; le modèle qui fuit y bat-il le modèle honnête ?
 
 La cellule d'expérience n'affiche rien tant que tes trois prédictions ne sont pas écrites.""",
        given=C.GIVEN_15, todo=C.TODO_15,
-       solution='auc_honest_15, auc_leak_15, prod_better_15 = "B", "D", False',
+       solution='auc_honest_15, auc_leak_15, prod_better_15 = "B", "C", False',
        record="\n".join([
-           'wb.record("B10.15a", "B", mistakes={"relis la première ligne mesurée et la tranche qui la contient": {"A", "C", "D"}}, prediction=True)',
-           'wb.record("B10.15b", "D", mistakes={"relis la deuxième ligne mesurée et la tranche qui la contient": {"A", "B", "C"}}, prediction=True)',
+           'wb.record("B10.15a", "B", mistakes={"relis la première ligne mesurée et la tranche qui la contient": {"A", "C"}}, prediction=True)',
+           'wb.record("B10.15b", "C", mistakes={"relis la deuxième ligne mesurée et la tranche qui la contient": {"A", "B"}}, prediction=True)',
            'wb.record("B10.15c", False, mistakes={"compare la troisième ligne mesurée à la première": True}, prediction=True)']),
        after=[("code", guarded(C.EXPERIMENT_15, ["auc_honest_15", "auc_leak_15", "prod_better_15"],
                                "⏳ Ex B10.15 : écris d'abord tes trois prédictions dans la cellule précédente.",

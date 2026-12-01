@@ -227,7 +227,9 @@ for name_12, query_12, ex_12 in (("Q12A", Q12A, "B10.12a"), ("Q12B", Q12B, "B10.
         v12 = sqldata.pick("B10.12", d12, "mean_quantity", {"category": "jeux"}, name_12)
         if v12 is not None:
             wb.check(ex_12, v12, computed=True)                                    # c) the mean quantity of « jeux »
-sqldata.query_tests("B10.12", {"Q12A": Q12A, "Q12B": Q12B, "Q12C": Q12C}, impl=IMPL)'''
+fixed_12 = {name: (q if not (isinstance(q, str) and q.strip() == BUGGY_12[name].strip()) else None)
+            for name, q in (("Q12A", Q12A), ("Q12B", Q12B), ("Q12C", Q12C))}       # a query as given waits (⏳)
+sqldata.query_tests("B10.12", fixed_12, impl=IMPL)'''
 
 # --------------------------------------------------------------------------------------------------- B10.13
 TODO_13 = r'''# Ex B10.13: your three queries with window functions
@@ -243,9 +245,9 @@ d13b = sqldata.result_of(conn, "B10.13", "Q13B", Q13B)
 if d13b is not None and "gap_days" in d13b.columns:
     wb.check("B10.13b", float(d13b["gap_days"].median()), computed=True)             # b) the median gap
 d13c = sqldata.result_of(conn, "B10.13", "Q13C", Q13C)
-v13c = sqldata.pick("B10.13", d13c, "revenue_7", {"day": "2026-03-02"}, "Q13C")
+v13c = sqldata.pick("B10.13", d13c, "revenue_7", {"day": "2025-02-09"}, "Q13C")
 if v13c is not None:
-    wb.check("B10.13c", v13c, computed=True)                                         # c) the rolling mean on 2026-03-02
+    wb.check("B10.13c", v13c, computed=True)                                         # c) the rolling mean on 2025-02-09
 sqldata.query_tests("B10.13", {"Q13A": Q13A, "Q13B": Q13B, "Q13C": Q13C}, impl=IMPL)'''
 
 PLOT_13 = r'''# Provided: the daily revenue and its rolling mean (your Q13C), once it runs
@@ -268,7 +270,7 @@ nopart_13 = sql("""SELECT julianday(ordered_at) - julianday(LAG(ordered_at) OVER
 range_13 = sql("""WITH d AS (SELECT date(ordered_at) AS day, SUM(quantity * unit_price) AS revenue FROM orders
              WHERE status = 'paid' GROUP BY 1)
              SELECT AVG(d2.revenue) AS r FROM d AS d1 JOIN d AS d2 ON d2.day > date(d1.day, '-7 days') AND d2.day <= d1.day
-             WHERE d1.day = '2026-03-02'""")["r"][0]
+             WHERE d1.day = '2025-02-09'""")["r"][0]
 wb.record("B10.13a", int((d13a["event_type"] == "ticket").sum()),
           mistakes={"ORDER BY event_at sans DESC : tu gardes le PREMIER événement de chaque client": int(asc_13)})
 wb.record("B10.13b", float(d13b["gap_days"].median()), decimals=4,
@@ -348,12 +350,10 @@ def save_14(frame, conn):
 
 RECORD_14 = r'''sql_fogg_14 = int(sql(FOGG_SQL)["n"][0])
 case_14 = int(lines_14[lines_14["book"] == "verne"]["text"].str.contains("Fogg").sum())
-all_books_14 = int(lines_14["text"].str.contains("fogg", case=False).sum())
 all_status_14 = sql("""SELECT SUM(o.quantity * o.unit_price) AS r FROM orders o JOIN customers c USING (customer_id)
                        WHERE c.country = 'FR' AND o.ordered_at < '2026'""")["r"][0]
 wb.record("B10.14a", v14, decimals=4, mistakes={"relis la question : les commandes payées seulement": all_status_14})
-wb.record("B10.14c", sql_fogg_14, mistakes={"str.contains respecte la casse ; LIKE ne la respecte pas pour les lettres ASCII : « FOGG » compte aussi": case_14,
-                                          "relis la question : les lignes de Verne seulement": all_books_14},
+wb.record("B10.14c", sql_fogg_14, mistakes={"str.contains respecte la casse ; LIKE ne la respecte pas pour les lettres ASCII : « FOGG » compte aussi": case_14},
           fractional="un nombre de lignes est un entier")'''
 
 # --------------------------------------------------------------------------------------------------- B10.15 (🔮)
@@ -395,7 +395,7 @@ def table_15(query, dates):
     return pd.concat(parts)'''
 
 TODO_15 = r'''# Ex B10.15: your predictions, BEFORE running the next cell
-# Ranges for a) and b): "A" below 0.6 · "B" from 0.6 to 0.8 · "C" from 0.8 to 0.9 · "D" above 0.9
+# Ranges for a) and b): "A" below 0.6 · "B" from 0.6 to 0.8 · "C" above 0.8
 auc_honest_15 = ...   # a) the test AUC of the model trained on HONEST_15
 auc_leak_15 = ...     # b) the test AUC of the model trained on LEAKY_15, tested on LEAKY_15 features
 prod_better_15 = ...  # c) True or False: in production (honest features), does the leaky model beat the honest one?'''
@@ -416,7 +416,7 @@ prod15 = auc_15(leaky_model_15, honest_test_15)    # in production, the future i
 print(f"modèle honnête, test honnête        : AUC {fr(a15)}")
 print(f"modèle qui fuit, test qui fuit      : AUC {fr(b15)}")
 print(f"modèle qui fuit, en production      : AUC {fr(prod15)}")
-band_15 = lambda v: "A" if v < 0.6 else "B" if v < 0.8 else "C" if v < 0.9 else "D"   # noqa: E731
+band_15 = lambda v: "A" if v < 0.6 else "B" if v < 0.8 else "C"   # noqa: E731
 wb.check("B10.15a", auc_honest_15)
 wb.check("B10.15b", auc_leak_15)
 wb.check("B10.15c", prod_better_15)'''
@@ -468,14 +468,14 @@ TESTS_16 = r'''tests_if_written(lambda: mylearn.sqltools.point_in_time_features(
 RECORD_16 = r'''leaky_16 = sql("""SELECT AVG(julianday('2026-03-01') - julianday(date(last))) AS m FROM
                   (SELECT MAX(ordered_at) AS last FROM orders WHERE status = 'paid' GROUP BY customer_id)""")["m"][0]
 le_16 = len(sql("SELECT 1 FROM customers WHERE signup_date <= '2026-03-01'"))
-dup_16 = int(sql("""SELECT COUNT(*) AS n FROM events WHERE event_type = 'ticket'
-                    AND event_at >= '2025-12-01' AND event_at < '2026-03-01'""")["n"][0])
+ever_16 = int(sql("""SELECT COUNT(*) AS n FROM events AS e JOIN customers AS c USING (customer_id)
+                     WHERE e.event_type = 'ticket' AND e.event_at < '2026-03-01' AND c.signup_date < '2026-03-01'""")["n"][0])
 wb.record("B10.16a", len(f16), mistakes={"le client inscrit le jour même n'a pas encore de passé : signup_date < as_of, pas <=": le_16},
           fractional="un nombre de clients est un entier")
 wb.record("B10.16b", float(f16["days_since_last"].mean()), decimals=4,
           mistakes={"la dernière commande est cherchée dans TOUTE la table, futur compris : filtre ordered_at < as_of": float(leaky_16)})
 wb.record("B10.16c", int(f16["n_tickets"].sum()),
-          mistakes={"un ticket en double compte deux fois : retire les doublons d'événements": dup_16},
+          mistakes={"relis la fenêtre : les tickets des 90 jours avant as_of, pas tous ceux d'avant": ever_16},
           fractional="un nombre de tickets est un entier")'''
 
 # --------------------------------------------------------------------------------------------------- manipulation (date)
@@ -850,16 +850,16 @@ with checked("B10.21"):
     train_21 = build_table_21(conn, TRAIN_DATES_21)
     test_21 = build_table_21(conn, TEST_DATES_21)
     ok_21 = True
-    for name_21, table_21, dates_21 in (("entraînement", train_21, TRAIN_DATES_21), ("test", test_21, TEST_DATES_21)):
+    for name_21, table_21, dates_21 in (("d'entraînement", train_21, TRAIN_DATES_21), ("de test", test_21, TEST_DATES_21)):
         need_21 = ["as_of", "customer_id", "churned"] + list(FEATURES_21)
         if not isinstance(table_21, pd.DataFrame) or [c for c in need_21 if c not in table_21.columns]:
-            verdict("B10.21", False, "", f"la table d'{name_21} doit avoir les colonnes {need_21}")
+            verdict("B10.21", False, "", f"la table {name_21} doit avoir les colonnes {need_21}")
             ok_21 = False
             break
         labels_21 = pd.concat([sqldata.churn_labels(conn, d).reset_index().assign(as_of=d) for d in dates_21])
         mine_21 = table_21[["as_of", "customer_id", "churned"]].reset_index(drop=True)
         want_21 = labels_21[["as_of", "customer_id", "churned"]].reset_index(drop=True)
-        ok_21 &= same("B10.21", f"les lignes et les labels de la table d'{name_21} (sqldata.churn_labels)",
+        ok_21 &= same("B10.21", f"les lignes et les labels de la table {name_21} (sqldata.churn_labels)",
                       mine_21[["customer_id", "churned"]].to_numpy(dtype=float) if len(mine_21) == len(want_21)
                       else np.zeros(1), want_21[["customer_id", "churned"]].to_numpy(dtype=float))
     common_21 = [c for c in SQLTOOLS_COLUMNS_21 if c in FEATURES_21]
