@@ -95,7 +95,7 @@ projet train --config configs/fast.yaml          # l'artefact du mode rapide (ar
 |---|---|---|---|---|
 | [ ] | une seule ligne dans `experiments/test_access.jsonl`, après le tag (`protocol_tag_commit` présent, `protocol_changed_since_tag` faux ou signalé), dans le commit « Ouverture du test scellé » ; `experiments/test_results.json` et `experiments/test_predictions.csv` commités juste après | 0,5 | `cat experiments/test_access.jsonl` ; `git log -- experiments/` | |
 | [ ] | les trois modèles (naïf, classique, retenu) évalués sur le test, chacun avec l'**intervalle bootstrap à 95 %** de la métrique principale | 0,5 | `experiments/test_results.json` ; le tableau du rapport | |
-| [ ] | la différence avec la baseline classique et son intervalle apparié ; le critère de succès déclaré atteint ou non, sans détour | 0,5 | la section « Résultats » | |
+| [ ] | la différence avec la baseline classique et son intervalle apparié (voir B9) ; le critère de succès déclaré atteint ou non, sans détour | 0,5 | la section « Résultats » | |
 | [ ] | l'analyse d'erreurs : vingt erreurs lues, rangées par cause, trois exemples commentés | 0,5 | la cellule `worst_errors` et le rapport | |
 | [ ] | les sous-groupes du protocole avec leurs effectifs et leurs intervalles ; au moins une perturbation de robustesse | 0,5 | la cellule `subgroup_table` ; la section « Résultats » | |
 

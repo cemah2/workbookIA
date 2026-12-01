@@ -51,7 +51,7 @@ Trois conséquences, que tu réutiliseras sans cesse.
 
 ## 2. Valeurs propres : les directions qui ne tournent pas
 
-> ✋ **Arrête-toi — cent fois la même matrice** — La matrice diagonale $\begin{pmatrix} 3 & 0 \\ 0 & 0{,}5 \end{pmatrix}$ est appliquée dix fois au vecteur $(1, 1)$. Que devient-il, à peu près ?
+> ✋ **Arrête-toi — dix fois la même matrice** — La matrice diagonale $\begin{pmatrix} 3 & 0 \\ 0 & 0{,}5 \end{pmatrix}$ est appliquée dix fois au vecteur $(1, 1)$. Que devient-il, à peu près ?
 > Écris ta réponse avant de lire la suite.
 >
 > <details><summary>Réponse</summary>

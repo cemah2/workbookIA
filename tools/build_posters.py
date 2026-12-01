@@ -175,7 +175,7 @@ def part_chapters(n: int, table: dict[str, dict]) -> list[str]:
     """The chapters of the checkpoint, then the bonus chapters its formula table cites (2026 order)."""
     chapters = list(json.loads((DATA / f"cp{n}.json").read_text(encoding="utf-8"))["chapters"])
     for row in table.values():
-        for ch in re.findall(r"B\d", row["chapters"]):
+        for ch in re.findall(r"B\d+", row["chapters"]):
             if ch not in chapters:
                 chapters.append(ch)
     return chapters

@@ -11,7 +11,7 @@
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | aucun module : le cœur du chapitre est l'usage de PyTorch, de torchvision et de Hugging Face ; un module NumPy n'apprendrait rien de plus que les exercices papier (✏️ B1.1 à B1.5) |
 
-**Dans l'ordre 2026** : ce chapitre vient après B9 (mesurer sans se mentir, dont tu reprends les intervalles pour comparer tes fine-tunings) ; il puise ses datasets et ses licences au ch. 29 et prépare B7 (mettre en production le modèle que tu fine-tunes ici), puis la piste texte (B2 à B4) et le modèle de ton projet final (PF.6).
+**Dans l'ordre 2026** : ce chapitre vient après B9 (mesurer sans se mentir : ses intervalles appariés servent dès que tu compares deux fine-tunings) ; il puise ses datasets et ses licences au ch. 29 et prépare B7 (mettre en production le modèle que tu fine-tunes ici), puis la piste texte (B2 à B4) et le modèle de ton projet final (PF.6).
 
 ## Feuille de route
 

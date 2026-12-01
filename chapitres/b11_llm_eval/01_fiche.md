@@ -230,7 +230,7 @@ Un écart de score est une mesure, avec son bruit (B9). Sur $n$ questions, l'err
 >
 > <details><summary>Réponse</summary>
 >
-> À peine : $\sqrt{0{,}7 \times 0{,}3 / 500} \approx 0{,}0205$, soit 2 points. Il faut l'intervalle de la **différence appariée** (les mêmes questions), souvent plus étroit, avant de conclure.
+> Non, il lui est à peu près égal : $\sqrt{0{,}7 \times 0{,}3 / 500} \approx 0{,}0205$, soit 2 points (2,0 pour B). Il faut l'intervalle de la **différence appariée** (les mêmes questions), souvent plus étroit, avant de conclure.
 >
 > </details>
 

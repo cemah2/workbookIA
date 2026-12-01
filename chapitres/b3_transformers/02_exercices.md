@@ -364,7 +364,7 @@ En entreprise, personne ne lit un article de la première à la dernière ligne 
    - e) Quel BLEU obtient le grand modèle (*Transformer (big)*) en anglais-allemand (EN-DE) ? Une décimale.
    - Dans ta copie : contre quoi l'article se compare-t-il (des modèles seuls, des ensembles) ? Que mesure la dernière colonne, et dans quelle unité ?
 4. **La section modèle (10 min).** Seulement les sections 3.1 et 3.2, et la ligne « base » du tableau 3.
-   - b) Que vaut $d_{	ext{model}}$ dans le modèle de base ?
+   - b) Que vaut $d_{\text{model}}$ dans le modèle de base ?
    - c) Combien de têtes $h$ ?
    - d) Que vaut $d_k$, la taille des clés d'une tête ?
    - Dans ta copie : recopie l'équation (1), et dis en une ligne où tu l'as déjà codée.

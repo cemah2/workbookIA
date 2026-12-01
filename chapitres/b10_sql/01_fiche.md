@@ -384,7 +384,7 @@ La seconde compte les commandes **postérieures** à $t$, c'est-à-dire exacteme
 >
 > <details><summary>Réponse</summary>
 >
-> Plus grand pour celui qui recommandera, égal pour celui qui part (il n'a pas de commande future) : l'écart entre les deux comptes **est** le label.
+> Plus grand pour celui qui recommandera, égal pour celui qui part et ne revient plus (il n'a pas de commande future) : l'écart entre les deux comptes **contient** le label.
 >
 > </details>
 

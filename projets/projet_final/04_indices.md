@@ -186,7 +186,7 @@ Liste de contrôle : chaque ablation change une seule chose · trois graines par
 
 <details><summary>Indice 1</summary>
 
-Une seule passe, préparée comme une expérience : tout est écrit et testé **avant** `OPEN_TEST = True`. Relis 🔨 2.22 (le bootstrap), 🔬 8.26 (le bootstrap apparié), 📦 23.20 (l'analyse d'erreurs) et 📦 B6.24 (les intervalles par groupe).
+Une seule passe, préparée comme une expérience : tout est écrit et testé **avant** `OPEN_TEST = True`. Relis 🔨 2.22 (le bootstrap), 🔬 8.26 (le bootstrap apparié), 📦 23.20 (l'analyse d'erreurs), 📦 B6.24 (les intervalles par groupe) et, si tu l'as lu, le bonus B9 (🔨 B9.13 `paired_bootstrap_diff`, McNemar en B9.16, la phrase de rapport d'un écart en 📈 B9.15).
 
 </details>
 <details><summary>Indice 2</summary>
