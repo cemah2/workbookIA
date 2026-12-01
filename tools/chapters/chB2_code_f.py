@@ -39,7 +39,7 @@ print(f"entraînement : {len(REVIEWS_TRAIN)} phrases ; test : {len(REVIEWS_TEST)
 
 # --- B2.32 ---------------------------------------------------------------------------------------------------------
 TODO_32 = r'''def frozen_classifier_32(X_train, y_train):
-    """LogisticRegression(C=1.0, max_iter=1000) fitted on the frozen sentence embeddings X_train (N, 384)."""
+    """LogisticRegression(C=10.0, max_iter=1000) fitted on the frozen sentence embeddings X_train (N, 384)."""
     raise NotImplementedError("frozen_classifier_32")
 
 
@@ -50,8 +50,8 @@ acc_32 = ...       # its test accuracy
 ci_32 = ...        # (estimate, low, high): STATS.bootstrap_ci(accuracy, Y_TEST, pred_32, n_boot=1000, seed=0)'''
 
 SOLUTION_32 = r'''def frozen_classifier_32(X_train, y_train):
-    """LogisticRegression(C=1.0, max_iter=1000) fitted on the frozen sentence embeddings X_train (N, 384)."""
-    return LogisticRegression(C=1.0, max_iter=1000).fit(X_train, y_train)
+    """LogisticRegression(C=10.0, max_iter=1000) fitted on the frozen sentence embeddings X_train (N, 384)."""
+    return LogisticRegression(C=10.0, max_iter=1000).fit(X_train, y_train)
 
 
 start_32 = time.perf_counter()
@@ -72,10 +72,10 @@ else:
         clf_check_32 = frozen_classifier_32(SM_CLF.embed(list(REVIEWS_TRAIN.text[:40])), Y_TRAIN[:40])
         if not returned("B2.32", "frozen_classifier_32", clf_check_32):
             raise StopCheck
-        verdict("B2.32", isinstance(clf_check_32, LogisticRegression) and clf_check_32.C == 1.0
+        verdict("B2.32", isinstance(clf_check_32, LogisticRegression) and clf_check_32.C == 10.0
                 and hasattr(clf_check_32, "coef_"),
-                "frozen_classifier_32 rend une LogisticRegression entraînée (C = 1).",
-                "frozen_classifier_32 doit rendre la LogisticRegression(C=1.0, max_iter=1000) après fit (fit rend le modèle).")
+                "frozen_classifier_32 rend une LogisticRegression entraînée (C = 10).",
+                "frozen_classifier_32 doit rendre la LogisticRegression(C=10.0, max_iter=1000) après fit (fit rend le modèle).")
         for name in ("X_TRAIN_32", "X_TEST_32", "pred_32", "acc_32", "ci_32"):
             if globals().get(name) is ...:
                 print(f"⏳ Ex B2.32 : remplis {name}.")
@@ -92,8 +92,8 @@ else:
 
 RECORD_32 = r'''wb.record("B2.32a", acc_32, decimals=4, mistakes={
     "c'est l'accuracy d'entraînement : on demande celle du test": clf_32.score(X_TRAIN_32, Y_TRAIN),
-    "les embeddings doivent venir de SM_CLF.embed (moyenne masquée, norme 1), avec C = 1": accuracy(
-        Y_TEST, LogisticRegression(C=10.0, max_iter=1000).fit(X_TRAIN_32, Y_TRAIN).predict(X_TEST_32))})
+    "relis le contrat : C = 10 (le C par défaut de scikit-learn, 1, régularise plus)": accuracy(
+        Y_TEST, LogisticRegression(max_iter=1000).fit(X_TRAIN_32, Y_TRAIN).predict(X_TEST_32))})
 wb.record("B2.32b", ci_32[1], decimals=4, mistakes={
     "c'est un intervalle à 90 % : alpha = 0.05": STATS.bootstrap_ci(accuracy, Y_TEST, pred_32, n_boot=1000, seed=0, alpha=0.1)[1],
     "c'est la borne haute : on demande la borne basse": ci_32[2]})
@@ -228,12 +228,12 @@ worst_kind_34 = ...      # b) where the FROZEN model errs most: "A" simple, "B" 
 EXPERIMENT_34 = r'''REF_FT = wbclf.reference_finetune()          # the fine-tuning of the solution, precomputed (the same for everyone)
 pred_ft_34 = REF_FT["pred"]
 X_tr_34, X_te_34 = SM_CLF.embed(list(REVIEWS_TRAIN.text)), SM_CLF.embed(list(REVIEWS_TEST.text))
-pred_frozen_34 = LogisticRegression(C=1.0, max_iter=1000).fit(X_tr_34, Y_TRAIN).predict(X_te_34)
+pred_frozen_34 = LogisticRegression(C=10.0, max_iter=1000).fit(X_tr_34, Y_TRAIN).predict(X_te_34)
 diff_34 = STATS.paired_bootstrap_diff(accuracy, Y_TEST, pred_ft_34, pred_frozen_34, n_boot=1000, seed=0)
 b_34, c_34, p_34 = STATS.mcnemar_test(Y_TEST, pred_ft_34, pred_frozen_34)
 errors_34 = pd.Series({kind: 1 - accuracy(Y_TEST[REVIEWS_TEST.kind == kind], pred_frozen_34[REVIEWS_TEST.kind == kind])
                        for kind in KINDS})
-print(f"fine-tuné (référence, {REF_FT['seconds']:.0f} s sur deux cœurs) : {fr(accuracy(Y_TEST, pred_ft_34), 3)} ; "
+print(f"fine-tuné (référence) : {fr(accuracy(Y_TEST, pred_ft_34), 3)} ; "
       f"figé : {fr(accuracy(Y_TEST, pred_frozen_34), 3)}")
 print(f"écart apparié : {fr(diff_34[0], 3)}, intervalle à 95 % [{fr(diff_34[1], 3)} ; {fr(diff_34[2], 3)}] ; "
       f"McNemar : {b_34} phrases que seul le fine-tuné réussit, {c_34} que seul le figé réussit, p = {p_34:.1e}")
@@ -306,8 +306,16 @@ CHECK_35 = r'''with checked("B2.35"):
     wb.check("B2.35a", n_shown_35)
     wb.check("B2.35b", widest_35)'''
 
-RECORD_35 = r'''wb.record("B2.35a", n_shown_35, mistakes={
-    "un écart positif ne suffit pas : compte les intervalles dont la borne basse dépasse 0": int((table_35["diff"] > 0).sum())})
-wb.record("B2.35b", widest_35, mistakes={
-    f"c'est la construction où l'écart est le plus grand : on demande l'intervalle le plus large (high − low)":
-        wbclf.KIND_LETTERS[table_35["diff"].idxmax()]})'''
+RECORD_35 = r'''mistakes_35a = {"un écart positif ne suffit pas : compte les intervalles dont la borne basse dépasse 0":
+               int((table_35["diff"] > 0).sum())}
+mistakes_35b = {"c'est la construction où l'écart est le plus grand : on demande l'intervalle le plus large (high − low)":
+               wbclf.KIND_LETTERS[table_35["diff"].idxmax()]}
+wb.record("B2.35a", n_shown_35, mistakes={k: v for k, v in mistakes_35a.items() if v != n_shown_35})
+wb.record("B2.35b", widest_35, mistakes={k: v for k, v in mistakes_35b.items() if v != widest_35})'''
+
+RECORD_34 = r'''wb.record("B2.34a", True, mistakes={
+    "l'écart apparié est plus grand que le bruit : relis la borne basse de l'intervalle affiché": False})
+wb.record("B2.34b", "C", mistakes={
+    "« simple » : l'adjectif suffit, même à une moyenne de vecteurs (relis les taux d'erreur affichés)": "A",
+    "« négation » : « not » est un mot de la phrase, que la moyenne garde (relis les taux d'erreur affichés)": "B",
+    "« bien que » : relis les taux d'erreur affichés, et le ✋ de §202.11": "D"})'''

@@ -1130,7 +1130,7 @@ Rien à entraîner dans MiniLM : `SM_CLF.embed` fait déjà le vecteur de chaque
 
 ```python
 def frozen_classifier_32(X_train, y_train):
-    return LogisticRegression(C=1.0, max_iter=1000).fit(X_train, y_train)
+    ...                                           # the LogisticRegression of the contract, fitted (fit returns it)
 
 
 X_TRAIN_32 = SM_CLF.embed(list(REVIEWS_TRAIN.text))

@@ -658,7 +658,7 @@ def anim_fine_tuning() -> None:
         ax.text(0.01, 0.02, "bleu : positif · orange : négatif · gros points : « but », « although »",
                 transform=ax.transAxes, fontsize=8, color=wbplot.TEXT_MUTED)
 
-    anim.gif(OUT / "anim_fine_tuning.gif", draw, frames=len(frames), fps=1.5, hold_last=2.5, size=(640, 440),
+    anim.gif(OUT / "anim_fine_tuning.gif", draw, frames=len(frames), fps=2, hold_last=2.0, size=(640, 440),
              colors=96)
 
 

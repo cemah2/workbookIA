@@ -30,7 +30,7 @@ PART_F.exercises.extend([
        body=r"""Les phrases sont dans `REVIEWS_TRAIN` et `REVIEWS_TEST` (colonnes `text`, `label` : 1 positif, 0 négatif, `kind` : la construction). Tu gardes MiniLM tel quel : chaque phrase devient un vecteur de 384 nombres, `SM_CLF.embed(textes)` (la moyenne masquée de B2.28, de norme 1), et un modèle linéaire apprend à les séparer.
 
 **Contrat**
-- `frozen_classifier_32(X_train, y_train)` : rend une `LogisticRegression(C=1.0, max_iter=1000)` entraînée sur les embeddings.
+- `frozen_classifier_32(X_train, y_train)` : rend une `LogisticRegression(C=10.0, max_iter=1000)` entraînée (une régularisation faible : 384 features, 800 phrases) sur les embeddings.
 - `X_TRAIN_32`, `X_TEST_32` : les embeddings de l'entraînement `(800, 384)` et du test `(400, 384)` ; `pred_32` : les prédictions sur le test ; `acc_32` : l'accuracy de test (la fonction `accuracy` est fournie).
 - `ci_32` : le triplet `(estimation, bas, haut)` de `STATS.bootstrap_ci(accuracy, Y_TEST, pred_32, n_boot=1000, seed=0)`.
 
@@ -62,7 +62,7 @@ La première cellule de vérification compare ta moyenne à `SM_CLF.embed` (apr�
 - b) `worst_kind_34` : la construction où le modèle **figé** fait le plus d'erreurs : `"A"` simple, `"B"` négation, `"C"` mais, `"D"` bien que.
 
 La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont pas écrites.""",
-       todo=C.TODO_34, solution='excludes_zero_34, worst_kind_34 = True, "C"',
+       todo=C.TODO_34, solution='excludes_zero_34, worst_kind_34 = True, "C"', record=C.RECORD_34,
        after=[("code", guarded(C.EXPERIMENT_34, ["excludes_zero_34", "worst_kind_34"],
                                "⏳ Ex B2.34 : écris d'abord tes deux prédictions dans la cellule précédente.",
                                measured=C.MEASURED_34)),
