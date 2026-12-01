@@ -15,7 +15,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** savoir ce qu'un score de test permet d'affirmer, et l'écrire honnêtement. **Temps :** ≈ 13,8 h, soit 5 séances de 2 h 30 à 3 h ; parcours rapide ≈ 8,2 h.
+**Objectif en une phrase :** savoir ce qu'un score de test permet d'affirmer, et l'écrire honnêtement. **Temps :** ≈ 14 h, soit 5 séances de 2 h 30 à 3 h ; parcours rapide ≈ 8,2 h.
 
 1. ☐ **Lis** 209.1 et 209.2 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q4, rappel R2 → ✏️ B9.1 et B9.2 → **notebook** parties A et B (B9.11 à B9.15).
 2. ☐ **Lis** 209.3 → quiz Q5 et Q6, rappel R1 → ✏️ B9.3 et B9.4, 📄 B9.10 → **notebook** partie C (B9.16 à B9.19).

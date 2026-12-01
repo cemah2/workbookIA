@@ -14,7 +14,7 @@
 
 ## Feuille de route
 
-**Objectif en une phrase :** écrire les requêtes qui lisent, combinent et résument des tables, puis en tirer une table d'entraînement dont aucune feature ne regarde l'avenir. **Temps :** ≈ 8,5 h, soit 3 séances de 2 h 30 à 3 h ; parcours rapide ≈ 5,3 h.
+**Objectif en une phrase :** écrire les requêtes qui lisent, combinent et résument des tables, puis en tirer une table d'entraînement dont aucune feature ne regarde l'avenir. **Temps :** ≈ 8,4 h, soit 3 séances de 2 h 30 à 3 h ; parcours rapide ≈ 5,3 h.
 
 1. ☐ **Lis** 210.1 et 210.2 (réponds à chaque ✋ avant de déplier) → quiz Q1 à Q3 → ✏️ B10.1 → **notebook** B10.8 à B10.10 (premières requêtes, les NULL, ta librairie).
 2. ☐ **Lis** 210.3 et 210.4 → quiz Q4 → ✏️ B10.2 et B10.3 → **notebook** B10.11 à B10.13 (jointures, requêtes fautives, fenêtres).
