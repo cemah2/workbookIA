@@ -15,7 +15,8 @@ Parts A to C (exercises B2.13 to B2.21, chB2_parts.py and chB2_code.py; long che
 tokenizers and their cost, your BPE, a tokenizer to repair, the comparison to tokenizers, experiments on the
 vocabulary size and the language. Parts D and E (B2.22 to B2.31, chB2_parts_de.py and chB2_code_de.py): word vectors
 by counting and by word2vec, the maps, sentence embeddings and semantic search, static against contextual, the delivery
-of a tokenizer and the challenge.
+of a tokenizer and the challenge. Part F (B2.32 to B2.35, chB2_parts_f.py and chB2_code_f.py): classifying short
+reviews with MiniLM, frozen then with its last block fine-tuned, compared with the intervals of bonus B9.
 """
 
 from __future__ import annotations
@@ -602,7 +603,7 @@ PAPER_INTRO = ("## Partie 0 · Vérifier tes réponses courtes (quiz, rappels, �
                "⚖️ B2.11, 📄 B2.12) et l'entretien se corrigent avec `05_solutions.md`.")
 
 # ---------------------------------------------------------------------------
-# Parts A to E (exercises B2.13 to B2.31: the tokenization phase, then the embeddings phase; session 66)
+# Parts A to F (exercises B2.13 to B2.35: the tokenization phase, the embeddings phase; part F added in 2026-12)
 # ---------------------------------------------------------------------------
 import chB2_code  # noqa: E402,F401  (the cells; history_chB2.py reuses them)
 from chB2_parts import PARTS  # noqa: E402
@@ -629,9 +630,9 @@ def header_cells(kind: str) -> list:
                "⏳. Les questions « dans tes notes » qui n'ont pas de cellule 📝 se notent dans la section « Notes "
                "sur le notebook » de ta copie de `06_mes_reponses.md`. Bloqué 15 minutes ? `04_indices.md`. Le "
                "notebook télécharge du Hugging Face Hub, s'ils ne sont pas déjà là, les fichiers de six tokenizers "
-               "(quelques Mo, pas les poids des modèles), puis le modèle all-MiniLM-L6-v2 (≈ 90 Mo) pour B2.28 et "
-               "B2.29 ; sans connexion, leurs cellules affichent ⏳ et le reste continue. Tout tourne sur CPU (≈ 2 min "
-               "pour les solutions en mode rapide).\n\n"
+               "(quelques Mo, pas les poids des modèles), puis le modèle all-MiniLM-L6-v2 (≈ 90 Mo) pour B2.28, "
+               "B2.29 et la partie F ; sans connexion, leurs cellules affichent ⏳ et le reste continue. Tout tourne sur CPU (≈ 4 min "
+               "pour les solutions en mode rapide, dont une minute pour le fine-tuning de B2.33).\n\n"
                "> Travaille dans **ta copie** (`mon_travail/b2_tokenisation/03_notebook.ipynb`, créée par "
                "`python tools/start_chapter.py B2`) : ce fichier-ci est mis à jour par Claude. Sur Colab, le badge "
                "ouvre cette version du dépôt, qui n'est pas enregistrée : crée puis ouvre ta copie comme l'explique "
@@ -653,7 +654,9 @@ def objectives_cell() -> list:
                "- Comparer des tokenizers réels et mesurer leur coût (fertilité, compression) selon la langue.\n"
                "- Relier `nn.Embedding` à un produit one-hot × table, et entraîner des embeddings word2vec.\n"
                "- Construire des embeddings par co-occurrences (PPMI et SVD), les interroger par le cosinus, et "
-               "chercher des passages par des embeddings de phrases.\n\n"
+               "chercher des passages par des embeddings de phrases.\n"
+               "- Classer des textes avec un encodeur figé puis fine-tuné, et comparer les deux par un intervalle "
+               "apparié.\n\n"
                "**Rappel express.** Fertilité $= \\frac{\\text{tokens}}{\\text{mots}}$, compression $= "
                "\\frac{\\text{octets}}{\\text{tokens}}$. Fusion BPE : la paire voisine la plus fréquente "
                "(à égalité, la plus petite paire d'identifiants) devient un token ; on encode en appliquant les "
@@ -675,7 +678,9 @@ def footer_cells(kind: str) -> list:
                "par rang ?\n"
                "3. Sais-tu dire quelles lignes d'une table d'embedding reçoivent un gradient, et calculer une "
                "PPMI ?\n"
-               "4. Sais-tu chiffrer ce que coûtent une table d'embedding et un texte selon sa langue ?\n\n"
+               "4. Sais-tu chiffrer ce que coûtent une table d'embedding et un texte selon sa langue ?\n"
+               "5. Sais-tu choisir entre un encodeur figé et un fine-tuning partiel, et le justifier par un intervalle "
+               "plutôt qu'un chiffre seul ?\n\n"
                "**Pour aller plus loin** : le chapitre 6 du cours LLM de Hugging Face et `minbpe` d'A. Karpathy, "
                "cités dans la fiche. La suite, dans l'ordre conseillé : le bonus B3 (attention et Transformers), "
                "dont le mini-GPT lit les tokens de ton `BPETokenizer`, puis B4 (les grands modèles de langage)."

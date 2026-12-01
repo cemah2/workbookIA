@@ -20,7 +20,7 @@
 2. ☐ **Lis** §202.3 et §202.4 (regarde l'animation des fusions) → quiz Q4 à Q6, rappel R3 → ✏️ B2.3, B2.4, 🗣️ B2.10, 📄 B2.12.
 3. ☐ **Lis** §202.5 et §202.6 → quiz Q7, Q8 → 🧮 B2.8, ⚖️ B2.11 (la langue) → **notebook** parties A à C (B2.13 à B2.21 ; le bac à sable des tokenizers après le 🔮 B2.14).
 4. ☐ **Lis** §202.7 et §202.8 → quiz Q9, Q10, rappel R1 → ✏️ B2.5, B2.6, ∂ B2.7, 🧮 B2.9 → **notebook** partie D (B2.22 à B2.27).
-5. ☐ **Lis** §202.9 et §202.10 → quiz Q11, Q12 → ✏️ B2.2, ⚖️ B2.11 (les vecteurs) → **notebook** partie E (B2.28 à B2.31), puis la **partie 0** en fin de notebook : reporte tes réponses courtes.
+5. ☐ **Lis** §202.9 et §202.10 → quiz Q11, Q12 → ✏️ B2.2, ⚖️ B2.11 (les vecteurs) → **notebook** partie E (B2.28 à B2.31), §202.11 et partie F (parcours C), puis la **partie 0**.
 6. ☐ **Entretien** B2.E1 à B2.E5 à voix haute, une minute chacune, puis les **flashcards** (10 min par jour jusqu'au checkpoint).
 
 Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se sautent sans dommage.
@@ -40,6 +40,7 @@ Si tu bloques : 15 minutes, puis `04_indices.md`. Les encadrés repliés se saut
 | 202.8 Embeddings distributionnels | Q10 | B2.6, B2.7 | B2.22, B2.24, B2.25 | |
 | 202.9 Géométrie des embeddings | Q11, Q12 | B2.2, B2.11 | B2.23, B2.24, B2.26, B2.27 | E4 |
 | 202.10 Embeddings contextuels et de phrases | Q11, R1 | | B2.28, B2.29 | E4, E5 |
+| 202.11 Classer des textes avec un encodeur | | | B2.32 à B2.35 | |
 
 </details>
 
@@ -916,6 +917,46 @@ for i in sims[0].argsort(descending=True)[:3]:
 > 🕰️ **Mise à jour (2026) — les embeddings de phrases** — **En 2018 :** pour un vecteur de phrase, on moyennait des vecteurs word2vec ou GloVe, ou les sorties d'un réseau sans fine-tuning pour cette tâche. · **Aujourd'hui :** des modèles dédiés (all-MiniLM-L6-v2, e5, BGE, GTE…), comparés sur le benchmark MTEB ; beaucoup demandent des **préfixes** dont l'oubli dégrade la recherche sans message d'erreur ; `sentence-transformers` les emballe en une ligne, mais `transformers` et un mean pooling suffisent. · **Faut-il quand même l'apprendre ?** Oui : c'est la brique de toute recherche sémantique et de tout RAG. · *Sources :* [fiche modèle de multilingual-e5-small, révision `614241f`](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md) ; [Reimers et Gurevych, arXiv:1908.10084](https://arxiv.org/abs/1908.10084).
 
 > ⚠️ **Piège classique — la longueur maximale** — Pour all-MiniLM-L6-v2, `tok.model_max_length` vaut 512, mais la fiche modèle tronque à 256 tokens : passe `max_length=256`, et découpe les longs documents en passages avant de les indexer, sinon leur fin est ignorée sans prévenir.
+
+## 202.11 · Classer des textes avec un petit encodeur
+
+MiniLM **figé** ou **fine-tuné** : la partie F du notebook compare ces deux usages.
+
+<details>
+<summary>📚 Deux façons de se servir d'un encodeur (≈ 2 min ; parcours C)</summary>
+
+*Figé* : chaque phrase devient son embedding (la moyenne masquée de §202.10), calculé une fois, et une régression logistique (ch. 13) apprend à séparer les classes. C'est l'extraction de features de B1, en texte : quelques secondes de calcul, rien à régler, et un résultat déjà bon quand les classes se lisent dans les **mots**. *Fine-tuné* : on ajoute une tête `nn.Linear(384, 2)` sur la moyenne, et on laisse apprendre le **dernier bloc** de l'encodeur avec elle, les cinq autres gelés. Le gradient ne traverse qu'un bloc sur six, moins d'un dixième des paramètres apprennent, et l'entraînement tient en une minute de CPU pour 800 phrases. Le fine-tuning de tous les blocs coûte plus de calcul, de mémoire et de données, pour un gain souvent faible sur une petite tâche.
+
+</details>
+
+> ✋ **Arrête-toi — les mêmes mots** — « The food was great, but the service was awful. » et « The food was awful, but the service was great. » : avec des vecteurs de tokens figés, que vaut la différence de leurs moyennes ?
+> Écris ta réponse avant de lire la suite.
+>
+> <details><summary>Réponse</summary>
+>
+> Zéro : ce sont les mêmes tokens dans un autre ordre, donc la même moyenne, pour deux avis opposés. Les vecteurs contextuels de MiniLM diffèrent un peu, mais la moyenne dilue ce qui distingue les deux phrases.
+>
+> </details>
+
+<details>
+<summary>📚 Pourquoi le fine-tuning peut gagner, et comment le vérifier (≈ 3 min ; parcours C)</summary>
+
+**Ce que la moyenne oublie.** Une moyenne compte les mots ; elle oublie leurs rôles. Dans « A était bon, mais B était mauvais », c'est la proposition après « but » qui porte l'avis ; avec « although », c'est l'autre. Un bloc d'attention qui apprend peut faire porter à chaque token ce que dit la construction de sa phrase, avant la moyenne ; une régression logistique sur une moyenne figée ne le peut pas.
+
+**Une comparaison honnête.** Les deux modèles se jugent sur le **même** test, et la différence se mesure **appariée**, phrase par phrase (`paired_bootstrap_diff` et McNemar, bonus B9) : sur 400 phrases, l'intervalle d'une accuracy fait quelques points de large. Le test utilise des adjectifs **jamais vus** à l'entraînement : un modèle qui n'aurait appris que la liste des mots ne passerait pas. On rapporte le coût à côté du gain : une minute de CPU et une copie du modèle, contre quelques secondes.
+
+Pour la suite : B4 (§204.9) compare un encodeur fine-tuné, un LLM en zéro-shot et une baseline TF-IDF sur une vraie tâche de classification.
+
+</details>
+
+<details>
+<summary>À ouvrir après le 🔮 B2.34 : le fine-tuning en images</summary>
+
+![Les 400 phrases de test projetées sur deux axes, de l'encodeur tel quel (epoch 0) à la fin du fine-tuning du dernier bloc (epoch 8) : les points bleus (avis positifs) et orange (négatifs) se séparent le long de l'axe horizontal, les phrases en « but » et « although » en dernier](figures/anim_fine_tuning.gif)
+
+*Regarde les gros points, les phrases à deux propositions : au départ, mêlés au milieu ; ils rejoignent leur camp au fil des epochs. — [version fixe](figures/anim_fine_tuning.png) · [pas à pas](figures/anim_fine_tuning_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+
+</details>
 
 ---
 

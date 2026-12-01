@@ -1113,3 +1113,112 @@ def shortest_ids(data, index, longest):           # data: bytes, index: {bytes: 
 ```
 
 </details>
+
+### Ex B2.32 — Embeddings figés et régression logistique : une baseline, avec son intervalle 📦
+
+<details><summary>Indice 1</summary>
+
+Rien à entraîner dans MiniLM : `SM_CLF.embed` fait déjà le vecteur de chaque phrase (§202.10). Le reste est le `fit` / `predict` de scikit-learn (ch. 13, ch. 15), puis l'intervalle bootstrap de B9.
+
+</details>
+<details><summary>Indice 2</summary>
+
+1. `SM_CLF.embed(list(REVIEWS_TRAIN.text))`, de même pour le test. 2. `frozen_classifier_32` construit la `LogisticRegression` du contrat et rend le résultat de `fit`. 3. `predict` sur `X_TEST_32`, puis `accuracy(Y_TEST, pred_32)`. 4. `STATS.bootstrap_ci` reçoit la métrique (la fonction `accuracy` elle-même, sans parenthèses), les vraies classes et tes prédictions, avec `n_boot=1000` et `seed=0`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+def frozen_classifier_32(X_train, y_train):
+    return LogisticRegression(C=1.0, max_iter=1000).fit(X_train, y_train)
+
+
+X_TRAIN_32 = SM_CLF.embed(list(REVIEWS_TRAIN.text))
+X_TEST_32 = ...                                   # the same for the test texts
+pred_32 = ...                                     # frozen_classifier_32(...).predict(X_TEST_32)
+acc_32 = ...
+ci_32 = STATS.bootstrap_ci(accuracy, Y_TEST, pred_32, n_boot=1000, seed=0)
+```
+
+</details>
+
+### Ex B2.33 — Fine-tuner le dernier bloc de MiniLM, le reste gelé 📦
+
+<details><summary>Indice 1</summary>
+
+Trois gestes : **copier** le modèle (`copy.deepcopy`), **geler** tout puis dégeler le dernier bloc (`requires_grad_`), **entraîner** une boucle PyTorch classique (ch. 20) sur la moyenne masquée, avec une tête linéaire. N'oublie pas que l'optimiseur ne doit recevoir que ce qui apprend.
+
+</details>
+<details><summary>Indice 2</summary>
+
+`mean_pool_33` : la tokenisation avec `padding=True, return_tensors="pt"`, `last_hidden_state`, puis la moyenne pondérée par le masque d'attention (§202.10), sans `inference_mode` ni normalisation. `finetune_33` : copie ; boucle sur `model.parameters()` pour geler, puis sur `model.encoder.layer[-1].parameters()` pour dégeler ; `torch.manual_seed(seed)` puis la tête ; un AdamW à deux groupes de paramètres (chacun son learning rate) ; pour chaque epoch, `model.train()`, l'ordre du contrat, des batches de 32, `cross_entropy`, `zero_grad`, `backward`, `step`. `predict_33` : `eval()`, `torch.inference_mode()`, la moyenne par batches, la tête, `argmax(dim=1)`. Pour `n_trainable_33`, additionne `p.numel()` des paramètres qui ont `requires_grad`, dans le modèle et dans la tête.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+def finetune_33(model, tok, texts, labels, epochs=8, lr_block=3e-4, lr_head=1e-3, batch_size=32, seed=0):
+    model = copy.deepcopy(model)
+    for p in model.parameters():
+        p.requires_grad_(False)
+    block = model.encoder.layer[-1]
+    ...                                            # unfreeze block
+    torch.manual_seed(seed)
+    head = nn.Linear(384, 2)
+    opt = torch.optim.AdamW([{"params": block.parameters(), "lr": lr_block},
+                             {"params": head.parameters(), "lr": lr_head}])
+    for epoch in range(epochs):
+        model.train()
+        order = np.random.default_rng(seed + epoch).permutation(len(texts))
+        ...                                        # batches: pool, head, cross_entropy, zero_grad, backward, step
+    model.eval()
+    return model, head
+```
+
+</details>
+
+### Ex B2.34 — Prédire : figé contre fine-tuné, l'écart dépasse-t-il le bruit ? 🔮
+
+<details><summary>Indice 1</summary>
+
+Deux questions différentes : a) porte sur la **taille** de l'écart comparée au **bruit** d'un test de 400 phrases (B9) ; b) porte sur ce qu'une moyenne de vecteurs peut ou ne peut pas voir (✋ de §202.11).
+
+</details>
+<details><summary>Indice 2</summary>
+
+a) Reprends la largeur de l'intervalle de B2.32 : un intervalle apparié est en général **plus étroit** que la différence de deux intervalles séparés, car les phrases faciles le sont pour les deux modèles. Compare cette largeur à l'écart que tu attends entre tes deux modèles (ton accuracy de B2.33 et `acc_32`). b) Pour chaque construction, demande-toi si les **mots** suffisent à décider : un adjectif seul ; un adjectif et « not » ; deux adjectifs opposés et un mot qui dit lequel compte.
+
+</details>
+<details><summary>Indice 3</summary>
+
+a) L'intervalle exclut 0 si sa borne basse est au-dessus de 0 : écris ta meilleure estimation de l'écart, puis la demi-largeur probable d'un intervalle apparié sur 400 phrases, et compare. b) « simple » : le mot porteur est là, seul. Pour « négation », « mais » et « bien que », pose la question du ✋ de §202.11 : deux phrases de labels opposés ont-elles les mêmes mots ? Celle où c'est le cas, et où l'ordre des deux propositions ne suffit pas à trancher, est la plus difficile pour une moyenne.
+
+</details>
+
+### Ex B2.35 — Lire les écarts par construction de phrase, avec leurs intervalles 📈
+
+<details><summary>Indice 1</summary>
+
+C'est B2.34 répété sur quatre sous-ensembles de 100 phrases : un masque par construction, puis la même fonction de B9 sur les lignes de ce masque.
+
+</details>
+<details><summary>Indice 2</summary>
+
+Convertis les entrées en tableaux NumPy, parcours les constructions dans leur ordre d'apparition (`dict.fromkeys(kinds)` garde l'ordre), et pour chacune calcule les deux accuracies et le triplet de `paired_bootstrap_diff` ; un dictionnaire de lignes devient un DataFrame par `pd.DataFrame.from_dict(rows, orient="index")`. Un intervalle exclut 0 quand `low > 0` ou `high < 0` ; sa largeur est `high - low`.
+
+</details>
+<details><summary>Indice 3</summary>
+
+```python
+def by_kind_35(kinds, y_true, pred_a, pred_b, stats):
+    kinds, y_true, pred_a, pred_b = map(np.asarray, (kinds, y_true, pred_a, pred_b))
+    rows = {}
+    for kind in dict.fromkeys(kinds):
+        m = kinds == kind
+        diff, low, high = ...                      # stats.paired_bootstrap_diff on the rows of m
+        rows[kind] = {...}                         # acc_a, acc_b, diff, low, high
+    return pd.DataFrame.from_dict(rows, orient="index")
+```
+Puis `n_shown_35` compte les lignes où `(low > 0) | (high < 0)`, et `widest_35` est la lettre (`wbclf.KIND_LETTERS`) de l'`idxmax` de `high - low`.
+
+</details>

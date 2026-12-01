@@ -58,6 +58,10 @@
   {
    "ref": "202.10",
    "title": "Embeddings contextuels et embeddings de phrases ; recherche sémantique"
+  },
+  {
+   "ref": "202.11",
+   "title": "Classer des textes avec un petit encodeur : embeddings figés ou fine-tuning du dernier bloc"
   }
  ],
  "concepts": [
@@ -89,7 +93,9 @@
   "embeddings contextuels",
   "mean pooling, embeddings de phrases",
   "recherche sémantique",
-  "biais dans les embeddings"
+  "biais dans les embeddings",
+  "classification de textes par embeddings figés",
+  "fine-tuning partiel (dernier bloc gelé ou non)"
  ],
  "formulas": [
   "$\\text{fertilité} = \\frac{\\text{nombre de tokens}}{\\text{nombre de mots}}$ ; compression $= \\frac{\\text{nombre d'octets}}{\\text{nombre de tokens}}$",
@@ -109,7 +115,8 @@
  ],
  "figures": [
   "Compression (octets par token) selon la taille du vocabulaire, Holmes et Verne → 🔬 Ex B2.20",
-  "Carte 2D des embeddings word2vec de Verne → 📈 Ex B2.27"
+  "Carte 2D des embeddings word2vec de Verne → 📈 Ex B2.27",
+  "Les phrases de test avant et pendant le fine-tuning du dernier bloc (animation) → 🔮 Ex B2.34"
  ],
  "papers": [
   {
@@ -167,7 +174,8 @@
   "word2vec skip-gram",
   "similarité cosinus et analogies",
   "embeddings de phrases",
-  "recherche sémantique"
+  "recherche sémantique",
+  "classification de textes avec un encodeur (figé ou fine-tuné)"
  ],
  "requires": [
   {
@@ -1209,6 +1217,86 @@
    "check": "manual"
   },
   {
+   "id": "B2.32",
+   "type": "📦",
+   "title": "Embeddings figés et régression logistique : une baseline, avec son intervalle",
+   "stars": 2,
+   "minutes": 30,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B2.28"
+   ],
+   "covers": [
+    "202.11"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B2.33",
+   "type": "📦",
+   "title": "Fine-tuner le dernier bloc de MiniLM, le reste gelé",
+   "stars": 3,
+   "minutes": 50,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B2.32"
+   ],
+   "covers": [
+    "202.11"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B2.34",
+   "type": "🔮",
+   "title": "Prédire : figé contre fine-tuné, l'écart dépasse-t-il le bruit ?",
+   "stars": 2,
+   "minutes": 20,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B2.33"
+   ],
+   "covers": [
+    "202.11"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
+   "id": "B2.35",
+   "type": "📈",
+   "title": "Lire les écarts par construction de phrase, avec leurs intervalles",
+   "stars": 2,
+   "minutes": 25,
+   "gpu": false,
+   "thread": "synth",
+   "file": "03",
+   "prereq": [
+    "B2.34"
+   ],
+   "covers": [
+    "202.11"
+   ],
+   "tracks": [
+    "code"
+   ],
+   "check": "wb.check"
+  },
+  {
    "id": "B2.E1",
    "type": "💼",
    "title": "Pourquoi les LLM découpent-ils le texte en sous-mots plutôt qu'en mots ou en caractères ?",
@@ -1441,5 +1529,5 @@
  "flashcards": 18,
  "reading_minutes": 70,
  "generation_sessions": 2,
- "notes": "SECTIONS : refs internes 202.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, 🧮 2 (coût des tokens et poids des embeddings, deux ordres de grandeur utiles en entretien), 🔨/📦 10 (5 🔨 mylearn + 5 📦), 🔬 3, 🔮 2, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 5. ORDRE DU NOTEBOOK : deux phases (tokenisation : tokenizers réels → BPE from scratch → expériences ; embeddings : co-occurrences → word2vec → phrases), difficulté croissante dans chaque phase. RAPPELS : B1 (N−1), 22 (vocabulaire et encodage, base directe du chapitre), 6 (entropie et compression : BPE est un compresseur). MYLEARN : tokenizer.py (imposé par le brief) + embeddings.py (ajout justifié : la PPMI relie l'information mutuelle du ch. 6 à la géométrie des vecteurs, et most_similar/cosine_similarity_matrix resservent en B4 pour la recherche dense). Conventions : bibliothèque standard + NumPy ; BPETokenizer suit l'API scikit-learn (hyperparamètres dans __init__, fit -> self, attributs appris suffixés _). Le niveau caractère avec pre_tokenizer='whitespace' reproduit exactement BpeTrainer (oracle exact) ; le niveau octet est validé par propriétés (aller-retour sans perte, taille comparable), car ByteLevel de tokenizers réordonne l'alphabet selon sa table octet → caractère. PIÈGE D'IMPLÉMENTATION : le motif GPT-2 utilise \\p{L} et \\p{N} (module regex, dépendance de transformers mais hors bibliothèque standard) : mylearn l'approche avec re ([^\\W\\d_] et \\d) et le documente. PRÉCISIONS : B2.18 plante décodage token par token avec errors='strict' (octets UTF-8 coupés), texte en NFD à l'entraînement et NFC à l'usage, fusions appliquées dans l'ordre de découverte du texte au lieu du rang ; B2.19 compare aussi la vitesse (Rust contre Python) ; B2.25 : Verne ≈ 70 000 mots, fenêtre 2, 5 négatifs, sous-échantillonnage des mots fréquents, 2 epochs ≈ 1 min CPU en FAST_MODE ; B2.28 : all-MiniLM-L6-v2 (anglais, Holmes) ; pour Verne, intfloat/multilingual-e5-small (préfixes obligatoires) à valider sur Colab. TOKENIZERS RÉELS (B2.13) : openai-community/gpt2, google-bert/bert-base-uncased, HuggingFaceTB/SmolLM2-135M, Qwen/Qwen3-0.6B, almanach/camembert-base : seuls les fichiers de tokenizer sont téléchargés (quelques Mo). Noms de dépôts à revérifier à la génération. B2.31 : compression mesurée en octets par token sur un extrait de validation de Verne, seuil calibré sur la solution de référence. DÉPENDANCES : aucune obligatoire ; sentence-transformers 5.7.0 et tiktoken 0.14.0 sont préinstallés sur Colab (vérifié le 2026-09-30 dans googlecolab/backend-info, pip-freeze.txt) mais absents de requirements.txt : le chapitre s'en passe (transformers + mean pooling), mention en option."
+ "notes": "SECTIONS : refs internes 202.x. COMPOSITION : 🧠 12, 🔁 3, ✏️/∂ 7, 🧮 2 (coût des tokens et poids des embeddings, deux ordres de grandeur utiles en entretien), 🔨/📦 10 (5 🔨 mylearn + 5 📦), 🔬 3, 🔮 2, 🐛 1, 📈 1, 🛠️ 1, 🏆 1, 💼 5. ORDRE DU NOTEBOOK : deux phases (tokenisation : tokenizers réels → BPE from scratch → expériences ; embeddings : co-occurrences → word2vec → phrases), difficulté croissante dans chaque phase. RAPPELS : B1 (N−1), 22 (vocabulaire et encodage, base directe du chapitre), 6 (entropie et compression : BPE est un compresseur). MYLEARN : tokenizer.py (imposé par le brief) + embeddings.py (ajout justifié : la PPMI relie l'information mutuelle du ch. 6 à la géométrie des vecteurs, et most_similar/cosine_similarity_matrix resservent en B4 pour la recherche dense). Conventions : bibliothèque standard + NumPy ; BPETokenizer suit l'API scikit-learn (hyperparamètres dans __init__, fit -> self, attributs appris suffixés _). Le niveau caractère avec pre_tokenizer='whitespace' reproduit exactement BpeTrainer (oracle exact) ; le niveau octet est validé par propriétés (aller-retour sans perte, taille comparable), car ByteLevel de tokenizers réordonne l'alphabet selon sa table octet → caractère. PIÈGE D'IMPLÉMENTATION : le motif GPT-2 utilise \\p{L} et \\p{N} (module regex, dépendance de transformers mais hors bibliothèque standard) : mylearn l'approche avec re ([^\\W\\d_] et \\d) et le documente. PRÉCISIONS : B2.18 plante décodage token par token avec errors='strict' (octets UTF-8 coupés), texte en NFD à l'entraînement et NFC à l'usage, fusions appliquées dans l'ordre de découverte du texte au lieu du rang ; B2.19 compare aussi la vitesse (Rust contre Python) ; B2.25 : Verne ≈ 70 000 mots, fenêtre 2, 5 négatifs, sous-échantillonnage des mots fréquents, 2 epochs ≈ 1 min CPU en FAST_MODE ; B2.28 : all-MiniLM-L6-v2 (anglais, Holmes) ; pour Verne, intfloat/multilingual-e5-small (préfixes obligatoires) à valider sur Colab. TOKENIZERS RÉELS (B2.13) : openai-community/gpt2, google-bert/bert-base-uncased, HuggingFaceTB/SmolLM2-135M, Qwen/Qwen3-0.6B, almanach/camembert-base : seuls les fichiers de tokenizer sont téléchargés (quelques Mo). Noms de dépôts à revérifier à la génération. B2.31 : compression mesurée en octets par token sur un extrait de validation de Verne, seuil calibré sur la solution de référence. DÉPENDANCES : aucune obligatoire ; sentence-transformers 5.7.0 et tiktoken 0.14.0 sont préinstallés sur Colab (vérifié le 2026-09-30 dans googlecolab/backend-info, pip-freeze.txt) mais absents de requirements.txt : le chapitre s'en passe (transformers + mean pooling), mention en option. PARTIE F (ajout 2026-12, parcours C, ≈ 2 h) : classer des avis courts étiquetés par règle (wb.textclf : simple, négation, « but », « although » ; test aux adjectifs jamais vus), MiniLM figé + régression logistique (B2.32), fine-tuning du dernier bloc seul (B2.33, ≈ 1 min CPU), comparaison appariée avec les intervalles de B9 (eval_stats de l'apprenant, sinon sa référence chargée sous un autre nom : B9 vient avant B2 dans l'ordre 2026 mais après dans ORDER, donc pas de prérequis déclaré ni de repli automatique). Le 🔮 B2.34 et le 📈 B2.35 jugent les prédictions précalculées du corrigé (data/precomputed/chB2/finetune.json), les mêmes pour tous."
 }

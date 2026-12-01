@@ -415,7 +415,7 @@ Réponds à voix haute en une minute, puis compare avec `05_solutions.md` : rép
 
 ## Exercices du notebook
 
-Ces exercices sont dans `03_notebook.ipynb`, en deux phases : **tokenisation** (B2.13 à B2.21 : tokenizers réels, ton BPE, expériences), puis **embeddings** (B2.22 à B2.29 : co-occurrences, word2vec, phrases), suivies de la livraison (B2.30) et du défi (B2.31).
+Ces exercices sont dans `03_notebook.ipynb`, en deux phases : **tokenisation** (B2.13 à B2.21 : tokenizers réels, ton BPE, expériences), puis **embeddings** (B2.22 à B2.29 : co-occurrences, word2vec, phrases), suivies de la livraison (B2.30) et du défi (B2.31) ; enfin, pour le parcours C, **classer des textes** avec MiniLM figé puis fine-tuné (B2.32 à B2.35, partie F).
 
 | ID | Titre | Type | ★ | ⏱️ |
 |---|---|---|---|---|
@@ -438,5 +438,9 @@ Ces exercices sont dans `03_notebook.ipynb`, en deux phases : **tokenisation** (
 | B2.29 | Statique contre contextuel : le même mot dans deux phrases | 🔬 | ★★ | 25 |
 | B2.30 | Sauvegarder un tokenizer en JSON et écrire son test de non-régression | 🛠️ | ★★ | 20 |
 | B2.31 | Défi : la meilleure compression sans perte de Verne avec 2 000 tokens, en moins de 2 min de CPU | 🏆 | ★★★★ | 90 |
+| B2.32 | Embeddings figés et régression logistique : une baseline, avec son intervalle | 📦 | ★★ | 30 |
+| B2.33 | Fine-tuner le dernier bloc de MiniLM, le reste gelé | 📦 | ★★★ | 50 |
+| B2.34 | Prédire : figé contre fine-tuné, l'écart dépasse-t-il le bruit ? | 🔮 | ★★ | 20 |
+| B2.35 | Lire les écarts par construction de phrase, avec leurs intervalles | 📈 | ★★ | 25 |
 
-Le notebook télécharge les fichiers de quelques tokenizers (quelques Mo chacun, sans les poids), puis all-MiniLM-L6-v2 (≈ 90 Mo) pour B2.28 et B2.29 ; multilingual-e5-small (≈ 470 Mo) est en option. Tout tourne sur CPU ; ton BPE, en Python pur, reste dans le budget du mode rapide.
+Le notebook télécharge les fichiers de quelques tokenizers (quelques Mo chacun, sans les poids), puis all-MiniLM-L6-v2 (≈ 90 Mo) pour B2.28, B2.29 et la partie F ; multilingual-e5-small (≈ 470 Mo) est en option. Tout tourne sur CPU ; ton BPE, en Python pur, reste dans le budget du mode rapide.

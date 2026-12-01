@@ -363,5 +363,6 @@ Dans tes notes :
 ])
 
 from chB2_parts_de import PART_D, PART_E  # noqa: E402  (the phase « embeddings »)
+from chB2_parts_f import PART_F  # noqa: E402  (classifying texts with a small encoder, B2.32 to B2.35)
 
-PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E]
+PARTS = [PART_A, PART_B, PART_C, PART_D, PART_E, PART_F]

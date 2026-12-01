@@ -55641,6 +55641,108 @@
       },
       "source": "chapitres/b3_transformers/05_solutions.ipynb"
     },
+    "B3.31a": {
+      "hash": "130d734403bb642b9b3bffb589d961def636b3745eef4f7a4a9fea9ef4710b14",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "2fecffde890a57054bbe2efc7c896696f7e195f9c306e2447f536a2de8f04fa1": "relis la question : l'encodeur seul, pas l'encodeur et le décodeur",
+        "fae91335e5715ce4483c225d3747f7a22a3fcc595793c63c471825d22bf13504": "c'est le nombre de têtes : on demande le nombre de couches (N)"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31b": {
+      "hash": "47a299bba9a54a21f8e6120875a9986f4fedc1332dbda7dde6afb24e67ecf7d9",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "55ff86f3e0c82d2fe5e12cc83e5eae3d793a1762ec83434e120b00e8fb715b66": "c'est la largeur du MLP (d_ff) : on demande d_model",
+        "82601ff894042818ef1370ee7daf1043ee5b8a6f19cddc6633289469e3338d90": "c'est le grand modèle : on demande le modèle de base",
+        "d1172a5a6d91169f8a26bf3cdda050ec796fb8db86ed840d14dfbe782f8b1f57": "c'est la taille d'une tête (d_k) : on demande d_model"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31c": {
+      "hash": "2637c6dbf5f0abe6dbb709fce475c565360299cbede86f7794505cdb84d80f20",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "288cede35e912ad54821359e87597a0745e61e92acbe07e0c86b601077343933": "c'est le nombre de couches : on demande le nombre de têtes",
+        "b9e220dd2759783d4a20a10c24bbbb796e220eb87c3ea13bd85082679a4fff04": "c'est le grand modèle : on demande le modèle de base"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31d": {
+      "hash": "4b8d5e03116cf65c5723827e8dcc796ca6f38217029ab70768056d0a777c6a04",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "233677146776fca32e9f92ebf256e2090b00c56036f6f4fef8574c8459694d98": "d_k = d_model / h, pas d_model / N",
+        "92c5c3b993021629fb22526489525495b2cf3f4bc2c78cfc32336c4bc65d8d5a": "c'est d_model : chaque tête en reçoit une part (section 3.2.2)",
+        "98d5ffd0dccb2ab52478dd4b1b148bd2437e4a1d5f9b9dbdb2500ef524db3279": "c'est la largeur du MLP divisée par h : on demande d_model / h"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31e": {
+      "decimals": 1,
+      "hash": "b43c2f2f9cb1b84348ce01012393d24a098c6d9f0b424f389362834deaf9bbef",
+      "hash_coarse": "3cd2a7f2ea1e0ee639a1f530a2caa7d3edb228a5d879760c8c977c571a72ea5e",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "3246d4adda61c3ccb13f8b2581355ed8f8e0b90e0c557f546ade1b09ef8ff4b0": "c'est l'anglais-français de la section 6.1 : on demande la colonne EN-DE du tableau 2",
+        "bf84604422fac1c10a74aef5056c49112f2dee98166960223e772715006f7caf": "c'est l'anglais-français : on demande la colonne EN-DE",
+        "d7c1903f47837e1f64e87a5c7f0dfc34341cb96a8640f3a50794426f6f55a6e2": "c'est le modèle de base : on demande la ligne Transformer (big)"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31f": {
+      "hash": "2e261f2c82add6b1671da82f11f568bcf67cd54b5ec96272dfe78d7b0610de53",
+      "kind": "str",
+      "mistakes": {
+        "56989eeb193a6f5bf30444e90d0aed8ee61267737ce84cfee57905897407a734": "relis la ligne Self-Attention (restricted) : r·n·d",
+        "a116f9dae0647fcf1b515f734e66f6704378039b6b7254171fd75869b1d27f22": "relis la ligne Convolutional : k·n·d²",
+        "df37a0a9bdb3220530d760d3e05bbc4fb687e552a8286306da85ef4da0873910": "relis la ligne Recurrent du tableau 1 : n·d², pas n²·d"
+      },
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31g": {
+      "decimals": 3,
+      "hash": "317959a82b2e37f2d6418914376ca989017a8cb8da4449764a05009cfbccb15c",
+      "hash_coarse": "098f55792acae28979954091bad9cc273ac7041eace9cb1b79d95c2539928fe1",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "430be202bc0752890c051775182b6369262d70051236fa1ffaf582c4d8cac11c": "tu as fait l'inverse : n²·d divisé par n·d²",
+        "d2d3f91dbe2366b851073ddbbc45864c0df2bfde463e5166c430678c0797448c": "n²·d / (n·d²) se simplifie en n / d, sans carré"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31h": {
+      "hash": "1c8046e16d8dceddb131d5d2aa362fc01e4913f53abe30310401e079bfd9d68d",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "1ffd254207e95bc21e71804e3380025a0d0fc8fb0efff63dc01ea473b708a601": "n²·d = n·d² quand n = d, la dimension des représentations, pas d_k",
+        "4d83623ef472e63aa97d2ac7fd68a680b234ab1d136e102b6327251622f52241": "n²·d = n·d² quand n = d : prends d = 512, pas d_ff"
+      },
+      "sign": 1,
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
+    "B3.31i": {
+      "hash": "0bd915778466eb3b387aa2b0bde0d80e350e6d07e2a1481c89377ad4b7cd56e2",
+      "kind": "bool",
+      "mistakes": {
+        "366e1db34438dcbeebf6e68858da875f2f742382a62ec148d3359373ef967cea": "relis la colonne Sequential Operations : O(n) pour Recurrent"
+      },
+      "source": "chapitres/b3_transformers/05_solutions.ipynb"
+    },
     "B3.Q1a": {
       "hash": "365b1b487e54aca5cf2c3ec7bc0fae05ebf0de2f731ec8c9b5277f1b687ee8fd",
       "kind": "str",

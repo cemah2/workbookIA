@@ -404,3 +404,7 @@ Les réponses aux questions « dans tes notes » du notebook.
 - **B2.29** :
 - **B2.30** :
 - **B2.31** :
+- **B2.32** :
+- **B2.33** :
+- **B2.34** :
+- **B2.35** :

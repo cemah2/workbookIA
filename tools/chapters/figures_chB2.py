@@ -622,6 +622,46 @@ def measure() -> int:
     return int(problems > 0 or ref != mine)
 
 
+def anim_fine_tuning() -> None:
+    """anim_fine_tuning.gif (§202.11, folded « after the 🔮 B2.34 »): the 400 test sentences of part F projected on two
+    fixed axes (x: the direction of the final head, y: the first principal direction of what remains), from the
+    encoder as downloaded (epoch 0) to the end of the fine-tuning of its last block (epoch 8). Blue: positive reviews,
+    orange: negative; small dots: one clause (simple, négation), big dots: two clauses (mais, bien que). Read from
+    data/precomputed/chB2/finetune.json (precompute_chB2_textclf.py): no model is loaded here."""
+    import json
+
+    from wb import anim
+
+    data = json.loads((ROOT / "data" / "precomputed" / "chB2" / "finetune.json").read_text(encoding="utf-8"))
+    frames = [np.array(f) for f in data["frames"]]
+    labels = np.array(data["labels"])
+    two = np.isin(np.array(data["kinds"]), ["mais", "bien que"])
+    allpts = np.concatenate(frames)
+    lo, hi = allpts.min(axis=0), allpts.max(axis=0)
+    pad = 0.06 * (hi - lo)
+    pos, neg = C[0], C[1]
+
+    def draw(ax, k):
+        pts = frames[k]
+        for mask, size, alpha in ((~two, 14, 0.55), (two, 46, 0.85)):
+            for lab, col in ((1, pos), (0, neg)):
+                m = mask & (labels == lab)
+                ax.scatter(pts[m, 0], pts[m, 1], s=size, color=col, alpha=alpha, edgecolors="white", linewidths=0.4)
+        ax.axvline(0, color=wbplot.TEXT_MUTED, lw=0.8, ls="--")
+        ax.set_xlim(lo[0] - pad[0], hi[0] + pad[0])
+        ax.set_ylim(lo[1] - pad[1], hi[1] + pad[1])
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlabel("← négatif · direction de la tête finale · positif →")
+        what = "l'encodeur tel quel" if k == 0 else f"après l'epoch {k} sur {len(frames) - 1}"
+        ax.set_title(f"Les 400 phrases de test : {what}", fontsize=11)
+        ax.text(0.01, 0.02, "bleu : positif · orange : négatif · gros points : « but », « although »",
+                transform=ax.transAxes, fontsize=8, color=wbplot.TEXT_MUTED)
+
+    anim.gif(OUT / "anim_fine_tuning.gif", draw, frames=len(frames), fps=1.5, hold_last=2.5, size=(640, 440),
+             colors=96)
+
+
 def main() -> int:
     if "--measure" in sys.argv:
         return measure()
@@ -635,6 +675,8 @@ def main() -> int:
     anki_merges()
     anki_fertility()
     anki_gradient()
+    if "--no-textclf" not in sys.argv:
+        anim_fine_tuning()
     print(f"✅ figures written to {OUT.relative_to(ROOT)}")
     return 0
 
