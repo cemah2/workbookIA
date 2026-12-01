@@ -214,7 +214,7 @@ a) **B** : c'est un maximum, donc optimiste. Pour b), compte 8 réglages × 3 fo
 
 ## ✏️ ∂ 🧮 Papier-crayon
 
-### Ex B9.1 — Erreur standard d'une accuracy : un gain de 0,5 point sur 2 000 exemples
+### Ex B9.1 — Erreur standard d'une accuracy : un gain de 0,5 point sur 2 000 exemples ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -232,7 +232,7 @@ a) $\sqrt{0{,}87 \times 0{,}13/2\,000} = \sqrt{0{,}00005655} \approx 0{,}00752$,
 
 </details>
 
-### Ex B9.2 — Bootstrap apparié à la main : huit exemples, quatre rééchantillons
+### Ex B9.2 — Bootstrap apparié à la main : huit exemples, quatre rééchantillons ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -250,7 +250,7 @@ A a raison sur (1, 1, 1, 0, 1, 1, 0, 1) ; B sur (1, 0, 1, 0, 1, 0, 1, 1). a) A r
 
 </details>
 
-### Ex B9.3 — McNemar à la main : la table des désaccords, la statistique corrigée et le test exact
+### Ex B9.3 — McNemar à la main : la table des désaccords, la statistique corrigée et le test exact ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -268,7 +268,7 @@ a) $(1\,030 + 47)/1\,200 = 1\,077/1\,200 =$ **0,8975**. Pour b), même calcul av
 
 </details>
 
-### Ex B9.4 — t apparié sur dix folds, puis corrigé à la manière de Nadeau et Bengio
+### Ex B9.4 — t apparié sur dix folds, puis corrigé à la manière de Nadeau et Bengio ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -286,7 +286,7 @@ a) La somme des dix différences vaut 9,0 : $\bar d =$ **0,9**. Pour b), les éc
 
 </details>
 
-### Ex B9.5 — Puissance et taille : combien d'exemples pour voir 2 points, et combien de jours d'A/B test
+### Ex B9.5 — Puissance et taille : combien d'exemples pour voir 2 points, et combien de jours d'A/B test ✏️
 
 <details><summary>Indice 1</summary>
 
@@ -304,7 +304,7 @@ a) $\bar p = 0{,}86$ ; $1{,}96 \times \sqrt{2 \times 0{,}86 \times 0{,}14} \appr
 
 </details>
 
-### Ex B9.6 — Le meilleur de m modèles identiques : le biais du maximum et la borne de Bonferroni
+### Ex B9.6 — Le meilleur de m modèles identiques : le biais du maximum et la borne de Bonferroni ∂
 
 <details><summary>Indice 1</summary>
 
@@ -322,7 +322,7 @@ Relis « Le meilleur de vingt » (§209.6) ; pour 4, la probabilité d'une réun
 
 </details>
 
-### Ex B9.7 — Fermi : annoter un jeu de test qui départage deux modèles à un point près
+### Ex B9.7 — Fermi : annoter un jeu de test qui départage deux modèles à un point près 🧮
 
 <details><summary>Indice 1</summary>
 
@@ -344,7 +344,7 @@ Deux échantillons : $n \approx 16\,p(1-p)/\delta^2$ par groupe. Apparié : $n \
 
 ## 🗣️ ⚖️ 📄 Réflexion
 
-### Ex B9.8 — « +0,5 point, on déploie ? » : répondre à une manager en cinq lignes
+### Ex B9.8 — « +0,5 point, on déploie ? » : répondre à une manager en cinq lignes 🗣️
 
 <details><summary>Indice 1</summary>
 
@@ -362,7 +362,7 @@ Plan en cinq lignes : (1) « 0,5 point, c'est 4 transactions sur 800 : un autre 
 
 </details>
 
-### Ex B9.9 — Arrêter un A/B test dès que p < 0,05, publier la meilleure graine : où commence la tricherie ?
+### Ex B9.9 — Arrêter un A/B test dès que p < 0,05, publier la meilleure graine : où commence la tricherie ? ⚖️
 
 <details><summary>Indice 1</summary>
 
@@ -380,7 +380,7 @@ Cas 1 : arrêt prématuré (209.5) ; qui décide sur ce chiffre, et que coûte u
 
 </details>
 
-### Ex B9.10 — Dietterich (1998) : « Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms »
+### Ex B9.10 — Dietterich (1998) : « Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms » 📄
 
 <details><summary>Indice 1</summary>
 
@@ -478,7 +478,7 @@ Plan : « je ne rapporte pas ces 2 points tels quels » → pourquoi (le maximum
 
 ## 📓 Notebook
 
-### Ex B9.11 — D'où vient la variance d'une accuracy : graine, découpage, taille du test
+### Ex B9.11 — D'où vient la variance d'une accuracy : graine, découpage, taille du test 🔬
 
 <details><summary>Indice 1</summary>
 
@@ -503,7 +503,7 @@ Pour `seed_spread_11` : `HistGradientBoostingClassifier(max_features=0.5, random
 
 </details>
 
-### Ex B9.12 — Prédire : seize fois plus de rééchantillons, une accuracy de 99 % : que devient l'intervalle ?
+### Ex B9.12 — Prédire : seize fois plus de rééchantillons, une accuracy de 99 % : que devient l'intervalle ? 🔮
 
 <details><summary>Indice 1</summary>
 
@@ -521,7 +521,7 @@ Pour a), la distribution des accuracies rééchantillonnées dépend-elle du nom
 
 </details>
 
-### Ex B9.13 — bootstrap_ci et paired_bootstrap_diff
+### Ex B9.13 — bootstrap_ci et paired_bootstrap_diff 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -548,7 +548,7 @@ def paired_bootstrap_diff(metric_fn, y_true, pred_a, pred_b, n_boot=1000, seed=0
 
 </details>
 
-### Ex B9.14 — Quatre métriques, quatre intervalles : accuracy, F1 et AUC sur California classée, RMSE sur California
+### Ex B9.14 — Quatre métriques, quatre intervalles : accuracy, F1 et AUC sur California classée, RMSE sur California 📦
 
 <details><summary>Indice 1</summary>
 
@@ -576,7 +576,7 @@ def intervals_14(n_boot=1000, seed=0):
 
 </details>
 
-### Ex B9.15 — Lire un graphique d'intervalles : chevauchement, différence appariée, conclusion
+### Ex B9.15 — Lire un graphique d'intervalles : chevauchement, différence appariée, conclusion 📈
 
 <details><summary>Indice 1</summary>
 
@@ -594,7 +594,7 @@ a) Compare la borne haute de B et la borne basse de A sur la ligne accuracy. Pou
 
 </details>
 
-### Ex B9.16 — mcnemar_test et permutation_test
+### Ex B9.16 — mcnemar_test et permutation_test 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -618,7 +618,7 @@ Pour la permutation : `swap = (rng.random(n) < 0.5).reshape((n,) + (1,) * (a.ndi
 
 </details>
 
-### Ex B9.17 — Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ?
+### Ex B9.17 — Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ? 🔮
 
 <details><summary>Indice 1</summary>
 
@@ -636,7 +636,7 @@ Pour a), compare 20 à $2\sqrt{80}$ ; pour b), à $2\sqrt{400}$ ; pour c), l'err
 
 </details>
 
-### Ex B9.18 — La fonction compare_models qui conclut trop vite : quatre erreurs à trouver
+### Ex B9.18 — La fonction compare_models qui conclut trop vite : quatre erreurs à trouver 🐛
 
 <details><summary>Indice 1</summary>
 
@@ -654,7 +654,7 @@ Pour chaque ligne suspecte, une question : (C) le même exemple sert-il aux deux
 
 </details>
 
-### Ex B9.19 — Les folds ne sont pas indépendants : faux positifs du t apparié naïf et du t corrigé
+### Ex B9.19 — Les folds ne sont pas indépendants : faux positifs du t apparié naïf et du t corrigé 🔬
 
 <details><summary>Indice 1</summary>
 
@@ -678,7 +678,7 @@ def corrected_t_19(diffs, test_share):
 
 </details>
 
-### Ex B9.20 — sample_size_for_gap
+### Ex B9.20 — sample_size_for_gap 🔨
 
 <details><summary>Indice 1</summary>
 
@@ -702,7 +702,7 @@ p_bar = (p1 + p2) / 2
 
 </details>
 
-### Ex B9.21 — La puissance par simulation : un test qui ne voit rien n'a rien prouvé
+### Ex B9.21 — La puissance par simulation : un test qui ne voit rien n'a rien prouvé 🔬
 
 <details><summary>Indice 1</summary>
 
@@ -725,7 +725,7 @@ x_b = rng.binomial(n, p + gap, n_sims)
 
 </details>
 
-### Ex B9.22 — Prédire : un A/A test regardé chaque jour et arrêté dès que p < 0,05, combien de faux gagnants ?
+### Ex B9.22 — Prédire : un A/A test regardé chaque jour et arrêté dès que p < 0,05, combien de faux gagnants ? 🔮
 
 <details><summary>Indice 1</summary>
 
@@ -743,7 +743,7 @@ Pour a), place ta réponse entre 5 % et $1 - 0{,}95^{20} \approx 64$ % : plus pr
 
 </details>
 
-### Ex B9.23 — Vingt modèles de même valeur : le gagnant de la validation, revu sur un test à part
+### Ex B9.23 — Vingt modèles de même valeur : le gagnant de la validation, revu sur un test à part 🔬
 
 <details><summary>Indice 1</summary>
 
@@ -770,7 +770,7 @@ def family_error_23(pvalues, alpha=0.05, bonferroni=False):
 
 </details>
 
-### Ex B9.24 — Rapporter un résultat : le tableau avec intervalles, les graines, le protocole, la fiche modèle
+### Ex B9.24 — Rapporter un résultat : le tableau avec intervalles, les graines, le protocole, la fiche modèle 📦
 
 <details><summary>Indice 1</summary>
 
@@ -794,7 +794,7 @@ def fr_interval_24(estimate, low, high, digits=1, unit="%"):
 
 </details>
 
-### Ex B9.25 — Tester du code statistique : un test de couverture reproductible qui attrape un mutant
+### Ex B9.25 — Tester du code statistique : un test de couverture reproductible qui attrape un mutant 🛠️
 
 <details><summary>Indice 1</summary>
 
@@ -822,7 +822,7 @@ def test_coverage_25():
 
 </details>
 
-### Ex B9.26 — Défi : prouve que ton modèle bat la baseline, ou dis honnêtement que tu ne peux pas
+### Ex B9.26 — Défi : prouve que ton modèle bat la baseline, ou dis honnêtement que tu ne peux pas 🏆
 
 <details><summary>Indice 1</summary>
 

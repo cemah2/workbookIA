@@ -141,7 +141,7 @@ La première cellule de vérification essaie tes fonctions sur les exemples de l
 Dans tes notes : pourquoi l'estimation est-elle la métrique sur tout le test et pas la moyenne des rééchantillons ? Que donnerait un bootstrap apparié écrit avec deux `index` différents (B9.18 y revient) ? Pourquoi les tests peuvent-ils exiger les mêmes nombres exacts que leur référence ?""",
        check=C.RELOAD + C.CHECK_13, solution=C.CHECK_13,
        after=tests_after("B9.13", "mylearn.eval_stats.bootstrap_ci(accuracy, [1, 0], [1, 1], n_boot=1)",
-                         "test_bootstrap_ci_ or test_paired_bootstrap_diff_", "34 tests",
+                         "test_bootstrap_ci_ or test_paired_bootstrap_diff_", "29 tests",
                          "tes fonctions bootstrap_ci et paired_bootstrap_diff")),
 
     Ex("B9.14", "📦", 2, 30,
@@ -216,7 +216,7 @@ Dans tes notes : sur A contre B, combien d'exemples comptent vraiment pour McNem
        check=C.RELOAD + C.CHECK_16, solution=C.CHECK_16,
        after=tests_after("B9.16", "(mylearn.eval_stats.mcnemar_test([1, 0], [1, 1], [1, 0]), "
                                   "mylearn.eval_stats.permutation_test(accuracy, [1, 0], [1, 1], [1, 0], n_perm=1))",
-                         "test_mcnemar_test_ or test_permutation_test_", "29 tests, dont 4 ignorés sans statsmodels",
+                         "test_mcnemar_test_ or test_permutation_test_", "30 tests, dont 4 ignorés sans statsmodels",
                          "tes fonctions mcnemar_test et permutation_test")),
 
     Ex("B9.17", "🔮", 1, 10, "Prédire : un point d'écart sur 2 000 exemples, McNemar le voit-il ?",
@@ -286,7 +286,7 @@ La première cellule de vérification essaie ta fonction sur la docstring, véri
 Dans tes notes : combien d'exemples par groupe pour voir 2 points à 80 %, et pour 1 point ? Pourquoi diviser l'écart par deux multiplie-t-il $n$ par quatre ? Cette formule vaut pour **deux groupes indépendants** (un A/B test) : pourquoi deux modèles notés sur le même test demandent-ils en général moins d'exemples (pense au nombre de désaccords de B9.17) ?""",
        check=C.RELOAD + C.CHECK_20, solution=C.CHECK_20,
        after=tests_after("B9.20", "mylearn.eval_stats.sample_size_for_gap(0.5, 0.1)", "test_sample_size_for_gap_",
-                         "18 tests, dont 1 ignoré sans statsmodels", "ta fonction sample_size_for_gap")),
+                         "17 tests, dont 1 ignoré sans statsmodels", "ta fonction sample_size_for_gap")),
 
     Ex("B9.21", "🔬", 2, 25, "La puissance par simulation : un test qui ne voit rien n'a rien prouvé",
        "retrouver la puissance d'un test par simulation, et comprendre ce qu'un résultat non significatif ne dit pas.",

@@ -383,7 +383,7 @@ PAPER = [
         ("f", TF, "B104F", r'''mistakes={"relis la frise : une commande payée tombe-t-elle dans les 60 jours qui suivent le 1er mars ?": not B104F}'''),
         ("g", WHOLE, "B104G", r'''mistakes={"sans filtre de date, la jointure garde TOUTES les commandes payées, celles d'après as_of comprises": B104B,
           "la commande annulée reste filtrée par le statut": B104G + 1}, fractional="un nombre de commandes entier"'''),
-        ("h", WHOLE, "B104H", r'''mistakes={"la dernière commande de toute la table est celle du 10 avril : as_of moins le 10 avril est négatif": -B104H,
+        ("h", WHOLE, "B104H", r'''mistakes={"vérifie le signe : t moins la date de la dernière commande de toute la table": -B104H,
           "c'est la récence honnête : la jointure qui fuit prend le MAX de toute la table": B104D}, fractional="un nombre de jours entier"'''),
         ("i", LETTER, '"C"', letters("C", {"A": "relis g) et h) : la récence qui fuit ne dit-elle rien ?",
                                            "B": "relis g) et h) : un compte qui dépasse le compte honnête ne dit-il rien ?"})),

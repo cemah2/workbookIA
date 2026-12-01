@@ -63748,6 +63748,1154 @@
       },
       "source": "chapitres/b8_rl_moderne/05_solutions.ipynb"
     },
+    "B9.1a": {
+      "decimals": 2,
+      "hash": "4c98013e60ab4744ae3f7d4567e1b5e6a039dbf462756a904e540a9a38cc63d8",
+      "hash_coarse": "5b6cc2f8e566be1d798a90ff76f225f8f15499c9a3e857ecc9332b15af3e618e",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "8acf4e5ada3ec2a6eb822f9e06813b49b48d0f5d6d65388c9c6d4a2c8505d915": "relis l'unité : en points (× 100), la racine de p(1 − p)/n"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.1b": {
+      "decimals": 2,
+      "hash": "7bf763583ee3d6f49ca7eb57b8e5c69847f6a8a7ab20116be5b4324adf7e36e7",
+      "hash_coarse": "b86327745d0840aaa3823e796450e03e24e92cd490c308661b1533ca185de172",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "52a2e1787ef23bd19d293ae4e65a57ffe90068cfe70702c284381070169a64f2": "la demi-largeur vaut 1,96 erreur standard",
+        "dab1c9442ad630f0059ea09b60a56909e3583a13f7581cb9cbdb6e0e8ba978f1": "la demi-largeur, pas la largeur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.1c": {
+      "decimals": 2,
+      "hash": "7095817ac7032cd0db981989d4e4c63b7e1bc432bd4dfe769a7f253f1507da2f",
+      "hash_coarse": "906ac51466ee305d41afd8f438cef4263d4b60be5653dd3e265af878a8e65dad",
+      "kind": "float",
+      "magnitude": 1,
+      "mistakes": {
+        "f209301b515db09884ebc5950226938c816305aeae74573307c43e3a58d018e1": "la borne basse : 87,0 moins la demi-largeur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.1d": {
+      "hash": "e0337042d0c15a4bec8ad85f7fe7f444d86501b8049065c12a581eae5ed1a02a",
+      "kind": "bool",
+      "mistakes": {
+        "4c97ab4e352e1bf684af3f0686d15908bebc525020aea04b95e9777a32a109ea": "compare 0,5 point à l'erreur standard de a)"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.1e": {
+      "decimals": 2,
+      "hash": "863631aec73568dabb083d0382ac68f78ee77d647a0ff2fd03f453a4cd27c541",
+      "hash_coarse": "d9cb27b9fe340d44e8eaa0d787fcf07cdea8bc7067e48f66c96cbe3c51151d52",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "345b7577847dc88f35cec5cfec833cce10a5541874c0ca966b98fdb83c00c615": "les variances s'ajoutent, pas les erreurs standard",
+        "b0c7452ced4af0ddccf6632549497c2d004fb84da7ba969c1fd5d2b438711e9c": "les variances s'additionnent : la racine de la somme des carrés"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.1f": {
+      "decimals": 2,
+      "hash": "b9b11a94374ff0741b4682db048046a7af5145bcf57794142739f0b06c0b3fab",
+      "hash_coarse": "1bd7985eeb9dc4db52f5764ab4a3e1d325db2cdc94d8a5228cfbed2f8717d4c7",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "28dbe061fb9d903cc11b3b94b7e2c72824741bc052b77e3d624ac38aadc8929a": "divise par l'erreur standard de la différence e), pas par celle d'un modèle"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.1g": {
+      "hash": "df1958e2ed6bd0326fc922c55cde25a40ad698853a5b67d9e8edd094ccd847bf",
+      "kind": "int",
+      "magnitude": 4,
+      "mistakes": {
+        "92108e816264da43f29177a44aa02ebac7a50bc34445b7f09b53f9585a711b3d": "0,25 point vaut 0,0025 : n = p(1 − p) / 0,0025²"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2a": {
+      "decimals": 3,
+      "hash": "4f01d9e755da50857a2d8454571d8a1fb8b34b2070e52baab210b04a5d814f78",
+      "hash_coarse": "3373a9711043d3f9b39b1917a06797640757703cc33d58d4a927412759a53529",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2b": {
+      "alt_coarse": [
+        "88af983042a3ea08eb6948a2643c2184950d95d0568af1e4fd423d7ae95bd9dd"
+      ],
+      "decimals": 3,
+      "hash": "653a5c835e5a13c652c74320e1c0acb651e69a375010f6b7934d09873c2dcc68",
+      "hash_coarse": "29ec26fb79ed7d238300af8d17796778f4b65cb11a204e2ff7497ef73f13da2a",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "7a2654dd65642c332f0473e41326332cb9add51c1a48be09c9d4e75948e15bf3": "A − B, dans cet ordre"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2c": {
+      "alt_coarse": [
+        "414720e9b923051cc007157bd59c1d322ee2b8b5249a454a8ef571b8d16032fd"
+      ],
+      "decimals": 3,
+      "hash": "f9e1de48816e12848726a144b345580b43677a804579f815239b047261735aa2",
+      "hash_coarse": "73d41ee6b1a566280cbe73cc945c70fa1ca3d2b86fa39a3140e0187edcdea74d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "449eabe90dd94cd438ac0ca218a31e5916adcd4e77a265b5b6afb5bca95ac48f": "l'exemple 1 et l'exemple 6 comptent deux fois chacun dans r1"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2d": {
+      "decimals": 3,
+      "element_coarse": [
+        [
+          "2354574ec9756c93782d490f5fc0e2ff23a0ee58b9dfa7de0cce5fab80f1f82a",
+          "ad8ddde537f6cd0687970a2471dbe728422e1ccbb9bf3cc8d72fc0de41bd045c"
+        ],
+        [
+          "fec3be9d0a659cf715090fe2a15ede9c261cc66101c7fdd7474e683dae677cc9",
+          "2bd54886d2710fc989ba1d375632575d1704c528330c74fc8388816935bb6f41"
+        ],
+        [
+          "f96628bb91058fc6cfa9eab2c1515bfa00da98f27d3eda3ea661e2627019110c",
+          "c0258957ff82864a846a68493fe9a0d2646b97014298dd4e15e22f2249604b6f"
+        ],
+        [
+          "885c4da5d88dd99153cf644972d52d9fb48e1d2f00a1c737cc645817fa350865",
+          "1eb72bc1792e9bdcb61a56b2ef163a9fb885e58921aa01e98a1c71e1d51e3531"
+        ]
+      ],
+      "element_hashes": [
+        "327370ca6a215c4a867733b6378d6087e16342ffcb7472e7c79b63398b24d25f",
+        "343a28e145b1e79166953e3a5cc7fedba2fa7b4e9845593ff0d97689314527bf",
+        "6e916463c86b5abebc5634254ae98eb6c91a5a4d7d786c03ba0d091aa307575a",
+        "fd05d5b12cba7e314d8ead3c43f016c0ed0a68251eec5611d12ec9511820ddd4"
+      ],
+      "hash": "e3a028bf7aca0adb385702056292769f0aab7709726808381445edbea5ed4981",
+      "kind": "array",
+      "shape": [
+        4
+      ],
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2e": {
+      "decimals": 4,
+      "hash": "aa8d42457d451554c74ca6eab5dc37ef21e807222c30205d695e6283ad989ab9",
+      "hash_coarse": "65e7b986fc7aeb2509ae9545f7c5a322320bb99a4152f3962dd6e617e54cd55b",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2f": {
+      "alt_coarse": [
+        "f492d430a4950c582ea6f9ea1f5d284d2623544522b70a916891ae09d6eacaf4"
+      ],
+      "decimals": 3,
+      "hash": "6b36a05bc0c8841d18076737fd7a994d2c6874e84000a0e7c3b9070cd8c92fbd",
+      "hash_coarse": "a31c4efcd58e96c821e11a81cdddefd34e478c07356f97fcc5bc2aead0812e30",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "d4076d95cfd778a9f79ea894db9b6e73532847e7ff63158707d10b6e006b18b9": "A sur r1 moins B sur r2 : deux rééchantillons différents"
+      },
+      "sign": -1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2g": {
+      "decimals": 2,
+      "hash": "6d57dc3d83bc133002e534a39725cbb9cbf50f4f0f1f50163afa29e8033b0c22",
+      "hash_coarse": "9b0f80fa18f28f1106eb0575a22c297b591138b0fc4bb898b67ed33835f73909",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "10ffec48cc8ae71546abd1ef0d948e53fd6897fef5d18cb6e70b188e4a484fd7": "np.percentile interpole : ce n'est pas la plus petite valeur"
+      },
+      "sign": -1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.2h": {
+      "decimals": 2,
+      "hash": "dac36e9384dd68f15b09ad4e965279abc6e1d9cdbf4ae59daca65aedd04b0ad6",
+      "hash_coarse": "f413aa2a9165f7349de0bc247af84cb93bd0f5d64abf3d4d9dc7f1e6a1dae38d",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "0564c8bb1bb2bce9b9cc432e322bd8968b3586c5d9b1509c32e71735d145828f": "np.percentile interpole : ce n'est pas la plus grande valeur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3a": {
+      "alt_coarse": [
+        "bcbf5addda089ad73c3388c392d48e7c97fb0ce66c3f7d9be0422595720af0d3"
+      ],
+      "decimals": 4,
+      "hash": "c0cc0d7e6c8879a6840691f595bdd6a733d7abf1a1f5217b8e34a2fe46dd9481",
+      "hash_coarse": "3380507628c68c2442525b780ad2b0d7efb263004c0edd129f83fcab132b49d1",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3b": {
+      "decimals": 4,
+      "hash": "40b3ac393a43ba4c996cf3e3eb950276f97298456498958cab7a141bc71a4a2e",
+      "hash_coarse": "d881e0eba3d771e45e367aa5dfa890f75e63a133a632cfff7380e8f56152150b",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3c": {
+      "hash": "453de9ee9927cf523ab736455dc2e81cb8928ea00e8c1aa7aaf01c223656c585",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "100d83a74340c664d0eeabbbd3f6eeddf180d1bd1de28c5afaf09ca85e316b57": "les désaccords : A seul plus B seul",
+        "3927f26db8f7d34d5fc23de601d0f8c1a1c02dd086fc6d199aad6611cd040ddd": "ne compte que les désaccords"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3d": {
+      "alt_coarse": [
+        "c77e1bb683a8f6436f69992874c21e1f4947d99b7980828c39a6f3b96e44bf26"
+      ],
+      "decimals": 3,
+      "hash": "c24e22b1f8363f4cabfd38f644a7a270e9355ffa04c4c0778231a29c529f16b8",
+      "hash_coarse": "8f429660e8bf54aa63d3e78912f0645129f758509d072c9bb8b6a2fedf0c123d",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "90f279865fac73c717da964fea89ee1261ee55fb40965895a6e76fa9f6662472": "divise par b + c, pas par n",
+        "ac91457804d4a8fcaaff9049b0a4ee84a8079676bec9d17954761d2dc9fa5841": "tu as oublié la correction de continuité"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3e": {
+      "decimals": 4,
+      "hash": "55b41dfd7d53d8793cbda4ef9d4514cf68dd14013e6b3afbffd1c7ad0091c446",
+      "hash_coarse": "3755cf72acdabd658b8a256032172847e4b1bfaa97ee9bc10c8a1985cad4fee3",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "b213e3fcce54816c6ff304b84e2f7e871e3964d13581bf685f458232066c4121": "le χ² est déjà bilatéral : ne divise pas par 2"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3f": {
+      "hash": "3ef933f89fc9791747901e6882cfd757eb4f75adfc8216e0972a9da15ffec885",
+      "kind": "bool",
+      "mistakes": {
+        "9828e2911ba4475b2c11bf061e84c88b2d3f8d368c9ecf540f56eb18a41efd71": "compare la p-valeur e) à 0,05"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3g": {
+      "decimals": 3,
+      "hash": "be23d76f6171614b6222bd758061eb42e93fa76e0953e8e538f2b34b4b740b4b",
+      "hash_coarse": "33a77bed09268d672f1cad67f6922a4b5e88b584c940815da90a0b408665b5d9",
+      "kind": "float",
+      "magnitude": 0,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3h": {
+      "alt_coarse": [
+        "a4b75cd33c3002b1b4830d45753f0d8dcd542749a1d7e28bd0acece738c01c0a"
+      ],
+      "decimals": 3,
+      "hash": "5fa41698a1f742b0b153c4be7e564f78b0b6f01c40f843fec19f0adadef83327",
+      "hash_coarse": "76bdab8c9f0959e104ad9a20450863cd057243f5fbf965ae799ca47b8fe3032b",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "cacecd50bbb3bb7258c22f3e22f8319507b55bd94ee7e0ff37c3cd8908dbaf6c": "P(Bin(7, 1/2) ≤ 1) compte 0 et 1 succès",
+        "fb2253c42b1566c8d27f055a487bd0841b747fff6cd2d2ee2f0785e9a2d8bcb8": "le test est bilatéral : multiplie par 2"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.3i": {
+      "hash": "b6641603e4e7629ca4020cf48f979b11d04cf5bf53b7e421099d60cd17911b44",
+      "kind": "bool",
+      "mistakes": {
+        "8bb4f0ce21787bd420a4c35fb05d39aeea569cdf4af4b22e48bb6b6b1f843daf": "b + c = 7 < 25 : le χ² est trop approximatif"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4a": {
+      "decimals": 1,
+      "hash": "70df3630adab0405a47acc019edaf0528c42a0897c566bb30e704d76db9d4790",
+      "hash_coarse": "a420e1ad0e39524d824badf970499b2199d9757b294ea2fcbc39817b4daf7283",
+      "kind": "float",
+      "magnitude": -1,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4b": {
+      "decimals": 3,
+      "hash": "4cc1726950e06fa7b15cd48777964a166d244823c0cc6f87bfa22e25ff66a47b",
+      "hash_coarse": "96c08f2573be0623ad2ab05873eba6c000d5869a67aba84d93502eaeda41ec91",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "02631916f0c5d97a244a6e9aaf6b33379e6c10ceede2cd98817db811c225de90": "l'écart-type corrigé divise par k − 1 = 9"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4c": {
+      "decimals": 2,
+      "hash": "48f8c7a4a7c4db39592731151135cdd9c04d4e13ed978674b8e326918d7cf993",
+      "hash_coarse": "1e4cef6d3b73dd56331d4f66435d4c2d5c9a658101496f6619a6ce20d29f66c6",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "4cd64c747116f3056d77a0dbcfb45ba7eec45c29ce95a65e74f7720a87c46ac8": "divise l'écart-type par √k avant de diviser la moyenne"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4d": {
+      "hash": "cee86d7e455ba1896bb2904b0dede25308642b5a8614c359bd75a676b8ba2d20",
+      "kind": "bool",
+      "mistakes": {
+        "c586b3a1a02a2306aad669d57c82907b6d3d59ad058e7b7f19baaaafa2e8a170": "compare |t| à 2,262"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4e": {
+      "decimals": 2,
+      "hash": "027f1a02f9822c84994a694dd70a4a7e553995d13c5cc9c42b87dffd1369d983",
+      "hash_coarse": "618577f1fcedc34a95f772b49569971e75f3365d3da11e00b46aa7683696bb97",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "b11238d94684315133a80f7270ecf459365f4de1f6510d671649af4455b1cbcf": "le facteur est 1/k + n_test/n_train = 1/10 + 1/9"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4f": {
+      "hash": "da667a8a8c8fe33102e9c36a7cf0b7a16c4d9d33090223001e6396854ca12a08",
+      "kind": "bool",
+      "mistakes": {
+        "0ee1c753ccec5678b04df6024c1f20127a892e123b0a9a414fffb11675fde426": "compare |t| corrigé à 2,262"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.4g": {
+      "decimals": 2,
+      "hash": "3137dc9ecd6ec18e195dc4c329308bbac5ba995cdc02939c859c652ed5d3bc9f",
+      "hash_coarse": "caf1b8d7a0031497336e43b292e6bb181309b9c08ede06c0d826163fd1f51f45",
+      "kind": "float",
+      "magnitude": 0,
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.5a": {
+      "hash": "028cad135637fe37153c61dd67acd140510f3d2ad1a2b9647690bd42b58a45ec",
+      "kind": "int",
+      "magnitude": 3,
+      "mistakes": {
+        "656fdf639c8edb28d49f564558e2ed6cbf63b77f6a4431d55ae04c268839318d": "c'est le total des deux groupes : on demande par groupe",
+        "92f4eae54b4be9fa9b25a9d1b605624e1137e44aac10666a4ddc4f059e22c510": "arrondis à l'entier supérieur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.5b": {
+      "hash": "60d85b16d48a8ae37e7aa1c206369b6f6f9c7ddb4719cfc0011441a98227bd1f",
+      "kind": "int",
+      "magnitude": 3,
+      "mistakes": {
+        "2641695c6ff8a9e908256367e6cf39c33efe16cd652dfeaf9fb8c544992f72d6": "le total compte les deux groupes"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.5c": {
+      "hash": "b25315e9fb7fa954d79a19b0ed414e4bce0a3f0cb6476cd0c6c748e8d36814b7",
+      "kind": "int",
+      "magnitude": 4,
+      "mistakes": {
+        "4fa5f230486a3226aa2397c9d3a24000d0ae6939c564317c8a42bf8a9b15b244": "arrondis à l'entier supérieur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.5d": {
+      "hash": "d7ba56e26f1e28db64fd15d3346343e008290aded119cc7977b384421e18ec4c",
+      "kind": "int",
+      "magnitude": 4,
+      "mistakes": {
+        "7690b2bc024a69d3542d95c04d0a76e24a1b69a2255f765f269f0e8480d806f4": "arrondis à l'entier supérieur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.5e": {
+      "hash": "46d9ad59cfdbaf9d78ef303791cc0da12543af23aa78a73f52f047fd71402d3f",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "1e479f415cb185135c7771c828251161ba4133dca585b5cbf8abb926d0fe5fff": "arrondis à l'entier supérieur : un jour entamé compte",
+        "e68ba02fb7c4d24bac1725e01689c89a38ce5a9dd4a3fc93dfc4d685a6c6b3e1": "les deux groupes se partagent les 12 000 visiteurs du jour"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.5f": {
+      "hash": "cee3afa92cfcf5843e260af1d8849d0e8c819b03cd3f6d3228e0a12fdb81cf8a",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "8072960eae56ab7353cf4fa1eb025c1d23352790d1ce97da123d779390755267": "des semaines entières : arrondis le nombre de jours au multiple de 7 supérieur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.11": {
+      "decimals": 4,
+      "hash": "2093d3bd07b756df41a7660e8481ba169382c37e10e75ea7ef625164367af61e",
+      "hash_coarse": "32cb2dda6f59804ad06851e5949799438aaa7a742de4c298daff6edec5996068",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "2661c96c3caad59d247423fdf590e4e4a613d03f2543a2f13326df553f59d009": "c'est la formule √(p(1 − p)/n) : la vérification attend l'écart-type mesuré sur tes 300 tirages",
+        "b4ad0e5921499b9046fd874b03a4954183b77faed3872735f22204dd9ebd68ec": "tes tirages sont avec remise : relis replace=False dans le contrat de size_spread_11"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.12a": {
+      "hash": "afa84eca6f7b3cc0d12bc5316a55b9958d82d955e617affea2d5896cf0749ef0",
+      "kind": "str",
+      "mistakes": {
+        "3e506240d731ac88fc9d0cd0684607a6f76196441056747a22e1cb6963fbb009": "n_boot ne change que la précision du calcul des percentiles, pas l'incertitude du test",
+        "76446b4e92c231d8ff30999de1e73f629117ec2a34ef3e5e2cf55b1d1d9a5615": "n_boot ne change que la précision du calcul des percentiles, pas l'incertitude du test"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.12b": {
+      "hash": "4220e7bccaa2802a6c2ba4325b9f61a4cc9e7362a8381a59ed15484c4026defd",
+      "kind": "str",
+      "mistakes": {
+        "bb5eb05715401adc15de3a973377304df6719006ff73e928b4cd784a530f33b2": "près de 100 %, p(1 − p) est petit : l'intervalle rétrécit",
+        "d990b917e47ef03564b44eca0ff84e24ab227cf92f25ba2d361730debb8cfd3c": "la largeur dépend aussi de p, par p(1 − p) : lis les deux largeurs affichées"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.14a": {
+      "decimals": 4,
+      "hash": "b18d4a48949b7f69f1bd3d760be17356e8d4e69e05559bf9003f8948b66ab85e",
+      "hash_coarse": "89f124cf593fbac71157099893627e5b8af5714bc4558dc1713f5651ff99a90b",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "87831f06eb074345c76c080667fe2afb8c400ab523353a0e61ee333be4447a3c": "c'est l'AUC sur tout le test, pas la borne basse de son intervalle",
+        "9d3ab2a88adb61e99ca7b583bb1626d37849aec8193a6429aaf475e71b4fdf51": "c'est la borne haute : la vérification attend la borne basse",
+        "d53b572b9efd951cb6fe9b08a08c11b443b00608006d9f98e3650f28eb20f24e": "l'AUC se calcule sur les probabilités (PROBA_A), pas sur les classes prédites"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.14b": {
+      "alt_hashes": [
+        "1bebbc313d75b321a0bb905cccf8db9c128969fe8249221edb95fa433c54fae2"
+      ],
+      "decimals": 4,
+      "hash": "77db7b455226266eb478a91b17ae7030fe248adf897b4c58f7046cc4ef697087",
+      "hash_coarse": "3d3ecd539090f5b53ca3d975dec5f5d3d732986b4d15019da9014226c6ea20c1",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "74692c8691c0a882f826b209469c7e39a3125d161b10b9806058b7e936565dfb": "c'est la borne basse : la vérification attend la borne haute",
+        "8888e70bc6c77a120371fdb9e4e2190ab1c8f92ffbc4a2944573b4d1ad3822f9": "c'est la MSE, pas la RMSE : prends la racine carrée"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.15a": {
+      "hash": "c4f843c985a1491bcfed426d72654a130e796a82dcb3be0c1338418aeb723c15",
+      "kind": "bool",
+      "mistakes": {
+        "6105b59f2f4c3764caa7592234a10b3a4d92097a43f112427ca9cf0df0cdc98d": "compare la borne haute de B à la borne basse de A, sur la ligne accuracy"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.15b": {
+      "hash": "5df732a1f69af4e86cc110008255f738f055de7d946fd976136e33571eb94f4d",
+      "kind": "bool",
+      "mistakes": {
+        "cf42c68393d9762cf36b60169bcc6cfdffb5d36ec526886e6c044db2effc76e3": "lis l'intervalle orange A − B de l'accuracy : où est le 0 ?"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.15c": {
+      "hash": "88087fe89dd4c39cfe7c74aa4cd57fdd7522d0c798e2fabedec821234857ae39",
+      "kind": "str",
+      "mistakes": {
+        "4b43e27d207060fc84635d424a7d4e0f1442a059c121ecca1f523160f25e45bb": "A − B est positif : c'est A qui a la meilleure accuracy",
+        "fd9d3a0c3bb1ee900e234cfc73097a32b287546784797b36c9bfc0ca0db87184": "le chevauchement des intervalles de chaque modèle ne décide rien : lis l'intervalle apparié"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.15d": {
+      "hash": "119c90aa3c8b5e75735b0b5da5d5d7bc0d5c635e18a12658f20ffe1ea55bb27d",
+      "kind": "str",
+      "mistakes": {
+        "33e2d26c40ce23ad0d641bbe179b78105549448eedbff29cfe4309853e051ed3": "l'intervalle apparié A − B de la RMSE exclut-il 0 ?",
+        "f55f020940c3e5addcf37e2a529b77aacf8bab0cd6fbbb586d666ef1153a794e": "pour une RMSE, plus petit est meilleur : A − B négatif favorise A"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.15e": {
+      "hash": "6ea89d9d8aa255959064fc8182a0a01745117171e2e358e0ad5b136d67624ee6",
+      "kind": "bool",
+      "mistakes": {
+        "ecf093f0f01225e99d5b4d419f77906e499e594da157dfd1a4fbf585210655f7": "lis l'intervalle orange A − B de l'AUC : où est le 0 ?"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.17a": {
+      "hash": "92e411f343f7fef523adfac0565810e90384ef20ecf4b7c86f8b5dcee4ab9ebe",
+      "kind": "bool",
+      "mistakes": {
+        "0c4d62f7cc49b2a053b332488534f15346719ab4cea96b82855685adf94f7648": "lis la p-valeur de FEW_17 : 50 contre 30 sur 80 désaccords"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.17b": {
+      "hash": "b10ef9ef8ca7b52d1c650c7d856ad730d6e0bf68961f55e51008869c3fcb5bbc",
+      "kind": "bool",
+      "mistakes": {
+        "378d199e7b9953ee6d72c8b4459aec6cfdb1b7913875de7f1d6cfb2fcb265a77": "lis la p-valeur de MANY_17 : 210 contre 190 sur 400 désaccords"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.17c": {
+      "hash": "5031374facda05e80c30c28fe996698debdce1deb35893c009f09fa6dc8b0104",
+      "kind": "bool",
+      "mistakes": {
+        "15cd7c1a73a2d92a30b6ae8db1b09bc8b5a710f8cd491bf45eaf0c68aad59004": "lis la p-valeur du test sans appariement"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.18": {
+      "hash": "6052c8da11b330089fcdea2662fddb3bc743f3b33af4957d6db64a7bdf20812a",
+      "kind": "str",
+      "mistakes": {
+        "06fb1364dc09e269f9083dc5c653ff9ea30d40c9c98484e620a7ca15c62a1c05": "une ligne de trop : la ligne (H) est correcte ; relis ce qu'elle fait",
+        "18a4bd13f314e28191fdb037a06c1cccc94f5a249e09824b8fc8c4809d32ecaa": "la ligne (H) est correcte, et il manque une ligne fautive : McNemar ne compte que les désaccords",
+        "1fa1901d4a7349a1dc6d61fcf2df83d55028f8519a00435125b40cb1066ff4d9": "il manque une ligne fautive : les deux modèles doivent être rééchantillonnés sur les mêmes exemples",
+        "337392c348e90d88f1f24073ee1518cd2b7699d95d0b3ffd443b0e369fcbb50b": "la ligne (B) est correcte, et il manque une ligne fautive : les deux modèles doivent être rééchantillonnés sur les mêmes exemples",
+        "38baff48219606611a49d685f51726c903dbbdd0eee92eef935626833675e538": "une ligne de trop : la ligne (A) est correcte ; relis ce qu'elle fait",
+        "3fd42ded8aec0341c1cdac55bae98f95cf82aa31c871a059ea9386eff435824b": "la ligne (B) est correcte, et il manque une ligne fautive : McNemar ne compte que les désaccords",
+        "4ed0518b06f1fdd1a3ffd186bbffbf871ddad0f94030d10ce6319430add1b3db": "une ligne de trop : la ligne (B) est correcte ; relis ce qu'elle fait",
+        "538481faceb77f8acb3d49a0edaac131dfb6240d25bb3c8af2550ed643588417": "la ligne (E) est correcte, et il manque une ligne fautive : un intervalle à 95 % coupe 2,5 % de chaque côté",
+        "5e33f74da728de6dfb8b47dcf73622b8fb27a2410d520a87a4e2e5a1b3a33bb1": "la ligne (E) est correcte, et il manque une ligne fautive : le χ² est déjà bilatéral",
+        "634113e1fe0ff5ccf96733a95c0359b5576376611e7873f149e4c79e43c9243f": "il manque une ligne fautive : McNemar ne compte que les désaccords",
+        "69a4445ccb27a28729e2663ec057c8e4ae3a41d17f18d3864406278bfaa4425d": "la ligne (B) est correcte, et il manque une ligne fautive : un intervalle à 95 % coupe 2,5 % de chaque côté",
+        "6dee266d48adda9e6cc9441cb3504b6c3581d163a5e82d336ca017a29a522b09": "la ligne (E) est correcte, et il manque une ligne fautive : McNemar ne compte que les désaccords",
+        "74c186397281de91062bd3e4e1e1db0ff7ba3f1a26f81c4e6735cbcbe42bf9fd": "il manque une ligne fautive : un intervalle à 95 % coupe 2,5 % de chaque côté",
+        "7b62bba89c4c0108367eb3801fdcecdf683f4df3b786e1be04deac8903aa9e87": "la ligne (A) est correcte, et il manque une ligne fautive : McNemar ne compte que les désaccords",
+        "86c679e0d9a73da64906f18a91860f91a2822fe706f47ce12c11b86d9b58118d": "la ligne (A) est correcte, et il manque une ligne fautive : le χ² est déjà bilatéral",
+        "a1c3821959adb19fc56d8f6cb4bbf4e03bc6b1ee831d37fbc028cbdaf06c1331": "la ligne (E) est correcte, et il manque une ligne fautive : les deux modèles doivent être rééchantillonnés sur les mêmes exemples",
+        "aa650c7182fa39a1b185f1a5d7b34a3df5e15c3b4fc65bdbaf6e6b7d4686a4c8": "une ligne de trop : la ligne (E) est correcte ; relis ce qu'elle fait",
+        "aea57336e67bc25e78042f163bc8dad09581099df81bed8c9463ebfb814a2430": "la ligne (A) est correcte, et il manque une ligne fautive : un intervalle à 95 % coupe 2,5 % de chaque côté",
+        "b4e5b11dd8ce75243cda51f728467e61ac4dab1740a48ae05f2d5e04bb485530": "la ligne (H) est correcte, et il manque une ligne fautive : un intervalle à 95 % coupe 2,5 % de chaque côté",
+        "c95a4ebc67e1ac76b156d4a5f2a31a4983405f6aad89ea378a1fe9f62c817403": "il manque une ligne fautive : le χ² est déjà bilatéral",
+        "ee19962a4060f538aba0abca4bde4d83223c9e1822a4e88eac2e5311cf0ad3cb": "la ligne (H) est correcte, et il manque une ligne fautive : le χ² est déjà bilatéral",
+        "f9153b01b18fc5d9442e24ca2236c029b41b387e09c17c5501c96201fded7018": "la ligne (H) est correcte, et il manque une ligne fautive : les deux modèles doivent être rééchantillonnés sur les mêmes exemples",
+        "f9da33114140750d5be268a03ac6ab203867ed476b4f87b2144f2d25f3129b5f": "la ligne (A) est correcte, et il manque une ligne fautive : les deux modèles doivent être rééchantillonnés sur les mêmes exemples",
+        "fd2b67d4b7354e109e5bfdcaf399e0fb9670433269249a6a761d4a5b8b066e77": "la ligne (B) est correcte, et il manque une ligne fautive : le χ² est déjà bilatéral"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.19": {
+      "decimals": 4,
+      "hash": "45324449579bd2ce855f88e8dcdcf823c2795d677ab97cf286a23ed59123e324",
+      "hash_coarse": "2ef0f29ad071dabbb055d7981152db5fd8caa1ba003d26b0b37b797f7ea76154",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1fb9ccaaf782f4f228377fb0507d3528032d68c83ffac97eec516ab2ada366c6": "c'est le taux du t corrigé : la vérification attend celui du t naïf sur 10 × 10 folds"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.21": {
+      "alt_coarse": [
+        "8161ccc5397b7040d35193937c8573fc29c0103af04bbc8a26b0359d323be7e0"
+      ],
+      "decimals": 4,
+      "hash": "dea649d5b54956e77d59270d7d523a437e7425f3282c0cdf8d0906e5d081146e",
+      "hash_coarse": "44a754207ed397b7bb9c82adf423b6c0fae3a4b839ca8549eb24a645594f1d64",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "08f6d7620b3148a8baa332d0c76752b3a3e48bd2333994c163939d1327ad4782": "c'est la puissance de la formule, pas celle de ta simulation"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.22a": {
+      "hash": "d09ec282b0d3e56527a6da2c35274d3304fdb6a0fe9b80b9187347dbce194e7a",
+      "kind": "str",
+      "mistakes": {
+        "c5b46875beb485b070b9835d8ab28ca05a97f5db0f2638780640a14190a1114e": "lis la part mesurée : elle est forte, mais pas à ce point",
+        "cac0549162f34e2fb3a7ac592e73883fea1677746822bbf0faf2435406eca0c7": "chaque soir est une nouvelle chance de franchir le seuil : lis la part mesurée",
+        "fc6c8f4a0ee49b790819d9487a3748f34be11dd5fafaf3b85b9d06e4c58b4b53": "chaque soir est une nouvelle chance de franchir le seuil : lis la part mesurée"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.22b": {
+      "hash": "5b76dab8f284f54ceec618c4e37ec3832806ea634360bdf3e30ec9f5bce1f93f",
+      "kind": "str",
+      "mistakes": {
+        "482a0ac66671c3336670b976e8b5f7b7dc11d2ea48b4b6216b16f3db80c2fdb2": "un seul regard, au niveau 5 % : lis la part mesurée",
+        "c00a342673b427c6d0058f3128d67ed96c9dd4b04a61a9be187bf0d5185554a8": "un seul regard, au niveau 5 % : lis la part mesurée",
+        "fd5c981c43d745fd23ea8f2d2165de1bb327cb83e0ceda33b6bf28ffdb8f8476": "un seul regard, au niveau 5 % : lis la part mesurée"
+      },
+      "prediction": true,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.23": {
+      "decimals": 4,
+      "hash": "27562e62ef61bd92ab59f02c49846872779c316bd99350d383495b6e3fe17af9",
+      "hash_coarse": "d27634e93c663822267cffeb067a4e896c55417ba2cbeea70edfa0b4fcfc7bbf",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "01c32e0bb20b56438e3f14b932786d8feda8570f9172f539340cda86a137cfbf": "c'est l'écart moyen de tous les modèles : la vérification attend celui du gagnant de la validation"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q1a": {
+      "hash": "42e8b98734001debec46e48f3c3979ee89149d6aa64f084c2ffd1571297622b1",
+      "kind": "bool",
+      "mistakes": {
+        "69d9098140dfe04cdbe62e8a7abe884b00ab8ef00339b06f77b12f1f71bd967a": "un modèle qui tire des features au hasard change avec sa graine : relis 209.1"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q1b": {
+      "hash": "0f181f6a2d4d684036703ebacd6091913128064ce90ebbbb4025384d148ee6a8",
+      "kind": "str",
+      "mistakes": {
+        "cd1d8be74e09c28b9c943b5bb1337558e8e474eac219f17d5e1f5926292f4c57": "un autre découpage change l'entraînement et le test",
+        "e740a995a47bf3dee7dea58c3550843c263251e8fdb6153a5f3e022fe32c7ade": "un autre tirage du test change la mesure"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q1c": {
+      "hash": "ea66b3f680a82c78a88841de8667d8e7380cb7268fe246f5ffbc940830b94473",
+      "kind": "str",
+      "mistakes": {
+        "bac4d016a60c98eebb0321546b668e41cbb9e1ede8a6708c1bb2d6a863dd4a85": "relis « Trois sources de variance » : laquelle pèse le plus sur 2 000 exemples ?"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q1d": {
+      "hash": "ca56aae8d28aeeb5effa7e21e490c93d5964f1b6bcc64dd4a53b5526a8384be0",
+      "kind": "bool",
+      "mistakes": {
+        "6454483710d5197caf5762683279c4a290de4a499fb811deeeed457c9bde4104": "l'erreur standard diminue avec n : relis 209.1"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q1e": {
+      "hash": "15ddbe529e379e88d5a8652ba5e52e791580e20c875d5c6a16c6269fac9fe87a",
+      "kind": "str",
+      "mistakes": {
+        "bb9a79fed8a7be87e1ccddb45e420cd7845be1b3e3557531d2e963afa09dad0e": "garder le meilleur des deux, c'est choisir sur le bruit",
+        "d96e2f59f41def44d610cc74446b43dbd7f5d821ccb935878c1773fccfcf0f14": "le premier tirage n'a rien de spécial"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q2a": {
+      "decimals": 1,
+      "hash": "c9dc5f098df6be810fa13b58fe33221fe6e9383c1645912dac612739ba76b1b6",
+      "hash_coarse": "a8eed8083f69c71b17f25a51ab37b2da4cb1f38808f4d29d3699544d340adc6c",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "fd624d94571fdbbf57b3b77ab0dacf774f6520b62140571d6d8621300a41aabf": "relis l'unité : en points (× 100), et prends la racine de p(1 − p)/n"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q2b": {
+      "hash": "4178678a07f69b3dc853c57b891c2546cf35a85ed8475067c1f20d49c306e673",
+      "kind": "int",
+      "magnitude": 0,
+      "mistakes": {
+        "225a1bc23db2b63ebe412393c0bda592e02e268638ee24bf2d07f543d586ad22": "l'erreur standard suit 1/√n : pour la diviser par 2, combien faut-il multiplier n ?"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q2c": {
+      "decimals": 1,
+      "hash": "604c4ceaae927b09b12a5b39406e15f86917ed086073fc0b9a536d478efa1a40",
+      "hash_coarse": "f39f8f9a5dfd641c36e26c26c015d73e51861fab110d487fe717dd0fc5feea1f",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "69271b7da864b0597f790f0b83352740b8c036ebae9f6f693b6fda09227c2b3e": "la demi-largeur vaut 1,96 erreur standard, pas une",
+        "6b9c766d812635e0316120fd96b05146ddfdd934594dcd6b4ae8705a73b6b58d": "relis l'unité : en points"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q2d": {
+      "hash": "238421860c31edbcced9cfc8783f44a3d7c74ac1dea5066f39e2e41d8fb3bbe1",
+      "kind": "bool",
+      "mistakes": {
+        "b9dfd65f9c38ffa0d3b2a1f68bedacdc881572bc3508f982a15bb2058d52793d": "p(1 − p) est le plus grand en p = 0,5"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q2e": {
+      "hash": "07a8af7da1e89fd41d7470805b3381cd996a534e047cfc8e7f364054e502bb6a",
+      "kind": "str",
+      "mistakes": {
+        "4d8edab77f0c1ec7d4b84100772bca5e1b1f1f0c680e7eddea5d8b289d49f000": "calcule l'erreur standard à 85 % sur 1 000 exemples, en points"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q3a": {
+      "hash": "fb3ee81889dd198efa5710eab40fdbd57f47a669f29c4cd44fc2ef493f7d6564",
+      "kind": "str",
+      "mistakes": {
+        "0d06df156148cbe858840ce9e46269704139ae3fbfef2f9613c360fe0c2c4ac3": "on rééchantillonne des exemples, pas des colonnes",
+        "f78cf05c20c9b497a793f5d5f75206f46fa454830c76719a056e90cf671a4961": "on mesure l'incertitude du test : le modèle reste fixé"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q3b": {
+      "decimals": 2,
+      "hash": "37972d4cc02ab71ea5dadf053f429bdd1ee078e94e6be48c5da0347e306d7b2c",
+      "hash_coarse": "160789f538bc903ff7a81b756d992488756bb73ddb337691f2adf628cde7fb92",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "79e64d6c1f5a215fbdb9f830bac1473e65a11607436cae607faaf99e97cfe454": "tous ne sont pas présents : un tirage avec remise en répète",
+        "98edfcfcc77fadb5758aa4c9113ba7806be40b118a6dbc59fcd8adf12bb98646": "c'est la part des exemples absents : on demande celle des présents"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q3c": {
+      "hash": "6031ad949c20d7efb32da9ee810406878b9f9d9f59c436b3d42d7ee5b986aa08",
+      "kind": "bool",
+      "mistakes": {
+        "1127d746699b6cf43b5f4554c9aa8c20daa8c75f93fd9758dfccb71baedadc4b": "le modèle reste le même dans chaque rééchantillon : la graine ne bouge pas"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q3d": {
+      "alt_coarse": [
+        "19d55b22b669e5a9f27ae295bfd20afbf963445db34c508af198ce41743da407"
+      ],
+      "decimals": 1,
+      "hash": "d9227626ea1520e906cf95a9a2ef500ff5acccd74a5fe430a777da22f9f78281",
+      "hash_coarse": "2f073658808ee85852a0b5bc04d59fbcf762ea6def545c1c9e1f14170fae1e96",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "0a8a1422ec227cc2759a5f73ee66918578f28c8084fe4d02e1cad43642ab493b": "on coupe α/2 de chaque côté"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q3e": {
+      "hash": "ed895782c624a7f6fb7af0cd1123508541375856923ed7b5d6e0ec4f469894a6",
+      "kind": "bool",
+      "mistakes": {
+        "1de8cd25fc8b4efb2ace022c92ede2006002b7e87e5433911f62ff565af25999": "le bootstrap ne demande que de pouvoir recalculer la métrique"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q4a": {
+      "hash": "41eb925da2f5e23fb310bb0c6756b2831cdfa1fd1be64261d9680dfdf95f86a5",
+      "kind": "bool",
+      "mistakes": {
+        "e12d915e9ecc0122bb63602c92c17ac6e8f9d4305a23cb42b535a077b66f12b8": "c'est l'intervalle de la différence appariée qui répond : contient-il 0 ?"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q4b": {
+      "hash": "3168a303f1c7a8acea224e42a882f40080fddbc0ed475d611616be19534469e9",
+      "kind": "str",
+      "mistakes": {
+        "9edcd52d8a090e1d0b03c4238d6210be15d9dec50b57f8af7014541e992e2921": "le nombre de rééchantillons ne change pas la largeur",
+        "dbd75f525a8220c0bfcb737d3af5cff0dd33eac614d6c4ac6d938398b63d1ffc": "aucun exemple n'est écarté"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q4c": {
+      "hash": "419a02c11df15636eb19addeedc18c6a43d2b1622ef37c360ac7a74c508ab16b",
+      "kind": "str",
+      "mistakes": {
+        "67d4f1549f931e6f70105e8eb64dcbd6b6a38d84e27790898c227dafb473ae82": "deux jeux d'indices différents, ce n'est plus apparié"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q4d": {
+      "hash": "fbe6d04b493c82c0b6ab8190d4e8afbd8dc392f8d8e5d828ecbdc8c676da2a71",
+      "kind": "str",
+      "mistakes": {
+        "8f74c0d6d71a0f97b7d04fab2d018a2b62003579358a760212fcc39c4941e67f": "un modèle comparé à lui-même : la différence de chaque rééchantillon vaut 0"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q4e": {
+      "hash": "c5b2a4d9748beb95e328b506741fa99a196f059adbc76d384c821e3921d606ae",
+      "kind": "bool",
+      "mistakes": {
+        "a0d1414797648c3be15429a7c432a38de9496cd30d383d2641f6ed9937df3e57": "pour une RMSE, plus petit est meilleur"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q5a": {
+      "hash": "faaf2b7e3139c46def21378ec1ecf3b2e60b239764ba7ea94faa40e704e7ab02",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "b14e538d0c110a3f03d4eb1756f3063c50e92c1870d0d91442d53ee0dbfbd921": "les exemples réussis ou ratés par les deux ne comptent pas",
+        "f2fe8406dd83e79555f79eb471cd07f519779b3da4f9e7cdce9f1b9705e2fbae": "ne compte que les désaccords : A seul plus B seul"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q5b": {
+      "decimals": 2,
+      "hash": "c155c321a51454be175a7d0c57bb1fc4d22f550a051bd5f73a47b12bf6e5e782",
+      "hash_coarse": "f2081be390074c08eee754b72680974bdc74a9c8f2615b61c716eec00e0e9534",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "005c5db1ebee42bf9d10f5c2ad9bd43e69961296f3ac13b1937c1050184bf141": "tu as oublié la correction de continuité (− 1)",
+        "154c5604f73fe60b5f652c3c09c2ca879b202c3129f1a9c41c21f691682ad1df": "divise par le nombre de désaccords, pas par n"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q5c": {
+      "hash": "f3cb20a5ce2818111d52b1592ba9beeba25f195c57608fbaa2e089dd36c0ffde",
+      "kind": "str",
+      "mistakes": {
+        "45dfa0b92c7eff60cf3690c4b014b94ef3698f51e00ad525b770106bb1f7644c": "une p-valeur n'est pas une probabilité que A soit meilleur",
+        "e410bb6b34adc408332a400262d00ebb3cf3cbf8df85fc57bd129cb51f91fc11": "une p-valeur se calcule en supposant H0 vraie : elle ne dit pas sa probabilité"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q5d": {
+      "hash": "17ffece76b8dca64da3a38957913173f93dc53326ae2d2c791c00b928a38a763",
+      "kind": "bool",
+      "mistakes": {
+        "046ee18d42786264d96bc9a3863dca294dfdaec8a1641b09d62ba81b5b683474": "ne pas voir d'écart ne prouve pas qu'il n'y en a pas"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q5e": {
+      "hash": "a632e98375108b29a44f2cec608d5b80ebdd11943e67adb16553773256b308da",
+      "kind": "bool",
+      "mistakes": {
+        "f1a7c11b0fa6233089dcd5fb631e503598c58e04e872111836993bf3e7bb9315": "sous H0, les deux prédictions d'un exemple sont interchangeables"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q6a": {
+      "decimals": 2,
+      "hash": "72b4c6a035af2730cd0d44431de57fbbb68a1063ff49d866bffc2e18cdc75c54",
+      "hash_coarse": "177c7f32a8b4a0311e34f18425cd8e1e23e6d5a24f856984f443c3d8694c9693",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "a27f10e3940b1c53eb10abf09f71dffb83cdeb04e34e71942326b5eea940f93b": "relis : la part d'un jeu d'entraînement (9/10 des données) que l'autre contient aussi"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q6b": {
+      "hash": "8a6b628b215861c78757df3802258ff18b95e96268d3fb1eccea9cd145f77a06",
+      "kind": "bool",
+      "mistakes": {
+        "e563d9ac5af1d08c90ec7226120c9e8d5ea45feafcd2a8b6e6a727b0bdad9791": "les jeux d'entraînement se recouvrent : relis la figure des folds"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q6c": {
+      "hash": "113486a48511e6bebd067f74b3c90307eb1efd67e22ed6cffaaf5e49f8c84173",
+      "kind": "str",
+      "mistakes": {
+        "f8d1585a7086a379fa2e74d27e4b72f316708fdec0e7347f61a4e1a235fd3536": "répéter réutilise les mêmes exemples : aucune information nouvelle"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q6d": {
+      "decimals": 2,
+      "hash": "c0286f661260e5ca8435e6053338e64343e5c4caafb7eb62cb5037d2a719ce8e",
+      "hash_coarse": "d821a55a89ed684f1ab29aefa49c5f4d81773b725e439048c6a53432124dc3e6",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "6b02ce932c5dcc1e480cad18d3f96e4f2e1a8cca800933d95a663b4393b8bafc": "c'est n_test / n_train = 1/9, pas n_test / n = 1/10"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q6e": {
+      "hash": "af8d80e427b63b1cd2db703bc4c77ff4e5852e07f2b0b558ad60e0d562f59536",
+      "kind": "bool",
+      "mistakes": {
+        "77761145358e0c9d3eac3363995258be972d0fde7d458d76567ff8a546c4cb98": "calcule (1/10 + 1/9) / (1/10)"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q7a": {
+      "hash": "76e70dfdf62da69e11769aa0b4ab2e789ee5e8b52dc6af498db18b0565e119b9",
+      "kind": "str",
+      "mistakes": {
+        "9ec040a6680b989c2fe20c25bd543335455180486c2b6257af6d199bcd43c00d": "s'arrêter dès que c'est significatif fausse le niveau du test"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q7b": {
+      "hash": "b5b0a95b8e2ebc7d48500dfd19f7947abf347521b26a808e251d801184ccdf0c",
+      "kind": "str",
+      "mistakes": {
+        "b6761c249518fce56693ff2d36fac760c04b58aa17461157625c3acb3a0637ba": "aucune loi statistique ne l'exige : c'est le comportement des utilisateurs"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q7c": {
+      "hash": "049091dc0a4b0f3cb7829c6424a903e0f6538aa620defc776d81ae34c07a6064",
+      "kind": "str",
+      "mistakes": {
+        "1394b87f89b11881cfc31103f768ca852eb27280838d741a1392f3af307ae94c": "celle qu'on cherche à améliorer est la métrique principale"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q7d": {
+      "hash": "5b512fda58b66cc9f88b1ef22885f58740958a07be58df93672f9d2ee7e2d528",
+      "kind": "bool",
+      "mistakes": {
+        "8a93859d1e7c69d4f8979bdb282088b5adad3b976e314cc34c022a43e8aa393a": "chaque coup d'œil est une nouvelle chance de franchir le seuil"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q7e": {
+      "hash": "6bdf656a106881d16d22cad47cbc0d051a3a7925c92e5f3e7190b4ef663d4589",
+      "kind": "str",
+      "mistakes": {
+        "1280fa65e432ff0daf0665971e00a2f46a3d6c76e85820bf3cc8aa271d1a15cb": "applique n ≈ 2 (z_a + z_b)² p(1 − p) / écart², avec p = 0,5 et un écart de 0,01",
+        "b68358aacd1125dd7bd9c5d4740c24add89b48d130d9a023dbeafff427da6fdd": "applique n ≈ 2 (z_a + z_b)² p(1 − p) / écart², avec p = 0,5 et un écart de 0,01"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q8a": {
+      "hash": "85f6000fd1499ef1a79e949efa71d7e0d661447129384b8a21b3d4e6242b1b24",
+      "kind": "str",
+      "mistakes": {
+        "e62451a49d8c2520b8e7ab084392a03b7013e9ce79c7e952159e88432fc5d377": "le test a servi à choisir : son score est celui du gagnant, donc optimiste"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q8b": {
+      "decimals": 2,
+      "hash": "208dc59c06040925583fa68d5fd8713bb0cf78a95769513c285b5ff11c38df81",
+      "hash_coarse": "51fbfd8906de2c327e9114fda88e93736ba8dec76508eb8b2f0da45c628ff90f",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "5f775bdd6da20827c6a20279ff009f33528115bda781715c8a288db2168efb85": "c'est la probabilité qu'aucun ne soit un faux positif",
+        "9d86d24728346c8ba2be3a9dcd7c8096d58bcc558ecbe001ff4ce7e46e053a1a": "c'est la borne mα, pas la probabilité exacte 1 − (1 − α)^m"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q8c": {
+      "decimals": 4,
+      "hash": "a779b99ff46858e5cf7b5616023217cbf500996454d5ee55d670d6b730269169",
+      "hash_coarse": "baf7a34e4abcb8eef299b309b3273b0e7e787a90c8424eec107ef6be6a20a3a1",
+      "kind": "float",
+      "magnitude": -3,
+      "mistakes": {
+        "f5b5742480951b3219421d7cf13640f16f7b8c48c54dc6abc1cd58776292f18f": "Bonferroni divise le niveau par le nombre de tests"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q8d": {
+      "hash": "ab2056212bc581a1e72853637cc96b4defcc6969cff6a7ba859653a521e758ab",
+      "kind": "str",
+      "mistakes": {
+        "5205f41088c9e47dddffdf236430014993aec6ae585259f02572c2fe7546ca9f": "un intervalle mesure le hasard du tirage, pas une erreur de protocole"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.Q8e": {
+      "hash": "f50e9b0d7f0335064d23dce140a24634a827f4023fab867ecd463cff1412c7fa",
+      "kind": "bool",
+      "mistakes": {
+        "b0acffe835fdd07b25b50c5958aa46e149b427663963285b6bc0a859b83eede9": "garder l'analyse qui donne p < 0,05, c'est choisir sur le bruit"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R1a": {
+      "decimals": 2,
+      "hash": "8f4dce961531a39997f2e935b5006f81e029b852641b5adfb0efa6dbc179371f",
+      "hash_coarse": "64c53b897e6f212036f3695783dd436921b3fb35637cd0e7357a4b7a0630d0df",
+      "kind": "float",
+      "magnitude": -1,
+      "mistakes": {
+        "1044c9aa984ddca7a94b10f7802ec0dabb9cb675eda76dda83542c99a3533e10": "tu n'as compté qu'un côté : |D| ≥ 4 arrive aussi quand A gagne",
+        "9305ca18d534437bd1c008eb7bec1d59730febc82504d51ecb60bcc7485fdf15": "compte les cas où |D| ≥ 4, pas seulement D = 4"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R1b": {
+      "decimals": 3,
+      "hash": "3f5c917aec72e1b48ae31aace09098843e419ab0de445141973ac30905c2263d",
+      "hash_coarse": "8ce0494c28e6c270b21e230ed48a6598826977e575287831064c865eac4e62a8",
+      "kind": "float",
+      "magnitude": -2,
+      "mistakes": {
+        "9620d76bc9040c92406e4bb085aec8f98a6f0a89a3f2e7c2383dda8bc4f49e66": "n'oublie pas le + 1 au numérateur et au dénominateur"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R1c": {
+      "hash": "2cf38733ec3081c8e690a67dbce79a9b6024cba5d33f2d4aa2768a31c55453dd",
+      "kind": "str",
+      "mistakes": {
+        "9529aefea32823ac4ee69a2c86c9a4217d134064914e172288e2e65aa0c2f1ed": "le + 1 compte les données observées parmi les permutations"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R1d": {
+      "hash": "5f3c04d9a77c046d5c7672774c6f723470e664bdf9c94d2b0c8d4a934e8019a5",
+      "kind": "bool",
+      "mistakes": {
+        "fc8f2a0956cdcc6d5a70f01a179459dc4e67e50bf6fc0e62670a40ae0ea13bf6": "un exemple réussi par les deux donne d = 0, échangé ou non"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R2a": {
+      "decimals": 1,
+      "hash": "c5760887cff9876b1f5e901f26c4ecf19a5e71d8c7bce372a68c8a46e912cf58",
+      "hash_coarse": "98f9aad5b2ce1ba8af2d5cb97e90d81ded53934265ad69a00bc7b4af50ee1caf",
+      "kind": "float",
+      "magnitude": 0,
+      "mistakes": {
+        "e834a22ce57a509109501e6a37545afa9896e8c7e4fcc4d380b73dd394af1027": "l'erreur type divise l'écart-type par √n, pas par n"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R2b": {
+      "hash": "2b56b8bcef37d1bd3d765bd86c70b4fed36d3cdcff023524dbe43446b591e935",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "42853760cac663114fc7a0896ba4b701dc301ae2bdfce960d518163d68030d23": "95 % de 200"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R2c": {
+      "hash": "ec16ead222af8317a368e97ded956281cd9e717f95a57b2cdca555e7430e8007",
+      "kind": "bool",
+      "mistakes": {
+        "efbce13f2fed0915be8ca23082bfac42c882184ab2b87478d1024d2529954851": "une fois les données tirées, l'intervalle contient la valeur ou non : 95 % décrit la méthode"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R2d": {
+      "hash": "5ad55bc2a07db4c3055c1b51efe12ae433dad749a0c0e192243b1f72e55f885c",
+      "kind": "int",
+      "magnitude": 1,
+      "mistakes": {
+        "e05e67ecb739b6b360b6d6081fd8e36a69af882d7adeaec0bc7ef15e3bee7916": "à l'ordre près : ce ne sont pas les 3³ suites"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R3a": {
+      "hash": "ef7ea23dc924be13f2da325eff0266686acfe962800e4a597642484527bd8fed",
+      "kind": "str",
+      "mistakes": {
+        "afc3f9591048dcabf0c6d98cbe6b840f7788d54fa732e47d102f7fd8bb900237": "best_score_ est le meilleur parmi les réglages essayés"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R3b": {
+      "hash": "78634e8d47d339c084eefdeb73252e42c074c5e9288333715b88247ff04eae9b",
+      "kind": "int",
+      "magnitude": 2,
+      "mistakes": {
+        "47e0e0f8ef1f5db244b32cbf3fd23774dd596910c0504fc1ca56bb8a2cc16dcd": "n'oublie pas les 3 folds internes de chaque réglage",
+        "9f519cb8d2820b630aae765460871ad167c09f0d71a2cd5a1b211ae10b9c8a33": "chaque tour externe refait toute la recherche interne"
+      },
+      "sign": 1,
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R3c": {
+      "hash": "d022592fe5523a9593aa61b488fe67e3c02ab7793a794052c6bf5eba354d0e5c",
+      "kind": "bool",
+      "mistakes": {
+        "c61b25378000959fe6e2c00fd151aa1dadcbc294c5c8305911ae15b6eeb3f8c7": "la boucle externe note la procédure entière, choix compris"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
+    "B9.R3d": {
+      "hash": "453de80841cc81c0dc6baad568366cfac77e7044dc1a788a7a0d133a638d21bd",
+      "kind": "str",
+      "mistakes": {
+        "1984771844496a5e201f76284c8a68edf4ec2eb3d902e9c829d27158c06b7d9b": "le maximum de plus de scores bruités monte",
+        "e8167edb6de164ff4bb35db64a503a1a542f23ffc5ffc6ee4603f87c85d7d612": "le maximum de plus de scores bruités monte"
+      },
+      "source": "chapitres/b9_mesurer/05_solutions.ipynb"
+    },
     "B10.1a": {
       "fractional": "un COUNT est un entier",
       "hash": "e1434dd4721e97dd3ad1b4a3201825a33b77fbd32cfa32db13911480af0a002b",
@@ -64067,7 +65215,7 @@
       "magnitude": 1,
       "mistakes": {
         "2b9a33495ccf01784a2243927eb50609b1460fb2f8aa53fc10d3102ac34e912c": "c'est la récence honnête : la jointure qui fuit prend le MAX de toute la table",
-        "ea3b895ce31f8efe2ce26c6ba82e672ba908a1fd092c30cd42cabf9424fe7a63": "la dernière commande de toute la table est celle du 10 avril : as_of moins le 10 avril est négatif"
+        "ea3b895ce31f8efe2ce26c6ba82e672ba908a1fd092c30cd42cabf9424fe7a63": "vérifie le signe : t moins la date de la dernière commande de toute la table"
       },
       "sign": -1,
       "source": "chapitres/b10_sql/05_solutions.ipynb"

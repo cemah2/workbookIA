@@ -1,7 +1,8 @@
 """Tests of the SQL queries that the learner writes in the notebook of chapter B10 (one variable per query).
 
     The notebook runs them for you (``wb.sqldata.query_tests``): it writes your queries to a JSON file and passes
-    its path in the environment variable ``WB_B10_QUERIES``.
+    its path in the environment variable ``WB_B10_QUERIES``. Without it, ``pytest`` skips them (learner mode) or
+    reports them not written yet (``--impl=stubs``).
     pytest tests/test_chb10_queries.py --impl=ref   # the reference queries (solutions/b10_sql/queries.py)
 
 Each query runs on a fresh in-memory copy of the database of the chapter (``wb.sqldata.connect()``) and its whole
@@ -47,9 +48,12 @@ def queries(pytestconfig) -> dict:
     path = os.environ.get("WB_B10_QUERIES")
     if path:
         return json.loads(Path(path).read_text(encoding="utf-8"))
-    if pytestconfig.getoption("--impl") == "ref":
+    impl = pytestconfig.getoption("--impl")
+    if impl == "ref":
         return _reference()
-    return {}
+    if impl == "learner":                # run by hand without the notebook: nothing to test yet (a skip, not a failure)
+        pytest.skip("les requêtes de B10 se testent depuis le notebook (wb.sqldata.query_tests les y passe)")
+    return {}                            # --impl=stubs: every query is « not written yet » (⏳)
 
 
 @pytest.fixture(scope="module")
