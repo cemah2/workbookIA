@@ -32,6 +32,20 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def is_module_test(test_file: str, root: Path = ROOT) -> bool:
+    """True when ``tests/test_chXX_<name>.py`` tests a ``mylearn`` module (``<name>.py`` is a stub of the MANIFEST):
+    the badge « Premier module mylearn testé » ignores the tests of the queries of B10 (``test_chb10_queries.py``)."""
+    m = re.match(r"(?:.*/)?test_ch[0-9a-z]+_(\w+)\.py$", test_file.replace("\\", "/"))
+    if not m:
+        return False
+    try:
+        manifest = json.loads((root / "templates" / "mylearn_stubs" / "MANIFEST.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return True
+    stems = {Path(f).stem for files in manifest.get("chapters", {}).values() for f in files}
+    return m.group(1) in stems
 for folder in (ROOT / "src", ROOT / "tools"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
@@ -395,7 +409,8 @@ def badges(root: Path, rows: list[dict], done: set[str]) -> list[dict]:
     # a 🔮 counts once it has been checked, right or wrong: the badge rewards making the prediction
     prediction = next((r for r in progress.checks(rows) if r.get("status") in ("correct", "wrong")
                        and progress.is_prediction(r["id"])), None)
-    tests_ok = [r for r in rows if r.get("event") == "tests" and r.get("total") and r.get("passed") == r.get("total")]
+    tests_ok = [r for r in rows if r.get("event") == "tests" and r.get("total") and r.get("passed") == r.get("total")
+                and is_module_test(r.get("file", ""))]
     final = learner_dir(root) / "projet_final"
     pf_proof = next((p for p in (final / "experiments" / "test_access.jsonl", final / "experiments" / "test_results.json")
                      if p.exists()), None)

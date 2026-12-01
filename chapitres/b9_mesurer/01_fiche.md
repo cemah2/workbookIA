@@ -6,7 +6,7 @@
 |---|---|
 | **Livre** | aucun chapitre : cette fiche est le cours (le livre parle de jeux d'entraînement et de test, jamais d'intervalles ni de tests) |
 | **Sections** | 209.1 à 209.7 (209 = bonus B9) |
-| **Temps total estimé** | ≈ 13,8 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 12 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 8,2 h |
+| **Temps total estimé** | ≈ 14 h : la fiche ≈ 1 h 10 (ses ✋ et ses mini-exemples compris), exercices ≈ 12 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 8,2 h |
 | **Prérequis** | ch. 2 (moyenne, écart-type, erreur type, bootstrap, loi normale) · ch. 3 (accuracy, F1, AUC) · ch. 8 (jeux d'entraînement, validation et test, validation croisée, test par permutation sur les désaccords) · ch. 14 et 15 (gradient boosting, forêt aléatoire, `cross_val_score`, validation croisée imbriquée) · ch. 29 (data card, doublons) · MP5 (fiche modèle) |
 | **Fichiers du chapitre** | `02_exercices.md` · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `eval_stats.py` : `bootstrap_ci` et `paired_bootstrap_diff` (B9.13), `mcnemar_test` et `permutation_test` (B9.16), `sample_size_for_gap` (B9.20) ; NumPy et la bibliothèque standard |

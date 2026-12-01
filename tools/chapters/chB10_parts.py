@@ -11,7 +11,7 @@ def queries_howto() -> str:
     return ("> **Mode d'emploi des requêtes** : chaque requête est un **texte** entre triples guillemets (`Q8A = \"\"\"SELECT "
             "…\"\"\"`), que la cellule de vérification exécute sur une copie de la base. Les noms des colonnes et l'ordre "
             "des lignes font partie de la réponse : nomme chaque colonne calculée avec `AS`, et termine par l'`ORDER BY` "
-            "demandé. Pour essayer une requête avant de la ranger, `sql(\"SELECT …\")` l'affiche.")
+            "demandé. N'arrondis pas (pas de `ROUND`, sauf si l'énoncé le demande) : les nombres sont comparés à 10⁻⁹ près. Pour essayer une requête avant de la ranger, `sql(\"SELECT …\")` l'affiche.")
 
 
 def mylearn_howto() -> str:
@@ -152,7 +152,7 @@ Dans tes notes, pour chaque requête : le symptôme (un nombre de lignes, des va
 
 **Le contrat** : trois requêtes avec des fonctions de fenêtre.
 - `Q13A` : le **dernier** événement de chaque client (le plus récent `event_at` ; à égalité, le plus grand `event_id`) : `customer_id`, `event_at`, `event_type`, par `customer_id`.
-- `Q13B` : pour chaque commande **payée**, l'écart en jours avec la commande payée précédente du même client (`julianday` de la date moins celui de la précédente, la précédente prise dans l'ordre `ordered_at`, puis `order_id`) : `customer_id`, `order_id`, `ordered_at`, `gap_days` (NULL pour la première commande d'un client), par `customer_id`, `ordered_at`, `order_id`.
+- `Q13B` : pour chaque commande **payée**, l'écart en jours avec la commande payée précédente du même client (`julianday(ordered_at)` moins celui de la précédente, **heure comprise** : un écart vaut par exemple 19,01 jours, pas 19 ; la précédente prise dans l'ordre `ordered_at`, puis `order_id`) : `customer_id`, `order_id`, `ordered_at`, `gap_days` (NULL pour la première commande d'un client), par `customer_id`, `ordered_at`, `order_id`.
 - `Q13C` : le chiffre d'affaires des commandes payées de chaque jour (`date(ordered_at)`), puis sa moyenne glissante sur **la ligne et les 6 lignes précédentes** : `day`, `revenue`, `revenue_7`, par jour.
 
 La cellule de vérification lit trois nombres dans tes résultats : a) le nombre de clients dont le dernier événement est un ticket ; b) la médiane de `gap_days` ; c) `revenue_7` du 9 février 2025. Puis les tests, puis le graphique des ventes.
@@ -171,7 +171,7 @@ PART_C = Part("C", "Du SQL au jeu d'entraînement : pandas, features à une date
               "as_of)` : un client est **actif** s'il a au moins une commande payée dans les 90 jours avant `as_of`, et il "
               "**part** (`churned = 1`) s'il n'en a aucune dans les 60 jours qui suivent.",
               exercises=[
-    Ex("B10.14", "📦", 2, 20, "Le pont pandas ↔ SQL : la même question des deux côtés, puis to_sql",
+    Ex("B10.14", "📦", 2, 15, "Le pont pandas ↔ SQL : la même question des deux côtés, puis to_sql",
        "répondre à la même question en SQL et en pandas, retrouver les mêmes nombres, et écrire un DataFrame dans la base.",
        "Ex B10.8 · 0A (pandas) · fiche §210.5", tracks="C",
        body=r"""**Le contrat** :
@@ -288,7 +288,7 @@ Dans tes notes : pourquoi `ROW_NUMBER` plutôt que `RANK` pour un top 2 strict, 
     Ex("B10.20", "🛠️", 2, 20, "Versionner et tester une requête : un fichier .sql, une base minuscule, pytest",
        "ranger une requête dans un fichier et la protéger par des tests sur une base de quelques lignes.",
        "Ex B10.8 · B7 (tests pytest, si tu l'as fait) · fiche §210.7 (« Tester une requête »)", tracks="C",
-       body=r"""En équipe, une requête qui fabrique des données d'entraînement est du **code** : elle vit dans un fichier `.sql` versionné, et des tests la protègent. La cellule donnée prépare un petit projet dans un dossier temporaire : `queries/active_customers.sql` contiendra ta requête, et `tests/conftest.py` fournit deux fixtures pytest : `tiny_shop`, une boutique **vide** (les quatre tables, aucune ligne), et `active_customers(conn, as_of)`, qui exécute la requête du fichier avec `:as_of` et `:start` (90 jours avant) et rend la liste des identifiants.
+       body=r"""En équipe, une requête qui fabrique des données d'entraînement est du **code** : elle vit dans un fichier `.sql` versionné, et des tests la protègent. La cellule donnée prépare un petit projet dans un dossier temporaire : `queries/active_customers.sql` contiendra ta requête, et `tests/conftest.py` fournit deux fixtures pytest : `tiny_shop`, une boutique **vide** (les quatre tables, aucune ligne), et `active_customers(conn, as_of)`, qui exécute la requête du fichier avec `:as_of` et `:start` (90 jours avant) et rend la liste des identifiants. Le schéma est celui de la boutique : un `INSERT` dans `orders` doit remplir `customer_id, product_id, ordered_at, quantity, unit_price, status` (colonnes `NOT NULL`), un `INSERT` dans `customers` au moins `signup_date` et `channel`.
 
 **Le contrat** :
 - `ACTIVE_SQL_20` : les clients qui ont au moins une commande **payée** dans `[:start, :as_of)`, une seule fois chacun, par `customer_id` croissant (une colonne, `customer_id`) ;

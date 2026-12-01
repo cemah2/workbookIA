@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook : cette fiche est le cours ; sections 210.1 à 210.7, 210 = bonus B10) |
-| **Temps total estimé** | ≈ 8,5 h : la fiche ≈ 45 min (ses ✋ et ses mini-exemples compris), exercices ≈ 7,2 h, 16 flashcards ≈ 0,5 h ; parcours rapide ≈ 5,3 h |
+| **Temps total estimé** | ≈ 8,4 h : la fiche ≈ 50 min (ses ✋ et ses mini-exemples compris), exercices ≈ 7,2 h, 16 flashcards ≈ 0,5 h ; parcours rapide ≈ 5,3 h |
 | **Prérequis** | 0A (pandas : `groupby`, `merge`, valeurs manquantes) · ch. 3 (AUC) · ch. 12 (fuite par le prétraitement) · ch. 15 (`Pipeline`, régression logistique) · ch. 29 (fuite par le temps, audit d'un dataset) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `sqltools.py` : `query_df` (une requête de lecture en DataFrame), `table_profile` (le profil d'une table), `point_in_time_features` (les features d'un client à une date) |
@@ -377,7 +377,7 @@ La seconde compte les commandes **postérieures** à $t$, c'est-à-dire exacteme
 
 ![Trois clients, leurs commandes sur une année ; une date de référence glisse de mois en mois, avec la fenêtre des features (bleue) avant elle et celle du label (verte) après ; à droite, pour chaque client, le compte « à la date » et le compte « sans date », plus grand dès qu'une commande est dans le futur](figures/anim_jointure_avenir.gif)
 
-*Regarde les points orange, l'avenir de la date de référence : le compte « sans date » les ajoute, et l'écart avec le compte honnête est exactement ce que le label va découvrir. — [version fixe](figures/anim_jointure_avenir.png) · [pas à pas](figures/anim_jointure_avenir_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
+*Regarde les points orange, l'avenir de la date de référence : le compte « sans date » les ajoute, et l'écart avec le compte honnête dit presque ce que le label va découvrir (il compte aussi les commandes d'après l'horizon). — [version fixe](figures/anim_jointure_avenir.png) · [pas à pas](figures/anim_jointure_avenir_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
 > ✋ **Arrête-toi — le compte qui fuit** — Pour un client qui recommandera dans le mois qui suit la date de référence, le compte « sans date » est-il plus petit, égal ou plus grand que le compte honnête ? Et pour un client qui part ?
 > Écris ta réponse avant de lire la suite.

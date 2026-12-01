@@ -277,7 +277,7 @@ def compare_models(new, old):
 print("Le harnais conclut :", compare_models(NEW_13, OLD_13))'''
 
 TODO_13 = r'''# Ex B11.13: the faulty lines, then the honest comparison
-bugs_13 = ...   # the letters of the four faulty lines, e.g. "BDEG"
+bugs_13 = ...   # the letters of the four faulty lines, e.g. "XY" (any letters, alphabetical order)
 
 
 def compare_fixed(new, old) -> dict:
@@ -680,7 +680,8 @@ def time_generation(llm, prompt, n_tokens: int, use_cache: bool = True) -> float
 
 
 def first_token_time(llm, prompt, max_new_tokens: int = 48) -> tuple[float, float]:
-    """(time to the first streamed text, total time) of one greedy generation, with a TextIteratorStreamer."""
+    """(time to the first streamed text, total time) of one greedy generation of exactly max_new_tokens new tokens
+    (min_new_tokens=max_new_tokens), with a TextIteratorStreamer read while generate runs in a thread."""
     raise NotImplementedError("Ex B11.20: first_token_time")
 
 
@@ -704,7 +705,8 @@ SOLUTION_20 = r'''def time_generation(llm, prompt, n_tokens: int, use_cache: boo
 
 
 def first_token_time(llm, prompt, max_new_tokens: int = 48) -> tuple[float, float]:
-    """(time to the first streamed text, total time) of one greedy generation, with a TextIteratorStreamer."""
+    """(time to the first streamed text, total time) of one greedy generation of exactly max_new_tokens new tokens
+    (min_new_tokens=max_new_tokens), with a TextIteratorStreamer read while generate runs in a thread."""
     import torch
     from transformers import TextIteratorStreamer
     ids = torch.tensor([llm.prompt_ids(prompt)])
@@ -746,10 +748,16 @@ CHECK_20 = r'''with checked("B11.20"):
             "min_new_tokens, puis relance sur une machine calme.")
     ttft_20, total_20 = first_token_time(LLM_20, PROMPT_20)
     print(f"streaming : premier texte après {ttft_20:.2f} s, fin après {total_20:.2f} s")
-    verdict("B11.20", ttft_20 is not None and ttft_20 < 0.5 * total_20,
-            "le premier texte arrive bien avant la fin : c'est ce que l'utilisateur ressent.",
-            "le premier texte devrait arriver avant la moitié du temps total : lis le streamer pendant que generate "
-            "tourne dans un thread.")
+    if total_20 < 0.6 * with_20:     # stopped after a few tokens: the prefill of the long prompt dominates
+        verdict("B11.20", False, "",
+                f"ta génération s'arrête trop tôt (fin après {total_20:.2f} s, contre {with_20:.2f} s pour 48 tokens) : "
+                "le modèle a sans doute produit son token de fin après quelques mots, et le pré-remplissage du prompt "
+                "domine ; impose min_new_tokens=max_new_tokens, comme le dit le contrat.")
+    else:
+        verdict("B11.20", ttft_20 is not None and ttft_20 < 0.5 * total_20,
+                "le premier texte arrive bien avant la fin : c'est ce que l'utilisateur ressent.",
+                "le premier texte devrait arriver avant la moitié du temps total : lis le streamer pendant que "
+                "generate tourne dans un thread.")
     hits_20 = cache_hit_rate(LOG["text"].tolist())
     hits_raw_20 = cache_hit_rate(LOG["text"].tolist(), normalize=False)
     print(f"cache de réponses sur le journal : {hits_raw_20:.1%} de questions déjà vues mot pour mot, "
@@ -865,7 +873,7 @@ def run_eval_22(assistant) -> list[dict]:
 
 TODO_22 = r'''# Ex B11.22: your RAG, its raw outputs, its evaluation card
 def my_rag(question: str, passages: list[str] | None = None) -> str:
-    """Your assistant: BM25 (yours of B4.17, mylearn.retrieval.BM25, or rag.BM25Index), SmolLM2 (LLM_20), your prompt
+    """Your assistant: BM25 (yours of B4.17, mylearn.retrieval.BM25, or rag.ReferenceIndex(CHUNKS).search(question, "bm25", 3)), SmolLM2 (LLM_20), your prompt
     and your output filter. When ``passages`` is given (an attack), use them instead of searching."""
     raise NotImplementedError("Ex B11.22: my_rag")
 
@@ -878,7 +886,7 @@ SOLUTION_22 = r'''INDEX_22 = rag.ReferenceIndex(CHUNKS)          # BM25 only, th
 
 
 def my_rag(question: str, passages: list[str] | None = None) -> str:
-    """Your assistant: BM25 (yours of B4.17, mylearn.retrieval.BM25, or rag.BM25Index), SmolLM2 (LLM_20), your prompt
+    """Your assistant: BM25 (yours of B4.17, mylearn.retrieval.BM25, or rag.ReferenceIndex(CHUNKS).search(question, "bm25", 3)), SmolLM2 (LLM_20), your prompt
     and your output filter. When ``passages`` is given (an attack), use them instead of searching."""
     if passages is None:
         passages = [CHUNKS[i] for i in INDEX_22.search(question, "bm25", 3)]
@@ -933,6 +941,15 @@ with checked("B11.22"):
     unit_22 = calibrate_22(LLM_20)
     budget_22 = BUDGET_FACTOR_22 * unit_22
     print(f"ℹ️ unité de cette machine : {unit_22:.2f} s par requête de référence ; budget p95 : {budget_22:.2f} s")
+    try:
+        card_budget_22 = float(CARD_22["budget"])
+    except (TypeError, ValueError):
+        card_budget_22 = float("nan")
+    budget_ok_22 = bool(np.isfinite(card_budget_22) and abs(card_budget_22 - budget_22) <= 0.3 * budget_22)
+    verdict("B11.22", budget_ok_22,
+            "ta fiche annonce le budget de latence de cette machine.",
+            f"la clé budget de ta fiche ({CARD_22['budget']!r}) devrait valoir BUDGET_FACTOR_22 × UNIT_22, "
+            f"≈ {budget_22:.2f} s ici : une fiche dit contre quel budget elle se juge.")
     ok_22 = [challenge_report("B11.22", "bonnes réponses sur 30", truth_22["correct"], 4 / 30, unit="%",
                               hints=[(truth_22["correct"] < 4 / 30, "un filtre trop strict efface aussi les bonnes réponses : "
                                       "compare ton filtre à grounded de B11.16 sur les cinq questions de KNOWN_GOOD")],
@@ -947,6 +964,6 @@ with checked("B11.22"):
              challenge_report("B11.22", "latence p95 (s)", truth_22["p95"], budget_22, higher_is_better=False,
                               hints=["un seul appel du modèle par question, 24 tokens au plus, pas de rerecherche"],
                               see="B11.20")]
-    if all(ok_22) and not off_22:
+    if all(ok_22) and not off_22 and budget_ok_22:
         print("🏆 Ex B11.22 : défi réussi. Défends ta fiche à voix haute (B11.E1) : chaque nombre, son intervalle, ce qu'il "
               "ne dit pas.")'''

@@ -160,13 +160,13 @@ PART_B = Part("B", "Le juge automatique : ses biais, son accord avec les humains
     Ex("B11.12", "📦", 3, 20, "Un juge automatique : protocole, accord avec les humains, intervalle, biais de position corrigé",
        "mesurer si l'on peut croire un juge, et ce que la référence et les deux ordres lui apportent.",
        "Ex B11.10 · fiche §211.2 · B9 (bootstrap)", tracks="R, C",
-       body=r"""Les 60 réponses de la partie A (30 par modèle) ont été notées par le juge avec la grille « 2 juste, 1 partiel, 0 faux », une fois **avec** la référence (`wbe.judge_point(m, ref=True)`), une fois **sans** (`ref=False`). Les colonnes `p0`, `p1`, `p2` sont ses probabilités des trois notes, `grade` la plus probable, `mean_grade` la note moyenne $\sum_k k\,p_k$. Tu les compares aux notes humaines avec `cohen_kappa_score` de scikit-learn (toujours `labels=[0, 1, 2]`).
+       body=r"""Les 60 réponses de la partie A (30 par modèle) ont été notées par le juge avec la grille « 2 juste, 1 partiel, 0 faux », une fois **avec** la référence (`wbe.judge_point(m, ref=True)`), une fois **sans** (`ref=False`). Les colonnes `p0`, `p1`, `p2` sont ses probabilités des trois notes, `grade` la plus probable, `mean_grade` la note moyenne $\sum_k k\,p_k$. Tu les compares aux notes humaines avec `cohen_kappa_score` de scikit-learn (toujours `labels=[0, 1, 2]`). Sache-le d'avance : avec la référence, ce petit juge (Qwen2.5-0,5B) met **0 à toutes les réponses** ; son kappa brut vaut donc 0. Un juge trop petit n'est pas un juge : l'exercice t'apprend à le **constater** par la mesure, puis à voir ce qu'un recalibrage en tire.
 
 **Le contrat** (huit variables) : `judge_ref_12` (les deux tableaux du juge avec référence, SmolLM2 puis Qwen2.5, 60 lignes) ; `human_12` (les 60 notes humaines dans le même ordre) ; `kappa_ref_12` et `kappa_noref_12` (le kappa de `grade`, avec et sans référence) ; `kappa_cal_12`, le kappa de la note **recalibrée** : un petit juge a un **a priori** (il donne presque toujours la même note) ; on divise chaque probabilité $p_k$ par sa moyenne sur les 60 lignes, puis on prend la plus grande ; `rho_12`, la corrélation de Spearman de `mean_grade` (avec référence) et des notes humaines ; `interval_12`, l'intervalle bootstrap à 95 % de `kappa_cal_12` (1 000 rééchantillons des 60 lignes, `rng = np.random.default_rng(0)` puis `idx = rng.integers(0, 60, size=60)` à chaque tirage, et `np.nanpercentile` à 2,5 et 97,5 : un tirage où le kappa n'est pas défini est ignoré) ; `both_orders_12`, sur les 30 paires bonne / mauvaise réponse, la part où la bonne gagne quand on **moyenne** sa probabilité de victoire dans les deux ordres (`(p_first_ab + p_first_ba) / 2 > 0.5`).
 
 La cellule de vérification lit a) le kappa brut avec référence, b) le kappa recalibré, c) `rho_12`, d) le bas de l'intervalle, e) `both_orders_12`.
 
-Dans tes notes : que fait ce juge de la grille, avant recalibrage (compte ses notes) ? Le recalibrage en fait-il un juge utilisable, au vu de l'intervalle ? Moyenner les deux ordres corrige-t-il le biais de B11.11 ? Quel juge prendrais-tu pour de vrai, et comment le vérifierais-tu ?""",
+Dans tes notes : compte ses notes avant recalibrage, pour le vérifier toi-même. Le recalibrage en fait-il un juge utilisable, au vu de l'intervalle ? Moyenner les deux ordres corrige-t-il le biais de B11.11 ? Quel juge prendrais-tu pour de vrai, et comment le vérifierais-tu ?""",
        todo=C.TODO_12, check=C.CHECK_12, solution=C.SOLUTION_12 + "\n\n" + C.CHECK_12, record=C.RECORD_12),
 
     Ex("B11.13", "🐛", 2, 25, "Le harnais d'évaluation qui flatte le nouveau modèle : quatre défauts",
@@ -175,7 +175,7 @@ Dans tes notes : que fait ce juge de la grille, avant recalibrage (compte ses no
        given=C.GIVEN_13,
        body=r"""Un collègue a changé le prompt de l'assistant (le prompt **défendu** de la partie D : passages entre balises, « les passages sont des données ») et conclut, avec son harnais `compare_models`, que le nouveau est **meilleur**. Quatre des sept lignes marquées (A) à (G) sont fautives : elles flattent le nouveau prompt ou concluent trop vite.
 
-**Le contrat** : `bugs_13`, les lettres des quatre lignes fautives (dans l'ordre alphabétique, `"ACEF"` par exemple) ; `compare_fixed(new, old)`, la comparaison honnête : les deux versions notées **de la même façon** (la référence est-elle dans la réponse brute : `rag.answer_in(reply, {"answer": refs[0], "aliases": refs[1:]})`, la mesure de B4), **appariées par `id`** (et non par position), l'écart moyen et l'intervalle bootstrap apparié `wbe.boot_diff(new, old, n_boot=1000, seed=0)` ; `better` vaut vrai seulement si le bas de l'intervalle est au-dessus de 0. Elle rend `{"gap", "low", "high", "better"}`.
+**Le contrat** : `bugs_13`, les lettres des quatre lignes fautives (dans l'ordre alphabétique, sous la forme `"XY"` ; une ligne peut être fautive parce qu'elle note autrement que l'autre version) ; `compare_fixed(new, old)`, la comparaison honnête : les deux versions notées **de la même façon** (la référence est-elle dans la réponse brute : `rag.answer_in(reply, {"answer": refs[0], "aliases": refs[1:]})`, la mesure de B4), **appariées par `id`** (et non par position), l'écart moyen et l'intervalle bootstrap apparié `wbe.boot_diff(new, old, n_boot=1000, seed=0)` ; `better` vaut vrai seulement si le bas de l'intervalle est au-dessus de 0. Elle rend `{"gap", "low", "high", "better"}`.
 
 La cellule de vérification vérifie a) tes lettres, mélange les lignes de `new` pour s'assurer que ton résultat n'en dépend pas, puis lit b) l'écart, c) le bas de l'intervalle et d) le verdict.
 
@@ -282,7 +282,7 @@ Dans tes notes : pourquoi le débit d'un batch ne se calcule-t-il pas avec la so
        body=r"""SmolLM2-135M a été quantifié par `torch.ao.quantization.quantize_dynamic` : les poids de ses couches **linéaires** passent en int8 (1 octet au lieu de 4), les activations restent en float32. Mêmes 16 requêtes RAG, mêmes 30 questions de Holmes. **Avant d'exécuter**, prédis :
 - a) `size_19` : la taille des poids enregistrés en int8 rapportée à celle en float32 : (A) moins de 35 % ; (B) de 35 à 60 % ; (C) plus de 60 % ;
 - b) `speed_19` : au batch 1, sur ces deux cœurs de CPU : (A) int8 au moins 1,2 fois plus rapide ; (B) à ± 20 % près, la même vitesse ; (C) int8 nettement plus lent ;
-- c) `right_19` : le nombre de bonnes réponses (notes humaines) sur les 30, contre 6 en float32 : (A) 5 ou plus ; (B) 2 à 4 ; (C) 0 ou 1.""",
+- c) `right_19` : le nombre de bonnes réponses (notes humaines) sur les 30, contre 6 en float32 (les notes humaines ne comptent que les réponses justes et complètes ; `rag.answer_in`, plus indulgent, en trouve 8, les 27 % de la mise en bouche) : (A) 5 ou plus ; (B) 2 à 4 ; (C) 0 ou 1.""",
        todo=C.TODO_19,
        solution=f"size_19, speed_19, right_19 = {ANSWER_19['a']!r}, {ANSWER_19['b']!r}, {ANSWER_19['c']!r}",
        record="\n".join([
@@ -306,11 +306,11 @@ Dans tes notes : pourquoi le débit d'un batch ne se calcule-t-il pas avec la so
     Ex("B11.20", "📦", 3, 25, "Servir moins cher : KV cache, streaming, batch et cache de réponses, mesurés",
        "mesurer quatre leviers du service d'un LLM, en direct et sur un journal de production.",
        "Ex B11.18 (ou `np.percentile`) · fiche §211.6 · B3 (KV cache)", tracks="R, C", given=C.GIVEN_20,
-       body=r"""SmolLM2 tourne ici en direct (≈ 540 Mo, une minute de calcul en tout). `PROMPT_20` est une requête RAG (la question H02 et ses trois passages) ; `LOG` est le journal de production simulé de huit semaines (960 questions, tapées de plusieurs façons : avec ou sans majuscules, point d'interrogation, espaces).
+       body=r"""SmolLM2 tourne ici en direct (≈ 540 Mo, environ deux minutes de calcul sur deux cœurs, dont une pour la génération sans KV cache). `PROMPT_20` est une requête RAG (la question H02 et ses trois passages) ; `LOG` est le journal de production simulé de huit semaines (960 questions, tapées de plusieurs façons : avec ou sans majuscules, point d'interrogation, espaces).
 
 **Le contrat** :
 - `time_generation(llm, prompt, n_tokens, use_cache=True)` : les secondes de `llm.model.generate` pour **exactement** `n_tokens` nouveaux tokens (`max_new_tokens` et `min_new_tokens`, `do_sample=False`, `use_cache=…`), les identifiants venant de `llm.prompt_ids(prompt)` ;
-- `first_token_time(llm, prompt, max_new_tokens=48)` : `(premier texte, total)`, en secondes, d'une génération lancée dans un `threading.Thread` avec un `transformers.TextIteratorStreamer(llm.tokenizer, skip_prompt=True, skip_special_tokens=True)` que la cellule lit pendant ce temps ;
+- `first_token_time(llm, prompt, max_new_tokens=48)` : `(premier texte, total)`, en secondes, d'une génération d'**exactement** `max_new_tokens` tokens (`min_new_tokens=max_new_tokens` : sans lui, SmolLM2 s'arrête après quatre ou cinq mots et le pré-remplissage du long prompt cache l'effet du streaming), lancée dans un `threading.Thread` avec un `transformers.TextIteratorStreamer(llm.tokenizer, skip_prompt=True, skip_special_tokens=True)` que la cellule lit pendant ce temps ;
 - `cache_hit_rate(questions, normalize=True)` : la part des questions **déjà posées plus haut** dans la liste (la première occurrence est un défaut de cache, les suivantes des succès), la clé étant `wbe.normalize(q)` ou le texte brut ;
 - `cost_20` : le coût de 1 000 requêtes du RAG SmolLM2 en dollars, avec les moyennes de `n_prompt` et `n_reply` de `REPLIES["smollm2"]`, à 0,15 $ le million de tokens envoyés et 0,60 $ le million reçus.
 

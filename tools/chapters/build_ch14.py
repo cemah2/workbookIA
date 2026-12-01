@@ -2394,8 +2394,8 @@ def codes():
                              remainder="passthrough")
 
 
-print(len(X_DEL_TRAIN), "training deliveries,", len(X_DEL_VAL), "validation deliveries ·",
-      f"{Y_DEL_TRAIN.mean():.1%} late ·", DELIVERIES["city"].nunique(), "cities")
+print(len(X_DEL_TRAIN), "livraisons d'entraînement,", len(X_DEL_VAL), "de validation ·",
+      f"{Y_DEL_TRAIN.mean():.1%} en retard ·", DELIVERIES["city"].nunique(), "villes")
 print(DELIVERIES.head(3).to_string())'''
 
 # ---- 14.29 -----------------------------------------------------------------
@@ -2424,13 +2424,13 @@ with wb.attempt("14.29"):
     train_29 = np.sqrt(-2 * np.asarray(hgb_29.train_score_))          # the half squared error, back to an RMSE
     validation_29 = np.sqrt(-2 * np.asarray(hgb_29.validation_score_))
     top_29 = int(np.argmax(hgb_29.validation_score_))
-    print(f"built: {hgb_29.n_iter_} trees · best validation score after {top_29} trees · kept by predict: "
-          f"{hgb_29.n_iter_} trees ({hgb_29.n_iter_ - top_29} after the best)")
+    print(f"construits : {hgb_29.n_iter_} arbres · meilleur score de validation après {top_29} arbres · gardés par "
+          f"predict : {hgb_29.n_iter_} arbres ({hgb_29.n_iter_ - top_29} après le meilleur)")
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(train_29, label="training (RMSE)")
-    ax.plot(validation_29, label="internal validation (RMSE)")
-    ax.axvline(top_29, color="gray", ls="--", lw=1, label="best validation score")
-    ax.set_xlabel("number of trees")
+    ax.plot(train_29, label="entraînement (RMSE)")
+    ax.plot(validation_29, label="validation interne (RMSE)")
+    ax.axvline(top_29, color="gray", ls="--", lw=1, label="meilleur score de validation")
+    ax.set_xlabel("nombre d'arbres")
     ax.set_ylim(0.2, 1.2)
     ax.legend()
     plt.show()'''
@@ -2448,9 +2448,9 @@ for depth_30 in (None, 2):                          # None: the default trees (3
         booster_30 = model_30[-1] if hasattr(model_30, "steps") else model_30
         results_30[(name_30, depth_30)] = (log_loss(Y_DEL_VAL, model_30.predict_proba(X_DEL_VAL)[:, 1]), seconds_30,
                                            booster_30.n_features_in_, booster_30.n_iter_)
-print("encoding       · max_depth · validation log-loss · fit (s) · columns · trees")
+print("encodage       · max_depth · log-loss de validation · ajustement (s) · colonnes · arbres")
 for (name_30, depth_30), (loss_30, seconds_30, columns_30, trees_30) in results_30.items():
-    print(f"{name_30:14s} · {str(depth_30):9s} · {loss_30:19.4f} · {seconds_30:7.2f} · {columns_30:7d} · {trees_30:5d}")
+    print(f"{name_30:14s} · {str(depth_30):9s} · {loss_30:22.4f} · {seconds_30:15.2f} · {columns_30:8d} · {trees_30:6d}")
 wb.check("14.30a", gap_default_30)
 wb.check("14.30b", codes_30)
 wb.check("14.30c", shallow_30)'''
@@ -2480,12 +2480,12 @@ wb.record("14.30c", choice_c_30,
 GIVEN_31 = r'''if "lightgbm" in globals():                       # imported by the cell of part D
     LGBM_E = lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=15, random_state=0, n_jobs=1,
                                      verbose=-1).fit(X_DEL_TRAIN, Y_DEL_TRAIN)   # "category" columns: read as categorical
-    print("LightGBM, validation log-loss:", round(log_loss(Y_DEL_VAL, LGBM_E.predict_proba(X_DEL_VAL)[:, 1]), 4))
+    print("LightGBM, log-loss de validation :", round(log_loss(Y_DEL_VAL, LGBM_E.predict_proba(X_DEL_VAL)[:, 1]), 4))
 else:
     LGBM_E = None
 X_DEL_TRAIN_OH = pd.get_dummies(X_DEL_TRAIN, columns=CATEGORICAL, dtype=float)   # the same table, one-hot encoded:
 X_DEL_VAL_OH = pd.get_dummies(X_DEL_VAL, columns=CATEGORICAL, dtype=float)       # "city_V000"... "weather_orage"
-print(X_DEL_TRAIN_OH.shape[1], "columns once one-hot encoded")'''
+print(X_DEL_TRAIN_OH.shape[1], "colonnes après le one-hot")'''
 
 TODO_31 = r'''split_31 = ...       # pandas Series: LGBM_E.feature_importances_ (LightGBM's default: the number of splits of each feature),
                      #   indexed by X_DEL_TRAIN.columns, sorted in decreasing order
@@ -2527,7 +2527,7 @@ with wb.attempt("14.31"):
     if not filled(split_31, gain_31, perm_31):
         raise NotImplementedError("split_31, gain_31, perm_31")
     fig, axes = plt.subplots(1, 3, figsize=(15, 3.8))
-    for ax, (title, values) in zip(axes, [("splits (LightGBM's default)", split_31), ("share of the gain", gain_31),
+    for ax, (title, values) in zip(axes, [("splits (le défaut de LightGBM)", split_31), ("part du gain", gain_31),
                                           ("permutation (validation, log-loss)", perm_31)]):
         pd.Series(values).sort_values().plot.barh(ax=ax, title=title)
     plt.tight_layout()
@@ -2580,16 +2580,16 @@ with wb.attempt("14.32"):
     if not filled(shap_32, row_32, pdp_32):
         raise NotImplementedError("shap_32, row_32, pdp_32")
     values_32 = np.asarray(shap_32)
-    print("the delivery explained:", ROWS_32.iloc[int(row_32)].to_dict())
+    print("la livraison expliquée :", ROWS_32.iloc[int(row_32)].to_dict())
     fig, axes = plt.subplots(1, 3, figsize=(16, 3.8))
     pd.Series(values_32[int(row_32)], index=ROWS_32.columns).sort_values().plot.barh(ax=axes[0],
-                                                                                     title="its SHAP values (log-odds)")
+                                                                                     title="ses valeurs SHAP (log-odds)")
     pd.Series(np.abs(values_32).mean(axis=0), index=ROWS_32.columns).sort_values().plot.barh(ax=axes[1],
-                                                                                             title="mean |SHAP|, 1,000 deliveries")
+                                                                                             title="|SHAP| moyen, 1 000 livraisons")
     axes[2].plot(KM_32, np.asarray(pdp_32, dtype=float), marker="o", ms=3)
-    axes[2].set_xlabel("distance_km set to")
-    axes[2].set_ylabel("mean predicted probability")
-    axes[2].set_title("partial dependence of distance_km")
+    axes[2].set_xlabel("distance_km fixée à")
+    axes[2].set_ylabel("probabilité prédite moyenne")
+    axes[2].set_title("dépendance partielle de distance_km")
     plt.tight_layout()
     plt.show()'''
 
@@ -2680,11 +2680,11 @@ with checked("14.33"):
                            "cpu": cpu_33, "wall": wall_33, "control": float(control_33)}
     if globals().get("REVEALED_33") is not None:
         r_33 = REVEALED_33
-        print(f"log-loss on 50,000 new deliveries: yours {r_33['loss']:.4f} · the forest {r_33['forest']:.4f} · the "
-              f"oracle (true probabilities) {r_33['oracle']:.4f}")
-        print(f"yours minus the forest: {r_33['loss'] - r_33['forest']:+.4f}, 95 % paired bootstrap interval "
-              f"[{r_33['low']:+.4f} ; {r_33['high']:+.4f}] · tune_and_fit_33: {r_33['cpu']:.1f} s of CPU, "
-              f"{r_33['wall']:.1f} s of clock")
+        print(f"log-loss sur 50 000 livraisons neuves : la tienne {fr(r_33['loss'], 4)} · la forêt "
+              f"{fr(r_33['forest'], 4)} · l'oracle (vraies probabilités) {fr(r_33['oracle'], 4)}")
+        print(f"la tienne moins la forêt : {r_33['loss'] - r_33['forest']:+.4f}, intervalle bootstrap apparié à 95 % "
+              f"[{r_33['low']:+.4f} ; {r_33['high']:+.4f}] · tune_and_fit_33 : {fr(r_33['cpu'], 1)} s de CPU, "
+              f"{fr(r_33['wall'], 1)} s d'horloge")
         if r_33["control"] < 0.54:
             print(f"⚠️ Ex 14.33 : le défi n'est pas validé : entraînée sur des retards mélangés au hasard, ta méthode fait "
                   f"encore {fr(r_33['control'], 4)} (une méthode honnête ne descend pas sous 0,55 environ) : voit-elle "
@@ -2715,7 +2715,7 @@ with checked("14.33"):
 TODO_34 = r'''hgb_34 = ...         # HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, max_depth=2, early_stopping=False,
                      #   random_state=0), fitted on X_DEL_TRAIN, Y_DEL_TRAIN (native categorical features)
 lgbm_34 = ...        # lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, num_leaves=4,
-                     #   random_state=0, verbose=-1), fitted on X_DEL_TRAIN, Y_DEL_TRAIN
+                     #   random_state=0, n_jobs=1, verbose=-1), fitted on X_DEL_TRAIN, Y_DEL_TRAIN
 xgb_34 = ...         # xgboost.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, tree_method="hist",
                      #   enable_categorical=True, random_state=0), fitted on X_DEL_TRAIN, Y_DEL_TRAIN
 hgb_loss_34 = ...    # a) the validation log-loss (X_DEL_VAL, Y_DEL_VAL) of hgb_34
@@ -2727,7 +2727,7 @@ SOLUTION_34 = r'''seconds_34 = {}
 models_34 = {"hgb": HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, max_depth=2, early_stopping=False,
                                                    random_state=0),
              "lgbm": lightgbm.LGBMClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, num_leaves=4,
-                                             random_state=0, verbose=-1),
+                                             random_state=0, n_jobs=1, verbose=-1),
              "xgb": xgboost.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=2, tree_method="hist",
                                           enable_categorical=True, random_state=0)}
 for name, model in models_34.items():
@@ -2744,7 +2744,7 @@ CHECK_34 = r'''wb.check("14.34a", hgb_loss_34)
 wb.check("14.34b", lgbm_loss_34)
 wb.check("14.34c", xgb_loss_34)
 if filled(seconds_34):
-    print("fit times (s):", {name: round(float(seconds), 2) for name, seconds in dict(seconds_34).items()})'''
+    print("durées d'ajustement (s) :", {name: round(float(seconds), 2) for name, seconds in dict(seconds_34).items()})'''
 
 PART_E = Part("E", "Le boosting tel qu'on l'utilise",
               "Ce qu'on fait vraiment d'un gradient boosting au travail : laisser HistGradientBoosting s'arrêter "
@@ -2925,7 +2925,7 @@ wb.record("14.32d", jump_32, choices=[int(k) for k in KM_32[:-1]],
        tracks="C",
        body=r"""**Objectif** : une log-loss d'au plus **0,459** sur **50 000 livraisons neuves**, tirées par la vérification (la même loi, d'autres colis). Écris `tune_and_fit_33(X, y)`, qui reçoit la table d'entraînement (un `DataFrame` comme `X_DEL_TRAIN`) et ses labels, **choisit ses réglages à partir de ces seules données** (une validation que tu tires de `X`, une petite recherche, l'early stopping…) et rend le classifieur entraîné (avec `predict_proba`). Trois conditions de plus :
 - **le budget** : tout l'appel, recherche et entraînement final compris, prend au plus **60 s de CPU** (`time.process_time()`, tous les fils du processus) et 60 s d'horloge ; une recherche en processus parallèles (`n_jobs=-1` d'un `GridSearchCV`) n'est pas comptée en CPU : l'horloge la rattrape ;
-- **battre la forêt** : la forêt aléatoire aux réglages de 14.15 (100 arbres, `random_state=0`, `n_jobs=-1`), sur les catégorielles en one-hot, apprise sur les mêmes 20 000 livraisons ; la vérification calcule l'écart de log-loss livraison par livraison et son **intervalle bootstrap apparié à 95 %** (le bonus B9 l'explique) : il doit rester tout entier sous 0 ;
+- **battre la forêt** : la forêt aléatoire aux réglages de 14.15 (100 arbres, `random_state=0`, `n_jobs=-1`), sur les catégorielles en one-hot, apprise sur les mêmes 20 000 livraisons ; la vérification calcule l'écart de log-loss livraison par livraison et son **intervalle bootstrap apparié à 95 %** (le bonus B9 l'explique) : il doit rester tout entier sous 0 (la forêt, 0,506, est battue même par un boosting aux réglages par défaut, 0,461 : c'est la garantie que l'écart est réel, la difficulté est dans l'objectif) ;
 - **l'honnêteté** : la vérification relance ta fonction sur des retards mélangés au hasard ; une méthode honnête n'y apprend rien (log-loss vers 0,556).
 
 Pour te situer : HistGradientBoostingClassifier avec ses réglages par défaut fait 0,4609 ; la forêt, environ 0,506 ; l'**oracle**, qui connaît la vraie probabilité de retard de chaque colis, 0,4497 : aucun modèle ne fait mieux, sauf par chance. Palier 🌟 : 0,458 au plus. Le résultat est révélé **une fois par session** (relancer la cellule redonne le même ; redémarre le noyau pour une nouvelle tentative). Ce défi se corrige avec `05_solutions.md`.
@@ -2948,7 +2948,7 @@ Dans tes notes : les candidats essayés et leur log-loss sur ta validation ; ce 
        body=r"""Les trois bibliothèques de 14.26 savent lire une colonne pandas de type `category` : HistGradientBoosting (`categorical_features="from_dtype"`, le défaut), LightGBM (`categorical_feature="auto"`, le défaut) et XGBoost (`enable_categorical=True`, le défaut depuis sa version 3.3 ; les versions plus anciennes exigeaient de l'écrire, et refusaient sinon les colonnes `category`). Entraîne les trois avec les mêmes réglages (300 arbres, learning rate 0,05, arbres de profondeur 2 : `max_depth=2`, et pour LightGBM aussi `num_leaves=4`), sans early stopping, sur les 20 000 livraisons d'entraînement, chronomètre chaque `fit`, puis calcule leurs log-loss de validation :
 a) `hgb_loss_34` (HistGradientBoosting) ; b) `lgbm_loss_34` (LightGBM) ; c) `xgb_loss_34` (XGBoost).
 
-Les log-loss de LightGBM et de XGBoost se vérifient à 2 décimales seulement : leur calcul peut changer à la marge d'une machine à l'autre.
+Les log-loss de LightGBM et de XGBoost se vérifient à 2 décimales seulement : leur calcul peut changer à la marge d'une machine à l'autre. LightGBM est lancé avec `n_jobs=1` : sur deux cœurs partagés (Colab aussi), ses fils par défaut se disputent le processeur, et il paraîtrait dix fois plus lent qu'il ne l'est.
 
 Dans tes notes : les trois sont-ils d'accord ? Que se passe-t-il avec `enable_categorical=False` (essaie) ? Le plus rapide ici l'est-il aussi sur 10 millions de lignes, d'après la fiche ?""",
        todo=TODO_34, check=CHECK_34, solution=SOLUTION_34 + as_printed(CHECK_34, "14.34"),

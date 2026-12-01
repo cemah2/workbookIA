@@ -929,7 +929,7 @@ def mutant_alpha_25(metric_fn, y_true, y_pred, n_boot=1000, seed=0, alpha=0.05):
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     rng = np.random.default_rng(seed)
     values = [metric_fn(y_true[i], y_pred[i]) for i in (rng.integers(0, len(y_true), len(y_true)) for _ in range(n_boot))]
-    low, high = np.percentile(values, [100 * alpha, 100 * (1 - alpha)])          # a 90 % interval
+    low, high = np.percentile(values, [10, 90])                                   # an 80 % interval
     return float(metric_fn(y_true, y_pred)), float(low), float(high)
 
 
@@ -972,7 +972,7 @@ CHECK_25 = r'''with checked("B9.25"):
     verdict("B9.25", good_25.ok, f"ton test passe sur un bootstrap correct ({seconds_25:.0f} s).",
             f"ton test échoue sur un bootstrap correct ({good_25.summary}) : la plage acceptée est trop étroite, ou le "
             "test ne simule pas ce qu'il croit.")
-    for mutant_25, what_25 in ((mutant_alpha_25, "un intervalle à 90 % au lieu de 95 %"),
+    for mutant_25, what_25 in ((mutant_alpha_25, "un intervalle à 80 % au lieu de 95 %"),
                                (mutant_without_replacement_25, "un tirage sans remise (largeur nulle)")):
         caught_25 = wb.run_pytest(test_coverage_25, subject=mutant_25, name="bootstrap_ci", quiet=True)
         verdict("B9.25", caught_25.failed > 0, f"ton test attrape le mutant : {what_25}.",

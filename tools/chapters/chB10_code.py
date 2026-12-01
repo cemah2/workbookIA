@@ -755,18 +755,27 @@ else:
     verdict("B10.20", failed_20 == 0 and passed_20 > 0, f"tes tests passent sur ta requête ({passed_20}).",
             f"{failed_20} test(s) en échec sur ta requête :\n{out_20[-800:]}")
     passed_r20, failed_r20, out_r20 = run_tests_20(REFERENCE_20, TESTS_20)
+    if "IntegrityError" in out_r20:
+        why_r20 = ("un INSERT de tes tests est refusé par le schéma (colonnes NOT NULL : customer_id, product_id, "
+                   "ordered_at, quantity, unit_price, status pour orders ; signup_date, channel pour customers)")
+    else:
+        why_r20 = "il exige plus que le contrat"
     verdict("B10.20", failed_r20 == 0 and passed_r20 > 0, "tes tests passent sur la requête de référence.",
-            f"un test échoue sur la requête de référence : il exige plus que le contrat\n{out_r20[-600:]}")
-    caught_20 = 0
-    for label_20, mutate_20 in MUTANTS_20.items():
-        mutant_20 = mutate_20(REFERENCE_20)
-        assert mutant_20 != REFERENCE_20, label_20
-        _, failed_m20, _ = run_tests_20(mutant_20, TESTS_20)
-        caught_20 += failed_m20 > 0
-        print(f"   {'✅' if failed_m20 else '❌'} version fautive « {label_20} » : "
-              f"{'attrapée' if failed_m20 else 'aucun test ne la voit'}")
-    verdict("B10.20", caught_20 == len(MUTANTS_20), f"tes tests attrapent les {caught_20} versions fautives.",
-            f"tes tests attrapent {caught_20} versions fautives sur {len(MUTANTS_20)} : ajoute le cas qui manque.")'''
+            f"un test échoue sur la requête de référence : {why_r20}\n{out_r20[-600:]}")
+    if not (failed_r20 == 0 and passed_r20 > 0):
+        said("B10.20", "pending", "⏳ Ex B10.20 : les versions fautives attendent des tests qui passent sur la "
+                                  "requête de référence.")
+    else:
+        caught_20 = 0
+        for label_20, mutate_20 in MUTANTS_20.items():
+            mutant_20 = mutate_20(REFERENCE_20)
+            assert mutant_20 != REFERENCE_20, label_20
+            _, failed_m20, _ = run_tests_20(mutant_20, TESTS_20)
+            caught_20 += failed_m20 > 0
+            print(f"   {'✅' if failed_m20 else '❌'} version fautive « {label_20} » : "
+                  f"{'attrapée' if failed_m20 else 'aucun test ne la voit'}")
+        verdict("B10.20", caught_20 == len(MUTANTS_20), f"tes tests attrapent les {caught_20} versions fautives.",
+                f"tes tests attrapent {caught_20} versions fautives sur {len(MUTANTS_20)} : ajoute le cas qui manque.")'''
 
 SOLUTION_20 = r'''ACTIVE_SQL_20 = """SELECT DISTINCT customer_id
 FROM orders
@@ -884,8 +893,10 @@ with checked("B10.21"):
         auc_train_21 = roc_auc_score(train_21["churned"], model_21.predict_proba(train_21[FEATURES_21])[:, 1])
         auc_test_21 = roc_auc_score(test_21["churned"], model_21.predict_proba(test_21[FEATURES_21])[:, 1])
         challenge_report("B10.21", "AUC de test (février à avril 2026)", auc_test_21, TARGET_21, digits=3,
-                         train=auc_train_21, val=auc_test_21,
-                         hints=[(lambda: len(FEATURES_21) <= 5, "cinq features ne suffisent pas : ajoute des features "
+                         hints=[(lambda: auc_train_21 - auc_test_21 < 0.05,
+                                 f"entraînement / test : {fr(auc_train_21, 3)} / {fr(auc_test_21, 3)} : peu d'écart, le "
+                                 "modèle manque d'information, pas de capacité : ajoute des features datées"),
+                                (lambda: len(FEATURES_21) <= 5, "cinq features ne suffisent pas : ajoute des features "
                                  "datées (visites et paniers sur 30 jours, commandes sur 30 jours, nombre de commandes "
                                  "depuis toujours avant la date…)"),
                                 "chaque feature se calcule avec « < as_of » : le contrôle de l'avenir mélangé le vérifie"],

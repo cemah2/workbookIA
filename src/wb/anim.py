@@ -37,6 +37,7 @@ speed ×0,25 to ×2, loop); without ipywidgets, or in the saved notebooks, it sh
 from __future__ import annotations
 
 import io
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
@@ -534,20 +535,37 @@ def _sheet_text(folder: Path) -> str:
     return ""
 
 
-def chapter_gifs(chapter: str | Path | None = None) -> list[Path]:
+_DEFERRED = re.compile(r"<summary>\s*À ouvrir après")
+
+
+def _deferred(text: str, at: int) -> bool:
+    """True when position ``at`` of a sheet lies in a ``<details>`` block whose summary says « À ouvrir après … »
+    (the animation answers an exercise: B2.34): its player waits for that exercise in the notebook."""
+    start = text.rfind("<details>", 0, at)
+    return start >= 0 and text.rfind("</details>", 0, at) < start and bool(_DEFERRED.search(text, start, at))
+
+
+def chapter_gifs(chapter: str | Path | None = None, *, deferred: bool = False) -> list[Path]:
     """The animations ``figures/anim_*.gif`` that the sheet of a chapter (``01_fiche.md``, or the ``README.md`` of a
-    folder) shows, in its order. A GIF the sheet does not show (the one of a solution, a notebook's own) is left out."""
+    folder) shows, in its order. A GIF the sheet does not show (the one of a solution, a notebook's own) is left out,
+    and so is a GIF folded under « À ouvrir après … » unless ``deferred`` (its notebook shows it after the exercise
+    it answers, with ``players(chapter, only=name)``)."""
     folder = _folder_of(chapter)
     text = _sheet_text(folder)
     shown = [(text.find(f"figures/{path.name})"), path) for path in (folder / "figures").glob("anim_*.gif")]
-    return [path for at, path in sorted(shown, key=lambda pair: (pair[0], pair[1].name)) if at >= 0]
+    return [path for at, path in sorted(shown, key=lambda pair: (pair[0], pair[1].name))
+            if at >= 0 and (deferred or not _deferred(text, at))]
 
 
-def players(chapter: str | Path | None = None, *, static: bool | None = None) -> None:
+def players(chapter: str | Path | None = None, *, static: bool | None = None, only: str | None = None) -> None:
     """One :func:`player` per animation that the sheet of a chapter shows (``"21"``, ``"0A"``, ``"B3"`` or a folder of
     the repository, see :func:`chapter_gifs`), titled after its file name, with the caption « Regarde… » of the
-    sheet. Returns nothing (the last line of a cell prints no list); :func:`player` returns each widget box."""
-    gifs = chapter_gifs(chapter)
+    sheet. ``only="anim_fine_tuning"``: that animation alone, even folded under « À ouvrir après … » (the cell placed
+    after the exercise it answers). Returns nothing (the last line of a cell prints no list); :func:`player` returns
+    each widget box."""
+    gifs = chapter_gifs(chapter, deferred=only is not None)
+    if only is not None:
+        gifs = [path for path in gifs if path.stem == Path(only).stem]
     if not gifs:
         print("Pas d'animation dans ce chapitre.")
         return None

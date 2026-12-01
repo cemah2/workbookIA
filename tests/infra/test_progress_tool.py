@@ -161,3 +161,10 @@ def test_revision_summary_counts_each_checkpoint_review_and_its_sections_to_rere
         assert f"§{section} ({chapter if chapter.startswith('0') else 'ch. ' + chapter})" in lines[0]
     assert "(ch. 0" not in lines[0], "0A / 0B are not chapters numbered 0 (VL V8: « ch. 0A, §100.x »)"
     assert tool.revision_summary([], ROOT) == []
+
+
+def test_the_first_module_badge_ignores_the_tests_of_the_queries_of_b10():
+    """V11 (VL): `tests/test_chb10_queries.py` tests the queries of the notebook, not a mylearn module."""
+    assert tool.is_module_test("tests/test_chb10_sqltools.py") and tool.is_module_test("tests/test_ch00a_utils.py")
+    assert not tool.is_module_test("tests/test_chb10_queries.py")
+    assert not tool.is_module_test("tests/infra/test_wb_anim.py")

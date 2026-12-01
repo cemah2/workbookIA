@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Livre** | — (chapitre propre au workbook : cette fiche est le cours ; sections 211.1 à 211.7, 211 = bonus B11) |
-| **Temps total estimé** | ≈ 9,3 h : la fiche ≈ 45 min (ses ✋ et ses mini-exemples compris), exercices ≈ 8 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 7,4 h |
+| **Temps total estimé** | ≈ 9,3 h : la fiche ≈ 50 min (ses ✋ et ses mini-exemples compris), exercices ≈ 8 h, 18 flashcards ≈ 0,6 h ; parcours rapide ≈ 7,4 h |
 | **Prérequis** | ch. 3 (precision, recall, F1-score) · B2 (embeddings de phrases) · B3 (KV cache) · B4 (Hugging Face, chat template, RAG, BM25, recall@k, injection) · B7 (latence p50/p95, journal, dérive) · B9 (intervalle bootstrap, différence appariée, McNemar) |
 | **Fichiers du chapitre** | `02_exercices.md` (quiz, rappels, papier, réflexion, entretien) · `03_notebook.ipynb` · `04_indices.md` · `05_solutions.md` et `05_solutions.ipynb` · `06_mes_reponses.md` · `flashcards.csv` |
 | **mylearn** | `llm_eval.py` : `exact_match` et `token_f1` (noter une réponse courte), `judge_agreement` (l'accord de deux notateurs), `ngram_overlap` (la contamination), `latency_summary` (p50, p95, débit) |
@@ -156,7 +156,7 @@ Un juge coûte peu et ne se fatigue pas. Mais c'est un **modèle**, avec ses bia
 
 *Regarde la courbe de la réponse **fausse** : elle monte aussi, alors que seules des phrases creuses s'ajoutent. — [version fixe](figures/anim_juge_longueur.png) · [pas à pas](figures/anim_juge_longueur_pas.png) · à ton rythme dans le notebook (cellule 🎞️)*
 
-Le juge de l'animation est Qwen2.5-0,5B, à qui l'on ne montre pas la référence : un petit juge, aux biais plus visibles que ceux d'un grand. Le protocole, lui, est le même pour un grand modèle.
+Le juge de l'animation est Qwen2.5-0,5B, à qui l'on ne montre pas la référence : un petit juge, aux biais plus visibles que ceux d'un grand. Avec la grille et la référence, il fait pire : il met 0 à toutes les réponses (B11.12). Un juge trop petit n'est pas un juge, et seule la mesure de son accord avec des humains le révèle. Le protocole, lui, est le même pour un grand modèle.
 
 > ✋ **Arrête-toi — deux ordres, deux verdicts** — Sur 100 paires présentées dans les deux ordres, un juge rend le même vainqueur 70 fois. Que valent ses 30 autres verdicts, et comment les compter ?
 > Écris ta réponse avant de lire la suite.

@@ -448,7 +448,7 @@ def test_coverage_25():
     assert 0.90 <= hits / runs <= 0.99, f"coverage {hits / runs:.3f}, expected 0.90 to 0.99"
 ```
 
-Il passe sur le bootstrap correct (environ 1 s), échoue sur le mutant à 90 % (couverture vers 0,88) et sur le mutant sans remise (couverture nulle).
+Il passe sur le bootstrap correct (environ 1 s), échoue sur le mutant à 80 % (couverture vers 0,78, loin sous 0,90 : attrapé quelle que soit la graine) et sur le mutant sans remise (couverture nulle). Un mutant à 90 % serait mal choisi : sa couverture tombe sur la borne 0,90, et le test l'attraperait une fois sur deux selon sa graine.
 
 **Démarche** : la vérité est connue par construction (la vérité tout à 1, la prédiction juste avec probabilité `p_true`). Sur 200 jeux, la part de succès d'une méthode à 95 % a un écart-type de $\sqrt{0{,}95 \times 0{,}05/200} \approx 1{,}5$ point : $[0{,}90 ; 0{,}99]$ laisse plus de trois écarts-types de marge en bas, et le bootstrap percentile d'une proportion couvre un peu moins que 95 %. Une plage $[0{,}949 ; 0{,}951]$ échouerait presque à chaque fois sur un code juste. La graine fixe rend le verdict identique à chaque exécution : un test qui échoue une fois sur cinquante au hasard rend l'intégration continue rouge sans raison, et l'équipe apprend à l'ignorer.
 

@@ -236,6 +236,20 @@ def test_players_on_a_chapter(monkeypatch, shown):
         anim.players("99")
 
 
+def test_players_defer_an_animation_that_answers_an_exercise(monkeypatch, shown):
+    """B2: the GIF of the fine-tuning is folded under « À ouvrir après le 🔮 B2.34 » : the players of the head of the
+    notebook leave it out, ``only=`` shows it after the exercise (V11, VR)."""
+    from wb import widgets
+
+    monkeypatch.setattr(widgets, "STATIC", True)
+    names = [g.name for g in anim.chapter_gifs("B2")]
+    assert "anim_fine_tuning.gif" not in names and "anim_fusions_bpe.gif" in names, names
+    assert "anim_fine_tuning.gif" in [g.name for g in anim.chapter_gifs("B2", deferred=True)]
+    assert anim.players("B2", only="anim_fine_tuning") is None and len(shown) == 2
+    text = "<details>\n<summary>À ouvrir après le 🔮 X</summary>\n\n![a](figures/anim_a.gif)\n</details>\n"
+    assert anim._deferred(text, text.find("anim_a")) and not anim._deferred(text + "x", len(text))
+
+
 def test_webp_variant_only_when_pillow_can(tmp_path):
     from PIL import features
 

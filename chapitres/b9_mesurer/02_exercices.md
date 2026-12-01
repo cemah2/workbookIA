@@ -65,7 +65,7 @@ e) Vrai ou faux : sous l'hypothèse nulle, le test par permutation apparié éch
 ### B9.Q6 — Le t apparié sur des folds : pourquoi les folds ne sont pas indépendants 🧠 ★★ ⏱️ 3 min
 *Fiche §209.3 · parcours M*
 
-a) Dans une validation croisée à 10 folds, chaque jeu d'entraînement contient 9/10 des données. Quelle part d'un jeu d'entraînement l'autre jeu d'entraînement d'un tour différent contient-il aussi ? (à 2 décimales)
+a) Dans une validation croisée à 10 folds, chaque jeu d'entraînement contient 9/10 des données. Quelle part **d'un jeu d'entraînement** (pas de toutes les données) l'autre jeu d'entraînement d'un tour différent contient-il aussi ? (à 2 décimales)
 b) Vrai ou faux : les 10 scores des folds sont indépendants, donc $s/\sqrt{10}$ est l'erreur standard de leur moyenne.
 c) Répéter 10 fois la validation croisée (100 scores) et faire un t apparié naïf : (A) le test devient plus fiable, il a plus de valeurs ; (B) le test devient trop sûr de lui et conclut trop souvent à un écart qui n'existe pas.
 d) La correction de Nadeau et Bengio remplace $\frac1k$ par $\frac1k + \frac{n_{\text{test}}}{n_{\text{train}}}$ devant $s^2$. Pour 10 folds, que vaut $\frac{n_{\text{test}}}{n_{\text{train}}}$ ? (à 2 décimales)

@@ -15,7 +15,7 @@ PART_F = Part("F", "Classer des textes avec un petit encodeur",
               "chiffre seul (B9). Les données sont des avis courts, étiquetés par une règle (`wb.textclf`, aucune "
               "source externe) : quatre constructions de phrase, dont deux où il faut comprendre « but » et "
               "« although », et un test écrit avec des adjectifs **jamais vus** à l'entraînement. Lis d'abord la "
-              "fiche §202.11 et regarde son animation.\n\n"
+              "fiche §202.11 (son animation s'ouvre **après** le 🔮 B2.34 : elle en montre la réponse).\n\n"
               "> 🔗 **Lien avec le bonus B9** — Les intervalles viennent de **ton** `mylearn.eval_stats` "
               "(`bootstrap_ci`, `paired_bootstrap_diff`, `mcnemar_test`) si tu as fait B9, sinon de sa référence : "
               "les tirages sont fixés par le contrat, les nombres sont les mêmes.",
@@ -66,6 +66,10 @@ La cellule d'expérience n'affiche rien tant que tes deux prédictions ne sont p
        after=[("code", guarded(C.EXPERIMENT_34, ["excludes_zero_34", "worst_kind_34"],
                                "⏳ Ex B2.34 : écris d'abord tes deux prédictions dans la cellule précédente.",
                                measured=C.MEASURED_34)),
+              ("md", "🎞️ **Maintenant seulement**, l'animation de la fiche (§202.11, « À ouvrir après le 🔮 B2.34 ») : "
+                     "le fine-tuning en images, à ton rythme."),
+              ("code", '# Provided: the animation that answers B2.34, now that your predictions are written\n'
+                       'wb.anim.players("B2", only="anim_fine_tuning")'),
               ("md", "Dans tes notes : pour chaque prédiction ratée, ce qui t'a trompé. Pourquoi une moyenne de "
                      "vecteurs de tokens figés a-t-elle du mal avec « The food was great, but the service was "
                      "awful. » ? Que peut faire de plus un bloc d'attention qui apprend ? Et si l'écart n'était que "
