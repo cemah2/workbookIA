@@ -4,7 +4,7 @@
 
 ## Prochaine étape
 
-➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V11) **terminée et vérifiée** ; V10 = animations contrôlables, V11 = nouveaux contenus (B9, B10, B11, ch. 14 E, annexe algèbre, B2 F, B3.31). **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
+➡️ **Passe d'amélioration pédagogique** (demandée par l'utilisateur le 2026-11-28, champ libre, hors du contexte du livre) : le plan est `docs/AMELIORATIONS.md` (8 vagues ; le backlog y est coché au fil des sessions). Passe pédagogique de la session 80 (vagues V1 à V12) **terminée et vérifiée** ; V12 = formules lisibles sur GitHub et multiplication explicite ; V10 = animations contrôlables, V11 = nouveaux contenus (B9, B10, B11, ch. 14 E, annexe algèbre, B2 F, B3.31). **Prochaine étape** : validations sur Colab (voir plus bas) ; deux détails au §22 (grille du ch. 5, taille des textes des posters).
 
 - les modules « à la scikit-learn » (`fit`/`predict`, attributs appris suffixés par `_`) : les énoncés disent ce que `fit` apprend et ce qui est lu à chaque appel ; une cellule de vérification n'enchaîne jamais `.fit(...)` sur un objet de l'apprenant (helper `fitted` du ch. 7 : un `fit` sans `return self` est signalé par les tests, pas par une erreur de la cellule) ; un `fit` peut poser des attributs privés (`_nom`), que `clone` ignore ;
 - une cellule de vérification survit à une fonction qui renvoie `None` (helper `returned` : « as-tu oublié le return ? »), à une liste ou un tableau au lieu d'un tuple, à un résultat de mauvaise forme (un message dit la forme attendue), à une cellule réexécutée et à un noyau redémarré ; ses messages ne parlent pas d'un outil que le contexte exclut ;
@@ -657,6 +657,12 @@ Légende : 📅 planifié · 🛠️ en cours (étape exacte indiquée) · ✅ g
 - Annexes et data cards (glossaire, cheatsheet scikit-learn, erreurs fréquentes ; Penguins, `penguins_raw`, synthétiques), README, BIBLE §22.
 - **Vérifications indépendantes** (deux apprenants simulés, parties A–B et C–D, un relecteur des indices, des solutions et des notes, puis une seconde passe sur les corrections) : voir BIBLE §22, ligne « Vérification indépendante du ch. 15, session 32 ».
 - Vérification finale : `syllabus.py check` 0 problème ; tests verts (infra 277, `--impl=ref` 2 467) ; `build_answers.py --check`, `export_flashcards.py --check` et `check_env.py` OK ; solutions exécutées en ≈ 1 min (cellule la plus lente : 🏆 15.31, ≈ 36 s) ; « Run all » du notebook vide sans erreur.
+
+## Session 80 (V12) : formules lisibles sur GitHub ✅
+
+**Demande de l'apprenant** : « les multiplications sont notées avec une virgule » (lecture sur GitHub et Obsidian). **Cause** : GitHub retire l'antislash des échappements Markdown à l'intérieur des `$…$` (`\,` → « , ») et ne rend pas ≈ 1 150 formules (emphase traversante par `_`/`*`, espace avant le `$` fermant, italique, « $ » monétaire). **Fait** : multiplication explicite partout (`\cdot`, `\times`), formes sûres pour GitHub, 97 matrices en ligne passées en affichage, `tools/fix_mult_notation.py` + deux tests infra, règle BIBLE §6, 92 notebooks patchés en place sans ré-exécution ; `answers.json` inchangé ; 1 566 tests verts.
+
+**Leçons** : une formule se vérifie dans le rendu GitHub (émulateur cmark-gfm), pas seulement sous Jupyter ; un séparateur de milliers suivi d'une virgule décimale (`1\ 001{,}6`) est un cas de test obligatoire pour tout outil de réécriture.
 
 ## Session 80 (V11) : nouveaux contenus ✅
 

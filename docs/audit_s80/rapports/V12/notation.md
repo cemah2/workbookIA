@@ -110,3 +110,26 @@ Testé avec KaTeX 0.16.11 et MathJax 3.2.2 : les deux s'affichent, mais pas à l
   - `fiche_words` ne compte pas les espaces des formules ;
   - la sonde GitHub reste à pousser ;
   - les 97 matrices en ligne restent à réécrire.
+
+## 8. Complément : les matrices des formules en ligne
+
+- **Avant le complément, deux erreurs de l'outil ont été corrigées** :
+  - un séparateur de milliers suivi d'une virgule décimale (`1\,001{,}6`) avait été lu comme deux nombres, ce qui donnait `1 \times 001{,}6`. Après correction de l'outil, 15 fichiers sont refaits depuis la version d'avant V12, les quatre retouches manuelles étant réappliquées. Cas touchés : ch. 1, 2, 5, 8, 10, 18, 29, B4, B9 et le corrigé du CP1. Le cas `1\,001{,}6` est ajouté aux tests ;
+  - dans la variante du corrigé du ch. 5, `\mathbf{v}^\top A \cdot \mathbf{v}` redevient `\mathbf{v}^\top A\mathbf{v}`.
+- **Les 97 formules en ligne qui contenaient une matrice (`&`) sont toutes traitées** : 70 réécritures dans 34 Markdown.
+  - Chaque matrice passe sur sa propre ligne en `$$…$$`, et la phrase est réécrite autour : « … vaut », la formule, puis « Elle a deux valeurs propres… ». Dans une citation ✋ ou 🧮, la formule garde le préfixe `> ` ; dans une liste, elle est indentée. Quand plusieurs matrices se suivent, elles partagent une ligne, séparées par `\qquad`.
+  - Dans les cellules de tableau, où une formule ne peut pas être seule sur sa ligne, les matrices sont écrites par lignes : « la matrice de lignes $(2, 4)$ et $(1, 2)$ ». Cela concerne 0B.21 d à f, les corrigés de 0B.20 c et g et de 0B.21 b et f, et la ligne « inverse 2 × 2 » du formulaire (avec sa source `ch0B.json`).
+  - Trois parenthèses ou erreurs fréquentes de 0B et du ch. 12 sont écrites de la même façon.
+  - Aucune matrice dans les flashcards ni dans les messages `mistakes`.
+- **Builders** : `build_ch05.py` (2 notes), `build_ch12.py` (1 note), `build_ch21.py` (le contrat de Sobel et de la netteté) et `ch28_parts.py` (l'exemple de 28.18) sont modifiés. Les cellules Markdown de 6 notebooks sont patchées en place (9 remplacements ; code et sorties intacts). `build_ch05`, `build_ch12`, `build_ch21` et `build_ch28` ont été relancés dans une copie du dépôt : les cellules Markdown et de code sont identiques aux notebooks patchés.
+- **Tests et règle** :
+  - `test_notation_multiplication.py::test_no_matrix_in_an_inline_formula` refuse désormais toute matrice dans une formule en ligne, dans les Markdown, les flashcards et les cellules Markdown des notebooks. Le plafond de 97 a été supprimé ;
+  - la BIBLE §6 précise l'écriture par lignes dans un tableau, une flashcard ou un message `mistakes`.
+- **Chaîne** :
+  - `syllabus.py check` : 0 problème ; `build_answers.py --check` vert, `answers.json` inchangé ; `export_flashcards.py --check` vert ; `build_posters.py --check` vert ; `build_revision.py --check 1..6` vert ;
+  - `pytest tests/infra` : 1 566 réussis, 16 sautés ;
+  - « Tout exécuter » à vide des 03 des ch. 21 et 28 : 2/2 OK ;
+  - émulateur GitHub : 41 985 formules rendues sur 41 985 ; KaTeX : 0 erreur.
+- **Reste** :
+  - la sonde `github_probe.md` est poussée avec le commit, mais il faut encore la relire avec `gh api` pour confirmer le rendu de `\cr`, de `\ ` et de l'italique coupée ;
+  - la matrice en ligne de la sonde (cas 8) est le seul `&` en ligne qui reste, volontairement, puisqu'il sert à vérifier l'hypothèse.
